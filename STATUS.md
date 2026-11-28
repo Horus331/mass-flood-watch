@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-11-28T18:30:46Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-11-28T19:00:55Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -534,7 +534,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fcd3_forecast_d3_2026112712 | forecast_d3 | completed | 2601877 | 8 / 0 | 2026-11-27T15:30:57Z | 2026-11-27T18:18:17Z |  |
 | fcd3_forecast_d3_2026112712_post | forecast_d3 | failed | 2601878 | 7 / 1 | 2026-11-27T15:30:57Z | 2026-11-27T20:19:31Z | log: logs/fcd3_forecast_d3_2026112712_post.txt |
 | fcd3_forecast_d3_2026112812 | forecast_d3 | completed | 2607743 | 8 / 0 | 2026-11-28T15:59:04Z | 2026-11-28T17:29:56Z |  |
-| fcd3_forecast_d3_2026112812_post | forecast_d3 | running | 2607744 | 0 / 0 | 2026-11-28T15:59:04Z |  |  |
+| fcd3_forecast_d3_2026112812_post | forecast_d3 | running | 2607744 | 5 / 1 | 2026-11-28T15:59:04Z |  |  |
 | dm_sep2023_ref_post_h30 | run_storm | completed | 2607843 | 1 / 0 | 2026-11-28T16:29:26Z | 2026-11-28T16:59:40Z |  |
 | dm_aug2021_ref_post_h30 | run_storm | completed | 2607844 | 1 / 0 | 2026-11-28T16:29:26Z | 2026-11-28T16:59:40Z |  |
 | dm_jul2021_ref_post_h30 | run_storm | completed | 2607845 | 1 / 0 | 2026-11-28T16:29:26Z | 2026-11-28T16:59:40Z |  |
@@ -544,4 +544,13 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | dm_aug2023_ref_post_h30 | run_storm | completed | 2607849 | 1 / 0 | 2026-11-28T16:29:26Z | 2026-11-28T17:29:56Z |  |
 | dm_aug2023b_ref_post_h30 | run_storm | completed | 2607850 | 1 / 0 | 2026-11-28T16:29:26Z | 2026-11-28T16:59:40Z |  |
 | dm_aug2026_ref_post_h30 | run_storm | completed | 2607851 | 1 / 0 | 2026-11-28T16:29:26Z | 2026-11-28T16:59:40Z |  |
-| diag_h30_1 | diag | submitted | 2608189 |  /  | 2026-11-28T18:30:46Z |  |  |
+| diag_h30_1 | diag | completed | 2608189 | 1 / 0 | 2026-11-28T18:30:46Z | 2026-11-28T19:00:55Z |  |
+| dm_sep2023_ref_post_h30_r2 | run_storm | submitted | 2608291 |  /  | 2026-11-28T19:00:55Z |  |  |
+| dm_aug2021_ref_post_h30_r2 | run_storm | submitted | 2608292 |  /  | 2026-11-28T19:00:55Z |  |  |
+| dm_jul2021_ref_post_h30_r2 | run_storm | submitted | 2608293 |  /  | 2026-11-28T19:00:55Z |  |  |
+| dm_sep2021_ref_post_h30_r2 | run_storm | submitted | 2608294 |  /  | 2026-11-28T19:00:55Z |  |  |
+| dm_sep2022_ref_post_h30_r2 | run_storm | submitted | 2608295 |  /  | 2026-11-28T19:00:55Z |  |  |
+| dm_jul2023_ref_post_h30_r2 | run_storm | submitted | 2608296 |  /  | 2026-11-28T19:00:55Z |  |  |
+| dm_aug2023_ref_post_h30_r2 | run_storm | submitted | 2608297 |  /  | 2026-11-28T19:00:55Z |  |  |
+| dm_aug2023b_ref_post_h30_r2 | run_storm | submitted | 2608298 |  /  | 2026-11-28T19:00:55Z |  |  |
+| dm_aug2026_ref_post_h30_r2 | run_storm | submitted | 2608299 |  /  | 2026-11-28T19:00:55Z |  |  |
