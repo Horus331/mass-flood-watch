@@ -44,4 +44,38 @@ def main():
     json.dump(res, open(os.path.join(ROOT, 'docs/proto/duration/result.json'), 'w'), indent=1)
     print(json.dumps(res, indent=1))
 
-if __name__ == '__main__': main()
+def stage2():
+    """Stage 2 (PREREG.md execution note): District 3 radar runs with live settings, dm_<storm>_ref seg.json + h30.json."""
+    import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import numpy as np, district_map_eval as DM
+    res = dict(prereg='docs/proto/duration/PREREG.md stage 2 (85b1ed662)', h_min=H_MIN, storms={})
+    pool = dict(seg=0, sites=0, cc=0, dc=0, ch=0, dh=0)
+    for s in DM.DEV + DM.OOS:
+        d = os.path.join(T, f'dm_{s}_ref'); L = DM.load(f'dm_{s}_ref')
+        if L is None or not os.path.exists(os.path.join(d, 'h30.json')): res['storms'][s] = 'missing'; continue
+        D, F, inb = L; H = json.load(open(os.path.join(d, 'h30.json')))
+        h = np.zeros(D['n_segments'], np.float32)
+        for k, v in H.items(): h[int(k)] = float(v or 0)
+        F1 = F & (h >= H_MIN)
+        M = {m['id']: np.asarray(m['segs']) for m in D['strict']}
+        ids = DM.oos_sites(s) if s in DM.OOS else list(M)
+        hit = lambda FF: sum(1 for i in (ids or []) if i in M and len(M[i]) and FF[M[i]].any())
+        r = dict(segments=int(inb.sum()), sites=len(ids or []), cur_closed=int(F.sum()), d1_closed=int(F1.sum()), cur_hits=hit(F), d1_hits=hit(F1))
+        res['storms'][s] = r
+        if s in DM.OOS:
+            for k, v in (('seg', 'segments'), ('sites', 'sites'), ('cc', 'cur_closed'), ('dc', 'd1_closed'), ('ch', 'cur_hits'), ('dh', 'd1_hits')): pool[k] += r[v]
+    done = all(isinstance(res['storms'].get(s), dict) for s in DM.OOS)
+    P = pool; lift = lambda hits, closed: (hits / P['sites']) / (closed / P['seg']) if closed and P['sites'] else None
+    pooled = dict(site_retention=P['dh'] / P['ch'] if P['ch'] else None, flag_reduction=1 - P['dc'] / P['cc'] if P['cc'] else None,
+                  lift_cur=lift(P['ch'], P['cc']), lift_d1=lift(P['dh'], P['dc']), **P)
+    c = [pooled['site_retention'] is not None and pooled['site_retention'] >= 0.90, pooled['flag_reduction'] is not None and pooled['flag_reduction'] >= 0.20,
+         pooled['lift_d1'] is not None and pooled['lift_cur'] is not None and pooled['lift_d1'] >= pooled['lift_cur']]
+    res.update(complete=done, pooled=pooled, conditions=dict(site_retention=c[0], flag_reduction=c[1], lift=c[2]),
+               verdict=('pass' if all(c) else 'fail') if done else 'incomplete')
+    json.dump(res, open(os.path.join(ROOT, 'docs/proto/duration/result_stage2.json'), 'w'), indent=1)
+    print(json.dumps(res, indent=1))
+
+
+if __name__ == '__main__':
+    import sys
+    stage2() if '--stage' in sys.argv and sys.argv[-1] == '2' else main()
