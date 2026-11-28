@@ -32,6 +32,7 @@ mkdir -p results/$NAME
 if [ "${SEGDUMP:-0}" = 1 ]; then   # light post-processing for test runs (DISTRICT_MAP_PREREG.md): closures + per-segment P and strict label matches only
   python proto/forecast_ens.py proto --run-dir "$OUT" --out results/$NAME --storm $STORM --dump results/$NAME/seg.json | tail -5
   cp $OUT/meta.json results/$NAME/flood_meta.json 2>/dev/null || true
+  python proto/turing/h30_dump.py results/$NAME || true   # hours over 30 cm per segment (docs/proto/duration/PREREG.md stage 2)
   [ "${PUBLISH:-1}" = "1" ] && PUBLISH_SLIM=1 bash proto/turing/publish.sh "$NAME" || true
   exit 0
 fi
