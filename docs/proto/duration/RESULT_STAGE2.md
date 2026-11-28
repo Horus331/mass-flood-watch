@@ -35,5 +35,5 @@ h30 added by post-processing only. Sites: the 29 out-of-sample sites of `DISTRIC
 - The reduction is concentrated on the light storms (sep2022 19 -> 7, aug2023 8 -> 3, aug2023b 18 -> 6), which have no hit sites; the
   large storm sep2021 barely changes (354 -> 348). One development hit site is lost on sep2023 (33 -> 32).
 - Retention rests on 3 sites only, as stated before scoring.
-- Consequence: the short-lived closures seen in the forward test are not the main source of the live model's over-closure on large storms;
-  any new duration variant needs a new pre-registration.
+- Consequence: on district-wide live-settings runs a 1 h minimum does not cut flags by a fifth; any new duration variant needs a new
+  pre-registration.
