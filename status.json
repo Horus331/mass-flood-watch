@@ -18800,7 +18800,7 @@
    "finished": "2026-11-28T21:01:47Z"
   },
   "pub_h30_1": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2608603",
    "kind": "publish_results",
    "env": {
@@ -18810,9 +18810,17 @@
    "sbatch": {},
    "after": [],
    "at": "2026-11-28T21:01:47Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:06"
+   },
+   "finished": "2026-11-28T21:32:18Z"
   }
  },
- "updated": "2026-11-28T21:01:47Z",
+ "updated": "2026-11-28T21:32:18Z",
  "paused": false
 }
