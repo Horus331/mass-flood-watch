@@ -18778,7 +18778,7 @@
    "finished": "2026-11-28T19:31:15Z"
   },
   "diag_h30_2": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2608526",
    "kind": "diag",
    "env": {
@@ -18789,9 +18789,30 @@
    "sbatch": {},
    "after": [],
    "at": "2026-11-28T20:31:39Z",
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:26"
+   },
+   "finished": "2026-11-28T21:01:47Z"
+  },
+  "pub_h30_1": {
+   "status": "submitted",
+   "slurm_id": "2608603",
+   "kind": "publish_results",
+   "env": {
+    "NAMES": "dm_sep2023_ref,dm_aug2021_ref,dm_jul2021_ref,dm_sep2021_ref,dm_sep2022_ref,dm_jul2023_ref,dm_aug2023_ref,dm_aug2023b_ref,dm_aug2026_ref",
+    "SLIM": "1"
+   },
+   "sbatch": {},
+   "after": [],
+   "at": "2026-11-28T21:01:47Z",
    "error": null
   }
  },
- "updated": "2026-11-28T20:31:39Z",
+ "updated": "2026-11-28T21:01:47Z",
  "paused": false
 }
