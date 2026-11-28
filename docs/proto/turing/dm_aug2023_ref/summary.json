@@ -18,10 +18,10 @@
  "may_close_rule": "water beside the road reaches the road crest: Phi((0 - f) / 0.15), f = lidar crest - peak water surface within 30 m; candidate, not in p_close until confirmed on a second storm",
  "segments_sag": 4,
  "sag_rule": "optional layer: road sag / underpass in a closed lidar depression whose drains (HEC-22 10-yr, 50-yr at underpasses) are exceeded by the peak-hour rain on its catchment, or where the model ponds 0.30 m; not in p_close or p_may_close",
- "segments_edge": 1,
+ "segments_edge": 0,
  "edge_rule": "optional layer: fast shallow runoff beside / along the road above the permissible speed (Fortier & Scobey; ~1.0 m/s) AND shear (HEC-15 Table 2.3 gravel, 11 Pa) of a gravel / loam shoulder; in p_close only with --edge",
  "segments_p_ge_50_depth_rule": 8,
- "segments_p_ge_50_with_culverts": 11,
+ "segments_p_ge_50_with_culverts": 8,
  "km_p_ge_50": 7.5,
  "culverts_overtopped": 114,
  "culverts_surcharged": 5,
@@ -262,18 +262,18 @@
    },
    "with_culverts": {
     "flagged_share": 0.0002,
-    "n_flagged": 11,
+    "n_flagged": 8,
     "all": {
      "n": 3,
      "recall": 0.0,
-     "random_recall": 0.001,
+     "random_recall": 0.0,
      "lift_naive": 0.0,
      "lift": 0.0
     },
     "flood_closure": {
      "n": 3,
      "recall": 0.0,
-     "random_recall": 0.001,
+     "random_recall": 0.0,
      "lift_naive": 0.0,
      "lift": 0.0
     }
@@ -300,7 +300,7 @@
     },
     "with_culverts": {
      "flagged_share": 0.0002,
-     "n_flagged": 11,
+     "n_flagged": 8,
      "all": {
       "n": 3,
       "recall": 0.0,
@@ -621,25 +621,25 @@
     "depth+edge": {
      "strict": {
       "flagged_share": 0.0002,
-      "n_flagged": 10,
+      "n_flagged": 8,
       "all": {
        "n": 3,
        "recall": 0.0,
-       "random_recall": 0.001,
+       "random_recall": 0.0,
        "lift_naive": 0.0,
        "lift": 0.0
       },
       "flood_closure": {
        "n": 3,
        "recall": 0.0,
-       "random_recall": 0.001,
+       "random_recall": 0.0,
        "lift_naive": 0.0,
        "lift": 0.0
       }
      },
      "loose": {
       "flagged_share": 0.0002,
-      "n_flagged": 10,
+      "n_flagged": 8,
       "all": {
        "n": 3,
        "recall": 0.0,
@@ -670,39 +670,39 @@
     },
     "overtop+edge": {
      "strict": {
-      "flagged_share": 0.0023,
-      "n_flagged": 103,
+      "flagged_share": 0.0022,
+      "n_flagged": 101,
       "all": {
        "n": 3,
        "recall": 0.333,
        "random_recall": 0.006,
-       "lift_naive": 145.95,
-       "lift": 54.86
+       "lift_naive": 148.84,
+       "lift": 55.94
       },
       "flood_closure": {
        "n": 3,
        "recall": 0.333,
        "random_recall": 0.006,
-       "lift_naive": 145.95,
-       "lift": 54.86
+       "lift_naive": 148.84,
+       "lift": 55.94
       }
      },
      "loose": {
-      "flagged_share": 0.0023,
-      "n_flagged": 103,
+      "flagged_share": 0.0022,
+      "n_flagged": 101,
       "all": {
        "n": 3,
        "recall": 0.333,
        "random_recall": 0.011,
-       "lift_naive": 145.95,
-       "lift": 29.36
+       "lift_naive": 148.84,
+       "lift": 29.93
       },
       "flood_closure": {
        "n": 3,
        "recall": 0.333,
        "random_recall": 0.011,
-       "lift_naive": 145.95,
-       "lift": 29.36
+       "lift_naive": 148.84,
+       "lift": 29.93
       }
      },
      "split_strict": {
@@ -714,32 +714,32 @@
       "even": {
        "n": 2,
        "recall": 0.5,
-       "lift": 109.59
+       "lift": 111.76
       }
      }
     },
     "depth+culvert": {
      "strict": {
       "flagged_share": 0.0002,
-      "n_flagged": 11,
+      "n_flagged": 8,
       "all": {
        "n": 3,
        "recall": 0.0,
-       "random_recall": 0.001,
+       "random_recall": 0.0,
        "lift_naive": 0.0,
        "lift": 0.0
       },
       "flood_closure": {
        "n": 3,
        "recall": 0.0,
-       "random_recall": 0.001,
+       "random_recall": 0.0,
        "lift_naive": 0.0,
        "lift": 0.0
       }
      },
      "loose": {
       "flagged_share": 0.0002,
-      "n_flagged": 11,
+      "n_flagged": 8,
       "all": {
        "n": 3,
        "recall": 0.0,
@@ -770,39 +770,39 @@
     },
     "overtop+culvert": {
      "strict": {
-      "flagged_share": 0.0023,
-      "n_flagged": 104,
+      "flagged_share": 0.0022,
+      "n_flagged": 101,
       "all": {
        "n": 3,
        "recall": 0.333,
        "random_recall": 0.006,
-       "lift_naive": 144.55,
-       "lift": 54.33
+       "lift_naive": 148.84,
+       "lift": 55.94
       },
       "flood_closure": {
        "n": 3,
        "recall": 0.333,
        "random_recall": 0.006,
-       "lift_naive": 144.55,
-       "lift": 54.33
+       "lift_naive": 148.84,
+       "lift": 55.94
       }
      },
      "loose": {
-      "flagged_share": 0.0023,
-      "n_flagged": 104,
+      "flagged_share": 0.0022,
+      "n_flagged": 101,
       "all": {
        "n": 3,
        "recall": 0.333,
        "random_recall": 0.011,
-       "lift_naive": 144.55,
-       "lift": 29.07
+       "lift_naive": 148.84,
+       "lift": 29.93
       },
       "flood_closure": {
        "n": 3,
        "recall": 0.333,
        "random_recall": 0.011,
-       "lift_naive": 144.55,
-       "lift": 29.07
+       "lift_naive": 148.84,
+       "lift": 29.93
       }
      },
      "split_strict": {
@@ -814,45 +814,45 @@
       "even": {
        "n": 2,
        "recall": 0.5,
-       "lift": 108.54
+       "lift": 111.76
       }
      }
     },
     "freeboard+culvert": {
      "strict": {
       "flagged_share": 0.0035,
-      "n_flagged": 159,
+      "n_flagged": 156,
       "all": {
        "n": 3,
        "recall": 0.333,
        "random_recall": 0.009,
-       "lift_naive": 94.55,
-       "lift": 35.58
+       "lift_naive": 96.37,
+       "lift": 36.26
       },
       "flood_closure": {
        "n": 3,
        "recall": 0.333,
        "random_recall": 0.009,
-       "lift_naive": 94.55,
-       "lift": 35.58
+       "lift_naive": 96.37,
+       "lift": 36.26
       }
      },
      "loose": {
       "flagged_share": 0.0035,
-      "n_flagged": 159,
+      "n_flagged": 156,
       "all": {
        "n": 3,
        "recall": 0.333,
        "random_recall": 0.017,
-       "lift_naive": 94.55,
-       "lift": 19.07
+       "lift_naive": 96.37,
+       "lift": 19.44
       },
       "flood_closure": {
        "n": 3,
        "recall": 0.333,
        "random_recall": 0.017,
-       "lift_naive": 94.55,
-       "lift": 19.07
+       "lift_naive": 96.37,
+       "lift": 19.44
       }
      },
      "split_strict": {
@@ -864,32 +864,32 @@
       "even": {
        "n": 2,
        "recall": 0.5,
-       "lift": 71.04
+       "lift": 72.4
       }
      }
     },
     "fastwater+culvert": {
      "strict": {
       "flagged_share": 0.0002,
-      "n_flagged": 11,
+      "n_flagged": 8,
       "all": {
        "n": 3,
        "recall": 0.0,
-       "random_recall": 0.001,
+       "random_recall": 0.0,
        "lift_naive": 0.0,
        "lift": 0.0
       },
       "flood_closure": {
        "n": 3,
        "recall": 0.0,
-       "random_recall": 0.001,
+       "random_recall": 0.0,
        "lift_naive": 0.0,
        "lift": 0.0
       }
      },
      "loose": {
       "flagged_share": 0.0002,
-      "n_flagged": 11,
+      "n_flagged": 8,
       "all": {
        "n": 3,
        "recall": 0.0,
@@ -921,38 +921,38 @@
     "both+culvert": {
      "strict": {
       "flagged_share": 0.0035,
-      "n_flagged": 159,
+      "n_flagged": 156,
       "all": {
        "n": 3,
        "recall": 0.333,
        "random_recall": 0.009,
-       "lift_naive": 94.55,
-       "lift": 35.58
+       "lift_naive": 96.37,
+       "lift": 36.26
       },
       "flood_closure": {
        "n": 3,
        "recall": 0.333,
        "random_recall": 0.009,
-       "lift_naive": 94.55,
-       "lift": 35.58
+       "lift_naive": 96.37,
+       "lift": 36.26
       }
      },
      "loose": {
       "flagged_share": 0.0035,
-      "n_flagged": 159,
+      "n_flagged": 156,
       "all": {
        "n": 3,
        "recall": 0.333,
        "random_recall": 0.017,
-       "lift_naive": 94.55,
-       "lift": 19.07
+       "lift_naive": 96.37,
+       "lift": 19.44
       },
       "flood_closure": {
        "n": 3,
        "recall": 0.333,
        "random_recall": 0.017,
-       "lift_naive": 94.55,
-       "lift": 19.07
+       "lift_naive": 96.37,
+       "lift": 19.44
       }
      },
      "split_strict": {
@@ -964,14 +964,14 @@
       "even": {
        "n": 2,
        "recall": 0.5,
-       "lift": 71.04
+       "lift": 72.4
       }
      }
     },
     "sag+culvert": {
      "strict": {
       "flagged_share": 0.0003,
-      "n_flagged": 15,
+      "n_flagged": 12,
       "all": {
        "n": 3,
        "recall": 0.0,
@@ -989,18 +989,18 @@
      },
      "loose": {
       "flagged_share": 0.0003,
-      "n_flagged": 15,
+      "n_flagged": 12,
       "all": {
        "n": 3,
        "recall": 0.0,
-       "random_recall": 0.002,
+       "random_recall": 0.001,
        "lift_naive": 0.0,
        "lift": 0.0
       },
       "flood_closure": {
        "n": 3,
        "recall": 0.0,
-       "random_recall": 0.002,
+       "random_recall": 0.001,
        "lift_naive": 0.0,
        "lift": 0.0
       }
@@ -1020,26 +1020,26 @@
     },
     "depth+edge+culvert": {
      "strict": {
-      "flagged_share": 0.0003,
-      "n_flagged": 13,
+      "flagged_share": 0.0002,
+      "n_flagged": 8,
       "all": {
        "n": 3,
        "recall": 0.0,
-       "random_recall": 0.001,
+       "random_recall": 0.0,
        "lift_naive": 0.0,
        "lift": 0.0
       },
       "flood_closure": {
        "n": 3,
        "recall": 0.0,
-       "random_recall": 0.001,
+       "random_recall": 0.0,
        "lift_naive": 0.0,
        "lift": 0.0
       }
      },
      "loose": {
-      "flagged_share": 0.0003,
-      "n_flagged": 13,
+      "flagged_share": 0.0002,
+      "n_flagged": 8,
       "all": {
        "n": 3,
        "recall": 0.0,
@@ -1070,39 +1070,39 @@
     },
     "overtop+edge+culvert": {
      "strict": {
-      "flagged_share": 0.0024,
-      "n_flagged": 106,
+      "flagged_share": 0.0022,
+      "n_flagged": 101,
       "all": {
        "n": 3,
        "recall": 0.333,
        "random_recall": 0.006,
-       "lift_naive": 141.82,
-       "lift": 53.31
+       "lift_naive": 148.84,
+       "lift": 55.94
       },
       "flood_closure": {
        "n": 3,
        "recall": 0.333,
        "random_recall": 0.006,
-       "lift_naive": 141.82,
-       "lift": 53.31
+       "lift_naive": 148.84,
+       "lift": 55.94
       }
      },
      "loose": {
-      "flagged_share": 0.0024,
-      "n_flagged": 106,
+      "flagged_share": 0.0022,
+      "n_flagged": 101,
       "all": {
        "n": 3,
        "recall": 0.333,
-       "random_recall": 0.012,
-       "lift_naive": 141.82,
-       "lift": 28.53
+       "random_recall": 0.011,
+       "lift_naive": 148.84,
+       "lift": 29.93
       },
       "flood_closure": {
        "n": 3,
        "recall": 0.333,
-       "random_recall": 0.012,
-       "lift_naive": 141.82,
-       "lift": 28.53
+       "random_recall": 0.011,
+       "lift_naive": 148.84,
+       "lift": 29.93
       }
      },
      "split_strict": {
@@ -1114,7 +1114,7 @@
       "even": {
        "n": 2,
        "recall": 0.5,
-       "lift": 106.49
+       "lift": 111.76
       }
      }
     }
@@ -1130,7 +1130,7 @@
      "depth_m": 0.01,
      "freeboard_m": null,
      "dv_m2s": 0.0,
-     "peak_speed_ms": 1.12,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.002,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
@@ -1147,14 +1147,14 @@
      "n_segments": 2,
      "depth_m": 0.23,
      "freeboard_m": 0.04,
-     "dv_m2s": 0.06,
-     "peak_speed_ms": 0.98,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.251,
      "p_freeboard": 0.957,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.121,
+     "p_edge": 0.0,
      "hit": [
       "overtop",
       "freeboard",
@@ -1174,8 +1174,8 @@
      "n_segments": 2,
      "depth_m": 0.05,
      "freeboard_m": null,
-     "dv_m2s": 0.01,
-     "peak_speed_ms": 1.39,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.005,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
@@ -1218,8 +1218,8 @@
     "min_h_m": 0.03,
     "speed_source": "max of snapshots",
     "duration": "peak only (no per-snapshot counts: w9 LF_VDUR)",
-    "cells_p_ge_50": 40844,
-    "road_points_p_ge_50": 3,
+    "cells_p_ge_50": 0,
+    "road_points_p_ge_50": 0,
     "note": "candidate layer, not in p_close unless --edge; variants depth+edge, overtop+edge = 1 - prod(1 - P)"
    },
    "sag": {
@@ -1274,23 +1274,23 @@
     "fastwater": 8,
     "both": 156,
     "sag": 12,
-    "depth+edge": 10,
-    "overtop+edge": 103,
-    "depth+culvert": 11,
-    "overtop+culvert": 104,
-    "freeboard+culvert": 159,
-    "fastwater+culvert": 11,
-    "both+culvert": 159,
-    "sag+culvert": 15,
-    "depth+edge+culvert": 13,
-    "overtop+edge+culvert": 106
+    "depth+edge": 8,
+    "overtop+edge": 101,
+    "depth+culvert": 8,
+    "overtop+culvert": 101,
+    "freeboard+culvert": 156,
+    "fastwater+culvert": 8,
+    "both+culvert": 156,
+    "sag+culvert": 12,
+    "depth+edge+culvert": 8,
+    "overtop+edge+culvert": 101
    }
   },
   "culverts": {
    "surveyed_in_box": 1846,
-   "with_model_flow": 1846,
-   "p_ge_50": 20,
-   "segments_raised_to_p_ge_50": 3,
+   "with_model_flow": 0,
+   "p_ge_50": 0,
+   "segments_raised_to_p_ge_50": 0,
    "rule_applied_to_p_close": false,
    "blockage_factors": {
     "Poor": 0.25,
@@ -1405,6 +1405,6 @@
   0.2,
   0.0
  ],
- "made": "2026-11-27 03:39",
- "prototype_runtime_s": 475.2
+ "made": "2026-11-28 19:13",
+ "prototype_runtime_s": 325.6
 }

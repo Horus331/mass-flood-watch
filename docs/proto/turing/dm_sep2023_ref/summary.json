@@ -18,17 +18,17 @@
  "may_close_rule": "water beside the road reaches the road crest: Phi((0 - f) / 0.15), f = lidar crest - peak water surface within 30 m; candidate, not in p_close until confirmed on a second storm",
  "segments_sag": 29,
  "sag_rule": "optional layer: road sag / underpass in a closed lidar depression whose drains (HEC-22 10-yr, 50-yr at underpasses) are exceeded by the peak-hour rain on its catchment, or where the model ponds 0.30 m; not in p_close or p_may_close",
- "segments_edge": 45,
+ "segments_edge": 0,
  "edge_rule": "optional layer: fast shallow runoff beside / along the road above the permissible speed (Fortier & Scobey; ~1.0 m/s) AND shear (HEC-15 Table 2.3 gravel, 11 Pa) of a gravel / loam shoulder; in p_close only with --edge",
  "segments_p_ge_50_depth_rule": 134,
- "segments_p_ge_50_with_culverts": 168,
+ "segments_p_ge_50_with_culverts": 134,
  "km_p_ge_50": 94.5,
  "culverts_overtopped": 307,
  "culverts_surcharged": 12,
  "crossings_assessed": 10736,
  "cut_off_from_hospitals": 1212,
  "worst_added_minutes": 30.6,
- "rain_max_total_mm": 203,
+ "rain_max_total_mm": 198,
  "rain_peak1h_max_mm": 102.0,
  "flood_model_runtime_s": 435,
  "solver": "acceleration (local inertial, Bates et al. 2010) on GPU (cuda)",
@@ -276,35 +276,35 @@
     }
    },
    "with_culverts": {
-    "flagged_share": 0.0037,
-    "n_flagged": 168,
+    "flagged_share": 0.003,
+    "n_flagged": 134,
     "all": {
      "n": 90,
      "recall": 0.367,
-     "random_recall": 0.006,
-     "lift_naive": 98.43,
-     "lift": 62.95
+     "random_recall": 0.005,
+     "lift_naive": 123.41,
+     "lift": 78.89
     },
     "flood_closure": {
      "n": 30,
      "recall": 0.367,
-     "random_recall": 0.007,
-     "lift_naive": 98.43,
-     "lift": 54.82
+     "random_recall": 0.005,
+     "lift_naive": 123.41,
+     "lift": 68.69
     },
     "culvert_washout": {
      "n": 43,
      "recall": 0.395,
-     "random_recall": 0.005,
-     "lift_naive": 106.13,
-     "lift": 80.17
+     "random_recall": 0.004,
+     "lift_naive": 133.06,
+     "lift": 100.49
     },
     "other_damage": {
      "n": 17,
      "recall": 0.294,
-     "random_recall": 0.007,
-     "lift_naive": 78.95,
-     "lift": 44.84
+     "random_recall": 0.005,
+     "lift_naive": 98.99,
+     "lift": 56.19
     }
    },
    "loose": {
@@ -342,35 +342,35 @@
      }
     },
     "with_culverts": {
-     "flagged_share": 0.0037,
-     "n_flagged": 168,
+     "flagged_share": 0.003,
+     "n_flagged": 134,
      "all": {
       "n": 91,
-      "recall": 0.67,
-      "random_recall": 0.046,
-      "lift_naive": 179.95,
-      "lift": 14.53
+      "recall": 0.659,
+      "random_recall": 0.037,
+      "lift_naive": 221.91,
+      "lift": 17.79
      },
      "flood_closure": {
       "n": 31,
       "recall": 0.613,
-      "random_recall": 0.055,
-      "lift_naive": 164.53,
-      "lift": 11.06
+      "random_recall": 0.045,
+      "lift_naive": 206.28,
+      "lift": 13.73
      },
      "culvert_washout": {
       "n": 43,
-      "recall": 0.767,
-      "random_recall": 0.04,
-      "lift_naive": 206.02,
-      "lift": 19.35
+      "recall": 0.744,
+      "random_recall": 0.032,
+      "lift_naive": 250.46,
+      "lift": 23.39
      },
      "other_damage": {
       "n": 17,
       "recall": 0.529,
-      "random_recall": 0.046,
-      "lift_naive": 142.12,
-      "lift": 11.61
+      "random_recall": 0.037,
+      "lift_naive": 178.18,
+      "lift": 14.48
      }
     }
    },
@@ -612,156 +612,156 @@
     "fastwater": {
      "strict": {
       "flagged_share": 0.003,
-      "n_flagged": 137,
+      "n_flagged": 134,
       "all": {
        "n": 90,
        "recall": 0.367,
        "random_recall": 0.005,
-       "lift_naive": 120.7,
-       "lift": 77.17
+       "lift_naive": 123.41,
+       "lift": 78.89
       },
       "flood_closure": {
        "n": 30,
        "recall": 0.367,
        "random_recall": 0.005,
-       "lift_naive": 120.7,
-       "lift": 67.19
+       "lift_naive": 123.41,
+       "lift": 68.69
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.395,
        "random_recall": 0.004,
-       "lift_naive": 130.14,
-       "lift": 98.29
+       "lift_naive": 133.06,
+       "lift": 100.49
       },
       "other_damage": {
        "n": 17,
        "recall": 0.294,
        "random_recall": 0.005,
-       "lift_naive": 96.82,
-       "lift": 54.97
+       "lift_naive": 98.99,
+       "lift": 56.19
       }
      },
      "loose": {
       "flagged_share": 0.003,
-      "n_flagged": 137,
+      "n_flagged": 134,
       "all": {
        "n": 91,
        "recall": 0.659,
-       "random_recall": 0.038,
-       "lift_naive": 217.05,
-       "lift": 17.41
+       "random_recall": 0.037,
+       "lift_naive": 221.91,
+       "lift": 17.79
       },
       "flood_closure": {
        "n": 31,
        "recall": 0.613,
-       "random_recall": 0.046,
-       "lift_naive": 201.76,
-       "lift": 13.44
+       "random_recall": 0.045,
+       "lift_naive": 206.28,
+       "lift": 13.73
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.744,
-       "random_recall": 0.033,
-       "lift_naive": 244.98,
-       "lift": 22.89
+       "random_recall": 0.032,
+       "lift_naive": 250.46,
+       "lift": 23.39
       },
       "other_damage": {
        "n": 17,
        "recall": 0.529,
        "random_recall": 0.037,
-       "lift_naive": 174.28,
-       "lift": 14.17
+       "lift_naive": 178.18,
+       "lift": 14.48
       }
      },
      "split_strict": {
       "odd": {
        "n": 45,
        "recall": 0.378,
-       "lift": 82.42
+       "lift": 84.26
       },
       "even": {
        "n": 45,
        "recall": 0.356,
-       "lift": 72.28
+       "lift": 73.9
       }
      }
     },
     "both": {
      "strict": {
-      "flagged_share": 0.0128,
-      "n_flagged": 576,
+      "flagged_share": 0.0127,
+      "n_flagged": 575,
       "all": {
        "n": 90,
        "recall": 0.611,
        "random_recall": 0.02,
-       "lift_naive": 47.85,
-       "lift": 30.75
+       "lift_naive": 47.93,
+       "lift": 30.8
       },
       "flood_closure": {
        "n": 30,
        "recall": 0.7,
        "random_recall": 0.023,
-       "lift_naive": 54.81,
-       "lift": 30.71
+       "lift_naive": 54.9,
+       "lift": 30.76
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.558,
        "random_recall": 0.017,
-       "lift_naive": 43.7,
-       "lift": 33.12
+       "lift_naive": 43.78,
+       "lift": 33.18
       },
       "other_damage": {
        "n": 17,
        "recall": 0.588,
        "random_recall": 0.022,
-       "lift_naive": 46.06,
-       "lift": 26.3
+       "lift_naive": 46.14,
+       "lift": 26.35
       }
      },
      "loose": {
-      "flagged_share": 0.0128,
-      "n_flagged": 576,
+      "flagged_share": 0.0127,
+      "n_flagged": 575,
       "all": {
        "n": 91,
        "recall": 0.901,
        "random_recall": 0.145,
-       "lift_naive": 70.55,
-       "lift": 6.2
+       "lift_naive": 70.68,
+       "lift": 6.21
       },
       "flood_closure": {
        "n": 31,
        "recall": 0.903,
        "random_recall": 0.17,
-       "lift_naive": 70.72,
-       "lift": 5.31
+       "lift_naive": 70.84,
+       "lift": 5.32
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.93,
        "random_recall": 0.127,
-       "lift_naive": 72.83,
-       "lift": 7.31
+       "lift_naive": 72.96,
+       "lift": 7.33
       },
       "other_damage": {
        "n": 17,
        "recall": 0.824,
        "random_recall": 0.146,
-       "lift_naive": 64.48,
-       "lift": 5.63
+       "lift_naive": 64.59,
+       "lift": 5.64
       }
      },
      "split_strict": {
       "odd": {
        "n": 45,
        "recall": 0.667,
-       "lift": 34.75
+       "lift": 34.81
       },
       "even": {
        "n": 45,
        "recall": 0.556,
-       "lift": 27.02
+       "lift": 27.06
       }
      }
     },
@@ -845,781 +845,781 @@
     },
     "depth+edge": {
      "strict": {
-      "flagged_share": 0.0043,
-      "n_flagged": 194,
-      "all": {
-       "n": 90,
-       "recall": 0.456,
-       "random_recall": 0.007,
-       "lift_naive": 105.9,
-       "lift": 67.75
-      },
-      "flood_closure": {
-       "n": 30,
-       "recall": 0.467,
-       "random_recall": 0.008,
-       "lift_naive": 108.49,
-       "lift": 60.44
-      },
-      "culvert_washout": {
-       "n": 43,
-       "recall": 0.465,
-       "random_recall": 0.006,
-       "lift_naive": 108.13,
-       "lift": 81.7
-      },
-      "other_damage": {
-       "n": 17,
-       "recall": 0.412,
-       "random_recall": 0.008,
-       "lift_naive": 95.72,
-       "lift": 54.38
-      }
-     },
-     "loose": {
-      "flagged_share": 0.0043,
-      "n_flagged": 194,
-      "all": {
-       "n": 91,
-       "recall": 0.758,
-       "random_recall": 0.053,
-       "lift_naive": 176.27,
-       "lift": 14.31
-      },
-      "flood_closure": {
-       "n": 31,
-       "recall": 0.839,
-       "random_recall": 0.064,
-       "lift_naive": 194.97,
-       "lift": 13.2
-      },
-      "culvert_washout": {
-       "n": 43,
-       "recall": 0.767,
-       "random_recall": 0.046,
-       "lift_naive": 178.41,
-       "lift": 16.83
-      },
-      "other_damage": {
-       "n": 17,
-       "recall": 0.588,
-       "random_recall": 0.052,
-       "lift_naive": 136.75,
-       "lift": 11.22
-      }
-     },
-     "split_strict": {
-      "odd": {
-       "n": 45,
-       "recall": 0.444,
-       "lift": 68.51
-      },
-      "even": {
-       "n": 45,
-       "recall": 0.467,
-       "lift": 67.04
-      }
-     }
-    },
-    "overtop+edge": {
-     "strict": {
-      "flagged_share": 0.0098,
-      "n_flagged": 444,
-      "all": {
-       "n": 90,
-       "recall": 0.589,
-       "random_recall": 0.015,
-       "lift_naive": 59.82,
-       "lift": 38.38
-      },
-      "flood_closure": {
-       "n": 30,
-       "recall": 0.7,
-       "random_recall": 0.018,
-       "lift_naive": 71.1,
-       "lift": 39.76
-      },
-      "culvert_washout": {
-       "n": 43,
-       "recall": 0.558,
-       "random_recall": 0.013,
-       "lift_naive": 56.69,
-       "lift": 42.92
-      },
-      "other_damage": {
-       "n": 17,
-       "recall": 0.471,
-       "random_recall": 0.017,
-       "lift_naive": 47.8,
-       "lift": 27.25
-      }
-     },
-     "loose": {
-      "flagged_share": 0.0098,
-      "n_flagged": 444,
-      "all": {
-       "n": 91,
-       "recall": 0.89,
-       "random_recall": 0.115,
-       "lift_naive": 90.41,
-       "lift": 7.73
-      },
-      "flood_closure": {
-       "n": 31,
-       "recall": 0.935,
-       "random_recall": 0.136,
-       "lift_naive": 95.02,
-       "lift": 6.89
-      },
-      "culvert_washout": {
-       "n": 43,
-       "recall": 0.93,
-       "random_recall": 0.1,
-       "lift_naive": 94.49,
-       "lift": 9.29
-      },
-      "other_damage": {
-       "n": 17,
-       "recall": 0.706,
-       "random_recall": 0.115,
-       "lift_naive": 71.7,
-       "lift": 6.13
-      }
-     },
-     "split_strict": {
-      "odd": {
-       "n": 45,
-       "recall": 0.644,
-       "lift": 43.52
-      },
-      "even": {
-       "n": 45,
-       "recall": 0.533,
-       "lift": 33.59
-      }
-     }
-    },
-    "depth+culvert": {
-     "strict": {
-      "flagged_share": 0.0037,
-      "n_flagged": 168,
+      "flagged_share": 0.003,
+      "n_flagged": 134,
       "all": {
        "n": 90,
        "recall": 0.367,
-       "random_recall": 0.006,
-       "lift_naive": 98.43,
-       "lift": 62.95
+       "random_recall": 0.005,
+       "lift_naive": 123.41,
+       "lift": 78.89
       },
       "flood_closure": {
        "n": 30,
        "recall": 0.367,
-       "random_recall": 0.007,
-       "lift_naive": 98.43,
-       "lift": 54.82
+       "random_recall": 0.005,
+       "lift_naive": 123.41,
+       "lift": 68.69
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.395,
-       "random_recall": 0.005,
-       "lift_naive": 106.13,
-       "lift": 80.17
+       "random_recall": 0.004,
+       "lift_naive": 133.06,
+       "lift": 100.49
       },
       "other_damage": {
        "n": 17,
        "recall": 0.294,
-       "random_recall": 0.007,
-       "lift_naive": 78.95,
-       "lift": 44.84
+       "random_recall": 0.005,
+       "lift_naive": 98.99,
+       "lift": 56.19
       }
      },
      "loose": {
-      "flagged_share": 0.0037,
-      "n_flagged": 168,
+      "flagged_share": 0.003,
+      "n_flagged": 134,
       "all": {
        "n": 91,
-       "recall": 0.67,
-       "random_recall": 0.046,
-       "lift_naive": 179.95,
-       "lift": 14.53
+       "recall": 0.659,
+       "random_recall": 0.037,
+       "lift_naive": 221.91,
+       "lift": 17.79
       },
       "flood_closure": {
        "n": 31,
        "recall": 0.613,
-       "random_recall": 0.055,
-       "lift_naive": 164.53,
-       "lift": 11.06
+       "random_recall": 0.045,
+       "lift_naive": 206.28,
+       "lift": 13.73
       },
       "culvert_washout": {
        "n": 43,
-       "recall": 0.767,
-       "random_recall": 0.04,
-       "lift_naive": 206.02,
-       "lift": 19.35
+       "recall": 0.744,
+       "random_recall": 0.032,
+       "lift_naive": 250.46,
+       "lift": 23.39
       },
       "other_damage": {
        "n": 17,
        "recall": 0.529,
-       "random_recall": 0.046,
-       "lift_naive": 142.12,
-       "lift": 11.61
+       "random_recall": 0.037,
+       "lift_naive": 178.18,
+       "lift": 14.48
       }
      },
      "split_strict": {
       "odd": {
        "n": 45,
        "recall": 0.378,
-       "lift": 67.23
+       "lift": 84.26
       },
       "even": {
        "n": 45,
        "recall": 0.356,
-       "lift": 58.97
+       "lift": 73.9
       }
      }
     },
-    "overtop+culvert": {
+    "overtop+edge": {
      "strict": {
-      "flagged_share": 0.0096,
-      "n_flagged": 431,
+      "flagged_share": 0.0088,
+      "n_flagged": 398,
       "all": {
        "n": 90,
        "recall": 0.533,
-       "random_recall": 0.015,
-       "lift_naive": 55.81,
-       "lift": 35.8
+       "random_recall": 0.014,
+       "lift_naive": 60.43,
+       "lift": 38.76
       },
       "flood_closure": {
        "n": 30,
        "recall": 0.7,
-       "random_recall": 0.017,
-       "lift_naive": 73.25,
-       "lift": 40.95
+       "random_recall": 0.016,
+       "lift_naive": 79.32,
+       "lift": 44.33
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.488,
-       "random_recall": 0.013,
-       "lift_naive": 51.1,
-       "lift": 38.69
+       "random_recall": 0.012,
+       "lift_naive": 55.34,
+       "lift": 41.88
       },
       "other_damage": {
        "n": 17,
        "recall": 0.353,
-       "random_recall": 0.017,
-       "lift_naive": 36.93,
-       "lift": 21.05
+       "random_recall": 0.015,
+       "lift_naive": 39.99,
+       "lift": 22.78
       }
      },
      "loose": {
-      "flagged_share": 0.0096,
-      "n_flagged": 431,
+      "flagged_share": 0.0088,
+      "n_flagged": 398,
       "all": {
        "n": 91,
        "recall": 0.857,
-       "random_recall": 0.112,
-       "lift_naive": 89.69,
-       "lift": 7.65
+       "random_recall": 0.104,
+       "lift_naive": 97.13,
+       "lift": 8.23
       },
       "flood_closure": {
        "n": 31,
        "recall": 0.839,
-       "random_recall": 0.132,
-       "lift_naive": 87.76,
-       "lift": 6.34
+       "random_recall": 0.123,
+       "lift_naive": 95.04,
+       "lift": 6.81
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.93,
-       "random_recall": 0.097,
-       "lift_naive": 97.34,
-       "lift": 9.55
+       "random_recall": 0.09,
+       "lift_naive": 105.41,
+       "lift": 10.28
       },
       "other_damage": {
        "n": 17,
        "recall": 0.706,
-       "random_recall": 0.112,
-       "lift_naive": 73.86,
-       "lift": 6.3
+       "random_recall": 0.104,
+       "lift_naive": 79.99,
+       "lift": 6.79
       }
      },
      "split_strict": {
       "odd": {
        "n": 45,
        "recall": 0.6,
-       "lift": 41.73
+       "lift": 45.18
       },
       "even": {
        "n": 45,
        "recall": 0.467,
-       "lift": 30.27
+       "lift": 32.77
+      }
+     }
+    },
+    "depth+culvert": {
+     "strict": {
+      "flagged_share": 0.003,
+      "n_flagged": 134,
+      "all": {
+       "n": 90,
+       "recall": 0.367,
+       "random_recall": 0.005,
+       "lift_naive": 123.41,
+       "lift": 78.89
+      },
+      "flood_closure": {
+       "n": 30,
+       "recall": 0.367,
+       "random_recall": 0.005,
+       "lift_naive": 123.41,
+       "lift": 68.69
+      },
+      "culvert_washout": {
+       "n": 43,
+       "recall": 0.395,
+       "random_recall": 0.004,
+       "lift_naive": 133.06,
+       "lift": 100.49
+      },
+      "other_damage": {
+       "n": 17,
+       "recall": 0.294,
+       "random_recall": 0.005,
+       "lift_naive": 98.99,
+       "lift": 56.19
+      }
+     },
+     "loose": {
+      "flagged_share": 0.003,
+      "n_flagged": 134,
+      "all": {
+       "n": 91,
+       "recall": 0.659,
+       "random_recall": 0.037,
+       "lift_naive": 221.91,
+       "lift": 17.79
+      },
+      "flood_closure": {
+       "n": 31,
+       "recall": 0.613,
+       "random_recall": 0.045,
+       "lift_naive": 206.28,
+       "lift": 13.73
+      },
+      "culvert_washout": {
+       "n": 43,
+       "recall": 0.744,
+       "random_recall": 0.032,
+       "lift_naive": 250.46,
+       "lift": 23.39
+      },
+      "other_damage": {
+       "n": 17,
+       "recall": 0.529,
+       "random_recall": 0.037,
+       "lift_naive": 178.18,
+       "lift": 14.48
+      }
+     },
+     "split_strict": {
+      "odd": {
+       "n": 45,
+       "recall": 0.378,
+       "lift": 84.26
+      },
+      "even": {
+       "n": 45,
+       "recall": 0.356,
+       "lift": 73.9
+      }
+     }
+    },
+    "overtop+culvert": {
+     "strict": {
+      "flagged_share": 0.0088,
+      "n_flagged": 398,
+      "all": {
+       "n": 90,
+       "recall": 0.533,
+       "random_recall": 0.014,
+       "lift_naive": 60.43,
+       "lift": 38.76
+      },
+      "flood_closure": {
+       "n": 30,
+       "recall": 0.7,
+       "random_recall": 0.016,
+       "lift_naive": 79.32,
+       "lift": 44.33
+      },
+      "culvert_washout": {
+       "n": 43,
+       "recall": 0.488,
+       "random_recall": 0.012,
+       "lift_naive": 55.34,
+       "lift": 41.88
+      },
+      "other_damage": {
+       "n": 17,
+       "recall": 0.353,
+       "random_recall": 0.015,
+       "lift_naive": 39.99,
+       "lift": 22.78
+      }
+     },
+     "loose": {
+      "flagged_share": 0.0088,
+      "n_flagged": 398,
+      "all": {
+       "n": 91,
+       "recall": 0.857,
+       "random_recall": 0.104,
+       "lift_naive": 97.13,
+       "lift": 8.23
+      },
+      "flood_closure": {
+       "n": 31,
+       "recall": 0.839,
+       "random_recall": 0.123,
+       "lift_naive": 95.04,
+       "lift": 6.81
+      },
+      "culvert_washout": {
+       "n": 43,
+       "recall": 0.93,
+       "random_recall": 0.09,
+       "lift_naive": 105.41,
+       "lift": 10.28
+      },
+      "other_damage": {
+       "n": 17,
+       "recall": 0.706,
+       "random_recall": 0.104,
+       "lift_naive": 79.99,
+       "lift": 6.79
+      }
+     },
+     "split_strict": {
+      "odd": {
+       "n": 45,
+       "recall": 0.6,
+       "lift": 45.18
+      },
+      "even": {
+       "n": 45,
+       "recall": 0.467,
+       "lift": 32.77
       }
      }
     },
     "freeboard+culvert": {
      "strict": {
-      "flagged_share": 0.0135,
-      "n_flagged": 607,
+      "flagged_share": 0.0127,
+      "n_flagged": 575,
       "all": {
        "n": 90,
        "recall": 0.611,
-       "random_recall": 0.021,
-       "lift_naive": 45.4,
-       "lift": 29.19
+       "random_recall": 0.02,
+       "lift_naive": 47.93,
+       "lift": 30.8
       },
       "flood_closure": {
        "n": 30,
        "recall": 0.7,
-       "random_recall": 0.024,
-       "lift_naive": 52.01,
-       "lift": 29.15
+       "random_recall": 0.023,
+       "lift_naive": 54.9,
+       "lift": 30.76
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.558,
-       "random_recall": 0.018,
-       "lift_naive": 41.47,
-       "lift": 31.44
+       "random_recall": 0.017,
+       "lift_naive": 43.78,
+       "lift": 33.18
       },
       "other_damage": {
        "n": 17,
        "recall": 0.588,
-       "random_recall": 0.024,
-       "lift_naive": 43.7,
-       "lift": 24.97
+       "random_recall": 0.022,
+       "lift_naive": 46.14,
+       "lift": 26.35
       }
      },
      "loose": {
-      "flagged_share": 0.0135,
-      "n_flagged": 607,
+      "flagged_share": 0.0127,
+      "n_flagged": 575,
       "all": {
        "n": 91,
        "recall": 0.901,
-       "random_recall": 0.152,
-       "lift_naive": 66.95,
-       "lift": 5.92
+       "random_recall": 0.145,
+       "lift_naive": 70.68,
+       "lift": 6.21
       },
       "flood_closure": {
        "n": 31,
        "recall": 0.903,
-       "random_recall": 0.178,
-       "lift_naive": 67.11,
-       "lift": 5.08
+       "random_recall": 0.17,
+       "lift_naive": 70.84,
+       "lift": 5.32
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.93,
-       "random_recall": 0.133,
-       "lift_naive": 69.11,
-       "lift": 6.98
+       "random_recall": 0.127,
+       "lift_naive": 72.96,
+       "lift": 7.33
       },
       "other_damage": {
        "n": 17,
        "recall": 0.824,
-       "random_recall": 0.153,
-       "lift_naive": 61.19,
-       "lift": 5.37
+       "random_recall": 0.146,
+       "lift_naive": 64.59,
+       "lift": 5.64
       }
      },
      "split_strict": {
       "odd": {
        "n": 45,
        "recall": 0.667,
-       "lift": 32.99
+       "lift": 34.81
       },
       "even": {
        "n": 45,
        "recall": 0.556,
-       "lift": 25.65
+       "lift": 27.06
       }
      }
     },
     "fastwater+culvert": {
      "strict": {
-      "flagged_share": 0.0038,
-      "n_flagged": 171,
+      "flagged_share": 0.003,
+      "n_flagged": 134,
       "all": {
        "n": 90,
        "recall": 0.367,
-       "random_recall": 0.006,
-       "lift_naive": 96.7,
-       "lift": 61.85
+       "random_recall": 0.005,
+       "lift_naive": 123.41,
+       "lift": 78.89
       },
       "flood_closure": {
        "n": 30,
        "recall": 0.367,
-       "random_recall": 0.007,
-       "lift_naive": 96.7,
-       "lift": 53.86
+       "random_recall": 0.005,
+       "lift_naive": 123.41,
+       "lift": 68.69
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.395,
-       "random_recall": 0.005,
-       "lift_naive": 104.27,
-       "lift": 78.77
+       "random_recall": 0.004,
+       "lift_naive": 133.06,
+       "lift": 100.49
       },
       "other_damage": {
        "n": 17,
        "recall": 0.294,
-       "random_recall": 0.007,
-       "lift_naive": 77.57,
-       "lift": 44.06
+       "random_recall": 0.005,
+       "lift_naive": 98.99,
+       "lift": 56.19
       }
      },
      "loose": {
-      "flagged_share": 0.0038,
-      "n_flagged": 171,
+      "flagged_share": 0.003,
+      "n_flagged": 134,
       "all": {
        "n": 91,
-       "recall": 0.67,
-       "random_recall": 0.047,
-       "lift_naive": 176.79,
-       "lift": 14.28
+       "recall": 0.659,
+       "random_recall": 0.037,
+       "lift_naive": 221.91,
+       "lift": 17.79
       },
       "flood_closure": {
        "n": 31,
        "recall": 0.613,
-       "random_recall": 0.056,
-       "lift_naive": 161.65,
-       "lift": 10.87
+       "random_recall": 0.045,
+       "lift_naive": 206.28,
+       "lift": 13.73
       },
       "culvert_washout": {
        "n": 43,
-       "recall": 0.767,
-       "random_recall": 0.04,
-       "lift_naive": 202.4,
-       "lift": 19.02
+       "recall": 0.744,
+       "random_recall": 0.032,
+       "lift_naive": 250.46,
+       "lift": 23.39
       },
       "other_damage": {
        "n": 17,
        "recall": 0.529,
-       "random_recall": 0.046,
-       "lift_naive": 139.63,
-       "lift": 11.41
+       "random_recall": 0.037,
+       "lift_naive": 178.18,
+       "lift": 14.48
       }
      },
      "split_strict": {
       "odd": {
        "n": 45,
        "recall": 0.378,
-       "lift": 66.05
+       "lift": 84.26
       },
       "even": {
        "n": 45,
        "recall": 0.356,
-       "lift": 57.93
+       "lift": 73.9
       }
      }
     },
     "both+culvert": {
      "strict": {
-      "flagged_share": 0.0135,
-      "n_flagged": 608,
+      "flagged_share": 0.0127,
+      "n_flagged": 575,
       "all": {
        "n": 90,
        "recall": 0.611,
-       "random_recall": 0.021,
-       "lift_naive": 45.33,
-       "lift": 29.14
+       "random_recall": 0.02,
+       "lift_naive": 47.93,
+       "lift": 30.8
       },
       "flood_closure": {
        "n": 30,
        "recall": 0.7,
-       "random_recall": 0.024,
-       "lift_naive": 51.92,
-       "lift": 29.11
+       "random_recall": 0.023,
+       "lift_naive": 54.9,
+       "lift": 30.76
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.558,
-       "random_recall": 0.018,
-       "lift_naive": 41.4,
-       "lift": 31.39
+       "random_recall": 0.017,
+       "lift_naive": 43.78,
+       "lift": 33.18
       },
       "other_damage": {
        "n": 17,
        "recall": 0.588,
-       "random_recall": 0.024,
-       "lift_naive": 43.63,
-       "lift": 24.93
+       "random_recall": 0.022,
+       "lift_naive": 46.14,
+       "lift": 26.35
       }
      },
      "loose": {
-      "flagged_share": 0.0135,
-      "n_flagged": 608,
+      "flagged_share": 0.0127,
+      "n_flagged": 575,
       "all": {
        "n": 91,
        "recall": 0.901,
-       "random_recall": 0.152,
-       "lift_naive": 66.84,
-       "lift": 5.91
+       "random_recall": 0.145,
+       "lift_naive": 70.68,
+       "lift": 6.21
       },
       "flood_closure": {
        "n": 31,
        "recall": 0.903,
-       "random_recall": 0.178,
-       "lift_naive": 67.0,
-       "lift": 5.07
+       "random_recall": 0.17,
+       "lift_naive": 70.84,
+       "lift": 5.32
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.93,
-       "random_recall": 0.134,
-       "lift_naive": 69.0,
-       "lift": 6.96
+       "random_recall": 0.127,
+       "lift_naive": 72.96,
+       "lift": 7.33
       },
       "other_damage": {
        "n": 17,
        "recall": 0.824,
-       "random_recall": 0.154,
-       "lift_naive": 61.09,
-       "lift": 5.36
+       "random_recall": 0.146,
+       "lift_naive": 64.59,
+       "lift": 5.64
       }
      },
      "split_strict": {
       "odd": {
        "n": 45,
        "recall": 0.667,
-       "lift": 32.93
+       "lift": 34.81
       },
       "even": {
        "n": 45,
        "recall": 0.556,
-       "lift": 25.6
+       "lift": 27.06
       }
      }
     },
     "sag+culvert": {
      "strict": {
-      "flagged_share": 0.0044,
-      "n_flagged": 197,
+      "flagged_share": 0.0036,
+      "n_flagged": 163,
       "all": {
        "n": 90,
        "recall": 0.367,
-       "random_recall": 0.007,
-       "lift_naive": 83.94,
-       "lift": 53.7
+       "random_recall": 0.006,
+       "lift_naive": 101.45,
+       "lift": 64.88
       },
       "flood_closure": {
        "n": 30,
        "recall": 0.367,
-       "random_recall": 0.008,
-       "lift_naive": 83.94,
-       "lift": 46.77
+       "random_recall": 0.006,
+       "lift_naive": 101.45,
+       "lift": 56.5
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.395,
-       "random_recall": 0.006,
-       "lift_naive": 90.51,
-       "lift": 68.39
+       "random_recall": 0.005,
+       "lift_naive": 109.39,
+       "lift": 82.63
       },
       "other_damage": {
        "n": 17,
        "recall": 0.294,
-       "random_recall": 0.008,
-       "lift_naive": 67.33,
-       "lift": 38.25
+       "random_recall": 0.006,
+       "lift_naive": 81.38,
+       "lift": 46.21
       }
      },
      "loose": {
-      "flagged_share": 0.0044,
-      "n_flagged": 197,
+      "flagged_share": 0.0036,
+      "n_flagged": 163,
       "all": {
        "n": 91,
-       "recall": 0.681,
-       "random_recall": 0.054,
-       "lift_naive": 155.97,
-       "lift": 12.67
+       "recall": 0.67,
+       "random_recall": 0.045,
+       "lift_naive": 185.47,
+       "lift": 14.96
       },
       "flood_closure": {
        "n": 31,
        "recall": 0.613,
-       "random_recall": 0.064,
-       "lift_naive": 140.31,
-       "lift": 9.51
+       "random_recall": 0.054,
+       "lift_naive": 169.58,
+       "lift": 11.38
       },
       "culvert_washout": {
        "n": 43,
-       "recall": 0.767,
-       "random_recall": 0.046,
-       "lift_naive": 175.69,
-       "lift": 16.58
+       "recall": 0.744,
+       "random_recall": 0.039,
+       "lift_naive": 205.9,
+       "lift": 19.32
       },
       "other_damage": {
        "n": 17,
        "recall": 0.588,
-       "random_recall": 0.053,
-       "lift_naive": 134.66,
-       "lift": 11.06
+       "random_recall": 0.044,
+       "lift_naive": 162.75,
+       "lift": 13.29
       }
      },
      "split_strict": {
       "odd": {
        "n": 45,
        "recall": 0.378,
-       "lift": 57.35
+       "lift": 69.29
       },
       "even": {
        "n": 45,
        "recall": 0.356,
-       "lift": 50.31
+       "lift": 60.77
       }
      }
     },
     "depth+edge+culvert": {
      "strict": {
-      "flagged_share": 0.005,
-      "n_flagged": 227,
+      "flagged_share": 0.003,
+      "n_flagged": 134,
       "all": {
        "n": 90,
-       "recall": 0.456,
-       "random_recall": 0.008,
-       "lift_naive": 90.51,
-       "lift": 57.93
+       "recall": 0.367,
+       "random_recall": 0.005,
+       "lift_naive": 123.41,
+       "lift": 78.89
       },
       "flood_closure": {
        "n": 30,
-       "recall": 0.467,
-       "random_recall": 0.009,
-       "lift_naive": 92.71,
-       "lift": 51.68
+       "recall": 0.367,
+       "random_recall": 0.005,
+       "lift_naive": 123.41,
+       "lift": 68.69
       },
       "culvert_washout": {
        "n": 43,
-       "recall": 0.465,
-       "random_recall": 0.007,
-       "lift_naive": 92.41,
-       "lift": 69.84
+       "recall": 0.395,
+       "random_recall": 0.004,
+       "lift_naive": 133.06,
+       "lift": 100.49
       },
       "other_damage": {
        "n": 17,
-       "recall": 0.412,
-       "random_recall": 0.009,
-       "lift_naive": 81.81,
-       "lift": 46.5
+       "recall": 0.294,
+       "random_recall": 0.005,
+       "lift_naive": 98.99,
+       "lift": 56.19
       }
      },
      "loose": {
-      "flagged_share": 0.005,
-      "n_flagged": 227,
+      "flagged_share": 0.003,
+      "n_flagged": 134,
       "all": {
        "n": 91,
-       "recall": 0.769,
-       "random_recall": 0.062,
-       "lift_naive": 152.83,
-       "lift": 12.49
+       "recall": 0.659,
+       "random_recall": 0.037,
+       "lift_naive": 221.91,
+       "lift": 17.79
       },
       "flood_closure": {
        "n": 31,
-       "recall": 0.839,
-       "random_recall": 0.074,
-       "lift_naive": 166.63,
-       "lift": 11.39
+       "recall": 0.613,
+       "random_recall": 0.045,
+       "lift_naive": 206.28,
+       "lift": 13.73
       },
       "culvert_washout": {
        "n": 43,
-       "recall": 0.791,
-       "random_recall": 0.053,
-       "lift_naive": 157.09,
-       "lift": 14.9
+       "recall": 0.744,
+       "random_recall": 0.032,
+       "lift_naive": 250.46,
+       "lift": 23.39
       },
       "other_damage": {
        "n": 17,
-       "recall": 0.588,
-       "random_recall": 0.061,
-       "lift_naive": 116.87,
-       "lift": 9.64
+       "recall": 0.529,
+       "random_recall": 0.037,
+       "lift_naive": 178.18,
+       "lift": 14.48
       }
      },
      "split_strict": {
       "odd": {
        "n": 45,
-       "recall": 0.444,
-       "lift": 58.57
+       "recall": 0.378,
+       "lift": 84.26
       },
       "even": {
        "n": 45,
-       "recall": 0.467,
-       "lift": 57.32
+       "recall": 0.356,
+       "lift": 73.9
       }
      }
     },
     "overtop+edge+culvert": {
      "strict": {
-      "flagged_share": 0.0106,
-      "n_flagged": 476,
+      "flagged_share": 0.0088,
+      "n_flagged": 398,
       "all": {
        "n": 90,
-       "recall": 0.589,
-       "random_recall": 0.016,
-       "lift_naive": 55.79,
-       "lift": 35.81
+       "recall": 0.533,
+       "random_recall": 0.014,
+       "lift_naive": 60.43,
+       "lift": 38.76
       },
       "flood_closure": {
        "n": 30,
        "recall": 0.7,
-       "random_recall": 0.019,
-       "lift_naive": 66.32,
-       "lift": 37.11
+       "random_recall": 0.016,
+       "lift_naive": 79.32,
+       "lift": 44.33
       },
       "culvert_washout": {
        "n": 43,
-       "recall": 0.558,
-       "random_recall": 0.014,
-       "lift_naive": 52.88,
-       "lift": 40.05
+       "recall": 0.488,
+       "random_recall": 0.012,
+       "lift_naive": 55.34,
+       "lift": 41.88
       },
       "other_damage": {
        "n": 17,
-       "recall": 0.471,
-       "random_recall": 0.019,
-       "lift_naive": 44.59,
-       "lift": 25.43
+       "recall": 0.353,
+       "random_recall": 0.015,
+       "lift_naive": 39.99,
+       "lift": 22.78
       }
      },
      "loose": {
-      "flagged_share": 0.0106,
-      "n_flagged": 476,
+      "flagged_share": 0.0088,
+      "n_flagged": 398,
       "all": {
        "n": 91,
-       "recall": 0.89,
-       "random_recall": 0.123,
-       "lift_naive": 84.33,
-       "lift": 7.26
+       "recall": 0.857,
+       "random_recall": 0.104,
+       "lift_naive": 97.13,
+       "lift": 8.23
       },
       "flood_closure": {
        "n": 31,
-       "recall": 0.935,
-       "random_recall": 0.144,
-       "lift_naive": 88.63,
-       "lift": 6.48
+       "recall": 0.839,
+       "random_recall": 0.123,
+       "lift_naive": 95.04,
+       "lift": 6.81
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.93,
-       "random_recall": 0.107,
-       "lift_naive": 88.14,
-       "lift": 8.71
+       "random_recall": 0.09,
+       "lift_naive": 105.41,
+       "lift": 10.28
       },
       "other_damage": {
        "n": 17,
        "recall": 0.706,
-       "random_recall": 0.123,
-       "lift_naive": 66.88,
-       "lift": 5.75
+       "random_recall": 0.104,
+       "lift_naive": 79.99,
+       "lift": 6.79
       }
      },
      "split_strict": {
       "odd": {
        "n": 45,
-       "recall": 0.644,
-       "lift": 40.61
+       "recall": 0.6,
+       "lift": 45.18
       },
       "even": {
        "n": 45,
-       "recall": 0.533,
-       "lift": 31.34
+       "recall": 0.467,
+       "lift": 32.77
       }
      }
     }
@@ -1634,14 +1634,14 @@
      "n_segments": 3,
      "depth_m": 1.15,
      "freeboard_m": -0.89,
-     "dv_m2s": 0.74,
-     "peak_speed_ms": 2.14,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 1.0,
      "p_freeboard": 1.0,
-     "p_fastwater": 0.995,
-     "p_culvert": 0.918,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.992,
+     "p_edge": 0.0,
      "hit": [
       "depth",
       "overtop",
@@ -1669,14 +1669,14 @@
      "n_segments": 2,
      "depth_m": 0.16,
      "freeboard_m": -0.16,
-     "dv_m2s": 0.05,
-     "peak_speed_ms": 0.45,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.085,
      "p_freeboard": 0.999,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.235,
+     "p_edge": 0.0,
      "hit": [
       "overtop",
       "freeboard",
@@ -1696,8 +1696,8 @@
      "n_segments": 2,
      "depth_m": 0.56,
      "freeboard_m": 0.59,
-     "dv_m2s": 0.02,
-     "peak_speed_ms": 0.98,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.995,
      "p_freeboard": 0.028,
      "p_fastwater": 0.0,
@@ -1732,7 +1732,7 @@
      "depth_m": 0.01,
      "freeboard_m": 1.85,
      "dv_m2s": 0.0,
-     "peak_speed_ms": 0.42,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.002,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
@@ -1750,7 +1750,7 @@
      "depth_m": 0.02,
      "freeboard_m": 1.35,
      "dv_m2s": 0.0,
-     "peak_speed_ms": 0.53,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.002,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
@@ -1767,8 +1767,8 @@
      "n_segments": 1,
      "depth_m": 0.19,
      "freeboard_m": -0.09,
-     "dv_m2s": 0.02,
-     "peak_speed_ms": 0.19,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.127,
      "p_freeboard": 0.995,
      "p_fastwater": 0.0,
@@ -1794,24 +1794,22 @@
      "n_segments": 1,
      "depth_m": 0.18,
      "freeboard_m": -0.35,
-     "dv_m2s": 0.12,
-     "peak_speed_ms": 0.97,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.109,
      "p_freeboard": 1.0,
-     "p_fastwater": 0.005,
+     "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.443,
+     "p_edge": 0.0,
      "hit": [
       "overtop",
       "freeboard",
       "both",
-      "depth+edge",
       "overtop+edge",
       "overtop+culvert",
       "freeboard+culvert",
       "both+culvert",
-      "depth+edge+culvert",
       "overtop+edge+culvert"
      ]
     },
@@ -1823,14 +1821,14 @@
      "n_segments": 4,
      "depth_m": 0.46,
      "freeboard_m": -0.55,
-     "dv_m2s": 0.09,
-     "peak_speed_ms": 1.34,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.947,
      "p_freeboard": 1.0,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 1.0,
-     "p_edge": 0.354,
+     "p_edge": 0.0,
      "hit": [
       "depth",
       "overtop",
@@ -1858,14 +1856,14 @@
      "n_segments": 1,
      "depth_m": 0.03,
      "freeboard_m": 0.58,
-     "dv_m2s": 0.01,
-     "peak_speed_ms": 1.47,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.004,
      "p_freeboard": 0.029,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.356,
+     "p_edge": 0.0,
      "hit": []
     },
     {
@@ -1876,14 +1874,14 @@
      "n_segments": 1,
      "depth_m": 1.23,
      "freeboard_m": -0.39,
-     "dv_m2s": 0.16,
-     "peak_speed_ms": 0.44,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 1.0,
      "p_freeboard": 1.0,
-     "p_fastwater": 0.03,
+     "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.065,
+     "p_edge": 0.0,
      "hit": [
       "depth",
       "overtop",
@@ -1911,14 +1909,14 @@
      "n_segments": 1,
      "depth_m": 0.05,
      "freeboard_m": null,
-     "dv_m2s": 0.03,
-     "peak_speed_ms": 1.18,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.006,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.441,
+     "p_edge": 0.0,
      "hit": []
     },
     {
@@ -1929,14 +1927,14 @@
      "n_segments": 1,
      "depth_m": 1.32,
      "freeboard_m": -0.15,
-     "dv_m2s": 0.03,
-     "peak_speed_ms": 0.74,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 1.0,
      "p_freeboard": 0.999,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.001,
+     "p_edge": 0.0,
      "hit": [
       "depth",
       "overtop",
@@ -1964,14 +1962,14 @@
      "n_segments": 1,
      "depth_m": 0.07,
      "freeboard_m": 2.15,
-     "dv_m2s": 0.01,
-     "peak_speed_ms": 0.52,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.011,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.011,
+     "p_edge": 0.0,
      "hit": []
     },
     {
@@ -1982,14 +1980,14 @@
      "n_segments": 1,
      "depth_m": 0.65,
      "freeboard_m": 1.09,
-     "dv_m2s": 0.03,
-     "peak_speed_ms": 1.47,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 1.0,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.005,
+     "p_edge": 0.0,
      "hit": [
       "depth",
       "overtop",
@@ -2017,24 +2015,22 @@
      "n_segments": 3,
      "depth_m": 0.19,
      "freeboard_m": -0.35,
-     "dv_m2s": 0.12,
-     "peak_speed_ms": 0.97,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.138,
      "p_freeboard": 1.0,
-     "p_fastwater": 0.005,
+     "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.443,
+     "p_edge": 0.0,
      "hit": [
       "overtop",
       "freeboard",
       "both",
-      "depth+edge",
       "overtop+edge",
       "overtop+culvert",
       "freeboard+culvert",
       "both+culvert",
-      "depth+edge+culvert",
       "overtop+edge+culvert"
      ]
     },
@@ -2046,14 +2042,14 @@
      "n_segments": 2,
      "depth_m": 0.13,
      "freeboard_m": -0.67,
-     "dv_m2s": 0.08,
-     "peak_speed_ms": 1.5,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.044,
      "p_freeboard": 1.0,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.393,
+     "p_edge": 0.0,
      "hit": [
       "overtop",
       "freeboard",
@@ -2073,14 +2069,14 @@
      "n_segments": 4,
      "depth_m": 0.46,
      "freeboard_m": -0.55,
-     "dv_m2s": 0.09,
-     "peak_speed_ms": 1.34,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.947,
      "p_freeboard": 1.0,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 1.0,
-     "p_edge": 0.354,
+     "p_edge": 0.0,
      "hit": [
       "depth",
       "overtop",
@@ -2108,14 +2104,14 @@
      "n_segments": 2,
      "depth_m": 0.65,
      "freeboard_m": 1.09,
-     "dv_m2s": 0.03,
-     "peak_speed_ms": 1.49,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 1.0,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
-     "p_culvert": 1.0,
+     "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.006,
+     "p_edge": 0.0,
      "hit": [
       "depth",
       "overtop",
@@ -2143,14 +2139,14 @@
      "n_segments": 3,
      "depth_m": 0.06,
      "freeboard_m": 0.05,
-     "dv_m2s": 0.02,
-     "peak_speed_ms": 0.47,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.009,
      "p_freeboard": 0.95,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.006,
+     "p_edge": 0.0,
      "hit": [
       "freeboard",
       "both",
@@ -2166,14 +2162,14 @@
      "n_segments": 3,
      "depth_m": 0.99,
      "freeboard_m": -0.0,
-     "dv_m2s": 0.01,
-     "peak_speed_ms": 0.88,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 1.0,
      "p_freeboard": 0.911,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.503,
+     "p_edge": 0.0,
      "hit": [
       "depth",
       "overtop",
@@ -2202,7 +2198,7 @@
      "depth_m": 0.01,
      "freeboard_m": 3.72,
      "dv_m2s": 0.0,
-     "peak_speed_ms": 0.15,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.002,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
@@ -2219,14 +2215,14 @@
      "n_segments": 3,
      "depth_m": 0.32,
      "freeboard_m": -0.57,
-     "dv_m2s": 0.13,
-     "peak_speed_ms": 0.45,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.599,
      "p_freeboard": 1.0,
-     "p_fastwater": 0.01,
+     "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.054,
+     "p_edge": 0.0,
      "hit": [
       "depth",
       "overtop",
@@ -2255,7 +2251,7 @@
      "depth_m": 0.01,
      "freeboard_m": -0.0,
      "dv_m2s": 0.0,
-     "peak_speed_ms": 0.15,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.002,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
@@ -2273,7 +2269,7 @@
      "depth_m": 0.01,
      "freeboard_m": null,
      "dv_m2s": 0.0,
-     "peak_speed_ms": 0.86,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.002,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
@@ -2290,14 +2286,14 @@
      "n_segments": 1,
      "depth_m": 0.07,
      "freeboard_m": 0.52,
-     "dv_m2s": 0.04,
-     "peak_speed_ms": 0.77,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.011,
      "p_freeboard": 0.071,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.23,
+     "p_edge": 0.0,
      "hit": []
     },
     {
@@ -2308,24 +2304,22 @@
      "n_segments": 3,
      "depth_m": 0.3,
      "freeboard_m": -0.57,
-     "dv_m2s": 0.13,
-     "peak_speed_ms": 0.45,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.488,
      "p_freeboard": 1.0,
-     "p_fastwater": 0.01,
+     "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.054,
+     "p_edge": 0.0,
      "hit": [
       "overtop",
       "freeboard",
       "both",
-      "depth+edge",
       "overtop+edge",
       "overtop+culvert",
       "freeboard+culvert",
       "both+culvert",
-      "depth+edge+culvert",
       "overtop+edge+culvert"
      ]
     },
@@ -2337,8 +2331,8 @@
      "n_segments": 3,
      "depth_m": 0.07,
      "freeboard_m": -0.0,
-     "dv_m2s": 0.01,
-     "peak_speed_ms": 0.14,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.012,
      "p_freeboard": 0.008,
      "p_fastwater": 0.0,
@@ -2355,14 +2349,14 @@
      "n_segments": 1,
      "depth_m": 0.99,
      "freeboard_m": 0.1,
-     "dv_m2s": 0.01,
-     "peak_speed_ms": 0.88,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 1.0,
      "p_freeboard": 0.911,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.281,
+     "p_edge": 0.0,
      "hit": [
       "depth",
       "overtop",
@@ -2390,14 +2384,14 @@
      "n_segments": 1,
      "depth_m": 0.13,
      "freeboard_m": -0.67,
-     "dv_m2s": 0.08,
-     "peak_speed_ms": 1.5,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.044,
      "p_freeboard": 1.0,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.393,
+     "p_edge": 0.0,
      "hit": [
       "overtop",
       "freeboard",
@@ -2417,14 +2411,14 @@
      "n_segments": 1,
      "depth_m": 0.13,
      "freeboard_m": -0.67,
-     "dv_m2s": 0.08,
-     "peak_speed_ms": 1.5,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.044,
      "p_freeboard": 1.0,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.393,
+     "p_edge": 0.0,
      "hit": [
       "overtop",
       "freeboard",
@@ -2444,14 +2438,14 @@
      "n_segments": 1,
      "depth_m": 0.13,
      "freeboard_m": -0.67,
-     "dv_m2s": 0.08,
-     "peak_speed_ms": 1.5,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.044,
      "p_freeboard": 1.0,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.393,
+     "p_edge": 0.0,
      "hit": [
       "overtop",
       "freeboard",
@@ -2471,14 +2465,14 @@
      "n_segments": 1,
      "depth_m": 0.13,
      "freeboard_m": -0.67,
-     "dv_m2s": 0.08,
-     "peak_speed_ms": 1.5,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.044,
      "p_freeboard": 1.0,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.393,
+     "p_edge": 0.0,
      "hit": [
       "overtop",
       "freeboard",
@@ -2498,14 +2492,14 @@
      "n_segments": 2,
      "depth_m": 0.34,
      "freeboard_m": -1.21,
-     "dv_m2s": 0.31,
-     "peak_speed_ms": 1.01,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.659,
      "p_freeboard": 1.0,
-     "p_fastwater": 0.547,
+     "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.046,
-     "p_edge": 0.507,
+     "p_edge": 0.0,
      "hit": [
       "depth",
       "overtop",
@@ -2533,23 +2527,19 @@
      "n_segments": 1,
      "depth_m": 0.09,
      "freeboard_m": 0.1,
-     "dv_m2s": 0.04,
-     "peak_speed_ms": 0.7,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.016,
      "p_freeboard": 0.905,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.656,
+     "p_edge": 0.0,
      "hit": [
       "freeboard",
       "both",
-      "depth+edge",
-      "overtop+edge",
       "freeboard+culvert",
-      "both+culvert",
-      "depth+edge+culvert",
-      "overtop+edge+culvert"
+      "both+culvert"
      ]
     },
     {
@@ -2560,14 +2550,14 @@
      "n_segments": 1,
      "depth_m": 0.97,
      "freeboard_m": -0.89,
-     "dv_m2s": 0.74,
-     "peak_speed_ms": 2.14,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 1.0,
      "p_freeboard": 1.0,
-     "p_fastwater": 0.995,
-     "p_culvert": 0.918,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.992,
+     "p_edge": 0.0,
      "hit": [
       "depth",
       "overtop",
@@ -2595,14 +2585,14 @@
      "n_segments": 2,
      "depth_m": 1.3,
      "freeboard_m": 2.15,
-     "dv_m2s": 0.01,
-     "peak_speed_ms": 0.52,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 1.0,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.011,
+     "p_edge": 0.0,
      "hit": [
       "depth",
       "overtop",
@@ -2630,14 +2620,14 @@
      "n_segments": 2,
      "depth_m": 0.07,
      "freeboard_m": 0.44,
-     "dv_m2s": 0.02,
-     "peak_speed_ms": 0.58,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.012,
      "p_freeboard": 0.169,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.006,
+     "p_edge": 0.0,
      "hit": []
     },
     {
@@ -2648,14 +2638,14 @@
      "n_segments": 2,
      "depth_m": 0.65,
      "freeboard_m": 1.09,
-     "dv_m2s": 0.03,
-     "peak_speed_ms": 1.49,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 1.0,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
-     "p_culvert": 1.0,
+     "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.006,
+     "p_edge": 0.0,
      "hit": [
       "depth",
       "overtop",
@@ -2683,14 +2673,14 @@
      "n_segments": 3,
      "depth_m": 0.22,
      "freeboard_m": -0.2,
-     "dv_m2s": 0.14,
-     "peak_speed_ms": 0.98,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.215,
      "p_freeboard": 1.0,
-     "p_fastwater": 0.016,
+     "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.18,
+     "p_edge": 0.0,
      "hit": [
       "overtop",
       "freeboard",
@@ -2710,14 +2700,14 @@
      "n_segments": 1,
      "depth_m": 0.05,
      "freeboard_m": 0.39,
-     "dv_m2s": 0.01,
-     "peak_speed_ms": 0.32,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.006,
      "p_freeboard": 0.272,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.036,
+     "p_edge": 0.0,
      "hit": []
     },
     {
@@ -2728,14 +2718,14 @@
      "n_segments": 1,
      "depth_m": 0.99,
      "freeboard_m": 0.1,
-     "dv_m2s": 0.01,
-     "peak_speed_ms": 0.88,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 1.0,
      "p_freeboard": 0.911,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.281,
+     "p_edge": 0.0,
      "hit": [
       "depth",
       "overtop",
@@ -2763,14 +2753,14 @@
      "n_segments": 2,
      "depth_m": 1.3,
      "freeboard_m": 2.15,
-     "dv_m2s": 0.01,
-     "peak_speed_ms": 0.52,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 1.0,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.011,
+     "p_edge": 0.0,
      "hit": [
       "depth",
       "overtop",
@@ -2798,14 +2788,14 @@
      "n_segments": 2,
      "depth_m": 1.3,
      "freeboard_m": 2.15,
-     "dv_m2s": 0.01,
-     "peak_speed_ms": 0.52,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 1.0,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.011,
+     "p_edge": 0.0,
      "hit": [
       "depth",
       "overtop",
@@ -2833,14 +2823,14 @@
      "n_segments": 1,
      "depth_m": 0.97,
      "freeboard_m": -0.89,
-     "dv_m2s": 0.74,
-     "peak_speed_ms": 2.14,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 1.0,
      "p_freeboard": 1.0,
-     "p_fastwater": 0.995,
-     "p_culvert": 0.918,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.992,
+     "p_edge": 0.0,
      "hit": [
       "depth",
       "overtop",
@@ -2868,14 +2858,14 @@
      "n_segments": 1,
      "depth_m": 0.15,
      "freeboard_m": 0.88,
-     "dv_m2s": 0.14,
-     "peak_speed_ms": 1.34,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.067,
      "p_freeboard": 0.0,
-     "p_fastwater": 0.014,
+     "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.431,
+     "p_edge": 0.0,
      "hit": []
     },
     {
@@ -2887,7 +2877,7 @@
      "depth_m": 0.02,
      "freeboard_m": null,
      "dv_m2s": 0.0,
-     "peak_speed_ms": 0.44,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.003,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
@@ -2904,14 +2894,14 @@
      "n_segments": 2,
      "depth_m": 0.05,
      "freeboard_m": 1.52,
-     "dv_m2s": 0.02,
-     "peak_speed_ms": 0.7,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.007,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.265,
+     "p_edge": 0.0,
      "hit": []
     },
     {
@@ -2922,23 +2912,19 @@
      "n_segments": 1,
      "depth_m": 0.09,
      "freeboard_m": 0.1,
-     "dv_m2s": 0.04,
-     "peak_speed_ms": 0.7,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.016,
      "p_freeboard": 0.905,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.656,
+     "p_edge": 0.0,
      "hit": [
       "freeboard",
       "both",
-      "depth+edge",
-      "overtop+edge",
       "freeboard+culvert",
-      "both+culvert",
-      "depth+edge+culvert",
-      "overtop+edge+culvert"
+      "both+culvert"
      ]
     },
     {
@@ -2949,8 +2935,8 @@
      "n_segments": 1,
      "depth_m": 0.08,
      "freeboard_m": null,
-     "dv_m2s": 0.02,
-     "peak_speed_ms": 0.62,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.012,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
@@ -2967,14 +2953,14 @@
      "n_segments": 1,
      "depth_m": 0.08,
      "freeboard_m": 0.17,
-     "dv_m2s": 0.03,
-     "peak_speed_ms": 0.62,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.014,
      "p_freeboard": 0.808,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.15,
+     "p_edge": 0.0,
      "hit": [
       "freeboard",
       "both",
@@ -2990,14 +2976,14 @@
      "n_segments": 1,
      "depth_m": 0.09,
      "freeboard_m": -1.41,
-     "dv_m2s": 0.06,
-     "peak_speed_ms": 1.12,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.018,
      "p_freeboard": 1.0,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.378,
+     "p_edge": 0.0,
      "hit": [
       "overtop",
       "freeboard",
@@ -3018,7 +3004,7 @@
      "depth_m": 0.05,
      "freeboard_m": null,
      "dv_m2s": 0.0,
-     "peak_speed_ms": 0.99,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.006,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
@@ -3035,14 +3021,14 @@
      "n_segments": 1,
      "depth_m": 0.08,
      "freeboard_m": 0.17,
-     "dv_m2s": 0.03,
-     "peak_speed_ms": 0.62,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.014,
      "p_freeboard": 0.808,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.15,
+     "p_edge": 0.0,
      "hit": [
       "freeboard",
       "both",
@@ -3058,14 +3044,14 @@
      "n_segments": 1,
      "depth_m": 0.81,
      "freeboard_m": -0.44,
-     "dv_m2s": 0.06,
-     "peak_speed_ms": 0.45,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 1.0,
      "p_freeboard": 1.0,
      "p_fastwater": 0.0,
-     "p_culvert": 1.0,
+     "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.042,
+     "p_edge": 0.0,
      "hit": [
       "depth",
       "overtop",
@@ -3093,14 +3079,14 @@
      "n_segments": 1,
      "depth_m": 0.35,
      "freeboard_m": -1.07,
-     "dv_m2s": 0.07,
-     "peak_speed_ms": 1.55,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.695,
      "p_freeboard": 1.0,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.461,
+     "p_edge": 0.0,
      "hit": [
       "depth",
       "overtop",
@@ -3128,14 +3114,14 @@
      "n_segments": 1,
      "depth_m": 0.22,
      "freeboard_m": -0.2,
-     "dv_m2s": 0.14,
-     "peak_speed_ms": 0.98,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.215,
      "p_freeboard": 1.0,
-     "p_fastwater": 0.016,
+     "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.18,
+     "p_edge": 0.0,
      "hit": [
       "overtop",
       "freeboard",
@@ -3155,14 +3141,14 @@
      "n_segments": 1,
      "depth_m": 0.35,
      "freeboard_m": -1.07,
-     "dv_m2s": 0.07,
-     "peak_speed_ms": 1.55,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.695,
      "p_freeboard": 1.0,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.461,
+     "p_edge": 0.0,
      "hit": [
       "depth",
       "overtop",
@@ -3190,14 +3176,14 @@
      "n_segments": 1,
      "depth_m": 0.35,
      "freeboard_m": -1.07,
-     "dv_m2s": 0.07,
-     "peak_speed_ms": 1.55,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.695,
      "p_freeboard": 1.0,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.461,
+     "p_edge": 0.0,
      "hit": [
       "depth",
       "overtop",
@@ -3225,14 +3211,14 @@
      "n_segments": 1,
      "depth_m": 0.97,
      "freeboard_m": -0.89,
-     "dv_m2s": 0.74,
-     "peak_speed_ms": 2.14,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 1.0,
      "p_freeboard": 1.0,
-     "p_fastwater": 0.995,
-     "p_culvert": 0.918,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.992,
+     "p_edge": 0.0,
      "hit": [
       "depth",
       "overtop",
@@ -3261,7 +3247,7 @@
      "depth_m": 0.02,
      "freeboard_m": 1.83,
      "dv_m2s": 0.0,
-     "peak_speed_ms": 0.56,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.002,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
@@ -3279,7 +3265,7 @@
      "depth_m": 0.02,
      "freeboard_m": 1.83,
      "dv_m2s": 0.0,
-     "peak_speed_ms": 0.56,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.002,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
@@ -3297,7 +3283,7 @@
      "depth_m": 0.02,
      "freeboard_m": 1.83,
      "dv_m2s": 0.0,
-     "peak_speed_ms": 0.56,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.002,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
@@ -3314,14 +3300,14 @@
      "n_segments": 2,
      "depth_m": 0.5,
      "freeboard_m": 0.03,
-     "dv_m2s": 0.18,
-     "peak_speed_ms": 1.3,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.976,
      "p_freeboard": 0.965,
-     "p_fastwater": 0.069,
-     "p_culvert": 1.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.574,
+     "p_edge": 0.0,
      "hit": [
       "depth",
       "overtop",
@@ -3350,7 +3336,7 @@
      "depth_m": 0.01,
      "freeboard_m": null,
      "dv_m2s": 0.0,
-     "peak_speed_ms": 0.55,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.002,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
@@ -3367,20 +3353,15 @@
      "n_segments": 2,
      "depth_m": 0.13,
      "freeboard_m": 0.63,
-     "dv_m2s": 0.09,
-     "peak_speed_ms": 1.41,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.046,
      "p_freeboard": 0.014,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.577,
-     "hit": [
-      "depth+edge",
-      "overtop+edge",
-      "depth+edge+culvert",
-      "overtop+edge+culvert"
-     ]
+     "p_edge": 0.0,
+     "hit": []
     },
     {
      "id": "L069",
@@ -3391,11 +3372,11 @@
      "depth_m": 0.44,
      "freeboard_m": 4.58,
      "dv_m2s": 0.0,
-     "peak_speed_ms": 1.1,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.921,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
-     "p_culvert": 0.996,
+     "p_culvert": 0.0,
      "p_sag": 0.0,
      "p_edge": 0.0,
      "hit": [
@@ -3426,7 +3407,7 @@
      "depth_m": 0.02,
      "freeboard_m": null,
      "dv_m2s": 0.0,
-     "peak_speed_ms": 0.23,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.003,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
@@ -3443,14 +3424,14 @@
      "n_segments": 1,
      "depth_m": 0.09,
      "freeboard_m": -0.77,
-     "dv_m2s": 0.04,
-     "peak_speed_ms": 0.98,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.016,
      "p_freeboard": 1.0,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.282,
+     "p_edge": 0.0,
      "hit": [
       "overtop",
       "freeboard",
@@ -3470,14 +3451,14 @@
      "n_segments": 1,
      "depth_m": 0.03,
      "freeboard_m": 1.08,
-     "dv_m2s": 0.01,
-     "peak_speed_ms": 0.71,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.003,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.237,
+     "p_edge": 0.0,
      "hit": []
     },
     {
@@ -3506,14 +3487,14 @@
      "n_segments": 2,
      "depth_m": 1.49,
      "freeboard_m": 1.65,
-     "dv_m2s": 0.01,
-     "peak_speed_ms": 0.92,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 1.0,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.072,
+     "p_edge": 0.0,
      "hit": [
       "depth",
       "overtop",
@@ -3541,14 +3522,14 @@
      "n_segments": 2,
      "depth_m": 1.49,
      "freeboard_m": 1.65,
-     "dv_m2s": 0.01,
-     "peak_speed_ms": 0.92,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 1.0,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.072,
+     "p_edge": 0.0,
      "hit": [
       "depth",
       "overtop",
@@ -3576,8 +3557,8 @@
      "n_segments": 2,
      "depth_m": 0.55,
      "freeboard_m": 1.09,
-     "dv_m2s": 0.01,
-     "peak_speed_ms": 2.32,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.993,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
@@ -3612,7 +3593,7 @@
      "depth_m": 0.02,
      "freeboard_m": null,
      "dv_m2s": 0.0,
-     "peak_speed_ms": 1.5,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.002,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
@@ -3629,8 +3610,8 @@
      "n_segments": 1,
      "depth_m": 0.15,
      "freeboard_m": 1.68,
-     "dv_m2s": 0.01,
-     "peak_speed_ms": 1.92,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.064,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
@@ -3648,7 +3629,7 @@
      "depth_m": 0.01,
      "freeboard_m": null,
      "dv_m2s": 0.0,
-     "peak_speed_ms": 1.45,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.002,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
@@ -3665,14 +3646,14 @@
      "n_segments": 1,
      "depth_m": 0.05,
      "freeboard_m": 0.43,
-     "dv_m2s": 0.02,
-     "peak_speed_ms": 0.93,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.006,
      "p_freeboard": 0.185,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.433,
+     "p_edge": 0.0,
      "hit": []
     },
     {
@@ -3684,11 +3665,11 @@
      "depth_m": 0.38,
      "freeboard_m": 4.24,
      "dv_m2s": 0.0,
-     "peak_speed_ms": 1.31,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.794,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
-     "p_culvert": 0.106,
+     "p_culvert": 0.0,
      "p_sag": 0.0,
      "p_edge": 0.0,
      "hit": [
@@ -3718,14 +3699,14 @@
      "n_segments": 1,
      "depth_m": 0.05,
      "freeboard_m": -0.03,
-     "dv_m2s": 0.01,
-     "peak_speed_ms": 0.58,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.006,
      "p_freeboard": 0.985,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.178,
+     "p_edge": 0.0,
      "hit": [
       "overtop",
       "freeboard",
@@ -3745,14 +3726,14 @@
      "n_segments": 1,
      "depth_m": 0.08,
      "freeboard_m": 1.62,
-     "dv_m2s": 0.03,
-     "peak_speed_ms": 0.77,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.015,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.063,
+     "p_edge": 0.0,
      "hit": []
     },
     {
@@ -3763,20 +3744,15 @@
      "n_segments": 1,
      "depth_m": 0.1,
      "freeboard_m": 0.86,
-     "dv_m2s": 0.07,
-     "peak_speed_ms": 1.61,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.021,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.571,
-     "hit": [
-      "depth+edge",
-      "overtop+edge",
-      "depth+edge+culvert",
-      "overtop+edge+culvert"
-     ]
+     "p_edge": 0.0,
+     "hit": []
     },
     {
      "id": "L085",
@@ -3786,20 +3762,15 @@
      "n_segments": 1,
      "depth_m": 0.07,
      "freeboard_m": 6.45,
-     "dv_m2s": 0.04,
-     "peak_speed_ms": 0.59,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.01,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.629,
-     "hit": [
-      "depth+edge",
-      "overtop+edge",
-      "depth+edge+culvert",
-      "overtop+edge+culvert"
-     ]
+     "p_edge": 0.0,
+     "hit": []
     },
     {
      "id": "L086",
@@ -3810,13 +3781,13 @@
      "depth_m": 0.19,
      "freeboard_m": 2.26,
      "dv_m2s": 0.0,
-     "peak_speed_ms": 0.82,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.131,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.052,
+     "p_edge": 0.0,
      "hit": []
     },
     {
@@ -3827,14 +3798,14 @@
      "n_segments": 1,
      "depth_m": 0.41,
      "freeboard_m": 1.7,
-     "dv_m2s": 0.03,
-     "peak_speed_ms": 1.87,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.875,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
-     "p_culvert": 1.0,
+     "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.094,
+     "p_edge": 0.0,
      "hit": [
       "depth",
       "overtop",
@@ -3863,7 +3834,7 @@
      "depth_m": 1.3,
      "freeboard_m": 2.77,
      "dv_m2s": 0.0,
-     "peak_speed_ms": 0.25,
+     "peak_speed_ms": 0.0,
      "p_depth": 1.0,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
@@ -3897,14 +3868,14 @@
      "n_segments": 1,
      "depth_m": 0.41,
      "freeboard_m": 1.7,
-     "dv_m2s": 0.03,
-     "peak_speed_ms": 1.87,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.875,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
-     "p_culvert": 1.0,
+     "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.094,
+     "p_edge": 0.0,
      "hit": [
       "depth",
       "overtop",
@@ -3932,14 +3903,14 @@
      "n_segments": 1,
      "depth_m": 0.22,
      "freeboard_m": 0.15,
-     "dv_m2s": 0.04,
-     "peak_speed_ms": 1.33,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.224,
      "p_freeboard": 0.838,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.041,
+     "p_edge": 0.0,
      "hit": [
       "freeboard",
       "both",
@@ -3955,14 +3926,14 @@
      "n_segments": 1,
      "depth_m": 0.22,
      "freeboard_m": 0.15,
-     "dv_m2s": 0.04,
-     "peak_speed_ms": 1.33,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.224,
      "p_freeboard": 0.838,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.041,
+     "p_edge": 0.0,
      "hit": [
       "freeboard",
       "both",
@@ -3978,14 +3949,14 @@
      "n_segments": 3,
      "depth_m": 0.08,
      "freeboard_m": 0.57,
-     "dv_m2s": 0.02,
-     "peak_speed_ms": 1.07,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.014,
      "p_freeboard": 0.036,
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.113,
+     "p_edge": 0.0,
      "hit": []
     },
     {
@@ -3997,7 +3968,7 @@
      "depth_m": 0.01,
      "freeboard_m": null,
      "dv_m2s": 0.0,
-     "peak_speed_ms": 1.4,
+     "peak_speed_ms": 0.0,
      "p_depth": 0.002,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
@@ -4040,8 +4011,8 @@
     "min_h_m": 0.03,
     "speed_source": "max of snapshots",
     "duration": "peak only (no per-snapshot counts: w9 LF_VDUR)",
-    "cells_p_ge_50": 63583,
-    "road_points_p_ge_50": 310,
+    "cells_p_ge_50": 0,
+    "road_points_p_ge_50": 0,
     "note": "candidate layer, not in p_close unless --edge; variants depth+edge, overtop+edge = 1 - prod(1 - P)"
    },
    "sag": {
@@ -4093,26 +4064,26 @@
     "depth": 134,
     "overtop": 398,
     "freeboard": 575,
-    "fastwater": 137,
-    "both": 576,
+    "fastwater": 134,
+    "both": 575,
     "sag": 163,
-    "depth+edge": 194,
-    "overtop+edge": 444,
-    "depth+culvert": 168,
-    "overtop+culvert": 431,
-    "freeboard+culvert": 607,
-    "fastwater+culvert": 171,
-    "both+culvert": 608,
-    "sag+culvert": 197,
-    "depth+edge+culvert": 227,
-    "overtop+edge+culvert": 476
+    "depth+edge": 134,
+    "overtop+edge": 398,
+    "depth+culvert": 134,
+    "overtop+culvert": 398,
+    "freeboard+culvert": 575,
+    "fastwater+culvert": 134,
+    "both+culvert": 575,
+    "sag+culvert": 163,
+    "depth+edge+culvert": 134,
+    "overtop+edge+culvert": 398
    }
   },
   "culverts": {
    "surveyed_in_box": 1846,
-   "with_model_flow": 1846,
-   "p_ge_50": 120,
-   "segments_raised_to_p_ge_50": 34,
+   "with_model_flow": 0,
+   "p_ge_50": 2,
+   "segments_raised_to_p_ge_50": 0,
    "rule_applied_to_p_close": false,
    "blockage_factors": {
     "Poor": 0.25,
@@ -4299,7 +4270,7 @@
   0.0,
   0.0,
   0.0,
-  4.3,
+  0.0,
   0.0,
   0.0,
   0.0,
@@ -4317,6 +4288,6 @@
   0.0,
   0.0
  ],
- "made": "2026-11-27 03:44",
- "prototype_runtime_s": 600.1
+ "made": "2026-11-28 19:26",
+ "prototype_runtime_s": 530.2
 }

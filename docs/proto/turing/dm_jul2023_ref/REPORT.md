@@ -34,7 +34,7 @@ Flood model: LISFLOOD-FP 8.2 (acceleration (local inertial, Bates et al. 2010) o
 | 8 | 0.42 | Route 30 | Framingham | 0.28 m of water at peak; worst hour 2 mm (43% of the storm); a culvert within 100 m is overtopped |
 | 9 | 0.34 | Maple Street | Framingham | 0.26 m of water at peak; worst hour 2 mm (56% of the storm); a culvert within 100 m is overtopped |
 | 10 | 0.12 | (unnamed) | Holden | 0.18 m of water at peak; worst hour 25 mm (92% of the storm); a culvert within 100 m is overtopped |
-| 11 | 0.11 | Boundary Street | Marlborough | 0.18 m of water at peak; worst hour 15 mm (61% of the storm); runoff beside / along the road at 0.6 m/s: shoulder / edge may wash out (gravel / loam erodes from ~1 m/s; P 0.10) |
+| 11 | 0.11 | Boundary Street | Marlborough | 0.18 m of water at peak; worst hour 15 mm (61% of the storm) |
 | 12 | 0.06 | Route 31 | Fitchburg | 0.15 m of water at peak; worst hour 0 mm (100% of the storm) |
 | 13 | 0.06 | Abbot Mill Lane | Westford | 0.14 m of water at peak; worst hour 21 mm (60% of the storm); water beside the road 0.10 m above its crest (design freeboard 0.30 m; P 1.00) |
 | 14 | 0.05 | Brook Street | Framingham | 0.13 m of water at peak; worst hour 2 mm (41% of the storm) |
