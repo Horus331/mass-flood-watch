@@ -4,6 +4,11 @@
 # Copies results/<NAME>/ without files over 40 MB (GitHub limit 100 MB; keeps the repo small), commits only that folder, rebases, pushes.
 set -eo pipefail
 cd "$(dirname "$0")/../.."
+# One publish at a time: jobs share this clone, and parallel pull --rebase runs left .git/rebase-merge behind on 28 Nov 2026
+# (9 re-post jobs, all pushes lost; diag/diag_h30_1.md on turing-queue). Under the lock no other publish is mid-rebase, so stale state is cleared.
+exec 9>"$(git rev-parse --git-dir)/publish.lock"; flock -w 3600 9 || { echo "publish lock timeout"; exit 1; }
+if [ -d "$(git rev-parse --git-dir)/rebase-merge" ] || [ -d "$(git rev-parse --git-dir)/rebase-apply" ]; then
+  echo "clearing stale rebase state"; git rebase --abort 2>/dev/null || rm -rf "$(git rev-parse --git-dir)/rebase-merge" "$(git rev-parse --git-dir)/rebase-apply"; fi
 for NAME in "$@"; do
   SRC=results/$NAME; DST=docs/proto/turing/$NAME
   [ -d "$SRC" ] || { echo "no $SRC"; continue; }
