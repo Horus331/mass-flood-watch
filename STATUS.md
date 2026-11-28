@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-11-28T19:31:15Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-11-28T20:01:38Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -547,10 +547,10 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | diag_h30_1 | diag | completed | 2608189 | 1 / 0 | 2026-11-28T18:30:46Z | 2026-11-28T19:00:55Z |  |
 | dm_sep2023_ref_post_h30_r2 | run_storm | completed | 2608291 | 1 / 0 | 2026-11-28T19:00:55Z | 2026-11-28T19:31:15Z |  |
 | dm_aug2021_ref_post_h30_r2 | run_storm | completed | 2608292 | 1 / 0 | 2026-11-28T19:00:55Z | 2026-11-28T19:31:15Z |  |
-| dm_jul2021_ref_post_h30_r2 | run_storm | running | 2608293 | 0 / 0 | 2026-11-28T19:00:55Z |  |  |
-| dm_sep2021_ref_post_h30_r2 | run_storm | running | 2608294 | 0 / 0 | 2026-11-28T19:00:55Z |  |  |
+| dm_jul2021_ref_post_h30_r2 | run_storm | completed | 2608293 | 1 / 0 | 2026-11-28T19:00:55Z | 2026-11-28T20:01:38Z |  |
+| dm_sep2021_ref_post_h30_r2 | run_storm | completed | 2608294 | 1 / 0 | 2026-11-28T19:00:55Z | 2026-11-28T20:01:38Z |  |
 | dm_sep2022_ref_post_h30_r2 | run_storm | completed | 2608295 | 1 / 0 | 2026-11-28T19:00:55Z | 2026-11-28T19:31:15Z |  |
-| dm_jul2023_ref_post_h30_r2 | run_storm | pending | 2608296 | 0 / 0 | 2026-11-28T19:00:55Z |  |  |
+| dm_jul2023_ref_post_h30_r2 | run_storm | completed | 2608296 | 1 / 0 | 2026-11-28T19:00:55Z | 2026-11-28T20:01:38Z |  |
 | dm_aug2023_ref_post_h30_r2 | run_storm | completed | 2608297 | 1 / 0 | 2026-11-28T19:00:55Z | 2026-11-28T19:31:15Z |  |
 | dm_aug2023b_ref_post_h30_r2 | run_storm | completed | 2608298 | 1 / 0 | 2026-11-28T19:00:55Z | 2026-11-28T19:31:15Z |  |
 | dm_aug2026_ref_post_h30_r2 | run_storm | completed | 2608299 | 1 / 0 | 2026-11-28T19:00:55Z | 2026-11-28T19:31:15Z |  |
