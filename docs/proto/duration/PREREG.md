@@ -40,3 +40,11 @@ storms only (10th percentile of both). No other value is tried.
 If it passes, D1 is proposed to Mo as a change to the live closure rule (forecast and replays), first checked on live-settings runs,
 with a `CHANGE_<date>.md` note for the forward test; nothing changes before Mo says yes. If it fails, the rule stays and the result goes to
 `PROJECT_LOG.md` §6. Code: `proto/duration_eval.py` (written after this file is committed). Nothing is tuned after the first number.
+
+## Stage 2 execution note (28 Nov 2026, after stage 1 passed and before any live-settings duration is seen; rule and bars unchanged)
+- Runs: the District 3 radar runs with today's live settings, `docs/proto/turing/dm_<storm>_ref/` (27 Nov, `DISTRICT_MAP_PREREG.md`),
+  post-processing rerun only to add `h30.json` (hours over 30 cm per segment, from the same run's `segments.geojson`).
+- Closed = `seg.json` P ≥ 0.5 (current) vs P ≥ 0.5 and h30 ≥ 1.0 (D1). Sites = the 29 out-of-sample sites of `DISTRICT_MAP_PREREG.md`
+  (`proto/district_map_eval.oos_sites`), matched district-wide (`strict`). Same three conditions, pooled over the 7 held-out storms
+  (no district-wide runs exist for the quiet storms). The radar runs hit only 3 of the 29 sites, so retention rests on very few sites;
+  stated now. sep2023 and aug2021 reported only. Code `proto/duration_eval.py --stage 2`.
