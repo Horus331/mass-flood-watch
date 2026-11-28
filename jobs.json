@@ -12839,6 +12839,18 @@
     "time": "06:00:00",
     "mem": "160G"
    }
+  },
+  {
+   "id": "diag_h30_1",
+   "kind": "diag",
+   "env": {
+    "JOBS": "2607843,2607847",
+    "LOGS": "roadflood_2607843.out,roadflood_2607847.out"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   }
   }
  ],
  "cancel": [
