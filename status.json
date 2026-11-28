@@ -18025,7 +18025,7 @@
     "tasks": 8,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:45:08"
+    "elapsed": "01:15:02"
    }
   },
   "dm_sep2023_ref_post_h30": {
@@ -18387,8 +18387,24 @@
     "elapsed": "00:17:01"
    },
    "finished": "2026-11-28T16:59:40Z"
+  },
+  "diag_h30_1": {
+   "status": "submitted",
+   "slurm_id": "2608189",
+   "kind": "diag",
+   "env": {
+    "JOBS": "2607843,2607847",
+    "LOGS": "roadflood_2607843.out,roadflood_2607847.out"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-11-28T18:30:46Z",
+   "error": null
   }
  },
- "updated": "2026-11-28T18:00:52Z",
+ "updated": "2026-11-28T18:30:46Z",
  "paused": false
 }
