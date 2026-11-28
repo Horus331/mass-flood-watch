@@ -304,6 +304,17 @@
     "partition",
     "time"
    ]
+  },
+  "publish_results": {
+   "script": "proto/turing/publish_results.slurm",
+   "env": [
+    "NAMES",
+    "SLIM"
+   ],
+   "sbatch": [
+    "partition",
+    "time"
+   ]
   }
  },
  "retired": {
