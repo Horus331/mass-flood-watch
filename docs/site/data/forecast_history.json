@@ -1,14 +1,14 @@
 {
- "issued": "2026-11-29T00:00Z",
+ "issued": "2026-11-29T06:00Z",
  "storm": {
   "id": "arc20261130",
   "evidence": {
    "start": "2026-11-30T09:00Z",
-   "end": "2026-11-30T16:00Z"
+   "end": "2026-11-30T17:00Z"
   },
   "window": {
    "t0": "2026-11-30T03:00Z",
-   "hours": 25
+   "hours": 26
   }
  },
  "cycles": [
@@ -67,6 +67,105 @@
    "alerts": 0,
    "reports": 0,
    "roads": []
+  },
+  {
+   "cycle": "2026-11-29T06:00Z",
+   "state": "run",
+   "forced": false,
+   "headline": "0 road segments likely closed in the next 48 h, 10 more possible",
+   "model": "v2",
+   "likely": 0,
+   "possible": 10,
+   "max6h_mm": 42.3,
+   "max24h_mm": 44.0,
+   "max6h_window": [
+    "2026-11-30T11:00Z",
+    "2026-11-30T17:00Z"
+   ],
+   "towns_over": [
+    "Townsend",
+    "Pepperell",
+    "Groton",
+    "Lunenburg",
+    "Shirley",
+    "Westborough",
+    "Dunstable",
+    "Grafton"
+   ],
+   "alerts": 0,
+   "reports": 0,
+   "roads": [
+    {
+     "segment": 48116,
+     "road": "Bartlett Street",
+     "town": "Northborough",
+     "k": 1,
+     "cls": "possible"
+    },
+    {
+     "segment": 19180,
+     "road": "Maple Street",
+     "town": "Northborough",
+     "k": 1,
+     "cls": "possible"
+    },
+    {
+     "segment": 10114,
+     "road": "",
+     "town": "Southborough",
+     "k": 1,
+     "cls": "possible"
+    },
+    {
+     "segment": 382,
+     "road": "",
+     "town": "Southborough",
+     "k": 1,
+     "cls": "possible"
+    },
+    {
+     "segment": 52352,
+     "road": "Route 85",
+     "town": "Southborough",
+     "k": 1,
+     "cls": "possible"
+    },
+    {
+     "segment": 7637,
+     "road": "",
+     "town": "Marlborough",
+     "k": 1,
+     "cls": "possible"
+    },
+    {
+     "segment": 27671,
+     "road": "School Street",
+     "town": "Southborough",
+     "k": 1,
+     "cls": "possible"
+    },
+    {
+     "segment": 28257,
+     "road": "Allen Court",
+     "town": "Northborough",
+     "k": 1,
+     "cls": "possible"
+    },
+    {
+     "segment": 16329,
+     "road": "Chestnut Hill Road",
+     "town": "Southborough",
+     "k": 1,
+     "cls": "possible"
+    },
+    {
+     "segment": 45450,
+     "road": "Framingham Road",
+     "town": "Southborough",
+     "k": 1,
+     "cls": "possible"
+    }
+   ]
   }
  ]
 }

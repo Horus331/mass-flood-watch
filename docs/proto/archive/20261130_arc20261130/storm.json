@@ -4,7 +4,7 @@
  "created": "2026-11-29T00:15Z",
  "evidence": {
   "start": "2026-11-30T09:00Z",
-  "end": "2026-11-30T16:00Z"
+  "end": "2026-11-30T17:00Z"
  },
  "cycles": [
   {
@@ -126,6 +126,66 @@
    ],
    "n_members": 8,
    "dir": "forecast/2026112900"
+  },
+  {
+   "cycle": "2026-11-29T06:00Z",
+   "gate": true,
+   "forced": false,
+   "towns_over": [
+    "Townsend",
+    "Pepperell",
+    "Groton",
+    "Lunenburg",
+    "Shirley",
+    "Westborough",
+    "Dunstable",
+    "Grafton",
+    "Lancaster",
+    "Leominster",
+    "Northbridge",
+    "Douglas",
+    "Franklin",
+    "Sterling",
+    "Webster",
+    "West Boylston",
+    "Fitchburg",
+    "Northborough",
+    "Oxford",
+    "Bolton"
+   ],
+   "alerts": [],
+   "reports": [],
+   "state": "run",
+   "likely_closed": 0,
+   "possible": 10,
+   "forecast_boxes": [
+    [
+     177000,
+     926000,
+     197000,
+     946000
+    ],
+    [
+     178000,
+     878000,
+     198000,
+     898000
+    ],
+    [
+     186000,
+     926000,
+     206000,
+     946000
+    ],
+    [
+     172000,
+     910000,
+     192000,
+     930000
+    ]
+   ],
+   "n_members": 8,
+   "dir": "forecast/2026112906"
   }
  ],
  "boxes": [
@@ -253,6 +313,30 @@
     "Westminster"
    ],
    "id": "b6"
+  },
+  {
+   "box": [
+    178000,
+    878000,
+    198000,
+    898000
+   ],
+   "source": "gate 2026-11-29T06Z",
+   "towns": [
+    "Boylston",
+    "Grafton",
+    "Hopkinton",
+    "Milford",
+    "Northborough",
+    "Northbridge",
+    "Shrewsbury",
+    "Southborough",
+    "Sutton",
+    "Upton",
+    "Westborough",
+    "Worcester"
+   ],
+   "id": "b7"
   }
  ],
  "radar": {
@@ -269,7 +353,7 @@
  "verify": null,
  "window": {
   "t0": "2026-11-30T03:00Z",
-  "hours": 25
+  "hours": 26
  },
- "updated": "2026-11-29T09:10Z"
+ "updated": "2026-11-29T12:18Z"
 }
