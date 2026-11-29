@@ -1,48 +1,48 @@
 {
- "made": "2026-11-29T12:16Z",
+ "made": "2026-11-29T12:32Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "WATCH",
  "blind": false,
  "since": "2026-11-28T23:05Z",
  "raw_state": "WATCH",
- "last_condition": "2026-11-29T12:16Z",
+ "last_condition": "2026-11-29T12:32Z",
  "reasons": [
-  "forecast rain over the flood-model trigger (issued 2026-11-29T00:00Z)"
+  "forecast rain over the flood-model trigger (issued 2026-11-29T06:00Z)"
  ],
  "sources": {
   "nws": {
-   "last": "2026-11-29T12:16Z",
+   "last": "2026-11-29T12:32Z",
    "next": "real time (checked every run)",
    "alerts": []
   },
   "radar": {
-   "last": "2026-11-29T12:12Z",
-   "next": "2026-11-29T12:14Z",
+   "last": "2026-11-29T12:28Z",
+   "next": "2026-11-29T12:30Z",
    "product": "MRMS RadarOnly QPE 1 h",
    "max_1h_mm": 0.0
   },
   "hrrr": {
-   "last": "2026-11-29T10:00Z",
-   "next": "2026-11-29T11:50Z",
-   "cycle": "2026-11-29 10Z",
+   "last": "2026-11-29T11:00Z",
+   "next": "2026-11-29T12:50Z",
+   "cycle": "2026-11-29 11Z",
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
-   "last": "2026-11-29T09:10Z",
-   "issued": "2026-11-29T00:00Z",
+   "last": "2026-11-29T12:18Z",
+   "issued": "2026-11-29T06:00Z",
    "next": "every 6 h (HRRR 00/06/12/18Z cycles, ~4 h later)",
    "state": "run",
-   "headline": "Heavy rain forecast; none of the 8 forecast runs closes a road in the next 48 h",
+   "headline": "0 road segments likely closed in the next 48 h, 10 more possible",
    "gate": true,
    "valid": [
-    "2026-11-29T00:00Z",
-    "2026-12-01T00:00Z"
+    "2026-11-29T06:00Z",
+    "2026-12-01T06:00Z"
    ]
   },
   "live_feeds": {
-   "last": "2026-11-29T11:21Z",
-   "next": "2026-11-29T12:21Z",
+   "last": "2026-11-29T12:17Z",
+   "next": "2026-11-29T13:17Z",
    "feeds": {
     "rain": "ok",
     "nowcast": "ok",
