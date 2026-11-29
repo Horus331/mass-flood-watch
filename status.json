@@ -18947,7 +18947,7 @@
    "finished": "2026-11-29T10:11:19Z"
   },
   "fcd3_forecast_d3_2026112906": {
-   "status": "submitted",
+   "status": "running",
    "slurm_id": "2610749",
    "kind": "forecast_d3",
    "env": {
@@ -18967,10 +18967,17 @@
    },
    "after": [],
    "at": "2026-11-29T12:42:24Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 2,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:12:08"
+   }
   },
   "fcd3_forecast_d3_2026112906_post": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2610750",
    "kind": "forecast_d3",
    "env": {
@@ -18991,9 +18998,16 @@
     "fcd3_forecast_d3_2026112906"
    ],
    "at": "2026-11-29T12:42:24Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   }
  },
- "updated": "2026-11-29T12:42:24Z",
+ "updated": "2026-11-29T13:12:33Z",
  "paused": false
 }
