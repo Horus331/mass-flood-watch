@@ -1,0 +1,25 @@
+name: Town drainage layer download (public ArcGIS, with provenance)
+# docs/proto/marlborough/RESULTS.md §3. Writes data/drainage/<town>/ (outside docs/, so not on the website) and commits it.
+on:
+  workflow_dispatch:
+    inputs:
+      town: {description: 'town slug', default: 'marlborough'}
+      service: {description: 'FeatureServer URL', default: 'https://services3.arcgis.com/bpeS3swje8g57sok/arcgis/rest/services/Drainage_Data_Public_View/FeatureServer'}
+      layers: {description: 'layer ids', default: '0,3,4,7,8,9,15,83,1042,1047,1048'}
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - run: python -u proto/drainage_fetch.py --town "${{ inputs.town }}" --service "${{ inputs.service }}" --layers "${{ inputs.layers }}" --out "data/drainage/${{ inputs.town }}"
+      - run: du -sh data/drainage/${{ inputs.town }}; ls -la data/drainage/${{ inputs.town }}
+      - name: commit
+        run: |
+          git config user.name "Mohab Eldokla"; git config user.email "Horus331@users.noreply.github.com"
+          git add data/drainage/${{ inputs.town }}
+          git commit -qm "Drainage layer download: ${{ inputs.town }} (public ArcGIS, provenance.json)" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && exit 0; sleep 10; done; exit 1
