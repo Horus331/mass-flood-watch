@@ -19277,7 +19277,7 @@
     "tasks": 8,
     "done": 1,
     "failed": 0,
-    "elapsed": "00:34:00"
+    "elapsed": "01:04:24"
    }
   },
   "miss_diag_1": {
@@ -19349,7 +19349,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:29:59"
+    "elapsed": "01:00:23"
    }
   },
   "miss_cells_1": {
@@ -19374,8 +19374,638 @@
     "elapsed": "00:03:37"
    },
    "finished": "2026-11-30T17:26:17Z"
+  },
+  "dm_sep2023_xv2_solve": {
+   "status": "submitted",
+   "slurm_id": "2614978",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "NAME": "dm_sep2023_xv2",
+    "STORM": "sep2023",
+    "HOURS": "36",
+    "LF_CROSSINGS": "docs/network/crossings_all_v2.json",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "04:00:00",
+    "mem": "160G"
+   },
+   "after": [],
+   "at": "2026-11-30T17:56:41Z",
+   "error": null
+  },
+  "dm_sep2023_xv2_post": {
+   "status": "submitted",
+   "slurm_id": "2614979",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "NAME": "dm_sep2023_xv2",
+    "STORM": "sep2023",
+    "HOURS": "36",
+    "LF_CROSSINGS": "docs/network/crossings_all_v2.json",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "06:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "dm_sep2023_xv2_solve"
+   ],
+   "at": "2026-11-30T17:56:41Z",
+   "error": null
+  },
+  "dm_aug2021_xv2_solve": {
+   "status": "submitted",
+   "slurm_id": "2614980",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "NAME": "dm_aug2021_xv2",
+    "STORM": "aug2021",
+    "HOURS": "18",
+    "LF_CROSSINGS": "docs/network/crossings_all_v2.json",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "04:00:00",
+    "mem": "160G"
+   },
+   "after": [],
+   "at": "2026-11-30T17:56:41Z",
+   "error": null
+  },
+  "dm_aug2021_xv2_post": {
+   "status": "submitted",
+   "slurm_id": "2614981",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "NAME": "dm_aug2021_xv2",
+    "STORM": "aug2021",
+    "HOURS": "18",
+    "LF_CROSSINGS": "docs/network/crossings_all_v2.json",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "06:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "dm_aug2021_xv2_solve"
+   ],
+   "at": "2026-11-30T17:56:41Z",
+   "error": null
+  },
+  "dm_jul2021_xv2_solve": {
+   "status": "submitted",
+   "slurm_id": "2614982",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "NAME": "dm_jul2021_xv2",
+    "STORM": "jul2021",
+    "HOURS": "18",
+    "LF_CROSSINGS": "docs/network/crossings_all_v2.json",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "04:00:00",
+    "mem": "160G"
+   },
+   "after": [],
+   "at": "2026-11-30T17:56:41Z",
+   "error": null
+  },
+  "dm_jul2021_xv2_post": {
+   "status": "submitted",
+   "slurm_id": "2614983",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "NAME": "dm_jul2021_xv2",
+    "STORM": "jul2021",
+    "HOURS": "18",
+    "LF_CROSSINGS": "docs/network/crossings_all_v2.json",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "06:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "dm_jul2021_xv2_solve"
+   ],
+   "at": "2026-11-30T17:56:41Z",
+   "error": null
+  },
+  "dm_sep2021_xv2_solve": {
+   "status": "submitted",
+   "slurm_id": "2614984",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "NAME": "dm_sep2021_xv2",
+    "STORM": "sep2021",
+    "HOURS": "24",
+    "LF_CROSSINGS": "docs/network/crossings_all_v2.json",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "04:00:00",
+    "mem": "160G"
+   },
+   "after": [],
+   "at": "2026-11-30T17:56:41Z",
+   "error": null
+  },
+  "dm_sep2021_xv2_post": {
+   "status": "submitted",
+   "slurm_id": "2614985",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "NAME": "dm_sep2021_xv2",
+    "STORM": "sep2021",
+    "HOURS": "24",
+    "LF_CROSSINGS": "docs/network/crossings_all_v2.json",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "06:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "dm_sep2021_xv2_solve"
+   ],
+   "at": "2026-11-30T17:56:41Z",
+   "error": null
+  },
+  "dm_sep2022_xv2_solve": {
+   "status": "submitted",
+   "slurm_id": "2614986",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "NAME": "dm_sep2022_xv2",
+    "STORM": "sep2022",
+    "HOURS": "18",
+    "LF_CROSSINGS": "docs/network/crossings_all_v2.json",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "04:00:00",
+    "mem": "160G"
+   },
+   "after": [],
+   "at": "2026-11-30T17:56:41Z",
+   "error": null
+  },
+  "dm_sep2022_xv2_post": {
+   "status": "submitted",
+   "slurm_id": "2614987",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "NAME": "dm_sep2022_xv2",
+    "STORM": "sep2022",
+    "HOURS": "18",
+    "LF_CROSSINGS": "docs/network/crossings_all_v2.json",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "06:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "dm_sep2022_xv2_solve"
+   ],
+   "at": "2026-11-30T17:56:41Z",
+   "error": null
+  },
+  "dm_jul2023_xv2_solve": {
+   "status": "submitted",
+   "slurm_id": "2614988",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "NAME": "dm_jul2023_xv2",
+    "STORM": "jul2023",
+    "HOURS": "18",
+    "LF_CROSSINGS": "docs/network/crossings_all_v2.json",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "04:00:00",
+    "mem": "160G"
+   },
+   "after": [],
+   "at": "2026-11-30T17:56:41Z",
+   "error": null
+  },
+  "dm_jul2023_xv2_post": {
+   "status": "submitted",
+   "slurm_id": "2614989",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "NAME": "dm_jul2023_xv2",
+    "STORM": "jul2023",
+    "HOURS": "18",
+    "LF_CROSSINGS": "docs/network/crossings_all_v2.json",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "06:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "dm_jul2023_xv2_solve"
+   ],
+   "at": "2026-11-30T17:56:41Z",
+   "error": null
+  },
+  "dm_aug2023_xv2_solve": {
+   "status": "submitted",
+   "slurm_id": "2614990",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "NAME": "dm_aug2023_xv2",
+    "STORM": "aug2023",
+    "HOURS": "18",
+    "LF_CROSSINGS": "docs/network/crossings_all_v2.json",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "04:00:00",
+    "mem": "160G"
+   },
+   "after": [],
+   "at": "2026-11-30T17:56:41Z",
+   "error": null
+  },
+  "dm_aug2023_xv2_post": {
+   "status": "submitted",
+   "slurm_id": "2614991",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "NAME": "dm_aug2023_xv2",
+    "STORM": "aug2023",
+    "HOURS": "18",
+    "LF_CROSSINGS": "docs/network/crossings_all_v2.json",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "06:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "dm_aug2023_xv2_solve"
+   ],
+   "at": "2026-11-30T17:56:41Z",
+   "error": null
+  },
+  "dm_aug2023b_xv2_solve": {
+   "status": "submitted",
+   "slurm_id": "2614992",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "NAME": "dm_aug2023b_xv2",
+    "STORM": "aug2023b",
+    "HOURS": "18",
+    "LF_CROSSINGS": "docs/network/crossings_all_v2.json",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "04:00:00",
+    "mem": "160G"
+   },
+   "after": [],
+   "at": "2026-11-30T17:56:41Z",
+   "error": null
+  },
+  "dm_aug2023b_xv2_post": {
+   "status": "submitted",
+   "slurm_id": "2614993",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "NAME": "dm_aug2023b_xv2",
+    "STORM": "aug2023b",
+    "HOURS": "18",
+    "LF_CROSSINGS": "docs/network/crossings_all_v2.json",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "06:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "dm_aug2023b_xv2_solve"
+   ],
+   "at": "2026-11-30T17:56:41Z",
+   "error": null
+  },
+  "dm_aug2026_xv2_solve": {
+   "status": "submitted",
+   "slurm_id": "2614994",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "NAME": "dm_aug2026_xv2",
+    "STORM": "aug2026",
+    "HOURS": "18",
+    "LF_CROSSINGS": "docs/network/crossings_all_v2.json",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "04:00:00",
+    "mem": "160G"
+   },
+   "after": [],
+   "at": "2026-11-30T17:56:41Z",
+   "error": null
+  },
+  "dm_aug2026_xv2_post": {
+   "status": "submitted",
+   "slurm_id": "2614995",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "NAME": "dm_aug2026_xv2",
+    "STORM": "aug2026",
+    "HOURS": "18",
+    "LF_CROSSINGS": "docs/network/crossings_all_v2.json",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "06:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "dm_aug2026_xv2_solve"
+   ],
+   "at": "2026-11-30T17:56:41Z",
+   "error": null
   }
  },
- "updated": "2026-11-30T17:26:17Z",
+ "updated": "2026-11-30T17:56:41Z",
  "paused": false
 }

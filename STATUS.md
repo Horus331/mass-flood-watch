@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-11-30T17:26:17Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-11-30T17:56:41Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -576,3 +576,21 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | drainnet_dev_1 |  | rejected |  |  /  | 2026-11-30T16:25:55Z |  | kind 'drainnet_dev' not in queue_kinds.json |
 | drainnet_dev_2 | drainnet_dev | running | 2614714 | 0 / 0 | 2026-11-30T16:55:54Z |  |  |
 | miss_cells_1 | site_readout | completed | 2614715 | 1 / 0 | 2026-11-30T16:55:54Z | 2026-11-30T17:26:17Z |  |
+| dm_sep2023_xv2_solve | run_storm | submitted | 2614978 |  /  | 2026-11-30T17:56:41Z |  |  |
+| dm_sep2023_xv2_post | run_storm | submitted | 2614979 |  /  | 2026-11-30T17:56:41Z |  |  |
+| dm_aug2021_xv2_solve | run_storm | submitted | 2614980 |  /  | 2026-11-30T17:56:41Z |  |  |
+| dm_aug2021_xv2_post | run_storm | submitted | 2614981 |  /  | 2026-11-30T17:56:41Z |  |  |
+| dm_jul2021_xv2_solve | run_storm | submitted | 2614982 |  /  | 2026-11-30T17:56:41Z |  |  |
+| dm_jul2021_xv2_post | run_storm | submitted | 2614983 |  /  | 2026-11-30T17:56:41Z |  |  |
+| dm_sep2021_xv2_solve | run_storm | submitted | 2614984 |  /  | 2026-11-30T17:56:41Z |  |  |
+| dm_sep2021_xv2_post | run_storm | submitted | 2614985 |  /  | 2026-11-30T17:56:41Z |  |  |
+| dm_sep2022_xv2_solve | run_storm | submitted | 2614986 |  /  | 2026-11-30T17:56:41Z |  |  |
+| dm_sep2022_xv2_post | run_storm | submitted | 2614987 |  /  | 2026-11-30T17:56:41Z |  |  |
+| dm_jul2023_xv2_solve | run_storm | submitted | 2614988 |  /  | 2026-11-30T17:56:41Z |  |  |
+| dm_jul2023_xv2_post | run_storm | submitted | 2614989 |  /  | 2026-11-30T17:56:41Z |  |  |
+| dm_aug2023_xv2_solve | run_storm | submitted | 2614990 |  /  | 2026-11-30T17:56:41Z |  |  |
+| dm_aug2023_xv2_post | run_storm | submitted | 2614991 |  /  | 2026-11-30T17:56:41Z |  |  |
+| dm_aug2023b_xv2_solve | run_storm | submitted | 2614992 |  /  | 2026-11-30T17:56:41Z |  |  |
+| dm_aug2023b_xv2_post | run_storm | submitted | 2614993 |  /  | 2026-11-30T17:56:41Z |  |  |
+| dm_aug2026_xv2_solve | run_storm | submitted | 2614994 |  /  | 2026-11-30T17:56:41Z |  |  |
+| dm_aug2026_xv2_post | run_storm | submitted | 2614995 |  /  | 2026-11-30T17:56:41Z |  |  |
