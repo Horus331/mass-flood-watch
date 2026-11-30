@@ -1,0 +1,142 @@
+{
+ "about": "Marlborough DPW flood sites, located and matched before any model value was read (PREREG.md).",
+ "match_m": 30.0,
+ "junction_max_m": 150.0,
+ "stretch_m": 400.0,
+ "sites": [
+  {
+   "id": "M1",
+   "label": "Phelps Road culvert over Mowry Brook",
+   "kind": "culvert",
+   "crossing": "u63499",
+   "note": "graph and crossing record name it Phelps Street (TIGER \"Phelps St\"); the only Mowry Brook crossing on that road",
+   "lon": -71.524575,
+   "lat": 42.345763,
+   "crossing_road": "Phelps St",
+   "stream": "Mowry Brook",
+   "crossing_type": "culvert (stream crossings layer)",
+   "segments": [
+    46257
+   ],
+   "segment_roads": [
+    "Phelps Street"
+   ]
+  },
+  {
+   "id": "M2",
+   "label": "Royce Road culvert over Mowry Brook",
+   "kind": "culvert",
+   "crossing": "u62560",
+   "lon": -71.523052,
+   "lat": 42.344954,
+   "crossing_road": "Royce Rd",
+   "stream": "Mowry Brook",
+   "crossing_type": "culvert (stream crossings layer)",
+   "segments": [
+    22055
+   ],
+   "segment_roads": [
+    "Royce Road"
+   ]
+  },
+  {
+   "id": "M3",
+   "label": "Farm Road culvert over Mowry Brook",
+   "kind": "culvert",
+   "crossing": "u55932",
+   "note": "MassDOT inventory: short-span concrete bridge, condition 6",
+   "lon": -71.520626,
+   "lat": 42.341825,
+   "crossing_road": "Farm Rd",
+   "stream": "Mowry Brook",
+   "crossing_type": "Short Span Bridge",
+   "segments": [
+    46245
+   ],
+   "segment_roads": [
+    "Farm Road"
+   ]
+  },
+  {
+   "id": "M4",
+   "label": "Ripley Road at McGee Avenue (Millham Brook drain surcharged)",
+   "kind": "surcharge",
+   "junction": [
+    "Ripley Avenue",
+    "Mcgee Avenue"
+   ],
+   "note": "graph name Ripley Avenue; used because it meets McGee Avenue (no Ripley Road in the Marlborough graph)",
+   "junction_gap_m": 45.9,
+   "located": true,
+   "lon": -71.57976,
+   "lat": 42.33649,
+   "segments": [
+    26703
+   ],
+   "segment_roads": [
+    "Ripley Avenue"
+   ]
+  },
+  {
+   "id": "M5",
+   "label": "Hildreth Street near Cook Lane (two drainage systems meet, surcharged)",
+   "kind": "surcharge",
+   "junction": [
+    "Hildreth Street",
+    "Cook Lane"
+   ],
+   "junction_gap_m": 121.0,
+   "located": true,
+   "lon": -71.53283,
+   "lat": 42.34735,
+   "segments": [
+    46273
+   ],
+   "segment_roads": [
+    "Hildreth Street"
+   ]
+  },
+  {
+   "id": "M6",
+   "label": "Farm Road at Country Lane (undersized drain, surcharged)",
+   "kind": "surcharge",
+   "junction": [
+    "Farm Road",
+    "Country Lane"
+   ],
+   "junction_gap_m": 77.1,
+   "located": true,
+   "lon": -71.51915,
+   "lat": 42.34188,
+   "segments": [
+    46246
+   ],
+   "segment_roads": [
+    "Farm Road"
+   ]
+  },
+  {
+   "id": "M7",
+   "label": "Maple Street south of Framingham Road (undersized drain, surcharged)",
+   "kind": "surcharge",
+   "junction": [
+    "Route 85",
+    "Framingham Road"
+   ],
+   "stretch": "Route 85",
+   "note": "Maple Street is Route 85; the graph names that road \"Route 85\" where Framingham Road meets it",
+   "junction_gap_m": 0.2,
+   "located": true,
+   "lon": -71.542047,
+   "lat": 42.33826,
+   "segments": [
+    46247,
+    52349
+   ],
+   "segment_roads": [
+    "Framingham Road",
+    "Route 85"
+   ]
+  }
+ ]
+}

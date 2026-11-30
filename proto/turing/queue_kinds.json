@@ -315,6 +315,16 @@
     "partition",
     "time"
    ]
+  },
+  "site_readout": {
+   "script": "proto/turing/site_readout.slurm",
+   "env": [
+    "NAMES"
+   ],
+   "sbatch": [
+    "partition",
+    "time"
+   ]
   }
  },
  "retired": {
