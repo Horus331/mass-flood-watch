@@ -1522,7 +1522,7 @@ def main():
     elif DRAINNET:     # LF_DRAINNET: the same run in DT chunks with the drain network between them (proto/drainage/couple.py)
         if I['SGC'] or SUBR or infil_mmh > 0 or P.get('convention') != 'forward' or is_cuda:
             raise SystemExit('LF_DRAINNET needs the CPU acceleration solver, LF_INFIL_MODE=rain (LF_PARITY=1), forward hourly rain and no LF_RAIN_DT')
-        npth_ = os.environ.get('LF_DRAINNET_FILE') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'data', 'drainage', DRAINNET, 'network.json')
+        npth_ = None if DRAINNET == 'none' else os.environ.get('LF_DRAINNET_FILE') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'data', 'drainage', DRAINNET, 'network.json')
         pr_ = probe_sink(exe, is_cuda)
         if abs(pr_['volume_ratio'] - 1) > 0.05: raise SystemExit(f'LF_DRAINNET: this LISFLOOD-FP build ignores the infilfile sink (probe {pr_}); rebuild it')
         sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'proto', 'drainage')); import couple
@@ -1531,7 +1531,7 @@ def main():
                                           dict(cuda=False, manning='n.asc', bci='run.bci', initial_tstep=INIT_TSTEP, extra=extra),
                                           chan=I['water'] | I['chan'], valid=MSK, flips=(P['flip_y'], P['flip_x']),
                                           scale=(scale if abs(scale - 1) > 0.2 else 1.0), start=start, log=log)
-        DRAINNET_REP.update(town=DRAINNET, network=os.path.relpath(npth_), probe=pr_); run_s = time.time() - t_; out = ''
+        DRAINNET_REP.update(town=DRAINNET, network=os.path.relpath(npth_) if npth_ else 'none (restarts only, no pipes)', probe=pr_); run_s = time.time() - t_; out = ''
         log(f'LF_DRAINNET: {DRAINNET_REP["chunks"]} chunks in {run_s:.0f}s; ' + json.dumps(DRAINNET_REP['totals_m3']))
         if DRAINNET_REP.get('failed'): raise SystemExit(f"LF_DRAINNET: {DRAINNET_REP['failed']} failed: {json.dumps(DRAINNET_REP['mass_balance'])}")
     else:

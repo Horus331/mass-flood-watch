@@ -154,3 +154,14 @@ seven city sites are not a test. Reported, not scored:
   - **Dead ends:** 785 (Marlborough) and 827 (Fitchburg) pipe ends lead nowhere in the layer. A dead end counts as an outlet when it lies
     within 10 m of the city's open-drainage lines, a culvert, or a mapped channel cell of the run. Otherwise it is a surcharge point, as
     in the layer. The counts of each are reported.
+- **Coupler (a) built** (`proto/drainage/couple.py`, opt-in `LF_DRAINNET=<town>` in `sim/colab/w9_lisflood.py`, CPU only; selftest with a
+  stand-in solver passes, balance exact). Fixed before the first run:
+  - capture: catch basins only, HEC-22 grate in sag at 0.15 m, 50 % clogged (the `lf_inlets.py` constants), through the patched sink;
+    what the solver actually removed is read from each chunk's `.mass` file and shared over the inlets in proportion to plan
+  - surcharge and outfall flow return as rain on the node's cell in the next 5-min chunk; outlets outside the box leave it
+  - restarts carry depth only. **The development check therefore has three runs**, same storm, same box, live settings, `LF_VOUT=0`:
+    `ref` (one solver call), `chunk` (`LF_DRAINNET=none`: the restarts with no pipes) and `drain`. The drainage effect is read as
+    drain vs chunk; chunk vs ref shows what the restarts alone change, and is reported first.
+  - Marlborough box: EPSG:26986 188000, 894000, 203000, 905000 (network extent plus 1 km). Job `proto/turing/drainnet_dev.slurm`,
+    readout `proto/drainage/devcheck.py`.
+- **Westborough** network built (4,320 pipes, 106 km, 79 % of pipes in systems with an outfall; `NETWORK_westborough.md`).

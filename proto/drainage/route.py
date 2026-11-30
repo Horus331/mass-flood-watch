@@ -105,7 +105,7 @@ class Network:
                     balance_rel=abs(bal) / tot_in if tot_in > 0 else 0.0)
 
     def summary(self):
-        caps = sorted(p['_q'] for p in self.pipes)
+        caps = sorted(p['_q'] for p in self.pipes) or [0.0]
         return dict(pipes=len(self.pipes), dropped_loop_edges=len(self.dropped), outlets=len(self.outlets), dead_ends=len(self.dead_ends),
                     slope_source=dict(self.slope_src), capacity_m3s_p10_p50_p90=[round(caps[int(f * (len(caps) - 1))], 3) for f in (0.1, 0.5, 0.9)])
 

@@ -149,7 +149,8 @@ def run_coupled(W, exe, wd, net_json, Z, BOX, RES, rain_hourly, hours, saveint, 
     and returns the coupling report."""
     x0, y0, x1, y1 = BOX; ny, nx = Z.shape
     if saveint % DT: raise SystemExit(f'LF_DRAINNET: LF_SAVEINT {saveint} must be a multiple of the coupling step {DT:g} s')
-    N = json.load(open(net_json)); C = Coupler(N, Z, BOX, RES, chan=chan, open_pts=open_pts, valid=valid, log=log)
+    N = json.load(open(net_json)) if net_json else dict(nodes=[], pipes=[])     # None: LF_DRAINNET=none, the restarts alone
+    C = Coupler(N, Z, BOX, RES, chan=chan, open_pts=open_pts, valid=valid, log=log)
     log('LF_DRAINNET coupling:', json.dumps(C.counts))
     cdir = f'{wd}/chunk'; rdir = f'{wd}/results'; os.makedirs(rdir, exist_ok=True)
     nch = int(round(hours * 3600 / DT)); h = np.zeros((ny, nx)) if start is None else np.nan_to_num(W.read_asc(f'{wd}/{start}')[0])

@@ -330,5 +330,17 @@
  },
  "retired": {
   "run_forecast, run_plan_gpu": "solver and post-processing in one GPU job (GPU idle for hours at 5-min frames): use run_plan_display / run_storm with STAGE=solve then STAGE=post, or forecast_d3 (8 Nov 2026)"
+ },
+ "drainnet_dev": {
+  "script": "proto/turing/drainnet_dev.slurm",
+  "env": [
+   "STORM",
+   "TOWN",
+   "CASES"
+  ],
+  "sbatch": [
+   "partition",
+   "time"
+  ]
  }
 }
