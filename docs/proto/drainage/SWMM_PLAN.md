@@ -193,7 +193,7 @@ seven city sites are not a test. Reported, not scored:
   Next steps are for Mo and the advisors: (1) check the mapped network at M5–M7 against the city's description (sizes, connections,
   inlets), (2) whether the city's reports there come from storms with radar rain higher than 8 Aug 2023 at those streets.
 - **Next development check (written before the run, 30 Nov 18:15; development only, Marlborough 8 Aug 2023, not a test):** the
-  network near M4–M7 matches the city's description (`NETWORK_marlborough.md` readout below), so the open question is the inflow.
+  network near M4–M7 matches the city's description (readout of `network.json` within 100 m of each site), so the open question is the inflow.
   M5 (Hildreth/Cook) collects 42 catch basins through 12–18 in pipes to an outfall; M6 (Farm/Country) has 4–5 in pipes; M7 (Maple St)
   6–10 in pipes ending at a manhole with no outlet; M4 12–36 in to an outfall. The 2D model generates almost no rain excess on these
   sloping streets (NLCD 0 % impervious at most road cells), so the inlets receive little water. Check: the same SWMM coupling with the
