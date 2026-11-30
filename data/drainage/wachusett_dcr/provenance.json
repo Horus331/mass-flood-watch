@@ -1,0 +1,508 @@
+{
+ "town": "wachusett_dcr",
+ "service": "https://services1.arcgis.com/7iJyYTjCtKsZS1LR/arcgis/rest/services/Wachusett_Reservoir_Watershed_Drainage_and_Stormwater_Infrastructure/FeatureServer",
+ "downloaded_utc": "2026-11-30T16:05Z",
+ "service_copyright": "DCR-DWSP Wachusett Environmental Quality and GIS Programs",
+ "service_description": "This hosted feature layer was published on September 10, 2026. This dataset is a representation of all the drainage structures, stormwater infrastructure, and stormwater basins in the Wachusett Reservoir Watershed, located in central Massachusetts.",
+ "spatial_reference": {
+  "wkid": 102100,
+  "latestWkid": 3857
+ },
+ "access": "public ArcGIS REST query, no token",
+ "layers": [
+  {
+   "id": 0,
+   "name": "Drainage_Structures",
+   "geometry": "esriGeometryPoint",
+   "file": "0_drainage_structures.geojson",
+   "count_ids": 19157,
+   "count_fetched": 19157,
+   "last_edit_utc": "2026-09-10",
+   "copyright": "",
+   "description": "",
+   "fields": [
+    {
+     "name": "OBJECTID",
+     "type": "esriFieldTypeOID",
+     "alias": "OBJECTID"
+    },
+    {
+     "name": "Subwatershed_Name",
+     "type": "esriFieldTypeString",
+     "alias": "Subwatershed_Name"
+    },
+    {
+     "name": "Subbasin_Name",
+     "type": "esriFieldTypeString",
+     "alias": "Subbasin_Name"
+    },
+    {
+     "name": "ArcView_FID_Number",
+     "type": "esriFieldTypeInteger",
+     "alias": "ArcView_FID_Number"
+    },
+    {
+     "name": "Data_Collected_By",
+     "type": "esriFieldTypeString",
+     "alias": "Data_Collected_By"
+    },
+    {
+     "name": "Data_Source",
+     "type": "esriFieldTypeString",
+     "alias": "Data_Source"
+    },
+    {
+     "name": "GPS_Source",
+     "type": "esriFieldTypeString",
+     "alias": "GPS_Source"
+    },
+    {
+     "name": "Date_Entered",
+     "type": "esriFieldTypeDate",
+     "alias": "Date_Entered"
+    },
+    {
+     "name": "Structure_Type",
+     "type": "esriFieldTypeString",
+     "alias": "Structure_Type"
+    },
+    {
+     "name": "MS4",
+     "type": "esriFieldTypeString",
+     "alias": "MS4"
+    },
+    {
+     "name": "Structure_Owner",
+     "type": "esriFieldTypeString",
+     "alias": "Structure_Owner"
+    },
+    {
+     "name": "Structure_Install_Date",
+     "type": "esriFieldTypeDate",
+     "alias": "Structure_Install_Date"
+    },
+    {
+     "name": "Structure_Location",
+     "type": "esriFieldTypeString",
+     "alias": "Structure_Location"
+    },
+    {
+     "name": "Structure_Location_Town",
+     "type": "esriFieldTypeString",
+     "alias": "Structure_Location_Town"
+    },
+    {
+     "name": "Structure_Size",
+     "type": "esriFieldTypeString",
+     "alias": "Structure_Size"
+    },
+    {
+     "name": "Structure_Shape",
+     "type": "esriFieldTypeString",
+     "alias": "Structure_Shape"
+    },
+    {
+     "name": "Structure_Material",
+     "type": "esriFieldTypeString",
+     "alias": "Structure_Material"
+    },
+    {
+     "name": "Structure_Exterior_In",
+     "type": "esriFieldTypeString",
+     "alias": "Structure_Exterior_In"
+    },
+    {
+     "name": "Structure_Exterior_Out",
+     "type": "esriFieldTypeString",
+     "alias": "Structure_Exterior_Out"
+    },
+    {
+     "name": "Stormdrain_Inlet_Type",
+     "type": "esriFieldTypeString",
+     "alias": "Stormdrain_Inlet_Type"
+    },
+    {
+     "name": "Stormdrain_Cover_Type",
+     "type": "esriFieldTypeString",
+     "alias": "Stormdrain_Cover_Type"
+    },
+    {
+     "name": "Stormdrain_Basin_Type",
+     "type": "esriFieldTypeString",
+     "alias": "Stormdrain_Basin_Type"
+    },
+    {
+     "name": "Notes",
+     "type": "esriFieldTypeString",
+     "alias": "Notes"
+    },
+    {
+     "name": "Stormwater_BMP_Practice_Type",
+     "type": "esriFieldTypeString",
+     "alias": "Stormwater_BMP_Practice_Type"
+    },
+    {
+     "name": "Stormwater_BMP_Site_Name",
+     "type": "esriFieldTypeString",
+     "alias": "Stormwater_BMP_Site_Name"
+    },
+    {
+     "name": "BMP_Conveyance_Type",
+     "type": "esriFieldTypeString",
+     "alias": "BMP_Conveyance_Type"
+    },
+    {
+     "name": "BMP_Pretreatment_Type",
+     "type": "esriFieldTypeString",
+     "alias": "BMP_Pretreatment_Type"
+    },
+    {
+     "name": "BMP_Treatment_Detention_Type",
+     "type": "esriFieldTypeString",
+     "alias": "BMP_Treatment_Detention_Type"
+    },
+    {
+     "name": "BMP_Treatment_Infiltration_Ty",
+     "type": "esriFieldTypeString",
+     "alias": "BMP_Treatment_Infiltration_Type"
+    },
+    {
+     "name": "BMP_Treatment_Rerention_Type",
+     "type": "esriFieldTypeString",
+     "alias": "BMP_Treatment_Retention_Type"
+    },
+    {
+     "name": "Outlet_ID",
+     "type": "esriFieldTypeInteger",
+     "alias": "Outlet_ID"
+    },
+    {
+     "name": "BMP_to_Outlet",
+     "type": "esriFieldTypeInteger",
+     "alias": "BMP_to_Outlet"
+    },
+    {
+     "name": "Location_Estimated",
+     "type": "esriFieldTypeString",
+     "alias": "Location_Estimated"
+    },
+    {
+     "name": "QC_Initial",
+     "type": "esriFieldTypeString",
+     "alias": "QC_Initials"
+    },
+    {
+     "name": "QC_Date",
+     "type": "esriFieldTypeDate",
+     "alias": "QC_Date"
+    },
+    {
+     "name": "Edit_Type",
+     "type": "esriFieldTypeString",
+     "alias": "Edit_Type"
+    },
+    {
+     "name": "GlobalID",
+     "type": "esriFieldTypeGlobalID",
+     "alias": "GlobalID"
+    },
+    {
+     "name": "CreationDate",
+     "type": "esriFieldTypeDate",
+     "alias": "CreationDate"
+    },
+    {
+     "name": "Creator",
+     "type": "esriFieldTypeString",
+     "alias": "Creator"
+    },
+    {
+     "name": "EditDate",
+     "type": "esriFieldTypeDate",
+     "alias": "EditDate"
+    },
+    {
+     "name": "Editor",
+     "type": "esriFieldTypeString",
+     "alias": "Editor"
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "name": "Stormwater_Infrastructure",
+   "geometry": "esriGeometryPolyline",
+   "file": "1_stormwater_infrastructure.geojson",
+   "count_ids": 15605,
+   "count_fetched": 15605,
+   "last_edit_utc": "2026-09-10",
+   "copyright": "",
+   "description": "",
+   "fields": [
+    {
+     "name": "OBJECTID",
+     "type": "esriFieldTypeOID",
+     "alias": "OBJECTID"
+    },
+    {
+     "name": "Subwatershed_Name",
+     "type": "esriFieldTypeString",
+     "alias": "Subwatershed_Name"
+    },
+    {
+     "name": "Subbasin_Name",
+     "type": "esriFieldTypeString",
+     "alias": "Subbasin_Name"
+    },
+    {
+     "name": "EQ_Pipe_Type",
+     "type": "esriFieldTypeString",
+     "alias": "EQ_Pipe_Type"
+    },
+    {
+     "name": "Pipe_Code",
+     "type": "esriFieldTypeInteger",
+     "alias": "Pipe_Code"
+    },
+    {
+     "name": "Data_Collected_By",
+     "type": "esriFieldTypeString",
+     "alias": "Data_Collected_By"
+    },
+    {
+     "name": "Data_Source",
+     "type": "esriFieldTypeString",
+     "alias": "Data_Source"
+    },
+    {
+     "name": "Date_Entered",
+     "type": "esriFieldTypeDate",
+     "alias": "Date_Entered"
+    },
+    {
+     "name": "GPS_Source",
+     "type": "esriFieldTypeString",
+     "alias": "GPS_Source"
+    },
+    {
+     "name": "Location_Estimated",
+     "type": "esriFieldTypeString",
+     "alias": "Location_Estimated"
+    },
+    {
+     "name": "Pipe_Culvert_Install_Date",
+     "type": "esriFieldTypeDate",
+     "alias": "Pipe_Culvert_Install_Date"
+    },
+    {
+     "name": "Pipe_Culvert_Size",
+     "type": "esriFieldTypeString",
+     "alias": "Pipe_Culvert_Size"
+    },
+    {
+     "name": "Pipe_Culvert_Shape",
+     "type": "esriFieldTypeString",
+     "alias": "Pipe_Culvert_Shape"
+    },
+    {
+     "name": "Pipe_Culvert_Material",
+     "type": "esriFieldTypeString",
+     "alias": "Pipe_Culvert_Material"
+    },
+    {
+     "name": "Pipe_Culvert_Owner",
+     "type": "esriFieldTypeString",
+     "alias": "Pipe_Culvert_Owner"
+    },
+    {
+     "name": "Length_in_Feet",
+     "type": "esriFieldTypeDouble",
+     "alias": "Length_in_Feet"
+    },
+    {
+     "name": "Notes",
+     "type": "esriFieldTypeString",
+     "alias": "Notes"
+    },
+    {
+     "name": "QC_Initial",
+     "type": "esriFieldTypeString",
+     "alias": "QC_Initials"
+    },
+    {
+     "name": "QC_Date",
+     "type": "esriFieldTypeDate",
+     "alias": "QC_Date"
+    },
+    {
+     "name": "Edit_Type",
+     "type": "esriFieldTypeString",
+     "alias": "Edit_Type"
+    },
+    {
+     "name": "GlobalID",
+     "type": "esriFieldTypeGlobalID",
+     "alias": "GlobalID"
+    },
+    {
+     "name": "CreationDate",
+     "type": "esriFieldTypeDate",
+     "alias": "CreationDate"
+    },
+    {
+     "name": "Creator",
+     "type": "esriFieldTypeString",
+     "alias": "Creator"
+    },
+    {
+     "name": "EditDate",
+     "type": "esriFieldTypeDate",
+     "alias": "EditDate"
+    },
+    {
+     "name": "Editor",
+     "type": "esriFieldTypeString",
+     "alias": "Editor"
+    },
+    {
+     "name": "Shape__Length",
+     "type": "esriFieldTypeDouble",
+     "alias": "Shape__Length"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "name": "Stormwater_Basins",
+   "geometry": "esriGeometryPolygon",
+   "file": "2_stormwater_basins.geojson",
+   "count_ids": 355,
+   "count_fetched": 355,
+   "last_edit_utc": "2026-09-10",
+   "copyright": "",
+   "description": "",
+   "fields": [
+    {
+     "name": "OBJECTID",
+     "type": "esriFieldTypeOID",
+     "alias": "OBJECTID"
+    },
+    {
+     "name": "Subwatershed_Name",
+     "type": "esriFieldTypeString",
+     "alias": "Subwatershed_Name"
+    },
+    {
+     "name": "Subbasin_Name",
+     "type": "esriFieldTypeString",
+     "alias": "Subbasin_Name"
+    },
+    {
+     "name": "EQ_BMP_Type",
+     "type": "esriFieldTypeString",
+     "alias": "EQ_BMP_Type"
+    },
+    {
+     "name": "BMP_Code",
+     "type": "esriFieldTypeInteger",
+     "alias": "BMP_Code"
+    },
+    {
+     "name": "Data_Collected_By",
+     "type": "esriFieldTypeString",
+     "alias": "Data_Collected_By"
+    },
+    {
+     "name": "Data_Source",
+     "type": "esriFieldTypeString",
+     "alias": "Data_Source"
+    },
+    {
+     "name": "Date_Entered",
+     "type": "esriFieldTypeDate",
+     "alias": "Date_Entered"
+    },
+    {
+     "name": "GPS_Source",
+     "type": "esriFieldTypeString",
+     "alias": "GPS_Source"
+    },
+    {
+     "name": "Location_Estimated",
+     "type": "esriFieldTypeString",
+     "alias": "Location_Estimated"
+    },
+    {
+     "name": "Perimeter_Length",
+     "type": "esriFieldTypeDouble",
+     "alias": "Perimeter_Length"
+    },
+    {
+     "name": "Area_in_Acres",
+     "type": "esriFieldTypeSingle",
+     "alias": "Area_in_Acres"
+    },
+    {
+     "name": "Area_in_Square_Feet",
+     "type": "esriFieldTypeDouble",
+     "alias": "Area_in_Square_Feet"
+    },
+    {
+     "name": "Notes",
+     "type": "esriFieldTypeString",
+     "alias": "Notes"
+    },
+    {
+     "name": "QC_Initials",
+     "type": "esriFieldTypeString",
+     "alias": "QC_Initials"
+    },
+    {
+     "name": "QC_Date",
+     "type": "esriFieldTypeDate",
+     "alias": "QC_Date"
+    },
+    {
+     "name": "Edit_Type",
+     "type": "esriFieldTypeString",
+     "alias": "Edit_Type"
+    },
+    {
+     "name": "GlobalID",
+     "type": "esriFieldTypeGlobalID",
+     "alias": "GlobalID"
+    },
+    {
+     "name": "CreationDate",
+     "type": "esriFieldTypeDate",
+     "alias": "CreationDate"
+    },
+    {
+     "name": "Creator",
+     "type": "esriFieldTypeString",
+     "alias": "Creator"
+    },
+    {
+     "name": "EditDate",
+     "type": "esriFieldTypeDate",
+     "alias": "EditDate"
+    },
+    {
+     "name": "Editor",
+     "type": "esriFieldTypeString",
+     "alias": "Editor"
+    },
+    {
+     "name": "Shape__Area",
+     "type": "esriFieldTypeDouble",
+     "alias": "Shape__Area"
+    },
+    {
+     "name": "Shape__Length",
+     "type": "esriFieldTypeDouble",
+     "alias": "Shape__Length"
+    }
+   ]
+  }
+ ]
+}
