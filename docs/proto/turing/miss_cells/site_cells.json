@@ -1,0 +1,253 @@
+{
+ "about": "Impervious share (NLCD, %) and curve number (after AMC II and x 0.88, as live) at each held-out site cell and its 3x3 neighbourhood; inputs only, no model run (proto/site_diag.py cells).",
+ "sites": {
+  "JUL2021-01": {
+   "box": "173400,887740,175400,889740",
+   "imp_pct": 0,
+   "imp_pct_max3x3": 37,
+   "cn": 67.8,
+   "cn_max3x3": 74.6,
+   "water": false,
+   "channel": false,
+   "box_imp_mean_pct": 55.1,
+   "box_cn_mean": 78.5
+  },
+  "JUL2021-02": {
+   "box": "173980,887400,175980,889400",
+   "imp_pct": 32,
+   "imp_pct_max3x3": 32,
+   "cn": 73.8,
+   "cn_max3x3": 73.8,
+   "water": false,
+   "channel": false,
+   "box_imp_mean_pct": 39.9,
+   "box_cn_mean": 76.4
+  },
+  "JUL2021-03": {
+   "box": "175460,888480,177460,890480",
+   "imp_pct": 0,
+   "imp_pct_max3x3": 0,
+   "cn": 67.8,
+   "cn_max3x3": 67.8,
+   "water": false,
+   "channel": false,
+   "box_imp_mean_pct": 30.4,
+   "box_cn_mean": 72.8
+  },
+  "JUL2021-05": {
+   "box": "177080,880840,179080,882840",
+   "imp_pct": 9,
+   "imp_pct_max3x3": 20,
+   "cn": 36.6,
+   "cn_max3x3": 42.6,
+   "water": false,
+   "channel": false,
+   "box_imp_mean_pct": 8.8,
+   "box_cn_mean": 60.5
+  },
+  "JUL2021-06": {
+   "box": "173400,887740,175400,889740",
+   "imp_pct": 0,
+   "imp_pct_max3x3": 37,
+   "cn": 67.8,
+   "cn_max3x3": 74.6,
+   "water": false,
+   "channel": false,
+   "box_imp_mean_pct": 55.1,
+   "box_cn_mean": 78.5
+  },
+  "SEP2021-01": {
+   "box": "171620,887360,173620,889360",
+   "imp_pct": 29,
+   "imp_pct_max3x3": 75,
+   "cn": 73.1,
+   "cn_max3x3": 81.6,
+   "water": false,
+   "channel": false,
+   "box_imp_mean_pct": 56.8,
+   "box_cn_mean": 78.7
+  },
+  "SEP2021-02": {
+   "box": "173140,889540,175140,891540",
+   "imp_pct": 33,
+   "imp_pct_max3x3": 78,
+   "cn": 73.9,
+   "cn_max3x3": 82.2,
+   "water": false,
+   "channel": false,
+   "box_imp_mean_pct": 70.0,
+   "box_cn_mean": 79.1
+  },
+  "SEP2021-04": {
+   "box": "173660,888300,175660,890300",
+   "imp_pct": 86,
+   "imp_pct_max3x3": 98,
+   "cn": 83.7,
+   "cn_max3x3": 85.8,
+   "water": false,
+   "channel": false,
+   "box_imp_mean_pct": 57.0,
+   "box_cn_mean": 78.3
+  },
+  "SEP2021-06": {
+   "box": "173800,887340,175800,889340",
+   "imp_pct": 0,
+   "imp_pct_max3x3": 0,
+   "cn": 67.8,
+   "cn_max3x3": 67.8,
+   "water": false,
+   "channel": false,
+   "box_imp_mean_pct": 41.8,
+   "box_cn_mean": 77.1
+  },
+  "SEP2021-07": {
+   "box": "175520,900960,177520,902960",
+   "imp_pct": 0,
+   "imp_pct_max3x3": 0,
+   "cn": 31.7,
+   "cn_max3x3": 31.7,
+   "water": false,
+   "channel": false,
+   "box_imp_mean_pct": 14.4,
+   "box_cn_mean": 59.2
+  },
+  "SEP2022-01": {
+   "note": "inputs failed",
+   "tail": " closed\n16:57:46 depressions (4-connected): 167 cells carved (mean 0.3 m, max 2.13 m), 0 basins deeper than the cap kept, 0s\n16:57:47 LF_LOSS=cn: AMC II, mean CN 60.4 (HSG A-D + NLCD impervious)\n16:57:52 rain: max 0 mm, mean 0 mm over 1 h; missing []\nno rain data at all; refusing to run a dry storm\n"
+  },
+  "SEP2022-02": {
+   "note": "inputs failed",
+   "tail": "closed\n16:57:54 depressions (4-connected): 397 cells carved (mean 0.29 m, max 2.15 m), 0 basins deeper than the cap kept, 0s\n16:57:54 LF_LOSS=cn: AMC II, mean CN 48.3 (HSG A-D + NLCD impervious)\n16:57:59 rain: max 0 mm, mean 0 mm over 1 h; missing []\nno rain data at all; refusing to run a dry storm\n"
+  },
+  "SEP2022-03": {
+   "note": "inputs failed",
+   "tail": "closed\n16:58:01 depressions (4-connected): 341 cells carved (mean 0.33 m, max 3.48 m), 2 basins deeper than the cap kept, 0s\n16:58:01 LF_LOSS=cn: AMC II, mean CN 61.5 (HSG A-D + NLCD impervious)\n16:58:06 rain: max 0 mm, mean 0 mm over 1 h; missing []\nno rain data at all; refusing to run a dry storm\n"
+  },
+  "SEP2022-04": {
+   "note": "inputs failed",
+   "tail": "closed\n16:58:08 depressions (4-connected): 341 cells carved (mean 0.33 m, max 3.48 m), 2 basins deeper than the cap kept, 0s\n16:58:08 LF_LOSS=cn: AMC II, mean CN 61.5 (HSG A-D + NLCD impervious)\n16:58:13 rain: max 0 mm, mean 0 mm over 1 h; missing []\nno rain data at all; refusing to run a dry storm\n"
+  },
+  "JUL2023-01": {
+   "box": "168400,899340,170400,901340",
+   "imp_pct": 0,
+   "imp_pct_max3x3": 0,
+   "cn": 31.7,
+   "cn_max3x3": 67.8,
+   "water": false,
+   "channel": false,
+   "box_imp_mean_pct": 0.5,
+   "box_cn_mean": 54.4
+  },
+  "JUL2023-02": {
+   "box": "156700,883440,158700,885440",
+   "imp_pct": 0,
+   "imp_pct_max3x3": 0,
+   "cn": 52.8,
+   "cn_max3x3": 52.8,
+   "water": false,
+   "channel": false,
+   "box_imp_mean_pct": 2.0,
+   "box_cn_mean": 58.1
+  },
+  "JUL2023-03": {
+   "box": "175600,889360,177600,891360",
+   "imp_pct": 49,
+   "imp_pct_max3x3": 74,
+   "cn": 76.8,
+   "cn_max3x3": 81.4,
+   "water": false,
+   "channel": false,
+   "box_imp_mean_pct": 37.8,
+   "box_cn_mean": 74.3
+  },
+  "JUL2023-04": {
+   "box": "175360,889600,177360,891600",
+   "imp_pct": 0,
+   "imp_pct_max3x3": 13,
+   "cn": 67.8,
+   "cn_max3x3": 70.2,
+   "water": false,
+   "channel": false,
+   "box_imp_mean_pct": 40.8,
+   "box_cn_mean": 74.7
+  },
+  "JUL2023-05": {
+   "box": "172820,886220,174820,888220",
+   "imp_pct": 94,
+   "imp_pct_max3x3": 94,
+   "cn": 85.1,
+   "cn_max3x3": 85.1,
+   "water": false,
+   "channel": false,
+   "box_imp_mean_pct": 43.1,
+   "box_cn_mean": 73.1
+  },
+  "AUG2023-01": {
+   "box": "195200,883860,197200,885860",
+   "imp_pct": 0,
+   "imp_pct_max3x3": 0,
+   "cn": 52.8,
+   "cn_max3x3": 52.8,
+   "water": false,
+   "channel": false,
+   "box_imp_mean_pct": 4.9,
+   "box_cn_mean": 58.3
+  },
+  "AUG2023-02": {
+   "box": "192020,897480,194020,899480",
+   "imp_pct": 0,
+   "imp_pct_max3x3": 0,
+   "cn": 31.7,
+   "cn_max3x3": 69.5,
+   "water": false,
+   "channel": false,
+   "box_imp_mean_pct": 32.3,
+   "box_cn_mean": 67.6
+  },
+  "AUG2023-03": {
+   "box": "205480,891340,207480,893340",
+   "imp_pct": 0,
+   "imp_pct_max3x3": 62,
+   "cn": 67.8,
+   "cn_max3x3": 79.2,
+   "water": false,
+   "channel": false,
+   "box_imp_mean_pct": 34.1,
+   "box_cn_mean": 69.1
+  },
+  "AUG2023-04": {
+   "box": "204640,885180,206640,887180",
+   "imp_pct": 1,
+   "imp_pct_max3x3": 8,
+   "cn": 64.4,
+   "cn_max3x3": 66.0,
+   "water": false,
+   "channel": false,
+   "box_imp_mean_pct": 8.1,
+   "box_cn_mean": 49.5
+  },
+  "AUG2023b-01": {
+   "note": "inputs failed",
+   "tail": "closed\n16:59:18 depressions (4-connected): 301 cells carved (mean 0.25 m, max 2.31 m), 0 basins deeper than the cap kept, 0s\n16:59:18 LF_LOSS=cn: AMC II, mean CN 55.1 (HSG A-D + NLCD impervious)\n16:59:23 rain: max 0 mm, mean 0 mm over 1 h; missing []\nno rain data at all; refusing to run a dry storm\n"
+  },
+  "AUG2023b-03": {
+   "note": "inputs failed",
+   "tail": "closed\n16:59:25 depressions (4-connected): 203 cells carved (mean 0.31 m, max 3.91 m), 0 basins deeper than the cap kept, 0s\n16:59:25 LF_LOSS=cn: AMC II, mean CN 64.2 (HSG A-D + NLCD impervious)\n16:59:30 rain: max 0 mm, mean 0 mm over 1 h; missing []\nno rain data at all; refusing to run a dry storm\n"
+  },
+  "AUG2026-01": {
+   "note": "no coordinates"
+  },
+  "AUG2026-02": {
+   "note": "inputs failed",
+   "tail": "closed\n16:59:33 depressions (4-connected): 384 cells carved (mean 0.41 m, max 3.79 m), 2 basins deeper than the cap kept, 0s\n16:59:33 LF_LOSS=cn: AMC II, mean CN 46.6 (HSG A-D + NLCD impervious)\n16:59:38 rain: max 0 mm, mean 0 mm over 1 h; missing []\nno rain data at all; refusing to run a dry storm\n"
+  },
+  "AUG2026-03": {
+   "note": "inputs failed",
+   "tail": "closed\n16:59:40 depressions (4-connected): 142 cells carved (mean 0.24 m, max 3.13 m), 0 basins deeper than the cap kept, 0s\n16:59:40 LF_LOSS=cn: AMC II, mean CN 59.6 (HSG A-D + NLCD impervious)\n16:59:45 rain: max 0 mm, mean 0 mm over 1 h; missing []\nno rain data at all; refusing to run a dry storm\n"
+  },
+  "AUG2026-04": {
+   "note": "inputs failed",
+   "tail": "closed\n16:59:47 depressions (4-connected): 338 cells carved (mean 0.33 m, max 2.69 m), 0 basins deeper than the cap kept, 0s\n16:59:47 LF_LOSS=cn: AMC II, mean CN 69.3 (HSG A-D + NLCD impervious)\n16:59:52 rain: max 0 mm, mean 0 mm over 1 h; missing []\nno rain data at all; refusing to run a dry storm\n"
+  }
+ }
+}
