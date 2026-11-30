@@ -7,7 +7,9 @@ dynamic wave, with the same step() interface as route.Network so proto/drainage/
     python proto/drainage/swmm_engine.py selftest
 
 Rules (stated before any run; nothing tuned):
-  junction invert  min(rim - 1.2 m cover, the layer inverts of its pipes); rim = lidar ground at the node (rim_of); max depth = rim - invert
+  junction invert  min(rim - 1.2 m cover, the layer inverts of its pipes); rim = lidar ground at the node (rim_of); max depth = rim - invert;
+                   a layer invert above the rim or more than 10 m below it is dropped (network.py rule; a fake-rim check gave a 7 % SWMM
+                   continuity error from such mismatches, 0.8 % without them)
   conduits         circular (diameter) or closed rectangle (H x W); Manning n by material as route.py (HEC-22); offsets = layer invert -
                    node invert where the layer has an invert, else 0; length >= 1 m
   outfalls         the coupler's outlets (mapped outfalls / headwalls, dead ends within 10 m of open water, pipes leaving the box): each
@@ -36,6 +38,10 @@ class SwmmEngine:
         self.ids = {k: _sid(k) for k in nodes}; inv = {}
         rim = {k: rim_of(k) for k in nodes}
         pin = defaultdict(list)       # layer inverts of the pipes at each node (one pass, not per node)
+        ok = lambda k, v: v is not None and (rim[k] is None or rim[k] - 10.0 <= v <= rim[k])   # network.py rule: > 10 m from the lidar ground, or above it -> dropped
+        pipes = [dict(p, inv_up_m=p.get('inv_up_m') if ok(p['from_node'], p.get('inv_up_m')) else None,
+                      inv_dn_m=p.get('inv_dn_m') if ok(p['to_node'], p.get('inv_dn_m')) else None) for p in pipes if p['from_node'] in nodes and p['to_node'] in nodes]
+        self.inverts_dropped = sum(1 for p in pipes for e in ('inv_up_m', 'inv_dn_m') if p.get(e) is None)
         for p in pipes:
             if p.get('inv_up_m') is not None: pin[p['from_node']].append(p['inv_up_m'])
             if p.get('inv_dn_m') is not None: pin[p['to_node']].append(p['inv_dn_m'])
