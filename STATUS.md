@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-11-30T19:27:49Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-11-30T19:57:56Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -596,19 +596,22 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | dm_aug2026_xv2_post | run_storm | completed | 2614995 | 1 / 0 | 2026-11-30T17:56:41Z | 2026-11-30T18:57:26Z |  |
 | dm_sep2023_imp_solve | run_storm | completed | 2615130 | 1 / 0 | 2026-11-30T18:57:28Z | 2026-11-30T19:27:49Z |  |
 | dm_sep2023_imp_post | run_storm | running | 2615131 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
-| dm_aug2021_imp_solve | run_storm | running | 2615132 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
-| dm_aug2021_imp_post | run_storm | pending | 2615133 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
-| dm_jul2021_imp_solve | run_storm | pending | 2615134 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
-| dm_jul2021_imp_post | run_storm | pending | 2615135 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
-| dm_sep2021_imp_solve | run_storm | pending | 2615136 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
-| dm_sep2021_imp_post | run_storm | pending | 2615137 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
-| dm_sep2022_imp_solve | run_storm | pending | 2615138 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
-| dm_sep2022_imp_post | run_storm | pending | 2615139 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
-| dm_jul2023_imp_solve | run_storm | pending | 2615140 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
+| dm_aug2021_imp_solve | run_storm | completed | 2615132 | 1 / 0 | 2026-11-30T18:57:28Z | 2026-11-30T19:57:55Z |  |
+| dm_aug2021_imp_post | run_storm | completed | 2615133 | 1 / 0 | 2026-11-30T18:57:28Z | 2026-11-30T19:57:55Z |  |
+| dm_jul2021_imp_solve | run_storm | completed | 2615134 | 1 / 0 | 2026-11-30T18:57:28Z | 2026-11-30T19:57:56Z |  |
+| dm_jul2021_imp_post | run_storm | running | 2615135 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
+| dm_sep2021_imp_solve | run_storm | completed | 2615136 | 1 / 0 | 2026-11-30T18:57:28Z | 2026-11-30T19:57:56Z |  |
+| dm_sep2021_imp_post | run_storm | running | 2615137 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
+| dm_sep2022_imp_solve | run_storm | completed | 2615138 | 1 / 0 | 2026-11-30T18:57:28Z | 2026-11-30T19:57:56Z |  |
+| dm_sep2022_imp_post | run_storm | running | 2615139 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
+| dm_jul2023_imp_solve | run_storm | running | 2615140 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
 | dm_jul2023_imp_post | run_storm | pending | 2615141 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
-| dm_aug2023_imp_solve | run_storm | pending | 2615142 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
+| dm_aug2023_imp_solve | run_storm | running | 2615142 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
 | dm_aug2023_imp_post | run_storm | pending | 2615143 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
-| dm_aug2023b_imp_solve | run_storm | pending | 2615144 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
+| dm_aug2023b_imp_solve | run_storm | running | 2615144 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
 | dm_aug2023b_imp_post | run_storm | pending | 2615145 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
-| dm_aug2026_imp_solve | run_storm | pending | 2615146 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
+| dm_aug2026_imp_solve | run_storm | running | 2615146 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
 | dm_aug2026_imp_post | run_storm | pending | 2615147 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
+| fcd3_forecast_d3_2026113018 | forecast_d3 | submitted | 2615390 |  /  | 2026-11-30T19:57:56Z |  |  |
+| fcd3_forecast_d3_2026113018_post | forecast_d3 | submitted | 2615391 |  /  | 2026-11-30T19:57:56Z |  |  |
+| drainnet_dev_swmm_1 | drainnet_dev | submitted | 2615392 |  /  | 2026-11-30T19:57:56Z |  |  |
