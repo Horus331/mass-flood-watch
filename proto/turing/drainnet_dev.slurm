@@ -49,6 +49,8 @@ for C in ${CASES:-ref chunk drain}; do
   [ "$C" = chunk ] && export LF_DRAINNET=none
   [ "$C" = drain ] && export LF_DRAINNET=$TOWN
   [ "$C" = drain ] && [ "$ENGINE" = swmm ] && C=drainswmm
+  # IMP=1: also the 1 m impervious grid (LF_IMP_FILE, docs/proto/imp/PREREG.md) in every case, names suffixed _imp (development only)
+  if [ "${IMP:-0}" = 1 ]; then export LF_IMP_FILE=data/imp/ccap2016_d3_20m.npz; C=${C}_imp; else unset LF_IMP_FILE; fi
   export NAME=mdev_${TOWN}_${STORM}_${C}; export RUN_DIR=runs/${STORM}_proto_${NAME}
   echo "== $NAME (LF_DRAINNET=${LF_DRAINNET:-off})"
   time python sim/colab/w9_lisflood.py
@@ -59,5 +61,6 @@ for C in ${CASES:-ref chunk drain}; do
   [ "$TOWN" = marlborough ] && python proto/marlborough_sites.py turing $NAME || true
   NAMES="$NAMES $NAME"
 done
-LAST=$(echo $NAMES | awk '{print $NF}'); [ -d results/mdev_${TOWN}_${STORM}_ref ] && [ -d results/mdev_${TOWN}_${STORM}_chunk ] && python proto/drainage/devcheck.py mdev_${TOWN}_${STORM}_ref mdev_${TOWN}_${STORM}_chunk $LAST | tail -60 || true
+SFX=""; [ "${IMP:-0}" = 1 ] && SFX=_imp
+LAST=$(echo $NAMES | awk '{print $NF}'); [ -d results/mdev_${TOWN}_${STORM}_ref ] && [ -d results/mdev_${TOWN}_${STORM}_chunk$SFX ] && python proto/drainage/devcheck.py mdev_${TOWN}_${STORM}_ref mdev_${TOWN}_${STORM}_chunk$SFX $LAST | tail -60 || true
 PUBLISH_SLIM=1 bash proto/turing/publish.sh $NAMES
