@@ -205,7 +205,12 @@ Schema reference only, read when the SWMM schema is fixed. Not data for District
    Earthdata login (Mo). SNODAS is already live context. Next is a pre-registered test of SMAP vs the 5-day-rain class, on the same
    storms and the same rule as the NWM_AMC test.
 3. **Finer terrain:** reuse the Paper 2 1 m pipeline (`edge_spi.py` tiles). The QL1 0.5 m data is not started.
-4. **MassGIS 2016 1 m impervious:** not started and available.
+4. **MassGIS 2016 1 m impervious:** not started and available. *(30 Nov, data check)* Public raster services found: Massachusetts
+   C-CAP high-resolution land cover 2016 (`gis.eea.mass.gov/imgsvr/rest/services/Hosted/Massachusetts_C_CAP_Land_Cover_High_Res_2016/ImageServer`)
+   and 2021 C-CAP impervious (`gis.eea.mass.gov/server/rest/services/imagery/impervious_surface_CCAP_2021/MapServer`, EPSG:5070).
+   Why it moved up: the district miss diagnosis (`docs/proto/district/MISSES.md`) found the rain excess at road cells near zero under
+   50–107 mm of radar rain; the site-cell readout (`miss_cells_1`) checks whether the 30 m NLCD impervious share at those cells is low.
+   A swap of NLCD for 1 m impervious would need its own pre-registration (pavement runoff alone was already tested: `urban/DCIA.md`).
 5. **Atlas 14:** partial (one value). Full grids are available.
 6. **Labels:** Groundsource and NFIRS are not started and both are available. USGS Flood Impact is unchecked.
 7. **NBI condition items:** not started.
