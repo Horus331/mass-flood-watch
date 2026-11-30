@@ -41,7 +41,8 @@ Each fix is checked on the shadow run, which is not public, and measured with th
 is untouched.
 
 ## Status (30 Nov, 16:30Z)
-- **Fix 1 live:** the 30 Nov 12Z cycle was queued by Turing itself (`auto_d3`), not by GitHub.
+- **Fix 1 on since 15:38Z:** `auto_d3` is set in `jobs.json`. The 12Z cycle was still queued by GitHub (15:33Z, +3.5 h), before the
+  switch; the first cycle Turing can queue itself is 18Z (HRRR 48 h run on AWS about 19:45Z). Checked in the 18:30 ET health check.
 - **Fix 2 live:** post tasks depend on their own solve task (`aftercorr`).
 - **Fix 3 in place:** the k-of-n closure status is committed before the 5-min frames are built (`map_pending: true` until the second
   commit); the public forecast pointer moves only with the second commit.
