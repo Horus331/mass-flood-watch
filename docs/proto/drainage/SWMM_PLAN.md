@@ -179,3 +179,16 @@ seven city sites are not a test. Reported, not scored:
   So the pre-registered Fitchburg/Marlborough test (`PREREG_TEST.md`, 11 sites, usable once) is **not spent on (a)**. Next is option
   (b), EPA SWMM with dynamic wave, storage and proper outfall/dead-end handling, on the same coupling. It gets the same development
   check first, and the test is run on whichever version passes the development check.
+- **Development check, option (b) EPA SWMM 5.2 dynamic wave, same storm and box (30 Nov, `docs/proto/turing/mdev_marlborough_aug2023_drainswmm/devcheck.md`;
+  development only, not a test):**
+  - **The engine is sound:** SWMM routing error 0.0 %; coupling mass balance 0.10 % of the 2.23 million m³ captured (rule < 1 %);
+    1.07 million m³ to outfalls, 1.16 million m³ surcharged back.
+  - **Same outcome as (a):** M4 (Ripley/McGee) P 0.32 → 0.04, depth 0.21 → 0.14 m; M1–M3 lower; M5–M7 stay dry (≤ 0.03 m).
+    Closures in Marlborough at P ≥ 0.5: 0 in all three runs.
+  - **First overflows again in the first 5 minutes,** spread over the city (2,535 nodes overflow at least once; 722 dead ends), not at
+    Hildreth/Cook, Farm/Country or Maple St; only one of the first 10 is within 300 m of a site (M7, 176 m).
+- **Decision (Claude, under Mo's 12:23 instruction):** neither (a) nor (b) passes the development check, so the pre-registered test
+  (`PREREG_TEST.md`) is **not run**; it stays unspent. With two independent routings giving the same answer, the limit is the
+  surface water reaching the inlets (the 2D model puts little water on these streets), not the pipe solver. Nothing goes live.
+  Next steps are for Mo and the advisors: (1) check the mapped network at M5–M7 against the city's description (sizes, connections,
+  inlets), (2) whether the city's reports there come from storms with radar rain higher than 8 Aug 2023 at those streets.
