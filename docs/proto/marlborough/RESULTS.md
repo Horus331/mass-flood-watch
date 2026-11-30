@@ -90,8 +90,8 @@ data, so the real test of the drainage version must come from another storm or a
   raw layer on the website.
 - **`Hydraulic_Vulnerability_Points`** looks like the city's own list of problem spots. It is a candidate label source, read only;
   it is **not** used in any test until its contents and meaning are clear (ask the city).
-- **Download:** in progress through a GitHub Actions workflow (paged queries, maxRecordCount 2000). The raw copy is kept with its
-  query URL and date, in the private papers repo or as a run artifact, not on the public site.
+- **Download:** done 30 Nov through a GitHub Actions workflow (`drainage_fetch.yml`), kept with its query URL and date in
+  `data/drainage/marlborough/` (outside the website folder).
 
 ## 4. Why this is not a fourth drain attempt (PROJECT_LOG §6)
 The three failed variants used generic rates everywhere:
@@ -103,32 +103,19 @@ None of them knew where the pipes are, how big they are or where they discharge.
 diameters (86 %), connectivity (manhole ids) and outfalls. It is also aimed at what the city reported, pipes running full, which a
 generic sink cannot reproduce.
 
-## 5. Plan: drainage with pipe capacity and surcharge (draft for pre-registration; nothing run)
-1. **Network.** Build the graph from pipes and manholes (USMH/DSMH, else endpoint snapping within 1 m). Each catch basin drains to the
-   nearest pipe node. Each connected system ends at an outfall or open drainage.
-2. **Capacity.** Each pipe's full-flow capacity comes from Manning (n by material: concrete 0.013, PVC/HDPE 0.011, CMP 0.024, else
-   0.013), with slope taken in this order:
-   - inverts
-   - the Slope field
-   - lidar ground along the pipe, floored at 0.5 %
+## 5. Plan: drainage with routing and surcharge (replaced 30 Nov, 10:10 ET brief; nothing run)
+The first draft here (v1) could only take water off the street, so it could not reproduce pipes running full. It is **superseded**.
+The plan now routes water through the mapped network and returns it to the surface where a pipe is too small: option (a), simplified
+routing, then (b), EPA SWMM 5 through PySWMM, on a 5-min exchange with the solver. The pre-registered development check is in:
+- `docs/proto/drainage/SWMM_PLAN.md` (commit 8befee252)
+- Project copy `claude/model_colab/2026-11-30_Drainage_SWMM_Plan.md`
 
-   A system's capacity is limited by its smallest pipe on the path to the outfall; the simple version uses that limit.
-3. **Coupling with the solver.**
-   - Each 20 m cell with a catch basin removes surface water up to the inlet limit, and the total removed per system is capped at
-     the system's capacity.
-   - The removed volume reappears at the outfall cell, with no travel time in the first version.
-   - Where inflow exceeds capacity, the water stays on the surface, which is the surcharge.
-4. **Where.** Marlborough only, opt-in switch (`LF_DRAINNET=marlborough`), the same storm settings as the deployed run.
-5. **Development check (not a test):**
-   - Do M4–M7 gain water?
-   - Does the town's total closure count fall where drains remove water?
-   - Is there no new closure upstream of outfalls?
-6. **Test (pre-registered before any run):** needs labels the development did not see. Options:
-   - another Marlborough storm with city records (ask the city which storms they have)
-   - another town with a public pipe layer and its own flood list (Part C searches for these)
+**In plain words.** The new version can show water coming back out of undersized pipes at Hildreth St, Farm Rd and Maple St, and on
+the Millham Brook line at Ripley Rd, if the city's pipe sizes say those pipes are too small for the 8 August rain. It cannot change
+the three Mowry Brook culverts, which are a stream-crossing question, and it cannot show blocked catch basins. The seven sites stay
+development data. The real test uses Fitchburg's public pipe network on storms held out from calibration.
 
-   Pass rule to be fixed in the pre-registration: site recall up and flags not up, compared with the deployed model.
-7. **Live.** Nothing goes live without Mo's yes and screenshots.
+**Layer download:** done 30 Nov (`data/drainage/marlborough/`, with `provenance.json`).
 
 ## Files
 - `docs/proto/marlborough/PREREG.md`, `sites.json`, `baseline.json`, `BASELINE.md`, `fig/marlborough_aug2023.png`
