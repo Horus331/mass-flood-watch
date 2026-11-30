@@ -1,0 +1,1222 @@
+{
+ "town": "marlborough",
+ "service": "https://services3.arcgis.com/bpeS3swje8g57sok/arcgis/rest/services/Drainage_Data_Public_View/FeatureServer",
+ "downloaded_utc": "2026-11-30T15:06Z",
+ "service_copyright": "",
+ "service_description": "",
+ "spatial_reference": {
+  "wkid": 102686,
+  "latestWkid": 2249
+ },
+ "access": "public ArcGIS REST query, no token",
+ "layers": [
+  {
+   "id": 0,
+   "name": "Outfall",
+   "geometry": "esriGeometryPoint",
+   "file": "0_outfall.geojson",
+   "count_ids": 1555,
+   "count_fetched": 1555,
+   "last_edit_utc": "2026-11-19",
+   "copyright": "",
+   "description": "",
+   "fields": [
+    {
+     "name": "OBJECTID",
+     "type": "esriFieldTypeOID",
+     "alias": "OBJECTID"
+    },
+    {
+     "name": "FeatureID",
+     "type": "esriFieldTypeString",
+     "alias": "FeatureID"
+    },
+    {
+     "name": "LocSource",
+     "type": "esriFieldTypeString",
+     "alias": "LocSource"
+    },
+    {
+     "name": "InstallDat",
+     "type": "esriFieldTypeDate",
+     "alias": "InstallDat"
+    },
+    {
+     "name": "Rim",
+     "type": "esriFieldTypeDouble",
+     "alias": "Rim"
+    },
+    {
+     "name": "StreetName",
+     "type": "esriFieldTypeString",
+     "alias": "StreetName"
+    },
+    {
+     "name": "PlanName",
+     "type": "esriFieldTypeString",
+     "alias": "PlanName"
+    },
+    {
+     "name": "Link_ID",
+     "type": "esriFieldTypeString",
+     "alias": "Link_ID"
+    },
+    {
+     "name": "Headwall",
+     "type": "esriFieldTypeString",
+     "alias": "Headwall"
+    },
+    {
+     "name": "Comments",
+     "type": "esriFieldTypeString",
+     "alias": "Comments"
+    },
+    {
+     "name": "Rotate",
+     "type": "esriFieldTypeDouble",
+     "alias": "Rotate"
+    },
+    {
+     "name": "Inspection_Designation",
+     "type": "esriFieldTypeString",
+     "alias": "Inspection_Designation"
+    },
+    {
+     "name": "Date_of_Inspection",
+     "type": "esriFieldTypeString",
+     "alias": "Date_of_Inspection"
+    },
+    {
+     "name": "Inspection_Form",
+     "type": "esriFieldTypeString",
+     "alias": "Inspection_Form"
+    },
+    {
+     "name": "Enabled",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "Enabled"
+    },
+    {
+     "name": "GlobalID",
+     "type": "esriFieldTypeGlobalID",
+     "alias": "GlobalID"
+    },
+    {
+     "name": "created_user",
+     "type": "esriFieldTypeString",
+     "alias": "created_user"
+    },
+    {
+     "name": "created_date",
+     "type": "esriFieldTypeDate",
+     "alias": "created_date"
+    },
+    {
+     "name": "last_edited_user",
+     "type": "esriFieldTypeString",
+     "alias": "last_edited_user"
+    },
+    {
+     "name": "last_edited_date",
+     "type": "esriFieldTypeDate",
+     "alias": "last_edited_date"
+    },
+    {
+     "name": "Receiving_Waters",
+     "type": "esriFieldTypeString",
+     "alias": "Receiving_Waters"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "name": "Outlet Control Structure",
+   "geometry": "esriGeometryPoint",
+   "file": "3_outlet_control_structure.geojson",
+   "count_ids": 153,
+   "count_fetched": 153,
+   "last_edit_utc": "2026-11-19",
+   "copyright": "CAI Technologies",
+   "description": "",
+   "fields": [
+    {
+     "name": "OBJECTID_1",
+     "type": "esriFieldTypeOID",
+     "alias": "OBJECTID_1"
+    },
+    {
+     "name": "OBJECTID",
+     "type": "esriFieldTypeInteger",
+     "alias": "OBJECTID"
+    },
+    {
+     "name": "FeatureID",
+     "type": "esriFieldTypeString",
+     "alias": "FeatureID"
+    },
+    {
+     "name": "LocSource",
+     "type": "esriFieldTypeString",
+     "alias": "LocSource"
+    },
+    {
+     "name": "InstallDat",
+     "type": "esriFieldTypeDate",
+     "alias": "InstallDat"
+    },
+    {
+     "name": "ManholeTyp",
+     "type": "esriFieldTypeString",
+     "alias": "ManholeTyp"
+    },
+    {
+     "name": "Rim",
+     "type": "esriFieldTypeDouble",
+     "alias": "Rim"
+    },
+    {
+     "name": "StreetName",
+     "type": "esriFieldTypeString",
+     "alias": "StreetName"
+    },
+    {
+     "name": "PlanName",
+     "type": "esriFieldTypeString",
+     "alias": "PlanName"
+    },
+    {
+     "name": "Link_ID",
+     "type": "esriFieldTypeString",
+     "alias": "Link_ID"
+    },
+    {
+     "name": "LifeCycleS",
+     "type": "esriFieldTypeString",
+     "alias": "LifeCycleS"
+    },
+    {
+     "name": "Comments",
+     "type": "esriFieldTypeString",
+     "alias": "Comments"
+    },
+    {
+     "name": "Rotate",
+     "type": "esriFieldTypeDouble",
+     "alias": "Rotate"
+    },
+    {
+     "name": "Headwall",
+     "type": "esriFieldTypeString",
+     "alias": "Headwall"
+    },
+    {
+     "name": "Enabled",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "Enabled"
+    },
+    {
+     "name": "CreationDate",
+     "type": "esriFieldTypeDate",
+     "alias": "CreationDate"
+    },
+    {
+     "name": "Creator",
+     "type": "esriFieldTypeString",
+     "alias": "Creator"
+    },
+    {
+     "name": "EditDate",
+     "type": "esriFieldTypeDate",
+     "alias": "EditDate"
+    },
+    {
+     "name": "Editor",
+     "type": "esriFieldTypeString",
+     "alias": "Editor"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Headwall",
+   "geometry": "esriGeometryPoint",
+   "file": "4_headwall.geojson",
+   "count_ids": 494,
+   "count_fetched": 494,
+   "last_edit_utc": "2026-11-19",
+   "copyright": "CAI Technologies",
+   "description": "",
+   "fields": [
+    {
+     "name": "OBJECTID",
+     "type": "esriFieldTypeOID",
+     "alias": "OBJECTID"
+    },
+    {
+     "name": "FeatureID",
+     "type": "esriFieldTypeString",
+     "alias": "FeatureID"
+    },
+    {
+     "name": "LocSource",
+     "type": "esriFieldTypeString",
+     "alias": "LocSource"
+    },
+    {
+     "name": "InstallDat",
+     "type": "esriFieldTypeDate",
+     "alias": "InstallDat"
+    },
+    {
+     "name": "Rim",
+     "type": "esriFieldTypeDouble",
+     "alias": "Rim"
+    },
+    {
+     "name": "StreetName",
+     "type": "esriFieldTypeString",
+     "alias": "StreetName"
+    },
+    {
+     "name": "PlanName",
+     "type": "esriFieldTypeString",
+     "alias": "PlanName"
+    },
+    {
+     "name": "Link_ID",
+     "type": "esriFieldTypeString",
+     "alias": "Link_ID"
+    },
+    {
+     "name": "Comments",
+     "type": "esriFieldTypeString",
+     "alias": "Comments"
+    },
+    {
+     "name": "Rotate",
+     "type": "esriFieldTypeDouble",
+     "alias": "Rotate"
+    },
+    {
+     "name": "Enabled",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "Enabled"
+    },
+    {
+     "name": "CreationDate",
+     "type": "esriFieldTypeDate",
+     "alias": "CreationDate"
+    },
+    {
+     "name": "Creator",
+     "type": "esriFieldTypeString",
+     "alias": "Creator"
+    },
+    {
+     "name": "EditDate",
+     "type": "esriFieldTypeDate",
+     "alias": "EditDate"
+    },
+    {
+     "name": "Editor",
+     "type": "esriFieldTypeString",
+     "alias": "Editor"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Culvert",
+   "geometry": "esriGeometryPolyline",
+   "file": "7_culvert.geojson",
+   "count_ids": 393,
+   "count_fetched": 393,
+   "last_edit_utc": "2026-11-19",
+   "copyright": "CAI Technologies",
+   "description": "",
+   "fields": [
+    {
+     "name": "OBJECTID",
+     "type": "esriFieldTypeOID",
+     "alias": "OBJECTID"
+    },
+    {
+     "name": "SHAPE_Leng",
+     "type": "esriFieldTypeDouble",
+     "alias": "SHAPE_Leng"
+    },
+    {
+     "name": "LocSource",
+     "type": "esriFieldTypeString",
+     "alias": "LocSource"
+    },
+    {
+     "name": "InstallDat",
+     "type": "esriFieldTypeDate",
+     "alias": "InstallDat"
+    },
+    {
+     "name": "Diameter",
+     "type": "esriFieldTypeInteger",
+     "alias": "Diameter"
+    },
+    {
+     "name": "Material",
+     "type": "esriFieldTypeString",
+     "alias": "Material"
+    },
+    {
+     "name": "UpstreamIn",
+     "type": "esriFieldTypeDouble",
+     "alias": "UpstreamIn"
+    },
+    {
+     "name": "DownStream",
+     "type": "esriFieldTypeDouble",
+     "alias": "DownStream"
+    },
+    {
+     "name": "Slope",
+     "type": "esriFieldTypeDouble",
+     "alias": "Slope"
+    },
+    {
+     "name": "Height",
+     "type": "esriFieldTypeDouble",
+     "alias": "Height"
+    },
+    {
+     "name": "Width",
+     "type": "esriFieldTypeDouble",
+     "alias": "Width"
+    },
+    {
+     "name": "StreetName",
+     "type": "esriFieldTypeString",
+     "alias": "StreetName"
+    },
+    {
+     "name": "PlanName",
+     "type": "esriFieldTypeString",
+     "alias": "PlanName"
+    },
+    {
+     "name": "Link_ID",
+     "type": "esriFieldTypeString",
+     "alias": "Link_ID"
+    },
+    {
+     "name": "Label",
+     "type": "esriFieldTypeString",
+     "alias": "Label"
+    },
+    {
+     "name": "Comments",
+     "type": "esriFieldTypeString",
+     "alias": "Comments"
+    },
+    {
+     "name": "ScanImagePath",
+     "type": "esriFieldTypeString",
+     "alias": "ScanImagePath"
+    },
+    {
+     "name": "FEATURE_ID",
+     "type": "esriFieldTypeString",
+     "alias": "FEATURE_ID"
+    },
+    {
+     "name": "Enabled",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "Enabled"
+    },
+    {
+     "name": "CreationDate",
+     "type": "esriFieldTypeDate",
+     "alias": "CreationDate"
+    },
+    {
+     "name": "Creator",
+     "type": "esriFieldTypeString",
+     "alias": "Creator"
+    },
+    {
+     "name": "EditDate",
+     "type": "esriFieldTypeDate",
+     "alias": "EditDate"
+    },
+    {
+     "name": "Editor",
+     "type": "esriFieldTypeString",
+     "alias": "Editor"
+    },
+    {
+     "name": "Shape__Length",
+     "type": "esriFieldTypeDouble",
+     "alias": "Shape__Length"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "name": "Drain Pipe",
+   "geometry": "esriGeometryPolyline",
+   "file": "8_drain_pipe.geojson",
+   "count_ids": 16011,
+   "count_fetched": 16011,
+   "last_edit_utc": "2026-11-19",
+   "copyright": "CAI Technologies",
+   "description": "",
+   "fields": [
+    {
+     "name": "OBJECTID_1",
+     "type": "esriFieldTypeOID",
+     "alias": "OBJECTID_1"
+    },
+    {
+     "name": "OBJECTID",
+     "type": "esriFieldTypeInteger",
+     "alias": "OBJECTID"
+    },
+    {
+     "name": "SHAPE_Leng",
+     "type": "esriFieldTypeDouble",
+     "alias": "SHAPE_Leng"
+    },
+    {
+     "name": "LocSource",
+     "type": "esriFieldTypeString",
+     "alias": "LocSource"
+    },
+    {
+     "name": "InstallDat",
+     "type": "esriFieldTypeDate",
+     "alias": "InstallDat"
+    },
+    {
+     "name": "Diameter",
+     "type": "esriFieldTypeInteger",
+     "alias": "Diameter"
+    },
+    {
+     "name": "Material",
+     "type": "esriFieldTypeString",
+     "alias": "Material"
+    },
+    {
+     "name": "UpstreamIn",
+     "type": "esriFieldTypeDouble",
+     "alias": "UpstreamIn"
+    },
+    {
+     "name": "Downstream",
+     "type": "esriFieldTypeDouble",
+     "alias": "Downstream"
+    },
+    {
+     "name": "Slope",
+     "type": "esriFieldTypeDouble",
+     "alias": "Slope"
+    },
+    {
+     "name": "StreetName",
+     "type": "esriFieldTypeString",
+     "alias": "StreetName"
+    },
+    {
+     "name": "PlanName",
+     "type": "esriFieldTypeString",
+     "alias": "PlanName"
+    },
+    {
+     "name": "Link_ID",
+     "type": "esriFieldTypeString",
+     "alias": "Link_ID"
+    },
+    {
+     "name": "LabelType",
+     "type": "esriFieldTypeString",
+     "alias": "LabelType"
+    },
+    {
+     "name": "Label",
+     "type": "esriFieldTypeString",
+     "alias": "Label"
+    },
+    {
+     "name": "YearLabel",
+     "type": "esriFieldTypeString",
+     "alias": "YearLabel"
+    },
+    {
+     "name": "Comments",
+     "type": "esriFieldTypeString",
+     "alias": "Comments"
+    },
+    {
+     "name": "ScanImagePath",
+     "type": "esriFieldTypeString",
+     "alias": "ScanImagePath"
+    },
+    {
+     "name": "USMH",
+     "type": "esriFieldTypeString",
+     "alias": "USMH"
+    },
+    {
+     "name": "DSMH",
+     "type": "esriFieldTypeString",
+     "alias": "DSMH"
+    },
+    {
+     "name": "PIPE_ID",
+     "type": "esriFieldTypeString",
+     "alias": "PIPE_ID"
+    },
+    {
+     "name": "Enabled",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "Enabled"
+    },
+    {
+     "name": "CreationDate",
+     "type": "esriFieldTypeDate",
+     "alias": "CreationDate"
+    },
+    {
+     "name": "Creator",
+     "type": "esriFieldTypeString",
+     "alias": "Creator"
+    },
+    {
+     "name": "EditDate",
+     "type": "esriFieldTypeDate",
+     "alias": "EditDate"
+    },
+    {
+     "name": "Editor",
+     "type": "esriFieldTypeString",
+     "alias": "Editor"
+    },
+    {
+     "name": "Shape__Length",
+     "type": "esriFieldTypeDouble",
+     "alias": "Shape__Length"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "name": "Detention Basin",
+   "geometry": "esriGeometryPolygon",
+   "file": "9_detention_basin.geojson",
+   "count_ids": 365,
+   "count_fetched": 365,
+   "last_edit_utc": "2026-11-19",
+   "copyright": "CAI Technologies",
+   "description": "",
+   "fields": [
+    {
+     "name": "OBJECTID",
+     "type": "esriFieldTypeOID",
+     "alias": "OBJECTID"
+    },
+    {
+     "name": "FeatureID",
+     "type": "esriFieldTypeString",
+     "alias": "FeatureID"
+    },
+    {
+     "name": "Type",
+     "type": "esriFieldTypeString",
+     "alias": "Type"
+    },
+    {
+     "name": "Location",
+     "type": "esriFieldTypeString",
+     "alias": "Location"
+    },
+    {
+     "name": "Year_Built",
+     "type": "esriFieldTypeString",
+     "alias": "Year_Built"
+    },
+    {
+     "name": "Year_Accepted",
+     "type": "esriFieldTypeString",
+     "alias": "Year_Accepted"
+    },
+    {
+     "name": "Fencing",
+     "type": "esriFieldTypeString",
+     "alias": "Fencing"
+    },
+    {
+     "name": "Fence_Height",
+     "type": "esriFieldTypeString",
+     "alias": "Fence_Height"
+    },
+    {
+     "name": "Fence_Material",
+     "type": "esriFieldTypeString",
+     "alias": "Fence_Material"
+    },
+    {
+     "name": "Accessibility",
+     "type": "esriFieldTypeString",
+     "alias": "Accessibility"
+    },
+    {
+     "name": "Easement_Access",
+     "type": "esriFieldTypeString",
+     "alias": "Easement_Access"
+    },
+    {
+     "name": "Last_Maintenence",
+     "type": "esriFieldTypeDate",
+     "alias": "Last_Maintenence"
+    },
+    {
+     "name": "ScanImagePath",
+     "type": "esriFieldTypeString",
+     "alias": "ScanImagePath"
+    },
+    {
+     "name": "Comments",
+     "type": "esriFieldTypeString",
+     "alias": "Comments"
+    },
+    {
+     "name": "Priv_Drain",
+     "type": "esriFieldTypeString",
+     "alias": "Priv_Drain"
+    },
+    {
+     "name": "System",
+     "type": "esriFieldTypeString",
+     "alias": "System"
+    },
+    {
+     "name": "CreationDate",
+     "type": "esriFieldTypeDate",
+     "alias": "CreationDate"
+    },
+    {
+     "name": "Creator",
+     "type": "esriFieldTypeString",
+     "alias": "Creator"
+    },
+    {
+     "name": "EditDate",
+     "type": "esriFieldTypeDate",
+     "alias": "EditDate"
+    },
+    {
+     "name": "Editor",
+     "type": "esriFieldTypeString",
+     "alias": "Editor"
+    },
+    {
+     "name": "Shape__Area",
+     "type": "esriFieldTypeDouble",
+     "alias": "Shape__Area"
+    },
+    {
+     "name": "Shape__Length",
+     "type": "esriFieldTypeDouble",
+     "alias": "Shape__Length"
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "name": "Catch Basin",
+   "geometry": "esriGeometryPoint",
+   "file": "15_catch_basin.geojson",
+   "count_ids": 10952,
+   "count_fetched": 10952,
+   "last_edit_utc": "2026-11-19",
+   "copyright": "",
+   "description": "",
+   "fields": [
+    {
+     "name": "FeattureID",
+     "type": "esriFieldTypeString",
+     "alias": "FeattureID"
+    },
+    {
+     "name": "LocSource",
+     "type": "esriFieldTypeString",
+     "alias": "LocSource"
+    },
+    {
+     "name": "RimElevati",
+     "type": "esriFieldTypeString",
+     "alias": "RimElevati"
+    },
+    {
+     "name": "InstallDat",
+     "type": "esriFieldTypeDate",
+     "alias": "InstallDat"
+    },
+    {
+     "name": "StreetName",
+     "type": "esriFieldTypeString",
+     "alias": "StreetName"
+    },
+    {
+     "name": "PlanName",
+     "type": "esriFieldTypeString",
+     "alias": "PlanName"
+    },
+    {
+     "name": "Link_ID",
+     "type": "esriFieldTypeString",
+     "alias": "Link_ID"
+    },
+    {
+     "name": "LifcycleSt",
+     "type": "esriFieldTypeString",
+     "alias": "LifcycleSt"
+    },
+    {
+     "name": "DoubleCB",
+     "type": "esriFieldTypeString",
+     "alias": "DoubleCB"
+    },
+    {
+     "name": "Comments",
+     "type": "esriFieldTypeString",
+     "alias": "Comments"
+    },
+    {
+     "name": "Clean_Area",
+     "type": "esriFieldTypeString",
+     "alias": "Clean_Area"
+    },
+    {
+     "name": "Priv_Drain",
+     "type": "esriFieldTypeString",
+     "alias": "Priv_Drain"
+    },
+    {
+     "name": "Enabled",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "Enabled"
+    },
+    {
+     "name": "created_user",
+     "type": "esriFieldTypeString",
+     "alias": "created_user"
+    },
+    {
+     "name": "created_date",
+     "type": "esriFieldTypeDate",
+     "alias": "created_date"
+    },
+    {
+     "name": "last_edited_user",
+     "type": "esriFieldTypeString",
+     "alias": "last_edited_user"
+    },
+    {
+     "name": "last_edited_date",
+     "type": "esriFieldTypeDate",
+     "alias": "last_edited_date"
+    },
+    {
+     "name": "GlobalID",
+     "type": "esriFieldTypeGlobalID",
+     "alias": "GlobalID"
+    },
+    {
+     "name": "OBJECTID",
+     "type": "esriFieldTypeOID",
+     "alias": "OBJECTID"
+    },
+    {
+     "name": "Critical_Junction",
+     "type": "esriFieldTypeString",
+     "alias": "Critical Junction"
+    }
+   ]
+  },
+  {
+   "id": 83,
+   "name": "Drain Manhole",
+   "geometry": "esriGeometryPoint",
+   "file": "83_drain_manhole.geojson",
+   "count_ids": 5322,
+   "count_fetched": 5322,
+   "last_edit_utc": "2026-11-19",
+   "copyright": "",
+   "description": "",
+   "fields": [
+    {
+     "name": "OBJECTID",
+     "type": "esriFieldTypeOID",
+     "alias": "OBJECTID"
+    },
+    {
+     "name": "FeatureID",
+     "type": "esriFieldTypeString",
+     "alias": "FeatureID"
+    },
+    {
+     "name": "LocSource",
+     "type": "esriFieldTypeString",
+     "alias": "LocSource"
+    },
+    {
+     "name": "InstallDat",
+     "type": "esriFieldTypeDate",
+     "alias": "InstallDat"
+    },
+    {
+     "name": "ManholeTyp",
+     "type": "esriFieldTypeString",
+     "alias": "ManholeTyp"
+    },
+    {
+     "name": "Rim",
+     "type": "esriFieldTypeDouble",
+     "alias": "Rim"
+    },
+    {
+     "name": "StreetName",
+     "type": "esriFieldTypeString",
+     "alias": "StreetName"
+    },
+    {
+     "name": "PlanName",
+     "type": "esriFieldTypeString",
+     "alias": "PlanName"
+    },
+    {
+     "name": "LifeCycleS",
+     "type": "esriFieldTypeString",
+     "alias": "LifeCycleS"
+    },
+    {
+     "name": "Comments",
+     "type": "esriFieldTypeString",
+     "alias": "Comments"
+    },
+    {
+     "name": "Priv_Drain",
+     "type": "esriFieldTypeString",
+     "alias": "Priv_Drain"
+    },
+    {
+     "name": "Enabled",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "Enabled"
+    },
+    {
+     "name": "CADType",
+     "type": "esriFieldTypeString",
+     "alias": "CADType"
+    },
+    {
+     "name": "RefName",
+     "type": "esriFieldTypeString",
+     "alias": "RefName"
+    },
+    {
+     "name": "Junction",
+     "type": "esriFieldTypeString",
+     "alias": "Junction"
+    },
+    {
+     "name": "Catchment_ID",
+     "type": "esriFieldTypeString",
+     "alias": "Catchment_ID"
+    },
+    {
+     "name": "Critical_Junction",
+     "type": "esriFieldTypeString",
+     "alias": "Critical_Junction"
+    },
+    {
+     "name": "GlobalID",
+     "type": "esriFieldTypeGlobalID",
+     "alias": "GlobalID"
+    },
+    {
+     "name": "created_user",
+     "type": "esriFieldTypeString",
+     "alias": "created_user"
+    },
+    {
+     "name": "created_date",
+     "type": "esriFieldTypeDate",
+     "alias": "created_date"
+    },
+    {
+     "name": "last_edited_user",
+     "type": "esriFieldTypeString",
+     "alias": "last_edited_user"
+    },
+    {
+     "name": "last_edited_date",
+     "type": "esriFieldTypeDate",
+     "alias": "last_edited_date"
+    }
+   ]
+  },
+  {
+   "id": 1042,
+   "name": "Sub-Drain",
+   "geometry": "esriGeometryPolyline",
+   "file": "1042_sub_drain.geojson",
+   "count_ids": 74,
+   "count_fetched": 74,
+   "last_edit_utc": "2026-11-19",
+   "copyright": "CAI Technologies",
+   "description": "",
+   "fields": [
+    {
+     "name": "OBJECTID",
+     "type": "esriFieldTypeOID",
+     "alias": "OBJECTID"
+    },
+    {
+     "name": "SHAPE_Leng",
+     "type": "esriFieldTypeDouble",
+     "alias": "SHAPE_Leng"
+    },
+    {
+     "name": "LocSource",
+     "type": "esriFieldTypeString",
+     "alias": "LocSource"
+    },
+    {
+     "name": "InstallDat",
+     "type": "esriFieldTypeDate",
+     "alias": "InstallDat"
+    },
+    {
+     "name": "Diameter",
+     "type": "esriFieldTypeInteger",
+     "alias": "Diameter"
+    },
+    {
+     "name": "Material",
+     "type": "esriFieldTypeString",
+     "alias": "Material"
+    },
+    {
+     "name": "UpstreamIn",
+     "type": "esriFieldTypeDouble",
+     "alias": "UpstreamIn"
+    },
+    {
+     "name": "Downstream",
+     "type": "esriFieldTypeDouble",
+     "alias": "Downstream"
+    },
+    {
+     "name": "Slope",
+     "type": "esriFieldTypeDouble",
+     "alias": "Slope"
+    },
+    {
+     "name": "StreetName",
+     "type": "esriFieldTypeString",
+     "alias": "StreetName"
+    },
+    {
+     "name": "PlanName",
+     "type": "esriFieldTypeString",
+     "alias": "PlanName"
+    },
+    {
+     "name": "Link_ID",
+     "type": "esriFieldTypeString",
+     "alias": "Link_ID"
+    },
+    {
+     "name": "LabelType",
+     "type": "esriFieldTypeString",
+     "alias": "LabelType"
+    },
+    {
+     "name": "Label",
+     "type": "esriFieldTypeString",
+     "alias": "Label"
+    },
+    {
+     "name": "YearLabel",
+     "type": "esriFieldTypeString",
+     "alias": "YearLabel"
+    },
+    {
+     "name": "Comments",
+     "type": "esriFieldTypeString",
+     "alias": "Comments"
+    },
+    {
+     "name": "ScanImagePath",
+     "type": "esriFieldTypeString",
+     "alias": "ScanImagePath"
+    },
+    {
+     "name": "CreationDate",
+     "type": "esriFieldTypeDate",
+     "alias": "CreationDate"
+    },
+    {
+     "name": "Creator",
+     "type": "esriFieldTypeString",
+     "alias": "Creator"
+    },
+    {
+     "name": "EditDate",
+     "type": "esriFieldTypeDate",
+     "alias": "EditDate"
+    },
+    {
+     "name": "Editor",
+     "type": "esriFieldTypeString",
+     "alias": "Editor"
+    },
+    {
+     "name": "Shape__Length",
+     "type": "esriFieldTypeDouble",
+     "alias": "Shape__Length"
+    }
+   ]
+  },
+  {
+   "id": 1047,
+   "name": "Open_Drainage",
+   "geometry": "esriGeometryPolyline",
+   "file": "1047_open_drainage.geojson",
+   "count_ids": 1347,
+   "count_fetched": 1347,
+   "last_edit_utc": "2026-11-19",
+   "copyright": "",
+   "description": "",
+   "fields": [
+    {
+     "name": "OBJECTID",
+     "type": "esriFieldTypeOID",
+     "alias": "OBJECTID"
+    },
+    {
+     "name": "Type",
+     "type": "esriFieldTypeString",
+     "alias": "Type"
+    },
+    {
+     "name": "CreationDate",
+     "type": "esriFieldTypeDate",
+     "alias": "CreationDate"
+    },
+    {
+     "name": "Creator",
+     "type": "esriFieldTypeString",
+     "alias": "Creator"
+    },
+    {
+     "name": "EditDate",
+     "type": "esriFieldTypeDate",
+     "alias": "EditDate"
+    },
+    {
+     "name": "Editor",
+     "type": "esriFieldTypeString",
+     "alias": "Editor"
+    },
+    {
+     "name": "Shape__Length",
+     "type": "esriFieldTypeDouble",
+     "alias": "Shape__Length"
+    }
+   ]
+  },
+  {
+   "id": 1048,
+   "name": "Hydraulic_Vulnerability_Points",
+   "geometry": "esriGeometryPoint",
+   "file": "1048_hydraulic_vulnerability_points.geojson",
+   "count_ids": 162,
+   "count_fetched": 162,
+   "last_edit_utc": "2026-11-19",
+   "copyright": "",
+   "description": "",
+   "fields": [
+    {
+     "name": "OBJECTID",
+     "type": "esriFieldTypeOID",
+     "alias": "OBJECTID"
+    },
+    {
+     "name": "HYDRO_ID",
+     "type": "esriFieldTypeString",
+     "alias": "HYDRO_ID"
+    },
+    {
+     "name": "FEATURE_TYPE",
+     "type": "esriFieldTypeString",
+     "alias": "FEATURE_TYPE"
+    },
+    {
+     "name": "FEATURE_ID",
+     "type": "esriFieldTypeString",
+     "alias": "FEATURE_ID"
+    },
+    {
+     "name": "SIZE",
+     "type": "esriFieldTypeString",
+     "alias": "SIZE"
+    },
+    {
+     "name": "MATERIAL",
+     "type": "esriFieldTypeString",
+     "alias": "MATERIAL"
+    },
+    {
+     "name": "PLAN_NAME",
+     "type": "esriFieldTypeString",
+     "alias": "PLAN_NAME"
+    },
+    {
+     "name": "SCAN_PATH",
+     "type": "esriFieldTypeString",
+     "alias": "SCAN_PATH"
+    },
+    {
+     "name": "PUB_PRIV",
+     "type": "esriFieldTypeString",
+     "alias": "PUB_PRIV"
+    },
+    {
+     "name": "COMMENTS",
+     "type": "esriFieldTypeString",
+     "alias": "COMMENTS"
+    },
+    {
+     "name": "CreationDate",
+     "type": "esriFieldTypeDate",
+     "alias": "CreationDate"
+    },
+    {
+     "name": "Creator",
+     "type": "esriFieldTypeString",
+     "alias": "Creator"
+    },
+    {
+     "name": "EditDate",
+     "type": "esriFieldTypeDate",
+     "alias": "EditDate"
+    },
+    {
+     "name": "Editor",
+     "type": "esriFieldTypeString",
+     "alias": "Editor"
+    }
+   ]
+  }
+ ]
+}
