@@ -1,0 +1,551 @@
+{
+ "town": "gardner",
+ "service": "https://services.arcgis.com/3RiQsDoOeneF0Q0P/arcgis/rest/services/Gardner_Additional_Stormwater_Features/FeatureServer",
+ "downloaded_utc": "2026-11-30T16:05Z",
+ "service_copyright": "",
+ "service_description": "Additional stormwater features for Gardner",
+ "spatial_reference": {
+  "wkid": 26986,
+  "latestWkid": 26986
+ },
+ "access": "public ArcGIS REST query, no token",
+ "layers": [
+  {
+   "id": 0,
+   "name": "Drain Line",
+   "geometry": "esriGeometryPolyline",
+   "file": "0_drain_line.geojson",
+   "count_ids": 4917,
+   "count_fetched": 4917,
+   "last_edit_utc": "2021-04-13",
+   "copyright": "",
+   "description": "",
+   "fields": [
+    {
+     "name": "OBJECTID",
+     "type": "esriFieldTypeOID",
+     "alias": "OBJECTID"
+    },
+    {
+     "name": "Type",
+     "type": "esriFieldTypeString",
+     "alias": "pShape"
+    },
+    {
+     "name": "Material",
+     "type": "esriFieldTypeString",
+     "alias": "Material"
+    },
+    {
+     "name": "Condition",
+     "type": "esriFieldTypeString",
+     "alias": "Condition"
+    },
+    {
+     "name": "FieldVerified",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "FieldVerified"
+    },
+    {
+     "name": "Diameter",
+     "type": "esriFieldTypeDouble",
+     "alias": "width"
+    },
+    {
+     "name": "LengthFT",
+     "type": "esriFieldTypeDouble",
+     "alias": "height"
+    },
+    {
+     "name": "metaGeoSou",
+     "type": "esriFieldTypeString",
+     "alias": "metaGeoSou"
+    },
+    {
+     "name": "metaAttSou",
+     "type": "esriFieldTypeString",
+     "alias": "metaAttSou"
+    },
+    {
+     "name": "LastUpdated",
+     "type": "esriFieldTypeDate",
+     "alias": "LastUpdated"
+    },
+    {
+     "name": "UpdateSource",
+     "type": "esriFieldTypeString",
+     "alias": "UpdateSource"
+    },
+    {
+     "name": "IMAGE",
+     "type": "esriFieldTypeString",
+     "alias": "IMAGE"
+    },
+    {
+     "name": "up_StrMeas",
+     "type": "esriFieldTypeDouble",
+     "alias": "up_StrMeas"
+    },
+    {
+     "name": "dn_StrMeas",
+     "type": "esriFieldTypeDouble",
+     "alias": "dn_StrMeas"
+    },
+    {
+     "name": "Up_StrID",
+     "type": "esriFieldTypeString",
+     "alias": "Up_StrID"
+    },
+    {
+     "name": "dn_StrID",
+     "type": "esriFieldTypeString",
+     "alias": "dn_StrID"
+    },
+    {
+     "name": "reviewed",
+     "type": "esriFieldTypeString",
+     "alias": "reviewed"
+    },
+    {
+     "name": "Assumptions",
+     "type": "esriFieldTypeString",
+     "alias": "Assumptions"
+    },
+    {
+     "name": "Investigate",
+     "type": "esriFieldTypeString",
+     "alias": "Investigate"
+    },
+    {
+     "name": "Outfal",
+     "type": "esriFieldTypeString",
+     "alias": "OUTFALL"
+    },
+    {
+     "name": "PipeID",
+     "type": "esriFieldTypeString",
+     "alias": "PipeID"
+    },
+    {
+     "name": "Upstm_Inv",
+     "type": "esriFieldTypeDouble",
+     "alias": "Upstm_Inv"
+    },
+    {
+     "name": "Upstm_InvSrc",
+     "type": "esriFieldTypeString",
+     "alias": "Upstm_InvSrc"
+    },
+    {
+     "name": "Dwstm_Inv",
+     "type": "esriFieldTypeDouble",
+     "alias": "Dwstm_Inv"
+    },
+    {
+     "name": "Dwstm_InvSrc",
+     "type": "esriFieldTypeString",
+     "alias": "Dwstm_InvSrc"
+    },
+    {
+     "name": "Status",
+     "type": "esriFieldTypeString",
+     "alias": "Status"
+    },
+    {
+     "name": "InstallDate",
+     "type": "esriFieldTypeDate",
+     "alias": "InstallDate"
+    },
+    {
+     "name": "Description",
+     "type": "esriFieldTypeString",
+     "alias": "Description"
+    },
+    {
+     "name": "PlanLength",
+     "type": "esriFieldTypeString",
+     "alias": "PlanLength"
+    },
+    {
+     "name": "LastVisit",
+     "type": "esriFieldTypeDate",
+     "alias": "LastVisit"
+    },
+    {
+     "name": "DiamSource",
+     "type": "esriFieldTypeString",
+     "alias": "DiamSource"
+    },
+    {
+     "name": "Shape__Length",
+     "type": "esriFieldTypeDouble",
+     "alias": "Shape__Length"
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "name": "Structures",
+   "geometry": "esriGeometryPoint",
+   "file": "1_structures.geojson",
+   "count_ids": 5454,
+   "count_fetched": 5454,
+   "last_edit_utc": "2021-04-13",
+   "copyright": "",
+   "description": "",
+   "fields": [
+    {
+     "name": "OBJECTID",
+     "type": "esriFieldTypeOID",
+     "alias": "OBJECTID"
+    },
+    {
+     "name": "Type",
+     "type": "esriFieldTypeString",
+     "alias": "Material"
+    },
+    {
+     "name": "AccessDiameter",
+     "type": "esriFieldTypeDouble",
+     "alias": "Width"
+    },
+    {
+     "name": "AccessType",
+     "type": "esriFieldTypeString",
+     "alias": "AccessType"
+    },
+    {
+     "name": "Condition",
+     "type": "esriFieldTypeString",
+     "alias": "Condition"
+    },
+    {
+     "name": "Notes",
+     "type": "esriFieldTypeString",
+     "alias": "Notes"
+    },
+    {
+     "name": "FieldVerified",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "FieldVerified"
+    },
+    {
+     "name": "Date",
+     "type": "esriFieldTypeDate",
+     "alias": "Date"
+    },
+    {
+     "name": "metaGeoSou",
+     "type": "esriFieldTypeString",
+     "alias": "metaGeoSou"
+    },
+    {
+     "name": "metaAttSou",
+     "type": "esriFieldTypeString",
+     "alias": "metaAttSou"
+    },
+    {
+     "name": "InvertElev",
+     "type": "esriFieldTypeDouble",
+     "alias": "InvertElev"
+    },
+    {
+     "name": "RimElev",
+     "type": "esriFieldTypeDouble",
+     "alias": "RimElev"
+    },
+    {
+     "name": "btmMeasure",
+     "type": "esriFieldTypeDouble",
+     "alias": "btmMeasure"
+    },
+    {
+     "name": "Bottom",
+     "type": "esriFieldTypeDouble",
+     "alias": "Bottom"
+    },
+    {
+     "name": "IMAGE",
+     "type": "esriFieldTypeString",
+     "alias": "IMAGE"
+    },
+    {
+     "name": "STRID",
+     "type": "esriFieldTypeString",
+     "alias": "STRID"
+    },
+    {
+     "name": "ID",
+     "type": "esriFieldTypeString",
+     "alias": "ID"
+    },
+    {
+     "name": "AdjustedToSurvey",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "AdjustedToSurvey"
+    },
+    {
+     "name": "Outfall",
+     "type": "esriFieldTypeString",
+     "alias": "Outfall"
+    },
+    {
+     "name": "Visited",
+     "type": "esriFieldTypeString",
+     "alias": "Visited"
+    },
+    {
+     "name": "Investigated",
+     "type": "esriFieldTypeString",
+     "alias": "Investigated"
+    },
+    {
+     "name": "InvestDate",
+     "type": "esriFieldTypeDate",
+     "alias": "InvestDate"
+    },
+    {
+     "name": "Characteristics",
+     "type": "esriFieldTypeString",
+     "alias": "Characteristics"
+    },
+    {
+     "name": "Owner",
+     "type": "esriFieldTypeString",
+     "alias": "Owner"
+    },
+    {
+     "name": "Status",
+     "type": "esriFieldTypeString",
+     "alias": "Status"
+    },
+    {
+     "name": "OSP",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "OSP"
+    },
+    {
+     "name": "UniqueID",
+     "type": "esriFieldTypeInteger",
+     "alias": "UniqueID"
+    },
+    {
+     "name": "SubBasin",
+     "type": "esriFieldTypeString",
+     "alias": "SubBasin"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "name": "MassDOT_Outfalls",
+   "geometry": "esriGeometryPoint",
+   "file": "2_massdot_outfalls.geojson",
+   "count_ids": 18154,
+   "count_fetched": 18154,
+   "last_edit_utc": "2021-04-13",
+   "copyright": "",
+   "description": "<DIV STYLE=\"text-align:Left;\"><DIV><DIV><P><SPAN>This shapefile contains spatial and attribute information of stormwater outfalls owned by Massachusetts Department of Transportation (MassDOT) within urbanized areas to comply with EPA NPDES MS4 General Permit requirements.</SPAN></P></DIV></DIV></DIV>",
+   "fields": [
+    {
+     "name": "OBJECTID",
+     "type": "esriFieldTypeOID",
+     "alias": "OBJECTID"
+    },
+    {
+     "name": "Material",
+     "type": "esriFieldTypeString",
+     "alias": "Material"
+    },
+    {
+     "name": "AECOM_ID",
+     "type": "esriFieldTypeDouble",
+     "alias": "AECOM_ID"
+    },
+    {
+     "name": "Data_Sourc",
+     "type": "esriFieldTypeString",
+     "alias": "Data_Sourc"
+    },
+    {
+     "name": "Point_Type",
+     "type": "esriFieldTypeString",
+     "alias": "Point_Type"
+    },
+    {
+     "name": "Date_Add",
+     "type": "esriFieldTypeDate",
+     "alias": "Date_Add"
+    },
+    {
+     "name": "Notes",
+     "type": "esriFieldTypeString",
+     "alias": "Notes"
+    },
+    {
+     "name": "Type",
+     "type": "esriFieldTypeString",
+     "alias": "Type"
+    },
+    {
+     "name": "RiseDiam",
+     "type": "esriFieldTypeDouble",
+     "alias": "RiseDiam"
+    },
+    {
+     "name": "SpanDiam",
+     "type": "esriFieldTypeDouble",
+     "alias": "SpanDiam"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "name": "Catch Basin",
+   "geometry": "esriGeometryPoint",
+   "file": "3_catch_basin.geojson",
+   "count_ids": 3285,
+   "count_fetched": 3285,
+   "last_edit_utc": "2021-04-13",
+   "copyright": "",
+   "description": "",
+   "fields": [
+    {
+     "name": "OBJECTID",
+     "type": "esriFieldTypeOID",
+     "alias": "OBJECTID"
+    },
+    {
+     "name": "Type",
+     "type": "esriFieldTypeString",
+     "alias": "Material"
+    },
+    {
+     "name": "AccessDiameter",
+     "type": "esriFieldTypeDouble",
+     "alias": "Width"
+    },
+    {
+     "name": "AccessType",
+     "type": "esriFieldTypeString",
+     "alias": "AccessType"
+    },
+    {
+     "name": "Condition",
+     "type": "esriFieldTypeString",
+     "alias": "Condition"
+    },
+    {
+     "name": "Notes",
+     "type": "esriFieldTypeString",
+     "alias": "Notes"
+    },
+    {
+     "name": "FieldVerified",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "FieldVerified"
+    },
+    {
+     "name": "Date",
+     "type": "esriFieldTypeDate",
+     "alias": "Date"
+    },
+    {
+     "name": "metaGeoSou",
+     "type": "esriFieldTypeString",
+     "alias": "metaGeoSou"
+    },
+    {
+     "name": "metaAttSou",
+     "type": "esriFieldTypeString",
+     "alias": "metaAttSou"
+    },
+    {
+     "name": "InvertElev",
+     "type": "esriFieldTypeDouble",
+     "alias": "InvertElev"
+    },
+    {
+     "name": "RimElev",
+     "type": "esriFieldTypeDouble",
+     "alias": "RimElev"
+    },
+    {
+     "name": "btmMeasure",
+     "type": "esriFieldTypeDouble",
+     "alias": "btmMeasure"
+    },
+    {
+     "name": "Bottom",
+     "type": "esriFieldTypeDouble",
+     "alias": "Bottom"
+    },
+    {
+     "name": "IMAGE",
+     "type": "esriFieldTypeString",
+     "alias": "IMAGE"
+    },
+    {
+     "name": "STRID",
+     "type": "esriFieldTypeString",
+     "alias": "STRID"
+    },
+    {
+     "name": "ID",
+     "type": "esriFieldTypeString",
+     "alias": "ID"
+    },
+    {
+     "name": "AdjustedToSurvey",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "AdjustedToSurvey"
+    },
+    {
+     "name": "Outfall",
+     "type": "esriFieldTypeString",
+     "alias": "Outfall"
+    },
+    {
+     "name": "Visited",
+     "type": "esriFieldTypeString",
+     "alias": "Visited"
+    },
+    {
+     "name": "Investigated",
+     "type": "esriFieldTypeString",
+     "alias": "Investigated"
+    },
+    {
+     "name": "InvestDate",
+     "type": "esriFieldTypeDate",
+     "alias": "InvestDate"
+    },
+    {
+     "name": "Characteristics",
+     "type": "esriFieldTypeString",
+     "alias": "Characteristics"
+    },
+    {
+     "name": "Owner",
+     "type": "esriFieldTypeString",
+     "alias": "Owner"
+    },
+    {
+     "name": "Status",
+     "type": "esriFieldTypeString",
+     "alias": "Status"
+    },
+    {
+     "name": "OSP",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "OSP"
+    },
+    {
+     "name": "SubBasin",
+     "type": "esriFieldTypeString",
+     "alias": "SubBasin"
+    }
+   ]
+  }
+ ]
+}
