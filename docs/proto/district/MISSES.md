@@ -51,7 +51,11 @@ JUL2021-01 and JUL2021-06 are the same location (two reports).
 - So the rain was there; at a road cell the model passes almost none of it on. With CN × 0.88, a cell on HSG A soil with little NLCD
   imperviousness has CN near 32 (initial loss about 100 mm), so even 100 mm gives no runoff; the hourly 2 mm loss takes the rest.
   Roads are paved, but at 20 m the NLCD imperviousness of a road cell is often low (a two-lane road fills a third of a cell).
-- **Not yet known (next readout, no model run):** the imperviousness, soil group and CN of each site cell, to confirm the mechanism.
+- **Site cells (readout `miss_cells_1`, inputs only, `docs/proto/turing/miss_cells/site_cells.json`; 19 of 28 sites read, 9 failed to
+  build inputs):** **11 of 19 road cells have 0 % impervious in NLCD**, and 4 have CN about 32 (HSG A sand × 0.88), so 100 mm gives no
+  runoff. JUL2023-05 (94 % impervious, CN 85) is the other case: a 22 mm burst is mostly taken by the initial loss and the 2 mm/h.
+  Mechanism confirmed for most dry sites: NLCD (30 m) does not see the road. Test pre-registered: `docs/proto/imp/PREREG.md` (1 m
+  C-CAP impervious in place of NLCD, CN × 0.88 kept).
 - Caution: more pavement runoff alone was tested (DCIA, `urban/DCIA.md`) and raised depth at missed sites by ≤ 6 cm on its storms,
   because these sites are not low spots (section 2). Runoff that cannot pond on a slope must be routed somewhere: in reality into the
   drains, which surcharge downstream. So the loss and the drainage questions are linked, and the drainage coupling is the test of both.
