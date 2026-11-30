@@ -19199,7 +19199,7 @@
    "finished": "2026-11-30T08:22:46Z"
   },
   "marl_readout_1": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2614265",
    "kind": "site_readout",
    "env": {
@@ -19208,9 +19208,17 @@
    "sbatch": {},
    "after": [],
    "at": "2026-11-30T14:55:37Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:09"
+   },
+   "finished": "2026-11-30T15:25:36Z"
   }
  },
- "updated": "2026-11-30T14:55:37Z",
+ "updated": "2026-11-30T15:25:36Z",
  "paused": false
 }
