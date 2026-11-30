@@ -39,12 +39,16 @@ if not (st['cpu'] and os.path.exists(exe) and os.path.getmtime(exe) > os.path.ge
 print('CPU build', exe); print(W.probe_sink(exe, False))
 PY
 export LF_EXE=$LF_WORK/build_cpu/lisflood LF_EXE_CUDA=0
+ENGINE=${ENGINE:-simple}; [[ "$ENGINE" =~ ^(simple|swmm)$ ]] || { echo "ENGINE must be simple or swmm"; exit 2; }
+export LF_DRAINNET_ENGINE=$ENGINE
+[ "$ENGINE" = swmm ] && { python -c "import pyswmm" 2>/dev/null || pip install -q pyswmm==2.2.0; python -c "import pyswmm; print('pyswmm', pyswmm.__version__)"; }
 
 NAMES=""
 for C in ${CASES:-ref chunk drain}; do
   unset LF_DRAINNET
   [ "$C" = chunk ] && export LF_DRAINNET=none
   [ "$C" = drain ] && export LF_DRAINNET=$TOWN
+  [ "$C" = drain ] && [ "$ENGINE" = swmm ] && C=drainswmm
   export NAME=mdev_${TOWN}_${STORM}_${C}; export RUN_DIR=runs/${STORM}_proto_${NAME}
   echo "== $NAME (LF_DRAINNET=${LF_DRAINNET:-off})"
   time python sim/colab/w9_lisflood.py
@@ -55,5 +59,5 @@ for C in ${CASES:-ref chunk drain}; do
   [ "$TOWN" = marlborough ] && python proto/marlborough_sites.py turing $NAME || true
   NAMES="$NAMES $NAME"
 done
-[ $(echo $NAMES | wc -w) = 3 ] && python proto/drainage/devcheck.py $NAMES | tail -60 || true
+LAST=$(echo $NAMES | awk '{print $NF}'); [ -d results/mdev_${TOWN}_${STORM}_ref ] && [ -d results/mdev_${TOWN}_${STORM}_chunk ] && python proto/drainage/devcheck.py mdev_${TOWN}_${STORM}_ref mdev_${TOWN}_${STORM}_chunk $LAST | tail -60 || true
 PUBLISH_SLIM=1 bash proto/turing/publish.sh $NAMES

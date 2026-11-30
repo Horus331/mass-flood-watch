@@ -36,7 +36,7 @@ MASS_COL_VOL = 5
 
 
 class Coupler:
-    def __init__(self, N, Z, BOX, RES, chan=None, open_pts=None, inlet_q=None, valid=None, log=print):
+    def __init__(self, N, Z, BOX, RES, chan=None, open_pts=None, inlet_q=None, valid=None, log=print, engine='simple', workdir=None, hours=48):
         x0, y0, x1, y1 = BOX; ny, nx = Z.shape; self.RES, self.A, self.log = RES, RES * RES, log
         self.valid = np.ones((ny, nx), bool) if valid is None else valid
         cell = {}
@@ -86,6 +86,12 @@ class Coupler:
                            outlets_mapped=sum(1 for k in self.net.outlets if nodes[k].get('type') in ('outfall', 'headwall')),
                            outlets_dead_end_near_water=len(to_out), outlets_box_edge=len(edge_out), dead_ends_surcharging=len(self.net.dead_ends),
                            network=self.net.summary())
+        # engine: 'simple' = route.py (option a); 'swmm' = EPA SWMM dynamic wave (option b, swmm_engine.py), same outlets and inlets
+        self.engine = engine; self.eng = None
+        if engine == 'swmm':
+            import swmm_engine as SE
+            self.eng = SE.SwmmEngine({k: nodes[k] for k in keep}, pipes, self.net.outlets, zat, workdir or 'swmm_work', hours=hours)
+        self.counts['engine'] = engine
         # running totals (m3) and the per-node record
         self.T = defaultdict(float); self.first_sur = {}; self.max_sur = defaultdict(float); self.chunks = []
         self.ret = np.zeros((ny, nx), np.float64)            # mm/h to add to the next chunk's rain
@@ -104,7 +110,7 @@ class Coupler:
         tot_plan = sum(plan.values()) * dt
         f = min(1.0, max(0.0, removed_m3 / tot_plan)) if tot_plan > 0 else 0.0
         q_in = {k: q * f for k, q in plan.items()}
-        R = self.net.step(q_in, dt)
+        R = (self.eng or self.net).step(q_in, dt); self.storage_m3 = R.get('storage_m3', 0.0)
         self.ret[:] = 0.0; out_box = 0.0
         for k, q in R['surcharge'].items():
             self.ret[self.cell[k]] += q / self.A * 3.6e6
@@ -123,9 +129,11 @@ class Coupler:
     def report(self):
         T = {k: round(v, 1) for k, v in self.T.items()}
         cap = self.T['captured_m3']; pend = float(self.ret.sum()) / 3.6e6 * self.A * DT     # returned in a chunk that never ran
-        bal = self.T['solver_removed_m3'] - (self.T['surcharge_m3'] + self.T['outfall_m3'])
+        st = getattr(self, 'storage_m3', 0.0)      # water still in the pipes at the end (SWMM); 0 for the simple router
+        bal = self.T['solver_removed_m3'] - (self.T['surcharge_m3'] + self.T['outfall_m3'] + st)
+        err = self.eng.close() if self.eng is not None else None
         first = sorted(self.first_sur.items(), key=lambda kv: kv[1])
-        return dict(counts=self.counts, totals_m3=T, pending_return_m3=round(pend, 1),
+        return dict(counts=self.counts, totals_m3=T, pending_return_m3=round(pend, 1), storage_end_m3=round(st, 1), swmm=err,
                     mass_balance=dict(removed_minus_routed_m3=round(bal, 3), rel=round(abs(bal) / cap, 6) if cap > 0 else 0.0, pass_rule='< 0.01 of captured'),
                     first_overflowing_nodes=[dict(id=k, t_h=round(t / 3600, 3), max_m3s=round(self.max_sur[k], 4), cell=list(self.cell[k])) for k, t in first[:50]],
                     nodes_overflowing=len(first))
@@ -150,7 +158,8 @@ def run_coupled(W, exe, wd, net_json, Z, BOX, RES, rain_hourly, hours, saveint, 
     x0, y0, x1, y1 = BOX; ny, nx = Z.shape
     if saveint % DT: raise SystemExit(f'LF_DRAINNET: LF_SAVEINT {saveint} must be a multiple of the coupling step {DT:g} s')
     N = json.load(open(net_json)) if net_json else dict(nodes=[], pipes=[])     # None: LF_DRAINNET=none, the restarts alone
-    C = Coupler(N, Z, BOX, RES, chan=chan, open_pts=open_pts, valid=valid, log=log)
+    eng = os.environ.get('LF_DRAINNET_ENGINE', 'simple')
+    C = Coupler(N, Z, BOX, RES, chan=chan, open_pts=open_pts, valid=valid, log=log, engine=eng, workdir=os.path.join(wd, 'swmm'), hours=hours + 1)
     log('LF_DRAINNET coupling:', json.dumps(C.counts))
     cdir = f'{wd}/chunk'; rdir = f'{wd}/results'; os.makedirs(rdir, exist_ok=True)
     nch = int(round(hours * 3600 / DT)); h = np.zeros((ny, nx)) if start is None else np.nan_to_num(W.read_asc(f'{wd}/{start}')[0])

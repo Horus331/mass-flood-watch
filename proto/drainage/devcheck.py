@@ -3,7 +3,7 @@ proto/turing/drainnet_dev.slurm.  Reported, not scored; the seven Marlborough si
 
     python proto/drainage/devcheck.py mdev_marlborough_aug2023_ref mdev_marlborough_aug2023_chunk mdev_marlborough_aug2023_drain
 
-Writes results/<ref>/devcheck.md (and prints it):
+Writes results/<drain run>/devcheck.md (and prints it):
   1. the seven sites: segment P (p_depth) and the 40 m max depth, per run
   2. the first 10 overflowing nodes (drain run), with the nearest site within 300 m
   3. closures in the town (P >= 0.5): added and removed, chunk vs ref (restarts alone) and drain vs chunk (the drainage itself), listed
@@ -76,7 +76,7 @@ def main(names):
     for n in names:
         m = load(n, 'flood_meta.json') or {}
         L.append(f"- {n}: solver {m.get('runtime_s')} s, peak wet {m.get('peak_wet_km2')} km2")
-    txt = '\n'.join(L) + '\n'; open(os.path.join(ROOT, 'results', ref, 'devcheck.md'), 'w').write(txt); print(txt)
+    txt = '\n'.join(L) + '\n'; open(os.path.join(ROOT, 'results', drn, 'devcheck.md'), 'w').write(txt); print(txt)
 
 
 if __name__ == '__main__':
