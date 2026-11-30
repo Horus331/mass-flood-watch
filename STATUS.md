@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-11-30T22:59:29Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-11-30T23:29:56Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -613,5 +613,6 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | dm_aug2026_imp_solve | run_storm | completed | 2615146 | 1 / 0 | 2026-11-30T18:57:28Z | 2026-11-30T20:27:56Z |  |
 | dm_aug2026_imp_post | run_storm | completed | 2615147 | 1 / 0 | 2026-11-30T18:57:28Z | 2026-11-30T20:58:08Z |  |
 | fcd3_forecast_d3_2026113018 | forecast_d3 | completed | 2615390 | 8 / 0 | 2026-11-30T19:57:56Z | 2026-11-30T21:28:12Z |  |
-| fcd3_forecast_d3_2026113018_post | forecast_d3 | running | 2615391 | 7 / 0 | 2026-11-30T19:57:56Z |  |  |
+| fcd3_forecast_d3_2026113018_post | forecast_d3 | completed | 2615391 | 8 / 0 | 2026-11-30T19:57:56Z | 2026-11-30T23:29:56Z |  |
 | drainnet_dev_swmm_1 | drainnet_dev | completed | 2615392 | 1 / 0 | 2026-11-30T19:57:56Z | 2026-11-30T21:58:42Z |  |
+| drainnet_dev_swmm_imp_1 |  | rejected |  |  /  | 2026-11-30T23:29:56Z |  | env value of CASES has characters outside [A-Za-z0-9_.,:=/@+%~-] |
