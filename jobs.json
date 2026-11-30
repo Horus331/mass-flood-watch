@@ -13447,6 +13447,17 @@
     "partition": "long",
     "time": "16:00:00"
    }
+  },
+  {
+   "id": "miss_cells_1",
+   "kind": "site_readout",
+   "env": {
+    "NAMES": "miss_cells",
+    "SCRIPT": "site_diag_cells"
+   },
+   "sbatch": {
+    "time": "04:00:00"
+   }
   }
  ],
  "cancel": [
