@@ -7,7 +7,7 @@ Grid = the District 3 run box 128000, 856000, 206000, 946000 (EPSG:26986) at 20 
 requested at 1 m in EPSG:26986 (server-side reprojection, nearest neighbour) and counted per 20 x 20 block: share = pixels of class 2 /
 400 (no-data 0 counts as not impervious).  Output: imp (uint8 %, 4500 x 3900), box, res_m, source, tiles_failed.
 """
-import argparse, io, json, time, concurrent.futures as cf
+import argparse, io, json, os, time, concurrent.futures as cf
 import numpy as np, requests
 from PIL import Image
 
@@ -45,7 +45,7 @@ def main():
             if r0 < 0: c = c[-r0:]; h = min(c.shape[0], ny); r0 = 0
             C[r0:r0 + h, c0:c0 + w] = c[:h, :w]
             if i % 50 == 0: print(i, len(jobs), flush=True)
-    imp = np.round(C / (RES * RES) * 100).astype(np.uint8)
+    imp = np.round(C / (RES * RES) * 100).astype(np.uint8); os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     np.savez_compressed(a.out, imp=imp, box=np.array(BOX, float), res_m=float(RES), tiles_failed=json.dumps(failed),
                         source='Massachusetts C-CAP High-Resolution Land Cover 2016 (1 m), class 2 Impervious; ' + SVC)
     print('done', imp.shape, 'mean %', round(float(imp.mean()), 2), 'failed tiles', len(failed))
