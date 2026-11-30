@@ -73,7 +73,8 @@ class SwmmEngine:
         L += xs; L += ['[COORDINATES]'] + [f'{self.ids[k]} {v["x"]:.2f} {v["y"]:.2f}' for k, v in nodes.items()]
         open(self.inp, 'w').write('\n'.join(L) + '\n')
         self.sim = Simulation(self.inp); self.sim.start(); NN = Nodes(self.sim)
-        self.N = {k: NN[self.ids[k]] for k in nodes}; self.O = {k: NN[o] for k, o in self.oid.items()}; self.L = list(Links(self.sim))
+        by = {n.nodeid: n for n in NN}      # one pass (Nodes[...] scans the list each time: 199 s on Marlborough)
+        self.N = {k: by[self.ids[k]] for k in nodes}; self.O = {k: by[o] for k, o in self.oid.items()}; self.L = list(Links(self.sim))
         self.prev_flood = defaultdict(float); self.prev_out = defaultdict(float); self.prev_vol = self._volume(); self.t = 0.0
 
     def _volume(self):     # water in the network: junctions + conduits
