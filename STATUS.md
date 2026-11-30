@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-11-30T20:27:57Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-11-30T20:58:08Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -605,13 +605,13 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | dm_sep2022_imp_solve | run_storm | completed | 2615138 | 1 / 0 | 2026-11-30T18:57:28Z | 2026-11-30T19:57:56Z |  |
 | dm_sep2022_imp_post | run_storm | completed | 2615139 | 1 / 0 | 2026-11-30T18:57:28Z | 2026-11-30T20:27:56Z |  |
 | dm_jul2023_imp_solve | run_storm | completed | 2615140 | 1 / 0 | 2026-11-30T18:57:28Z | 2026-11-30T20:27:56Z |  |
-| dm_jul2023_imp_post | run_storm | running | 2615141 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
+| dm_jul2023_imp_post | run_storm | completed | 2615141 | 1 / 0 | 2026-11-30T18:57:28Z | 2026-11-30T20:58:08Z |  |
 | dm_aug2023_imp_solve | run_storm | completed | 2615142 | 1 / 0 | 2026-11-30T18:57:28Z | 2026-11-30T20:27:56Z |  |
-| dm_aug2023_imp_post | run_storm | running | 2615143 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
+| dm_aug2023_imp_post | run_storm | completed | 2615143 | 1 / 0 | 2026-11-30T18:57:28Z | 2026-11-30T20:58:08Z |  |
 | dm_aug2023b_imp_solve | run_storm | completed | 2615144 | 1 / 0 | 2026-11-30T18:57:28Z | 2026-11-30T20:27:56Z |  |
-| dm_aug2023b_imp_post | run_storm | running | 2615145 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
+| dm_aug2023b_imp_post | run_storm | completed | 2615145 | 1 / 0 | 2026-11-30T18:57:28Z | 2026-11-30T20:58:08Z |  |
 | dm_aug2026_imp_solve | run_storm | completed | 2615146 | 1 / 0 | 2026-11-30T18:57:28Z | 2026-11-30T20:27:56Z |  |
-| dm_aug2026_imp_post | run_storm | running | 2615147 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
-| fcd3_forecast_d3_2026113018 | forecast_d3 | running | 2615390 | 0 / 0 | 2026-11-30T19:57:56Z |  |  |
-| fcd3_forecast_d3_2026113018_post | forecast_d3 | pending | 2615391 | 0 / 0 | 2026-11-30T19:57:56Z |  |  |
+| dm_aug2026_imp_post | run_storm | completed | 2615147 | 1 / 0 | 2026-11-30T18:57:28Z | 2026-11-30T20:58:08Z |  |
+| fcd3_forecast_d3_2026113018 | forecast_d3 | running | 2615390 | 7 / 0 | 2026-11-30T19:57:56Z |  |  |
+| fcd3_forecast_d3_2026113018_post | forecast_d3 | running | 2615391 | 0 / 0 | 2026-11-30T19:57:56Z |  |  |
 | drainnet_dev_swmm_1 | drainnet_dev | running | 2615392 | 0 / 0 | 2026-11-30T19:57:56Z |  |  |
