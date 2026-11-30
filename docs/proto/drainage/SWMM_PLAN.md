@@ -138,3 +138,19 @@ seven city sites are not a test. Reported, not scored:
 
   All compared with the deployed model on the same storm.
 - **Live:** only after a pass, screenshots and Mo's yes. The map then shows where pipes are modelled.
+
+## 7. Build log (30 Nov)
+- **Networks built** (`proto/drainage/network.py`; QA in `NETWORK_<town>.md`):
+  - Marlborough: 16,006 pipes, 367 km, 95 % of pipe ends by structure id.
+  - Fitchburg: 7,763 pipes, 194 km.
+- **Routing module (a)** `proto/drainage/route.py` (selftest passes):
+  - Manning capacities by material (HEC-22 n)
+  - loops broken
+  - surcharge where inflow exceeds capacity
+  - balance exact
+- **Before any run (fixed now, not tuned):**
+  - **Slopes:** 76 % (Marlborough) and 99 % (Fitchburg) of pipes have no slope in the layer. They are filled from the run's own lidar
+    ground at the two pipe ends (rim − 1.2 m cover), floor 0.5 %, in the coupling step.
+  - **Dead ends:** 785 (Marlborough) and 827 (Fitchburg) pipe ends lead nowhere in the layer. A dead end counts as an outlet when it lies
+    within 10 m of the city's open-drainage lines, a culvert, or a mapped channel cell of the run. Otherwise it is a surcharge point, as
+    in the layer. The counts of each are reported.
