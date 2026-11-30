@@ -1340,6 +1340,12 @@ def main():
     if INLETS_ON and DRAINS_ON: raise SystemExit('LF_INLETS and LF_DRAINS / LF_DRAIN_DESIGN both write the infilfile sink: use one')
     if INLETS_ON and want_cuda and os.environ.get('LF_DRAIN_ALLOW_CUDA', '0') != '1': want_cuda = False; log('CPU build: the LF_INLETS sink is run-tested on the CPU solver only')
     # ---- LF_INLETS (end) ----
+    # ---- LF_DRAINNET (begin; proto/drainage/couple.py, docs/proto/drainage/SWMM_PLAN.md option (a)): mapped pipe network, chunked solver ----
+    DRAINNET = os.environ.get('LF_DRAINNET', '').strip(); DRAINNET_REP = None
+    if DRAINNET:
+        if INLETS_ON or DRAINS_ON: raise SystemExit('LF_DRAINNET replaces LF_INLETS / LF_DRAINS (all write the infilfile sink): use one')
+        if want_cuda: want_cuda = False; log('CPU build: LF_DRAINNET uses the patched infilfile sink, run-tested on the CPU solver only')
+    # ---- LF_DRAINNET (end) ----
     log(f'w9 LISFLOOD-FP benchmark: {run_name} box {BOX} res {RES} m, {S["hours"]} h from {S["t0"]}; GPU {gpu}, nvcc {shutil.which("nvcc")}')
     # 1. get + build
     tb = time.time()
@@ -1513,6 +1519,21 @@ def main():
         run_s = float(json.load(open(STAGEF))['run_s']); out = open(f'{wd}/lisflood_stdout.txt').read() if os.path.exists(f'{wd}/lisflood_stdout.txt') else ''
         log(f'LF_STAGE=post: solver results of the solve stage ({run_s:.0f}s)')
         if DRAINS is not None and os.path.exists(f'{wd}/drains.asc'): os.remove(f'{wd}/drains.asc')
+    elif DRAINNET:     # LF_DRAINNET: the same run in DT chunks with the drain network between them (proto/drainage/couple.py)
+        if I['SGC'] or SUBR or infil_mmh > 0 or P.get('convention') != 'forward' or is_cuda:
+            raise SystemExit('LF_DRAINNET needs the CPU acceleration solver, LF_INFIL_MODE=rain (LF_PARITY=1), forward hourly rain and no LF_RAIN_DT')
+        npth_ = os.environ.get('LF_DRAINNET_FILE') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'data', 'drainage', DRAINNET, 'network.json')
+        pr_ = probe_sink(exe, is_cuda)
+        if abs(pr_['volume_ratio'] - 1) > 0.05: raise SystemExit(f'LF_DRAINNET: this LISFLOOD-FP build ignores the infilfile sink (probe {pr_}); rebuild it')
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'proto', 'drainage')); import couple
+        t_ = time.time()
+        DRAINNET_REP = couple.run_coupled(sys.modules[__name__], exe, wd, npth_, I['Z_RAW'], BOX, RES, RAIN_LF, S['hours'], SAVEINT,
+                                          dict(cuda=False, manning='n.asc', bci='run.bci', initial_tstep=INIT_TSTEP, extra=extra),
+                                          chan=I['water'] | I['chan'], valid=MSK, flips=(P['flip_y'], P['flip_x']),
+                                          scale=(scale if abs(scale - 1) > 0.2 else 1.0), start=start, log=log)
+        DRAINNET_REP.update(town=DRAINNET, network=os.path.relpath(npth_), probe=pr_); run_s = time.time() - t_; out = ''
+        log(f'LF_DRAINNET: {DRAINNET_REP["chunks"]} chunks in {run_s:.0f}s; ' + json.dumps(DRAINNET_REP['totals_m3']))
+        if DRAINNET_REP.get('failed'): raise SystemExit(f"LF_DRAINNET: {DRAINNET_REP['failed']} failed: {json.dumps(DRAINNET_REP['mass_balance'])}")
     else:
         try: run_s, out = run_lisflood(exe, wd, 'run.par'); log(f'LISFLOOD-FP run {run_s:.0f}s'); log(out[-1200:])
         finally:
@@ -1646,6 +1667,9 @@ def main():
                 forecast=dict(source='hrrr', issued=S['hrrr_init'] + 'Z', forecast_hours=S['hrrr_hours'], run_hours=S['hours'], spinup_h=int(S.get('spinup_h') or 0)) if S.get('rain_src') == 'hrrr' else None)
     if SUBR: meta['inputs']['rain_subhourly'] = SUBR
     if INLETS: meta['inputs']['inlets'] = INLETS     # LF_INLETS (aggregate report only)
+    if DRAINNET_REP is not None:     # LF_DRAINNET: aggregate in meta, node list in its own file
+        meta['inputs']['drainnet'] = {k: v for k, v in DRAINNET_REP.items() if k not in ('first_overflowing_nodes',)}
+        json.dump(DRAINNET_REP, open(f'{OUT}/drainnet.json', 'w'), indent=1, default=str)
     if I.get('rain_products'):     # MRMS product per hour (AWS Pass2, or the IEM mtarchive fallback before Oct 2020)
         cnt_ = {}
         for v_ in I['rain_products'].values(): cnt_[v_] = cnt_.get(v_, 0) + 1
