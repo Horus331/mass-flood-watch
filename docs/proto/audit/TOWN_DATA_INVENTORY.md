@@ -70,3 +70,26 @@ The label, hotspot and condition sources come in v2.
 - Request the storm drain pipes, catch basins, manholes and outfalls layers, citywide, any GIS format, for research use, with the same
   terms as above.
 - Use alongside the 311 public-records request already drafted.
+
+## v2 (30 Nov): flood-prone road lists, hazard plans and MVP reports (priority towns)
+- **Format:** PDFs (text). Extraction is by hand and goes in its own step.
+- **Use:**
+  - a static prior or weak label (the "locally identified flood areas" tables)
+  - dated stories as storm labels, where a date is given
+- **Not opened yet;** listed with exact links so the labels step can start from them.
+
+| Town | Source | Link | Notes |
+|---|---|---|---|
+| Worcester | Hazard Mitigation Plan update (CMRPC) | https://www.worcesterma.gov/communications/document-center/worcester-hazard-mitigation-plan-update.pdf | also Drainage & Green Infrastructure Master Plan, exec. summary 28 Feb 2025: https://www.worcesterma.gov/sustainability-resilience/document-center/drainage-green-infrastructure-master-plan-executive-summary-2025-02-28.pdf ; MVP report https://www.mass.gov/doc/worcester-report/download |
+| Leominster | City Hazard Mitigation Plan | https://www.mass.gov/doc/city-of-leominster-hazard-mitigation-plan/download | Woodwell Climate Risk Assessment 2025 (flood model, not labels): https://www.woodwellclimate.org/wp-content/uploads/2026/01/Woodwell-Climate-Risk-Assessment-Leominster-MA-2025.pdf |
+| Fitchburg | combined HMP + MVP (draft final) | https://www.fitchburgma.gov/DocumentCenter/View/13697/Fitchburg-HMP-MVP_Draft-Final_Combined | also https://www.fitchburgma.gov/DocumentCenter/View/7566 ; Blue/Green Fitchburg downtown plan |
+| Marlborough | Hazard Mitigation Plan (MAPC) | https://www.mapc.org/resource-library/marlborough-hmp/ | MVP report https://www.mass.gov/doc/marlborough-report/download |
+| Lunenburg | Local HMP 2025 (NVDA host) | https://nvda.net/hmp-plans/LunenburgLHMP2025.pdf | MVP https://www.mass.gov/doc/lunenburg-report/download |
+| Westminster | HMP June 2021 | https://www.westminster-ma.gov/sites/g/files/vyhlif1431/f/news/westminster_hazard_mitigation_plan_-_june_2021.pdf | |
+| Princeton | HMP narrative (CMRPC) | https://cmrpc.org/wp-content/uploads/2024/02/Princeton-MA-Hazard-Mitigation-Plan-Narrative.pdf | |
+| Northbridge | MVP 2017–18 (with Grafton, Millbury) | https://www.mass.gov/doc/2017-2018-mvp-planning-grant-report-northbridge-grafton-millbury/download | |
+| Framingham | HMP (town document center) | https://www.framinghamma.gov/DocumentCenter/View/49175 | |
+| Montachusett region (Lancaster, Sterling and others) | Montachusett Region HMP May 2016 | https://www.townsendma.gov/sites/g/files/vyhlif1331/f/news/montachusett_region_hazard_mitigation_plan_may_2016.pdf | older; per-town tables |
+| Statewide index | FEMA-approved local and regional HMPs (list) | https://www.mass.gov/doc/massachusetts-fema-approved-local-and-regional-multi-hazard-mitigation-plans-1/download | used to find each District town's current plan |
+
+Hudson, Bellingham, Sterling and Lancaster plans are not located yet (v3, with the rest of the District).
