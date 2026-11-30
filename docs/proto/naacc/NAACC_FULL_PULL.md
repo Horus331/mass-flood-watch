@@ -16,6 +16,9 @@ Collaborative). **Data collection only.** Nothing in the model changed; the copy
   Commercial St (Fitchburg, North Nashua River) has no record at all.
 - **The list also counted one culvert twice:** #1 Dewey Street and #7 (unnamed road, Fitchburg) are the same crossing. That crossing
   has a 2025 condition score of 0.1 on NAACC's 0–1 scale (0 = worst). "OK" in our table came from a different field.
+- **The cause was a bug in our own merge step:** NAACC latitudes were rounded to 0.001° (up to 68 m off), so the join to our crossings
+  failed or picked the wrong one, and extra culverts were added. It is fixed in the code. The corrected crossing set is under a
+  pre-registered test before it can go live (section 4b).
 - **The CMRPC hub holds the same NAACC data,** older (to 9 Oct) and with fewer fields. It adds one thing: 8,364 crossing locations in
   District 3 towns that **nobody has assessed yet**. That is a ready list of where condition data is missing.
 
@@ -87,6 +90,24 @@ The ranking itself (water over the road when blocked) is unaffected. Two fields 
 
 For example, Dewey Street is "OK" on the first and 0.1 on the second.
 
+## 4b. The cause, found while re-checking: a rounding bug in our NAACC merge
+`proto/naacc_merge.py` rounded every NAACC latitude to 0.001°. That put each survey up to 68 m from its true point (median 16 m;
+the crossing code holds the exact position). The 40 m join then failed or picked the wrong crossing, and failed surveys were added as
+extra culverts. The join also ran in file order rather than nearest-first, which is how #1 and #7 became the same culvert twice.
+
+**Fixed in the code (30 Nov).** A corrected crossing set (`docs/network/crossings_all_v2.json`) was rebuilt from the pre-NAACC inventory
+and this pull. In the District 3 box:
+- appended NAACC culverts: 1,343 → 884
+- crossings with a NAACC link: 3,144 → 3,242
+
+The live model still uses the old set. The corrected set changes where the solver opens culverts, so it goes through a pre-registered
+no-harm test first (`PREREG_XV2.md`, 9 District radar runs queued on Turing).
+
+**Inspection list re-issued:** `docs/proto/phase1/INSPECTION_V2.md`. Same ranking, NAACC linked by exact position, one row per culvert.
+- 5 of 10 now carry a condition: Dewey St score 0.1, Tisdale St 1.0, and Ball Hill Rd, Lakeview Dr and Pleasant St rated "Poor".
+- 4 have a 2025 survey with no condition value.
+- Only Commercial St has no record.
+
 ## 5. CMRPC culvert hub (https://culverts-cmrpc.hub.arcgis.com/, owner `trans_cmrpc`)
 - **Two public feature services (layers last edited 16 Oct 2026):**
   - `Culverts_in_CMMPO_Region` (5,535 points: the set the brief refers to)
@@ -101,9 +122,9 @@ For example, Dewey Street is "OK" on the first and 0.1 on the second.
 - **Also on the hub:** town culvert assessment reports and dashboards (Blackstone 2025–26, Berlin 2024, Boylston 2024, Sturbridge
   2023, West Brookfield 2021).
 
-## 6. Not done (needs Mo)
-- **The swap is not done:** the new snapshot is not swapped into the model.
-- **Inspection list correction:** it needs a fixed linking rule first. Proposal: an inventory crossing takes the NAACC record within
-  40 m, as `naacc_merge.py` already does for the closure rule. It would also merge the duplicate #1/#7. Only after that is the
-  table re-issued.
-- **Photos are not copied:** the photos are linked, not copied.
+## 6. Decided and done (Mo, 12:23 ET: "do your tests, judge, do what is right")
+- **Inspection list re-issued** (readout only): `INSPECTION_V2.md`.
+- **Merge bug fixed in the code; corrected crossing set built.** It is **not live**: the no-harm test is queued (`PREREG_XV2.md`). It
+  goes live only after a pass, screenshots and Mo's yes.
+- **The 30 Nov snapshot is not swapped in separately.** The corrected set already uses it, and the test covers both.
+- **Photos are linked, not copied.**
