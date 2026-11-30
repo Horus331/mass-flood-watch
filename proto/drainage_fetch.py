@@ -14,10 +14,11 @@ import requests
 UA = {'User-Agent': 'MassFloodWatch research (WPI); public data download'}
 
 
-def get(url, **p):
+def get(url, post=False, **p):
     for k in range(5):
         try:
-            r = requests.get(url, params=p, headers=UA, timeout=120); r.raise_for_status(); j = r.json()
+            r = (requests.post(url, data=p, headers=UA, timeout=180) if post else requests.get(url, params=p, headers=UA, timeout=120))
+            r.raise_for_status(); j = r.json()
             if 'error' in j: raise RuntimeError(j['error'])
             return j
         except Exception as e:
@@ -32,7 +33,7 @@ def fetch_layer(svc, lid):
     step = min(int(meta.get('maxRecordCount') or 1000), 1000); feats = []
     for i in range(0, len(allids), step):
         chunk = allids[i:i + step]
-        j = get(f'{svc}/{lid}/query', objectIds=','.join(map(str, chunk)), outFields='*', outSR=4326, f='geojson')
+        j = get(f'{svc}/{lid}/query', post=True, objectIds=','.join(map(str, chunk)), outFields='*', outSR=4326, f='geojson')   # POST: long id lists
         feats += j.get('features', [])
     return meta, oid, allids, feats
 
@@ -42,7 +43,7 @@ def main():
     ap.add_argument('--layers', required=True); ap.add_argument('--out', required=True); a = ap.parse_args()
     svc = a.service.rstrip('/'); os.makedirs(a.out, exist_ok=True)
     root = get(svc, f='json')
-    prov = dict(town=a.town, service=svc, downloaded_utc=dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'),
+    prov = dict(town=a.town, service=svc, downloaded_utc=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),
                 service_copyright=root.get('copyrightText'), service_description=root.get('serviceDescription'),
                 spatial_reference=root.get('spatialReference'), access='public ArcGIS REST query, no token', layers=[])
     for lid in [int(x) for x in a.layers.split(',') if x.strip()]:
@@ -52,7 +53,7 @@ def main():
         json.dump(dict(type='FeatureCollection', features=feats), open(os.path.join(a.out, fn), 'w'), separators=(',', ':'))
         le = (meta.get('editingInfo') or {}).get('lastEditDate')
         prov['layers'].append(dict(id=lid, name=meta.get('name'), geometry=meta.get('geometryType'), file=fn, count_ids=len(allids),
-                                   count_fetched=len(feats), last_edit_utc=dt.datetime.utcfromtimestamp(le / 1000).strftime('%Y-%m-%d') if le else None,
+                                   count_fetched=len(feats), last_edit_utc=dt.datetime.fromtimestamp(le / 1000, dt.timezone.utc).strftime('%Y-%m-%d') if le else None,
                                    copyright=meta.get('copyrightText'), description=meta.get('description'),
                                    fields=[dict(name=f['name'], type=f['type'], alias=f.get('alias')) for f in meta.get('fields', [])]))
         print(lid, meta.get('name'), len(feats), 'of', len(allids))
