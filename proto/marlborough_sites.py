@@ -236,38 +236,55 @@ def cmd_score():
 
 def cmd_figure():
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
     props, lines = load_graph(); S = json.load(open(os.path.join(D, 'sites.json')))['sites']
-    B = json.load(open(os.path.join(D, 'baseline.json')))['dm_aug2023_ref']
+    B = json.load(open(os.path.join(D, 'baseline.json')))['dm_aug2023_ref']; rows = {r['id']: r for r in B['rows']}
     seg = json.load(open(os.path.join(ROOT, 'docs', 'proto', 'turing', 'dm_aug2023_ref', 'seg.json'))); P = dict(zip(seg['inbox'], seg['p_depth']))
     town = [i for i, t in enumerate(props['town']) if t == TOWN]
     xs = [q[0] for i in town for q in lines[i]]; ys = [q[1] for i in town for q in lines[i]]
-    fig, ax = plt.subplots(figsize=(10, 8.2), dpi=200)
-    for i in town:
-        L = lines[i]; p = P.get(i) or 0
-        col, lw, z = ('#c8c8c8', 0.7, 1) if p < 0.1 else ('#f2a93b', 1.6, 3) if p < CLOSE_P else ('#c0392b', 2.4, 4)
-        ax.plot([q[0] for q in L], [q[1] for q in L], color=col, lw=lw, zorder=z, solid_capstyle='round')
-    rows = {r['id']: r for r in B['rows']}
-    for s in S:
-        x, y = xy(s['lon'], s['lat']); r = rows[s['id']]
-        mk = '^' if s['kind'] == 'culvert' else 'o'
-        ax.scatter([x], [y], marker=mk, s=120, facecolor='#c0392b' if r['caught'] else 'white', edgecolor='#1a1a1a', lw=1.4, zorder=6)
-        ax.annotate(s['id'], (x, y), xytext=(7, 6), textcoords='offset points', fontsize=9, fontweight='bold', zorder=7)
-    ax.set_xlim(min(xs) - 300, max(xs) + 300); ax.set_ylim(min(ys) - 300, max(ys) + 300); ax.set_aspect('equal'); ax.axis('off')
-    from matplotlib.lines import Line2D
-    h = [Line2D([], [], color='#c0392b', lw=2.4, label='Road closed in the model (P ≥ 0.5)'),
-         Line2D([], [], color='#f2a93b', lw=1.6, label='Water on the road, below the closure level (0.1 ≤ P < 0.5)'),
-         Line2D([], [], color='#c8c8c8', lw=0.8, label='Other roads'),
-         Line2D([], [], marker='^', ls='', mfc='white', mec='#1a1a1a', ms=9, label='City-reported site: culvert crossing (Mowry Brook)'),
-         Line2D([], [], marker='o', ls='', mfc='white', mec='#1a1a1a', ms=9, label='City-reported site: storm-drain surcharge'),
-         Line2D([], [], marker='o', ls='', mfc='#c0392b', mec='#1a1a1a', ms=9, label='Filled marker = model closes a road at the site')]
-    ax.legend(handles=h, loc='lower left', fontsize=8, frameon=True, framealpha=0.95)
-    sb = 1000; x0, y0 = max(xs) - sb - 200, min(ys) - 150
+
+    def draw(ax, lab_off, ms=110, fs=9):
+        for i in town:
+            L = lines[i]; p = P.get(i) or 0
+            col, lw, z = ('#c8c8c8', 0.7, 1) if p < 0.1 else ('#f2a93b', 1.8, 3) if p < CLOSE_P else ('#c0392b', 2.6, 4)
+            ax.plot([q[0] for q in L], [q[1] for q in L], color=col, lw=lw, zorder=z, solid_capstyle='round')
+        for s in S:
+            x, y = xy(s['lon'], s['lat']); r = rows[s['id']]
+            ax.scatter([x], [y], marker='^' if s['kind'] == 'culvert' else 'o', s=ms, facecolor='#c0392b' if r['caught'] else 'white',
+                       edgecolor='#1a1a1a', lw=1.4, zorder=6)
+            if s['id'] in lab_off:
+                ax.annotate(s['id'], (x, y), xytext=lab_off[s['id']], textcoords='offset points', fontsize=fs, fontweight='bold', zorder=7,
+                            ha='center', va='center')
+        ax.set_aspect('equal'); ax.set_xticks([]); ax.set_yticks([])
+
+    fig = plt.figure(figsize=(11, 8.6), dpi=200)
+    ax = fig.add_axes([0.01, 0.17, 0.66, 0.76]); draw(ax, {'M4': (0, 13), 'M5': (0, 13), 'M7': (0, -14)})
+    ax.set_xlim(min(xs) - 300, max(xs) + 300); ax.set_ylim(min(ys) - 300, max(ys) + 300)
+    for sp in ax.spines.values(): sp.set_visible(False)
+    E = [xy(s['lon'], s['lat']) for s in S if s['id'] in ('M1', 'M2', 'M3', 'M6')]
+    ex0, ex1 = min(q[0] for q in E) - 350, max(q[0] for q in E) + 350; ey0, ey1 = min(q[1] for q in E) - 300, max(q[1] for q in E) + 300
+    ax.plot([ex0, ex1, ex1, ex0, ex0], [ey0, ey0, ey1, ey1, ey0], color='#444', lw=0.8, ls='--', zorder=8)
+    ax.annotate('inset', ((ex0 + ex1) / 2, ey1), xytext=(0, 6), textcoords='offset points', ha='center', fontsize=7.5, color='#444')
+    ai = fig.add_axes([0.69, 0.42, 0.30, 0.48]); draw(ai, {'M1': (-12, 9), 'M2': (12, 9), 'M3': (-13, -9), 'M6': (13, -9)}, ms=150, fs=10)
+    ai.set_xlim(ex0, ex1); ai.set_ylim(ey0, ey1)
+    for sp in ai.spines.values(): sp.set_color('#444'); sp.set_linestyle('--'); sp.set_linewidth(0.8)
+    ai.set_title('Mowry Brook crossings and Farm Road', fontsize=8.5)
+    sb = 1000; x0, y0 = max(xs) - sb, min(ys) - 150
     ax.plot([x0, x0 + sb], [y0, y0], color='k', lw=2); ax.text(x0 + sb / 2, y0 + 90, '1 km', ha='center', fontsize=8)
-    ax.set_title('Marlborough, storm of 8 August 2023: model road closures (observed radar rain) and the seven city-reported flood sites',
-                 fontsize=10, loc='left')
-    fig.text(0.01, 0.01, 'Mass Flood Watch model (LISFLOOD-FP, 20 m grid, MRMS radar rain). Sites: City of Marlborough Engineering, Nov 2026. '
-             'Roads: OpenStreetMap.', fontsize=6.5, color='#555')
-    os.makedirs(os.path.join(D, 'fig'), exist_ok=True); fig.savefig(os.path.join(D, 'fig', 'marlborough_aug2023.png'), bbox_inches='tight'); print('figure written')
+    h = [Line2D([], [], color='#c0392b', lw=2.6, label='Road closed in the model (P ≥ 0.5): none in Marlborough'),
+         Line2D([], [], color='#f2a93b', lw=1.8, label='Water on the road below the closure level (0.1 ≤ P < 0.5)'),
+         Line2D([], [], color='#c8c8c8', lw=0.8, label='Other roads'),
+         Line2D([], [], marker='^', ls='', mfc='white', mec='#1a1a1a', ms=9, label='Reported: culvert crossing over Mowry Brook'),
+         Line2D([], [], marker='o', ls='', mfc='white', mec='#1a1a1a', ms=9, label='Reported: storm-drain surcharge')]
+    fig.legend(handles=h, loc='lower left', bbox_to_anchor=(0.02, 0.03), fontsize=8.5, frameon=False, ncol=2)
+    key = ['M1 Phelps Rd culvert', 'M2 Royce Rd culvert', 'M3 Farm Rd culvert', 'M4 Ripley Rd at McGee Ave',
+           'M5 Hildreth St near Cook Ln', 'M6 Farm Rd at Country Ln', 'M7 Maple St south of Framingham Rd']
+    fig.text(0.70, 0.36, '\n'.join(key), fontsize=8.5, va='top', linespacing=1.6)
+    fig.suptitle('Marlborough, storm of 8 August 2023: model result on observed radar rain and the seven reported flood sites',
+                 fontsize=11, x=0.02, ha='left', y=0.975)
+    fig.text(0.02, 0.005, 'Model: Mass Flood Watch (LISFLOOD-FP, 20 m grid, NOAA MRMS radar rain; storm-drain network not represented). '
+             'Sites: City of Marlborough Engineering, 30 Nov 2026. Roads: OpenStreetMap.', fontsize=7, color='#555')
+    os.makedirs(os.path.join(D, 'fig'), exist_ok=True); fig.savefig(os.path.join(D, 'fig', 'marlborough_aug2023.png')); print('figure written')
 
 
 def cmd_selftest():
