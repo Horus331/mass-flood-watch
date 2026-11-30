@@ -1,0 +1,1802 @@
+{
+ "town": "westborough",
+ "service": "https://services3.arcgis.com/9eghs4bJoZAGYedu/arcgis/rest/services/Stormwater_layers/FeatureServer",
+ "downloaded_utc": "2026-11-30T15:49Z",
+ "service_copyright": "",
+ "service_description": "",
+ "spatial_reference": {
+  "wkid": 102100,
+  "latestWkid": 3857
+ },
+ "access": "public ArcGIS REST query, no token",
+ "layers": [
+  {
+   "id": 6,
+   "name": "Gravity Drains",
+   "geometry": "esriGeometryPolyline",
+   "file": "6_gravity_drains.geojson",
+   "count_ids": 4320,
+   "count_fetched": 4320,
+   "last_edit_utc": "2026-11-30",
+   "copyright": "",
+   "description": "",
+   "fields": [
+    {
+     "name": "OBJECTID",
+     "type": "esriFieldTypeOID",
+     "alias": "OBJECTID"
+    },
+    {
+     "name": "p_id",
+     "type": "esriFieldTypeString",
+     "alias": "ID "
+    },
+    {
+     "name": "p_facilityid",
+     "type": "esriFieldTypeString",
+     "alias": "Facility ID"
+    },
+    {
+     "name": "p_pipetype",
+     "type": "esriFieldTypeString",
+     "alias": "Drain Pipe Type"
+    },
+    {
+     "name": "p_pip_typ_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Pipe Type (if Other)"
+    },
+    {
+     "name": "p_pipeshape",
+     "type": "esriFieldTypeString",
+     "alias": "Pipe Shape"
+    },
+    {
+     "name": "p_pip_shp_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Pipe Shape (if Other)"
+    },
+    {
+     "name": "p_diameter",
+     "type": "esriFieldTypeString",
+     "alias": "Diameter"
+    },
+    {
+     "name": "p_pipeheight",
+     "type": "esriFieldTypeString",
+     "alias": "Pipe Height"
+    },
+    {
+     "name": "p_pipewidth",
+     "type": "esriFieldTypeString",
+     "alias": "Pipe Width"
+    },
+    {
+     "name": "p_material",
+     "type": "esriFieldTypeString",
+     "alias": "Material"
+    },
+    {
+     "name": "p_mater_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Material (if Other)"
+    },
+    {
+     "name": "p_locdesc",
+     "type": "esriFieldTypeString",
+     "alias": "Location Description"
+    },
+    {
+     "name": "p_ownedby",
+     "type": "esriFieldTypeString",
+     "alias": "Owned By"
+    },
+    {
+     "name": "p_legacy_id",
+     "type": "esriFieldTypeString",
+     "alias": "Legacy ID"
+    },
+    {
+     "name": "p_fr_struct",
+     "type": "esriFieldTypeString",
+     "alias": "From Facility ID"
+    },
+    {
+     "name": "p_to_struct",
+     "type": "esriFieldTypeString",
+     "alias": "To Facility ID"
+    },
+    {
+     "name": "p_upelev",
+     "type": "esriFieldTypeString",
+     "alias": "Upstream Elevation"
+    },
+    {
+     "name": "p_downelev",
+     "type": "esriFieldTypeString",
+     "alias": "Downstream Elevation"
+    },
+    {
+     "name": "p_length",
+     "type": "esriFieldTypeString",
+     "alias": "Length"
+    },
+    {
+     "name": "p_slope",
+     "type": "esriFieldTypeString",
+     "alias": "Slope"
+    },
+    {
+     "name": "p_linedyear",
+     "type": "esriFieldTypeString",
+     "alias": "Lined Year"
+    },
+    {
+     "name": "p_linertype",
+     "type": "esriFieldTypeString",
+     "alias": "Liner Type"
+    },
+    {
+     "name": "p_maintby",
+     "type": "esriFieldTypeString",
+     "alias": "Maintained By"
+    },
+    {
+     "name": "p_lasteditor",
+     "type": "esriFieldTypeString",
+     "alias": "Last Edited By"
+    },
+    {
+     "name": "p_plans",
+     "type": "esriFieldTypeString",
+     "alias": "Plan Reference"
+    },
+    {
+     "name": "p_comments",
+     "type": "esriFieldTypeString",
+     "alias": "Comments"
+    },
+    {
+     "name": "p_mapped_by",
+     "type": "esriFieldTypeString",
+     "alias": "Mapped by"
+    },
+    {
+     "name": "p_map_by_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Mapped By (if Other)"
+    },
+    {
+     "name": "p_map_method",
+     "type": "esriFieldTypeString",
+     "alias": "Mapping Method"
+    },
+    {
+     "name": "p_map_met_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Mapping Method (if Other)"
+    },
+    {
+     "name": "p_map_status",
+     "type": "esriFieldTypeString",
+     "alias": "Map Status"
+    },
+    {
+     "name": "p_condition",
+     "type": "esriFieldTypeString",
+     "alias": "Condition"
+    },
+    {
+     "name": "p_catch_id",
+     "type": "esriFieldTypeString",
+     "alias": "Catchment ID"
+    },
+    {
+     "name": "p_outfall",
+     "type": "esriFieldTypeString",
+     "alias": "Outfall ID"
+    },
+    {
+     "name": "p_idde_id",
+     "type": "esriFieldTypeString",
+     "alias": "IDDE Investigation ID"
+    },
+    {
+     "name": "p_iddestatus",
+     "type": "esriFieldTypeString",
+     "alias": "IDDE Investigation Status"
+    },
+    {
+     "name": "p_lastupdate",
+     "type": "esriFieldTypeDate",
+     "alias": "Date of Last Edit"
+    },
+    {
+     "name": "p_map_date",
+     "type": "esriFieldTypeDate",
+     "alias": "Date Mapped"
+    },
+    {
+     "name": "p_installdat",
+     "type": "esriFieldTypeDate",
+     "alias": "Installation Date"
+    },
+    {
+     "name": "GlobalID",
+     "type": "esriFieldTypeGlobalID",
+     "alias": "GlobalID"
+    },
+    {
+     "name": "Shape__Length",
+     "type": "esriFieldTypeDouble",
+     "alias": "Shape__Length"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "name": "Open Drains",
+   "geometry": "esriGeometryPolyline",
+   "file": "5_open_drains.geojson",
+   "count_ids": 2,
+   "count_fetched": 2,
+   "last_edit_utc": "2026-11-30",
+   "copyright": "",
+   "description": "",
+   "fields": [
+    {
+     "name": "OBJECTID",
+     "type": "esriFieldTypeOID",
+     "alias": "OBJECTID"
+    },
+    {
+     "name": "p_id",
+     "type": "esriFieldTypeString",
+     "alias": "ID"
+    },
+    {
+     "name": "p_facilityid",
+     "type": "esriFieldTypeString",
+     "alias": "Facility ID"
+    },
+    {
+     "name": "p_name",
+     "type": "esriFieldTypeString",
+     "alias": "Name (if any)"
+    },
+    {
+     "name": "p_locdesc",
+     "type": "esriFieldTypeString",
+     "alias": "Location Description "
+    },
+    {
+     "name": "p_pipetype",
+     "type": "esriFieldTypeString",
+     "alias": "Drain Pipe Type"
+    },
+    {
+     "name": "p_pip_typ_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Pipe Type (if Other)"
+    },
+    {
+     "name": "p_pipeshape",
+     "type": "esriFieldTypeString",
+     "alias": "Pipe Shape"
+    },
+    {
+     "name": "p_pip_shp_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Pipe Shape (if Other)"
+    },
+    {
+     "name": "p_diameter",
+     "type": "esriFieldTypeString",
+     "alias": "Diameter"
+    },
+    {
+     "name": "p_pipeheight",
+     "type": "esriFieldTypeString",
+     "alias": "Pipe Height"
+    },
+    {
+     "name": "p_pipewidth",
+     "type": "esriFieldTypeString",
+     "alias": "Pipe Width"
+    },
+    {
+     "name": "p_material",
+     "type": "esriFieldTypeString",
+     "alias": "Material"
+    },
+    {
+     "name": "p_mater_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Material (if Other)"
+    },
+    {
+     "name": "p_ownedby",
+     "type": "esriFieldTypeString",
+     "alias": "Owned By"
+    },
+    {
+     "name": "p_access",
+     "type": "esriFieldTypeString",
+     "alias": "Accessibility"
+    },
+    {
+     "name": "p_legacy_id",
+     "type": "esriFieldTypeString",
+     "alias": "Legacy Town ID "
+    },
+    {
+     "name": "p_to_struct",
+     "type": "esriFieldTypeString",
+     "alias": "To Facility ID:"
+    },
+    {
+     "name": "p_fr_struct",
+     "type": "esriFieldTypeString",
+     "alias": "From Facility ID"
+    },
+    {
+     "name": "p_length",
+     "type": "esriFieldTypeString",
+     "alias": "Length"
+    },
+    {
+     "name": "p_maintby",
+     "type": "esriFieldTypeString",
+     "alias": "Maintained By"
+    },
+    {
+     "name": "p_topwidth",
+     "type": "esriFieldTypeString",
+     "alias": "Top Width (ft)"
+    },
+    {
+     "name": "p_bottmwidth",
+     "type": "esriFieldTypeString",
+     "alias": "Bottom Width (ft)"
+    },
+    {
+     "name": "p_depth",
+     "type": "esriFieldTypeString",
+     "alias": "Depth (ft)"
+    },
+    {
+     "name": "p_bedmater",
+     "type": "esriFieldTypeString",
+     "alias": "Bed Material"
+    },
+    {
+     "name": "p_bed_mat_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Bed Material (if Other)"
+    },
+    {
+     "name": "p_sidemater",
+     "type": "esriFieldTypeString",
+     "alias": "Side Material"
+    },
+    {
+     "name": "p_sid_mat_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Side Material (if Other)"
+    },
+    {
+     "name": "p_leftslope",
+     "type": "esriFieldTypeString",
+     "alias": "Left Slope (%)"
+    },
+    {
+     "name": "p_rightslope",
+     "type": "esriFieldTypeString",
+     "alias": "Right Slope (%)"
+    },
+    {
+     "name": "p_uptop",
+     "type": "esriFieldTypeString",
+     "alias": "Up Top"
+    },
+    {
+     "name": "p_dwntop",
+     "type": "esriFieldTypeString",
+     "alias": "Down Top"
+    },
+    {
+     "name": "p_up_invert",
+     "type": "esriFieldTypeString",
+     "alias": "Upstream Invert"
+    },
+    {
+     "name": "p_dn_invert",
+     "type": "esriFieldTypeString",
+     "alias": "Downstream Invert"
+    },
+    {
+     "name": "p_cov_mater",
+     "type": "esriFieldTypeString",
+     "alias": "Drain Cover Material"
+    },
+    {
+     "name": "p_trch_mater",
+     "type": "esriFieldTypeString",
+     "alias": "Trench Material"
+    },
+    {
+     "name": "p_plans",
+     "type": "esriFieldTypeString",
+     "alias": "Plan Reference"
+    },
+    {
+     "name": "p_comments",
+     "type": "esriFieldTypeString",
+     "alias": "Comments"
+    },
+    {
+     "name": "p_lasteditor",
+     "type": "esriFieldTypeString",
+     "alias": "Last Edited By"
+    },
+    {
+     "name": "p_elevation",
+     "type": "esriFieldTypeString",
+     "alias": "Elevation"
+    },
+    {
+     "name": "p_mapped_by",
+     "type": "esriFieldTypeString",
+     "alias": "Mapped By"
+    },
+    {
+     "name": "p_map_by_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Mapped By (if Other)"
+    },
+    {
+     "name": "p_map_method",
+     "type": "esriFieldTypeString",
+     "alias": "Mapping Method"
+    },
+    {
+     "name": "p_map_met_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Mapping Method (if Other)"
+    },
+    {
+     "name": "p_map_status",
+     "type": "esriFieldTypeString",
+     "alias": "Map Status"
+    },
+    {
+     "name": "p_keyjnction",
+     "type": "esriFieldTypeString",
+     "alias": "Key Junction"
+    },
+    {
+     "name": "p_installdat",
+     "type": "esriFieldTypeDate",
+     "alias": "Installation Date"
+    },
+    {
+     "name": "p_lastupdate",
+     "type": "esriFieldTypeDate",
+     "alias": "Date of Last Edit"
+    },
+    {
+     "name": "p_map_date",
+     "type": "esriFieldTypeDate",
+     "alias": "Date Mapped"
+    },
+    {
+     "name": "p_opdate",
+     "type": "esriFieldTypeDate",
+     "alias": "Operational Date"
+    },
+    {
+     "name": "GlobalID",
+     "type": "esriFieldTypeGlobalID",
+     "alias": "GlobalID"
+    },
+    {
+     "name": "Shape__Length",
+     "type": "esriFieldTypeDouble",
+     "alias": "Shape__Length"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Crossings",
+   "geometry": "esriGeometryPolyline",
+   "file": "7_crossings.geojson",
+   "count_ids": 196,
+   "count_fetched": 196,
+   "last_edit_utc": "2026-11-30",
+   "copyright": "",
+   "description": "",
+   "fields": [
+    {
+     "name": "OBJECTID",
+     "type": "esriFieldTypeOID",
+     "alias": "OBJECTID"
+    },
+    {
+     "name": "p_id",
+     "type": "esriFieldTypeString",
+     "alias": "p_id"
+    },
+    {
+     "name": "p_facilityid",
+     "type": "esriFieldTypeString",
+     "alias": "Facility ID"
+    },
+    {
+     "name": "p_locdesc",
+     "type": "esriFieldTypeString",
+     "alias": "Location Description"
+    },
+    {
+     "name": "p_ownedby",
+     "type": "esriFieldTypeString",
+     "alias": "Owned By"
+    },
+    {
+     "name": "p_cross_type",
+     "type": "esriFieldTypeString",
+     "alias": "Crossing Type"
+    },
+    {
+     "name": "p_crs_typ_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Crossing Type (if Other)"
+    },
+    {
+     "name": "p_surface",
+     "type": "esriFieldTypeString",
+     "alias": "Roadway Surface"
+    },
+    {
+     "name": "p_surf_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Roadway Surface (if Other)"
+    },
+    {
+     "name": "p_crossalign",
+     "type": "esriFieldTypeString",
+     "alias": "Crossing Alignment to Roadway"
+    },
+    {
+     "name": "p_length",
+     "type": "esriFieldTypeString",
+     "alias": "Crossing Length (feet)"
+    },
+    {
+     "name": "p_legacy_id",
+     "type": "esriFieldTypeString",
+     "alias": "Legacy ID"
+    },
+    {
+     "name": "p_fr_struct",
+     "type": "esriFieldTypeString",
+     "alias": "From Facility ID"
+    },
+    {
+     "name": "p_to_struct",
+     "type": "esriFieldTypeString",
+     "alias": "To Facility ID"
+    },
+    {
+     "name": "p_maintby",
+     "type": "esriFieldTypeString",
+     "alias": "Maintained By"
+    },
+    {
+     "name": "p_plans",
+     "type": "esriFieldTypeString",
+     "alias": "Plan Reference"
+    },
+    {
+     "name": "p_comments",
+     "type": "esriFieldTypeString",
+     "alias": "Comments"
+    },
+    {
+     "name": "p_con_notes",
+     "type": "esriFieldTypeString",
+     "alias": "Conduit Notes"
+    },
+    {
+     "name": "p_con1_shape",
+     "type": "esriFieldTypeString",
+     "alias": "Conduit 1 Shape"
+    },
+    {
+     "name": "p_con1_shp_o",
+     "type": "esriFieldTypeString",
+     "alias": "Conduit 1 Shape (if Other)"
+    },
+    {
+     "name": "p_con1_mat",
+     "type": "esriFieldTypeString",
+     "alias": "Conduit 1 Material"
+    },
+    {
+     "name": "p_con1_mat_o",
+     "type": "esriFieldTypeString",
+     "alias": "Conduit 1 Material (if Other)"
+    },
+    {
+     "name": "p_con1_bend",
+     "type": "esriFieldTypeString",
+     "alias": "Bend Mid-Conduit 1"
+    },
+    {
+     "name": "p_con1_uelev",
+     "type": "esriFieldTypeString",
+     "alias": "Upstream Crown Elevation  Conduit 1"
+    },
+    {
+     "name": "p_con1_delev",
+     "type": "esriFieldTypeString",
+     "alias": "Downstream Crown Elevation Conduit 1"
+    },
+    {
+     "name": "p_con1_slope",
+     "type": "esriFieldTypeString",
+     "alias": "Slope 1 (Calculated)"
+    },
+    {
+     "name": "p_con1_comm",
+     "type": "esriFieldTypeString",
+     "alias": "Conduit Comment"
+    },
+    {
+     "name": "p_con2_shape",
+     "type": "esriFieldTypeString",
+     "alias": "Conduit 2 Shape"
+    },
+    {
+     "name": "p_con2_shp_o",
+     "type": "esriFieldTypeString",
+     "alias": "Conduit 2 Shape (if Other)"
+    },
+    {
+     "name": "p_con2_mat",
+     "type": "esriFieldTypeString",
+     "alias": "Conduit 2 Material"
+    },
+    {
+     "name": "p_con2_mat_o",
+     "type": "esriFieldTypeString",
+     "alias": "Conduit 2 Material (if Other)"
+    },
+    {
+     "name": "p_con2_bend",
+     "type": "esriFieldTypeString",
+     "alias": "Bend Mid-Conduit 2"
+    },
+    {
+     "name": "p_con2_uelev",
+     "type": "esriFieldTypeString",
+     "alias": "Upstream Crown Elevation  Conduit 2"
+    },
+    {
+     "name": "p_con2_delev",
+     "type": "esriFieldTypeString",
+     "alias": "Downstream Crown Elevation Conduit 2"
+    },
+    {
+     "name": "p_con2_slope",
+     "type": "esriFieldTypeString",
+     "alias": "Slope 2 (Calculated)"
+    },
+    {
+     "name": "p_con2_comm",
+     "type": "esriFieldTypeString",
+     "alias": "Conduit 2 Comments"
+    },
+    {
+     "name": "p_up_armor",
+     "type": "esriFieldTypeString",
+     "alias": "Stream Bank Armoring Upstream"
+    },
+    {
+     "name": "p_up_vegetat",
+     "type": "esriFieldTypeString",
+     "alias": "Stream Bank Vegetated? Upstream"
+    },
+    {
+     "name": "p_up_embank",
+     "type": "esriFieldTypeString",
+     "alias": "Embankment Upstream"
+    },
+    {
+     "name": "p_up_emb_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Embankment (if Other)"
+    },
+    {
+     "name": "p_up_flowang",
+     "type": "esriFieldTypeString",
+     "alias": "Angle of Approaching Stream Flow Upstream"
+    },
+    {
+     "name": "p_up_bed_mat",
+     "type": "esriFieldTypeString",
+     "alias": "Dominant Bed Material Upstream"
+    },
+    {
+     "name": "p_up_bed_m_o",
+     "type": "esriFieldTypeString",
+     "alias": "Dominant Bed Material (if Other)"
+    },
+    {
+     "name": "p_in_type",
+     "type": "esriFieldTypeString",
+     "alias": "Inlet Structure Type"
+    },
+    {
+     "name": "p_in_type_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Inlet Type (if Other)"
+    },
+    {
+     "name": "p_inlet_mat",
+     "type": "esriFieldTypeString",
+     "alias": "Inlet Structure Material"
+    },
+    {
+     "name": "p_in_mat_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Inlet Material (if Other)"
+    },
+    {
+     "name": "p_inlet_flow",
+     "type": "esriFieldTypeString",
+     "alias": "Inlet Flow Type"
+    },
+    {
+     "name": "p_up_comment",
+     "type": "esriFieldTypeString",
+     "alias": "Upstream Comments"
+    },
+    {
+     "name": "p_dn_armor",
+     "type": "esriFieldTypeString",
+     "alias": "Stream Bank Armoring Downstream"
+    },
+    {
+     "name": "p_dn_vegetat",
+     "type": "esriFieldTypeString",
+     "alias": "Stream Bank Vegetated? Downstream"
+    },
+    {
+     "name": "p_dn_embank",
+     "type": "esriFieldTypeString",
+     "alias": "Embankment Downstream"
+    },
+    {
+     "name": "p_ou_emb_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Embankment (if Other)"
+    },
+    {
+     "name": "p_dn_flowang",
+     "type": "esriFieldTypeString",
+     "alias": "Angle of Leaving Stream Flow Downstream"
+    },
+    {
+     "name": "p_dn_bed_mat",
+     "type": "esriFieldTypeString",
+     "alias": "Dominant Bed Material Downstream"
+    },
+    {
+     "name": "p_dn_bed_m_o",
+     "type": "esriFieldTypeString",
+     "alias": "Dominant Bed Material Downstream (if Other)"
+    },
+    {
+     "name": "p_ou_type",
+     "type": "esriFieldTypeString",
+     "alias": "Outlet Structure Type"
+    },
+    {
+     "name": "p_ou_type_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Outlet Type (if Other)"
+    },
+    {
+     "name": "p_outlet_mat",
+     "type": "esriFieldTypeString",
+     "alias": "Outlet Structure Material"
+    },
+    {
+     "name": "p_out_mat_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Outlet Material (if Other)"
+    },
+    {
+     "name": "p_out_flow",
+     "type": "esriFieldTypeString",
+     "alias": "Outlet Flow Type"
+    },
+    {
+     "name": "p_dn_comment",
+     "type": "esriFieldTypeString",
+     "alias": "Downstream Comments"
+    },
+    {
+     "name": "p_lasteditor",
+     "type": "esriFieldTypeString",
+     "alias": "Last Edited By"
+    },
+    {
+     "name": "p_mapped_by",
+     "type": "esriFieldTypeString",
+     "alias": "Mapped By"
+    },
+    {
+     "name": "p_map_by_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Mapped By (if Other)"
+    },
+    {
+     "name": "p_map_method",
+     "type": "esriFieldTypeString",
+     "alias": "Mapping Method"
+    },
+    {
+     "name": "p_map_met_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Mapping Method (if Other)"
+    },
+    {
+     "name": "p_map_status",
+     "type": "esriFieldTypeString",
+     "alias": "Map Status"
+    },
+    {
+     "name": "p_condition",
+     "type": "esriFieldTypeString",
+     "alias": "Overall Condition Index (from Inspection)"
+    },
+    {
+     "name": "p_flow",
+     "type": "esriFieldTypeString",
+     "alias": "Flow"
+    },
+    {
+     "name": "p_activeflag",
+     "type": "esriFieldTypeString",
+     "alias": "Active Flag?"
+    },
+    {
+     "name": "p_enabled",
+     "type": "esriFieldTypeString",
+     "alias": "Enabled?"
+    },
+    {
+     "name": "p_division",
+     "type": "esriFieldTypeString",
+     "alias": "Division"
+    },
+    {
+     "name": "p_asset",
+     "type": "esriFieldTypeString",
+     "alias": "Asset"
+    },
+    {
+     "name": "p_con1_dimen",
+     "type": "esriFieldTypeString",
+     "alias": "p_con1_dimen"
+    },
+    {
+     "name": "p_con2_dimen",
+     "type": "esriFieldTypeString",
+     "alias": "p_con2_dimen"
+    },
+    {
+     "name": "p_con3_dimen",
+     "type": "esriFieldTypeString",
+     "alias": "p_con3_dimen"
+    },
+    {
+     "name": "p_con4_dimen",
+     "type": "esriFieldTypeString",
+     "alias": "p_con4_dimen"
+    },
+    {
+     "name": "p_con5_dimen",
+     "type": "esriFieldTypeString",
+     "alias": "p_con5_dimen"
+    },
+    {
+     "name": "p_num_cond",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "Number of Conduits"
+    },
+    {
+     "name": "p_con1_fill",
+     "type": "esriFieldTypeString",
+     "alias": "Road Fill Height (FT)"
+    },
+    {
+     "name": "con1dimena",
+     "type": "esriFieldTypeString",
+     "alias": "Conduit Dimension A (in)"
+    },
+    {
+     "name": "con1dimenb",
+     "type": "esriFieldTypeString",
+     "alias": "Conduit Dimension B (in)"
+    },
+    {
+     "name": "p_lastupdate",
+     "type": "esriFieldTypeDate",
+     "alias": "Date of Last Edit"
+    },
+    {
+     "name": "p_installdat",
+     "type": "esriFieldTypeDate",
+     "alias": "Installation Date"
+    },
+    {
+     "name": "p_map_date",
+     "type": "esriFieldTypeDate",
+     "alias": "Date Mapped"
+    },
+    {
+     "name": "GlobalID",
+     "type": "esriFieldTypeGlobalID",
+     "alias": "GlobalID"
+    },
+    {
+     "name": "Shape__Length",
+     "type": "esriFieldTypeDouble",
+     "alias": "Shape__Length"
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "name": "Catchbasins",
+   "geometry": "esriGeometryPoint",
+   "file": "24_catchbasins.geojson",
+   "count_ids": 4972,
+   "count_fetched": 4972,
+   "last_edit_utc": "2026-11-30",
+   "copyright": "",
+   "description": "",
+   "fields": [
+    {
+     "name": "OBJECTID",
+     "type": "esriFieldTypeOID",
+     "alias": "OBJECTID"
+    },
+    {
+     "name": "p_id",
+     "type": "esriFieldTypeString",
+     "alias": "p_id"
+    },
+    {
+     "name": "p_facilityid",
+     "type": "esriFieldTypeString",
+     "alias": "Facility ID"
+    },
+    {
+     "name": "p_inlettype",
+     "type": "esriFieldTypeString",
+     "alias": "Inlet Type"
+    },
+    {
+     "name": "p_in_typ_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Inlet Type (Other)"
+    },
+    {
+     "name": "p_locdesc",
+     "type": "esriFieldTypeString",
+     "alias": "Location Description"
+    },
+    {
+     "name": "p_ownedby",
+     "type": "esriFieldTypeString",
+     "alias": "Owned By"
+    },
+    {
+     "name": "p_legacy_id",
+     "type": "esriFieldTypeString",
+     "alias": "Legacy Town ID"
+    },
+    {
+     "name": "p_cvtype",
+     "type": "esriFieldTypeString",
+     "alias": "Cover Type"
+    },
+    {
+     "name": "p_cv_typ_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Cover Type (Other)"
+    },
+    {
+     "name": "p_cvshape",
+     "type": "esriFieldTypeString",
+     "alias": "Cover Shape"
+    },
+    {
+     "name": "p_cv_shp_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Cover Shape (Other)"
+    },
+    {
+     "name": "p_cvmaterial",
+     "type": "esriFieldTypeString",
+     "alias": "Cover Material"
+    },
+    {
+     "name": "p_cv_mat_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Cover Material (Other)"
+    },
+    {
+     "name": "p_cvsize",
+     "type": "esriFieldTypeString",
+     "alias": "Cover Size"
+    },
+    {
+     "name": "p_oilhood",
+     "type": "esriFieldTypeString",
+     "alias": "Oil Hood Present?"
+    },
+    {
+     "name": "p_framemater",
+     "type": "esriFieldTypeString",
+     "alias": "Frame Material"
+    },
+    {
+     "name": "p_frm_mat_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Frame Material (Other)"
+    },
+    {
+     "name": "p_chimney",
+     "type": "esriFieldTypeString",
+     "alias": "Chimney Present?"
+    },
+    {
+     "name": "p_chimydia",
+     "type": "esriFieldTypeString",
+     "alias": "Chimney Diameter(Inches)"
+    },
+    {
+     "name": "p_chimymater",
+     "type": "esriFieldTypeString",
+     "alias": "Chimney Material"
+    },
+    {
+     "name": "p_chm_mat_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Chimney Material (if Other)"
+    },
+    {
+     "name": "p_conetype",
+     "type": "esriFieldTypeString",
+     "alias": "Cone Type:"
+    },
+    {
+     "name": "p_con_typ_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Cone Type (if Other)"
+    },
+    {
+     "name": "p_conemater",
+     "type": "esriFieldTypeString",
+     "alias": "Cone Material:"
+    },
+    {
+     "name": "p_con_mat_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Cone Material (if Other):"
+    },
+    {
+     "name": "p_wallmat",
+     "type": "esriFieldTypeString",
+     "alias": "Wall Material:"
+    },
+    {
+     "name": "p_wal_mat_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Wall Material (if Other):"
+    },
+    {
+     "name": "p_bench",
+     "type": "esriFieldTypeString",
+     "alias": "Bench Present?"
+    },
+    {
+     "name": "p_benchmater",
+     "type": "esriFieldTypeString",
+     "alias": "Bench Material:"
+    },
+    {
+     "name": "p_ben_mat_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Bench Material (if Other):"
+    },
+    {
+     "name": "p_channel",
+     "type": "esriFieldTypeString",
+     "alias": "Channel Installed?"
+    },
+    {
+     "name": "p_chanmater",
+     "type": "esriFieldTypeString",
+     "alias": "Channel Material:"
+    },
+    {
+     "name": "p_chn_mat_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Channel Material (if Other)"
+    },
+    {
+     "name": "p_chanexposr",
+     "type": "esriFieldTypeString",
+     "alias": "Channel Exposure:"
+    },
+    {
+     "name": "p_rimelev",
+     "type": "esriFieldTypeString",
+     "alias": "Rim Elevation (feet):"
+    },
+    {
+     "name": "p_inv_depth",
+     "type": "esriFieldTypeString",
+     "alias": "Invert Depth (feet):"
+    },
+    {
+     "name": "p_invertelev",
+     "type": "esriFieldTypeString",
+     "alias": "Invert Elevation (feet, calculated):"
+    },
+    {
+     "name": "p_sump_depth",
+     "type": "esriFieldTypeString",
+     "alias": "Sump Depth (feet):"
+    },
+    {
+     "name": "p_fin_depth",
+     "type": "esriFieldTypeString",
+     "alias": "Final Depth (feet):"
+    },
+    {
+     "name": "p_maintby",
+     "type": "esriFieldTypeString",
+     "alias": "Maintained By:"
+    },
+    {
+     "name": "p_lasteditor",
+     "type": "esriFieldTypeString",
+     "alias": "Last Edited By:"
+    },
+    {
+     "name": "p_plans",
+     "type": "esriFieldTypeString",
+     "alias": "Plan Reference:"
+    },
+    {
+     "name": "p_comments",
+     "type": "esriFieldTypeString",
+     "alias": "Comments:"
+    },
+    {
+     "name": "p_elevation",
+     "type": "esriFieldTypeString",
+     "alias": "Elevation"
+    },
+    {
+     "name": "p_map_date",
+     "type": "esriFieldTypeDate",
+     "alias": "Date Mapped"
+    },
+    {
+     "name": "p_mapped_by",
+     "type": "esriFieldTypeString",
+     "alias": "Mapped By"
+    },
+    {
+     "name": "p_map_by_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Mapped By (if Other)"
+    },
+    {
+     "name": "p_map_method",
+     "type": "esriFieldTypeString",
+     "alias": "Mapping Method"
+    },
+    {
+     "name": "p_map_met_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Map Method (if Other)"
+    },
+    {
+     "name": "p_map_status",
+     "type": "esriFieldTypeString",
+     "alias": "Map Status"
+    },
+    {
+     "name": "p_condition",
+     "type": "esriFieldTypeString",
+     "alias": "Condition"
+    },
+    {
+     "name": "p_flow",
+     "type": "esriFieldTypeString",
+     "alias": "Flow"
+    },
+    {
+     "name": "p_activeflag",
+     "type": "esriFieldTypeString",
+     "alias": "Active Flag?"
+    },
+    {
+     "name": "ORIG_FID",
+     "type": "esriFieldTypeInteger",
+     "alias": "ORIG_FID"
+    },
+    {
+     "name": "p_lastupdate",
+     "type": "esriFieldTypeDate",
+     "alias": "Date of Last Edit"
+    },
+    {
+     "name": "p_installdat",
+     "type": "esriFieldTypeDate",
+     "alias": "Installation Date"
+    },
+    {
+     "name": "GlobalID",
+     "type": "esriFieldTypeGlobalID",
+     "alias": "GlobalID"
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "name": "Outfall",
+   "geometry": "esriGeometryPoint",
+   "file": "25_outfall.geojson",
+   "count_ids": 559,
+   "count_fetched": 559,
+   "last_edit_utc": "2026-11-30",
+   "copyright": "",
+   "description": "",
+   "fields": [
+    {
+     "name": "p_facilityid",
+     "type": "esriFieldTypeString",
+     "alias": "Facility ID"
+    },
+    {
+     "name": "p_dischid",
+     "type": "esriFieldTypeString",
+     "alias": "Discharge ID"
+    },
+    {
+     "name": "p_dischrgtyp",
+     "type": "esriFieldTypeString",
+     "alias": "Outfall Type"
+    },
+    {
+     "name": "p_dis_typ_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Outfall Type (Other)"
+    },
+    {
+     "name": "p_regulated",
+     "type": "esriFieldTypeString",
+     "alias": "Regulated?"
+    },
+    {
+     "name": "p_diameter",
+     "type": "esriFieldTypeString",
+     "alias": "Diameter"
+    },
+    {
+     "name": "p_locdesc",
+     "type": "esriFieldTypeString",
+     "alias": "Location Description (Nearest Street)"
+    },
+    {
+     "name": "p_ownedby",
+     "type": "esriFieldTypeString",
+     "alias": "Owned By"
+    },
+    {
+     "name": "p_receivwatr",
+     "type": "esriFieldTypeString",
+     "alias": "Receiving Water"
+    },
+    {
+     "name": "p_submerged",
+     "type": "esriFieldTypeString",
+     "alias": "Submerged?"
+    },
+    {
+     "name": "p_screen",
+     "type": "esriFieldTypeString",
+     "alias": "Screen?"
+    },
+    {
+     "name": "p_legacy_id",
+     "type": "esriFieldTypeString",
+     "alias": "Legacy Town ID (if any)"
+    },
+    {
+     "name": "p_headwall",
+     "type": "esriFieldTypeString",
+     "alias": "Headwall"
+    },
+    {
+     "name": "p_material",
+     "type": "esriFieldTypeString",
+     "alias": "Pipe Material"
+    },
+    {
+     "name": "p_installdat",
+     "type": "esriFieldTypeDate",
+     "alias": "Installation Date"
+    },
+    {
+     "name": "p_maintby",
+     "type": "esriFieldTypeString",
+     "alias": "Maintained By"
+    },
+    {
+     "name": "p_lasteditor",
+     "type": "esriFieldTypeString",
+     "alias": "Last Edited By"
+    },
+    {
+     "name": "p_last_update",
+     "type": "esriFieldTypeDate",
+     "alias": "Date of Last Edit"
+    },
+    {
+     "name": "p_plans",
+     "type": "esriFieldTypeString",
+     "alias": "Plan Reference"
+    },
+    {
+     "name": "p_comments",
+     "type": "esriFieldTypeString",
+     "alias": "Comments"
+    },
+    {
+     "name": "p_elevation",
+     "type": "esriFieldTypeString",
+     "alias": "Elevation"
+    },
+    {
+     "name": "p_map_date",
+     "type": "esriFieldTypeDate",
+     "alias": "Date Mapped"
+    },
+    {
+     "name": "p_mapped_by",
+     "type": "esriFieldTypeString",
+     "alias": "Mapped by"
+    },
+    {
+     "name": "p_map_by_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Mapped By (if Other)"
+    },
+    {
+     "name": "p_map_method",
+     "type": "esriFieldTypeString",
+     "alias": "Mapping Method"
+    },
+    {
+     "name": "p_map_met_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Mapping Method (if Other)"
+    },
+    {
+     "name": "p_map_status",
+     "type": "esriFieldTypeString",
+     "alias": "Map Status"
+    },
+    {
+     "name": "p_condition",
+     "type": "esriFieldTypeString",
+     "alias": "Condition"
+    },
+    {
+     "name": "p_avgdisch",
+     "type": "esriFieldTypeString",
+     "alias": "Average Discharge"
+    },
+    {
+     "name": "p_peakdisch",
+     "type": "esriFieldTypeString",
+     "alias": "Peak Discharge"
+    },
+    {
+     "name": "p_activeflag",
+     "type": "esriFieldTypeString",
+     "alias": "Active Flag?"
+    },
+    {
+     "name": "p_enabled",
+     "type": "esriFieldTypeString",
+     "alias": "Enabled?"
+    },
+    {
+     "name": "p_anclryrole",
+     "type": "esriFieldTypeString",
+     "alias": "Ancillary Role?"
+    },
+    {
+     "name": "p_iddestatus",
+     "type": "esriFieldTypeString",
+     "alias": "IDDE Investigation Status"
+    },
+    {
+     "name": "p_id",
+     "type": "esriFieldTypeString",
+     "alias": "p_id"
+    },
+    {
+     "name": "OBJECTID",
+     "type": "esriFieldTypeOID",
+     "alias": "OBJECTID"
+    },
+    {
+     "name": "ORIG_FID",
+     "type": "esriFieldTypeInteger",
+     "alias": "ORIG_FID"
+    },
+    {
+     "name": "GlobalID",
+     "type": "esriFieldTypeGlobalID",
+     "alias": "GlobalID"
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "name": "Drain Manhole",
+   "geometry": "esriGeometryPoint",
+   "file": "29_drain_manhole.geojson",
+   "count_ids": 1780,
+   "count_fetched": 1780,
+   "last_edit_utc": "2026-11-30",
+   "copyright": "",
+   "description": "",
+   "fields": [
+    {
+     "name": "p_id",
+     "type": "esriFieldTypeString",
+     "alias": "ID"
+    },
+    {
+     "name": "p_facilityid",
+     "type": "esriFieldTypeString",
+     "alias": "Facility ID"
+    },
+    {
+     "name": "p_mhtype",
+     "type": "esriFieldTypeString",
+     "alias": "Manhole Type"
+    },
+    {
+     "name": "p_mh_typ_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Manhole Type (if Other)"
+    },
+    {
+     "name": "p_locdesc",
+     "type": "esriFieldTypeString",
+     "alias": "Location Description"
+    },
+    {
+     "name": "p_ownedby",
+     "type": "esriFieldTypeString",
+     "alias": "Owned By"
+    },
+    {
+     "name": "p_legacy_id",
+     "type": "esriFieldTypeString",
+     "alias": "Legacy Town ID"
+    },
+    {
+     "name": "p_cvtype",
+     "type": "esriFieldTypeString",
+     "alias": "Cover Type"
+    },
+    {
+     "name": "p_cv_typ_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Cover Type (if Other"
+    },
+    {
+     "name": "p_cvshape",
+     "type": "esriFieldTypeString",
+     "alias": "Cover Shape"
+    },
+    {
+     "name": "p_cv_shp_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Cover Shape (if Other)"
+    },
+    {
+     "name": "p_cvmaterial",
+     "type": "esriFieldTypeString",
+     "alias": "Cover Material"
+    },
+    {
+     "name": "p_cv_mat_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Cover Material (if Other)"
+    },
+    {
+     "name": "p_cvsize",
+     "type": "esriFieldTypeString",
+     "alias": "Cover Size"
+    },
+    {
+     "name": "p_oilhood",
+     "type": "esriFieldTypeString",
+     "alias": "Oil Hood Present?"
+    },
+    {
+     "name": "p_framemater",
+     "type": "esriFieldTypeString",
+     "alias": "Frame Material"
+    },
+    {
+     "name": "p_frm_mat_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Frame Material (if Other)"
+    },
+    {
+     "name": "p_chimney",
+     "type": "esriFieldTypeString",
+     "alias": "Chimney Present?"
+    },
+    {
+     "name": "p_chimydia",
+     "type": "esriFieldTypeString",
+     "alias": "Chimney Diameter (Inches)"
+    },
+    {
+     "name": "p_chimymater",
+     "type": "esriFieldTypeString",
+     "alias": "Chimney Material"
+    },
+    {
+     "name": "p_chm_mat_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Chimney Material (if Other)"
+    },
+    {
+     "name": "p_conetype",
+     "type": "esriFieldTypeString",
+     "alias": "Cone Type:"
+    },
+    {
+     "name": "p_con_typ_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Cone Type (if Other)"
+    },
+    {
+     "name": "p_conemater",
+     "type": "esriFieldTypeString",
+     "alias": "Cone Material"
+    },
+    {
+     "name": "p_con_mat_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Cone Material (if Other)"
+    },
+    {
+     "name": "p_wallmat",
+     "type": "esriFieldTypeString",
+     "alias": "Wall Material:"
+    },
+    {
+     "name": "p_wal_mat_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Wall Material (if Other)"
+    },
+    {
+     "name": "p_bench",
+     "type": "esriFieldTypeString",
+     "alias": "Bench Present?"
+    },
+    {
+     "name": "p_benchmater",
+     "type": "esriFieldTypeString",
+     "alias": "Bench Material"
+    },
+    {
+     "name": "p_ben_mat_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Bench Material (if Other)"
+    },
+    {
+     "name": "p_channel",
+     "type": "esriFieldTypeString",
+     "alias": "Channel Installed?"
+    },
+    {
+     "name": "p_chanmater",
+     "type": "esriFieldTypeString",
+     "alias": "Channel Material"
+    },
+    {
+     "name": "p_chn_mat_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Channel Material (if Other)"
+    },
+    {
+     "name": "p_chanexposr",
+     "type": "esriFieldTypeString",
+     "alias": "Channel Exposure"
+    },
+    {
+     "name": "p_lined",
+     "type": "esriFieldTypeString",
+     "alias": "Lined?"
+    },
+    {
+     "name": "p_rimelev",
+     "type": "esriFieldTypeString",
+     "alias": "Rim Elevation"
+    },
+    {
+     "name": "p_invert",
+     "type": "esriFieldTypeString",
+     "alias": "Invert Depth (as measured from Rim)"
+    },
+    {
+     "name": "p_invertelev",
+     "type": "esriFieldTypeString",
+     "alias": "Invert Elevation (calculated)"
+    },
+    {
+     "name": "p_highelev",
+     "type": "esriFieldTypeString",
+     "alias": "High Elevation"
+    },
+    {
+     "name": "p_cutdepth",
+     "type": "esriFieldTypeString",
+     "alias": "Cut Depth"
+    },
+    {
+     "name": "p_installdat",
+     "type": "esriFieldTypeString",
+     "alias": "Installation Date"
+    },
+    {
+     "name": "p_maintby",
+     "type": "esriFieldTypeString",
+     "alias": "Maintained By"
+    },
+    {
+     "name": "p_plans",
+     "type": "esriFieldTypeString",
+     "alias": "Plan Reference"
+    },
+    {
+     "name": "p_comments",
+     "type": "esriFieldTypeString",
+     "alias": "Comments"
+    },
+    {
+     "name": "p_last_update",
+     "type": "esriFieldTypeDate",
+     "alias": "Date of Last Edit"
+    },
+    {
+     "name": "p_lasteditor",
+     "type": "esriFieldTypeString",
+     "alias": "Last Edited By"
+    },
+    {
+     "name": "p_elevation",
+     "type": "esriFieldTypeString",
+     "alias": "Elevation"
+    },
+    {
+     "name": "p_map_date",
+     "type": "esriFieldTypeDate",
+     "alias": "Date Mapped"
+    },
+    {
+     "name": "p_mapped_by",
+     "type": "esriFieldTypeString",
+     "alias": "Mapped By"
+    },
+    {
+     "name": "p_map_by_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Mapped By (if Other)"
+    },
+    {
+     "name": "p_map_method",
+     "type": "esriFieldTypeString",
+     "alias": "Mapping Method"
+    },
+    {
+     "name": "p_map_met_ot",
+     "type": "esriFieldTypeString",
+     "alias": "Mapping Method (if Other)"
+    },
+    {
+     "name": "p_map_status",
+     "type": "esriFieldTypeString",
+     "alias": "Map Status"
+    },
+    {
+     "name": "p_condition",
+     "type": "esriFieldTypeString",
+     "alias": "Condition"
+    },
+    {
+     "name": "p_flowdir",
+     "type": "esriFieldTypeString",
+     "alias": "Flow Direction"
+    },
+    {
+     "name": "p_sumflow",
+     "type": "esriFieldTypeString",
+     "alias": "Sum Flow"
+    },
+    {
+     "name": "p_keyjnction",
+     "type": "esriFieldTypeString",
+     "alias": "Key Juntion"
+    },
+    {
+     "name": "p_division",
+     "type": "esriFieldTypeString",
+     "alias": "Division"
+    },
+    {
+     "name": "p_asset",
+     "type": "esriFieldTypeString",
+     "alias": "Asset"
+    },
+    {
+     "name": "p_convert_to_ss",
+     "type": "esriFieldTypeString",
+     "alias": "Convert to Sewer"
+    },
+    {
+     "name": "OBJECTID",
+     "type": "esriFieldTypeOID",
+     "alias": "OBJECTID"
+    },
+    {
+     "name": "ORIG_FID",
+     "type": "esriFieldTypeInteger",
+     "alias": "ORIG_FID"
+    },
+    {
+     "name": "is_drop",
+     "type": "esriFieldTypeString",
+     "alias": "Is Drop"
+    },
+    {
+     "name": "GlobalID",
+     "type": "esriFieldTypeGlobalID",
+     "alias": "GlobalID"
+    }
+   ]
+  }
+ ]
+}
