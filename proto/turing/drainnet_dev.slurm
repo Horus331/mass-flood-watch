@@ -20,11 +20,10 @@ export LF_NO_UPLOAD=1 OMP_NUM_THREADS=${SLURM_NTASKS:-16}
 STORM=${STORM:-aug2023}; TOWN=${TOWN:-marlborough}
 [[ "$STORM" =~ ^[a-z0-9]+$ && "$TOWN" =~ ^[a-z_]+$ ]] || { echo "bad STORM/TOWN"; exit 2; }
 [ -f data/drainage/$TOWN/network.json ] || { echo "no data/drainage/$TOWN/network.json"; exit 2; }
-case $TOWN in
-  marlborough) export BOX=188000,894000,203000,905000;;    # network extent + 1 km, rounded to 1 km
-  *) echo "no box for $TOWN"; exit 2;;
-esac
-case $STORM in aug2023) export HOURS=18;; *) export HOURS=${HOURS:-18};; esac
+# box = network extent + 1 km, rounded out to 1 km (Marlborough: 188000,894000,203000,905000, as SWMM_PLAN.md section 7)
+export BOX=$(python -c "import json,math;N=json.load(open('data/drainage/$TOWN/network.json'))['nodes'];xs=[n['x'] for n in N];ys=[n['y'] for n in N];print(','.join(str(v) for v in (math.floor(min(xs)/1000-1)*1000,math.floor(min(ys)/1000-1)*1000,math.ceil(max(xs)/1000+1)*1000,math.ceil(max(ys)/1000+1)*1000)))")
+echo "box $BOX"
+[ -n "${HOURS:-}" ] || export HOURS=$(python -c "import sys;sys.path.insert(0,'sim/colab');import w9_lisflood as W;print(W.storm_cfg('$STORM')['hours'])")
 export RES=20 LF_LOSS=cn LF_CN_AMC=II LF_CN_SCALE=0.88 LF_PARITY=1 LF_INFIL_MMH=2 LF_QOUT=1 LF_VOUT=0 LF_NOTCH_FIX=1 LF_CHAN_ENFORCE=1 \
        PROTO_RES_CONSISTENT=1 PROTO_RC_START_H=rain STORM
 export GIT_SHA=$(git rev-parse --short HEAD 2>/dev/null || true)
@@ -56,5 +55,5 @@ for C in ${CASES:-ref chunk drain}; do
   [ "$TOWN" = marlborough ] && python proto/marlborough_sites.py turing $NAME || true
   NAMES="$NAMES $NAME"
 done
-python proto/drainage/devcheck.py $NAMES | tail -60
+[ $(echo $NAMES | wc -w) = 3 ] && python proto/drainage/devcheck.py $NAMES | tail -60 || true
 PUBLISH_SLIM=1 bash proto/turing/publish.sh $NAMES
