@@ -112,6 +112,35 @@ def slurm_state(jid):
                 elapsed=max((s[3] for s in states), default=''))
 
 
+HRRR_AWS = 'https://noaa-hrrr-bdp-pds.s3.amazonaws.com'
+
+
+def auto_d3(J, St, nowt=None, head=None):
+    """LATENCY_D3.md fix 1: when jobs.json has "auto_d3": true, queue the whole-District shadow run for the newest 00/06/12/18Z HRRR 48 h
+    cycle as soon as its last hour is on AWS (no wait for GitHub's late schedule).  Same request ids as proto/forecast_turing.py, so a
+    later request from the GitHub workflow for the same cycle is a no-op.  Returns the requests added (in memory, front of the list)."""
+    if not J.get('auto_d3'): return []
+    import urllib.request
+    sys.path.insert(0, os.path.join(REPO, 'proto')); import forecast_turing as FT
+    nowt = nowt or dt.datetime.now(dt.timezone.utc)
+    def exists(url):
+        if head: return head(url)
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, method='HEAD'), timeout=20) as r: return r.status == 200
+        except Exception: return False
+    t = nowt.replace(minute=0, second=0, microsecond=0); t -= dt.timedelta(hours=t.hour % 6)
+    for back in (0, 6):
+        T = t - dt.timedelta(hours=back)
+        if (nowt - T).total_seconds() > 9 * 3600: break
+        if not exists(f"{HRRR_AWS}/hrrr.{T:%Y%m%d}/conus/hrrr.t{T:%H}z.wrfsfcf48.grib2"): continue
+        mem = [T] + [T - dt.timedelta(hours=h) for h in (6, 12, 18)] + [T - dt.timedelta(hours=h) for h in (1, 2, 3, 4)]
+        G = dict(trigger=True, issued=f'{T:%Y-%m-%dT%H:00Z}', horizon_h=48, ensemble=dict(members=[f'{m:%Y-%m-%dT%H}Z' for m in mem]))
+        req = FT.make_request(G, 'forecast_latest', force=True, now=nowt); post = FT.make_post(req)
+        if req['id'] in St or any(j.get('id') == req['id'] for j in J.get('jobs', [])): return []
+        J.setdefault('jobs', [])[0:0] = [req, post]; log('auto_d3: queued', req['id']); return [req, post]
+    return []
+
+
 def tick(qdir, dry=False, kinds_path=None, jobs_path=None, state_path=None):
     kinds = jload(kinds_path or os.path.join(HERE, 'queue_kinds.json'), {}).get('kinds', {})
     J = jload(jobs_path or os.path.join(qdir, 'repo', 'jobs.json'), {}) or {}
@@ -145,6 +174,10 @@ def tick(qdir, dry=False, kinds_path=None, jobs_path=None, state_path=None):
             jid = str(s.get('slurm_id') or '')
             if jid and jid != 'DRY' and re.match(r'^[0-9]{1,12}$', jid) and not dry: sh(['scancel', jid])
             s['status'] = 'cancelled'; s['finished'] = now(); s['why'] = ['cancelled through jobs.json "cancel"']; log('cancel', rid, jid)
+    # 1c. Turing-side start of the whole-District shadow run (LATENCY_D3.md fix 1; off unless jobs.json \"auto_d3\": true)
+    if not J.get('paused') and not dry:
+        try: auto_d3(J, St)
+        except Exception as e: log('auto_d3 skipped:', repr(e)[:200])
     # 2. submit new requests
     if not J.get('paused'):
         for req in J.get('jobs', []):
@@ -221,6 +254,13 @@ def selftest():
         cap[0] = False; tick(d2, kinds_path=kp2, jobs_path=jp2, state_path=sp2); S2 = json.load(open(sp2))['jobs']
         assert S2['a']['status'] == 'submitted' and S2['b']['status'] == 'submitted', S2
     finally: sh = real
+    J3 = dict(auto_d3=True, jobs=[]); t3 = dt.datetime(2026, 11, 30, 2, 10, tzinfo=dt.timezone.utc)
+    r3 = auto_d3(J3, {}, nowt=t3, head=lambda u: 't00z' in u and '20261130' in u)
+    assert [r['id'] for r in r3] == ['fcd3_forecast_d3_2026113000', 'fcd3_forecast_d3_2026113000_post'] and r3[1].get('after_each') is True, r3
+    assert r3[0]['env']['MEMBERS'].split(',')[:2] == ['2026-11-30T00Z', '2026-11-29T18Z'] and len(r3[0]['env']['MEMBERS'].split(',')) == 8, r3[0]['env']
+    assert auto_d3(J3, {}, nowt=t3, head=lambda u: True) == []                                  # already queued
+    assert auto_d3(dict(jobs=[]), {}, nowt=t3, head=lambda u: True) == []                         # off unless auto_d3
+    assert auto_d3(dict(auto_d3=True, jobs=[]), {}, nowt=t3, head=lambda u: False) == []          # cycle not on AWS yet
     print('queue_runner selftest ok')
 
 
