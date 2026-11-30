@@ -1,0 +1,140 @@
+# Storm-drain networks with EPA SWMM: feasibility memo (Phase 0), network schema (Phase 1) and the Marlborough plan (30 Nov 2026)
+
+Briefs:
+- `claude/model_colab/2026-11-30_Prompt_Marlborough_Drainage_Change.md` (routing and surcharge; replaces `RESULTS.md` §5 v1)
+- `claude/model_colab/2026-11-30_Prompt_Drainage_Networks_SWMM.md` (SWMM preferred; collect all networks)
+
+Nothing in this memo has been run. Nothing changes in the live model.
+
+## In plain words (for Mo)
+- **What the first drainage plan got wrong.** It could only take water *off* the street. The city describes the opposite: pipes filled
+  with water from upstream and pushed water *out* at undersized pipes and junctions.
+- **What the new plan does.** It sends water into the pipes at the catch basins, moves it down the real pipe network to the outfalls,
+  and pushes it back up onto the street wherever a pipe is too small for what arrives. That is what "surcharge" means.
+- **Why EPA SWMM.** It is the standard free pipe model and does this properly.
+- **How it works with our model.** Our flood model and SWMM take turns every few minutes and hand water back and forth.
+- **What it can reproduce:** water at the four Marlborough drain sites if the pipes there are undersized, and where the network
+  overflows first.
+- **What it cannot reproduce:**
+  - the three Mowry Brook culverts, which are a stream-crossing question
+  - blocked catch basins
+  - towns without a public pipe map, which keep today's behaviour
+- **Cost.** Feasible on Turing for a town and later the District, but it makes each run slower, so the live forecast would need it only
+  where pipes are mapped.
+
+## 1. Why this is not the fourth generic drain attempt (§6)
+The earlier variants all failed for the same reason:
+- C2: a 25 mm/h sink on built-up roads
+- `LF_INLETS`: HEC-22 inlets with a pipe-network cap
+- `LF_DRAINS` / design drains: one design-storm sink
+
+They removed water with **rates that did not depend on where the pipes go or how full they are**. None of them could put water back on
+the surface. The new version uses the **mapped network** (diameter, slope, connectivity, outfalls) and **routes** the water, so a node
+overflows when the pipes downstream are full.
+
+## 2. Coupling options (Phase 0)
+| | (a) Simplified routing in our code | (b) EPA SWMM 5 through PySWMM |
+|---|---|---|
+| Pipe physics | capacity-limited graph: each pipe carries at most its Manning full-flow capacity; travel time = length / full-flow velocity | full dynamic wave: surcharge, backwater, storage, pressurised flow |
+| Surcharge | excess at a node returns to the surface at that node's cell | SWMM node flooding (`node.flooding`) returns to the surface |
+| Backwater and tailwater from streams | no | yes (outfall stage can follow the 2D water level) |
+| Code | about 300 lines of Python, NumPy only | PySWMM 2.2.0 (BSD-2-Clause, Oct 2026) with the SWMM 5.2.4 engine (US EPA, public domain); writing a `.inp` from the network |
+| Run time, town scale (Marlborough, 16 k links) | seconds per coupling step | about 0.1–1 s per coupling step (SWMM engine, CPU) |
+| Risk | too simple at junctions (the Hildreth/Cook case) | `.inp` building and stability (short pipes, missing inverts) |
+
+**Exchange with LISFLOOD-FP 8.2 (both options).** The solver already runs our patched per-cell sink (`infilfile`, GPU kernel
+`mfw_drain_sink_ACC`, `sim/colab/w9_lisflood.py`) and restarts from a depth file (`startfile`). Each coupling step Δt:
+1. Run LISFLOOD-FP for Δt with a per-cell rate raster, where a positive rate takes water out at catch-basin cells (capture) and a
+   negative rate puts water in at overflowing node cells (surcharge).
+   - This is a two-line patch: drop the clamp to ≥ 0 and the never-below-zero guard stays for removal only.
+2. Read the depth at the inlet cells. Inlet capture is the smaller of:
+   - the inlet capacity (a fixed rate per catch basin, from the source named in the pre-registration: FHWA HEC-22 grate inlet in sag
+     with a stated clogging factor)
+   - the available volume
+3. Step SWMM for Δt with those inflows (`node.generated_inflow`). Read node flooding and outfall flows.
+4. Build the next rate raster: capture at the inlets, minus node flooding at the overflow cells; outfall flow is added at the outfall
+   cell.
+
+**Δt = 5 min**, the solver's output interval. That is short relative to the 30–60 min rise of these storms and keeps the number of
+restarts reasonable. Stated now; not tuned.
+
+**Mass balance, checked every run:**
+- surface water removed = SWMM inflow
+- SWMM inflow = outfall volume + flooding returned + storage change + SWMM continuity error (reported by SWMM)
+- total error < 1 % of the captured volume, or the run is reported as failed
+
+## 3. Cost
+- **Restart overhead.** Each restart re-reads the grids. A town box (Marlborough, about 8 × 6 km at 20 m = 120 k cells) restarts in
+  under a second, so 48 h at Δt = 5 min is 576 restarts, a few minutes. The full District (17.6 M cells) would take about 576 × (load
+  + run). That is too slow by restarts.
+- **District scale therefore needs one of:**
+  - drainage only in boxes around mapped towns
+  - a solver patch that reads a new rate raster in place without restarting (a file the kernel re-reads each Δt)
+
+  The second is feasible because we already patch the source.
+- **Live forecast.** Drainage stays off until a test passes. Then it would run only in towns with a network, so it adds no latency
+  elsewhere (`docs/proto/forecast/LATENCY.md`).
+
+**Recommendation.**
+1. Build (a) first, about 1.5 days, to get the network graph, the inlet coupling and the mass balance working on Marlborough.
+2. Then (b) SWMM on the same coupling, about 2–3 more days, because it handles junction surcharge and backwater, which (a) cannot.
+3. Decide (a) vs (b) on the development check below, not on the seven sites.
+
+**Total effort:** about 5 days for the Marlborough pilot, plus about 2 days for the Fitchburg network and the test.
+
+## 4. Phase 1: one network schema for every town
+- **Pipes:**
+  - `id`, `from_node`, `to_node`
+  - `diameter_m` and `shape` (circular / box H×W)
+  - `material`, `length_m`
+  - `inv_up_m`, `inv_dn_m`, `slope`
+  - `source`, `filled` (a list of fields filled and how)
+- **Nodes:**
+  - `id`
+  - `type` (catch basin / manhole / outfall / junction / headwall)
+  - `x`, `y` (EPSG:26986)
+  - `rim_m` (from 1 m lidar), `invert_m`
+  - `source`, `filled`
+- **Filling, every filled value flagged:**
+  - diameter: the median of connected pipes, else 12 in (300 mm), the common minimum for municipal storm drains
+  - inverts: rim minus cover (1.2 m), with slope from lidar and a floor of 0.5 %
+  - connectivity: endpoint snapping within 1 m where node ids are missing
+  - **no invented pipes**
+- **Checks:**
+  - orphan pipes and nodes
+  - loops
+  - flow direction from inverts, else lidar
+  - share of filled values per field
+
+**Coverage so far** (`docs/proto/audit/TOWN_DATA_INVENTORY.md`):
+- Marlborough: downloaded, with ids and inverts on 26 %.
+- **Fitchburg:** public, with inverts, structure ids and catchments; download started 30 Nov.
+- MassDOT: inlets and manholes only.
+- CMRSWC towns: on request.
+
+## 5. Marlborough pilot: development check (pre-registered here, before any run)
+Run 8 Aug 2023 with the deployed settings plus drainage (opt-in `LF_DRAINNET=marlborough`), (a) and later (b). **Development only**; the
+seven city sites are not a test. Reported, not scored:
+1. Do M4–M7 get water on the road? Report depth and P with and without drainage.
+2. Where does the network overflow first? List the first 10 overflowing nodes by time.
+   - Are they at Hildreth/Cook (junction), Farm/Country and Maple St (undersized), and on the Millham Brook line at Ripley/McGee?
+3. Citywide: closures added and closures removed (P ≥ 0.5), each listed.
+4. Mass balance as in §2.
+5. M1–M3 (Mowry Brook culverts): unchanged by design.
+   - The inputs that could change them are reported only: the city Culvert layer's real sizes against the statewide crossing record,
+     blockage, and rain.
+
+## 6. The real test (Phase 3; written before any drainage run, its pass rule fixed before the test storm is opened)
+- **Labels the development has not seen:**
+  - **Fitchburg** (public network) with its storm reports on storms held out from calibration: **Aug 2026** (held out; includes
+    Wanoosnoc Rd, AUG2026-04) and **Sept 2018** (the Fitchburg replay)
+  - Sept 2023 is excluded: it is the deployed model's calibration storm (Leominster).
+  - The Fitchburg DPW records are added if they arrive.
+  - or a second Marlborough storm with city records
+- **Pass rule (to be frozen in `PREREG_TEST.md`):**
+  - site recall at P ≥ 0.5 goes up
+  - flagged segments in the drained town do not go up
+  - the mass balance holds
+
+  All compared with the deployed model on the same storm.
+- **Live:** only after a pass, screenshots and Mo's yes. The map then shows where pipes are modelled.
