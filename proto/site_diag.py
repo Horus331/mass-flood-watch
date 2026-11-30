@@ -3,6 +3,8 @@
     python proto/site_diag.py sites                         # -> docs/proto/district/miss_sites.json (the 29 held-out sites + Marlborough; no model values)
     python proto/site_diag.py turing <NAME> [<NAME> ...]    # on Turing: results/<NAME>/site_diag.json
     python proto/site_diag.py rawrain <NAME> [<NAME> ...]   # on Turing: results/<NAME>/site_rawrain.json (radar rain BEFORE the loss model)
+    python proto/site_diag.py cells                         # on Turing: results/miss_cells/site_cells.json (impervious share, CN, masks at each
+                                                            #   site cell: w9 inputs only, LF_INPUTS_ONLY=1, a 2 km box per site, live settings)
     python proto/site_diag.py report                        # -> docs/proto/district/MISSES_TABLE.md
 
 Per site, from the run's own solver input and output (nothing is changed, nothing is tuned):
@@ -116,6 +118,38 @@ def cmd_rawrain(names):
         print(name, len(out), 'sites')
 
 
+def cmd_cells():
+    """Static inputs at each site cell, built exactly as the live District run builds them (same grid origin 128000, 856000 at 20 m,
+    LIVE settings of proto/district_map_eval.py), but only for a 2 km box around the site and with no solver run."""
+    import subprocess, numpy as np
+    from pyproj import Transformer
+    sys.path.insert(0, os.path.join(ROOT, 'proto')); import district_map_eval as DM
+    tr = Transformer.from_crs('EPSG:4326', 'EPSG:26986', always_xy=True)
+    S = json.load(open(os.path.join(OUT, 'miss_sites.json')))['sites']; res_dir = os.path.join(ROOT, 'results', 'miss_cells'); os.makedirs(res_dir, exist_ok=True)
+    work = os.path.expanduser(os.environ.get('LF_WORK', '~/scratch/lisflood')); out = {}
+    for s in S:
+        if 'lon' not in s: out[s['id']] = dict(note='no coordinates'); continue
+        x, y = tr.transform(s['lon'], s['lat']); RES = 20
+        x0 = 128000 + RES * int((x - 1000 - 128000) // RES); y0 = 856000 + RES * int((y - 1000 - 856000) // RES)
+        box = f'{x0},{y0},{x0 + 2000},{y0 + 2000}'; npz = os.path.join(work, f'cells_{s["id"]}.npz')
+        env = dict(os.environ, **{k: v for k, v in DM.LIVE.items() if k not in ('BOX', 'SEGDUMP')})
+        env.update(BOX=box, STORM=s['storm'], HOURS='1', LF_INPUTS_ONLY='1', LF_SURR_SAVE='1', LF_SURR_OUT=npz, LF_NO_UPLOAD='1',
+                   RUN_DIR=f'runs/cells_{s["id"]}', LF_FORCE_CPU='1')
+        if os.path.exists(os.path.join(work, 'build_cpu', 'lisflood')): env.update(LF_EXE=os.path.join(work, 'build_cpu', 'lisflood'), LF_EXE_CUDA='0')
+        p = subprocess.run([sys.executable, os.path.join(ROOT, 'sim', 'colab', 'w9_lisflood.py')], env=env, capture_output=True, text=True, timeout=1800)
+        if not os.path.exists(npz): out[s['id']] = dict(note='inputs failed', tail=(p.stdout + p.stderr)[-300:]); continue
+        d = np.load(npz); imp, cn, mask = d['imp'], d['cn'].astype(np.float32), d['mask']
+        r, c = int((y0 + 2000 - y) // RES), int((x - x0) // RES); sl = (slice(max(0, r - 1), r + 2), slice(max(0, c - 1), c + 2))
+        out[s['id']] = dict(box=box, imp_pct=int(imp[r, c]), imp_pct_max3x3=int(imp[sl].max()), cn=round(float(cn[r, c]), 1),
+                            cn_max3x3=round(float(cn[sl].max()), 1), water=bool(mask[r, c] & 1), channel=bool(mask[r, c] & 2),
+                            box_imp_mean_pct=round(float(imp.mean()), 1), box_cn_mean=round(float(cn.mean()), 1))
+        print(s['id'], out[s['id']], flush=True)
+    json.dump(dict(about='Impervious share (NLCD, %) and curve number (after AMC II and x 0.88, as live) at each held-out site cell and its 3x3 '
+                         'neighbourhood; inputs only, no model run (proto/site_diag.py cells).', sites=out),
+              open(os.path.join(res_dir, 'site_cells.json'), 'w'), indent=1)
+    json.dump(dict(run='miss_cells'), open(os.path.join(res_dir, 'flood_meta.json'), 'w'))
+
+
 def cmd_report():
     S = json.load(open(os.path.join(OUT, 'miss_sites.json')))['sites']; L = ['| Site | Town | Road / type | P (district radar) | depth at site / within 60 m / 120 m (m) | nearest 30 cm water (m) | site minus lowest ground within 60 m (m) | rain excess to solver | radar rain (total / peak hour) |', '|---|---|---|---|---|---|---|---|---|']
     for s in S:
@@ -133,4 +167,4 @@ def cmd_report():
 
 if __name__ == '__main__':
     c = sys.argv[1] if len(sys.argv) > 1 else 'sites'
-    {'sites': cmd_sites, 'report': cmd_report, 'rawrain': lambda: cmd_rawrain(sys.argv[2:])}.get(c, lambda: cmd_turing(sys.argv[2:]))()
+    {'sites': cmd_sites, 'report': cmd_report, 'cells': cmd_cells, 'rawrain': lambda: cmd_rawrain(sys.argv[2:])}.get(c, lambda: cmd_turing(sys.argv[2:]))()

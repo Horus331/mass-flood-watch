@@ -11,7 +11,8 @@
 set -eo pipefail
 source proto/turing/env.sh
 [[ "${NAMES:-}" =~ ^[A-Za-z0-9_]+(,[A-Za-z0-9_]+)*$ ]] || { echo "NAMES must be a comma list of result folder names"; exit 2; }
-case "${SCRIPT:-marlborough_sites}" in marlborough_sites|site_diag|site_diag_raw) ;; *) echo "SCRIPT must be marlborough_sites, site_diag or site_diag_raw"; exit 2;; esac
+case "${SCRIPT:-marlborough_sites}" in marlborough_sites|site_diag|site_diag_raw|site_diag_cells) ;; *) echo "SCRIPT must be marlborough_sites, site_diag, site_diag_raw or site_diag_cells"; exit 2;; esac
 if [ "${SCRIPT}" = site_diag_raw ]; then python proto/site_diag.py rawrain ${NAMES//,/ }      # radar rain at the sites (MRMS, network)
+elif [ "${SCRIPT}" = site_diag_cells ]; then python proto/site_diag.py cells                   # inputs at the site cells (NAMES=miss_cells)
 else python proto/${SCRIPT:-marlborough_sites}.py turing ${NAMES//,/ }; fi
 PUBLISH_SLIM=1 bash proto/turing/publish.sh ${NAMES//,/ }
