@@ -44,6 +44,7 @@ export LF_DRAINNET_ENGINE=$ENGINE
 [ "$ENGINE" = swmm ] && { python -c "import pyswmm" 2>/dev/null || pip install -q pyswmm==2.2.0; python -c "import pyswmm; print('pyswmm', pyswmm.__version__)"; }
 
 NAMES=""
+CASES=${CASES//,/ }   # the queue allows no spaces in env values: CASES=chunk,drain
 for C in ${CASES:-ref chunk drain}; do
   unset LF_DRAINNET
   [ "$C" = chunk ] && export LF_DRAINNET=none
