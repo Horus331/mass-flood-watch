@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 env:
-  API_USGS_PAT: ${{ secrets.USGS_API_KEY }}   # free USGS Water Data key (higher rate limit); never printed
+  API_USGS_PAT: ${{ secrets.API_USGS_PAT || secrets.USGS_API_KEY }}   # free USGS Water Data key (higher rate limit); never printed
 jobs:
   scout:
     runs-on: ubuntu-latest

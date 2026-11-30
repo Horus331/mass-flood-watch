@@ -34,7 +34,7 @@ LEGACY_OFF = dt.date(2027, 2, 22)                       # USGS shut-down date of
 NWPS = 'https://api.water.noaa.gov/nwps/v1'
 D3_BBOX = (-72.3796, 41.9511, -71.4267, 42.7646)         # MassDOT District 3 box (EPSG:26986 128000,856000,206000,946000) in lon/lat
 HDR = {'User-Agent': 'mass-flood-watch research (github.com/Horus331/mass-flood-watch)'}
-if os.environ.get('API_USGS_PAT'): HDR['X-Api-Key'] = os.environ['API_USGS_PAT']     # optional; only sent to api.waterdata.usgs.gov
+if os.environ.get('API_USGS_PAT', '').strip(): HDR['X-Api-Key'] = os.environ['API_USGS_PAT'].strip()   # strip: a pasted newline made every request fail (30 Nov 2026)     # optional; only sent to api.waterdata.usgs.gov
 _CACHE = {}                                                                           # site / series metadata per box or state, per process
 STATE_POSTAL = {'25': 'ma', '33': 'nh', '50': 'vt', '09': 'ct', '44': 'ri', '36': 'ny', '23': 'me'}  # legacy stateCd wants the postal code
 STATS = dict(requests=0, retries=0, ratelimit_remaining=None, version={})             # filled as we go; reported by the test
@@ -56,10 +56,22 @@ def _get(url, params=None, tries=6, headers=None, timeout=300):
             if r.status_code == 429:
                 try: wait = max(wait, min(600, int(float(r.headers.get('Retry-After', '0')))))
                 except ValueError: pass
-            if r.status_code in (401, 403) and 'X-Api-Key' in (headers or HDR): _log('  key refused?', r.status_code, url[:90])
+            if r.status_code in (401, 403) and 'X-Api-Key' in (headers if headers is not None else HDR):
+                # a refused key must not stall the feed (30 Nov 2026: hourly gauges step timed out every run since 24 Nov):
+                # drop the key for the rest of this process and retry at once without it (anonymous access works, lower rate limit)
+                _log('  key refused', r.status_code, url[:90], '-> retrying without the key')
+                HDR.pop('X-Api-Key', None); headers = None if headers is None else {k: v for k, v in headers.items() if k != 'X-Api-Key'}
+                STATS['key_refused'] = STATS.get('key_refused', 0) + 1; continue
             _log('  http', r.status_code, url[:100], 'retry in', wait, 's')
         except Exception as e:
-            wait = 15 * (k + 1); _log('  err', repr(e)[:120], url[:80])
+            wait = 15 * (k + 1); msg = repr(e)
+            key = HDR.get('X-Api-Key') or os.environ.get('API_USGS_PAT', '')
+            if key.strip(): msg = msg.replace(key.strip(), '<key>')
+            if 'header' in msg.lower(): msg = type(e).__name__ + ' (header value not shown)'   # never print header values
+            _log('  err', msg[:120], url[:80])
+            if 'InvalidHeader' in type(e).__name__ and 'X-Api-Key' in HDR:
+                HDR.pop('X-Api-Key', None); headers = None if headers is None else {k_: v for k_, v in headers.items() if k_ != 'X-Api-Key'}
+                _log('  bad key header -> retrying without the key'); continue
         STATS['retries'] += 1; time.sleep(wait)
     return None
 

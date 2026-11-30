@@ -16,7 +16,7 @@ permissions:
   contents: write
 concurrency: {group: live-feeds, cancel-in-progress: false}
 env:
-  API_USGS_PAT: ${{ secrets.USGS_API_KEY }}   # free USGS Water Data key (higher rate limit); never printed
+  API_USGS_PAT: ${{ secrets.API_USGS_PAT || secrets.USGS_API_KEY }}   # free USGS Water Data key (higher rate limit); never printed
   MASSDOT_WZDX_KEY: ${{ secrets.MASSDOT_WZDX_KEY }}   # MassDOT Work Zones API key (staging server); never printed
 jobs:
   live:
@@ -55,7 +55,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 8
         run: |
-          python -u proto/usgs_api.py now --out /tmp/gauges.json 2>&1 | tail -5
+          python -u proto/usgs_api.py now --out /tmp/gauges.json 2>&1 | tail -15
           # keep the last good file if this pull came back empty (service down)
           python -c "import json,shutil,sys; d=json.load(open('/tmp/gauges.json')); sys.exit(0 if d.get('n') else 1)" && mv /tmp/gauges.json docs/site/data/live/gauges.json || echo "::warning title=gauges::empty pull, kept last good file"
       - name: log summary as annotations (run logs are not readable from every client)

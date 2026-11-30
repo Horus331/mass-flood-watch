@@ -7,13 +7,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        key: [with, without, old]
+        key: [with, without]
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q requests numpy
       - name: now (${{ matrix.key }} key), 6 min cap
         env:
-          API_USGS_PAT: ${{ matrix.key == 'with' && secrets.API_USGS_PAT || matrix.key == 'old' && secrets.USGS_API_KEY || '' }}
+          API_USGS_PAT: ${{ matrix.key == 'with' && secrets.API_USGS_PAT || '' }}
         run: |
           [ -z "$API_USGS_PAT" ] && unset API_USGS_PAT
           timeout 360 python -u proto/usgs_api.py now --out /tmp/g.json 2>&1 | tail -60 || true

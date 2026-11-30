@@ -25,7 +25,7 @@ concurrency:
   group: storm-archive-${{ github.ref }}
   cancel-in-progress: false
 env:
-  API_USGS_PAT: ${{ secrets.USGS_API_KEY }}
+  API_USGS_PAT: ${{ secrets.API_USGS_PAT || secrets.USGS_API_KEY }}
   AROOT: ${{ inputs.root || 'docs/proto/archive' }}
   LDIR: ${{ inputs.labels_dir || 'proto/data' }}
 jobs:
