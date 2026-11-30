@@ -2,13 +2,14 @@
 
     python proto/drainage/network.py build marlborough    # -> data/drainage/marlborough/network.json + docs/proto/drainage/NETWORK_marlborough.md
     python proto/drainage/network.py build fitchburg
+    python proto/drainage/network.py build westborough
     python proto/drainage/network.py selftest
 
 Schema
   pipes: id, from_node, to_node, diameter_m, shape, material, length_m, inv_up_m, inv_dn_m, slope, source, filled[]
   nodes: id, type (catch_basin / manhole / outfall / junction / headwall / structure), x, y (EPSG:26986), rim_m, invert_m, source, filled[]
 Rules (stated before any model use; every filled value is listed in `filled`):
-  connectivity  the layer's own structure ids (Marlborough USMH/DSMH, Fitchburg usfacid/dsfacid) when the id exists in a point layer;
+  connectivity  the layer's own structure ids (Marlborough USMH/DSMH, Fitchburg usfacid/dsfacid, Westborough p_fr_struct/p_to_struct) when the id exists in a point layer;
                 otherwise the pipe end is snapped to the nearest structure within SNAP_M, else to a junction shared by pipe ends within
                 JOIN_M; no pipe is invented
   diameter      the layer value (inches -> m) when 4-120 in; else the median of the pipes sharing a node; else 12 in (300 mm)
@@ -38,6 +39,11 @@ TOWNS = {
         points=[('112_fitchburgma_outfalls_7_22_2026_arcadis.geojson', 'assetid', 'outfall'),
                 ('118_fitchburgma_drainmanholes_7_22_2026_arcadis.geojson', 'assetid', 'manhole'),
                 ('111_fitchburgma_catchbasins_7_22_2026_arcadis.geojson', 'assetid', 'catch_basin')]),
+    'westborough': dict(
+        pipes='6_gravity_drains.geojson', up='p_fr_struct', dn='p_to_struct', diam='p_diameter', inv_up='p_upelev', inv_dn='p_downelev',
+        material='p_material', inv_range_ft=(200, 800),
+        points=[('25_outfall.geojson', 'p_facilityid', 'outfall'), ('29_drain_manhole.geojson', 'p_facilityid', 'manhole'),
+                ('24_catchbasins.geojson', 'p_facilityid', 'catch_basin')]),
 }
 
 
