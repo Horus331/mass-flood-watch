@@ -100,4 +100,7 @@ Hudson, Bellingham, Sterling and Lancaster plans are not located yet (v3, with t
 | **Westborough** | Town "Stormwater layers" (owner pkavaleski_wb), public FeatureServer | https://services3.arcgis.com/9eghs4bJoZAGYedu/arcgis/rest/services/Stormwater_layers/FeatureServer | **download** | gravity drains (pipes), open drains, crossings, catch basins, drain manholes, outfalls | input (SWMM); 3rd network town |
 | (state) | DCR Drainage Infrastructure (VHB), public | ArcGIS Online item (URL to confirm) | download | DCR parkways' drainage | input on DCR roads |
 
-The search is continuing town by town, with the EPA MS4 reports showing which towns have a finished map.
+No public drain layer was found on ArcGIS Online (30 Nov) for **Shrewsbury, Grafton, Northborough, Holden** (all CMRSWC members, so
+through the coalition request), **Gardner** or **Clinton** (MRPC towns; check the MRPC mapper and the town viewers next). Most District
+towns keep their maps in the coalition's password-protected system, so **the CMRSWC request (draft A) is the main route to District-wide
+drainage**. The search is continuing town by town, with the EPA MS4 reports showing which towns have a finished map.
