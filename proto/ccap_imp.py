@@ -9,13 +9,13 @@ requested at 1 m in EPSG:26986 (server-side reprojection, nearest neighbour) and
 """
 import argparse, io, json, os, time, concurrent.futures as cf
 import numpy as np, requests
-from PIL import Image
+from PIL import Image, ImageFile
 
 SVC = 'https://gis.eea.mass.gov/imgsvr/rest/services/Hosted/Massachusetts_C_CAP_Land_Cover_High_Res_2016/ImageServer/exportImage'
 BOX, RES, T = (128000, 856000, 206000, 946000), 20, 4000
 
 
-def tile(x, y):
+def tile(x, y, T=T):
     p = dict(bbox=f'{x},{y},{x + T},{y + T}', bboxSR=26986, imageSR=26986, size=f'{T},{T}', format='tiff', pixelType='U8', noData=0,
              interpolation='RSP_NearestNeighbor', f='image')
     for k in range(5):
@@ -29,8 +29,29 @@ def tile(x, y):
     raise RuntimeError(err)
 
 
+def retry(path):
+    """Second pass over the failed 4 km tiles (30 Nov: 57 edge tiles, 'image file is truncated', all on the CT/RI and NH borders):
+    1 km sub-tiles, truncated images accepted (the missing tail is outside Massachusetts, no-data 0 = not impervious)."""
+    ImageFile.LOAD_TRUNCATED_IMAGES = True
+    D = dict(np.load(path)); imp = D['imp'].copy(); x0, y0, x1, y1 = BOX; failed = json.loads(str(D['tiles_failed'])); still = []
+    jobs = [(tx + i * 1000, ty + j * 1000) for tx, ty, _ in failed for i in range(4) for j in range(4)]
+    with cf.ThreadPoolExecutor(6) as ex:
+        fut = {ex.submit(tile, sx, sy, 1000): (sx, sy) for sx, sy in jobs}
+        for f in cf.as_completed(fut):
+            sx, sy = fut[f]
+            try: c = f.result()
+            except Exception as e: still.append([sx, sy, str(e)]); continue
+            r0 = (y1 - (sy + 1000)) // RES; c0 = (sx - x0) // RES
+            if r0 < 0 or c0 >= imp.shape[1] or r0 >= imp.shape[0]: continue
+            h, w = min(c.shape[0], imp.shape[0] - r0), min(c.shape[1], imp.shape[1] - c0)
+            imp[r0:r0 + h, c0:c0 + w] = np.round(c[:h, :w] / (RES * RES) * 100).astype(np.uint8)
+    D.update(imp=imp, tiles_failed=json.dumps(still), retry='1 km sub-tiles of the failed 4 km tiles, truncated images accepted')
+    np.savez_compressed(path, **D); print('retry done; still failed', len(still), 'mean %', round(float(imp.mean()), 2))
+
+
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--out', required=True); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument('--out', required=True); ap.add_argument('--retry', action='store_true'); a = ap.parse_args()
+    if a.retry: return retry(a.out)
     x0, y0, x1, y1 = BOX; ny, nx = (y1 - y0) // RES, (x1 - x0) // RES; C = np.zeros((ny, nx), np.uint16); jobs, failed = [], []
     for ty in range(y0, y1, T):
         for tx in range(x0, x1, T): jobs.append((tx, ty))
