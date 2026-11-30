@@ -1,53 +1,53 @@
 {
- "made": "2026-11-30T09:13Z",
+ "made": "2026-11-30T10:09Z",
  "made_by": "proto/live_feeds.py run",
  "doc": "docs/proto/live/LIVE_FEEDS.md",
  "feeds": {
   "rain": {
    "state": "ok",
-   "last_success": "2026-11-30T09:13Z",
-   "last_attempt": "2026-11-30T09:13Z",
-   "seconds": 4.7,
+   "last_success": "2026-11-30T10:09Z",
+   "last_attempt": "2026-11-30T10:09Z",
+   "seconds": 6.2,
    "error": null,
    "file": "rain.json"
   },
   "nowcast": {
    "state": "ok",
-   "last_success": "2026-11-30T09:13Z",
-   "last_attempt": "2026-11-30T09:13Z",
-   "seconds": 4.4,
+   "last_success": "2026-11-30T10:09Z",
+   "last_attempt": "2026-11-30T10:09Z",
+   "seconds": 5.1,
    "error": null,
    "file": "nowcast.json"
   },
   "flash": {
    "state": "ok",
-   "last_success": "2026-11-30T09:13Z",
-   "last_attempt": "2026-11-30T09:13Z",
-   "seconds": 3.7,
+   "last_success": "2026-11-30T10:09Z",
+   "last_attempt": "2026-11-30T10:09Z",
+   "seconds": 4.7,
    "error": null,
    "file": "flash.json"
   },
   "nwm": {
    "state": "ok",
-   "last_success": "2026-11-30T09:13Z",
-   "last_attempt": "2026-11-30T09:13Z",
-   "seconds": 27.2,
+   "last_success": "2026-11-30T10:09Z",
+   "last_attempt": "2026-11-30T10:09Z",
+   "seconds": 33.9,
    "error": null,
    "file": "nwm.json"
   },
   "snow": {
    "state": "ok",
-   "last_success": "2026-11-30T09:13Z",
-   "last_attempt": "2026-11-30T09:13Z",
-   "seconds": 1.3,
+   "last_success": "2026-11-30T10:09Z",
+   "last_attempt": "2026-11-30T10:09Z",
+   "seconds": 1.6,
    "error": null,
    "file": "snow.json"
   },
   "validation": {
    "state": "ok",
-   "last_success": "2026-11-30T09:13Z",
-   "last_attempt": "2026-11-30T09:13Z",
-   "seconds": 1.8,
+   "last_success": "2026-11-30T10:09Z",
+   "last_attempt": "2026-11-30T10:09Z",
+   "seconds": 2.1,
    "error": null,
    "file": "validation.json"
   },
@@ -69,8 +69,6 @@
    "u118216",
    "u119634",
    "u125593",
-   "u54926",
-   "u55252",
    "u55268",
    "u63286",
    "u63516",
@@ -80,27 +78,11 @@
  },
  "material": {
   "rain": {
-   "m1": 5,
-   "m3": 5,
-   "wet": [
-    "BROOKFIELD",
-    "CHARLTON",
-    "DUDLEY",
-    "EAST BROOKFIELD",
-    "LEICESTER",
-    "NORTH BROOKFIELD",
-    "OAKHAM",
-    "PAXTON",
-    "SOUTHBRIDGE",
-    "SPENCER",
-    "STURBRIDGE"
-   ]
-  },
-  "nowcast": {
-   "m1": 6,
-   "m2": 9,
+   "m1": 7,
+   "m3": 9,
    "wet": [
     "ASHBURNHAM",
+    "ASHBY",
     "ASHLAND",
     "AUBURN",
     "BELLINGHAM",
@@ -109,17 +91,21 @@
     "BOLTON",
     "BOXBOROUGH",
     "BOYLSTON",
+    "BROOKFIELD",
     "CHARLTON",
     "CLINTON",
     "DOUGLAS",
     "DUDLEY",
     "DUNSTABLE",
+    "EAST BROOKFIELD",
     "FITCHBURG",
     "FRAMINGHAM",
     "FRANKLIN",
+    "GARDNER",
     "GRAFTON",
     "GROTON",
     "HARVARD",
+    "HOLDEN",
     "HOLLISTON",
     "HOPEDALE",
     "HOPKINTON",
@@ -131,23 +117,28 @@
     "LITTLETON",
     "LUNENBURG",
     "MARLBOROUGH",
-    "MAYNARD",
     "MEDWAY",
     "MENDON",
     "MILFORD",
     "MILLIS",
     "MILLVILLE",
     "NATICK",
+    "NORTH BROOKFIELD",
     "NORTHBOROUGH",
     "NORTHBRIDGE",
+    "OAKHAM",
     "OXFORD",
+    "PAXTON",
     "PEPPERELL",
     "PRINCETON",
+    "RUTLAND",
     "SHERBORN",
     "SHIRLEY",
     "SHREWSBURY",
     "SOUTHBOROUGH",
     "SOUTHBRIDGE",
+    "SPENCER",
+    "STERLING",
     "STOW",
     "STURBRIDGE",
     "SUDBURY",
@@ -164,6 +155,33 @@
     "WORCESTER"
    ]
   },
+  "nowcast": {
+   "m1": 5,
+   "m2": 6,
+   "wet": [
+    "BOLTON",
+    "BOXBOROUGH",
+    "BOYLSTON",
+    "DUNSTABLE",
+    "FRANKLIN",
+    "GROTON",
+    "HARVARD",
+    "HOLDEN",
+    "HUDSON",
+    "LANCASTER",
+    "LITTLETON",
+    "LUNENBURG",
+    "MARLBOROUGH",
+    "NORTHBOROUGH",
+    "PEPPERELL",
+    "SHIRLEY",
+    "SHREWSBURY",
+    "STOW",
+    "TOWNSEND",
+    "WESTFORD",
+    "WORCESTER"
+   ]
+  },
   "flash": {
    "flagged": [],
    "q": 1.3,
@@ -175,14 +193,12 @@
     "u118216",
     "u119634",
     "u125593",
-    "u54926",
-    "u55252",
     "u55268",
     "u63286",
     "u63516",
     "u75158"
    ],
-   "top": 3.6
+   "top": 3.7
   },
   "snow": {
    "date": "2026-11-29",
@@ -281,7 +297,7 @@
   }
  },
  "committed": {
-  "utc": "2026-11-30T09:13Z",
+  "utc": "2026-11-30T10:09Z",
   "reason": "alert change"
  }
 }
