@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-11-30T16:25:55Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-11-30T16:55:54Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -569,8 +569,10 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fcd3_forecast_d3_2026113000 | forecast_d3 | completed | 2613354 | 8 / 0 | 2026-11-30T04:50:56Z | 2026-11-30T06:21:44Z |  |
 | fcd3_forecast_d3_2026113000_post | forecast_d3 | completed | 2613355 | 8 / 0 | 2026-11-30T04:50:56Z | 2026-11-30T08:22:46Z |  |
 | marl_readout_1 | site_readout | completed | 2614265 | 1 / 0 | 2026-11-30T14:55:37Z | 2026-11-30T15:25:36Z |  |
-| fcd3_forecast_d3_2026113012 | forecast_d3 | running | 2614438 | 1 / 0 | 2026-11-30T15:55:42Z |  |  |
-| fcd3_forecast_d3_2026113012_post | forecast_d3 | pending | 2614439 | 0 / 0 | 2026-11-30T15:55:42Z |  |  |
+| fcd3_forecast_d3_2026113012 | forecast_d3 | completed | 2614438 | 8 / 0 | 2026-11-30T15:55:42Z | 2026-11-30T16:55:54Z |  |
+| fcd3_forecast_d3_2026113012_post | forecast_d3 | running | 2614439 | 1 / 0 | 2026-11-30T15:55:42Z |  |  |
 | miss_diag_1 | site_readout | completed | 2614440 | 1 / 0 | 2026-11-30T15:55:42Z | 2026-11-30T16:25:54Z |  |
-| miss_rawrain_1 | site_readout | submitted | 2614617 |  /  | 2026-11-30T16:25:55Z |  |  |
+| miss_rawrain_1 | site_readout | completed | 2614617 | 1 / 0 | 2026-11-30T16:25:55Z | 2026-11-30T16:55:54Z |  |
 | drainnet_dev_1 |  | rejected |  |  /  | 2026-11-30T16:25:55Z |  | kind 'drainnet_dev' not in queue_kinds.json |
+| drainnet_dev_2 | drainnet_dev | submitted | 2614714 |  /  | 2026-11-30T16:55:54Z |  |  |
+| miss_cells_1 | site_readout | submitted | 2614715 |  /  | 2026-11-30T16:55:54Z |  |  |

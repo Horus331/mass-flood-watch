@@ -19219,7 +19219,7 @@
    "finished": "2026-11-30T15:25:36Z"
   },
   "fcd3_forecast_d3_2026113012": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2614438",
    "kind": "forecast_d3",
    "env": {
@@ -19241,15 +19241,16 @@
    "at": "2026-11-30T15:55:42Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 8,
-    "done": 1,
+    "done": 8,
     "failed": 0,
-    "elapsed": "00:29:55"
-   }
+    "elapsed": "00:46:08"
+   },
+   "finished": "2026-11-30T16:55:54Z"
   },
   "fcd3_forecast_d3_2026113012_post": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2614439",
    "kind": "forecast_d3",
    "env": {
@@ -19272,11 +19273,11 @@
    "at": "2026-11-30T15:55:42Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
-    "tasks": 1,
-    "done": 0,
+    "state": "RUNNING",
+    "tasks": 8,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:03:37"
    }
   },
   "miss_diag_1": {
@@ -19301,7 +19302,7 @@
    "finished": "2026-11-30T16:25:54Z"
   },
   "miss_rawrain_1": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2614617",
    "kind": "site_readout",
    "env": {
@@ -19311,7 +19312,15 @@
    "sbatch": {},
    "after": [],
    "at": "2026-11-30T16:25:55Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:10:13"
+   },
+   "finished": "2026-11-30T16:55:54Z"
   },
   "drainnet_dev_1": {
    "status": "rejected",
@@ -19319,8 +19328,39 @@
     "kind 'drainnet_dev' not in queue_kinds.json"
    ],
    "at": "2026-11-30T16:25:55Z"
+  },
+  "drainnet_dev_2": {
+   "status": "submitted",
+   "slurm_id": "2614714",
+   "kind": "drainnet_dev",
+   "env": {
+    "STORM": "aug2023",
+    "TOWN": "marlborough"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "16:00:00"
+   },
+   "after": [],
+   "at": "2026-11-30T16:55:54Z",
+   "error": null
+  },
+  "miss_cells_1": {
+   "status": "submitted",
+   "slurm_id": "2614715",
+   "kind": "site_readout",
+   "env": {
+    "NAMES": "miss_cells",
+    "SCRIPT": "site_diag_cells"
+   },
+   "sbatch": {
+    "time": "04:00:00"
+   },
+   "after": [],
+   "at": "2026-11-30T16:55:54Z",
+   "error": null
   }
  },
- "updated": "2026-11-30T16:25:55Z",
+ "updated": "2026-11-30T16:55:54Z",
  "paused": false
 }
