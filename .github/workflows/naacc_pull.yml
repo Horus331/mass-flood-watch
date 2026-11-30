@@ -1,0 +1,41 @@
+name: NAACC pull (public Data Center exports, by watershed)
+on:
+  workflow_dispatch:
+    inputs:
+      urls: {description: 'space-separated export zip URLs (naacc.org/excel/...)', required: true}
+      label: {description: 'snapshot folder name', default: '2026-11-30'}
+      query: {description: 'what was searched (for provenance)', default: ''}
+permissions:
+  contents: write
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: download
+        env: {URLS: '${{ inputs.urls }}', LABEL: '${{ inputs.label }}', QUERY: '${{ inputs.query }}'}
+        run: |
+          set -e
+          [[ "$LABEL" =~ ^[0-9A-Za-z_-]+$ ]] || exit 2
+          D=data/naacc/$LABEL; mkdir -p $D
+          python - <<'PY'
+          import os, json, zipfile, io, datetime as dt, urllib.request, hashlib
+          D = f"data/naacc/{os.environ['LABEL']}"; out = []
+          for u in os.environ['URLS'].split():
+              assert u.startswith('https://naacc.org/excel/'), u
+              b = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'MassFloodWatch research (WPI)'}), timeout=120).read()
+              name = u.split('/')[-1].split('?')[0]; open(os.path.join(D, name), 'wb').write(b)
+              z = zipfile.ZipFile(io.BytesIO(b)); files = [(i.filename, i.file_size) for i in z.infolist()]
+              out.append(dict(url=u, file=name, bytes=len(b), sha256=hashlib.sha256(b).hexdigest(), members=files))
+              print(name, len(b), files)
+          json.dump(dict(source='NAACC Data Center (naacc.org), public search + export, no login ("You may search, view, map and download most of the data ... without logging on", Data Center home page)',
+                         query=os.environ.get('QUERY'), downloaded_utc=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), files=out),
+                    open(os.path.join(D, 'provenance.json'), 'w'), indent=1)
+          PY
+      - name: commit
+        run: |
+          git config user.name "Mohab Eldokla"; git config user.email "Horus331@users.noreply.github.com"
+          git add data/naacc/${{ inputs.label }}
+          git commit -qm "NAACC snapshot ${{ inputs.label }} (public Data Center exports, provenance.json)" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 10; done
