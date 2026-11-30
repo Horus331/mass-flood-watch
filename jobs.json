@@ -14606,6 +14606,21 @@
     "partition": "long",
     "time": "16:00:00"
    }
+  },
+  {
+   "id": "drainnet_dev_swmm_imp_1",
+   "kind": "drainnet_dev",
+   "env": {
+    "STORM": "aug2023",
+    "TOWN": "marlborough",
+    "CASES": "chunk drain",
+    "ENGINE": "swmm",
+    "IMP": "1"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "16:00:00"
+   }
   }
  ],
  "cancel": [
