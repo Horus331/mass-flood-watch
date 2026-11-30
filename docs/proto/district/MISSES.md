@@ -1,0 +1,56 @@
+# Why the District 3 radar run misses reported sites (30 Nov 2026)
+
+District coverage plan (a). Descriptive readout only: nothing was changed or tuned. Sites: the 29 held-out sites of
+`docs/proto/forecast/DISTRICT_MAP_PREREG.md`. Runs: the seven live-settings District radar runs (`dm_<storm>_ref`). Table:
+`MISSES_TABLE.md` (built by `python proto/site_diag.py report`; per-site values in `docs/proto/turing/dm_*_ref/site_diag.json`).
+
+**Caveat stated first:** the 29 sites are the held-out test set. Looking at them here does not tune anything, but any fix proposed
+from this note must be tested on labels this note has not seen (new storms in the forward test, or new town and DPW records), or the
+test must say plainly that the sites were inspected.
+
+## In plain words (for Mo)
+- The model catches 3 of the 29 sites. The misses fall into three groups, and none of them is fixed by more computing power.
+- **Group 1, water close by but not on the road (8 sites).** The model floods a spot 20–160 m away, usually a stream or a low area
+  next to the road, but the road segment itself stays below 30 cm. Most of these sites have only approximate locations in the reports.
+- **Group 2, a dry road on a slope (15 sites).** The model has almost no water within 120 m. Most of these sites are not low spots:
+  12 of the 15 sit 1–9 m above the lowest ground within 60 m. On these streets the water that people report comes out of the drainage
+  system (the reports say "clogged storm drain" and "pouring out of the manholes"). The model has no pipes, so it cannot produce it.
+  This is what the drainage work (SWMM_PLAN.md) is built for.
+- **Group 3, cannot be checked (2 sites).** No coordinates, or no readout at the reported location.
+- **What does not explain it:** more runoff from pavement. That was tested on 9 storms in November (`docs/proto/urban/DCIA.md`): depth
+  at the missed sites rose by at most 6 cm.
+
+## 1. Counts
+| Group | Sites | Rule (fixed before the counts were made) |
+|---|---|---|
+| Caught (P ≥ 0.5) | 3: JUL2021-02, SEP2021-04, SEP2021-06 | as scored in DISTRICT_MAP_PREREG.md |
+| 1. Water close by, not on the segment | 8: JUL2021-01, JUL2021-06, SEP2021-01, SEP2021-02, AUG2023b-01, AUG2023b-03, AUG2026-02, AUG2026-04 | ≥ 30 cm within 160 m, segment P < 0.5 |
+| 1b. Shallow water on the segment | 1: AUG2023-02 (Marlborough, 0.23 m, P 0.25) | 0.15–0.30 m at the site |
+| 2. Dry | 15: JUL2021-03, JUL2021-05, SEP2021-07, SEP2022-01…04, JUL2023-01…05, AUG2023-01, AUG2023-04, AUG2026-03 | < 0.16 m within 120 m |
+| 3. Not checkable | 2: AUG2023-03, AUG2026-01 | no coordinates (AUG2026-01) / no readout at the location (AUG2023-03) |
+
+JUL2021-01 and JUL2021-06 are the same location (two reports).
+
+## 2. What the dry sites have in common
+- **Rain excess (what the solver receives after the soil loss) is near zero:** 13 of the 15 dry sites get under 1.3 mm over the whole
+  storm. With CN × 0.88 (the deployed calibration) even a fully paved 20 m cell has CN 86 (initial loss about 8 mm), and the 2 mm/h
+  loss follows. The radar rain itself at these sites is in section 3, so this can be read as "the loss model removes it" or "the radar
+  had little rain there".
+- **Not low spots:** 12 of the 15 dry sites sit more than 1 m above the lowest ground within 60 m (median 1.9 m; JUL2023-03,
+  Worcester, 9.3 m). Surface water would run off these streets in the model whatever the loss.
+- **Reports name the drainage:** SEP2022-01 Southbridge "clogged storm drain"; AUG2026-04 Fitchburg "pouring out of the manholes"
+  (group 1); the Marlborough city list (`docs/proto/marlborough/`) names undersized pipes and junction surcharge.
+- **Locations:** 14 of the 29 sites have approximate coordinates (town-level or "on X road"); 9 of the 15 dry sites are approximate.
+
+## 3. Radar rain at the sites
+(pending: `site_rawrain.json` from the Turing readout `miss_rawrain_1`.)
+
+## 4. What follows (proposals; each needs its own pre-registration and Mo's OK)
+1. **Drainage (group 2):** the pipe-network coupling, development check queued (Marlborough, `drainnet_dev`), test on Fitchburg storms.
+   Pipe maps exist for Marlborough, Fitchburg, Westborough, Gardner (no sizes) and the Wachusett watershed towns (sizes on 1.4 %);
+   most District towns need the CMRSWC request.
+2. **Road vs nearby water (group 1):** a readout of the deepest water within the road's own footprint vs within 60 m was already
+   tested at crossings (crest-relative rule, Leominster recall 0.385 → 0.08), so a wider match is not proposed. Better locations
+   (town and DPW records) are the fix for the approximate ones.
+3. **Labels:** without exact locations, 14 of 29 sites cannot separate a near miss from a hit; the forward test and the town requests
+   are where exact locations come from.
