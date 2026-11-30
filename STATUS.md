@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-11-30T16:55:54Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-11-30T17:26:17Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -574,5 +574,5 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | miss_diag_1 | site_readout | completed | 2614440 | 1 / 0 | 2026-11-30T15:55:42Z | 2026-11-30T16:25:54Z |  |
 | miss_rawrain_1 | site_readout | completed | 2614617 | 1 / 0 | 2026-11-30T16:25:55Z | 2026-11-30T16:55:54Z |  |
 | drainnet_dev_1 |  | rejected |  |  /  | 2026-11-30T16:25:55Z |  | kind 'drainnet_dev' not in queue_kinds.json |
-| drainnet_dev_2 | drainnet_dev | submitted | 2614714 |  /  | 2026-11-30T16:55:54Z |  |  |
-| miss_cells_1 | site_readout | submitted | 2614715 |  /  | 2026-11-30T16:55:54Z |  |  |
+| drainnet_dev_2 | drainnet_dev | running | 2614714 | 0 / 0 | 2026-11-30T16:55:54Z |  |  |
+| miss_cells_1 | site_readout | completed | 2614715 | 1 / 0 | 2026-11-30T16:55:54Z | 2026-11-30T17:26:17Z |  |
