@@ -9,7 +9,8 @@ from this note must be tested on labels this note has not seen (new storms in th
 test must say plainly that the sites were inspected.
 
 ## In plain words (for Mo)
-- The model catches 3 of the 29 sites. The misses fall into three groups, and none of them is fixed by more computing power.
+- The model catches 3 of the 29 sites. The radar did see the rain at the missed sites (18–107 mm); the model's soil-loss step
+  passes almost none of it on at those road cells. The misses fall into three groups, and none of them is fixed by more computing power.
 - **Group 1, water close by but not on the road (8 sites).** The model floods a spot 20–160 m away, usually a stream or a low area
   next to the road, but the road segment itself stays below 30 cm. Most of these sites have only approximate locations in the reports.
 - **Group 2, a dry road on a slope (15 sites).** The model has almost no water within 120 m. Most of these sites are not low spots:
@@ -33,17 +34,27 @@ JUL2021-01 and JUL2021-06 are the same location (two reports).
 
 ## 2. What the dry sites have in common
 - **Rain excess (what the solver receives after the soil loss) is near zero:** 13 of the 15 dry sites get under 1.3 mm over the whole
-  storm. With CN × 0.88 (the deployed calibration) even a fully paved 20 m cell has CN 86 (initial loss about 8 mm), and the 2 mm/h
-  loss follows. The radar rain itself at these sites is in section 3, so this can be read as "the loss model removes it" or "the radar
-  had little rain there".
+  storm, although the radar had 18–107 mm there (section 3).
 - **Not low spots:** 12 of the 15 dry sites sit more than 1 m above the lowest ground within 60 m (median 1.9 m; JUL2023-03,
   Worcester, 9.3 m). Surface water would run off these streets in the model whatever the loss.
 - **Reports name the drainage:** SEP2022-01 Southbridge "clogged storm drain"; AUG2026-04 Fitchburg "pouring out of the manholes"
   (group 1); the Marlborough city list (`docs/proto/marlborough/`) names undersized pipes and junction surcharge.
 - **Locations:** 14 of the 29 sites have approximate coordinates (town-level or "on X road"); 9 of the 15 dry sites are approximate.
 
-## 3. Radar rain at the sites
-(pending: `site_rawrain.json` from the Turing readout `miss_rawrain_1`.)
+## 3. Radar rain at the sites (`docs/proto/turing/dm_*_ref/site_rawrain.json`; MRMS Pass2, the run's own hours, nearest 0.01°)
+**The radar saw real rain at the missed sites; the loss model removed it.**
+- Dry sites (group 2): radar storm totals 18–107 mm (median 50 mm), wettest hour 13–75 mm. Rain excess reaching the solver at the
+  same cells: 0–1.3 mm at 13 of 15. Examples: SEP2022-03/04 Webster, Route 12: radar 99 mm, 75 mm in one hour, excess 0.0 mm;
+  SEP2021-07 West Boylston: 107 mm, excess 0.0 mm; AUG2023-01 Hopkinton: 50 mm (21 mm in an hour), excess 0.0 mm.
+- JUL2023 (Holden, East Brookfield, Worcester): 18–31 mm, 15–22 mm in an hour: a short burst, excess 0–1 mm.
+- Group 1 sites: 48–103 mm; excess 0–27 mm. Caught sites: 50–107 mm; excess 3.5–45 mm.
+- So the rain was there; at a road cell the model passes almost none of it on. With CN × 0.88, a cell on HSG A soil with little NLCD
+  imperviousness has CN near 32 (initial loss about 100 mm), so even 100 mm gives no runoff; the hourly 2 mm loss takes the rest.
+  Roads are paved, but at 20 m the NLCD imperviousness of a road cell is often low (a two-lane road fills a third of a cell).
+- **Not yet known (next readout, no model run):** the imperviousness, soil group and CN of each site cell, to confirm the mechanism.
+- Caution: more pavement runoff alone was tested (DCIA, `urban/DCIA.md`) and raised depth at missed sites by ≤ 6 cm on its storms,
+  because these sites are not low spots (section 2). Runoff that cannot pond on a slope must be routed somewhere: in reality into the
+  drains, which surcharge downstream. So the loss and the drainage questions are linked, and the drainage coupling is the test of both.
 
 ## 4. What follows (proposals; each needs its own pre-registration and Mo's OK)
 1. **Drainage (group 2):** the pipe-network coupling, development check queued (Marlborough, `drainnet_dev`), test on Fitchburg storms.
