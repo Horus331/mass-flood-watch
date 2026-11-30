@@ -2,12 +2,16 @@
 
     python proto/site_diag.py sites                         # -> docs/proto/district/miss_sites.json (the 29 held-out sites + Marlborough; no model values)
     python proto/site_diag.py turing <NAME> [<NAME> ...]    # on Turing: results/<NAME>/site_diag.json
-    python proto/site_diag.py report                        # -> docs/proto/district/MISSES.md
+    python proto/site_diag.py rawrain <NAME> [<NAME> ...]   # on Turing: results/<NAME>/site_rawrain.json (radar rain BEFORE the loss model)
+    python proto/site_diag.py report                        # -> docs/proto/district/MISSES_TABLE.md
 
 Per site, from the run's own solver input and output (nothing is changed, nothing is tuned):
   water   max depth at the site cell and within 30 / 60 / 120 m; distance to the nearest cell with >= 30 cm
   ground  site ground minus the lowest ground within 60 m (is it a low spot?); lidar-before-carving vs solver ground at the site
-  rain    storm total and wettest hour at the site from the run's own rain.nc
+  rain    storm total and wettest hour at the site from the run's own rain.nc: this is the rain EXCESS the solver gets (after the CN loss and
+          the 2 mm/h infiltration of the live settings), not the radar rain
+  rawrain the radar rain itself at the site (MRMS hourly, the same product and hours as the run: w9_lisflood.mrms_fetch_raw, nearest 0.01 deg
+          cell), so excess / raw = the share of the rain the loss model passes on at that site
 """
 import csv, glob, json, os, sys
 
@@ -84,19 +88,49 @@ def cmd_turing(names):
         print(name, len(out), 'sites')
 
 
+def cmd_rawrain(names):
+    import gzip, tempfile
+    import numpy as np, pandas as pd, pygrib
+    sys.path.insert(0, os.path.join(ROOT, 'sim', 'colab')); import w9_lisflood as W
+    S = json.load(open(os.path.join(OUT, 'miss_sites.json')))['sites']; gp = os.path.join(tempfile.mkdtemp(), 'q.grib2')
+    for name in names:
+        res = os.path.join(ROOT, 'results', name); meta = json.load(open(os.path.join(res, 'flood_meta.json')))
+        sites = [s for s in S if s.get('run') == name and 'lon' in s]
+        hours = int(round((len(meta['frames']) - 1) * meta['frame_min'] / 60)); t0 = pd.Timestamp(meta['t0'])
+        ser = {s['id']: [] for s in sites}; prod = {}
+        for h in range(hours):
+            ts = t0 + pd.Timedelta(hours=h + 1)
+            try: raw_, lab, url = W.mrms_fetch_raw(ts, W.mrms_http_fetch, os.environ.get('LF_MRMS_DIR'))
+            except Exception as e:
+                for s in sites: ser[s['id']].append(None)
+                prod[ts.strftime('%Y-%m-%dT%H:%MZ')] = 'missing'; continue
+            prod[ts.strftime('%Y-%m-%dT%H:%MZ')] = lab
+            open(gp, 'wb').write(gzip.decompress(raw_)); g = pygrib.open(gp); m = g[1]; la, lo = m.latlons(); v = np.ma.filled(m.values, 0); g.close()
+            lat1, lon1 = la[:, 0], np.where(lo[0, :] > 180, lo[0, :] - 360, lo[0, :])
+            for s in sites:
+                i = int(np.abs(lat1 - s['lat']).argmin()); j = int(np.abs(lon1 - s['lon']).argmin())
+                x = float(v[i, j]); ser[s['id']].append(round(max(x, 0.0), 2))
+        out = {k: dict(raw_total_mm=round(sum(x for x in a if x is not None), 1), raw_peak1h_mm=max([x for x in a if x is not None], default=None),
+                       hours_missing=sum(x is None for x in a)) for k, a in ser.items()}
+        json.dump(dict(run=meta['run'], t0=meta['t0'], hours=hours, products=prod, sites=out), open(os.path.join(res, 'site_rawrain.json'), 'w'), indent=1)
+        print(name, len(out), 'sites')
+
+
 def cmd_report():
-    S = json.load(open(os.path.join(OUT, 'miss_sites.json')))['sites']; L = ['| Site | Town | Road / type | P (district radar) | depth at site / within 60 m / 120 m (m) | nearest 30 cm water (m) | site minus lowest ground within 60 m (m) | rain |', '|---|---|---|---|---|---|---|---|']
+    S = json.load(open(os.path.join(OUT, 'miss_sites.json')))['sites']; L = ['| Site | Town | Road / type | P (district radar) | depth at site / within 60 m / 120 m (m) | nearest 30 cm water (m) | site minus lowest ground within 60 m (m) | rain excess to solver | radar rain (total / peak hour) |', '|---|---|---|---|---|---|---|---|---|']
     for s in S:
         f = os.path.join(ROOT, 'docs', 'proto', 'turing', s['run'], 'site_diag.json')
         g = (json.load(open(f))['sites'].get(s['id']) if os.path.exists(f) else None) or {}
+        fr = os.path.join(ROOT, 'docs', 'proto', 'turing', s['run'], 'site_rawrain.json')
+        rr = (json.load(open(fr))['sites'].get(s['id']) if os.path.exists(fr) else None) or {}
         seg = json.load(open(os.path.join(ROOT, 'docs', 'proto', 'turing', s['run'], 'seg.json'))); P = dict(zip(seg['inbox'], seg['p_depth']))
         M = {m['id']: m['segs'] for m in seg['strict']}; p = max([P.get(x, 0) or 0 for x in M.get(s['id'], [])], default=None)
         L.append(f"| {s['id']} | {s.get('town','')} | {(s.get('road') or '')[:28]} {s.get('type','')} | {None if p is None else round(p, 2)} | "
                  f"{g.get('h_site')} / {g.get('h_max_60m')} / {g.get('h_max_120m')} | {g.get('dist_to_30cm_m')} | {g.get('z_site_minus_min60')} | "
-                 f"{g.get('rain_series_sum')} {g.get('rain_units','')} |")
+                 f"{g.get('rain_series_sum')} {g.get('rain_units','')} | {rr.get('raw_total_mm')} / {rr.get('raw_peak1h_mm')} mm |")
     open(os.path.join(OUT, 'MISSES_TABLE.md'), 'w').write('\n'.join(L) + '\n'); print('\n'.join(L))
 
 
 if __name__ == '__main__':
     c = sys.argv[1] if len(sys.argv) > 1 else 'sites'
-    {'sites': cmd_sites, 'report': cmd_report}.get(c, lambda: cmd_turing(sys.argv[2:]))()
+    {'sites': cmd_sites, 'report': cmd_report, 'rawrain': lambda: cmd_rawrain(sys.argv[2:])}.get(c, lambda: cmd_turing(sys.argv[2:]))()
