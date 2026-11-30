@@ -82,9 +82,8 @@ python proto/forecast_kofn.py ensemble --gate $P/gate.json $MA --out $P/kofn.jso
 read KEY DIR BID MM < $P/viewers.txt || { echo "no member finished"; exit 1; }
 JD=$(basename $(dirname $DIR)); RD=$(cat $FC/$JD/OUTDIR)
 cd $REPO
-exec 8>"$HOME/.mfw_repo_git.lock"; flock -w 1800 8 || echo "git lock wait timed out"   # take turns with other jobs on this shared repository
-git pull -q --rebase --autostash "$(git remote get-url --push origin)" main || true
-flock -u 8
+# fresh copy of the public status from GitHub (no pull/rebase in the shared clone; tools/commit_paths.sh commits on top of fresh main)
+git fetch -q "$(git remote get-url --push origin)" main && git show FETCH_HEAD:docs/site/data/forecast_status.json > docs/site/data/forecast_status.json || true
 python docs/site/build_data.py --run $PFX --src $DIR --run-dir $RD --frame-min 5 --budget-mb 400   # shadow map: 5-min frames, 80 m overview + 20 m tiles, no flow; all image sheets go to the frames branch below
 python proto/forecast_kofn.py pack --kofn $P/kofn.json --key $PFX --box b1
 # image sheets -> branch frames-$PFX (one commit, replaced every cycle; raw.githubusercontent.com), main keeps the JSON (tools/frames_push.sh)
@@ -127,9 +126,6 @@ json.dump(out, open(sys.argv[1], 'w'), separators=(',', ':'))
 PY
   then ADD="$ADD docs/site/data/forecast_status.json"; fi
 fi
+MSG="Forecast $PFX $CYCLE: whole District 3 at 20 m on Turing, shadow run ($(python -c "import json;s=json.load(open('docs/site/data/${PFX}_status.json'));print(s.get('likely_closed'), 'likely,', s.get('possible'), 'possible')"))"
 exec 8>"$HOME/.mfw_repo_git.lock"; flock -w 1800 8 || echo "git lock wait timed out"   # take turns with other jobs on this shared repository
-for X in $ADD; do git add -A $X; done
-git -c user.name="Mohab Eldokla" -c user.email="Horus331@users.noreply.github.com" commit -qm "Forecast $PFX $CYCLE: whole District 3 at 20 m on Turing, shadow run ($(python -c "import json;s=json.load(open('docs/site/data/${PFX}_status.json'));print(s.get('likely_closed'), 'likely,', s.get('possible'), 'possible')"))" || { echo "nothing to commit"; exit 0; }
-RM=$(git remote get-url --push origin)
-for i in 1 2 3 4 5; do git pull -q --rebase --autostash "$RM" main && git push -q "$RM" HEAD:main && echo "published $PFX $CYCLE" && exit 0; sleep 15; done
-echo "push failed"; exit 1
+bash tools/commit_paths.sh "$MSG" $ADD

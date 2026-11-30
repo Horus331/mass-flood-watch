@@ -33,7 +33,7 @@ def make_request(G, prefix, force=False, hours=None, now=None):
 
 def make_post(req):
     """The CPU half of a district forecast (forecast_d3.slurm STAGE=post): after the GPU solve request, no GPU held while 5-min frames are post-processed."""
-    return dict(id=req['id'] + '_post', kind='forecast_d3', env=dict(req['env'], STAGE='post'), after=[req['id']],
+    return dict(id=req['id'] + '_post', kind='forecast_d3', env=dict(req['env'], STAGE='post'), after=[req['id']], after_each=True,   # each member's post right after its own solve (LATENCY_D3.md fix 2)
                 sbatch=dict(array=req['sbatch']['array'], partition='short', mem='160G', time='08:00:00'))
 
 

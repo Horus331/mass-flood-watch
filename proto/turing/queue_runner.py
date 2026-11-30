@@ -162,7 +162,7 @@ def tick(qdir, dry=False, kinds_path=None, jobs_path=None, state_path=None):
                 if waiting: continue                                   # a dependency is not submitted yet: try next tick
                 St[rid] = dict(status='rejected', why=['a dependency failed or was rejected'], at=now()); continue
             argv = list(spec['argv'])
-            if deps: argv.insert(2, '--dependency=afterok:' + ':'.join(deps))
+            if deps: argv.insert(2, ('--dependency=aftercorr:' if req.get('after_each') is True else '--dependency=afterok:') + ':'.join(deps))   # after_each: array task i waits for task i only (30 Nov 2026, LATENCY_D3.md)
             env = dict(os.environ, **spec['env'])
             if dry: St[rid] = dict(status='submitted', slurm_id='DRY', argv=argv, env=spec['env'], at=now()); continue
             rc, out, err = sh(argv, env=env)
@@ -199,13 +199,15 @@ def selftest():
                       dict(id='evil3', kind='bash', env=dict(PLAN='x')),
                       dict(id='evil4', kind='surrogate_gen', env=dict(PLAN='x'), sbatch=dict(wrap='rm')),
                       dict(id='t1', kind='surrogate_gen', env=dict(PLAN='y'), after=['g1']),
-                      dict(id='t2', kind='surrogate_gen', env=dict(PLAN='y'), after=['later'])])
+                      dict(id='t2', kind='surrogate_gen', env=dict(PLAN='y'), after=['later']),
+                      dict(id='t3', kind='surrogate_gen', env=dict(PLAN='y'), after=['g1'], after_each=True)])
     json.dump(jobs, open(jp, 'w'))
     tick(d, dry=True, kinds_path=kp, jobs_path=jp, state_path=sp); S = json.load(open(sp))['jobs']
     assert S['g1']['status'] == 'submitted' and '--array=0-23%4' in S['g1']['argv'] and S['g1']['env']['PLAN'].startswith('/'), S['g1']
     for e in ('evil', 'evil2', 'evil3', 'evil4'): assert S[e]['status'] == 'rejected', (e, S[e])
     assert S['t1']['status'] == 'submitted' and any(a.startswith('--dependency=afterok:DRY') for a in S['t1']['argv']), S['t1']
     assert 't2' not in S
+    assert any(a.startswith('--dependency=aftercorr:DRY') for a in S['t3']['argv']), S['t3']
     assert not tick(d, dry=True, kinds_path=kp, jobs_path=jp, state_path=sp)          # nothing new -> unchanged
     # the per-user submit cap defers (and retries) instead of failing; dependants wait
     d2 = tempfile.mkdtemp(); kp2, jp2, sp2 = (os.path.join(d2, n) for n in ('k.json', 'j.json', 's.json')); json.dump(kinds, open(kp2, 'w'))
