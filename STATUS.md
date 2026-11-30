@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-11-30T18:57:28Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-11-30T19:27:49Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -574,7 +574,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | miss_diag_1 | site_readout | completed | 2614440 | 1 / 0 | 2026-11-30T15:55:42Z | 2026-11-30T16:25:54Z |  |
 | miss_rawrain_1 | site_readout | completed | 2614617 | 1 / 0 | 2026-11-30T16:25:55Z | 2026-11-30T16:55:54Z |  |
 | drainnet_dev_1 |  | rejected |  |  /  | 2026-11-30T16:25:55Z |  | kind 'drainnet_dev' not in queue_kinds.json |
-| drainnet_dev_2 | drainnet_dev | running | 2614714 | 0 / 0 | 2026-11-30T16:55:54Z |  |  |
+| drainnet_dev_2 | drainnet_dev | completed | 2614714 | 1 / 0 | 2026-11-30T16:55:54Z | 2026-11-30T19:27:48Z |  |
 | miss_cells_1 | site_readout | completed | 2614715 | 1 / 0 | 2026-11-30T16:55:54Z | 2026-11-30T17:26:17Z |  |
 | dm_sep2023_xv2_solve | run_storm | completed | 2614978 | 1 / 0 | 2026-11-30T17:56:41Z | 2026-11-30T18:27:09Z |  |
 | dm_sep2023_xv2_post | run_storm | completed | 2614979 | 1 / 0 | 2026-11-30T17:56:41Z | 2026-11-30T18:57:26Z |  |
@@ -594,21 +594,21 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | dm_aug2023b_xv2_post | run_storm | completed | 2614993 | 1 / 0 | 2026-11-30T17:56:41Z | 2026-11-30T18:57:26Z |  |
 | dm_aug2026_xv2_solve | run_storm | completed | 2614994 | 1 / 0 | 2026-11-30T17:56:41Z | 2026-11-30T18:57:26Z |  |
 | dm_aug2026_xv2_post | run_storm | completed | 2614995 | 1 / 0 | 2026-11-30T17:56:41Z | 2026-11-30T18:57:26Z |  |
-| dm_sep2023_imp_solve | run_storm | submitted | 2615130 |  /  | 2026-11-30T18:57:28Z |  |  |
-| dm_sep2023_imp_post | run_storm | submitted | 2615131 |  /  | 2026-11-30T18:57:28Z |  |  |
-| dm_aug2021_imp_solve | run_storm | submitted | 2615132 |  /  | 2026-11-30T18:57:28Z |  |  |
-| dm_aug2021_imp_post | run_storm | submitted | 2615133 |  /  | 2026-11-30T18:57:28Z |  |  |
-| dm_jul2021_imp_solve | run_storm | submitted | 2615134 |  /  | 2026-11-30T18:57:28Z |  |  |
-| dm_jul2021_imp_post | run_storm | submitted | 2615135 |  /  | 2026-11-30T18:57:28Z |  |  |
-| dm_sep2021_imp_solve | run_storm | submitted | 2615136 |  /  | 2026-11-30T18:57:28Z |  |  |
-| dm_sep2021_imp_post | run_storm | submitted | 2615137 |  /  | 2026-11-30T18:57:28Z |  |  |
-| dm_sep2022_imp_solve | run_storm | submitted | 2615138 |  /  | 2026-11-30T18:57:28Z |  |  |
-| dm_sep2022_imp_post | run_storm | submitted | 2615139 |  /  | 2026-11-30T18:57:28Z |  |  |
-| dm_jul2023_imp_solve | run_storm | submitted | 2615140 |  /  | 2026-11-30T18:57:28Z |  |  |
-| dm_jul2023_imp_post | run_storm | submitted | 2615141 |  /  | 2026-11-30T18:57:28Z |  |  |
-| dm_aug2023_imp_solve | run_storm | submitted | 2615142 |  /  | 2026-11-30T18:57:28Z |  |  |
-| dm_aug2023_imp_post | run_storm | submitted | 2615143 |  /  | 2026-11-30T18:57:28Z |  |  |
-| dm_aug2023b_imp_solve | run_storm | submitted | 2615144 |  /  | 2026-11-30T18:57:28Z |  |  |
-| dm_aug2023b_imp_post | run_storm | submitted | 2615145 |  /  | 2026-11-30T18:57:28Z |  |  |
-| dm_aug2026_imp_solve | run_storm | submitted | 2615146 |  /  | 2026-11-30T18:57:28Z |  |  |
-| dm_aug2026_imp_post | run_storm | submitted | 2615147 |  /  | 2026-11-30T18:57:28Z |  |  |
+| dm_sep2023_imp_solve | run_storm | completed | 2615130 | 1 / 0 | 2026-11-30T18:57:28Z | 2026-11-30T19:27:49Z |  |
+| dm_sep2023_imp_post | run_storm | running | 2615131 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
+| dm_aug2021_imp_solve | run_storm | running | 2615132 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
+| dm_aug2021_imp_post | run_storm | pending | 2615133 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
+| dm_jul2021_imp_solve | run_storm | pending | 2615134 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
+| dm_jul2021_imp_post | run_storm | pending | 2615135 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
+| dm_sep2021_imp_solve | run_storm | pending | 2615136 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
+| dm_sep2021_imp_post | run_storm | pending | 2615137 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
+| dm_sep2022_imp_solve | run_storm | pending | 2615138 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
+| dm_sep2022_imp_post | run_storm | pending | 2615139 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
+| dm_jul2023_imp_solve | run_storm | pending | 2615140 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
+| dm_jul2023_imp_post | run_storm | pending | 2615141 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
+| dm_aug2023_imp_solve | run_storm | pending | 2615142 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
+| dm_aug2023_imp_post | run_storm | pending | 2615143 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
+| dm_aug2023b_imp_solve | run_storm | pending | 2615144 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
+| dm_aug2023b_imp_post | run_storm | pending | 2615145 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
+| dm_aug2026_imp_solve | run_storm | pending | 2615146 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
+| dm_aug2026_imp_post | run_storm | pending | 2615147 | 0 / 0 | 2026-11-30T18:57:28Z |  |  |
