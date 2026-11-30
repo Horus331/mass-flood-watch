@@ -1043,6 +1043,158 @@
      ]
     }
    ]
+  },
+  {
+   "town": "fitchburg",
+   "service": "https://services7.arcgis.com/tx9Uvjgzus1Kx8xQ/arcgis/rest/services/FitchburgMA_Culverts_7_22_2026_ARCADIS/FeatureServer",
+   "downloaded_utc": "2026-11-30T15:46Z",
+   "service_copyright": "City of Fitchburg Mass - Joe Guy - Fitchburg DPW Wastewater GIS Engineer (Meta Data used on this copy), ARCADIS (Updates to the Drain Layers, for the City of Fitchburg, MA). Original Drain Layers Created by Ken Dupont - Fitchburg DPW City of Fitchburg Sewer System Manager.",
+   "service_description": "Culverts Layer Description\n\nThis Feature layer allows users to view where all the (drain) Culvert assets are located for the City of Fitchburg Massachusetts, and is based on the actual ArcGIS Pro layers we have in our GIS system. We use a combination of GPS GNSS location in the field to find location points of the assets, and georeferencing actual scaled plans into our GIS. The Web Map and Web App were both created to assist our own sewer road crews and engineering crews while out in the field. The convenience of viewing the data from devices like tablets or a phone is an added benefit that helps these crews locate where assets are, identifying certain assets, and viewing the data for these assets. Updates to this layer are provided by ARCADIS, an engineering and consulting company.",
+   "spatial_reference": {
+    "wkid": 26986,
+    "latestWkid": 26986
+   },
+   "access": "public ArcGIS REST query, no token",
+   "layers": [
+    {
+     "id": 114,
+     "name": "FitchburgMA_Culverts_7_22_2026_ARCADIS_",
+     "geometry": "esriGeometryPolyline",
+     "file": "114_fitchburgma_culverts_7_22_2026_arcadis.geojson",
+     "count_ids": 30,
+     "count_fetched": 30,
+     "last_edit_utc": "2026-08-11",
+     "copyright": "City of Fitchburg Mass - Joe Guy - Fitchburg DPW Wastewater GIS Engineer (Meta Data used on this copy), ARCADIS (Updates to the Drain Layers, for the City of Fitchburg, MA). Original Drain Layers Created by Ken Dupont - Fitchburg DPW City of Fitchburg Sewer System Manager.",
+     "description": "This Feature layer allows users to view where all the (drain) Culvert assets are located for the City of Fitchburg Massachusetts, and is based on the actual ArcGIS Pro layers we have in our GIS system. We use a combination of GPS GNSS location in the field to find location points of the assets, and georeferencing actual scaled plans into our GIS. The Web Map and Web App were both created to assist our own sewer road crews and engineering crews while out in the field. The convenience of viewing the data from devices like tablets or a phone is an added benefit that helps these crews locate where assets are, identifying certain assets, and viewing the data for these assets. Updates to this layer are provided by ARCADIS, an engineering and consulting company.",
+     "fields": [
+      {
+       "name": "OBJECTID",
+       "type": "esriFieldTypeOID",
+       "alias": "OBJECTID"
+      },
+      {
+       "name": "created_date",
+       "type": "esriFieldTypeDate",
+       "alias": "created_date"
+      },
+      {
+       "name": "creationdate",
+       "type": "esriFieldTypeDate",
+       "alias": "Creation date"
+      },
+      {
+       "name": "diameter_in",
+       "type": "esriFieldTypeSmallInteger",
+       "alias": "Diameter (in)"
+      },
+      {
+       "name": "downelev",
+       "type": "esriFieldTypeDouble",
+       "alias": "Downstream Elevation"
+      },
+      {
+       "name": "height_in",
+       "type": "esriFieldTypeSmallInteger",
+       "alias": "Height (in)"
+      },
+      {
+       "name": "installdate",
+       "type": "esriFieldTypeDate",
+       "alias": "Install Date"
+      },
+      {
+       "name": "lastupdate",
+       "type": "esriFieldTypeDate",
+       "alias": "Last update"
+      },
+      {
+       "name": "last_edited_date",
+       "type": "esriFieldTypeDate",
+       "alias": "last_edited_date"
+      },
+      {
+       "name": "lifecyclestatus",
+       "type": "esriFieldTypeSmallInteger",
+       "alias": "Lifecycle Status"
+      },
+      {
+       "name": "slope",
+       "type": "esriFieldTypeDouble",
+       "alias": "Slope"
+      },
+      {
+       "name": "spatialconfidence",
+       "type": "esriFieldTypeSmallInteger",
+       "alias": "Spatial Confidence"
+      },
+      {
+       "name": "spatialsource",
+       "type": "esriFieldTypeSmallInteger",
+       "alias": "Spatial Source"
+      },
+      {
+       "name": "upelev",
+       "type": "esriFieldTypeDouble",
+       "alias": "Upstream Elevation"
+      },
+      {
+       "name": "wall",
+       "type": "esriFieldTypeSmallInteger",
+       "alias": "Wall"
+      },
+      {
+       "name": "width_in",
+       "type": "esriFieldTypeSmallInteger",
+       "alias": "Width (in)"
+      },
+      {
+       "name": "assettype",
+       "type": "esriFieldTypeString",
+       "alias": "assettype"
+      },
+      {
+       "name": "assetid",
+       "type": "esriFieldTypeString",
+       "alias": "Asset ID"
+      },
+      {
+       "name": "material",
+       "type": "esriFieldTypeString",
+       "alias": "Material"
+      },
+      {
+       "name": "pipeshape",
+       "type": "esriFieldTypeString",
+       "alias": "Culvert Shape"
+      },
+      {
+       "name": "ownedby",
+       "type": "esriFieldTypeString",
+       "alias": "Owned By"
+      },
+      {
+       "name": "maintby",
+       "type": "esriFieldTypeString",
+       "alias": "Maintained By"
+      },
+      {
+       "name": "notes",
+       "type": "esriFieldTypeString",
+       "alias": "Notes"
+      },
+      {
+       "name": "globalid",
+       "type": "esriFieldTypeGlobalID",
+       "alias": "Global ID"
+      },
+      {
+       "name": "Shape__Length",
+       "type": "esriFieldTypeDouble",
+       "alias": "Shape__Length"
+      }
+     ]
+    }
+   ]
   }
  ],
  "layers": [
@@ -2030,6 +2182,144 @@
      "name": "esrignss_receiver",
      "type": "esriFieldTypeString",
      "alias": "Receiver Name"
+    }
+   ]
+  },
+  {
+   "id": 114,
+   "name": "FitchburgMA_Culverts_7_22_2026_ARCADIS_",
+   "geometry": "esriGeometryPolyline",
+   "file": "114_fitchburgma_culverts_7_22_2026_arcadis.geojson",
+   "count_ids": 30,
+   "count_fetched": 30,
+   "last_edit_utc": "2026-08-11",
+   "copyright": "City of Fitchburg Mass - Joe Guy - Fitchburg DPW Wastewater GIS Engineer (Meta Data used on this copy), ARCADIS (Updates to the Drain Layers, for the City of Fitchburg, MA). Original Drain Layers Created by Ken Dupont - Fitchburg DPW City of Fitchburg Sewer System Manager.",
+   "description": "This Feature layer allows users to view where all the (drain) Culvert assets are located for the City of Fitchburg Massachusetts, and is based on the actual ArcGIS Pro layers we have in our GIS system. We use a combination of GPS GNSS location in the field to find location points of the assets, and georeferencing actual scaled plans into our GIS. The Web Map and Web App were both created to assist our own sewer road crews and engineering crews while out in the field. The convenience of viewing the data from devices like tablets or a phone is an added benefit that helps these crews locate where assets are, identifying certain assets, and viewing the data for these assets. Updates to this layer are provided by ARCADIS, an engineering and consulting company.",
+   "fields": [
+    {
+     "name": "OBJECTID",
+     "type": "esriFieldTypeOID",
+     "alias": "OBJECTID"
+    },
+    {
+     "name": "created_date",
+     "type": "esriFieldTypeDate",
+     "alias": "created_date"
+    },
+    {
+     "name": "creationdate",
+     "type": "esriFieldTypeDate",
+     "alias": "Creation date"
+    },
+    {
+     "name": "diameter_in",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "Diameter (in)"
+    },
+    {
+     "name": "downelev",
+     "type": "esriFieldTypeDouble",
+     "alias": "Downstream Elevation"
+    },
+    {
+     "name": "height_in",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "Height (in)"
+    },
+    {
+     "name": "installdate",
+     "type": "esriFieldTypeDate",
+     "alias": "Install Date"
+    },
+    {
+     "name": "lastupdate",
+     "type": "esriFieldTypeDate",
+     "alias": "Last update"
+    },
+    {
+     "name": "last_edited_date",
+     "type": "esriFieldTypeDate",
+     "alias": "last_edited_date"
+    },
+    {
+     "name": "lifecyclestatus",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "Lifecycle Status"
+    },
+    {
+     "name": "slope",
+     "type": "esriFieldTypeDouble",
+     "alias": "Slope"
+    },
+    {
+     "name": "spatialconfidence",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "Spatial Confidence"
+    },
+    {
+     "name": "spatialsource",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "Spatial Source"
+    },
+    {
+     "name": "upelev",
+     "type": "esriFieldTypeDouble",
+     "alias": "Upstream Elevation"
+    },
+    {
+     "name": "wall",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "Wall"
+    },
+    {
+     "name": "width_in",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "Width (in)"
+    },
+    {
+     "name": "assettype",
+     "type": "esriFieldTypeString",
+     "alias": "assettype"
+    },
+    {
+     "name": "assetid",
+     "type": "esriFieldTypeString",
+     "alias": "Asset ID"
+    },
+    {
+     "name": "material",
+     "type": "esriFieldTypeString",
+     "alias": "Material"
+    },
+    {
+     "name": "pipeshape",
+     "type": "esriFieldTypeString",
+     "alias": "Culvert Shape"
+    },
+    {
+     "name": "ownedby",
+     "type": "esriFieldTypeString",
+     "alias": "Owned By"
+    },
+    {
+     "name": "maintby",
+     "type": "esriFieldTypeString",
+     "alias": "Maintained By"
+    },
+    {
+     "name": "notes",
+     "type": "esriFieldTypeString",
+     "alias": "Notes"
+    },
+    {
+     "name": "globalid",
+     "type": "esriFieldTypeGlobalID",
+     "alias": "Global ID"
+    },
+    {
+     "name": "Shape__Length",
+     "type": "esriFieldTypeDouble",
+     "alias": "Shape__Length"
     }
    ]
   }
