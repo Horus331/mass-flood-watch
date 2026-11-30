@@ -93,3 +93,11 @@ The label, hotspot and condition sources come in v2.
 | Statewide index | FEMA-approved local and regional HMPs (list) | https://www.mass.gov/doc/massachusetts-fema-approved-local-and-regional-multi-hazard-mitigation-plans-1/download | used to find each District town's current plan |
 
 Hudson, Bellingham, Sterling and Lancaster plans are not located yet (v3, with the rest of the District).
+
+## v3 (30 Nov, in progress): rest of District 3, drainage networks found so far
+| Town | Source | Link | Download or viewer | Holds | Use |
+|---|---|---|---|---|---|
+| **Westborough** | Town "Stormwater layers" (owner pkavaleski_wb), public FeatureServer | https://services3.arcgis.com/9eghs4bJoZAGYedu/arcgis/rest/services/Stormwater_layers/FeatureServer | **download** | gravity drains (pipes), open drains, crossings, catch basins, drain manholes, outfalls | input (SWMM); 3rd network town |
+| (state) | DCR Drainage Infrastructure (VHB), public | ArcGIS Online item (URL to confirm) | download | DCR parkways' drainage | input on DCR roads |
+
+The search is continuing town by town, with the EPA MS4 reports showing which towns have a finished map.
