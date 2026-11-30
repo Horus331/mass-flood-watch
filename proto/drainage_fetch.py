@@ -57,7 +57,12 @@ def main():
                                    copyright=meta.get('copyrightText'), description=meta.get('description'),
                                    fields=[dict(name=f['name'], type=f['type'], alias=f.get('alias')) for f in meta.get('fields', [])]))
         print(lid, meta.get('name'), len(feats), 'of', len(allids))
-    json.dump(prov, open(os.path.join(a.out, 'provenance.json'), 'w'), indent=1)
+    pp = os.path.join(a.out, 'provenance.json')     # several services per town (e.g. Fitchburg: one service per layer): merge, keep each one's record
+    if os.path.exists(pp):
+        old = json.load(open(pp)); runs = old.get('runs') or [{k: v for k, v in old.items() if k != 'runs'}]
+        runs = [r for r in runs if r.get('service') != prov['service']] + [prov]
+        prov = dict(town=a.town, runs=runs, layers=[l for r in runs for l in r.get('layers', [])])
+    json.dump(prov, open(pp, 'w'), indent=1)
 
 
 if __name__ == '__main__':
