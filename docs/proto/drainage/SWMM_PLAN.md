@@ -165,3 +165,17 @@ seven city sites are not a test. Reported, not scored:
   - Marlborough box: EPSG:26986 188000, 894000, 203000, 905000 (network extent plus 1 km). Job `proto/turing/drainnet_dev.slurm`,
     readout `proto/drainage/devcheck.py`.
 - **Westborough** network built (4,320 pipes, 106 km, 79 % of pipes in systems with an outfall; `NETWORK_westborough.md`).
+- **Development check, option (a), Marlborough 8 Aug 2023 (30 Nov, `docs/proto/turing/mdev_marlborough_aug2023_ref/devcheck.md`;
+  development only, not a test):**
+  - **Restarts alone change nothing:** 0 closures in all three runs, and the site depths are within 2 cm. So the chunked coupling
+    works.
+  - **Mass balance is exact:** 2.10 million m³ captured, 1.18 million to outfalls, 0.92 million surcharged back.
+  - **The pipes lower the water at the city's sites; they do not raise it:** M4 (Ripley/McGee) 0.21 → 0.14 m (P 0.32 → 0.05).
+    M5–M7 stay dry, as in the run without pipes.
+  - **The first overflows are artefacts:** they come in the first 5 minutes, at catch basins and dead ends (721 dead ends surcharge),
+    not at Hildreth/Cook, Farm/Country or Maple St. Instant routing with a capacity cap surcharges any node that has no outlet from
+    the first drop.
+- **Decision (Claude, under Mo's 12:23 instruction "do what is right"):** option (a) does not reproduce the surcharge the city describes.
+  So the pre-registered Fitchburg/Marlborough test (`PREREG_TEST.md`, 11 sites, usable once) is **not spent on (a)**. Next is option
+  (b), EPA SWMM with dynamic wave, storage and proper outfall/dead-end handling, on the same coupling. It gets the same development
+  check first, and the test is run on whichever version passes the development check.
