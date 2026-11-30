@@ -30,10 +30,12 @@ def clean_naacc(path):
         code = r['Crossing_Code']
         if code in rows:            # newest survey wins; add barrels of the same survey as count already given
             continue
-        lat, lon = num(r['GIS_Latitude']), r['GIS_Longitude']
+        lat, lon = r['GIS_Latitude'], r['GIS_Longitude']     # 30 Nov 2026: was num() (rounded to 0.001 deg, up to 68 m off; NAACC_FULL_PULL.md 4b)
+        try: lat = float(lat)
+        except Exception: continue
         try: lon = float(lon)
         except Exception: continue
-        if lat is None or math.isnan(lon): continue
+        if math.isnan(lat) or math.isnan(lon): continue
         rows[code] = dict(code=code, lon=lon, lat=lat, src='NAACC', date=str(r['Date_Observed']), road=r.get('Road'), stream=r.get('Stream_Name'), town=r.get('Town'),
                           xtype=r.get('Crossing_Type'), shape=SHAPE.get(str(r.get('Inlet_Structure_Type')).strip()), span_m=num(r.get('Inlet_Width'), FT),
                           rise_m=num(r.get('Inlet_Height'), FT), material=MAT.get(str(r.get('Material')).strip()), inlet=INLET.get(str(r.get('Inlet_Type')).strip()),
@@ -80,7 +82,8 @@ def main(a):
     xx, yy = tr.transform([r[ix['lon']] for r in R], [r[ix['lat']] for r in R]); tree = cKDTree(np.column_stack([xx, yy]))
     sx, sy = tr.transform([s['lon'] for s in surveys], [s['lat'] for s in surveys]); d, j = tree.query(np.column_stack([sx, sy]))
     matched = added = 0; used = set()
-    for k, s in enumerate(surveys):
+    for k in np.argsort(d, kind='stable'):     # 30 Nov 2026: nearest pairs first (was survey order, so a farther survey could take a row first)
+        s = surveys[k]
         if d[k] <= a.radius and j[k] not in used:
             row = R[j[k]]; used.add(j[k]); matched += 1
         else:

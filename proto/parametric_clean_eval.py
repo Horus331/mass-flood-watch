@@ -57,7 +57,7 @@ def pools(O, B, XY):
     return out
 
 
-def inspection(G, rid, tr, town_of):
+def inspection(G, rid, tr, town_of, n=10):
     O, B = G['B'], G[rid]; box = tuple(O['meta']['box'])
     X = json.load(open(f'{ROOT}/docs/network/crossings_all.json')); C = X['columns']
     rows = [dict(zip(C, r)) for r in X['rows'] if r[C.index('lon')] is not None]
@@ -77,7 +77,7 @@ def inspection(G, rid, tr, town_of):
                       over_crest_base_m=round(ob, 2), over_crest_blocked_m=round(bb, 2), added_over_crest_m=round(bb - ob, 2),
                       pool_rise_m=round(p['blocked'] - p['base'], 2) if p['base'] is not None else None))
     L.sort(key=lambda d: (-d['added_over_crest_m'], -(d['pool_rise_m'] or 0)))
-    return dict(n_blocked=len(sel), n_overtopped_blocked=sum(1 for d in L if d['over_crest_blocked_m'] > 0), top=L[:10])
+    return dict(n_blocked=len(sel), n_overtopped_blocked=sum(1 for d in L if d['over_crest_blocked_m'] > 0), top=L[:n])
 
 
 def main():
