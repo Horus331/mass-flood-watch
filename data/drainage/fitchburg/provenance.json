@@ -1,14 +1,496 @@
 {
  "town": "fitchburg",
- "service": "https://services7.arcgis.com/tx9Uvjgzus1Kx8xQ/arcgis/rest/services/FitchburgMA_DrainPipes_7_22_2026_ARCADIS/FeatureServer",
- "downloaded_utc": "2026-11-30T15:34Z",
- "service_copyright": "City of Fitchburg Mass -  Joe Guy - Fitchburg DPW Wastewater GIS Engineer (Meta Data used on this copy), ARCADIS (Updates to the Drain Layers, for the City of Fitchburg, MA). Original Drain Layers Created by Ken Dupont - Fitchburg DPW Wastewater Manger",
- "service_description": "This is the latest update of the City of Fitchburg, MA. Drain Pipe layer.\n\nThis Feature layer allows users to view where all the drain pipe assets are located for the City of Fitchburg Massachusetts, and is based on the actual ArcGIS Pro layers we have in our GIS system. We use a combination of GPS GNSS location in the field to find location points of the assets, and georeferencing actual scaled plans into our GIS, for our copies of this layer. The Web Map and Web App were both created to assist our own sewer road crews and engineering crews while out in the field. The convenience of viewing the data from devices like tablets or a phone is an added benefit that helps these crews locate where assets are, identifying certain assets, and viewing the data for these assets. Updates to this layer are provided by ARCADIS, an engineering and consulting company.",
- "spatial_reference": {
-  "wkid": 26986,
-  "latestWkid": 26986
- },
- "access": "public ArcGIS REST query, no token",
+ "runs": [
+  {
+   "town": "fitchburg",
+   "service": "https://services7.arcgis.com/tx9Uvjgzus1Kx8xQ/arcgis/rest/services/FitchburgMA_DrainPipes_7_22_2026_ARCADIS/FeatureServer",
+   "downloaded_utc": "2026-11-30T15:34Z",
+   "service_copyright": "City of Fitchburg Mass -  Joe Guy - Fitchburg DPW Wastewater GIS Engineer (Meta Data used on this copy), ARCADIS (Updates to the Drain Layers, for the City of Fitchburg, MA). Original Drain Layers Created by Ken Dupont - Fitchburg DPW Wastewater Manger",
+   "service_description": "This is the latest update of the City of Fitchburg, MA. Drain Pipe layer.\n\nThis Feature layer allows users to view where all the drain pipe assets are located for the City of Fitchburg Massachusetts, and is based on the actual ArcGIS Pro layers we have in our GIS system. We use a combination of GPS GNSS location in the field to find location points of the assets, and georeferencing actual scaled plans into our GIS, for our copies of this layer. The Web Map and Web App were both created to assist our own sewer road crews and engineering crews while out in the field. The convenience of viewing the data from devices like tablets or a phone is an added benefit that helps these crews locate where assets are, identifying certain assets, and viewing the data for these assets. Updates to this layer are provided by ARCADIS, an engineering and consulting company.",
+   "spatial_reference": {
+    "wkid": 26986,
+    "latestWkid": 26986
+   },
+   "access": "public ArcGIS REST query, no token",
+   "layers": [
+    {
+     "id": 120,
+     "name": "FitchburgMA_DrainPipes_7_22_2026_ARCADIS_",
+     "geometry": "esriGeometryPolyline",
+     "file": "120_fitchburgma_drainpipes_7_22_2026_arcadis.geojson",
+     "count_ids": 7763,
+     "count_fetched": 7763,
+     "last_edit_utc": "2026-08-11",
+     "copyright": "City of Fitchburg Mass -  Joe Guy - Fitchburg DPW Wastewater GIS Engineer (Meta Data used on this copy), ARCADIS (Updates to the Drain Layers, for the City of Fitchburg, MA). Original Drain Layers Created by Ken Dupont - Fitchburg DPW Wastewater Manger",
+     "description": "This Feature layer allows users to view where all the drain pipe assets are located for the City of Fitchburg Massachusetts, and is based on the actual ArcGIS Pro layers we have in our GIS system. We use a combination of GPS GNSS location in the field to find location points of the assets, and georeferencing actual scaled plans into our GIS. The Web Map and Web App were both created to assist our own sewer road crews and engineering crews while out in the field. The convenience of viewing the data from devices like tablets or a phone is an added benefit that helps these crews locate where assets are, identifying certain assets, and viewing the data for these assets. Updates to this layer are provided by ARCADIS, an engineering and consulting company.",
+     "fields": [
+      {
+       "name": "OBJECTID",
+       "type": "esriFieldTypeOID",
+       "alias": "OBJECTID"
+      },
+      {
+       "name": "assetid",
+       "type": "esriFieldTypeInteger",
+       "alias": "asset id"
+      },
+      {
+       "name": "created_date",
+       "type": "esriFieldTypeDate",
+       "alias": "created_date"
+      },
+      {
+       "name": "creationdate",
+       "type": "esriFieldTypeDate",
+       "alias": "Creation date"
+      },
+      {
+       "name": "diameterh",
+       "type": "esriFieldTypeSmallInteger",
+       "alias": "DiameterH"
+      },
+      {
+       "name": "diameterw",
+       "type": "esriFieldTypeSmallInteger",
+       "alias": "DiameterW"
+      },
+      {
+       "name": "downelev",
+       "type": "esriFieldTypeDouble",
+       "alias": "Downstream Elevation"
+      },
+      {
+       "name": "idde_date",
+       "type": "esriFieldTypeDate",
+       "alias": "IDDE Date"
+      },
+      {
+       "name": "idde_fid",
+       "type": "esriFieldTypeSmallInteger",
+       "alias": "IDDE_fid"
+      },
+      {
+       "name": "installyear",
+       "type": "esriFieldTypeSmallInteger",
+       "alias": "InstallYear"
+      },
+      {
+       "name": "lastupdate",
+       "type": "esriFieldTypeDate",
+       "alias": "Last update"
+      },
+      {
+       "name": "last_edited_date",
+       "type": "esriFieldTypeDate",
+       "alias": "last_edited_date"
+      },
+      {
+       "name": "length_ft",
+       "type": "esriFieldTypeDouble",
+       "alias": "Length_ft"
+      },
+      {
+       "name": "lifecyclestatus",
+       "type": "esriFieldTypeSmallInteger",
+       "alias": "Lifecycle Status"
+      },
+      {
+       "name": "slope",
+       "type": "esriFieldTypeDouble",
+       "alias": "Slope"
+      },
+      {
+       "name": "spatialconfidence",
+       "type": "esriFieldTypeSmallInteger",
+       "alias": "Spatial Confidence"
+      },
+      {
+       "name": "spatialsource",
+       "type": "esriFieldTypeSmallInteger",
+       "alias": "Spatial Source"
+      },
+      {
+       "name": "upelev",
+       "type": "esriFieldTypeDouble",
+       "alias": "Upstream Elevation"
+      },
+      {
+       "name": "assettype",
+       "type": "esriFieldTypeString",
+       "alias": "assettype"
+      },
+      {
+       "name": "legacy_assetid",
+       "type": "esriFieldTypeString",
+       "alias": "Legacy ID"
+      },
+      {
+       "name": "type",
+       "type": "esriFieldTypeString",
+       "alias": "Type"
+      },
+      {
+       "name": "street_typ",
+       "type": "esriFieldTypeString",
+       "alias": "STREET_TYP"
+      },
+      {
+       "name": "street_nam",
+       "type": "esriFieldTypeString",
+       "alias": "street_nam"
+      },
+      {
+       "name": "usfacid",
+       "type": "esriFieldTypeString",
+       "alias": "USFACID"
+      },
+      {
+       "name": "dsfacid",
+       "type": "esriFieldTypeString",
+       "alias": "DSFACID"
+      },
+      {
+       "name": "material",
+       "type": "esriFieldTypeString",
+       "alias": "Material"
+      },
+      {
+       "name": "ownedby",
+       "type": "esriFieldTypeString",
+       "alias": "OwnedBy"
+      },
+      {
+       "name": "maintby",
+       "type": "esriFieldTypeString",
+       "alias": "Maintained By"
+      },
+      {
+       "name": "idde_status",
+       "type": "esriFieldTypeString",
+       "alias": "IDDE Status"
+      },
+      {
+       "name": "notes",
+       "type": "esriFieldTypeString",
+       "alias": "Notes"
+      },
+      {
+       "name": "globalid",
+       "type": "esriFieldTypeGlobalID",
+       "alias": "Global ID"
+      },
+      {
+       "name": "catchment",
+       "type": "esriFieldTypeString",
+       "alias": "Catchment"
+      },
+      {
+       "name": "Shape__Length",
+       "type": "esriFieldTypeDouble",
+       "alias": "Shape__Length"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "town": "fitchburg",
+   "service": "https://services7.arcgis.com/tx9Uvjgzus1Kx8xQ/arcgis/rest/services/FitchburgMA_DrainManholes_7_22_2026_ARCADIS_/FeatureServer",
+   "downloaded_utc": "2026-11-30T15:42Z",
+   "service_copyright": "City of Fitchburg Mass - Joe Guy - Fitchburg DPW Wastewater GIS Engineer (Meta Data used on this copy), ARCADIS (Updates to the Drain Layers, for the City of Fitchburg, MA). Original Drain Layers Created by Ken Dupont - Fitchburg DPW City of Fitchburg Sewer System Manager",
+   "service_description": "This is the latest update of the City of Fitchburg, MA. Drain Pipe layer.\n\nThis Feature layer allows users to view where all the drain manhole assets are located for the City of Fitchburg Massachusetts, and is based on the actual ArcGIS Pro layers we have in our GIS system. We use a combination of GPS GNSS location in the field to find location points of the assets, and georeferencing actual scaled plans into our GIS, for our copies of this layer. The Web Map and Web App were both created to assist our own sewer road crews and engineering crews while out in the field. The convenience of viewing the data from devices like tablets or a phone is an added benefit that helps these crews locate where assets are, identifying certain assets, and viewing the data for these assets. Updates to this layer are provided by ARCADIS, an engineering and consulting company.",
+   "spatial_reference": {
+    "wkid": 26986,
+    "latestWkid": 26986
+   },
+   "access": "public ArcGIS REST query, no token",
+   "layers": [
+    {
+     "id": 118,
+     "name": "FitchburgMA_DrainManholes_7_22_2026_ARCADIS_",
+     "geometry": "esriGeometryPoint",
+     "file": "118_fitchburgma_drainmanholes_7_22_2026_arcadis.geojson",
+     "count_ids": 3069,
+     "count_fetched": 3069,
+     "last_edit_utc": "2026-07-29",
+     "copyright": "City of Fitchburg Mass - Joe Guy - Fitchburg DPW Wastewater GIS Engineer (Meta Data used on this copy), ARCADIS (Updates to the Drain Layers, for the City of Fitchburg, MA). Original Drain Layers Created by Ken Dupont - Fitchburg DPW City of Fitchburg Sewer System Manager",
+     "description": "This Feature layer allows users to view where all the drain manhole assets are located for the City of Fitchburg Massachusetts, and is based on the actual ArcGIS Pro layers we have in our GIS system. We use a combination of GPS GNSS location in the field to find location points of the assets, and georeferencing actual scaled plans into our GIS, for our copies of this layer. The Web Map and Web App were both created to assist our own sewer road crews and engineering crews while out in the field. The convenience of viewing the data from devices like tablets or a phone is an added benefit that helps these crews locate where assets are, identifying certain assets, and viewing the data for these assets. Updates to this layer are provided by ARCADIS, an engineering and consulting company.",
+     "fields": [
+      {
+       "name": "OBJECTID",
+       "type": "esriFieldTypeOID",
+       "alias": "OBJECTID"
+      },
+      {
+       "name": "esrignss_altitude",
+       "type": "esriFieldTypeDouble",
+       "alias": "Altitude"
+      },
+      {
+       "name": "esrignss_avg_h_rms",
+       "type": "esriFieldTypeDouble",
+       "alias": "Average Horizontal Accuracy (m)"
+      },
+      {
+       "name": "esrignss_avg_v_rms",
+       "type": "esriFieldTypeDouble",
+       "alias": "Average Vertical Accuracy (m)"
+      },
+      {
+       "name": "esrignss_avg_positions",
+       "type": "esriFieldTypeSmallInteger",
+       "alias": "Averaged Positions"
+      },
+      {
+       "name": "esrignss_correctionage",
+       "type": "esriFieldTypeDouble",
+       "alias": "Correction Age"
+      },
+      {
+       "name": "created_date",
+       "type": "esriFieldTypeDate",
+       "alias": "created_date"
+      },
+      {
+       "name": "creationdate",
+       "type": "esriFieldTypeDate",
+       "alias": "Creation date"
+      },
+      {
+       "name": "depth",
+       "type": "esriFieldTypeDouble",
+       "alias": "Depth"
+      },
+      {
+       "name": "esrignss_fixdatetime",
+       "type": "esriFieldTypeDate",
+       "alias": "Fix Time"
+      },
+      {
+       "name": "esrignss_fixtype",
+       "type": "esriFieldTypeSmallInteger",
+       "alias": "Fix Type"
+      },
+      {
+       "name": "groundelevation",
+       "type": "esriFieldTypeDouble",
+       "alias": "groundelevationft"
+      },
+      {
+       "name": "esrignss_hdop",
+       "type": "esriFieldTypeDouble",
+       "alias": "HDOP"
+      },
+      {
+       "name": "highpipeelev",
+       "type": "esriFieldTypeDouble",
+       "alias": "High Pipe Elevation"
+      },
+      {
+       "name": "esrignss_h_rms",
+       "type": "esriFieldTypeDouble",
+       "alias": "Horizontal Accuracy (m)"
+      },
+      {
+       "name": "installdate",
+       "type": "esriFieldTypeDate",
+       "alias": "Install Date"
+      },
+      {
+       "name": "invertelev",
+       "type": "esriFieldTypeDouble",
+       "alias": "Invert Elevation"
+      },
+      {
+       "name": "lastupdate",
+       "type": "esriFieldTypeDate",
+       "alias": "Last update"
+      },
+      {
+       "name": "last_edited_date",
+       "type": "esriFieldTypeDate",
+       "alias": "last_edited_date"
+      },
+      {
+       "name": "esrignss_latitude",
+       "type": "esriFieldTypeDouble",
+       "alias": "Latitude"
+      },
+      {
+       "name": "latitude_y",
+       "type": "esriFieldTypeDouble",
+       "alias": "Latitude"
+      },
+      {
+       "name": "lifecyclestatus",
+       "type": "esriFieldTypeSmallInteger",
+       "alias": "Lifecycle Status"
+      },
+      {
+       "name": "esrignss_longitude",
+       "type": "esriFieldTypeDouble",
+       "alias": "Longitude"
+      },
+      {
+       "name": "longitude_x",
+       "type": "esriFieldTypeDouble",
+       "alias": "Longitude"
+      },
+      {
+       "name": "esrignss_numsats",
+       "type": "esriFieldTypeSmallInteger",
+       "alias": "Number of Satellites"
+      },
+      {
+       "name": "numsteps",
+       "type": "esriFieldTypeSmallInteger",
+       "alias": "Number of Steps"
+      },
+      {
+       "name": "esrignss_pdop",
+       "type": "esriFieldTypeDouble",
+       "alias": "PDOP"
+      },
+      {
+       "name": "surfacewater",
+       "type": "esriFieldTypeSmallInteger",
+       "alias": "Receives Surface Water"
+      },
+      {
+       "name": "rimelev",
+       "type": "esriFieldTypeDouble",
+       "alias": "Rim Elevation"
+      },
+      {
+       "name": "spatialconfidence",
+       "type": "esriFieldTypeSmallInteger",
+       "alias": "Spatial Confidence"
+      },
+      {
+       "name": "spatialsource",
+       "type": "esriFieldTypeSmallInteger",
+       "alias": "Spatial Source"
+      },
+      {
+       "name": "esrignss_h_stddev",
+       "type": "esriFieldTypeDouble",
+       "alias": "Standard Deviation (m)"
+      },
+      {
+       "name": "esrignss_stationid",
+       "type": "esriFieldTypeSmallInteger",
+       "alias": "Station ID"
+      },
+      {
+       "name": "symbolrotation",
+       "type": "esriFieldTypeSmallInteger",
+       "alias": "Symbol Rotation"
+      },
+      {
+       "name": "esrignss_vdop",
+       "type": "esriFieldTypeDouble",
+       "alias": "VDOP"
+      },
+      {
+       "name": "esrignss_v_rms",
+       "type": "esriFieldTypeDouble",
+       "alias": "Vertical Accuracy (m)"
+      },
+      {
+       "name": "exitsystem",
+       "type": "esriFieldTypeSmallInteger",
+       "alias": "Water Exiting System"
+      },
+      {
+       "name": "z",
+       "type": "esriFieldTypeDouble",
+       "alias": "Z"
+      },
+      {
+       "name": "assettype",
+       "type": "esriFieldTypeString",
+       "alias": "Asset type"
+      },
+      {
+       "name": "assetid",
+       "type": "esriFieldTypeString",
+       "alias": "Asset ID"
+      },
+      {
+       "name": "conetype",
+       "type": "esriFieldTypeString",
+       "alias": "Cone Type"
+      },
+      {
+       "name": "location",
+       "type": "esriFieldTypeString",
+       "alias": "Manhole Location"
+      },
+      {
+       "name": "surface",
+       "type": "esriFieldTypeString",
+       "alias": "Manhole Surface Type"
+      },
+      {
+       "name": "covershape",
+       "type": "esriFieldTypeString",
+       "alias": "Cover Shape"
+      },
+      {
+       "name": "type",
+       "type": "esriFieldTypeString",
+       "alias": "Cover Type"
+      },
+      {
+       "name": "material1",
+       "type": "esriFieldTypeString",
+       "alias": "Frame Material"
+      },
+      {
+       "name": "material2",
+       "type": "esriFieldTypeString",
+       "alias": "Wall Material"
+      },
+      {
+       "name": "stepmaterial",
+       "type": "esriFieldTypeString",
+       "alias": "Step Material"
+      },
+      {
+       "name": "ownedby",
+       "type": "esriFieldTypeString",
+       "alias": "Owned By"
+      },
+      {
+       "name": "maintby",
+       "type": "esriFieldTypeString",
+       "alias": "Maintained By"
+      },
+      {
+       "name": "notes",
+       "type": "esriFieldTypeString",
+       "alias": "Notes"
+      },
+      {
+       "name": "globalid",
+       "type": "esriFieldTypeGlobalID",
+       "alias": "Global ID"
+      },
+      {
+       "name": "esrignss_receiver",
+       "type": "esriFieldTypeString",
+       "alias": "Receiver Name"
+      },
+      {
+       "name": "easting_northing",
+       "type": "esriFieldTypeString",
+       "alias": "Easting_Northing"
+      }
+     ]
+    }
+   ]
+  }
+ ],
  "layers": [
   {
    "id": 120,
@@ -185,6 +667,289 @@
      "name": "Shape__Length",
      "type": "esriFieldTypeDouble",
      "alias": "Shape__Length"
+    }
+   ]
+  },
+  {
+   "id": 118,
+   "name": "FitchburgMA_DrainManholes_7_22_2026_ARCADIS_",
+   "geometry": "esriGeometryPoint",
+   "file": "118_fitchburgma_drainmanholes_7_22_2026_arcadis.geojson",
+   "count_ids": 3069,
+   "count_fetched": 3069,
+   "last_edit_utc": "2026-07-29",
+   "copyright": "City of Fitchburg Mass - Joe Guy - Fitchburg DPW Wastewater GIS Engineer (Meta Data used on this copy), ARCADIS (Updates to the Drain Layers, for the City of Fitchburg, MA). Original Drain Layers Created by Ken Dupont - Fitchburg DPW City of Fitchburg Sewer System Manager",
+   "description": "This Feature layer allows users to view where all the drain manhole assets are located for the City of Fitchburg Massachusetts, and is based on the actual ArcGIS Pro layers we have in our GIS system. We use a combination of GPS GNSS location in the field to find location points of the assets, and georeferencing actual scaled plans into our GIS, for our copies of this layer. The Web Map and Web App were both created to assist our own sewer road crews and engineering crews while out in the field. The convenience of viewing the data from devices like tablets or a phone is an added benefit that helps these crews locate where assets are, identifying certain assets, and viewing the data for these assets. Updates to this layer are provided by ARCADIS, an engineering and consulting company.",
+   "fields": [
+    {
+     "name": "OBJECTID",
+     "type": "esriFieldTypeOID",
+     "alias": "OBJECTID"
+    },
+    {
+     "name": "esrignss_altitude",
+     "type": "esriFieldTypeDouble",
+     "alias": "Altitude"
+    },
+    {
+     "name": "esrignss_avg_h_rms",
+     "type": "esriFieldTypeDouble",
+     "alias": "Average Horizontal Accuracy (m)"
+    },
+    {
+     "name": "esrignss_avg_v_rms",
+     "type": "esriFieldTypeDouble",
+     "alias": "Average Vertical Accuracy (m)"
+    },
+    {
+     "name": "esrignss_avg_positions",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "Averaged Positions"
+    },
+    {
+     "name": "esrignss_correctionage",
+     "type": "esriFieldTypeDouble",
+     "alias": "Correction Age"
+    },
+    {
+     "name": "created_date",
+     "type": "esriFieldTypeDate",
+     "alias": "created_date"
+    },
+    {
+     "name": "creationdate",
+     "type": "esriFieldTypeDate",
+     "alias": "Creation date"
+    },
+    {
+     "name": "depth",
+     "type": "esriFieldTypeDouble",
+     "alias": "Depth"
+    },
+    {
+     "name": "esrignss_fixdatetime",
+     "type": "esriFieldTypeDate",
+     "alias": "Fix Time"
+    },
+    {
+     "name": "esrignss_fixtype",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "Fix Type"
+    },
+    {
+     "name": "groundelevation",
+     "type": "esriFieldTypeDouble",
+     "alias": "groundelevationft"
+    },
+    {
+     "name": "esrignss_hdop",
+     "type": "esriFieldTypeDouble",
+     "alias": "HDOP"
+    },
+    {
+     "name": "highpipeelev",
+     "type": "esriFieldTypeDouble",
+     "alias": "High Pipe Elevation"
+    },
+    {
+     "name": "esrignss_h_rms",
+     "type": "esriFieldTypeDouble",
+     "alias": "Horizontal Accuracy (m)"
+    },
+    {
+     "name": "installdate",
+     "type": "esriFieldTypeDate",
+     "alias": "Install Date"
+    },
+    {
+     "name": "invertelev",
+     "type": "esriFieldTypeDouble",
+     "alias": "Invert Elevation"
+    },
+    {
+     "name": "lastupdate",
+     "type": "esriFieldTypeDate",
+     "alias": "Last update"
+    },
+    {
+     "name": "last_edited_date",
+     "type": "esriFieldTypeDate",
+     "alias": "last_edited_date"
+    },
+    {
+     "name": "esrignss_latitude",
+     "type": "esriFieldTypeDouble",
+     "alias": "Latitude"
+    },
+    {
+     "name": "latitude_y",
+     "type": "esriFieldTypeDouble",
+     "alias": "Latitude"
+    },
+    {
+     "name": "lifecyclestatus",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "Lifecycle Status"
+    },
+    {
+     "name": "esrignss_longitude",
+     "type": "esriFieldTypeDouble",
+     "alias": "Longitude"
+    },
+    {
+     "name": "longitude_x",
+     "type": "esriFieldTypeDouble",
+     "alias": "Longitude"
+    },
+    {
+     "name": "esrignss_numsats",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "Number of Satellites"
+    },
+    {
+     "name": "numsteps",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "Number of Steps"
+    },
+    {
+     "name": "esrignss_pdop",
+     "type": "esriFieldTypeDouble",
+     "alias": "PDOP"
+    },
+    {
+     "name": "surfacewater",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "Receives Surface Water"
+    },
+    {
+     "name": "rimelev",
+     "type": "esriFieldTypeDouble",
+     "alias": "Rim Elevation"
+    },
+    {
+     "name": "spatialconfidence",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "Spatial Confidence"
+    },
+    {
+     "name": "spatialsource",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "Spatial Source"
+    },
+    {
+     "name": "esrignss_h_stddev",
+     "type": "esriFieldTypeDouble",
+     "alias": "Standard Deviation (m)"
+    },
+    {
+     "name": "esrignss_stationid",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "Station ID"
+    },
+    {
+     "name": "symbolrotation",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "Symbol Rotation"
+    },
+    {
+     "name": "esrignss_vdop",
+     "type": "esriFieldTypeDouble",
+     "alias": "VDOP"
+    },
+    {
+     "name": "esrignss_v_rms",
+     "type": "esriFieldTypeDouble",
+     "alias": "Vertical Accuracy (m)"
+    },
+    {
+     "name": "exitsystem",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "Water Exiting System"
+    },
+    {
+     "name": "z",
+     "type": "esriFieldTypeDouble",
+     "alias": "Z"
+    },
+    {
+     "name": "assettype",
+     "type": "esriFieldTypeString",
+     "alias": "Asset type"
+    },
+    {
+     "name": "assetid",
+     "type": "esriFieldTypeString",
+     "alias": "Asset ID"
+    },
+    {
+     "name": "conetype",
+     "type": "esriFieldTypeString",
+     "alias": "Cone Type"
+    },
+    {
+     "name": "location",
+     "type": "esriFieldTypeString",
+     "alias": "Manhole Location"
+    },
+    {
+     "name": "surface",
+     "type": "esriFieldTypeString",
+     "alias": "Manhole Surface Type"
+    },
+    {
+     "name": "covershape",
+     "type": "esriFieldTypeString",
+     "alias": "Cover Shape"
+    },
+    {
+     "name": "type",
+     "type": "esriFieldTypeString",
+     "alias": "Cover Type"
+    },
+    {
+     "name": "material1",
+     "type": "esriFieldTypeString",
+     "alias": "Frame Material"
+    },
+    {
+     "name": "material2",
+     "type": "esriFieldTypeString",
+     "alias": "Wall Material"
+    },
+    {
+     "name": "stepmaterial",
+     "type": "esriFieldTypeString",
+     "alias": "Step Material"
+    },
+    {
+     "name": "ownedby",
+     "type": "esriFieldTypeString",
+     "alias": "Owned By"
+    },
+    {
+     "name": "maintby",
+     "type": "esriFieldTypeString",
+     "alias": "Maintained By"
+    },
+    {
+     "name": "notes",
+     "type": "esriFieldTypeString",
+     "alias": "Notes"
+    },
+    {
+     "name": "globalid",
+     "type": "esriFieldTypeGlobalID",
+     "alias": "Global ID"
+    },
+    {
+     "name": "esrignss_receiver",
+     "type": "esriFieldTypeString",
+     "alias": "Receiver Name"
+    },
+    {
+     "name": "easting_northing",
+     "type": "esriFieldTypeString",
+     "alias": "Easting_Northing"
     }
    ]
   }
