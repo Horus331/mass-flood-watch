@@ -1,0 +1,142 @@
+{
+ "town": "cmrpc_culvert_hub",
+ "service": "https://services3.arcgis.com/wid5AQd6BHjWWq1h/arcgis/rest/services/naacc_crossing_points_view/FeatureServer",
+ "downloaded_utc": "2026-11-30T17:00Z",
+ "service_copyright": "",
+ "service_description": "",
+ "spatial_reference": {
+  "wkid": 102100,
+  "latestWkid": 3857
+ },
+ "access": "public ArcGIS REST query, no token",
+ "layers": [
+  {
+   "id": 0,
+   "name": "naacc_crossing_points",
+   "geometry": "esriGeometryPoint",
+   "file": "0_naacc_crossing_points.geojson",
+   "count_ids": 31221,
+   "count_fetched": 31221,
+   "last_edit_utc": "2026-10-16",
+   "copyright": "",
+   "description": "",
+   "fields": [
+    {
+     "name": "FID",
+     "type": "esriFieldTypeOID",
+     "alias": "FID"
+    },
+    {
+     "name": "Assessed",
+     "type": "esriFieldTypeString",
+     "alias": "Assessed"
+    },
+    {
+     "name": "SurveyID",
+     "type": "esriFieldTypeInteger",
+     "alias": "SurveyID"
+    },
+    {
+     "name": "CrosCode",
+     "type": "esriFieldTypeString",
+     "alias": "CrosCode"
+    },
+    {
+     "name": "CrosType",
+     "type": "esriFieldTypeString",
+     "alias": "CrosType"
+    },
+    {
+     "name": "AopNaacc",
+     "type": "esriFieldTypeString",
+     "alias": "AopNaacc"
+    },
+    {
+     "name": "AqScNaac",
+     "type": "esriFieldTypeSingle",
+     "alias": "AqScNaac"
+    },
+    {
+     "name": "DateObsd",
+     "type": "esriFieldTypeString",
+     "alias": "DateObsd"
+    },
+    {
+     "name": "Eval",
+     "type": "esriFieldTypeString",
+     "alias": "Eval"
+    },
+    {
+     "name": "GPSx",
+     "type": "esriFieldTypeString",
+     "alias": "GPSx"
+    },
+    {
+     "name": "GPSy",
+     "type": "esriFieldTypeString",
+     "alias": "GPSy"
+    },
+    {
+     "name": "LastUpdat",
+     "type": "esriFieldTypeDate",
+     "alias": "LastUpdat"
+    },
+    {
+     "name": "Road",
+     "type": "esriFieldTypeString",
+     "alias": "Road"
+    },
+    {
+     "name": "CrState",
+     "type": "esriFieldTypeString",
+     "alias": "CrState"
+    },
+    {
+     "name": "StrmName",
+     "type": "esriFieldTypeString",
+     "alias": "StrmName"
+    },
+    {
+     "name": "CrTown",
+     "type": "esriFieldTypeString",
+     "alias": "CrTown"
+    },
+    {
+     "name": "Latitude",
+     "type": "esriFieldTypeDouble",
+     "alias": "Latitude"
+    },
+    {
+     "name": "Longitud",
+     "type": "esriFieldTypeDouble",
+     "alias": "Longitud"
+    },
+    {
+     "name": "gTown",
+     "type": "esriFieldTypeString",
+     "alias": "gTown"
+    },
+    {
+     "name": "gWshed",
+     "type": "esriFieldTypeString",
+     "alias": "gWshed"
+    },
+    {
+     "name": "gState",
+     "type": "esriFieldTypeString",
+     "alias": "gState"
+    },
+    {
+     "name": "NoCross",
+     "type": "esriFieldTypeString",
+     "alias": "NoCross"
+    },
+    {
+     "name": "Approved",
+     "type": "esriFieldTypeString",
+     "alias": "Approved"
+    }
+   ]
+  }
+ ]
+}
