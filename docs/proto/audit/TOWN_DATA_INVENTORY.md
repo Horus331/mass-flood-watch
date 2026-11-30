@@ -1,4 +1,4 @@
-# Town public data inventory, District 3 (v1, 30 Nov 2026)
+# Town public data inventory, District 3 (v1–v3, 30 Nov 2026)
 
 Brief: `claude/model_colab/2026-11-30_Prompt_Marlborough_Drainage_and_Storm_Tracking.md`, Part C.
 - **Scope of v1:** storm-drain networks for the 13 priority towns, which is the gap the Marlborough reply exposed and the input the SWMM
@@ -99,8 +99,12 @@ Hudson, Bellingham, Sterling and Lancaster plans are not located yet (v3, with t
 |---|---|---|---|---|---|
 | **Westborough** | Town "Stormwater layers" (owner pkavaleski_wb), public FeatureServer | https://services3.arcgis.com/9eghs4bJoZAGYedu/arcgis/rest/services/Stormwater_layers/FeatureServer | **download** | gravity drains (pipes), open drains, crossings, catch basins, drain manholes, outfalls | input (SWMM); 3rd network town |
 | (state) | DCR Drainage Infrastructure (VHB), public | ArcGIS Online item (URL to confirm) | download | DCR parkways' drainage | input on DCR roads |
+| **Gardner** | Tighe & Bond for the city (owner SCSwartwout), "Gardner Additional Stormwater Features", public FeatureServer | https://services.arcgis.com/3RiQsDoOeneF0Q0P/arcgis/rest/services/Gardner_Additional_Stormwater_Features/FeatureServer | **download** (downloaded 30 Nov, `data/drainage/gardner/`) | 4,917 drain lines, 5,454 structures, 3,285 catch basins (edited 2021). Pipe-to-structure ids and diameters are mostly empty: connectivity by snapping only | weak input (no sizes); structures and catch basins usable as inlets |
+| **Wachusett Reservoir watershed** (Holden, West Boylston, Boylston, Sterling, Princeton, Clinton, parts of Rutland and Paxton) | DCR Division of Water Supply Protection, "Wachusett Reservoir Watershed Drainage and Stormwater Infrastructure", public FeatureServer | https://services1.arcgis.com/7iJyYTjCtKsZS1LR/arcgis/rest/services/Wachusett_Reservoir_Watershed_Drainage_and_Stormwater_Infrastructure/FeatureServer | **download** (downloaded 30 Nov, `data/drainage/wachusett_dcr/`) | 15,605 pipes and culverts (size, shape, material, owner), 19,157 drainage structures, 355 basins; published 10 Sep 2026. No pipe-to-structure ids: connectivity by snapping | input (SWMM) for the watershed towns, incl. two held-out sites (Holden JUL2023-01, West Boylston SEP2021-07) |
+| Mendon | Tighe & Bond, "MendonCatchmentDelineation", public | https://services.arcgis.com/3RiQsDoOeneF0Q0P/arcgis/rest/services/MendonCatchmentDelineation/FeatureServer | download | MS4 catchments only (no pipes) | context |
 
-No public drain layer was found on ArcGIS Online (30 Nov) for **Shrewsbury, Grafton, Northborough, Holden** (all CMRSWC members, so
-through the coalition request), **Gardner** or **Clinton** (MRPC towns; check the MRPC mapper and the town viewers next). Most District
+No town drain layer was found on ArcGIS Online (30 Nov) for **Shrewsbury, Grafton, Northborough** (CMRSWC members, so through the
+coalition request). Holden, Clinton and the other Wachusett watershed towns are covered in part by the DCR layer above; Gardner by the
+Tighe & Bond layer. Most District
 towns keep their maps in the coalition's password-protected system, so **the CMRSWC request (draft A) is the main route to District-wide
 drainage**. The search is continuing town by town, with the EPA MS4 reports showing which towns have a finished map.
