@@ -58,7 +58,9 @@ if [ "$STAGE" = solve ]; then   # GPU: the solver only; never a non-zero exit (t
   exit 0
 fi
 if [ "$STAGE" = post ] && [ ! -f $R/SOLVED ]; then echo "member $J: no solve ($( [ -f $R/FAILED ] && echo failed || echo missing))"; [ -f $R/FAILED ] || { echo "finish=$(now)" >> $R/times; touch $R/FAILED; }
-elif python sim/colab/w9_lisflood.py > $R/w9.txt 2>&1 && [ -f $OUT/meta.json ] && python proto/prototype.py --run-dir $OUT --out $R/proto --storm forecast > $R/proto.txt 2>&1; then
+elif python sim/colab/w9_lisflood.py > $R/w9.txt 2>&1 && [ -f $OUT/meta.json ] && echo "post_w9=$(now)" >> $R/times && \
+     python -m cProfile -o $R/proto.prof proto/prototype.py --run-dir $OUT --out $R/proto --storm forecast > $R/proto.txt 2>&1; then   # fix 4 (LATENCY_D3.md): profile the post
+  python -c "import pstats,sys;pstats.Stats(sys.argv[1]).sort_stats('cumulative').print_stats(30)" $R/proto.prof > $R/proto_prof.txt 2>&1 || true
   cp $OUT/meta.json $R/proto/flood_meta.json; echo "$OUT" > $R/OUTDIR; rm -rf $LF_WORK/run_forecast_$NAME/results; echo "finish=$(now)" >> $R/times; touch $R/DONE
 else
   tail -30 $R/w9.txt || true; tail -10 $R/proto.txt 2>/dev/null || true; echo "finish=$(now)" >> $R/times; touch $R/FAILED
@@ -82,6 +84,30 @@ python proto/forecast_kofn.py ensemble --gate $P/gate.json $MA --out $P/kofn.jso
 read KEY DIR BID MM < $P/viewers.txt || { echo "no member finished"; exit 1; }
 JD=$(basename $(dirname $DIR)); RD=$(cat $FC/$JD/OUTDIR)
 cd $REPO
+write_status() {   # $1 = 1 while the map frames are still being built (fix 3, LATENCY_D3.md: closures before frames)
+python - $FC $P "$N" "${REQ_AT:-}" "$PFX" "$MM" "$1" <<'PY'
+import json, os, sys, glob
+fc, p, n, req, pfx, mm, pend = sys.argv[1:]; T = {}
+for d in sorted(glob.glob(os.path.join(fc, 'm*'))):
+    if not os.path.isdir(d) or not os.path.exists(os.path.join(d, 'times')): continue
+    T[os.path.basename(d)] = dict(l.strip().split('=', 1) for l in open(os.path.join(d, 'times')) if '=' in l)
+    T[os.path.basename(d)]['ok'] = os.path.exists(os.path.join(d, 'DONE'))
+import datetime as dt
+K = json.load(open(os.path.join(p, 'kofn.json'))); fin = len(K['finished'].get('b1', []))
+x = dict(display='turing', shadow_run=True, dir='data/%s/' % pfx, coverage='Shadow run, not the forecast: whole District 3 at 20 m (Turing GPU)',
+         title='Shadow run \u00b7 District 3', kind='Not the forecast. A test of the whole-district model on WPI\u2019s Turing GPU cluster, one run per forecast member (%d of %s finished; the map shows the %s run). '
+         'It flags about 3 times as many roads as the radar run of the same storm (forecast/DISTRICT.md), so the forecast stays the box runs until a fix passes.' % (fin, n, mm),
+         turing=dict(requested=req or None, members=T, published=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), finished_members=fin, n_members=int(n)))
+if pend == '1': x['map_pending'] = True; x['turing']['closures_first'] = True
+json.dump(x, open(os.path.join(p, 'extra.json'), 'w'))
+PY
+python proto/forecast.py status --gate $P/gate.json --run "$PFX=$DIR" --kofn $P/kofn.json --extra $P/extra.json --out docs/site/data/${PFX}_status.json
+}
+# fix 3 (LATENCY_D3.md): the closures (k-of-n status) are published first, before the 5-min map frames are built
+write_status 1
+exec 8>"$HOME/.mfw_repo_git.lock"; flock -w 1800 8 || echo "git lock wait timed out"
+bash tools/commit_paths.sh "Forecast $PFX $CYCLE: shadow run closures ($( [ -f $FC/m0/DONE ] && echo issue member || echo members) finished; map follows)" docs/site/data/${PFX}_status.json || true
+flock -u 8
 # fresh copy of the public status from GitHub (no pull/rebase in the shared clone; tools/commit_paths.sh commits on top of fresh main)
 git fetch -q "$(git remote get-url --push origin)" main && git show FETCH_HEAD:docs/site/data/forecast_status.json > docs/site/data/forecast_status.json || true
 python docs/site/build_data.py --run $PFX --src $DIR --run-dir $RD --frame-min 5 --budget-mb 400   # shadow map: 5-min frames, 80 m overview + 20 m tiles, no flow; all image sheets go to the frames branch below
@@ -97,23 +123,9 @@ PY
 fi
 
 python proto/build_network.py $PFX || true
-python - $FC $P "$N" "${REQ_AT:-}" "$PFX" "$MM" <<'PY'
-import json, os, sys, glob
-fc, p, n, req, pfx, mm = sys.argv[1:]; T = {}
-for d in sorted(glob.glob(os.path.join(fc, 'm*'))):
-    if not os.path.isdir(d) or not os.path.exists(os.path.join(d, 'times')): continue
-    T[os.path.basename(d)] = dict(l.strip().split('=', 1) for l in open(os.path.join(d, 'times')) if '=' in l)
-    T[os.path.basename(d)]['ok'] = os.path.exists(os.path.join(d, 'DONE'))
-import datetime as dt
-K = json.load(open(os.path.join(p, 'kofn.json'))); fin = len(K['finished'].get('b1', []))
-x = dict(display='turing', shadow_run=True, dir='data/%s/' % pfx, coverage='Shadow run, not the forecast: whole District 3 at 20 m (Turing GPU)',
-         title='Shadow run \u00b7 District 3', kind='Not the forecast. A test of the whole-district model on WPI\u2019s Turing GPU cluster, one run per forecast member (%d of %s finished; the map shows the %s run). '
-         'It flags about 3 times as many roads as the radar run of the same storm (forecast/DISTRICT.md), so the forecast stays the box runs until a fix passes.' % (fin, n, mm),
-         turing=dict(requested=req or None, members=T, published=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), finished_members=fin, n_members=int(n)))
-json.dump(x, open(os.path.join(p, 'extra.json'), 'w'))
-PY
-python proto/forecast.py status --gate $P/gate.json --run "$PFX=$DIR" --kofn $P/kofn.json --extra $P/extra.json --out docs/site/data/${PFX}_status.json
+write_status 0
 ADD="docs/site/data/$PFX docs/site/data/${PFX}_status.json"
+if [ "$PFX" = forecast_d3 ] && [ -f $FC/m0/proto_prof.txt ]; then cp $FC/m0/proto_prof.txt docs/proto/forecast/d3_post_profile.txt; ADD="$ADD docs/proto/forecast/d3_post_profile.txt"; fi   # fix 4
 if [ "$PFX" = forecast_d3 ]; then   # live: the public status (the boxes') only gets a pointer to this shadow run, and only for the same cycle
   if python - docs/site/data/forecast_status.json docs/site/data/forecast_d3_status.json <<'PY'
 import json, sys

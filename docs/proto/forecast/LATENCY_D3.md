@@ -39,3 +39,13 @@ Where the time goes:
 
 Each fix is checked on the shadow run, which is not public, and measured with the member times above. The public forecast (the boxes)
 is untouched.
+
+## Status (30 Nov, 16:30Z)
+- **Fix 1 live:** the 30 Nov 12Z cycle was queued by Turing itself (`auto_d3`), not by GitHub.
+- **Fix 2 live:** post tasks depend on their own solve task (`aftercorr`).
+- **Fix 3 in place:** the k-of-n closure status is committed before the 5-min frames are built (`map_pending: true` until the second
+  commit); the public forecast pointer moves only with the second commit.
+- **Fix 4, step 1 in place:** each member's post now records when the w9 post-processing ends (`post_w9` in the member times) and profiles
+  `prototype.py` (cProfile); the issue member's profile is published as `d3_post_profile.txt`. Step 2 (the speed-up itself) follows from
+  that profile.
+- **Fix 5 live** (private-index commit).
