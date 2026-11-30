@@ -1061,6 +1061,17 @@ def build_inputs(BOX, RES, S, TOK):
         log(f'NLCD impervious: {got}/{len(need)} tiles, mean {IMP.mean() * 100:.1f}% paved')
     except Exception as e:
         log('NLCD unavailable:', repr(e)[:120])
+    # ---- LF_IMP_FILE (opt-in; docs/proto/imp/PREREG.md): impervious share from a 1 m land-cover grid aggregated to 20 m
+    #      (proto/ccap_imp.py: C-CAP 2016 high-resolution, class 2 "Impervious") in place of NLCD; same use downstream (CN, Manning) ----
+    if os.environ.get('LF_IMP_FILE'):
+        D_ = np.load(os.environ['LF_IMP_FILE']); bx_ = [float(v) for v in D_['box']]; r_ = float(D_['res_m'])
+        if abs(r_ - RES) > 1e-6: raise SystemExit(f'LF_IMP_FILE is at {r_} m, the run at {RES} m')
+        c0_, r0_ = (x0 - bx_[0]) / r_, (bx_[3] - y1) / r_
+        if min(c0_, r0_) < 0 or abs(c0_ - round(c0_)) > 1e-6 or abs(r0_ - round(r0_)) > 1e-6 or round(r0_) + ny > D_['imp'].shape[0] or round(c0_) + nx > D_['imp'].shape[1]:
+            raise SystemExit(f'LF_IMP_FILE grid {bx_} does not cover / align with the run box {BOX}')
+        IMP_N = IMP; IMP = D_['imp'][int(round(r0_)):int(round(r0_)) + ny, int(round(c0_)):int(round(c0_)) + nx].astype(np.float32) / 100
+        log(f"LF_IMP_FILE: impervious from {os.path.basename(os.environ['LF_IMP_FILE'])}: mean {IMP.mean() * 100:.1f}% (NLCD {IMP_N.mean() * 100:.1f}%)")
+    # ---- LF_IMP_FILE (end) ----
     # grids from HF (soils, channels) cut to the box (w4 hf_grid)
     def hf_grid(name, meta_name, fields):
         D = np.load(hf_hub_download(REPO, f'data/{name}', repo_type='dataset', token=TOK)); M = json.load(open(hf_hub_download(REPO, f'data/{meta_name}', repo_type='dataset', token=TOK)))
