@@ -34,7 +34,10 @@ TOWNS = {
                 ('3_outlet_control_structure.geojson', 'FeatureID', 'structure')]),
     'fitchburg': dict(
         pipes='120_fitchburgma_drainpipes_7_22_2026_arcadis.geojson', up='usfacid', dn='dsfacid', diam='diameterh', diam_w='diameterw',
-        inv_up='upelev', inv_dn='downelev', material='material', inv_range_ft=(250, 1400), points=[]),
+        inv_up='upelev', inv_dn='downelev', material='material', inv_range_ft=(250, 1400),
+        points=[('112_fitchburgma_outfalls_7_22_2026_arcadis.geojson', 'assetid', 'outfall'),
+                ('118_fitchburgma_drainmanholes_7_22_2026_arcadis.geojson', 'assetid', 'manhole'),
+                ('111_fitchburgma_catchbasins_7_22_2026_arcadis.geojson', 'assetid', 'catch_basin')]),
 }
 
 
