@@ -201,3 +201,10 @@ seven city sites are not a test. Reported, not scored:
   Reported, not scored. If M5–M7 then surcharge and the first overflows move to the named junctions, the combined variant becomes the
   candidate for the pre-registered test (`PREREG_TEST.md`, still unspent); otherwise the drainage line stops until the towns confirm
   the networks and the storm date.
+- **Result of that check (run 1 Dec 01:31 UTC, `docs/proto/turing/mdev_marlborough_aug2023_drainswmm_imp/devcheck.md`):** the rule
+  is not met. With the 1 m impervious grid and SWMM, M5–M7 stay at P 0.00–0.02 and 0.00–0.05 m of water within 40 m; none of the
+  first ten overflowing nodes lies within 300 m of any site. Mass balance passes (0.085 % of captured). The impervious grid alone
+  (chunk_imp) raises the stream sites M1–M4 a little (M4 P 0.30 to 0.36) and adds three closures (New St, Windsor St, Hurley Cir);
+  adding the pipes removes all three and lowers M4 to 0.05. (The devcheck table labels both columns "imp": the first is chunk_imp,
+  the second drainswmm_imp.) Decision as written: the drainage line stops here; `PREREG_TEST.md` stays unspent until the towns
+  confirm the networks at M5–M7 and the storm date of the reports. Nothing goes live.
