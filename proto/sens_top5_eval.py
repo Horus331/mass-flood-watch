@@ -12,7 +12,7 @@ PARAMS = [('Rain amount (radar error, ±20 %)', 'RAIN_LO', 'RAIN_HI'), ('Channel
 P.ORDER = ['B'] + [x for _, a, b in PARAMS for x in (a, b) if x]
 P.LABEL.update({'RAIN_LO': 'Rain −20 %', 'RAIN_HI': 'Rain +20 %', 'NCH_LO': 'Channel n 0.025', 'NCH_HI': 'Channel n 0.040',
                 'NFP_LO': 'Ground n 0.04', 'NFP_HI': 'Ground n 0.12', 'INF_LO': 'Soak-in 1.3 mm/h', 'INF_HI': 'Soak-in 3.8 mm/h', 'RES40': 'Grid 40 m'})
-P.BLOCKED = {}
+P.BLOCKED = {'C100': 'all'}  # needed by the parent's inspection/crest step (C100 is in ORDER)
 P.OUTJ = f'{PH}/sens_top5.json'; P.OUTC = f'{PH}/sens_top5.csv'
 
 
