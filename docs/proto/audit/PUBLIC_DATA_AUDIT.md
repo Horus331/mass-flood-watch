@@ -211,7 +211,9 @@ Schema reference only, read when the SWMM schema is fixed. Not data for District
    Why it moved up: the district miss diagnosis (`docs/proto/district/MISSES.md`) found the rain excess at road cells near zero under
    50–107 mm of radar rain; the site-cell readout (`miss_cells_1`) checks whether the 30 m NLCD impervious share at those cells is low.
    A swap of NLCD for 1 m impervious would need its own pre-registration (pavement runoff alone was already tested: `urban/DCIA.md`).
-5. **Atlas 14:** partial (one value). Full grids are available.
+5. **Atlas 14:** partial (one value). Full grids are available. *(1 Dec, data pulled)* `data/atlas14/na14_d3_pds.npz`: partial-duration
+   grids for 1, 2, 3, 6, 12, 24 h × 1–100 yr over District 3, in mm (`proto/atlas14.py`, workflow `atlas14.yml`); unit check 10-yr 1-h at
+   Worcester 42.3 mm (repo value 43). Not read by the model yet.
 6. **Labels:** Groundsource and NFIRS are not started and both are available. USGS Flood Impact is unchecked.
 7. **NBI condition items:** not started.
 8. **Dams:** already tested as a layer with no gain (§6). An upstream-dam *flag* for the Leominster cascade would be new, but it ranks
