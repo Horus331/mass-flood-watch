@@ -1,6 +1,8 @@
-# Plan (draft, not frozen): work zones in the network step (TAB_BOARD request 26 Nov, item a)
+# Pre-registration (frozen 2 Dec 2026): work zones in the network step (TAB_BOARD request 26 Nov, item a)
 
-Status: **draft for Mo and the advisors**; becomes a pre-registration only after Mo's yes. Nothing in the live model changes.
+Status: **frozen 2 Dec 2026** as written below (D2 of `claude/model_colab/2026-12-02_Prompt_Next_Steps_Mo_Delegated.md`, Mo-delegated), as a
+**reporting-only variant**. Drafted 1 Dec; no word of the rule below changed at freezing. Nothing in the live model changes; any live use needs
+Mo's yes after the result.
 
 ## Why
 Lost access and delay are computed on the full dry road network. On a storm day some roads are already shut for construction, so the

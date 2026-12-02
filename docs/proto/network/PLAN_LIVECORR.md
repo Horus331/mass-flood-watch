@@ -1,6 +1,8 @@
-# Plan (draft, not frozen): live correction from reported flood closures (TAB_BOARD request 26 Nov, item b)
+# Pre-registration (frozen 2 Dec 2026): live correction from reported flood closures (TAB_BOARD request 26 Nov, item b)
 
-Status: **draft for Mo and the advisors**; becomes a pre-registration only after Mo's yes. Nothing in the live model changes.
+Status: **frozen 2 Dec 2026** as written below (D2 of `claude/model_colab/2026-12-02_Prompt_Next_Steps_Mo_Delegated.md`, Mo-delegated), as a
+**reporting-only variant**. Drafted 1 Dec; no word of the rule below changed at freezing. Nothing in the live model changes; any live use needs
+Mo's yes after the result.
 Companion to `PLAN_WORKZONES.md` (item a).
 
 ## Why
