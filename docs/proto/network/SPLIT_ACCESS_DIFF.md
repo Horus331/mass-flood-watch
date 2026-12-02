@@ -22,25 +22,25 @@ stretch, and the delay step routes through traffic only.
 | Peak hour | unchanged (9.0 h; isolation 6.5 h) | unchanged |
 | Residents living on a flooded stretch itself (peak) | 940 | 3,343 |
 
-Reading: the headline \"most people who lose access live on dry roads\" holds; the count of people **cut off from everything** halves,
+Reading: the headline "most people who lose access live on dry roads" holds; the count of people **cut off from everything** halves,
 because most of them lived on the dry ends of closed segments.
 
 ## Every place a number would change
-1. **Paper 1 (private repo)** `papers/paper1/MANUSCRIPT.md` l. 253 (84,354), l. 262 (\"352,000 … 28,000\"), **Table 7** l. 553–555 (all
+1. **Paper 1 (private repo)** `papers/paper1/MANUSCRIPT.md` l. 253 (84,354), l. 262 ("352,000 … 28,000"), **Table 7** l. 553–555 (all
    access and isolation rows, both storms); same lines in `MANUSCRIPT_NHESS.md`; §3.7 method text (closure removes the whole segment).
 2. **Repo result files:** `docs/proto/turing/d3_sep2021_t2_RESULT.md` l. 32–33; `docs/proto/turing/d3_sep2023_t2/cascade.json` and
-   `d3_sep2021_t2/cascade.json` (rerun `proto/cascade.py` with the split); `docs/proto/network/RDI_RESULT.md` l. 21/24 (\"no route\" equals the
+   `d3_sep2021_t2/cascade.json` (rerun `proto/cascade.py` with the split); `docs/proto/network/RDI_RESULT.md` l. 21/24 ("no route" equals the
    published isolated count) and the RDI values (recompute with the split network).
-3. **Live map** (`docs/site/viewer-next.js` l. 1561, consequences panel \"… lose at least one\"): reads `cascade.json` of each replay pack and the
+3. **Live map** (`docs/site/viewer-next.js` l. 1561, consequences panel "… lose at least one"): reads `cascade.json` of each replay pack and the
    District pack on the data site; every pack's `cascade.json` would be regenerated (Turing, CPU only).
 4. **How it works, step 6** (Leominster, 11 Sep 2023, 6:50 PM): road-km within reach per service (e.g. fire reach lost on 131 of 249 km) uses
    whole-segment closure (`proto/howit_sketch_data.py` l. 54–62); not recomputed here (needs the replay's peak grid); the step 5 wording
-   \"the whole segment … is closed and taken out of the road network\" would change.
+   "the whole segment … is closed and taken out of the road network" would change.
 5. **Model tree** (`proto/model_tree.py` node `access`, and the closure node): method text only (no numbers).
 6. **Research page / About:** no access number on them (rule: no results on the site); only method wording if any mentions whole-segment removal.
 7. **Results files in the Project:** `2026-11-24_Parametric_Clean_Results.md` (residents losing access per scenario, cut off from all services),
    `2026-12-01_Sensitivity_Top5.md` (access column), `2026-12-02_Resilience_Index_Draft.md`; slides built from them.
-8. **Dec 15 figure** `road_grid.png` text (\"the whole segment … is closed and taken out of the road network\").
+8. **Dec 15 figure** `road_grid.png` text ("the whole segment … is closed and taken out of the road network").
 
 ## What switching would not change
 Which roads close, when, the closure rule (30 cm, second-deepest dot), the forecast, delay and vehicle-hours, skill scores.
