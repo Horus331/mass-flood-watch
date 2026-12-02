@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-02T19:17:07Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-02T19:47:26Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -692,7 +692,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | rc_aug2021_x1_cn88_i20_n_solve | run_storm | completed | 2624505 | 1 / 0 | 2026-12-02T16:15:22Z | 2026-12-02T18:46:35Z |  |
 | rc_aug2021_x1_cn88_i20_n_post | run_storm | completed | 2624506 | 1 / 0 | 2026-12-02T16:15:22Z | 2026-12-02T19:17:06Z |  |
 | rc_sep2023_x1_cn88_i20_c_solve | run_storm | completed | 2624507 | 1 / 0 | 2026-12-02T16:15:22Z | 2026-12-02T18:46:35Z |  |
-| rc_sep2023_x1_cn88_i20_c_post | run_storm | running | 2624508 | 0 / 0 | 2026-12-02T16:15:22Z |  |  |
+| rc_sep2023_x1_cn88_i20_c_post | run_storm | completed | 2624508 | 1 / 0 | 2026-12-02T16:15:22Z | 2026-12-02T19:47:25Z |  |
 | rc_aug2021_x1_cn88_i20_c_solve | run_storm | completed | 2624509 | 1 / 0 | 2026-12-02T16:15:22Z | 2026-12-02T18:46:35Z |  |
 | rc_aug2021_x1_cn88_i20_c_post | run_storm | completed | 2624510 | 1 / 0 | 2026-12-02T16:15:22Z | 2026-12-02T19:17:06Z |  |
 | rc_sep2023_x1_cn88_i38_n_solve | run_storm | pending | 2624511 | 0 / 0 | 2026-12-02T16:15:22Z |  |  |
@@ -711,43 +711,45 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | rc_sep2023_x1_cn92_i13_c_post | run_storm | pending | 2624524 | 0 / 0 | 2026-12-02T16:15:22Z |  |  |
 | rc_aug2021_x1_cn92_i13_c_solve | run_storm | pending | 2624525 | 0 / 0 | 2026-12-02T16:15:22Z |  |  |
 | rc_aug2021_x1_cn92_i13_c_post | run_storm | pending | 2624526 | 0 / 0 | 2026-12-02T16:15:22Z |  |  |
-| rc_sep2023_x1_cn92_i20_n_solve | run_storm | submitted | 2626431 |  /  | 2026-12-02T19:17:07Z |  |  |
-| rc_sep2023_x1_cn92_i20_n_post | run_storm | submitted | 2626432 |  /  | 2026-12-02T19:17:07Z |  |  |
-| rc_aug2021_x1_cn92_i20_n_solve | run_storm | submitted | 2626433 |  /  | 2026-12-02T19:17:07Z |  |  |
-| rc_aug2021_x1_cn92_i20_n_post | run_storm | submitted | 2626434 |  /  | 2026-12-02T19:17:07Z |  |  |
-| rc_sep2023_x1_cn92_i20_c_solve | run_storm | submitted | 2626435 |  /  | 2026-12-02T19:17:07Z |  |  |
-| rc_sep2023_x1_cn92_i20_c_post | run_storm | submitted | 2626436 |  /  | 2026-12-02T19:17:07Z |  |  |
-| rc_aug2021_x1_cn92_i20_c_solve | run_storm | submitted | 2626437 |  /  | 2026-12-02T19:17:07Z |  |  |
-| rc_aug2021_x1_cn92_i20_c_post | run_storm | submitted | 2626438 |  /  | 2026-12-02T19:17:07Z |  |  |
-| rc_sep2023_x1_cn92_i38_n_solve | run_storm | submitted | 2626439 |  /  | 2026-12-02T19:17:07Z |  |  |
-| rc_sep2023_x1_cn92_i38_n_post | run_storm | submitted | 2626440 |  /  | 2026-12-02T19:17:07Z |  |  |
-| rc_aug2021_x1_cn92_i38_n_solve | run_storm | submitted | 2626441 |  /  | 2026-12-02T19:17:07Z |  |  |
-| rc_aug2021_x1_cn92_i38_n_post | run_storm | submitted | 2626442 |  /  | 2026-12-02T19:17:07Z |  |  |
-| rc_sep2023_x1_cn92_i38_c_solve | run_storm | submitted | 2626443 |  /  | 2026-12-02T19:17:07Z |  |  |
-| rc_sep2023_x1_cn92_i38_c_post | run_storm | submitted | 2626444 |  /  | 2026-12-02T19:17:07Z |  |  |
-| rc_aug2021_x1_cn92_i38_c_solve | run_storm | submitted | 2626445 |  /  | 2026-12-02T19:17:07Z |  |  |
-| rc_aug2021_x1_cn92_i38_c_post | run_storm | submitted | 2626446 |  /  | 2026-12-02T19:17:07Z |  |  |
-| rc_sep2023_x1_cn96_i13_n_solve | run_storm | submitted | 2626447 |  /  | 2026-12-02T19:17:07Z |  |  |
-| rc_sep2023_x1_cn96_i13_n_post | run_storm | submitted | 2626448 |  /  | 2026-12-02T19:17:07Z |  |  |
-| rc_aug2021_x1_cn96_i13_n_solve | run_storm | submitted | 2626449 |  /  | 2026-12-02T19:17:07Z |  |  |
-| rc_aug2021_x1_cn96_i13_n_post | run_storm | submitted | 2626450 |  /  | 2026-12-02T19:17:07Z |  |  |
-| rc_sep2023_x1_cn96_i13_c_solve | run_storm | submitted | 2626451 |  /  | 2026-12-02T19:17:07Z |  |  |
-| rc_sep2023_x1_cn96_i13_c_post | run_storm | submitted | 2626452 |  /  | 2026-12-02T19:17:07Z |  |  |
-| rc_aug2021_x1_cn96_i13_c_solve | run_storm | submitted | 2626453 |  /  | 2026-12-02T19:17:07Z |  |  |
-| rc_aug2021_x1_cn96_i13_c_post | run_storm | submitted | 2626454 |  /  | 2026-12-02T19:17:07Z |  |  |
-| rc_sep2023_x1_cn96_i20_n_solve | run_storm | submitted | 2626455 |  /  | 2026-12-02T19:17:07Z |  |  |
-| rc_sep2023_x1_cn96_i20_n_post | run_storm | submitted | 2626456 |  /  | 2026-12-02T19:17:07Z |  |  |
-| rc_aug2021_x1_cn96_i20_n_solve | run_storm | submitted | 2626457 |  /  | 2026-12-02T19:17:07Z |  |  |
-| rc_aug2021_x1_cn96_i20_n_post | run_storm | submitted | 2626458 |  /  | 2026-12-02T19:17:07Z |  |  |
-| rc_sep2023_x1_cn96_i20_c_solve | run_storm | submitted | 2626459 |  /  | 2026-12-02T19:17:07Z |  |  |
-| rc_sep2023_x1_cn96_i20_c_post | run_storm | submitted | 2626460 |  /  | 2026-12-02T19:17:07Z |  |  |
-| rc_aug2021_x1_cn96_i20_c_solve | run_storm | submitted | 2626461 |  /  | 2026-12-02T19:17:07Z |  |  |
-| rc_aug2021_x1_cn96_i20_c_post | run_storm | submitted | 2626462 |  /  | 2026-12-02T19:17:07Z |  |  |
-| rc_sep2023_x1_cn96_i38_n_solve | run_storm | submitted | 2626463 |  /  | 2026-12-02T19:17:07Z |  |  |
-| rc_sep2023_x1_cn96_i38_n_post | run_storm | submitted | 2626464 |  /  | 2026-12-02T19:17:07Z |  |  |
-| rc_aug2021_x1_cn96_i38_n_solve | run_storm | submitted | 2626465 |  /  | 2026-12-02T19:17:07Z |  |  |
-| rc_aug2021_x1_cn96_i38_n_post | run_storm | submitted | 2626466 |  /  | 2026-12-02T19:17:07Z |  |  |
-| rc_sep2023_x1_cn96_i38_c_solve | run_storm | submitted | 2626467 |  /  | 2026-12-02T19:17:07Z |  |  |
-| rc_sep2023_x1_cn96_i38_c_post | run_storm | submitted | 2626468 |  /  | 2026-12-02T19:17:07Z |  |  |
-| rc_aug2021_x1_cn96_i38_c_solve | run_storm | submitted | 2626469 |  /  | 2026-12-02T19:17:07Z |  |  |
-| rc_aug2021_x1_cn96_i38_c_post | run_storm | submitted | 2626470 |  /  | 2026-12-02T19:17:07Z |  |  |
+| rc_sep2023_x1_cn92_i20_n_solve | run_storm | pending | 2626431 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| rc_sep2023_x1_cn92_i20_n_post | run_storm | pending | 2626432 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| rc_aug2021_x1_cn92_i20_n_solve | run_storm | pending | 2626433 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| rc_aug2021_x1_cn92_i20_n_post | run_storm | pending | 2626434 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| rc_sep2023_x1_cn92_i20_c_solve | run_storm | pending | 2626435 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| rc_sep2023_x1_cn92_i20_c_post | run_storm | pending | 2626436 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| rc_aug2021_x1_cn92_i20_c_solve | run_storm | pending | 2626437 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| rc_aug2021_x1_cn92_i20_c_post | run_storm | pending | 2626438 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| rc_sep2023_x1_cn92_i38_n_solve | run_storm | pending | 2626439 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| rc_sep2023_x1_cn92_i38_n_post | run_storm | pending | 2626440 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| rc_aug2021_x1_cn92_i38_n_solve | run_storm | pending | 2626441 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| rc_aug2021_x1_cn92_i38_n_post | run_storm | pending | 2626442 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| rc_sep2023_x1_cn92_i38_c_solve | run_storm | pending | 2626443 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| rc_sep2023_x1_cn92_i38_c_post | run_storm | pending | 2626444 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| rc_aug2021_x1_cn92_i38_c_solve | run_storm | pending | 2626445 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| rc_aug2021_x1_cn92_i38_c_post | run_storm | pending | 2626446 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| rc_sep2023_x1_cn96_i13_n_solve | run_storm | pending | 2626447 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| rc_sep2023_x1_cn96_i13_n_post | run_storm | pending | 2626448 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| rc_aug2021_x1_cn96_i13_n_solve | run_storm | pending | 2626449 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| rc_aug2021_x1_cn96_i13_n_post | run_storm | pending | 2626450 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| rc_sep2023_x1_cn96_i13_c_solve | run_storm | pending | 2626451 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| rc_sep2023_x1_cn96_i13_c_post | run_storm | pending | 2626452 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| rc_aug2021_x1_cn96_i13_c_solve | run_storm | pending | 2626453 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| rc_aug2021_x1_cn96_i13_c_post | run_storm | pending | 2626454 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| rc_sep2023_x1_cn96_i20_n_solve | run_storm | pending | 2626455 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| rc_sep2023_x1_cn96_i20_n_post | run_storm | pending | 2626456 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| rc_aug2021_x1_cn96_i20_n_solve | run_storm | pending | 2626457 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| rc_aug2021_x1_cn96_i20_n_post | run_storm | pending | 2626458 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| rc_sep2023_x1_cn96_i20_c_solve | run_storm | pending | 2626459 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| rc_sep2023_x1_cn96_i20_c_post | run_storm | pending | 2626460 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| rc_aug2021_x1_cn96_i20_c_solve | run_storm | pending | 2626461 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| rc_aug2021_x1_cn96_i20_c_post | run_storm | pending | 2626462 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| rc_sep2023_x1_cn96_i38_n_solve | run_storm | pending | 2626463 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| rc_sep2023_x1_cn96_i38_n_post | run_storm | pending | 2626464 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| rc_aug2021_x1_cn96_i38_n_solve | run_storm | pending | 2626465 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| rc_aug2021_x1_cn96_i38_n_post | run_storm | pending | 2626466 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| rc_sep2023_x1_cn96_i38_c_solve | run_storm | pending | 2626467 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| rc_sep2023_x1_cn96_i38_c_post | run_storm | pending | 2626468 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| rc_aug2021_x1_cn96_i38_c_solve | run_storm | pending | 2626469 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| rc_aug2021_x1_cn96_i38_c_post | run_storm | pending | 2626470 | 0 / 0 | 2026-12-02T19:17:07Z |  |  |
+| fcd3_forecast_d3_2026120218 | forecast_d3 | submitted | 2626648 |  /  | 2026-12-02T19:47:26Z |  |  |
+| fcd3_forecast_d3_2026120218_post | forecast_d3 | submitted | 2626649 |  /  | 2026-12-02T19:47:26Z |  |  |
