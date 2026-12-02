@@ -1,0 +1,168 @@
+"""Segment-length check (docs/proto/network/SEGSPLIT_PREREG.md, frozen b910ad105b before any number).
+
+    python proto/segsplit.py ends                       # Part 1 -> docs/proto/network/segsplit_ends.json
+    python proto/segsplit.py split d3_sep2023_t2 ...    # Part 2 -> docs/proto/network/segsplit_<run>.json
+"""
+import json, os, sys
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.normpath(os.path.join(HERE, '..')); sys.path.insert(0, HERE)
+import resilience as RS
+IM = RS.IM
+OUT = os.path.join(ROOT, 'docs', 'proto', 'network')
+SEGS = os.path.join(ROOT, 'docs', 'graph_segments.json')
+END_M = 20.0
+D3BOX = [128000.0, 856000.0, 206000.0, 946000.0]
+
+
+def seg_vertices(S):
+    """Per segment: projected vertices (parts concatenated in stored order) and cumulative length along them (m)."""
+    from pyproj import Transformer
+    tr = Transformer.from_crs(4326, 26986, always_xy=True); lo, la, own = [], [], []
+    for i, parts in enumerate(S['geo']):
+        for d in parts:
+            a = np.cumsum(d[0::2]) / 1e5; b = np.cumsum(d[1::2]) / 1e5; lo.append(a); la.append(b); own.append(np.full(len(a), i, np.int64))
+    x, y = tr.transform(np.concatenate(lo), np.concatenate(la)); own = np.concatenate(own)
+    cut = np.r_[0, np.cumsum(np.bincount(own, minlength=S['n']))]
+    V = [np.column_stack([x[cut[i]:cut[i + 1]], y[cut[i]:cut[i + 1]]]) for i in range(S['n'])]
+    C = [np.r_[0.0, np.cumsum(np.hypot(*np.diff(v, axis=0).T))] if len(v) > 1 else np.zeros(len(v)) for v in V]
+    return V, C
+
+
+def touches(S, V, C, segs):
+    """For each segment in segs and each linked neighbour j: position (m along s) where j touches s."""
+    from scipy.spatial import cKDTree
+    L = np.asarray(S['links'], np.int64).reshape(-1, 2); nb = {}
+    for a, b in L:
+        if a != b: nb.setdefault(int(a), set()).add(int(b)); nb.setdefault(int(b), set()).add(int(a))
+    T = {}; out = {}
+    for s in segs:
+        if not len(V[s]): continue
+        Ts = T.setdefault(s, cKDTree(V[s])); row = {}
+        for j in nb.get(s, ()):
+            d, k = Ts.query(V[j]); row[j] = float(C[s][k[np.argmin(d)]])
+        out[s] = row
+    return out
+
+
+def ends():
+    S = json.load(open(SEGS)); geom = RS.seg_geometry(S); V, C = seg_vertices(S)
+    mid = geom['mid']; inb = np.nonzero((mid[:, 0] >= D3BOX[0]) & (mid[:, 0] < D3BOX[2]) & (mid[:, 1] >= D3BOX[1]) & (mid[:, 1] < D3BOX[3]))[0]
+    TT = touches(S, V, C, inb); L = np.array([C[s][-1] if len(C[s]) else 0 for s in range(S['n'])])
+    nlink = nmid = 0; seg_mid = []; endc = []
+    for s in inb:
+        row = TT.get(s, {}); tot = L[s]; m = 0; e0 = e1 = 0
+        for j, pos in row.items():
+            nlink += 1
+            if pos <= END_M: e0 += 1
+            elif pos >= tot - END_M: e1 += 1
+            else: m += 1
+        nmid += m; seg_mid.append(m > 0); endc += [e0, e1]
+    seg_mid = np.array(seg_mid); endc = np.array(endc); Lb = L[inb]
+    cls = np.where(endc >= 2, 'junction', np.where(endc == 1, 'continuation', 'dead_end'))
+    out = dict(prereg='docs/proto/network/SEGSPLIT_PREREG.md (amendment 1)', segments=int(len(inb)), links_touching_box_segments=nlink,
+               share_links_touching_mid_segment=round(nmid / max(nlink, 1), 4), share_segments_with_mid_touch=round(float(seg_mid.mean()), 4),
+               end_share={k: round(float((cls == k).mean()), 4) for k in ('junction', 'continuation', 'dead_end')},
+               length_m_all=dict(median=round(float(np.median(Lb)), 1), p90=round(float(np.percentile(Lb, 90)), 1)),
+               length_m_with_mid_touch=dict(median=round(float(np.median(Lb[seg_mid])), 1), p90=round(float(np.percentile(Lb[seg_mid], 90)), 1), n=int(seg_mid.sum())),
+               length_m_without_mid_touch=dict(median=round(float(np.median(Lb[~seg_mid])), 1), n=int((~seg_mid).sum())),
+               share_over_1km_with_mid_touch=round(float(seg_mid[Lb > 1000].mean()), 4), segments_over_1km=int((Lb > 1000).sum()))
+    os.makedirs(OUT, exist_ok=True); json.dump(out, open(f'{OUT}/segsplit_ends.json', 'w'), indent=1); print(json.dumps(out, indent=1))
+
+
+def access_lost(net, mult, closed, FS, pop_pt, pt_ok, pt_node, acc0_ok_pt, nodes_closed_pt):
+    """Residents (per road point population) losing timely access: within the limit dry, not now. A point on a removed node loses it."""
+    G = net.graph(mult); lost = {}; any_l = np.zeros(len(pop_pt), bool)
+    for s, lim in RS.ACCESS_MIN.items():
+        src = [j for j in FS[s] if np.isfinite(mult[j])]; A = RS.access_minutes(net, G, src)
+        okt = (A[pt_node] <= lim) & ~nodes_closed_pt
+        l = acc0_ok_pt[s] & ~okt; lost[s] = float(pop_pt[l].sum()); any_l |= l
+    lost['any'] = float(pop_pt[any_l].sum())
+    allsrc = [j for s in RS.ACCESS_MIN for j in FS[s]]
+    im = RS.isolated_mask(net, mult, allsrc); lost['isolated'] = float(pop_pt[im[pt_node]].sum())
+    return lost, any_l
+
+
+def build_split(net, cl, pieces, attach):
+    """Copy of the network: each closed s keeps its (removed) node; dry pieces A (start side) and B (end side) are new nodes linked to the
+    neighbours attached on their side. attach[s][j] = 'A' / 'B' / None. Closed neighbour j: link to j's piece on the side touching s."""
+    import copy
+    N = copy.copy(net); n0 = net.n; t0 = list(net.t0); a, b = list(net.a), list(net.b); piece = {}
+    for s in cl:
+        fa, fb = pieces[s]
+        for tag, frac in (('A', fa), ('B', fb)):
+            if frac > 0: piece[(s, tag)] = len(t0); t0.append(net.t0[s] * frac)
+    closed = set(int(x) for x in cl)
+    for s in cl:
+        for j, side in attach[s].items():
+            if side is None or (s, side) not in piece: continue
+            if j in closed:
+                sj = attach[j].get(s)
+                if sj is None or (j, sj) not in piece: continue
+                if s < j: a += [piece[(s, side)], piece[(j, sj)]]; b += [piece[(j, sj)], piece[(s, side)]]
+            else:
+                a += [piece[(s, side)], j]; b += [j, piece[(s, side)]]
+    N.n = len(t0); N.t0 = np.asarray(t0); N.a = np.asarray(a); N.b = np.asarray(b)
+    return N, piece
+
+
+def split(run):
+    d = os.path.join(ROOT, 'docs', 'proto', 'turing', run)
+    summ, S, inbox, hours, D, props, P = RS.load_inputs(d, SEGS)
+    D[:, ~inbox] = 0
+    k = int(np.argmax(summ['closed_per_frame'])); dk = D[k].astype(float)
+    net = RS.Net(S); geom = RS.seg_geometry(S); n = net.n
+    mult, _ = RS.speed_mult(dk, RS.CLOSE_CM); closed = inbox & ~np.isfinite(mult); cl = np.nonzero(closed)[0]
+    fac = json.load(open(os.path.join(ROOT, 'docs', 'network', 'facilities.json')))['facilities']; FS = RS.snap_facilities(fac, geom)
+    H = np.load(os.path.join(d, 'hmax_cm.npz'))['hmax_cm']
+    V, C = seg_vertices(S); TT = touches(S, V, C, cl)
+    import census_blocks as CB
+    from pyproj import Transformer
+    from scipy.spatial import cKDTree
+    B = CB.load(RS.BLOCKS); x, y = Transformer.from_crs(4326, 26986, always_xy=True).transform(B['lon'], B['lat']); box = summ['box_epsg26986']
+    kb = (x >= box[0]) & (x < box[2]) & (y >= box[1]) & (y < box[3])
+    _, jp = cKDTree(np.column_stack([P['x'], P['y']])).query(np.column_stack([x[kb], y[kb]]))
+    pop_pt = np.bincount(jp, B['pop'][kb], minlength=len(P['x'])).astype(float); pt_seg = np.asarray(P['seg']).astype(int)
+    r, c = np.asarray(P['r']), np.asarray(P['c']); X = np.column_stack([P['x'], P['y']])
+    G0 = net.graph(np.ones(n)); acc0 = {s: RS.access_minutes(net, G0, FS[s]) for s in RS.ACCESS_MIN}
+    acc0_ok_pt = {s: acc0[s][pt_seg] <= RS.ACCESS_MIN[s] for s in RS.ACCESS_MIN}
+    whole, wl = access_lost(net, mult, closed, FS, pop_pt, None, pt_seg, acc0_ok_pt, closed[pt_seg])
+    # flooded stretch [p0, p1] (m along s) from road points with hmax >= 30 cm; road point position = nearest vertex's position
+    pieces, stretch, attach = {}, {}, {}; pt_node = pt_seg.copy(); pt_removed = closed[pt_seg].copy()
+    for s in cl:
+        idx = np.nonzero(pt_seg == s)[0]; tot = float(C[s][-1]) if len(C[s]) else 0.0
+        if len(idx) == 0 or tot <= 0: pieces[s] = (0.0, 0.0); stretch[s] = (0.0, tot); attach[s] = {j: None for j in TT.get(s, {})}; continue
+        _, kv = cKDTree(V[s]).query(X[idx]); pos = C[s][kv]
+        wet = H[r[idx], c[idx]] >= RS.CLOSE_CM
+        p0, p1 = (float(pos[wet].min()), float(pos[wet].max())) if wet.any() else (0.0, tot)
+        stretch[s] = (p0, p1); pieces[s] = (p0 / tot, (tot - p1) / tot)
+        attach[s] = {j: ('A' if q < p0 else 'B' if q > p1 else None) for j, q in TT.get(s, {}).items()}
+        for ii, q in zip(idx, pos):
+            if q < p0: pt_removed[ii] = False; pt_node[ii] = -1 - 0   # filled below
+            elif q > p1: pt_removed[ii] = False; pt_node[ii] = -2
+        pt_node[idx[(pos < p0)]] = -(10 * s + 1); pt_node[idx[(pos > p1)]] = -(10 * s + 2)
+    SN, piece = build_split(net, cl, pieces, attach)
+    for (s, tag), kk in piece.items(): pt_node[pt_node == -(10 * s + (1 if tag == 'A' else 2))] = kk
+    bad = pt_node < 0; pt_removed[bad] = True; pt_node[bad] = pt_seg[bad]   # a dry point with no piece (zero length) stays removed
+    multS = np.r_[mult, np.ones(SN.n - n)]
+    spl, sl = access_lost(SN, multS, None, FS, pop_pt, None, pt_node, acc0_ok_pt, pt_removed)
+    Lc = np.array([float(C[s][-1]) for s in cl]); fl = np.array([stretch[s][1] - stretch[s][0] for s in cl])
+    on_cl = closed[pt_seg]; on_long = on_cl & (np.array([float(C[s][-1]) if len(C[s]) else 0 for s in range(n)]) > 1000)[pt_seg]
+    res = dict(prereg='docs/proto/network/SEGSPLIT_PREREG.md (amendment 1)', run=run, frame=k, frame_h=float(hours[k]), closed_segments=int(len(cl)),
+               closed_km=round(float(Lc.sum()) / 1000, 2), closed_segments_over_1km=int((Lc > 1000).sum()),
+               flooded_share_of_closed_length=round(float(fl.sum() / Lc.sum()), 4),
+               neighbours_of_closed=int(sum(len(v) for v in attach.values())), neighbours_touching_inside_stretch=int(sum(1 for v in attach.values() for q in v.values() if q is None)),
+               residents_on_closed_segments=round(float(pop_pt[on_cl].sum())), residents_on_flooded_stretches=round(float(pop_pt[pt_removed].sum())),
+               residents_losing_whole={k_: round(v) for k_, v in whole.items()}, residents_losing_split={k_: round(v) for k_, v in spl.items()},
+               any_lost_on_closed_segments=dict(whole=round(float(pop_pt[wl & on_cl].sum())), split=round(float(pop_pt[sl & on_cl].sum()))),
+               any_lost_on_long_closed=dict(whole=round(float(pop_pt[wl & on_long].sum())), split=round(float(pop_pt[sl & on_long].sum()))))
+    Cc = json.load(open(os.path.join(d, 'cascade.json')))
+    ser = Cc.get('series', {}); res['published_cascade_at_frame'] = {kk: ser[kk][k] for kk in ser if isinstance(ser[kk], list) and len(ser[kk]) > k and 'pop' in kk.lower()}
+    os.makedirs(OUT, exist_ok=True); json.dump(res, open(f'{OUT}/segsplit_{run}.json', 'w'), indent=1); print(json.dumps(res, indent=1))
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if a[:1] == ['ends']: ends()
+    elif a[:1] == ['split']: [split(r) for r in a[1:]]
+    else: print(__doc__)

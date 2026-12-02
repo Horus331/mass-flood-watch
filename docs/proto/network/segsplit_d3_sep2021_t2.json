@@ -1,0 +1,44 @@
+{
+ "prereg": "docs/proto/network/SEGSPLIT_PREREG.md (amendment 1)",
+ "run": "d3_sep2021_t2",
+ "frame": 29,
+ "frame_h": 14.5,
+ "closed_segments": 252,
+ "closed_km": 183.89,
+ "closed_segments_over_1km": 48,
+ "flooded_share_of_closed_length": 0.174,
+ "neighbours_of_closed": 1260,
+ "neighbours_touching_inside_stretch": 355,
+ "residents_on_closed_segments": 9567,
+ "residents_on_flooded_stretches": 2863,
+ "residents_losing_whole": {
+  "hospital": 66488,
+  "fire_station": 225705,
+  "police": 106677,
+  "any": 340097,
+  "isolated": 49442
+ },
+ "residents_losing_split": {
+  "hospital": 52223,
+  "fire_station": 200688,
+  "police": 103037,
+  "any": 314691,
+  "isolated": 33268
+ },
+ "any_lost_on_closed_segments": {
+  "whole": 9417,
+  "split": 5946
+ },
+ "any_lost_on_long_closed": {
+  "whole": 3469,
+  "split": 2153
+ },
+ "published_cascade_at_frame": {
+  "pop_lost_any": 340097.0,
+  "pop_isolated": 27904.0,
+  "pop_lost_dry_segment": 330680.0,
+  "pop_lost_hospital": 66488.0,
+  "pop_lost_fire_station": 225705.0,
+  "pop_lost_police": 106677.0
+ }
+}
