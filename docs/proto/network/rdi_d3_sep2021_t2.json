@@ -1,0 +1,43 @@
+{
+ "definition": "docs/proto/network/RDI_DEFINITION.md",
+ "run": "d3_sep2021_t2",
+ "frame": 29,
+ "frame_h": 14.5,
+ "closed_segments": 252,
+ "residents": 1211432,
+ "services": {
+  "hospital": {
+   "limit_min": 30.0,
+   "RDI": 0.21517,
+   "residents_with_delay": 970786,
+   "share_with_delay": 0.816,
+   "extra_min_median_among_delayed": 4.38,
+   "extra_min_p90_among_delayed": 10.04,
+   "pushed_over_limit": 66488,
+   "no_route": 28494,
+   "residents_beyond_search_dry": 21678
+  },
+  "fire_station": {
+   "limit_min": 8.0,
+   "RDI": 0.28667,
+   "residents_with_delay": 628925,
+   "share_with_delay": 0.5286,
+   "extra_min_median_among_delayed": 2.0,
+   "extra_min_p90_among_delayed": 6.92,
+   "pushed_over_limit": 225705,
+   "no_route": 27904,
+   "residents_beyond_search_dry": 21538
+  },
+  "police": {
+   "limit_min": 4.0,
+   "RDI": 0.50748,
+   "residents_with_delay": 698709,
+   "share_with_delay": 0.5873,
+   "extra_min_median_among_delayed": 1.94,
+   "extra_min_p90_among_delayed": 6.35,
+   "pushed_over_limit": 106677,
+   "no_route": 28494,
+   "residents_beyond_search_dry": 21678
+  }
+ }
+}

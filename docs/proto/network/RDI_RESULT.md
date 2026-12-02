@@ -1,0 +1,34 @@
+# Responder-delay index: draft result (2 Dec 2026)
+
+Definition fixed before any number: `RDI_DEFINITION.md` (70c338c661). Code `proto/rdi.py`; numbers `rdi_d3_sep2023_t2.json`,
+`rdi_d3_sep2021_t2.json`; figure `fig/rdi_extra_minutes.png` (300 dpi). Reporting only.
+
+## Index (this work's proposal)
+RDI_s = population-weighted mean extra travel minutes for service s, capped at 3 × the service limit (no route = the cap), divided by
+the limit. 0 = no delay anywhere; 1 = on average one full limit added per resident. Built on Ganin et al. (2017) (delay as network
+performance loss) and the published limits (hospital 30 min, Carr et al. 2009; fire 8 min, NFPA 1710 2020; police 4 min, Chung et al. 2024).
+
+## Numbers at the storm peak (whole District 3, 1.21 million residents)
+
+| | Sept 2023 (calibration, 8.0 h, 70 closed) | Sept 2021 (held-out, 14.5 h, 252 closed) |
+|---|---|---|
+| **RDI fire / hospital / police** | **0.07 / 0.05 / 0.11** | **0.29 / 0.22 / 0.51** |
+| Residents with any delay (> 0.5 min): fire / hospital / police | 13 % / 20 % / 14 % | 53 % / 82 % / 59 % |
+| Extra minutes among the delayed, median (90th pct): fire | 1.6 (7.1) | 2.0 (6.9) |
+| hospital | 2.9 (7.0) | 4.4 (10.0) |
+| police | 1.8 (7.0) | 1.9 (6.4) |
+| Pushed over the limit: fire / hospital / police | 41,307 / 26,058 / 27,953 | 225,705 / 66,488 / 106,677 |
+| No route at all (within 90 min) | 6,363 – 6,992 | 27,904 – 28,494 |
+
+Checks: "pushed over the limit" equals the published cascade's residents losing timely access per service, both storms; Sept 2021
+"no route" for fire equals the published isolated count (27,904).
+
+## Reading
+- Most residents who are delayed lose a few minutes; the index is driven by the smaller group pushed past the limit or cut off.
+- Police (4 min) is the most sensitive service, hospital the least, because the limit is short relative to typical detours.
+- The held-out storm is about four times the calibration storm on every service.
+
+## Caveats
+- No congestion on detours, so delays are a lower bound; facilities are assumed staffed and responding from their station.
+- About 21,700 residents (box edges) have no facility within 90 min on the dry network and are left out.
+- One moment per storm (the frame with the most closed segments); a time-integrated version (person-minutes of delay) is a possible next step.
