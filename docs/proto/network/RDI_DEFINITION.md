@@ -24,3 +24,12 @@ For service s (fire, hospital/ambulance, police), resident i, at one moment of t
 ## Where it is computed
 The storm peak (frame with the most closed segments) of the two whole-District runs `docs/proto/turing/d3_sep2023_t2/` (calibration storm)
 and `d3_sep2021_t2/` (held-out storm), whole-segment closure as deployed. One figure: distribution of extra minutes per service, both storms.
+
+## Addendum 1 (2 Dec 2026, TAB_BOARD round 2 N4; fixed before any number): duration over the storm
+Prof. Tao's "5 minutes vs 3 hours" is about how long the delay lasts, which the peak-frame index misses. Same definitions, same runs, same
+whole-segment closure as deployed, computed at **every 30-min frame** of the 48 h window (trapezoid weights as `proto/cascade.py`):
+- **RDI_s(t)** per frame; reported: its peak, the hours with RDI_s(t) ≥ 0.01, and its mean over the hours with at least one closed segment.
+- **Delayed coverage, person-hours** H_s = ∫ (residents with D > 0.5 min or no route) dt.
+- **Extra-travel exposure, person-minute-hours** X_s = ∫ Σ_i w_i · min(D_i,s, 3 L_s) dt (no route = 3 L_s), with X_s / H_s = the average extra
+  minutes of a delayed resident over the storm.
+No pass bar; reporting only. Figure: RDI_s(t) per service, both storms.
