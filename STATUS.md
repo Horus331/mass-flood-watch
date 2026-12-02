@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-02T20:17:29Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-02T20:47:34Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -695,9 +695,9 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | rc_sep2023_x1_cn88_i20_c_post | run_storm | completed | 2624508 | 1 / 0 | 2026-12-02T16:15:22Z | 2026-12-02T19:47:25Z |  |
 | rc_aug2021_x1_cn88_i20_c_solve | run_storm | completed | 2624509 | 1 / 0 | 2026-12-02T16:15:22Z | 2026-12-02T18:46:35Z |  |
 | rc_aug2021_x1_cn88_i20_c_post | run_storm | completed | 2624510 | 1 / 0 | 2026-12-02T16:15:22Z | 2026-12-02T19:17:06Z |  |
-| rc_sep2023_x1_cn88_i38_n_solve | run_storm | pending | 2624511 | 0 / 0 | 2026-12-02T16:15:22Z |  |  |
+| rc_sep2023_x1_cn88_i38_n_solve | run_storm | running | 2624511 | 0 / 0 | 2026-12-02T16:15:22Z |  |  |
 | rc_sep2023_x1_cn88_i38_n_post | run_storm | pending | 2624512 | 0 / 0 | 2026-12-02T16:15:22Z |  |  |
-| rc_aug2021_x1_cn88_i38_n_solve | run_storm | pending | 2624513 | 0 / 0 | 2026-12-02T16:15:22Z |  |  |
+| rc_aug2021_x1_cn88_i38_n_solve | run_storm | running | 2624513 | 0 / 0 | 2026-12-02T16:15:22Z |  |  |
 | rc_aug2021_x1_cn88_i38_n_post | run_storm | pending | 2624514 | 0 / 0 | 2026-12-02T16:15:22Z |  |  |
 | rc_sep2023_x1_cn88_i38_c_solve | run_storm | pending | 2624515 | 0 / 0 | 2026-12-02T16:15:22Z |  |  |
 | rc_sep2023_x1_cn88_i38_c_post | run_storm | pending | 2624516 | 0 / 0 | 2026-12-02T16:15:22Z |  |  |
