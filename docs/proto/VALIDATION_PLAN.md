@@ -31,13 +31,13 @@ Lunenburg is out of sample only for the Paper 2 washout index, which was frozen 
 
 ## 4. Proposed next steps (each needs Mo's yes)
 1. **Second test case = Worcester sep2021**, scored with the Marlborough site rules (30 m match, P ≥ 0.5, crest readout) frozen in a new
-   pre-registration **before** the records are opened. Deployed model only.
+   pre-registration **before** the records are opened. Deployed model only. **Done 2 Dec:** `docs/proto/worcester/PREREG_SEP2021_SITES.md` (frozen before the records arrive).
 2. **Any model change** (drainage, blockage, antecedent wetness) is tested on storms and sites not used in its development: the remaining
    held-out storms, Worcester sep2021, the forward test, and finally the locked storms.
 3. Report Marlborough 0 of 7 in the slides as a held-out miss with its cause, next to the Leominster in-sample result, so the advisors see
    one storm where the model works and one where it does not.
 
-## 5. How much is enough (proposed stopping rule, for the advisors to agree)
+## 5. How much is enough (working plan from 2 Dec, D4 Mo-delegated; goes to the advisors on Dec 15 for agreement)
 Validation of a version is considered sufficient for the dissertation when, all fixed in advance:
 - it beats the named baselines (static flood maps, traffic-weighted static score, random) on T1 **and** T2 with paired 95 % intervals
   excluding zero, or the result is reported as not significant;
