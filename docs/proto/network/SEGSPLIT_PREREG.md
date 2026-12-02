@@ -37,3 +37,17 @@ stretch. The whole-removal numbers are also compared with the published cascade 
 - The flooded stretch uses the peak-depth grid over the whole storm (not the depth at the snapshot) and total depth (not storm-added
   depth), so stretches are if anything too long: the split variant's gain is a lower bound.
 - Part 1 counts geometric meeting points; grade-separated crossings that share no vertex are not junctions, as in the model's graph.
+
+## Amendment 1 (2 Dec 2026, after Part 1 was first run, before Part 2)
+**What happened.** Part 1 as written counted other segments' first/last vertices within 2 m of each end. It returned 50 % "dead ends"
+(file not kept), which is implausible: diagnosis showed that links in `graph_segments.json` join segments that share **any** vertex, not
+only end points. For linked pairs the closest end-to-end distance is ≤ 2.2 m for half of the 81,519 links, but over 150 m for a quarter:
+side roads often meet an inventory segment **in its middle**. No Part 2 number had been computed.
+**Change (definitions only; no threshold tuned):**
+- Part 1 now classifies each **link** by where it touches the segment: the touch point is the segment vertex nearest the neighbour's
+  vertices; **end touch** if within 20 m (one grid cell) of the segment's first or last vertex, else **mid-segment touch**. Reported:
+  share of links that touch mid-segment, share of segments with at least one mid-segment touch, and their lengths; plus, at each end,
+  junction (≥ 2 neighbours touching there) vs continuation (exactly 1).
+- Part 2 attaches each neighbour of a closed segment by its touch point: to the dry piece on its side of the flooded stretch, or to
+  nothing if it touches inside the flooded stretch. Positions along a segment are measured along its vertices in stored order
+  (parts are stored head to tail).
