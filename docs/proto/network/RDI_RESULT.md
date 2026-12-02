@@ -26,7 +26,7 @@ Checks: "pushed over the limit" equals the published cascade's residents losing 
 ## Reading
 - Most residents who are delayed lose a few minutes; the index is driven by the smaller group pushed past the limit or cut off.
 - Police (4 min) is the most sensitive service, hospital the least, because the limit is short relative to typical detours.
-- The held-out storm is about four times the calibration storm on every service.
+- The held-out storm scores four to five times the calibration storm on every service.
 
 ## Caveats
 - No congestion on detours, so delays are a lower bound; facilities are assumed staffed and responding from their station.
