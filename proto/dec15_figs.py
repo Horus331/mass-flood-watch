@@ -58,7 +58,7 @@ def model_picture():
         ax.add_patch(FancyBboxPatch((x, 0.12), 0.165, 0.13, boxstyle='round,pad=0.006,rounding_size=0.012', fc='white', ec=INK2, lw=1.1))
         ax.text(x + 0.0825, 0.205, a, ha='center', fontsize=9.3, color=INK, fontweight='bold'); ax.text(x + 0.0825, 0.165, b, ha='center', fontsize=8, color=INK2)
     arrow(ax, 0.61, 0.36, 0.61, 0.255)
-    ax.text(0.012, 0.03, 'Runs every 6 h when the forecast gate fires (20 × 20 km boxes, free GitHub runners) and on the WPI Turing GPU cluster for all of District 3.',
+    ax.text(0.012, 0.03, 'Forecast gate checked on every 6-hourly HRRR cycle; when it fires, the model runs on 20 × 20 km boxes (free GitHub runners) and on the WPI Turing GPU cluster for all of District 3.',
             fontsize=8, color=INK2)
     fig.savefig(f'{OUT}/model_picture.png', dpi=300); plt.close(fig)
 
@@ -83,10 +83,25 @@ def validation():
     fig.savefig(f'{OUT}/validation.png', dpi=300); plt.close(fig)
 
 
-CONDV2 = {'OK': PF.COND['OK'], 'Poor': PF.COND['Poor'], 'survey, no condition value': '#7c9cc0', 'no NAACC record': PF.NA}
+# N7 (2 Dec): colour from NAACC's Culvert Condition Assessment score where it exists (streamcontinuity.org scoring system: 0 = most
+# critical, 1 = good; score = lowest of three sub-scores; 0.0-0.2 only when critical items are recorded, 0.3-0.9 = poor items deducted
+# 0.1 each, 1.0 = no poor item). Without a score, the surveyor's overall "Crossing Condition" rating. Aquatic-passage "evaluation" not used.
+CONDV2 = {'critical': '#d03b3b', 'poor': PF.COND['Poor'], 'ok': PF.COND['OK'], 'nocond': '#7c9cc0', 'none': PF.NA}
+LAB = {'critical': 'critical item recorded (score 0–0.2)', 'poor': 'poor items recorded (score 0.3–0.9, or rated Poor)',
+       'ok': 'no poor item (score 1.0, or rated OK)', 'nocond': 'surveyed, no condition recorded', 'none': 'never surveyed'}
 
 
-LAB = {'OK': 'surveyed, OK', 'Poor': 'surveyed, poor', 'survey, no condition value': 'surveyed, no condition value', 'no NAACC record': 'never surveyed'}
+def cond_class(d):
+    s = d.get('condition_score'); c = str(d.get('naacc_condition'))
+    if s is not None: return 'critical' if s <= 0.2 else 'poor' if s < 1.0 else 'ok'
+    return {'Poor': 'poor', 'OK': 'ok', 'no NAACC record': 'none'}.get(c, 'nocond')
+
+
+def cond_text(d):
+    s = d.get('condition_score'); c = str(d.get('naacc_condition'))
+    if c == 'no NAACC record': return 'never surveyed'
+    r = f"rated {c}" if c in ('OK', 'Poor') else 'no overall rating'
+    return f"{r}, score {s:.1f}" if s is not None else r
 
 
 def culverts_v2():
@@ -128,7 +143,7 @@ def _culverts_map(J, out, key='C100'):
             if not far[i] and not far[j] and np.hypot(*(pos[i] - pos[j])) < R:
                 ang = np.pi / 4 + j * 0.9; pos[i] = xy[i] + 1.1 * R * np.array([np.cos(ang), np.sin(ang)])
     for i, (d, (x, y), (px, py)) in enumerate(zip(T, xy, pos), 1):
-        col = CONDV2.get(str(d['naacc_condition']), PF.NA)
+        col = CONDV2[cond_class(d)]
         if far[i - 1]:   # off the map: arrow on the edge pointing to it, with its distance
             dx, dy = x - cx, y - cy; k = 0.46 * side / max(abs(dx), abs(dy)); ex, ey = cx + dx * k, cy + dy * k
             ax.annotate('', xy=(cx + dx * k * 1.06, cy + dy * k * 1.06), xytext=(ex, ey), arrowprops=dict(arrowstyle='-|>', color=INK, lw=1.5))
@@ -147,19 +162,19 @@ def _culverts_map(J, out, key='C100'):
     fig.text(0.64, 0.925, 'Ranked by added water above the road when the culvert\nis fully blocked (Leominster, 11 September 2023 storm).\nList re-issued 30 Nov 2026 with the NAACC records linked.', fontsize=9, color=INK2, va='top')
     yy = 0.82
     for i, d in enumerate(T, 1):
-        col = CONDV2.get(str(d['naacc_condition']), PF.NA)
+        col = CONDV2[cond_class(d)]
         tx.scatter([0.03], [yy], s=170, color=col, edgecolor='white', linewidth=1.5, transform=tx.transAxes, clip_on=False)
         tx.text(0.03, yy, str(i), ha='center', va='center', fontsize=8, color='white', fontweight='bold', transform=tx.transAxes)
         road = d['road'] if d['road'] and d['road'].lower() != 'unknown' else 'unnamed road'
         tx.text(0.09, yy + 0.012, f"{road}, {d['town']}", fontsize=9.5, color=INK, va='center', transform=tx.transAxes)
-        tx.text(0.09, yy - 0.022, f"+{d['added_over_crest_m']:.2f} m over the road · NAACC: {LAB[d['naacc_condition']]}" + (f" (score {d['condition_score']:.1f} of 1)" if d.get('condition_score') is not None else ''), fontsize=8.5, color=INK2,
+        tx.text(0.09, yy - 0.022, f"+{d['added_over_crest_m']:.2f} m over the road · NAACC: {cond_text(d)}", fontsize=8.5, color=INK2,
                 va='center', transform=tx.transAxes)
-        yy -= 0.074
-    leg = [(LAB[k], c) for k, c in CONDV2.items()]
-    for j, (n, c) in enumerate(leg):
-        tx.scatter([0.03 + 0.5 * (j % 2)], [0.075 - 0.03 * (j // 2)], s=60, color=c, transform=tx.transAxes, clip_on=False)
-        tx.text(0.06 + 0.5 * (j % 2), 0.075 - 0.03 * (j // 2), n, fontsize=8, va='center', color=INK2, transform=tx.transAxes)
-    tx.text(0, 0.015, 'Condition: NAACC field surveys (2017–2025). Photo: MassGIS 2023.', fontsize=7.5, color=INK2, transform=tx.transAxes)
+        yy -= 0.065
+    for j, (k, c) in enumerate(CONDV2.items()):
+        tx.scatter([0.03], [0.175 - 0.02 * j], s=50, color=c, transform=tx.transAxes, clip_on=False)
+        tx.text(0.06, 0.175 - 0.02 * j, LAB[k], fontsize=7.8, va='center', color=INK2, transform=tx.transAxes)
+    tx.text(0, 0.077, 'Score: NAACC Culvert Condition Assessment (structural condition;\n0 = most critical, 1 = good; lowest of the inlet, barrel and outlet\n'
+            'items). Without a score: the surveyor\'s overall rating. Not the\naquatic-passage score. Surveys 2017–2025. Photo: MassGIS 2023.', fontsize=7, color=INK2, transform=tx.transAxes, va='top')
     fig.savefig(out, bbox_inches=matplotlib.transforms.Bbox([[0, 0], [12, 7.5]])); plt.close(fig)
 
 
