@@ -1,5 +1,5 @@
 {
- "made": "2026-12-02T00:27Z",
+ "made": "2026-12-02T01:28Z",
  "made_by": "proto/ground_state.py",
  "area": "MassDOT District 3",
  "wetness": {
@@ -245,33 +245,33 @@
  },
  "soil": {
   "state": "wet",
-  "soilsat_top": 0.6881,
+  "soilsat_top": 0.6875,
   "stats": {
-   "source": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20261201/analysis_assim/nwm.t23z.analysis_assim.land.tm00.conus.nc",
-   "valid": "2026-12-01T23:00Z",
-   "mb": 127.8,
-   "mean": 0.6881,
+   "source": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20261202/analysis_assim/nwm.t00z.analysis_assim.land.tm00.conus.nc",
+   "valid": "2026-12-02T00:00Z",
+   "mb": 126.9,
+   "mean": 0.6875,
    "n_cells": 6534,
-   "p5": 0.565,
-   "p10": 0.572,
-   "p25": 0.645,
-   "p50": 0.687,
+   "p5": 0.564,
+   "p10": 0.571,
+   "p25": 0.644,
+   "p50": 0.686,
    "p75": 0.732,
    "p90": 0.79,
-   "p95": 0.816
+   "p95": 0.815
   },
-  "valid_utc": "2026-12-01T23:00Z",
+  "valid_utc": "2026-12-02T00:00Z",
   "source": "NOAA National Water Model v3 operational analysis (analysis_assim, land, tm00): SOILSAT_TOP, fraction of saturation of the top 40 cm of soil, 1 km, District 3 mean",
-  "percentile": 77.0,
+  "percentile": 76.8,
   "clim_n": 1364,
   "clim_pcts": {
-   "p5": 0.6292,
+   "p5": 0.6297,
    "p10": 0.636,
-   "p25": 0.6482,
-   "p50": 0.6643,
-   "p75": 0.6853,
-   "p90": 0.7074,
-   "p95": 0.7199
+   "p25": 0.6481,
+   "p50": 0.6642,
+   "p75": 0.6851,
+   "p90": 0.7068,
+   "p95": 0.7195
   },
   "clim_source": "NWM v3.0 retrospective (AWS noaa-nwm-retrospective-3-0-pds, CONUS/zarr/ldasout.zarr), SOIL_M layers 1-2 (0.1 / 0.3 m) / operational porosity per cell (= SOILSAT_TOP scale), daily mean of the 3-hourly District 3 box mean (lat (41.98, 42.75), lon (-72.25, -71.25)), 1979-02-01..2023-02-01, +-15 days of the date",
   "clim_note": "Percentile of the operational value among retrospective days; the two runs differ in forcing, so read it as approximate."
