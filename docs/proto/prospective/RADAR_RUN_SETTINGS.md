@@ -19,3 +19,9 @@ So most of the "radar run closes roads nobody reported" seen on these two storms
 rain. The forecast-vs-reports result (the forward test itself) is unaffected: it never used the radar run.
 **Proposed (needs Mo's yes):** run the after-storm radar job with `model: v2`, matching the live forecast, and keep the baseline run only as a
 second line for continuity. Until then, read archived radar-run counts with this caveat.
+
+## Decision (2 Dec 2026)
+D1 of `claude/model_colab/2026-12-02_Prompt_Next_Steps_Mo_Delegated.md` (Mo-delegated): **yes**. From 2 Dec the scheduled after-storm radar
+runs use `model: v2` (the live forecast's settings: T2 terrain, depth counted from rain onset). Each radar folder records the setting in
+`model.txt`. The frozen baseline stays available as a second line by dispatching `archive_followup.yml` with `model: baseline`. Storms
+already scored are not rescored. The forecast, the forward-test rules and the live model are unchanged.

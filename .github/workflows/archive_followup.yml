@@ -18,7 +18,7 @@ on:
       now: {description: 'pretend current UTC time, ISO (tests)', default: ''}
       force_radar: {description: 'run the radar job even if it already ran', type: boolean, default: false}
       publish: {description: 'commit the result', type: boolean, default: true}
-      model: {description: 'flood model for the radar run: baseline (frozen BASELINE.md) or v2 (also terrain fix T2 and depth from rain onset, as the live forecast since 5 Nov)', default: 'baseline'}
+      model: {description: 'flood model for the radar run: baseline (frozen BASELINE.md) or v2 (also terrain fix T2 and depth from rain onset, as the live forecast since 5 Nov; default since 2 Dec, D1 of claude/model_colab/2026-12-02_Prompt_Next_Steps_Mo_Delegated.md)', default: 'v2'}
 permissions:
   contents: write
 concurrency:
@@ -68,7 +68,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {name: plan, path: plan}
       - run: tar xzf plan/plan.tgz
-      - name: flood depth (LISFLOOD-FP 8.2, CPU, observed MRMS radar rain, frozen BASELINE.md settings)
+      - name: flood depth (LISFLOOD-FP 8.2, CPU, observed MRMS radar rain; v2 = live settings by default, baseline = frozen BASELINE.md on request)
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           LF_WORK: ${{ runner.temp }}/lf
@@ -80,8 +80,8 @@ jobs:
           HOURS: ${{ matrix.r.hours }}
           RUN_DIR: runs/${{ matrix.r.sid }}_radar_${{ matrix.r.id }}
           LF_PARITY: '1'
-          LF_NOTCH_FIX: ${{ inputs.model == 'v2' && '1' || '' }}
-          LF_CHAN_ENFORCE: ${{ inputs.model == 'v2' && '1' || '' }}
+          LF_NOTCH_FIX: ${{ (inputs.model || 'v2') == 'v2' && '1' || '' }}
+          LF_CHAN_ENFORCE: ${{ (inputs.model || 'v2') == 'v2' && '1' || '' }}
           LF_LOSS: cn
           LF_CN_AMC: II
           LF_CN_SCALE: '0.88'
@@ -98,13 +98,13 @@ jobs:
         if: always()
         run: |
           S=${{ matrix.r.sid }}; A=$AROOT/${{ matrix.r.folder }}; D=art/$A/radar/${{ matrix.r.id }}; mkdir -p $D
-          echo '${{ toJSON(matrix.r) }}' > $D/config.json; tail -c 30000 w9_stdout.txt > $D/w9_stdout.txt 2>/dev/null || true
+          echo '${{ toJSON(matrix.r) }}' > $D/config.json; echo '${{ inputs.model || 'v2' }}' > $D/model.txt; tail -c 30000 w9_stdout.txt > $D/w9_stdout.txt 2>/dev/null || true
           OUTDIR=$(ls -d ${{ runner.temp }}/lf/run_*/out 2>/dev/null | head -1); [ -n "$OUTDIR" ] || exit 0
           LBL=$LDIR/labels_${S}_auto.csv; LA=""; [ -s $LBL ] && LA="--labels $LBL"
           P=${{ runner.temp }}/proto
-          if [ "${{ inputs.model }}" = v2 ]; then export PROTO_RES_CONSISTENT=1 PROTO_RC_START_H=rain; fi
+          if [ "${{ inputs.model || 'v2' }}" = v2 ]; then export PROTO_RES_CONSISTENT=1 PROTO_RC_START_H=rain; fi
           python proto/prototype.py --run-dir $OUTDIR --out $P --storm $S $LA 2>&1 | tail -5
-          python -c "import json; s=json.load(open('$P/summary.json')); print('RADAR-RUN', '${{ inputs.model || 'baseline' }}', '${{ matrix.r.id }}', {k: s.get(k) for k in ('segments_in_box', 'segments_p_ge_50', 'segments_p_ge_90', 'segments_may_close', 'closures_expected')})" || true
+          python -c "import json; s=json.load(open('$P/summary.json')); print('RADAR-RUN', '${{ inputs.model || 'v2' }}', '${{ matrix.r.id }}', {k: s.get(k) for k in ('segments_in_box', 'segments_p_ge_50', 'segments_p_ge_90', 'segments_may_close', 'closures_expected')})" || true
           ( cd proto && python -c "
           import forecast_kofn as K, sys
           C = K.closures('$P'); print('RADAR-KOFN', '${{ matrix.r.id }}', len(C), 'closed under the forecast rule (P >= 0.5, not standing at rain onset):', '; '.join(f\"{c['road'] or 'unnamed'} ({c['town']})\" for c in C[:15]))
