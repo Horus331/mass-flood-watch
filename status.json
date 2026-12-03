@@ -35214,7 +35214,7 @@
    "finished": "2026-12-03T06:52:39Z"
   },
   "fcd3_forecast_d3_2026120306": {
-   "status": "submitted",
+   "status": "running",
    "slurm_id": "2634799",
    "kind": "forecast_d3",
    "env": {
@@ -35235,10 +35235,17 @@
    },
    "after": [],
    "at": "2026-12-03T07:53:03Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 8,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:28:53"
+   }
   },
   "fcd3_forecast_d3_2026120306_post": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2634800",
    "kind": "forecast_d3",
    "env": {
@@ -35260,9 +35267,39 @@
     "fcd3_forecast_d3_2026120306"
    ],
    "at": "2026-12-03T07:53:03Z",
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
+  },
+  "recal1_h2_arr": {
+   "status": "rejected",
+   "why": [
+    "kind 'run_plan_gpu' not in queue_kinds.json"
+   ],
+   "at": "2026-12-03T08:23:17Z"
+  },
+  "recal1_h2_collect": {
+   "status": "submitted",
+   "slurm_id": "2634962",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/recal1_h2.json",
+    "WAIT_H": "30"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "2-00:00:00"
+   },
+   "after": [],
+   "at": "2026-12-03T08:23:17Z",
    "error": null
   }
  },
- "updated": "2026-12-03T07:53:03Z",
+ "updated": "2026-12-03T08:23:17Z",
  "paused": false
 }
