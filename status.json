@@ -35516,13 +35516,13 @@
    "slurm": {
     "state": "RUNNING",
     "tasks": 8,
-    "done": 0,
+    "done": 7,
     "failed": 0,
-    "elapsed": "00:29:59"
+    "elapsed": "00:40:00"
    }
   },
   "fcd3_forecast_d3_2026120318_post": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2642034",
    "kind": "forecast_d3",
    "env": {
@@ -35546,15 +35546,15 @@
    "at": "2026-12-03T19:57:20Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
-    "tasks": 1,
+    "state": "RUNNING",
+    "tasks": 8,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:22:56"
    }
   },
   "band_n5_solve": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2642035",
    "kind": "run_plan_display",
    "env": {
@@ -35576,21 +35576,111 @@
    "at": "2026-12-03T19:57:20Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
-    "tasks": 1,
-    "done": 0,
+    "state": "RUNNING",
+    "tasks": 15,
+    "done": 9,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:03:48"
    }
   },
   "band_n5_post": {
-   "status": "deferred",
+   "status": "submitted",
+   "slurm_id": "2642667",
    "kind": "run_plan_display",
-   "at": "2026-12-03T20:27:28Z",
-   "tries": 2,
-   "error": "QOSMaxSubmitJobPerUserLimit: waiting for a free submit slot"
+   "env": {
+    "PLAN": "proto/turing/plans/band_n5.json",
+    "PIN": "f42dd2a0fb301f7cd3afea74a7752635a02b675e",
+    "IDXS": "0-45",
+    "PER": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "array": "0-45%6",
+    "partition": "short",
+    "time": "03:00:00",
+    "mem": "96G"
+   },
+   "after": [
+    "band_n5_solve"
+   ],
+   "at": "2026-12-03T20:57:46Z",
+   "error": null
+  },
+  "band_n5_score": {
+   "status": "submitted",
+   "slurm_id": "2642668",
+   "kind": "score_plan",
+   "env": {
+    "PLAN": "proto/turing/plans/band_n5.json",
+    "PIN": "f42dd2a0fb301f7cd3afea74a7752635a02b675e",
+    "IDXS": "0-45"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "12:00:00",
+    "mem": "96G"
+   },
+   "after": [
+    "band_n5_post"
+   ],
+   "at": "2026-12-03T20:57:46Z",
+   "error": null
+  },
+  "band_n5_collect": {
+   "status": "submitted",
+   "slurm_id": "2642669",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/band_n5.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "band_n5_score"
+   ],
+   "at": "2026-12-03T20:57:46Z",
+   "error": null
+  },
+  "recal1_h2_flagged": {
+   "status": "submitted",
+   "slurm_id": "2642670",
+   "kind": "score_plan",
+   "env": {
+    "PLAN": "proto/turing/plans/recal1_h2.json",
+    "PIN": "f42dd2a0fb301f7cd3afea74a7752635a02b675e",
+    "IDXS": "0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "02:00:00",
+    "mem": "32G"
+   },
+   "after": [],
+   "at": "2026-12-03T20:57:46Z",
+   "error": null
+  },
+  "recal1_h2_collect3": {
+   "status": "submitted",
+   "slurm_id": "2642671",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/recal1_h2.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "recal1_h2_flagged"
+   ],
+   "at": "2026-12-03T20:57:46Z",
+   "error": null
   }
  },
- "updated": "2026-12-03T20:27:28Z",
+ "updated": "2026-12-03T20:57:46Z",
  "paused": false
 }
