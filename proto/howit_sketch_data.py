@@ -56,9 +56,17 @@ def main():
     for i, v in seg_d.items(): d_cm[i] = v
     fac = json.load(open(f'{ROOT}/docs/network/facilities.json'))['facilities']; FS = RS.snap_facilities(fac, geom)
     m0 = np.ones(n); G0 = net.graph(m0); mult, _ = RS.speed_mult(d_cm, RS.CLOSE_CM); G = net.graph(mult); closed = ~np.isfinite(mult)
+    # access with closed segments split at their flooded stretch (3 Dec 2026, Mo's yes; proto/split_net.py): the dry ends of a closed
+    # segment stay joined to their junctions, so open streets behind them keep their routes. Open segments keep their own node ids.
+    import cascade as CA, split_net as SPL
+    rmeta = json.load(open(f'{RUN}/meta.json')); pbox = CA.box_from_corners(rmeta['corners'])
+    pm = dict(box=pbox, res_m=20.0, shape=[int(round((pbox[3] - pbox[1]) / 20.0)), int(round((pbox[2] - pbox[0]) / 20.0))])
+    Pp_ = IM.road_points(S, pm); inbox = np.bincount(Pp_['seg'], minlength=n)[:n] > 0; closed &= inbox
+    ctx = SPL.setup(S, Pp_, d_cm[None, :], inbox, CA.pack_hmax('leominster_sep2023', rmeta))
+    SNet, GS, multS, _, _ = SPL.frame(net, ctx, closed, mult, np.zeros(1, np.int64))
     lost = {}
     for s, lim in RS.ACCESS_MIN.items():
-        a0 = RS.access_minutes(net, G0, FS[s]); src = [j for j in FS[s] if np.isfinite(mult[j])]; a1 = RS.access_minutes(net, G, src)
+        a0 = RS.access_minutes(net, G0, FS[s]); src = [j for j in FS[s] if np.isfinite(multS[j])]; a1 = RS.access_minutes(SNet, GS, src)[:n]
         lost[s] = {i for i in keep if a0[i] <= lim and not (a1[i] <= lim and not closed[i])}
     for i, parts in keep.items():
         dc = seg_d.get(i, 0.0)
