@@ -110,7 +110,7 @@ def block_table(box, P, n):
     k = (x >= box[0]) & (x < box[2]) & (y >= box[1]) & (y < box[3]) & (B['pop'] > 0)
     if not k.any(): return None
     _, j = cKDTree(np.column_stack([P['x'], P['y']])).query(np.column_stack([x[k], y[k]]))
-    return dict(lon=B['lon'][k], lat=B['lat'][k], pop=B['pop'][k], seg=np.asarray(P['seg'])[j].astype(np.int64))
+    return dict(lon=B['lon'][k], lat=B['lat'][k], pop=B['pop'][k], seg=np.asarray(P['seg'])[j].astype(np.int64), pt=np.asarray(j, np.int64))
 
 
 # ------------------------------------------------------------------------------------------------ mechanics
@@ -153,7 +153,27 @@ def intervals(mask):
     return out
 
 
-def cascade(D, hours, frames, box, S=None, facilities=FACILITIES, crossings=CROSSINGS, label='', verbose=True):
+def split_setup(S, P, closed_any, hpt):
+    """Flooded stretch of every segment closed at any frame (docs/proto/network/SEGSPLIT_PREREG.md + amendment 1; method switched
+    3 Dec 2026, Mo's yes, TAB_BOARD Round 3 R1): stretch = first to last road point with peak depth >= 30 cm; the dry end pieces stay in the
+    network and neighbours attach to the piece on their side. hpt = peak depth (cm) per road point of P.
+    -> pieces {s: (frac A, frac B)}, attach {s: {j: 'A'/'B'/None}}, side_pt (0 on the stretch or not on a closed segment, 1 = A, 2 = B)."""
+    import segsplit as SS
+    from scipy.spatial import cKDTree
+    ever = np.nonzero(closed_any)[0]; V, C = SS.seg_vertices(S); TT = SS.touches(S, V, C, ever)
+    pt_seg = np.asarray(P['seg']).astype(int); X = np.column_stack([P['x'], P['y']]); side_pt = np.zeros(len(pt_seg), np.int8)
+    pieces, attach = {}, {}
+    for s in ever:
+        idx = np.nonzero(pt_seg == s)[0]; tot = float(C[s][-1]) if len(C[s]) else 0.0
+        if len(idx) == 0 or tot <= 0: pieces[s] = (0.0, 0.0); attach[s] = {j: None for j in TT.get(s, {})}; continue
+        _, kv = cKDTree(V[s]).query(X[idx]); pos = C[s][kv]; wet = hpt[idx] >= CLOSE_CM
+        p0, p1 = (float(pos[wet].min()), float(pos[wet].max())) if wet.any() else (0.0, tot)
+        pieces[s] = (p0 / tot, (tot - p1) / tot); attach[s] = {j: ('A' if q < p0 else 'B' if q > p1 else None) for j, q in TT.get(s, {}).items()}
+        side_pt[idx[pos < p0]] = 1; side_pt[idx[pos > p1]] = 2
+    return pieces, attach, side_pt
+
+
+def cascade(D, hours, frames, box, S=None, facilities=FACILITIES, crossings=CROSSINGS, label='', verbose=True, hmax=None):
     t_start = time.time(); S = S or json.load(open(SEGMENTS)); n = S['n']
     meta = dict(box=box, res_m=20.0, shape=[int(round((box[3] - box[1]) / 20.0)), int(round((box[2] - box[0]) / 20.0))])
     P = IM.road_points(S, meta); inbox = np.bincount(P['seg'], minlength=n)[:n] > 0
@@ -166,6 +186,16 @@ def cascade(D, hours, frames, box, S=None, facilities=FACILITIES, crossings=CROS
     G0 = net.graph(np.ones(n)); acc0 = {s: RS.access_minutes(net, G0, FS[s]) for s in RS.ACCESS_MIN}
     ok0 = {s: acc0[s] <= RS.ACCESS_MIN[s] for s in RS.ACCESS_MIN}; iso0 = RS.isolated_mask(net, np.ones(n), allsrc)
     BT = block_table(box, P, n); nb = 0 if BT is None else len(BT['pop'])
+    # access step: closed segments split at their flooded stretch when the peak depth per road point is known (hpt), else whole-segment removal
+    SPL = None; hpt = None
+    if hmax is not None and tuple(np.shape(hmax)) == tuple(meta['shape']): hpt = np.asarray(hmax, float)[np.asarray(P['r']), np.asarray(P['c'])]
+    elif hmax is not None: print(f'cascade: peak-depth grid {np.shape(hmax)} does not match the box grid {meta["shape"]}; whole-segment access')
+    if hpt is not None and nb:
+        import segsplit as SS
+        closed_any = np.zeros(n, bool)
+        for k in range(T): m_, _ = RS.speed_mult(D[k].astype(float), CLOSE_CM); closed_any |= inbox & ~np.isfinite(m_)
+        pieces, attach, side_pt = split_setup(S, P, closed_any, np.asarray(hpt, float))
+        pt_seg = np.asarray(P['seg']).astype(int); SPL = (SS, pieces, attach, side_pt, pt_seg, BT['pt'])
     cap = np.array(CAP_VPH)[np.minimum(net.cls, 2)]; q = net.aadt / 24.0
     SV = ('hospital', 'fire_station', 'police')
     ser = {k: np.zeros(T) for k in ('closed_n', 'closed_km', 'slowed_n', 'slowed_km', 'stretches', 'delay_vehh_per_h', 'detour_vehh_per_h', 'slow_vehh_per_h',
@@ -190,8 +220,21 @@ def cascade(D, hours, frames, box, S=None, facilities=FACILITIES, crossings=CROS
                 src = [j for j in FS[s] if np.isfinite(mult[j])]; A = RS.access_minutes(net, G, src)
                 lost[s] = ok0[s] & ~((A <= RS.ACCESS_MIN[s]) & ~closed)
             iso = RS.isolated_mask(net, mult, allsrc) & ~iso0
-            cache_key = key; cache = (DT, added, lost, iso)
-        DT, added, lost, iso = cache
+            onst = None
+            if SPL is not None:     # per block: access over the split network (blocks on a dry piece keep it; blocks on the flooded stretch lose it)
+                SS_, pieces, attach, side_pt, pt_seg, bpt = SPL; cl = np.nonzero(closed)[0]; bseg = BT['seg']
+                SN, piece = SS_.build_split(net, cl, {s_: pieces[s_] for s_ in cl}, {s_: attach[s_] for s_ in cl})
+                multS = np.r_[mult, np.ones(SN.n - n)]; GS = SN.graph(multS)
+                node = pt_seg.copy(); removed = closed[pt_seg].copy()
+                for (s_, tag), kk in piece.items():
+                    m_ = (pt_seg == s_) & (side_pt == (1 if tag == 'A' else 2)); node[m_] = kk; removed[m_] = False
+                bn = node[bpt]; onst = removed[bpt]
+                for s in SV:
+                    A = RS.access_minutes(SN, GS, [j for j in FS[s] if np.isfinite(multS[j])])
+                    lost[s] = ok0[s][bseg] & ~((A[bn] <= RS.ACCESS_MIN[s]) & ~onst)
+                iso = (RS.isolated_mask(SN, multS, allsrc)[bn] | onst) & ~iso0[bseg]
+            cache_key = key; cache = (DT, added, lost, iso, onst)
+        DT, added, lost, iso, onst = cache
         lw = net.len_m / 1000.0
         ser['closed_n'][k] = closed.sum(); ser['closed_km'][k] = lw[closed].sum(); ser['slowed_n'][k] = slowed.sum(); ser['slowed_km'][k] = lw[slowed].sum()
         ser['stretches'][k] = len(DT)
@@ -212,10 +255,11 @@ def cascade(D, hours, frames, box, S=None, facilities=FACILITIES, crossings=CROS
         if nb:
             bs = BT['seg']; la = np.zeros(nb, bool)
             for bit, s in enumerate(SV):
-                L = lost[s][bs]; ser[f'pop_lost_{s}'][k] = BT['pop'][L].sum(); la |= L; blk_mask[L] |= 1 << bit
-            bi = iso[bs]; blk_mask[bi] |= 8; blk_lost[k] = la; blk_iso[k] = bi
+                L = lost[s] if onst is not None else lost[s][bs]; ser[f'pop_lost_{s}'][k] = BT['pop'][L].sum(); la |= L; blk_mask[L] |= 1 << bit
+            bi = iso if onst is not None else iso[bs]; blk_mask[bi] |= 8; blk_lost[k] = la; blk_iso[k] = bi
             ser['pop_lost_any'][k] = BT['pop'][la].sum(); ser['pop_isolated'][k] = BT['pop'][bi].sum(); ser['blocks_lost_any'][k] = la.sum()
-            ser['pop_lost_dry_segment'][k] = BT['pop'][la & ~closed[bs]].sum()
+            wetroad = onst if onst is not None else closed[bs]      # block on a flooded road: the flooded stretch (split) or the closed segment (whole)
+            ser['pop_lost_dry_segment'][k] = BT['pop'][la & ~wetroad].sum()
         if verbose and k % 16 == 0:
             print(f'  {label} t={hours[k]:5.1f} h closed {int(closed.sum()):4d} stretches {len(DT):3d} delay {ser["delay_vehh_per_h"][k]:8.1f} veh-h/h '
                   f'overloaded {int(ov.sum()):3d} pop lost {int(ser["pop_lost_any"][k]):6d} isolated {int(ser["pop_isolated"][k]):5d}', flush=True)
@@ -306,7 +350,7 @@ def cascade(D, hours, frames, box, S=None, facilities=FACILITIES, crossings=CROS
                       median_positive_lag_h=None if not any(o['lag_h'] is not None and o['lag_h'] > 0 for o in downs) else round(float(np.median([o['lag_h'] for o in downs if o['lag_h'] is not None and o['lag_h'] > 0])), 2)))
     rnd = {k: (np.round(v, 1) if k.endswith(('km', 'per_h')) else np.round(v)).tolist() for k, v in ser.items()}
     res = dict(made_by='proto/cascade.py', made=time.strftime('%Y-%m-%d %H:%M'), box_epsg26986=box, frames=[int(x) for x in frames], t_h=[round(float(h), 2) for h in hours],
-               params=dict(close_cm=CLOSE_CM, slow_cm=SLOW_CM, culvert_cm=CULVERT_CM, access_min=RS.ACCESS_MIN, detour_cap_min=RS.DETOUR_CAP_MIN, daytime_share=H_DAY,
+               params=dict(access_closure='split at the flooded stretch (road points >= 30 cm at peak)' if SPL is not None else 'whole segment', close_cm=CLOSE_CM, slow_cm=SLOW_CM, culvert_cm=CULVERT_CM, access_min=RS.ACCESS_MIN, detour_cap_min=RS.DETOUR_CAP_MIN, daytime_share=H_DAY,
                            cap_vph=dict(zip(('local_collector', 'arterial', 'highway'), CAP_VPH)), downstream_m=DOWN_M, occupancy=OCC, vot_usd=VOT),
                series=rnd, totals=totals, closures=closures, corridors=corridors,
                areas=dict(columns=['lon', 'lat', 'pop', 'lost_mask(1 hospital, 2 fire, 4 police, 8 isolated)', 'hours_lost', 'intervals(output frame idx)'], rows=areas,
@@ -326,9 +370,23 @@ def write(res, path):
     open(path, 'w').write(s); return len(s)
 
 
+def pack_hmax(key, meta):
+    """Peak water class per 20 m cell over all frames of a replay pack (depth sheets: 0 dry, 1 >= 5, 2 >= 15, 3 >= 30 cm) -> cm floor (0/5/15/30)."""
+    d = os.path.join(SITE, key)
+    if not meta.get('sheets'): return None
+    sys.path.insert(0, os.path.join(ROOT, 'docs', 'site'))
+    try:
+        from build_data import sheet_frames
+    except Exception as e:
+        print('cascade: depth sheets not readable', e); return None
+    M = None
+    for f in sheet_frames(d, meta): M = f if M is None else np.maximum(M, f)
+    return None if M is None else np.array([0.0, 5.0, 15.0, 30.0, 30.0])[np.minimum(M, 4)]
+
+
 def from_pack(key, S=None):
     S = S or json.load(open(SEGMENTS)); fr, h, D, box, meta = load_pack(key, S['n'])
-    res = cascade(D, h, fr, box, S, label=key); res.update(run=key, storm_start=meta.get('storm_start'), viewer_frame_min=meta.get('frame_min'),
+    res = cascade(D, h, fr, box, S, label=key, hmax=pack_hmax(key, meta)); res.update(run=key, storm_start=meta.get('storm_start'), viewer_frame_min=meta.get('frame_min'),
                                                            frame_step=meta['frame_step'], series_segments=meta['series_segments'], source='docs/site/data/%s/roads.json' % key)
     p = os.path.join(SITE, key, 'cascade.json'); nbytes = write(res, p); print(f'wrote {p} ({nbytes / 1e6:.2f} MB, {res["runtime_s"]} s)'); return res
 
@@ -336,7 +394,8 @@ def from_pack(key, S=None):
 def from_outdir(out, S=None):
     S = S or json.load(open(SEGMENTS)); fr, h, D, box, meta = load_outdir(out, S['n'])
     if not len(h) or not D.any(): print('cascade: no depth series in', out); return None
-    res = cascade(D, h, fr, box, S, label=os.path.basename(out.rstrip('/'))); res.update(run=os.path.basename(out.rstrip('/')), storm_start=meta.get('storm_start'), source=out)
+    hp = os.path.join(out, 'hmax_cm.npz'); hm = np.load(hp)['hmax_cm'] if os.path.exists(hp) else None
+    res = cascade(D, h, fr, box, S, label=os.path.basename(out.rstrip('/')), hmax=hm); res.update(run=os.path.basename(out.rstrip('/')), storm_start=meta.get('storm_start'), source=out)
     p = os.path.join(out, 'cascade.json'); write(res, p); print('wrote', p); return res
 
 
