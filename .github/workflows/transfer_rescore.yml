@@ -23,9 +23,9 @@ jobs:
           [[ "${{ inputs.out }}" =~ ^[a-z0-9_]+$ ]] || { echo bad out; exit 2; }
           R=docs/proto/transfer/${{ inputs.out }}; mkdir -p $R art
           for id in $(echo "${{ inputs.run_ids }}" | tr ',' ' '); do [[ "$id" =~ ^[0-9]+$ ]] || exit 2; gh run download $id -R ${{ github.repository }} -D art/$id || true; done
-          for d in art/*/*/; do n=$(basename $d); [ -f $d/roads_graph.json.gz ] && [ -f $d/flood_meta.json ] && cp -r $d $R/$n && echo "storm folder $n"; done
+          for d in art/*/*/*/; do n=$(basename $d); [ -f $d/roads_graph.json.gz ] && [ -f $d/flood_meta.json ] && cp -r $d $R/$n && echo "storm folder $n"; done
           for f in $R/*/features_*.csv.gz; do [ -f "$f" ] && gunzip -k "$f"; done
-          ls $R
+          ls $R; find art -maxdepth 3 -type d | head -20
       - name: score + commit
         run: |
           R=docs/proto/transfer/${{ inputs.out }}
