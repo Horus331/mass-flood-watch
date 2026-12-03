@@ -83,3 +83,9 @@ H2 setup, written before any H2 run or score:
 - **Scoring:** `score_v2.compare` (v2 §5a, share 3 %, one-sided 5 % bootstrap lower bound, 2000 draws) on the storms run in both arms.
   "Not worse" = Δ ≥ −0.02; "gain" = Δ ≥ +0.04 with the lower bound > 0, as in §5. The other v2 checks (FSS, lift, per-storm loss) are reported, not used.
 - **Also reported:** the same comparison without sites within 150 m of the 29 H1 sites (§5 caveat).
+
+### Amendment 1, execution note (3 Dec 2026, 03:40 ET; no H2 run had started)
+The H2 request as first queued used the retired `run_plan_gpu` kind and was rejected by the queue (nothing ran). H2 now runs the same plan
+(`proto/turing/plans/recal1_h2.json`, same settings and storms) as `run_plan_display` STAGE=solve on the GPU, then STAGE=post on CPU, then
+the same scoring chain on CPU (`proto/turing/score_plan.slurm`, the scoring steps of `run_plan_gpu`, new queue kind `score_plan`), then
+`collect_scores`. Nothing in §5 or amendment 1 changes.
