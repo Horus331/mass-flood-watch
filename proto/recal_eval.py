@@ -135,6 +135,47 @@ def h1():
     print(json.dumps({k: res[k] for k in ('complete', 'verdict', 'not_worse', 'gain', 'flag_ratio')} | dict(W=pw, D=pd), indent=1))
 
 
+REMOVED_LABELS = {'AUG2026-01': (-71.88387, 42.45359)}   # an H1 site later removed from the labels (proto/labels_round2.py REMOVE); coordinates from git history
+
+
+def site_xy(storm):
+    """Label id -> (lon, lat) for one storm, from its own label file(s) (ids repeat across storms)."""
+    import glob
+    out = {}
+    for f in sorted(glob.glob(os.path.join(ROOT, f'proto/data/labels_{storm}_*.csv'))):
+        for r in csv.DictReader(open(f)): out[r['id']] = (float(r['lon']), float(r['lat']))
+    return out
+
+
+def h2_excl(R, storms, boot, rule, radius=150.0):
+    """PREREG_RECAL1 amendment 1, "also reported": the H2 comparison without H2 sites within 150 m of the 29 H1 sites (reported only)."""
+    import copy
+    import score_v2 as SV
+    h1 = []
+    for s in DM.OOS:
+        xy = site_xy(s)
+        for i in DM.oos_sites(s) or []: h1 += [xy.get(j) or REMOVED_LABELS[j] for j in i.split('+')]   # merged sites: 'A+B'
+    h1 = np.radians(np.array(h1))
+    def near(lon, lat):
+        a, b = np.radians(lon), np.radians(lat)
+        h = np.sin((h1[:, 1] - b) / 2) ** 2 + np.cos(b) * np.cos(h1[:, 1]) * np.sin((h1[:, 0] - a) / 2) ** 2
+        return bool((2 * 6371000 * np.arcsin(np.sqrt(h)) <= radius).any())
+    sh = f"{rule['share']:g}"; Rx = {'D': [], 'W': []}; dropped = []; kept = []
+    for s in storms:
+        xy = site_xy(s); ids_ = [x['id'] for x in R['D'][s]['domains']['box']['sites']]
+        keep = [k for k, i in enumerate(ids_) if not any(near(*xy[j]) for j in i.split('+'))]; dropped += [f'{s}:{ids_[k]}' for k in range(len(ids_)) if k not in keep]
+        if not keep: continue
+        kept.append(s)
+        for arm in 'DW':
+            r = copy.deepcopy(R[arm][s]); b = r['domains']['box']
+            b['sites'] = [b['sites'][k] for k in keep]; b['shares'][sh]['_hits'] = [b['shares'][sh]['_hits'][k] for k in keep]
+            Rx[arm].append(r)
+    c = SV.compare(dict(runs=Rx['D']), dict(runs=Rx['W']), boot, rule=rule)
+    return dict(radius_m=radius, storms=kept, dropped=dropped, n_sites=c['n_sites'], delta_recall=c['delta_recall'],
+                delta_recall_lower=c['delta_recall_lower'], per_storm=c['per_storm'],
+                note='reported only (amendment 1); FSS and lift use whole boxes and are not recomputed here')
+
+
 H2_PLAN = 'proto/turing/plans/recal1_h2.json'
 H2_IMP = 'data/imp/ccap2016_h2_20m.npz'      # amendment 1: same builder and source, box covers all 23 held-out boxes
 
@@ -179,7 +220,9 @@ def h2(boot=2000):
         d, lo = cmp_['delta_recall'], cmp_['delta_recall_lower']
         res.update(not_worse=bool(d >= -0.02), gain=bool(d >= 0.04 and lo > 0),
                    verdict=('not worse' if d >= -0.02 else 'worse: round ends') if not res['missing'] else 'incomplete')
+    if cmp_: res['excl150'] = h2_excl(R, both, boot, rule)
     json.dump(res, open(f'{OUT}/h2_result.json', 'w'), indent=1)
+    if cmp_: print('without sites within 150 m of the 29 H1 sites:', json.dumps({k: res['excl150'][k] for k in ('n_sites', 'dropped', 'delta_recall', 'delta_recall_lower')}))
     print(json.dumps({k: res.get(k) for k in ('verdict', 'not_worse', 'gain', 'missing')} |
                      ({k: cmp_[k] for k in ('n_sites', 'delta_recall', 'delta_recall_lower', 'delta_fss', 'worst_storm_change', 'lift_rule')} if cmp_ else {}), indent=1))
 
