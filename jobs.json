@@ -24604,6 +24604,77 @@
     "partition": "long",
     "time": "2-00:00:00"
    }
+  },
+  {
+   "id": "recal1_h2_solve",
+   "kind": "run_plan_display",
+   "env": {
+    "PLAN": "proto/turing/plans/recal1_h2.json",
+    "PIN": "976aa84b46d3a603ae89c17769c9fff48cd0a833",
+    "IDXS": "0-45",
+    "PER": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-45%6",
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G"
+   }
+  },
+  {
+   "id": "recal1_h2_post",
+   "kind": "run_plan_display",
+   "env": {
+    "PLAN": "proto/turing/plans/recal1_h2.json",
+    "PIN": "976aa84b46d3a603ae89c17769c9fff48cd0a833",
+    "IDXS": "0-45",
+    "PER": "1",
+    "STAGE": "post"
+   },
+   "after": [
+    "recal1_h2_solve"
+   ],
+   "sbatch": {
+    "array": "0-45%6",
+    "partition": "short",
+    "time": "03:00:00",
+    "mem": "96G"
+   }
+  },
+  {
+   "id": "recal1_h2_score",
+   "kind": "score_plan",
+   "env": {
+    "PLAN": "proto/turing/plans/recal1_h2.json",
+    "PIN": "976aa84b46d3a603ae89c17769c9fff48cd0a833",
+    "IDXS": "0-45"
+   },
+   "after": [
+    "recal1_h2_post"
+   ],
+   "sbatch": {
+    "partition": "short",
+    "time": "12:00:00",
+    "mem": "96G"
+   }
+  },
+  {
+   "id": "recal1_h2_collect2",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/recal1_h2.json",
+    "WAIT_H": "0"
+   },
+   "after": [
+    "recal1_h2_score"
+   ],
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   }
   }
  ],
  "cancel": [
