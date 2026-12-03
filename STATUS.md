@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-03T20:57:46Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-03T21:27:42Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -961,11 +961,11 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | recal1_h2_collect2 | collect_scores | completed | 2635217 | 1 / 0 | 2026-12-03T09:23:44Z | 2026-12-03T11:54:16Z |  |
 | fcd3_forecast_d3_2026120312 | forecast_d3 | completed | 2637326 | 8 / 0 | 2026-12-03T13:54:45Z | 2026-12-03T15:25:15Z |  |
 | fcd3_forecast_d3_2026120312_post | forecast_d3 | completed | 2637327 | 8 / 0 | 2026-12-03T13:54:45Z | 2026-12-03T17:25:42Z |  |
-| fcd3_forecast_d3_2026120318 | forecast_d3 | running | 2642033 | 7 / 0 | 2026-12-03T19:57:20Z |  |  |
+| fcd3_forecast_d3_2026120318 | forecast_d3 | completed | 2642033 | 8 / 0 | 2026-12-03T19:57:20Z | 2026-12-03T21:27:42Z |  |
 | fcd3_forecast_d3_2026120318_post | forecast_d3 | running | 2642034 | 0 / 0 | 2026-12-03T19:57:20Z |  |  |
-| band_n5_solve | run_plan_display | running | 2642035 | 9 / 0 | 2026-12-03T19:57:20Z |  |  |
-| band_n5_post | run_plan_display | submitted | 2642667 |  /  | 2026-12-03T20:57:46Z |  |  |
-| band_n5_score | score_plan | submitted | 2642668 |  /  | 2026-12-03T20:57:46Z |  |  |
-| band_n5_collect | collect_scores | submitted | 2642669 |  /  | 2026-12-03T20:57:46Z |  |  |
-| recal1_h2_flagged | score_plan | submitted | 2642670 |  /  | 2026-12-03T20:57:46Z |  |  |
-| recal1_h2_collect3 | collect_scores | submitted | 2642671 |  /  | 2026-12-03T20:57:46Z |  |  |
+| band_n5_solve | run_plan_display | completed | 2642035 | 46 / 0 | 2026-12-03T19:57:20Z | 2026-12-03T21:27:42Z |  |
+| band_n5_post | run_plan_display | running | 2642667 | 32 / 0 | 2026-12-03T20:57:46Z |  |  |
+| band_n5_score | score_plan | pending | 2642668 | 0 / 0 | 2026-12-03T20:57:46Z |  |  |
+| band_n5_collect | collect_scores | pending | 2642669 | 0 / 0 | 2026-12-03T20:57:46Z |  |  |
+| recal1_h2_flagged | score_plan | completed | 2642670 | 1 / 0 | 2026-12-03T20:57:46Z | 2026-12-03T21:27:42Z |  |
+| recal1_h2_collect3 | collect_scores | completed | 2642671 | 1 / 0 | 2026-12-03T20:57:46Z | 2026-12-03T21:27:42Z |  |
