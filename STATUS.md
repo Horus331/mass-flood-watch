@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-03T06:22:22Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-03T06:52:39Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -924,30 +924,30 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | rc_aug2021_x2_cn100_i38_c_solve | run_storm | completed | 2633684 | 1 / 0 | 2026-12-03T04:21:41Z | 2026-12-03T04:51:44Z |  |
 | rc_aug2021_x2_cn100_i38_c_post | run_storm | completed | 2633685 | 1 / 0 | 2026-12-03T04:21:41Z | 2026-12-03T05:21:47Z |  |
 | rc_jul2021_x1_cn96_i38_c_solve | run_storm | completed | 2634313 | 1 / 0 | 2026-12-03T05:52:00Z | 2026-12-03T06:22:21Z |  |
-| rc_jul2021_x1_cn96_i38_c_post | run_storm | running | 2634314 | 0 / 0 | 2026-12-03T05:52:00Z |  |  |
+| rc_jul2021_x1_cn96_i38_c_post | run_storm | completed | 2634314 | 1 / 0 | 2026-12-03T05:52:00Z | 2026-12-03T06:52:39Z |  |
 | rc_jul2021_x1_cn88_i20_n_solve | run_storm | completed | 2634315 | 1 / 0 | 2026-12-03T05:52:00Z | 2026-12-03T06:22:21Z |  |
-| rc_jul2021_x1_cn88_i20_n_post | run_storm | running | 2634316 | 0 / 0 | 2026-12-03T05:52:00Z |  |  |
+| rc_jul2021_x1_cn88_i20_n_post | run_storm | completed | 2634316 | 1 / 0 | 2026-12-03T05:52:00Z | 2026-12-03T06:52:39Z |  |
 | rc_sep2021_x1_cn96_i38_c_solve | run_storm | completed | 2634317 | 1 / 0 | 2026-12-03T05:52:00Z | 2026-12-03T06:22:21Z |  |
-| rc_sep2021_x1_cn96_i38_c_post | run_storm | running | 2634318 | 0 / 0 | 2026-12-03T05:52:00Z |  |  |
+| rc_sep2021_x1_cn96_i38_c_post | run_storm | completed | 2634318 | 1 / 0 | 2026-12-03T05:52:00Z | 2026-12-03T06:52:39Z |  |
 | rc_sep2021_x1_cn88_i20_n_solve | run_storm | completed | 2634319 | 1 / 0 | 2026-12-03T05:52:00Z | 2026-12-03T06:22:21Z |  |
-| rc_sep2021_x1_cn88_i20_n_post | run_storm | running | 2634320 | 0 / 0 | 2026-12-03T05:52:00Z |  |  |
+| rc_sep2021_x1_cn88_i20_n_post | run_storm | completed | 2634320 | 1 / 0 | 2026-12-03T05:52:00Z | 2026-12-03T06:52:39Z |  |
 | rc_sep2022_x1_cn96_i38_c_solve | run_storm | completed | 2634321 | 1 / 0 | 2026-12-03T05:52:00Z | 2026-12-03T06:22:21Z |  |
-| rc_sep2022_x1_cn96_i38_c_post | run_storm | running | 2634322 | 0 / 0 | 2026-12-03T05:52:00Z |  |  |
+| rc_sep2022_x1_cn96_i38_c_post | run_storm | completed | 2634322 | 1 / 0 | 2026-12-03T05:52:00Z | 2026-12-03T06:52:39Z |  |
 | rc_sep2022_x1_cn88_i20_n_solve | run_storm | completed | 2634323 | 1 / 0 | 2026-12-03T05:52:00Z | 2026-12-03T06:22:21Z |  |
-| rc_sep2022_x1_cn88_i20_n_post | run_storm | running | 2634324 | 0 / 0 | 2026-12-03T05:52:00Z |  |  |
+| rc_sep2022_x1_cn88_i20_n_post | run_storm | completed | 2634324 | 1 / 0 | 2026-12-03T05:52:00Z | 2026-12-03T06:52:39Z |  |
 | rc_jul2023_x1_cn96_i38_c_solve | run_storm | completed | 2634325 | 1 / 0 | 2026-12-03T05:52:00Z | 2026-12-03T06:22:21Z |  |
-| rc_jul2023_x1_cn96_i38_c_post | run_storm | running | 2634326 | 0 / 0 | 2026-12-03T05:52:00Z |  |  |
+| rc_jul2023_x1_cn96_i38_c_post | run_storm | completed | 2634326 | 1 / 0 | 2026-12-03T05:52:00Z | 2026-12-03T06:52:39Z |  |
 | rc_jul2023_x1_cn88_i20_n_solve | run_storm | completed | 2634327 | 1 / 0 | 2026-12-03T05:52:00Z | 2026-12-03T06:22:21Z |  |
-| rc_jul2023_x1_cn88_i20_n_post | run_storm | running | 2634328 | 0 / 0 | 2026-12-03T05:52:00Z |  |  |
-| rc_aug2023_x1_cn96_i38_c_solve | run_storm | running | 2634329 | 0 / 0 | 2026-12-03T05:52:01Z |  |  |
-| rc_aug2023_x1_cn96_i38_c_post | run_storm | pending | 2634330 | 0 / 0 | 2026-12-03T05:52:01Z |  |  |
-| rc_aug2023_x1_cn88_i20_n_solve | run_storm | running | 2634331 | 0 / 0 | 2026-12-03T05:52:01Z |  |  |
-| rc_aug2023_x1_cn88_i20_n_post | run_storm | pending | 2634332 | 0 / 0 | 2026-12-03T05:52:01Z |  |  |
-| rc_aug2023b_x1_cn96_i38_c_solve | run_storm | running | 2634333 | 0 / 0 | 2026-12-03T05:52:01Z |  |  |
-| rc_aug2023b_x1_cn96_i38_c_post | run_storm | pending | 2634334 | 0 / 0 | 2026-12-03T05:52:01Z |  |  |
-| rc_aug2023b_x1_cn88_i20_n_solve | run_storm | running | 2634335 | 0 / 0 | 2026-12-03T05:52:01Z |  |  |
-| rc_aug2023b_x1_cn88_i20_n_post | run_storm | pending | 2634336 | 0 / 0 | 2026-12-03T05:52:01Z |  |  |
-| rc_aug2026_x1_cn96_i38_c_solve | run_storm | running | 2634337 | 0 / 0 | 2026-12-03T05:52:01Z |  |  |
-| rc_aug2026_x1_cn96_i38_c_post | run_storm | pending | 2634338 | 0 / 0 | 2026-12-03T05:52:01Z |  |  |
-| rc_aug2026_x1_cn88_i20_n_solve | run_storm | running | 2634339 | 0 / 0 | 2026-12-03T05:52:01Z |  |  |
-| rc_aug2026_x1_cn88_i20_n_post | run_storm | pending | 2634340 | 0 / 0 | 2026-12-03T05:52:01Z |  |  |
+| rc_jul2023_x1_cn88_i20_n_post | run_storm | completed | 2634328 | 1 / 0 | 2026-12-03T05:52:00Z | 2026-12-03T06:52:39Z |  |
+| rc_aug2023_x1_cn96_i38_c_solve | run_storm | completed | 2634329 | 1 / 0 | 2026-12-03T05:52:01Z | 2026-12-03T06:52:39Z |  |
+| rc_aug2023_x1_cn96_i38_c_post | run_storm | completed | 2634330 | 1 / 0 | 2026-12-03T05:52:01Z | 2026-12-03T06:52:39Z |  |
+| rc_aug2023_x1_cn88_i20_n_solve | run_storm | completed | 2634331 | 1 / 0 | 2026-12-03T05:52:01Z | 2026-12-03T06:52:39Z |  |
+| rc_aug2023_x1_cn88_i20_n_post | run_storm | completed | 2634332 | 1 / 0 | 2026-12-03T05:52:01Z | 2026-12-03T06:52:39Z |  |
+| rc_aug2023b_x1_cn96_i38_c_solve | run_storm | completed | 2634333 | 1 / 0 | 2026-12-03T05:52:01Z | 2026-12-03T06:52:39Z |  |
+| rc_aug2023b_x1_cn96_i38_c_post | run_storm | completed | 2634334 | 1 / 0 | 2026-12-03T05:52:01Z | 2026-12-03T06:52:39Z |  |
+| rc_aug2023b_x1_cn88_i20_n_solve | run_storm | completed | 2634335 | 1 / 0 | 2026-12-03T05:52:01Z | 2026-12-03T06:52:39Z |  |
+| rc_aug2023b_x1_cn88_i20_n_post | run_storm | completed | 2634336 | 1 / 0 | 2026-12-03T05:52:01Z | 2026-12-03T06:52:39Z |  |
+| rc_aug2026_x1_cn96_i38_c_solve | run_storm | completed | 2634337 | 1 / 0 | 2026-12-03T05:52:01Z | 2026-12-03T06:52:39Z |  |
+| rc_aug2026_x1_cn96_i38_c_post | run_storm | completed | 2634338 | 1 / 0 | 2026-12-03T05:52:01Z | 2026-12-03T06:52:39Z |  |
+| rc_aug2026_x1_cn88_i20_n_solve | run_storm | completed | 2634339 | 1 / 0 | 2026-12-03T05:52:01Z | 2026-12-03T06:52:39Z |  |
+| rc_aug2026_x1_cn88_i20_n_post | run_storm | completed | 2634340 | 1 / 0 | 2026-12-03T05:52:01Z | 2026-12-03T06:52:39Z |  |
