@@ -23452,6 +23452,262 @@
     "time": "06:00:00",
     "mem": "160G"
    }
+  },
+  {
+   "id": "rc_sep2023_x2_cn100_i38_n_solve",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "1.00",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "3.8",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "NAME": "rc_sep2023_x2_cn100_i38_n",
+    "STORM": "sep2023",
+    "HOURS": "36",
+    "LF_CROSSINGS": "docs/network/crossings_all_v2.json",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "04:00:00",
+    "mem": "160G"
+   }
+  },
+  {
+   "id": "rc_sep2023_x2_cn100_i38_n_post",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "1.00",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "3.8",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "NAME": "rc_sep2023_x2_cn100_i38_n",
+    "STORM": "sep2023",
+    "HOURS": "36",
+    "LF_CROSSINGS": "docs/network/crossings_all_v2.json",
+    "STAGE": "post"
+   },
+   "after": [
+    "rc_sep2023_x2_cn100_i38_n_solve"
+   ],
+   "sbatch": {
+    "partition": "short",
+    "time": "06:00:00",
+    "mem": "160G"
+   }
+  },
+  {
+   "id": "rc_aug2021_x2_cn100_i38_n_solve",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "1.00",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "3.8",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "NAME": "rc_aug2021_x2_cn100_i38_n",
+    "STORM": "aug2021",
+    "HOURS": "18",
+    "LF_CROSSINGS": "docs/network/crossings_all_v2.json",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "04:00:00",
+    "mem": "160G"
+   }
+  },
+  {
+   "id": "rc_aug2021_x2_cn100_i38_n_post",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "1.00",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "3.8",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "NAME": "rc_aug2021_x2_cn100_i38_n",
+    "STORM": "aug2021",
+    "HOURS": "18",
+    "LF_CROSSINGS": "docs/network/crossings_all_v2.json",
+    "STAGE": "post"
+   },
+   "after": [
+    "rc_aug2021_x2_cn100_i38_n_solve"
+   ],
+   "sbatch": {
+    "partition": "short",
+    "time": "06:00:00",
+    "mem": "160G"
+   }
+  },
+  {
+   "id": "rc_sep2023_x2_cn100_i38_c_solve",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "1.00",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "3.8",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "NAME": "rc_sep2023_x2_cn100_i38_c",
+    "STORM": "sep2023",
+    "HOURS": "36",
+    "LF_CROSSINGS": "docs/network/crossings_all_v2.json",
+    "LF_IMP_FILE": "data/imp/ccap2016_d3_20m.npz",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "04:00:00",
+    "mem": "160G"
+   }
+  },
+  {
+   "id": "rc_sep2023_x2_cn100_i38_c_post",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "1.00",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "3.8",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "NAME": "rc_sep2023_x2_cn100_i38_c",
+    "STORM": "sep2023",
+    "HOURS": "36",
+    "LF_CROSSINGS": "docs/network/crossings_all_v2.json",
+    "LF_IMP_FILE": "data/imp/ccap2016_d3_20m.npz",
+    "STAGE": "post"
+   },
+   "after": [
+    "rc_sep2023_x2_cn100_i38_c_solve"
+   ],
+   "sbatch": {
+    "partition": "short",
+    "time": "06:00:00",
+    "mem": "160G"
+   }
+  },
+  {
+   "id": "rc_aug2021_x2_cn100_i38_c_solve",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "1.00",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "3.8",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "NAME": "rc_aug2021_x2_cn100_i38_c",
+    "STORM": "aug2021",
+    "HOURS": "18",
+    "LF_CROSSINGS": "docs/network/crossings_all_v2.json",
+    "LF_IMP_FILE": "data/imp/ccap2016_d3_20m.npz",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "04:00:00",
+    "mem": "160G"
+   }
+  },
+  {
+   "id": "rc_aug2021_x2_cn100_i38_c_post",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "1.00",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "3.8",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "NAME": "rc_aug2021_x2_cn100_i38_c",
+    "STORM": "aug2021",
+    "HOURS": "18",
+    "LF_CROSSINGS": "docs/network/crossings_all_v2.json",
+    "LF_IMP_FILE": "data/imp/ccap2016_d3_20m.npz",
+    "STAGE": "post"
+   },
+   "after": [
+    "rc_aug2021_x2_cn100_i38_c_solve"
+   ],
+   "sbatch": {
+    "partition": "short",
+    "time": "06:00:00",
+    "mem": "160G"
+   }
   }
  ],
  "cancel": [
