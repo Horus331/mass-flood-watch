@@ -70,3 +70,16 @@ one must show the stated gain.
 - Code: `proto/recal_eval.py` (jobs, development table and choice, held-out scoring), written after this file is committed.
 - Outputs: `docs/proto/recal/dev_table.json/.csv`, `CHOICE.md` (committed before any held-out run), `RESULT_RECAL1.md`;
   Project doc `claude/model_colab/2026-12-02_Recalibration_Results.md`.
+
+## Amendment 1 (3 Dec 2026, 02:10 ET; after H1 was scored, before any H2 run)
+H2 setup, written before any H2 run or score:
+- **Run setup:** the parity catalogue setup of the earlier held-out-23 tests (`proto/turing/plans/c2_roads_v1.json` common: 20 m, AMC II,
+  T2 terrain, `LF_QOUT`, `LF_VOUT`), the same for both arms. D = CN factor 0.88, soak-in 2 mm/h, NLCD. W = CN factor 0.96,
+  soak-in 3.8 mm/h, 1 m C-CAP impervious. Crossings v1 in both. Boxes and hours from `docs/proto/parity/catalog/<storm>_<area>_20m/config.json`.
+- **Impervious grid extent:** four of the 23 boxes (aug2023 MetroWest, jun2020 Northbridge, sep2018m Milford, sep2022 Webster) reach past
+  the District 3 grid `data/imp/ccap2016_d3_20m.npz`, so W cannot run there. W uses `data/imp/ccap2016_h2_20m.npz`, built by the same code
+  and source (`proto/ccap_imp.py --box 128000,852000,216000,948000`; same 20 m cell alignment, so cells inside the District 3 box are
+  the same values). No other change to W.
+- **Scoring:** `score_v2.compare` (v2 §5a, share 3 %, one-sided 5 % bootstrap lower bound, 2000 draws) on the storms run in both arms.
+  "Not worse" = Δ ≥ −0.02; "gain" = Δ ≥ +0.04 with the lower bound > 0, as in §5. The other v2 checks (FSS, lift, per-storm loss) are reported, not used.
+- **Also reported:** the same comparison without sites within 150 m of the 29 H1 sites (§5 caveat).
