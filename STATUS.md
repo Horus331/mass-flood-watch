@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-03T10:54:13Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-03T11:24:15Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -952,7 +952,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | rc_aug2026_x1_cn88_i20_n_solve | run_storm | completed | 2634339 | 1 / 0 | 2026-12-03T05:52:01Z | 2026-12-03T06:52:39Z |  |
 | rc_aug2026_x1_cn88_i20_n_post | run_storm | completed | 2634340 | 1 / 0 | 2026-12-03T05:52:01Z | 2026-12-03T06:52:39Z |  |
 | fcd3_forecast_d3_2026120306 | forecast_d3 | completed | 2634799 | 8 / 0 | 2026-12-03T07:53:03Z | 2026-12-03T08:53:29Z |  |
-| fcd3_forecast_d3_2026120306_post | forecast_d3 | running | 2634800 | 5 / 0 | 2026-12-03T07:53:03Z |  |  |
+| fcd3_forecast_d3_2026120306_post | forecast_d3 | completed | 2634800 | 8 / 0 | 2026-12-03T07:53:03Z | 2026-12-03T11:24:15Z |  |
 | recal1_h2_arr |  | rejected |  |  /  | 2026-12-03T08:23:17Z |  | kind 'run_plan_gpu' not in queue_kinds.json |
 | recal1_h2_collect | collect_scores | completed | 2634962 | 1 / 0 | 2026-12-03T08:23:17Z | 2026-12-03T10:24:01Z |  |
 | recal1_h2_solve | run_plan_display | completed | 2635090 | 46 / 0 | 2026-12-03T08:53:30Z | 2026-12-03T09:53:57Z |  |
