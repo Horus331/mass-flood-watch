@@ -35,7 +35,11 @@ SITES = [
     dict(id='M7', label='Maple Street south of Framingham Road (undersized drain, surcharged)', kind='surcharge',
          junction=['Route 85', 'Framingham Road'], stretch='Route 85',
          note='Maple Street is Route 85; the graph names that road "Route 85" where Framingham Road meets it'),
+    # amendment 1 (PREREG_AMEND1.md, 3 Dec 2026): City Engineer's reply of 1 Dec 2026
+    dict(id='M8', label='Glen Street near Ripley Road (drainage surcharge; city reply 1 Dec)', kind='surcharge', junction=['Glen Street', 'Ripley Avenue'],
+         note='Ripley Road is Ripley Avenue in the graph (as M4)'),
 ]
+UNSCORED = [dict(id='H1', label='Lot behind 38 Hosmer Street (drainage surcharge; city reply 1 Dec)', why='parking lot, not a road: listed, not scored')]
 
 
 def xy(lon, lat):
@@ -171,7 +175,7 @@ def cmd_turing(names):
 
 
 # ---------------------------------------------------------------- scoring (reporting only)
-RUNS = [('dm_aug2023_ref', 'Aug 8, 2023 (MetroWest storm; primary)'), ('dm_aug2023b_ref', 'Aug 18, 2023 (Millbury storm; reported only)')]
+RUNS = [('dm_aug2023b_ref', 'Aug 18, 2023 (Millbury storm; primary since amendment 1)'), ('dm_aug2023_ref', 'Aug 8, 2023 (MetroWest storm; reported)')]
 
 
 def implied_depth(p):
@@ -224,13 +228,14 @@ def cmd_score():
     L = ['# Marlborough DPW sites: deployed-model baseline (reporting only)', '',
          'Rules: `PREREG.md` (frozen before scoring). Caught = a matched segment at P >= 0.5 in the District 3 radar run with live settings.', '']
     for name, v in res.items():
-        L += [f'## {v["title"]} · run `{name}`', '', f'Caught {v["caught"]} of 7 (culvert crossings {v["caught_culvert"]} of 3, drain surcharge {v["caught_surcharge"]} of 4).', '',
+        L += [f'## {v["title"]} · run `{name}`', '', f'Caught {v["caught"]} of {len(v["rows"])} (culvert crossings {v["caught_culvert"]} of 3, drain surcharge {v["caught_surcharge"]} of {len(v["rows"]) - 3}).', '',
               '| Site | Kind | Segments | Caught | Max P | Hours over 30 cm | Peak depth (m) | Peak at (h) | Pool vs crest (m) |', '|---|---|---|---|---|---|---|---|---|']
         for r in v['rows']:
             g = r.get('grid') or {}
             L.append(f"| {r['id']} {r['label']} | {r['kind']} | {r['segments']} | {'yes' if r['caught'] else 'no'} | {r['p_max']} | {r['h30_max']} | "
                      f"{r.get('peak_depth_m', r.get('implied_peak_depth_m'))} | {r.get('peak_h', '')} | {g.get('pool_above_crest_m', '') if r['kind'] == 'culvert' else ''} |")
         L.append('')
+    L += ['Listed, not scored (amendment 1): ' + '; '.join(f"{u['id']} {u['label']} ({u['why']})" for u in UNSCORED), '']
     open(os.path.join(D, 'BASELINE.md'), 'w').write('\n'.join(L) + '\n'); print('\n'.join(L))
 
 

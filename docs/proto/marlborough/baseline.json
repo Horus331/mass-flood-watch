@@ -1,6 +1,192 @@
 {
+ "dm_aug2023b_ref": {
+  "title": "Aug 18, 2023 (Millbury storm; primary since amendment 1)",
+  "rows": [
+   {
+    "id": "M1",
+    "kind": "culvert",
+    "label": "Phelps Road culvert over Mowry Brook",
+    "segments": 1,
+    "in_domain": 1,
+    "caught": false,
+    "p_max": 0.014,
+    "p_max_segment": 46257,
+    "h30_max": 0,
+    "peak_depth_m": 0.079,
+    "arrival_h": null,
+    "peak_h": 10.0,
+    "may_close": false,
+    "freeboard_m": 3.83,
+    "culvert_overtopped_nearby": false,
+    "why": "0.08 m of water at peak; worst hour 41 mm (73% of the storm)",
+    "grid": {
+     "crest_m": 96.34,
+     "pool_level_m": 87.42,
+     "pool_above_crest_m": -8.92,
+     "max_depth_40m": 0.13,
+     "max_over_crest_40m": 0.0
+    }
+   },
+   {
+    "id": "M2",
+    "kind": "culvert",
+    "label": "Royce Road culvert over Mowry Brook",
+    "segments": 1,
+    "in_domain": 1,
+    "caught": false,
+    "p_max": 0.016,
+    "p_max_segment": 22055,
+    "h30_max": 0,
+    "peak_depth_m": 0.086,
+    "arrival_h": null,
+    "peak_h": 10.5,
+    "may_close": false,
+    "freeboard_m": null,
+    "culvert_overtopped_nearby": false,
+    "why": "0.09 m of water at peak; worst hour 41 mm (74% of the storm)",
+    "grid": {
+     "crest_m": 87.25,
+     "pool_level_m": 83.85,
+     "pool_above_crest_m": -3.4,
+     "max_depth_40m": 0.13,
+     "max_over_crest_40m": 0.0
+    }
+   },
+   {
+    "id": "M3",
+    "kind": "culvert",
+    "label": "Farm Road culvert over Mowry Brook",
+    "segments": 1,
+    "in_domain": 1,
+    "caught": false,
+    "p_max": 0.011,
+    "p_max_segment": 46245,
+    "h30_max": 0,
+    "peak_depth_m": 0.07,
+    "arrival_h": null,
+    "peak_h": 11.0,
+    "may_close": false,
+    "freeboard_m": null,
+    "culvert_overtopped_nearby": false,
+    "why": "0.07 m of water at peak; worst hour 42 mm (74% of the storm)",
+    "grid": {
+     "crest_m": 82.64,
+     "pool_level_m": 80.09,
+     "pool_above_crest_m": -2.55,
+     "max_depth_40m": 0.11,
+     "max_over_crest_40m": 0.0
+    }
+   },
+   {
+    "id": "M4",
+    "kind": "surcharge",
+    "label": "Ripley Road at McGee Avenue (Millham Brook drain surcharged)",
+    "segments": 1,
+    "in_domain": 1,
+    "caught": false,
+    "p_max": 0.079,
+    "p_max_segment": 26703,
+    "h30_max": 0,
+    "peak_depth_m": 0.159,
+    "arrival_h": null,
+    "peak_h": 9.5,
+    "may_close": true,
+    "freeboard_m": -0.06,
+    "culvert_overtopped_nearby": true,
+    "why": "0.16 m of water at peak; worst hour 31 mm (62% of the storm); water beside the road 0.06 m above its crest (design freeboard 0.30 m; P 0.99); a culvert within 100 m is overtopped",
+    "grid": {
+     "crest_m": 108.64,
+     "pool_level_m": 108.34,
+     "pool_above_crest_m": -0.3,
+     "max_depth_40m": 0.15,
+     "max_over_crest_40m": 0.13
+    }
+   },
+   {
+    "id": "M5",
+    "kind": "surcharge",
+    "label": "Hildreth Street near Cook Lane (two drainage systems meet, surcharged)",
+    "segments": 1,
+    "in_domain": 1,
+    "caught": false,
+    "p_max": 0.002,
+    "p_max_segment": 46273,
+    "h30_max": 0,
+    "peak_depth_m": 0.0,
+    "note_wet": "no matched segment got wet in the model",
+    "grid": {
+     "crest_m": 113.81,
+     "pool_level_m": null,
+     "pool_above_crest_m": null,
+     "max_depth_40m": 0.01,
+     "max_over_crest_40m": 0.0
+    }
+   },
+   {
+    "id": "M6",
+    "kind": "surcharge",
+    "label": "Farm Road at Country Lane (undersized drain, surcharged)",
+    "segments": 1,
+    "in_domain": 1,
+    "caught": false,
+    "p_max": 0.003,
+    "p_max_segment": 46246,
+    "h30_max": 0,
+    "peak_depth_m": 0.0,
+    "note_wet": "no matched segment got wet in the model",
+    "grid": {
+     "crest_m": 81.23,
+     "pool_level_m": null,
+     "pool_above_crest_m": null,
+     "max_depth_40m": 0.0,
+     "max_over_crest_40m": 0.0
+    }
+   },
+   {
+    "id": "M7",
+    "kind": "surcharge",
+    "label": "Maple Street south of Framingham Road (undersized drain, surcharged)",
+    "segments": 2,
+    "in_domain": 2,
+    "caught": false,
+    "p_max": 0.005,
+    "p_max_segment": 52349,
+    "h30_max": 0,
+    "peak_depth_m": 0.0,
+    "note_wet": "no matched segment got wet in the model",
+    "grid": {
+     "crest_m": 95.71,
+     "pool_level_m": null,
+     "pool_above_crest_m": null,
+     "max_depth_40m": 0.02,
+     "max_over_crest_40m": 0.0
+    }
+   },
+   {
+    "id": "M8",
+    "kind": "surcharge",
+    "label": "Glen Street near Ripley Road (drainage surcharge; city reply 1 Dec)",
+    "segments": 2,
+    "in_domain": 2,
+    "caught": false,
+    "p_max": 0.079,
+    "p_max_segment": 26703,
+    "h30_max": 0,
+    "peak_depth_m": 0.159,
+    "arrival_h": null,
+    "peak_h": 9.5,
+    "may_close": true,
+    "freeboard_m": -0.06,
+    "culvert_overtopped_nearby": true,
+    "why": "0.16 m of water at peak; worst hour 31 mm (62% of the storm); water beside the road 0.06 m above its crest (design freeboard 0.30 m; P 0.99); a culvert within 100 m is overtopped"
+   }
+  ],
+  "caught": 0,
+  "caught_culvert": 0,
+  "caught_surcharge": 0
+ },
  "dm_aug2023_ref": {
-  "title": "Aug 8, 2023 (MetroWest storm; primary)",
+  "title": "Aug 8, 2023 (MetroWest storm; reported)",
   "rows": [
    {
     "id": "M1",
@@ -166,174 +352,24 @@
      "max_depth_40m": 0.03,
      "max_over_crest_40m": 0.0
     }
-   }
-  ],
-  "caught": 0,
-  "caught_culvert": 0,
-  "caught_surcharge": 0
- },
- "dm_aug2023b_ref": {
-  "title": "Aug 18, 2023 (Millbury storm; reported only)",
-  "rows": [
-   {
-    "id": "M1",
-    "kind": "culvert",
-    "label": "Phelps Road culvert over Mowry Brook",
-    "segments": 1,
-    "in_domain": 1,
-    "caught": false,
-    "p_max": 0.014,
-    "p_max_segment": 46257,
-    "h30_max": 0,
-    "peak_depth_m": 0.079,
-    "arrival_h": null,
-    "peak_h": 10.0,
-    "may_close": false,
-    "freeboard_m": 3.83,
-    "culvert_overtopped_nearby": false,
-    "why": "0.08 m of water at peak; worst hour 41 mm (73% of the storm)",
-    "grid": {
-     "crest_m": 96.34,
-     "pool_level_m": 87.42,
-     "pool_above_crest_m": -8.92,
-     "max_depth_40m": 0.13,
-     "max_over_crest_40m": 0.0
-    }
    },
    {
-    "id": "M2",
-    "kind": "culvert",
-    "label": "Royce Road culvert over Mowry Brook",
-    "segments": 1,
-    "in_domain": 1,
-    "caught": false,
-    "p_max": 0.016,
-    "p_max_segment": 22055,
-    "h30_max": 0,
-    "peak_depth_m": 0.086,
-    "arrival_h": null,
-    "peak_h": 10.5,
-    "may_close": false,
-    "freeboard_m": null,
-    "culvert_overtopped_nearby": false,
-    "why": "0.09 m of water at peak; worst hour 41 mm (74% of the storm)",
-    "grid": {
-     "crest_m": 87.25,
-     "pool_level_m": 83.85,
-     "pool_above_crest_m": -3.4,
-     "max_depth_40m": 0.13,
-     "max_over_crest_40m": 0.0
-    }
-   },
-   {
-    "id": "M3",
-    "kind": "culvert",
-    "label": "Farm Road culvert over Mowry Brook",
-    "segments": 1,
-    "in_domain": 1,
-    "caught": false,
-    "p_max": 0.011,
-    "p_max_segment": 46245,
-    "h30_max": 0,
-    "peak_depth_m": 0.07,
-    "arrival_h": null,
-    "peak_h": 11.0,
-    "may_close": false,
-    "freeboard_m": null,
-    "culvert_overtopped_nearby": false,
-    "why": "0.07 m of water at peak; worst hour 42 mm (74% of the storm)",
-    "grid": {
-     "crest_m": 82.64,
-     "pool_level_m": 80.09,
-     "pool_above_crest_m": -2.55,
-     "max_depth_40m": 0.11,
-     "max_over_crest_40m": 0.0
-    }
-   },
-   {
-    "id": "M4",
+    "id": "M8",
     "kind": "surcharge",
-    "label": "Ripley Road at McGee Avenue (Millham Brook drain surcharged)",
-    "segments": 1,
-    "in_domain": 1,
-    "caught": false,
-    "p_max": 0.079,
-    "p_max_segment": 26703,
-    "h30_max": 0,
-    "peak_depth_m": 0.159,
-    "arrival_h": null,
-    "peak_h": 9.5,
-    "may_close": true,
-    "freeboard_m": -0.06,
-    "culvert_overtopped_nearby": true,
-    "why": "0.16 m of water at peak; worst hour 31 mm (62% of the storm); water beside the road 0.06 m above its crest (design freeboard 0.30 m; P 0.99); a culvert within 100 m is overtopped",
-    "grid": {
-     "crest_m": 108.64,
-     "pool_level_m": 108.34,
-     "pool_above_crest_m": -0.3,
-     "max_depth_40m": 0.15,
-     "max_over_crest_40m": 0.13
-    }
-   },
-   {
-    "id": "M5",
-    "kind": "surcharge",
-    "label": "Hildreth Street near Cook Lane (two drainage systems meet, surcharged)",
-    "segments": 1,
-    "in_domain": 1,
-    "caught": false,
-    "p_max": 0.002,
-    "p_max_segment": 46273,
-    "h30_max": 0,
-    "peak_depth_m": 0.0,
-    "note_wet": "no matched segment got wet in the model",
-    "grid": {
-     "crest_m": 113.81,
-     "pool_level_m": null,
-     "pool_above_crest_m": null,
-     "max_depth_40m": 0.01,
-     "max_over_crest_40m": 0.0
-    }
-   },
-   {
-    "id": "M6",
-    "kind": "surcharge",
-    "label": "Farm Road at Country Lane (undersized drain, surcharged)",
-    "segments": 1,
-    "in_domain": 1,
-    "caught": false,
-    "p_max": 0.003,
-    "p_max_segment": 46246,
-    "h30_max": 0,
-    "peak_depth_m": 0.0,
-    "note_wet": "no matched segment got wet in the model",
-    "grid": {
-     "crest_m": 81.23,
-     "pool_level_m": null,
-     "pool_above_crest_m": null,
-     "max_depth_40m": 0.0,
-     "max_over_crest_40m": 0.0
-    }
-   },
-   {
-    "id": "M7",
-    "kind": "surcharge",
-    "label": "Maple Street south of Framingham Road (undersized drain, surcharged)",
+    "label": "Glen Street near Ripley Road (drainage surcharge; city reply 1 Dec)",
     "segments": 2,
     "in_domain": 2,
     "caught": false,
-    "p_max": 0.005,
-    "p_max_segment": 52349,
+    "p_max": 0.356,
+    "p_max_segment": 26703,
     "h30_max": 0,
-    "peak_depth_m": 0.0,
-    "note_wet": "no matched segment got wet in the model",
-    "grid": {
-     "crest_m": 95.71,
-     "pool_level_m": null,
-     "pool_above_crest_m": null,
-     "max_depth_40m": 0.02,
-     "max_over_crest_40m": 0.0
-    }
+    "peak_depth_m": 0.263,
+    "arrival_h": null,
+    "peak_h": 7.5,
+    "may_close": true,
+    "freeboard_m": -0.17,
+    "culvert_overtopped_nearby": true,
+    "why": "0.26 m of water at peak; worst hour 47 mm (81% of the storm); water beside the road 0.17 m above its crest (design freeboard 0.30 m; P 1.00); a culvert within 100 m is overtopped"
    }
   ],
   "caught": 0,
