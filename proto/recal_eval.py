@@ -227,6 +227,45 @@ def h2(boot=2000):
                      ({k: cmp_[k] for k in ('n_sites', 'delta_recall', 'delta_recall_lower', 'delta_fss', 'worst_storm_change', 'lift_rule')} if cmp_ else {}), indent=1))
 
 
+def h3(boot=2000, seed=0):
+    """PREREG_RECAL1 §5 H3 + amendment 2: District 4-6 transfer storms, rc1h3_w vs rc1h3_d (transfer_test.yml), site recall at 3 %,
+    the paired two-stage bootstrap of score_v2.compare (which refuses District 4-6 storms by design)."""
+    R = {}
+    for arm in 'dw':
+        p = os.path.join(ROOT, f'docs/proto/transfer/rc1h3_{arm}/score_d456.json')
+        R[arm] = {r['storm']: r for r in json.load(open(p))['runs'] if r.get('primary') and r['domains']['box']['n_sites'] > 0} if os.path.exists(p) else {}
+    import score_v2 as SV
+    cat = [e['id'] for e in json.load(open(os.path.join(ROOT, 'docs/proto/obs/catalog_d456.json')))['events']]
+    storms = [s for s in cat if s in R['d'] and s in R['w']]
+    hb, hc, per, rb, rc = [], [], {}, [0.0, 0.0], [0.0, 0.0]
+    for s in storms:
+        B, C = R['d'][s]['domains']['box'], R['w'][s]['domains']['box']
+        if [x['id'] for x in B['sites']] != [x['id'] for x in C['sites']]: raise SystemExit(f'{s}: site lists differ between arms')
+        hb.append(np.asarray(B['shares']['0.03']['_hits'])); hc.append(np.asarray(C['shares']['0.03']['_hits']))
+        per[s] = dict(sites=len(hb[-1]), base_hits=float(hb[-1].sum()), cand_hits=float(hc[-1].sum()),
+                      base_rule_hits=B['rule']['site_hits'], cand_rule_hits=C['rule']['site_hits'], base_rule_share=B['rule']['share'], cand_rule_share=C['rule']['share'])
+        rb[0] += B['rule']['site_hits']; rb[1] += sum(B['rule']['_chance']); rc[0] += C['rule']['site_hits']; rc[1] += sum(C['rule']['_chance'])
+    N = sum(len(h) for h in hb); res = dict(prereg='docs/proto/recal/PREREG_RECAL1.md §5 H3 + amendment 2', winner=winner(),
+                                            scope='CN factor and soak-in only; impervious source and crossings as deployed', storms=storms,
+                                            missing_d=[s for s in cat if s not in R['d']], missing_w=[s for s in cat if s not in R['w']], n_sites=N)
+    if N:
+        d0 = (sum(h.sum() for h in hc) - sum(h.sum() for h in hb)) / N
+        rng = np.random.default_rng(seed); dd = []
+        for _ in range(boot):
+            sel = rng.integers(0, len(storms), len(storms)); a = b = n = 0.0
+            for i in sel:
+                j = rng.integers(0, len(hb[i]), len(hb[i])); a += hc[i][j].sum(); b += hb[i][j].sum(); n += len(j)
+            dd.append((a - b) / n if n else 0.0)
+        lo = float(np.percentile(dd, 5))
+        nmiss = len(set(res['missing_d']) | set(res['missing_w']))
+        res.update(base_hits=float(sum(h.sum() for h in hb)), cand_hits=float(sum(h.sum() for h in hc)), delta_recall=float(d0), delta_recall_lower=lo,
+                   rule_lift=dict(base=rb[0] / rb[1] if rb[1] else None, cand=rc[0] / rc[1] if rc[1] else None),
+                   not_worse=bool(d0 >= -0.02), gain=bool(d0 >= 0.04 and lo > 0), left_out=nmiss, per_storm=per)
+        res['verdict'] = 'incomplete' if nmiss > 8 else ('not worse' if d0 >= -0.02 else 'worse')
+    json.dump(res, open(f'{OUT}/h3_result.json', 'w'), indent=1, default=float)
+    print(json.dumps({k: res.get(k) for k in ('verdict', 'n_sites', 'base_hits', 'cand_hits', 'delta_recall', 'delta_recall_lower', 'not_worse', 'gain', 'rule_lift', 'missing_d', 'missing_w')}, indent=1, default=float))
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['ids']: print('\n'.join(ids()), len(ids()))
@@ -236,4 +275,5 @@ if __name__ == '__main__':
     elif a[:1] == ['h1']: h1()
     elif a[:2] == ['plan', 'h2']: h2_plan()
     elif a[:1] == ['h2']: h2()
+    elif a[:1] == ['h3']: h3()
     else: print(__doc__)
