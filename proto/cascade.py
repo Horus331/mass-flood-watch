@@ -188,6 +188,9 @@ def cascade(D, hours, frames, box, S=None, facilities=FACILITIES, crossings=CROS
     BT = block_table(box, P, n); nb = 0 if BT is None else len(BT['pop'])
     # access step: closed segments split at their flooded stretch when the peak depth per road point is known (hpt), else whole-segment removal
     SPL = None; hpt = None
+    if hmax is not None and tuple(np.shape(hmax)) != tuple(meta['shape']):     # coarser run grid (e.g. 40 m): repeat each cell onto the 20 m road-point grid
+        f0, f1 = meta['shape'][0] / np.shape(hmax)[0], meta['shape'][1] / np.shape(hmax)[1]
+        if f0 == f1 and f0 == int(f0) and f0 > 1: hmax = np.kron(np.asarray(hmax, float), np.ones((int(f0), int(f0))))
     if hmax is not None and tuple(np.shape(hmax)) == tuple(meta['shape']): hpt = np.asarray(hmax, float)[np.asarray(P['r']), np.asarray(P['c'])]
     elif hmax is not None: print(f'cascade: peak-depth grid {np.shape(hmax)} does not match the box grid {meta["shape"]}; whole-segment access')
     if hpt is not None and nb:
