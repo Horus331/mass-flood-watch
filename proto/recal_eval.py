@@ -96,9 +96,50 @@ def dev():
     print(json.dumps(dict(complete=done, missing=sum(not r['complete'] for r in rows), choice=choice), indent=1))
 
 
+def winner():
+    """The committed development choice (CHOICE.md, cb075e6072); held-out code reads it, never re-derives it."""
+    c = json.load(open(f'{OUT}/dev_table.json'))['choice']
+    assert c and not c['ends_round'], 'round ended on the development storms'
+    return c['winner']
+
+
+def h1_jobs():
+    """H1 (PREREG §5): winner W and deployed D on the 7 held-out District 3 storms, same code."""
+    out = []
+    for s in DM.OOS:
+        for c in (winner(), DEPLOYED): out += requests(s, c)
+    return out
+
+
+def h1_side(cid):
+    rows, P = [], dict(hits=0, sites=0, flagged=0, inb=0); ok = True
+    for s in DM.OOS:
+        A = DM.load(run_name(s, cid))
+        if A is None: rows.append(dict(storm=s, status='missing')); ok = False; continue
+        D, F, I = A; ids_ = DM.oos_sites(s) or []
+        M = {m['id']: m['segs'] for m in D['strict']}; hits = [i for i in ids_ if i in M and F[np.asarray(M[i])].any()]
+        rows.append(dict(storm=s, status='ok', flagged=int(F.sum()), sites=len(ids_), hits=len(hits), hit_ids=hits))
+        P['hits'] += len(hits); P['sites'] += len(ids_); P['flagged'] += int(F.sum()); P['inb'] += int(I.sum())
+    return ok, rows, P
+
+
+def h1():
+    W = winner(); okw, rw, pw = h1_side(W); okd, rd, pd = h1_side(DEPLOYED)
+    ratio = pw['flagged'] / pd['flagged'] if pd['flagged'] else None
+    not_worse = dict(sites=pw['hits'] >= pd['hits'], flags=ratio is not None and ratio <= 1.5)
+    gain = pw['hits'] >= pd['hits'] + 3
+    res = dict(prereg='docs/proto/recal/PREREG_RECAL1.md §5 H1', winner=W, deployed=DEPLOYED, complete=okw and okd,
+               W=dict(storms=rw, pooled=pw), D=dict(storms=rd, pooled=pd), flag_ratio=ratio, not_worse=not_worse, gain=gain,
+               verdict=(('not worse' if all(not_worse.values()) else 'worse: round ends') if okw and okd else 'incomplete'))
+    json.dump(res, open(f'{OUT}/h1_result.json', 'w'), indent=1)
+    print(json.dumps({k: res[k] for k in ('complete', 'verdict', 'not_worse', 'gain', 'flag_ratio')} | dict(W=pw, D=pd), indent=1))
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['ids']: print('\n'.join(ids()), len(ids()))
     elif a[:2] == ['jobs', 'dev']: print(json.dumps(dev_jobs(int(a[2]) if len(a) > 2 else 0), indent=1))
+    elif a[:2] == ['jobs', 'h1']: print(json.dumps(h1_jobs(), indent=1))
     elif a[:1] == ['dev']: dev()
+    elif a[:1] == ['h1']: h1()
     else: print(__doc__)
