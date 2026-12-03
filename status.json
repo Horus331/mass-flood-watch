@@ -35491,7 +35491,7 @@
    "finished": "2026-12-03T17:25:42Z"
   },
   "fcd3_forecast_d3_2026120318": {
-   "status": "submitted",
+   "status": "running",
    "slurm_id": "2642033",
    "kind": "forecast_d3",
    "env": {
@@ -35512,10 +35512,17 @@
    },
    "after": [],
    "at": "2026-12-03T19:57:20Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 8,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:29:59"
+   }
   },
   "fcd3_forecast_d3_2026120318_post": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2642034",
    "kind": "forecast_d3",
    "env": {
@@ -35537,10 +35544,17 @@
     "fcd3_forecast_d3_2026120318"
    ],
    "at": "2026-12-03T19:57:20Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   },
   "band_n5_solve": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2642035",
    "kind": "run_plan_display",
    "env": {
@@ -35560,16 +35574,23 @@
    },
    "after": [],
    "at": "2026-12-03T19:57:20Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   },
   "band_n5_post": {
    "status": "deferred",
    "kind": "run_plan_display",
-   "at": "2026-12-03T19:57:20Z",
-   "tries": 1,
+   "at": "2026-12-03T20:27:28Z",
+   "tries": 2,
    "error": "QOSMaxSubmitJobPerUserLimit: waiting for a free submit slot"
   }
  },
- "updated": "2026-12-03T19:57:20Z",
+ "updated": "2026-12-03T20:27:28Z",
  "paused": false
 }

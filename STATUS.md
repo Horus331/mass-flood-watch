@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-03T19:57:20Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-03T20:27:28Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -961,7 +961,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | recal1_h2_collect2 | collect_scores | completed | 2635217 | 1 / 0 | 2026-12-03T09:23:44Z | 2026-12-03T11:54:16Z |  |
 | fcd3_forecast_d3_2026120312 | forecast_d3 | completed | 2637326 | 8 / 0 | 2026-12-03T13:54:45Z | 2026-12-03T15:25:15Z |  |
 | fcd3_forecast_d3_2026120312_post | forecast_d3 | completed | 2637327 | 8 / 0 | 2026-12-03T13:54:45Z | 2026-12-03T17:25:42Z |  |
-| fcd3_forecast_d3_2026120318 | forecast_d3 | submitted | 2642033 |  /  | 2026-12-03T19:57:20Z |  |  |
-| fcd3_forecast_d3_2026120318_post | forecast_d3 | submitted | 2642034 |  /  | 2026-12-03T19:57:20Z |  |  |
-| band_n5_solve | run_plan_display | submitted | 2642035 |  /  | 2026-12-03T19:57:20Z |  |  |
-| band_n5_post | run_plan_display | deferred |  |  /  | 2026-12-03T19:57:20Z |  | QOSMaxSubmitJobPerUserLimit: waiting for a free submit slot |
+| fcd3_forecast_d3_2026120318 | forecast_d3 | running | 2642033 | 0 / 0 | 2026-12-03T19:57:20Z |  |  |
+| fcd3_forecast_d3_2026120318_post | forecast_d3 | pending | 2642034 | 0 / 0 | 2026-12-03T19:57:20Z |  |  |
+| band_n5_solve | run_plan_display | pending | 2642035 | 0 / 0 | 2026-12-03T19:57:20Z |  |  |
+| band_n5_post | run_plan_display | deferred |  |  /  | 2026-12-03T20:27:28Z |  | QOSMaxSubmitJobPerUserLimit: waiting for a free submit slot |
