@@ -24716,6 +24716,106 @@
     "partition": "short",
     "time": "01:00:00"
    }
+  },
+  {
+   "id": "band_n5_solve",
+   "kind": "run_plan_display",
+   "env": {
+    "PLAN": "proto/turing/plans/band_n5.json",
+    "PIN": "f42dd2a0fb301f7cd3afea74a7752635a02b675e",
+    "IDXS": "0-45",
+    "PER": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-45%6",
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G"
+   }
+  },
+  {
+   "id": "band_n5_post",
+   "kind": "run_plan_display",
+   "env": {
+    "PLAN": "proto/turing/plans/band_n5.json",
+    "PIN": "f42dd2a0fb301f7cd3afea74a7752635a02b675e",
+    "IDXS": "0-45",
+    "PER": "1",
+    "STAGE": "post"
+   },
+   "after": [
+    "band_n5_solve"
+   ],
+   "sbatch": {
+    "array": "0-45%6",
+    "partition": "short",
+    "time": "03:00:00",
+    "mem": "96G"
+   }
+  },
+  {
+   "id": "band_n5_score",
+   "kind": "score_plan",
+   "env": {
+    "PLAN": "proto/turing/plans/band_n5.json",
+    "PIN": "f42dd2a0fb301f7cd3afea74a7752635a02b675e",
+    "IDXS": "0-45"
+   },
+   "after": [
+    "band_n5_post"
+   ],
+   "sbatch": {
+    "partition": "short",
+    "time": "12:00:00",
+    "mem": "96G"
+   }
+  },
+  {
+   "id": "band_n5_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/band_n5.json",
+    "WAIT_H": "0"
+   },
+   "after": [
+    "band_n5_score"
+   ],
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   }
+  },
+  {
+   "id": "recal1_h2_flagged",
+   "kind": "score_plan",
+   "env": {
+    "PLAN": "proto/turing/plans/recal1_h2.json",
+    "PIN": "f42dd2a0fb301f7cd3afea74a7752635a02b675e",
+    "IDXS": "0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "02:00:00",
+    "mem": "32G"
+   }
+  },
+  {
+   "id": "recal1_h2_collect3",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/recal1_h2.json",
+    "WAIT_H": "0"
+   },
+   "after": [
+    "recal1_h2_flagged"
+   ],
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   }
   }
  ],
  "cancel": [
