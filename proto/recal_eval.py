@@ -135,6 +135,55 @@ def h1():
     print(json.dumps({k: res[k] for k in ('complete', 'verdict', 'not_worse', 'gain', 'flag_ratio')} | dict(W=pw, D=pd), indent=1))
 
 
+H2_PLAN = 'proto/turing/plans/recal1_h2.json'
+H2_IMP = 'data/imp/ccap2016_h2_20m.npz'      # amendment 1: same builder and source, box covers all 23 held-out boxes
+
+
+def h2_plan():
+    """H2 (PREREG §5 + amendment 1): W and D on the 23 held-out catalogue boxes, parity setup of the earlier held-out-23 tests."""
+    import glob, re
+    sys.path.insert(0, os.path.join(ROOT, 'proto', 'turing')); import inlets_plan as IP
+    import score_v2 as SV
+    common = json.load(open(os.path.join(ROOT, 'proto/turing/plans/c2_roads_v1.json')))['common']
+    assert common['LF_CN_SCALE'] == '0.88' and common['LF_INFIL_MMH'] == '2' and 'LF_IMP_FILE' not in common, common
+    common = {k: v for k, v in common.items() if k not in ('LF_CN_SCALE', 'LF_INFIL_MMH')}
+    w = parts(winner()); assert w['x'] == 'x1', 'H2 plan assumes crossings v1'
+    arms = dict(D=dict(LF_CN_SCALE='0.88', LF_INFIL_MMH='2'),
+                W=dict(LF_CN_SCALE=f"{w['cn']:.2f}", LF_INFIL_MMH=INF[winner().split('_')[2]], **({'LF_IMP_FILE': H2_IMP} if w['imp'] == 'c' else {})))
+    T = []
+    for p in sorted(glob.glob(os.path.join(ROOT, 'docs', 'proto', 'parity', 'catalog', '*_20m', 'config.json'))):
+        c = json.load(open(p)); s = c['storm']
+        if not re.fullmatch(rf'{s}_[a-z]+_20m', c['name']) or s not in SV.HELDOUT + SV.NEW16: continue
+        assert s not in SV.LOCKED and c['env'] == 'LF_PARITY=1 LF_CN_SCALE=0.88', c
+        for arm, e in arms.items():
+            T.append(dict(name=f'rc1h2_{arm.lower()}_{s}', storm=s, arm=arm, role='held-out 23 (decision)',
+                          env=dict(BOX=c['box'], HOURS=str(c['hours']), STORM=s, **e)))
+    assert len(T) == 46, len(T)
+    P = dict(id='recal1_h2', about='Recalibration round 1, H2 tier, docs/proto/recal/PREREG_RECAL1.md §5 + amendment 1 (GPU, run_plan_gpu)',
+             results_root='recal1_h2', dest='docs/proto/recal/h2_runs', common=common, tasks=T)
+    IP.check(P); json.dump(P, open(os.path.join(ROOT, H2_PLAN), 'w'), indent=1); print(H2_PLAN, len(T), 'tasks'); return P
+
+
+def h2(boot=2000):
+    import glob
+    import score_v2 as SV
+    R = {'D': {}, 'W': {}}
+    for f in sorted(glob.glob(os.path.join(ROOT, 'docs/proto/recal/h2_runs/rc1h2_*/score_v2.json'))):
+        arm = os.path.basename(os.path.dirname(f)).split('_')[1].upper(); r = json.load(open(f)); r['primary'] = True; R[arm][r['storm']] = r
+    both = [s for s in SV.HELDOUT + SV.NEW16 if s in R['D'] and s in R['W']]
+    rule = dict(SV.ADOPT_V2, level='share')
+    cmp_ = SV.compare(dict(runs=[R['D'][s] for s in both]), dict(runs=[R['W'][s] for s in both]), boot, rule=rule) if both else None
+    res = dict(prereg='docs/proto/recal/PREREG_RECAL1.md §5 H2 + amendment 1', winner=winner(), storms=both,
+               missing=[s for s in SV.HELDOUT + SV.NEW16 if s not in both], compare=cmp_)
+    if cmp_:
+        d, lo = cmp_['delta_recall'], cmp_['delta_recall_lower']
+        res.update(not_worse=bool(d >= -0.02), gain=bool(d >= 0.04 and lo > 0),
+                   verdict=('not worse' if d >= -0.02 else 'worse: round ends') if not res['missing'] else 'incomplete')
+    json.dump(res, open(f'{OUT}/h2_result.json', 'w'), indent=1)
+    print(json.dumps({k: res.get(k) for k in ('verdict', 'not_worse', 'gain', 'missing')} |
+                     ({k: cmp_[k] for k in ('n_sites', 'delta_recall', 'delta_recall_lower', 'delta_fss', 'worst_storm_change', 'lift_rule')} if cmp_ else {}), indent=1))
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['ids']: print('\n'.join(ids()), len(ids()))
@@ -142,4 +191,6 @@ if __name__ == '__main__':
     elif a[:2] == ['jobs', 'h1']: print(json.dumps(h1_jobs(), indent=1))
     elif a[:1] == ['dev']: dev()
     elif a[:1] == ['h1']: h1()
+    elif a[:2] == ['plan', 'h2']: h2_plan()
+    elif a[:1] == ['h2']: h2()
     else: print(__doc__)
