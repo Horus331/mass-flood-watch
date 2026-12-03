@@ -1,0 +1,34 @@
+name: usgs annual peaks
+# Downloads USGS annual peak-flow files (peak discharge and peak gage height per water year) for the named gauges and commits them
+# to docs/proto/obs/usgs_peaks/. Read-only public data; no model or site change. Approved by Mo, 3 Dec 2026 (TAB_BOARD Round 3, R2).
+on:
+  workflow_dispatch:
+    inputs:
+      sites: {description: 'comma-separated USGS site numbers', default: '01094400,01094500'}
+permissions:
+  contents: write
+jobs:
+  peaks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: download peak files
+        run: |
+          D=docs/proto/obs/usgs_peaks; mkdir -p $D
+          for s in $(echo "${{ inputs.sites }}" | tr ',' ' '); do
+            [[ "$s" =~ ^[0-9]{8,15}$ ]] || { echo "bad site $s"; exit 2; }
+            ok=0
+            for u in "https://nwis.waterdata.usgs.gov/nwis/peak?site_no=$s&agency_cd=USGS&format=rdb" \
+                     "https://nwis.waterdata.usgs.gov/ma/nwis/peak?site_no=$s&agency_cd=USGS&format=rdb"; do
+              if curl -fsSL --retry 3 --max-time 60 "$u" -o $D/peak_$s.rdb && grep -q "^USGS" $D/peak_$s.rdb; then ok=1; echo "$s from $u"; break; fi
+            done
+            [ $ok = 1 ] || { echo "no peak file for $s"; rm -f $D/peak_$s.rdb; }
+            [ -f $D/peak_$s.rdb ] && grep -E "^USGS" $D/peak_$s.rdb | tail -5
+          done
+          date -u +%FT%TZ > $D/fetched_utc.txt
+      - name: commit
+        run: |
+          git config user.name 'github-actions'; git config user.email 'actions@github.com'
+          git add docs/proto/obs/usgs_peaks && git commit -qm "USGS annual peak files" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 10; done

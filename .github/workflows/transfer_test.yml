@@ -10,6 +10,8 @@ on:
     inputs:
       run: {description: 'run name -> docs/proto/transfer/<run>/', default: 'r1'}
       only: {description: 'comma-separated storm ids (default: all of catalog_d456.json + the 2 controls)', default: ''}
+      cn_scale: {description: 'LF_CN_SCALE (default 0.88 = frozen parity baseline; recalibration H3, PREREG_RECAL1 amendment 2)', default: '0.88'}
+      infil_mmh: {description: 'LF_INFIL_MMH (default 2 = frozen parity baseline)', default: '2'}
   push:
     branches: [transfer-d456]
     paths: [docs/proto/transfer/.run]
@@ -82,8 +84,8 @@ jobs:
           RUN_DIR: runs/${{ matrix.c.id }}_transfer_${{ matrix.c.name }}
           LF_PARITY: '1'
           LF_LOSS: cn
-          LF_CN_SCALE: '0.88'
-          LF_INFIL_MMH: '2'
+          LF_CN_SCALE: ${{ inputs.cn_scale || '0.88' }}
+          LF_INFIL_MMH: ${{ inputs.infil_mmh || '2' }}
           LF_QOUT: '1'
           LF_VOUT: '1'
           GIT_SHA: ${{ github.sha }}
@@ -97,7 +99,7 @@ jobs:
         run: |
           OUTDIR=$(ls -d ${{ runner.temp }}/lf/run_*/out | head -1); S=${{ matrix.c.id }}; D=out/${{ matrix.c.name }}; P=${{ runner.temp }}/proto
           echo '${{ toJSON(matrix.c) }}' > $D/config.json
-          echo "LF_PARITY=1 LF_LOSS=cn LF_CN_SCALE=0.88 LF_INFIL_MMH=2 LF_QOUT=1 LF_VOUT=1 RES=20 (CPU)" > $D/settings.txt
+          echo "LF_PARITY=1 LF_LOSS=cn LF_CN_SCALE=${{ inputs.cn_scale || '0.88' }} LF_INFIL_MMH=${{ inputs.infil_mmh || '2' }} LF_QOUT=1 LF_VOUT=1 RES=20 (CPU)" > $D/settings.txt
           tail -c 60000 w9_stdout.txt > $D/w9_stdout.txt 2>/dev/null || true
           [ -n "$OUTDIR" ] || exit 0
           G=docs/proto/transfer/gauges/gauges_$S.json; [ -f $G ] || G=docs/proto/obs/gauges_$S.json

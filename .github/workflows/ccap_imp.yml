@@ -3,6 +3,8 @@ on:
   workflow_dispatch:
     inputs:
       retry: {description: 'retry the failed tiles of the committed grid', default: 'false'}
+      box: {description: 'x0,y0,x1,y1 EPSG:26986 (empty = District 3 run box)', default: ''}
+      out: {description: 'output file under data/imp/', default: 'ccap2016_d3_20m.npz'}
 permissions:
   contents: write
 jobs:
@@ -12,10 +14,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q requests numpy pillow
-      - run: python -u proto/ccap_imp.py --out data/imp/ccap2016_d3_20m.npz $( [ "${{ inputs.retry }}" = true ] && echo --retry )
+      - name: build
+        env: {BOXIN: '${{ inputs.box }}', OUTIN: '${{ inputs.out }}'}
+        run: |
+          [[ "$OUTIN" =~ ^[a-z0-9_]+\.npz$ ]] || exit 2; [[ -z "$BOXIN" || "$BOXIN" =~ ^[0-9]+,[0-9]+,[0-9]+,[0-9]+$ ]] || exit 2
+          python -u proto/ccap_imp.py --out data/imp/$OUTIN $( [ -n "$BOXIN" ] && echo --box $BOXIN ) $( [ "${{ inputs.retry }}" = true ] && echo --retry )
       - name: commit
         run: |
           git config user.name "Mohab Eldokla"; git config user.email "Horus331@users.noreply.github.com"
-          git add data/imp/ccap2016_d3_20m.npz
+          git add data/imp/${{ inputs.out }}
           git commit -qm "C-CAP 2016 1 m impervious, District 3 20 m grid (data only, opt-in LF_IMP_FILE${{ inputs.retry == 'true' && '; edge tiles retried' || '' }})" || exit 0
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 10; done

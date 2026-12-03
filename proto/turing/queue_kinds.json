@@ -340,6 +340,24 @@
     "partition",
     "time"
    ]
+  },
+  "score_plan": {
+   "script": "proto/turing/score_plan.slurm",
+   "env": [
+    "PLAN",
+    "PIN",
+    "IDXS"
+   ],
+   "required": [
+    "PLAN",
+    "PIN",
+    "IDXS"
+   ],
+   "sbatch": [
+    "partition",
+    "time",
+    "mem"
+   ]
   }
  },
  "retired": {

@@ -33,7 +33,7 @@ def retry(path):
     """Second pass over the failed 4 km tiles (30 Nov: 57 edge tiles, 'image file is truncated', all on the CT/RI and NH borders):
     1 km sub-tiles, truncated images accepted (the missing tail is outside Massachusetts, no-data 0 = not impervious)."""
     ImageFile.LOAD_TRUNCATED_IMAGES = True
-    D = dict(np.load(path)); imp = D['imp'].copy(); x0, y0, x1, y1 = BOX; failed = json.loads(str(D['tiles_failed'])); still = []
+    D = dict(np.load(path)); imp = D['imp'].copy(); x0, y0, x1, y1 = (int(v) for v in D['box']); failed = json.loads(str(D['tiles_failed'])); still = []
     jobs = [(tx + i * 1000, ty + j * 1000) for tx, ty, _ in failed for i in range(4) for j in range(4)]
     with cf.ThreadPoolExecutor(6) as ex:
         fut = {ex.submit(tile, sx, sy, 1000): (sx, sy) for sx, sy in jobs}
@@ -50,7 +50,13 @@ def retry(path):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--out', required=True); ap.add_argument('--retry', action='store_true'); a = ap.parse_args()
+    global BOX
+    ap = argparse.ArgumentParser(); ap.add_argument('--out', required=True); ap.add_argument('--retry', action='store_true')
+    ap.add_argument('--box', help='x0,y0,x1,y1 (EPSG:26986, multiples of 20 m); default the District 3 run box. Added 3 Dec 2026 for the\n'
+                    'recalibration H2 tier (PREREG_RECAL1.md amendment 1): four held-out catalogue boxes reach past the District 3 box.')
+    a = ap.parse_args()
+    if a.box:
+        BOX = tuple(int(v) for v in a.box.split(',')); assert len(BOX) == 4 and all(v % RES == 0 for v in BOX) and BOX[0] < BOX[2] and BOX[1] < BOX[3], BOX
     if a.retry: return retry(a.out)
     x0, y0, x1, y1 = BOX; ny, nx = (y1 - y0) // RES, (x1 - x0) // RES; C = np.zeros((ny, nx), np.uint16); jobs, failed = [], []
     for ty in range(y0, y1, T):

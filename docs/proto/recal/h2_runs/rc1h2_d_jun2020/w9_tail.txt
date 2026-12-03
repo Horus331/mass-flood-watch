@@ -1,0 +1,30 @@
+09:56:19 w9 LISFLOOD-FP benchmark: jun2020_proto_rc1h2_d_jun2020 box (190000.0, 859000.0, 210000.0, 879000.0) res 20.0 m, 18 h from 2020-06-28T14:00Z; GPU False, nvcc /cm/shared/spack/opt/spack/linux-x86_64/cuda-12.9.0-b3yzg3fcxtgvi3u437clhn4uigc3r2k3/bin/nvcc
+09:56:19 built /home/mgeldokla/scratch/lisflood/build_cuda/lisflood (CUDA True) in 0s
+09:56:19 LF_STAGE=post: probe result from the solve stage, solver not run
+09:56:19 elevation: 4 tiles of 10 m
+09:56:20 edges (raw DEM at RES): N: nan 0, z 41.1..159.2, median 88.6, >1 m below inner 88 | S: nan 0, z 16.1..167.4, median 84.4, >1 m below inner 187 | W: nan 0, z 65.5..146.7, median 86.4, >1 m below inner 169 | E: nan 0, z 38.3..122.3, median 78.1, >1 m below inner 122
+09:56:20 row 0 (north edge) every 20th cell: 78.8 90.0 87.2 85.3 85.4 109.3 124.7 127.8 139.1 134.5 119.6 108.3 87.3 88.8 132.4 150.6 156.5 157.0 141.2 115.0 88.2 91.9 86.1 84.3 97.7 118.6 117.1 108.9 101.0 98.6 76.5 69.8 86.6 87.2 86.3 96.6 86.6 75.9 64.0 63.7 65.8 73.5 87.5 81.5 78.6 60.7 45.1 43.3 42.2 41.4
+09:56:20 row 1 every 20th cell: 78.7 89.4 85.7 83.6 87.1 107.8 124.8 128.1 137.6 134.2 115.9 109.6 86.4 88.8 131.9 151.7 156.7 157.1 141.4 115.0 87.0 91.8 85.4 84.0 97.9 120.3 117.2 107.5 101.3 97.6 75.4 70.7 84.7 87.3 86.0 95.5 86.6 75.7 64.4 63.8 65.4 73.4 87.6 81.5 78.6 60.9 45.3 43.7 42.2 41.3
+09:56:20 grid 1000 x 1000 = 1.00 M cells at 20 m; sea 0.0%
+09:56:20 NLCD impervious: 4/4 tiles, mean 17.1% paved
+09:56:21 channels: 54,072 cells burnt, mean 0.18 m (volume-equivalent)
+09:56:21 crossings: 592 road fills opened to the lowest ground within 40 m; LF_NOTCH_FIX=1: levels from the un-notched DEM, 190 notches joined to their outlet (376 cells)
+09:56:22 LF_CHAN_ENFORCE=1: 13,696 of 56,261 channel cells lowered (mean 0.48 m, max 9.46 m, cap 10.0 m), 23 corner steps closed
+09:56:24 depressions (4-connected): 30,796 cells carved (mean 0.29 m, max 4.0 m), 53 basins deeper than the cap kept, 1s
+09:56:24 LF_LOSS=cn: AMC II, mean CN 59.7 (HSG A-D + NLCD impervious)
+10:01:48 rain: max 91 mm, mean 66 mm over 18 h; missing []
+10:01:48 effective rain (CN) mean 12 mm of 66 mm (19%)
+10:01:48 MRMS products (hours): {'IEM GaugeCorr_QPE_01H': 17, 'IEM RadarOnly_QPE_01H': 1}
+10:01:48 edges (model DEM): N: nan 0, z 41.1..159.2, median 88.5, >1 m below inner 88 | S: nan 0, z 16.1..167.4, median 84.4, >1 m below inner 186 | W: nan 0, z 65.1..146.7, median 86.4, >1 m below inner 173 | E: nan 0, z 37.5..122.3, median 78.0, >1 m below inner 121
+10:01:48 model row 0 every 20th cell: 78.8 90.0 87.2 85.3 85.3 109.3 124.7 127.8 139.1 134.5 119.6 108.3 87.3 88.8 132.4 150.6 156.5 157.0 141.2 115.0 88.2 91.9 86.1 84.3 97.7 118.6 117.1 108.9 101.0 98.6 76.5 69.8 86.6 87.2 86.3 96.6 86.6 75.9 64.0 63.7 65.8 73.5 87.5 81.5 78.6 60.7 45.1 43.3 42.2 41.4
+10:01:48 edge flags: sea N/S/W/E 0/0/0/0, chan 80/27/43/47, water 58/104/95/144, rain total row 0 mean 8 mm vs box 12 mm
+10:01:48 Manning n: channel/water 0.035, land mean 0.085
+10:01:49 LF_INFIL_MODE=rain: 2 mm/h out of the hourly rain excess: mean 12.49 -> 8.93 mm (72% kept); solver infiltration off
+10:01:49 par: DEMfile dem.asc | resroot res | dirroot results | sim_time 64800 | initial_tstep 1 | massint 300 | saveint 1800 | fpfric 0.08 | acceleration | cuda | manningfile n.asc | dynamicrainfile rain.nc | bcifile run.bci | startfile start.wd | qoutput | hazard
+10:01:49 LF_STAGE=post: solver results of the solve stage (32s)
+10:01:49 CUDA: t = 0 snapshot replaced by the start file (the initial state), as the CPU build writes it
+10:02:06 peak wet (hmax >= 10 cm, land) 4.2 km2; largest snapshot wet area 2.4 km2; 37 snapshots
+10:02:06 flux files scaled by 20 (unit-width q from the CUDA solver -> m3/s)
+10:02:23 fluxes: 37 snapshots read in 17s; gauge peak flow 01103280 9.7 m3/s (obs 8.6), 01111212 10.1 m3/s (obs 27.0)
+10:02:49 velocity ({'snapshots': 37, 'vmax_source': 'max of snapshots', 'dv_source': 'snapshot h x speed'}): peak speed on wet land p50/p95/max 0.09/0.38/8.77 m/s, peak dv max 3.82 m2/s, 25s
+10:02:50 no upload: outputs left in /home/mgeldokla/scratch/lisflood/recal1_h2/work_rc1h2_d_jun2020/run_jun2020_proto_rc1h2_d_jun2020/out

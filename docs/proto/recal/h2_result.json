@@ -1,0 +1,371 @@
+{
+ "prereg": "docs/proto/recal/PREREG_RECAL1.md \u00a75 H2 + amendment 1",
+ "winner": "x1_cn96_i38_c",
+ "storms": [
+  "aug2023",
+  "aug2023b",
+  "aug2026",
+  "jul2021",
+  "jul2023",
+  "sep2021",
+  "sep2022",
+  "may2018",
+  "aug2018b",
+  "sep2018",
+  "sep2018w",
+  "sep2018m",
+  "sep2018b",
+  "jul2019",
+  "aug2019",
+  "sep2019",
+  "jun2020",
+  "jun2020b",
+  "aug2020b",
+  "jul2021b",
+  "jul2023b",
+  "jul2023c",
+  "jul2023d"
+ ],
+ "missing": [],
+ "compare": {
+  "rule": {
+   "share": 0.03,
+   "min_gain": 0.04,
+   "max_storm_site_loss": 1,
+   "loss_min_sites": 3,
+   "fss_radius": 300,
+   "fss_tol": 0.0,
+   "lift_frac": 0.8,
+   "alpha": 0.05,
+   "storms": "heldout23",
+   "level": "share"
+  },
+  "storms": [
+   "aug2023",
+   "aug2023b",
+   "aug2026",
+   "jul2021",
+   "jul2023",
+   "sep2021",
+   "sep2022",
+   "may2018",
+   "aug2018b",
+   "sep2018",
+   "sep2018w",
+   "sep2018m",
+   "sep2018b",
+   "jul2019",
+   "aug2019",
+   "sep2019",
+   "jun2020",
+   "jun2020b",
+   "aug2020b",
+   "jul2021b",
+   "jul2023b",
+   "jul2023c",
+   "jul2023d"
+  ],
+  "n_sites": 98,
+  "delta_recall": 0.01020408163265306,
+  "delta_recall_lower": -0.023255813953488372,
+  "delta_fss": 0.0023538572288338555,
+  "worst_storm_change": -1.0,
+  "lift_rule": {
+   "base": 6.242327139557627,
+   "cand": 7.74818401937046
+  },
+  "per_storm": {
+   "aug2023": {
+    "sites": 6,
+    "base_hits": 1.0,
+    "cand_hits": 1.0
+   },
+   "aug2023b": {
+    "sites": 3,
+    "base_hits": 0.0,
+    "cand_hits": 0.0
+   },
+   "aug2026": {
+    "sites": 10,
+    "base_hits": 3.0,
+    "cand_hits": 3.0
+   },
+   "jul2021": {
+    "sites": 4,
+    "base_hits": 1.0,
+    "cand_hits": 2.0
+   },
+   "jul2023": {
+    "sites": 5,
+    "base_hits": 0.0,
+    "cand_hits": 0.0
+   },
+   "sep2021": {
+    "sites": 8,
+    "base_hits": 5.0,
+    "cand_hits": 5.0
+   },
+   "sep2022": {
+    "sites": 4,
+    "base_hits": 1.0,
+    "cand_hits": 1.0
+   },
+   "may2018": {
+    "sites": 3,
+    "base_hits": 1.0,
+    "cand_hits": 1.0
+   },
+   "aug2018b": {
+    "sites": 3,
+    "base_hits": 0.0,
+    "cand_hits": 0.0
+   },
+   "sep2018": {
+    "sites": 5,
+    "base_hits": 1.0,
+    "cand_hits": 1.0
+   },
+   "sep2018w": {
+    "sites": 4,
+    "base_hits": 0.0,
+    "cand_hits": 0.0
+   },
+   "sep2018m": {
+    "sites": 4,
+    "base_hits": 1.0,
+    "cand_hits": 1.0
+   },
+   "sep2018b": {
+    "sites": 5,
+    "base_hits": 1.0,
+    "cand_hits": 1.0
+   },
+   "jul2019": {
+    "sites": 5,
+    "base_hits": 0.0,
+    "cand_hits": 0.0
+   },
+   "aug2019": {
+    "sites": 2,
+    "base_hits": 0.0,
+    "cand_hits": 0.0
+   },
+   "sep2019": {
+    "sites": 2,
+    "base_hits": 0.0,
+    "cand_hits": 0.0
+   },
+   "jun2020": {
+    "sites": 6,
+    "base_hits": 2.0,
+    "cand_hits": 2.0
+   },
+   "jun2020b": {
+    "sites": 4,
+    "base_hits": 0.0,
+    "cand_hits": 1.0
+   },
+   "aug2020b": {
+    "sites": 3,
+    "base_hits": 0.0,
+    "cand_hits": 0.0
+   },
+   "jul2021b": {
+    "sites": 4,
+    "base_hits": 2.0,
+    "cand_hits": 1.0
+   },
+   "jul2023b": {
+    "sites": 2,
+    "base_hits": 0.0,
+    "cand_hits": 0.0
+   },
+   "jul2023c": {
+    "sites": 4,
+    "base_hits": 1.0,
+    "cand_hits": 1.0
+   },
+   "jul2023d": {
+    "sites": 2,
+    "base_hits": 0.0,
+    "cand_hits": 0.0
+   }
+  },
+  "checks": {
+   "gain": false,
+   "ci_lower_gt_0": false,
+   "fss_no_drop": true,
+   "no_storm_loses_gt_1": true,
+   "lift_ge_0p8": true
+  },
+  "adopt": false
+ },
+ "not_worse": true,
+ "gain": false,
+ "verdict": "not worse",
+ "excl150": {
+  "radius_m": 150.0,
+  "storms": [
+   "aug2023",
+   "aug2023b",
+   "aug2026",
+   "sep2021",
+   "sep2022",
+   "may2018",
+   "aug2018b",
+   "sep2018",
+   "sep2018w",
+   "sep2018m",
+   "sep2018b",
+   "jul2019",
+   "aug2019",
+   "sep2019",
+   "jun2020",
+   "jun2020b",
+   "aug2020b",
+   "jul2021b",
+   "jul2023b",
+   "jul2023c",
+   "jul2023d"
+  ],
+  "dropped": [
+   "aug2023:AUG2023-01",
+   "aug2023:AUG2023-02",
+   "aug2023:AUG2023-03",
+   "aug2023:AUG2023-04",
+   "aug2023b:AUG2023b-01",
+   "aug2023b:AUG2023b-03",
+   "aug2026:AUG2026-02",
+   "aug2026:AUG2026-03",
+   "aug2026:AUG2026-04",
+   "jul2021:JUL2021-01+JUL2021-06",
+   "jul2021:JUL2021-02",
+   "jul2021:JUL2021-03",
+   "jul2021:JUL2021-05",
+   "jul2023:JUL2023-01",
+   "jul2023:JUL2023-02",
+   "jul2023:JUL2023-03",
+   "jul2023:JUL2023-04",
+   "jul2023:JUL2023-05",
+   "sep2021:SEP2021-01",
+   "sep2021:SEP2021-02",
+   "sep2021:SEP2021-04",
+   "sep2021:SEP2021-06",
+   "sep2021:SEP2021-07",
+   "sep2022:SEP2022-01",
+   "sep2022:SEP2022-02",
+   "sep2022:SEP2022-03+SEP2022-04"
+  ],
+  "n_sites": 72,
+  "delta_recall": 0.0,
+  "delta_recall_lower": -0.04285714285714286,
+  "per_storm": {
+   "aug2023": {
+    "sites": 2,
+    "base_hits": 0.0,
+    "cand_hits": 0.0
+   },
+   "aug2023b": {
+    "sites": 1,
+    "base_hits": 0.0,
+    "cand_hits": 0.0
+   },
+   "aug2026": {
+    "sites": 7,
+    "base_hits": 2.0,
+    "cand_hits": 2.0
+   },
+   "sep2021": {
+    "sites": 3,
+    "base_hits": 3.0,
+    "cand_hits": 3.0
+   },
+   "sep2022": {
+    "sites": 1,
+    "base_hits": 1.0,
+    "cand_hits": 1.0
+   },
+   "may2018": {
+    "sites": 3,
+    "base_hits": 1.0,
+    "cand_hits": 1.0
+   },
+   "aug2018b": {
+    "sites": 3,
+    "base_hits": 0.0,
+    "cand_hits": 0.0
+   },
+   "sep2018": {
+    "sites": 5,
+    "base_hits": 1.0,
+    "cand_hits": 1.0
+   },
+   "sep2018w": {
+    "sites": 4,
+    "base_hits": 0.0,
+    "cand_hits": 0.0
+   },
+   "sep2018m": {
+    "sites": 4,
+    "base_hits": 1.0,
+    "cand_hits": 1.0
+   },
+   "sep2018b": {
+    "sites": 5,
+    "base_hits": 1.0,
+    "cand_hits": 1.0
+   },
+   "jul2019": {
+    "sites": 5,
+    "base_hits": 0.0,
+    "cand_hits": 0.0
+   },
+   "aug2019": {
+    "sites": 2,
+    "base_hits": 0.0,
+    "cand_hits": 0.0
+   },
+   "sep2019": {
+    "sites": 2,
+    "base_hits": 0.0,
+    "cand_hits": 0.0
+   },
+   "jun2020": {
+    "sites": 6,
+    "base_hits": 2.0,
+    "cand_hits": 2.0
+   },
+   "jun2020b": {
+    "sites": 4,
+    "base_hits": 0.0,
+    "cand_hits": 1.0
+   },
+   "aug2020b": {
+    "sites": 3,
+    "base_hits": 0.0,
+    "cand_hits": 0.0
+   },
+   "jul2021b": {
+    "sites": 4,
+    "base_hits": 2.0,
+    "cand_hits": 1.0
+   },
+   "jul2023b": {
+    "sites": 2,
+    "base_hits": 0.0,
+    "cand_hits": 0.0
+   },
+   "jul2023c": {
+    "sites": 4,
+    "base_hits": 1.0,
+    "cand_hits": 1.0
+   },
+   "jul2023d": {
+    "sites": 2,
+    "base_hits": 0.0,
+    "cand_hits": 0.0
+   }
+  },
+  "note": "reported only (amendment 1); FSS and lift use whole boxes and are not recomputed here"
+ }
+}

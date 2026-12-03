@@ -1,0 +1,43 @@
+# Road-closure prototype: sep2023_proto_rc_sep2023_x1_cn96_i20_n
+
+Flood model: LISFLOOD-FP 8.2 (acceleration (local inertial, Bates et al. 2010) on GPU (cuda)), 20 m grid, storm from 2023-09-11T16:00Z.
+
+| Result | Value |
+| --- | --- |
+| Road segments in the area | 45,099 |
+| Expected closures (sum of probabilities) | 362.0 |
+| Segments with closure probability >= 50% | 234 (166.7 km) |
+| Further segments that may close (stream reaches the road crest) | 371 (245.7 km) |
+| Culverts overtopped / surcharged | 416 / 14 of 10736 |
+| Road segments cut off from hospitals | 1707 |
+| Worst added trip time to a hospital | 38.3 min |
+| Heaviest hour of rain | 102.0 mm |
+| Flood model run time | 342 s |
+
+## Checks against what happened
+
+- Storm-day flood reports in the area: 11; water >= 10 cm within 100 m of 91% of them, vs 19% of random points (any day).
+- Segments flagged impassable are 12.27x as likely as an average segment to have a report within 200 m.
+- MassDOT repeating flood sites in the area: 30; 5 have a segment within 150 m at P >= 0.5 (share of all segments at P >= 0.5: 0.5%).
+
+## Top segments
+
+| # | P(close) | Road | Town | Why |
+| --- | --- | --- | --- | --- |
+| 1 | 1.00 | Route 2 | Harvard | 1.03 m of water at peak; over 30 cm for 17.0 h; 30 cm reached 19.5 h into the storm; worst hour 29 mm (43% of the storm); a culvert within 100 m is overtopped |
+| 2 | 1.00 | Route 2 | Harvard | 1.03 m of water at peak; over 30 cm for 17.0 h; 30 cm reached 19.5 h into the storm; worst hour 33 mm (46% of the storm); a culvert within 100 m is overtopped |
+| 3 | 1.00 | Route 117 | Lancaster | 1.82 m of water at peak; over 30 cm for 36.0 h; 30 cm reached 0.5 h into the storm; worst hour 23 mm (47% of the storm); water beside the road 0.35 m below its crest (design freeboard 0.30 m; P 0.37); culvert (Trib to Still River): headwater 25.01 m vs road crest 2.74 m, 71.6 m3/s |
+| 4 | 1.00 | (unnamed) | Leominster | 1.47 m of water at peak; over 30 cm for 23.0 h; 30 cm reached 5.5 h into the storm; worst hour 84 mm (45% of the storm); water beside the road 0.06 m above its crest (design freeboard 0.30 m; P 0.99); a culvert within 100 m is overtopped |
+| 5 | 1.00 | Route 12 | West Boylston | 0.63 m of water at peak; over 30 cm for 23.0 h; 30 cm reached 13.5 h into the storm; worst hour 11 mm (37% of the storm); water beside the road 0.65 m above its crest (design freeboard 0.30 m; P 1.00); fast water: depth x speed 0.21 m2/s (small cars unstable from 0.3) |
+| 6 | 1.00 | Depot Street | Fitchburg | 1.22 m of water at peak; over 30 cm for 34.0 h; 30 cm reached 0.5 h into the storm; worst hour 31 mm (31% of the storm); runoff beside / along the road at 0.7 m/s: shoulder / edge may wash out (gravel / loam erodes from ~1 m/s; P 0.19); a culvert within 100 m is overtopped |
+| 7 | 1.00 | Water Street | Leominster | 1.48 m of water at peak; over 30 cm for 23.5 h; 30 cm reached 5.5 h into the storm; worst hour 84 mm (45% of the storm); a culvert within 100 m is overtopped |
+| 8 | 1.00 | Route 12 | Leominster | 1.06 m of water at peak; over 30 cm for 9.0 h; 30 cm reached 6.0 h into the storm; worst hour 77 mm (45% of the storm); water beside the road 0.52 m above its crest (design freeboard 0.30 m; P 1.00); a culvert within 100 m is overtopped |
+| 9 | 1.00 | West Main Street | Ayer | 0.78 m of water at peak; over 30 cm for 12.5 h; 30 cm reached 24.0 h into the storm; worst hour 23 mm (30% of the storm); a culvert within 100 m is overtopped |
+| 10 | 1.00 | Route 70 | Lancaster | 1.72 m of water at peak; over 30 cm for 12.5 h; 30 cm reached 8.5 h into the storm; worst hour 24 mm (37% of the storm); a culvert within 100 m is overtopped |
+| 11 | 1.00 | Route 70 | Lancaster | 1.72 m of water at peak; over 30 cm for 12.5 h; 30 cm reached 8.5 h into the storm; worst hour 25 mm (38% of the storm); runoff beside / along the road at 0.8 m/s: shoulder / edge may wash out (gravel / loam erodes from ~1 m/s; P 0.32); a culvert within 100 m is overtopped |
+| 12 | 1.00 | Litchfield Street | Leominster | 1.70 m of water at peak; over 30 cm for 13.0 h; 30 cm reached 6.0 h into the storm; worst hour 65 mm (43% of the storm); a culvert within 100 m is overtopped |
+| 13 | 1.00 | Route 117 | Leominster | 1.11 m of water at peak; over 30 cm for 9.0 h; 30 cm reached 6.5 h into the storm; worst hour 58 mm (40% of the storm); cut off from hospitals |
+| 14 | 1.00 | Route 117 | Leominster | 1.11 m of water at peak; over 30 cm for 9.0 h; 30 cm reached 6.5 h into the storm; worst hour 60 mm (41% of the storm); water beside the road 0.05 m below its crest (design freeboard 0.30 m; P 0.95); runoff beside / along the road at 0.9 m/s: shoulder / edge may wash out (gravel / loam erodes from ~1 m/s; P 0.40); a culvert within 100 m is overtopped |
+| 15 | 1.00 | Meadow Road | Spencer | 0.66 m of water at peak; over 30 cm for 15.0 h; 30 cm reached 8.0 h into the storm; worst hour 40 mm (49% of the storm); a culvert within 100 m is overtopped |
+
+Closure probability (depth): Phi((peak depth - 0.30) / 0.10), physics prior v0. A physics prior from published thresholds, not calibrated on observed closures.
