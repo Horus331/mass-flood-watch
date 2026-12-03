@@ -35551,7 +35551,7 @@
     "tasks": 8,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:52:52"
+    "elapsed": "01:22:51"
    }
   },
   "band_n5_solve": {
@@ -35586,7 +35586,7 @@
    "finished": "2026-12-03T21:27:42Z"
   },
   "band_n5_post": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2642667",
    "kind": "run_plan_display",
    "env": {
@@ -35608,15 +35608,16 @@
    "at": "2026-12-03T20:57:46Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
-    "tasks": 39,
-    "done": 32,
+    "state": "COMPLETED",
+    "tasks": 46,
+    "done": 46,
     "failed": 0,
-    "elapsed": "00:02:55"
-   }
+    "elapsed": "00:03:48"
+   },
+   "finished": "2026-12-03T21:57:41Z"
   },
   "band_n5_score": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2642668",
    "kind": "score_plan",
    "env": {
@@ -35635,11 +35636,11 @@
    "at": "2026-12-03T20:57:46Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "RUNNING",
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:23:04"
    }
   },
   "band_n5_collect": {
@@ -35720,6 +35721,6 @@
    "finished": "2026-12-03T21:27:42Z"
   }
  },
- "updated": "2026-12-03T21:27:42Z",
+ "updated": "2026-12-03T21:57:41Z",
  "paused": false
 }

@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-03T21:27:42Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-03T21:57:41Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -964,8 +964,8 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fcd3_forecast_d3_2026120318 | forecast_d3 | completed | 2642033 | 8 / 0 | 2026-12-03T19:57:20Z | 2026-12-03T21:27:42Z |  |
 | fcd3_forecast_d3_2026120318_post | forecast_d3 | running | 2642034 | 0 / 0 | 2026-12-03T19:57:20Z |  |  |
 | band_n5_solve | run_plan_display | completed | 2642035 | 46 / 0 | 2026-12-03T19:57:20Z | 2026-12-03T21:27:42Z |  |
-| band_n5_post | run_plan_display | running | 2642667 | 32 / 0 | 2026-12-03T20:57:46Z |  |  |
-| band_n5_score | score_plan | pending | 2642668 | 0 / 0 | 2026-12-03T20:57:46Z |  |  |
+| band_n5_post | run_plan_display | completed | 2642667 | 46 / 0 | 2026-12-03T20:57:46Z | 2026-12-03T21:57:41Z |  |
+| band_n5_score | score_plan | running | 2642668 | 0 / 0 | 2026-12-03T20:57:46Z |  |  |
 | band_n5_collect | collect_scores | pending | 2642669 | 0 / 0 | 2026-12-03T20:57:46Z |  |  |
 | recal1_h2_flagged | score_plan | completed | 2642670 | 1 / 0 | 2026-12-03T20:57:46Z | 2026-12-03T21:27:42Z |  |
 | recal1_h2_collect3 | collect_scores | completed | 2642671 | 1 / 0 | 2026-12-03T20:57:46Z | 2026-12-03T21:27:42Z |  |
