@@ -89,3 +89,17 @@ The H2 request as first queued used the retired `run_plan_gpu` kind and was reje
 (`proto/turing/plans/recal1_h2.json`, same settings and storms) as `run_plan_display` STAGE=solve on the GPU, then STAGE=post on CPU, then
 the same scoring chain on CPU (`proto/turing/score_plan.slurm`, the scoring steps of `run_plan_gpu`, new queue kind `score_plan`), then
 `collect_scores`. Nothing in §5 or amendment 1 changes.
+
+## Amendment 2 (3 Dec 2026, 06:57 ET; after H2 was scored "not worse", before any H3 run)
+H2 result (`docs/proto/recal/h2_result.json`): not worse, no gain, so H3 runs (§5 order). H3 setup, written before any H3 run or score:
+- **Run setup:** `transfer_test.yml` as in the 25 Oct transfer test (OSM roads, clean parity baseline, 20 m, CPU on free GitHub runners),
+  the 81 District 4–6 storms of `docs/proto/obs/catalog_d456.json` (no District 3 control storms). Two runs from the same commit:
+  `rc1h3_d` = CN factor 0.88, soak-in 2 mm/h (deployed); `rc1h3_w` = CN factor 0.96, soak-in 3.8 mm/h. Impervious source and crossings
+  stay as deployed in both (§5 "H3 scope"). The workflow gains two inputs, `cn_scale` and `infil_mmh`, whose defaults (0.88, 2) leave
+  every earlier run unchanged; nothing else in the workflow changes. The 25 Oct run `r1` is not reused as D (code has moved since).
+- **Scoring:** both runs scored by `transfer_d456.py score` (`score_v2.d456`, unchanged). Paired comparison on the primary storms with
+  sites present in both arms: site recall at 3 % flagged, same paired two-stage bootstrap as `score_v2.compare` (2000 draws, seed 0,
+  one-sided 5 % lower bound), written as `recal_eval.py h3` because `compare` refuses District 4–6 storms by design.
+  "Not worse" = Δ ≥ −0.02; "gain" = Δ ≥ +0.04 with the lower bound > 0, as in §5. Rule-level recall, lift and FSS are reported, not used.
+- **Missing runs:** a storm that fails in either arm is re-dispatched alone (same commit and settings); a storm failing 3 times is left out
+  of both arms and listed. If more than 8 of 81 storms are left out, H3 is reported as incomplete and Mo is told.
