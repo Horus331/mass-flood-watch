@@ -35489,8 +35489,87 @@
     "elapsed": "01:58:52"
    },
    "finished": "2026-12-03T17:25:42Z"
+  },
+  "fcd3_forecast_d3_2026120318": {
+   "status": "submitted",
+   "slurm_id": "2642033",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-03T18Z",
+    "MEMBERS": "2026-12-03T18Z,2026-12-03T12Z,2026-12-03T06Z,2026-12-03T00Z,2026-12-03T17Z,2026-12-03T16Z,2026-12-03T15Z,2026-12-03T14Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-03T19:57:20Z",
+    "FORCE": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-7",
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00"
+   },
+   "after": [],
+   "at": "2026-12-03T19:57:20Z",
+   "error": null
+  },
+  "fcd3_forecast_d3_2026120318_post": {
+   "status": "submitted",
+   "slurm_id": "2642034",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-03T18Z",
+    "MEMBERS": "2026-12-03T18Z,2026-12-03T12Z,2026-12-03T06Z,2026-12-03T00Z,2026-12-03T17Z,2026-12-03T16Z,2026-12-03T15Z,2026-12-03T14Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-03T19:57:20Z",
+    "FORCE": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "array": "0-7",
+    "partition": "short",
+    "mem": "160G",
+    "time": "08:00:00"
+   },
+   "after": [
+    "fcd3_forecast_d3_2026120318"
+   ],
+   "at": "2026-12-03T19:57:20Z",
+   "error": null
+  },
+  "band_n5_solve": {
+   "status": "submitted",
+   "slurm_id": "2642035",
+   "kind": "run_plan_display",
+   "env": {
+    "PLAN": "proto/turing/plans/band_n5.json",
+    "PIN": "f42dd2a0fb301f7cd3afea74a7752635a02b675e",
+    "IDXS": "0-45",
+    "PER": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-45%6",
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G"
+   },
+   "after": [],
+   "at": "2026-12-03T19:57:20Z",
+   "error": null
+  },
+  "band_n5_post": {
+   "status": "deferred",
+   "kind": "run_plan_display",
+   "at": "2026-12-03T19:57:20Z",
+   "tries": 1,
+   "error": "QOSMaxSubmitJobPerUserLimit: waiting for a free submit slot"
   }
  },
- "updated": "2026-12-03T17:25:42Z",
+ "updated": "2026-12-03T19:57:20Z",
  "paused": false
 }
