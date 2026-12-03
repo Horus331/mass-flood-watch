@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-03T09:23:44Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-03T09:53:57Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -955,7 +955,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fcd3_forecast_d3_2026120306_post | forecast_d3 | running | 2634800 | 0 / 0 | 2026-12-03T07:53:03Z |  |  |
 | recal1_h2_arr |  | rejected |  |  /  | 2026-12-03T08:23:17Z |  | kind 'run_plan_gpu' not in queue_kinds.json |
 | recal1_h2_collect | collect_scores | running | 2634962 | 0 / 0 | 2026-12-03T08:23:17Z |  |  |
-| recal1_h2_solve | run_plan_display | running | 2635090 | 12 / 0 | 2026-12-03T08:53:30Z |  |  |
-| recal1_h2_post | run_plan_display | submitted | 2635215 |  /  | 2026-12-03T09:23:44Z |  |  |
-| recal1_h2_score | score_plan | submitted | 2635216 |  /  | 2026-12-03T09:23:44Z |  |  |
-| recal1_h2_collect2 | collect_scores | submitted | 2635217 |  /  | 2026-12-03T09:23:44Z |  |  |
+| recal1_h2_solve | run_plan_display | completed | 2635090 | 46 / 0 | 2026-12-03T08:53:30Z | 2026-12-03T09:53:57Z |  |
+| recal1_h2_post | run_plan_display | running | 2635215 | 15 / 0 | 2026-12-03T09:23:44Z |  |  |
+| recal1_h2_score | score_plan | pending | 2635216 | 0 / 0 | 2026-12-03T09:23:44Z |  |  |
+| recal1_h2_collect2 | collect_scores | pending | 2635217 | 0 / 0 | 2026-12-03T09:23:44Z |  |  |

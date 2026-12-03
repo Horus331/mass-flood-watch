@@ -35274,7 +35274,7 @@
     "tasks": 8,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:54:02"
+    "elapsed": "01:24:15"
    }
   },
   "recal1_h2_arr": {
@@ -35304,11 +35304,11 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "01:00:06"
+    "elapsed": "01:30:19"
    }
   },
   "recal1_h2_solve": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2635090",
    "kind": "run_plan_display",
    "env": {
@@ -35330,15 +35330,16 @@
    "at": "2026-12-03T08:53:30Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
-    "tasks": 16,
-    "done": 12,
+    "state": "COMPLETED",
+    "tasks": 46,
+    "done": 46,
     "failed": 0,
-    "elapsed": "00:03:52"
-   }
+    "elapsed": "00:04:00"
+   },
+   "finished": "2026-12-03T09:53:57Z"
   },
   "recal1_h2_post": {
-   "status": "submitted",
+   "status": "running",
    "slurm_id": "2635215",
    "kind": "run_plan_display",
    "env": {
@@ -35358,10 +35359,17 @@
     "recal1_h2_solve"
    ],
    "at": "2026-12-03T09:23:44Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 22,
+    "done": 15,
+    "failed": 0,
+    "elapsed": "00:04:43"
+   }
   },
   "recal1_h2_score": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2635216",
    "kind": "score_plan",
    "env": {
@@ -35378,10 +35386,17 @@
     "recal1_h2_post"
    ],
    "at": "2026-12-03T09:23:44Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   },
   "recal1_h2_collect2": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2635217",
    "kind": "collect_scores",
    "env": {
@@ -35396,9 +35411,16 @@
     "recal1_h2_score"
    ],
    "at": "2026-12-03T09:23:44Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   }
  },
- "updated": "2026-12-03T09:23:44Z",
+ "updated": "2026-12-03T09:53:57Z",
  "paused": false
 }
