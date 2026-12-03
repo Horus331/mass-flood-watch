@@ -35549,9 +35549,9 @@
    "slurm": {
     "state": "RUNNING",
     "tasks": 8,
-    "done": 4,
+    "done": 5,
     "failed": 0,
-    "elapsed": "01:51:54"
+    "elapsed": "02:22:03"
    }
   },
   "band_n5_solve": {
@@ -35617,7 +35617,7 @@
    "finished": "2026-12-03T21:57:41Z"
   },
   "band_n5_score": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2642668",
    "kind": "score_plan",
    "env": {
@@ -35636,15 +35636,16 @@
    "at": "2026-12-03T20:57:46Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:53:07"
-   }
+    "elapsed": "01:07:56"
+   },
+   "finished": "2026-12-03T22:57:54Z"
   },
   "band_n5_collect": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2642669",
    "kind": "collect_scores",
    "env": {
@@ -35661,12 +35662,13 @@
    "at": "2026-12-03T20:57:46Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:00:20"
+   },
+   "finished": "2026-12-03T22:57:54Z"
   },
   "recal1_h2_flagged": {
    "status": "completed",
@@ -35721,6 +35723,6 @@
    "finished": "2026-12-03T21:27:42Z"
   }
  },
- "updated": "2026-12-03T22:27:45Z",
+ "updated": "2026-12-03T22:57:54Z",
  "paused": false
 }
