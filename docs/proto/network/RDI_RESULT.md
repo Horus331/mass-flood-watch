@@ -1,4 +1,8 @@
-# Responder-delay index: draft result (2 Dec 2026)
+# Responder-delay index: draft result (2 Dec 2026; access step switched 3 Dec 2026)
+
+**3 Dec 2026 (Mo's yes, TAB_BOARD Round 3 R1):** closed segments are now split at their flooded stretch (`SEGSPLIT_PREREG.md` +
+amendment 1; `proto/split_net.py`); the dry end pieces keep their junctions. Numbers below are recomputed with it. Whole-segment values
+(2 Dec): RDI fire / hospital / police 0.07 / 0.05 / 0.11 (Sept 2023), 0.29 / 0.22 / 0.51 (Sept 2021); no route 6,363–6,992 and 27,904–28,494.
 
 Definition fixed before any number: `RDI_DEFINITION.md` (70c338c661). Code `proto/rdi.py`; numbers `rdi_d3_sep2023_t2.json`,
 `rdi_d3_sep2021_t2.json`; figure `fig/rdi_extra_minutes.png` (300 dpi). Reporting only.
@@ -12,16 +16,16 @@ performance loss) and the published limits (hospital 30 min, Carr et al. 2009; f
 
 | | Sept 2023 (calibration, 8.0 h, 70 closed) | Sept 2021 (held-out, 14.5 h, 252 closed) |
 |---|---|---|
-| **RDI fire / hospital / police** | **0.07 / 0.05 / 0.11** | **0.29 / 0.22 / 0.51** |
-| Residents with any delay (> 0.5 min): fire / hospital / police | 13 % / 20 % / 14 % | 53 % / 82 % / 59 % |
-| Extra minutes among the delayed, median (90th pct): fire | 1.6 (7.1) | 2.0 (6.9) |
-| hospital | 2.9 (7.0) | 4.4 (10.0) |
-| police | 1.8 (7.0) | 1.9 (6.4) |
-| Pushed over the limit: fire / hospital / police | 41,307 / 26,058 / 27,953 | 225,705 / 66,488 / 106,677 |
-| No route at all (within 90 min) | 6,363 – 6,992 | 27,904 – 28,494 |
+| **RDI fire / hospital / police** | **0.06 / 0.04 / 0.11** | **0.24 / 0.17 / 0.47** |
+| Residents with any delay (> 0.5 min): fire / hospital / police | 13 % / 20 % / 14 % | 53 % / 83 % / 59 % |
+| Extra minutes among the delayed, median (90th pct): fire | 1.6 (8.4) | 1.9 (6.4) |
+| hospital | 3.0 (7.1) | 4.3 (10.0) |
+| police | 1.8 (7.2) | 1.9 (6.3) |
+| Pushed over the limit: fire / hospital / police | 37,005 / 22,888 / 27,478 | 200,688 / 52,223 / 103,037 |
+| No route at all (within 90 min) | 3,725 – 3,910 | 11,730 |
 
-Checks: "pushed over the limit" equals the published cascade's residents losing timely access per service, both storms; Sept 2021
-"no route" for fire equals the published isolated count (27,904).
+Checks: "pushed over the limit" equals the cascade's residents losing timely access per service at the same frame, both storms (the
+cascade's headline peaks are each series' own maximum, which can fall on another frame).
 
 ## Reading
 - Most residents who are delayed lose a few minutes; the index is driven by the smaller group pushed past the limit or cut off.

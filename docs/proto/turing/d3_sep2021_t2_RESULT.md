@@ -32,3 +32,9 @@ item 5 is indicative only.
 on the current District graph (45,099 segments; 44,338 in the 18 Nov run). Peak: 351,939 residents lose timely access (police 109,990,
 was 221,041; hospital 70,788; fire 234,286); 27,904 cut off from every service; 342,301 (97.3 %) on roads that stay dry (rule ≥ 80 %: still
 holds); 97 % of lost-access person-hours on dry roads. Closures and delay unchanged.
+
+**Update 3 Dec 2026 (access step: closed segments split at their flooded stretch; Mo's yes, TAB_BOARD Round 3 R1):** `cascade.json`
+recomputed with `proto/cascade.py` (peak-depth grid `hmax_cm.npz`). Peak: 333,451 residents lose timely access (hospital
+57,311, fire 215,187, police 108,034); 12,209 cut off from every service;
+330,269 (99.0 %) are not on a flooded stretch; 98.7 % of lost-access person-hours off the
+flooded stretches. Closures and delay unchanged.
