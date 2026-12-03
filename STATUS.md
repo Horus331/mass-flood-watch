@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-03T04:51:44Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-03T05:21:47Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -916,10 +916,10 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | rc_aug2021_x2_cn100_i20_c_solve | run_storm | completed | 2632606 | 1 / 0 | 2026-12-03T02:51:16Z | 2026-12-03T04:21:41Z |  |
 | rc_aug2021_x2_cn100_i20_c_post | run_storm | completed | 2632607 | 1 / 0 | 2026-12-03T02:51:16Z | 2026-12-03T04:51:44Z |  |
 | rc_sep2023_x2_cn100_i38_n_solve | run_storm | completed | 2633678 | 1 / 0 | 2026-12-03T04:21:41Z | 2026-12-03T04:51:44Z |  |
-| rc_sep2023_x2_cn100_i38_n_post | run_storm | running | 2633679 | 0 / 0 | 2026-12-03T04:21:41Z |  |  |
+| rc_sep2023_x2_cn100_i38_n_post | run_storm | completed | 2633679 | 1 / 0 | 2026-12-03T04:21:41Z | 2026-12-03T05:21:47Z |  |
 | rc_aug2021_x2_cn100_i38_n_solve | run_storm | completed | 2633680 | 1 / 0 | 2026-12-03T04:21:41Z | 2026-12-03T04:51:44Z |  |
-| rc_aug2021_x2_cn100_i38_n_post | run_storm | running | 2633681 | 0 / 0 | 2026-12-03T04:21:41Z |  |  |
+| rc_aug2021_x2_cn100_i38_n_post | run_storm | completed | 2633681 | 1 / 0 | 2026-12-03T04:21:41Z | 2026-12-03T05:21:47Z |  |
 | rc_sep2023_x2_cn100_i38_c_solve | run_storm | completed | 2633682 | 1 / 0 | 2026-12-03T04:21:41Z | 2026-12-03T04:51:44Z |  |
-| rc_sep2023_x2_cn100_i38_c_post | run_storm | running | 2633683 | 0 / 0 | 2026-12-03T04:21:41Z |  |  |
+| rc_sep2023_x2_cn100_i38_c_post | run_storm | completed | 2633683 | 1 / 0 | 2026-12-03T04:21:41Z | 2026-12-03T05:21:47Z |  |
 | rc_aug2021_x2_cn100_i38_c_solve | run_storm | completed | 2633684 | 1 / 0 | 2026-12-03T04:21:41Z | 2026-12-03T04:51:44Z |  |
-| rc_aug2021_x2_cn100_i38_c_post | run_storm | running | 2633685 | 0 / 0 | 2026-12-03T04:21:41Z |  |  |
+| rc_aug2021_x2_cn100_i38_c_post | run_storm | completed | 2633685 | 1 / 0 | 2026-12-03T04:21:41Z | 2026-12-03T05:21:47Z |  |
