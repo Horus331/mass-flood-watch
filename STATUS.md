@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-03T11:24:15Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-03T11:54:17Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -957,5 +957,5 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | recal1_h2_collect | collect_scores | completed | 2634962 | 1 / 0 | 2026-12-03T08:23:17Z | 2026-12-03T10:24:01Z |  |
 | recal1_h2_solve | run_plan_display | completed | 2635090 | 46 / 0 | 2026-12-03T08:53:30Z | 2026-12-03T09:53:57Z |  |
 | recal1_h2_post | run_plan_display | completed | 2635215 | 46 / 0 | 2026-12-03T09:23:44Z | 2026-12-03T10:24:01Z |  |
-| recal1_h2_score | score_plan | running | 2635216 | 0 / 0 | 2026-12-03T09:23:44Z |  |  |
-| recal1_h2_collect2 | collect_scores | pending | 2635217 | 0 / 0 | 2026-12-03T09:23:44Z |  |  |
+| recal1_h2_score | score_plan | completed | 2635216 | 1 / 0 | 2026-12-03T09:23:44Z | 2026-12-03T11:54:16Z |  |
+| recal1_h2_collect2 | collect_scores | completed | 2635217 | 1 / 0 | 2026-12-03T09:23:44Z | 2026-12-03T11:54:16Z |  |
