@@ -1,0 +1,43 @@
+{
+"storm": "aug2018e",
+"run_dir": "out",
+"segments_file": "roads_graph.json.gz",
+"labels": [
+"proto/data/labels_aug2018e_fallriver.csv"
+],
+"segments": 11731,
+"positives": 10,
+"sites_matched": 4,
+"matches": {
+"labels_aug2018e_fallriver.csv:AUG2018E-01": {
+"type": "flooded",
+"segs": [
+11450,
+12041,
+12145,
+13211
+]
+},
+"labels_aug2018e_fallriver.csv:AUG2018E-03": {
+"type": "flooded",
+"segs": [
+3763
+]
+},
+"labels_aug2018e_fallriver.csv:AUG2018E-06": {
+"type": "closed",
+"segs": [
+779,
+3476,
+12040
+]
+},
+"labels_aug2018e_fallriver.csv:AUG2018E-08": {
+"type": "flooded",
+"segs": [
+1639,
+1640
+]
+}
+}
+}

@@ -1,0 +1,41 @@
+{
+"storm": "sep2022e",
+"run_dir": "out",
+"segments_file": "roads_graph.json.gz",
+"labels": [
+"proto/data/labels_sep2022e_woburn.csv"
+],
+"segments": 19468,
+"positives": 8,
+"sites_matched": 4,
+"matches": {
+"labels_sep2022e_woburn.csv:SEP2022E-01": {
+"type": "flooded",
+"segs": [
+15170
+]
+},
+"labels_sep2022e_woburn.csv:SEP2022E-02": {
+"type": "flooded",
+"segs": [
+14447,
+14448,
+14616
+]
+},
+"labels_sep2022e_woburn.csv:SEP2022E-03": {
+"type": "closed",
+"segs": [
+17102,
+17103,
+17980
+]
+},
+"labels_sep2022e_woburn.csv:SEP2022E-04": {
+"type": "flooded",
+"segs": [
+1060
+]
+}
+}
+}

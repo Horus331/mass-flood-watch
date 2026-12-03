@@ -1,0 +1,34 @@
+{
+"storm": "nov2018f",
+"run_dir": "out",
+"segments_file": "roads_graph.json.gz",
+"labels": [
+"proto/data/labels_nov2018f_southweymouthnas.csv"
+],
+"segments": 19545,
+"positives": 6,
+"sites_matched": 3,
+"matches": {
+"labels_nov2018f_southweymouthnas.csv:NOV2018F-01": {
+"type": "flooded",
+"segs": [
+5723,
+5724
+]
+},
+"labels_nov2018f_southweymouthnas.csv:NOV2018F-02": {
+"type": "closed",
+"segs": [
+12637,
+14087,
+14088
+]
+},
+"labels_nov2018f_southweymouthnas.csv:NOV2018F-05": {
+"type": "flooded",
+"segs": [
+16393
+]
+}
+}
+}

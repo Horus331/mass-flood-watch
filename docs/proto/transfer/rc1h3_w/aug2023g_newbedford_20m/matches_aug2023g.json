@@ -1,0 +1,54 @@
+{
+"storm": "aug2023g",
+"run_dir": "out",
+"segments_file": "roads_graph.json.gz",
+"labels": [
+"proto/data/labels_aug2023g_newbedford.csv"
+],
+"segments": 10307,
+"positives": 16,
+"sites_matched": 5,
+"matches": {
+"labels_aug2023g_newbedford.csv:AUG2023G-01": {
+"type": "impassable",
+"segs": [
+4215,
+4216,
+5820
+]
+},
+"labels_aug2023g_newbedford.csv:AUG2023G-02": {
+"type": "impassable",
+"segs": [
+6025,
+8779,
+10505
+]
+},
+"labels_aug2023g_newbedford.csv:AUG2023G-03": {
+"type": "impassable",
+"segs": [
+5234,
+8559
+]
+},
+"labels_aug2023g_newbedford.csv:AUG2023G-04": {
+"type": "impassable",
+"segs": [
+3981,
+3982,
+4792,
+5611
+]
+},
+"labels_aug2023g_newbedford.csv:AUG2023G-05": {
+"type": "closed",
+"segs": [
+3489,
+3490,
+5473,
+5474
+]
+}
+}
+}

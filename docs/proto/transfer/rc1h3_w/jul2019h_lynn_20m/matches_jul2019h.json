@@ -1,0 +1,50 @@
+{
+"storm": "jul2019h",
+"run_dir": "out",
+"segments_file": "roads_graph.json.gz",
+"labels": [
+"proto/data/labels_jul2019h_lynn.csv"
+],
+"segments": 33334,
+"positives": 11,
+"sites_matched": 5,
+"matches": {
+"labels_jul2019h_lynn.csv:JUL2019H-01": {
+"type": "closed",
+"segs": [
+29362,
+32291,
+37395
+]
+},
+"labels_jul2019h_lynn.csv:JUL2019H-02": {
+"type": "impassable",
+"segs": [
+10586
+]
+},
+"labels_jul2019h_lynn.csv:JUL2019H-03": {
+"type": "impassable",
+"segs": [
+29184,
+38925,
+40725,
+40727
+]
+},
+"labels_jul2019h_lynn.csv:JUL2019H-04": {
+"type": "flooded",
+"segs": [
+10586
+]
+},
+"labels_jul2019h_lynn.csv:JUL2019H-05": {
+"type": "closed",
+"segs": [
+12213,
+34418,
+34419
+]
+}
+}
+}

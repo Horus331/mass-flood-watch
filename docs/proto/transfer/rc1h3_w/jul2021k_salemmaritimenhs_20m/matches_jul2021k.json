@@ -1,0 +1,57 @@
+{
+"storm": "jul2021k",
+"run_dir": "out",
+"segments_file": "roads_graph.json.gz",
+"labels": [
+"proto/data/labels_jul2021k_salemmaritimenhs.csv"
+],
+"segments": 20064,
+"positives": 11,
+"sites_matched": 6,
+"matches": {
+"labels_jul2021k_salemmaritimenhs.csv:JUL2021K-01": {
+"type": "closed",
+"segs": [
+13130,
+13131,
+13292
+]
+},
+"labels_jul2021k_salemmaritimenhs.csv:JUL2021K-02": {
+"type": "impassable",
+"segs": [
+13130,
+21213
+]
+},
+"labels_jul2021k_salemmaritimenhs.csv:JUL2021K-03": {
+"type": "impassable",
+"segs": [
+13129,
+13130,
+21213
+]
+},
+"labels_jul2021k_salemmaritimenhs.csv:JUL2021K-04": {
+"type": "flooded",
+"segs": [
+17653
+]
+},
+"labels_jul2021k_salemmaritimenhs.csv:JUL2021K-05": {
+"type": "closed",
+"segs": [
+6833
+]
+},
+"labels_jul2021k_salemmaritimenhs.csv:JUL2021K-06": {
+"type": "impassable",
+"segs": [
+4762,
+20957,
+23666,
+23668
+]
+}
+}
+}

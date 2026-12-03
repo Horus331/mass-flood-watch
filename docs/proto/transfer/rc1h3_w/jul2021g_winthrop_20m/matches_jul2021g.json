@@ -1,0 +1,51 @@
+{
+"storm": "jul2021g",
+"run_dir": "out",
+"segments_file": "roads_graph.json.gz",
+"labels": [
+"proto/data/labels_jul2021g_winthrop.csv"
+],
+"segments": 44432,
+"positives": 13,
+"sites_matched": 5,
+"matches": {
+"labels_jul2021g_winthrop.csv:JUL2021G-01": {
+"type": "closed",
+"segs": [
+1727,
+1761,
+27137,
+27352
+]
+},
+"labels_jul2021g_winthrop.csv:JUL2021G-02": {
+"type": "closed",
+"segs": [
+42200
+]
+},
+"labels_jul2021g_winthrop.csv:JUL2021G-05": {
+"type": "closed",
+"segs": [
+5679,
+17341,
+17455,
+48894
+]
+},
+"labels_jul2021g_winthrop.csv:JUL2021G-06": {
+"type": "closed",
+"segs": [
+33432
+]
+},
+"labels_jul2021g_winthrop.csv:JUL2021G-08": {
+"type": "impassable",
+"segs": [
+10317,
+10879,
+39452
+]
+}
+}
+}
