@@ -1,0 +1,66 @@
+{
+"storm": "sep2018g",
+"run_dir": "out",
+"segments_file": "roads_graph.json.gz",
+"labels": [
+"proto/data/labels_sep2018g_randolph.csv"
+],
+"segments": 23137,
+"positives": 18,
+"sites_matched": 7,
+"matches": {
+"labels_sep2018g_randolph.csv:SEP2018G-01": {
+"type": "closed",
+"segs": [
+13060
+]
+},
+"labels_sep2018g_randolph.csv:SEP2018G-02": {
+"type": "flooded",
+"segs": [
+18709
+]
+},
+"labels_sep2018g_randolph.csv:SEP2018G-03": {
+"type": "closed",
+"segs": [
+10130,
+10131,
+10629,
+26204
+]
+},
+"labels_sep2018g_randolph.csv:SEP2018G-04": {
+"type": "impassable",
+"segs": [
+23812,
+26851,
+26852,
+26856
+]
+},
+"labels_sep2018g_randolph.csv:SEP2018G-05": {
+"type": "impassable",
+"segs": [
+16056
+]
+},
+"labels_sep2018g_randolph.csv:SEP2018G-06": {
+"type": "impassable",
+"segs": [
+16247,
+26861,
+26862
+]
+},
+"labels_sep2018g_randolph.csv:SEP2018G-07": {
+"type": "impassable",
+"segs": [
+10476,
+11058,
+11059,
+11137
+]
+}
+}
+}

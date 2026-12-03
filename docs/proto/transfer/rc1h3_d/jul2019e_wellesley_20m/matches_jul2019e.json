@@ -1,0 +1,36 @@
+{
+"storm": "jul2019e",
+"run_dir": "out",
+"segments_file": "roads_graph.json.gz",
+"labels": [
+"proto/data/labels_jul2019e_wellesley.csv"
+],
+"segments": 29149,
+"positives": 8,
+"sites_matched": 3,
+"matches": {
+"labels_jul2019e_wellesley.csv:JUL2019E-01": {
+"type": "impassable",
+"segs": [
+19128,
+19583,
+19584,
+23530,
+33463
+]
+},
+"labels_jul2019e_wellesley.csv:JUL2019E-02": {
+"type": "flooded",
+"segs": [
+802
+]
+},
+"labels_jul2019e_wellesley.csv:JUL2019E-03": {
+"type": "flooded",
+"segs": [
+22692,
+23377
+]
+}
+}
+}

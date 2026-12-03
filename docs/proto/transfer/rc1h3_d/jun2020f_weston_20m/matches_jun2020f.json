@@ -1,0 +1,48 @@
+{
+"storm": "jun2020f",
+"run_dir": "out",
+"segments_file": "roads_graph.json.gz",
+"labels": [
+"proto/data/labels_jun2020f_weston.csv"
+],
+"segments": 25257,
+"positives": 10,
+"sites_matched": 5,
+"matches": {
+"labels_jun2020f_weston.csv:JUN2020F-01": {
+"type": "impassable",
+"segs": [
+18891,
+29732,
+31704
+]
+},
+"labels_jun2020f_weston.csv:JUN2020F-02": {
+"type": "impassable",
+"segs": [
+13571,
+14182
+]
+},
+"labels_jun2020f_weston.csv:JUN2020F-03": {
+"type": "impassable",
+"segs": [
+17226
+]
+},
+"labels_jun2020f_weston.csv:JUN2020F-05": {
+"type": "impassable",
+"segs": [
+15875,
+16552,
+19826
+]
+},
+"labels_jun2020f_weston.csv:JUN2020F-07": {
+"type": "closed",
+"segs": [
+12276
+]
+}
+}
+}

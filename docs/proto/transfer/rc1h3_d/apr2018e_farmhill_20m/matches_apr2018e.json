@@ -1,0 +1,39 @@
+{
+"storm": "apr2018e",
+"run_dir": "out",
+"segments_file": "roads_graph.json.gz",
+"labels": [
+"proto/data/labels_apr2018e_farmhill.csv"
+],
+"segments": 24873,
+"positives": 11,
+"sites_matched": 3,
+"matches": {
+"labels_apr2018e_farmhill.csv:APR2018E-01": {
+"type": "impassable",
+"segs": [
+15645,
+25158,
+25159
+]
+},
+"labels_apr2018e_farmhill.csv:APR2018E-03": {
+"type": "impassable",
+"segs": [
+12720,
+13301,
+27741,
+29274
+]
+},
+"labels_apr2018e_farmhill.csv:APR2018E-04": {
+"type": "impassable",
+"segs": [
+13338,
+13356,
+13357,
+29683
+]
+}
+}
+}
