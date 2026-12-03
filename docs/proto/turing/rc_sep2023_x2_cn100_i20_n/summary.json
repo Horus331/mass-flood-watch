@@ -1,0 +1,4343 @@
+{
+ "run": "sep2023_proto_rc_sep2023_x2_cn100_i20_n",
+ "model": "LISFLOOD-FP 8.2",
+ "storm_start": "2023-09-11T16:00Z",
+ "box_epsg26986": [
+  128000.0,
+  856000.0,
+  206000.0,
+  946000.0
+ ],
+ "resolution_m": 20.0,
+ "segments_in_box": 45099,
+ "closures_expected": 418.9,
+ "segments_p_ge_50": 279,
+ "segments_p_ge_90": 131,
+ "segments_may_close": 460,
+ "km_may_close": 306.5,
+ "may_close_rule": "water beside the road reaches the road crest: Phi((0 - f) / 0.15), f = lidar crest - peak water surface within 30 m; candidate, not in p_close until confirmed on a second storm",
+ "segments_sag": 31,
+ "sag_rule": "optional layer: road sag / underpass in a closed lidar depression whose drains (HEC-22 10-yr, 50-yr at underpasses) are exceeded by the peak-hour rain on its catchment, or where the model ponds 0.30 m; not in p_close or p_may_close",
+ "segments_edge": 77,
+ "edge_rule": "optional layer: fast shallow runoff beside / along the road above the permissible speed (Fortier & Scobey; ~1.0 m/s) AND shear (HEC-15 Table 2.3 gravel, 11 Pa) of a gravel / loam shoulder; in p_close only with --edge",
+ "segments_p_ge_50_depth_rule": 279,
+ "segments_p_ge_50_with_culverts": 327,
+ "km_p_ge_50": 205.7,
+ "culverts_overtopped": 473,
+ "culverts_surcharged": 12,
+ "crossings_assessed": 10736,
+ "cut_off_from_hospitals": 1790,
+ "worst_added_minutes": 49.1,
+ "rain_max_total_mm": 198,
+ "rain_peak1h_max_mm": 102.0,
+ "flood_model_runtime_s": 324,
+ "solver": "acceleration (local inertial, Bates et al. 2010) on GPU (cuda)",
+ "checks": {
+  "reports": {
+   "storm_days": [
+    "2023-09-11",
+    "2023-09-12",
+    "2023-09-13"
+   ],
+   "n_storm_day": 11,
+   "point_hit_rate": 0.909,
+   "point_any_day_rate": 0.243,
+   "n_storm_day_near_road": 11,
+   "segment_hit_rate": 0.182,
+   "segment_wet10_rate": 0.182,
+   "flagged_segments": 846,
+   "flagged_with_report_200m": 0.02,
+   "all_segments_with_report_200m": 0.002,
+   "lift": 10.48
+  },
+  "massdot_repeat_sites": {
+   "in_box": 30,
+   "flagged_p05": 5,
+   "share_of_all_segments_flagged": 0.006,
+   "sites": [
+    {
+     "site": "Auburn, Rte 20 EB",
+     "max_p_close": 0.002,
+     "max_depth_m": 0.01,
+     "max_p_with_culverts": 0.002
+    },
+    {
+     "site": "Framingham, Rte 9 WB",
+     "max_p_close": 0.004,
+     "max_depth_m": 0.04,
+     "max_p_with_culverts": 0.004
+    },
+    {
+     "site": "Holliston, Rte 16 EB and WB",
+     "max_p_close": 0.002,
+     "max_depth_m": 0.01,
+     "max_p_with_culverts": 0.002
+    },
+    {
+     "site": "Leominster, Rt 12 SB",
+     "max_p_close": 1.0,
+     "max_depth_m": 1.12,
+     "max_p_with_culverts": 1.0
+    },
+    {
+     "site": "Marlborough, Rte 20 EB & WB",
+     "max_p_close": 0.002,
+     "max_depth_m": 0.02,
+     "max_p_with_culverts": 0.002
+    },
+    {
+     "site": "Northborough, Rte 20 EB & WB",
+     "max_p_close": 0.024,
+     "max_depth_m": 0.1,
+     "max_p_with_culverts": 0.024
+    },
+    {
+     "site": "Shrewsbury, Rte 9 WB",
+     "max_p_close": 0.005,
+     "max_depth_m": 0.04,
+     "max_p_with_culverts": 0.005
+    },
+    {
+     "site": "Uxbridge, Rte 146A SB",
+     "max_p_close": 0.002,
+     "max_depth_m": 0.02,
+     "max_p_with_culverts": 0.002
+    },
+    {
+     "site": "Worcester, Rte 20 EB & WB",
+     "max_p_close": 0.005,
+     "max_depth_m": 0.04,
+     "max_p_with_culverts": 0.005
+    },
+    {
+     "site": "Pepperell, Rte 119",
+     "max_p_close": 0.996,
+     "max_depth_m": 0.56,
+     "max_p_with_culverts": 0.996
+    },
+    {
+     "site": "Uxbridge, Rte 146A SB",
+     "max_p_close": 0.001,
+     "max_depth_m": 0.0,
+     "max_p_with_culverts": 0.001
+    },
+    {
+     "site": "Northbridge, Rte 122N",
+     "max_p_close": 0.002,
+     "max_depth_m": 0.01,
+     "max_p_with_culverts": 0.002
+    },
+    {
+     "site": "Ashland, downtown",
+     "max_p_close": 0.001,
+     "max_depth_m": 0.0,
+     "max_p_with_culverts": 0.001
+    },
+    {
+     "site": "Blackstone, Main St.",
+     "max_p_close": 0.002,
+     "max_depth_m": 0.01,
+     "max_p_with_culverts": 0.002
+    },
+    {
+     "site": "Blackstone, Market St.",
+     "max_p_close": 0.001,
+     "max_depth_m": 0.0,
+     "max_p_with_culverts": 0.001
+    },
+    {
+     "site": "Holden, Rte 31",
+     "max_p_close": 0.002,
+     "max_depth_m": 0.0,
+     "max_p_with_culverts": 0.002
+    },
+    {
+     "site": "Leominster, Pleasant St., Adams St.",
+     "max_p_close": 1.0,
+     "max_depth_m": 1.5,
+     "max_p_with_culverts": 1.0
+    },
+    {
+     "site": "Leominster, Commercial Dr.",
+     "max_p_close": 0.002,
+     "max_depth_m": 0.02,
+     "max_p_with_culverts": 0.002
+    },
+    {
+     "site": "Westminster, Rte 140",
+     "max_p_close": 0.698,
+     "max_depth_m": 0.35,
+     "max_p_with_culverts": 0.698
+    },
+    {
+     "site": "Uxbridge, Blackstone St. and Lower Mendon St.",
+     "max_p_close": 0.001,
+     "max_depth_m": 0.0,
+     "max_p_with_culverts": 0.001
+    },
+    {
+     "site": "Blackstone, Champlain Ave.",
+     "max_p_close": 0.001,
+     "max_depth_m": 0.0,
+     "max_p_with_culverts": 0.001
+    },
+    {
+     "site": "Milford, Dilla St.",
+     "max_p_close": 0.002,
+     "max_depth_m": 0.01,
+     "max_p_with_culverts": 0.002
+    },
+    {
+     "site": "Worcester, May St.",
+     "max_p_close": 0.047,
+     "max_depth_m": 0.13,
+     "max_p_with_culverts": 0.047
+    },
+    {
+     "site": "Worcester, Flagg St.",
+     "max_p_close": 0.006,
+     "max_depth_m": 0.05,
+     "max_p_with_culverts": 0.006
+    },
+    {
+     "site": "Worcester, Richmond Ave.",
+     "max_p_close": 0.123,
+     "max_depth_m": 0.18,
+     "max_p_with_culverts": 0.123
+    },
+    {
+     "site": "Holden, Chapel St.",
+     "max_p_close": 0.002,
+     "max_depth_m": 0.0,
+     "max_p_with_culverts": 0.002
+    },
+    {
+     "site": "Worcester, Southgate St.",
+     "max_p_close": 0.01,
+     "max_depth_m": 0.07,
+     "max_p_with_culverts": 0.01
+    },
+    {
+     "site": "Worcester, South St.",
+     "max_p_close": 0.002,
+     "max_depth_m": 0.01,
+     "max_p_with_culverts": 0.002
+    },
+    {
+     "site": "Spencer, Rte 31",
+     "max_p_close": 1.0,
+     "max_depth_m": 0.96,
+     "max_p_with_culverts": 1.0
+    },
+    {
+     "site": "Brookfield, Rte 148",
+     "max_p_close": 0.001,
+     "max_depth_m": 0.0,
+     "max_p_with_culverts": 0.001
+    }
+   ],
+   "flagged_p05_with_culverts": 5
+  },
+  "labels_segments": {
+   "note": "recall = share of documented sites with a matched segment at P >= 0.5; random_recall = the same for random flagging of the same share of segments; lift = recall / random_recall; lift_naive = recall / flagged share. strict: segments within 30 m of the site; loose: 100 m (exact) / 300 m + same-name segments within 1.5 km (approx). Line labels (.geojson): segments with >= 50 % of their points within 30 m (loose 100 m) of the closed stretch, or holding >= 50 % of it",
+   "labels": "labels_sep2023_leominster.csv",
+   "labels_in_file": 93,
+   "sites_matched": 90,
+   "depth_rule": {
+    "flagged_share": 0.0062,
+    "n_flagged": 279,
+    "all": {
+     "n": 90,
+     "recall": 0.356,
+     "random_recall": 0.01,
+     "lift_naive": 57.47,
+     "lift": 36.81
+    },
+    "flood_closure": {
+     "n": 30,
+     "recall": 0.4,
+     "random_recall": 0.011,
+     "lift_naive": 64.66,
+     "lift": 36.07
+    },
+    "culvert_washout": {
+     "n": 43,
+     "recall": 0.372,
+     "random_recall": 0.008,
+     "lift_naive": 60.15,
+     "lift": 45.48
+    },
+    "other_damage": {
+     "n": 17,
+     "recall": 0.235,
+     "random_recall": 0.011,
+     "lift_naive": 38.03,
+     "lift": 21.63
+    }
+   },
+   "with_culverts": {
+    "flagged_share": 0.0073,
+    "n_flagged": 327,
+    "all": {
+     "n": 90,
+     "recall": 0.356,
+     "random_recall": 0.011,
+     "lift_naive": 49.04,
+     "lift": 31.42
+    },
+    "flood_closure": {
+     "n": 30,
+     "recall": 0.4,
+     "random_recall": 0.013,
+     "lift_naive": 55.17,
+     "lift": 30.8
+    },
+    "culvert_washout": {
+     "n": 43,
+     "recall": 0.372,
+     "random_recall": 0.01,
+     "lift_naive": 51.32,
+     "lift": 38.82
+    },
+    "other_damage": {
+     "n": 17,
+     "recall": 0.235,
+     "random_recall": 0.013,
+     "lift_naive": 32.45,
+     "lift": 18.47
+    }
+   },
+   "loose": {
+    "sites_matched": 91,
+    "depth_rule": {
+     "flagged_share": 0.0062,
+     "n_flagged": 279,
+     "all": {
+      "n": 91,
+      "recall": 0.692,
+      "random_recall": 0.075,
+      "lift_naive": 111.91,
+      "lift": 9.25
+     },
+     "flood_closure": {
+      "n": 31,
+      "recall": 0.645,
+      "random_recall": 0.089,
+      "lift_naive": 104.29,
+      "lift": 7.23
+     },
+     "culvert_washout": {
+      "n": 43,
+      "recall": 0.767,
+      "random_recall": 0.065,
+      "lift_naive": 124.05,
+      "lift": 11.87
+     },
+     "other_damage": {
+      "n": 17,
+      "recall": 0.588,
+      "random_recall": 0.074,
+      "lift_naive": 95.09,
+      "lift": 7.91
+     }
+    },
+    "with_culverts": {
+     "flagged_share": 0.0073,
+     "n_flagged": 327,
+     "all": {
+      "n": 91,
+      "recall": 0.725,
+      "random_recall": 0.087,
+      "lift_naive": 100.03,
+      "lift": 8.35
+     },
+     "flood_closure": {
+      "n": 31,
+      "recall": 0.677,
+      "random_recall": 0.103,
+      "lift_naive": 93.43,
+      "lift": 6.56
+     },
+     "culvert_washout": {
+      "n": 43,
+      "recall": 0.814,
+      "random_recall": 0.075,
+      "lift_naive": 112.26,
+      "lift": 10.83
+     },
+     "other_damage": {
+      "n": 17,
+      "recall": 0.588,
+      "random_recall": 0.086,
+      "lift_naive": 81.13,
+      "lift": 6.81
+     }
+    }
+   },
+   "variants": {
+    "depth": {
+     "strict": {
+      "flagged_share": 0.0062,
+      "n_flagged": 279,
+      "all": {
+       "n": 90,
+       "recall": 0.356,
+       "random_recall": 0.01,
+       "lift_naive": 57.47,
+       "lift": 36.81
+      },
+      "flood_closure": {
+       "n": 30,
+       "recall": 0.4,
+       "random_recall": 0.011,
+       "lift_naive": 64.66,
+       "lift": 36.07
+      },
+      "culvert_washout": {
+       "n": 43,
+       "recall": 0.372,
+       "random_recall": 0.008,
+       "lift_naive": 60.15,
+       "lift": 45.48
+      },
+      "other_damage": {
+       "n": 17,
+       "recall": 0.235,
+       "random_recall": 0.011,
+       "lift_naive": 38.03,
+       "lift": 21.63
+      }
+     },
+     "loose": {
+      "flagged_share": 0.0062,
+      "n_flagged": 279,
+      "all": {
+       "n": 91,
+       "recall": 0.692,
+       "random_recall": 0.075,
+       "lift_naive": 111.91,
+       "lift": 9.25
+      },
+      "flood_closure": {
+       "n": 31,
+       "recall": 0.645,
+       "random_recall": 0.089,
+       "lift_naive": 104.29,
+       "lift": 7.23
+      },
+      "culvert_washout": {
+       "n": 43,
+       "recall": 0.767,
+       "random_recall": 0.065,
+       "lift_naive": 124.05,
+       "lift": 11.87
+      },
+      "other_damage": {
+       "n": 17,
+       "recall": 0.588,
+       "random_recall": 0.074,
+       "lift_naive": 95.09,
+       "lift": 7.91
+      }
+     },
+     "split_strict": {
+      "odd": {
+       "n": 45,
+       "recall": 0.4,
+       "lift": 42.91
+      },
+      "even": {
+       "n": 45,
+       "recall": 0.311,
+       "lift": 31.11
+      }
+     }
+    },
+    "overtop": {
+     "strict": {
+      "flagged_share": 0.0164,
+      "n_flagged": 739,
+      "all": {
+       "n": 90,
+       "recall": 0.578,
+       "random_recall": 0.025,
+       "lift_naive": 35.26,
+       "lift": 22.7
+      },
+      "flood_closure": {
+       "n": 30,
+       "recall": 0.7,
+       "random_recall": 0.029,
+       "lift_naive": 42.72,
+       "lift": 23.99
+      },
+      "culvert_washout": {
+       "n": 43,
+       "recall": 0.558,
+       "random_recall": 0.022,
+       "lift_naive": 34.06,
+       "lift": 25.85
+      },
+      "other_damage": {
+       "n": 17,
+       "recall": 0.412,
+       "random_recall": 0.029,
+       "lift_naive": 25.13,
+       "lift": 14.38
+      }
+     },
+     "loose": {
+      "flagged_share": 0.0164,
+      "n_flagged": 739,
+      "all": {
+       "n": 91,
+       "recall": 0.89,
+       "random_recall": 0.181,
+       "lift_naive": 54.32,
+       "lift": 4.93
+      },
+      "flood_closure": {
+       "n": 31,
+       "recall": 0.935,
+       "random_recall": 0.209,
+       "lift_naive": 57.09,
+       "lift": 4.47
+      },
+      "culvert_washout": {
+       "n": 43,
+       "recall": 0.93,
+       "random_recall": 0.159,
+       "lift_naive": 56.77,
+       "lift": 5.85
+      },
+      "other_damage": {
+       "n": 17,
+       "recall": 0.706,
+       "random_recall": 0.183,
+       "lift_naive": 43.08,
+       "lift": 3.86
+      }
+     },
+     "split_strict": {
+      "odd": {
+       "n": 45,
+       "recall": 0.622,
+       "lift": 25.32
+      },
+      "even": {
+       "n": 45,
+       "recall": 0.533,
+       "lift": 20.26
+      }
+     }
+    },
+    "freeboard": {
+     "strict": {
+      "flagged_share": 0.0231,
+      "n_flagged": 1044,
+      "all": {
+       "n": 90,
+       "recall": 0.622,
+       "random_recall": 0.036,
+       "lift_naive": 26.88,
+       "lift": 17.37
+      },
+      "flood_closure": {
+       "n": 30,
+       "recall": 0.733,
+       "random_recall": 0.041,
+       "lift_naive": 31.68,
+       "lift": 17.87
+      },
+      "culvert_washout": {
+       "n": 43,
+       "recall": 0.558,
+       "random_recall": 0.03,
+       "lift_naive": 24.11,
+       "lift": 18.34
+      },
+      "other_damage": {
+       "n": 17,
+       "recall": 0.588,
+       "random_recall": 0.04,
+       "lift_naive": 25.41,
+       "lift": 14.6
+      }
+     },
+     "loose": {
+      "flagged_share": 0.0231,
+      "n_flagged": 1044,
+      "all": {
+       "n": 91,
+       "recall": 0.923,
+       "random_recall": 0.241,
+       "lift_naive": 39.88,
+       "lift": 3.84
+      },
+      "flood_closure": {
+       "n": 31,
+       "recall": 0.968,
+       "random_recall": 0.274,
+       "lift_naive": 41.8,
+       "lift": 3.53
+      },
+      "culvert_washout": {
+       "n": 43,
+       "recall": 0.93,
+       "random_recall": 0.214,
+       "lift_naive": 40.18,
+       "lift": 4.34
+      },
+      "other_damage": {
+       "n": 17,
+       "recall": 0.824,
+       "random_recall": 0.246,
+       "lift_naive": 35.58,
+       "lift": 3.35
+      }
+     },
+     "split_strict": {
+      "odd": {
+       "n": 45,
+       "recall": 0.667,
+       "lift": 19.27
+      },
+      "even": {
+       "n": 45,
+       "recall": 0.578,
+       "lift": 15.6
+      }
+     }
+    },
+    "fastwater": {
+     "strict": {
+      "flagged_share": 0.0064,
+      "n_flagged": 289,
+      "all": {
+       "n": 90,
+       "recall": 0.378,
+       "random_recall": 0.01,
+       "lift_naive": 58.95,
+       "lift": 37.76
+      },
+      "flood_closure": {
+       "n": 30,
+       "recall": 0.433,
+       "random_recall": 0.011,
+       "lift_naive": 67.62,
+       "lift": 37.73
+      },
+      "culvert_washout": {
+       "n": 43,
+       "recall": 0.395,
+       "random_recall": 0.008,
+       "lift_naive": 61.69,
+       "lift": 46.65
+      },
+      "other_damage": {
+       "n": 17,
+       "recall": 0.235,
+       "random_recall": 0.011,
+       "lift_naive": 36.72,
+       "lift": 20.89
+      }
+     },
+     "loose": {
+      "flagged_share": 0.0064,
+      "n_flagged": 289,
+      "all": {
+       "n": 91,
+       "recall": 0.714,
+       "random_recall": 0.077,
+       "lift_naive": 111.47,
+       "lift": 9.23
+      },
+      "flood_closure": {
+       "n": 31,
+       "recall": 0.677,
+       "random_recall": 0.092,
+       "lift_naive": 105.71,
+       "lift": 7.35
+      },
+      "culvert_washout": {
+       "n": 43,
+       "recall": 0.791,
+       "random_recall": 0.067,
+       "lift_naive": 123.39,
+       "lift": 11.83
+      },
+      "other_damage": {
+       "n": 17,
+       "recall": 0.588,
+       "random_recall": 0.077,
+       "lift_naive": 91.8,
+       "lift": 7.65
+      }
+     },
+     "split_strict": {
+      "odd": {
+       "n": 45,
+       "recall": 0.444,
+       "lift": 46.04
+      },
+      "even": {
+       "n": 45,
+       "recall": 0.311,
+       "lift": 30.04
+      }
+     }
+    },
+    "both": {
+     "strict": {
+      "flagged_share": 0.0232,
+      "n_flagged": 1048,
+      "all": {
+       "n": 90,
+       "recall": 0.622,
+       "random_recall": 0.036,
+       "lift_naive": 26.78,
+       "lift": 17.3
+      },
+      "flood_closure": {
+       "n": 30,
+       "recall": 0.733,
+       "random_recall": 0.041,
+       "lift_naive": 31.56,
+       "lift": 17.81
+      },
+      "culvert_washout": {
+       "n": 43,
+       "recall": 0.558,
+       "random_recall": 0.031,
+       "lift_naive": 24.02,
+       "lift": 18.27
+      },
+      "other_damage": {
+       "n": 17,
+       "recall": 0.588,
+       "random_recall": 0.04,
+       "lift_naive": 25.31,
+       "lift": 14.55
+      }
+     },
+     "loose": {
+      "flagged_share": 0.0232,
+      "n_flagged": 1048,
+      "all": {
+       "n": 91,
+       "recall": 0.923,
+       "random_recall": 0.241,
+       "lift_naive": 39.72,
+       "lift": 3.83
+      },
+      "flood_closure": {
+       "n": 31,
+       "recall": 0.968,
+       "random_recall": 0.275,
+       "lift_naive": 41.65,
+       "lift": 3.52
+      },
+      "culvert_washout": {
+       "n": 43,
+       "recall": 0.93,
+       "random_recall": 0.215,
+       "lift_naive": 40.03,
+       "lift": 4.33
+      },
+      "other_damage": {
+       "n": 17,
+       "recall": 0.824,
+       "random_recall": 0.247,
+       "lift_naive": 35.44,
+       "lift": 3.34
+      }
+     },
+     "split_strict": {
+      "odd": {
+       "n": 45,
+       "recall": 0.667,
+       "lift": 19.19
+      },
+      "even": {
+       "n": 45,
+       "recall": 0.578,
+       "lift": 15.54
+      }
+     }
+    },
+    "sag": {
+     "strict": {
+      "flagged_share": 0.0069,
+      "n_flagged": 310,
+      "all": {
+       "n": 90,
+       "recall": 0.356,
+       "random_recall": 0.011,
+       "lift_naive": 51.73,
+       "lift": 33.14
+      },
+      "flood_closure": {
+       "n": 30,
+       "recall": 0.4,
+       "random_recall": 0.012,
+       "lift_naive": 58.19,
+       "lift": 32.48
+      },
+      "culvert_washout": {
+       "n": 43,
+       "recall": 0.372,
+       "random_recall": 0.009,
+       "lift_naive": 54.13,
+       "lift": 40.94
+      },
+      "other_damage": {
+       "n": 17,
+       "recall": 0.235,
+       "random_recall": 0.012,
+       "lift_naive": 34.23,
+       "lift": 19.48
+      }
+     },
+     "loose": {
+      "flagged_share": 0.0069,
+      "n_flagged": 310,
+      "all": {
+       "n": 91,
+       "recall": 0.714,
+       "random_recall": 0.083,
+       "lift_naive": 103.91,
+       "lift": 8.65
+      },
+      "flood_closure": {
+       "n": 31,
+       "recall": 0.71,
+       "random_recall": 0.098,
+       "lift_naive": 103.24,
+       "lift": 7.22
+      },
+      "culvert_washout": {
+       "n": 43,
+       "recall": 0.767,
+       "random_recall": 0.071,
+       "lift_naive": 111.65,
+       "lift": 10.74
+      },
+      "other_damage": {
+       "n": 17,
+       "recall": 0.588,
+       "random_recall": 0.082,
+       "lift_naive": 85.58,
+       "lift": 7.16
+      }
+     },
+     "split_strict": {
+      "odd": {
+       "n": 45,
+       "recall": 0.4,
+       "lift": 38.63
+      },
+      "even": {
+       "n": 45,
+       "recall": 0.311,
+       "lift": 28.01
+      }
+     }
+    },
+    "depth+edge": {
+     "strict": {
+      "flagged_share": 0.0087,
+      "n_flagged": 391,
+      "all": {
+       "n": 90,
+       "recall": 0.489,
+       "random_recall": 0.014,
+       "lift_naive": 56.39,
+       "lift": 36.16
+      },
+      "flood_closure": {
+       "n": 30,
+       "recall": 0.6,
+       "random_recall": 0.016,
+       "lift_naive": 69.21,
+       "lift": 38.67
+      },
+      "culvert_washout": {
+       "n": 43,
+       "recall": 0.488,
+       "random_recall": 0.011,
+       "lift_naive": 56.33,
+       "lift": 42.63
+      },
+      "other_damage": {
+       "n": 17,
+       "recall": 0.294,
+       "random_recall": 0.015,
+       "lift_naive": 33.92,
+       "lift": 19.32
+      }
+     },
+     "loose": {
+      "flagged_share": 0.0087,
+      "n_flagged": 391,
+      "all": {
+       "n": 91,
+       "recall": 0.857,
+       "random_recall": 0.102,
+       "lift_naive": 98.87,
+       "lift": 8.37
+      },
+      "flood_closure": {
+       "n": 31,
+       "recall": 0.903,
+       "random_recall": 0.121,
+       "lift_naive": 104.18,
+       "lift": 7.45
+      },
+      "culvert_washout": {
+       "n": 43,
+       "recall": 0.884,
+       "random_recall": 0.089,
+       "lift_naive": 101.93,
+       "lift": 9.93
+      },
+      "other_damage": {
+       "n": 17,
+       "recall": 0.706,
+       "random_recall": 0.102,
+       "lift_naive": 81.42,
+       "lift": 6.9
+      }
+     },
+     "split_strict": {
+      "odd": {
+       "n": 45,
+       "recall": 0.533,
+       "lift": 40.88
+      },
+      "even": {
+       "n": 45,
+       "recall": 0.444,
+       "lift": 31.76
+      }
+     }
+    },
+    "overtop+edge": {
+     "strict": {
+      "flagged_share": 0.018,
+      "n_flagged": 814,
+      "all": {
+       "n": 90,
+       "recall": 0.611,
+       "random_recall": 0.028,
+       "lift_naive": 33.86,
+       "lift": 21.82
+      },
+      "flood_closure": {
+       "n": 30,
+       "recall": 0.7,
+       "random_recall": 0.032,
+       "lift_naive": 38.78,
+       "lift": 21.81
+      },
+      "culvert_washout": {
+       "n": 43,
+       "recall": 0.628,
+       "random_recall": 0.024,
+       "lift_naive": 34.79,
+       "lift": 26.42
+      },
+      "other_damage": {
+       "n": 17,
+       "recall": 0.412,
+       "random_recall": 0.032,
+       "lift_naive": 22.81,
+       "lift": 13.07
+      }
+     },
+     "loose": {
+      "flagged_share": 0.018,
+      "n_flagged": 814,
+      "all": {
+       "n": 91,
+       "recall": 0.912,
+       "random_recall": 0.196,
+       "lift_naive": 50.53,
+       "lift": 4.65
+      },
+      "flood_closure": {
+       "n": 31,
+       "recall": 0.968,
+       "random_recall": 0.226,
+       "lift_naive": 53.62,
+       "lift": 4.28
+      },
+      "culvert_washout": {
+       "n": 43,
+       "recall": 0.953,
+       "random_recall": 0.173,
+       "lift_naive": 52.83,
+       "lift": 5.51
+      },
+      "other_damage": {
+       "n": 17,
+       "recall": 0.706,
+       "random_recall": 0.199,
+       "lift_naive": 39.11,
+       "lift": 3.55
+      }
+     },
+     "split_strict": {
+      "odd": {
+       "n": 45,
+       "recall": 0.644,
+       "lift": 23.83
+      },
+      "even": {
+       "n": 45,
+       "recall": 0.578,
+       "lift": 19.94
+      }
+     }
+    },
+    "depth+culvert": {
+     "strict": {
+      "flagged_share": 0.0073,
+      "n_flagged": 327,
+      "all": {
+       "n": 90,
+       "recall": 0.356,
+       "random_recall": 0.011,
+       "lift_naive": 49.04,
+       "lift": 31.42
+      },
+      "flood_closure": {
+       "n": 30,
+       "recall": 0.4,
+       "random_recall": 0.013,
+       "lift_naive": 55.17,
+       "lift": 30.8
+      },
+      "culvert_washout": {
+       "n": 43,
+       "recall": 0.372,
+       "random_recall": 0.01,
+       "lift_naive": 51.32,
+       "lift": 38.82
+      },
+      "other_damage": {
+       "n": 17,
+       "recall": 0.235,
+       "random_recall": 0.013,
+       "lift_naive": 32.45,
+       "lift": 18.47
+      }
+     },
+     "loose": {
+      "flagged_share": 0.0073,
+      "n_flagged": 327,
+      "all": {
+       "n": 91,
+       "recall": 0.725,
+       "random_recall": 0.087,
+       "lift_naive": 100.03,
+       "lift": 8.35
+      },
+      "flood_closure": {
+       "n": 31,
+       "recall": 0.677,
+       "random_recall": 0.103,
+       "lift_naive": 93.43,
+       "lift": 6.56
+      },
+      "culvert_washout": {
+       "n": 43,
+       "recall": 0.814,
+       "random_recall": 0.075,
+       "lift_naive": 112.26,
+       "lift": 10.83
+      },
+      "other_damage": {
+       "n": 17,
+       "recall": 0.588,
+       "random_recall": 0.086,
+       "lift_naive": 81.13,
+       "lift": 6.81
+      }
+     },
+     "split_strict": {
+      "odd": {
+       "n": 45,
+       "recall": 0.4,
+       "lift": 36.63
+      },
+      "even": {
+       "n": 45,
+       "recall": 0.311,
+       "lift": 26.56
+      }
+     }
+    },
+    "overtop+culvert": {
+     "strict": {
+      "flagged_share": 0.0174,
+      "n_flagged": 786,
+      "all": {
+       "n": 90,
+       "recall": 0.578,
+       "random_recall": 0.027,
+       "lift_naive": 33.15,
+       "lift": 21.36
+      },
+      "flood_closure": {
+       "n": 30,
+       "recall": 0.7,
+       "random_recall": 0.031,
+       "lift_naive": 40.16,
+       "lift": 22.57
+      },
+      "culvert_washout": {
+       "n": 43,
+       "recall": 0.558,
+       "random_recall": 0.023,
+       "lift_naive": 32.02,
+       "lift": 24.31
+      },
+      "other_damage": {
+       "n": 17,
+       "recall": 0.412,
+       "random_recall": 0.03,
+       "lift_naive": 23.63,
+       "lift": 13.53
+      }
+     },
+     "loose": {
+      "flagged_share": 0.0174,
+      "n_flagged": 786,
+      "all": {
+       "n": 91,
+       "recall": 0.89,
+       "random_recall": 0.19,
+       "lift_naive": 51.07,
+       "lift": 4.68
+      },
+      "flood_closure": {
+       "n": 31,
+       "recall": 0.935,
+       "random_recall": 0.22,
+       "lift_naive": 53.68,
+       "lift": 4.25
+      },
+      "culvert_washout": {
+       "n": 43,
+       "recall": 0.93,
+       "random_recall": 0.168,
+       "lift_naive": 53.37,
+       "lift": 5.54
+      },
+      "other_damage": {
+       "n": 17,
+       "recall": 0.706,
+       "random_recall": 0.193,
+       "lift_naive": 40.5,
+       "lift": 3.66
+      }
+     },
+     "split_strict": {
+      "odd": {
+       "n": 45,
+       "recall": 0.622,
+       "lift": 23.82
+      },
+      "even": {
+       "n": 45,
+       "recall": 0.533,
+       "lift": 19.06
+      }
+     }
+    },
+    "freeboard+culvert": {
+     "strict": {
+      "flagged_share": 0.0241,
+      "n_flagged": 1086,
+      "all": {
+       "n": 90,
+       "recall": 0.622,
+       "random_recall": 0.037,
+       "lift_naive": 25.84,
+       "lift": 16.71
+      },
+      "flood_closure": {
+       "n": 30,
+       "recall": 0.733,
+       "random_recall": 0.043,
+       "lift_naive": 30.45,
+       "lift": 17.19
+      },
+      "culvert_washout": {
+       "n": 43,
+       "recall": 0.558,
+       "random_recall": 0.032,
+       "lift_naive": 23.18,
+       "lift": 17.64
+      },
+      "other_damage": {
+       "n": 17,
+       "recall": 0.588,
+       "random_recall": 0.042,
+       "lift_naive": 24.43,
+       "lift": 14.04
+      }
+     },
+     "loose": {
+      "flagged_share": 0.0241,
+      "n_flagged": 1086,
+      "all": {
+       "n": 91,
+       "recall": 0.923,
+       "random_recall": 0.248,
+       "lift_naive": 38.33,
+       "lift": 3.72
+      },
+      "flood_closure": {
+       "n": 31,
+       "recall": 0.968,
+       "random_recall": 0.282,
+       "lift_naive": 40.19,
+       "lift": 3.43
+      },
+      "culvert_washout": {
+       "n": 43,
+       "recall": 0.93,
+       "random_recall": 0.221,
+       "lift_naive": 38.63,
+       "lift": 4.2
+      },
+      "other_damage": {
+       "n": 17,
+       "recall": 0.824,
+       "random_recall": 0.254,
+       "lift_naive": 34.2,
+       "lift": 3.24
+      }
+     },
+     "split_strict": {
+      "odd": {
+       "n": 45,
+       "recall": 0.667,
+       "lift": 18.53
+      },
+      "even": {
+       "n": 45,
+       "recall": 0.578,
+       "lift": 15.0
+      }
+     }
+    },
+    "fastwater+culvert": {
+     "strict": {
+      "flagged_share": 0.0075,
+      "n_flagged": 337,
+      "all": {
+       "n": 90,
+       "recall": 0.378,
+       "random_recall": 0.012,
+       "lift_naive": 50.56,
+       "lift": 32.4
+      },
+      "flood_closure": {
+       "n": 30,
+       "recall": 0.433,
+       "random_recall": 0.013,
+       "lift_naive": 57.99,
+       "lift": 32.38
+      },
+      "culvert_washout": {
+       "n": 43,
+       "recall": 0.395,
+       "random_recall": 0.01,
+       "lift_naive": 52.91,
+       "lift": 40.02
+      },
+      "other_damage": {
+       "n": 17,
+       "recall": 0.235,
+       "random_recall": 0.013,
+       "lift_naive": 31.49,
+       "lift": 17.92
+      }
+     },
+     "loose": {
+      "flagged_share": 0.0075,
+      "n_flagged": 337,
+      "all": {
+       "n": 91,
+       "recall": 0.747,
+       "random_recall": 0.089,
+       "lift_naive": 100.0,
+       "lift": 8.37
+      },
+      "flood_closure": {
+       "n": 31,
+       "recall": 0.71,
+       "random_recall": 0.106,
+       "lift_naive": 94.97,
+       "lift": 6.69
+      },
+      "culvert_washout": {
+       "n": 43,
+       "recall": 0.837,
+       "random_recall": 0.077,
+       "lift_naive": 112.04,
+       "lift": 10.82
+      },
+      "other_damage": {
+       "n": 17,
+       "recall": 0.588,
+       "random_recall": 0.089,
+       "lift_naive": 78.72,
+       "lift": 6.61
+      }
+     },
+     "split_strict": {
+      "odd": {
+       "n": 45,
+       "recall": 0.444,
+       "lift": 39.5
+      },
+      "even": {
+       "n": 45,
+       "recall": 0.311,
+       "lift": 25.78
+      }
+     }
+    },
+    "both+culvert": {
+     "strict": {
+      "flagged_share": 0.0242,
+      "n_flagged": 1090,
+      "all": {
+       "n": 90,
+       "recall": 0.622,
+       "random_recall": 0.037,
+       "lift_naive": 25.74,
+       "lift": 16.64
+      },
+      "flood_closure": {
+       "n": 30,
+       "recall": 0.733,
+       "random_recall": 0.043,
+       "lift_naive": 30.34,
+       "lift": 17.13
+      },
+      "culvert_washout": {
+       "n": 43,
+       "recall": 0.558,
+       "random_recall": 0.032,
+       "lift_naive": 23.09,
+       "lift": 17.58
+      },
+      "other_damage": {
+       "n": 17,
+       "recall": 0.588,
+       "random_recall": 0.042,
+       "lift_naive": 24.34,
+       "lift": 13.99
+      }
+     },
+     "loose": {
+      "flagged_share": 0.0242,
+      "n_flagged": 1090,
+      "all": {
+       "n": 91,
+       "recall": 0.923,
+       "random_recall": 0.249,
+       "lift_naive": 38.19,
+       "lift": 3.71
+      },
+      "flood_closure": {
+       "n": 31,
+       "recall": 0.968,
+       "random_recall": 0.283,
+       "lift_naive": 40.04,
+       "lift": 3.42
+      },
+      "culvert_washout": {
+       "n": 43,
+       "recall": 0.93,
+       "random_recall": 0.222,
+       "lift_naive": 38.49,
+       "lift": 4.19
+      },
+      "other_damage": {
+       "n": 17,
+       "recall": 0.824,
+       "random_recall": 0.255,
+       "lift_naive": 34.07,
+       "lift": 3.23
+      }
+     },
+     "split_strict": {
+      "odd": {
+       "n": 45,
+       "recall": 0.667,
+       "lift": 18.46
+      },
+      "even": {
+       "n": 45,
+       "recall": 0.578,
+       "lift": 14.95
+      }
+     }
+    },
+    "sag+culvert": {
+     "strict": {
+      "flagged_share": 0.0079,
+      "n_flagged": 358,
+      "all": {
+       "n": 90,
+       "recall": 0.356,
+       "random_recall": 0.012,
+       "lift_naive": 44.79,
+       "lift": 28.71
+      },
+      "flood_closure": {
+       "n": 30,
+       "recall": 0.4,
+       "random_recall": 0.014,
+       "lift_naive": 50.39,
+       "lift": 28.14
+      },
+      "culvert_washout": {
+       "n": 43,
+       "recall": 0.372,
+       "random_recall": 0.01,
+       "lift_naive": 46.87,
+       "lift": 35.46
+      },
+      "other_damage": {
+       "n": 17,
+       "recall": 0.235,
+       "random_recall": 0.014,
+       "lift_naive": 29.64,
+       "lift": 16.88
+      }
+     },
+     "loose": {
+      "flagged_share": 0.0079,
+      "n_flagged": 358,
+      "all": {
+       "n": 91,
+       "recall": 0.736,
+       "random_recall": 0.094,
+       "lift_naive": 92.75,
+       "lift": 7.79
+      },
+      "flood_closure": {
+       "n": 31,
+       "recall": 0.71,
+       "random_recall": 0.112,
+       "lift_naive": 89.4,
+       "lift": 6.33
+      },
+      "culvert_washout": {
+       "n": 43,
+       "recall": 0.814,
+       "random_recall": 0.082,
+       "lift_naive": 102.54,
+       "lift": 9.94
+      },
+      "other_damage": {
+       "n": 17,
+       "recall": 0.588,
+       "random_recall": 0.094,
+       "lift_naive": 74.1,
+       "lift": 6.25
+      }
+     },
+     "split_strict": {
+      "odd": {
+       "n": 45,
+       "recall": 0.4,
+       "lift": 33.47
+      },
+      "even": {
+       "n": 45,
+       "recall": 0.311,
+       "lift": 24.27
+      }
+     }
+    },
+    "depth+edge+culvert": {
+     "strict": {
+      "flagged_share": 0.0097,
+      "n_flagged": 437,
+      "all": {
+       "n": 90,
+       "recall": 0.489,
+       "random_recall": 0.015,
+       "lift_naive": 50.45,
+       "lift": 32.37
+      },
+      "flood_closure": {
+       "n": 30,
+       "recall": 0.6,
+       "random_recall": 0.017,
+       "lift_naive": 61.92,
+       "lift": 34.62
+      },
+      "culvert_washout": {
+       "n": 43,
+       "recall": 0.488,
+       "random_recall": 0.013,
+       "lift_naive": 50.4,
+       "lift": 38.16
+      },
+      "other_damage": {
+       "n": 17,
+       "recall": 0.294,
+       "random_recall": 0.017,
+       "lift_naive": 30.35,
+       "lift": 17.3
+      }
+     },
+     "loose": {
+      "flagged_share": 0.0097,
+      "n_flagged": 437,
+      "all": {
+       "n": 91,
+       "recall": 0.879,
+       "random_recall": 0.113,
+       "lift_naive": 90.73,
+       "lift": 7.75
+      },
+      "flood_closure": {
+       "n": 31,
+       "recall": 0.903,
+       "random_recall": 0.134,
+       "lift_naive": 93.21,
+       "lift": 6.75
+      },
+      "culvert_washout": {
+       "n": 43,
+       "recall": 0.93,
+       "random_recall": 0.099,
+       "lift_naive": 96.0,
+       "lift": 9.43
+      },
+      "other_damage": {
+       "n": 17,
+       "recall": 0.706,
+       "random_recall": 0.113,
+       "lift_naive": 72.85,
+       "lift": 6.22
+      }
+     },
+     "split_strict": {
+      "odd": {
+       "n": 45,
+       "recall": 0.533,
+       "lift": 36.59
+      },
+      "even": {
+       "n": 45,
+       "recall": 0.444,
+       "lift": 28.44
+      }
+     }
+    },
+    "overtop+edge+culvert": {
+     "strict": {
+      "flagged_share": 0.019,
+      "n_flagged": 859,
+      "all": {
+       "n": 90,
+       "recall": 0.611,
+       "random_recall": 0.03,
+       "lift_naive": 32.08,
+       "lift": 20.69
+      },
+      "flood_closure": {
+       "n": 30,
+       "recall": 0.7,
+       "random_recall": 0.034,
+       "lift_naive": 36.75,
+       "lift": 20.68
+      },
+      "culvert_washout": {
+       "n": 43,
+       "recall": 0.628,
+       "random_recall": 0.025,
+       "lift_naive": 32.97,
+       "lift": 25.04
+      },
+      "other_damage": {
+       "n": 17,
+       "recall": 0.412,
+       "random_recall": 0.033,
+       "lift_naive": 21.62,
+       "lift": 12.39
+      }
+     },
+     "loose": {
+      "flagged_share": 0.019,
+      "n_flagged": 859,
+      "all": {
+       "n": 91,
+       "recall": 0.912,
+       "random_recall": 0.205,
+       "lift_naive": 47.89,
+       "lift": 4.45
+      },
+      "flood_closure": {
+       "n": 31,
+       "recall": 0.968,
+       "random_recall": 0.236,
+       "lift_naive": 50.81,
+       "lift": 4.1
+      },
+      "culvert_washout": {
+       "n": 43,
+       "recall": 0.953,
+       "random_recall": 0.181,
+       "lift_naive": 50.06,
+       "lift": 5.26
+      },
+      "other_damage": {
+       "n": 17,
+       "recall": 0.706,
+       "random_recall": 0.208,
+       "lift_naive": 37.06,
+       "lift": 3.39
+      }
+     },
+     "split_strict": {
+      "odd": {
+       "n": 45,
+       "recall": 0.644,
+       "lift": 22.59
+      },
+      "even": {
+       "n": 45,
+       "recall": 0.578,
+       "lift": 18.91
+      }
+     }
+    }
+   },
+   "applied": "depth",
+   "sites": [
+    {
+     "id": "L001",
+     "type": "flooded",
+     "name": "Exchange St (66-72 Exchange St) flooding",
+     "road": "Exchange Street",
+     "n_segments": 3,
+     "depth_m": 1.35,
+     "freeboard_m": -0.98,
+     "dv_m2s": 1.11,
+     "peak_speed_ms": 2.51,
+     "p_depth": 1.0,
+     "p_freeboard": 1.0,
+     "p_fastwater": 1.0,
+     "p_culvert": 0.997,
+     "p_sag": 0.0,
+     "p_edge": 0.997,
+     "hit": [
+      "depth",
+      "overtop",
+      "freeboard",
+      "fastwater",
+      "both",
+      "sag",
+      "depth+edge",
+      "overtop+edge",
+      "depth+culvert",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "fastwater+culvert",
+      "both+culvert",
+      "sag+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L003",
+     "type": "flooded",
+     "name": "Merriam Ave after Blossom St",
+     "road": "Merriam Avenue",
+     "n_segments": 2,
+     "depth_m": 0.18,
+     "freeboard_m": -0.26,
+     "dv_m2s": 0.06,
+     "peak_speed_ms": 0.49,
+     "p_depth": 0.115,
+     "p_freeboard": 1.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.242,
+     "hit": [
+      "overtop",
+      "freeboard",
+      "both",
+      "overtop+edge",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "both+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L004",
+     "type": "impassable",
+     "name": "Graham St flooded and impassable",
+     "road": "Graham Street",
+     "n_segments": 2,
+     "depth_m": 0.66,
+     "freeboard_m": -0.2,
+     "dv_m2s": 0.03,
+     "peak_speed_ms": 1.07,
+     "p_depth": 1.0,
+     "p_freeboard": 1.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.002,
+     "hit": [
+      "depth",
+      "overtop",
+      "freeboard",
+      "fastwater",
+      "both",
+      "sag",
+      "depth+edge",
+      "overtop+edge",
+      "depth+culvert",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "fastwater+culvert",
+      "both+culvert",
+      "sag+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L005",
+     "type": "flooded",
+     "name": "Route 2 eastbound in Fitchburg flooded headlight deep",
+     "road": "Route 2",
+     "n_segments": 1,
+     "depth_m": 0.01,
+     "freeboard_m": 1.75,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.43,
+     "p_depth": 0.002,
+     "p_freeboard": 0.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.0,
+     "hit": []
+    },
+    {
+     "id": "L006",
+     "type": "flooded",
+     "name": "River St bridge (Rte 2A/31) over North Nashua River, car stuck",
+     "road": "River Street",
+     "n_segments": 1,
+     "depth_m": 0.02,
+     "freeboard_m": 1.32,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.45,
+     "p_depth": 0.003,
+     "p_freeboard": 0.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.0,
+     "hit": []
+    },
+    {
+     "id": "L007",
+     "type": "flooded",
+     "name": "JC Penney parking lot off Sack Blvd",
+     "road": "Sack Boulevard",
+     "n_segments": 1,
+     "depth_m": 0.38,
+     "freeboard_m": -0.32,
+     "dv_m2s": 0.06,
+     "peak_speed_ms": 0.21,
+     "p_depth": 0.802,
+     "p_freeboard": 1.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.001,
+     "hit": [
+      "depth",
+      "overtop",
+      "freeboard",
+      "fastwater",
+      "both",
+      "sag",
+      "depth+edge",
+      "overtop+edge",
+      "depth+culvert",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "fastwater+culvert",
+      "both+culvert",
+      "sag+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L008",
+     "type": "impassable",
+     "name": "West St between Washington St and Blossom St",
+     "road": "West Street",
+     "n_segments": 1,
+     "depth_m": 0.22,
+     "freeboard_m": -0.41,
+     "dv_m2s": 0.18,
+     "peak_speed_ms": 0.67,
+     "p_depth": 0.215,
+     "p_freeboard": 1.0,
+     "p_fastwater": 0.064,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.362,
+     "hit": [
+      "overtop",
+      "freeboard",
+      "both",
+      "overtop+edge",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "both+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L009",
+     "type": "impassable",
+     "name": "Route 2 eastbound at Exit 99 (Route 12 interchange)",
+     "road": "Route 2",
+     "n_segments": 4,
+     "depth_m": 0.59,
+     "freeboard_m": -0.6,
+     "dv_m2s": 0.12,
+     "peak_speed_ms": 0.57,
+     "p_depth": 0.998,
+     "p_freeboard": 1.0,
+     "p_fastwater": 0.005,
+     "p_culvert": 0.0,
+     "p_sag": 1.0,
+     "p_edge": 0.186,
+     "hit": [
+      "depth",
+      "overtop",
+      "freeboard",
+      "fastwater",
+      "both",
+      "sag",
+      "depth+edge",
+      "overtop+edge",
+      "depth+culvert",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "fastwater+culvert",
+      "both+culvert",
+      "sag+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L010",
+     "type": "flooded",
+     "name": "722 River St area, car stuck",
+     "road": "River Street",
+     "n_segments": 1,
+     "depth_m": 0.04,
+     "freeboard_m": -0.29,
+     "dv_m2s": 0.01,
+     "peak_speed_ms": 1.47,
+     "p_depth": 0.005,
+     "p_freeboard": 1.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.688,
+     "hit": [
+      "overtop",
+      "freeboard",
+      "both",
+      "depth+edge",
+      "overtop+edge",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "both+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L011",
+     "type": "impassable",
+     "name": "Adams St flooded and impassable",
+     "road": "Adams Street",
+     "n_segments": 1,
+     "depth_m": 1.5,
+     "freeboard_m": -0.52,
+     "dv_m2s": 0.29,
+     "peak_speed_ms": 0.58,
+     "p_depth": 1.0,
+     "p_freeboard": 1.0,
+     "p_fastwater": 0.468,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.142,
+     "hit": [
+      "depth",
+      "overtop",
+      "freeboard",
+      "fastwater",
+      "both",
+      "sag",
+      "depth+edge",
+      "overtop+edge",
+      "depth+culvert",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "fastwater+culvert",
+      "both+culvert",
+      "sag+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L012",
+     "type": "washout",
+     "name": "Lawton Road washed out",
+     "road": "Lawton Road",
+     "n_segments": 1,
+     "depth_m": 0.06,
+     "freeboard_m": null,
+     "dv_m2s": 0.04,
+     "peak_speed_ms": 1.01,
+     "p_depth": 0.008,
+     "p_freeboard": 0.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.627,
+     "hit": [
+      "depth+edge",
+      "overtop+edge",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L013",
+     "type": "flooded",
+     "name": "Mall at Whitney Field parking lot (Commercial Rd)",
+     "road": "Commercial Road",
+     "n_segments": 1,
+     "depth_m": 1.64,
+     "freeboard_m": -0.21,
+     "dv_m2s": 0.06,
+     "peak_speed_ms": 0.74,
+     "p_depth": 1.0,
+     "p_freeboard": 1.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.052,
+     "hit": [
+      "depth",
+      "overtop",
+      "freeboard",
+      "fastwater",
+      "both",
+      "sag",
+      "depth+edge",
+      "overtop+edge",
+      "depth+culvert",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "fastwater+culvert",
+      "both+culvert",
+      "sag+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L014",
+     "type": "flooded",
+     "name": "Spruce St (40 Spruce St) flooding, evacuations",
+     "road": "Spruce Street",
+     "n_segments": 1,
+     "depth_m": 0.08,
+     "freeboard_m": 2.09,
+     "dv_m2s": 0.01,
+     "peak_speed_ms": 0.4,
+     "p_depth": 0.014,
+     "p_freeboard": 0.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.022,
+     "hit": []
+    },
+    {
+     "id": "L015",
+     "type": "culvert_failure",
+     "name": "Pleasant St culvert at Colburn St washout",
+     "road": "Pleasant Street",
+     "n_segments": 1,
+     "depth_m": 0.75,
+     "freeboard_m": 1.0,
+     "dv_m2s": 0.03,
+     "peak_speed_ms": 0.63,
+     "p_depth": 1.0,
+     "p_freeboard": 0.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.01,
+     "hit": [
+      "depth",
+      "overtop",
+      "freeboard",
+      "fastwater",
+      "both",
+      "sag",
+      "depth+edge",
+      "overtop+edge",
+      "depth+culvert",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "fastwater+culvert",
+      "both+culvert",
+      "sag+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L016",
+     "type": "closed",
+     "name": "Downtown Leominster access shut down",
+     "road": "Route 12 (Main St/Central St)",
+     "n_segments": 3,
+     "depth_m": 0.22,
+     "freeboard_m": -0.41,
+     "dv_m2s": 0.18,
+     "peak_speed_ms": 0.67,
+     "p_depth": 0.215,
+     "p_freeboard": 1.0,
+     "p_fastwater": 0.064,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.362,
+     "hit": [
+      "overtop",
+      "freeboard",
+      "both",
+      "overtop+edge",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "both+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L017",
+     "type": "impassable",
+     "name": "Nashua St at Main St (Route 13)",
+     "road": "Nashua Street",
+     "n_segments": 2,
+     "depth_m": 0.17,
+     "freeboard_m": -0.7,
+     "dv_m2s": 0.12,
+     "peak_speed_ms": 1.36,
+     "p_depth": 0.093,
+     "p_freeboard": 1.0,
+     "p_fastwater": 0.004,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.525,
+     "hit": [
+      "overtop",
+      "freeboard",
+      "both",
+      "depth+edge",
+      "overtop+edge",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "both+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L018",
+     "type": "closed",
+     "name": "Route 2 near Route 12 and rail trail closed",
+     "road": "Route 2",
+     "n_segments": 4,
+     "depth_m": 0.59,
+     "freeboard_m": -0.6,
+     "dv_m2s": 0.12,
+     "peak_speed_ms": 0.57,
+     "p_depth": 0.998,
+     "p_freeboard": 1.0,
+     "p_fastwater": 0.005,
+     "p_culvert": 0.0,
+     "p_sag": 1.0,
+     "p_edge": 0.186,
+     "hit": [
+      "depth",
+      "overtop",
+      "freeboard",
+      "fastwater",
+      "both",
+      "sag",
+      "depth+edge",
+      "overtop+edge",
+      "depth+culvert",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "fastwater+culvert",
+      "both+culvert",
+      "sag+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L019",
+     "type": "washout",
+     "name": "Pleasant St at Pond St sinkhole/road washout",
+     "road": "Pleasant Street",
+     "n_segments": 2,
+     "depth_m": 0.75,
+     "freeboard_m": 1.0,
+     "dv_m2s": 0.03,
+     "peak_speed_ms": 1.26,
+     "p_depth": 1.0,
+     "p_freeboard": 0.0,
+     "p_fastwater": 0.078,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.012,
+     "hit": [
+      "depth",
+      "overtop",
+      "freeboard",
+      "fastwater",
+      "both",
+      "sag",
+      "depth+edge",
+      "overtop+edge",
+      "depth+culvert",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "fastwater+culvert",
+      "both+culvert",
+      "sag+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L020",
+     "type": "other_damage",
+     "name": "Brooks Pond Dam collapse (west of Route 12)",
+     "road": "Brooks Pond Road",
+     "n_segments": 3,
+     "depth_m": 0.08,
+     "freeboard_m": 0.03,
+     "dv_m2s": 0.02,
+     "peak_speed_ms": 0.43,
+     "p_depth": 0.013,
+     "p_freeboard": 0.962,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.073,
+     "hit": [
+      "freeboard",
+      "both",
+      "freeboard+culvert",
+      "both+culvert"
+     ]
+    },
+    {
+     "id": "L021",
+     "type": "other_damage",
+     "name": "Route 117 (Lancaster St) road buckled near Fall Brook",
+     "road": "Route 117",
+     "n_segments": 3,
+     "depth_m": 1.17,
+     "freeboard_m": -0.11,
+     "dv_m2s": 0.04,
+     "peak_speed_ms": 1.62,
+     "p_depth": 1.0,
+     "p_freeboard": 0.997,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.538,
+     "hit": [
+      "depth",
+      "overtop",
+      "freeboard",
+      "fastwater",
+      "both",
+      "sag",
+      "depth+edge",
+      "overtop+edge",
+      "depth+culvert",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "fastwater+culvert",
+      "both+culvert",
+      "sag+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L022",
+     "type": "washout",
+     "name": "East Princeton Road washout",
+     "road": "East Princeton Road",
+     "n_segments": 3,
+     "depth_m": 0.01,
+     "freeboard_m": 3.66,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.27,
+     "p_depth": 0.002,
+     "p_freeboard": 0.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.0,
+     "hit": []
+    },
+    {
+     "id": "L023",
+     "type": "impassable",
+     "name": "Boyle Place boat rescues",
+     "road": "Boyle Place",
+     "n_segments": 3,
+     "depth_m": 0.58,
+     "freeboard_m": -0.7,
+     "dv_m2s": 0.28,
+     "peak_speed_ms": 0.63,
+     "p_depth": 0.998,
+     "p_freeboard": 1.0,
+     "p_fastwater": 0.441,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.252,
+     "hit": [
+      "depth",
+      "overtop",
+      "freeboard",
+      "fastwater",
+      "both",
+      "sag",
+      "depth+edge",
+      "overtop+edge",
+      "depth+culvert",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "fastwater+culvert",
+      "both+culvert",
+      "sag+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L024",
+     "type": "washout",
+     "name": "Route 31 in East Princeton washed out",
+     "road": "Route 31",
+     "n_segments": 5,
+     "depth_m": 0.01,
+     "freeboard_m": -0.0,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.27,
+     "p_depth": 0.002,
+     "p_freeboard": 0.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.0,
+     "hit": []
+    },
+    {
+     "id": "L025",
+     "type": "flooded",
+     "name": "Elliott Road flooded at culvert",
+     "road": "Elliott Road",
+     "n_segments": 1,
+     "depth_m": 0.02,
+     "freeboard_m": null,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.63,
+     "p_depth": 0.002,
+     "p_freeboard": 0.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.0,
+     "hit": []
+    },
+    {
+     "id": "L026",
+     "type": "flooded",
+     "name": "Beaman Road (72 Beaman Rd) car stuck in flood",
+     "road": "Beaman Road",
+     "n_segments": 1,
+     "depth_m": 0.08,
+     "freeboard_m": 0.51,
+     "dv_m2s": 0.05,
+     "peak_speed_ms": 1.0,
+     "p_depth": 0.014,
+     "p_freeboard": 0.084,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.318,
+     "hit": []
+    },
+    {
+     "id": "L027",
+     "type": "flooded",
+     "name": "Main St and Pleasant St flooding with rescues",
+     "road": "Route 12 (Main St)",
+     "n_segments": 3,
+     "depth_m": 0.46,
+     "freeboard_m": -0.7,
+     "dv_m2s": 0.28,
+     "peak_speed_ms": 0.63,
+     "p_depth": 0.941,
+     "p_freeboard": 1.0,
+     "p_fastwater": 0.441,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.252,
+     "hit": [
+      "depth",
+      "overtop",
+      "freeboard",
+      "fastwater",
+      "both",
+      "sag",
+      "depth+edge",
+      "overtop+edge",
+      "depth+culvert",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "fastwater+culvert",
+      "both+culvert",
+      "sag+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L028",
+     "type": "flooded",
+     "name": "Central St (Route 12) downtown business district flooded",
+     "road": "Route 12 (Central St)",
+     "n_segments": 3,
+     "depth_m": 0.13,
+     "freeboard_m": -0.0,
+     "dv_m2s": 0.01,
+     "peak_speed_ms": 0.16,
+     "p_depth": 0.046,
+     "p_freeboard": 0.247,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.0,
+     "hit": []
+    },
+    {
+     "id": "L029",
+     "type": "flooded",
+     "name": "Lancaster St (Route 117) flooded during storm",
+     "road": "Lancaster Street (Route 117)",
+     "n_segments": 1,
+     "depth_m": 1.17,
+     "freeboard_m": -0.11,
+     "dv_m2s": 0.04,
+     "peak_speed_ms": 1.62,
+     "p_depth": 1.0,
+     "p_freeboard": 0.997,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.487,
+     "hit": [
+      "depth",
+      "overtop",
+      "freeboard",
+      "fastwater",
+      "both",
+      "sag",
+      "depth+edge",
+      "overtop+edge",
+      "depth+culvert",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "fastwater+culvert",
+      "both+culvert",
+      "sag+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L030",
+     "type": "sinkhole",
+     "name": "Route 13 (Main St) at North Nashua River: sinkhole at Durand dealership",
+     "road": "Route 13 (Main Street)",
+     "n_segments": 1,
+     "depth_m": 0.17,
+     "freeboard_m": -0.7,
+     "dv_m2s": 0.12,
+     "peak_speed_ms": 1.36,
+     "p_depth": 0.093,
+     "p_freeboard": 1.0,
+     "p_fastwater": 0.004,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.525,
+     "hit": [
+      "overtop",
+      "freeboard",
+      "both",
+      "depth+edge",
+      "overtop+edge",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "both+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L031",
+     "type": "closed",
+     "name": "Route 13 bridge closed (26,000 vehicles/day)",
+     "road": "Route 13 (Main Street)",
+     "n_segments": 1,
+     "depth_m": 0.17,
+     "freeboard_m": -0.7,
+     "dv_m2s": 0.12,
+     "peak_speed_ms": 1.36,
+     "p_depth": 0.093,
+     "p_freeboard": 1.0,
+     "p_fastwater": 0.004,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.525,
+     "hit": [
+      "overtop",
+      "freeboard",
+      "both",
+      "depth+edge",
+      "overtop+edge",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "both+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L032",
+     "type": "impassable",
+     "name": "Hamilton St blocked by railroad-embankment debris",
+     "road": "Hamilton Street",
+     "n_segments": 1,
+     "depth_m": 0.17,
+     "freeboard_m": -0.7,
+     "dv_m2s": 0.12,
+     "peak_speed_ms": 1.36,
+     "p_depth": 0.093,
+     "p_freeboard": 1.0,
+     "p_fastwater": 0.004,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.525,
+     "hit": [
+      "overtop",
+      "freeboard",
+      "both",
+      "depth+edge",
+      "overtop+edge",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "both+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L033",
+     "type": "closed",
+     "name": "Main St & Hamilton St closed",
+     "road": "Route 13 (Main Street)",
+     "n_segments": 1,
+     "depth_m": 0.17,
+     "freeboard_m": -0.7,
+     "dv_m2s": 0.12,
+     "peak_speed_ms": 1.36,
+     "p_depth": 0.093,
+     "p_freeboard": 1.0,
+     "p_fastwater": 0.004,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.525,
+     "hit": [
+      "overtop",
+      "freeboard",
+      "both",
+      "depth+edge",
+      "overtop+edge",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "both+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L034",
+     "type": "sinkhole",
+     "name": "McKay St & Washington St sinkhole",
+     "road": "McKay Street",
+     "n_segments": 2,
+     "depth_m": 0.41,
+     "freeboard_m": -1.26,
+     "dv_m2s": 0.47,
+     "peak_speed_ms": 1.19,
+     "p_depth": 0.867,
+     "p_freeboard": 1.0,
+     "p_fastwater": 0.9,
+     "p_culvert": 0.0,
+     "p_sag": 0.046,
+     "p_edge": 0.647,
+     "hit": [
+      "depth",
+      "overtop",
+      "freeboard",
+      "fastwater",
+      "both",
+      "sag",
+      "depth+edge",
+      "overtop+edge",
+      "depth+culvert",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "fastwater+culvert",
+      "both+culvert",
+      "sag+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L035",
+     "type": "other_damage",
+     "name": "Arlington St & Notre Dame St down to one lane",
+     "road": "Arlington Street",
+     "n_segments": 1,
+     "depth_m": 0.1,
+     "freeboard_m": -0.33,
+     "dv_m2s": 0.06,
+     "peak_speed_ms": 0.76,
+     "p_depth": 0.023,
+     "p_freeboard": 1.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.349,
+     "hit": [
+      "overtop",
+      "freeboard",
+      "both",
+      "overtop+edge",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "both+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L036",
+     "type": "closed",
+     "name": "Exchange St & Colonial Dr closed",
+     "road": "Exchange Street",
+     "n_segments": 1,
+     "depth_m": 1.13,
+     "freeboard_m": -0.98,
+     "dv_m2s": 1.11,
+     "peak_speed_ms": 2.51,
+     "p_depth": 1.0,
+     "p_freeboard": 1.0,
+     "p_fastwater": 1.0,
+     "p_culvert": 0.997,
+     "p_sag": 0.0,
+     "p_edge": 0.997,
+     "hit": [
+      "depth",
+      "overtop",
+      "freeboard",
+      "fastwater",
+      "both",
+      "sag",
+      "depth+edge",
+      "overtop+edge",
+      "depth+culvert",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "fastwater+culvert",
+      "both+culvert",
+      "sag+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L038",
+     "type": "closed",
+     "name": "Mechanic St & Water St closed",
+     "road": "Mechanic Street",
+     "n_segments": 2,
+     "depth_m": 0.08,
+     "freeboard_m": 2.09,
+     "dv_m2s": 0.02,
+     "peak_speed_ms": 0.57,
+     "p_depth": 0.014,
+     "p_freeboard": 0.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.022,
+     "hit": []
+    },
+    {
+     "id": "L039",
+     "type": "closed",
+     "name": "North Main St (Route 12) & Priest St closed",
+     "road": "Route 12 (North Main Street)",
+     "n_segments": 2,
+     "depth_m": 0.09,
+     "freeboard_m": 0.06,
+     "dv_m2s": 0.03,
+     "peak_speed_ms": 0.67,
+     "p_depth": 0.017,
+     "p_freeboard": 0.946,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.012,
+     "hit": [
+      "freeboard",
+      "both",
+      "freeboard+culvert",
+      "both+culvert"
+     ]
+    },
+    {
+     "id": "L040",
+     "type": "closed",
+     "name": "Pleasant St & Pond St closed",
+     "road": "Pleasant Street",
+     "n_segments": 2,
+     "depth_m": 0.75,
+     "freeboard_m": 1.0,
+     "dv_m2s": 0.03,
+     "peak_speed_ms": 1.26,
+     "p_depth": 1.0,
+     "p_freeboard": 0.0,
+     "p_fastwater": 0.078,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.012,
+     "hit": [
+      "depth",
+      "overtop",
+      "freeboard",
+      "fastwater",
+      "both",
+      "sag",
+      "depth+edge",
+      "overtop+edge",
+      "depth+culvert",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "fastwater+culvert",
+      "both+culvert",
+      "sag+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L041",
+     "type": "closed",
+     "name": "Wachusett St & Elm St closed",
+     "road": "Wachusett Street",
+     "n_segments": 3,
+     "depth_m": 0.29,
+     "freeboard_m": -0.43,
+     "dv_m2s": 0.23,
+     "peak_speed_ms": 1.03,
+     "p_depth": 0.468,
+     "p_freeboard": 1.0,
+     "p_fastwater": 0.207,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.305,
+     "hit": [
+      "overtop",
+      "freeboard",
+      "fastwater",
+      "both",
+      "depth+edge",
+      "overtop+edge",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "fastwater+culvert",
+      "both+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L042",
+     "type": "closed",
+     "name": "Marguerite Ave & Central St (Route 12) closed",
+     "road": "Marguerite Avenue",
+     "n_segments": 1,
+     "depth_m": 0.05,
+     "freeboard_m": 0.39,
+     "dv_m2s": 0.01,
+     "peak_speed_ms": 0.29,
+     "p_depth": 0.007,
+     "p_freeboard": 0.266,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.043,
+     "hit": []
+    },
+    {
+     "id": "L043",
+     "type": "washout",
+     "name": "Lancaster St (Route 117) washout, Malburn St to Sage Ave (CDBG-DR: Lancaster St., Malburn St. to Sage Ave)",
+     "road": "Lancaster Street (Route 117)",
+     "n_segments": 1,
+     "depth_m": 1.17,
+     "freeboard_m": -0.11,
+     "dv_m2s": 0.04,
+     "peak_speed_ms": 1.62,
+     "p_depth": 1.0,
+     "p_freeboard": 0.997,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.487,
+     "hit": [
+      "depth",
+      "overtop",
+      "freeboard",
+      "fastwater",
+      "both",
+      "sag",
+      "depth+edge",
+      "overtop+edge",
+      "depth+culvert",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "fastwater+culvert",
+      "both+culvert",
+      "sag+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L044",
+     "type": "bridge_damage",
+     "name": "Mechanic Street Bridge: sidewalk slab and wingwall failed (Monoosnoc Brook)",
+     "road": "Mechanic Street",
+     "n_segments": 2,
+     "depth_m": 0.08,
+     "freeboard_m": 2.09,
+     "dv_m2s": 0.02,
+     "peak_speed_ms": 0.57,
+     "p_depth": 0.014,
+     "p_freeboard": 0.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.022,
+     "hit": []
+    },
+    {
+     "id": "L045",
+     "type": "sinkhole",
+     "name": "Mechanic St sinkhole outside Brady's Restaurant",
+     "road": "Mechanic Street",
+     "n_segments": 2,
+     "depth_m": 0.08,
+     "freeboard_m": 2.09,
+     "dv_m2s": 0.02,
+     "peak_speed_ms": 0.57,
+     "p_depth": 0.014,
+     "p_freeboard": 0.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.022,
+     "hit": []
+    },
+    {
+     "id": "L046",
+     "type": "bridge_damage",
+     "name": "Exchange St bridge to three homes washed away (183 Exchange St)",
+     "road": "Exchange Street",
+     "n_segments": 1,
+     "depth_m": 1.13,
+     "freeboard_m": -0.98,
+     "dv_m2s": 1.11,
+     "peak_speed_ms": 2.51,
+     "p_depth": 1.0,
+     "p_freeboard": 1.0,
+     "p_fastwater": 1.0,
+     "p_culvert": 0.997,
+     "p_sag": 0.0,
+     "p_edge": 0.997,
+     "hit": [
+      "depth",
+      "overtop",
+      "freeboard",
+      "fastwater",
+      "both",
+      "sag",
+      "depth+edge",
+      "overtop+edge",
+      "depth+culvert",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "fastwater+culvert",
+      "both+culvert",
+      "sag+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L047",
+     "type": "washout",
+     "name": "Chestnut St section swept away / sinkhole",
+     "road": "Chestnut Street",
+     "n_segments": 1,
+     "depth_m": 0.17,
+     "freeboard_m": 0.84,
+     "dv_m2s": 0.18,
+     "peak_speed_ms": 1.18,
+     "p_depth": 0.1,
+     "p_freeboard": 0.0,
+     "p_fastwater": 0.063,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.512,
+     "hit": [
+      "depth+edge",
+      "overtop+edge",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L048",
+     "type": "other_damage",
+     "name": "509-525 Main Street Drainage",
+     "road": "Main Street",
+     "n_segments": 3,
+     "depth_m": 0.03,
+     "freeboard_m": 1.14,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.74,
+     "p_depth": 0.004,
+     "p_freeboard": 0.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.0,
+     "hit": []
+    },
+    {
+     "id": "L049",
+     "type": "culvert_failure",
+     "name": "Anthony Road Culvert",
+     "road": "Anthony Road",
+     "n_segments": 2,
+     "depth_m": 0.07,
+     "freeboard_m": 1.47,
+     "dv_m2s": 0.03,
+     "peak_speed_ms": 0.84,
+     "p_depth": 0.01,
+     "p_freeboard": 0.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.374,
+     "hit": []
+    },
+    {
+     "id": "L050",
+     "type": "culvert_failure",
+     "name": "Arlington Street Culvert",
+     "road": "Arlington Street",
+     "n_segments": 1,
+     "depth_m": 0.1,
+     "freeboard_m": -0.33,
+     "dv_m2s": 0.06,
+     "peak_speed_ms": 0.76,
+     "p_depth": 0.023,
+     "p_freeboard": 1.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.349,
+     "hit": [
+      "overtop",
+      "freeboard",
+      "both",
+      "overtop+edge",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "both+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L051",
+     "type": "culvert_failure",
+     "name": "Ash Street Culvert",
+     "road": "Ash Street",
+     "n_segments": 1,
+     "depth_m": 0.09,
+     "freeboard_m": null,
+     "dv_m2s": 0.02,
+     "peak_speed_ms": 0.62,
+     "p_depth": 0.017,
+     "p_freeboard": 0.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.001,
+     "hit": []
+    },
+    {
+     "id": "L052",
+     "type": "other_damage",
+     "name": "Barrett Park Dam",
+     "road": "Colburn Street",
+     "n_segments": 1,
+     "depth_m": 0.1,
+     "freeboard_m": 0.13,
+     "dv_m2s": 0.05,
+     "peak_speed_ms": 0.62,
+     "p_depth": 0.023,
+     "p_freeboard": 0.865,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.287,
+     "hit": [
+      "freeboard",
+      "both",
+      "freeboard+culvert",
+      "both+culvert"
+     ]
+    },
+    {
+     "id": "L053",
+     "type": "culvert_failure",
+     "name": "Birch Street Culvert",
+     "road": "Birch Street",
+     "n_segments": 1,
+     "depth_m": 0.11,
+     "freeboard_m": -1.44,
+     "dv_m2s": 0.08,
+     "peak_speed_ms": 1.12,
+     "p_depth": 0.026,
+     "p_freeboard": 1.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.476,
+     "hit": [
+      "overtop",
+      "freeboard",
+      "both",
+      "overtop+edge",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "both+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L054",
+     "type": "culvert_failure",
+     "name": "Birchcroft St Culvert",
+     "road": "Birchcroft Road",
+     "n_segments": 1,
+     "depth_m": 0.06,
+     "freeboard_m": null,
+     "dv_m2s": 0.01,
+     "peak_speed_ms": 0.43,
+     "p_depth": 0.008,
+     "p_freeboard": 0.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.0,
+     "hit": []
+    },
+    {
+     "id": "L055",
+     "type": "other_damage",
+     "name": "Colburn St Drain",
+     "road": "Colburn Street",
+     "n_segments": 1,
+     "depth_m": 0.1,
+     "freeboard_m": 0.13,
+     "dv_m2s": 0.05,
+     "peak_speed_ms": 0.62,
+     "p_depth": 0.023,
+     "p_freeboard": 0.865,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.287,
+     "hit": [
+      "freeboard",
+      "both",
+      "freeboard+culvert",
+      "both+culvert"
+     ]
+    },
+    {
+     "id": "L056",
+     "type": "culvert_failure",
+     "name": "Decicco Drive Culvert",
+     "road": "Decicco Drive",
+     "n_segments": 1,
+     "depth_m": 0.99,
+     "freeboard_m": -0.47,
+     "dv_m2s": 0.09,
+     "peak_speed_ms": 0.5,
+     "p_depth": 1.0,
+     "p_freeboard": 1.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 1.0,
+     "p_sag": 0.0,
+     "p_edge": 0.066,
+     "hit": [
+      "depth",
+      "overtop",
+      "freeboard",
+      "fastwater",
+      "both",
+      "sag",
+      "depth+edge",
+      "overtop+edge",
+      "depth+culvert",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "fastwater+culvert",
+      "both+culvert",
+      "sag+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L058",
+     "type": "other_damage",
+     "name": "Elm St Haynes Brook",
+     "road": "Elm Street",
+     "n_segments": 1,
+     "depth_m": 0.43,
+     "freeboard_m": -1.09,
+     "dv_m2s": 0.09,
+     "peak_speed_ms": 1.17,
+     "p_depth": 0.9,
+     "p_freeboard": 1.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.475,
+     "hit": [
+      "depth",
+      "overtop",
+      "freeboard",
+      "fastwater",
+      "both",
+      "sag",
+      "depth+edge",
+      "overtop+edge",
+      "depth+culvert",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "fastwater+culvert",
+      "both+culvert",
+      "sag+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L059",
+     "type": "culvert_failure",
+     "name": "Elm St Bartlett Pond Tributary",
+     "road": "Elm Street",
+     "n_segments": 1,
+     "depth_m": 0.29,
+     "freeboard_m": -0.43,
+     "dv_m2s": 0.23,
+     "peak_speed_ms": 0.79,
+     "p_depth": 0.468,
+     "p_freeboard": 1.0,
+     "p_fastwater": 0.207,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.305,
+     "hit": [
+      "overtop",
+      "freeboard",
+      "fastwater",
+      "both",
+      "depth+edge",
+      "overtop+edge",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "fastwater+culvert",
+      "both+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L060",
+     "type": "other_damage",
+     "name": "Elm St Diversion Basin",
+     "road": "Elm Street",
+     "n_segments": 1,
+     "depth_m": 0.43,
+     "freeboard_m": -1.09,
+     "dv_m2s": 0.09,
+     "peak_speed_ms": 1.17,
+     "p_depth": 0.9,
+     "p_freeboard": 1.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.475,
+     "hit": [
+      "depth",
+      "overtop",
+      "freeboard",
+      "fastwater",
+      "both",
+      "sag",
+      "depth+edge",
+      "overtop+edge",
+      "depth+culvert",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "fastwater+culvert",
+      "both+culvert",
+      "sag+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L061",
+     "type": "washout",
+     "name": "Elm St Shoulder Washout",
+     "road": "Elm Street",
+     "n_segments": 1,
+     "depth_m": 0.43,
+     "freeboard_m": -1.09,
+     "dv_m2s": 0.09,
+     "peak_speed_ms": 1.17,
+     "p_depth": 0.9,
+     "p_freeboard": 1.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.475,
+     "hit": [
+      "depth",
+      "overtop",
+      "freeboard",
+      "fastwater",
+      "both",
+      "sag",
+      "depth+edge",
+      "overtop+edge",
+      "depth+culvert",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "fastwater+culvert",
+      "both+culvert",
+      "sag+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L062",
+     "type": "culvert_failure",
+     "name": "Exchange St Culvert at Colonial Drive",
+     "road": "Exchange Street",
+     "n_segments": 1,
+     "depth_m": 1.13,
+     "freeboard_m": -0.98,
+     "dv_m2s": 1.11,
+     "peak_speed_ms": 2.51,
+     "p_depth": 1.0,
+     "p_freeboard": 1.0,
+     "p_fastwater": 1.0,
+     "p_culvert": 0.997,
+     "p_sag": 0.0,
+     "p_edge": 0.997,
+     "hit": [
+      "depth",
+      "overtop",
+      "freeboard",
+      "fastwater",
+      "both",
+      "sag",
+      "depth+edge",
+      "overtop+edge",
+      "depth+culvert",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "fastwater+culvert",
+      "both+culvert",
+      "sag+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L063",
+     "type": "culvert_failure",
+     "name": "Granite Street Culvert (249 Granite)",
+     "road": "Granite Street",
+     "n_segments": 1,
+     "depth_m": 0.02,
+     "freeboard_m": 1.6,
+     "dv_m2s": 0.01,
+     "peak_speed_ms": 0.56,
+     "p_depth": 0.003,
+     "p_freeboard": 0.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.002,
+     "hit": []
+    },
+    {
+     "id": "L064",
+     "type": "culvert_failure",
+     "name": "Granite Street Culvert 2 (270 Granite)",
+     "road": "Granite Street",
+     "n_segments": 1,
+     "depth_m": 0.02,
+     "freeboard_m": 1.6,
+     "dv_m2s": 0.01,
+     "peak_speed_ms": 0.56,
+     "p_depth": 0.003,
+     "p_freeboard": 0.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.002,
+     "hit": []
+    },
+    {
+     "id": "L065",
+     "type": "culvert_failure",
+     "name": "Granite Street Twin Culverts (66 Granite St a.k.a Garden Spot)",
+     "road": "Granite Street",
+     "n_segments": 1,
+     "depth_m": 0.02,
+     "freeboard_m": 1.6,
+     "dv_m2s": 0.01,
+     "peak_speed_ms": 0.56,
+     "p_depth": 0.003,
+     "p_freeboard": 0.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.002,
+     "hit": []
+    },
+    {
+     "id": "L066",
+     "type": "other_damage",
+     "name": "43 Granite Street",
+     "road": "Granite Street",
+     "n_segments": 2,
+     "depth_m": 0.65,
+     "freeboard_m": -0.07,
+     "dv_m2s": 0.28,
+     "peak_speed_ms": 0.8,
+     "p_depth": 1.0,
+     "p_freeboard": 0.993,
+     "p_fastwater": 0.407,
+     "p_culvert": 1.0,
+     "p_sag": 0.0,
+     "p_edge": 0.731,
+     "hit": [
+      "depth",
+      "overtop",
+      "freeboard",
+      "fastwater",
+      "both",
+      "sag",
+      "depth+edge",
+      "overtop+edge",
+      "depth+culvert",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "fastwater+culvert",
+      "both+culvert",
+      "sag+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L067",
+     "type": "culvert_failure",
+     "name": "Grant Street Culvert",
+     "road": "Grant Street",
+     "n_segments": 1,
+     "depth_m": 0.02,
+     "freeboard_m": null,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.68,
+     "p_depth": 0.002,
+     "p_freeboard": 0.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.0,
+     "hit": []
+    },
+    {
+     "id": "L068",
+     "type": "other_damage",
+     "name": "Hamilton St Catch basin",
+     "road": "Hamilton Street",
+     "n_segments": 2,
+     "depth_m": 0.17,
+     "freeboard_m": -3.76,
+     "dv_m2s": 0.13,
+     "peak_speed_ms": 0.81,
+     "p_depth": 0.097,
+     "p_freeboard": 1.0,
+     "p_fastwater": 0.011,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.586,
+     "hit": [
+      "overtop",
+      "freeboard",
+      "both",
+      "depth+edge",
+      "overtop+edge",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "both+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L069",
+     "type": "culvert_failure",
+     "name": "Hardy Drive Culvert",
+     "road": "Hardy Drive",
+     "n_segments": 1,
+     "depth_m": 0.54,
+     "freeboard_m": 4.48,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.17,
+     "p_depth": 0.992,
+     "p_freeboard": 0.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 1.0,
+     "p_sag": 0.0,
+     "p_edge": 0.0,
+     "hit": [
+      "depth",
+      "overtop",
+      "freeboard",
+      "fastwater",
+      "both",
+      "sag",
+      "depth+edge",
+      "overtop+edge",
+      "depth+culvert",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "fastwater+culvert",
+      "both+culvert",
+      "sag+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L070",
+     "type": "other_damage",
+     "name": "Imperial Drive Drainage System",
+     "road": "Imperial Drive",
+     "n_segments": 1,
+     "depth_m": 0.03,
+     "freeboard_m": null,
+     "dv_m2s": 0.01,
+     "peak_speed_ms": 0.24,
+     "p_depth": 0.003,
+     "p_freeboard": 0.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.0,
+     "hit": []
+    },
+    {
+     "id": "L071",
+     "type": "culvert_failure",
+     "name": "Judy Drive Culvert",
+     "road": "Judy Drive",
+     "n_segments": 1,
+     "depth_m": 0.11,
+     "freeboard_m": -0.8,
+     "dv_m2s": 0.06,
+     "peak_speed_ms": 0.86,
+     "p_depth": 0.03,
+     "p_freeboard": 1.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.396,
+     "hit": [
+      "overtop",
+      "freeboard",
+      "both",
+      "overtop+edge",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "both+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L072",
+     "type": "bridge_damage",
+     "name": "Lawrence St at Railroad Bridge",
+     "road": "Lawrence Street",
+     "n_segments": 1,
+     "depth_m": 0.03,
+     "freeboard_m": 1.05,
+     "dv_m2s": 0.01,
+     "peak_speed_ms": 0.81,
+     "p_depth": 0.004,
+     "p_freeboard": 0.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.129,
+     "hit": []
+    },
+    {
+     "id": "L073",
+     "type": "other_damage",
+     "name": "Liberty Street Drainage System",
+     "road": "Liberty Street",
+     "n_segments": 3,
+     "depth_m": 0.0,
+     "freeboard_m": null,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 0.19,
+     "p_depth": 0.001,
+     "p_freeboard": 0.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.0,
+     "hit": []
+    },
+    {
+     "id": "L074",
+     "type": "culvert_failure",
+     "name": "Litchfield St Culvert at Railroad",
+     "road": "Litchfield Street",
+     "n_segments": 2,
+     "depth_m": 1.68,
+     "freeboard_m": 0.1,
+     "dv_m2s": 0.02,
+     "peak_speed_ms": 1.1,
+     "p_depth": 1.0,
+     "p_freeboard": 0.905,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.117,
+     "hit": [
+      "depth",
+      "overtop",
+      "freeboard",
+      "fastwater",
+      "both",
+      "sag",
+      "depth+edge",
+      "overtop+edge",
+      "depth+culvert",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "fastwater+culvert",
+      "both+culvert",
+      "sag+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L075",
+     "type": "culvert_failure",
+     "name": "Litchfield St at Wilder Brook",
+     "road": "Litchfield Street",
+     "n_segments": 2,
+     "depth_m": 1.68,
+     "freeboard_m": 0.1,
+     "dv_m2s": 0.02,
+     "peak_speed_ms": 1.1,
+     "p_depth": 1.0,
+     "p_freeboard": 0.905,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.117,
+     "hit": [
+      "depth",
+      "overtop",
+      "freeboard",
+      "fastwater",
+      "both",
+      "sag",
+      "depth+edge",
+      "overtop+edge",
+      "depth+culvert",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "fastwater+culvert",
+      "both+culvert",
+      "sag+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L076",
+     "type": "culvert_failure",
+     "name": "Marguerite Ave Culvert",
+     "road": "Marguerite Avenue",
+     "n_segments": 2,
+     "depth_m": 0.86,
+     "freeboard_m": 0.94,
+     "dv_m2s": 0.01,
+     "peak_speed_ms": 1.45,
+     "p_depth": 1.0,
+     "p_freeboard": 0.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.001,
+     "hit": [
+      "depth",
+      "overtop",
+      "freeboard",
+      "fastwater",
+      "both",
+      "sag",
+      "depth+edge",
+      "overtop+edge",
+      "depth+culvert",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "fastwater+culvert",
+      "both+culvert",
+      "sag+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L077",
+     "type": "other_damage",
+     "name": "Nelson Street Drainage System",
+     "road": "Nelson Street",
+     "n_segments": 2,
+     "depth_m": 0.02,
+     "freeboard_m": null,
+     "dv_m2s": 0.01,
+     "peak_speed_ms": 1.5,
+     "p_depth": 0.003,
+     "p_freeboard": 0.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.031,
+     "hit": []
+    },
+    {
+     "id": "L078",
+     "type": "culvert_failure",
+     "name": "North Street Culvert by 135 North Street",
+     "road": "North Street",
+     "n_segments": 1,
+     "depth_m": 0.19,
+     "freeboard_m": 1.63,
+     "dv_m2s": 0.01,
+     "peak_speed_ms": 1.18,
+     "p_depth": 0.142,
+     "p_freeboard": 0.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.003,
+     "hit": []
+    },
+    {
+     "id": "L079",
+     "type": "other_damage",
+     "name": "Old Farm Road",
+     "road": "Old Farm Road",
+     "n_segments": 1,
+     "depth_m": 0.01,
+     "freeboard_m": null,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 1.46,
+     "p_depth": 0.002,
+     "p_freeboard": 0.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.0,
+     "hit": []
+    },
+    {
+     "id": "L080",
+     "type": "culvert_failure",
+     "name": "Pleasant St Culvert (at Wilder Brook)",
+     "road": "Pleasant Street",
+     "n_segments": 1,
+     "depth_m": 0.06,
+     "freeboard_m": -0.03,
+     "dv_m2s": 0.03,
+     "peak_speed_ms": 0.84,
+     "p_depth": 0.008,
+     "p_freeboard": 0.987,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.356,
+     "hit": [
+      "overtop",
+      "freeboard",
+      "both",
+      "overtop+edge",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "both+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L081",
+     "type": "culvert_failure",
+     "name": "Pleasant St Culvert 2 (at Fall Brook)",
+     "road": "Pleasant Street",
+     "n_segments": 1,
+     "depth_m": 0.03,
+     "freeboard_m": 4.11,
+     "dv_m2s": 0.01,
+     "peak_speed_ms": 1.26,
+     "p_depth": 0.003,
+     "p_freeboard": 0.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.0,
+     "hit": []
+    },
+    {
+     "id": "L082",
+     "type": "other_damage",
+     "name": "Prospect Street - Road Damage",
+     "road": "Prospect Street",
+     "n_segments": 1,
+     "depth_m": 0.06,
+     "freeboard_m": -0.07,
+     "dv_m2s": 0.02,
+     "peak_speed_ms": 0.95,
+     "p_depth": 0.009,
+     "p_freeboard": 0.993,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.402,
+     "hit": [
+      "overtop",
+      "freeboard",
+      "both",
+      "overtop+edge",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "both+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L083",
+     "type": "culvert_failure",
+     "name": "Scenic Drive Culvert",
+     "road": "Scenic Drive",
+     "n_segments": 1,
+     "depth_m": 0.11,
+     "freeboard_m": 0.77,
+     "dv_m2s": 0.04,
+     "peak_speed_ms": 0.62,
+     "p_depth": 0.026,
+     "p_freeboard": 0.001,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.116,
+     "hit": []
+    },
+    {
+     "id": "L084",
+     "type": "culvert_failure",
+     "name": "Slack Brook Road Culvert",
+     "road": "Slack Brook Road",
+     "n_segments": 1,
+     "depth_m": 0.13,
+     "freeboard_m": 0.75,
+     "dv_m2s": 0.12,
+     "peak_speed_ms": 1.18,
+     "p_depth": 0.045,
+     "p_freeboard": 0.001,
+     "p_fastwater": 0.004,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.731,
+     "hit": [
+      "depth+edge",
+      "overtop+edge",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L085",
+     "type": "culvert_failure",
+     "name": "Sylvan Avenue Culvert",
+     "road": "Sylvan Avenue",
+     "n_segments": 1,
+     "depth_m": 0.08,
+     "freeboard_m": -0.55,
+     "dv_m2s": 0.06,
+     "peak_speed_ms": 0.91,
+     "p_depth": 0.015,
+     "p_freeboard": 1.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.423,
+     "hit": [
+      "overtop",
+      "freeboard",
+      "both",
+      "overtop+edge",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "both+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L086",
+     "type": "culvert_failure",
+     "name": "Tisdale Street Culvert",
+     "road": "Tisdale Street",
+     "n_segments": 1,
+     "depth_m": 0.19,
+     "freeboard_m": -0.2,
+     "dv_m2s": 0.01,
+     "peak_speed_ms": 1.53,
+     "p_depth": 0.147,
+     "p_freeboard": 1.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.062,
+     "hit": [
+      "overtop",
+      "freeboard",
+      "both",
+      "overtop+edge",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "both+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L087",
+     "type": "washout",
+     "name": "Wachusett St Shoulder Washout",
+     "road": "Wachusett Street",
+     "n_segments": 1,
+     "depth_m": 0.49,
+     "freeboard_m": -0.5,
+     "dv_m2s": 0.04,
+     "peak_speed_ms": 1.03,
+     "p_depth": 0.972,
+     "p_freeboard": 1.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 1.0,
+     "p_sag": 0.0,
+     "p_edge": 0.083,
+     "hit": [
+      "depth",
+      "overtop",
+      "freeboard",
+      "fastwater",
+      "both",
+      "sag",
+      "depth+edge",
+      "overtop+edge",
+      "depth+culvert",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "fastwater+culvert",
+      "both+culvert",
+      "sag+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L088",
+     "type": "other_damage",
+     "name": "Water Street Retaining Wall",
+     "road": "Water Street",
+     "n_segments": 1,
+     "depth_m": 0.03,
+     "freeboard_m": 2.6,
+     "dv_m2s": 0.02,
+     "peak_speed_ms": 0.57,
+     "p_depth": 0.003,
+     "p_freeboard": 0.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.001,
+     "hit": []
+    },
+    {
+     "id": "L089",
+     "type": "culvert_failure",
+     "name": "Wachusett Street Culvert",
+     "road": "Wachusett Street",
+     "n_segments": 1,
+     "depth_m": 0.49,
+     "freeboard_m": -0.5,
+     "dv_m2s": 0.04,
+     "peak_speed_ms": 1.03,
+     "p_depth": 0.972,
+     "p_freeboard": 1.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 1.0,
+     "p_sag": 0.0,
+     "p_edge": 0.083,
+     "hit": [
+      "depth",
+      "overtop",
+      "freeboard",
+      "fastwater",
+      "both",
+      "sag",
+      "depth+edge",
+      "overtop+edge",
+      "depth+culvert",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "fastwater+culvert",
+      "both+culvert",
+      "sag+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L090",
+     "type": "culvert_failure",
+     "name": "Willard Street Culvert by Jamestown Road",
+     "road": "Willard Street",
+     "n_segments": 1,
+     "depth_m": 0.31,
+     "freeboard_m": 0.1,
+     "dv_m2s": 0.06,
+     "peak_speed_ms": 0.9,
+     "p_depth": 0.56,
+     "p_freeboard": 0.913,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.086,
+     "hit": [
+      "depth",
+      "overtop",
+      "freeboard",
+      "fastwater",
+      "both",
+      "sag",
+      "depth+edge",
+      "overtop+edge",
+      "depth+culvert",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "fastwater+culvert",
+      "both+culvert",
+      "sag+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L091",
+     "type": "culvert_failure",
+     "name": "Willard Street Culvert by 334 Willard Street",
+     "road": "Willard Street",
+     "n_segments": 1,
+     "depth_m": 0.31,
+     "freeboard_m": 0.1,
+     "dv_m2s": 0.06,
+     "peak_speed_ms": 0.9,
+     "p_depth": 0.56,
+     "p_freeboard": 0.913,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.086,
+     "hit": [
+      "depth",
+      "overtop",
+      "freeboard",
+      "fastwater",
+      "both",
+      "sag",
+      "depth+edge",
+      "overtop+edge",
+      "depth+culvert",
+      "overtop+culvert",
+      "freeboard+culvert",
+      "fastwater+culvert",
+      "both+culvert",
+      "sag+culvert",
+      "depth+edge+culvert",
+      "overtop+edge+culvert"
+     ]
+    },
+    {
+     "id": "L092",
+     "type": "other_damage",
+     "name": "Whitney St. @ intersection of Mill St. and Bishop St.",
+     "road": "Whitney Street",
+     "n_segments": 3,
+     "depth_m": 0.1,
+     "freeboard_m": 0.55,
+     "dv_m2s": 0.02,
+     "peak_speed_ms": 2.13,
+     "p_depth": 0.024,
+     "p_freeboard": 0.05,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.296,
+     "hit": []
+    },
+    {
+     "id": "L093",
+     "type": "culvert_failure",
+     "name": "Union St Culvert (at 135 Union St)",
+     "road": "Union Street",
+     "n_segments": 1,
+     "depth_m": 0.01,
+     "freeboard_m": null,
+     "dv_m2s": 0.0,
+     "peak_speed_ms": 1.08,
+     "p_depth": 0.002,
+     "p_freeboard": 0.0,
+     "p_fastwater": 0.0,
+     "p_culvert": 0.0,
+     "p_sag": 0.0,
+     "p_edge": 0.0,
+     "hit": []
+    }
+   ]
+  },
+  "rules": {
+   "freeboard": {
+    "margin_m": 0.3,
+    "sigma_m": 0.15,
+    "radius_m": 30.0,
+    "wet_m": 0.1,
+    "crest": "z_raw_max10",
+    "road_points_with_water_near": 32163,
+    "road_points": 1378208,
+    "edited_cells": 877328
+   },
+   "fastwater": {
+    "dv0_m2s": 0.3,
+    "dv_sigma_ln": 0.35,
+    "v_erode_ms": 1.5,
+    "v_sigma_ln": 0.3,
+    "erode_min_h_m": 0.1,
+    "road_points_near_crossing": 2454,
+    "velocity_source": "max of snapshots",
+    "dv_source": "snapshot h x speed"
+   },
+   "edge": {
+    "v_ms": 1.0,
+    "v_sigma_ln": 0.46,
+    "tau_pa": 11.0,
+    "tau_sigma_ln": 0.61,
+    "v_cap_ms": 5.0,
+    "radius_m": 30.0,
+    "percentile": 90,
+    "min_h_m": 0.03,
+    "speed_source": "max of snapshots",
+    "duration": "peak only (no per-snapshot counts: w9 LF_VDUR)",
+    "cells_p_ge_50": 79708,
+    "road_points_p_ge_50": 560,
+    "note": "candidate layer, not in p_close unless --edge; variants depth+edge, overtop+edge = 1 - prod(1 - P)"
+   },
+   "sag": {
+    "sags": 2360,
+    "underpasses": 176,
+    "sags_p_ge_50": 50,
+    "from_rain": 22,
+    "from_model_ponding": 42,
+    "min_depth_m": 0.3,
+    "radius_m": 150.0,
+    "i10_mm": 43.0,
+    "i50_mm": 58.0,
+    "runoff_c": 0.6,
+    "sigma_ln": 0.5,
+    "note": "candidate layer, not in p_close; variant sag = max(p_depth, p_sag) (the ponding half re-reads the model water the depth rule reads)"
+   },
+   "bridges": {
+    "rule": "on",
+    "deck_gap_m": 2.0,
+    "deck_radius_m": 150.0,
+    "deck_nbi_m": 100.0,
+    "snap_crest": false,
+    "deck_points_dropped": 379,
+    "deck_segments": 105,
+    "approach": {
+     "rule": "on",
+     "approach_m": 50.0,
+     "deck_only_segments": 761,
+     "with_approach_points": 584
+    }
+   },
+   "res_consistent": {
+    "tol_m": 0.1,
+    "start_h": 3.0,
+    "min_len_m": 20.0,
+    "snapshots": 73,
+    "rain_onset_mm": 1.0,
+    "start_snapshot_h": 3.0,
+    "start_k": 6,
+    "cells_capped": 9692,
+    "cells_startup_wet_30cm": 34374,
+    "applied": "min(hmax, snapshot peak + tol) - start-up depth",
+    "k_points": 2,
+    "point_spacing_m": 10.0,
+    "rule": "on (PROTO_RES_CONSISTENT=1)"
+   },
+   "applied": "depth",
+   "segments_p_ge_50": {
+    "depth": 279,
+    "overtop": 739,
+    "freeboard": 1044,
+    "fastwater": 289,
+    "both": 1048,
+    "sag": 310,
+    "depth+edge": 391,
+    "overtop+edge": 814,
+    "depth+culvert": 327,
+    "overtop+culvert": 786,
+    "freeboard+culvert": 1086,
+    "fastwater+culvert": 337,
+    "both+culvert": 1090,
+    "sag+culvert": 358,
+    "depth+edge+culvert": 437,
+    "overtop+edge+culvert": 859
+   }
+  },
+  "culverts": {
+   "surveyed_in_box": 1846,
+   "with_model_flow": 1438,
+   "p_ge_50": 139,
+   "segments_raised_to_p_ge_50": 48,
+   "rule_applied_to_p_close": false,
+   "blockage_factors": {
+    "Poor": 0.25,
+    "Critical": 0.5
+   },
+   "probability": "Phi(ln(Q / Q_crest) / 0.30) = P(HDS-5 headwater > road crest)"
+  }
+ },
+ "method": {
+  "closure_depth_m": 0.3,
+  "sigma_m": 0.1,
+  "variant": "depth",
+  "probability": "Phi((peak depth - 0.30) / 0.10), physics prior v0",
+  "network": "segments >= 15 cm removed; Dijkstra to nearest hospital (sim/infra/impacts.py)",
+  "culverts": "FHWA HDS-5 (sim/infra/culvert.py)"
+ },
+ "frame_hours": [
+  0.0,
+  0.5,
+  1.0,
+  1.5,
+  2.0,
+  2.5,
+  3.0,
+  3.5,
+  4.0,
+  4.5,
+  5.0,
+  5.5,
+  6.0,
+  6.5,
+  7.0,
+  7.5,
+  8.0,
+  8.5,
+  9.0,
+  9.5,
+  10.0,
+  10.5,
+  11.0,
+  11.5,
+  12.0,
+  12.5,
+  13.0,
+  13.5,
+  14.0,
+  14.5,
+  15.0,
+  15.5,
+  16.0,
+  16.5,
+  17.0,
+  17.5,
+  18.0,
+  18.5,
+  19.0,
+  19.5,
+  20.0,
+  20.5,
+  21.0,
+  21.5,
+  22.0,
+  22.5,
+  23.0,
+  23.5,
+  24.0,
+  24.5,
+  25.0,
+  25.5,
+  26.0,
+  26.5,
+  27.0,
+  27.5,
+  28.0,
+  28.5,
+  29.0,
+  29.5,
+  30.0,
+  30.5,
+  31.0,
+  31.5,
+  32.0,
+  32.5,
+  33.0,
+  33.5,
+  34.0,
+  34.5,
+  35.0,
+  35.5,
+  36.0
+ ],
+ "closed_per_frame": [
+  0,
+  1,
+  1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  21,
+  59,
+  90,
+  116,
+  119,
+  137,
+  139,
+  132,
+  121,
+  109,
+  96,
+  80,
+  76,
+  71,
+  67,
+  62,
+  59,
+  53,
+  50,
+  45,
+  45,
+  42,
+  43,
+  43,
+  42,
+  43,
+  44,
+  43,
+  41,
+  36,
+  34,
+  34,
+  30,
+  29,
+  26,
+  25,
+  27,
+  28,
+  26,
+  25,
+  25,
+  26,
+  27,
+  27,
+  28,
+  27,
+  27,
+  27,
+  27,
+  27,
+  27,
+  28,
+  29,
+  29,
+  30,
+  30,
+  31,
+  31,
+  32,
+  33,
+  33,
+  33
+ ],
+ "rain_hourly_mean_mm": [
+  0.1,
+  0.2,
+  0.4,
+  2.2,
+  4.5,
+  6.6,
+  8.2,
+  7.8,
+  4.8,
+  2.2,
+  0.9,
+  0.2,
+  0.0,
+  0.0,
+  0.1,
+  0.1,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "made": "2026-12-03 04:48",
+ "prototype_runtime_s": 452.4
+}
