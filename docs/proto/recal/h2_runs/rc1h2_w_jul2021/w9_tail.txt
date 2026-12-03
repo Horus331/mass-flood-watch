@@ -1,0 +1,31 @@
+09:50:17 w9 LISFLOOD-FP benchmark: jul2021_proto_rc1h2_w_jul2021 box (159000.0, 872000.0, 179000.0, 892000.0) res 20.0 m, 18 h from 2021-07-09T08:00Z; GPU False, nvcc /cm/shared/spack/opt/spack/linux-x86_64/cuda-12.9.0-b3yzg3fcxtgvi3u437clhn4uigc3r2k3/bin/nvcc
+09:50:17 built /home/mgeldokla/scratch/lisflood/build_cuda/lisflood (CUDA True) in 0s
+09:50:17 LF_STAGE=post: probe result from the solve stage, solver not run
+09:50:17 elevation: 4 tiles of 10 m
+09:50:18 edges (raw DEM at RES): N: nan 0, z 108.2..349.9, median 253.1, >1 m below inner 186 | S: nan 0, z 137.6..254.8, median 198.7, >1 m below inner 119 | W: nan 0, z 185.1..270.0, median 229.9, >1 m below inner 472 | E: nan 0, z 107.5..236.1, median 145.6, >1 m below inner 235
+09:50:18 row 0 (north edge) every 20th cell: 219.0 268.9 285.5 316.7 256.7 299.6 275.8 305.4 327.9 292.3 305.9 349.3 309.5 313.8 328.4 327.7 340.6 349.1 334.5 306.1 311.1 313.0 299.3 281.9 277.6 270.8 265.6 237.6 220.5 175.4 188.5 187.3 194.6 187.1 173.1 166.9 181.7 186.8 173.3 148.9 150.6 148.8 185.9 192.7 217.7 223.6 195.3 178.5 134.2 116.6
+09:50:18 row 1 every 20th cell: 219.5 267.0 285.1 316.2 256.9 299.5 276.0 304.5 328.0 290.4 306.8 350.0 309.6 314.7 327.6 327.7 339.3 348.8 335.7 306.3 311.1 312.9 299.5 281.5 277.7 271.5 267.3 239.0 222.4 174.7 188.7 186.5 194.5 188.6 175.9 166.2 181.0 187.6 173.6 148.9 151.1 148.6 183.8 190.2 218.1 223.0 193.0 176.1 134.1 116.2
+09:50:18 grid 1000 x 1000 = 1.00 M cells at 20 m; sea 0.0%
+09:50:18 NLCD impervious: 4/4 tiles, mean 12.2% paved
+09:50:18 LF_IMP_FILE: impervious from ccap2016_h2_20m.npz: mean 11.4% (NLCD 12.2%)
+09:50:19 channels: 67,624 cells burnt, mean 0.09 m (volume-equivalent)
+09:50:19 crossings: 1161 road fills opened to the lowest ground within 40 m; LF_NOTCH_FIX=1: levels from the un-notched DEM, 391 notches joined to their outlet (765 cells)
+09:50:21 LF_CHAN_ENFORCE=1: 12,535 of 71,308 channel cells lowered (mean 0.65 m, max 9.92 m, cap 10.0 m), 37 corner steps closed
+09:50:22 depressions (4-connected): 18,580 cells carved (mean 0.31 m, max 3.92 m), 45 basins deeper than the cap kept, 1s
+09:50:22 LF_LOSS=cn: AMC II, mean CN 68.3 (HSG A-D + NLCD impervious)
+09:51:45 rain: max 61 mm, mean 51 mm over 18 h; missing []
+09:51:45 effective rain (CN) mean 13 mm of 51 mm (25%)
+09:51:45 MRMS products (hours): {'AWS MultiSensor_QPE_01H_Pass2': 18}
+09:51:45 edges (model DEM): N: nan 0, z 107.9..349.9, median 253.1, >1 m below inner 183 | S: nan 0, z 136.9..254.8, median 198.7, >1 m below inner 119 | W: nan 0, z 185.0..270.0, median 229.8, >1 m below inner 468 | E: nan 0, z 105.6..236.1, median 145.6, >1 m below inner 230
+09:51:45 model row 0 every 20th cell: 219.0 268.9 285.5 316.7 256.7 299.6 275.8 305.4 327.9 292.3 305.9 349.3 309.5 313.8 328.4 327.7 340.6 349.1 334.5 306.1 311.1 313.0 299.3 281.8 277.3 270.8 265.6 237.6 220.5 175.4 188.5 187.3 194.6 187.1 173.1 166.9 181.7 186.8 173.3 148.9 150.6 148.8 185.9 192.7 217.7 223.6 195.3 178.5 134.2 116.6
+09:51:45 edge flags: sea N/S/W/E 0/0/0/0, chan 40/56/68/65, water 65/62/72/162, rain total row 0 mean 13 mm vs box 13 mm
+09:51:45 Manning n: channel/water 0.035, land mean 0.083
+09:51:46 LF_INFIL_MODE=rain: 3.8 mm/h out of the hourly rain excess: mean 12.8 -> 4.44 mm (35% kept); solver infiltration off
+09:51:46 par: DEMfile dem.asc | resroot res | dirroot results | sim_time 64800 | initial_tstep 1 | massint 300 | saveint 1800 | fpfric 0.08 | acceleration | cuda | manningfile n.asc | dynamicrainfile rain.nc | bcifile run.bci | startfile start.wd | qoutput | hazard
+09:51:46 LF_STAGE=post: solver results of the solve stage (32s)
+09:51:46 CUDA: t = 0 snapshot replaced by the start file (the initial state), as the CPU build writes it
+09:52:03 peak wet (hmax >= 10 cm, land) 1.3 km2; largest snapshot wet area 0.9 km2; 37 snapshots
+09:52:03 flux files scaled by 20 (unit-width q from the CUDA solver -> m3/s)
+09:52:20 fluxes: 37 snapshots read in 17s; gauge peak flow 01109730 7.6 m3/s (obs 83.0)
+09:52:45 velocity ({'snapshots': 37, 'vmax_source': 'max of snapshots', 'dv_source': 'snapshot h x speed'}): peak speed on wet land p50/p95/max 0.09/0.50/11.45 m/s, peak dv max 1.57 m2/s, 25s
+09:52:47 no upload: outputs left in /home/mgeldokla/scratch/lisflood/recal1_h2/work_rc1h2_w_jul2021/run_jul2021_proto_rc1h2_w_jul2021/out
