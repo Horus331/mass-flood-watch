@@ -24576,6 +24576,34 @@
     "time": "06:00:00",
     "mem": "160G"
    }
+  },
+  {
+   "id": "recal1_h2_arr",
+   "kind": "run_plan_gpu",
+   "env": {
+    "PLAN": "proto/turing/plans/recal1_h2.json",
+    "PIN": "dbc6e75377efc7d720896ebd111cd2e64c1d02ae",
+    "IDXS": "0-45"
+   },
+   "sbatch": {
+    "array": "0-45%6",
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00"
+   }
+  },
+  {
+   "id": "recal1_h2_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/recal1_h2.json",
+    "WAIT_H": "30"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "2-00:00:00"
+   }
   }
  ],
  "cancel": [
