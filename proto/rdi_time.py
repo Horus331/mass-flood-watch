@@ -7,6 +7,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.normpath(os.path.join(HERE, '..')); sys.path.insert(0, HERE)
 import resilience as RS
+import split_net as SN_
 OUT = os.path.join(ROOT, 'docs', 'proto', 'network'); SEGS = os.path.join(ROOT, 'docs', 'graph_segments.json')
 SV = ('fire_station', 'hospital', 'police')
 
@@ -19,22 +20,23 @@ def run(name):
     net = RS.Net(S); geom = RS.seg_geometry(S); n = net.n
     fac = json.load(open(os.path.join(ROOT, 'docs', 'network', 'facilities.json')))['facilities']; FS = RS.snap_facilities(fac, geom)
     bseg, _, bpop, _, _ = RS.assign_blocks(RS.BLOCKS, P, summ['box_epsg26986'])
+    ctx = SN_.setup(S, P, D, inbox, np.load(os.path.join(d, 'hmax_cm.npz'))['hmax_cm']); bpt = SN_.block_points(P, summ['box_epsg26986'])
     G0 = net.graph(np.ones(n)); T0 = {s: RS.access_minutes(net, G0, FS[s])[bseg] for s in SV}
     ser = {s: dict(rdi=np.zeros(T), delayed=np.zeros(T), exposure=np.zeros(T)) for s in SV}; ncl = np.zeros(T, int); key0 = None
     for k in range(T):
         mult, _ = RS.speed_mult(D[k].astype(float), RS.CLOSE_CM); closed = inbox & ~np.isfinite(mult); ncl[k] = closed.sum()
         key = np.round(np.where(np.isfinite(mult), mult, -1), 2).tobytes()
         if key != key0:
-            G = net.graph(mult); cur = {}
+            SNet, GS, multS, bn, onst = SN_.frame(net, ctx, closed, mult, bpt); cur = {}
             for s in SV:
-                L = RS.ACCESS_MIN[s]; T1 = RS.access_minutes(net, G, [j for j in FS[s] if np.isfinite(mult[j])])[bseg]
-                T1 = np.where(closed[bseg], np.inf, T1); dry_ok = np.isfinite(T0[s]); noroute = dry_ok & ~np.isfinite(T1)
+                L = RS.ACCESS_MIN[s]; T1 = RS.access_minutes(SNet, GS, [j for j in FS[s] if np.isfinite(multS[j])])[bn]
+                T1 = np.where(onst, np.inf, T1); dry_ok = np.isfinite(T0[s]); noroute = dry_ok & ~np.isfinite(T1)
                 Dm = np.where(dry_ok & np.isfinite(T1), T1 - T0[s], 0.0); cap = np.where(noroute, 3 * L, np.minimum(Dm, 3 * L))
                 w = np.where(dry_ok, bpop, 0.0); dl = noroute | (Dm > 0.5)
                 cur[s] = (float((w * cap).sum() / w.sum() / L), float(w[dl].sum()), float((w * cap).sum()))
             key0 = key
         for s in SV: ser[s]['rdi'][k], ser[s]['delayed'][k], ser[s]['exposure'][k] = cur[s]
-    wet = ncl > 0; out = dict(definition='docs/proto/network/RDI_DEFINITION.md addendum 1', run=name, frames=T, hours_with_closures=float(dt[wet].sum()), services={})
+    wet = ncl > 0; out = dict(definition='docs/proto/network/RDI_DEFINITION.md addendum 1', access_closure='split at the flooded stretch', run=name, frames=T, hours_with_closures=float(dt[wet].sum()), services={})
     for s in SV:
         r = ser[s]; H = float((r['delayed'] * dt).sum()); X = float((r['exposure'] * dt).sum())
         out['services'][s] = dict(limit_min=RS.ACCESS_MIN[s], rdi_peak=round(float(r['rdi'].max()), 4), rdi_peak_h=round(float(hours[int(np.argmax(r['rdi']))]), 2),

@@ -7,6 +7,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.normpath(os.path.join(HERE, '..')); sys.path.insert(0, HERE)
 import resilience as RS
+import split_net as SN_
 OUT = os.path.join(ROOT, 'docs', 'proto', 'network'); SEGS = os.path.join(ROOT, 'docs', 'graph_segments.json')
 NAMES = {'fire_station': 'Fire (8 min)', 'hospital': 'Hospital / ambulance (30 min)', 'police': 'Police (4 min)'}
 
@@ -19,14 +20,17 @@ def run(run):
     net = RS.Net(S); geom = RS.seg_geometry(S); n = net.n
     fac = json.load(open(os.path.join(ROOT, 'docs', 'network', 'facilities.json')))['facilities']; FS = RS.snap_facilities(fac, geom)
     BA = RS.assign_blocks(RS.BLOCKS, P, summ['box_epsg26986']); bseg, _, bpop, _, _ = BA
+    # access with closed segments split at their flooded stretch (Mo's yes 3 Dec 2026; split_net.py)
+    ctx = SN_.setup(S, P, D, inbox, np.load(os.path.join(d, 'hmax_cm.npz'))['hmax_cm'])
+    SNet, GS, multS, bn, onst = SN_.frame(net, ctx, closed, mult, SN_.block_points(P, summ['box_epsg26986']))
     G0 = net.graph(np.ones(n)); G = net.graph(mult); out = dict(definition='docs/proto/network/RDI_DEFINITION.md', run=run, frame=k,
                                                               frame_h=float(hours[k]), closed_segments=int(closed.sum()),
-                                                              residents=round(float(bpop.sum())), services={})
+                                                              residents=round(float(bpop.sum())), access_closure='split at the flooded stretch', services={})
     extra = {}
     for s, L in RS.ACCESS_MIN.items():
         T0 = RS.access_minutes(net, G0, FS[s])[bseg]
-        T = RS.access_minutes(net, G, [j for j in FS[s] if np.isfinite(mult[j])])[bseg]
-        T = np.where(closed[bseg], np.inf, T)
+        T = RS.access_minutes(SNet, GS, [j for j in FS[s] if np.isfinite(multS[j])])[bn]
+        T = np.where(onst, np.inf, T)
         dry_ok = np.isfinite(T0)
         noroute = dry_ok & ~np.isfinite(T)
         Dm = np.where(dry_ok & np.isfinite(T), T - T0, np.nan)
