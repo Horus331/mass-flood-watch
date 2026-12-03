@@ -219,7 +219,7 @@ def fig7():
     rain = np.array(S['rain_hourly_mean_mm'], float)
     panels = [('rain (box mean, mm/h)', None), ('road segments closed', [('closed_n', C_CHANCE, 'closed')]),
               ('vehicle-hours lost per hour', [('delay_vehh_per_h', C_MODEL, 'delay (detours + slowed traffic)')]),
-              ('residents', [('pop_lost_any', INK, 'losing a hospital, fire or police station in time'), ('pop_lost_dry_segment', MUTED, '… whose own road is dry'),
+              ('residents', [('pop_lost_any', INK, 'losing a hospital, fire or police station in time'), ('pop_lost_dry_segment', MUTED, '... not on a flooded stretch'),
                              ('pop_isolated', C_PI, 'cut off from every service')])]
     NUM['fig7'] = dict(source='turing/d3_sep2023_t2 + paper/data/d3_sep2023_t2_cascade.json (T2 terrain, deployed readout)', closed_segments_map=nclosed, peak=C['totals']['peak'])
     for i, (yl, ser) in enumerate(panels):
