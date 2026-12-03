@@ -35,7 +35,9 @@ def access(d):
     if os.path.exists(p): shutil.copy(p, t)
     else:
         with gzip.open(p + '.gz') as a, open(f'{t}/segments.geojson', 'wb') as b: shutil.copyfileobj(a, b)
-    shutil.copy(f'{d}/summary.json', t); CA.from_outdir(t)
+    shutil.copy(f'{d}/summary.json', t)
+    if os.path.exists(f'{d}/hmax_cm.npz'): shutil.copy(f'{d}/hmax_cm.npz', t)   # split-at-flooded-stretch access (3 Dec 2026, Mo's yes)
+    CA.from_outdir(t)
     C = json.load(open(f'{t}/cascade.json')); shutil.rmtree(t); return C
 
 

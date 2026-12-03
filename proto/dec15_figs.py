@@ -45,7 +45,7 @@ def model_picture():
     box(ax, 0.27, 0.36, 0.2, 0.42, 'Flood engine', ['LISFLOOD-FP 8.2 (open source)', '2D local-inertial shallow-water', '(Bates et al. 2010)', '20 m cells, adaptive time step',
                                                  'rain on every cell; losses by', 'NRCS curve number + 2 mm/h', 'culverts as notches in embankments', 'output: water depth every 30 min'])
     box(ax, 0.51, 0.36, 0.2, 0.42, 'Road check', ['dots every 10 m along each', 'segment, on the road crest', 'storm-added depth only', 'second-deepest dot per segment',
-                                               'P(closed) = Φ((d − 0.30 m) / 0.10 m)', '≥ 30 cm: a car stalls', '(Pregnolato et al. 2017)', 'closed = whole segment removed'], ec=ORANGE, fc='#fbf1eb')
+                                               'P(closed) = Φ((d − 0.30 m) / 0.10 m)', '≥ 30 cm: a car stalls', '(Pregnolato et al. 2017)', 'closed = flooded stretch removed'], ec=ORANGE, fc='#fbf1eb')
     box(ax, 0.75, 0.36, 0.235, 0.42, 'Network and access', ['node = road segment', 'every 30 min: closed removed,', '5–30 cm slowed (Pregnolato)',
                                                         'shortest times to nearest open', 'hospital 30 / fire 8 / police 4 min', '(Carr 2009; NFPA 1710; Chung 2024)',
                                                         'detour delay, vehicle-hours', 'residents losing timely access'], ec=GREEN, fc='#edf6f0')
@@ -213,7 +213,7 @@ def road_grid():
         ax.scatter([qq[0]], [qq[1]], s=34, color=cmap(min(v, 1)) if v >= 0.01 else 'white', edgecolor='#333' if v < 0.01 else 'white', lw=1, zorder=5)
     srt = sorted(dots, key=lambda q: -q[1]); (q1, v1), (q2, v2) = srt[0], srt[1]
     mid = P[len(P) // 2]
-    ax.annotate(f"model reading for this segment: {ex['d']} cm ≥ 30 cm\n(second-deepest dot, read on the road crest,\nwater present before the rain removed)\n→ whole segment closed",
+    ax.annotate(f"model reading for this segment: {ex['d']} cm ≥ 30 cm\n(second-deepest dot, read on the road crest,\nwater present before the rain removed)\n→ segment closed",
                 mid, xytext=(x0 + 15, y1 - 60), fontsize=9.5, color='#a02525', fontweight='bold', va='bottom',
                 bbox=dict(boxstyle='round,pad=0.3', fc='white', ec='#a02525', lw=0.8), arrowprops=dict(arrowstyle='-', color='#a02525', lw=1))
     for e in (P[0], P[-1]): ax.scatter([e[0]], [e[1]], marker='s', s=70, color=INK, zorder=7)
@@ -227,8 +227,8 @@ def road_grid():
     steps = ['The flood model gives water depth on 20 m cells\n(blue squares, darker = deeper; white = dry).',
              f'Dots every 10 m along the road segment read the\ncell under them ({n} dots), moved to the road crest\nwhen a neighbouring cell is higher.',
              'The segment uses its second-deepest dot, so one\nwet pixel cannot close a road.',
-             'At 30 cm or more a car stalls (Pregnolato et al.\n2017): the whole segment, between its two\nend points (black squares), is closed and taken\nout of the road network.',
-             'Detours and lost access are then computed on the\nnetwork without it. Side streets that join in the\nmiddle of the segment (e.g. the grey street that ends\non the red band) are cut off too;\n28 % of District 3 segments have such a side street.']
+             'At 30 cm or more a car stalls (Pregnolato et al.\n2017): the segment is closed; for access, its\nflooded stretch is taken out of the network and\nthe dry ends stay joined to their junctions.',
+             'Detours and lost access are then computed on the\nnetwork without the flooded stretch. A side street\nthat joins the segment stays connected through the\ndry end on its side; one that joins inside the flooded\nstretch is cut off (28 % of District 3 segments have\na side street joining mid-segment).']
     for i, s_ in enumerate(steps):
         tx.text(0, 0.82 - i * 0.13, f'{i + 1}', fontsize=12, color='#d03b3b', fontweight='bold', va='top'); tx.text(0.06, 0.82 - i * 0.13, s_, fontsize=9.4, color=INK, va='top')
     tx.text(0, 0.06, 'Red band: the closed segment. Grey: other roads.\nSources: Mass Flood Watch replay of the 11 Sep 2023 storm (LISFLOOD-FP, 20 m);\nMassDOT Road Inventory; closure depth Pregnolato et al. (2017).',

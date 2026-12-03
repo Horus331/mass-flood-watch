@@ -284,7 +284,7 @@ node(id='edge', stage=5, type='check', title='Edge erosion along the road', plai
 
 # ---------------- 6 access
 node(id='graph', stage=6, title='Road network graph', plain='All road pieces joined at junctions, so we can find routes like a GPS does.',
-     what='District 3 MassDOT graph; free-flow travel time per segment by class; a closed segment is removed, a wet one slowed.', source=['massdot'],
+     what='District 3 MassDOT graph; free-flow travel time per segment by class; a wet segment is slowed; a closed segment is cut at its flooded stretch (first to last road point at 30 cm or more at the storm peak): that stretch is removed for everyone, while the dry ends stay joined to their own junctions for residents and access (through traffic still cannot cross).', source=['massdot'],
      output='graph with travel times', code=[code(RS, 'graph'), code(CS, '')], limits='Daily traffic only (flat profile); no traffic assignment.')
 node(id='pregnolato', stage=6, title='Slower on wet roads (Pregnolato curve)', plain='Cars drive slower through water; at 30 cm they stop.',
      what='Speed reduction by depth (5–30 cm) from the depth–disruption function.', source=['pregnolato2017'],
@@ -407,7 +407,7 @@ E = [
     ('segdepth', 'onset', 'd, m', 'process'), ('onset', 'pclose', 'storm-added d, m', 'process'), ('crest', 'freeboard', 'z_crest, m', 'data'), ('depth', 'freeboard', 'water surface, m', 'data'),
     ('velocity', 'culvert', 'flow at crossing Q, m³/s', 'data'), ('crossings', 'culvert', 'size, shape, blockage', 'data'), ('velocity', 'fastwater', 'peak d·V, m²/s', 'data'),
     ('velocity', 'washout', 'speed over the road, m/s', 'data'), ('velocity', 'edge', 'speed beside the road, m/s', 'data'),
-    ('pclose', 'graph', 'closed segments → removed', 'process'), ('segdepth', 'pregnolato', 'depth 5–30 cm', 'data'), ('roads', 'graph', 'graph links, class, AADT', 'data'),
+    ('pclose', 'graph', 'flooded stretch of closed segments → removed', 'process'), ('segdepth', 'pregnolato', 'depth 5–30 cm', 'data'), ('roads', 'graph', 'graph links, class, AADT', 'data'),
     ('pregnolato', 'graph', 'speed factor', 'process'), ('graph', 'dijkstra', 'wet graph', 'process'), ('dijkstra', 'access', 'travel times', 'process'),
     ('census', 'access', 'people per block', 'data'), ('facilities', 'access', 'facility points', 'data'), ('dijkstra', 'efficiency', 'all-pairs travel times', 'process'),
     ('hrrr', 'gate', 'town 6 h / 24 h maxima', 'data'), ('gate', 'members', 'boxes to run', 'process'), ('members', 'rain_grid', 'one rain series per member', 'process'),

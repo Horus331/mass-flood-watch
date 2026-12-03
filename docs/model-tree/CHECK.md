@@ -1,4 +1,4 @@
-# Model tree check (2026-11-24 12:03Z)
+# Model tree check (2026-12-03 14:20Z)
 
 `python proto/model_tree.py check`: every parameter on the tree re-read from the code and the live forecast workflow (`.github/workflows/forecast.yml`) and compared with `docs/model-tree/tree.json`.
 
