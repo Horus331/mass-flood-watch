@@ -35894,7 +35894,7 @@
     "tasks": 8,
     "done": 7,
     "failed": 0,
-    "elapsed": "01:49:40"
+    "elapsed": "02:13:18"
    }
   },
   "culv_d1_readout": {
@@ -36080,7 +36080,7 @@
    "finished": "2026-12-04T04:30:24Z"
   },
   "qout_probe_solve": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2650972",
    "kind": "run_storm",
    "env": {
@@ -36110,10 +36110,18 @@
    },
    "after": [],
    "at": "2026-12-04T05:00:29Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:41"
+   },
+   "finished": "2026-12-04T05:30:48Z"
   },
   "diag_qout_probe": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2650973",
    "kind": "diag",
    "env": {
@@ -36129,9 +36137,33 @@
     "qout_probe_solve"
    ],
    "at": "2026-12-04T05:00:29Z",
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:11"
+   },
+   "finished": "2026-12-04T05:30:48Z"
+  },
+  "diag_xings_head": {
+   "status": "submitted",
+   "slurm_id": "2651691",
+   "kind": "diag",
+   "env": {
+    "WLOGS": "run_sep2021_proto_dm_sep2021_ref/out/xings.json,run_sep2021_proto_dm_sep2021_ref/out/w9_log.txt",
+    "TAIL": "400"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-04T05:30:48Z",
    "error": null
   }
  },
- "updated": "2026-12-04T05:00:29Z",
+ "updated": "2026-12-04T05:30:48Z",
  "paused": false
 }
