@@ -37039,7 +37039,7 @@
    "slurm": {
     "state": "RUNNING",
     "tasks": 8,
-    "done": 1,
+    "done": 4,
     "failed": 0,
     "elapsed": "02:07:26"
    }
@@ -37129,7 +37129,7 @@
    "finished": "2026-12-04T11:04:40Z"
   },
   "diag_gpu_types": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2660761",
    "kind": "diag",
    "env": {
@@ -37141,9 +37141,17 @@
    },
    "after": [],
    "at": "2026-12-04T11:35:18Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:18"
+   },
+   "finished": "2026-12-04T12:05:35Z"
   }
  },
- "updated": "2026-12-04T11:35:18Z",
+ "updated": "2026-12-04T12:05:35Z",
  "paused": false
 }
