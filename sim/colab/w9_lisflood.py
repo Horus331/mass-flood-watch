@@ -910,7 +910,7 @@ def small_third(rows_x, xx, yy, BOX):
 def partial_block(Z, XG, rows_x, xx, yy, BOX, RES, frac, which='all', kp=2):
     """LF_XINGS_PARTIAL=f (opt-in; parametric study): culvert openings partly blocked from the bottom (sediment / debris).  The model has no
     culvert barrel: each crossing is a 3x3 notch cut to zcut through a road whose crest is zcrest (open_crossings).  Blocking a fraction f
-    of the opening raises the notch floor to zcut + f (zcrest - zcut): f = 1 is solid road fill.  Bridges (is_bridge) stay open.
+    of the opening raises the notch floor to zcut + f (zcrest - zcut): f = 1 is solid road fill.  Bridges (is_bridge) stay open, except a crossing named in 'ids:'.
     which = 'all' (every culvert in the box), 'small' (only the smallest-capacity third of the NAACC-sized culverts: small_third) or
     'ids:<id>,<id>' (only the named crossings, e.g. culverts a town reported clogged).
     A (2 kp + 1)^2 block around each raised notch is protected from depression breaching, so no carved path stands in for the blocked
@@ -920,7 +920,7 @@ def partial_block(Z, XG, rows_x, xx, yy, BOX, RES, frac, which='all', kp=2):
             set(which[4:].split(',')) if which.startswith('ids:') else None); n = 0   # ids:<id>,<id> = only these crossings (named-site checks)
     for g in XG:
         row = R.get(g['id'], {})
-        if is_bridge(row) or (keep is not None and g['id'] not in keep): continue
+        if (keep is not None and g['id'] not in keep) or (is_bridge(row) and not (which.startswith('ids:') and g['id'] in keep)): continue   # a crossing named in ids: is blocked even if inventoried as a bridge (4 Dec 2026: Marlborough Farm Rd, a MassDOT short-span bridge the city calls a clogged culvert)
         zc = g['zcut'] + frac * (g['zcrest'] - g['zcut'])
         Z[g['r0']:g['r1'], g['c0']:g['c1']] = np.maximum(Z[g['r0']:g['r1'], g['c0']:g['c1']], zc); g['partial'] = round(frac, 2); g['zcut'] = round(float(zc), 2)
         P[max(0, g['r'] - kp):g['r'] + kp + 1, max(0, g['c'] - kp):g['c'] + kp + 1] = True; n += 1
