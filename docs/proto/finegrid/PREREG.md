@@ -91,4 +91,4 @@ The MassGIS 2021 bare-earth DEM tiles (`be_rasters`, from the "latest and best" 
 all four run boxes completely (9–12 tiles each), and their 2 × 2 block means match 3DEP 1 m with mean difference 0.00 m and RMSE
 0.056–0.074 m (`inputs/lidar05_tiles.json`). They were resampled (nearest) from EPSG:6348 onto the 0.5 m run grid in EPSG:26986 and are
 now the 0.5 m grids (`data/finegrid/<box>_0p5m.npz`, replacing the 1 m-repeated version before it was used). 1, 2, 5 and 10 m stay on
-3DEP 1 m as fetched, so the 1 m → 0.5 m step also changes the lidar product (same 2021 survey; the difference above is the size of that change).
+3DEP 1 m as fetched, so the 1 m → 0.5 m step also changes the lidar product (the difference above is the size of that change; whether 3DEP serves the same 2021 survey here is not checked).
