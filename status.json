@@ -35894,7 +35894,7 @@
     "tasks": 8,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:47:37"
+    "elapsed": "01:18:17"
    }
   },
   "culv_d1_readout": {
@@ -36054,8 +36054,24 @@
     "elapsed": "00:04:23"
    },
    "finished": "2026-12-04T03:29:45Z"
+  },
+  "diag_xings_d1b": {
+   "status": "submitted",
+   "slurm_id": "2649929",
+   "kind": "diag",
+   "env": {
+    "WLOGS": "run_aug2023b_proto_dm_aug2023b_blk2/out/run.par,run_sep2021_proto_dm_sep2021_ref/out/run.par,run_sep2021_proto_d3_sep2021_t2/out/run.par",
+    "TAIL": "30"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-04T04:00:26Z",
+   "error": null
   }
  },
- "updated": "2026-12-04T03:29:45Z",
+ "updated": "2026-12-04T04:00:26Z",
  "paused": false
 }
