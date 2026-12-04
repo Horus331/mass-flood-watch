@@ -1720,7 +1720,7 @@
     if (on === frPackOn) return; frPackOn = on;
     if (on) { applyToggles(); slLast = ''; }
     else {
-      ['depth', 'flow', 'wet', 'wetcase', 'halo', 'bar', 'imp', 'imp-case', 'edge', 'rlab-w', 'rlab-r', 'rlab-c', 'agree', 'peak', 'may', 'risk'].forEach(function (l) { vis(l, false); });
+      ['depth', 'flow', 'wet', 'wetcase', 'halo', 'bar', 'imp', 'imp-case', 'edge', 'rlab-w', 'rlab-r', 'rlab-c', 'agree', 'wetband', 'peak', 'may', 'risk'].forEach(function (l) { vis(l, false); });
       $('kClosed').textContent = $('kRisk').textContent = '–'; slLast = '';
     }
     var a = t0, b = t0 && new Date(t0.getTime() + (nf - 1) * meta.frame_min * 60000);
@@ -2056,7 +2056,7 @@
       t0 = new Date(m.storm_start.replace(/Z$/, ':00Z'));
       $('scrub').max = nf - 1;
       $('runStats').innerHTML = m.kofn ? '<b>' + n(m.kofn.likely) + '</b> road segments likely closed (2 or more of ' + m.kofn.n + ' forecast runs agree), <b>' +
-        n(m.kofn.possible) + '</b> possible (1 of ' + m.kofn.n + '), out of ' + n(m.segments_in_box) + ' segments in the area.' :
+        n(m.kofn.possible) + '</b> possible (1 of ' + m.kofn.n + ')' + (m.kofn.band ? ', <b>' + n(m.kofn.band.wet_only) + '</b> more only if the ground is wet' : '') + ', out of ' + n(m.segments_in_box) + ' segments in the area.' :
         '<b>' + n(m.segments_p_ge_50) + '</b> road segments likely closed (' + m.km_p_ge_50 + ' km), <b>' +
         n(m.segments_may_close) + '</b> more may close, <b>' + n(m.culverts_overtopped) + '</b> culverts overtopped, out of ' +
         n(m.segments_in_box) + ' segments in the area.';
@@ -2498,6 +2498,9 @@
     map.addLayer({ id: 'peak', type: 'line', source: 'roads', filter: ['>=', ['get', 'p'], 0.5], layout: { 'line-cap': 'round' }, paint: { 'line-width': w(0.7, 1.8) } });
     if (meta.kofn) { // forecast ensemble: how many of the time-lagged forecast runs close the road (likely >= 2, possible 1)
       map.addLayer({ id: 'agree', type: 'line', source: 'roads', filter: ['has', 'k'], layout: { 'line-cap': 'round' }, paint: { 'line-width': w(2, 5), 'line-opacity': 0.9 } });
+      // dry/wet ground band (BAND_RESULT.md; live 4 Dec 2026): roads only the wet-ground run of this forecast closes, dashed blue
+      if (meta.kofn.band) map.addLayer({ id: 'wetband', type: 'line', source: 'roads', filter: ['==', ['get', 'bw'], 1], layout: { 'line-cap': 'butt', 'line-join': 'round' },
+        paint: { 'line-width': w(1.6, 3.6), 'line-color': '#2F7FD1', 'line-dasharray': [2, 1.2], 'line-opacity': 0.95 } });
       kofnLegend();
     }
     map.addLayer({ id: 'may', type: 'line', source: 'roads', filter: ['==', ['get', 'm'], 1], paint: { 'line-width': w(1, 2.4), 'line-dasharray': [2, 1.2] } });
@@ -2526,6 +2529,7 @@
     // forecast: the roads the forecast runs agree on stay drawn above the water of the time shown (Mo, 26 Nov: likely closures read as yellow
     // at 'Now', before the peak); live since 30 Nov (Mo approved, colour unchanged)
     if (meta.kofn && map.getLayer('agree')) map.moveLayer('agree', 'hit');
+    if (map.getLayer('wetband')) map.moveLayer('wetband', 'hit');
     { // the flooded street's own name (MassDOT inventory) beside it, from z12: closed first, at risk from z13, water on road from z15
       [['rlab-w', ['all', ['>=', ['get', 'd'], 5], ['<', ['get', 'd'], 15]], 13], ['rlab-r', ['all', ['>=', ['get', 'd'], 15], ['<', ['get', 'd'], 30]], 11], ['rlab-c', ['>=', ['get', 'd'], 30], 9]].forEach(function (a) {
         map.addLayer({ id: a[0], type: 'symbol', source: 'rlab', filter: a[1], minzoom: a[2],
@@ -2597,13 +2601,15 @@
     var lb = $('legendBody'); if (!lb || $('kofnKey')) return;
     var rr = document.querySelector('#legend .kroads'); if (rr && !$('kofnMini')) {   // the visible key: say what the wide forecast lines mean
       var row = document.createElement('div'); row.className = 'k'; row.id = 'kofnMini';
-      row.innerHTML = '<span class="kl">Forecast, next 48 h</span><span class="kr kroads"><span><i class="kw shut kwide"></i>likely closed (' + 2 + '+ of ' + meta.kofn.n + ' runs)</span><span><i class="kw risk kwide"></i>possible (1 of ' + meta.kofn.n + ')</span></span>';
+      row.innerHTML = '<span class="kl">Forecast, next 48 h</span><span class="kr kroads"><span><i class="kw shut kwide"></i>likely closed (' + 2 + '+ of ' + meta.kofn.n + ' runs)</span><span><i class="kw risk kwide"></i>possible (1 of ' + meta.kofn.n + ')</span>' +
+        (meta.kofn.band ? '<span><i class="kw kwide" style="background:repeating-linear-gradient(90deg,#2F7FD1 0 6px,transparent 6px 9px)"></i>closes only if the ground is wet</span>' : '') + '</span>';
       rr.parentNode.parentNode.insertBefore(row, rr.parentNode.nextSibling);
     }
     var k = document.createElement('div'); k.id = 'kofnKey'; k.className = 'grp kofn';
     k.innerHTML = '<h2>Forecast agreement</h2><label class="row"><input type="checkbox" id="lyAgree" checked><span>Roads closed in the ' + meta.kofn.n + ' forecast runs</span></label>' +
       '<p class="note"><i style="display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;background:var(--closed)"></i> likely closed: 2 or more of ' + meta.kofn.n + ' agree<br>' +
       '<i style="display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;background:var(--amber)"></i> possible: 1 of ' + meta.kofn.n +
+      (meta.kofn.band ? '<br><i style="display:inline-block;width:18px;height:4px;vertical-align:middle;background:repeating-linear-gradient(90deg,#2F7FD1 0 5px,transparent 5px 8px)"></i> closes only if the ground is wet: the newest forecast run again with wet ground' : '') +
       '<br>Runs from this and the 7 previous HRRR forecasts; the replay shows this forecast\'s run.</p>';
     var gs = lb.querySelectorAll('.grp'); lb.insertBefore(k, gs.length > 2 ? gs[2] : null);
     $('lyAgree').addEventListener('change', function () { vis('agree', this.checked); });
@@ -2642,6 +2648,10 @@
     var h = '<div class="pp"><h3>' + esc(p.n || 'Unnamed road') + '</h3><p class="sub">' + esc(p.t ? p.t + ', ' : '') + CLS[p.c || 0] +
       (ends && ends.length ? (ends.length > 1 ? ', between ' + esc(ends[0]) + ' and ' + esc(ends[1]) : ', at ' + esc(ends[0])) : '') + '</p>' + spark(d) + '<dl>';
     if (p.k) h += '<dt>Forecast runs closing it</dt><dd><b>' + p.k + ' of ' + meta.kofn.n + '</b> (' + (p.k >= 2 ? 'likely closed' : 'possible') + ')</dd>';
+    if (meta.kofn && meta.kofn.band) {   // dry/wet ground band of the newest forecast run (BAND_RESULT.md)
+      if (p.bw) h += '<dt>If the ground is wet</dt><dd><b>Closes</b> (wet-ground run; no forecast run closes it at normal ground)</dd>';
+      else if (p.k) h += '<dt>If the ground is dry</dt><dd>' + (p.bd ? 'Still closes' : 'Stays open') + ' (dry-ground run)</dd>';
+    }
     if (PI_SHOW && p.pi != null) h += '<dt>Chance of flooding</dt><dd><b>' + piTxt(p.pi) + '</b> (calibrated on 25 past storms)</dd>';
     h += '<dt>' + (p.k ? 'Chance of closing, run shown' : 'Chance of closing') + '</dt><dd><b>' + likely(p.p) + '</b></dd>';
     if (d) {

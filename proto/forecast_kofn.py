@@ -289,6 +289,10 @@ def band(G, K, arts):
 def cmd_band(a):
     G = json.load(open(a.gate)); K = json.load(open(a.kofn)) if a.kofn and os.path.exists(a.kofn) else None
     B = band(G, K, a.arts); json.dump(B, open(a.out, 'w'), separators=(',', ':'))
+    if K is not None:   # the packs read it from kofn.json (cmd_pack: bw = closes only if the ground is wet, bd = still closes if dry)
+        K['band'] = dict(wet_only=[e['segment'] for e in B['wet_only']], wet_only_box={str(e['segment']): e['box'] for e in B['wet_only']},
+                         dry_closed=[e['segment'] for e in B['dry_closed']], boxes=B['boxes'])
+        json.dump(K, open(a.kofn, 'w'), separators=(',', ':'))
     log(f"band: wet closes {B['wet_closed']} segments ({B['n_wet_only']} not in the ensemble), dry closes {B['n_dry_closed']}; boxes {B['boxes']}")
 
 
@@ -315,6 +319,11 @@ def cmd_pack(a):
         e = mine.get(int(f['id']))
         if e: f['properties']['k'] = e['k']; f['properties']['kn'] = e['n']; have.add(int(f['id']))
         if str(int(f['id'])) in PS: f['properties']['pi'] = PS[str(int(f['id']))]   # calibrated chance of flooding (latent model; LIVE_PI.md)
+    BD = K.get('band') or {}; dry = set(BD.get('dry_closed') or []); wet = {int(sg) for sg, bid in (BD.get('wet_only_box') or {}).items() if bid == a.box}
+    for f in R['features']:
+        sid = int(f['id'])
+        if sid in wet: f['properties']['bw'] = 1; wet.discard(sid)      # what is left in wet has no feature yet
+        if sid in dry and sid in mine: f['properties']['bd'] = 1
     miss = [e for sid, e in mine.items() if sid not in have]
     if miss:
         S = json.load(open(a.segments or os.path.join(root, 'docs', 'graph_segments.json'))); P = S['props']
@@ -324,10 +333,18 @@ def cmd_pack(a):
             R['features'].append(dict(type='Feature', id=i, geometry=dict(type='MultiLineString', coordinates=_seg_lines(S, i)),
                                       properties=dict(n=P['road'][i] or e['road'] or '', t=P['town'][i] or e['town'] or '', c=0, p=0, m=0, k=e['k'], kn=e['n'],
                                                       w=f"closed in {e['k']} of the {K['n_members']} forecast runs (not in the run shown)", **({'pi': PS[str(e['segment'])]} if str(e['segment']) in PS else {}))))
+    if wet:   # wet-ground closures with no feature in this pack: drawn from the road inventory
+        S = json.load(open(a.segments or os.path.join(root, 'docs', 'graph_segments.json'))); P = S['props']
+        for i in sorted(wet):
+            R['features'].append(dict(type='Feature', id=i, geometry=dict(type='MultiLineString', coordinates=_seg_lines(S, i)),
+                                      properties=dict(n=P['road'][i] or '', t=P['town'][i] or '', c=0, p=0, m=0, bw=1, w='closes only if the ground is wet (wet-ground run)')))
     json.dump(R, open(os.path.join(od, 'roads.json'), 'w'), separators=(',', ':'))
     M = json.load(open(os.path.join(od, 'meta.json')))
     M['kofn'] = dict(n=K['n_members'], finished=len(K['finished'].get(a.box, [])), likely=sum(e['k'] >= 2 for e in mine.values()),
                      possible=sum(e['k'] == 1 for e in mine.values()), rule='likely closed: >= 2 of 8 forecast runs agree; possible: 1 of 8')
+    if BD and a.box in (BD.get('boxes') or {}) and isinstance(BD['boxes'][a.box].get('wet'), int):
+        M['kofn']['band'] = dict(wet_only=sum(1 for bid in (BD.get('wet_only_box') or {}).values() if bid == a.box),
+                                 rule='wet-ground run (ARC III) of this forecast: roads it closes that no forecast run closes at normal ground')
     json.dump(M, open(os.path.join(od, 'meta.json'), 'w'), separators=(',', ':'))
     log('pack', od, M['kofn'], 'added', len(miss), 'segments')
 
