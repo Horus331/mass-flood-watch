@@ -119,6 +119,57 @@ def cmd_inflows(a):
     if n < len(P): raise SystemExit(f'{len(P) - n} entries have no flow series in {a.coarse}/xings.json (was the 20 m run made with LF_GAUGES=gauges_<storm>_nest.json?)')
 
 
+
+# ---------------------------------------------------------------- readout (PREREG §4, Amendment 1 C) ---------------------------------
+STEP_M = 10.0
+
+
+def readout(box, runs, out):
+    """runs: [(label, run out dir, seg.json path)] coarse -> fine.  Fixed road points every 10 m inside the PREREG box (the same points for
+    every grid), depth = the deployed closure depth grid (PROTO_RES_CONSISTENT, start-up at rain onset removed) at the cell holding the
+    point; closure decisions from each run's seg.json (P >= 0.5) on segments wholly inside the run box with a point in the PREREG box."""
+    import impacts as IM, prototype as PT
+    from pyproj import Transformer
+    os.environ.setdefault('PROTO_RC_START_H', 'rain')
+    S = json.load(open(os.path.join(ROOT, 'docs', 'graph_segments.json'))); x0, y0, x1, y1 = BOXES[box]; rb = run_box(box)
+    nb = dict(box=[x0, y0, x1, y1], res_m=STEP_M, shape=[int((y1 - y0) / STEP_M), int((x1 - x0) / STEP_M)])
+    P = IM.road_points(S, nb, step=STEP_M); px, py, ps = P['x'], P['y'], P['seg']
+    tr = Transformer.from_crs(4326, 26986, always_xy=True); inside = {}; want = set(ps.tolist())
+    for sg, lon, lat in IM.decode_segments(S):
+        if sg not in want: continue
+        X, Y = tr.transform(lon, lat); ok = bool((X >= rb[0]).all() and (X <= rb[2]).all() and (Y >= rb[1]).all() and (Y <= rb[3]).all())
+        inside[sg] = inside.get(sg, True) and ok
+    segs = sorted(s for s in set(ps.tolist()) if inside.get(s))
+    R = []
+    for label, od, sj in runs:
+        Rn = IM.load_run(os.path.basename(od.rstrip('/')), local=od); m = Rn['meta']; He, info = PT.res_consistent_depth(Rn['H'], od)
+        bx0, by0, bx1, by1 = m['box']; res = m['res_m']; ny, nx = He.shape
+        r = np.floor((by1 - py) / res).astype(int); c = np.floor((px - bx0) / res).astype(int); ok = (r >= 0) & (r < ny) & (c >= 0) & (c < nx)
+        d = np.full(len(px), np.nan, np.float32); d[ok] = He[r[ok], c[ok]]
+        D = json.load(open(sj)); pd_ = dict(zip(D['inbox'], D['p_depth']))
+        dec = np.array([pd_.get(s, 0.0) >= 0.5 for s in segs])
+        R.append(dict(label=label, res_m=res, cells=int(ny * nx), runtime_s=m.get('runtime_s'), total_s=m.get('total_s'), mass_tail=m.get('mass_tail'),
+                      rc=info, depth=d, dec=dec, n_closed=int(dec.sum())))
+    pairs = []
+    for a, b in zip(R[:-1], R[1:]):
+        v = np.isfinite(a['depth']) & np.isfinite(b['depth']); dd = np.abs(a['depth'][v] - b['depth'][v])
+        pairs.append(dict(coarse=a['label'], fine=b['label'], points=int(v.sum()), median_abs_dd_cm=round(float(np.median(dd)) * 100, 2) if v.any() else None,
+                          p90_abs_dd_cm=round(float(np.percentile(dd, 90)) * 100, 2) if v.any() else None,
+                          same_closure_share=round(float((a['dec'] == b['dec']).mean()), 4) if len(segs) else None,
+                          meets_depth=bool(v.any() and np.median(dd) <= 0.03), meets_closure=bool(len(segs) == 0 or (a['dec'] == b['dec']).mean() >= 0.95)))
+    J = dict(box=box, prereg_box=[x0, y0, x1, y1], run_box=list(rb), road_points=int(len(px)), segments_scored=len(segs),
+             runs=[{k: v for k, v in r_.items() if k not in ('depth', 'dec')} for r_ in R], pairs=pairs,
+             note='peak GPU memory not recorded by the solver; runtime_s = solver wall time on the A100 (meta.json)')
+    json.dump(J, open(out, 'w'), indent=1, default=float); print(json.dumps(pairs, indent=1)); return J
+
+
+def cmd_readout(a):
+    sys.path.insert(0, os.path.join(ROOT, 'sim', 'infra'))
+    work = os.path.expanduser(os.environ.get('LF_WORK', '~/scratch/lisflood')); runs = []
+    for nm in a.names.split(','):
+        st = a.storm; runs.append((nm, os.path.join(work, f'run_{st}_proto_{nm}', 'out'), os.path.join(a.results, nm, 'seg.json')))
+    readout(a.box, runs, a.out)
+
 def selftest():
     rb = (0.0, 0.0, 1000.0, 1000.0)
     LX = [dict(a=5.0, n='A', xy=[[-100, 500], [100, 500], [500, 400]]), dict(a=0.2, n='tiny', xy=[[500, 1100], [500, 900]]),
@@ -135,5 +186,7 @@ if __name__ == '__main__':
     p = sp.add_parser('flowlines'); p.add_argument('--box', choices=sorted(BOXES), required=True)
     p = sp.add_parser('gauges'); p.add_argument('--storm', choices=sorted(STORMS), required=True)
     p = sp.add_parser('inflows'); p.add_argument('--box', choices=sorted(BOXES), required=True); p.add_argument('--coarse', required=True); p.add_argument('--out', required=True)
+    p = sp.add_parser('readout'); p.add_argument('--box', choices=sorted(BOXES), required=True); p.add_argument('--storm', required=True)
+    p.add_argument('--names', required=True, help='coarse -> fine, e.g. fg_sep2023_20m,fg_L1_10m,fg_L1_5m'); p.add_argument('--results', default='results'); p.add_argument('--out', required=True)
     sp.add_parser('selftest'); a = ap.parse_args()
-    {'flowlines': cmd_flowlines, 'gauges': cmd_gauges, 'inflows': cmd_inflows, 'selftest': lambda a: selftest()}[a.cmd](a)
+    {'flowlines': cmd_flowlines, 'gauges': cmd_gauges, 'inflows': cmd_inflows, 'readout': cmd_readout, 'selftest': lambda a: selftest()}[a.cmd](a)

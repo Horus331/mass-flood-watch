@@ -1,6 +1,7 @@
 #!/bin/bash
 # P1 fine-grid benchmark helpers (docs/proto/finegrid/PREREG.md Amendment 1); no model run here.
 #   STEP=inflows BOXES=L1,L2 COARSE=fg_sep2023_20m STORM=sep2023 : entry flows from the 20 m District run -> ~/scratch/finegrid/<box>_inflows.json
+#   STEP=readout BOXES=L1 STORM=sep2023 NAMES=fg_sep2023_20m,fg_L1_10m,... : convergence table -> results/finegrid/L1_readout.json
 #   queue: {"id": "fg_inflows_sep2023", "kind": "finegrid", "env": {"STEP": "inflows", "BOXES": "L1,L2", "COARSE": "fg_sep2023_20m", "STORM": "sep2023"}}
 #SBATCH -J finegrid
 #SBATCH -p short
@@ -11,7 +12,8 @@
 set -eo pipefail
 source proto/turing/env.sh
 [[ "${BOXES:-}" =~ ^(L1|L2|W1|M1)(,(L1|L2|W1|M1))*$ ]] || { echo "BOXES must be a comma list of L1, L2, W1, M1"; exit 2; }
-[[ "${COARSE:-}" =~ ^[A-Za-z0-9_]+$ && "${STORM:-}" =~ ^[a-z0-9]+$ ]] || { echo "COARSE and STORM required"; exit 2; }
+[[ "${STORM:-}" =~ ^[a-z0-9]+$ ]] || { echo "STORM required"; exit 2; }
+[[ "${STEP:-}" != inflows || "${COARSE:-}" =~ ^[A-Za-z0-9_]+$ ]] || { echo "COARSE required for inflows"; exit 2; }
 FG=$HOME/scratch/finegrid; mkdir -p $FG results/finegrid
 case "${STEP:-}" in
   inflows)
@@ -20,5 +22,11 @@ case "${STEP:-}" in
       python -c "import json,sys;J=json.load(open(sys.argv[1]));json.dump(dict(source=J['source'],points=[{k:p[k] for k in ('name','x','y','edge','area_km2','peak_m3s')} for p in J['points']]),open(sys.argv[2],'w'),indent=1)" $FG/${B}_inflows.json results/finegrid/${B}_inflows_summary.json
     done
     PUBLISH_SLIM=1 bash proto/turing/publish.sh finegrid || true ;;
-  *) echo "STEP must be inflows"; exit 2 ;;
+  readout)
+    [[ "${NAMES:-}" =~ ^[A-Za-z0-9_]+(,[A-Za-z0-9_]+)+$ ]] || { echo "NAMES: comma list of run names, coarse -> fine"; exit 2; }
+    for B in ${BOXES//,/ }; do
+      python proto/finegrid_nest.py readout --box $B --storm $STORM --names $NAMES --out results/finegrid/${B}_readout.json
+    done
+    PUBLISH_SLIM=1 bash proto/turing/publish.sh finegrid || true ;;
+  *) echo "STEP must be inflows or readout"; exit 2 ;;
 esac
