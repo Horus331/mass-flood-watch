@@ -46,3 +46,10 @@ storm: v1 and d1. Readout `proto/culvert_sizes_d1.py readout`. Locked storms unt
 - 9 storms only; few held-out sites lie near a crossing (number reported in B2).
 - The Marlborough sizes come from a city layer edited in 2026; fills are unknown (0.6 m default).
 - The held-out sites were already inspected (30 Nov miss diagnosis); this is a readout, not an independent test.
+
+## Execution note (4 Dec 2026, after the first readout, before any number)
+The readout job (`culv_d1_readout`) ran on all 9 District runs and found **no crossing flows**: the GPU run folders on Turing keep
+`xings.json` but contain no `.Qx/.Qy` flux files (Turing diag `diag_xings_d1.md`), so `q_peak_m3s` was never filled. No overtopping
+number exists for v1 or d1, so nothing was read. Fresh solves (§4) only help if the GPU solver writes the flux files; that is not yet
+confirmed. D1 is paused here; the sizes file stays committed. Next step, if taken: one short GPU test run that checks for flux files
+before any District rerun.
