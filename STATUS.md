@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-04T06:00:57Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-04T06:31:20Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -983,4 +983,23 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | qout_probe_solve | run_storm | completed | 2650972 | 1 / 0 | 2026-12-04T05:00:29Z | 2026-12-04T05:30:48Z |  |
 | diag_qout_probe | diag | completed | 2650973 | 1 / 0 | 2026-12-04T05:00:29Z | 2026-12-04T05:30:48Z |  |
 | diag_xings_head | diag | completed | 2651691 | 1 / 0 | 2026-12-04T05:30:48Z | 2026-12-04T06:00:57Z |  |
-| culv_d1_keys | site_readout | submitted | 2652434 |  /  | 2026-12-04T06:00:57Z |  |  |
+| culv_d1_keys | site_readout | completed | 2652434 | 1 / 0 | 2026-12-04T06:00:57Z | 2026-12-04T06:31:20Z |  |
+| dm_sep2023_d1q_solve | run_storm | submitted | 2653228 |  /  | 2026-12-04T06:31:20Z |  |  |
+| dm_sep2023_d1q_post | run_storm | submitted | 2653229 |  /  | 2026-12-04T06:31:20Z |  |  |
+| dm_aug2021_d1q_solve | run_storm | submitted | 2653230 |  /  | 2026-12-04T06:31:20Z |  |  |
+| dm_aug2021_d1q_post | run_storm | submitted | 2653231 |  /  | 2026-12-04T06:31:20Z |  |  |
+| dm_aug2023_d1q_solve | run_storm | submitted | 2653232 |  /  | 2026-12-04T06:31:20Z |  |  |
+| dm_aug2023_d1q_post | run_storm | submitted | 2653233 |  /  | 2026-12-04T06:31:20Z |  |  |
+| dm_aug2023b_d1q_solve | run_storm | submitted | 2653234 |  /  | 2026-12-04T06:31:20Z |  |  |
+| dm_aug2023b_d1q_post | run_storm | submitted | 2653235 |  /  | 2026-12-04T06:31:20Z |  |  |
+| dm_aug2026_d1q_solve | run_storm | submitted | 2653236 |  /  | 2026-12-04T06:31:20Z |  |  |
+| dm_aug2026_d1q_post | run_storm | submitted | 2653237 |  /  | 2026-12-04T06:31:20Z |  |  |
+| dm_jul2021_d1q_solve | run_storm | submitted | 2653238 |  /  | 2026-12-04T06:31:20Z |  |  |
+| dm_jul2021_d1q_post | run_storm | submitted | 2653239 |  /  | 2026-12-04T06:31:20Z |  |  |
+| dm_jul2023_d1q_solve | run_storm | submitted | 2653240 |  /  | 2026-12-04T06:31:20Z |  |  |
+| dm_jul2023_d1q_post | run_storm | submitted | 2653241 |  /  | 2026-12-04T06:31:20Z |  |  |
+| dm_sep2021_d1q_solve | run_storm | submitted | 2653242 |  /  | 2026-12-04T06:31:20Z |  |  |
+| dm_sep2021_d1q_post | run_storm | submitted | 2653243 |  /  | 2026-12-04T06:31:20Z |  |  |
+| dm_sep2022_d1q_solve | run_storm | submitted | 2653244 |  /  | 2026-12-04T06:31:20Z |  |  |
+| dm_sep2022_d1q_post | run_storm | submitted | 2653245 |  /  | 2026-12-04T06:31:20Z |  |  |
+| culv_d1_readout_q | site_readout | submitted | 2653246 |  /  | 2026-12-04T06:31:20Z |  |  |
