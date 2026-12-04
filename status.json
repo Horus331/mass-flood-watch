@@ -35858,14 +35858,14 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 7,
-    "done": 0,
+    "tasks": 8,
+    "done": 2,
     "failed": 0,
-    "elapsed": "00:23:56"
+    "elapsed": "00:36:24"
    }
   },
   "fcd3_forecast_d3_2026120400_post": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2647359",
    "kind": "forecast_d3",
    "env": {
@@ -35889,11 +35889,11 @@
    "at": "2026-12-04T01:58:50Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
-    "tasks": 1,
+    "state": "RUNNING",
+    "tasks": 3,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:17:23"
    }
   },
   "culv_d1_readout": {
@@ -35920,7 +35920,7 @@
    "finished": "2026-12-04T02:29:12Z"
   },
   "dm_aug2023b_blk3_solve": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2647772",
    "kind": "run_storm",
    "env": {
@@ -35953,10 +35953,18 @@
    },
    "after": [],
    "at": "2026-12-04T02:29:13Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:06:36"
+   },
+   "finished": "2026-12-04T02:59:31Z"
   },
   "dm_aug2023b_blk3_post": {
-   "status": "submitted",
+   "status": "running",
    "slurm_id": "2647773",
    "kind": "run_storm",
    "env": {
@@ -35989,10 +35997,17 @@
     "dm_aug2023b_blk3_solve"
    ],
    "at": "2026-12-04T02:29:13Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:16:53"
+   }
   },
   "marl_readout_blk3": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2647774",
    "kind": "site_readout",
    "env": {
@@ -36003,9 +36018,33 @@
     "dm_aug2023b_blk3_post"
    ],
    "at": "2026-12-04T02:29:13Z",
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
+  },
+  "diag_xings_d1": {
+   "status": "submitted",
+   "slurm_id": "2648404",
+   "kind": "diag",
+   "env": {
+    "WORKDIRS": "run_aug2023b_proto_dm_aug2023b_blk2,run_sep2021_proto_dm_sep2021_ref",
+    "WLOGS": "run_aug2023b_proto_dm_aug2023b_blk2/out/xings.json",
+    "TAIL": "5"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-04T02:59:32Z",
    "error": null
   }
  },
- "updated": "2026-12-04T02:29:13Z",
+ "updated": "2026-12-04T02:59:32Z",
  "paused": false
 }
