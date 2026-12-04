@@ -1,0 +1,236 @@
+{
+ "run": "run_sep2023_proto_dm_sep2023_d1q",
+ "storm": "sep2023",
+ "res_m": 20.0,
+ "rc": {
+  "tol_m": 0.1,
+  "start_h": 3.0,
+  "min_len_m": 20.0,
+  "snapshots": 73,
+  "rain_onset_mm": 1.0,
+  "start_snapshot_h": 3.0,
+  "start_k": 6,
+  "cells_capped": 10793,
+  "cells_startup_wet_30cm": 34370,
+  "applied": "min(hmax, snapshot peak + tol) - start-up depth"
+ },
+ "rows": [
+  {
+   "id": "L005",
+   "rule": "R",
+   "lo": 0.6,
+   "hi": 0.8,
+   "model_depth_m": 0.001,
+   "model_crest_rel_m": -0.142,
+   "dist_m": 0.0,
+   "segment": 51446,
+   "result": "below"
+  },
+  {
+   "id": "L009",
+   "rule": "Q",
+   "lo": 0.91,
+   "hi": 0.91,
+   "model_depth_m": 0.119,
+   "model_crest_rel_m": -0.154,
+   "dist_m": 3.4,
+   "segment": 50428,
+   "result": "below"
+  },
+  {
+   "id": "L013",
+   "rule": "R",
+   "lo": 0.5,
+   "hi": null,
+   "model_depth_m": 0.008,
+   "model_crest_rel_m": -0.12,
+   "dist_m": 0.0,
+   "segment": 33687,
+   "result": "below"
+  },
+  {
+   "id": "L021",
+   "rule": "O",
+   "lo": 0.01,
+   "hi": null,
+   "model_depth_m": 0.994,
+   "model_crest_rel_m": -1.429,
+   "dist_m": 0.3,
+   "segment": 50322,
+   "result": "below"
+  },
+  {
+   "id": "L028",
+   "rule": "R",
+   "lo": 0.5,
+   "hi": null,
+   "model_depth_m": 1.327,
+   "model_crest_rel_m": -0.727,
+   "dist_m": 1.4,
+   "segment": 50497,
+   "result": "inside"
+  },
+  {
+   "id": "L030",
+   "rule": "O",
+   "lo": 0.01,
+   "hi": null,
+   "model_depth_m": 0.813,
+   "model_crest_rel_m": -5.755,
+   "dist_m": 6.5,
+   "segment": 50792,
+   "result": "below"
+  },
+  {
+   "id": "L046",
+   "rule": "O",
+   "lo": 0.01,
+   "hi": null,
+   "model_depth_m": 1.021,
+   "model_crest_rel_m": -2.252,
+   "dist_m": 4.0,
+   "segment": 32014,
+   "result": "below"
+  },
+  {
+   "id": "C011",
+   "rule": "Q",
+   "lo": 1.22,
+   "hi": 1.83,
+   "model_depth_m": 0.461,
+   "model_crest_rel_m": 0.304,
+   "dist_m": 4.3,
+   "segment": 51323,
+   "result": "below"
+  },
+  {
+   "id": "C070",
+   "rule": "R",
+   "lo": 0.4,
+   "hi": 0.6,
+   "model_depth_m": 0.005,
+   "model_crest_rel_m": -0.038,
+   "dist_m": 3.1,
+   "segment": 15749,
+   "result": "below"
+  },
+  {
+   "id": "C079",
+   "rule": "S",
+   "lo": null,
+   "hi": null,
+   "model_depth_m": 0.002,
+   "model_crest_rel_m": -1.289,
+   "dist_m": 4.5,
+   "segment": 29748,
+   "result": "dry (< 5 cm)"
+  },
+  {
+   "id": "C103",
+   "rule": "O",
+   "lo": 0.01,
+   "hi": null,
+   "model_depth_m": 0.075,
+   "model_crest_rel_m": -0.106,
+   "dist_m": 16.7,
+   "segment": 39232,
+   "result": "below"
+  },
+  {
+   "id": "C107",
+   "rule": "O",
+   "lo": 0.01,
+   "hi": null,
+   "model_depth_m": 0.0,
+   "model_crest_rel_m": -0.372,
+   "dist_m": 0.9,
+   "segment": 35009,
+   "result": "below"
+  },
+  {
+   "id": "C112",
+   "rule": "O",
+   "lo": 0.01,
+   "hi": null,
+   "model_depth_m": 0.333,
+   "model_crest_rel_m": -1.487,
+   "dist_m": 4.8,
+   "segment": 29096,
+   "result": "below"
+  },
+  {
+   "id": "C113",
+   "rule": "O",
+   "lo": 0.01,
+   "hi": null,
+   "model_depth_m": 0.058,
+   "model_crest_rel_m": -0.644,
+   "dist_m": 4.9,
+   "segment": 16129,
+   "result": "below"
+  },
+  {
+   "id": "C115",
+   "rule": "S",
+   "lo": null,
+   "hi": null,
+   "model_depth_m": 0.002,
+   "model_crest_rel_m": -0.083,
+   "dist_m": 1.5,
+   "segment": 48270,
+   "result": "dry (< 5 cm)"
+  },
+  {
+   "id": "C121",
+   "rule": "Q",
+   "lo": 0.15,
+   "hi": 0.2,
+   "model_depth_m": 0.02,
+   "model_crest_rel_m": -0.211,
+   "dist_m": 4.0,
+   "segment": 48316,
+   "result": "below"
+  },
+  {
+   "id": "C122",
+   "rule": "Q",
+   "lo": 0.15,
+   "hi": 0.2,
+   "model_depth_m": 0.176,
+   "model_crest_rel_m": -2.518,
+   "dist_m": 2.6,
+   "segment": 19022,
+   "result": "inside"
+  },
+  {
+   "id": "MEMA-02",
+   "rule": "O",
+   "lo": 0.01,
+   "hi": null,
+   "model_depth_m": 0.559,
+   "model_crest_rel_m": -1.886,
+   "dist_m": 4.5,
+   "segment": 30817,
+   "result": "below"
+  },
+  {
+   "id": "MEMA-04",
+   "rule": "O",
+   "lo": 0.01,
+   "hi": null,
+   "result": "no road point within 30 m"
+  },
+  {
+   "id": "MEMA-07",
+   "rule": "O",
+   "lo": 0.01,
+   "hi": null,
+   "model_depth_m": 0.181,
+   "model_crest_rel_m": -0.972,
+   "dist_m": 4.9,
+   "segment": 50268,
+   "result": "below"
+  }
+ ],
+ "note": "reporting only; Sept 2023 is the calibration storm"
+}
