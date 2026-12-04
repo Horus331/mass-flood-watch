@@ -1,0 +1,963 @@
+{
+ "index": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/shapefiles/state/LIDARINDEX_POLY_CURRENT_BEST.zip",
+ "fields": [
+  "TILENAME",
+  "AREA_NAME",
+  "DEM_URL",
+  "CONT_URL",
+  "SHAPE_AREA",
+  "SHAPE_LEN"
+ ],
+ "prj": "PROJCS[\"NAD_1983_StatePlane_Massachusetts_Mainland_FIPS_2001\",GEOGCS[\"GCS_North_American_1983\",DATUM[\"D_North_American_1983\",SPHEROID[\"GRS_1980\",6378137.0,298.257222101]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]],PROJECTION[\"Lambert_Conformal_Conic\"],PARAMETER[\"False_Easting\",200000",
+ "boxes": {
+  "L1": {
+   "tiles": [
+    {
+     "TILENAME": "19TBH270710",
+     "DEM_URL": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TBH270710.zip"
+    },
+    {
+     "TILENAME": "19TBH271710",
+     "DEM_URL": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TBH271710.zip"
+    },
+    {
+     "TILENAME": "19TBH273710",
+     "DEM_URL": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TBH273710.zip"
+    },
+    {
+     "TILENAME": "19TBH270713",
+     "DEM_URL": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TBH270713.zip"
+    },
+    {
+     "TILENAME": "19TBH271713",
+     "DEM_URL": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TBH271713.zip"
+    },
+    {
+     "TILENAME": "19TBH273713",
+     "DEM_URL": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TBH273713.zip"
+    },
+    {
+     "TILENAME": "19TBH270711",
+     "DEM_URL": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TBH270711.zip"
+    },
+    {
+     "TILENAME": "19TBH271711",
+     "DEM_URL": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TBH271711.zip"
+    },
+    {
+     "TILENAME": "19TBH273711",
+     "DEM_URL": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TBH273711.zip"
+    }
+   ],
+   "rasters": [
+    {
+     "file": "be_19TBH270710.tif",
+     "driver": "GTiff",
+     "dtype": "float32",
+     "res": [
+      0.5,
+      0.5
+     ],
+     "size": [
+      3000,
+      3000
+     ],
+     "crs": "EPSG:6348",
+     "nodata": -999999.0,
+     "units": [
+      "metre"
+     ],
+     "compression": "Compression.lzw"
+    },
+    {
+     "file": "be_19TBH271710.tif",
+     "driver": "GTiff",
+     "dtype": "float32",
+     "res": [
+      0.5,
+      0.5
+     ],
+     "size": [
+      3000,
+      3000
+     ],
+     "crs": "EPSG:6348",
+     "nodata": -999999.0,
+     "units": [
+      "metre"
+     ],
+     "compression": "Compression.lzw"
+    },
+    {
+     "file": "be_19TBH273710.tif",
+     "driver": "GTiff",
+     "dtype": "float32",
+     "res": [
+      0.5,
+      0.5
+     ],
+     "size": [
+      3000,
+      3000
+     ],
+     "crs": "EPSG:6348",
+     "nodata": -999999.0,
+     "units": [
+      "metre"
+     ],
+     "compression": "Compression.lzw"
+    },
+    {
+     "file": "be_19TBH270713.tif",
+     "driver": "GTiff",
+     "dtype": "float32",
+     "res": [
+      0.5,
+      0.5
+     ],
+     "size": [
+      3000,
+      3000
+     ],
+     "crs": "EPSG:6348",
+     "nodata": -999999.0,
+     "units": [
+      "metre"
+     ],
+     "compression": "Compression.lzw"
+    },
+    {
+     "file": "be_19TBH271713.tif",
+     "driver": "GTiff",
+     "dtype": "float32",
+     "res": [
+      0.5,
+      0.5
+     ],
+     "size": [
+      3000,
+      3000
+     ],
+     "crs": "EPSG:6348",
+     "nodata": -999999.0,
+     "units": [
+      "metre"
+     ],
+     "compression": "Compression.lzw"
+    },
+    {
+     "file": "be_19TBH273713.tif",
+     "driver": "GTiff",
+     "dtype": "float32",
+     "res": [
+      0.5,
+      0.5
+     ],
+     "size": [
+      3000,
+      3000
+     ],
+     "crs": "EPSG:6348",
+     "nodata": -999999.0,
+     "units": [
+      "metre"
+     ],
+     "compression": "Compression.lzw"
+    },
+    {
+     "file": "be_19TBH270711.tif",
+     "driver": "GTiff",
+     "dtype": "float32",
+     "res": [
+      0.5,
+      0.5
+     ],
+     "size": [
+      3000,
+      3000
+     ],
+     "crs": "EPSG:6348",
+     "nodata": -999999.0,
+     "units": [
+      "metre"
+     ],
+     "compression": "Compression.lzw"
+    },
+    {
+     "file": "be_19TBH271711.tif",
+     "driver": "GTiff",
+     "dtype": "float32",
+     "res": [
+      0.5,
+      0.5
+     ],
+     "size": [
+      3000,
+      3000
+     ],
+     "crs": "EPSG:6348",
+     "nodata": -999999.0,
+     "units": [
+      "metre"
+     ],
+     "compression": "Compression.lzw"
+    },
+    {
+     "file": "be_19TBH273711.tif",
+     "driver": "GTiff",
+     "dtype": "float32",
+     "res": [
+      0.5,
+      0.5
+     ],
+     "size": [
+      3000,
+      3000
+     ],
+     "crs": "EPSG:6348",
+     "nodata": -999999.0,
+     "units": [
+      "metre"
+     ],
+     "compression": "Compression.lzw"
+    }
+   ],
+   "cover_share": 1.0,
+   "vs_3dep1m": {
+    "mean_diff_m": 0.0,
+    "rmse_m": 0.065,
+    "p95_absdiff_m": 0.139,
+    "frac_vals_integer": 0.0
+   }
+  },
+  "L2": {
+   "tiles": [
+    {
+     "TILENAME": "19TBH267707",
+     "DEM_URL": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TBH267707.zip"
+    },
+    {
+     "TILENAME": "19TBH267710",
+     "DEM_URL": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TBH267710.zip"
+    },
+    {
+     "TILENAME": "19TBH268710",
+     "DEM_URL": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TBH268710.zip"
+    },
+    {
+     "TILENAME": "19TBH270710",
+     "DEM_URL": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TBH270710.zip"
+    },
+    {
+     "TILENAME": "19TBH271710",
+     "DEM_URL": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TBH271710.zip"
+    },
+    {
+     "TILENAME": "19TBH268707",
+     "DEM_URL": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TBH268707.zip"
+    },
+    {
+     "TILENAME": "19TBH270707",
+     "DEM_URL": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TBH270707.zip"
+    },
+    {
+     "TILENAME": "19TBH271707",
+     "DEM_URL": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TBH271707.zip"
+    },
+    {
+     "TILENAME": "19TBH267708",
+     "DEM_URL": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TBH267708.zip"
+    },
+    {
+     "TILENAME": "19TBH268708",
+     "DEM_URL": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TBH268708.zip"
+    },
+    {
+     "TILENAME": "19TBH270708",
+     "DEM_URL": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TBH270708.zip"
+    },
+    {
+     "TILENAME": "19TBH271708",
+     "DEM_URL": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TBH271708.zip"
+    }
+   ],
+   "rasters": [
+    {
+     "file": "be_19TBH267707.tif",
+     "driver": "GTiff",
+     "dtype": "float32",
+     "res": [
+      0.5,
+      0.5
+     ],
+     "size": [
+      3000,
+      3000
+     ],
+     "crs": "EPSG:6348",
+     "nodata": -999999.0,
+     "units": [
+      "metre"
+     ],
+     "compression": "Compression.lzw"
+    },
+    {
+     "file": "be_19TBH267710.tif",
+     "driver": "GTiff",
+     "dtype": "float32",
+     "res": [
+      0.5,
+      0.5
+     ],
+     "size": [
+      3000,
+      3000
+     ],
+     "crs": "EPSG:6348",
+     "nodata": -999999.0,
+     "units": [
+      "metre"
+     ],
+     "compression": "Compression.lzw"
+    },
+    {
+     "file": "be_19TBH268710.tif",
+     "driver": "GTiff",
+     "dtype": "float32",
+     "res": [
+      0.5,
+      0.5
+     ],
+     "size": [
+      3000,
+      3000
+     ],
+     "crs": "EPSG:6348",
+     "nodata": -999999.0,
+     "units": [
+      "metre"
+     ],
+     "compression": "Compression.lzw"
+    },
+    {
+     "file": "be_19TBH270710.tif",
+     "driver": "GTiff",
+     "dtype": "float32",
+     "res": [
+      0.5,
+      0.5
+     ],
+     "size": [
+      3000,
+      3000
+     ],
+     "crs": "EPSG:6348",
+     "nodata": -999999.0,
+     "units": [
+      "metre"
+     ],
+     "compression": "Compression.lzw"
+    },
+    {
+     "file": "be_19TBH271710.tif",
+     "driver": "GTiff",
+     "dtype": "float32",
+     "res": [
+      0.5,
+      0.5
+     ],
+     "size": [
+      3000,
+      3000
+     ],
+     "crs": "EPSG:6348",
+     "nodata": -999999.0,
+     "units": [
+      "metre"
+     ],
+     "compression": "Compression.lzw"
+    },
+    {
+     "file": "be_19TBH268707.tif",
+     "driver": "GTiff",
+     "dtype": "float32",
+     "res": [
+      0.5,
+      0.5
+     ],
+     "size": [
+      3000,
+      3000
+     ],
+     "crs": "EPSG:6348",
+     "nodata": -999999.0,
+     "units": [
+      "metre"
+     ],
+     "compression": "Compression.lzw"
+    },
+    {
+     "file": "be_19TBH270707.tif",
+     "driver": "GTiff",
+     "dtype": "float32",
+     "res": [
+      0.5,
+      0.5
+     ],
+     "size": [
+      3000,
+      3000
+     ],
+     "crs": "EPSG:6348",
+     "nodata": -999999.0,
+     "units": [
+      "metre"
+     ],
+     "compression": "Compression.lzw"
+    },
+    {
+     "file": "be_19TBH271707.tif",
+     "driver": "GTiff",
+     "dtype": "float32",
+     "res": [
+      0.5,
+      0.5
+     ],
+     "size": [
+      3000,
+      3000
+     ],
+     "crs": "EPSG:6348",
+     "nodata": -999999.0,
+     "units": [
+      "metre"
+     ],
+     "compression": "Compression.lzw"
+    },
+    {
+     "file": "be_19TBH267708.tif",
+     "driver": "GTiff",
+     "dtype": "float32",
+     "res": [
+      0.5,
+      0.5
+     ],
+     "size": [
+      3000,
+      3000
+     ],
+     "crs": "EPSG:6348",
+     "nodata": -999999.0,
+     "units": [
+      "metre"
+     ],
+     "compression": "Compression.lzw"
+    },
+    {
+     "file": "be_19TBH268708.tif",
+     "driver": "GTiff",
+     "dtype": "float32",
+     "res": [
+      0.5,
+      0.5
+     ],
+     "size": [
+      3000,
+      3000
+     ],
+     "crs": "EPSG:6348",
+     "nodata": -999999.0,
+     "units": [
+      "metre"
+     ],
+     "compression": "Compression.lzw"
+    },
+    {
+     "file": "be_19TBH270708.tif",
+     "driver": "GTiff",
+     "dtype": "float32",
+     "res": [
+      0.5,
+      0.5
+     ],
+     "size": [
+      3000,
+      3000
+     ],
+     "crs": "EPSG:6348",
+     "nodata": -999999.0,
+     "units": [
+      "metre"
+     ],
+     "compression": "Compression.lzw"
+    },
+    {
+     "file": "be_19TBH271708.tif",
+     "driver": "GTiff",
+     "dtype": "float32",
+     "res": [
+      0.5,
+      0.5
+     ],
+     "size": [
+      3000,
+      3000
+     ],
+     "crs": "EPSG:6348",
+     "nodata": -999999.0,
+     "units": [
+      "metre"
+     ],
+     "compression": "Compression.lzw"
+    }
+   ],
+   "cover_share": 1.0,
+   "vs_3dep1m": {
+    "mean_diff_m": -0.0,
+    "rmse_m": 0.056,
+    "p95_absdiff_m": 0.118,
+    "frac_vals_integer": 0.0
+   }
+  },
+  "W1": {
+   "tiles": [
+    {
+     "TILENAME": "19TBG265681",
+     "DEM_URL": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TBG265681.zip"
+    },
+    {
+     "TILENAME": "19TBG267681",
+     "DEM_URL": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TBG267681.zip"
+    },
+    {
+     "TILENAME": "19TBG268681",
+     "DEM_URL": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TBG268681.zip"
+    },
+    {
+     "TILENAME": "19TBG265680",
+     "DEM_URL": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TBG265680.zip"
+    },
+    {
+     "TILENAME": "19TBG267680",
+     "DEM_URL": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TBG267680.zip"
+    },
+    {
+     "TILENAME": "19TBG268680",
+     "DEM_URL": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TBG268680.zip"
+    },
+    {
+     "TILENAME": "19TBG265678",
+     "DEM_URL": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TBG265678.zip"
+    },
+    {
+     "TILENAME": "19TBG267678",
+     "DEM_URL": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TBG267678.zip"
+    },
+    {
+     "TILENAME": "19TBG268678",
+     "DEM_URL": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TBG268678.zip"
+    }
+   ],
+   "rasters": [
+    {
+     "file": "be_19TBG265681.tif",
+     "driver": "GTiff",
+     "dtype": "float32",
+     "res": [
+      0.5,
+      0.5
+     ],
+     "size": [
+      3000,
+      3000
+     ],
+     "crs": "EPSG:6348",
+     "nodata": -999999.0,
+     "units": [
+      "metre"
+     ],
+     "compression": "Compression.lzw"
+    },
+    {
+     "file": "be_19TBG267681.tif",
+     "driver": "GTiff",
+     "dtype": "float32",
+     "res": [
+      0.5,
+      0.5
+     ],
+     "size": [
+      3000,
+      3000
+     ],
+     "crs": "EPSG:6348",
+     "nodata": -999999.0,
+     "units": [
+      "metre"
+     ],
+     "compression": "Compression.lzw"
+    },
+    {
+     "file": "be_19TBG268681.tif",
+     "driver": "GTiff",
+     "dtype": "float32",
+     "res": [
+      0.5,
+      0.5
+     ],
+     "size": [
+      3000,
+      3000
+     ],
+     "crs": "EPSG:6348",
+     "nodata": -999999.0,
+     "units": [
+      "metre"
+     ],
+     "compression": "Compression.lzw"
+    },
+    {
+     "file": "be_19TBG265680.tif",
+     "driver": "GTiff",
+     "dtype": "float32",
+     "res": [
+      0.5,
+      0.5
+     ],
+     "size": [
+      3000,
+      3000
+     ],
+     "crs": "EPSG:6348",
+     "nodata": -999999.0,
+     "units": [
+      "metre"
+     ],
+     "compression": "Compression.lzw"
+    },
+    {
+     "file": "be_19TBG267680.tif",
+     "driver": "GTiff",
+     "dtype": "float32",
+     "res": [
+      0.5,
+      0.5
+     ],
+     "size": [
+      3000,
+      3000
+     ],
+     "crs": "EPSG:6348",
+     "nodata": -999999.0,
+     "units": [
+      "metre"
+     ],
+     "compression": "Compression.lzw"
+    },
+    {
+     "file": "be_19TBG268680.tif",
+     "driver": "GTiff",
+     "dtype": "float32",
+     "res": [
+      0.5,
+      0.5
+     ],
+     "size": [
+      3000,
+      3000
+     ],
+     "crs": "EPSG:6348",
+     "nodata": -999999.0,
+     "units": [
+      "metre"
+     ],
+     "compression": "Compression.lzw"
+    },
+    {
+     "file": "be_19TBG265678.tif",
+     "driver": "GTiff",
+     "dtype": "float32",
+     "res": [
+      0.5,
+      0.5
+     ],
+     "size": [
+      3000,
+      3000
+     ],
+     "crs": "EPSG:6348",
+     "nodata": -999999.0,
+     "units": [
+      "metre"
+     ],
+     "compression": "Compression.lzw"
+    },
+    {
+     "file": "be_19TBG267678.tif",
+     "driver": "GTiff",
+     "dtype": "float32",
+     "res": [
+      0.5,
+      0.5
+     ],
+     "size": [
+      3000,
+      3000
+     ],
+     "crs": "EPSG:6348",
+     "nodata": -999999.0,
+     "units": [
+      "metre"
+     ],
+     "compression": "Compression.lzw"
+    },
+    {
+     "file": "be_19TBG268678.tif",
+     "driver": "GTiff",
+     "dtype": "float32",
+     "res": [
+      0.5,
+      0.5
+     ],
+     "size": [
+      3000,
+      3000
+     ],
+     "crs": "EPSG:6348",
+     "nodata": -999999.0,
+     "units": [
+      "metre"
+     ],
+     "compression": "Compression.lzw"
+    }
+   ],
+   "cover_share": 1.0,
+   "vs_3dep1m": {
+    "mean_diff_m": 0.0,
+    "rmse_m": 0.074,
+    "p95_absdiff_m": 0.128,
+    "frac_vals_integer": 0.001
+   }
+  },
+  "M1": {
+   "tiles": [
+    {
+     "TILENAME": "19TBG289690",
+     "DEM_URL": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TBG289690.zip"
+    },
+    {
+     "TILENAME": "19TBG291690",
+     "DEM_URL": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TBG291690.zip"
+    },
+    {
+     "TILENAME": "19TBG292690",
+     "DEM_URL": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TBG292690.zip"
+    },
+    {
+     "TILENAME": "19TBG289689",
+     "DEM_URL": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TBG289689.zip"
+    },
+    {
+     "TILENAME": "19TBG291689",
+     "DEM_URL": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TBG291689.zip"
+    },
+    {
+     "TILENAME": "19TBG292689",
+     "DEM_URL": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TBG292689.zip"
+    },
+    {
+     "TILENAME": "19TBG289692",
+     "DEM_URL": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TBG289692.zip"
+    },
+    {
+     "TILENAME": "19TBG291692",
+     "DEM_URL": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TBG291692.zip"
+    },
+    {
+     "TILENAME": "19TBG292692",
+     "DEM_URL": "https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/lidar/2021_LIDAR/be_rasters/be_19TBG292692.zip"
+    }
+   ],
+   "rasters": [
+    {
+     "file": "be_19TBG289690.tif",
+     "driver": "GTiff",
+     "dtype": "float32",
+     "res": [
+      0.5,
+      0.5
+     ],
+     "size": [
+      3000,
+      3000
+     ],
+     "crs": "EPSG:6348",
+     "nodata": -999999.0,
+     "units": [
+      "metre"
+     ],
+     "compression": "Compression.lzw"
+    },
+    {
+     "file": "be_19TBG291690.tif",
+     "driver": "GTiff",
+     "dtype": "float32",
+     "res": [
+      0.5,
+      0.5
+     ],
+     "size": [
+      3000,
+      3000
+     ],
+     "crs": "EPSG:6348",
+     "nodata": -999999.0,
+     "units": [
+      "metre"
+     ],
+     "compression": "Compression.lzw"
+    },
+    {
+     "file": "be_19TBG292690.tif",
+     "driver": "GTiff",
+     "dtype": "float32",
+     "res": [
+      0.5,
+      0.5
+     ],
+     "size": [
+      3000,
+      3000
+     ],
+     "crs": "EPSG:6348",
+     "nodata": -999999.0,
+     "units": [
+      "metre"
+     ],
+     "compression": "Compression.lzw"
+    },
+    {
+     "file": "be_19TBG289689.tif",
+     "driver": "GTiff",
+     "dtype": "float32",
+     "res": [
+      0.5,
+      0.5
+     ],
+     "size": [
+      3000,
+      3000
+     ],
+     "crs": "EPSG:6348",
+     "nodata": -999999.0,
+     "units": [
+      "metre"
+     ],
+     "compression": "Compression.lzw"
+    },
+    {
+     "file": "be_19TBG291689.tif",
+     "driver": "GTiff",
+     "dtype": "float32",
+     "res": [
+      0.5,
+      0.5
+     ],
+     "size": [
+      3000,
+      3000
+     ],
+     "crs": "EPSG:6348",
+     "nodata": -999999.0,
+     "units": [
+      "metre"
+     ],
+     "compression": "Compression.lzw"
+    },
+    {
+     "file": "be_19TBG292689.tif",
+     "driver": "GTiff",
+     "dtype": "float32",
+     "res": [
+      0.5,
+      0.5
+     ],
+     "size": [
+      3000,
+      3000
+     ],
+     "crs": "EPSG:6348",
+     "nodata": -999999.0,
+     "units": [
+      "metre"
+     ],
+     "compression": "Compression.lzw"
+    },
+    {
+     "file": "be_19TBG289692.tif",
+     "driver": "GTiff",
+     "dtype": "float32",
+     "res": [
+      0.5,
+      0.5
+     ],
+     "size": [
+      3000,
+      3000
+     ],
+     "crs": "EPSG:6348",
+     "nodata": -999999.0,
+     "units": [
+      "metre"
+     ],
+     "compression": "Compression.lzw"
+    },
+    {
+     "file": "be_19TBG291692.tif",
+     "driver": "GTiff",
+     "dtype": "float32",
+     "res": [
+      0.5,
+      0.5
+     ],
+     "size": [
+      3000,
+      3000
+     ],
+     "crs": "EPSG:6348",
+     "nodata": -999999.0,
+     "units": [
+      "metre"
+     ],
+     "compression": "Compression.lzw"
+    },
+    {
+     "file": "be_19TBG292692.tif",
+     "driver": "GTiff",
+     "dtype": "float32",
+     "res": [
+      0.5,
+      0.5
+     ],
+     "size": [
+      3000,
+      3000
+     ],
+     "crs": "EPSG:6348",
+     "nodata": -999999.0,
+     "units": [
+      "metre"
+     ],
+     "compression": "Compression.lzw"
+    }
+   ],
+   "cover_share": 1.0,
+   "vs_3dep1m": {
+    "mean_diff_m": -0.0,
+    "rmse_m": 0.058,
+    "p95_absdiff_m": 0.116,
+    "frac_vals_integer": 0.0
+   }
+  }
+ }
+}
