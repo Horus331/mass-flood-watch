@@ -74,6 +74,39 @@ def cmd_fetch(a):
     if bad: sys.exit(f'{bad} tiles failed')
 
 
+
+MASSGIS_ITEM = '8bba74ddf38e4254aa08b83847e2501d'   # MassGIS Elevation Image Service (Lidar Terrain, 2021 Central-Eastern 0.5 m, NAVD88 Geoid18)
+
+
+def cmd_probe05(a):
+    """d-lidar05 (board card): find the MassGIS 0.5 m lidar image service, read its pixel size and source, and compare a 400 x 400 m patch
+    at the centre of each box with the 3DEP 1 m grid (same request form). Writes inputs/lidar05_probe.json. Nothing enters the model."""
+    import requests, tifffile
+    it = requests.get(f'https://www.arcgis.com/sharing/rest/content/items/{MASSGIS_ITEM}', params=dict(f='json'), timeout=60).json()
+    url = it.get('url'); out = dict(item=MASSGIS_ITEM, title=it.get('title'), type=it.get('type'), access=it.get('access'), url=url, boxes={})
+    print(json.dumps(out, indent=1))
+    if not url: raise SystemExit('no service url on the item')
+    info = requests.get(url, params=dict(f='json'), timeout=60).json()
+    out['service'] = {k: info.get(k) for k in ('pixelSizeX', 'pixelSizeY', 'spatialReference', 'pixelType', 'description', 'copyrightText', 'extent')}
+    out['service']['description'] = (out['service'].get('description') or '')[:600]
+    def get(svc, bx, n):
+        q = dict(bbox=','.join(str(v) for v in bx), bboxSR=26986, imageSR=26986, size=f'{n},{n}', format='tiff', pixelType='F32',
+                 interpolation='RSP_NearestNeighbor', noData=-9999, f='image')
+        r = requests.get(svc.rstrip('/') + '/exportImage', params=q, timeout=300)
+        if r.status_code != 200 or r.content[:2] not in (b'II', b'MM'): return None, f'{r.status_code} {r.content[:200]!r}'
+        z = tifffile.imread(io.BytesIO(r.content)).astype(np.float32); return np.where(z < -1000, np.nan, z), None
+    for b, (x0, y0, x1, y1) in BOXES.items():
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; bx = (cx - 200, cy - 200, cx + 200, cy + 200)
+        z05, e1 = get(url, bx, 800); z1, e2 = get(URL, bx, 400)
+        if z05 is None or z1 is None: out['boxes'][b] = dict(error=e1 or e2); continue
+        m = block_mean(z05, 2); d = m - z1; v = np.isfinite(d)
+        rough = float(np.nanstd(z05 - np.repeat(np.repeat(m, 2, 0), 2, 1)))
+        out['boxes'][b] = dict(patch=bx, nan_05=int(np.isnan(z05).sum()), mean_diff_m=round(float(np.nanmean(d)), 3), rmse_m=round(float(np.sqrt(np.nanmean(d[v] ** 2))), 3),
+                               p95_absdiff_m=round(float(np.nanpercentile(np.abs(d[v]), 95)), 3), within_2x2_std_m=round(rough, 3),
+                               zmin=round(float(np.nanmin(z05)), 2), zmax=round(float(np.nanmax(z05)), 2))
+        print(b, out['boxes'][b], flush=True)
+    os.makedirs(a.out, exist_ok=True); json.dump(out, open(os.path.join(a.out, 'lidar05_probe.json'), 'w'), indent=1)
+
 def selftest():
     Z1 = np.arange(400, dtype=np.float32).reshape(20, 20); G = grids(Z1)
     assert G[0.5].shape == (40, 40) and G[0.5][1, 1] == Z1[0, 0] and G[2.0].shape == (10, 10)
@@ -84,5 +117,6 @@ def selftest():
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest='cmd', required=True)
     p = sp.add_parser('fetch'); p.add_argument('--box', choices=sorted(BOXES), required=True); p.add_argument('--out', default='data/finegrid')
+    p = sp.add_parser('probe05'); p.add_argument('--out', default='docs/proto/finegrid/inputs')
     sp.add_parser('selftest'); a = ap.parse_args()
-    {'fetch': cmd_fetch, 'selftest': lambda a: selftest()}[a.cmd](a)
+    {'fetch': cmd_fetch, 'probe05': cmd_probe05, 'selftest': lambda a: selftest()}[a.cmd](a)
