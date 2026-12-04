@@ -13,7 +13,7 @@ crossing; gauge rows are river stage, a different quantity):
   S  a state only ('flooded', 'deep water', 'impassable', 'flowing along the road'): no depth bound; usable only as wet / not wet
 Quality: A official observer or agency with a number; B named reporter or agency, reference object or overtopping; C crowd or media state.
 """
-import os, re, csv, json, argparse
+import os, re, csv, json, argparse, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.normpath(os.path.join(HERE, '..'))
 FT, IN = 0.3048, 0.0254
@@ -126,6 +126,47 @@ def cmd_build(a):
     for r in rows: print(r['id'], r['rule'], r['depth_lo_m'], r['depth_hi_m'], '|', r['observed'][:90])
 
 
+
+def cmd_compare(a):
+    """Reporting only (DEPTH_OBS.md 'Next'): for each located non-gauge row of the run's storm, the model at the road point nearest the
+    observation within 30 m: depth = deployed closure depth grid (PROTO_RES_CONSISTENT, start-up removed); for O rows the crest-relative
+    level = (model ground + peak depth) - highest unedited lidar cell (z_raw_max10). Result: inside / below / above the bound."""
+    import numpy as np
+    sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(ROOT, 'sim', 'infra'))
+    import impacts as IM, prototype as PT
+    from pyproj import Transformer
+    os.environ.setdefault('PROTO_RC_START_H', 'rain')
+    J = json.load(open(os.path.join(ROOT, 'docs', 'proto', 'obs', 'depth_obs.json'))); S = json.load(open(os.path.join(ROOT, 'docs', 'graph_segments.json')))
+    tr = Transformer.from_crs(4326, 26986, always_xy=True); out = []
+    R = IM.load_run(os.path.basename(a.run_dir.rstrip('/')), local=a.run_dir); m = R['meta']; He, info = PT.res_consistent_depth(R['H'], a.run_dir)
+    ZR = np.load(os.path.join(a.run_dir, 'z_raw.npz')); zmax = ZR['z_raw_max10']; Z = R['Z']
+    P = IM.road_points(S, m); x0, y0, x1, y1 = m['box']; res = m['res_m']
+    from scipy.spatial import cKDTree
+    T = cKDTree(np.c_[P['x'], P['y']])
+    for r in J['rows']:
+        if r['storm'] != a.storm or r['rule'] == 'G' or r['lon'] in (None, '') or r['lat'] in (None, ''): continue
+        x, y = tr.transform(float(r['lon']), float(r['lat'])); row = dict(id=r['id'], rule=r['rule'], lo=r['depth_lo_m'], hi=r['depth_hi_m'])
+        if not (x0 <= x < x1 and y0 <= y < y1): out.append(dict(row, result='outside the run box')); continue
+        idx = T.query_ball_point([x, y], 30.0)
+        if not idx: out.append(dict(row, result='no road point within 30 m')); continue
+        i = min(idx, key=lambda k: (P['x'][k] - x) ** 2 + (P['y'][k] - y) ** 2); rr, cc = int(P['r'][i]), int(P['c'][i])
+        d = float(He[rr, cc]); crest = float(Z[rr, cc] + R['H'][rr, cc] - zmax[rr, cc]) if Z is not None else None
+        v = crest if r['rule'] == 'O' else d
+        v = None if v is None else round(v, 3)
+        lo, hi = r['depth_lo_m'], r['depth_hi_m']
+        if r['rule'] == 'S': res_ = 'wet (>= 5 cm)' if d >= 0.05 else 'dry (< 5 cm)'
+        elif v is None: res_ = 'no crest data'
+        elif lo is not None and v < lo: res_ = 'below'
+        elif hi is not None and v > hi: res_ = 'above'
+        else: res_ = 'inside'
+        out.append(dict(row, model_depth_m=round(d, 3), model_crest_rel_m=None if crest is None else round(crest, 3), dist_m=round(float(np.hypot(P['x'][i] - x, P['y'][i] - y)), 1),
+                        segment=int(P['seg'][i]), result=res_))
+    J2 = dict(run=os.path.basename(a.run_dir.rstrip('/').rsplit('/out', 1)[0]), storm=a.storm, res_m=res, rc=info, rows=out,
+              note='reporting only; Sept 2023 is the calibration storm')
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True); json.dump(J2, open(a.out, 'w'), indent=1, default=float)
+    from collections import Counter
+    print(a.storm, Counter(o['result'] for o in out)); [print(o) for o in out]
+
 def selftest():
     assert bound('3 feet of water across all of Rte 2') == ('Q', 0.91, 0.91)
     assert bound('4-6 ft floodwater on Route 2') == ('Q', 1.22, 1.83)
@@ -140,5 +181,7 @@ def selftest():
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest='cmd', required=True)
-    sp.add_parser('build'); sp.add_parser('selftest'); a = ap.parse_args()
-    {'build': cmd_build, 'selftest': lambda a: selftest()}[a.cmd](a)
+    sp.add_parser('build'); sp.add_parser('selftest')
+    p = sp.add_parser('compare'); p.add_argument('--run-dir', required=True); p.add_argument('--storm', required=True); p.add_argument('--out', required=True)
+    a = ap.parse_args()
+    {'build': cmd_build, 'compare': cmd_compare, 'selftest': lambda a: selftest()}[a.cmd](a)
