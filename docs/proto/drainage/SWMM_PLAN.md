@@ -209,7 +209,7 @@ seven city sites are not a test. Reported, not scored:
   the second drainswmm_imp.) Decision as written: the drainage line stops here; `PREREG_TEST.md` stays unspent until the towns
   confirm the networks at M5–M7 and the storm date of the reports. Nothing goes live.
 
-## 8. Amendment 2 (4 Dec 2026, 17:05 ET): Physics Round 2 item P2, drainage on the fine grid (written before any fine-grid drainage run)
+## 8. Amendment 2 (4 Dec 2026, 16:53 ET): Physics Round 2 item P2, drainage on the fine grid (written before any fine-grid drainage run)
 Brief: `claude/model_colab/2026-12-04_Prompt_Physics_Round2.md` P2 (Mo-delegated 4 Dec). The 20 m checks (§7) lowered water at the city
 sites; a likely reason is that a 20 m cell cannot concentrate water at a catch basin. This amendment restarts the development check on the
 fine grid. **Development only (Marlborough, 18 Aug 2023); `PREREG_TEST.md` stays unspent.**
