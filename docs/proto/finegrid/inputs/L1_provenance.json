@@ -1,68 +1,68 @@
 {
- "box": "L2",
+ "box": "L1",
  "extent_with_pad": [
-  173800,
-  915300,
-  177200,
-  917700
+  176600,
+  918400,
+  179000,
+  920800
  ],
  "pad_m": 200,
  "source": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage",
  "request": "exportImage, nearest neighbour, 1 m, EPSG:26986, F32",
- "tiles": 12,
+ "tiles": 9,
  "tiles_failed": 0,
  "nan_cells_1m": 0,
- "fetched_utc": "2026-12-04T15:15Z",
+ "fetched_utc": "2026-12-04T15:18Z",
  "files": {
   "1.0": {
-   "file": "L2_1m.npz",
+   "file": "L1_1m.npz",
    "shape": [
     2400,
-    3400
+    2400
    ],
    "nan": 0,
-   "zmin": 177.5514373779297,
-   "zmax": 326.7042541503906
+   "zmin": 98.53838348388672,
+   "zmax": 230.59364318847656
   },
   "0.5": {
-   "file": "L2_0p5m.npz",
+   "file": "L1_0p5m.npz",
    "shape": [
     4800,
-    6800
+    4800
    ],
    "nan": 0,
-   "zmin": 177.5514373779297,
-   "zmax": 326.7042541503906
+   "zmin": 98.53838348388672,
+   "zmax": 230.59364318847656
   },
   "2.0": {
-   "file": "L2_2m.npz",
+   "file": "L1_2m.npz",
    "shape": [
     1200,
-    1700
+    1200
    ],
    "nan": 0,
-   "zmin": 177.5914306640625,
-   "zmax": 326.67425537109375
+   "zmin": 98.58338165283203,
+   "zmax": 230.5087890625
   },
   "5.0": {
-   "file": "L2_5m.npz",
+   "file": "L1_5m.npz",
    "shape": [
     480,
-    680
+    480
    ],
    "nan": 0,
-   "zmin": 177.771484375,
-   "zmax": 326.5928955078125
+   "zmin": 98.72891235351562,
+   "zmax": 230.1130828857422
   },
   "10.0": {
-   "file": "L2_10m.npz",
+   "file": "L1_10m.npz",
    "shape": [
     240,
-    340
+    240
    ],
    "nan": 0,
-   "zmin": 177.9638214111328,
-   "zmax": 326.5199279785156
+   "zmin": 99.1534194946289,
+   "zmax": 229.2868194580078
   }
  }
 }
