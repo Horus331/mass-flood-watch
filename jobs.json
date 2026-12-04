@@ -25048,6 +25048,18 @@
     "partition": "short",
     "time": "00:30:00"
    }
+  },
+  {
+   "id": "diag_xings_head",
+   "kind": "diag",
+   "env": {
+    "WLOGS": "run_sep2021_proto_dm_sep2021_ref/out/xings.json,run_sep2021_proto_dm_sep2021_ref/out/w9_log.txt",
+    "TAIL": "400"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   }
   }
  ],
  "cancel": [
