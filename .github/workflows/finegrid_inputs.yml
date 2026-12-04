@@ -1,0 +1,47 @@
+name: P1 fine-grid inputs (3DEP 1 m lidar per development box -> HF data/finegrid/; docs/proto/finegrid/PREREG.md)
+on:
+  workflow_dispatch:
+    inputs:
+      boxes: {description: 'comma list of box ids (L1, L2, W1, M1)', default: 'L1,L2,W1,M1'}
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        box: [L1, L2, W1, M1]
+    steps:
+      - uses: actions/checkout@v4
+        if: contains(format(',{0},', inputs.boxes), format(',{0},', matrix.box))
+      - run: pip install -q numpy requests tifffile huggingface_hub
+        if: contains(format(',{0},', inputs.boxes), format(',{0},', matrix.box))
+      - name: fetch the 1 m lidar and build the benchmark grids
+        if: contains(format(',{0},', inputs.boxes), format(',{0},', matrix.box))
+        run: |
+          B=$(echo "${{ matrix.box }}" | tr -d ' ')
+          python proto/finegrid_dem.py fetch --box $B --out out
+          ls -la out
+      - name: upload to the data repository (HF dataset, data/finegrid/)
+        if: contains(format(',{0},', inputs.boxes), format(',{0},', matrix.box))
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python - <<'EOF'
+          import os
+          from huggingface_hub import HfApi
+          HfApi(token=os.environ['HF_TOKEN']).upload_folder(folder_path='out', path_in_repo='data/finegrid', repo_id='mohabeldokla/mass-flood-watch-tiles',
+                                                           repo_type='dataset', commit_message='P1 fine-grid inputs ${{ matrix.box }}')
+          EOF
+      - name: provenance into the repo
+        if: contains(format(',{0},', inputs.boxes), format(',{0},', matrix.box))
+        run: |
+          B=$(echo "${{ matrix.box }}" | tr -d ' ')
+          mkdir -p docs/proto/finegrid/inputs && cp out/${B}_provenance.json docs/proto/finegrid/inputs/
+          git config user.name 'Mohab Eldokla'; git config user.email 'Horus331@users.noreply.github.com'
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --soft origin/main && git add docs/proto/finegrid/inputs/${B}_provenance.json &&
+            git commit -qm "P1 fine-grid inputs: provenance $B" && git push -q origin HEAD:main && break; sleep $((i * 7))
+          done
