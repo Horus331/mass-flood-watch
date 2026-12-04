@@ -1008,7 +1008,17 @@ def build_inputs(BOX, RES, S, TOK):
         hf_hub_download = lambda repo, f, **kw: os.path.join(os.environ['LF_DATA_DIR'], f)
     from scipy import ndimage
     import pandas as pd
-    x0, y0, x1, y1 = BOX; T = 20000; k = int(round(RES / 10)); assert abs(k * 10 - RES) < 1e-6, 'RES must be a multiple of 10 m'
+    x0, y0, x1, y1 = BOX; T = 20000
+    # LF_FINE_DEM (opt-in; P1 fine-grid benchmark, docs/proto/finegrid/PREREG.md): the elevation comes from a fine lidar grid at RES (< 10 m:
+    # 5, 2, 1, 0.5 m; proto/finegrid_dem.py) and every 10 m layer (land cover) is repeated onto the RES grid (m = 10 / RES cells per 10 m cell).
+    # 'hf:<path>' reads data/finegrid/<path> from the data repository. Unset: the 10 m tiles averaged to RES, as deployed.
+    FINE = os.environ.get('LF_FINE_DEM')
+    if FINE:
+        m10 = int(round(10 / RES)); assert abs(m10 * RES - 10) < 1e-6 and m10 >= 1, 'LF_FINE_DEM: RES must divide 10 m (10, 5, 2, 1, 0.5)'
+        assert abs((x1 - x0) % 10) < 1e-6 and abs((y1 - y0) % 10) < 1e-6, 'LF_FINE_DEM: the box must be a multiple of 10 m'
+        k = 1
+    else:
+        k = int(round(RES / 10)); assert abs(k * 10 - RES) < 1e-6, 'RES must be a multiple of 10 m'
     idx = json.load(open(hf_hub_download(REPO, 'data/dem10/index.json', repo_type='dataset', token=TOK)))
     nx10, ny10 = int((x1 - x0) / 10), int((y1 - y0) / 10)
     Z10 = np.full((ny10, nx10), np.nan, np.float32)
@@ -1019,12 +1029,26 @@ def build_inputs(BOX, RES, S, TOK):
         rs, cs = max(r0, 0), max(c0, 0); re_, ce = min(r0 + a.shape[0], ny10), min(c0 + a.shape[1], nx10)
         dst[rs:re_, cs:ce] = a[rs - r0:re_ - r0, cs - c0:ce - c0]
     for key, v in need: paste(Z10, np.load(hf_hub_download(REPO, f'data/dem10/{key}.npy', repo_type='dataset', token=TOK)), v)
-    ny, nx = ny10 // k, nx10 // k
-    Z = np.nanmean(Z10[:ny * k, :nx * k].reshape(ny, k, nx, k), axis=(1, 3)).astype(np.float32)
+    if FINE:
+        fp = hf_hub_download(REPO, 'data/finegrid/' + FINE[3:], repo_type='dataset', token=TOK) if FINE.startswith('hf:') else FINE
+        D_ = np.load(fp); fb = [float(v) for v in D_['box']]; fr = float(D_['res_m'])
+        if abs(fr - RES) > 1e-6: raise SystemExit(f'LF_FINE_DEM is at {fr} m, the run at {RES} m')
+        c0_, r0_ = (x0 - fb[0]) / fr, (fb[3] - y1) / fr
+        ny, nx = int(round((y1 - y0) / RES)), int(round((x1 - x0) / RES))
+        if min(c0_, r0_) < 0 or abs(c0_ - round(c0_)) > 1e-6 or abs(r0_ - round(r0_)) > 1e-6 or round(r0_) + ny > D_['z'].shape[0] or round(c0_) + nx > D_['z'].shape[1]:
+            raise SystemExit(f'LF_FINE_DEM grid {fb} at {fr} m does not cover / align with the run box {BOX}')
+        Z = D_['z'][int(round(r0_)):int(round(r0_)) + ny, int(round(c0_)):int(round(c0_)) + nx].astype(np.float32)
+        Z = np.where(np.isfinite(Z), Z, np.repeat(np.repeat(Z10, m10, 0), m10, 1)[:ny, :nx]).astype(np.float32)   # lidar gaps -> the 10 m tile value
+        ZMAX10 = Z.copy()            # the fine cell is already narrower than a road crest: no sub-cell maximum
+        log(f'LF_FINE_DEM: {os.path.basename(fp)} at {RES:g} m, {ny} x {nx} cells; 10 m layers repeated x{m10}')
+    else:
+        ny, nx = ny10 // k, nx10 // k
+        Z = np.nanmean(Z10[:ny * k, :nx * k].reshape(ny, k, nx, k), axis=(1, 3)).astype(np.float32)
     # highest 10 m cell in each RES cell: a road crest on fill is narrower than the cell and the mean smears it with the ditches beside it
     import warnings
-    with warnings.catch_warnings():
-        warnings.simplefilter('ignore', RuntimeWarning); ZMAX10 = np.nanmax(Z10[:ny * k, :nx * k].reshape(ny, k, nx, k), axis=(1, 3)).astype(np.float32)
+    if not FINE:
+        with warnings.catch_warnings():
+            warnings.simplefilter('ignore', RuntimeWarning); ZMAX10 = np.nanmax(Z10[:ny * k, :nx * k].reshape(ny, k, nx, k), axis=(1, 3)).astype(np.float32)
     del Z10
     edge_report(Z, 'raw DEM at RES'); log('row 0 (north edge) every 20th cell: ' + ' '.join(f'{v:.1f}' for v in Z[0, ::20]))
     log('row 1 every 20th cell: ' + ' '.join(f'{v:.1f}' for v in Z[1, ::20]))
@@ -1038,7 +1062,7 @@ def build_inputs(BOX, RES, S, TOK):
     # the lidar surface before any hydraulic edit (channel burn, crossing notches, depression breaching): the road crest for the freeboard rule
     # (proto/prototype.py).  Notches lower the road cells at crossings, so the model DEM must never be used for road height.
     Z_RAW = Z.copy(); ZMAX10 = np.where(np.isfinite(ZMAX10), np.maximum(ZMAX10, Z_RAW), Z_RAW).astype(np.float32)
-    log(f'grid {ny} x {nx} = {ny * nx / 1e6:.2f} M cells at {RES:.0f} m; sea {sea.mean() * 100:.1f}%')
+    log(f'grid {ny} x {nx} = {ny * nx / 1e6:.2f} M cells at {RES:g} m; sea {sea.mean() * 100:.1f}%')
     from pyproj import Transformer
     tr = Transformer.from_crs(26986, 4326, always_xy=True)
     xc = x0 + (np.arange(nx) + 0.5) * RES; yc = y1 - (np.arange(ny) + 0.5) * RES
@@ -1059,7 +1083,8 @@ def build_inputs(BOX, RES, S, TOK):
             try: a = np.asarray(Image.open(hf_hub_download(REPO, f'data/nlcd10/{key}.png', repo_type='dataset', token=TOK))).astype(np.float32)
             except Exception: continue
             paste(I10, a, v); got += 1
-        IMP = I10[:ny * k, :nx * k].reshape(ny, k, nx, k).mean(axis=(1, 3)).astype(np.float32) / 100; del I10
+        IMP = ((np.repeat(np.repeat(I10, m10, 0), m10, 1)[:ny, :nx] if FINE else I10[:ny * k, :nx * k].reshape(ny, k, nx, k).mean(axis=(1, 3)))
+               .astype(np.float32) / 100); del I10
         log(f'NLCD impervious: {got}/{len(need)} tiles, mean {IMP.mean() * 100:.1f}% paved')
     except Exception as e:
         log('NLCD unavailable:', repr(e)[:120])
