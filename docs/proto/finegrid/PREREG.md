@@ -83,3 +83,12 @@ is the 30-min outflow series of that block in a **20 m District run** with the d
 **D. Order.** (1) inputs workflow `finegrid_nest.yml`; (2) three 20 m District runs (sep2023, aug2021, aug2023b) on A100; (3) inflow files
 per box from those runs; (4) 10 → 5 → 2 → 1 → 0.5 m per box on A100, each grid queued after the previous one's time is known;
 (5) readout. A grid that exceeds the 12 h limit or the GPU memory is recorded as such and the finer grids of that box are not run.
+
+### Execution note 1 (4 Dec 2026, 12:40 ET; before any 0.5 m run): 0.5 m terrain source
+§3 says 0.5 m comes from the MassGIS 0.5 m mosaic where it covers the box. The MassGIS elevation image service is not that mosaic for
+our purpose: it serves 1 m pixels in whole metres (16-bit integers; vs 3DEP 1 m RMSE 0.27–0.30 m = rounding; `inputs/lidar05_probe.json`).
+The MassGIS 2021 bare-earth DEM tiles (`be_rasters`, from the "latest and best" tile index) are native 0.5 m, float32, NAVD88: they cover
+all four run boxes completely (9–12 tiles each), and their 2 × 2 block means match 3DEP 1 m with mean difference 0.00 m and RMSE
+0.056–0.074 m (`inputs/lidar05_tiles.json`). They were resampled (nearest) from EPSG:6348 onto the 0.5 m run grid in EPSG:26986 and are
+now the 0.5 m grids (`data/finegrid/<box>_0p5m.npz`, replacing the 1 m-repeated version before it was used). 1, 2, 5 and 10 m stay on
+3DEP 1 m as fetched, so the 1 m → 0.5 m step also changes the lidar product (same 2021 survey; the difference above is the size of that change).
