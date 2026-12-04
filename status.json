@@ -35834,7 +35834,7 @@
    "finished": "2026-12-04T01:58:50Z"
   },
   "fcd3_forecast_d3_2026120400": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2647358",
    "kind": "forecast_d3",
    "env": {
@@ -35857,12 +35857,13 @@
    "at": "2026-12-04T01:58:50Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 8,
-    "done": 2,
+    "done": 8,
     "failed": 0,
-    "elapsed": "00:36:24"
-   }
+    "elapsed": "00:42:02"
+   },
+   "finished": "2026-12-04T03:29:45Z"
   },
   "fcd3_forecast_d3_2026120400_post": {
    "status": "running",
@@ -35890,10 +35891,10 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 3,
+    "tasks": 8,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:17:23"
+    "elapsed": "00:47:37"
    }
   },
   "culv_d1_readout": {
@@ -35964,7 +35965,7 @@
    "finished": "2026-12-04T02:59:31Z"
   },
   "dm_aug2023b_blk3_post": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2647773",
    "kind": "run_storm",
    "env": {
@@ -35999,15 +36000,16 @@
    "at": "2026-12-04T02:29:13Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:16:53"
-   }
+    "elapsed": "00:25:16"
+   },
+   "finished": "2026-12-04T03:29:45Z"
   },
   "marl_readout_blk3": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2647774",
    "kind": "site_readout",
    "env": {
@@ -36020,15 +36022,16 @@
    "at": "2026-12-04T02:29:13Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:00:09"
+   },
+   "finished": "2026-12-04T03:29:45Z"
   },
   "diag_xings_d1": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2648404",
    "kind": "diag",
    "env": {
@@ -36042,9 +36045,17 @@
    },
    "after": [],
    "at": "2026-12-04T02:59:32Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:04:23"
+   },
+   "finished": "2026-12-04T03:29:45Z"
   }
  },
- "updated": "2026-12-04T02:59:32Z",
+ "updated": "2026-12-04T03:29:45Z",
  "paused": false
 }
