@@ -37933,7 +37933,7 @@
    }
   },
   "diag_fg_pending": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2666670",
    "kind": "diag",
    "env": {
@@ -37945,9 +37945,17 @@
    },
    "after": [],
    "at": "2026-12-04T18:08:58Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:16"
+   },
+   "finished": "2026-12-04T18:39:20Z"
   }
  },
- "updated": "2026-12-04T18:08:58Z",
+ "updated": "2026-12-04T18:39:21Z",
  "paused": false
 }
