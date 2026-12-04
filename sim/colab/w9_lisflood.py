@@ -911,11 +911,13 @@ def partial_block(Z, XG, rows_x, xx, yy, BOX, RES, frac, which='all', kp=2):
     """LF_XINGS_PARTIAL=f (opt-in; parametric study): culvert openings partly blocked from the bottom (sediment / debris).  The model has no
     culvert barrel: each crossing is a 3x3 notch cut to zcut through a road whose crest is zcrest (open_crossings).  Blocking a fraction f
     of the opening raises the notch floor to zcut + f (zcrest - zcut): f = 1 is solid road fill.  Bridges (is_bridge) stay open.
-    which = 'all' (every culvert in the box) or 'small' (only the smallest-capacity third of the NAACC-sized culverts: small_third).
+    which = 'all' (every culvert in the box), 'small' (only the smallest-capacity third of the NAACC-sized culverts: small_third) or
+    'ids:<id>,<id>' (only the named crossings, e.g. culverts a town reported clogged).
     A (2 kp + 1)^2 block around each raised notch is protected from depression breaching, so no carved path stands in for the blocked
     opening.  Returns (Z, protect mask, number raised)."""
     ny, nx = Z.shape; Z = Z.copy(); P = np.zeros((ny, nx), bool); R = {r.get('id'): r for r in rows_x}
-    keep = small_third(rows_x, xx, yy, BOX) if which == 'small' else None; n = 0
+    keep = (small_third(rows_x, xx, yy, BOX) if which == 'small' else
+            set(which[4:].split(',')) if which.startswith('ids:') else None); n = 0   # ids:<id>,<id> = only these crossings (named-site checks)
     for g in XG:
         row = R.get(g['id'], {})
         if is_bridge(row) or (keep is not None and g['id'] not in keep): continue
