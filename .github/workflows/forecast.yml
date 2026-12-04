@@ -203,7 +203,7 @@ jobs:
           LF_ALLOW_DRY: '1'
           LF_HRRR_NBHD: '20,90'     # neighbourhood 20 km / 90th percentile per hour: the best hindcast set-up (docs/proto/forecast/HINDCAST.md)
           LF_LOSS: cn
-          LF_CN_AMC: II
+          LF_CN_AMC: ${{ matrix.b.band || 'II' }}   # II = calibrated normal ground; the band runs of the issue member: I (dry) / III (wet) (BAND_RESULT.md, live 4 Dec 2026)
           LF_CN_SCALE: '0.88'       # clean parity baseline (docs/proto/parity/BASELINE.md, docs/proto/STATUS.md)
           LF_PARITY: '1'            # infiltration in the rain + steps <= 1 s; ~2x LISFLOOD time, well inside the 330 min job limit
           LF_NOTCH_FIX: '1'         # terrain fix T2 (docs/proto/terrain/TERRAIN.md), live from 5 Nov 2026 (docs/proto/prospective/CHANGE_2026-11-05.md)
@@ -228,7 +228,7 @@ jobs:
           PROTO_RC_START_H: rain
           # per-frame depth PNGs (793 at 5 min) are only a fallback for the map pack, which reads frames_cm.npz from the issue cycle's run;
           # the other members skip them (13 Nov 2026: the closure step took 45-75 min per member, most of it writing these images)
-          PROTO_FRAME_PNG: ${{ matrix.b.init == needs.gate.outputs.init && '1' || '0' }}
+          PROTO_FRAME_PNG: ${{ matrix.b.init == needs.gate.outputs.init && !matrix.b.band && '1' || '0' }}
         run: |
           set -o pipefail
           OUTDIR=$(ls -d ${{ runner.temp }}/lf/run_*/out | head -1)
@@ -247,14 +247,14 @@ jobs:
           # network delay -> risk class / repair cost (risk_segments.json, read by the replay pack): only the issue member's pack is published, so the
           # other 7 skip it; --no-eff drops the all-pairs efficiency curve the forecast never shows (~60 min per member; risk_segments.json identical,
           # checked on the Sept 2023 Leominster run 13 Nov 2026: 4.5 min -> 16 s)
-          if [ "${{ matrix.b.init }}" = "${{ needs.gate.outputs.init }}" ]; then
+          if [ "${{ matrix.b.init }}" = "${{ needs.gate.outputs.init }}" ] && [ -z "${{ matrix.b.band }}" ]; then
             python proto/resilience.py --out $P --no-eff || true
             python proto/risk.py --out $P --run-dir $OUTDIR || true
           fi
           cp $OUTDIR/meta.json $P/flood_meta.json; tail -c 100000 w9_stdout.txt > $P/w9_stdout.txt
           # the issue cycle's run is the one the replay shows: keep its model frames so the pack has continuous depth at 20 m, 5-min frames,
           # pieces from the full-resolution depth and the solver's flow (docs/site/build_data.py --run-dir)
-          if [ "${{ matrix.b.init }}" = "${{ needs.gate.outputs.init }}" ]; then
+          if [ "${{ matrix.b.init }}" = "${{ needs.gate.outputs.init }}" ] && [ -z "${{ matrix.b.band }}" ]; then
             mkdir -p $P/run_out && for f in frames_cm.npz watermask.npy vel_frames.npz xings.json meta.json; do [ -f $OUTDIR/$f ] && cp $OUTDIR/$f $P/run_out/; done
             du -sh $P/run_out || true
           fi
@@ -296,6 +296,8 @@ jobs:
           RUNS=""; KOFN=""
           if [ -n "$MEM" ]; then
             python proto/forecast_kofn.py ensemble --gate arts/gate/gate.json $MEM --out kofn.json --viewers viewers.txt --prefix $PFX
+            # dry/wet ground band of the issue cycle (BAND_RESULT.md; live 4 Dec 2026): never fails the publish
+            python proto/forecast_kofn.py band --gate arts/gate/gate.json --kofn kofn.json --arts arts --out docs/site/data/${PFX}_band.json || echo "::warning title=band::band summary not written"
             NM=$(python -c "import json; print(len(json.load(open('arts/gate/gate.json'))['ensemble']['members']))")
             if [ "$NM" -gt 1 ]; then KOFN="--kofn kofn.json"; fi
             while read key dir box m; do

@@ -170,6 +170,13 @@ def cmd_members(a):
                          basis='docs/proto/forecast/ENSEMBLE.md')
     json.dump(G, open(a.gate, 'w'), indent=1)
     jobs = [dict(id=b['id'], box=','.join(str(int(v)) for v in b['box']), init=f'{m:%Y-%m-%dT%H}Z', m=f'{m:%d%H}') for m in mem for b in boxes] if G['trigger'] else []
+    # dry/wet ground band (docs/proto/forecast/BAND_RESULT.md, test passed 3 Dec 2026; live on Mo's yes 4 Dec 2026): the issue cycle's member again
+    # with the ground at ARC I (dry) and ARC III (wet). Kept out of the k-of-8 count; summarised by `band` into <prefix>_band.json.
+    if G['trigger'] and not a.single and os.environ.get('FORECAST_BAND', '1') == '1':
+        jobs += [dict(id=b['id'], box=','.join(str(int(v)) for v in b['box']), init=f'{T:%Y-%m-%dT%H}Z', m=f'{T:%d%H}{tag}', band=amc)
+                 for tag, amc in (('wet', 'III'), ('dry', 'I')) for b in boxes]
+        G['band'] = dict(runs=['wet: ARC III', 'dry: ARC I'], member=f'{T:%Y-%m-%dT%H}Z', basis='docs/proto/forecast/BAND_RESULT.md')
+        json.dump(G, open(a.gate, 'w'), indent=1)
     log(f'{len(mem)} member(s), {len(boxes)} box(es), {len(jobs)} flood job(s)')
     if a.github_output:
         with open(a.github_output, 'a') as f: f.write('jobs=' + json.dumps(jobs) + '\n')
@@ -248,6 +255,41 @@ def cmd_ensemble(a):
             m = next((m for m in mem if m in have), None)        # the issue cycle first, then the members in order
             if m: lines.append(f"{a.prefix if b['id'] == 'b1' else a.prefix + '_' + b['id']} {have[m]} {b['id']} {m}")
         open(a.viewers, 'w').write('\n'.join(lines) + ('\n' if lines else ''))
+
+
+def band(G, K, arts):
+    """Dry/wet ground band for the issue cycle: per box, the segments the wet (ARC III) and dry (ARC I) runs close (closures(): P >= 0.5, P1 rise
+    rule), joined to the ensemble classes. 'wet_only' = closed in the wet run but neither likely nor possible in the 8-member ensemble: the roads the
+    band adds (the added sites of BAND_RESULT.md)."""
+    T = _ts(G['issued']); cls = {int(e['segment']): e['class'] for e in (K or {}).get('segments', [])}
+    out = dict(rule='wet = issue member with the ground at ARC III (wet), dry = ARC I (dry); closed = P >= 0.5 and the P1 rise rule, as the ensemble; '
+                    'wet_only = closed in the wet run, not likely or possible in the 8-member ensemble',
+               basis='docs/proto/forecast/BAND_RESULT.md (23 held-out storms, 3 Dec 2026)', member=f'{T:%Y-%m-%dT%H}Z', boxes={}, wet_only=[], dry_closed=[], wet_closed=0)
+    seen_w, seen_d = set(), set()
+    for b in G['boxes']:
+        st = {}
+        for tag in ('wet', 'dry'):
+            n = f"proto_{T:%d%H}{tag}_{b['id']}"; d = os.path.join(arts, n, n)
+            if not os.path.exists(os.path.join(d, 'summary.json')): st[tag] = 'missing'; continue
+            try: cl = closures(d)
+            except Exception as e: log('band', n, 'unreadable', repr(e)[:120]); st[tag] = 'unreadable'; continue
+            st[tag] = len(cl)
+            for c in cl:
+                sg = int(c['segment'])
+                if tag == 'wet' and sg not in seen_w:
+                    seen_w.add(sg); out['wet_closed'] += 1
+                    if sg not in cls: out['wet_only'].append(dict(c, box=b['id']))
+                if tag == 'dry' and sg not in seen_d:
+                    seen_d.add(sg); out['dry_closed'].append(dict(segment=sg, cls=cls.get(sg)))
+        out['boxes'][b['id']] = st
+    out['wet_only'].sort(key=lambda e: -e['p']); out['n_wet_only'] = len(out['wet_only']); out['n_dry_closed'] = len(out['dry_closed'])
+    return out
+
+
+def cmd_band(a):
+    G = json.load(open(a.gate)); K = json.load(open(a.kofn)) if a.kofn and os.path.exists(a.kofn) else None
+    B = band(G, K, a.arts); json.dump(B, open(a.out, 'w'), separators=(',', ':'))
+    log(f"band: wet closes {B['wet_closed']} segments ({B['n_wet_only']} not in the ensemble), dry closes {B['n_dry_closed']}; boxes {B['boxes']}")
 
 
 def cmd_memberargs(a):
@@ -336,6 +378,7 @@ if __name__ == '__main__':
     p.add_argument('--viewers'); p.add_argument('--prefix', default='forecast_latest')
     p = sp.add_parser('memberargs'); p.add_argument('--gate', required=True); p.add_argument('--arts', default='arts')
     p = sp.add_parser('pack'); p.add_argument('--kofn', required=True); p.add_argument('--key', required=True); p.add_argument('--box', required=True); p.add_argument('--dir'); p.add_argument('--segments')
+    p = sp.add_parser('band'); p.add_argument('--gate', required=True); p.add_argument('--kofn'); p.add_argument('--arts', default='arts'); p.add_argument('--out', required=True)
     sp.add_parser('selftest')
     a = ap.parse_args()
-    {'record': cmd_record, 'combine': cmd_combine, 'members': cmd_members, 'ensemble': cmd_ensemble, 'pack': cmd_pack, 'memberargs': cmd_memberargs, 'selftest': lambda a: selftest()}[a.cmd](a)
+    {'record': cmd_record, 'combine': cmd_combine, 'members': cmd_members, 'ensemble': cmd_ensemble, 'pack': cmd_pack, 'memberargs': cmd_memberargs, 'band': cmd_band, 'selftest': lambda a: selftest()}[a.cmd](a)
