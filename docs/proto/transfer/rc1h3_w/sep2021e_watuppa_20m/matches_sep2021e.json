@@ -1,0 +1,51 @@
+{
+"storm": "sep2021e",
+"run_dir": "out",
+"segments_file": "roads_graph.json.gz",
+"labels": [
+"proto/data/labels_sep2021e_watuppa.csv"
+],
+"segments": 11030,
+"positives": 13,
+"sites_matched": 5,
+"matches": {
+"labels_sep2021e_watuppa.csv:SEP2021E-01": {
+"type": "impassable",
+"segs": [
+594,
+595,
+2789
+]
+},
+"labels_sep2021e_watuppa.csv:SEP2021E-02": {
+"type": "closed",
+"segs": [
+715,
+2792,
+2793
+]
+},
+"labels_sep2021e_watuppa.csv:SEP2021E-03": {
+"type": "closed",
+"segs": [
+13169,
+13171
+]
+},
+"labels_sep2021e_watuppa.csv:SEP2021E-04": {
+"type": "closed",
+"segs": [
+9642,
+11237,
+12887
+]
+},
+"labels_sep2021e_watuppa.csv:SEP2021E-05": {
+"type": "closed",
+"segs": [
+2946,
+3496
+]
+}
+}
+}

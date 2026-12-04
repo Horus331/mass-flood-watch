@@ -1,0 +1,53 @@
+{
+"storm": "jan2018e",
+"run_dir": "out",
+"segments_file": "roads_graph.json.gz",
+"labels": [
+"proto/data/labels_jan2018e_newbedford.csv"
+],
+"segments": 10200,
+"positives": 13,
+"sites_matched": 5,
+"matches": {
+"labels_jan2018e_newbedford.csv:JAN2018E-01": {
+"type": "closed",
+"segs": [
+1811,
+1812,
+1894
+]
+},
+"labels_jan2018e_newbedford.csv:JAN2018E-02": {
+"type": "closed",
+"segs": [
+85,
+96
+]
+},
+"labels_jan2018e_newbedford.csv:JAN2018E-03": {
+"type": "impassable",
+"segs": [
+2981,
+10698,
+11208
+]
+},
+"labels_jan2018e_newbedford.csv:JAN2018E-04": {
+"type": "impassable",
+"segs": [
+10698,
+10864,
+11208
+]
+},
+"labels_jan2018e_newbedford.csv:JAN2018E-07": {
+"type": "flooded",
+"segs": [
+7356,
+7496,
+7497,
+8621
+]
+}
+}
+}

@@ -103,3 +103,14 @@ H2 result (`docs/proto/recal/h2_result.json`): not worse, no gain, so H3 runs (�
   "Not worse" = Δ ≥ −0.02; "gain" = Δ ≥ +0.04 with the lower bound > 0, as in §5. Rule-level recall, lift and FSS are reported, not used.
 - **Missing runs:** a storm that fails in either arm is re-dispatched alone (same commit and settings); a storm failing 3 times is left out
   of both arms and listed. If more than 8 of 81 storms are left out, H3 is reported as incomplete and Mo is told.
+
+### Amendment 2, execution note (3 Dec 2026, 14:50 ET; scoring mechanics only, no rule changes)
+Seven storms failed on their first attempt because the public OSM road servers (Overpass) were down (W: apr2018f, oct2018e, jul2020e,
+sep2026e; D: sep2019g, jul2021g, aug2023g); all were re-dispatched alone with the same settings and all completed (jul2020e W on its
+third attempt). The re-dispatch collect could not rescore the run folder, because the first collect deletes each storm's road graph after
+scoring (`score_v2.load_run` then fails on the older folders), so the retried storms were missing from `score_d456.json`. A first
+`recal_eval.py h3` call made before this was found therefore scored 74 storms with the 7 retried storms missing (not committed; recorded
+here): Δ +0.018, lower bound −0.002, not worse, no gain. Fix: the retried storms are scored in their own folders `rc1h3_d_retry` and
+`rc1h3_w_retry` from the retry runs' artifacts (`transfer_rescore.yml`, same `transfer_d456.py score`), and `recal_eval.py h3` fills a
+storm from the retry folder only when the main run has no score for it. Bars, bootstrap and storm set unchanged; the committed H3 result
+is the run with all storms present.

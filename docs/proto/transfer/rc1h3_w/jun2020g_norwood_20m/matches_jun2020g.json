@@ -1,0 +1,62 @@
+{
+"storm": "jun2020g",
+"run_dir": "out",
+"segments_file": "roads_graph.json.gz",
+"labels": [
+"proto/data/labels_jun2020g_norwood.csv"
+],
+"segments": 16053,
+"positives": 18,
+"sites_matched": 6,
+"matches": {
+"labels_jun2020g_norwood.csv:JUN2020G-01": {
+"type": "flooded",
+"segs": [
+18066,
+20339
+]
+},
+"labels_jun2020g_norwood.csv:JUN2020G-04": {
+"type": "flooded",
+"segs": [
+8526,
+9583,
+17252,
+17253,
+17256,
+18194,
+19043,
+19044,
+19045,
+19049
+]
+},
+"labels_jun2020g_norwood.csv:JUN2020G-05": {
+"type": "impassable",
+"segs": [
+7836
+]
+},
+"labels_jun2020g_norwood.csv:JUN2020G-06": {
+"type": "impassable",
+"segs": [
+1262,
+3535,
+3536,
+3594
+]
+},
+"labels_jun2020g_norwood.csv:JUN2020G-07": {
+"type": "impassable",
+"segs": [
+1262
+]
+},
+"labels_jun2020g_norwood.csv:JUN2020G-08": {
+"type": "impassable",
+"segs": [
+2247
+]
+}
+}
+}

@@ -1,0 +1,293 @@
+{
+ "prereg": "docs/proto/forecast/PREREG_BAND_COVERAGE.md (+ execution note 3 Dec 2026)",
+ "normal": "deployed (recalibration round 1 not adopted)",
+ "storms": [
+  "aug2023",
+  "aug2023b",
+  "aug2026",
+  "jul2021",
+  "jul2023",
+  "sep2021",
+  "sep2022",
+  "may2018",
+  "aug2018b",
+  "sep2018",
+  "sep2018w",
+  "sep2018m",
+  "sep2018b",
+  "jul2019",
+  "aug2019",
+  "sep2019",
+  "jun2020",
+  "jun2020b",
+  "aug2020b",
+  "jul2021b",
+  "jul2023b",
+  "jul2023c",
+  "jul2023d"
+ ],
+ "missing": [],
+ "all": {
+  "sites": 98,
+  "N": 6.0,
+  "U": 12.0,
+  "D": 3.0,
+  "added_sites": 6.0,
+  "F_N": 423,
+  "F_U": 759,
+  "S": 126828,
+  "flags_ratio": 1.794,
+  "normal_lift": 18.356925749023013,
+  "added_site_lift": 23.1100583090379,
+  "dry_keeps_share_of_normal": 0.5,
+  "band_useful": true
+ },
+ "excl150": {
+  "sites": 72,
+  "N": 2.0,
+  "U": 8.0,
+  "D": 1.0,
+  "added_sites": 6.0,
+  "F_N": 414,
+  "F_U": 740,
+  "S": 113778,
+  "flags_ratio": 1.787,
+  "normal_lift": 7.634057971014492,
+  "added_site_lift": 29.084355828220858,
+  "dry_keeps_share_of_normal": 0.5,
+  "band_useful": true
+ },
+ "per_storm": {
+  "aug2023": {
+   "sites": 6,
+   "N": 1.0,
+   "U": 1.0,
+   "D": 0.0,
+   "F_N": 96,
+   "F_U": 131,
+   "k_normal": 96,
+   "k_wet": 131
+  },
+  "aug2023b": {
+   "sites": 3,
+   "N": 0.0,
+   "U": 0.0,
+   "D": 0.0,
+   "F_N": 3,
+   "F_U": 5,
+   "k_normal": 3,
+   "k_wet": 5
+  },
+  "aug2026": {
+   "sites": 10,
+   "N": 1.0,
+   "U": 2.0,
+   "D": 0.0,
+   "F_N": 46,
+   "F_U": 94,
+   "k_normal": 46,
+   "k_wet": 94
+  },
+  "jul2021": {
+   "sites": 4,
+   "N": 1.0,
+   "U": 1.0,
+   "D": 0.0,
+   "F_N": 9,
+   "F_U": 19,
+   "k_normal": 9,
+   "k_wet": 19
+  },
+  "jul2023": {
+   "sites": 5,
+   "N": 0.0,
+   "U": 0.0,
+   "D": 0.0,
+   "F_N": 0,
+   "F_U": 0,
+   "k_normal": 0,
+   "k_wet": 0
+  },
+  "sep2021": {
+   "sites": 8,
+   "N": 3.0,
+   "U": 5.0,
+   "D": 3.0,
+   "F_N": 131,
+   "F_U": 218,
+   "k_normal": 131,
+   "k_wet": 218
+  },
+  "sep2022": {
+   "sites": 4,
+   "N": 0.0,
+   "U": 1.0,
+   "D": 0.0,
+   "F_N": 11,
+   "F_U": 21,
+   "k_normal": 11,
+   "k_wet": 21
+  },
+  "may2018": {
+   "sites": 3,
+   "N": 0.0,
+   "U": 0.0,
+   "D": 0.0,
+   "F_N": 1,
+   "F_U": 1,
+   "k_normal": 1,
+   "k_wet": 1
+  },
+  "aug2018b": {
+   "sites": 3,
+   "N": 0.0,
+   "U": 0.0,
+   "D": 0.0,
+   "F_N": 8,
+   "F_U": 10,
+   "k_normal": 8,
+   "k_wet": 10
+  },
+  "sep2018": {
+   "sites": 5,
+   "N": 0.0,
+   "U": 1.0,
+   "D": 0.0,
+   "F_N": 5,
+   "F_U": 26,
+   "k_normal": 5,
+   "k_wet": 26
+  },
+  "sep2018w": {
+   "sites": 4,
+   "N": 0.0,
+   "U": 0.0,
+   "D": 0.0,
+   "F_N": 34,
+   "F_U": 34,
+   "k_normal": 34,
+   "k_wet": 34
+  },
+  "sep2018m": {
+   "sites": 4,
+   "N": 0.0,
+   "U": 0.0,
+   "D": 0.0,
+   "F_N": 13,
+   "F_U": 28,
+   "k_normal": 13,
+   "k_wet": 28
+  },
+  "sep2018b": {
+   "sites": 5,
+   "N": 0.0,
+   "U": 0.0,
+   "D": 0.0,
+   "F_N": 0,
+   "F_U": 0,
+   "k_normal": 0,
+   "k_wet": 0
+  },
+  "jul2019": {
+   "sites": 5,
+   "N": 0.0,
+   "U": 0.0,
+   "D": 0.0,
+   "F_N": 0,
+   "F_U": 1,
+   "k_normal": 0,
+   "k_wet": 1
+  },
+  "aug2019": {
+   "sites": 2,
+   "N": 0.0,
+   "U": 0.0,
+   "D": 0.0,
+   "F_N": 0,
+   "F_U": 5,
+   "k_normal": 0,
+   "k_wet": 5
+  },
+  "sep2019": {
+   "sites": 2,
+   "N": 0.0,
+   "U": 0.0,
+   "D": 0.0,
+   "F_N": 1,
+   "F_U": 1,
+   "k_normal": 1,
+   "k_wet": 1
+  },
+  "jun2020": {
+   "sites": 6,
+   "N": 0.0,
+   "U": 0.0,
+   "D": 0.0,
+   "F_N": 20,
+   "F_U": 42,
+   "k_normal": 20,
+   "k_wet": 42
+  },
+  "jun2020b": {
+   "sites": 4,
+   "N": 0.0,
+   "U": 0.0,
+   "D": 0.0,
+   "F_N": 1,
+   "F_U": 2,
+   "k_normal": 1,
+   "k_wet": 2
+  },
+  "aug2020b": {
+   "sites": 3,
+   "N": 0.0,
+   "U": 0.0,
+   "D": 0.0,
+   "F_N": 0,
+   "F_U": 0,
+   "k_normal": 0,
+   "k_wet": 0
+  },
+  "jul2021b": {
+   "sites": 4,
+   "N": 0.0,
+   "U": 1.0,
+   "D": 0.0,
+   "F_N": 17,
+   "F_U": 49,
+   "k_normal": 17,
+   "k_wet": 49
+  },
+  "jul2023b": {
+   "sites": 2,
+   "N": 0.0,
+   "U": 0.0,
+   "D": 0.0,
+   "F_N": 5,
+   "F_U": 27,
+   "k_normal": 5,
+   "k_wet": 27
+  },
+  "jul2023c": {
+   "sites": 4,
+   "N": 0.0,
+   "U": 0.0,
+   "D": 0.0,
+   "F_N": 18,
+   "F_U": 38,
+   "k_normal": 18,
+   "k_wet": 38
+  },
+  "jul2023d": {
+   "sites": 2,
+   "N": 0.0,
+   "U": 0.0,
+   "D": 0.0,
+   "F_N": 4,
+   "F_U": 7,
+   "k_normal": 4,
+   "k_wet": 7
+  }
+ },
+ "verdict": "band useful"
+}

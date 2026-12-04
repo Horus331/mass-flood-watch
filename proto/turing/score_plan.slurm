@@ -29,13 +29,23 @@ out = []
 for part in sys.argv[1].split(','):
     a, _, b = part.partition('-'); out += range(int(a), int(b or a) + 1)
 print(' '.join(map(str, out)))" "$IDXS")
+flagged() {   # flagged.json: segment ids flagged by the published rule (p_close >= 0.5) from full/features_<storm>.csv (band coverage test, 3 Dec 2026)
+  [ -f $1/flagged.json ] && return 0
+  python - $1 $2 <<'PY' || true
+import csv, json, os, sys
+r, storm = sys.argv[1:]; f = os.path.join(r, 'full', f'features_{storm}.csv')
+if os.path.exists(f):
+    seg = sorted({int(x['segment']) for x in csv.DictReader(open(f)) if float(x.get('p_close') or 0) >= 0.5})
+    json.dump(dict(rule='p_close >= 0.5', storm=storm, n=len(seg), segments=seg), open(os.path.join(r, 'flagged.json'), 'w'))
+PY
+}
 score_task() {
   IDX=$1
   unset $(env | grep -oE '^LF_[A-Z0-9_]+' | grep -vE '^LF_WORK$') 2>/dev/null || true
   source <(python proto/turing/inlets_plan.py env $PLAN $IDX)
   [[ "${NAME:-}" =~ ^[a-z0-9_]{3,80}$ && "${RESULTS_ROOT:-}" =~ ^[A-Za-z0-9_]+$ && "${STORM:-}" =~ ^[a-z0-9_]+$ ]] || { echo "plan task $IDX not readable"; return 2; }
   R=$BASEWORK/$RESULTS_ROOT/$NAME; OUT=$BASEWORK/run_${STORM}_proto_${NAME}/out; mkdir -p $R
-  [ -f $R/score_v2.json ] && { echo "== $NAME already scored"; return 0; }
+  if [ -f $R/score_v2.json ]; then flagged $R $STORM; echo "== $NAME already scored"; return 0; fi
   [ -f $OUT/meta.json ] || { echo "no_run" > $R/SCORE_FAILED; echo "== $NAME: no finished run"; return 1; }
   fail() { echo "$1" > $R/SCORE_FAILED; echo "SCORE_FAILED $NAME: $1"; exit 1; }
   echo "== task $IDX: $NAME ($STORM)  $(date -u +%FT%TZ)"
@@ -52,6 +62,7 @@ import json, sys
 out, r = sys.argv[1:]; m = json.load(open(f'{out}/meta.json')); m.pop('frames', None)
 json.dump(m, open(f'{r}/flood_meta.json', 'w'), indent=0)
 PY
+  flagged $R $STORM
   rm -f $R/SCORE_FAILED; echo "scored $NAME $(date -u +%FT%TZ)"
 }
 NFAIL=0

@@ -234,6 +234,12 @@ def h3(boot=2000, seed=0):
     for arm in 'dw':
         p = os.path.join(ROOT, f'docs/proto/transfer/rc1h3_{arm}/score_d456.json')
         R[arm] = {r['storm']: r for r in json.load(open(p))['runs'] if r.get('primary') and r['domains']['box']['n_sites'] > 0} if os.path.exists(p) else {}
+        # storms re-dispatched alone after a failure are scored in rc1h3_<arm>_retry (transfer_rescore.yml; execution note 3 Dec 2026):
+        # they fill only storms the main run did not score
+        p2 = os.path.join(ROOT, f'docs/proto/transfer/rc1h3_{arm}_retry/score_d456.json')
+        if os.path.exists(p2):
+            for r in json.load(open(p2))['runs']:
+                if r.get('primary') and r['domains']['box']['n_sites'] > 0 and r['storm'] not in R[arm]: R[arm][r['storm']] = r
     import score_v2 as SV
     cat = [e['id'] for e in json.load(open(os.path.join(ROOT, 'docs/proto/obs/catalog_d456.json')))['events']]
     storms = [s for s in cat if s in R['d'] and s in R['w']]

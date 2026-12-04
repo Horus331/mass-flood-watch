@@ -1,0 +1,59 @@
+{
+"storm": "apr2018f",
+"run_dir": "out",
+"segments_file": "roads_graph.json.gz",
+"labels": [
+"proto/data/labels_apr2018f_dedham.csv"
+],
+"segments": 47090,
+"positives": 21,
+"sites_matched": 5,
+"matches": {
+"labels_apr2018f_dedham.csv:APR2018F-01": {
+"type": "flooded",
+"segs": [
+15494,
+41494
+]
+},
+"labels_apr2018f_dedham.csv:APR2018F-02": {
+"type": "flooded",
+"segs": [
+35871,
+35872,
+40783,
+43717,
+46310,
+51232
+]
+},
+"labels_apr2018f_dedham.csv:APR2018F-03": {
+"type": "flooded",
+"segs": [
+30056,
+30080,
+30081,
+30082,
+37170,
+52149,
+52154,
+52155
+]
+},
+"labels_apr2018f_dedham.csv:APR2018F-04": {
+"type": "flooded",
+"segs": [
+42601
+]
+},
+"labels_apr2018f_dedham.csv:APR2018F-06": {
+"type": "impassable",
+"segs": [
+27520,
+28400,
+43705,
+43706
+]
+}
+}
+}

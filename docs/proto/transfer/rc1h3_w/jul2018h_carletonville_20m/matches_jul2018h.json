@@ -1,0 +1,47 @@
+{
+"storm": "jul2018h",
+"run_dir": "out",
+"segments_file": "roads_graph.json.gz",
+"labels": [
+"proto/data/labels_jul2018h_carletonville.csv"
+],
+"segments": 36004,
+"positives": 14,
+"sites_matched": 4,
+"matches": {
+"labels_jul2018h_carletonville.csv:JUL2018H-01": {
+"type": "impassable",
+"segs": [
+30348,
+39555
+]
+},
+"labels_jul2018h_carletonville.csv:JUL2018H-02": {
+"type": "flooded",
+"segs": [
+27558,
+28771,
+34478
+]
+},
+"labels_jul2018h_carletonville.csv:JUL2018H-03": {
+"type": "impassable",
+"segs": [
+1144,
+1399,
+1585,
+32661,
+32664,
+36649,
+39026,
+39027
+]
+},
+"labels_jul2018h_carletonville.csv:JUL2018H-04": {
+"type": "flooded",
+"segs": [
+14541
+]
+}
+}
+}

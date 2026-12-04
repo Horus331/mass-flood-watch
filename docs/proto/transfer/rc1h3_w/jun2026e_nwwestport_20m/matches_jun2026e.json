@@ -1,0 +1,55 @@
+{
+"storm": "jun2026e",
+"run_dir": "out",
+"segments_file": "roads_graph.json.gz",
+"labels": [
+"proto/data/labels_jun2026e_nwwestport.csv"
+],
+"segments": 12656,
+"positives": 17,
+"sites_matched": 5,
+"matches": {
+"labels_jun2026e_nwwestport.csv:JUN2026E-01": {
+"type": "closed",
+"segs": [
+15080
+]
+},
+"labels_jun2026e_nwwestport.csv:JUN2026E-02": {
+"type": "closed",
+"segs": [
+11674,
+11818
+]
+},
+"labels_jun2026e_nwwestport.csv:JUN2026E-03": {
+"type": "impassable",
+"segs": [
+7367,
+8222,
+14099,
+14106,
+14107,
+15478
+]
+},
+"labels_jun2026e_nwwestport.csv:JUN2026E-04": {
+"type": "flooded",
+"segs": [
+2245,
+4621,
+4622,
+4646
+]
+},
+"labels_jun2026e_nwwestport.csv:JUN2026E-05": {
+"type": "closed",
+"segs": [
+2268,
+2847,
+3209,
+12867
+]
+}
+}
+}

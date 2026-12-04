@@ -86,18 +86,25 @@ def validation():
 # N7 (2 Dec): colour from NAACC's Culvert Condition Assessment score where it exists (streamcontinuity.org scoring system: 0 = most
 # critical, 1 = good; score = lowest of three sub-scores; 0.0-0.2 only when critical items are recorded, 0.3-0.9 = poor items deducted
 # 0.1 each, 1.0 = no poor item). Without a score, the surveyor's overall "Crossing Condition" rating. Aquatic-passage "evaluation" not used.
-CONDV2 = {'critical': '#d03b3b', 'poor': PF.COND['Poor'], 'ok': PF.COND['OK'], 'nocond': '#7c9cc0', 'none': PF.NA}
+CONDV2 = {'critical': '#d03b3b', 'poor': PF.COND['Poor'], 'ok': PF.COND['OK'], 'nocond': '#7c9cc0', 'bridge': '#6b6b6b', 'none': PF.NA}
 LAB = {'critical': 'critical item recorded (score 0–0.2)', 'poor': 'poor items recorded (score 0.3–0.9, or rated Poor)',
-       'ok': 'no poor item (score 1.0, or rated OK)', 'nocond': 'surveyed, no condition recorded', 'none': 'never surveyed'}
+       'ok': 'no poor item (score 1.0, or rated OK)', 'nocond': 'surveyed, no condition recorded',
+       'bridge': 'bridge: not surveyed by NAACC (DOT bridge inspection)', 'none': 'never surveyed'}
+# 4 Dec 2026: crossings on the list that are bridges, not culverts (bridges are exempt from NAACC surveys and inspected under the DOT
+# bridge programme).  u56970 Commercial St, Fitchburg: Nashua River Watershed Assoc. (U. Adkhamov, 3 Dec 2026); NBI bridge 54 m away
+# (built 1939; docs/proto/audit/NBI_INSPECTION.md).
+BRIDGES = {'u56970'}
 
 
 def cond_class(d):
+    if d.get('id') in BRIDGES: return 'bridge'
     s = d.get('condition_score'); c = str(d.get('naacc_condition'))
     if s is not None: return 'critical' if s <= 0.2 else 'poor' if s < 1.0 else 'ok'
     return {'Poor': 'poor', 'OK': 'ok', 'no NAACC record': 'none'}.get(c, 'nocond')
 
 
 def cond_text(d):
+    if d.get('id') in BRIDGES: return 'bridge (DOT inspection, not NAACC)'
     s = d.get('condition_score'); c = str(d.get('naacc_condition'))
     if c == 'no NAACC record': return 'never surveyed'
     r = f"rated {c}" if c in ('OK', 'Poor') else 'no overall rating'
@@ -158,8 +165,8 @@ def _culverts_map(J, out, key='C100'):
     ax.plot([bx, bx + sb], [by, by], color=INK, lw=3, solid_capstyle='butt'); ax.text(bx + sb / 2, by + 0.015 * (y1 - y0), '1 km', ha='center', fontsize=9)
     ax.text(x1 - 0.03 * (x1 - x0), y1 - 0.05 * (y1 - y0), 'N ↑', ha='right', fontsize=10, color=INK)
     tx = fig.add_axes([0.64, 0.0, 0.36, 1.0]); tx.axis('off')
-    fig.text(0.64, 0.965, 'Culverts to inspect first', fontsize=13, color=INK, va='top')
-    fig.text(0.64, 0.925, 'Ranked by added water above the road when the culvert\nis fully blocked (Leominster, 11 September 2023 storm).\nList re-issued 30 Nov 2026 with the NAACC records linked.', fontsize=9, color=INK2, va='top')
+    fig.text(0.64, 0.965, 'Stream crossings to inspect first', fontsize=13, color=INK, va='top')
+    fig.text(0.64, 0.925, 'Ranked by added water above the road when the crossing\nopening is fully blocked (Leominster, 11 September 2023 storm).\nList re-issued 30 Nov 2026 with the NAACC records linked;\n#3 Commercial St is a bridge, inspected by the DOT, not NAACC.', fontsize=9, color=INK2, va='top')
     yy = 0.82
     for i, d in enumerate(T, 1):
         col = CONDV2[cond_class(d)]
@@ -167,10 +174,11 @@ def _culverts_map(J, out, key='C100'):
         tx.text(0.03, yy, str(i), ha='center', va='center', fontsize=8, color='white', fontweight='bold', transform=tx.transAxes)
         road = d['road'] if d['road'] and d['road'].lower() != 'unknown' else 'unnamed road'
         tx.text(0.09, yy + 0.012, f"{road}, {d['town']}", fontsize=9.5, color=INK, va='center', transform=tx.transAxes)
-        tx.text(0.09, yy - 0.022, f"+{d['added_over_crest_m']:.2f} m over the road · NAACC: {cond_text(d)}", fontsize=8.5, color=INK2,
+        tx.text(0.09, yy - 0.022, f"+{d['added_over_crest_m']:.2f} m over the road · " + (cond_text(d) if cond_class(d) == 'bridge' else f"NAACC: {cond_text(d)}"), fontsize=8.5, color=INK2,
                 va='center', transform=tx.transAxes)
         yy -= 0.065
-    for j, (k, c) in enumerate(CONDV2.items()):
+    used = {cond_class(d) for d in T}   # legend only for classes on the list (4 Dec: 'never surveyed' no longer occurs)
+    for j, (k, c) in enumerate([(k, c) for k, c in CONDV2.items() if k in used]):
         tx.scatter([0.03], [0.175 - 0.02 * j], s=50, color=c, transform=tx.transAxes, clip_on=False)
         tx.text(0.06, 0.175 - 0.02 * j, LAB[k], fontsize=7.8, va='center', color=INK2, transform=tx.transAxes)
     tx.text(0, 0.077, 'Score: NAACC Culvert Condition Assessment (structural condition;\n0 = most critical, 1 = good; lowest of the inlet, barrel and outlet\n'

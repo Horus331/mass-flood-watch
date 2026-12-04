@@ -1,0 +1,56 @@
+{
+"storm": "aug2019f",
+"run_dir": "out",
+"segments_file": "roads_graph.json.gz",
+"labels": [
+"proto/data/labels_aug2019f_tuftscollege.csv"
+],
+"segments": 46359,
+"positives": 18,
+"sites_matched": 5,
+"matches": {
+"labels_aug2019f_tuftscollege.csv:AUG2019F-01": {
+"type": "impassable",
+"segs": [
+32338,
+32340,
+40693,
+45536
+]
+},
+"labels_aug2019f_tuftscollege.csv:AUG2019F-02": {
+"type": "impassable",
+"segs": [
+16754,
+16755,
+41144,
+42498
+]
+},
+"labels_aug2019f_tuftscollege.csv:AUG2019F-03": {
+"type": "impassable",
+"segs": [
+15338,
+15339,
+16460,
+16475
+]
+},
+"labels_aug2019f_tuftscollege.csv:AUG2019F-04": {
+"type": "closed",
+"segs": [
+20126,
+20127,
+21031
+]
+},
+"labels_aug2019f_tuftscollege.csv:AUG2019F-05": {
+"type": "flooded",
+"segs": [
+13799,
+14219,
+33031
+]
+}
+}
+}

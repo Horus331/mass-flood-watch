@@ -1,0 +1,61 @@
+{
+"storm": "may2018e",
+"run_dir": "out",
+"segments_file": "roads_graph.json.gz",
+"labels": [
+"proto/data/labels_may2018e_boston.csv"
+],
+"segments": 45150,
+"positives": 18,
+"sites_matched": 6,
+"matches": {
+"labels_may2018e_boston.csv:MAY2018E-01": {
+"type": "flooded",
+"segs": [
+12111
+]
+},
+"labels_may2018e_boston.csv:MAY2018E-02": {
+"type": "flooded",
+"segs": [
+9680,
+9681,
+51172
+]
+},
+"labels_may2018e_boston.csv:MAY2018E-03": {
+"type": "impassable",
+"segs": [
+3785,
+5778,
+5779,
+10492
+]
+},
+"labels_may2018e_boston.csv:MAY2018E-04": {
+"type": "impassable",
+"segs": [
+8965,
+37493,
+37496,
+37497
+]
+},
+"labels_may2018e_boston.csv:MAY2018E-05": {
+"type": "impassable",
+"segs": [
+36004,
+36005
+]
+},
+"labels_may2018e_boston.csv:MAY2018E-06": {
+"type": "impassable",
+"segs": [
+9176,
+9177,
+11456,
+39587
+]
+}
+}
+}

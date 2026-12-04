@@ -1,0 +1,43 @@
+{
+"storm": "sep2019g",
+"run_dir": "out",
+"segments_file": "roads_graph.json.gz",
+"labels": [
+"proto/data/labels_sep2019g_nnewinterscorner.csv"
+],
+"segments": 14707,
+"positives": 10,
+"sites_matched": 4,
+"matches": {
+"labels_sep2019g_nnewinterscorner.csv:SEP2019G-01": {
+"type": "flooded",
+"segs": [
+12697,
+15857,
+17214
+]
+},
+"labels_sep2019g_nnewinterscorner.csv:SEP2019G-02": {
+"type": "flooded",
+"segs": [
+1522
+]
+},
+"labels_sep2019g_nnewinterscorner.csv:SEP2019G-03": {
+"type": "impassable",
+"segs": [
+4415,
+16420,
+16421
+]
+},
+"labels_sep2019g_nnewinterscorner.csv:SEP2019G-04": {
+"type": "impassable",
+"segs": [
+16271,
+16272,
+16273
+]
+}
+}
+}

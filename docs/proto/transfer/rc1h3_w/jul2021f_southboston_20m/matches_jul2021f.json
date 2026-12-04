@@ -1,0 +1,41 @@
+{
+"storm": "jul2021f",
+"run_dir": "out",
+"segments_file": "roads_graph.json.gz",
+"labels": [
+"proto/data/labels_jul2021f_southboston.csv"
+],
+"segments": 40991,
+"positives": 8,
+"sites_matched": 4,
+"matches": {
+"labels_jul2021f_southboston.csv:JUL2021F-01": {
+"type": "flooded",
+"segs": [
+674,
+36343,
+36344
+]
+},
+"labels_jul2021f_southboston.csv:JUL2021F-02": {
+"type": "flooded",
+"segs": [
+7216,
+27862
+]
+},
+"labels_jul2021f_southboston.csv:JUL2021F-04": {
+"type": "flooded",
+"segs": [
+26492
+]
+},
+"labels_jul2021f_southboston.csv:JUL2021F-05": {
+"type": "closed",
+"segs": [
+44304,
+45487
+]
+}
+}
+}

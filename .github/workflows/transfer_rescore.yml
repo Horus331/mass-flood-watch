@@ -1,0 +1,37 @@
+name: transfer rescore retries
+# Scores storms re-dispatched alone after a failure (PREREG_RECAL1 amendment 2) in their own folder. The main run folder's later collect cannot
+# rescore the whole folder because collect deletes each storm's roads_graph.json.gz after scoring; the retry artifacts still have theirs.
+# Inputs: run ids of the retry runs (their artifacts), output folder docs/proto/transfer/<out>/ (scored with transfer_d456.py score).
+on:
+  workflow_dispatch:
+    inputs:
+      run_ids: {description: 'comma-separated GitHub run ids of the retry runs', required: true}
+      out: {description: 'output run folder name, e.g. rc1h3_w_retry', required: true}
+permissions:
+  contents: write
+  actions: read
+jobs:
+  rescore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy scipy pandas pyproj scikit-learn shapely
+      - name: download retry artifacts
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          [[ "${{ inputs.out }}" =~ ^[a-z0-9_]+$ ]] || { echo bad out; exit 2; }
+          R=docs/proto/transfer/${{ inputs.out }}; mkdir -p $R art
+          for id in $(echo "${{ inputs.run_ids }}" | tr ',' ' '); do [[ "$id" =~ ^[0-9]+$ ]] || exit 2; gh run download $id -R ${{ github.repository }} -D art/$id || true; done
+          for d in art/*/*/*/; do n=$(basename $d); [ -f $d/roads_graph.json.gz ] && [ -f $d/flood_meta.json ] && cp -r $d $R/$n && echo "storm folder $n"; done
+          for f in $R/*/features_*.csv.gz; do [ -f "$f" ] && gunzip -k "$f"; done
+          ls $R; find art -maxdepth 3 -type d | head -20
+      - name: score + commit
+        run: |
+          R=docs/proto/transfer/${{ inputs.out }}
+          python proto/transfer_d456.py score --run ${{ inputs.out }} 2>&1 | tail -40
+          test -f $R/score_d456.json
+          rm -f $R/*/features_*.csv $R/*/roads_graph.json.gz $R/*/hmax_cm.npz $R/*/segments.geojson.gz
+          git config user.name 'github-actions'; git config user.email 'actions@github.com'
+          git add $R && git commit -qm "transfer rescore: ${{ inputs.out }}" || exit 0
+          for i in 1 2 3 4 5 6 7 8; do git pull --rebase -q && git push -q && break; sleep $((RANDOM % 30 + 5)); done

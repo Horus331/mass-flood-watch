@@ -1,0 +1,65 @@
+{
+"storm": "jul2021e",
+"run_dir": "out",
+"segments_file": "roads_graph.json.gz",
+"labels": [
+"proto/data/labels_jul2021e_lynn.csv"
+],
+"segments": 37322,
+"positives": 22,
+"sites_matched": 6,
+"matches": {
+"labels_jul2021e_lynn.csv:JUL2021E-01": {
+"type": "impassable",
+"segs": [
+2232,
+2402
+]
+},
+"labels_jul2021e_lynn.csv:JUL2021E-02": {
+"type": "impassable",
+"segs": [
+19963,
+28594,
+34017
+]
+},
+"labels_jul2021e_lynn.csv:JUL2021E-03": {
+"type": "closed",
+"segs": [
+9092,
+9799,
+44413,
+45573
+]
+},
+"labels_jul2021e_lynn.csv:JUL2021E-04": {
+"type": "closed",
+"segs": [
+10012,
+40687,
+44445,
+44446
+]
+},
+"labels_jul2021e_lynn.csv:JUL2021E-05": {
+"type": "impassable",
+"segs": [
+27448
+]
+},
+"labels_jul2021e_lynn.csv:JUL2021E-06": {
+"type": "closed",
+"segs": [
+5222,
+5388,
+6073,
+27979,
+32945,
+32948,
+40229,
+46080
+]
+}
+}
+}

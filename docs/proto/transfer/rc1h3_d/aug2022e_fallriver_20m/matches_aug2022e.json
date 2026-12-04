@@ -1,0 +1,63 @@
+{
+"storm": "aug2022e",
+"run_dir": "out",
+"segments_file": "roads_graph.json.gz",
+"labels": [
+"proto/data/labels_aug2022e_fallriver.csv"
+],
+"segments": 12020,
+"positives": 20,
+"sites_matched": 6,
+"matches": {
+"labels_aug2022e_fallriver.csv:AUG2022E-01": {
+"type": "impassable",
+"segs": [
+7273
+]
+},
+"labels_aug2022e_fallriver.csv:AUG2022E-02": {
+"type": "impassable",
+"segs": [
+6657,
+7540,
+7541,
+7543,
+12839,
+15624,
+15712,
+15713
+]
+},
+"labels_aug2022e_fallriver.csv:AUG2022E-05": {
+"type": "flooded",
+"segs": [
+3883,
+4642,
+4643
+]
+},
+"labels_aug2022e_fallriver.csv:AUG2022E-06": {
+"type": "closed",
+"segs": [
+3938,
+4426,
+4816
+]
+},
+"labels_aug2022e_fallriver.csv:AUG2022E-07": {
+"type": "closed",
+"segs": [
+2378,
+3202,
+4424,
+4572
+]
+},
+"labels_aug2022e_fallriver.csv:AUG2022E-08": {
+"type": "closed",
+"segs": [
+4040
+]
+}
+}
+}

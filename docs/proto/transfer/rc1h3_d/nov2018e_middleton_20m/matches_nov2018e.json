@@ -1,0 +1,35 @@
+{
+"storm": "nov2018e",
+"run_dir": "out",
+"segments_file": "roads_graph.json.gz",
+"labels": [
+"proto/data/labels_nov2018e_middleton.csv"
+],
+"segments": 13287,
+"positives": 7,
+"sites_matched": 3,
+"matches": {
+"labels_nov2018e_middleton.csv:NOV2018E-01": {
+"type": "flooded",
+"segs": [
+4180,
+4190,
+4363
+]
+},
+"labels_nov2018e_middleton.csv:NOV2018E-02": {
+"type": "impassable",
+"segs": [
+712,
+1518,
+1519
+]
+},
+"labels_nov2018e_middleton.csv:NOV2018E-03": {
+"type": "flooded",
+"segs": [
+17071
+]
+}
+}
+}
