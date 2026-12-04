@@ -33,3 +33,10 @@ jul2021 (max |ΔP| 0.02), jul2023 (0.35) and sep2021 (0.14; closed segments 354 
 code changed between the runs (all solver commits after 28 Nov are opt-in paths not used here) and the rain inputs are the same
 (MRMS Pass2, same totals and rain excess). Cause not yet found; candidates: run-to-run variation on the GPU, or the 28 Nov re-post of the
 published runs. A smaller version of this was already visible on 3 Dec (H1 deployed rerun: 486 flags vs 478 in the 30 Nov reference).
+
+### Rerun note, follow-up (4 Dec 2026, 11:00 UTC)
+A second identical rerun of Sept 2021 (`dm_sep2021_rep2`) matches the published run exactly (max |ΔP| = 0; 354 closed segments; peak
+wet area 176.0 km²), while the first rerun (`dm_sep2021_d1q`) gave 335 and 168.1 km². Same code, same settings, same rain: the solver on
+Turing gives one of (at least) two outcomes for the same input. Most likely cause (not yet confirmed): the GPU jobs may run on A100, H100
+or H200 cards (`constraint: A100|H100|H200`), and floating-point results differ between card types. The D1 comparison is not affected
+(v1 and d1 are read from the same run). For pre-registered comparisons between runs, pinning one GPU type would remove this.
