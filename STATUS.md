@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-04T05:30:48Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-04T06:00:57Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -973,7 +973,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | dm_aug2023b_blk2_post | run_storm | completed | 2646079 | 1 / 0 | 2026-12-04T00:58:37Z | 2026-12-04T01:58:50Z |  |
 | marl_readout_blk2 | site_readout | completed | 2646080 | 1 / 0 | 2026-12-04T00:58:37Z | 2026-12-04T01:58:50Z |  |
 | fcd3_forecast_d3_2026120400 | forecast_d3 | completed | 2647358 | 8 / 0 | 2026-12-04T01:58:50Z | 2026-12-04T03:29:45Z |  |
-| fcd3_forecast_d3_2026120400_post | forecast_d3 | running | 2647359 | 7 / 0 | 2026-12-04T01:58:50Z |  |  |
+| fcd3_forecast_d3_2026120400_post | forecast_d3 | completed | 2647359 | 8 / 0 | 2026-12-04T01:58:50Z | 2026-12-04T06:00:57Z |  |
 | culv_d1_readout | site_readout | completed | 2647360 | 1 / 0 | 2026-12-04T01:58:50Z | 2026-12-04T02:29:12Z |  |
 | dm_aug2023b_blk3_solve | run_storm | completed | 2647772 | 1 / 0 | 2026-12-04T02:29:13Z | 2026-12-04T02:59:31Z |  |
 | dm_aug2023b_blk3_post | run_storm | completed | 2647773 | 1 / 0 | 2026-12-04T02:29:13Z | 2026-12-04T03:29:45Z |  |
@@ -982,4 +982,5 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | diag_xings_d1b | diag | completed | 2649929 | 1 / 0 | 2026-12-04T04:00:26Z | 2026-12-04T04:30:24Z |  |
 | qout_probe_solve | run_storm | completed | 2650972 | 1 / 0 | 2026-12-04T05:00:29Z | 2026-12-04T05:30:48Z |  |
 | diag_qout_probe | diag | completed | 2650973 | 1 / 0 | 2026-12-04T05:00:29Z | 2026-12-04T05:30:48Z |  |
-| diag_xings_head | diag | submitted | 2651691 |  /  | 2026-12-04T05:30:48Z |  |  |
+| diag_xings_head | diag | completed | 2651691 | 1 / 0 | 2026-12-04T05:30:48Z | 2026-12-04T06:00:57Z |  |
+| culv_d1_keys | site_readout | submitted | 2652434 |  /  | 2026-12-04T06:00:57Z |  |  |
