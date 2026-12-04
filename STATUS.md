@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-04T16:07:10Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-04T16:37:24Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1010,20 +1010,20 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | diag_gpu_types | diag | completed | 2660761 | 1 / 0 | 2026-12-04T11:35:18Z | 2026-12-04T12:05:35Z |  |
 | fcd3_forecast_d3_2026120412 | forecast_d3 | completed | 2662799 | 8 / 0 | 2026-12-04T14:06:21Z | 2026-12-04T16:07:10Z |  |
 | fcd3_forecast_d3_2026120412_post | forecast_d3 | running | 2662800 | 0 / 0 | 2026-12-04T14:06:21Z |  |  |
-| fg_sep2023_20m_solve | run_storm | submitted | 2664510 |  /  | 2026-12-04T16:07:10Z |  |  |
-| fg_sep2023_20m_post | run_storm | submitted | 2664511 |  /  | 2026-12-04T16:07:10Z |  |  |
-| fg_inflows_sep2023 | finegrid | submitted | 2664512 |  /  | 2026-12-04T16:07:10Z |  |  |
-| fg_L1_10m_solve | run_storm | submitted | 2664513 |  /  | 2026-12-04T16:07:10Z |  |  |
-| fg_L1_10m_post | run_storm | submitted | 2664514 |  /  | 2026-12-04T16:07:10Z |  |  |
-| fg_L2_10m_solve | run_storm | submitted | 2664515 |  /  | 2026-12-04T16:07:10Z |  |  |
-| fg_L2_10m_post | run_storm | submitted | 2664516 |  /  | 2026-12-04T16:07:10Z |  |  |
-| fg_aug2021_20m_solve | run_storm | submitted | 2664517 |  /  | 2026-12-04T16:07:10Z |  |  |
-| fg_aug2021_20m_post | run_storm | submitted | 2664518 |  /  | 2026-12-04T16:07:10Z |  |  |
-| fg_inflows_aug2021 | finegrid | submitted | 2664519 |  /  | 2026-12-04T16:07:10Z |  |  |
-| fg_W1_10m_solve | run_storm | submitted | 2664520 |  /  | 2026-12-04T16:07:10Z |  |  |
-| fg_W1_10m_post | run_storm | submitted | 2664521 |  /  | 2026-12-04T16:07:10Z |  |  |
-| fg_aug2023b_20m_solve | run_storm | submitted | 2664522 |  /  | 2026-12-04T16:07:10Z |  |  |
-| fg_aug2023b_20m_post | run_storm | submitted | 2664523 |  /  | 2026-12-04T16:07:10Z |  |  |
-| fg_inflows_aug2023b | finegrid | submitted | 2664524 |  /  | 2026-12-04T16:07:10Z |  |  |
-| fg_M1_10m_solve | run_storm | submitted | 2664525 |  /  | 2026-12-04T16:07:10Z |  |  |
-| fg_M1_10m_post | run_storm | submitted | 2664526 |  /  | 2026-12-04T16:07:10Z |  |  |
+| fg_sep2023_20m_solve | run_storm | pending | 2664510 | 0 / 0 | 2026-12-04T16:07:10Z |  |  |
+| fg_sep2023_20m_post | run_storm | pending | 2664511 | 0 / 0 | 2026-12-04T16:07:10Z |  |  |
+| fg_inflows_sep2023 | finegrid | pending | 2664512 | 0 / 0 | 2026-12-04T16:07:10Z |  |  |
+| fg_L1_10m_solve | run_storm | pending | 2664513 | 0 / 0 | 2026-12-04T16:07:10Z |  |  |
+| fg_L1_10m_post | run_storm | pending | 2664514 | 0 / 0 | 2026-12-04T16:07:10Z |  |  |
+| fg_L2_10m_solve | run_storm | pending | 2664515 | 0 / 0 | 2026-12-04T16:07:10Z |  |  |
+| fg_L2_10m_post | run_storm | pending | 2664516 | 0 / 0 | 2026-12-04T16:07:10Z |  |  |
+| fg_aug2021_20m_solve | run_storm | pending | 2664517 | 0 / 0 | 2026-12-04T16:07:10Z |  |  |
+| fg_aug2021_20m_post | run_storm | pending | 2664518 | 0 / 0 | 2026-12-04T16:07:10Z |  |  |
+| fg_inflows_aug2021 | finegrid | pending | 2664519 | 0 / 0 | 2026-12-04T16:07:10Z |  |  |
+| fg_W1_10m_solve | run_storm | pending | 2664520 | 0 / 0 | 2026-12-04T16:07:10Z |  |  |
+| fg_W1_10m_post | run_storm | pending | 2664521 | 0 / 0 | 2026-12-04T16:07:10Z |  |  |
+| fg_aug2023b_20m_solve | run_storm | pending | 2664522 | 0 / 0 | 2026-12-04T16:07:10Z |  |  |
+| fg_aug2023b_20m_post | run_storm | pending | 2664523 | 0 / 0 | 2026-12-04T16:07:10Z |  |  |
+| fg_inflows_aug2023b | finegrid | pending | 2664524 | 0 / 0 | 2026-12-04T16:07:10Z |  |  |
+| fg_M1_10m_solve | run_storm | pending | 2664525 | 0 / 0 | 2026-12-04T16:07:10Z |  |  |
+| fg_M1_10m_post | run_storm | pending | 2664526 | 0 / 0 | 2026-12-04T16:07:10Z |  |  |
