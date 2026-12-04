@@ -2,6 +2,7 @@
 # Read the reported-site values out of finished runs (no model run): proto/marlborough_sites.py turing, then publish small JSON.
 #   queue: {"id": "marl_readout_1", "kind": "site_readout", "env": {"NAMES": "dm_aug2023_ref,dm_aug2023b_ref"}}
 #   SCRIPT=site_diag: per-site miss diagnosis (proto/site_diag.py)
+#   SCRIPT=culvert_d1: overtopping layer with v1 and D1 culvert sizes (docs/proto/culvert_sizes/PREREG_D1.md)
 #SBATCH -J site_readout
 #SBATCH -p short
 #SBATCH -c 1
@@ -11,8 +12,9 @@
 set -eo pipefail
 source proto/turing/env.sh
 [[ "${NAMES:-}" =~ ^[A-Za-z0-9_]+(,[A-Za-z0-9_]+)*$ ]] || { echo "NAMES must be a comma list of result folder names"; exit 2; }
-case "${SCRIPT:-marlborough_sites}" in marlborough_sites|site_diag|site_diag_raw|site_diag_cells) ;; *) echo "SCRIPT must be marlborough_sites, site_diag, site_diag_raw or site_diag_cells"; exit 2;; esac
+case "${SCRIPT:-marlborough_sites}" in marlborough_sites|site_diag|site_diag_raw|site_diag_cells|culvert_d1) ;; *) echo "SCRIPT must be marlborough_sites, site_diag, site_diag_raw, site_diag_cells or culvert_d1"; exit 2;; esac
 if [ "${SCRIPT}" = site_diag_raw ]; then python proto/site_diag.py rawrain ${NAMES//,/ }      # radar rain at the sites (MRMS, network)
 elif [ "${SCRIPT}" = site_diag_cells ]; then python proto/site_diag.py cells                   # inputs at the site cells (NAMES=miss_cells)
+elif [ "${SCRIPT}" = culvert_d1 ]; then python proto/culvert_sizes_d1.py turing ${NAMES//,/ }        # D1 overtopping layer, v1 and d1 sizes (PREREG_D1.md)
 else python proto/${SCRIPT:-marlborough_sites}.py turing ${NAMES//,/ }; fi
 PUBLISH_SLIM=1 bash proto/turing/publish.sh ${NAMES//,/ }

@@ -1,7 +1,9 @@
 """D1: fill culvert sizes of the deployed (v1) crossings from the NAACC 30 Nov 2026 snapshot and the Marlborough hydraulic vulnerability
 points.  Rules: docs/proto/culvert_sizes/PREREG_D1.md (frozen first).  Positions are never changed and no row is added.
 
-    python proto/culvert_sizes_d1.py build    # -> docs/network/crossings_d1.json + docs/proto/culvert_sizes/BUILD.md
+    python proto/culvert_sizes_d1.py build                 # -> docs/network/crossings_d1.json + docs/proto/culvert_sizes/BUILD.md
+    python proto/culvert_sizes_d1.py turing <NAME> ...     # on Turing: results/<NAME>/culv_d1.json (p_culvert, v1 and d1, from the run's xings.json)
+    python proto/culvert_sizes_d1.py readout               # -> docs/proto/culvert_sizes/result.json + RESULT.md (PREREG_D1 §3)
 """
 import os, sys, json, re, zipfile, io, argparse
 from collections import Counter
@@ -81,6 +83,77 @@ def build():
     open(os.path.join(D, 'BUILD.md'), 'w').write('\n'.join(L) + '\n'); print('\n'.join(L))
 
 
+def rows_of(path):
+    X = json.load(open(path)); C = X['columns']; i = C.index('d3')
+    return [dict(zip(C, r)) for r in X['rows'] if r[i]]
+
+
+def turing(names):
+    """Overtopping layer with v1 and d1 sizes from the solve's own peak flows (xings.json).  Flow-based crossings only (PREREG_D1 B1);
+    the depth fallback needs the full post and is not used.  Nothing else is recomputed."""
+    import prototype as P
+    work = os.path.expanduser(os.environ.get('LF_WORK', '~/scratch/lisflood'))
+    V = {'v1': rows_of(V1), 'd1': rows_of(OUT)}
+    for name in names:
+        res = os.path.join(ROOT, 'results', name); meta = json.load(open(os.path.join(res, 'flood_meta.json')))
+        xf = os.path.join(work, 'run_' + meta['run'], 'out', 'xings.json')
+        out = dict(name=name, run=meta.get('run'), xings=os.path.exists(xf))
+        if out['xings']:
+            xq = {c['id']: c for c in json.load(open(xf)).get('crossings', []) if c.get('q_peak_m3s') is not None}
+            out['n_flow'] = len(xq)
+            for k, R in V.items():
+                out[k] = [dict(id=r['id'], p=round(r['p'], 4), q=r.get('q_m3s'), qc=r.get('q_crest_m3s')) for r in P.culvert_probability(R, xq, {}, meta) if r.get('q_m3s') is not None]
+        json.dump(out, open(os.path.join(res, 'culv_d1.json'), 'w'), separators=(',', ':'))
+        print(name, out['xings'], out.get('n_flow'), len(out.get('v1', [])), len(out.get('d1', [])))
+
+
+def readout():
+    """PREREG_D1 §3 A3 and B1-B3 from the published culv_d1.json files (A1-A2 are read from the runs' seg.json elsewhere: unchanged by
+    construction, the post-only readout does not touch p_depth)."""
+    import numpy as np, recal_eval as RE, district_map_eval as DM
+    from pyproj import Transformer
+    tr = Transformer.from_crs(4326, 26986, always_xy=True)
+    R1 = {r['id']: r for r in rows_of(OUT)}
+    city = {i for i, r in R1.items() if r.get('size_src') == 'city_marlborough'}
+    xy = {i: tr.transform(r['lon'], r['lat']) for i, r in R1.items()}
+    res = dict(prereg='docs/proto/culvert_sizes/PREREG_D1.md', development={}, heldout={})
+    def load(st):
+        f = os.path.join(ROOT, 'docs', 'proto', 'turing', f'dm_{st}_ref', 'culv_d1.json')
+        return json.load(open(f)) if os.path.exists(f) else None
+    for st in DM.DEV:
+        c = load(st); res['development'][st] = None if not c or not c.get('xings') else {k: dict(scored=len(c[k]), p_ge_50=sum(x['p'] >= 0.5 for x in c[k])) for k in ('v1', 'd1')}
+    tot = {k: dict(sites_near=0, sites_p50=0, sites_top3=0) for k in ('v1', 'd1', 'd1_no_city')}
+    for st in DM.OOS:
+        c = load(st)
+        if not c or not c.get('xings'): res['heldout'][st] = None; continue
+        lab = RE.site_xy(st); row = {}
+        sites = [j for i in (DM.oos_sites(st) or []) for j in [i.split('+')[0]]]
+        for k in ('v1', 'd1', 'd1_no_city'):
+            L = c['d1'] if k != 'v1' else c['v1']
+            if k == 'd1_no_city': L = [x for x in L if x['id'] not in city] + [x for x in c['v1'] if x['id'] in city]
+            P = {x['id']: x['p'] for x in L}; ranked = sorted(P.values(), reverse=True); thr = ranked[max(0, int(np.ceil(0.03 * len(ranked))) - 1)] if ranked else 1
+            near = p50 = top = 0
+            for sid in sites:
+                ll = lab.get(sid) or RE.REMOVED_LABELS.get(sid)
+                if not ll: continue
+                sx, sy = tr.transform(*ll); ids = [i for i in P if (xy[i][0] - sx) ** 2 + (xy[i][1] - sy) ** 2 <= 60.0 ** 2]
+                if ids: near += 1; m = max(P[i] for i in ids); p50 += m >= 0.5; top += m >= thr
+            row[k] = dict(scored=len(P), sites_near=near, sites_p50=p50, sites_top3=top)
+            for f in ('sites_near', 'sites_p50', 'sites_top3'): tot[k][f] += row[k][f]
+        res['heldout'][st] = row
+    res['heldout_totals'] = tot
+    json.dump(res, open(os.path.join(D, 'result.json'), 'w'), indent=1)
+    L = ['# D1 culvert sizes: overtopping-layer readout (reporting only)', '', 'Rules `PREREG_D1.md` (frozen first). Flow-based crossings only.', '',
+         '| Storm | scored v1 / d1 | sites with a crossing within 60 m | sites P ≥ 0.5 v1 / d1 / d1 without city | sites in top 3 % v1 / d1 / d1 without city |', '|---|---|---|---|---|']
+    for st, r in res['heldout'].items():
+        if r is None: L.append(f'| {st} | not available | | | |'); continue
+        L.append(f"| {st} | {r['v1']['scored']} / {r['d1']['scored']} | {r['v1']['sites_near']} / {r['d1']['sites_near']} | {r['v1']['sites_p50']} / {r['d1']['sites_p50']} / {r['d1_no_city']['sites_p50']} | {r['v1']['sites_top3']} / {r['d1']['sites_top3']} / {r['d1_no_city']['sites_top3']} |")
+    t = tot; L.append(f"| **total** | | {t['v1']['sites_near']} / {t['d1']['sites_near']} | {t['v1']['sites_p50']} / {t['d1']['sites_p50']} / {t['d1_no_city']['sites_p50']} | {t['v1']['sites_top3']} / {t['d1']['sites_top3']} / {t['d1_no_city']['sites_top3']} |")
+    L += ['', 'Development storms (A3, crossings with p_culvert ≥ 0.5, v1 / d1): ' + '; '.join(f"{st} {r['v1']['p_ge_50']} / {r['d1']['p_ge_50']}" if r else f'{st} not available' for st, r in res['development'].items()) + '.',
+          '', 'No pass/fail (PREREG_D1 §3). The overtopping layer is not part of p_close; p_depth and closures are not touched by this readout.']
+    open(os.path.join(D, 'RESULT.md'), 'w').write('\n'.join(L) + '\n'); print('\n'.join(L))
+
+
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['build']); a = ap.parse_args()
-    build()
+    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['build', 'turing', 'readout']); ap.add_argument('names', nargs='*'); a = ap.parse_args()
+    {'build': build, 'readout': readout}.get(a.cmd, lambda: turing(a.names))()
