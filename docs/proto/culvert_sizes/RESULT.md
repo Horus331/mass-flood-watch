@@ -1,0 +1,35 @@
+# D1 culvert sizes: overtopping-layer readout (reporting only)
+
+Rules `PREREG_D1.md` (frozen first). Flow-based crossings only.
+
+| Storm | scored v1 / d1 | sites with a crossing within 60 m | sites P ≥ 0.5 v1 / d1 / d1 without city | sites in top 3 % v1 / d1 / d1 without city |
+|---|---|---|---|---|
+| jul2021 | 942 / 987 | 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+| sep2021 | 942 / 987 | 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+| sep2022 | 942 / 987 | 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+| jul2023 | 942 / 987 | 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+| aug2023 | 942 / 987 | 0 / 1 | 0 / 1 / 0 | 0 / 1 / 0 |
+| aug2023b | 942 / 987 | 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+| aug2026 | 942 / 987 | 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+| **total** | | 0 / 1 | 0 / 1 / 0 | 0 / 1 / 0 |
+
+Development storms (A3, crossings with p_culvert ≥ 0.5, v1 / d1): sep2023 73 / 74; aug2021 100 / 101.
+
+No pass/fail (PREREG_D1 §3). The overtopping layer is not part of p_close; p_depth and closures are not touched by this readout.
+
+## Reading
+- New sizes make 45 more crossings scoreable in District 3 (942 → 987 with a modelled flow and a size); the development storms gain one
+  overtopped crossing each (sep2023 73 → 74, aug2021 100 → 101).
+- On the 7 held-out storms the 29 report sites almost never sit within 60 m of a sized crossing: 0 sites with v1 sizes, 1 with D1 sizes
+  (Aug 2023, MetroWest), and that one comes from a Marlborough city size, so it disappears without the city sizes (B3). Marlborough is
+  development data since 1 Dec, so this single site is not evidence for the layer.
+- Conclusion: the size data is a correct data fill but changes almost nothing the held-out reports can check. Moving `crossings_d1.json`
+  into the live crossings file would be a live change (Mo's call); it would not change `p_close`.
+
+## Rerun note (A1)
+v1 and d1 are read from the same fresh runs, so `p_depth` and closures are identical between them by construction. The fresh runs
+`dm_<storm>_d1q` were also compared with the published `dm_<storm>_ref` runs (same settings): 6 of 9 storms are identical (max |ΔP| = 0);
+jul2021 (max |ΔP| 0.02), jul2023 (0.35) and sep2021 (0.14; closed segments 354 → 335, peak wet area 176 → 168 km²) are not. No solver
+code changed between the runs (all solver commits after 28 Nov are opt-in paths not used here) and the rain inputs are the same
+(MRMS Pass2, same totals and rain excess). Cause not yet found; candidates: run-to-run variation on the GPU, or the 28 Nov re-post of the
+published runs. A smaller version of this was already visible on 3 Dec (H1 deployed rerun: 486 flags vs 478 in the 30 Nov reference).
