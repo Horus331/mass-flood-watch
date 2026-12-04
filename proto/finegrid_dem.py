@@ -107,6 +107,65 @@ def cmd_probe05(a):
         print(b, out['boxes'][b], flush=True)
     os.makedirs(a.out, exist_ok=True); json.dump(out, open(os.path.join(a.out, 'lidar05_probe.json'), 'w'), indent=1)
 
+
+INDEX_ZIP = 'https://s3.us-east-1.amazonaws.com/download.massgis.digital.mass.gov/shapefiles/state/LIDARINDEX_POLY_CURRENT_BEST.zip'
+
+
+def cmd_tiles05(a):
+    """d-lidar05 step 2: the MassGIS 'latest and best' lidar tile index -> DEM tiles covering each run box (box + PAD); download them and
+    report format, pixel type, size, CRS, vertical units and the difference from 3DEP 1 m over the whole run box. Writes
+    inputs/lidar05_tiles.json. Nothing enters the model."""
+    import requests, zipfile, shapefile, rasterio
+    from rasterio.warp import reproject, Resampling
+    from rasterio.transform import from_origin
+    wd = a.work; os.makedirs(wd, exist_ok=True)
+    z = os.path.join(wd, 'idx.zip'); open(z, 'wb').write(requests.get(INDEX_ZIP, timeout=600).content); zipfile.ZipFile(z).extractall(os.path.join(wd, 'idx'))
+    shp = [os.path.join(dp, f) for dp, _, fs in os.walk(os.path.join(wd, 'idx')) for f in fs if f.lower().endswith('.shp')][0]
+    prj = open(shp[:-4] + '.prj').read() if os.path.exists(shp[:-4] + '.prj') else ''
+    R = shapefile.Reader(shp); flds = [f[0] for f in R.fields[1:]]; out = dict(index=INDEX_ZIP, fields=flds, prj=prj[:300], boxes={})
+    print('fields', flds, 'prj', prj[:120], flush=True)
+    recs = [(sr.record.as_dict(), sr.shape.bbox) for sr in R.iterShapeRecords()]
+    for b, bb in BOXES.items():
+        rb = (bb[0] - PAD, bb[1] - PAD, bb[2] + PAD, bb[3] + PAD)
+        hit = [d for d, (x0, y0, x1, y1) in recs if x0 < rb[2] and x1 > rb[0] and y0 < rb[3] and y1 > rb[1]]
+        info = dict(tiles=[{k: d.get(k) for k in d if k.upper() in ('TILENAME', 'DEM_URL', 'PROJECT', 'YEAR', 'PROJ_NAME', 'COLLECT', 'QL', 'RES')} or d for d in hit])
+        print(b, len(hit), 'tiles', info['tiles'][:3], flush=True)
+        files = []
+        for d in hit[:12]:
+            u = d.get('DEM_URL') or d.get('dem_url')
+            if not u: continue
+            f = os.path.join(wd, os.path.basename(u.split('?')[0]))
+            if not os.path.exists(f):
+                r = requests.get(u, timeout=900)
+                if r.status_code != 200: info.setdefault('errors', []).append(f'{u} {r.status_code}'); continue
+                open(f, 'wb').write(r.content)
+            if f.lower().endswith('.zip'):
+                zipfile.ZipFile(f).extractall(f[:-4]); cand = [os.path.join(dp, x) for dp, _, xs in os.walk(f[:-4]) for x in xs if x.lower().endswith(('.tif', '.img', '.jp2'))]
+                files += cand
+            else: files.append(f)
+        desc = []
+        for f in files[:12]:
+            with rasterio.open(f) as ds:
+                desc.append(dict(file=os.path.basename(f), driver=ds.driver, dtype=ds.dtypes[0], res=list(ds.res), size=[ds.width, ds.height], crs=str(ds.crs)[:200],
+                                 nodata=ds.nodata, units=ds.units, compression=str(ds.compression)))
+        info['rasters'] = desc; print(b, desc[:2], flush=True)
+        if files:   # mosaic onto the 0.5 m run grid (nearest) and compare with 3DEP 1 m
+            nx, ny = int((rb[2] - rb[0]) / 0.5), int((rb[3] - rb[1]) / 0.5); Z = np.full((ny, nx), np.nan, np.float32); tr = from_origin(rb[0], rb[3], 0.5, 0.5)
+            for f in files:
+                with rasterio.open(f) as ds:
+                    tmp = np.full((ny, nx), np.nan, np.float32)
+                    reproject(rasterio.band(ds, 1), tmp, dst_transform=tr, dst_crs='EPSG:26986', resampling=Resampling.nearest, dst_nodata=np.nan, src_nodata=ds.nodata)
+                    Z = np.where(np.isnan(Z), tmp, Z)
+            info['cover_share'] = round(float(np.isfinite(Z).mean()), 4)
+            np.savez_compressed(os.path.join(wd, f'{b}_massgis05.npz'), z=Z, box=np.array(rb, np.float64), res_m=np.float32(0.5))
+            if a.compare:
+                z1 = np.load(os.path.join(a.compare, f'{b}_1m.npz'))['z']; m = block_mean(Z, 2)[:z1.shape[0], :z1.shape[1]]; d = m - z1; v = np.isfinite(d)
+                info['vs_3dep1m'] = dict(mean_diff_m=round(float(d[v].mean()), 3), rmse_m=round(float(np.sqrt((d[v] ** 2).mean())), 3),
+                                         p95_absdiff_m=round(float(np.percentile(np.abs(d[v]), 95)), 3), frac_vals_integer=round(float(np.mean(np.abs(Z[np.isfinite(Z)][::97] % 1) < 1e-4)), 3))
+            print(b, {k: info.get(k) for k in ('cover_share', 'vs_3dep1m')}, flush=True)
+        out['boxes'][b] = info
+    os.makedirs(a.out, exist_ok=True); json.dump(out, open(os.path.join(a.out, 'lidar05_tiles.json'), 'w'), indent=1, default=str)
+
 def selftest():
     Z1 = np.arange(400, dtype=np.float32).reshape(20, 20); G = grids(Z1)
     assert G[0.5].shape == (40, 40) and G[0.5][1, 1] == Z1[0, 0] and G[2.0].shape == (10, 10)
@@ -118,5 +177,6 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest='cmd', required=True)
     p = sp.add_parser('fetch'); p.add_argument('--box', choices=sorted(BOXES), required=True); p.add_argument('--out', default='data/finegrid')
     p = sp.add_parser('probe05'); p.add_argument('--out', default='docs/proto/finegrid/inputs')
+    p = sp.add_parser('tiles05'); p.add_argument('--out', default='docs/proto/finegrid/inputs'); p.add_argument('--work', default='work05'); p.add_argument('--compare', default='')
     sp.add_parser('selftest'); a = ap.parse_args()
-    {'fetch': cmd_fetch, 'probe05': cmd_probe05, 'selftest': lambda a: selftest()}[a.cmd](a)
+    {'fetch': cmd_fetch, 'probe05': cmd_probe05, 'tiles05': cmd_tiles05, 'selftest': lambda a: selftest()}[a.cmd](a)

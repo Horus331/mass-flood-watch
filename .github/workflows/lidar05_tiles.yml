@@ -1,0 +1,35 @@
+name: P1 d-lidar05 tiles (MassGIS lidar tile index -> DEM tiles per box; format check + comparison with 3DEP 1 m; data check only)
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  tiles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy requests pyshp rasterio huggingface_hub
+      - name: 3DEP 1 m grids already built (HF data/finegrid)
+        run: |
+          python - <<'PY'
+          from huggingface_hub import hf_hub_download
+          import shutil, os
+          os.makedirs('fg', exist_ok=True)
+          for b in ('L1','L2','W1','M1'):
+              shutil.copy(hf_hub_download('mohabeldokla/mass-flood-watch-tiles', f'data/finegrid/{b}_1m.npz', repo_type='dataset'), f'fg/{b}_1m.npz')
+          PY
+      - run: python proto/finegrid_dem.py tiles05 --out $RUNNER_TEMP/p --work $RUNNER_TEMP/w --compare fg
+      - name: keep the 0.5 m mosaics as a run artifact (not uploaded to the data repository)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: massgis05, path: '${{ runner.temp }}/w/*_massgis05.npz', if-no-files-found: ignore}
+      - name: commit the report only
+        if: always()
+        run: |
+          [ -f $RUNNER_TEMP/p/lidar05_tiles.json ] || exit 0
+          git config user.name 'Mohab Eldokla'; git config user.email 'Horus331@users.noreply.github.com'
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main && cp $RUNNER_TEMP/p/lidar05_tiles.json docs/proto/finegrid/inputs/ &&
+            git add docs/proto/finegrid/inputs/lidar05_tiles.json && git commit -qm "P1 d-lidar05 tiles report" && git push -q origin HEAD:main && break; sleep $((i * 7))
+          done
