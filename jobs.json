@@ -25718,6 +25718,551 @@
     "partition": "short",
     "time": "00:30:00"
    }
+  },
+  {
+   "id": "fg_sep2023_20m_solve",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_GAUGES": "docs/proto/finegrid/inputs/gauges_sep2023_nest.json",
+    "NAME": "fg_sep2023_20m",
+    "STORM": "sep2023",
+    "HOURS": "36",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100",
+    "time": "04:00:00",
+    "mem": "160G"
+   },
+   "after": []
+  },
+  {
+   "id": "fg_sep2023_20m_post",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_GAUGES": "docs/proto/finegrid/inputs/gauges_sep2023_nest.json",
+    "NAME": "fg_sep2023_20m",
+    "STORM": "sep2023",
+    "HOURS": "36",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "06:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "fg_sep2023_20m_solve"
+   ]
+  },
+  {
+   "id": "fg_inflows_sep2023",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "inflows",
+    "BOXES": "L1",
+    "COARSE": "fg_sep2023_20m",
+    "STORM": "sep2023"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [
+    "fg_sep2023_20m_post"
+   ]
+  },
+  {
+   "id": "fg_L1_10m_solve",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "176600,918400,179000,920800",
+    "RES": "10",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:L1_10m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/L1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_L1_10m",
+    "STORM": "sep2023",
+    "HOURS": "36",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "~/scratch/finegrid/L1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100",
+    "time": "04:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "fg_inflows_sep2023"
+   ]
+  },
+  {
+   "id": "fg_L1_10m_post",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "176600,918400,179000,920800",
+    "RES": "10",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:L1_10m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/L1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_L1_10m",
+    "STORM": "sep2023",
+    "HOURS": "36",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "~/scratch/finegrid/L1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "02:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "fg_L1_10m_solve"
+   ]
+  },
+  {
+   "id": "fg_L2_10m_solve",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "173800,915300,177200,917700",
+    "RES": "10",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:L2_10m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/L2_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_L2_10m",
+    "STORM": "sep2023",
+    "HOURS": "36",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100",
+    "time": "04:00:00",
+    "mem": "160G"
+   },
+   "after": []
+  },
+  {
+   "id": "fg_L2_10m_post",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "173800,915300,177200,917700",
+    "RES": "10",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:L2_10m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/L2_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_L2_10m",
+    "STORM": "sep2023",
+    "HOURS": "36",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "02:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "fg_L2_10m_solve"
+   ]
+  },
+  {
+   "id": "fg_aug2021_20m_solve",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_GAUGES": "docs/proto/finegrid/inputs/gauges_aug2021_nest.json",
+    "NAME": "fg_aug2021_20m",
+    "STORM": "aug2021",
+    "HOURS": "18",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100",
+    "time": "04:00:00",
+    "mem": "160G"
+   },
+   "after": []
+  },
+  {
+   "id": "fg_aug2021_20m_post",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_GAUGES": "docs/proto/finegrid/inputs/gauges_aug2021_nest.json",
+    "NAME": "fg_aug2021_20m",
+    "STORM": "aug2021",
+    "HOURS": "18",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "06:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "fg_aug2021_20m_solve"
+   ]
+  },
+  {
+   "id": "fg_inflows_aug2021",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "inflows",
+    "BOXES": "W1",
+    "COARSE": "fg_aug2021_20m",
+    "STORM": "aug2021"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [
+    "fg_aug2021_20m_post"
+   ]
+  },
+  {
+   "id": "fg_W1_10m_solve",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "172800,887000,175200,889400",
+    "RES": "10",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:W1_10m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/W1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_W1_10m",
+    "STORM": "aug2021",
+    "HOURS": "18",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "~/scratch/finegrid/W1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100",
+    "time": "04:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "fg_inflows_aug2021"
+   ]
+  },
+  {
+   "id": "fg_W1_10m_post",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "172800,887000,175200,889400",
+    "RES": "10",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:W1_10m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/W1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_W1_10m",
+    "STORM": "aug2021",
+    "HOURS": "18",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "~/scratch/finegrid/W1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "02:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "fg_W1_10m_solve"
+   ]
+  },
+  {
+   "id": "fg_aug2023b_20m_solve",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_GAUGES": "docs/proto/finegrid/inputs/gauges_aug2023b_nest.json",
+    "NAME": "fg_aug2023b_20m",
+    "STORM": "aug2023b",
+    "HOURS": "18",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100",
+    "time": "04:00:00",
+    "mem": "160G"
+   },
+   "after": []
+  },
+  {
+   "id": "fg_aug2023b_20m_post",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_GAUGES": "docs/proto/finegrid/inputs/gauges_aug2023b_nest.json",
+    "NAME": "fg_aug2023b_20m",
+    "STORM": "aug2023b",
+    "HOURS": "18",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "06:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "fg_aug2023b_20m_solve"
+   ]
+  },
+  {
+   "id": "fg_inflows_aug2023b",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "inflows",
+    "BOXES": "M1",
+    "COARSE": "fg_aug2023b_20m",
+    "STORM": "aug2023b"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [
+    "fg_aug2023b_20m_post"
+   ]
+  },
+  {
+   "id": "fg_M1_10m_solve",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "196200,898000,198800,900400",
+    "RES": "10",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:M1_10m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/M1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_M1_10m",
+    "STORM": "aug2023b",
+    "HOURS": "18",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "~/scratch/finegrid/M1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100",
+    "time": "04:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "fg_inflows_aug2023b"
+   ]
+  },
+  {
+   "id": "fg_M1_10m_post",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "196200,898000,198800,900400",
+    "RES": "10",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:M1_10m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/M1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_M1_10m",
+    "STORM": "aug2023b",
+    "HOURS": "18",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "~/scratch/finegrid/M1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "02:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "fg_M1_10m_solve"
+   ]
   }
  ],
  "cancel": [
