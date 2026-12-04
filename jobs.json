@@ -24978,6 +24978,19 @@
    "after": [
     "dm_aug2023b_blk3_post"
    ]
+  },
+  {
+   "id": "diag_xings_d1",
+   "kind": "diag",
+   "env": {
+    "WORKDIRS": "run_aug2023b_proto_dm_aug2023b_blk2,run_sep2021_proto_dm_sep2021_ref",
+    "WLOGS": "run_aug2023b_proto_dm_aug2023b_blk2/out/xings.json",
+    "TAIL": "5"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   }
   }
  ],
  "cancel": [
