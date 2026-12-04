@@ -1,0 +1,90 @@
+{
+ "item": "8bba74ddf38e4254aa08b83847e2501d",
+ "title": "Elevation from Lidar (2013 to 2021) (Image Service)",
+ "type": "Image Service",
+ "access": "public",
+ "url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/LiDAR/ELEVATION_LIDAR_INT_2013to2021/ImageServer",
+ "boxes": {
+  "L1": {
+   "patch": [
+    177600.0,
+    919400.0,
+    178000.0,
+    919800.0
+   ],
+   "nan_05": 0,
+   "mean_diff_m": -0.065,
+   "rmse_m": 0.297,
+   "p95_absdiff_m": 0.463,
+   "within_2x2_std_m": 0.129,
+   "zmin": 126.0,
+   "zmax": 169.0
+  },
+  "L2": {
+   "patch": [
+    175300.0,
+    916300.0,
+    175700.0,
+    916700.0
+   ],
+   "nan_05": 0,
+   "mean_diff_m": 0.002,
+   "rmse_m": 0.274,
+   "p95_absdiff_m": 0.468,
+   "within_2x2_std_m": 0.124,
+   "zmin": 243.0,
+   "zmax": 276.0
+  },
+  "W1": {
+   "patch": [
+    173800.0,
+    888000.0,
+    174200.0,
+    888400.0
+   ],
+   "nan_05": 0,
+   "mean_diff_m": 0.008,
+   "rmse_m": 0.29,
+   "p95_absdiff_m": 0.469,
+   "within_2x2_std_m": 0.113,
+   "zmin": 138.0,
+   "zmax": 154.0
+  },
+  "M1": {
+   "patch": [
+    197300.0,
+    899000.0,
+    197700.0,
+    899400.0
+   ],
+   "nan_05": 0,
+   "mean_diff_m": 0.009,
+   "rmse_m": 0.266,
+   "p95_absdiff_m": 0.467,
+   "within_2x2_std_m": 0.129,
+   "zmin": 111.0,
+   "zmax": 143.0
+  }
+ },
+ "service": {
+  "pixelSizeX": 1,
+  "pixelSizeY": 1,
+  "spatialReference": {
+   "latestWkid": 3857,
+   "wkid": 102100
+  },
+  "pixelType": "S16",
+  "description": "",
+  "copyrightText": "",
+  "extent": {
+   "ymin": 5032037.08586619,
+   "xmin": -8203948.680085,
+   "ymax": 5310611.08586619,
+   "xmax": -7780692.680085,
+   "spatialReference": {
+    "latestWkid": 3857,
+    "wkid": 102100
+   }
+  }
+ }
+}
