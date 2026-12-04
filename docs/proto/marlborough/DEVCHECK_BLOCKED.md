@@ -53,6 +53,7 @@ model on the 18 Aug 2023 radar rain. Behind Royce Rd the pool rises 2.2 m but st
 (the same notch effect as the parametric study, `PARAMETRIC_T2.md`).
 
 **Reading:** the blockage mechanism is in the model and works (Royce Rd pool +2.2 m), but too little water reaches Mowry Brook at these
-crossings for it to overtop the roads. The limit is upstream (rain excess and runoff to this small brook: about 54–66 mm of radar rain at
-the sites, rain excess near zero on most of these streets, `docs/proto/district/MISSES.md`), not the culvert. Development data only; nothing
+crossings for it to overtop the roads. The limit looks upstream of the culvert (runoff reaching this small brook from 54–66 mm of radar
+rain at the sites), not the culvert itself; the runoff to Mowry Brook was not checked separately here (the earlier miss diagnosis,
+`docs/proto/district/MISSES.md`, found near-zero rain excess at most dry held-out sites). Development data only; nothing
 adopted; nothing live.
