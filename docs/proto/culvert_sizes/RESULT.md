@@ -40,3 +40,8 @@ wet area 176.0 km²), while the first rerun (`dm_sep2021_d1q`) gave 335 and 168.
 Turing gives one of (at least) two outcomes for the same input. Most likely cause (not yet confirmed): the GPU jobs may run on A100, H100
 or H200 cards (`constraint: A100|H100|H200`), and floating-point results differ between card types. The D1 comparison is not affected
 (v1 and d1 are read from the same run). For pre-registered comparisons between runs, pinning one GPU type would remove this.
+
+Nodes (Turing `sacct`, diag `diag_gpu_types.md`): reruns that differed from the published runs ran on gpu-5-31 (jul2023, sep2021 d1q) and
+gpu-4-15 (jul2021); reruns that matched ran on gpu-4-11 (sep2023), gpu-4-12 (sep2021 rep2) and gpu-5-31 (aug2023b, a light storm). The
+nodes of the original runs are not recorded here. So the evidence fits node-to-node variation but does not prove it. For run-to-run
+comparisons from now on, the Model tab will pin one GPU type (`constraint: A100`) on its own test runs (not on the live forecast).
