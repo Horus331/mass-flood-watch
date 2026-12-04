@@ -1,48 +1,48 @@
 {
- "made": "2026-12-04T04:12Z",
+ "made": "2026-12-04T05:13Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "QUIET",
  "blind": false,
  "since": "2026-11-29T23:48Z",
  "raw_state": "QUIET",
- "last_condition": "2026-12-04T04:12Z",
+ "last_condition": "2026-12-04T05:13Z",
  "reasons": [
   "no warning, watch or heavy rain in District 3"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-04T04:12Z",
+   "last": "2026-12-04T05:13Z",
    "next": "real time (checked every run)",
    "alerts": []
   },
   "radar": {
-   "last": "2026-12-04T04:08Z",
-   "next": "2026-12-04T04:10Z",
+   "last": "2026-12-04T05:10Z",
+   "next": "2026-12-04T05:12Z",
    "product": "MRMS RadarOnly QPE 1 h",
    "max_1h_mm": 0.0
   },
   "hrrr": {
-   "last": "2026-12-04T02:00Z",
-   "next": "2026-12-04T03:50Z",
-   "cycle": "2026-12-04 02Z",
+   "last": "2026-12-04T03:00Z",
+   "next": "2026-12-04T04:50Z",
+   "cycle": "2026-12-04 03Z",
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
-   "last": "2026-12-04T02:57Z",
-   "issued": "2026-12-03T18:00Z",
+   "last": "2026-12-04T04:37Z",
+   "issued": "2026-12-04T00:00Z",
    "next": "every 6 h (HRRR 00/06/12/18Z cycles, ~4 h later)",
    "state": "run",
    "headline": "No road closures expected in District 3 in the next 48 h; the map shows where the rain collects",
    "gate": false,
    "valid": [
-    "2026-12-03T18:00Z",
-    "2026-12-05T18:00Z"
+    "2026-12-04T00:00Z",
+    "2026-12-06T00:00Z"
    ]
   },
   "live_feeds": {
-   "last": "2026-12-04T03:41Z",
-   "next": "2026-12-04T04:41Z",
+   "last": "2026-12-04T04:38Z",
+   "next": "2026-12-04T05:38Z",
    "feeds": {
     "rain": "ok",
     "nowcast": "ok",
@@ -54,8 +54,8 @@
    }
   },
   "usgs_gauges": {
-   "last": "2026-12-04T03:42Z",
-   "next": "2026-12-04T04:42Z",
+   "last": "2026-12-04T04:38Z",
+   "next": "2026-12-04T05:38Z",
    "gauges": 37,
    "note": "USGS updates every ~15 min; this site reads them hourly (live feeds)"
   }
