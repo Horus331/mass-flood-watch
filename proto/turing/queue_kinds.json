@@ -358,6 +358,22 @@
     "time",
     "mem"
    ]
+  },
+  "finegrid": {
+   "script": "proto/turing/finegrid.slurm",
+   "env": [
+    "STEP",
+    "BOXES",
+    "COARSE",
+    "STORM"
+   ],
+   "required": [
+    "STEP"
+   ],
+   "sbatch": [
+    "partition",
+    "time"
+   ]
   }
  },
  "retired": {
