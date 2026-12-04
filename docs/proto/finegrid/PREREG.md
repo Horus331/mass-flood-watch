@@ -49,7 +49,7 @@ Marlborough M1–M3, M5–M7, Worcester sites).
 P1.3 buildings as obstacles on the chosen grid; P1.4 nested production layout (which towns can run fine-grid); P2 drainage on the fine grid
 (SWMM_PLAN amendment first); P4 design and held-out pre-registration.
 
-## Amendment 1 (4 Dec 2026, 11:30 ET; before any nested or fine run)
+## Amendment 1 (4 Dec 2026, 10:55 ET; before any nested or fine run)
 Written after the lidar inputs were built (`docs/proto/finegrid/inputs/<box>_provenance.json`: 0 failed tiles, 0 gaps in all four boxes)
 and before any run. It fixes how §3 is carried out; the question, readouts and decision rule (§1, §4, §5) are unchanged.
 
