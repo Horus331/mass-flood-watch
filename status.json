@@ -37039,9 +37039,9 @@
    "slurm": {
     "state": "RUNNING",
     "tasks": 8,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "01:49:24"
+    "elapsed": "02:07:26"
    }
   },
   "dm_sep2021_rep2_solve": {
@@ -37127,8 +37127,23 @@
     "elapsed": "00:25:26"
    },
    "finished": "2026-12-04T11:04:40Z"
+  },
+  "diag_gpu_types": {
+   "status": "submitted",
+   "slurm_id": "2660761",
+   "kind": "diag",
+   "env": {
+    "JOBS": "2653242,2656396,2653234,2653240,2653238,2653228"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-04T11:35:18Z",
+   "error": null
   }
  },
- "updated": "2026-12-04T11:04:40Z",
+ "updated": "2026-12-04T11:35:18Z",
  "paused": false
 }
