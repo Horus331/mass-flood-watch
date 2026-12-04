@@ -1,0 +1,64 @@
+{
+ "run": "run_aug2021_proto_dm_aug2021_d1q",
+ "storm": "aug2021",
+ "res_m": 20.0,
+ "rc": {
+  "tol_m": 0.1,
+  "start_h": 1.0,
+  "min_len_m": 20.0,
+  "snapshots": 37,
+  "rain_onset_mm": 1.0,
+  "start_snapshot_h": 1.0,
+  "start_k": 2,
+  "cells_capped": 10884,
+  "cells_startup_wet_30cm": 34219,
+  "applied": "min(hmax, snapshot peak + tol) - start-up depth"
+ },
+ "rows": [
+  {
+   "id": "W001",
+   "rule": "R",
+   "lo": 0.5,
+   "hi": null,
+   "model_depth_m": 0.393,
+   "model_crest_rel_m": -0.79,
+   "dist_m": 2.8,
+   "segment": 52599,
+   "result": "below"
+  },
+  {
+   "id": "W002",
+   "rule": "R",
+   "lo": 0.5,
+   "hi": null,
+   "model_depth_m": 0.393,
+   "model_crest_rel_m": -0.79,
+   "dist_m": 2.8,
+   "segment": 52599,
+   "result": "below"
+  },
+  {
+   "id": "W013",
+   "rule": "S",
+   "lo": null,
+   "hi": null,
+   "model_depth_m": 0.001,
+   "model_crest_rel_m": -0.48,
+   "dist_m": 21.2,
+   "segment": 35353,
+   "result": "dry (< 5 cm)"
+  },
+  {
+   "id": "W101",
+   "rule": "S",
+   "lo": null,
+   "hi": null,
+   "model_depth_m": 0.224,
+   "model_crest_rel_m": -0.128,
+   "dist_m": 4.2,
+   "segment": 32562,
+   "result": "wet (>= 5 cm)"
+  }
+ ],
+ "note": "reporting only; Sept 2023 is the calibration storm"
+}
