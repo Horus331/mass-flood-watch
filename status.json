@@ -37954,8 +37954,106 @@
     "elapsed": "00:00:16"
    },
    "finished": "2026-12-04T18:39:20Z"
+  },
+  "fcd3_forecast_d3_2026120418": {
+   "status": "submitted",
+   "slurm_id": "2668909",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-04T18Z",
+    "MEMBERS": "2026-12-04T18Z,2026-12-04T12Z,2026-12-04T06Z,2026-12-04T00Z,2026-12-04T17Z,2026-12-04T16Z,2026-12-04T15Z,2026-12-04T14Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-04T19:58:46Z",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-7",
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00"
+   },
+   "after": [],
+   "at": "2026-12-04T20:10:00Z",
+   "error": null
+  },
+  "fcd3_forecast_d3_2026120418_post": {
+   "status": "submitted",
+   "slurm_id": "2668910",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-04T18Z",
+    "MEMBERS": "2026-12-04T18Z,2026-12-04T12Z,2026-12-04T06Z,2026-12-04T00Z,2026-12-04T17Z,2026-12-04T16Z,2026-12-04T15Z,2026-12-04T14Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-04T19:58:46Z",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "array": "0-7",
+    "partition": "short",
+    "mem": "160G",
+    "time": "08:00:00"
+   },
+   "after": [
+    "fcd3_forecast_d3_2026120418"
+   ],
+   "at": "2026-12-04T20:10:00Z",
+   "error": null
+  },
+  "depthobs_sep2023_d1q": {
+   "status": "submitted",
+   "slurm_id": "2668911",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "depthobs",
+    "NAMES": "dm_sep2023_d1q",
+    "STORM": "sep2023"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:40:00"
+   },
+   "after": [],
+   "at": "2026-12-04T20:10:00Z",
+   "error": null
+  },
+  "depthobs_aug2021_d1q": {
+   "status": "submitted",
+   "slurm_id": "2668912",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "depthobs",
+    "NAMES": "dm_aug2021_d1q",
+    "STORM": "aug2021"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:40:00"
+   },
+   "after": [],
+   "at": "2026-12-04T20:10:00Z",
+   "error": null
+  },
+  "depthobs_aug2023b_d1q": {
+   "status": "submitted",
+   "slurm_id": "2668913",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "depthobs",
+    "NAMES": "dm_aug2023b_d1q",
+    "STORM": "aug2023b"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:40:00"
+   },
+   "after": [],
+   "at": "2026-12-04T20:10:00Z",
+   "error": null
   }
  },
- "updated": "2026-12-04T18:39:21Z",
+ "updated": "2026-12-04T20:10:00Z",
  "paused": false
 }
