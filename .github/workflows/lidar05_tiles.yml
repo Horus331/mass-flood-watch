@@ -1,6 +1,8 @@
 name: P1 d-lidar05 tiles (MassGIS lidar tile index -> DEM tiles per box; format check + comparison with 3DEP 1 m; data check only)
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      upload: {description: '1 = upload the MassGIS 0.5 m mosaics to HF data/finegrid as the 0.5 m grids (PREREG section 3)', default: '0'}
 permissions:
   contents: write
 jobs:
@@ -24,6 +26,19 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with: {name: massgis05, path: '${{ runner.temp }}/w/*_massgis05.npz', if-no-files-found: ignore}
+      - name: upload the 0.5 m grids (PREREG section 3, MassGIS 0.5 m where it covers the box)
+        if: inputs.upload == '1'
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          mkdir -p $RUNNER_TEMP/up
+          for B in L1 L2 W1 M1; do cp $RUNNER_TEMP/w/${B}_massgis05.npz $RUNNER_TEMP/up/${B}_0p5m.npz; done
+          python - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          HfApi(token=os.environ['HF_TOKEN']).upload_folder(folder_path=os.path.join(os.environ['RUNNER_TEMP'], 'up'), path_in_repo='data/finegrid',
+              repo_id='mohabeldokla/mass-flood-watch-tiles', repo_type='dataset', commit_message='P1 0.5 m grids from the MassGIS 2021 0.5 m lidar DEM tiles')
+          PY
       - name: commit the report only
         if: always()
         run: |
