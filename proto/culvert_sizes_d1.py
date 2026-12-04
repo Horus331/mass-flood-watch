@@ -99,8 +99,10 @@ def turing(names):
         xf = os.path.join(work, 'run_' + meta['run'], 'out', 'xings.json')
         out = dict(name=name, run=meta.get('run'), xings=os.path.exists(xf))
         if out['xings']:
-            xq = {c['id']: c for c in json.load(open(xf)).get('crossings', []) if c.get('q_peak_m3s') is not None}
-            out['n_flow'] = len(xq)
+            XJ = json.load(open(xf)); XC = XJ.get('crossings', [])
+            xq = {c['id']: c for c in XC if c.get('q_peak_m3s') is not None}
+            out['n_flow'] = len(xq); out['n_crossings'] = len(XC); out['qout'] = XJ.get('qout')
+            out['keys_first'] = sorted(XC[0].keys()) if XC else []; out['n_q_positive'] = sum(1 for c in XC if (c.get('q_peak_m3s') or 0) > 0)
             for k, R in V.items():
                 out[k] = [dict(id=r['id'], p=round(r['p'], 4), q=r.get('q_m3s'), qc=r.get('q_crest_m3s')) for r in P.culvert_probability(R, xq, {}, meta) if r.get('q_m3s') is not None]
         json.dump(out, open(os.path.join(res, 'culv_d1.json'), 'w'), separators=(',', ':'))
