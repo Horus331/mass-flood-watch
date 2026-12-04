@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-04T00:58:37Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-04T01:28:47Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -969,6 +969,6 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | band_n5_collect | collect_scores | completed | 2642669 | 1 / 0 | 2026-12-03T20:57:46Z | 2026-12-03T22:57:54Z |  |
 | recal1_h2_flagged | score_plan | completed | 2642670 | 1 / 0 | 2026-12-03T20:57:46Z | 2026-12-03T21:27:42Z |  |
 | recal1_h2_collect3 | collect_scores | completed | 2642671 | 1 / 0 | 2026-12-03T20:57:46Z | 2026-12-03T21:27:42Z |  |
-| dm_aug2023b_blk2_solve | run_storm | submitted | 2646078 |  /  | 2026-12-04T00:58:37Z |  |  |
-| dm_aug2023b_blk2_post | run_storm | submitted | 2646079 |  /  | 2026-12-04T00:58:37Z |  |  |
-| marl_readout_blk2 | site_readout | submitted | 2646080 |  /  | 2026-12-04T00:58:37Z |  |  |
+| dm_aug2023b_blk2_solve | run_storm | completed | 2646078 | 1 / 0 | 2026-12-04T00:58:37Z | 2026-12-04T01:28:46Z |  |
+| dm_aug2023b_blk2_post | run_storm | running | 2646079 | 0 / 0 | 2026-12-04T00:58:37Z |  |  |
+| marl_readout_blk2 | site_readout | pending | 2646080 | 0 / 0 | 2026-12-04T00:58:37Z |  |  |
