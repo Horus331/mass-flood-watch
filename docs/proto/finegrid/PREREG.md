@@ -48,3 +48,38 @@ Marlborough M1–M3, M5–M7, Worcester sites).
 ## 6. Then (separate files, each written before its run)
 P1.3 buildings as obstacles on the chosen grid; P1.4 nested production layout (which towns can run fine-grid); P2 drainage on the fine grid
 (SWMM_PLAN amendment first); P4 design and held-out pre-registration.
+
+## Amendment 1 (4 Dec 2026, 11:30 ET; before any nested or fine run)
+Written after the lidar inputs were built (`docs/proto/finegrid/inputs/<box>_provenance.json`: 0 failed tiles, 0 gaps in all four boxes)
+and before any run. It fixes how §3 is carried out; the question, readouts and decision rule (§1, §4, §5) are unchanged.
+
+**A. Run box.** Each fine run covers the lidar extent (the §2 box + 200 m on every side). Readouts use the §2 box only, so the inflow
+points and the free-outflow edge stay 200 m from every scored road.
+
+**B. Nesting (one-way).** Inflow points are where NHDPlus HR network flowlines with an upstream area ≥ 0.5 km² cross into the run box
+(first-order streams; the box is ~2.4 km across); entries closer than 250 m are merged (the 20 m run reports flow over an 11 × 11-cell,
+220 m block, so no two entries share one). Script: `proto/finegrid_nest.py flowlines` → `inputs/<box>_entries.json`. The flow at each entry
+is the 30-min outflow series of that block in a **20 m District run** with the deployed District settings (CN × 0.88 AMC II, 2 mm/h,
+`LF_PARITY=1`, `LF_NOTCH_FIX=1`, `LF_CHAN_ENFORCE=1`, MRMS) and `LF_GAUGES=inputs/gauges_<storm>_nest.json`, on one A100. The same run is the
+**20 m reference** of §3 (its depths in the box). Water that enters the run box as sheet flow outside mapped streams is not represented
+(reported as a limit; the 200 m margin carries its own rain).
+
+**C. Rules carried to the fine grids, set from the deployed 20 m physical sizes (not tuned):**
+- Inflow point: 60 m inside its edge, on the lowest channel cell within 80 m along the edge (the 20 m values of 3 and 4 cells;
+  `LF_INFLOW_INSET_M=60`, `LF_INFLOW_SEARCH_M=80`).
+- Crossing notch: a square of ~60 m (the 20 m 3 × 3 cells; odd cell count nearest 60 m: 70, 65, 62, 61, 60.5 m at 10, 5, 2, 1, 0.5 m;
+  `LF_NOTCH_M=60`); lowest ground searched within 40 m as deployed (`LF_BREACH_M`, already in metres). Keeping the notch size fixed
+  isolates the terrain resolution; culvert representation is P2's question.
+- Channels: the 30 m channel raster is ~30 m wide on a 1 m grid, so at the fine grids the flowlines are rasterised at the run grid
+  (`LF_FINE_CHAN=inputs/<box>_flowlines.json`): cells within max(W/2, 0.71 × cell) of a flowline, W and bankfull depth from the upstream
+  area by the same Bieger et al. (2015) relations as the 30 m raster; burn depth unchanged (depth × min(W / cell, 1)). The lakes and wide
+  water mask stays the 30 m raster's.
+- Land cover, soils and imperviousness: the 10 m / 30 m layers repeated onto the grid (as built in `LF_FINE_DEM`).
+- Road points (§4.1): fixed points every 10 m along each inventory segment inside the §2 box, the same points at every grid; depth =
+  the deployed closure depth grid (`PROTO_RES_CONSISTENT=1`, start-up water at rain onset removed) at the cell holding the point.
+  Closure decisions (§4.2): the deployed rule as run (`prototype.py` via `forecast_ens.py proto`, k scaled to 20 m of road).
+- Segments scored for §4.2: inventory segments lying wholly inside the run box with at least one road point inside the §2 box.
+
+**D. Order.** (1) inputs workflow `finegrid_nest.yml`; (2) three 20 m District runs (sep2023, aug2021, aug2023b) on A100; (3) inflow files
+per box from those runs; (4) 10 → 5 → 2 → 1 → 0.5 m per box on A100, each grid queued after the previous one's time is known;
+(5) readout. A grid that exceeds the 12 h limit or the GPU memory is recorded as such and the finer grids of that box are not run.

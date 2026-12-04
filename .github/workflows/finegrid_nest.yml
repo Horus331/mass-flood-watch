@@ -1,0 +1,27 @@
+name: P1 fine-grid nesting inputs (NHDPlus HR flowlines + stream entry points per box; docs/proto/finegrid/PREREG.md Amendment 1)
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  nest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy requests pyproj
+      - name: flowlines and entries for every box, then the gauge files of the 20 m District runs
+        run: |
+          python proto/finegrid_nest.py selftest
+          for B in L1 L2 W1 M1; do python proto/finegrid_nest.py flowlines --box $B; done
+          for S in sep2023 aug2021 aug2023b; do python proto/finegrid_nest.py gauges --storm $S; done
+          ls -la docs/proto/finegrid/inputs
+      - name: commit (only these files, onto the current main)
+        run: |
+          git config user.name 'Mohab Eldokla'; git config user.email 'Horus331@users.noreply.github.com'
+          F=$(ls docs/proto/finegrid/inputs/*_flowlines.json docs/proto/finegrid/inputs/*_entries.json docs/proto/finegrid/inputs/gauges_*_nest.json)
+          mkdir -p $RUNNER_TEMP/keep && cp $F $RUNNER_TEMP/keep/
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main && cp $RUNNER_TEMP/keep/* docs/proto/finegrid/inputs/ &&
+            git add docs/proto/finegrid/inputs && git commit -qm "P1 nesting inputs: flowlines, entry points, gauge files" && git push -q origin HEAD:main && break; sleep $((i * 7))
+          done

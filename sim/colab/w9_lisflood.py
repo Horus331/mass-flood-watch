@@ -770,6 +770,32 @@ def breach_depressions(Z, max_cut=4.0, chan=None, max_cut_chan=None, d4=False, p
                          chan_deep_cut=chan_deep)
 
 
+FINE_CHAN_R = 0.71   # cells within max(W / 2, 0.71 RES) of a flowline: at least one face-connected cell wide on a diagonal
+
+
+def fine_channels(F, BOX, RES, ny, nx):
+    """LF_FINE_CHAN (opt-in; P1 fine-grid benchmark, docs/proto/finegrid/PREREG.md Amendment 1): NHDPlus HR flowlines (proto/finegrid_nest.py
+    flowlines) rasterised at the run grid: a cell is channel when its centre is within max(W / 2, 0.71 RES) of a flowline, W and the bankfull
+    depth from the upstream area (Bieger et al. 2015, as channels30); where flowlines overlap the larger stream wins.  The burn rule is unchanged
+    (depth x min(W / RES, 1)), so a stream wider than the cell is cut to bankfull depth over its width, a narrower one volume-equivalent."""
+    x0, y0, x1, y1 = BOX; chan = np.zeros((ny, nx), bool); CW = np.zeros((ny, nx), np.float32); CD = np.zeros((ny, nx), np.float32)
+    A_ = np.full((ny, nx), -1.0, np.float32)
+    for L in sorted(F['lines'], key=lambda l: l['a']):
+        A = max(float(L['a']), 0.01); W = 2.70 * A ** 0.352 * ((A / 500.0) ** 0.15 if A > 500 else 1.0); D = 0.30 * A ** 0.213
+        r = max(W / 2.0, FINE_CHAN_R * RES)
+        for (xa, ya), (xb, yb) in zip(L['xy'][:-1], L['xy'][1:]):
+            if max(xa, xb) < x0 - r or min(xa, xb) > x1 + r or max(ya, yb) < y0 - r or min(ya, yb) > y1 + r: continue
+            c0 = max(0, int((min(xa, xb) - r - x0) // RES)); c1 = min(nx, int((max(xa, xb) + r - x0) // RES) + 1)
+            r0 = max(0, int((y1 - max(ya, yb) - r) // RES)); r1 = min(ny, int((y1 - min(ya, yb) + r) // RES) + 1)
+            if c1 <= c0 or r1 <= r0: continue
+            X = x0 + (np.arange(c0, c1) + 0.5) * RES; Y = y1 - (np.arange(r0, r1) + 0.5) * RES; XX, YY = np.meshgrid(X, Y)
+            dx, dy = xb - xa, yb - ya; L2 = dx * dx + dy * dy
+            t = np.clip(((XX - xa) * dx + (YY - ya) * dy) / L2, 0, 1) if L2 > 0 else np.zeros_like(XX)
+            m = (np.hypot(XX - (xa + t * dx), YY - (ya + t * dy)) <= r) & (A_[r0:r1, c0:c1] <= A)
+            chan[r0:r1, c0:c1] |= m; CW[r0:r1, c0:c1][m] = W; CD[r0:r1, c0:c1][m] = D; A_[r0:r1, c0:c1][m] = A
+    return chan, CW, CD
+
+
 def enforce_channels(Z, chan, cap=10.0):
     """LF_CHAN_ENFORCE=1 (opt-in; docs/proto/terrain/PREREG.md): hydro-enforce the mapped flowlines (NHDPlus HR, which include buried
     reaches) so that every channel cell has a face-connected path along the channel network, never rising, to the box edge.  Lidar keeps
@@ -820,11 +846,11 @@ def sized_notch(row, zmin, zcrest, res, n_min=0.035, n_max=5.0):
     return float(min(zcut, zcrest)), float(np.clip(n_eq, n_min, n_max))
 
 
-def notch_outlet_path(Z0, rq, cq, ra, ca, ny, nx):
+def notch_outlet_path(Z0, rq, cq, ra, ca, ny, nx, nh=1):
     """LF_NOTCH_FIX: the cells of a face-connected (4-neighbour) path from the edge of the 3x3 notch centred on (rq, cq) to the cell (ra, ca)
     that set the notch level.  Two L-shaped paths (rows first / columns first); the one whose highest unedited cell (Z0) is lower is used.
     Cells inside the notch block are not returned."""
-    def inblk(r, c): return abs(r - rq) <= 1 and abs(c - cq) <= 1
+    def inblk(r, c): return abs(r - rq) <= nh and abs(c - cq) <= nh
     paths = []
     for rows_first in (True, False):
         r, c = rq, cq; p = []
@@ -850,12 +876,15 @@ def open_crossings(Z, rows_x, xx, yy, BOX, RES, kw, sized=False, fix=None):
           default the notch can be a closed pit that the depression breaching (cap LF_BREACH_MAX) refuses to open when it is deep."""
     x0, y0, x1, y1 = BOX; ny, nx = Z.shape; Z = Z.copy(); NOV = np.full((ny, nx), np.nan, np.float32); XG = []
     Z0 = Z.copy() if fix else None
+    # LF_NOTCH_M (opt-in; P1 fine grids, PREREG Amendment 1): a square notch of about this many metres (odd number of cells), so the deployed 20 m
+    # size (3 x 3 cells = 60 m) is kept at every grid.  Unset: 3 x 3 cells, as deployed.
+    NH = max(1, int(math.floor((float(os.environ['LF_NOTCH_M']) / RES - 1) / 2 + 0.5))) if os.environ.get('LF_NOTCH_M') else 1
     for row, xq, yq in zip(rows_x, xx, yy):
         if not (x0 <= xq < x1 and y0 <= yq < y1): continue
         rq, cq = int((y1 - yq) // RES), int((xq - x0) // RES)
         r0_, r1_, c0_, c1_ = max(0, rq - kw), min(ny, rq + kw + 1), max(0, cq - kw), min(nx, cq + kw + 1)
         ZS = Z0 if fix else Z
-        win = ZS[r0_:r1_, c0_:c1_]; zmin = float(win.min()); blk = (slice(max(0, rq - 1), rq + 2), slice(max(0, cq - 1), cq + 2))
+        win = ZS[r0_:r1_, c0_:c1_]; zmin = float(win.min()); blk = (slice(max(0, rq - NH), rq + NH + 1), slice(max(0, cq - NH), cq + NH + 1))
         zcrest = float(ZS[blk].max()); zcut, n_eq = zmin, None
         if sized:
             sz = sized_notch(row, zmin, zcrest, RES)
@@ -863,9 +892,9 @@ def open_crossings(Z, rows_x, xx, yy, BOX, RES, kw, sized=False, fix=None):
         Z[blk] = np.minimum(Z[blk], zcut); npath = 0
         if fix:
             ia = int(np.argmin(win)); ra, ca = r0_ + ia // win.shape[1], c0_ + ia % win.shape[1]
-            for (rp, cp) in notch_outlet_path(Z0, rq, cq, ra, ca, ny, nx):
+            for (rp, cp) in notch_outlet_path(Z0, rq, cq, ra, ca, ny, nx, NH):
                 if Z[rp, cp] > zcut: Z[rp, cp] = zcut; npath += 1
-        XG.append(dict(id=row.get('id'), r=rq, c=cq, r0=blk[0].start, r1=min(ny, rq + 2), c0=blk[1].start, c1=min(nx, cq + 2), zmin=round(zmin, 2),
+        XG.append(dict(id=row.get('id'), r=rq, c=cq, r0=blk[0].start, r1=min(ny, rq + NH + 1), c0=blk[1].start, c1=min(nx, cq + NH + 1), zmin=round(zmin, 2),
                        zcrest=round(zcrest, 2), zcut=round(float(zcut), 2), n_eq=None if n_eq is None else round(float(n_eq), 3), **({'outlet_cells': npath} if fix else {})))
     return Z, NOV, XG
 
@@ -1114,6 +1143,10 @@ def build_inputs(BOX, RES, S, TOK):
             CH = hf_grid('channels30/channels30.npz', 'channels30/channels30_meta.json', ['chan', 'water', 'width', 'depth'])
             water |= CH['water'].astype(bool); chan = CH['chan'].astype(bool) & ~sea
             CW = np.where(chan, CH['width'].astype(np.float32), 0); CD = np.where(chan, CH['depth'].astype(np.float32), 0)
+            if FINE and os.environ.get('LF_FINE_CHAN'):   # P1 fine grids (PREREG Amendment 1): the 30 m channel raster is ~30 m wide at 1 m; take the
+                chan, CW, CD = fine_channels(json.load(open(os.environ['LF_FINE_CHAN'])), BOX, RES, ny, nx)     # flowlines at the run grid instead
+                chan &= ~sea; CW = np.where(chan, CW, 0).astype(np.float32); CD = np.where(chan, CD, 0).astype(np.float32)
+                log(f"LF_FINE_CHAN: {int(chan.sum()):,} channel cells from {os.path.basename(os.environ['LF_FINE_CHAN'])} (width >= {FINE_CHAN_R:g} x RES)")
             burn = (CD * np.minimum(CW / RES, 1.0)).astype(np.float32)          # w4 SUBGRID=0: volume-equivalent channel depth
             if not SGC: Z = np.where(chan, Z - burn, Z).astype(np.float32)     # LF_SGC=1: rivers go in LISFLOOD-FP's sub-grid channel model instead
             log(f'channels: {int(chan.sum()):,} cells burnt, mean {float(burn[chan].mean()) if chan.any() else 0:.2f} m (volume-equivalent)')
@@ -1490,7 +1523,9 @@ def main():
             log('LF_INFLOW failed, running without inflows:', repr(e)[:300])
     elif os.environ.get('LF_INFLOW') == 'file':    # opt-in: edge inflows from a coarse run of this model (one-way nesting, sim/colab/vt_inputs.py)
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import vt_inputs
-        bl_, bdy_, cells_ = vt_inputs.point_sources(json.load(open(os.environ['LF_INFLOW_FILE'])), I['Z'], I['chan'], BOX, RES)
+        im_, sm_ = os.environ.get('LF_INFLOW_INSET_M'), os.environ.get('LF_INFLOW_SEARCH_M')   # opt-in (P1 Amendment 1): the 20 m values (3, 4 cells) in metres
+        bl_, bdy_, cells_ = vt_inputs.point_sources(json.load(open(os.environ['LF_INFLOW_FILE'])), I['Z'], I['chan'], BOX, RES,
+                                                    inset=int(round(float(im_) / RES)) if im_ else 3, search=int(round(float(sm_) / RES)) if sm_ else 4)
         if bl_:
             with open(f'{wd}/run.bci', 'a') as f_: f_.write('\n'.join(bl_) + '\n')
             open(f'{wd}/run.bdy', 'w').write(bdy_); extra.append('bdyfile run.bdy')
