@@ -35892,9 +35892,9 @@
    "slurm": {
     "state": "RUNNING",
     "tasks": 8,
-    "done": 0,
+    "done": 7,
     "failed": 0,
-    "elapsed": "01:48:16"
+    "elapsed": "01:49:40"
    }
   },
   "culv_d1_readout": {
@@ -36078,8 +36078,60 @@
     "elapsed": "00:00:26"
    },
    "finished": "2026-12-04T04:30:24Z"
+  },
+  "qout_probe_solve": {
+   "status": "submitted",
+   "slurm_id": "2650972",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "168000,908000,188000,928000",
+    "RES": "20",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "SEGDUMP": "1",
+    "PUBLISH": "0",
+    "NAME": "qout_probe",
+    "STORM": "sep2023",
+    "HOURS": "3",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "00:45:00",
+    "mem": "64G"
+   },
+   "after": [],
+   "at": "2026-12-04T05:00:29Z",
+   "error": null
+  },
+  "diag_qout_probe": {
+   "status": "submitted",
+   "slurm_id": "2650973",
+   "kind": "diag",
+   "env": {
+    "WORKDIRS": "run_sep2023_proto_qout_probe",
+    "WLOGS": "run_sep2023_proto_qout_probe/run.par",
+    "TAIL": "30"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [
+    "qout_probe_solve"
+   ],
+   "at": "2026-12-04T05:00:29Z",
+   "error": null
   }
  },
- "updated": "2026-12-04T04:30:24Z",
+ "updated": "2026-12-04T05:00:29Z",
  "paused": false
 }
