@@ -42,6 +42,6 @@ jobs:
           mkdir -p docs/proto/finegrid/inputs && cp out/${B}_provenance.json docs/proto/finegrid/inputs/
           git config user.name 'Mohab Eldokla'; git config user.email 'Horus331@users.noreply.github.com'
           for i in 1 2 3 4 5; do
-            git fetch -q origin main && git reset -q --soft origin/main && git add docs/proto/finegrid/inputs/${B}_provenance.json &&
+            git fetch -q origin main && git reset -q origin/main && git add docs/proto/finegrid/inputs/${B}_provenance.json &&
             git commit -qm "P1 fine-grid inputs: provenance $B" && git push -q origin HEAD:main && break; sleep $((i * 7))
           done
