@@ -1,0 +1,295 @@
+{
+ "prereg": "docs/proto/massdot_sites/PREREG.md",
+ "sites": [
+  {
+   "id": "A1",
+   "label": "Worcester, Route 20 at Grafton St",
+   "lat": 42.23545,
+   "lon": -71.74868,
+   "segments": [
+    50570,
+    52599,
+    52654
+   ],
+   "roads": [
+    "Route 122",
+    "Route 20"
+   ]
+  },
+  {
+   "id": "A2",
+   "label": "Shrewsbury, Route 20 near Walnut St (culverts)",
+   "lat": 42.27753,
+   "lon": -71.6757,
+   "segments": [
+    52575
+   ],
+   "roads": [
+    "Route 20"
+   ]
+  },
+  {
+   "id": "A3",
+   "label": "Framingham, Route 9 at Route 126 (reported fixed)",
+   "lat": 42.29828,
+   "lon": -71.40877,
+   "segments": [
+    49218,
+    51723,
+    51745,
+    51746,
+    52431,
+    52494
+   ],
+   "roads": [
+    "Beacon Street",
+    "Route 30",
+    "Route 9"
+   ]
+  }
+ ],
+ "unscored": "A4 Route 2, several locations closed in Sept 2023: no locations given, listed, not scored",
+ "heldout": {
+  "aug2023": {
+   "n_segments": 45099,
+   "top_k": 1353,
+   "ranked": 45099,
+   "sites": {
+    "A1": {
+     "p_max": 0.003,
+     "caught": false,
+     "top3": false,
+     "in_box": 3
+    },
+    "A2": {
+     "p_max": 0.005,
+     "caught": false,
+     "top3": true,
+     "in_box": 1
+    },
+    "A3": {
+     "p_max": null,
+     "caught": false,
+     "top3": false,
+     "in_box": 0
+    }
+   }
+  },
+  "aug2023b": {
+   "n_segments": 45099,
+   "top_k": 1353,
+   "ranked": 45099,
+   "sites": {
+    "A1": {
+     "p_max": 0.013,
+     "caught": false,
+     "top3": true,
+     "in_box": 3
+    },
+    "A2": {
+     "p_max": 0.012,
+     "caught": false,
+     "top3": true,
+     "in_box": 1
+    },
+    "A3": {
+     "p_max": null,
+     "caught": false,
+     "top3": false,
+     "in_box": 0
+    }
+   }
+  },
+  "aug2026": {
+   "n_segments": 45099,
+   "top_k": 1353,
+   "ranked": 45099,
+   "sites": {
+    "A1": {
+     "p_max": 0.002,
+     "caught": false,
+     "top3": false,
+     "in_box": 3
+    },
+    "A2": {
+     "p_max": 0.004,
+     "caught": false,
+     "top3": false,
+     "in_box": 1
+    },
+    "A3": {
+     "p_max": null,
+     "caught": false,
+     "top3": false,
+     "in_box": 0
+    }
+   }
+  },
+  "jul2021": {
+   "n_segments": 45099,
+   "top_k": 1353,
+   "ranked": 45099,
+   "sites": {
+    "A1": {
+     "p_max": 0.107,
+     "caught": false,
+     "top3": true,
+     "in_box": 3
+    },
+    "A2": {
+     "p_max": 0.018,
+     "caught": false,
+     "top3": true,
+     "in_box": 1
+    },
+    "A3": {
+     "p_max": null,
+     "caught": false,
+     "top3": false,
+     "in_box": 0
+    }
+   }
+  },
+  "jul2023": {
+   "n_segments": 45099,
+   "top_k": 1353,
+   "ranked": 45099,
+   "sites": {
+    "A1": {
+     "p_max": 0.003,
+     "caught": false,
+     "top3": true,
+     "in_box": 3
+    },
+    "A2": {
+     "p_max": 0.004,
+     "caught": false,
+     "top3": true,
+     "in_box": 1
+    },
+    "A3": {
+     "p_max": null,
+     "caught": false,
+     "top3": false,
+     "in_box": 0
+    }
+   }
+  },
+  "sep2021": {
+   "n_segments": 45099,
+   "top_k": 1353,
+   "ranked": 45099,
+   "sites": {
+    "A1": {
+     "p_max": 0.975,
+     "caught": true,
+     "top3": true,
+     "in_box": 3
+    },
+    "A2": {
+     "p_max": 0.115,
+     "caught": false,
+     "top3": true,
+     "in_box": 1
+    },
+    "A3": {
+     "p_max": null,
+     "caught": false,
+     "top3": false,
+     "in_box": 0
+    }
+   }
+  },
+  "sep2022": {
+   "n_segments": 45099,
+   "top_k": 1353,
+   "ranked": 45099,
+   "sites": {
+    "A1": {
+     "p_max": 0.001,
+     "caught": false,
+     "top3": false,
+     "in_box": 3
+    },
+    "A2": {
+     "p_max": 0.003,
+     "caught": false,
+     "top3": false,
+     "in_box": 1
+    },
+    "A3": {
+     "p_max": null,
+     "caught": false,
+     "top3": false,
+     "in_box": 0
+    }
+   }
+  }
+ },
+ "development": {
+  "aug2021": {
+   "n_segments": 45099,
+   "top_k": 1353,
+   "ranked": 45099,
+   "sites": {
+    "A1": {
+     "p_max": 0.816,
+     "caught": true,
+     "top3": true,
+     "in_box": 3
+    },
+    "A2": {
+     "p_max": 0.021,
+     "caught": false,
+     "top3": true,
+     "in_box": 1
+    },
+    "A3": {
+     "p_max": null,
+     "caught": false,
+     "top3": false,
+     "in_box": 0
+    }
+   }
+  },
+  "sep2023": {
+   "n_segments": 45099,
+   "top_k": 1353,
+   "ranked": 45099,
+   "sites": {
+    "A1": {
+     "p_max": 0.003,
+     "caught": false,
+     "top3": false,
+     "in_box": 3
+    },
+    "A2": {
+     "p_max": 0.006,
+     "caught": false,
+     "top3": false,
+     "in_box": 1
+    },
+    "A3": {
+     "p_max": null,
+     "caught": false,
+     "top3": false,
+     "in_box": 0
+    }
+   }
+  }
+ },
+ "heldout_totals": {
+  "A1": {
+   "caught": 1,
+   "top3": 4
+  },
+  "A2": {
+   "caught": 0,
+   "top3": 5
+  },
+  "A3": {
+   "caught": 0,
+   "top3": 0
+  }
+ }
+}
