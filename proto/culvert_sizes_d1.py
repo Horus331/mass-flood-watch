@@ -120,7 +120,7 @@ def readout():
     xy = {i: tr.transform(r['lon'], r['lat']) for i, r in R1.items()}
     res = dict(prereg='docs/proto/culvert_sizes/PREREG_D1.md', development={}, heldout={})
     def load(st):
-        f = os.path.join(ROOT, 'docs', 'proto', 'turing', f'dm_{st}_ref', 'culv_d1.json')
+        f = os.path.join(ROOT, 'docs', 'proto', 'turing', f'dm_{st}_d1q', 'culv_d1.json')   # fresh solves (PREREG_D1 execution note 2): the _ref runs lost their flux files
         return json.load(open(f)) if os.path.exists(f) else None
     for st in DM.DEV:
         c = load(st); res['development'][st] = None if not c or not c.get('xings') else {k: dict(scored=len(c[k]), p_ge_50=sum(x['p'] >= 0.5 for x in c[k])) for k in ('v1', 'd1')}

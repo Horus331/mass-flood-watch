@@ -53,3 +53,10 @@ The readout job (`culv_d1_readout`) ran on all 9 District runs and found **no cr
 number exists for v1 or d1, so nothing was read. Fresh solves (§4) only help if the GPU solver writes the flux files; that is not yet
 confirmed. D1 is paused here; the sizes file stays committed. Next step, if taken: one short GPU test run that checks for flux files
 before any District rerun.
+
+## Execution note 2 (4 Dec 2026, 06:00 UTC, before any number)
+Cause found: the nine `dm_<storm>_ref` runs were post-processed twice (the 28 Nov duration re-post). The first post read the flux files
+and deleted them (by design); the re-post rewrote `xings.json` without flows (10,736 crossings, none with `q_peak_m3s`). A 3-hour GPU probe
+(`qout_probe`, Leominster box, development storm) confirmed the GPU solver writes `.Qx/.Qy` when `LF_QOUT=1`. So, per §4, the nine
+storms are solved again with identical settings under new names `dm_<storm>_d1q` (solve on GPU, light post on CPU, then the readout);
+the published `_ref` runs are not touched. A1 is then checked directly: `p_depth` of `_d1q` vs `_ref`.
