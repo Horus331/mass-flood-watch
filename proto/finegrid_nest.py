@@ -65,7 +65,7 @@ def cmd_flowlines(a):
                    bankfull='Bieger et al. 2015: width 2.70 A^0.352, depth 0.30 A^0.213 (A km2), as channels30', lines=LX),
               open(f'{INP}/{a.box}_flowlines.json', 'w'), separators=(',', ':'))
     json.dump(dict(box=a.box, run_box=rb, min_km2=MIN_KM2, dedupe_m=DEDUPE_M, entries=E), open(f'{INP}/{a.box}_entries.json', 'w'), indent=1)
-    print(a.box, len(LX), 'flowline parts;', len(E), 'entries:', [(e['site'], e['area_km2'], e['edge']) for e in E])
+    print(a.box, len(LX), 'flowline parts;', len(E), 'entries:', [(round(e['area_km2'], 2), e['edge'], e['name']) for e in E])
 
 
 def entries(LX, rb, min_km2=MIN_KM2, dedupe_m=DEDUPE_M):
