@@ -208,3 +208,24 @@ seven city sites are not a test. Reported, not scored:
   adding the pipes removes all three and lowers M4 to 0.05. (The devcheck table labels both columns "imp": the first is chunk_imp,
   the second drainswmm_imp.) Decision as written: the drainage line stops here; `PREREG_TEST.md` stays unspent until the towns
   confirm the networks at M5–M7 and the storm date of the reports. Nothing goes live.
+
+## 8. Amendment 2 (4 Dec 2026, 17:05 ET): Physics Round 2 item P2, drainage on the fine grid (written before any fine-grid drainage run)
+Brief: `claude/model_colab/2026-12-04_Prompt_Physics_Round2.md` P2 (Mo-delegated 4 Dec). The 20 m checks (§7) lowered water at the city
+sites; a likely reason is that a 20 m cell cannot concentrate water at a catch basin. This amendment restarts the development check on the
+fine grid. **Development only (Marlborough, 18 Aug 2023); `PREREG_TEST.md` stays unspent.**
+
+1. **Where and when.** P1 box M1 (`docs/proto/finegrid/PREREG.md`), storm aug2023b, nested exactly as the P1 fine run of M1 (same inflow
+   file, rules of Amendment 1). Grid = the P1 working resolution. If the coupled run (CPU chunks, §2) does not finish in 24 h on one
+   Turing node at that grid, the next coarser P1 grid is used and this is reported. Not started before the P1 decision is written.
+2. **Inlets at their mapped positions.** Marlborough catch basins (city layer, 10,952) placed on the cell holding each mapped point;
+   capture = HEC-22 grate-in-sag capacity at 0.15 m ponding × (1 − clog), as §2. MassDOT inlets on state roads in the box added with
+   the same capture and no pipe (water captured there leaves the domain), reported as their own line.
+3. **Clogging as an explicit parameter.** Three drained runs: clog = 0, 0.5 (the HEC-22 design value used so far), 1.0 (`LF_INLETS_CLOG`);
+   plus one run with clog 0.5 and the two debris-blocked Mowry Brook culverts (Royce Rd, Farm Rd; `LF_XINGS_PARTIAL=1.0`,
+   `LF_XINGS_SET=ids:u62560,u55932`, as `DEVCHECK_BLOCKED.md`). Engine SWMM (`LF_DRAINNET_ENGINE=swmm`). The undrained fine run of P1 is the reference.
+4. **Readouts (reported, not scored):** the §5 items 1–4 for every run; depth at the road point nearest each of M1–M8 (`proto/depth_obs.py
+   compare`, rows MARL-*); mass balance (< 1 % of captured, §2).
+5. **Rule for spending `PREREG_TEST.md` (fixed now):** the drainage line goes to its real test only if, in the clog 0.5 run, water
+   concentrates at the named surcharge sites: at least 3 of M4–M8 have ≥ 0.10 m on the road (deployed closure depth) **and** at least
+   one of the first 10 overflowing nodes lies within 300 m of M5, M6 or M7; and the mass balance holds. Otherwise the drainage line stays
+   paused and the result is recorded in PROJECT_LOG §6 with the fine-grid numbers. Any change to this rule is a new amendment before the run.
