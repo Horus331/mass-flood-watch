@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-05T04:43:53Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-05T05:14:05Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1035,9 +1035,24 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | depthobs_aug2023b_d1q | finegrid | completed | 2668913 | 1 / 0 | 2026-12-04T20:10:00Z | 2026-12-04T20:40:24Z |  |
 | depthobs_sep2023_d1q_r2 | finegrid | completed | 2674519 | 1 / 0 | 2026-12-05T01:11:57Z | 2026-12-05T01:42:06Z |  |
 | fcd3_forecast_d3_2026120500 | forecast_d3 | completed | 2675373 | 8 / 0 | 2026-12-05T02:12:21Z | 2026-12-05T04:13:39Z |  |
-| fcd3_forecast_d3_2026120500_post | forecast_d3 | running | 2675374 | 0 / 0 | 2026-12-05T02:12:21Z |  |  |
+| fcd3_forecast_d3_2026120500_post | forecast_d3 | running | 2675374 | 3 / 0 | 2026-12-05T02:12:21Z |  |  |
 | fg_L2_5m_solve | run_storm | completed | 2675375 | 1 / 0 | 2026-12-05T02:12:21Z | 2026-12-05T04:13:39Z |  |
 | fg_L2_5m_post | run_storm | completed | 2675383 | 1 / 0 | 2026-12-05T02:12:22Z | 2026-12-05T04:13:39Z |  |
 | fg_L2_2m_solve | run_storm | completed | 2675384 | 1 / 0 | 2026-12-05T02:12:22Z | 2026-12-05T04:13:39Z |  |
 | fg_L2_2m_post | run_storm | completed | 2675385 | 1 / 0 | 2026-12-05T02:12:22Z | 2026-12-05T04:13:39Z |  |
 | fg_M1_10m_post_r2 | run_storm | completed | 2677151 | 1 / 0 | 2026-12-05T04:13:40Z | 2026-12-05T04:43:53Z |  |
+| fg_L1_5m_solve | run_storm | submitted | 2678326 |  /  | 2026-12-05T05:14:04Z |  |  |
+| fg_L1_5m_post | run_storm | submitted | 2678327 |  /  | 2026-12-05T05:14:04Z |  |  |
+| fg_L1_2m_solve | run_storm | submitted | 2678328 |  /  | 2026-12-05T05:14:04Z |  |  |
+| fg_L1_2m_post | run_storm | submitted | 2678329 |  /  | 2026-12-05T05:14:04Z |  |  |
+| fg_W1_5m_solve | run_storm | submitted | 2678330 |  /  | 2026-12-05T05:14:04Z |  |  |
+| fg_W1_5m_post | run_storm | submitted | 2678331 |  /  | 2026-12-05T05:14:04Z |  |  |
+| fg_W1_2m_solve | run_storm | submitted | 2678332 |  /  | 2026-12-05T05:14:04Z |  |  |
+| fg_W1_2m_post | run_storm | submitted | 2678333 |  /  | 2026-12-05T05:14:04Z |  |  |
+| fg_M1_5m_solve | run_storm | submitted | 2678334 |  /  | 2026-12-05T05:14:05Z |  |  |
+| fg_M1_5m_post | run_storm | submitted | 2678335 |  /  | 2026-12-05T05:14:05Z |  |  |
+| fg_M1_2m_solve | run_storm | submitted | 2678336 |  /  | 2026-12-05T05:14:05Z |  |  |
+| fg_M1_2m_post | run_storm | submitted | 2678337 |  /  | 2026-12-05T05:14:05Z |  |  |
+| fg_L2_1m_solve |  | rejected |  |  /  | 2026-12-05T05:14:05Z |  | sbatch constraint='A100-80G' not allowed |
+| fg_L2_1m_post |  | rejected |  |  /  | 2026-12-05T05:14:05Z |  | a dependency failed or was rejected |
+| fg_readout_L2_a | finegrid | submitted | 2678338 |  /  | 2026-12-05T05:14:05Z |  |  |
