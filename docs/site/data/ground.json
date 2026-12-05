@@ -1,15 +1,15 @@
 {
- "made": "2026-12-05T12:48Z",
+ "made": "2026-12-05T14:39Z",
  "made_by": "proto/ground_state.py",
  "area": "MassDOT District 3",
  "wetness": {
-  "state": "dry",
-  "amc": "I",
-  "p5_mm": 11.7,
-  "p5_max_mm": 36.1,
+  "state": "normal",
+  "amc": "II",
+  "p5_mm": 14.4,
+  "p5_max_mm": 33.9,
   "window_utc": [
-   "2026-11-29T12:00Z",
-   "2026-12-04T12:00Z"
+   "2026-11-30T12:00Z",
+   "2026-12-05T12:00Z"
   ],
   "season": "dormant",
   "source": "NOAA MRMS MultiSensor QPE 24H Pass2, District 3 mean; NRCS NEH-4 table 4.2 classes"
@@ -245,24 +245,24 @@
  },
  "soil": {
   "state": "wet",
-  "soilsat_top": 0.7092,
+  "soilsat_top": 0.7068,
   "stats": {
-   "source": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20261205/analysis_assim/nwm.t11z.analysis_assim.land.tm00.conus.nc",
-   "valid": "2026-12-05T11:00Z",
-   "mb": 126.3,
-   "mean": 0.7092,
+   "source": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20261205/analysis_assim/nwm.t13z.analysis_assim.land.tm00.conus.nc",
+   "valid": "2026-12-05T13:00Z",
+   "mb": 126.6,
+   "mean": 0.7068,
    "n_cells": 6534,
-   "p5": 0.575,
-   "p10": 0.587,
-   "p25": 0.666,
-   "p50": 0.714,
-   "p75": 0.7548,
-   "p90": 0.8157,
-   "p95": 0.85
+   "p5": 0.573,
+   "p10": 0.585,
+   "p25": 0.665,
+   "p50": 0.712,
+   "p75": 0.751,
+   "p90": 0.809,
+   "p95": 0.844
   },
-  "valid_utc": "2026-12-05T11:00Z",
+  "valid_utc": "2026-12-05T13:00Z",
   "source": "NOAA National Water Model v3 operational analysis (analysis_assim, land, tm00): SOILSAT_TOP, fraction of saturation of the top 40 cm of soil, 1 km, District 3 mean",
-  "percentile": 91.3,
+  "percentile": 90.0,
   "clim_n": 1364,
   "clim_pcts": {
    "p5": 0.6298,
@@ -276,6 +276,6 @@
   "clim_source": "NWM v3.0 retrospective (AWS noaa-nwm-retrospective-3-0-pds, CONUS/zarr/ldasout.zarr), SOIL_M layers 1-2 (0.1 / 0.3 m) / operational porosity per cell (= SOILSAT_TOP scale), daily mean of the 3-hourly District 3 box mean (lat (41.98, 42.75), lon (-72.25, -71.25)), 1979-02-01..2023-02-01, +-15 days of the date",
   "clim_note": "Percentile of the operational value among retrospective days; the two runs differ in forcing, so read it as approximate."
  },
- "ground": "dry",
+ "ground": "normal",
  "model_use": "Shown for context only. The live forecast runs at the calibrated normal ground; the 5-day wetness rule lowered skill in the 23 Oct 2026 backtest (docs/proto/runoff/AMC.md) and frozen ground is not yet backtested. Wet or frozen ground means the forecast is likely too low."
 }
