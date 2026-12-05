@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-05T07:14:55Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-05T07:45:05Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1058,12 +1058,12 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fg_readout_L2_a | finegrid | completed | 2678338 | 1 / 0 | 2026-12-05T05:14:05Z | 2026-12-05T05:44:21Z |  |
 | fg_L1_1m_solve | run_storm | completed | 2679164 | 1 / 0 | 2026-12-05T06:14:31Z | 2026-12-05T07:14:54Z |  |
 | fg_L1_1m_post | run_storm | completed | 2679165 | 1 / 0 | 2026-12-05T06:14:31Z | 2026-12-05T07:14:54Z |  |
-| fg_L2_1m_r2_solve | run_storm | running | 2679166 | 0 / 0 | 2026-12-05T06:14:31Z |  |  |
-| fg_L2_1m_r2_post | run_storm | pending | 2679167 | 0 / 0 | 2026-12-05T06:14:31Z |  |  |
+| fg_L2_1m_r2_solve | run_storm | completed | 2679166 | 1 / 0 | 2026-12-05T06:14:31Z | 2026-12-05T07:45:05Z |  |
+| fg_L2_1m_r2_post | run_storm | running | 2679167 | 0 / 0 | 2026-12-05T06:14:31Z |  |  |
 | fg_W1_1m_solve | run_storm | completed | 2679168 | 1 / 0 | 2026-12-05T06:14:31Z | 2026-12-05T07:14:54Z |  |
 | fg_W1_1m_post | run_storm | completed | 2679169 | 1 / 0 | 2026-12-05T06:14:31Z | 2026-12-05T07:14:54Z |  |
 | fg_M1_1m_solve | run_storm | completed | 2679170 | 1 / 0 | 2026-12-05T06:14:31Z | 2026-12-05T07:14:54Z |  |
 | fg_M1_1m_post | run_storm | completed | 2679171 | 1 / 0 | 2026-12-05T06:14:31Z | 2026-12-05T07:14:54Z |  |
-| fg_readout_L1_a | finegrid | submitted | 2679903 |  /  | 2026-12-05T07:14:55Z |  |  |
-| fg_readout_W1_a | finegrid | submitted | 2679904 |  /  | 2026-12-05T07:14:55Z |  |  |
-| fg_readout_M1_a | finegrid | submitted | 2679905 |  /  | 2026-12-05T07:14:55Z |  |  |
+| fg_readout_L1_a | finegrid | completed | 2679903 | 1 / 0 | 2026-12-05T07:14:55Z | 2026-12-05T07:45:05Z |  |
+| fg_readout_W1_a | finegrid | completed | 2679904 | 1 / 0 | 2026-12-05T07:14:55Z | 2026-12-05T07:45:05Z |  |
+| fg_readout_M1_a | finegrid | completed | 2679905 | 1 / 0 | 2026-12-05T07:14:55Z | 2026-12-05T07:45:05Z |  |
