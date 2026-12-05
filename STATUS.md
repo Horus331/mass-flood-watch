@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-05T10:16:12Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-05T10:46:14Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1068,7 +1068,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fg_readout_W1_a | finegrid | completed | 2679904 | 1 / 0 | 2026-12-05T07:14:55Z | 2026-12-05T07:45:05Z |  |
 | fg_readout_M1_a | finegrid | completed | 2679905 | 1 / 0 | 2026-12-05T07:14:55Z | 2026-12-05T07:45:05Z |  |
 | fcd3_forecast_d3_2026120506 | forecast_d3 | completed | 2680517 | 8 / 0 | 2026-12-05T08:15:25Z | 2026-12-05T09:45:50Z |  |
-| fcd3_forecast_d3_2026120506_post | forecast_d3 | running | 2680518 | 0 / 0 | 2026-12-05T08:15:25Z |  |  |
+| fcd3_forecast_d3_2026120506_post | forecast_d3 | running | 2680518 | 2 / 0 | 2026-12-05T08:15:25Z |  |  |
 | fg_L1_0p5m_solve | run_storm | running | 2680519 | 0 / 0 | 2026-12-05T08:15:25Z |  |  |
 | fg_L1_0p5m_post | run_storm | pending | 2680520 | 0 / 0 | 2026-12-05T08:15:25Z |  |  |
 | fg_L2_0p5m_solve | run_storm | failed | 2680521 | 0 / 1 | 2026-12-05T08:15:25Z | 2026-12-05T09:45:50Z | log: logs/fg_L2_0p5m_solve.txt |
@@ -1081,5 +1081,5 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fg_readout_L2_b | finegrid | completed | 2680528 | 1 / 0 | 2026-12-05T08:15:25Z | 2026-12-05T08:45:27Z |  |
 | fg_readout_W1_b | finegrid | completed | 2680529 | 1 / 0 | 2026-12-05T08:15:25Z | 2026-12-05T08:45:27Z |  |
 | fg_readout_M1_b | finegrid | completed | 2680530 | 1 / 0 | 2026-12-05T08:15:25Z | 2026-12-05T08:45:27Z |  |
-| fg_L2_0p5m_r2_solve | run_storm | submitted | 2681375 |  /  | 2026-12-05T10:16:12Z |  |  |
-| fg_L2_0p5m_r2_post | run_storm | submitted | 2681376 |  /  | 2026-12-05T10:16:12Z |  |  |
+| fg_L2_0p5m_r2_solve | run_storm | pending | 2681375 | 0 / 0 | 2026-12-05T10:16:12Z |  |  |
+| fg_L2_0p5m_r2_post | run_storm | pending | 2681376 | 0 / 0 | 2026-12-05T10:16:12Z |  |  |
