@@ -40399,7 +40399,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "02:29:51"
+    "elapsed": "02:59:51"
    }
   },
   "fg_L1_0p5m_r2_post": {
@@ -40520,7 +40520,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "02:29:51"
+    "elapsed": "02:59:51"
    }
   },
   "fg_L2_0p5m_r3_post": {
@@ -40750,7 +40750,7 @@
    "finished": "2026-12-05T18:47:39Z"
   },
   "fg_W1_mg1m_post": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2683635",
    "kind": "run_storm",
    "env": {
@@ -40790,12 +40790,13 @@
    "at": "2026-12-05T18:17:43Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:01:08"
-   }
+    "elapsed": "00:11:35"
+   },
+   "finished": "2026-12-05T19:17:39Z"
   },
   "fg_readout_W1_src": {
    "status": "rejected",
@@ -40803,8 +40804,50 @@
     "env key 'TAG' not listed for kind"
    ],
    "at": "2026-12-05T18:17:43Z"
+  },
+  "fg_readout_M1_src2": {
+   "status": "submitted",
+   "slurm_id": "2683918",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "readout",
+    "BOXES": "M1",
+    "STORM": "aug2023b",
+    "NAMES": "fg_M1_1m,fg_M1_mg1m,fg_M1_0p5m",
+    "TAG": "src"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "fg_M1_mg1m_post"
+   ],
+   "at": "2026-12-05T19:17:40Z",
+   "error": null
+  },
+  "fg_readout_W1_src2": {
+   "status": "submitted",
+   "slurm_id": "2683919",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "readout",
+    "BOXES": "W1",
+    "STORM": "aug2021",
+    "NAMES": "fg_W1_1m,fg_W1_mg1m,fg_W1_0p5m",
+    "TAG": "src"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "fg_W1_mg1m_post"
+   ],
+   "at": "2026-12-05T19:17:40Z",
+   "error": null
   }
  },
- "updated": "2026-12-05T18:47:39Z",
+ "updated": "2026-12-05T19:17:40Z",
  "paused": false
 }

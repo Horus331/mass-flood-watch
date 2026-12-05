@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-05T18:47:39Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-05T19:17:40Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1099,5 +1099,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fg_M1_mg1m_post | run_storm | completed | 2683633 | 1 / 0 | 2026-12-05T18:17:43Z | 2026-12-05T18:47:39Z |  |
 | fg_readout_M1_src |  | rejected |  |  /  | 2026-12-05T18:17:43Z |  | env key 'TAG' not listed for kind |
 | fg_W1_mg1m_solve | run_storm | completed | 2683634 | 1 / 0 | 2026-12-05T18:17:43Z | 2026-12-05T18:47:39Z |  |
-| fg_W1_mg1m_post | run_storm | running | 2683635 | 0 / 0 | 2026-12-05T18:17:43Z |  |  |
+| fg_W1_mg1m_post | run_storm | completed | 2683635 | 1 / 0 | 2026-12-05T18:17:43Z | 2026-12-05T19:17:39Z |  |
 | fg_readout_W1_src |  | rejected |  |  /  | 2026-12-05T18:17:43Z |  | env key 'TAG' not listed for kind |
+| fg_readout_M1_src2 | finegrid | submitted | 2683918 |  /  | 2026-12-05T19:17:40Z |  |  |
+| fg_readout_W1_src2 | finegrid | submitted | 2683919 |  /  | 2026-12-05T19:17:40Z |  |  |
