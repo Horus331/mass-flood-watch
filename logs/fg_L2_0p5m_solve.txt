@@ -1,0 +1,26 @@
+== roadflood_2680521.out
+09:29:17 rain: max 192 mm, mean 160 mm over 36 h; missing []
+09:29:48 effective rain (CN) mean 92 mm of 160 mm (57%)
+09:29:48 MRMS products (hours): {'AWS MultiSensor_QPE_01H_Pass2': 36}
+09:29:48 edges (model DEM): N: nan 0, z 185.5..320.2, median 262.3, >1 m below inner 0 | S: nan 0, z 194.1..321.3, median 259.3, >1 m below inner 0 | W: nan 0, z 228.2..275.5, median 237.5, >1 m below inner 0 | E: nan 0, z 177.4..223.9, median 193.4, >1 m below inner 0
+09:29:48 model row 0 every 20th cell: 255.6 255.5 255.4 254.8 254.7 254.8 254.8 254.8 254.7 253.9 253.5 252.5 252.4 252.1 251.9 251.7 251.5 251.8 251.7 252.3 252.5 252.2 252.1 252.2 252.0 252.3 252.1 252.0 252.1 252.5 253.1 253.6 254.0 254.4 255.1 256.4 256.9 256.7 256.5 256.5 257.6 258.3 259.2 259.
+09:29:49 edge flags: sea N/S/W/E 0/0/0/0, chan 0/9/9/16, water 0/300/300/0, rain total row 0 mean 109 mm vs box 92 mm
+09:29:54 Manning n: channel/water 0.035, land mean 0.092
+09:30:01 LF_INFIL_MODE=rain: 2 mm/h out of the hourly rain excess: mean 91.58 -> 79.84 mm (87% kept); solver infiltration off
+Traceback (most recent call last):
+  File "~/mass-flood-watch/sim/colab/w9_lisflood.py", line 2011, in <module>
+    else: main()
+          ^^^^^^
+  File "~/mass-flood-watch/sim/colab/w9_lisflood.py", line 1505, in main
+    write_rain_nc(f'{wd}/rain.nc', rec, x0, y0, RES, th, flip_y=P['flip_y'], flip_x=P['flip_x'])
+  File "~/mass-flood-watch/sim/colab/w9_lisflood.py", line 290, in write_rain_nc
+    y[:] = y0 + (ny - np.arange(ny) - 0.5) * res; x[:] = x0 + (np.arange(nx) + 0.5) * res
+    ~^^^
+  File "src/netCDF4/_netCDF4.pyx", line 5663, in netCDF4._netCDF4.Variable.__setitem__
+  File "src/netCDF4/_netCDF4.pyx", line 5950, in netCDF4._netCDF4.Variable._put
+  File "src/netCDF4/_netCDF4.pyx", line 2165, in netCDF4._netCDF4._ensure_nc_success
+RuntimeError: NetCDF: Operation not allowed in define mode
+
+real	7m3.097s
+user	5m29.194s
+sys	1m22.920s
