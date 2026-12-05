@@ -92,3 +92,9 @@ all four run boxes completely (9–12 tiles each), and their 2 × 2 block means 
 0.056–0.074 m (`inputs/lidar05_tiles.json`). They were resampled (nearest) from EPSG:6348 onto the 0.5 m run grid in EPSG:26986 and are
 now the 0.5 m grids (`data/finegrid/<box>_0p5m.npz`, replacing the 1 m-repeated version before it was used). 1, 2, 5 and 10 m stay on
 3DEP 1 m as fetched, so the 1 m → 0.5 m step also changes the lidar product (the difference above is the size of that change; whether 3DEP serves the same 2021 survey here is not checked).
+
+### Execution note 2 (5 Dec 2026, 01:10 ET; after the first L2 readout, before any decision): a reported-only depth figure on wet points
+The first readout (L2, 20/10/5/2 m) shows that most road points are dry in every run, so the median |Δd| over all road points (§5) is
+small by construction (0.2–0.4 cm). The decision rule is **not changed**. Each pair in the readout now also reports, for information only,
+the median and 90th percentile |Δd| over road points wet (≥ 5 cm) in either run, and the number of such points. It is labelled post hoc
+and does not enter the choice of the working resolution. With 13–19 scored segments in L2, one segment changing its decision is 5–8 %.

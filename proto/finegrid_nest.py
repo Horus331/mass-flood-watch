@@ -124,6 +124,13 @@ def cmd_inflows(a):
 STEP_M = 10.0
 
 
+def wet_stats(da, db, wet=0.05):
+    """Reported only (PREREG execution note 2, not part of the decision rule): the same |dd| over road points wet (>= 5 cm) in either run."""
+    w = (da >= wet) | (db >= wet); dd = np.abs(da[w] - db[w])
+    return dict(wet_points=int(w.sum()), median_abs_dd_wet_cm=round(float(np.median(dd)) * 100, 2) if w.any() else None,
+                p90_abs_dd_wet_cm=round(float(np.percentile(dd, 90)) * 100, 2) if w.any() else None)
+
+
 def readout(box, runs, out):
     """runs: [(label, run out dir, seg.json path)] coarse -> fine.  Fixed road points every 10 m inside the PREREG box (the same points for
     every grid), depth = the deployed closure depth grid (PROTO_RES_CONSISTENT, start-up at rain onset removed) at the cell holding the
@@ -156,7 +163,8 @@ def readout(box, runs, out):
         pairs.append(dict(coarse=a['label'], fine=b['label'], points=int(v.sum()), median_abs_dd_cm=round(float(np.median(dd)) * 100, 2) if v.any() else None,
                           p90_abs_dd_cm=round(float(np.percentile(dd, 90)) * 100, 2) if v.any() else None,
                           same_closure_share=round(float((a['dec'] == b['dec']).mean()), 4) if len(segs) else None,
-                          meets_depth=bool(v.any() and np.median(dd) <= 0.03), meets_closure=bool(len(segs) == 0 or (a['dec'] == b['dec']).mean() >= 0.95)))
+                          meets_depth=bool(v.any() and np.median(dd) <= 0.03), meets_closure=bool(len(segs) == 0 or (a['dec'] == b['dec']).mean() >= 0.95),
+                          **wet_stats(a['depth'][v], b['depth'][v])))
     J = dict(box=box, prereg_box=[x0, y0, x1, y1], run_box=list(rb), road_points=int(len(px)), segments_scored=len(segs),
              runs=[{k: v for k, v in r_.items() if k not in ('depth', 'dec')} for r_ in R], pairs=pairs,
              note='peak GPU memory not recorded by the solver; runtime_s = solver wall time on the A100 (meta.json)')
