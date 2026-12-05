@@ -40347,13 +40347,13 @@
    "slurm": {
     "state": "RUNNING",
     "tasks": 8,
-    "done": 0,
+    "done": 4,
     "failed": 0,
-    "elapsed": "01:50:21"
+    "elapsed": "01:52:34"
    }
   },
   "fg_L1_0p5m_r2_solve": {
-   "status": "submitted",
+   "status": "running",
    "slurm_id": "2682994",
    "kind": "run_storm",
    "env": {
@@ -40392,10 +40392,17 @@
    },
    "after": [],
    "at": "2026-12-05T16:17:23Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:29:48"
+   }
   },
   "fg_L1_0p5m_r2_post": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2682995",
    "kind": "run_storm",
    "env": {
@@ -40434,10 +40441,17 @@
     "fg_L1_0p5m_r2_solve"
    ],
    "at": "2026-12-05T16:17:23Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   },
   "fg_readout_L1_d": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2682996",
    "kind": "finegrid",
    "env": {
@@ -40454,10 +40468,17 @@
     "fg_L1_0p5m_r2_post"
    ],
    "at": "2026-12-05T16:17:23Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   },
   "fg_L2_0p5m_r3_solve": {
-   "status": "submitted",
+   "status": "running",
    "slurm_id": "2682997",
    "kind": "run_storm",
    "env": {
@@ -40492,10 +40513,17 @@
    },
    "after": [],
    "at": "2026-12-05T16:17:23Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:29:48"
+   }
   },
   "fg_L2_0p5m_r3_post": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2682998",
    "kind": "run_storm",
    "env": {
@@ -40530,10 +40558,17 @@
     "fg_L2_0p5m_r3_solve"
    ],
    "at": "2026-12-05T16:17:23Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   },
   "fg_readout_L2_d": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2682999",
    "kind": "finegrid",
    "env": {
@@ -40550,9 +40585,16 @@
     "fg_L2_0p5m_r3_post"
    ],
    "at": "2026-12-05T16:17:23Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   }
  },
- "updated": "2026-12-05T16:17:23Z",
+ "updated": "2026-12-05T16:47:37Z",
  "paused": false
 }

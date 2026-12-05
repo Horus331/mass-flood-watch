@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-05T16:17:23Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-05T16:47:37Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1088,10 +1088,10 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fg_readout_W1_c | finegrid | completed | 2681623 | 1 / 0 | 2026-12-05T11:16:32Z | 2026-12-05T16:17:23Z |  |
 | fg_readout_M1_c | finegrid | completed | 2681624 | 1 / 0 | 2026-12-05T11:16:32Z | 2026-12-05T14:47:13Z |  |
 | fcd3_forecast_d3_2026120512 | forecast_d3 | completed | 2682284 | 8 / 0 | 2026-12-05T13:46:59Z | 2026-12-05T15:47:22Z |  |
-| fcd3_forecast_d3_2026120512_post | forecast_d3 | running | 2682285 | 0 / 0 | 2026-12-05T13:46:59Z |  |  |
-| fg_L1_0p5m_r2_solve | run_storm | submitted | 2682994 |  /  | 2026-12-05T16:17:23Z |  |  |
-| fg_L1_0p5m_r2_post | run_storm | submitted | 2682995 |  /  | 2026-12-05T16:17:23Z |  |  |
-| fg_readout_L1_d | finegrid | submitted | 2682996 |  /  | 2026-12-05T16:17:23Z |  |  |
-| fg_L2_0p5m_r3_solve | run_storm | submitted | 2682997 |  /  | 2026-12-05T16:17:23Z |  |  |
-| fg_L2_0p5m_r3_post | run_storm | submitted | 2682998 |  /  | 2026-12-05T16:17:23Z |  |  |
-| fg_readout_L2_d | finegrid | submitted | 2682999 |  /  | 2026-12-05T16:17:23Z |  |  |
+| fcd3_forecast_d3_2026120512_post | forecast_d3 | running | 2682285 | 4 / 0 | 2026-12-05T13:46:59Z |  |  |
+| fg_L1_0p5m_r2_solve | run_storm | running | 2682994 | 0 / 0 | 2026-12-05T16:17:23Z |  |  |
+| fg_L1_0p5m_r2_post | run_storm | pending | 2682995 | 0 / 0 | 2026-12-05T16:17:23Z |  |  |
+| fg_readout_L1_d | finegrid | pending | 2682996 | 0 / 0 | 2026-12-05T16:17:23Z |  |  |
+| fg_L2_0p5m_r3_solve | run_storm | running | 2682997 | 0 / 0 | 2026-12-05T16:17:23Z |  |  |
+| fg_L2_0p5m_r3_post | run_storm | pending | 2682998 | 0 / 0 | 2026-12-05T16:17:23Z |  |  |
+| fg_readout_L2_d | finegrid | pending | 2682999 | 0 / 0 | 2026-12-05T16:17:23Z |  |  |
