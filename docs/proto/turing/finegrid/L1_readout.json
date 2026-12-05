@@ -1,0 +1,157 @@
+{
+ "box": "L1",
+ "prereg_box": [
+  176800,
+  918600,
+  178800,
+  920600
+ ],
+ "run_box": [
+  176600,
+  918400,
+  179000,
+  920800
+ ],
+ "road_points": 4259,
+ "segments_scored": 147,
+ "runs": [
+  {
+   "label": "fg_sep2023_20m",
+   "res_m": 20.0,
+   "cells": 17550000,
+   "runtime_s": 436,
+   "total_s": 2892,
+   "mass_tail": [
+    "129300.000   1.0000e+00 1.0000e+00 129300       4.4750e+08   3.3471e+07  0.000       0.000      0.000         5.0008e+01   3.0005e+04   0.0000e+00",
+    "129600.000   1.0000e+00 1.0000e+00 129600       4.4713e+08   3.3441e+07  0.000       0.000      0.000         4.9988e+01   2.9993e+04   0.0000e+00"
+   ],
+   "rc": {
+    "tol_m": 0.1,
+    "start_h": 3.0,
+    "min_len_m": 20.0,
+    "snapshots": 73,
+    "rain_onset_mm": 1.0,
+    "start_snapshot_h": 3.0,
+    "start_k": 6,
+    "cells_capped": 10793,
+    "cells_startup_wet_30cm": 34370,
+    "applied": "min(hmax, snapshot peak + tol) - start-up depth"
+   },
+   "n_closed": 8
+  },
+  {
+   "label": "fg_L1_10m",
+   "res_m": 10.0,
+   "cells": 57600,
+   "runtime_s": 36,
+   "total_s": 176,
+   "mass_tail": [
+    "129300.000   1.0000e+00 1.0000e+00 129300       3.6680e+05   3.5742e+04  2.237       0.000      0.000         1.2485e+00   7.4910e+02   0.0000e+00",
+    "129600.000   1.0000e+00 1.0000e+00 129600       3.7030e+05   3.5666e+04  2.220       0.000      0.000         1.2408e+00   7.4451e+02   0.0000e+00"
+   ],
+   "rc": {
+    "tol_m": 0.1,
+    "start_h": 3.0,
+    "min_len_m": 20.0,
+    "snapshots": 73,
+    "rain_onset_mm": 1.0,
+    "start_snapshot_h": 3.0,
+    "start_k": 6,
+    "cells_capped": 1,
+    "cells_startup_wet_30cm": 0,
+    "applied": "min(hmax, snapshot peak + tol) - start-up depth"
+   },
+   "n_closed": 14
+  },
+  {
+   "label": "fg_L1_5m",
+   "res_m": 5.0,
+   "cells": 230400,
+   "runtime_s": 55,
+   "total_s": 218,
+   "mass_tail": [
+    "129300.548   6.9414e-01 6.9414e-01 176747       2.9988e+05   3.1936e+04  2.237       0.000      0.000         1.2450e+00   7.4669e+02   0.0000e+00",
+    "129600.418   6.9414e-01 6.9414e-01 177179       2.9850e+05   3.1863e+04  2.220       0.000      0.000         1.2364e+00   7.4151e+02   0.0000e+00"
+   ],
+   "rc": {
+    "tol_m": 0.1,
+    "start_h": 3.0,
+    "min_len_m": 20.0,
+    "snapshots": 73,
+    "rain_onset_mm": 1.0,
+    "start_snapshot_h": 3.0,
+    "start_k": 6,
+    "cells_capped": 36,
+    "cells_startup_wet_30cm": 0,
+    "applied": "min(hmax, snapshot peak + tol) - start-up depth"
+   },
+   "n_closed": 11
+  },
+  {
+   "label": "fg_L1_2m",
+   "res_m": 2.0,
+   "cells": 1440000,
+   "runtime_s": 256,
+   "total_s": 296,
+   "mass_tail": [
+    "129300.125   2.4531e-01 2.2644e-01 525428       2.5654e+05   3.7884e+04  2.237       0.000      0.000         1.2603e+00   7.5619e+02   0.0000e+00",
+    "129600.134   2.4531e-01 2.2644e-01 526651       2.5668e+05   3.7800e+04  2.220       0.000      0.000         1.2535e+00   7.5210e+02   0.0000e+00"
+   ],
+   "rc": {
+    "tol_m": 0.1,
+    "start_h": 3.0,
+    "min_len_m": 20.0,
+    "snapshots": 73,
+    "rain_onset_mm": 1.0,
+    "start_snapshot_h": 3.0,
+    "start_k": 6,
+    "cells_capped": 645,
+    "cells_startup_wet_30cm": 79,
+    "applied": "min(hmax, snapshot peak + tol) - start-up depth"
+   },
+   "n_closed": 11
+  }
+ ],
+ "pairs": [
+  {
+   "coarse": "fg_sep2023_20m",
+   "fine": "fg_L1_10m",
+   "points": 4259,
+   "median_abs_dd_cm": 0.6,
+   "p90_abs_dd_cm": 8.8,
+   "same_closure_share": 0.9456,
+   "meets_depth": true,
+   "meets_closure": false,
+   "wet_points": 988,
+   "median_abs_dd_wet_cm": 7.2,
+   "p90_abs_dd_wet_cm": 40.7
+  },
+  {
+   "coarse": "fg_L1_10m",
+   "fine": "fg_L1_5m",
+   "points": 4259,
+   "median_abs_dd_cm": 0.6,
+   "p90_abs_dd_cm": 7.1,
+   "same_closure_share": 0.9796,
+   "meets_depth": true,
+   "meets_closure": true,
+   "wet_points": 1148,
+   "median_abs_dd_wet_cm": 4.6,
+   "p90_abs_dd_wet_cm": 35.89
+  },
+  {
+   "coarse": "fg_L1_5m",
+   "fine": "fg_L1_2m",
+   "points": 4259,
+   "median_abs_dd_cm": 0.8,
+   "p90_abs_dd_cm": 5.52,
+   "same_closure_share": 0.9728,
+   "meets_depth": true,
+   "meets_closure": true,
+   "wet_points": 1212,
+   "median_abs_dd_wet_cm": 3.8,
+   "p90_abs_dd_wet_cm": 20.39
+  }
+ ],
+ "note": "peak GPU memory not recorded by the solver; runtime_s = solver wall time on the A100 (meta.json)"
+}
