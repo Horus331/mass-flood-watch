@@ -10,10 +10,10 @@ model ground + peak depth − highest unedited 10 m lidar cell). Outputs: `docs/
 
 | Storm | Rows with a depth bound | Inside | Below | Above | States (S): wet / dry | Not matched |
 |---|---|---|---|---|---|---|
-| sep2023 (calibration) | 17 | 2 (L028 Central St, C122 Industrial Rd) | 15 | 0 | 0 / 2 | 1 (MEMA-04, no road within 30 m) |
+| sep2023 (calibration) | 19 | 2 (L028 Central St, C122 Industrial Rd) | 17 | 0 | 1 / 2 | 1 (MEMA-04, no road within 30 m) |
 | aug2021 | 2 | 0 | 2 | 0 | 1 / 1 | 0 |
 | aug2023b (18 Aug) | 3 | 0 | 3 | 0 | 2 / 3 | 0 |
-| **all** | **22** | **2** | **20** | **0** | **3 / 6** | **1** |
+| **all** | **24** | **2** | **22** | **0** | **4 / 6** | **1** |
 
 - **Stated depths:** Route 2 at Exit 99 "3 ft" (L009) vs model 0.12 m; Route 2 below Route 12 "4–6 ft" (C011) vs 0.46 m; Industrial Rd
   "6–8 in" 0.02 m (C121) and 0.18 m (C122, inside).
@@ -23,8 +23,11 @@ model ground + peak depth − highest unedited 10 m lidar cell). Outputs: `docs/
   Marlborough Mowry Brook culverts (1.5–3.9 m below), Exchange St (L046, 2.3 m below) and Sterling Upper North Row Rd (1.9 m below).
   The cell depth there is often large (0.3–1.0 m) because the notch holds stream water; the road itself is not overtopped.
 
+Update 5 Dec 01:57Z: three MEMA rows located from fixed sources (`DEPTH_OBS.md`) and sep2023 read again: MEMA-01 Route 2 at Exit 99 "several
+feet" vs 0.12 m (below); MEMA-03 Kingman Dr bridge overtopped vs 1.05 m under the crest (below); MEMA-05 Exchange St (state) wet.
+
 ## Reading
-The deployed 20 m model is **low against every bounded observation but two, and never high**, on the calibration storm as well as the two
+The deployed 20 m model is **low against every bounded observation but two (22 of 24), and never high**, on the calibration storm as well as the two
 development storms. The direction is the same as the held-out misses (`docs/proto/district/MISSES.md`: too little water reaches the roads)
 and the Marlborough blocked-culvert check (too little water reaches Mowry Brook). This is the baseline the P1 fine-grid runs and the P4
 design are read against with the same script (reporting only). Caveats: positions of crowd and media reports are approximate (30 m
