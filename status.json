@@ -39631,7 +39631,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "05:19:20"
+    "elapsed": "05:49:17"
    }
   },
   "fg_L1_0p5m_post": {
@@ -39820,7 +39820,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "04:54:10"
+    "elapsed": "05:24:07"
    }
   },
   "fg_W1_0p5m_post": {
@@ -39921,7 +39921,7 @@
    "finished": "2026-12-05T14:17:16Z"
   },
   "fg_M1_0p5m_post": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2680526",
    "kind": "run_storm",
    "env": {
@@ -39961,12 +39961,13 @@
    "at": "2026-12-05T08:15:25Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:16:50"
-   }
+    "elapsed": "00:33:29"
+   },
+   "finished": "2026-12-05T14:47:13Z"
   },
   "fg_readout_L1_b": {
    "status": "completed",
@@ -40115,7 +40116,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "01:08:59"
+    "elapsed": "01:38:56"
    }
   },
   "fg_L2_0p5m_r2_post": {
@@ -40244,7 +40245,7 @@
    }
   },
   "fg_readout_M1_c": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2681624",
    "kind": "finegrid",
    "env": {
@@ -40263,12 +40264,13 @@
    "at": "2026-12-05T11:16:32Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:00:24"
+   },
+   "finished": "2026-12-05T14:47:13Z"
   },
   "fcd3_forecast_d3_2026120512": {
    "status": "running",
@@ -40295,14 +40297,14 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 4,
-    "done": 0,
+    "tasks": 8,
+    "done": 2,
     "failed": 0,
-    "elapsed": "00:26:22"
+    "elapsed": "00:37:08"
    }
   },
   "fcd3_forecast_d3_2026120512_post": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2682285",
    "kind": "forecast_d3",
    "env": {
@@ -40326,14 +40328,14 @@
    "at": "2026-12-05T13:46:59Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
-    "tasks": 1,
+    "state": "RUNNING",
+    "tasks": 3,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:20:11"
    }
   }
  },
- "updated": "2026-12-05T14:17:16Z",
+ "updated": "2026-12-05T14:47:13Z",
  "paused": false
 }

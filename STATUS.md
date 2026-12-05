@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-05T14:17:16Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-05T14:47:13Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1076,7 +1076,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fg_W1_0p5m_solve | run_storm | running | 2680523 | 0 / 0 | 2026-12-05T08:15:25Z |  |  |
 | fg_W1_0p5m_post | run_storm | pending | 2680524 | 0 / 0 | 2026-12-05T08:15:25Z |  |  |
 | fg_M1_0p5m_solve | run_storm | completed | 2680525 | 1 / 0 | 2026-12-05T08:15:25Z | 2026-12-05T14:17:16Z |  |
-| fg_M1_0p5m_post | run_storm | running | 2680526 | 0 / 0 | 2026-12-05T08:15:25Z |  |  |
+| fg_M1_0p5m_post | run_storm | completed | 2680526 | 1 / 0 | 2026-12-05T08:15:25Z | 2026-12-05T14:47:13Z |  |
 | fg_readout_L1_b | finegrid | completed | 2680527 | 1 / 0 | 2026-12-05T08:15:25Z | 2026-12-05T08:45:27Z |  |
 | fg_readout_L2_b | finegrid | completed | 2680528 | 1 / 0 | 2026-12-05T08:15:25Z | 2026-12-05T08:45:27Z |  |
 | fg_readout_W1_b | finegrid | completed | 2680529 | 1 / 0 | 2026-12-05T08:15:25Z | 2026-12-05T08:45:27Z |  |
@@ -1086,6 +1086,6 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fg_readout_L1_c | finegrid | pending | 2681621 | 0 / 0 | 2026-12-05T11:16:32Z |  |  |
 | fg_readout_L2_c | finegrid | pending | 2681622 | 0 / 0 | 2026-12-05T11:16:32Z |  |  |
 | fg_readout_W1_c | finegrid | pending | 2681623 | 0 / 0 | 2026-12-05T11:16:32Z |  |  |
-| fg_readout_M1_c | finegrid | pending | 2681624 | 0 / 0 | 2026-12-05T11:16:32Z |  |  |
-| fcd3_forecast_d3_2026120512 | forecast_d3 | running | 2682284 | 0 / 0 | 2026-12-05T13:46:59Z |  |  |
-| fcd3_forecast_d3_2026120512_post | forecast_d3 | pending | 2682285 | 0 / 0 | 2026-12-05T13:46:59Z |  |  |
+| fg_readout_M1_c | finegrid | completed | 2681624 | 1 / 0 | 2026-12-05T11:16:32Z | 2026-12-05T14:47:13Z |  |
+| fcd3_forecast_d3_2026120512 | forecast_d3 | running | 2682284 | 2 / 0 | 2026-12-05T13:46:59Z |  |  |
+| fcd3_forecast_d3_2026120512_post | forecast_d3 | running | 2682285 | 0 / 0 | 2026-12-05T13:46:59Z |  |  |
