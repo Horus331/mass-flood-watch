@@ -1,26 +1,26 @@
 {
- "made": "2026-12-05T07:27Z",
+ "made": "2026-12-05T07:43Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "WATCH",
  "blind": false,
  "since": "2026-12-05T06:57Z",
  "raw_state": "WATCH",
- "last_condition": "2026-12-05T07:27Z",
+ "last_condition": "2026-12-05T07:43Z",
  "reasons": [
-  "radar 1 h rain 11.5 mm >= 10"
+  "radar 1 h rain 11.6 mm >= 10"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-05T07:27Z",
+   "last": "2026-12-05T07:43Z",
    "next": "real time (checked every run)",
    "alerts": []
   },
   "radar": {
-   "last": "2026-12-05T07:24Z",
-   "next": "2026-12-05T07:26Z",
+   "last": "2026-12-05T07:40Z",
+   "next": "2026-12-05T07:42Z",
    "product": "MRMS RadarOnly QPE 1 h",
-   "max_1h_mm": 11.5
+   "max_1h_mm": 11.6
   },
   "hrrr": {
    "last": "2026-12-05T06:00Z",
@@ -29,7 +29,7 @@
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
-   "last": "2026-12-05T05:54Z",
+   "last": "2026-12-05T07:31Z",
    "issued": "2026-12-05T00:00Z",
    "next": "every 6 h (HRRR 00/06/12/18Z cycles, ~4 h later)",
    "state": "run",
