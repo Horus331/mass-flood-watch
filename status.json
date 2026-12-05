@@ -40347,9 +40347,9 @@
    "slurm": {
     "state": "RUNNING",
     "tasks": 8,
-    "done": 6,
+    "done": 7,
     "failed": 0,
-    "elapsed": "02:31:00"
+    "elapsed": "02:55:33"
    }
   },
   "fg_L1_0p5m_r2_solve": {
@@ -40398,7 +40398,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "01:29:52"
+    "elapsed": "01:59:55"
    }
   },
   "fg_L1_0p5m_r2_post": {
@@ -40519,7 +40519,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "01:29:52"
+    "elapsed": "01:59:55"
    }
   },
   "fg_L2_0p5m_r3_post": {
@@ -40593,8 +40593,186 @@
     "failed": 0,
     "elapsed": "00:00:00"
    }
+  },
+  "fg_M1_mg1m_solve": {
+   "status": "submitted",
+   "slurm_id": "2683632",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "196200,898000,198800,900400",
+    "RES": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:M1_mg1m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/M1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_M1_mg1m",
+    "STORM": "aug2023b",
+    "HOURS": "18",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "/home/mgeldokla/scratch/finegrid/M1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100",
+    "time": "12:00:00",
+    "mem": "160G"
+   },
+   "after": [],
+   "at": "2026-12-05T18:17:43Z",
+   "error": null
+  },
+  "fg_M1_mg1m_post": {
+   "status": "submitted",
+   "slurm_id": "2683633",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "196200,898000,198800,900400",
+    "RES": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:M1_mg1m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/M1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_M1_mg1m",
+    "STORM": "aug2023b",
+    "HOURS": "18",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "/home/mgeldokla/scratch/finegrid/M1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "08:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "fg_M1_mg1m_solve"
+   ],
+   "at": "2026-12-05T18:17:43Z",
+   "error": null
+  },
+  "fg_readout_M1_src": {
+   "status": "rejected",
+   "why": [
+    "env key 'TAG' not listed for kind"
+   ],
+   "at": "2026-12-05T18:17:43Z"
+  },
+  "fg_W1_mg1m_solve": {
+   "status": "submitted",
+   "slurm_id": "2683634",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "172800,887000,175200,889400",
+    "RES": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:W1_mg1m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/W1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_W1_mg1m",
+    "STORM": "aug2021",
+    "HOURS": "18",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "/home/mgeldokla/scratch/finegrid/W1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100",
+    "time": "12:00:00",
+    "mem": "160G"
+   },
+   "after": [],
+   "at": "2026-12-05T18:17:43Z",
+   "error": null
+  },
+  "fg_W1_mg1m_post": {
+   "status": "submitted",
+   "slurm_id": "2683635",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "172800,887000,175200,889400",
+    "RES": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:W1_mg1m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/W1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_W1_mg1m",
+    "STORM": "aug2021",
+    "HOURS": "18",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "/home/mgeldokla/scratch/finegrid/W1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "08:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "fg_W1_mg1m_solve"
+   ],
+   "at": "2026-12-05T18:17:43Z",
+   "error": null
+  },
+  "fg_readout_W1_src": {
+   "status": "rejected",
+   "why": [
+    "env key 'TAG' not listed for kind"
+   ],
+   "at": "2026-12-05T18:17:43Z"
   }
  },
- "updated": "2026-12-05T17:47:40Z",
+ "updated": "2026-12-05T18:17:43Z",
  "paused": false
 }

@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-05T17:47:40Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-05T18:17:43Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1088,10 +1088,16 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fg_readout_W1_c | finegrid | completed | 2681623 | 1 / 0 | 2026-12-05T11:16:32Z | 2026-12-05T16:17:23Z |  |
 | fg_readout_M1_c | finegrid | completed | 2681624 | 1 / 0 | 2026-12-05T11:16:32Z | 2026-12-05T14:47:13Z |  |
 | fcd3_forecast_d3_2026120512 | forecast_d3 | completed | 2682284 | 8 / 0 | 2026-12-05T13:46:59Z | 2026-12-05T15:47:22Z |  |
-| fcd3_forecast_d3_2026120512_post | forecast_d3 | running | 2682285 | 6 / 0 | 2026-12-05T13:46:59Z |  |  |
+| fcd3_forecast_d3_2026120512_post | forecast_d3 | running | 2682285 | 7 / 0 | 2026-12-05T13:46:59Z |  |  |
 | fg_L1_0p5m_r2_solve | run_storm | running | 2682994 | 0 / 0 | 2026-12-05T16:17:23Z |  |  |
 | fg_L1_0p5m_r2_post | run_storm | pending | 2682995 | 0 / 0 | 2026-12-05T16:17:23Z |  |  |
 | fg_readout_L1_d | finegrid | pending | 2682996 | 0 / 0 | 2026-12-05T16:17:23Z |  |  |
 | fg_L2_0p5m_r3_solve | run_storm | running | 2682997 | 0 / 0 | 2026-12-05T16:17:23Z |  |  |
 | fg_L2_0p5m_r3_post | run_storm | pending | 2682998 | 0 / 0 | 2026-12-05T16:17:23Z |  |  |
 | fg_readout_L2_d | finegrid | pending | 2682999 | 0 / 0 | 2026-12-05T16:17:23Z |  |  |
+| fg_M1_mg1m_solve | run_storm | submitted | 2683632 |  /  | 2026-12-05T18:17:43Z |  |  |
+| fg_M1_mg1m_post | run_storm | submitted | 2683633 |  /  | 2026-12-05T18:17:43Z |  |  |
+| fg_readout_M1_src |  | rejected |  |  /  | 2026-12-05T18:17:43Z |  | env key 'TAG' not listed for kind |
+| fg_W1_mg1m_solve | run_storm | submitted | 2683634 |  /  | 2026-12-05T18:17:43Z |  |  |
+| fg_W1_mg1m_post | run_storm | submitted | 2683635 |  /  | 2026-12-05T18:17:43Z |  |  |
+| fg_readout_W1_src |  | rejected |  |  /  | 2026-12-05T18:17:43Z |  | env key 'TAG' not listed for kind |
