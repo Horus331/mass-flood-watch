@@ -27104,6 +27104,21 @@
    "after": [
     "fg_L2_1m_solve"
    ]
+  },
+  {
+   "id": "fg_readout_L2_a",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "readout",
+    "BOXES": "L2",
+    "STORM": "sep2023",
+    "NAMES": "fg_sep2023_20m,fg_L2_10m,fg_L2_5m,fg_L2_2m"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:40:00"
+   },
+   "after": []
   }
  ],
  "cancel": [
