@@ -911,6 +911,8 @@ def run(run_dir, out, segments, crossings, reports, facilities, repeat_csv, top=
                                                      peak_speed_ms=None if np.isnan(spd[sg_]).all() else round(float(np.nanmax(spd[sg_])), 2),
                                                      p_depth=round(float(p_depth[sg_].max()), 3), p_freeboard=round(float(pfb[sg_].max()), 3), p_fastwater=round(float(pfw[sg_].max()), 3),
                                                      p_culvert=round(float(pcul[sg_].max()), 3), p_sag=round(float(psag[sg_].max()), 3), p_edge=round(float(pedge[sg_].max()), 3), hit=[k_ for k_, v_ in VAR.items() if (v_[sg_] >= 0.5).any()]) for L, sg_ in LM])
+    else:      # no label site in this box: the same three calls, with no matches (output-neutral), so proto/forecast_ens.py can read p_depth
+        label_recall(LM, p_depth, inbox); label_recall(LM, p_comb, inbox); label_recall(LL, p_depth, inbox)
     if tiers_on and 'labels_segments' in checks:                # tier 1 + tier 2 scored like the other variants (not part of VAR / p_close)
         checks['labels_segments']['variants']['tiers'] = dict(strict=label_recall(LM, ptier, inbox), loose=label_recall(LL, ptier, inbox), split_strict=label_split(LM, ptier, inbox))
     if tiers_on: rules['tiers'] = dict(watch_p=TIER_WATCH_P, likely_closed=int(((pclose >= 0.5) & inbox).sum()), watch=int(((ptier > 0) & (pclose < 0.5) & inbox).sum()),
