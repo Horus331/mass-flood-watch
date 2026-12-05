@@ -39060,7 +39060,7 @@
    "finished": "2026-12-05T05:44:21Z"
   },
   "fg_L1_1m_solve": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2679164",
    "kind": "run_storm",
    "env": {
@@ -39100,15 +39100,16 @@
    "at": "2026-12-05T06:14:31Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:26:49"
-   }
+    "elapsed": "00:35:47"
+   },
+   "finished": "2026-12-05T07:14:54Z"
   },
   "fg_L1_1m_post": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2679165",
    "kind": "run_storm",
    "env": {
@@ -39148,12 +39149,13 @@
    "at": "2026-12-05T06:14:31Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:14:58"
+   },
+   "finished": "2026-12-05T07:14:54Z"
   },
   "fg_L2_1m_r2_solve": {
    "status": "running",
@@ -39196,7 +39198,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:18:15"
+    "elapsed": "00:48:25"
    }
   },
   "fg_L2_1m_r2_post": {
@@ -39244,7 +39246,7 @@
    }
   },
   "fg_W1_1m_solve": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2679168",
    "kind": "run_storm",
    "env": {
@@ -39284,15 +39286,16 @@
    "at": "2026-12-05T06:14:31Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:17:46"
-   }
+    "elapsed": "00:25:51"
+   },
+   "finished": "2026-12-05T07:14:54Z"
   },
   "fg_W1_1m_post": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2679169",
    "kind": "run_storm",
    "env": {
@@ -39332,15 +39335,16 @@
    "at": "2026-12-05T06:14:31Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:12:28"
+   },
+   "finished": "2026-12-05T07:14:54Z"
   },
   "fg_M1_1m_solve": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2679170",
    "kind": "run_storm",
    "env": {
@@ -39380,15 +39384,16 @@
    "at": "2026-12-05T06:14:31Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:13:14"
-   }
+    "elapsed": "00:21:01"
+   },
+   "finished": "2026-12-05T07:14:54Z"
   },
   "fg_M1_1m_post": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2679171",
    "kind": "run_storm",
    "env": {
@@ -39428,14 +39433,69 @@
    "at": "2026-12-05T06:14:31Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:09:00"
+   },
+   "finished": "2026-12-05T07:14:54Z"
+  },
+  "fg_readout_L1_a": {
+   "status": "submitted",
+   "slurm_id": "2679903",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "readout",
+    "BOXES": "L1",
+    "STORM": "sep2023",
+    "NAMES": "fg_sep2023_20m,fg_L1_10m,fg_L1_5m,fg_L1_2m"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:40:00"
+   },
+   "after": [],
+   "at": "2026-12-05T07:14:55Z",
+   "error": null
+  },
+  "fg_readout_W1_a": {
+   "status": "submitted",
+   "slurm_id": "2679904",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "readout",
+    "BOXES": "W1",
+    "STORM": "aug2021",
+    "NAMES": "fg_aug2021_20m,fg_W1_10m,fg_W1_5m,fg_W1_2m"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:40:00"
+   },
+   "after": [],
+   "at": "2026-12-05T07:14:55Z",
+   "error": null
+  },
+  "fg_readout_M1_a": {
+   "status": "submitted",
+   "slurm_id": "2679905",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "readout",
+    "BOXES": "M1",
+    "STORM": "aug2023b",
+    "NAMES": "fg_aug2023b_20m,fg_M1_10m,fg_M1_5m,fg_M1_2m"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:40:00"
+   },
+   "after": [],
+   "at": "2026-12-05T07:14:55Z",
+   "error": null
   }
  },
- "updated": "2026-12-05T06:44:45Z",
+ "updated": "2026-12-05T07:14:55Z",
  "paused": false
 }
