@@ -40321,7 +40321,7 @@
    "finished": "2026-12-05T15:47:22Z"
   },
   "fcd3_forecast_d3_2026120512_post": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2682285",
    "kind": "forecast_d3",
    "env": {
@@ -40345,12 +40345,13 @@
    "at": "2026-12-05T13:46:59Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 8,
-    "done": 7,
+    "done": 8,
     "failed": 0,
-    "elapsed": "02:55:33"
-   }
+    "elapsed": "02:56:45"
+   },
+   "finished": "2026-12-05T18:47:39Z"
   },
   "fg_L1_0p5m_r2_solve": {
    "status": "running",
@@ -40398,7 +40399,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "01:59:55"
+    "elapsed": "02:29:51"
    }
   },
   "fg_L1_0p5m_r2_post": {
@@ -40519,7 +40520,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "01:59:55"
+    "elapsed": "02:29:51"
    }
   },
   "fg_L2_0p5m_r3_post": {
@@ -40595,7 +40596,7 @@
    }
   },
   "fg_M1_mg1m_solve": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2683632",
    "kind": "run_storm",
    "env": {
@@ -40633,10 +40634,18 @@
    },
    "after": [],
    "at": "2026-12-05T18:17:43Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:20:06"
+   },
+   "finished": "2026-12-05T18:47:39Z"
   },
   "fg_M1_mg1m_post": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2683633",
    "kind": "run_storm",
    "env": {
@@ -40674,7 +40683,15 @@
     "fg_M1_mg1m_solve"
    ],
    "at": "2026-12-05T18:17:43Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:08:32"
+   },
+   "finished": "2026-12-05T18:47:39Z"
   },
   "fg_readout_M1_src": {
    "status": "rejected",
@@ -40684,7 +40701,7 @@
    "at": "2026-12-05T18:17:43Z"
   },
   "fg_W1_mg1m_solve": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2683634",
    "kind": "run_storm",
    "env": {
@@ -40722,10 +40739,18 @@
    },
    "after": [],
    "at": "2026-12-05T18:17:43Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:26:23"
+   },
+   "finished": "2026-12-05T18:47:39Z"
   },
   "fg_W1_mg1m_post": {
-   "status": "submitted",
+   "status": "running",
    "slurm_id": "2683635",
    "kind": "run_storm",
    "env": {
@@ -40763,7 +40788,14 @@
     "fg_W1_mg1m_solve"
    ],
    "at": "2026-12-05T18:17:43Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:01:08"
+   }
   },
   "fg_readout_W1_src": {
    "status": "rejected",
@@ -40773,6 +40805,6 @@
    "at": "2026-12-05T18:17:43Z"
   }
  },
- "updated": "2026-12-05T18:17:43Z",
+ "updated": "2026-12-05T18:47:39Z",
  "paused": false
 }
