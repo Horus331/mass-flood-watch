@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-05T02:42:42Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-05T03:13:01Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1013,20 +1013,20 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fg_sep2023_20m_solve | run_storm | completed | 2664510 | 1 / 0 | 2026-12-04T16:07:10Z | 2026-12-05T01:42:06Z |  |
 | fg_sep2023_20m_post | run_storm | completed | 2664511 | 1 / 0 | 2026-12-04T16:07:10Z | 2026-12-05T02:42:42Z |  |
 | fg_inflows_sep2023 | finegrid | completed | 2664512 | 1 / 0 | 2026-12-04T16:07:10Z | 2026-12-05T02:42:42Z |  |
-| fg_L1_10m_solve | run_storm | pending | 2664513 | 0 / 0 | 2026-12-04T16:07:10Z |  |  |
-| fg_L1_10m_post | run_storm | pending | 2664514 | 0 / 0 | 2026-12-04T16:07:10Z |  |  |
+| fg_L1_10m_solve | run_storm | completed | 2664513 | 1 / 0 | 2026-12-04T16:07:10Z | 2026-12-05T03:13:01Z |  |
+| fg_L1_10m_post | run_storm | completed | 2664514 | 1 / 0 | 2026-12-04T16:07:10Z | 2026-12-05T03:13:01Z |  |
 | fg_L2_10m_solve | run_storm | completed | 2664515 | 1 / 0 | 2026-12-04T16:07:10Z | 2026-12-05T01:42:06Z |  |
 | fg_L2_10m_post | run_storm | completed | 2664516 | 1 / 0 | 2026-12-04T16:07:10Z | 2026-12-05T01:42:06Z |  |
 | fg_aug2021_20m_solve | run_storm | completed | 2664517 | 1 / 0 | 2026-12-04T16:07:10Z | 2026-12-05T01:42:06Z |  |
 | fg_aug2021_20m_post | run_storm | completed | 2664518 | 1 / 0 | 2026-12-04T16:07:10Z | 2026-12-05T02:12:21Z |  |
 | fg_inflows_aug2021 | finegrid | completed | 2664519 | 1 / 0 | 2026-12-04T16:07:10Z | 2026-12-05T02:12:21Z |  |
-| fg_W1_10m_solve | run_storm | pending | 2664520 | 0 / 0 | 2026-12-04T16:07:10Z |  |  |
-| fg_W1_10m_post | run_storm | pending | 2664521 | 0 / 0 | 2026-12-04T16:07:10Z |  |  |
+| fg_W1_10m_solve | run_storm | completed | 2664520 | 1 / 0 | 2026-12-04T16:07:10Z | 2026-12-05T03:13:01Z |  |
+| fg_W1_10m_post | run_storm | completed | 2664521 | 1 / 0 | 2026-12-04T16:07:10Z | 2026-12-05T03:13:01Z |  |
 | fg_aug2023b_20m_solve | run_storm | completed | 2664522 | 1 / 0 | 2026-12-04T16:07:10Z | 2026-12-05T01:42:06Z |  |
 | fg_aug2023b_20m_post | run_storm | completed | 2664523 | 1 / 0 | 2026-12-04T16:07:10Z | 2026-12-05T02:12:21Z |  |
 | fg_inflows_aug2023b | finegrid | completed | 2664524 | 1 / 0 | 2026-12-04T16:07:10Z | 2026-12-05T02:12:21Z |  |
-| fg_M1_10m_solve | run_storm | pending | 2664525 | 0 / 0 | 2026-12-04T16:07:10Z |  |  |
-| fg_M1_10m_post | run_storm | pending | 2664526 | 0 / 0 | 2026-12-04T16:07:10Z |  |  |
+| fg_M1_10m_solve | run_storm | completed | 2664525 | 1 / 0 | 2026-12-04T16:07:10Z | 2026-12-05T03:13:01Z |  |
+| fg_M1_10m_post | run_storm | failed | 2664526 | 0 / 1 | 2026-12-04T16:07:10Z | 2026-12-05T03:13:01Z | log: logs/fg_M1_10m_post.txt |
 | diag_fg_pending | diag | completed | 2666670 | 1 / 0 | 2026-12-04T18:08:58Z | 2026-12-04T18:39:20Z |  |
 | fcd3_forecast_d3_2026120418 | forecast_d3 | completed | 2668909 | 8 / 0 | 2026-12-04T20:10:00Z | 2026-12-04T22:40:57Z |  |
 | fcd3_forecast_d3_2026120418_post | forecast_d3 | completed | 2668910 | 8 / 0 | 2026-12-04T20:10:00Z | 2026-12-05T00:41:33Z |  |
@@ -1034,8 +1034,8 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | depthobs_aug2021_d1q | finegrid | completed | 2668912 | 1 / 0 | 2026-12-04T20:10:00Z | 2026-12-04T20:40:24Z |  |
 | depthobs_aug2023b_d1q | finegrid | completed | 2668913 | 1 / 0 | 2026-12-04T20:10:00Z | 2026-12-04T20:40:24Z |  |
 | depthobs_sep2023_d1q_r2 | finegrid | completed | 2674519 | 1 / 0 | 2026-12-05T01:11:57Z | 2026-12-05T01:42:06Z |  |
-| fcd3_forecast_d3_2026120500 | forecast_d3 | running | 2675373 | 0 / 0 | 2026-12-05T02:12:21Z |  |  |
-| fcd3_forecast_d3_2026120500_post | forecast_d3 | pending | 2675374 | 0 / 0 | 2026-12-05T02:12:21Z |  |  |
+| fcd3_forecast_d3_2026120500 | forecast_d3 | running | 2675373 | 2 / 0 | 2026-12-05T02:12:21Z |  |  |
+| fcd3_forecast_d3_2026120500_post | forecast_d3 | running | 2675374 | 0 / 0 | 2026-12-05T02:12:21Z |  |  |
 | fg_L2_5m_solve | run_storm | pending | 2675375 | 0 / 0 | 2026-12-05T02:12:21Z |  |  |
 | fg_L2_5m_post | run_storm | pending | 2675383 | 0 / 0 | 2026-12-05T02:12:22Z |  |  |
 | fg_L2_2m_solve | run_storm | pending | 2675384 | 0 / 0 | 2026-12-05T02:12:22Z |  |  |

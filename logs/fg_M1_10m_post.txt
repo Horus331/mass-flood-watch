@@ -1,0 +1,26 @@
+== roadflood_2664526.out
+03:06:31 par: DEMfile dem.asc | resroot res | dirroot results | sim_time 64800 | initial_tstep 1 | massint 300 | saveint 1800 | fpfric 0.08 | acceleration | cuda | manningfile n.asc | dynamicrainfile rain.nc | bcifile run.bci | startfile start.wd | bdyfile run.bdy | qoutput | hazard
+03:06:31 LF_STAGE=post: solver results of the solve stage (19s)
+03:06:31 CUDA: t = 0 snapshot replaced by the start file (the initial state), as the CPU build writes it
+03:06:31 peak wet (hmax >= 10 cm, land) 0.0 km2; largest snapshot wet area 0.0 km2; 37 snapshots
+03:06:32 flux files scaled by 10 (unit-width q from the CUDA solver -> m3/s)
+03:06:32 fluxes: 37 snapshots read in 1s; gauge peak flow 
+03:06:33 velocity ({'snapshots': 37, 'vmax_source': 'max of snapshots', 'dv_source': 'snapshot h x speed'}): peak speed on wet land p50/p95/max 0.05/0.39/5.28 m/s, peak dv max 0.28 m2/s, 1s
+03:06:34 no upload: outputs left in ~/scratch/lisflood/run_aug2023b_proto_fg_M1_10m/out
+
+real	1m45.499s
+user	1m14.684s
+sys	0m24.344s
+Traceback (most recent call last):
+  File "~/mass-flood-watch/proto/forecast_ens.py", line 341, in <module>
+    if a.cmd == 'proto': cmd_proto(a)
+                         ^^^^^^^^^^^^
+  File "~/mass-flood-watch/proto/forecast_ens.py", line 108, in cmd_proto
+    (LM, Pd, inbox), (LL, Pd2, _) = rec[0], rec[2]
+                                    ~~~^^^
+IndexError: list index out of range
+ ],
+ "made": "2026-12-05 03:06",
+ "prototype_runtime_s": 10.5
+}
+wrote results/fg_M1_10m
