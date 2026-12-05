@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-05T19:17:40Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-05T19:47:53Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1101,5 +1101,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fg_W1_mg1m_solve | run_storm | completed | 2683634 | 1 / 0 | 2026-12-05T18:17:43Z | 2026-12-05T18:47:39Z |  |
 | fg_W1_mg1m_post | run_storm | completed | 2683635 | 1 / 0 | 2026-12-05T18:17:43Z | 2026-12-05T19:17:39Z |  |
 | fg_readout_W1_src |  | rejected |  |  /  | 2026-12-05T18:17:43Z |  | env key 'TAG' not listed for kind |
-| fg_readout_M1_src2 | finegrid | submitted | 2683918 |  /  | 2026-12-05T19:17:40Z |  |  |
-| fg_readout_W1_src2 | finegrid | submitted | 2683919 |  /  | 2026-12-05T19:17:40Z |  |  |
+| fg_readout_M1_src2 | finegrid | completed | 2683918 | 1 / 0 | 2026-12-05T19:17:40Z | 2026-12-05T19:47:53Z |  |
+| fg_readout_W1_src2 | finegrid | completed | 2683919 | 1 / 0 | 2026-12-05T19:17:40Z | 2026-12-05T19:47:53Z |  |
+| fcd3_forecast_d3_2026120518 | forecast_d3 | submitted | 2684062 |  /  | 2026-12-05T19:47:53Z |  |  |
+| fcd3_forecast_d3_2026120518_post | forecast_d3 | submitted | 2684063 |  /  | 2026-12-05T19:47:53Z |  |  |
