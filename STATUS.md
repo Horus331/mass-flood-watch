@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-05T06:14:31Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-05T06:44:45Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1056,11 +1056,11 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fg_L2_1m_solve |  | rejected |  |  /  | 2026-12-05T05:14:05Z |  | sbatch constraint='A100-80G' not allowed |
 | fg_L2_1m_post |  | rejected |  |  /  | 2026-12-05T05:14:05Z |  | a dependency failed or was rejected |
 | fg_readout_L2_a | finegrid | completed | 2678338 | 1 / 0 | 2026-12-05T05:14:05Z | 2026-12-05T05:44:21Z |  |
-| fg_L1_1m_solve | run_storm | submitted | 2679164 |  /  | 2026-12-05T06:14:31Z |  |  |
-| fg_L1_1m_post | run_storm | submitted | 2679165 |  /  | 2026-12-05T06:14:31Z |  |  |
-| fg_L2_1m_r2_solve | run_storm | submitted | 2679166 |  /  | 2026-12-05T06:14:31Z |  |  |
-| fg_L2_1m_r2_post | run_storm | submitted | 2679167 |  /  | 2026-12-05T06:14:31Z |  |  |
-| fg_W1_1m_solve | run_storm | submitted | 2679168 |  /  | 2026-12-05T06:14:31Z |  |  |
-| fg_W1_1m_post | run_storm | submitted | 2679169 |  /  | 2026-12-05T06:14:31Z |  |  |
-| fg_M1_1m_solve | run_storm | submitted | 2679170 |  /  | 2026-12-05T06:14:31Z |  |  |
-| fg_M1_1m_post | run_storm | submitted | 2679171 |  /  | 2026-12-05T06:14:31Z |  |  |
+| fg_L1_1m_solve | run_storm | running | 2679164 | 0 / 0 | 2026-12-05T06:14:31Z |  |  |
+| fg_L1_1m_post | run_storm | pending | 2679165 | 0 / 0 | 2026-12-05T06:14:31Z |  |  |
+| fg_L2_1m_r2_solve | run_storm | running | 2679166 | 0 / 0 | 2026-12-05T06:14:31Z |  |  |
+| fg_L2_1m_r2_post | run_storm | pending | 2679167 | 0 / 0 | 2026-12-05T06:14:31Z |  |  |
+| fg_W1_1m_solve | run_storm | running | 2679168 | 0 / 0 | 2026-12-05T06:14:31Z |  |  |
+| fg_W1_1m_post | run_storm | pending | 2679169 | 0 / 0 | 2026-12-05T06:14:31Z |  |  |
+| fg_M1_1m_solve | run_storm | running | 2679170 | 0 / 0 | 2026-12-05T06:14:31Z |  |  |
+| fg_M1_1m_post | run_storm | pending | 2679171 | 0 / 0 | 2026-12-05T06:14:31Z |  |  |
