@@ -26503,6 +26503,42 @@
    "after": [
     "fg_L2_2m_solve"
    ]
+  },
+  {
+   "id": "fg_M1_10m_post_r2",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "196200,898000,198800,900400",
+    "RES": "10",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:M1_10m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/M1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_M1_10m",
+    "STORM": "aug2023b",
+    "HOURS": "18",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "~/scratch/finegrid/M1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "02:00:00",
+    "mem": "160G"
+   },
+   "after": []
   }
  ],
  "cancel": [
