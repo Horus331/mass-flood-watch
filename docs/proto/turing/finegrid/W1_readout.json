@@ -134,6 +134,30 @@
     "applied": "min(hmax, snapshot peak + tol) - start-up depth"
    },
    "n_closed": 8
+  },
+  {
+   "label": "fg_W1_0p5m",
+   "res_m": 0.5,
+   "cells": 23040000,
+   "runtime_s": 20066,
+   "total_s": 1271,
+   "mass_tail": [
+    "64500.001    1.1691e-02 1.1691e-02 5517192      6.1602e+05   4.2785e+05  13.980      0.000      0.000         8.0156e+00   4.8092e+03   0.0000e+00",
+    "64800.004    1.1691e-02 1.1691e-02 5542854      6.1526e+05   4.2727e+05  13.840      0.000      0.000         7.9260e+00   4.7556e+03   0.0000e+00"
+   ],
+   "rc": {
+    "tol_m": 0.1,
+    "start_h": 1.0,
+    "min_len_m": 20.0,
+    "snapshots": 37,
+    "rain_onset_mm": 1.0,
+    "start_snapshot_h": 1.0,
+    "start_k": 2,
+    "cells_capped": 7692140,
+    "cells_startup_wet_30cm": 2034536,
+    "applied": "min(hmax, snapshot peak + tol) - start-up depth"
+   },
+   "n_closed": 21
   }
  ],
  "pairs": [
@@ -188,6 +212,19 @@
    "wet_points": 1266,
    "median_abs_dd_wet_cm": 7.1,
    "p90_abs_dd_wet_cm": 23.3
+  },
+  {
+   "coarse": "fg_W1_1m",
+   "fine": "fg_W1_0p5m",
+   "points": 7871,
+   "median_abs_dd_cm": 1.0,
+   "p90_abs_dd_cm": 13.2,
+   "same_closure_share": 0.9527,
+   "meets_depth": true,
+   "meets_closure": true,
+   "wet_points": 3790,
+   "median_abs_dd_wet_cm": 10.0,
+   "p90_abs_dd_wet_cm": 23.8
   }
  ],
  "note": "peak GPU memory not recorded by the solver; runtime_s = solver wall time on the A100 (meta.json)"
