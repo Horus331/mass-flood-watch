@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-05T15:47:22Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-05T16:17:23Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1074,18 +1074,24 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fg_L2_0p5m_solve | run_storm | failed | 2680521 | 0 / 1 | 2026-12-05T08:15:25Z | 2026-12-05T09:45:50Z | log: logs/fg_L2_0p5m_solve.txt |
 | fg_L2_0p5m_post | run_storm | pending | 2680522 | 0 / 0 | 2026-12-05T08:15:25Z |  |  |
 | fg_W1_0p5m_solve | run_storm | completed | 2680523 | 1 / 0 | 2026-12-05T08:15:25Z | 2026-12-05T15:17:16Z |  |
-| fg_W1_0p5m_post | run_storm | running | 2680524 | 0 / 0 | 2026-12-05T08:15:25Z |  |  |
+| fg_W1_0p5m_post | run_storm | completed | 2680524 | 1 / 0 | 2026-12-05T08:15:25Z | 2026-12-05T16:17:23Z |  |
 | fg_M1_0p5m_solve | run_storm | completed | 2680525 | 1 / 0 | 2026-12-05T08:15:25Z | 2026-12-05T14:17:16Z |  |
 | fg_M1_0p5m_post | run_storm | completed | 2680526 | 1 / 0 | 2026-12-05T08:15:25Z | 2026-12-05T14:47:13Z |  |
 | fg_readout_L1_b | finegrid | completed | 2680527 | 1 / 0 | 2026-12-05T08:15:25Z | 2026-12-05T08:45:27Z |  |
 | fg_readout_L2_b | finegrid | completed | 2680528 | 1 / 0 | 2026-12-05T08:15:25Z | 2026-12-05T08:45:27Z |  |
 | fg_readout_W1_b | finegrid | completed | 2680529 | 1 / 0 | 2026-12-05T08:15:25Z | 2026-12-05T08:45:27Z |  |
 | fg_readout_M1_b | finegrid | completed | 2680530 | 1 / 0 | 2026-12-05T08:15:25Z | 2026-12-05T08:45:27Z |  |
-| fg_L2_0p5m_r2_solve | run_storm | running | 2681375 | 0 / 0 | 2026-12-05T10:16:12Z |  |  |
-| fg_L2_0p5m_r2_post | run_storm | pending | 2681376 | 0 / 0 | 2026-12-05T10:16:12Z |  |  |
+| fg_L2_0p5m_r2_solve | run_storm | cancelled | 2681375 | 0 / 0 | 2026-12-05T10:16:12Z | 2026-12-05T16:17:23Z | cancelled through jobs.json "cancel" |
+| fg_L2_0p5m_r2_post | run_storm | cancelled | 2681376 | 0 / 0 | 2026-12-05T10:16:12Z | 2026-12-05T16:17:23Z | cancelled through jobs.json "cancel" |
 | fg_readout_L1_c | finegrid | pending | 2681621 | 0 / 0 | 2026-12-05T11:16:32Z |  |  |
 | fg_readout_L2_c | finegrid | pending | 2681622 | 0 / 0 | 2026-12-05T11:16:32Z |  |  |
-| fg_readout_W1_c | finegrid | pending | 2681623 | 0 / 0 | 2026-12-05T11:16:32Z |  |  |
+| fg_readout_W1_c | finegrid | completed | 2681623 | 1 / 0 | 2026-12-05T11:16:32Z | 2026-12-05T16:17:23Z |  |
 | fg_readout_M1_c | finegrid | completed | 2681624 | 1 / 0 | 2026-12-05T11:16:32Z | 2026-12-05T14:47:13Z |  |
 | fcd3_forecast_d3_2026120512 | forecast_d3 | completed | 2682284 | 8 / 0 | 2026-12-05T13:46:59Z | 2026-12-05T15:47:22Z |  |
 | fcd3_forecast_d3_2026120512_post | forecast_d3 | running | 2682285 | 0 / 0 | 2026-12-05T13:46:59Z |  |  |
+| fg_L1_0p5m_r2_solve | run_storm | submitted | 2682994 |  /  | 2026-12-05T16:17:23Z |  |  |
+| fg_L1_0p5m_r2_post | run_storm | submitted | 2682995 |  /  | 2026-12-05T16:17:23Z |  |  |
+| fg_readout_L1_d | finegrid | submitted | 2682996 |  /  | 2026-12-05T16:17:23Z |  |  |
+| fg_L2_0p5m_r3_solve | run_storm | submitted | 2682997 |  /  | 2026-12-05T16:17:23Z |  |  |
+| fg_L2_0p5m_r3_post | run_storm | submitted | 2682998 |  /  | 2026-12-05T16:17:23Z |  |  |
+| fg_readout_L2_d | finegrid | submitted | 2682999 |  /  | 2026-12-05T16:17:23Z |  |  |
