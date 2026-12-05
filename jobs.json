@@ -28365,6 +28365,42 @@
    "after": [
     "fg_W1_mg1m_post"
    ]
+  },
+  {
+   "id": "fg_readout_M1_src2",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "readout",
+    "BOXES": "M1",
+    "STORM": "aug2023b",
+    "NAMES": "fg_M1_1m,fg_M1_mg1m,fg_M1_0p5m",
+    "TAG": "src"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "fg_M1_mg1m_post"
+   ]
+  },
+  {
+   "id": "fg_readout_W1_src2",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "readout",
+    "BOXES": "W1",
+    "STORM": "aug2021",
+    "NAMES": "fg_W1_1m,fg_W1_mg1m,fg_W1_0p5m",
+    "TAG": "src"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "fg_W1_mg1m_post"
+   ]
   }
  ],
  "cancel": [
