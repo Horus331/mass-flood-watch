@@ -98,3 +98,12 @@ The first readout (L2, 20/10/5/2 m) shows that most road points are dry in every
 small by construction (0.2–0.4 cm). The decision rule is **not changed**. Each pair in the readout now also reports, for information only,
 the median and 90th percentile |Δd| over road points wet (≥ 5 cm) in either run, and the number of such points. It is labelled post hoc
 and does not enter the choice of the working resolution. With 13–19 scored segments in L2, one segment changing its decision is 5–8 %.
+
+### Execution note 3 (5 Dec 2026, 13:35 ET; after the M1 and W1 0.5 m readouts, before L1/L2 0.5 m and before any decision): lidar-source side check
+In M1 the 1 m → 0.5 m pair misses the closure bar (93.9 %, 9 of 147 segments; W1 passes at 95.3 %). Per execution note 1 this step changes the
+lidar product as well as the cell size. To show how much of the change is the source, a **reported-only** side run is added for M1 and W1:
+the same 1 m run with the terrain taken from the MassGIS 2021 0.5 m grid as 2 × 2 block means (`data/finegrid/<box>_mg1m.npz`, made by
+`.github/workflows/finegrid_mg1m.yml`; run name `fg_<box>_mg1m`; deployed settings and nesting as the other runs). Side readout
+(`<box>_readout_src.json`): 3DEP 1 m → MassGIS 1 m (source only, same cell size) and MassGIS 1 m → 0.5 m (cell size only, same source).
+**The decision rule (§5) and the main ladder are not changed**: the working resolution is chosen from the main 20/10/5/2/1/0.5 m table
+exactly as written; the side check only explains the 1 m → 0.5 m step in the result write-up.

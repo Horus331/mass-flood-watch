@@ -22,10 +22,11 @@ case "${STEP:-}" in
       python -c "import json,sys;J=json.load(open(sys.argv[1]));json.dump(dict(source=J['source'],points=[{k:p[k] for k in ('name','x','y','edge','area_km2','peak_m3s')} for p in J['points']]),open(sys.argv[2],'w'),indent=1)" $FG/${B}_inflows.json results/finegrid/${B}_inflows_summary.json
     done
     PUBLISH_SLIM=1 bash proto/turing/publish.sh finegrid || true ;;
-  readout)
+  readout)   # optional TAG=<word>: writes <B>_readout_<TAG>.json (side readouts; the main table is untouched)
+    [[ -z "${TAG:-}" || "${TAG}" =~ ^[A-Za-z0-9_]+$ ]] || { echo "TAG: letters, digits, _"; exit 2; }
     [[ "${NAMES:-}" =~ ^[A-Za-z0-9_]+(,[A-Za-z0-9_]+)+$ ]] || { echo "NAMES: comma list of run names, coarse -> fine"; exit 2; }
     for B in ${BOXES//,/ }; do
-      python proto/finegrid_nest.py readout --box $B --storm $STORM --names $NAMES --out results/finegrid/${B}_readout.json
+      python proto/finegrid_nest.py readout --box $B --storm $STORM --names $NAMES --out results/finegrid/${B}_readout${TAG:+_$TAG}.json
     done
     PUBLISH_SLIM=1 bash proto/turing/publish.sh finegrid || true ;;
   depthobs)   # P3 depth observations vs a finished run (reporting only; docs/proto/obs/DEPTH_OBS.md)
