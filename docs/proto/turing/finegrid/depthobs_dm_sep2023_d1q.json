@@ -203,6 +203,17 @@
    "result": "inside"
   },
   {
+   "id": "MEMA-01",
+   "rule": "R",
+   "lo": 0.6,
+   "hi": null,
+   "model_depth_m": 0.119,
+   "model_crest_rel_m": -0.154,
+   "dist_m": 3.4,
+   "segment": 50428,
+   "result": "below"
+  },
+  {
    "id": "MEMA-02",
    "rule": "O",
    "lo": 0.01,
@@ -214,11 +225,33 @@
    "result": "below"
   },
   {
+   "id": "MEMA-03",
+   "rule": "O",
+   "lo": 0.01,
+   "hi": null,
+   "model_depth_m": 1.151,
+   "model_crest_rel_m": -1.053,
+   "dist_m": 0.7,
+   "segment": 48767,
+   "result": "below"
+  },
+  {
    "id": "MEMA-04",
    "rule": "O",
    "lo": 0.01,
    "hi": null,
    "result": "no road point within 30 m"
+  },
+  {
+   "id": "MEMA-05",
+   "rule": "S",
+   "lo": null,
+   "hi": null,
+   "model_depth_m": 1.021,
+   "model_crest_rel_m": -2.252,
+   "dist_m": 4.0,
+   "segment": 32014,
+   "result": "wet (>= 5 cm)"
   },
   {
    "id": "MEMA-07",
