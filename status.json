@@ -38140,7 +38140,7 @@
    "finished": "2026-12-05T01:42:06Z"
   },
   "fcd3_forecast_d3_2026120500": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2675373",
    "kind": "forecast_d3",
    "env": {
@@ -38163,12 +38163,13 @@
    "at": "2026-12-05T02:12:21Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 8,
-    "done": 3,
+    "done": 8,
     "failed": 0,
-    "elapsed": "00:38:57"
-   }
+    "elapsed": "00:47:35"
+   },
+   "finished": "2026-12-05T04:13:39Z"
   },
   "fcd3_forecast_d3_2026120500_post": {
    "status": "running",
@@ -38196,14 +38197,14 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 4,
+    "tasks": 8,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:39:58"
+    "elapsed": "01:10:25"
    }
   },
   "fg_L2_5m_solve": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2675375",
    "kind": "run_storm",
    "env": {
@@ -38239,15 +38240,16 @@
    "at": "2026-12-05T02:12:21Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:03:50"
+   },
+   "finished": "2026-12-05T04:13:39Z"
   },
   "fg_L2_5m_post": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2675383",
    "kind": "run_storm",
    "env": {
@@ -38283,15 +38285,16 @@
    "at": "2026-12-05T02:12:22Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:04:12"
+   },
+   "finished": "2026-12-05T04:13:39Z"
   },
   "fg_L2_2m_solve": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2675384",
    "kind": "run_storm",
    "env": {
@@ -38327,15 +38330,16 @@
    "at": "2026-12-05T02:12:22Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:09:55"
+   },
+   "finished": "2026-12-05T04:13:39Z"
   },
   "fg_L2_2m_post": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2675385",
    "kind": "run_storm",
    "env": {
@@ -38371,14 +38375,54 @@
    "at": "2026-12-05T02:12:22Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:06:07"
+   },
+   "finished": "2026-12-05T04:13:39Z"
+  },
+  "fg_M1_10m_post_r2": {
+   "status": "submitted",
+   "slurm_id": "2677151",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "196200,898000,198800,900400",
+    "RES": "10",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:M1_10m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/M1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_M1_10m",
+    "STORM": "aug2023b",
+    "HOURS": "18",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "/home/mgeldokla/scratch/finegrid/M1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "02:00:00",
+    "mem": "160G"
+   },
+   "after": [],
+   "at": "2026-12-05T04:13:40Z",
+   "error": null
   }
  },
- "updated": "2026-12-05T03:43:12Z",
+ "updated": "2026-12-05T04:13:40Z",
  "paused": false
 }
