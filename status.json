@@ -39582,7 +39582,7 @@
     "tasks": 8,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:52:26"
+    "elapsed": "01:22:48"
    }
   },
   "fg_L1_0p5m_solve": {
@@ -39630,7 +39630,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:47:54"
+    "elapsed": "01:18:16"
    }
   },
   "fg_L1_0p5m_post": {
@@ -39819,7 +39819,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:22:44"
+    "elapsed": "00:53:06"
    }
   },
   "fg_W1_0p5m_post": {
@@ -39915,7 +39915,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:15:11"
+    "elapsed": "00:45:33"
    }
   },
   "fg_M1_0p5m_post": {
@@ -40071,8 +40071,82 @@
     "elapsed": "00:00:18"
    },
    "finished": "2026-12-05T08:45:27Z"
+  },
+  "fg_L2_0p5m_r2_solve": {
+   "status": "submitted",
+   "slurm_id": "2681375",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "173800,915300,177200,917700",
+    "RES": "0.5",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:L2_0p5m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/L2_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_L2_0p5m",
+    "STORM": "sep2023",
+    "HOURS": "36",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100",
+    "time": "12:00:00",
+    "mem": "160G"
+   },
+   "after": [],
+   "at": "2026-12-05T10:16:12Z",
+   "error": null
+  },
+  "fg_L2_0p5m_r2_post": {
+   "status": "submitted",
+   "slurm_id": "2681376",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "173800,915300,177200,917700",
+    "RES": "0.5",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:L2_0p5m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/L2_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_L2_0p5m",
+    "STORM": "sep2023",
+    "HOURS": "36",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "12:00:00",
+    "mem": "240G"
+   },
+   "after": [
+    "fg_L2_0p5m_r2_solve"
+   ],
+   "at": "2026-12-05T10:16:12Z",
+   "error": null
   }
  },
- "updated": "2026-12-05T09:45:50Z",
+ "updated": "2026-12-05T10:16:12Z",
  "paused": false
 }
