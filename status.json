@@ -39631,7 +39631,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "04:19:02"
+    "elapsed": "04:49:03"
    }
   },
   "fg_L1_0p5m_post": {
@@ -39820,7 +39820,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "03:53:52"
+    "elapsed": "04:23:53"
    }
   },
   "fg_W1_0p5m_post": {
@@ -39916,7 +39916,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "03:46:19"
+    "elapsed": "04:16:20"
    }
   },
   "fg_M1_0p5m_post": {
@@ -40114,7 +40114,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:08:41"
+    "elapsed": "00:38:42"
    }
   },
   "fg_L2_0p5m_r2_post": {
@@ -40268,8 +40268,57 @@
     "failed": 0,
     "elapsed": "00:00:00"
    }
+  },
+  "fcd3_forecast_d3_2026120512": {
+   "status": "submitted",
+   "slurm_id": "2682284",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-05T12Z",
+    "MEMBERS": "2026-12-05T12Z,2026-12-05T06Z,2026-12-05T00Z,2026-12-04T18Z,2026-12-05T11Z,2026-12-05T10Z,2026-12-05T09Z,2026-12-05T08Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-05T13:46:59Z",
+    "FORCE": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-7",
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00"
+   },
+   "after": [],
+   "at": "2026-12-05T13:46:59Z",
+   "error": null
+  },
+  "fcd3_forecast_d3_2026120512_post": {
+   "status": "submitted",
+   "slurm_id": "2682285",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-05T12Z",
+    "MEMBERS": "2026-12-05T12Z,2026-12-05T06Z,2026-12-05T00Z,2026-12-04T18Z,2026-12-05T11Z,2026-12-05T10Z,2026-12-05T09Z,2026-12-05T08Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-05T13:46:59Z",
+    "FORCE": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "array": "0-7",
+    "partition": "short",
+    "mem": "160G",
+    "time": "08:00:00"
+   },
+   "after": [
+    "fcd3_forecast_d3_2026120512"
+   ],
+   "at": "2026-12-05T13:46:59Z",
+   "error": null
   }
  },
- "updated": "2026-12-05T13:16:58Z",
+ "updated": "2026-12-05T13:46:59Z",
  "paused": false
 }
