@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-05T14:47:13Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-05T15:17:16Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1069,12 +1069,12 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fg_readout_M1_a | finegrid | completed | 2679905 | 1 / 0 | 2026-12-05T07:14:55Z | 2026-12-05T07:45:05Z |  |
 | fcd3_forecast_d3_2026120506 | forecast_d3 | completed | 2680517 | 8 / 0 | 2026-12-05T08:15:25Z | 2026-12-05T09:45:50Z |  |
 | fcd3_forecast_d3_2026120506_post | forecast_d3 | completed | 2680518 | 8 / 0 | 2026-12-05T08:15:25Z | 2026-12-05T11:46:33Z |  |
-| fg_L1_0p5m_solve | run_storm | running | 2680519 | 0 / 0 | 2026-12-05T08:15:25Z |  |  |
+| fg_L1_0p5m_solve | run_storm | failed | 2680519 | 0 / 1 | 2026-12-05T08:15:25Z | 2026-12-05T15:17:16Z | log: logs/fg_L1_0p5m_solve.txt |
 | fg_L1_0p5m_post | run_storm | pending | 2680520 | 0 / 0 | 2026-12-05T08:15:25Z |  |  |
 | fg_L2_0p5m_solve | run_storm | failed | 2680521 | 0 / 1 | 2026-12-05T08:15:25Z | 2026-12-05T09:45:50Z | log: logs/fg_L2_0p5m_solve.txt |
 | fg_L2_0p5m_post | run_storm | pending | 2680522 | 0 / 0 | 2026-12-05T08:15:25Z |  |  |
-| fg_W1_0p5m_solve | run_storm | running | 2680523 | 0 / 0 | 2026-12-05T08:15:25Z |  |  |
-| fg_W1_0p5m_post | run_storm | pending | 2680524 | 0 / 0 | 2026-12-05T08:15:25Z |  |  |
+| fg_W1_0p5m_solve | run_storm | completed | 2680523 | 1 / 0 | 2026-12-05T08:15:25Z | 2026-12-05T15:17:16Z |  |
+| fg_W1_0p5m_post | run_storm | running | 2680524 | 0 / 0 | 2026-12-05T08:15:25Z |  |  |
 | fg_M1_0p5m_solve | run_storm | completed | 2680525 | 1 / 0 | 2026-12-05T08:15:25Z | 2026-12-05T14:17:16Z |  |
 | fg_M1_0p5m_post | run_storm | completed | 2680526 | 1 / 0 | 2026-12-05T08:15:25Z | 2026-12-05T14:47:13Z |  |
 | fg_readout_L1_b | finegrid | completed | 2680527 | 1 / 0 | 2026-12-05T08:15:25Z | 2026-12-05T08:45:27Z |  |
@@ -1087,5 +1087,5 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fg_readout_L2_c | finegrid | pending | 2681622 | 0 / 0 | 2026-12-05T11:16:32Z |  |  |
 | fg_readout_W1_c | finegrid | pending | 2681623 | 0 / 0 | 2026-12-05T11:16:32Z |  |  |
 | fg_readout_M1_c | finegrid | completed | 2681624 | 1 / 0 | 2026-12-05T11:16:32Z | 2026-12-05T14:47:13Z |  |
-| fcd3_forecast_d3_2026120512 | forecast_d3 | running | 2682284 | 2 / 0 | 2026-12-05T13:46:59Z |  |  |
+| fcd3_forecast_d3_2026120512 | forecast_d3 | running | 2682284 | 6 / 0 | 2026-12-05T13:46:59Z |  |  |
 | fcd3_forecast_d3_2026120512_post | forecast_d3 | running | 2682285 | 0 / 0 | 2026-12-05T13:46:59Z |  |  |

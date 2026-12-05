@@ -1,0 +1,26 @@
+== roadflood_2680519.out
+09:04:27 par: DEMfile dem.asc | resroot res | dirroot results | sim_time 129600 | initial_tstep 1 | massint 300 | saveint 1800 | fpfric 0.08 | acceleration | cuda | manningfile n.asc | dynamicrainfile rain.nc | bcifile run.bci | startfile start.wd | bdyfile run.bdy | qoutput | hazard
+Traceback (most recent call last):
+  File "~/mass-flood-watch/sim/colab/w9_lisflood.py", line 2011, in <module>
+    print(f'SELFTEST PASSED ({len(ok)} checks)')
+          ^^^^^^
+  File "~/mass-flood-watch/sim/colab/w9_lisflood.py", line 1611, in main
+    scale=(scale if abs(scale - 1) > 0.2 else 1.0), start=start, log=log)
+^^^^^^^^^^^^^^^^^^^^
+  File "~/mass-flood-watch/sim/colab/w9_lisflood.py", line 692, in run_lisflood
+    
+  File "~/envs/roadflood/lib/python3.11/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/envs/roadflood/lib/python3.11/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/envs/roadflood/lib/python3.11/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "~/envs/roadflood/lib/python3.11/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['~/scratch/lisflood/build_cuda/lisflood', '-v', 'run.par']' timed out after 21600 seconds
+
+real	366m29.856s
+user	378m13.598s
+sys	4m35.863s

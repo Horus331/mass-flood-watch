@@ -39587,7 +39587,7 @@
    "finished": "2026-12-05T11:46:33Z"
   },
   "fg_L1_0p5m_solve": {
-   "status": "running",
+   "status": "failed",
    "slurm_id": "2680519",
    "kind": "run_storm",
    "env": {
@@ -39627,12 +39627,17 @@
    "at": "2026-12-05T08:15:25Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "FAILED",
     "tasks": 1,
     "done": 0,
-    "failed": 0,
-    "elapsed": "05:49:17"
-   }
+    "failed": 1,
+    "elapsed": "06:06:33"
+   },
+   "finished": "2026-12-05T15:17:16Z",
+   "log_checked": true,
+   "why": [
+    "log: logs/fg_L1_0p5m_solve.txt"
+   ]
   },
   "fg_L1_0p5m_post": {
    "status": "pending",
@@ -39776,7 +39781,7 @@
    }
   },
   "fg_W1_0p5m_solve": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2680523",
    "kind": "run_storm",
    "env": {
@@ -39816,15 +39821,16 @@
    "at": "2026-12-05T08:15:25Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "05:24:07"
-   }
+    "elapsed": "05:38:14"
+   },
+   "finished": "2026-12-05T15:17:16Z"
   },
   "fg_W1_0p5m_post": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2680524",
    "kind": "run_storm",
    "env": {
@@ -39864,11 +39870,11 @@
    "at": "2026-12-05T08:15:25Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "RUNNING",
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:15:38"
    }
   },
   "fg_M1_0p5m_solve": {
@@ -40116,7 +40122,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "01:38:56"
+    "elapsed": "02:08:59"
    }
   },
   "fg_L2_0p5m_r2_post": {
@@ -40298,9 +40304,9 @@
    "slurm": {
     "state": "RUNNING",
     "tasks": 8,
-    "done": 2,
+    "done": 6,
     "failed": 0,
-    "elapsed": "00:37:08"
+    "elapsed": "00:38:10"
    }
   },
   "fcd3_forecast_d3_2026120512_post": {
@@ -40329,13 +40335,13 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 3,
+    "tasks": 7,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:20:11"
+    "elapsed": "00:50:14"
    }
   }
  },
- "updated": "2026-12-05T14:47:13Z",
+ "updated": "2026-12-05T15:17:16Z",
  "paused": false
 }
