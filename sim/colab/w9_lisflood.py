@@ -285,8 +285,13 @@ def write_rain_nc(path, rain_mm, x0, y0, res, times_h, flip_y=False, flip_x=Fals
     t = f.createVariable('time', 'f8', ('time',)); t.standard_name = 'time'; t.long_name = 'time'; t.units = 'hours'; t.axis = 'T'
     y = f.createVariable('y', 'f8', ('y',)); y.standard_name = 'projection_y_coordinate'; y.long_name = 'y-coordinate in cartesian system'; y.units = 'm'; y.axis = 'Y'
     x = f.createVariable('x', 'f8', ('x',)); x.standard_name = 'projection_x_coordinate'; x.long_name = 'x-coordinate in cartesian system'; x.units = 'm'; x.axis = 'X'
+    # CDF-2 (64-bit offset) allows a fixed-size variable of 4 GiB or more only as the LAST variable (sub-metre grids, e.g. 0.5 m over
+    # ~3.8 x 2.8 km x 37 records = 6.3 GB, failed with "Operation not allowed in define mode"). Only then is the total defined first;
+    # smaller files keep the old order byte for byte. Readers look both variables up by name; time/y/x stay ids 0-2.
+    big = nt * ny * nx * 4 >= 2**32 - 4
+    if big: tot = f.createVariable('total_rainfall_depth', 'f4', ('y', 'x'), fill_value=np.float32(-999.0))
     v = f.createVariable('rainfall_depth', 'f4', ('time', 'y', 'x'), fill_value=np.float32(-999.0)); v.units = 'mm'
-    tot = f.createVariable('total_rainfall_depth', 'f4', ('y', 'x'), fill_value=np.float32(-999.0))
+    if not big: tot = f.createVariable('total_rainfall_depth', 'f4', ('y', 'x'), fill_value=np.float32(-999.0))
     y[:] = y0 + (ny - np.arange(ny) - 0.5) * res; x[:] = x0 + (np.arange(nx) + 0.5) * res
     t[:] = np.asarray(times_h, np.float64); v[:] = r; tot[:] = r.sum(axis=0)
     f.close()
