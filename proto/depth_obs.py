@@ -62,15 +62,19 @@ def label_rows():
 
 
 MEMA = [  # MEMA DR-4780 records (claude/model_colab/data/mema_dr4780_sites_2026-12-04.csv), rows that describe the water, Sept 2023
-    ('MEMA-01', 'Route 2 at Route 12 interchange (Exit 99), Leominster', None, None, 'Several feet of water on Route 2; pumping (MassDOT D3 IDA)'),
+    ('MEMA-01', 'Route 2 at Route 12 interchange (Exit 99), Leominster', -71.76122, 42.54639, 'Several feet of water on Route 2; pumping (MassDOT D3 IDA)'),
     ('MEMA-02', '197 Upper North Row Rd, Sterling', -71.77880, 42.47698, 'Culvert overtopped the road; washout on downstream side (Sterling IDA + FEMA write-up)'),
-    ('MEMA-03', 'Kingman Dr bridge over Fall Brook (L-08-036), Leominster', None, None, 'Water overtopped; railing and headwall damage (MassDOT D3 IDA)'),
+    ('MEMA-03', 'Kingman Dr bridge over Fall Brook (L-08-036), Leominster', -71.77609, 42.52815, 'Water overtopped; railing and headwall damage (MassDOT D3 IDA)'),
     ('MEMA-04', '283 Redemption Rock Trail access road, Sterling', -71.81444, 42.44126, 'East Wachusett Brook overtopped the access road (Sterling IDA)'),
-    ('MEMA-05', 'Exchange St bridge over Monoosnoc Brook (L-08-034), Leominster', None, None, 'Severe scour; bridge closed (MassDOT D3 IDA); see L046 for overtopping'),
+    ('MEMA-05', 'Exchange St bridge over Monoosnoc Brook (L-08-034), Leominster', -71.78195, 42.52889, 'Severe scour; bridge closed (MassDOT D3 IDA); see L046 for overtopping'),
     ('MEMA-06', 'Route 13 (Main St) Mead St to Hamilton St, Leominster', None, None, 'Water flowed along Route 13 for several days (MassDOT D3 IDA)'),
     ('MEMA-07', 'Rte 113 culvert (Unkety Brook), Pepperell', -71.532658, 42.669063, 'Undersized culvert backwater; water breached roadway (Pepperell PDA email)'),
     ('MEMA-08', 'Rte 2 WB at Jackson Rd, Harvard', None, None, 'Route 2 WB flooded; MassDOT pumped (MassDOT D3 IDA)'),
 ]
+
+
+LOC = {'MEMA-01': 'from L009 (same place, wx1box report)', 'MEMA-03': 'NBI L080366RJ (docs/network/nbi_ma.json)', 'MEMA-05': 'from L046 (same bridge)',
+       'MEMA-02': 'exact (town record)', 'MEMA-04': 'exact (town record)', 'MEMA-07': 'exact (town record)'}
 
 
 def mema_rows():
@@ -78,7 +82,7 @@ def mema_rows():
     for i, place, lo_, la_, txt in MEMA:
         rule, lo, hi = bound(txt)
         if i == 'MEMA-05': rule, lo, hi = 'S', None, None   # scour, not a water level
-        out.append(dict(id=i, storm='sep2023', place=place, lon=lo_, lat=la_, coord='exact' if lo_ else 'to locate', observed=txt, rule=rule,
+        out.append(dict(id=i, storm='sep2023', place=place, lon=lo_, lat=la_, coord=LOC.get(i, 'exact' if lo_ else 'to locate'), observed=txt, rule=rule,
                         depth_lo_m=lo, depth_hi_m=hi, quality='B', source='MEMA DR-4780 records (claude/model_colab/data/mema_dr4780_sites_2026-12-04.csv)'))
     return out
 

@@ -44,11 +44,11 @@ Quality: A = official observer or agency with a number (incl. USGS); B = named a
 | W002 | aug2021 | Route 20, Worcester | a portion of Route 20 at Grafton Street was shut down for hours after four cars became submerged in water | R | ≥ 0.50 | B | exact |
 | W013 | aug2021 | Route 12 (Main Street), Oxford | drivers were urged to avoid the area of the police station | S |  | B | town |
 | W101 | aug2021 | Sever Street, Worcester | a kayaker paddling down a flooded Seaver Street in Worcester | S |  | B | approx |
-| MEMA-01 | sep2023 | Route 2 at Route 12 interchange (Exit 99), Leominster | Several feet of water on Route 2; pumping (MassDOT D3 IDA) | R | ≥ 0.60 | B | to locate |
+| MEMA-01 | sep2023 | Route 2 at Route 12 interchange (Exit 99), Leominster | Several feet of water on Route 2; pumping (MassDOT D3 IDA) | R | ≥ 0.60 | B | from L009 (same place, wx1box report) |
 | MEMA-02 | sep2023 | 197 Upper North Row Rd, Sterling | Culvert overtopped the road; washout on downstream side (Sterling IDA + FEMA write-up) | O | > 0 over crest | B | exact |
-| MEMA-03 | sep2023 | Kingman Dr bridge over Fall Brook (L-08-036), Leominster | Water overtopped; railing and headwall damage (MassDOT D3 IDA) | O | > 0 over crest | B | to locate |
+| MEMA-03 | sep2023 | Kingman Dr bridge over Fall Brook (L-08-036), Leominster | Water overtopped; railing and headwall damage (MassDOT D3 IDA) | O | > 0 over crest | B | NBI L080366RJ (docs/network/nbi_ma.json) |
 | MEMA-04 | sep2023 | 283 Redemption Rock Trail access road, Sterling | East Wachusett Brook overtopped the access road (Sterling IDA) | O | > 0 over crest | B | exact |
-| MEMA-05 | sep2023 | Exchange St bridge over Monoosnoc Brook (L-08-034), Leominster | Severe scour; bridge closed (MassDOT D3 IDA); see L046 for overtopping | S |  | B | to locate |
+| MEMA-05 | sep2023 | Exchange St bridge over Monoosnoc Brook (L-08-034), Leominster | Severe scour; bridge closed (MassDOT D3 IDA); see L046 for overtopping | S |  | B | from L046 (same bridge) |
 | MEMA-06 | sep2023 | Route 13 (Main St) Mead St to Hamilton St, Leominster | Water flowed along Route 13 for several days (MassDOT D3 IDA) | S |  | B | to locate |
 | MEMA-07 | sep2023 | Rte 113 culvert (Unkety Brook), Pepperell | Undersized culvert backwater; water breached roadway (Pepperell PDA email) | O | > 0 over crest | B | exact |
 | MEMA-08 | sep2023 | Rte 2 WB at Jackson Rd, Harvard | Route 2 WB flooded; MassDOT pumped (MassDOT D3 IDA) | S |  | B | to locate |
@@ -86,7 +86,7 @@ Quality: A = official observer or agency with a number (incl. USGS); B = named a
 - **Lunenburg PDA (11 Sep 2023; dimensions, 47 photos, private papers repo):** washout sizes, not water depth; a photo review for water lines is possible later.
 - **SeeClickFix and crash-water records for these storms:** no wording about water depth.
 - **Pepperell Rte 113 (MEMA-07):** in the table, but Pepperell is outside the Sept 2023 District run box (checked at comparison time).
-- **MEMA rows without coordinates** (MEMA-01, -03, -05, -06, -08) are located from the road name before the comparison, and the locating is recorded.
+- **MEMA rows located after the first readout (5 Dec, by fixed sources, no model look):** MEMA-01 at the L009 point (same interchange), MEMA-03 at the NBI record of bridge L-08-036, MEMA-05 at the L046 point (same bridge). MEMA-06 (Route 13, a stretch) and MEMA-08 (Harvard) stay unlocated; both are states without a depth bound.
 - **TrafficLand camera archive:** not received yet; it would add timed water levels.
 
 ## Next
