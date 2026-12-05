@@ -1,53 +1,53 @@
 {
- "made": "2026-12-05T04:20Z",
+ "made": "2026-12-05T05:31Z",
  "made_by": "proto/live_feeds.py run",
  "doc": "docs/proto/live/LIVE_FEEDS.md",
  "feeds": {
   "rain": {
    "state": "ok",
-   "last_success": "2026-12-05T04:20Z",
-   "last_attempt": "2026-12-05T04:20Z",
-   "seconds": 7.2,
+   "last_success": "2026-12-05T05:31Z",
+   "last_attempt": "2026-12-05T05:31Z",
+   "seconds": 3.4,
    "error": null,
    "file": "rain.json"
   },
   "nowcast": {
    "state": "ok",
-   "last_success": "2026-12-05T04:20Z",
-   "last_attempt": "2026-12-05T04:20Z",
-   "seconds": 5.5,
+   "last_success": "2026-12-05T05:31Z",
+   "last_attempt": "2026-12-05T05:31Z",
+   "seconds": 3.1,
    "error": null,
    "file": "nowcast.json"
   },
   "flash": {
    "state": "ok",
-   "last_success": "2026-12-05T04:20Z",
-   "last_attempt": "2026-12-05T04:20Z",
-   "seconds": 5.6,
+   "last_success": "2026-12-05T05:31Z",
+   "last_attempt": "2026-12-05T05:31Z",
+   "seconds": 2.8,
    "error": null,
    "file": "flash.json"
   },
   "nwm": {
    "state": "ok",
-   "last_success": "2026-12-05T04:20Z",
-   "last_attempt": "2026-12-05T04:20Z",
-   "seconds": 49.6,
+   "last_success": "2026-12-05T05:31Z",
+   "last_attempt": "2026-12-05T05:31Z",
+   "seconds": 30.7,
    "error": null,
    "file": "nwm.json"
   },
   "snow": {
    "state": "ok",
-   "last_success": "2026-12-05T04:20Z",
-   "last_attempt": "2026-12-05T04:20Z",
-   "seconds": 1.6,
+   "last_success": "2026-12-05T05:31Z",
+   "last_attempt": "2026-12-05T05:31Z",
+   "seconds": 1.9,
    "error": null,
    "file": "snow.json"
   },
   "validation": {
    "state": "ok",
-   "last_success": "2026-12-05T04:20Z",
-   "last_attempt": "2026-12-05T04:20Z",
-   "seconds": 2.6,
+   "last_success": "2026-12-05T05:31Z",
+   "last_attempt": "2026-12-05T05:31Z",
+   "seconds": 3.1,
    "error": null,
    "file": "validation.json"
   },
@@ -67,10 +67,10 @@
   "nwm_exceed": [
    "u117001",
    "u119634",
-   "u52309",
    "u55268",
    "u63286",
    "u63516",
+   "u68105",
    "u75158"
   ],
   "snow": false
@@ -82,9 +82,34 @@
    "wet": []
   },
   "nowcast": {
-   "m1": 0,
-   "m2": 2,
-   "wet": []
+   "m1": 7,
+   "m2": 10,
+   "wet": [
+    "ASHBURNHAM",
+    "ASHBY",
+    "BOLTON",
+    "BOXBOROUGH",
+    "DUDLEY",
+    "GROTON",
+    "HARVARD",
+    "HOLDEN",
+    "HUBBARDSTON",
+    "LANCASTER",
+    "LEOMINSTER",
+    "LITTLETON",
+    "LUNENBURG",
+    "NORTH BROOKFIELD",
+    "OAKHAM",
+    "PRINCETON",
+    "RUTLAND",
+    "SHIRLEY",
+    "SOUTHBRIDGE",
+    "SPENCER",
+    "STERLING",
+    "STURBRIDGE",
+    "WESTFORD",
+    "WESTMINSTER"
+   ]
   },
   "flash": {
    "flagged": [],
@@ -95,13 +120,13 @@
    "exceed": [
     "u117001",
     "u119634",
-    "u52309",
     "u55268",
     "u63286",
     "u63516",
+    "u68105",
     "u75158"
    ],
-   "top": 3.8
+   "top": 4.0
   },
   "snow": {
    "date": "2026-12-04",
@@ -190,7 +215,7 @@
   }
  },
  "committed": {
-  "utc": "2026-12-05T04:20Z",
+  "utc": "2026-12-05T05:31Z",
   "reason": "alert change"
  }
 }
