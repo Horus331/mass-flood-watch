@@ -691,7 +691,9 @@ def build_lisflood(src, want_cuda):
     return attempt(False)
 
 
-def run_lisflood(exe, wd, par, timeout=6 * 3600):
+def run_lisflood(exe, wd, par, timeout=None):
+    # LF_SOLVE_TIMEOUT_H (opt-in; default 6 h as before): sub-metre fine-grid boxes need more than 6 h inside a 12 h Slurm slot.
+    if timeout is None: timeout = float(os.environ.get('LF_SOLVE_TIMEOUT_H') or 6) * 3600
     t = time.time()
     C = SnapshotCompactor(f'{wd}/results', int(os.environ.get('LF_COMPACT_THREADS', '4'))) if os.environ.get('LF_COMPACT', '0') == '1' and par == 'run.par' else None
     try: p = subprocess.run([exe, '-v', par], cwd=wd, capture_output=True, text=True, timeout=timeout)
