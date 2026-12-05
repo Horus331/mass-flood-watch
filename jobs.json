@@ -27415,6 +27415,51 @@
    "after": [
     "fg_M1_1m_solve"
    ]
+  },
+  {
+   "id": "fg_readout_L1_a",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "readout",
+    "BOXES": "L1",
+    "STORM": "sep2023",
+    "NAMES": "fg_sep2023_20m,fg_L1_10m,fg_L1_5m,fg_L1_2m"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:40:00"
+   },
+   "after": []
+  },
+  {
+   "id": "fg_readout_W1_a",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "readout",
+    "BOXES": "W1",
+    "STORM": "aug2021",
+    "NAMES": "fg_aug2021_20m,fg_W1_10m,fg_W1_5m,fg_W1_2m"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:40:00"
+   },
+   "after": []
+  },
+  {
+   "id": "fg_readout_M1_a",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "readout",
+    "BOXES": "M1",
+    "STORM": "aug2023b",
+    "NAMES": "fg_aug2023b_20m,fg_M1_10m,fg_M1_5m,fg_M1_2m"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:40:00"
+   },
+   "after": []
   }
  ],
  "cancel": [
