@@ -39631,7 +39631,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "04:49:03"
+    "elapsed": "05:19:20"
    }
   },
   "fg_L1_0p5m_post": {
@@ -39820,7 +39820,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "04:23:53"
+    "elapsed": "04:54:10"
    }
   },
   "fg_W1_0p5m_post": {
@@ -39872,7 +39872,7 @@
    }
   },
   "fg_M1_0p5m_solve": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2680525",
    "kind": "run_storm",
    "env": {
@@ -39912,15 +39912,16 @@
    "at": "2026-12-05T08:15:25Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "04:16:20"
-   }
+    "elapsed": "04:29:23"
+   },
+   "finished": "2026-12-05T14:17:16Z"
   },
   "fg_M1_0p5m_post": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2680526",
    "kind": "run_storm",
    "env": {
@@ -39960,11 +39961,11 @@
    "at": "2026-12-05T08:15:25Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "RUNNING",
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:16:50"
    }
   },
   "fg_readout_L1_b": {
@@ -40114,7 +40115,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:38:42"
+    "elapsed": "01:08:59"
    }
   },
   "fg_L2_0p5m_r2_post": {
@@ -40270,7 +40271,7 @@
    }
   },
   "fcd3_forecast_d3_2026120512": {
-   "status": "submitted",
+   "status": "running",
    "slurm_id": "2682284",
    "kind": "forecast_d3",
    "env": {
@@ -40291,10 +40292,17 @@
    },
    "after": [],
    "at": "2026-12-05T13:46:59Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 4,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:26:22"
+   }
   },
   "fcd3_forecast_d3_2026120512_post": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2682285",
    "kind": "forecast_d3",
    "env": {
@@ -40316,9 +40324,16 @@
     "fcd3_forecast_d3_2026120512"
    ],
    "at": "2026-12-05T13:46:59Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   }
  },
- "updated": "2026-12-05T13:46:59Z",
+ "updated": "2026-12-05T14:17:16Z",
  "paused": false
 }
