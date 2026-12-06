@@ -1,0 +1,181 @@
+{
+ "run": "run_sep2023_proto_fg_L2_1m",
+ "storm": "sep2023",
+ "res_m": 1.0,
+ "rc": {
+  "tol_m": 0.1,
+  "start_h": 4.0,
+  "min_len_m": 20.0,
+  "snapshots": 73,
+  "rain_onset_mm": 1.0,
+  "start_snapshot_h": 4.0,
+  "start_k": 8,
+  "cells_capped": 724529,
+  "cells_startup_wet_30cm": 13924,
+  "applied": "min(hmax, snapshot peak + tol) - start-up depth"
+ },
+ "rows": [
+  {
+   "id": "L005",
+   "rule": "R",
+   "lo": 0.6,
+   "hi": 0.8,
+   "result": "outside the run box"
+  },
+  {
+   "id": "L009",
+   "rule": "Q",
+   "lo": 0.91,
+   "hi": 0.91,
+   "result": "outside the run box"
+  },
+  {
+   "id": "L013",
+   "rule": "R",
+   "lo": 0.5,
+   "hi": null,
+   "result": "outside the run box"
+  },
+  {
+   "id": "L021",
+   "rule": "O",
+   "lo": 0.01,
+   "hi": null,
+   "result": "outside the run box"
+  },
+  {
+   "id": "L028",
+   "rule": "R",
+   "lo": 0.5,
+   "hi": null,
+   "result": "outside the run box"
+  },
+  {
+   "id": "L030",
+   "rule": "O",
+   "lo": 0.01,
+   "hi": null,
+   "result": "outside the run box"
+  },
+  {
+   "id": "L046",
+   "rule": "O",
+   "lo": 0.01,
+   "hi": null,
+   "result": "outside the run box"
+  },
+  {
+   "id": "C011",
+   "rule": "Q",
+   "lo": 1.22,
+   "hi": 1.83,
+   "result": "outside the run box"
+  },
+  {
+   "id": "C070",
+   "rule": "R",
+   "lo": 0.4,
+   "hi": 0.6,
+   "result": "outside the run box"
+  },
+  {
+   "id": "C079",
+   "rule": "S",
+   "lo": null,
+   "hi": null,
+   "result": "outside the run box"
+  },
+  {
+   "id": "C103",
+   "rule": "O",
+   "lo": 0.01,
+   "hi": null,
+   "result": "outside the run box"
+  },
+  {
+   "id": "C107",
+   "rule": "O",
+   "lo": 0.01,
+   "hi": null,
+   "result": "outside the run box"
+  },
+  {
+   "id": "C112",
+   "rule": "O",
+   "lo": 0.01,
+   "hi": null,
+   "result": "outside the run box"
+  },
+  {
+   "id": "C113",
+   "rule": "O",
+   "lo": 0.01,
+   "hi": null,
+   "result": "outside the run box"
+  },
+  {
+   "id": "C115",
+   "rule": "S",
+   "lo": null,
+   "hi": null,
+   "result": "outside the run box"
+  },
+  {
+   "id": "C121",
+   "rule": "Q",
+   "lo": 0.15,
+   "hi": 0.2,
+   "result": "outside the run box"
+  },
+  {
+   "id": "C122",
+   "rule": "Q",
+   "lo": 0.15,
+   "hi": 0.2,
+   "result": "outside the run box"
+  },
+  {
+   "id": "MEMA-01",
+   "rule": "R",
+   "lo": 0.6,
+   "hi": null,
+   "result": "outside the run box"
+  },
+  {
+   "id": "MEMA-02",
+   "rule": "O",
+   "lo": 0.01,
+   "hi": null,
+   "result": "outside the run box"
+  },
+  {
+   "id": "MEMA-03",
+   "rule": "O",
+   "lo": 0.01,
+   "hi": null,
+   "result": "outside the run box"
+  },
+  {
+   "id": "MEMA-04",
+   "rule": "O",
+   "lo": 0.01,
+   "hi": null,
+   "result": "outside the run box"
+  },
+  {
+   "id": "MEMA-05",
+   "rule": "S",
+   "lo": null,
+   "hi": null,
+   "result": "outside the run box"
+  },
+  {
+   "id": "MEMA-07",
+   "rule": "O",
+   "lo": 0.01,
+   "hi": null,
+   "result": "outside the run box"
+  }
+ ],
+ "note": "reporting only; Sept 2023 is the calibration storm"
+}
