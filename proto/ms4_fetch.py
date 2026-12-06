@@ -1,0 +1,71 @@
+"""P5 d-ms4 (data only): EPA Region 1 MS4 annual reports (MA 2016 small MS4 general permit) for the 73 District 3 towns.
+Tries the two public EPA URL patterns per town and report year, keeps the PDF text (gzip) and the catch-basin / outfall lines.
+No model use here: clogging enters only under P2 (SWMM_PLAN Amendment 2).
+
+    python proto/ms4_fetch.py --out docs/proto/obs/ms4
+"""
+import argparse, gzip, io, json, os, re, time
+
+# the 73 District 3 towns (proto/forecast.py d3_towns, listed here so the fetch needs no model imports)
+D3 = ['ASHBURNHAM', 'ASHBY', 'ASHLAND', 'AUBURN', 'BELLINGHAM', 'BERLIN', 'BLACKSTONE', 'BOLTON', 'BOXBOROUGH', 'BOYLSTON', 'BROOKFIELD', 'CHARLTON', 'CLINTON', 'DOUGLAS', 'DUDLEY', 'DUNSTABLE', 'EAST BROOKFIELD', 'FITCHBURG', 'FRAMINGHAM', 'FRANKLIN', 'GARDNER', 'GRAFTON', 'GROTON', 'HARVARD', 'HOLDEN', 'HOLLISTON', 'HOPEDALE', 'HOPKINTON', 'HUBBARDSTON', 'HUDSON', 'LANCASTER', 'LEICESTER', 'LEOMINSTER', 'LITTLETON', 'LUNENBURG', 'MARLBOROUGH', 'MAYNARD', 'MEDWAY', 'MENDON', 'MILFORD', 'MILLIS', 'MILLVILLE', 'NATICK', 'NORTH BROOKFIELD', 'NORTHBOROUGH', 'NORTHBRIDGE', 'OAKHAM', 'OXFORD', 'PAXTON', 'PEPPERELL', 'PRINCETON', 'RUTLAND', 'SHERBORN', 'SHIRLEY', 'SHREWSBURY', 'SOUTHBOROUGH', 'SOUTHBRIDGE', 'SPENCER', 'STERLING', 'STOW', 'STURBRIDGE', 'SUDBURY', 'SUTTON', 'TOWNSEND', 'UPTON', 'UXBRIDGE', 'WAYLAND', 'WEBSTER', 'WEST BOYLSTON', 'WESTBOROUGH', 'WESTFORD', 'WESTMINSTER', 'WORCESTER']
+YEARS = range(2019, 2026)          # AR19 .. AR25 (permit year ends 30 June)
+
+
+def urls(town, y):
+    yy = str(y)[2:]
+    t_title = '_'.join(w.capitalize() for w in town.split())
+    t_up = town.replace(' ', '_')
+    t_low = town.lower().replace(' ', '_')
+    base = f'https://www3.epa.gov/region1/npdes/stormwater/ma/reports/{y}'
+    out = [f'{base}/{t_title}_MA_AR{yy}.pdf', f'{base}/{t_up}_MA_AR{yy}.pdf', f'{base}/{t_title.replace("_", "")}_MA_AR{yy}.pdf',
+           f'https://www.epa.gov/system/files/documents/2026-04/{t_low}_ma_ar{yy}.pdf',
+           f'https://www.epa.gov/system/files/documents/2026-04/{t_low.replace("_", "-")}-ma-ar{yy}.pdf']
+    return list(dict.fromkeys(out))
+
+
+KEY = re.compile(r'catch\s*basin|outfall|street\s*sweep', re.I)
+
+
+def main():
+    import requests
+    from pypdf import PdfReader
+    ap = argparse.ArgumentParser(); ap.add_argument('--out', required=True); ap.add_argument('--towns', default='')
+    a = ap.parse_args(); os.makedirs(os.path.join(a.out, 'text'), exist_ok=True)
+    towns = list(D3)
+    if a.towns: towns = [t for t in towns if t in a.towns.upper().split(',')]
+    S = requests.Session(); index = []; status = {}
+    for town in towns:
+        for y in YEARS:
+            hit = None
+            for u in urls(town, y):
+                try:
+                    r = S.get(u, timeout=90)
+                except Exception as e:
+                    status[repr(e)[:40]] = status.get(repr(e)[:40], 0) + 1; continue
+                status[r.status_code] = status.get(r.status_code, 0) + 1
+                if r.status_code == 403:
+                    raise SystemExit(f'403 from {u}: stop (no workaround)')
+                if r.status_code == 200 and r.content[:4] == b'%PDF':
+                    hit = (u, r.content); break
+                time.sleep(0.3)
+            if not hit:
+                continue
+            u, b = hit
+            try:
+                txt = '\n'.join((p.extract_text() or '') for p in PdfReader(io.BytesIO(b)).pages)
+            except Exception as e:
+                txt = ''; print('pdf text failed', town, y, repr(e)[:80])
+            fn = f'{town.replace(" ", "_")}_AR{str(y)[2:]}.txt.gz'
+            with gzip.open(os.path.join(a.out, 'text', fn), 'wt') as f: f.write(txt)
+            lines = [l.strip() for l in txt.splitlines() if KEY.search(l)][:80]
+            index.append(dict(town=town, report_year=y, url=u, bytes=len(b), text=f'text/{fn}', n_chars=len(txt), key_lines=lines))
+            print(town, y, len(b), len(txt), len(lines), flush=True)
+    found = sorted({r['town'] for r in index})
+    json.dump(dict(source='EPA Region 1 MS4 annual reports (public)', years=list(YEARS), n_towns=len(towns), n_reports=len(index),
+                   towns_with_any=found, towns_without=[t for t in towns if t not in found], http_status=status, reports=index),
+              open(os.path.join(a.out, 'INDEX.json'), 'w'), indent=1)
+    print('reports', len(index), 'towns', len(found), 'status', status)
+
+
+if __name__ == '__main__':
+    main()
