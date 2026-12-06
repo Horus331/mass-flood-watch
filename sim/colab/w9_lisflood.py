@@ -870,6 +870,33 @@ def notch_outlet_path(Z0, rq, cq, ra, ca, ny, nx, nh=1):
     return paths[int(np.argmin(hi))]
 
 
+def raise_buildings(Z, B, BOX, RES, keep, h=10.0):
+    """P1.3 (opt-in LF_BUILDINGS): cells whose centre lies inside a building outline (MassGIS 2-D roof outlines, EPSG:26986; B = the
+    proto/finegrid_buildings.py file) are raised h m above the lidar so water goes round them (blocked cells; the outlines carry no heights).
+    Rain on a raised cell runs off it onto the ground beside it. Cells in `keep` (channels, open water, crossing notches) stay as they are.
+    Holes (courtyards) stay open. Returns (Z, mask, info)."""
+    from matplotlib.path import Path
+    x0, y0, x1, y1 = BOX; ny, nx = Z.shape; M = np.zeros((ny, nx), bool); n = used = 0; area = 0.0
+    for f in B.get('features', []):
+        rings = f.get('rings') or []
+        if not rings: continue
+        n += 1; O = np.asarray(rings[0], float)
+        if len(O) < 3 or O[:, 0].max() < x0 or O[:, 0].min() > x1 or O[:, 1].max() < y0 or O[:, 1].min() > y1: continue
+        c0 = max(0, int(np.floor((O[:, 0].min() - x0) / RES))); c1 = min(nx, int(np.ceil((O[:, 0].max() - x0) / RES)) + 1)
+        r0 = max(0, int(np.floor((y1 - O[:, 1].max()) / RES))); r1 = min(ny, int(np.ceil((y1 - O[:, 1].min()) / RES)) + 1)
+        if c0 >= c1 or r0 >= r1: continue
+        cx = x0 + (np.arange(c0, c1) + 0.5) * RES; cy = y1 - (np.arange(r0, r1) + 0.5) * RES
+        XX, YY = np.meshgrid(cx, cy); P = np.c_[XX.ravel(), YY.ravel()]
+        k = Path(O).contains_points(P)
+        for r in rings[1:]:
+            if len(r) >= 3: k &= ~Path(np.asarray(r, float)).contains_points(P)
+        M[r0:r1, c0:c1] |= k.reshape(XX.shape); used += 1
+        area += 0.5 * abs(np.dot(O[:-1, 0], O[1:, 1]) - np.dot(O[1:, 0], O[:-1, 1]))
+    kept = int((M & keep).sum()); M &= ~keep
+    Z = np.where(M, Z + h, Z).astype(np.float32)
+    return Z, M, dict(n=n, n_used=used, cells=int(M.sum()), kept_cells=kept, h_m=h, area_share=round(float((M.sum() + kept) * RES * RES / area), 3) if area else None)
+
+
 def open_crossings(Z, rows_x, xx, yy, BOX, RES, kw, sized=False, fix=None):
     """Open a 3x3-cell notch at every crossing in the box down to the lowest ground within kw cells (default), or sized to the surveyed culvert
     (sized_notch).  Returns (Z, NOV: Manning n of sized notches else nan, XG: one dict per opened crossing).
@@ -1198,6 +1225,14 @@ def build_inputs(BOX, RES, S, TOK):
                 + (f"; LF_NOTCH_FIX=1: levels from the un-notched DEM, {sum(1 for g in XG if g.get('outlet_cells'))} notches joined to their outlet ({sum(g.get('outlet_cells', 0) for g in XG)} cells)" if NFIX else ''))
         except Exception as e:
             log('crossing breach skipped:', repr(e)[:150])
+    BLDG = None
+    if os.environ.get('LF_BUILDINGS'):   # opt-in (P1.3, docs/proto/finegrid/PREREG_P13_BUILDINGS.md): building outlines as obstacles
+        fp = hf_hub_download(REPO, 'data/finegrid/' + os.environ['LF_BUILDINGS'][3:], repo_type='dataset', token=TOK) if os.environ['LF_BUILDINGS'].startswith('hf:') else os.environ['LF_BUILDINGS']
+        keep = water | chan | sea
+        for g in XG: keep[g['r0']:g['r1'], g['c0']:g['c1']] = True      # rivers, open water and crossing notches are never blocked
+        Z, BLDG, binfo = raise_buildings(Z, json.load(open(fp)), BOX, RES, keep, float(os.environ.get('LF_BUILDING_H', '10')))
+        log(f"LF_BUILDINGS: {binfo['cells']:,} cells raised {binfo['h_m']:g} m from {binfo['n_used']:,} of {binfo['n']:,} outlines "
+            f"({binfo['area_share']:.2f} of the outline area as whole cells; {binfo['kept_cells']:,} cells left open: river / water / notch)")
     DAMS = None
     if os.environ.get('LF_DAMS', '0') == '1':      # opt-in: dams / mill ponds / lake outlets hold their pool (sim/colab/lf_dams.py)
         if SGC: log('LF_DAMS skipped: not set up for the sub-grid channel model (LF_SGC=1)')
@@ -1222,10 +1257,11 @@ def build_inputs(BOX, RES, S, TOK):
         DOM = lf_domain.prepare(lf_domain.load(os.environ['LF_DOMAIN_FILE']), Z, BOX, RES, d4=os.environ.get('LF_BREACH_D4', '1') == '1', log=log)
         Z = np.where(DOM['mask'], Z, lf_domain.WALL).astype(np.float32)
     carved = np.zeros((ny, nx), bool)
+    _bprot = lambda P_, B_: P_ if B_ is None else (B_ if P_ is None else (P_ | B_))     # LF_BUILDINGS: breaching never cuts a building
     if os.environ.get('LF_BREACH_DEPRESSIONS', '1') == '1':
         t_ = time.time(); mcc = os.environ.get('LF_BREACH_CHAN_MAX')
         D4 = os.environ.get('LF_BREACH_D4', '1') == '1'     # carve 4-connected outlets (the solver's face fluxes; default since 22 Oct 2026); LF_BREACH_D4=0 restores the old 8-connected carving
-        Z, carved, st_ = breach_depressions(Z, float(os.environ.get('LF_BREACH_MAX', '4')), chan if mcc else None, float(mcc) if mcc else None, d4=D4, protect=(DAMS['protect'] | XPROT) if (DAMS and XPROT is not None) else DAMS['protect'] if DAMS else XPROT)
+        Z, carved, st_ = breach_depressions(Z, float(os.environ.get('LF_BREACH_MAX', '4')), chan if mcc else None, float(mcc) if mcc else None, d4=D4, protect=_bprot((DAMS['protect'] | XPROT) if (DAMS and XPROT is not None) else DAMS['protect'] if DAMS else XPROT, BLDG))
         log(f'depressions ({"4" if D4 else "8"}-connected): {st_["cells"]:,} cells carved (mean {st_["mean_cut_m"]} m, max {st_["max_cut_m"]} m), {st_["kept_deep"]} basins deeper than the cap kept'
             + (f', {st_["chan_deep_cut"]} channel pits cut deeper than the cap (LF_BREACH_CHAN_MAX={mcc})' if mcc else '') + f', {time.time() - t_:.0f}s')
     loss = None
@@ -1363,7 +1399,7 @@ def build_inputs(BOX, RES, S, TOK):
         cnt_ = {}
         for v_ in PRODUCTS.values(): cnt_[v_] = cnt_.get(v_, 0) + 1
         log(f'MRMS products (hours): {cnt_}')
-    return dict(Z=Z, sea=sea, water=water, chan=chan, burn=burn, IMP=IMP, CN=CNG, RAIN=RAIN, rain_total=tot, missing=MISSING, rain_products=PRODUCTS, phase=PHASE, ny=ny, nx=nx, RAIN_OBS=RAIN_OBS, carved=carved, CW=CW, CD=CD, SGC=SGC,
+    return dict(BLDG=BLDG, Z=Z, sea=sea, water=water, chan=chan, burn=burn, IMP=IMP, CN=CNG, RAIN=RAIN, rain_total=tot, missing=MISSING, rain_products=PRODUCTS, phase=PHASE, ny=ny, nx=nx, RAIN_OBS=RAIN_OBS, carved=carved, CW=CW, CD=CD, SGC=SGC,
                 NOV=NOV, XG=XG, Z_RAW=Z_RAW, ZMAX10=ZMAX10, DAMS=DAMS, DOM=DOM, SUB=SUB, GAUGE=GAUGE)
 
 
@@ -1719,6 +1755,7 @@ def main():
                 log(f'frames_cm.npz write failed ({e_}); retry {_try + 1} of 5 in 30 s'); time.sleep(30)
         else: raise RuntimeError('frames_cm.npz could not be written (EAGAIN 5 times)')
     np.save(f'{OUT}/watermask.npy', (I['water'] | I['chan'] | I['carved']).astype(np.uint8))
+    if I.get('BLDG') is not None: np.save(f'{OUT}/buildings.npy', I['BLDG'].astype(np.uint8))
     np.savez_compressed(f'{OUT}/z_raw.npz', z_raw=I['Z_RAW'], z_raw_max10=I['ZMAX10'],
                         note='lidar DEM at RES before channel burn / crossing notches / depression breaching (m); z_raw_max10 = highest 10 m cell in each cell')
     if VEL is not None: np.savez_compressed(f'{OUT}/vel_max.npz', **VEL)
