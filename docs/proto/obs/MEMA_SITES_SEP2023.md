@@ -1,7 +1,7 @@
 # MEMA DR-4780 located road sites vs the Sept 2023 District run (descriptive, reporting only)
 
 Sept 2023 is the flood model's **calibration storm**, so this is not a test. Run: District 3 T2 run of 11 Sep 2023 (deployed settings);
-depth = the segment's closure depth at the peak (second-deepest road point), closure at ≥ 0.30 m. Sites: MEMA records reply (4 Dec 2026),
+depth = the segment's peak depth as exported from that run (`depth_sep2023_d3_t2.csv`, the Paper 2 depth covariate); the closure bar is 0.30 m. Sites: MEMA records reply (4 Dec 2026),
 rows with coordinates; matched to the nearest District 3 graph segment.
 
 | Town | Site (MEMA) | Damage | Nearest segment (distance) | Model peak depth |
