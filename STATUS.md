@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-05T23:48:15Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-06T00:18:10Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1092,8 +1092,8 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fg_L1_0p5m_r2_solve | run_storm | completed | 2682994 | 1 / 0 | 2026-12-05T16:17:23Z | 2026-12-05T23:48:15Z |  |
 | fg_L1_0p5m_r2_post | run_storm | running | 2682995 | 0 / 0 | 2026-12-05T16:17:23Z |  |  |
 | fg_readout_L1_d | finegrid | pending | 2682996 | 0 / 0 | 2026-12-05T16:17:23Z |  |  |
-| fg_L2_0p5m_r3_solve | run_storm | running | 2682997 | 0 / 0 | 2026-12-05T16:17:23Z |  |  |
-| fg_L2_0p5m_r3_post | run_storm | pending | 2682998 | 0 / 0 | 2026-12-05T16:17:23Z |  |  |
+| fg_L2_0p5m_r3_solve | run_storm | completed | 2682997 | 1 / 0 | 2026-12-05T16:17:23Z | 2026-12-06T00:18:10Z |  |
+| fg_L2_0p5m_r3_post | run_storm | running | 2682998 | 0 / 0 | 2026-12-05T16:17:23Z |  |  |
 | fg_readout_L2_d | finegrid | pending | 2682999 | 0 / 0 | 2026-12-05T16:17:23Z |  |  |
 | fg_M1_mg1m_solve | run_storm | completed | 2683632 | 1 / 0 | 2026-12-05T18:17:43Z | 2026-12-05T18:47:39Z |  |
 | fg_M1_mg1m_post | run_storm | completed | 2683633 | 1 / 0 | 2026-12-05T18:17:43Z | 2026-12-05T18:47:39Z |  |
