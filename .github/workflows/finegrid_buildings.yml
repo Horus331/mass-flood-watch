@@ -1,0 +1,30 @@
+name: P5 d-buildings (MassGIS building outlines in the P1 run boxes + OSM comparison; data only)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy requests shapely pyproj huggingface_hub
+      - run: python proto/finegrid_buildings.py fetch --out $RUNNER_TEMP/b
+      - name: upload the outlines to HF data/finegrid/buildings (data only)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          HfApi(token=os.environ['HF_TOKEN']).upload_folder(folder_path=os.path.join(os.environ['RUNNER_TEMP'], 'b'), path_in_repo='data/finegrid/buildings',
+              repo_id='mohabeldokla/mass-flood-watch-tiles', repo_type='dataset', allow_patterns=['*.json'], commit_message='P5 d-buildings: MassGIS + OSM outlines in the P1 run boxes')
+          PY
+      - name: commit the comparison only (mixed reset, never --soft)
+        run: |
+          git config user.name 'Mohab Eldokla'; git config user.email 'Horus331@users.noreply.github.com'
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main && mkdir -p docs/proto/finegrid/inputs && cp $RUNNER_TEMP/b/buildings_compare.json docs/proto/finegrid/inputs/ &&
+            git add docs/proto/finegrid/inputs/buildings_compare.json && git commit -qm "P5 d-buildings: MassGIS vs OSM building outlines in the P1 run boxes" && git push -q origin HEAD:main && break; sleep $((i * 7))
+          done
