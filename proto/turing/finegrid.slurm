@@ -2,6 +2,7 @@
 # P1 fine-grid benchmark helpers (docs/proto/finegrid/PREREG.md Amendment 1); no model run here.
 #   STEP=inflows BOXES=L1,L2 COARSE=fg_sep2023_20m STORM=sep2023 : entry flows from the 20 m District run -> ~/scratch/finegrid/<box>_inflows.json
 #   STEP=readout BOXES=L1 STORM=sep2023 NAMES=fg_sep2023_20m,fg_L1_10m,... : convergence table -> results/finegrid/L1_readout.json
+#   STEP=diag05 BOXES=L2 STORM=sep2023 NAMES=fg_L2_1m,fg_L2_0p5m : where/why 0.5 m closes more -> results/finegrid/L2_diag05.json
 #   queue: {"id": "fg_inflows_sep2023", "kind": "finegrid", "env": {"STEP": "inflows", "BOXES": "L1,L2", "COARSE": "fg_sep2023_20m", "STORM": "sep2023"}}
 #SBATCH -J finegrid
 #SBATCH -p short
@@ -35,5 +36,11 @@ case "${STEP:-}" in
       python proto/depth_obs.py compare --run-dir $LF_WORK/run_${STORM}_proto_${N}/out --storm $STORM --out results/finegrid/depthobs_${N}.json || true
     done
     PUBLISH_SLIM=1 bash proto/turing/publish.sh finegrid || true ;;
-  *) echo "STEP must be inflows, readout or depthobs"; exit 2 ;;
+  diag05)    # RESULT_P1 §3 diagnostic of the 1 m -> 0.5 m step (reporting only): NAMES=<1 m run>,<0.5 m run>
+    [[ "${NAMES:-}" =~ ^[A-Za-z0-9_]+,[A-Za-z0-9_]+$ ]] || { echo "NAMES: <1 m run>,<0.5 m run>"; exit 2; }
+    for B in ${BOXES//,/ }; do
+      python proto/finegrid_diag05.py --box $B --storm $STORM --a ${NAMES%%,*} --b ${NAMES##*,} --out results/finegrid/${B}_diag05.json || true
+    done
+    PUBLISH_SLIM=1 bash proto/turing/publish.sh finegrid || true ;;
+  *) echo "STEP must be inflows, readout, depthobs or diag05"; exit 2 ;;
 esac
