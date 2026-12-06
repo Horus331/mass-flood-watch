@@ -1,53 +1,53 @@
 {
- "made": "2026-12-06T02:12Z",
+ "made": "2026-12-06T03:08Z",
  "made_by": "proto/live_feeds.py run",
  "doc": "docs/proto/live/LIVE_FEEDS.md",
  "feeds": {
   "rain": {
    "state": "ok",
-   "last_success": "2026-12-06T02:12Z",
-   "last_attempt": "2026-12-06T02:12Z",
-   "seconds": 3.5,
+   "last_success": "2026-12-06T03:08Z",
+   "last_attempt": "2026-12-06T03:08Z",
+   "seconds": 7.4,
    "error": null,
    "file": "rain.json"
   },
   "nowcast": {
    "state": "ok",
-   "last_success": "2026-12-06T02:12Z",
-   "last_attempt": "2026-12-06T02:12Z",
-   "seconds": 1.9,
+   "last_success": "2026-12-06T03:08Z",
+   "last_attempt": "2026-12-06T03:08Z",
+   "seconds": 3.8,
    "error": null,
    "file": "nowcast.json"
   },
   "flash": {
    "state": "ok",
-   "last_success": "2026-12-06T02:12Z",
-   "last_attempt": "2026-12-06T02:12Z",
-   "seconds": 2.9,
+   "last_success": "2026-12-06T03:08Z",
+   "last_attempt": "2026-12-06T03:08Z",
+   "seconds": 5.7,
    "error": null,
    "file": "flash.json"
   },
   "nwm": {
    "state": "ok",
-   "last_success": "2026-12-06T02:12Z",
-   "last_attempt": "2026-12-06T02:12Z",
-   "seconds": 31.6,
+   "last_success": "2026-12-06T03:08Z",
+   "last_attempt": "2026-12-06T03:08Z",
+   "seconds": 47.0,
    "error": null,
    "file": "nwm.json"
   },
   "snow": {
    "state": "ok",
-   "last_success": "2026-12-06T02:12Z",
-   "last_attempt": "2026-12-06T02:12Z",
-   "seconds": 2.0,
+   "last_success": "2026-12-06T03:08Z",
+   "last_attempt": "2026-12-06T03:08Z",
+   "seconds": 1.6,
    "error": null,
    "file": "snow.json"
   },
   "validation": {
    "state": "ok",
-   "last_success": "2026-12-06T02:12Z",
-   "last_attempt": "2026-12-06T02:12Z",
-   "seconds": 1.6,
+   "last_success": "2026-12-06T03:08Z",
+   "last_attempt": "2026-12-06T03:08Z",
+   "seconds": 1.7,
    "error": null,
    "file": "validation.json"
   },
@@ -67,15 +67,14 @@
   "nwm_exceed": [
    "u117001",
    "u119634",
-   "u55268",
-   "u63286"
+   "u55268"
   ],
   "snow": false
  },
  "material": {
   "rain": {
    "m1": 0,
-   "m3": 1,
+   "m3": 0,
    "wet": []
   },
   "nowcast": {
@@ -92,8 +91,7 @@
    "exceed": [
     "u117001",
     "u119634",
-    "u55268",
-    "u63286"
+    "u55268"
    ],
    "top": 2.5
   },
@@ -177,7 +175,7 @@
   }
  },
  "committed": {
-  "utc": "2026-12-06T02:12Z",
-  "reason": "material change, last commit 3.8 h ago"
+  "utc": "2026-12-06T03:08Z",
+  "reason": "alert change"
  }
 }
