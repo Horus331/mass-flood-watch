@@ -41373,10 +41373,63 @@
     "tasks": 8,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:49:41"
+    "elapsed": "01:19:50"
    }
+  },
+  "probe_d3_10m_sep2023_solve": {
+   "status": "submitted",
+   "slurm_id": "2692838",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "10",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "LF_SOLVE_TIMEOUT_H": "11.5",
+    "NAME": "probe_d3_10m_sep2023",
+    "STORM": "sep2023",
+    "HOURS": "36",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100",
+    "time": "12:00:00",
+    "mem": "240G"
+   },
+   "after": [],
+   "at": "2026-12-06T21:50:34Z",
+   "error": null
+  },
+  "diag_probe_d3_10m": {
+   "status": "submitted",
+   "slurm_id": "2692839",
+   "kind": "diag",
+   "env": {
+    "JOBS": "probe_d3_10m_sep2023_solve",
+    "WORKDIRS": "run_sep2023_proto_probe_d3_10m_sep2023/out",
+    "TAIL": "60"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:20:00"
+   },
+   "after": [
+    "probe_d3_10m_sep2023_solve"
+   ],
+   "at": "2026-12-06T21:50:34Z",
+   "error": null
   }
  },
- "updated": "2026-12-06T21:20:25Z",
+ "updated": "2026-12-06T21:50:34Z",
  "paused": false
 }
