@@ -1,0 +1,16 @@
+name: P5 d-greenampt (SSURGO Green-Ampt parameters for District 3; data only)
+on:
+  workflow_dispatch:
+jobs:
+  ga:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q requests numpy shapely rasterio pyproj huggingface_hub
+      - env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python sim/soils_ga.py
