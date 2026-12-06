@@ -40,6 +40,9 @@ A per-mechanism table: what each group changed in S, F and depth, and why it was
 
 1. **Held-out at the fine grid needs production boxes (P1.4).** The held-out sites are spread over District 3; running g around
    each one means fine boxes around 29 + 98 sites (or the District at g, which at 10 m is ~4× the 20 m cells). The compute
-   plan and box layout must be fixed before freezing.
+   plan and box layout must be fixed before freezing. Estimate from the P1 timings (not measured): the whole District 3 at 20 m
+   solves in 4–7 min on an A100 (17.6 M cells); at 10 m (70 M cells, half the time step) roughly 8× that, ~30–60 min per storm,
+   so H1 + H2 at 10 m as whole-District runs looks feasible on free A100s. A timing probe (whole District 3 at 10 m on the
+   calibration storm, solve only, no scoring) was queued on 6 Dec to measure it.
 2. Whether the Marlborough sites, now development data, may still count in S (yes in this draft).
 3. Whether depth observations count in S or are reported only (counted in this draft, one point each).
