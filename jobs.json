@@ -28621,6 +28621,45 @@
     "partition": "short",
     "time": "01:00:00"
    }
+  },
+  {
+   "id": "fg_depthobs_sep2023",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "depthobs",
+    "STORM": "sep2023",
+    "NAMES": "fg_L1_10m,fg_L2_10m,fg_L1_1m,fg_L2_1m"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   }
+  },
+  {
+   "id": "fg_depthobs_aug2021",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "depthobs",
+    "STORM": "aug2021",
+    "NAMES": "fg_W1_10m,fg_W1_mg1m"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   }
+  },
+  {
+   "id": "fg_depthobs_aug2023b",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "depthobs",
+    "STORM": "aug2023b",
+    "NAMES": "fg_M1_10m,fg_M1_mg1m"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   }
   }
  ],
  "cancel": [
