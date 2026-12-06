@@ -1,0 +1,20 @@
+name: P5 d-gauges-rain (GHCN-Daily rain-gauge totals for the District storms; data only)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - run: python proto/gauge_rain.py fetch --out $RUNNER_TEMP/g
+      - name: commit the gauge files (mixed reset, never --soft)
+        run: |
+          git config user.name 'Mohab Eldokla'; git config user.email 'Horus331@users.noreply.github.com'
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main && mkdir -p docs/proto/obs/gauge_rain && cp $RUNNER_TEMP/g/*.json docs/proto/obs/gauge_rain/ &&
+            git add docs/proto/obs/gauge_rain && git commit -qm "P5 d-gauges-rain: GHCN-Daily totals for the District storms (data only)" && git push -q origin HEAD:main && break; sleep $((i * 7))
+          done
