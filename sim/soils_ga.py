@@ -2,7 +2,7 @@
 
 Outputs (EPSG:26986, District 3 box 128000,856000,206000,946000 + 2 km, 30 m):
     mukey30_d3.npz   mukey int32 grid (0 = no map unit)
-    ga_params.json   per map unit, dominant component, surface horizon: ksat_mmh (SSURGO ksat_r), wsat (SSURGO wsatiated_r, %),
+    ga_params.json   per map unit, dominant component, shallowest horizon with sand/clay (organic surface layers skipped; hz_top_cm): ksat_mmh (SSURGO ksat_r), wsat (SSURGO wsatiated_r, %),
                      sand / clay (%), USDA texture class from sand/clay, and the Rawls, Brakensiek & Miller (1983) texture-class
                      values: total porosity, effective porosity, wetting-front suction (mm).
 Nothing here enters the solver: a Green-Ampt rain-excess step is set up on development storms only and kept only if P4 says so.
@@ -56,14 +56,20 @@ def q(sql, tries=5):
 
 def main():
     assert texture(92, 3) == 'sand' and texture(40, 20) == 'loam' and texture(20, 10) == 'silt loam' and texture(20, 50) == 'clay'
-    rows = q("""SELECT c.mukey, c.comppct_r, h.ksat_r, h.wsatiated_r, h.sandtotal_r, h.claytotal_r FROM component c JOIN chorizon h ON h.cokey = c.cokey
-                JOIN mapunit m ON m.mukey = c.mukey JOIN legend l ON l.lkey = m.lkey
-                WHERE h.hzdept_r = 0 AND c.majcompflag = 'Yes' AND l.areasymbol LIKE 'MA%'""")
+    # all horizons starting in the top 50 cm of the major components; the texture comes from the shallowest horizon that has sand and
+    # clay (organic surface horizons carry none), Ksat and saturated water content from that same horizon
+    rows = q("""SELECT c.mukey, c.cokey, c.comppct_r, h.hzdept_r, h.ksat_r, h.wsatiated_r, h.sandtotal_r, h.claytotal_r FROM component c
+                JOIN chorizon h ON h.cokey = c.cokey JOIN mapunit m ON m.mukey = c.mukey JOIN legend l ON l.lkey = m.lkey
+                WHERE h.hzdept_r < 50 AND c.majcompflag = 'Yes' AND l.areasymbol LIKE 'MA%'""")
+    C = {}
+    for mukey, cokey, pct, top, ks, ws, sa, cl in rows:
+        C.setdefault((str(mukey), str(cokey)), dict(pct=float(pct or 0), hz=[]))['hz'].append((float(top or 0), ks, ws, sa, cl))
     P = {}
-    for mukey, pct, ks, ws, sa, cl in rows:
-        mukey = str(mukey); pct = float(pct or 0)
-        if mukey in P and pct <= P[mukey]['pct']: continue
-        d = dict(pct=pct, ksat_mmh=None if ks in (None, '') else round(float(ks) * 3.6, 2), wsat_pct=None if ws in (None, '') else float(ws),
+    for (mukey, cokey), c in C.items():
+        if mukey in P and c['pct'] <= P[mukey]['pct']: continue
+        hz = sorted(c['hz']); pick = next((h for h in hz if h[3] not in (None, '') and h[4] not in (None, '')), hz[0])
+        top, ks, ws, sa, cl = pick
+        d = dict(pct=c['pct'], hz_top_cm=top, ksat_mmh=None if ks in (None, '') else round(float(ks) * 3.6, 2), wsat_pct=None if ws in (None, '') else float(ws),
                  sand=None if sa in (None, '') else float(sa), clay=None if cl in (None, '') else float(cl))
         if d['sand'] is not None and d['clay'] is not None:
             t = texture(d['sand'], d['clay']); por, epor, psi = RAWLS[t]; d.update(texture=t, rawls_porosity=por, rawls_eff_porosity=epor, rawls_suction_mm=round(psi * 10, 1))
