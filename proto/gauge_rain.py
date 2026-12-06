@@ -29,12 +29,18 @@ def cmd_fetch(a):
         d0, d1 = window(spec)
         p = dict(dataset='daily-summaries', dataTypes='PRCP', startDate=d0, endDate=d1, boundingBox=BBOX, format='json', units='metric',
                  includeStationLocation='1', includeStationName='1', includeAttributes='1')
+        rows = None
         for k in range(4):
             try:
-                r = requests.get(URL, params=p, timeout=180, headers=UA); r.raise_for_status(); rows = r.json(); break
+                r = requests.get(URL, params=p, timeout=180, headers=UA)
+                if 400 <= r.status_code < 500:      # bad request: show the service's message, drop the optional fields once, no blind retries
+                    print(s, 'HTTP', r.status_code, r.text[:400])
+                    if 'includeStationName' in p: p = {kk: vv for kk, vv in p.items() if kk not in ('includeStationName', 'includeAttributes')}; continue
+                    break
+                r.raise_for_status(); rows = r.json(); break
             except Exception as e:
                 print(s, 'retry', k, repr(e)[:150]); time.sleep(15 * (k + 1))
-        else:
+        if rows is None:
             summary[s] = dict(error='NCEI request failed 4 times'); continue
         st = {}
         for x in rows:
