@@ -41236,8 +41236,59 @@
     "elapsed": "00:00:28"
    },
    "finished": "2026-12-06T16:19:52Z"
+  },
+  "fg_depthobs_sep2023": {
+   "status": "submitted",
+   "slurm_id": "2691689",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "depthobs",
+    "STORM": "sep2023",
+    "NAMES": "fg_L1_10m,fg_L2_10m,fg_L1_1m,fg_L2_1m"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [],
+   "at": "2026-12-06T19:20:13Z",
+   "error": null
+  },
+  "fg_depthobs_aug2021": {
+   "status": "submitted",
+   "slurm_id": "2691690",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "depthobs",
+    "STORM": "aug2021",
+    "NAMES": "fg_W1_10m,fg_W1_mg1m"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [],
+   "at": "2026-12-06T19:20:13Z",
+   "error": null
+  },
+  "fg_depthobs_aug2023b": {
+   "status": "submitted",
+   "slurm_id": "2691691",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "depthobs",
+    "STORM": "aug2023b",
+    "NAMES": "fg_M1_10m,fg_M1_mg1m"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [],
+   "at": "2026-12-06T19:20:13Z",
+   "error": null
   }
  },
- "updated": "2026-12-06T16:49:47Z",
+ "updated": "2026-12-06T19:20:13Z",
  "paused": false
 }
