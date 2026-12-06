@@ -41129,10 +41129,82 @@
     "tasks": 8,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:54:44"
+    "elapsed": "01:24:46"
    }
+  },
+  "fg_diag05_L2": {
+   "status": "submitted",
+   "slurm_id": "2690381",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "diag05",
+    "BOXES": "L2",
+    "STORM": "sep2023",
+    "NAMES": "fg_L2_1m,fg_L2_0p5m"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [],
+   "at": "2026-12-06T15:49:42Z",
+   "error": null
+  },
+  "fg_diag05_L1": {
+   "status": "submitted",
+   "slurm_id": "2690382",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "diag05",
+    "BOXES": "L1",
+    "STORM": "sep2023",
+    "NAMES": "fg_L1_1m,fg_L1_0p5m"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [],
+   "at": "2026-12-06T15:49:42Z",
+   "error": null
+  },
+  "fg_diag05_M1": {
+   "status": "submitted",
+   "slurm_id": "2690383",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "diag05",
+    "BOXES": "M1",
+    "STORM": "aug2023b",
+    "NAMES": "fg_M1_mg1m,fg_M1_0p5m"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [],
+   "at": "2026-12-06T15:49:42Z",
+   "error": null
+  },
+  "fg_diag05_W1": {
+   "status": "submitted",
+   "slurm_id": "2690384",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "diag05",
+    "BOXES": "W1",
+    "STORM": "aug2021",
+    "NAMES": "fg_W1_mg1m,fg_W1_0p5m"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [],
+   "at": "2026-12-06T15:49:42Z",
+   "error": null
   }
  },
- "updated": "2026-12-06T15:19:40Z",
+ "updated": "2026-12-06T15:49:42Z",
  "paused": false
 }
