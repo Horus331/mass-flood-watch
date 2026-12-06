@@ -9,6 +9,7 @@ import argparse, json, os, sys, time
 from datetime import datetime, timedelta
 
 URL = 'https://www.ncei.noaa.gov/access/services/data/v1'
+SEARCH = 'https://www.ncei.noaa.gov/access/services/search/v1/data'   # station ids in the box (the data service needs explicit stations)
 BBOX = '42.75,-72.35,41.95,-71.25'            # N,W,S,E around MassDOT District 3 (+ margin)
 UA = {'User-Agent': 'mass-flood-watch research (github.com/Horus331/mass-flood-watch)'}
 STORMS = {'sep2023': '2023-09-11T16:00Z/36', 'aug2021': '2021-08-19T09:00Z/18', 'aug2023b': '2023-08-18T05:00Z/18',
@@ -22,26 +23,42 @@ def window(spec):
     return (t0 - timedelta(days=1)).strftime('%Y-%m-%d'), (t1 + timedelta(days=1)).strftime('%Y-%m-%d')
 
 
+def get_rows(requests, s, p):
+    for k in range(4):
+        try:
+            r = requests.get(URL, params=p, timeout=180, headers=UA)
+            if 400 <= r.status_code < 500:
+                print(s, 'HTTP', r.status_code, r.text[:400])
+                if 'includeStationName' in p: p = {kk: vv for kk, vv in p.items() if kk not in ('includeStationName', 'includeAttributes')}; continue
+                return None
+            r.raise_for_status(); return r.json()
+        except Exception as e:
+            print(s, 'retry', k, repr(e)[:150]); time.sleep(15 * (k + 1))
+    return None
+
+
 def cmd_fetch(a):
     import requests
     os.makedirs(a.out, exist_ok=True); summary = {}
     for s, spec in STORMS.items():
         d0, d1 = window(spec)
-        p = dict(dataset='daily-summaries', dataTypes='PRCP', startDate=d0, endDate=d1, boundingBox=BBOX, format='json', units='metric',
-                 includeStationLocation='1', includeStationName='1', includeAttributes='1')
-        rows = None
-        for k in range(4):
-            try:
-                r = requests.get(URL, params=p, timeout=180, headers=UA)
-                if 400 <= r.status_code < 500:      # bad request: show the service's message, drop the optional fields once, no blind retries
-                    print(s, 'HTTP', r.status_code, r.text[:400])
-                    if 'includeStationName' in p: p = {kk: vv for kk, vv in p.items() if kk not in ('includeStationName', 'includeAttributes')}; continue
-                    break
-                r.raise_for_status(); rows = r.json(); break
-            except Exception as e:
-                print(s, 'retry', k, repr(e)[:150]); time.sleep(15 * (k + 1))
+        try:
+            q = dict(dataset='daily-summaries', bbox=BBOX, startDate=d0 + 'T00:00:00', endDate=d1 + 'T23:59:59', dataTypes='PRCP', limit=1000)
+            J = requests.get(SEARCH, params=q, timeout=180, headers=UA).json()
+            ids = sorted({st['id'] for r_ in J.get('results', []) for st in (r_.get('stations') or [])})
+        except Exception as e:
+            print(s, 'station search failed', repr(e)[:200]); ids = []
+        print(s, 'stations found', len(ids))
+        if not ids: summary[s] = dict(error='no stations from the NCEI search service'); continue
+        rows = []
+        for c in range(0, len(ids), 50):
+            rows_c = get_rows(requests, s, dict(dataset='daily-summaries', dataTypes='PRCP', stations=','.join(ids[c:c + 50]), startDate=d0, endDate=d1,
+                                                format='json', units='metric', includeStationLocation='1', includeStationName='1', includeAttributes='1'))
+            if rows_c is None: rows = None; break
+            rows += rows_c
         if rows is None:
-            summary[s] = dict(error='NCEI request failed 4 times'); continue
+            summary[s] = dict(error='NCEI data request failed'); continue
+
         st = {}
         for x in rows:
             sid = x.get('STATION'); v = x.get('PRCP')
