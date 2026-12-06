@@ -25,7 +25,10 @@ def main():
     import requests
     ap = argparse.ArgumentParser(); ap.add_argument('--out', required=True); ap.add_argument('--begin', default='2018-10-01'); ap.add_argument('--end', default='2026-12-05')
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
-    S = get(requests, f'{API}/stations', dict(stateCds='MA,NH,VT,CT,RI,NY,ME', networkCds='SCAN,SNTL,SNTLT,USCRN', elements='STO', activeOnly='false')) or []
+    S = []
+    for st in ('MA', 'NH', 'VT', 'CT', 'RI', 'NY'):      # one state per request (the combined request timed out at the server, 6 Dec)
+        S += get(requests, f'{API}/stations', dict(stateCds=st, elements='STO', activeOnly='false')) or []
+    if not S: raise SystemExit('no stations returned; nothing written')
     def km(s):
         la, lo = float(s.get('latitude') or 0), float(s.get('longitude') or 0)
         return 6371 * math.hypot(math.radians(la - CENTER[0]), math.radians(lo - CENTER[1]) * math.cos(math.radians(CENTER[0])))
