@@ -40967,7 +40967,7 @@
    "finished": "2026-12-06T03:18:24Z"
   },
   "fcd3_forecast_d3_2026120600_post": {
-   "status": "running",
+   "status": "failed",
    "slurm_id": "2686281",
    "kind": "forecast_d3",
    "env": {
@@ -40991,14 +40991,19 @@
    "at": "2026-12-06T02:18:18Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "FAILED",
     "tasks": 8,
-    "done": 6,
+    "done": 7,
     "failed": 1,
-    "elapsed": "01:53:25"
-   }
+    "elapsed": "02:07:35"
+   },
+   "finished": "2026-12-06T05:18:44Z",
+   "log_checked": true,
+   "why": [
+    "log: logs/fcd3_forecast_d3_2026120600_post.txt"
+   ]
   }
  },
- "updated": "2026-12-06T04:48:41Z",
+ "updated": "2026-12-06T05:18:44Z",
  "paused": false
 }
