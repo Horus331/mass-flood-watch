@@ -1,0 +1,45 @@
+# P4 re-evaluation on the fine-grid base: design DRAFT (not frozen, nothing run)
+
+Draft 6 Dec 2026 (16:00 ET) for review before freezing. Brief: `claude/model_colab/2026-12-04_Prompt_Physics_Round2.md` §P4.
+It is frozen (committed as `PREREG_P4.md`) only after (a) the P1 working grid is decided, (b) the P1.3 checks are read and
+(c) the P2 Marlborough development check is done, and before any P4 run. Open questions for Mo / the steering tab are in §6.
+
+## 1. Base
+
+The P1 working grid g (10 m by the frozen rule), nested in the 20 m District run as in P1 Amendment 1, deployed settings otherwise.
+
+## 2. Development storms and score (choices only)
+
+- Boxes: L1 and L2 (Leominster, 11 Sep 2023, calibration storm), W1 (Worcester, 19 Aug 2021), M1 (Marlborough, 18 Aug 2023).
+- Development score S = labels caught at P >= 0.5 (Leominster storm reports + DPW points in L1/L2 within 30 m, Worcester labels in W1,
+  Marlborough M1–M8 in M1) plus depth observations inside a box whose verdict is "inside" or "above"
+  (`depth_obs.py compare`), each counted once.
+- Flags F = segments closed at P >= 0.5 inside the four boxes.
+
+## 3. Order and keep rule (brief §P4, design 2)
+
+Groups added one at a time, in this order: (1) buildings (P1.3), (2) 1 m impervious / pavement runoff, (3) crossings v2 + D1 and
+Marlborough culvert sizes, (4) drainage: inlets → pipes → clogging (P2 settings), (5) CN factor and soak-in retuned on the four boxes
+(the recalibration-round-1 grid), (6) antecedent band (reported as a band, not in the headline).
+A group is kept only if S rises by at least 1 and F stays <= 1.5x F of the step before; otherwise it is dropped and the next group is
+tried on the previous base. Within a group with settings (5), the setting is chosen by the same rule; ties go to the fewest changes.
+
+## 4. Held-out, once, after the winner is frozen
+
+- H1: the 7 held-out District 3 storms, 29 sites; H2: 23 held-out storms, 98 sites, paired recall at 3 % flagged; the Worcester
+  Sept 2021 site test (`docs/proto/worcester/PREREG_SEP2021_SITES.md`) when the records arrive. Bars as in `PREREG_RECAL1.md`:
+  not worse (H1 sites >= deployed, flags <= 1.5x; H2 one-sided lower bound >= -0.02) and a gain in at least one tier
+  (H1 >= deployed + 3 sites; H2 delta >= +0.04 with lower bound > 0).
+- Locked storms untouched. Adoption into the live model needs Mo's yes.
+
+## 5. Report
+
+A per-mechanism table: what each group changed in S, F and depth, and why it was kept or dropped.
+
+## 6. Open questions before freezing
+
+1. **Held-out at the fine grid needs production boxes (P1.4).** The held-out sites are spread over District 3; running g around
+   each one means fine boxes around 29 + 98 sites (or the District at g, which at 10 m is ~4× the 20 m cells). The compute
+   plan and box layout must be fixed before freezing.
+2. Whether the Marlborough sites, now development data, may still count in S (yes in this draft).
+3. Whether depth observations count in S or are reported only (counted in this draft, one point each).
