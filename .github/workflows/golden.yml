@@ -25,6 +25,13 @@ jobs:
       - run: for i in 1 2 3 4 5; do sudo apt-get update -q && sudo apt-get install -y -q cmake libnetcdf-dev netcdf-bin libnuma-dev && exit 0; echo "apt attempt $i failed"; sleep $((i * 20)); done; exit 1   # runner DNS fails now and then (11 Nov)
       - run: pip install -q numpy scipy pandas requests pygrib pyproj pillow huggingface_hub matplotlib netCDF4 shapely
       - run: python tools/golden.py selftest
+      - name: LISFLOOD-FP source zip from the forecast's cache (Zenodo outages, e.g. 6 Dec; restore only)
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ${{ runner.temp }}/lf/*.zip
+            ${{ runner.temp }}/lf/*.zip.meta.json
+          key: lisflood-zenodo-13121102-v1
       - name: flood depth (LISFLOOD-FP, CPU, observed MRMS rain, live settings)
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
