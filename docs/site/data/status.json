@@ -1,24 +1,24 @@
 {
- "made": "2026-12-06T12:07Z",
+ "made": "2026-12-06T12:22Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "WATCH",
  "blind": false,
  "since": "2026-12-06T06:00Z",
  "raw_state": "WATCH",
- "last_condition": "2026-12-06T12:07Z",
+ "last_condition": "2026-12-06T12:22Z",
  "reasons": [
-  "forecast rain over the flood-model trigger (issued 2026-12-06T00:00Z)"
+  "forecast rain over the flood-model trigger (issued 2026-12-06T06:00Z)"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-06T12:07Z",
+   "last": "2026-12-06T12:22Z",
    "next": "real time (checked every run)",
    "alerts": []
   },
   "radar": {
-   "last": "2026-12-06T12:04Z",
-   "next": "2026-12-06T12:06Z",
+   "last": "2026-12-06T12:18Z",
+   "next": "2026-12-06T12:20Z",
    "product": "MRMS RadarOnly QPE 1 h",
    "max_1h_mm": 0.0
   },
@@ -29,15 +29,15 @@
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
-   "last": "2026-12-06T07:52Z",
-   "issued": "2026-12-06T00:00Z",
+   "last": "2026-12-06T12:05Z",
+   "issued": "2026-12-06T06:00Z",
    "next": "every 6 h (HRRR 00/06/12/18Z cycles, ~4 h later)",
    "state": "run",
-   "headline": "Heavy rain forecast; none of the 8 forecast runs closes a road in the next 48 h",
+   "headline": "3 road segments likely closed in the next 48 h, 0 more possible",
    "gate": true,
    "valid": [
-    "2026-12-06T00:00Z",
-    "2026-12-08T00:00Z"
+    "2026-12-06T06:00Z",
+    "2026-12-08T06:00Z"
    ]
   },
   "live_feeds": {
