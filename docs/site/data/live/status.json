@@ -1,53 +1,53 @@
 {
- "made": "2026-12-06T18:04Z",
+ "made": "2026-12-06T19:00Z",
  "made_by": "proto/live_feeds.py run",
  "doc": "docs/proto/live/LIVE_FEEDS.md",
  "feeds": {
   "rain": {
    "state": "ok",
-   "last_success": "2026-12-06T18:04Z",
-   "last_attempt": "2026-12-06T18:04Z",
-   "seconds": 4.5,
+   "last_success": "2026-12-06T19:00Z",
+   "last_attempt": "2026-12-06T19:00Z",
+   "seconds": 7.4,
    "error": null,
    "file": "rain.json"
   },
   "nowcast": {
    "state": "ok",
-   "last_success": "2026-12-06T18:04Z",
-   "last_attempt": "2026-12-06T18:04Z",
-   "seconds": 2.3,
+   "last_success": "2026-12-06T19:00Z",
+   "last_attempt": "2026-12-06T19:00Z",
+   "seconds": 4.0,
    "error": null,
    "file": "nowcast.json"
   },
   "flash": {
    "state": "ok",
-   "last_success": "2026-12-06T18:04Z",
-   "last_attempt": "2026-12-06T18:04Z",
-   "seconds": 3.5,
+   "last_success": "2026-12-06T19:00Z",
+   "last_attempt": "2026-12-06T19:00Z",
+   "seconds": 5.8,
    "error": null,
    "file": "flash.json"
   },
   "nwm": {
    "state": "ok",
-   "last_success": "2026-12-06T18:04Z",
-   "last_attempt": "2026-12-06T18:04Z",
-   "seconds": 26.8,
+   "last_success": "2026-12-06T19:00Z",
+   "last_attempt": "2026-12-06T19:00Z",
+   "seconds": 49.0,
    "error": null,
    "file": "nwm.json"
   },
   "snow": {
    "state": "ok",
-   "last_success": "2026-12-06T18:04Z",
-   "last_attempt": "2026-12-06T18:04Z",
-   "seconds": 1.2,
+   "last_success": "2026-12-06T19:00Z",
+   "last_attempt": "2026-12-06T19:00Z",
+   "seconds": 1.5,
    "error": null,
    "file": "snow.json"
   },
   "validation": {
    "state": "ok",
-   "last_success": "2026-12-06T18:04Z",
-   "last_attempt": "2026-12-06T18:04Z",
-   "seconds": 1.6,
+   "last_success": "2026-12-06T19:00Z",
+   "last_attempt": "2026-12-06T19:00Z",
+   "seconds": 1.9,
    "error": null,
    "file": "validation.json"
   },
@@ -67,8 +67,12 @@
   "nwm_exceed": [
    "u117001",
    "u119634",
+   "u137299",
+   "u52309",
    "u55268",
    "u63286",
+   "u63516",
+   "u68402",
    "u75158"
   ],
   "snow": false
@@ -93,11 +97,15 @@
    "exceed": [
     "u117001",
     "u119634",
+    "u137299",
+    "u52309",
     "u55268",
     "u63286",
+    "u63516",
+    "u68402",
     "u75158"
    ],
-   "top": 3.0
+   "top": 4.3
   },
   "snow": {
    "date": "2026-12-06",
@@ -106,8 +114,6 @@
   },
   "validation": {
    "ids": [
-    "scf:23372462",
-    "scf:23372709",
     "scf:23375054",
     "scf:23377851",
     "scf:23380578",
@@ -179,7 +185,7 @@
   }
  },
  "committed": {
-  "utc": "2026-12-06T18:04Z",
+  "utc": "2026-12-06T19:00Z",
   "reason": "alert change"
  }
 }
