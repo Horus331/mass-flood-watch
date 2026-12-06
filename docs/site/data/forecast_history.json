@@ -1,14 +1,14 @@
 {
- "issued": "2026-12-06T06:00Z",
+ "issued": "2026-12-06T12:00Z",
  "storm": {
   "id": "arc20261207",
   "evidence": {
-   "start": "2026-12-07T08:00Z",
+   "start": "2026-12-07T06:00Z",
    "end": "2026-12-07T15:00Z"
   },
   "window": {
-   "t0": "2026-12-07T02:00Z",
-   "hours": 25
+   "t0": "2026-12-07T00:00Z",
+   "hours": 27
   }
  },
  "cycles": [
@@ -86,6 +86,42 @@
      "road": "East Park Terrace",
      "town": "Worcester",
      "k": 2,
+     "cls": "likely"
+    }
+   ]
+  },
+  {
+   "cycle": "2026-12-06T12:00Z",
+   "state": "run",
+   "forced": false,
+   "headline": "1 road segment likely closed in the next 48 h, 0 more possible",
+   "model": "v2",
+   "likely": 1,
+   "possible": 0,
+   "max6h_mm": 35.6,
+   "max24h_mm": 42.2,
+   "max6h_window": [
+    "2026-12-07T08:00Z",
+    "2026-12-07T14:00Z"
+   ],
+   "towns_over": [
+    "Douglas",
+    "Uxbridge",
+    "Holden",
+    "Paxton",
+    "Mendon",
+    "Milford",
+    "Sturbridge",
+    "Westminster"
+   ],
+   "alerts": 0,
+   "reports": 0,
+   "roads": [
+    {
+     "segment": 24147,
+     "road": "East Park Terrace",
+     "town": "Worcester",
+     "k": 3,
      "cls": "likely"
     }
    ]
