@@ -46,9 +46,11 @@ def main():
     a = ap.parse_args(); os.makedirs(os.path.join(a.out, 'text'), exist_ok=True)
     towns = list(D3)
     if a.towns: towns = [t for t in towns if t in a.towns.upper().split(',')]
-    S = requests.Session(); index = []; status = {}
+    S = requests.Session(); index = []; status = {}; refused = []; n403 = 0; stop = False
     for town in towns:
+        if stop: break
         for y in YEARS:
+            if stop: break
             hit = None
             for u in urls(town, y):
                 try:
@@ -56,11 +58,15 @@ def main():
                 except Exception as e:
                     status[repr(e)[:40]] = status.get(repr(e)[:40], 0) + 1; continue
                 status[r.status_code] = status.get(r.status_code, 0) + 1
-                if r.status_code == 403:
-                    raise SystemExit(f'403 from {u}: stop (no workaround)')
+                if r.status_code == 403:   # refused: never retried or worked around; stop after 3 in a row
+                    refused.append(u); n403 += 1
+                    if n403 >= 3:
+                        stop = True; break
+                    continue
+                n403 = 0
                 if r.status_code == 200 and r.content[:4] == b'%PDF':
                     hit = (u, r.content); break
-                time.sleep(0.3)
+                time.sleep(2.0)   # polite pace
             if not hit:
                 continue
             u, b = hit
@@ -83,7 +89,8 @@ def main():
             print(town, y, len(b), len(txt), len(lines), flush=True)
     found = sorted({r['town'] for r in index})
     json.dump(dict(source='EPA Region 1 MS4 annual reports (public)', years=list(YEARS), n_towns=len(towns), n_reports=len(index),
-                   towns_with_any=found, towns_without=[t for t in towns if t not in found], http_status=status, reports=index),
+                   towns_with_any=found, towns_without=[t for t in towns if t not in found], http_status={str(k): v for k, v in status.items()},
+                   refused_403=refused, stopped_on_403=stop, reports=index),
               open(os.path.join(a.out, 'INDEX.json'), 'w'), indent=1)
     print('reports', len(index), 'towns', len(found), 'status', status)
 
