@@ -40528,7 +40528,7 @@
    "finished": "2026-12-06T00:18:10Z"
   },
   "fg_L2_0p5m_r3_post": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2682998",
    "kind": "run_storm",
    "env": {
@@ -40565,15 +40565,16 @@
    "at": "2026-12-05T16:17:23Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:42:39"
-   }
+    "elapsed": "00:58:58"
+   },
+   "finished": "2026-12-06T01:18:14Z"
   },
   "fg_readout_L2_d": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2682999",
    "kind": "finegrid",
    "env": {
@@ -40592,12 +40593,13 @@
    "at": "2026-12-05T16:17:23Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:00:33"
+   },
+   "finished": "2026-12-06T01:18:14Z"
   },
   "fg_M1_mg1m_solve": {
    "status": "completed",
@@ -40933,6 +40935,6 @@
    "finished": "2026-12-05T23:18:07Z"
   }
  },
- "updated": "2026-12-06T00:48:13Z",
+ "updated": "2026-12-06T01:18:15Z",
  "paused": false
 }
