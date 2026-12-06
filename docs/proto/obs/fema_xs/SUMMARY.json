@@ -1,0 +1,86 @@
+{
+ "source": "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer",
+ "box_WSEN": [
+  -72.35,
+  41.95,
+  -71.25,
+  42.75
+ ],
+ "layers": {
+  "Profile Baselines": {
+   "layer": 17,
+   "file": "profile_baselines.geojson",
+   "n": 1222,
+   "fields": [
+    "BASELN_ID",
+    "DATUM_UNIT",
+    "DFIRM_ID",
+    "FLD_PROB1",
+    "FLD_PROB2",
+    "FLD_PROB3",
+    "GFID",
+    "GlobalID",
+    "OBJECTID",
+    "R_END_DESC",
+    "R_ST_DESC",
+    "SEGMT_NAME",
+    "SHAPE.STLength()",
+    "SHOWN_FIRM",
+    "SOURCE_CIT",
+    "SPEC_CONS1",
+    "SPEC_CONS2",
+    "START_ID",
+    "STUDY_TYP",
+    "VERSION_ID",
+    "V_DATM_OFF",
+    "WATER_TYP",
+    "WTR_NM"
+   ]
+  },
+  "Cross-Sections": {
+   "layer": 14,
+   "file": "cross_sections.geojson",
+   "n": 7996,
+   "fields": [
+    "DFIRM_ID",
+    "GFID",
+    "GlobalID",
+    "LEN_UNIT",
+    "MODEL_ID",
+    "OBJECTID",
+    "PROFXS_TXT",
+    "SEQ",
+    "SHAPE.STLength()",
+    "SOURCE_CIT",
+    "START_ID",
+    "STREAM_STN",
+    "STRMBED_EL",
+    "VERSION_ID",
+    "V_DATUM",
+    "WSEL_REG",
+    "WTR_NM",
+    "XS_LN_ID",
+    "XS_LN_TYP",
+    "XS_LTR"
+   ]
+  },
+  "Base Flood Elevations": {
+   "layer": 16,
+   "file": "base_flood_elevations.geojson",
+   "n": 8483,
+   "fields": [
+    "BFE_LN_ID",
+    "DFIRM_ID",
+    "ELEV",
+    "GFID",
+    "GlobalID",
+    "LEN_UNIT",
+    "OBJECTID",
+    "SHAPE.STLength()",
+    "SOURCE_CIT",
+    "VERSION_ID",
+    "V_DATUM"
+   ]
+  }
+ }
+}
