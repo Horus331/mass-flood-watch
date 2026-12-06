@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-06T19:20:13Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-06T19:50:27Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1115,6 +1115,8 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fg_diag05_L1 | finegrid | completed | 2690382 | 1 / 0 | 2026-12-06T15:49:42Z | 2026-12-06T16:19:52Z |  |
 | fg_diag05_M1 | finegrid | completed | 2690383 | 1 / 0 | 2026-12-06T15:49:42Z | 2026-12-06T16:19:52Z |  |
 | fg_diag05_W1 | finegrid | completed | 2690384 | 1 / 0 | 2026-12-06T15:49:42Z | 2026-12-06T16:19:52Z |  |
-| fg_depthobs_sep2023 | finegrid | submitted | 2691689 |  /  | 2026-12-06T19:20:13Z |  |  |
-| fg_depthobs_aug2021 | finegrid | submitted | 2691690 |  /  | 2026-12-06T19:20:13Z |  |  |
-| fg_depthobs_aug2023b | finegrid | submitted | 2691691 |  /  | 2026-12-06T19:20:13Z |  |  |
+| fg_depthobs_sep2023 | finegrid | completed | 2691689 | 1 / 0 | 2026-12-06T19:20:13Z | 2026-12-06T19:50:26Z |  |
+| fg_depthobs_aug2021 | finegrid | completed | 2691690 | 1 / 0 | 2026-12-06T19:20:13Z | 2026-12-06T19:50:26Z |  |
+| fg_depthobs_aug2023b | finegrid | completed | 2691691 | 1 / 0 | 2026-12-06T19:20:13Z | 2026-12-06T19:50:26Z |  |
+| fcd3_forecast_d3_2026120618 | forecast_d3 | submitted | 2691955 |  /  | 2026-12-06T19:50:27Z |  |  |
+| fcd3_forecast_d3_2026120618_post | forecast_d3 | submitted | 2691956 |  /  | 2026-12-06T19:50:27Z |  |  |
