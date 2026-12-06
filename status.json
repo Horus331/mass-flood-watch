@@ -41445,8 +41445,26 @@
     "elapsed": "00:02:02"
    },
    "finished": "2026-12-06T22:50:43Z"
+  },
+  "diag_probe_d3_10m_b": {
+   "status": "submitted",
+   "slurm_id": "2693693",
+   "kind": "diag",
+   "env": {
+    "JOBS": "2692838",
+    "WORKDIRS": "run_sep2023_proto_probe_d3_10m_sep2023",
+    "WLOGS": "run_sep2023_proto_probe_d3_10m_sep2023/out/meta.json",
+    "TAIL": "80"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:20:00"
+   },
+   "after": [],
+   "at": "2026-12-06T23:50:45Z",
+   "error": null
   }
  },
- "updated": "2026-12-06T22:50:43Z",
+ "updated": "2026-12-06T23:50:45Z",
  "paused": false
 }
