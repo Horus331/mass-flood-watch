@@ -1,0 +1,41 @@
+{
+ "source": "https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/Dams/FeatureServer",
+ "box_WSEN": [
+  -72.35,
+  41.95,
+  -71.25,
+  42.75
+ ],
+ "layers": {
+  "Dams": {
+   "id": 0,
+   "file": "dams_layer0.geojson",
+   "n": 1303,
+   "fields": [
+    "CITY_TOWN",
+    "DAM_NAME",
+    "FERC_PROJECT_NO_",
+    "HAZARD_POTENTIAL_CLASSIFICATION",
+    "LATITUDE",
+    "LONGITUDE",
+    "MASSGIS_TOWN_ID_CODE",
+    "NATID",
+    "OBJECTID",
+    "OWNERSHIP_TYPE",
+    "OWNER_S_",
+    "REGULATORY_AUTHORITY",
+    "RIVER",
+    "WATERSHED"
+   ],
+   "hazard_field": "HAZARD_POTENTIAL_CLASSIFICATION",
+   "by_hazard": {
+    "Low": 228,
+    "Significant": 313,
+    "N/A": 614,
+    "High": 122,
+    "Removed/Breached": 21,
+    "Under review": 5
+   }
+  }
+ }
+}
