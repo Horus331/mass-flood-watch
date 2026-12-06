@@ -1,5 +1,5 @@
 {
- "issued": "2026-12-06T00:00Z",
+ "issued": "2026-12-06T06:00Z",
  "storm": {
   "id": "arc20261207",
   "evidence": {
@@ -39,6 +39,56 @@
    "alerts": 0,
    "reports": 0,
    "roads": []
+  },
+  {
+   "cycle": "2026-12-06T06:00Z",
+   "state": "run",
+   "forced": false,
+   "headline": "3 road segments likely closed in the next 48 h, 0 more possible",
+   "model": "v2",
+   "likely": 3,
+   "possible": 0,
+   "max6h_mm": 39.1,
+   "max24h_mm": 43.0,
+   "max6h_window": [
+    "2026-12-07T08:00Z",
+    "2026-12-07T14:00Z"
+   ],
+   "towns_over": [
+    "Holden",
+    "West Boylston",
+    "Paxton",
+    "Ashburnham",
+    "Ashby",
+    "Sterling",
+    "Gardner",
+    "Leicester"
+   ],
+   "alerts": 0,
+   "reports": 0,
+   "roads": [
+    {
+     "segment": 50340,
+     "road": "Route 117",
+     "town": "Lancaster",
+     "k": 5,
+     "cls": "likely"
+    },
+    {
+     "segment": 25330,
+     "road": "Ash Street",
+     "town": "Clinton",
+     "k": 3,
+     "cls": "likely"
+    },
+    {
+     "segment": 24147,
+     "road": "East Park Terrace",
+     "town": "Worcester",
+     "k": 2,
+     "cls": "likely"
+    }
+   ]
   }
  ]
 }

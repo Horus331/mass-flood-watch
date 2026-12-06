@@ -66,6 +66,66 @@
    ],
    "n_members": 8,
    "dir": "forecast/2026120600"
+  },
+  {
+   "cycle": "2026-12-06T06:00Z",
+   "gate": true,
+   "forced": false,
+   "towns_over": [
+    "Holden",
+    "West Boylston",
+    "Paxton",
+    "Ashburnham",
+    "Ashby",
+    "Sterling",
+    "Gardner",
+    "Leicester",
+    "Leominster",
+    "Lancaster",
+    "Spencer",
+    "Fitchburg",
+    "Princeton",
+    "Sturbridge",
+    "Worcester",
+    "Lunenburg",
+    "Westminster",
+    "Townsend",
+    "Charlton",
+    "Shirley"
+   ],
+   "alerts": [],
+   "reports": [],
+   "state": "run",
+   "likely_closed": 3,
+   "possible": 0,
+   "forecast_boxes": [
+    [
+     160000,
+     889000,
+     180000,
+     909000
+    ],
+    [
+     158000,
+     926000,
+     178000,
+     946000
+    ],
+    [
+     171000,
+     905000,
+     191000,
+     925000
+    ],
+    [
+     149000,
+     874000,
+     169000,
+     894000
+    ]
+   ],
+   "n_members": 8,
+   "dir": "forecast/2026120606"
   }
  ],
  "boxes": [
@@ -144,6 +204,93 @@
     "Worcester"
    ],
    "id": "b4"
+  },
+  {
+   "box": [
+    160000,
+    889000,
+    180000,
+    909000
+   ],
+   "source": "gate 2026-12-06T06Z",
+   "towns": [
+    "Boylston",
+    "Holden",
+    "Leicester",
+    "Paxton",
+    "Princeton",
+    "Rutland",
+    "Shrewsbury",
+    "Spencer",
+    "Sterling",
+    "West Boylston",
+    "Worcester"
+   ],
+   "id": "b5"
+  },
+  {
+   "box": [
+    158000,
+    926000,
+    178000,
+    946000
+   ],
+   "source": "gate 2026-12-06T06Z",
+   "towns": [
+    "Ashburnham",
+    "Ashby",
+    "Fitchburg",
+    "Gardner",
+    "Townsend",
+    "Westminster"
+   ],
+   "id": "b6"
+  },
+  {
+   "box": [
+    171000,
+    905000,
+    191000,
+    925000
+   ],
+   "source": "gate 2026-12-06T06Z",
+   "towns": [
+    "Berlin",
+    "Bolton",
+    "Clinton",
+    "Fitchburg",
+    "Harvard",
+    "Holden",
+    "Lancaster",
+    "Leominster",
+    "Lunenburg",
+    "Princeton",
+    "Shirley",
+    "Sterling"
+   ],
+   "id": "b7"
+  },
+  {
+   "box": [
+    149000,
+    874000,
+    169000,
+    894000
+   ],
+   "source": "gate 2026-12-06T06Z",
+   "towns": [
+    "Auburn",
+    "Brookfield",
+    "Charlton",
+    "East Brookfield",
+    "Leicester",
+    "North Brookfield",
+    "Oxford",
+    "Paxton",
+    "Spencer",
+    "Sturbridge"
+   ],
+   "id": "b8"
   }
  ],
  "radar": {
@@ -162,5 +309,5 @@
   "t0": "2026-12-07T02:00Z",
   "hours": 25
  },
- "updated": "2026-12-06T07:53Z"
+ "updated": "2026-12-06T12:05Z"
 }
