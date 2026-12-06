@@ -1,0 +1,20 @@
+name: P5 d-frost (station soil temperature near District 3, NRCS AWDB; data only)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - run: python proto/frost_fetch.py --out $RUNNER_TEMP/f
+      - name: commit (mixed reset, never --soft)
+        run: |
+          git config user.name 'Mohab Eldokla'; git config user.email 'Horus331@users.noreply.github.com'
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main && mkdir -p docs/proto/obs/frost && cp $RUNNER_TEMP/f/* docs/proto/obs/frost/ &&
+            git add docs/proto/obs/frost && git commit -qm "P5 d-frost: station soil temperature near District 3 (data only)" && git push -q origin HEAD:main && break; sleep $((i * 7))
+          done
