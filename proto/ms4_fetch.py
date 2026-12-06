@@ -26,6 +26,19 @@ def urls(town, y):
 KEY = re.compile(r'catch\s*basin|outfall|street\s*sweep', re.I)
 
 
+PAT = dict(cb_inspected=r'Number of catch basins inspected:\s*([\d,\.]+)', cb_cleaned=r'Number of catch basins cleaned:\s*([\d,\.]+)',
+           cb_total=r'Total number of catch basins:\s*([\d,\.]+)', cb_removed=r'material removed from all catch basins:\s*([^\n]+)',
+           outfalls_screened=r'Number of outfalls screened:\s*([\d,\.]+)', outfalls_pct_screened=r'Percent of (?:total )?outfalls screened(?: to date)?:\s*([\d,\.]+)')
+
+
+def parse(txt):
+    out = {}
+    for k, rx in PAT.items():
+        m = re.search(rx, txt, re.I)
+        if m: out[k] = m.group(1).strip()
+    return out
+
+
 def main():
     import requests
     from pypdf import PdfReader
@@ -51,14 +64,22 @@ def main():
             if not hit:
                 continue
             u, b = hit
+            fields = {}
             try:
-                txt = '\n'.join((p.extract_text() or '') for p in PdfReader(io.BytesIO(b)).pages)
+                R = PdfReader(io.BytesIO(b)); txt = '\n'.join((p.extract_text() or '') for p in R.pages)
+                try:   # fillable EPA template: answers sit in form fields, not in the page text
+                    fields = {k: str(v.get('/V')) for k, v in (R.get_fields() or {}).items() if v.get('/V') not in (None, '', '/Off')}
+                except Exception as e:
+                    print('form fields failed', town, y, repr(e)[:80])
             except Exception as e:
                 txt = ''; print('pdf text failed', town, y, repr(e)[:80])
             fn = f'{town.replace(" ", "_")}_AR{str(y)[2:]}.txt.gz'
             with gzip.open(os.path.join(a.out, 'text', fn), 'wt') as f: f.write(txt)
             lines = [l.strip() for l in txt.splitlines() if KEY.search(l)][:80]
-            index.append(dict(town=town, report_year=y, url=u, bytes=len(b), text=f'text/{fn}', n_chars=len(txt), key_lines=lines))
+            vals = parse(txt)
+            index.append(dict(town=town, report_year=y, url=u, bytes=len(b), text=f'text/{fn}', n_chars=len(txt), values_from_text=vals,
+                              form_fields={k: v[:200] for k, v in fields.items() if KEY.search(k) or re.search(r'cb|basin|outfall|sweep', k, re.I)},
+                              n_form_fields=len(fields), scanned=len(txt.strip()) < 200, key_lines=lines))
             print(town, y, len(b), len(txt), len(lines), flush=True)
     found = sorted({r['town'] for r in index})
     json.dump(dict(source='EPA Region 1 MS4 annual reports (public)', years=list(YEARS), n_towns=len(towns), n_reports=len(index),
