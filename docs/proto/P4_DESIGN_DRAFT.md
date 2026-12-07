@@ -42,7 +42,10 @@ A per-mechanism table: what each group changed in S, F and depth, and why it was
    each one means fine boxes around 29 + 98 sites (or the District at g, which at 10 m is ~4× the 20 m cells). The compute
    plan and box layout must be fixed before freezing. Estimate from the P1 timings (not measured): the whole District 3 at 20 m
    solves in 4–7 min on an A100 (17.6 M cells); at 10 m (70 M cells, half the time step) roughly 8× that, ~30–60 min per storm,
-   so H1 + H2 at 10 m as whole-District runs looks feasible on free A100s. A timing probe (whole District 3 at 10 m on the
-   calibration storm, solve only, no scoring) was queued on 6 Dec to measure it.
+   so H1 + H2 at 10 m as whole-District runs looks feasible on free A100s. **Measured 6 Dec (probe `probe_d3_10m_sep2023`, whole
+   District 3 at 10 m, calibration storm, solve only, no scoring; Turing diag `diag/diag_probe_d3_10m_b.md`):** job 56 min on one
+   A100 (snapshots 0–72 of 36 h all written; solve ~50 min), host memory peak ~240 GB (at the 240 GB request, so 10 m District
+   jobs need >= 256 GB), run folder 195 GB (184 GB of half-hourly depth, velocity and flux snapshots). For ~30 held-out storms the
+   snapshots would need ~6 TB unless velocity/flux snapshots are turned off or each run's folder is cleared after its post step.
 2. Whether the Marlborough sites, now development data, may still count in S (yes in this draft).
 3. Whether depth observations count in S or are reported only (counted in this draft, one point each).
