@@ -1,49 +1,49 @@
 {
- "made": "2026-12-07T13:09Z",
+ "made": "2026-12-07T13:25Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "WATCH",
  "blind": false,
  "since": "2026-12-06T06:00Z",
  "raw_state": "WATCH",
- "last_condition": "2026-12-07T13:09Z",
+ "last_condition": "2026-12-07T13:25Z",
  "reasons": [
   "radar 1 h rain 10.3 mm >= 10",
-  "forecast rain over the flood-model trigger (issued 2026-12-07T00:00Z)"
+  "forecast rain over the flood-model trigger (issued 2026-12-07T06:00Z)"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-07T13:09Z",
+   "last": "2026-12-07T13:25Z",
    "next": "real time (checked every run)",
    "alerts": []
   },
   "radar": {
-   "last": "2026-12-07T13:06Z",
-   "next": "2026-12-07T13:08Z",
+   "last": "2026-12-07T13:22Z",
+   "next": "2026-12-07T13:24Z",
    "product": "MRMS RadarOnly QPE 1 h",
    "max_1h_mm": 10.3
   },
   "hrrr": {
-   "last": "2026-12-07T11:00Z",
-   "next": "2026-12-07T12:50Z",
-   "cycle": "2026-12-07 11Z",
+   "last": "2026-12-07T12:00Z",
+   "next": "2026-12-07T13:50Z",
+   "cycle": "2026-12-07 12Z",
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
-   "last": "2026-12-07T09:02Z",
-   "issued": "2026-12-07T00:00Z",
+   "last": "2026-12-07T13:09Z",
+   "issued": "2026-12-07T06:00Z",
    "next": "every 6 h (HRRR 00/06/12/18Z cycles, ~4 h later)",
    "state": "run",
-   "headline": "1 road segment likely closed in the next 48 h, 2 more possible",
+   "headline": "1 road segment likely closed in the next 48 h, 0 more possible",
    "gate": true,
    "valid": [
-    "2026-12-07T00:00Z",
-    "2026-12-09T00:00Z"
+    "2026-12-07T06:00Z",
+    "2026-12-09T06:00Z"
    ]
   },
   "live_feeds": {
-   "last": "2026-12-07T12:08Z",
-   "next": "2026-12-07T13:08Z",
+   "last": "2026-12-07T13:04Z",
+   "next": "2026-12-07T14:04Z",
    "feeds": {
     "rain": "ok",
     "nowcast": "ok",
@@ -55,8 +55,8 @@
    }
   },
   "usgs_gauges": {
-   "last": "2026-12-07T12:09Z",
-   "next": "2026-12-07T13:09Z",
+   "last": "2026-12-07T13:05Z",
+   "next": "2026-12-07T14:05Z",
    "gauges": 37,
    "note": "USGS updates every ~15 min; this site reads them hourly (live feeds)"
   }
