@@ -41447,7 +41447,7 @@
    "finished": "2026-12-06T22:50:43Z"
   },
   "diag_probe_d3_10m_b": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2693693",
    "kind": "diag",
    "env": {
@@ -41462,9 +41462,17 @@
    },
    "after": [],
    "at": "2026-12-06T23:50:45Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:17"
+   },
+   "finished": "2026-12-07T00:20:49Z"
   }
  },
- "updated": "2026-12-06T23:50:45Z",
+ "updated": "2026-12-07T00:20:50Z",
  "paused": false
 }
