@@ -1,53 +1,53 @@
 {
- "made": "2026-12-07T09:20Z",
+ "made": "2026-12-07T10:16Z",
  "made_by": "proto/live_feeds.py run",
  "doc": "docs/proto/live/LIVE_FEEDS.md",
  "feeds": {
   "rain": {
    "state": "ok",
-   "last_success": "2026-12-07T09:20Z",
-   "last_attempt": "2026-12-07T09:20Z",
-   "seconds": 5.9,
+   "last_success": "2026-12-07T10:16Z",
+   "last_attempt": "2026-12-07T10:16Z",
+   "seconds": 3.3,
    "error": null,
    "file": "rain.json"
   },
   "nowcast": {
    "state": "ok",
-   "last_success": "2026-12-07T09:20Z",
-   "last_attempt": "2026-12-07T09:20Z",
-   "seconds": 4.4,
+   "last_success": "2026-12-07T10:16Z",
+   "last_attempt": "2026-12-07T10:16Z",
+   "seconds": 3.3,
    "error": null,
    "file": "nowcast.json"
   },
   "flash": {
    "state": "ok",
-   "last_success": "2026-12-07T09:20Z",
-   "last_attempt": "2026-12-07T09:20Z",
-   "seconds": 4.6,
+   "last_success": "2026-12-07T10:16Z",
+   "last_attempt": "2026-12-07T10:16Z",
+   "seconds": 2.8,
    "error": null,
    "file": "flash.json"
   },
   "nwm": {
    "state": "ok",
-   "last_success": "2026-12-07T09:20Z",
-   "last_attempt": "2026-12-07T09:20Z",
-   "seconds": 30.3,
+   "last_success": "2026-12-07T10:16Z",
+   "last_attempt": "2026-12-07T10:16Z",
+   "seconds": 31.2,
    "error": null,
    "file": "nwm.json"
   },
   "snow": {
    "state": "ok",
-   "last_success": "2026-12-07T09:20Z",
-   "last_attempt": "2026-12-07T09:20Z",
-   "seconds": 1.8,
+   "last_success": "2026-12-07T10:16Z",
+   "last_attempt": "2026-12-07T10:16Z",
+   "seconds": 1.9,
    "error": null,
    "file": "snow.json"
   },
   "validation": {
    "state": "ok",
-   "last_success": "2026-12-07T09:20Z",
-   "last_attempt": "2026-12-07T09:20Z",
-   "seconds": 1.6,
+   "last_success": "2026-12-07T10:16Z",
+   "last_attempt": "2026-12-07T10:16Z",
+   "seconds": 1.5,
    "error": null,
    "file": "validation.json"
   },
@@ -75,7 +75,6 @@
    "u55252",
    "u55268",
    "u56894",
-   "u62198",
    "u62697",
    "u63286",
    "u63516",
@@ -89,41 +88,9 @@
  "material": {
   "rain": {
    "m1": 5,
-   "m3": 8,
+   "m3": 10,
    "wet": [
     "ASHBURNHAM",
-    "ASHLAND",
-    "AUBURN",
-    "BELLINGHAM",
-    "CHARLTON",
-    "DOUGLAS",
-    "DUDLEY",
-    "FRAMINGHAM",
-    "GRAFTON",
-    "HOLLISTON",
-    "HOPKINTON",
-    "LEICESTER",
-    "MARLBOROUGH",
-    "MILFORD",
-    "NORTHBOROUGH",
-    "OXFORD",
-    "SHREWSBURY",
-    "SOUTHBOROUGH",
-    "SOUTHBRIDGE",
-    "STURBRIDGE",
-    "SUTTON",
-    "UPTON",
-    "WEBSTER",
-    "WESTBOROUGH",
-    "WORCESTER"
-   ]
-  },
-  "nowcast": {
-   "m1": 6,
-   "m2": 16,
-   "wet": [
-    "ASHBURNHAM",
-    "ASHBY",
     "ASHLAND",
     "AUBURN",
     "BELLINGHAM",
@@ -137,7 +104,6 @@
     "CLINTON",
     "DOUGLAS",
     "DUDLEY",
-    "DUNSTABLE",
     "EAST BROOKFIELD",
     "FITCHBURG",
     "FRAMINGHAM",
@@ -156,9 +122,7 @@
     "LEICESTER",
     "LEOMINSTER",
     "LITTLETON",
-    "LUNENBURG",
     "MARLBOROUGH",
-    "MAYNARD",
     "MEDWAY",
     "MENDON",
     "MILFORD",
@@ -171,7 +135,6 @@
     "OAKHAM",
     "OXFORD",
     "PAXTON",
-    "PEPPERELL",
     "PRINCETON",
     "RUTLAND",
     "SHERBORN",
@@ -185,7 +148,6 @@
     "STURBRIDGE",
     "SUDBURY",
     "SUTTON",
-    "TOWNSEND",
     "UPTON",
     "UXBRIDGE",
     "WAYLAND",
@@ -197,10 +159,56 @@
     "WORCESTER"
    ]
   },
+  "nowcast": {
+   "m1": 8,
+   "m2": 13,
+   "wet": [
+    "ASHBY",
+    "BOXBOROUGH",
+    "BOYLSTON",
+    "CHARLTON",
+    "DOUGLAS",
+    "FRAMINGHAM",
+    "GRAFTON",
+    "GROTON",
+    "HARVARD",
+    "HOLDEN",
+    "HOPEDALE",
+    "HOPKINTON",
+    "HUDSON",
+    "LANCASTER",
+    "LEOMINSTER",
+    "LITTLETON",
+    "LUNENBURG",
+    "MARLBOROUGH",
+    "MENDON",
+    "MILFORD",
+    "NATICK",
+    "NORTH BROOKFIELD",
+    "NORTHBRIDGE",
+    "OXFORD",
+    "PAXTON",
+    "PRINCETON",
+    "SHIRLEY",
+    "SHREWSBURY",
+    "STOW",
+    "STURBRIDGE",
+    "SUDBURY",
+    "SUTTON",
+    "TOWNSEND",
+    "UPTON",
+    "WAYLAND",
+    "WEBSTER",
+    "WEST BOYLSTON",
+    "WESTBOROUGH",
+    "WESTFORD",
+    "WORCESTER"
+   ]
+  },
   "flash": {
    "flagged": [],
    "q": 1.3,
-   "r": 0.1
+   "r": 0.2
   },
   "nwm": {
    "exceed": [
@@ -214,7 +222,6 @@
     "u55252",
     "u55268",
     "u56894",
-    "u62198",
     "u62697",
     "u63286",
     "u63516",
@@ -223,7 +230,7 @@
     "u68402",
     "u75158"
    ],
-   "top": 14.9
+   "top": 8.8
   },
   "snow": {
    "date": "2026-12-06",
@@ -300,7 +307,7 @@
   }
  },
  "committed": {
-  "utc": "2026-12-07T09:20Z",
+  "utc": "2026-12-07T10:16Z",
   "reason": "alert change"
  }
 }
