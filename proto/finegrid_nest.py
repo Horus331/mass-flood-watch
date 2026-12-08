@@ -215,6 +215,39 @@ def sinkcheck(box, storm, cpu, gpu, out, results='results', work=None):
 def cmd_sinkcheck(a): sinkcheck(a.box, a.storm, a.cpu, a.gpu, a.out, a.results)
 
 
+def bldcheck(box, storm, ref, bld, out, results='results', work=None):
+    """P1.3 (docs/proto/finegrid/PREREG_P13_BUILDINGS.md section 4): the reference run vs the same run with buildings raised.
+    1. mass-balance error (water-balance residual of the .mass file / water in, %) no worse than the reference's by > 0.5 points;
+    2. <= 1 % of the readout road points on raised cells;  3. no raised cell with peak depth (raw hmax) >= 0.30 m."""
+    import impacts as IM
+    work = work or os.path.expanduser(os.environ.get('LF_WORK', '~/scratch/lisflood'))
+    od = lambda n: os.path.join(work, f'run_{storm}_proto_{n}', 'out')
+    R = readout(box, [(ref, od(ref), os.path.join(results, ref, 'seg.json')), (bld, od(bld), os.path.join(results, bld, 'seg.json'))], out)
+    def merr(n):
+        M = mass_removed(os.path.join(od(n), 'lisflood.mass'), None); w = M['rain_column_m3'] + M['qin_m3']
+        return dict(M, mass_error_pct=round(100.0 * abs(M['removed_m3']) / max(w, 1.0), 3))
+    Mr, Mb = merr(ref), merr(bld)
+    B = np.load(os.path.join(od(bld), 'buildings.npy')).astype(bool); Rn = IM.load_run(bld, local=od(bld)); m = Rn['meta']
+    bx0, by0, bx1, by1 = m['box']; res = m['res_m']; ny, nx = B.shape
+    S = json.load(open(os.path.join(ROOT, 'docs', 'graph_segments.json'))); x0, y0, x1, y1 = BOXES[box]
+    nb = dict(box=[x0, y0, x1, y1], res_m=STEP_M, shape=[int((y1 - y0) / STEP_M), int((x1 - x0) / STEP_M)])
+    P = IM.road_points(S, nb, step=STEP_M); px, py = P['x'], P['y']
+    r = np.floor((by1 - py) / res).astype(int); c = np.floor((px - bx0) / res).astype(int); ok = (r >= 0) & (r < ny) & (c >= 0) & (c < nx)
+    on = int(B[r[ok], c[ok]].sum()); H = Rn['H']; hb = H[B] if B.any() else np.zeros(0)
+    chk = dict(mass_error_ref_pct=Mr['mass_error_pct'], mass_error_bld_pct=Mb['mass_error_pct'],
+               check1_mass_ok=bool(Mb['mass_error_pct'] - Mr['mass_error_pct'] <= 0.5),
+               road_points=int(ok.sum()), road_points_on_raised=on, road_points_on_raised_share=round(on / max(int(ok.sum()), 1), 4),
+               check2_points_ok=bool(on <= 0.01 * max(int(ok.sum()), 1)),
+               raised_cells=int(B.sum()), raised_cells_peak_ge_030=int((hb >= 0.30).sum()), raised_cells_peak_max_m=round(float(hb.max()), 3) if hb.size else None,
+               check3_roof_ok=bool(not (hb >= 0.30).any()))
+    chk['all_checks_pass'] = chk['check1_mass_ok'] and chk['check2_points_ok'] and chk['check3_roof_ok']
+    R.update(bldcheck=dict(ref=ref, bld=bld, mass_ref=Mr, mass_bld=Mb, **chk, rule='PREREG_P13_BUILDINGS.md section 4'))
+    json.dump(R, open(out, 'w'), indent=1, default=float); print(json.dumps(R['bldcheck'], indent=1)); return R
+
+
+def cmd_bldcheck(a): bldcheck(a.box, a.storm, a.ref, a.bld, a.out, a.results)
+
+
 def selftest():
     rb = (0.0, 0.0, 1000.0, 1000.0)
     LX = [dict(a=5.0, n='A', xy=[[-100, 500], [100, 500], [500, 400]]), dict(a=0.2, n='tiny', xy=[[500, 1100], [500, 900]]),
@@ -240,5 +273,7 @@ if __name__ == '__main__':
     p.add_argument('--names', required=True, help='coarse -> fine, e.g. fg_sep2023_20m,fg_L1_10m,fg_L1_5m'); p.add_argument('--results', default='results'); p.add_argument('--out', required=True)
     p = sp.add_parser('sinkcheck'); p.add_argument('--box', choices=sorted(BOXES), required=True); p.add_argument('--storm', required=True)
     p.add_argument('--cpu', required=True); p.add_argument('--gpu', required=True); p.add_argument('--out', required=True); p.add_argument('--results', default='results')
+    p = sp.add_parser('bldcheck'); p.add_argument('--box', choices=sorted(BOXES), required=True); p.add_argument('--storm', required=True)
+    p.add_argument('--ref', required=True); p.add_argument('--bld', required=True); p.add_argument('--out', required=True); p.add_argument('--results', default='results')
     sp.add_parser('selftest'); a = ap.parse_args()
-    {'flowlines': cmd_flowlines, 'gauges': cmd_gauges, 'inflows': cmd_inflows, 'readout': cmd_readout, 'sinkcheck': cmd_sinkcheck, 'selftest': lambda a: selftest()}[a.cmd](a)
+    {'flowlines': cmd_flowlines, 'gauges': cmd_gauges, 'inflows': cmd_inflows, 'readout': cmd_readout, 'sinkcheck': cmd_sinkcheck, 'bldcheck': cmd_bldcheck, 'selftest': lambda a: selftest()}[a.cmd](a)

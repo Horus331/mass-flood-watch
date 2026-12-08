@@ -3,6 +3,7 @@
 #   STEP=inflows BOXES=L1,L2 COARSE=fg_sep2023_20m STORM=sep2023 : entry flows from the 20 m District run -> ~/scratch/finegrid/<box>_inflows.json
 #   STEP=readout BOXES=L1 STORM=sep2023 NAMES=fg_sep2023_20m,fg_L1_10m,... : convergence table -> results/finegrid/L1_readout.json
 #   STEP=sinkcheck BOXES=M1 STORM=aug2023b NAMES=<cpu run>,<gpu run> : CPU vs patched-GPU inlet sink -> results/finegrid/M1_sinkcheck.json
+#   STEP=bldcheck BOXES=L1 STORM=sep2023 NAMES=fg_L1_1m,fg_L1_1m_bld : P1.3 checks -> results/finegrid/L1_bldcheck.json
 #   STEP=diag05 BOXES=L2 STORM=sep2023 NAMES=fg_L2_1m,fg_L2_0p5m : where/why 0.5 m closes more -> results/finegrid/L2_diag05.json
 #   queue: {"id": "fg_inflows_sep2023", "kind": "finegrid", "env": {"STEP": "inflows", "BOXES": "L1,L2", "COARSE": "fg_sep2023_20m", "STORM": "sep2023"}}
 #SBATCH -J finegrid
@@ -49,5 +50,11 @@ case "${STEP:-}" in
       python proto/finegrid_nest.py sinkcheck --box $B --storm $STORM --cpu ${NAMES%%,*} --gpu ${NAMES##*,} --out results/finegrid/${B}_sinkcheck.json
     done
     PUBLISH_SLIM=1 bash proto/turing/publish.sh finegrid || true ;;
-  *) echo "STEP must be inflows, readout, depthobs, diag05 or sinkcheck"; exit 2 ;;
+  bldcheck)  # P1.3 checks (PREREG_P13_BUILDINGS.md section 4): NAMES=<reference run>,<buildings run>, one box at a time
+    [[ "${NAMES:-}" =~ ^[A-Za-z0-9_]+,[A-Za-z0-9_]+$ ]] || { echo "NAMES: <reference run>,<buildings run>"; exit 2; }
+    for B in ${BOXES//,/ }; do
+      python proto/finegrid_nest.py bldcheck --box $B --storm $STORM --ref ${NAMES%%,*} --bld ${NAMES##*,} --out results/finegrid/${B}_bldcheck.json
+    done
+    PUBLISH_SLIM=1 bash proto/turing/publish.sh finegrid || true ;;
+  *) echo "STEP must be inflows, readout, depthobs, diag05, sinkcheck or bldcheck"; exit 2 ;;
 esac
