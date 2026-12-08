@@ -1,0 +1,13 @@
+== finegrid_2724882.out
+ERROR: Unable to locate a modulefile for '{miniconda3/25.1.1/24g7bpu <L>}'
+ERROR: Unable to locate a modulefile for '{cuda/12.9.0/b3yzg3f <L>}'
+ERROR: Unable to locate a modulefile for '{cuda/12.9.0/b3yzg3f <L>}'
+Traceback (most recent call last):
+  File "~/mass-flood-watch/proto/finegrid_nest.py", line 279, in <module>
+    {'flowlines': cmd_flowlines, 'gauges': cmd_gauges, 'inflows': cmd_inflows, 'readout': cmd_readout, 'sinkcheck': cmd_sinkcheck, 'bldcheck': cmd_bldcheck, 'selftest': lambda a: selftest()}[a.cmd](a)
+  File "~/mass-flood-watch/proto/finegrid_nest.py", line 248, in cmd_bldcheck
+    def cmd_bldcheck(a): bldcheck(a.box, a.storm, a.ref, a.bld, a.out, a.results)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/mass-flood-watch/proto/finegrid_nest.py", line 222, in bldcheck
+    import impacts as IM
+ModuleNotFoundError: No module named 'impacts'
