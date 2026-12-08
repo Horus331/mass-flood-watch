@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-08T23:07:14Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-08T23:35:04Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1159,10 +1159,10 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fg_M1_2m_bi_gpu_solve_r2 | run_storm | completed | 2725419 | 1 / 0 | 2026-12-08T22:03:12Z | 2026-12-08T22:33:21Z |  |
 | fg_M1_2m_bi_gpu_post_r2 | run_storm | completed | 2725420 | 1 / 0 | 2026-12-08T22:03:12Z | 2026-12-08T22:33:21Z |  |
 | fg_M1_sinkcheck_r2 | finegrid | failed | 2725421 | 0 / 1 | 2026-12-08T22:03:12Z | 2026-12-08T22:33:21Z | log: logs/fg_M1_sinkcheck_r2.txt |
-| fg_L2_1m_bld_solve_r2 | run_storm | running | 2725422 | 0 / 0 | 2026-12-08T22:03:12Z |  |  |
-| fg_L2_1m_bld_post_r2 | run_storm | pending | 2725423 | 0 / 0 | 2026-12-08T22:03:12Z |  |  |
-| fg_L2_bldcheck_r2 | finegrid | pending | 2725424 | 0 / 0 | 2026-12-08T22:03:12Z |  |  |
-| fg_L1_bldcheck_r2 | finegrid | submitted | 2725939 |  /  | 2026-12-08T23:07:14Z |  |  |
-| fg_W1_bldcheck_r2 | finegrid | submitted | 2725940 |  /  | 2026-12-08T23:07:14Z |  |  |
-| fg_M1_bldcheck_r2 | finegrid | submitted | 2725941 |  /  | 2026-12-08T23:07:14Z |  |  |
-| fg_M1_sinkcheck_r3 | finegrid | submitted | 2725942 |  /  | 2026-12-08T23:07:14Z |  |  |
+| fg_L2_1m_bld_solve_r2 | run_storm | completed | 2725422 | 1 / 0 | 2026-12-08T22:03:12Z | 2026-12-08T23:35:04Z |  |
+| fg_L2_1m_bld_post_r2 | run_storm | completed | 2725423 | 1 / 0 | 2026-12-08T22:03:12Z | 2026-12-08T23:35:04Z |  |
+| fg_L2_bldcheck_r2 | finegrid | completed | 2725424 | 1 / 0 | 2026-12-08T22:03:12Z | 2026-12-08T23:35:04Z |  |
+| fg_L1_bldcheck_r2 | finegrid | completed | 2725939 | 1 / 0 | 2026-12-08T23:07:14Z | 2026-12-08T23:35:04Z |  |
+| fg_W1_bldcheck_r2 | finegrid | completed | 2725940 | 1 / 0 | 2026-12-08T23:07:14Z | 2026-12-08T23:35:04Z |  |
+| fg_M1_bldcheck_r2 | finegrid | completed | 2725941 | 1 / 0 | 2026-12-08T23:07:14Z | 2026-12-08T23:35:04Z |  |
+| fg_M1_sinkcheck_r3 | finegrid | completed | 2725942 | 1 / 0 | 2026-12-08T23:07:14Z | 2026-12-08T23:35:04Z |  |
