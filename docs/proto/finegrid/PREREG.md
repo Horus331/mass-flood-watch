@@ -107,3 +107,26 @@ the same 1 m run with the terrain taken from the MassGIS 2021 0.5 m grid as 2 ×
 (`<box>_readout_src.json`): 3DEP 1 m → MassGIS 1 m (source only, same cell size) and MassGIS 1 m → 0.5 m (cell size only, same source).
 **The decision rule (§5) and the main ladder are not changed**: the working resolution is chosen from the main 20/10/5/2/1/0.5 m table
 exactly as written; the side check only explains the 1 m → 0.5 m step in the result write-up.
+
+## Amendment 2 (8 Dec 2026, 16:05 ET; Mo's decision of 7 Dec 04:22 ET, confirmed 8 Dec 15:41 ET; before any run below)
+The §5 rule picked 10 m on a bare surface (no buildings, no inlets). Those are the street-scale features a fine grid exists to resolve, so
+"no change below 10 m" without them does not show that finer is unneeded (Mo). This amendment replaces the working-grid choice; the P1
+readouts stay on file as the bare-surface benchmark.
+
+1. **Working grid = 1 m in nested boxes.** The 20 m District run feeds the box boundary exactly as in Amendment 1 (same inflow files,
+   box + 200 m). 10 m is kept only for fast screening and the parent run. **0.5 m is dropped** (start-up water and cut-cell artefacts,
+   `DIAG05.md`; 4–8 h per box).
+2. **Features in every run below:** buildings as obstacles (`PREREG_P13_BUILDINGS.md`, `LF_BUILDINGS`, MassGIS outlines of the box) and
+   inlets as a capped, clogging-aware sink (`LF_INLETS=1`, `sim/colab/lf_inlets.py` as frozen in `docs/proto/drains/INLETS_PREREG.md`:
+   MassDOT inlets everywhere; Leominster municipal structures from the DPW pipe ends in L1/L2; clog 0.5). Marlborough's mapped pipe
+   network with SWMM is P2 (`SWMM_PLAN.md` Amendment 2) at 1 m in M1, run after the steps below.
+3. **Sink on the GPU, checked first.** The inlet sink is run-tested only on the CPU solver; the CUDA kernel (`LF_PATCH_CUDA_SINK=1`) is
+   compiled but untested. Before any 1 m inlet run: M1 at 2 m with buildings + inlets, once on the CPU build and once on the patched GPU
+   build. The GPU build is used for the runs below only if removed volume agrees within 1 % and the median |Δd| at the fixed road points is
+   ≤ 1 cm with ≥ 99 % same closures. Otherwise inlet runs use the CPU build; a box that does not finish in 24 h at 1 m is run at 2 m and
+   this is reported.
+4. **P1.3 at 1 m:** each box at 1 m with buildings only (no inlets) against the P1 bare 1 m run; the three checks of `PREREG_P13_BUILDINGS.md` §4.
+5. **Convergence re-run with features:** each box at 1, 2 and 5 m with buildings + inlets; readout as §4 (fixed 10 m road points), pairs
+   1 m vs 2 m and 2 m vs 5 m. **Production may move to 2 m only if 2 m passes against 1 m in every box under the §5 bars** (median
+   |Δd| ≤ 3 cm and ≥ 95 % same closures); otherwise production stays at 1 m. 5 m vs 2 m is reported only.
+6. **Then P4** at the grid step 5 chooses (`docs/proto/P4_DESIGN_DRAFT.md`, frozen before any P4 run). Development storms only; nothing live.
