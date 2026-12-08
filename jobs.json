@@ -29346,6 +29346,74 @@
     "fg_M1_2m_bi_cpu",
     "fg_M1_2m_bi_gpu_post"
    ]
+  },
+  {
+   "id": "fg_L1_bldcheck",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "bldcheck",
+    "BOXES": "L1",
+    "STORM": "sep2023",
+    "NAMES": "fg_L1_1m,fg_L1_1m_bld"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [
+    "fg_L1_1m_bld_post"
+   ]
+  },
+  {
+   "id": "fg_L2_bldcheck",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "bldcheck",
+    "BOXES": "L2",
+    "STORM": "sep2023",
+    "NAMES": "fg_L2_1m,fg_L2_1m_bld"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [
+    "fg_L2_1m_bld_post"
+   ]
+  },
+  {
+   "id": "fg_W1_bldcheck",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "bldcheck",
+    "BOXES": "W1",
+    "STORM": "aug2021",
+    "NAMES": "fg_W1_1m,fg_W1_1m_bld"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [
+    "fg_W1_1m_bld_post"
+   ]
+  },
+  {
+   "id": "fg_M1_bldcheck",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "bldcheck",
+    "BOXES": "M1",
+    "STORM": "aug2023b",
+    "NAMES": "fg_M1_1m,fg_M1_1m_bld"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [
+    "fg_M1_1m_bld_post"
+   ]
   }
  ],
  "cancel": [
