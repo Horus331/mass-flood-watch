@@ -1,0 +1,120 @@
+{
+ "box": "M1",
+ "prereg_box": [
+  196400,
+  898200,
+  198600,
+  900200
+ ],
+ "run_box": [
+  196200,
+  898000,
+  198800,
+  900400
+ ],
+ "road_points": 4492,
+ "segments_scored": 147,
+ "runs": [
+  {
+   "label": "fg_M1_1m",
+   "res_m": 1.0,
+   "cells": 6240000,
+   "runtime_s": 1127,
+   "total_s": 373,
+   "mass_tail": [
+    "64500.001    6.5355e-02 5.6901e-02 986910       6.4527e+05   1.7405e+04  0.100       0.000      0.000         1.8634e-01   1.1179e+02   0.0000e+00",
+    "64800.046    6.5355e-02 5.6901e-02 991501       6.4445e+05   1.7325e+04  0.100       0.000      0.000         1.8380e-01   1.1030e+02   0.0000e+00"
+   ],
+   "rc": {
+    "tol_m": 0.1,
+    "start_h": 7.0,
+    "min_len_m": 20.0,
+    "snapshots": 37,
+    "rain_onset_mm": 1.0,
+    "start_snapshot_h": 7.0,
+    "start_k": 14,
+    "cells_capped": 207629,
+    "cells_startup_wet_30cm": 0,
+    "applied": "min(hmax, snapshot peak + tol) - start-up depth"
+   },
+   "n_closed": 3
+  },
+  {
+   "label": "fg_M1_1m_bld",
+   "res_m": 1.0,
+   "cells": 6240000,
+   "runtime_s": 1115,
+   "total_s": 414,
+   "mass_tail": [
+    "64500.001    6.5355e-02 5.6901e-02 986910       6.4638e+05   1.7460e+04  0.100       0.000      0.000         1.8655e-01   1.1192e+02   0.0000e+00",
+    "64800.046    6.5355e-02 5.6901e-02 991501       6.4576e+05   1.7379e+04  0.100       0.000      0.000         1.8395e-01   1.1039e+02   0.0000e+00"
+   ],
+   "rc": {
+    "tol_m": 0.1,
+    "start_h": 7.0,
+    "min_len_m": 20.0,
+    "snapshots": 37,
+    "rain_onset_mm": 1.0,
+    "start_snapshot_h": 7.0,
+    "start_k": 14,
+    "cells_capped": 204894,
+    "cells_startup_wet_30cm": 0,
+    "applied": "min(hmax, snapshot peak + tol) - start-up depth"
+   },
+   "n_closed": 3
+  }
+ ],
+ "pairs": [
+  {
+   "coarse": "fg_M1_1m",
+   "fine": "fg_M1_1m_bld",
+   "points": 4492,
+   "median_abs_dd_cm": 0.0,
+   "p90_abs_dd_cm": 0.0,
+   "same_closure_share": 1.0,
+   "meets_depth": true,
+   "meets_closure": true,
+   "wet_points": 159,
+   "median_abs_dd_wet_cm": 0.0,
+   "p90_abs_dd_wet_cm": 0.62
+  }
+ ],
+ "note": "peak GPU memory not recorded by the solver; runtime_s = solver wall time on the A100 (meta.json)",
+ "bldcheck": {
+  "ref": "fg_M1_1m",
+  "bld": "fg_M1_1m_bld",
+  "mass_ref": {
+   "rain_column_m3": 0,
+   "qin_m3": 14184,
+   "qout_m3": 0,
+   "dvol_m3": 7909,
+   "removed_m3": 6275,
+   "booked_m3": null,
+   "samples": 217,
+   "mass_error_pct": 44.24
+  },
+  "mass_bld": {
+   "rain_column_m3": 0,
+   "qin_m3": 14184,
+   "qout_m3": 0,
+   "dvol_m3": 7963,
+   "removed_m3": 6221,
+   "booked_m3": null,
+   "samples": 217,
+   "mass_error_pct": 43.859
+  },
+  "mass_error_ref_pct": 44.24,
+  "mass_error_bld_pct": 43.859,
+  "check1_mass_ok": true,
+  "road_points": 4492,
+  "road_points_on_raised": 9,
+  "road_points_on_raised_share": 0.002,
+  "check2_points_ok": true,
+  "raised_cells": 461270,
+  "raised_cells_peak_ge_030": 0,
+  "raised_cells_peak_max_m": 0.126,
+  "check3_roof_ok": true,
+  "all_checks_pass": true,
+  "rule": "PREREG_P13_BUILDINGS.md section 4"
+ }
+}

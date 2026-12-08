@@ -1,0 +1,111 @@
+{
+ "box": "M1",
+ "prereg_box": [
+  196400,
+  898200,
+  198600,
+  900200
+ ],
+ "run_box": [
+  196200,
+  898000,
+  198800,
+  900400
+ ],
+ "road_points": 4492,
+ "segments_scored": 147,
+ "runs": [
+  {
+   "label": "fg_M1_2m_bi_cpu",
+   "res_m": 2.0,
+   "cells": 1560000,
+   "runtime_s": 681,
+   "total_s": 823,
+   "mass_tail": [
+    "64500.205    0.6556     0.5974     81141       122040.0000   12752.6437  0.100       0.000      0.174            -0.0000      -0.0035   21390.8566",
+    "64800.441    0.6555     0.5974     81599       121828.0000   12694.9305  0.100       0.000      0.171            -0.0000      -0.0032   21354.9326"
+   ],
+   "rc": {
+    "tol_m": 0.1,
+    "start_h": 7.0,
+    "min_len_m": 20.0,
+    "snapshots": 37,
+    "rain_onset_mm": 1.0,
+    "start_snapshot_h": 7.0,
+    "start_k": 14,
+    "cells_capped": 408,
+    "cells_startup_wet_30cm": 0,
+    "applied": "min(hmax, snapshot peak + tol) - start-up depth"
+   },
+   "n_closed": 1
+  },
+  {
+   "label": "fg_M1_2m_bi_gpu",
+   "res_m": 2.0,
+   "cells": 1560000,
+   "runtime_s": 147,
+   "total_s": 158,
+   "mass_tail": [
+    "64500.204    2.3916e-01 1.9712e-01 269692       6.7591e+05   1.3076e+04  0.100       0.000      0.000         1.5139e-01   9.0882e+01   0.0000e+00",
+    "64800.115    2.3916e-01 1.9712e-01 270946       6.7504e+05   1.3017e+04  0.100       0.000      0.000         1.4854e-01   8.9098e+01   0.0000e+00"
+   ],
+   "rc": {
+    "tol_m": 0.1,
+    "start_h": 7.0,
+    "min_len_m": 20.0,
+    "snapshots": 37,
+    "rain_onset_mm": 1.0,
+    "start_snapshot_h": 7.0,
+    "start_k": 14,
+    "cells_capped": 4039,
+    "cells_startup_wet_30cm": 0,
+    "applied": "min(hmax, snapshot peak + tol) - start-up depth"
+   },
+   "n_closed": 1
+  }
+ ],
+ "pairs": [
+  {
+   "coarse": "fg_M1_2m_bi_cpu",
+   "fine": "fg_M1_2m_bi_gpu",
+   "points": 4492,
+   "median_abs_dd_cm": 0.0,
+   "p90_abs_dd_cm": 0.1,
+   "same_closure_share": 1.0,
+   "meets_depth": true,
+   "meets_closure": true,
+   "wet_points": 130,
+   "median_abs_dd_wet_cm": 0.3,
+   "p90_abs_dd_wet_cm": 1.7
+  }
+ ],
+ "note": "peak GPU memory not recorded by the solver; runtime_s = solver wall time on the A100 (meta.json)",
+ "sinkcheck": {
+  "cpu": "fg_M1_2m_bi_cpu",
+  "gpu": "fg_M1_2m_bi_gpu",
+  "mass_cpu": {
+   "rain_column_m3": 21355,
+   "qin_m3": 14184,
+   "qout_m3": 27088,
+   "dvol_m3": 8755,
+   "removed_m3": -21659,
+   "booked_m3": -21355,
+   "samples": 217
+  },
+  "mass_gpu": {
+   "rain_column_m3": 0,
+   "qin_m3": 14184,
+   "qout_m3": 0,
+   "dvol_m3": 7807,
+   "removed_m3": 6377,
+   "booked_m3": 0,
+   "samples": 217
+  },
+  "volume_rel_diff": 1.2944,
+  "volume_ok": false,
+  "depth_ok": true,
+  "closure_ok": true,
+  "use_gpu_for_inlet_runs": false,
+  "rule": "PREREG Amendment 2 step 3: volume within 1 %, median |dd| <= 1 cm, >= 99 % same closures"
+ }
+}
