@@ -30,7 +30,7 @@ BAD_KEYS = {'PATH', 'HOME', 'SHELL', 'BASH_ENV', 'ENV', 'IFS', 'PS4', 'PROMPT_CO
             'LD_PRELOAD', 'LD_LIBRARY_PATH', 'CONDA_PREFIX', 'GIT_SSH', 'GIT_SSH_COMMAND', 'GIT_DIR', 'SLURM_CONF'}
 SBATCH_OK = {'array': re.compile(r'^[0-9][0-9,%-]{0,40}$'), 'partition': re.compile(r'^(short|long|quick|academic)$'),
              'time': re.compile(r'^[0-9]{1,2}(-[0-9]{1,2})?(:[0-9]{2}){0,2}$'), 'gres': re.compile(r'^gpu(:[A-Za-z0-9_]+)?:[1-4]$'),
-             'mem': re.compile(r'^[0-9]{1,4}G$'),
+             'mem': re.compile(r'^[0-9]{1,4}G$'), 'ntasks': re.compile(r'^[0-9]{1,2}$'),
              'constraint': re.compile(r'^[A-Za-z0-9_]{1,20}(\|[A-Za-z0-9_]{1,20}){0,5}$')}   # node features, e.g. A100|H100|H200 (passed as one argv item, no shell)
 DONE = {'COMPLETED'}; FAILED = {'FAILED', 'CANCELLED', 'TIMEOUT', 'OUT_OF_MEMORY', 'NODE_FAIL', 'PREEMPTED', 'BOOT_FAIL', 'DEADLINE'}
 
@@ -67,6 +67,11 @@ def validate(req, kinds):
     # request without its own gres must clear it, or the post-processing holds an idle GPU (WPI HPC alert, 1 Nov 2026)
     if 'post' in (env.get('STAGE'), env.get('LF_STAGE')):
         if 'gres' in (req.get('sbatch') or {}): bad.append('a STAGE=post request must not ask for a GPU')
+        else: sb.append('--gres=none')
+    # a CPU solver run (LF_EXE_CUDA=0 with a CPU LF_EXE, or LF_FORCE_CPU=1, e.g. the inlet-sink check of PREREG Amendment 2) through a script
+    # whose header asks for a GPU: clear it the same way, so the CPU run never holds a GPU
+    elif env.get('LF_EXE_CUDA') == '0' or env.get('LF_FORCE_CPU') == '1':
+        if 'gres' in (req.get('sbatch') or {}): bad.append('a CPU-solver request (LF_EXE_CUDA=0 / LF_FORCE_CPU=1) must not ask for a GPU')
         else: sb.append('--gres=none')
     # Slurm's --export splits on commas, so values with commas go through the environment of sbatch itself (--export=ALL picks them up)
     sb.append('--export=ALL')
@@ -242,6 +247,13 @@ def selftest():
     assert 't2' not in S
     assert any(a.startswith('--dependency=aftercorr:DRY') for a in S['t3']['argv']), S['t3']
     assert not tick(d, dry=True, kinds_path=kp, jobs_path=jp, state_path=sp)          # nothing new -> unchanged
+    # a CPU-solver run through a GPU-header script clears the GPU; asking for one is refused
+    K4 = dict(run_storm=dict(script='proto/turing/run_storm.slurm', env=None, sbatch=['partition', 'gres', 'ntasks']))
+    v4, b4 = validate(dict(id='c1', kind='run_storm', env=dict(LF_EXE='~/x/lisflood', LF_EXE_CUDA='0'), sbatch=dict(partition='long', ntasks='16')), K4)
+    assert not b4 and '--gres=none' in v4['argv'] and '--ntasks=16' in v4['argv'], (v4, b4)
+    v5, b5 = validate(dict(id='c2', kind='run_storm', env=dict(LF_EXE_CUDA='0'), sbatch=dict(gres='gpu:1')), K4); assert b5, v5
+    v6, b6 = validate(dict(id='c3', kind='run_storm', env=dict(LF_EXE_CUDA='1'), sbatch=dict(gres='gpu:1')), K4)
+    assert not b6 and '--gres=none' not in v6['argv'], v6
     # the per-user submit cap defers (and retries) instead of failing; dependants wait
     d2 = tempfile.mkdtemp(); kp2, jp2, sp2 = (os.path.join(d2, n) for n in ('k.json', 'j.json', 's.json')); json.dump(kinds, open(kp2, 'w'))
     json.dump(dict(jobs=[dict(id='a', kind='surrogate_gen', env=dict(PLAN='x')), dict(id='b', kind='surrogate_gen', env=dict(PLAN='y'), after=['a'])]), open(jp2, 'w'))

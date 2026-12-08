@@ -178,6 +178,43 @@ def cmd_readout(a):
         st = a.storm; runs.append((nm, os.path.join(work, f'run_{st}_proto_{nm}', 'out'), os.path.join(a.results, nm, 'seg.json')))
     readout(a.box, runs, a.out)
 
+def mass_removed(mass_path, rain_gross):
+    """Water the inlet sink took out of one run, from its LISFLOOD-FP .mass file (cumulative columns sampled every massint):
+    removed = gross rain + boundary inflow - outflow - storage change.  The CPU solver books the sink in Rain-(Inf+Evap), the patched CUDA
+    kernel books it nowhere (w9_lisflood.py), so the gross rain of both arms is the GPU arm's Rain-(Inf+Evap) column (same rain.nc, LF_PARITY:
+    CN losses are already out of the rain).  Qin / Qout are rates (m3/s), integrated by the trapezoid rule over the mass samples."""
+    L = [l.split() for l in open(mass_path) if l.strip()]; hdr = L[0]; c = {k: i for i, k in enumerate(hdr)}
+    a = np.array([[float(v) for v in r] for r in L[1:] if len(r) == len(hdr)])
+    t = a[:, c['Time']]; rc = [k for k in hdr if k.startswith('Rain')][0]
+    tz = getattr(np, 'trapezoid', None) or np.trapz
+    qin = float(tz(a[:, c['Qin']], t)) if 'Qin' in c else 0.0; qout = float(tz(a[:, c['Qout']], t))
+    dvol = float(a[-1, c['Vol']] - a[0, c['Vol']]); rain_net = float(a[-1, c[rc]])
+    rg = rain_net if rain_gross is None else rain_gross
+    return dict(rain_column_m3=round(rain_net), qin_m3=round(qin), qout_m3=round(qout), dvol_m3=round(dvol), removed_m3=round(rg + qin - qout - dvol),
+                booked_m3=None if rain_gross is None else round(rain_gross - rain_net), samples=int(len(t)))
+
+
+def sinkcheck(box, storm, cpu, gpu, out, results='results', work=None):
+    """PREREG Amendment 2 step 3: the same run (buildings + inlets) on the CPU build and on the patched GPU build.  The GPU build is used
+    for inlet runs only if all three hold: removed volume within 1 %, median |dd| <= 1 cm on the fixed road points, >= 99 % same closures."""
+    work = work or os.path.expanduser(os.environ.get('LF_WORK', '~/scratch/lisflood'))
+    od = lambda n: os.path.join(work, f'run_{storm}_proto_{n}', 'out')
+    R = readout(box, [(cpu, od(cpu), os.path.join(results, cpu, 'seg.json')), (gpu, od(gpu), os.path.join(results, gpu, 'seg.json'))], out)
+    Mg = mass_removed(os.path.join(od(gpu), 'lisflood.mass'), None); Mc = mass_removed(os.path.join(od(cpu), 'lisflood.mass'), Mg['rain_column_m3'])
+    Mg = mass_removed(os.path.join(od(gpu), 'lisflood.mass'), Mg['rain_column_m3'])
+    P = R['pairs'][0]; dv = abs(Mg['removed_m3'] - Mc['removed_m3']) / max(abs(Mc['removed_m3']), 1.0)
+    chk = dict(volume_rel_diff=round(dv, 4), volume_ok=bool(dv <= 0.01),
+               depth_ok=bool(P['median_abs_dd_cm'] is not None and P['median_abs_dd_cm'] <= 1.0),
+               closure_ok=bool(P['same_closure_share'] is None or P['same_closure_share'] >= 0.99))
+    chk['use_gpu_for_inlet_runs'] = chk['volume_ok'] and chk['depth_ok'] and chk['closure_ok']
+    R.update(sinkcheck=dict(cpu=cpu, gpu=gpu, mass_cpu=Mc, mass_gpu=Mg, **chk,
+                            rule='PREREG Amendment 2 step 3: volume within 1 %, median |dd| <= 1 cm, >= 99 % same closures'))
+    json.dump(R, open(out, 'w'), indent=1, default=float); print(json.dumps(R['sinkcheck'], indent=1)); return R
+
+
+def cmd_sinkcheck(a): sinkcheck(a.box, a.storm, a.cpu, a.gpu, a.out, a.results)
+
+
 def selftest():
     rb = (0.0, 0.0, 1000.0, 1000.0)
     LX = [dict(a=5.0, n='A', xy=[[-100, 500], [100, 500], [500, 400]]), dict(a=0.2, n='tiny', xy=[[500, 1100], [500, 900]]),
@@ -186,6 +223,11 @@ def selftest():
     assert [e['name'] for e in E] == ['A'] and E[0]['edge'] == 'W' and abs(E[0]['y'] - 500) < 1e-6, E      # B within 250 m of A: deduped; tiny < 0.5 km2; 'out' leaves
     w, d = bankfull(10.0); assert abs(w - 2.70 * 10 ** 0.352) < 1e-9 and abs(d - 0.30 * 10 ** 0.213) < 1e-9
     assert run_box('L1') == (176600, 918400, 179000, 920800)
+    import tempfile      # mass_removed: 1000 m3 of rain, 100 s of 1 m3/s out, 600 m3 stored -> 300 m3 removed (CPU: 200 m3 booked in the rain column)
+    mp = os.path.join(tempfile.mkdtemp(), 'm.mass')
+    open(mp, 'w').write('Time Tstep MinTstep NumTsteps Area Vol Qin Hds Qout Qerror Verror Rain-(Inf+Evap)\n'
+                        '0 1 1 0 1 0 0 0 1 0 0 0\n100 1 1 100 1 600 0 0 1 0 0 800\n')
+    m = mass_removed(mp, 1000.0); assert m['removed_m3'] == 300 and m['booked_m3'] == 200 and m['qout_m3'] == 100, m
     print('selftest ok')
 
 
@@ -196,5 +238,7 @@ if __name__ == '__main__':
     p = sp.add_parser('inflows'); p.add_argument('--box', choices=sorted(BOXES), required=True); p.add_argument('--coarse', required=True); p.add_argument('--out', required=True)
     p = sp.add_parser('readout'); p.add_argument('--box', choices=sorted(BOXES), required=True); p.add_argument('--storm', required=True)
     p.add_argument('--names', required=True, help='coarse -> fine, e.g. fg_sep2023_20m,fg_L1_10m,fg_L1_5m'); p.add_argument('--results', default='results'); p.add_argument('--out', required=True)
+    p = sp.add_parser('sinkcheck'); p.add_argument('--box', choices=sorted(BOXES), required=True); p.add_argument('--storm', required=True)
+    p.add_argument('--cpu', required=True); p.add_argument('--gpu', required=True); p.add_argument('--out', required=True); p.add_argument('--results', default='results')
     sp.add_parser('selftest'); a = ap.parse_args()
-    {'flowlines': cmd_flowlines, 'gauges': cmd_gauges, 'inflows': cmd_inflows, 'readout': cmd_readout, 'selftest': lambda a: selftest()}[a.cmd](a)
+    {'flowlines': cmd_flowlines, 'gauges': cmd_gauges, 'inflows': cmd_inflows, 'readout': cmd_readout, 'sinkcheck': cmd_sinkcheck, 'selftest': lambda a: selftest()}[a.cmd](a)

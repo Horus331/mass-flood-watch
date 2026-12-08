@@ -52,7 +52,8 @@
     "array",
     "gres",
     "mem",
-    "constraint"
+    "constraint",
+    "ntasks"
    ]
   },
   "pack_site": {
@@ -375,6 +376,16 @@
    "sbatch": [
     "partition",
     "time"
+   ]
+  },
+  "build_sink": {
+   "script": "proto/turing/build_sink.slurm",
+   "env": [],
+   "sbatch": [
+    "partition",
+    "time",
+    "gres",
+    "constraint"
    ]
   }
  },
