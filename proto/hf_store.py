@@ -7,6 +7,7 @@ loads tiles and runs from), under site_arrays/<path in this repository>.  Each m
 
     python proto/hf_store.py move docs/proto/exp docs/proto/turing docs/proto/runoff      # HF_TOKEN in the environment (GitHub workflow)
     python proto/hf_store.py restore docs/proto/runoff/grid                                # puts the files back in place (public download)
+    python proto/hf_store.py verify docs/proto/exp                                         # download every pointed file, check sha256
     python proto/hf_store.py selftest
 
 In code: `from hf_store import local; np.load(local(path))` returns path itself when the file is there, otherwise downloads it via its
@@ -82,6 +83,18 @@ def restore(dirs):
     print('restored', n)
 
 
+def verify(dirs):
+    """Download every pointed file and check bytes + sha256 (the move is trusted only after this passes)."""
+    ok = bad = 0
+    for d in dirs:
+        for r, _, fs in os.walk(d):
+            for f in fs:
+                if not f.endswith(PTR): continue
+                try: fetch(os.path.join(r, f)); ok += 1
+                except Exception as e: bad += 1; print('BAD', os.path.join(r, f), repr(e)[:200])
+    print(f'verify: {ok} ok, {bad} bad'); return bad
+
+
 def selftest():
     import tempfile, numpy as np
     d = tempfile.mkdtemp(dir=ROOT); np.save(os.path.join(d, 'a.npy'), np.arange(5)); open(os.path.join(d, 'b.json'), 'w').write('{}')
@@ -104,7 +117,9 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest='cmd', required=True)
     p = sp.add_parser('move'); p.add_argument('dirs', nargs='+'); p.add_argument('--dry', action='store_true')
     p = sp.add_parser('restore'); p.add_argument('dirs', nargs='+')
+    p = sp.add_parser('verify'); p.add_argument('dirs', nargs='+')
     sp.add_parser('selftest'); a = ap.parse_args()
     if a.cmd == 'move': move(a.dirs, dry=a.dry)
     elif a.cmd == 'restore': restore(a.dirs)
+    elif a.cmd == 'verify': sys.exit(1 if verify(a.dirs) else 0)
     else: selftest()
