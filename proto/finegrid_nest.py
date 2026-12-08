@@ -212,7 +212,9 @@ def sinkcheck(box, storm, cpu, gpu, out, results='results', work=None):
     json.dump(R, open(out, 'w'), indent=1, default=float); print(json.dumps(R['sinkcheck'], indent=1)); return R
 
 
-def cmd_sinkcheck(a): sinkcheck(a.box, a.storm, a.cpu, a.gpu, a.out, a.results)
+def cmd_sinkcheck(a):
+    sys.path.insert(0, os.path.join(ROOT, 'sim', 'infra'))   # impacts.py, as cmd_readout
+    sinkcheck(a.box, a.storm, a.cpu, a.gpu, a.out, a.results)
 
 
 def bldcheck(box, storm, ref, bld, out, results='results', work=None):
@@ -245,7 +247,9 @@ def bldcheck(box, storm, ref, bld, out, results='results', work=None):
     json.dump(R, open(out, 'w'), indent=1, default=float); print(json.dumps(R['bldcheck'], indent=1)); return R
 
 
-def cmd_bldcheck(a): bldcheck(a.box, a.storm, a.ref, a.bld, a.out, a.results)
+def cmd_bldcheck(a):
+    sys.path.insert(0, os.path.join(ROOT, 'sim', 'infra'))   # impacts.py, as cmd_readout
+    bldcheck(a.box, a.storm, a.ref, a.bld, a.out, a.results)
 
 
 def selftest():
