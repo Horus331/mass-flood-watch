@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-08T21:03:11Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-08T21:33:07Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1139,20 +1139,20 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fcd3_forecast_d3_2026120812_post | forecast_d3 | completed | 2721371 | 8 / 0 | 2026-12-08T14:01:59Z | 2026-12-08T17:02:17Z |  |
 | fcd3_forecast_d3_2026120818 | forecast_d3 | completed | 2724115 | 8 / 0 | 2026-12-08T20:02:54Z | 2026-12-08T21:03:10Z |  |
 | fcd3_forecast_d3_2026120818_post | forecast_d3 | running | 2724116 | 0 / 0 | 2026-12-08T20:02:54Z |  |  |
-| fg_L1_1m_bld_solve | run_storm | submitted | 2724871 |  /  | 2026-12-08T21:03:11Z |  |  |
-| fg_L1_1m_bld_post | run_storm | submitted | 2724872 |  /  | 2026-12-08T21:03:11Z |  |  |
+| fg_L1_1m_bld_solve | run_storm | running | 2724871 | 0 / 0 | 2026-12-08T21:03:11Z |  |  |
+| fg_L1_1m_bld_post | run_storm | pending | 2724872 | 0 / 0 | 2026-12-08T21:03:11Z |  |  |
 | fg_L2_1m_bld_solve |  | rejected |  |  /  | 2026-12-08T21:03:11Z |  | sbatch constraint='A100-80G' not allowed |
 | fg_L2_1m_bld_post |  | rejected |  |  /  | 2026-12-08T21:03:11Z |  | a dependency failed or was rejected |
-| fg_W1_1m_bld_solve | run_storm | submitted | 2724873 |  /  | 2026-12-08T21:03:11Z |  |  |
-| fg_W1_1m_bld_post | run_storm | submitted | 2724874 |  /  | 2026-12-08T21:03:11Z |  |  |
-| fg_M1_1m_bld_solve | run_storm | submitted | 2724875 |  /  | 2026-12-08T21:03:11Z |  |  |
-| fg_M1_1m_bld_post | run_storm | submitted | 2724876 |  /  | 2026-12-08T21:03:11Z |  |  |
-| sinkgpu_build | build_sink | submitted | 2724877 |  /  | 2026-12-08T21:03:11Z |  |  |
-| fg_M1_2m_bi_cpu | run_storm | submitted | 2724878 |  /  | 2026-12-08T21:03:11Z |  |  |
-| fg_M1_2m_bi_gpu_solve | run_storm | submitted | 2724879 |  /  | 2026-12-08T21:03:11Z |  |  |
-| fg_M1_2m_bi_gpu_post | run_storm | submitted | 2724880 |  /  | 2026-12-08T21:03:11Z |  |  |
-| fg_M1_sinkcheck | finegrid | submitted | 2724881 |  /  | 2026-12-08T21:03:11Z |  |  |
-| fg_L1_bldcheck | finegrid | submitted | 2724882 |  /  | 2026-12-08T21:03:11Z |  |  |
+| fg_W1_1m_bld_solve | run_storm | completed | 2724873 | 1 / 0 | 2026-12-08T21:03:11Z | 2026-12-08T21:33:07Z |  |
+| fg_W1_1m_bld_post | run_storm | running | 2724874 | 0 / 0 | 2026-12-08T21:03:11Z |  |  |
+| fg_M1_1m_bld_solve | run_storm | completed | 2724875 | 1 / 0 | 2026-12-08T21:03:11Z | 2026-12-08T21:33:07Z |  |
+| fg_M1_1m_bld_post | run_storm | running | 2724876 | 0 / 0 | 2026-12-08T21:03:11Z |  |  |
+| sinkgpu_build | build_sink | completed | 2724877 | 1 / 0 | 2026-12-08T21:03:11Z | 2026-12-08T21:33:07Z |  |
+| fg_M1_2m_bi_cpu | run_storm | completed | 2724878 | 1 / 0 | 2026-12-08T21:03:11Z | 2026-12-08T21:33:07Z |  |
+| fg_M1_2m_bi_gpu_solve | run_storm | completed | 2724879 | 1 / 0 | 2026-12-08T21:03:11Z | 2026-12-08T21:33:07Z |  |
+| fg_M1_2m_bi_gpu_post | run_storm | failed | 2724880 | 0 / 1 | 2026-12-08T21:03:11Z | 2026-12-08T21:33:07Z | log: logs/fg_M1_2m_bi_gpu_post.txt |
+| fg_M1_sinkcheck | finegrid | pending | 2724881 | 0 / 0 | 2026-12-08T21:03:11Z |  |  |
+| fg_L1_bldcheck | finegrid | pending | 2724882 | 0 / 0 | 2026-12-08T21:03:11Z |  |  |
 | fg_L2_bldcheck |  | rejected |  |  /  | 2026-12-08T21:03:11Z |  | a dependency failed or was rejected |
-| fg_W1_bldcheck | finegrid | submitted | 2724883 |  /  | 2026-12-08T21:03:11Z |  |  |
-| fg_M1_bldcheck | finegrid | submitted | 2724884 |  /  | 2026-12-08T21:03:11Z |  |  |
+| fg_W1_bldcheck | finegrid | pending | 2724883 | 0 / 0 | 2026-12-08T21:03:11Z |  |  |
+| fg_M1_bldcheck | finegrid | pending | 2724884 | 0 / 0 | 2026-12-08T21:03:11Z |  |  |
