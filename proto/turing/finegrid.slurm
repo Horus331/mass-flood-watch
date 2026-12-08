@@ -56,5 +56,11 @@ case "${STEP:-}" in
       python proto/finegrid_nest.py bldcheck --box $B --storm $STORM --ref ${NAMES%%,*} --bld ${NAMES##*,} --out results/finegrid/${B}_bldcheck.json
     done
     PUBLISH_SLIM=1 bash proto/turing/publish.sh finegrid || true ;;
-  *) echo "STEP must be inflows, readout, depthobs, diag05, sinkcheck or bldcheck"; exit 2 ;;
+  blddiag)   # P1.3 failure diagnostic (reporting only): NAMES=<reference run>,<buildings run>
+    [[ "${NAMES:-}" =~ ^[A-Za-z0-9_]+,[A-Za-z0-9_]+$ ]] || { echo "NAMES: <reference run>,<buildings run>"; exit 2; }
+    for B in ${BOXES//,/ }; do
+      python proto/finegrid_blddiag.py --box $B --storm $STORM --ref ${NAMES%%,*} --bld ${NAMES##*,} --out results/finegrid/${B}_blddiag.json
+    done
+    PUBLISH_SLIM=1 bash proto/turing/publish.sh finegrid || true ;;
+  *) echo "STEP must be inflows, readout, depthobs, diag05, sinkcheck, bldcheck or blddiag"; exit 2 ;;
 esac
