@@ -29665,6 +29665,66 @@
     "time": "00:30:00"
    },
    "after": []
+  },
+  {
+   "id": "fg_L1_blddiag",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "blddiag",
+    "BOXES": "L1",
+    "STORM": "sep2023",
+    "NAMES": "fg_L1_1m,fg_L1_1m_bld"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": []
+  },
+  {
+   "id": "fg_L2_blddiag",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "blddiag",
+    "BOXES": "L2",
+    "STORM": "sep2023",
+    "NAMES": "fg_L2_1m,fg_L2_1m_bld"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": []
+  },
+  {
+   "id": "fg_W1_blddiag",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "blddiag",
+    "BOXES": "W1",
+    "STORM": "aug2021",
+    "NAMES": "fg_W1_1m,fg_W1_1m_bld"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": []
+  },
+  {
+   "id": "fg_M1_blddiag",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "blddiag",
+    "BOXES": "M1",
+    "STORM": "aug2023b",
+    "NAMES": "fg_M1_1m,fg_M1_1m_bld"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": []
   }
  ],
  "cancel": [
