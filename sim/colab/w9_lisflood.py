@@ -1600,6 +1600,14 @@ def main():
     for k_ in ('theta', 'cfl'):     # LF_THETA / LF_CFL: solver damping on its own (de Almeida et al. 2012); after LF_DAMS's so an explicit value wins
         if os.environ.get('LF_' + k_.upper()): extra.append(f"{k_} {os.environ['LF_' + k_.upper()]}")
     if DOM and start: write_asc(f'{wd}/start.wd', np.where(MSK, np.nan_to_num(read_asc(f'{wd}/start.wd')[0]), 0.0), x0, y0, RES)   # no water on wall cells
+    SINK_PROBE = {}
+    def sink_probe_():
+        # LF_STAGE=post runs on a CPU node: a CUDA build cannot be probed there, so the solve stage records its sink probe and post reuses it
+        if STAGE == 'post':
+            rec = json.load(open(STAGEF)).get('sink_probe')
+            if rec: log('LF_STAGE=post: sink probe from the solve stage', rec); return rec
+            if is_cuda: raise SystemExit('LF_STAGE=post: the solve stage recorded no sink probe and a CUDA build cannot be probed without a GPU; rerun the solve stage')
+        SINK_PROBE.update(probe_sink(exe, is_cuda)); return dict(SINK_PROBE)
     DRAINS = None
     if DRAINS_ON:     # opt-in storm-drain capacity sink (sim/colab/lf_drains.py): 'infilfile' raster in mm/h, read by the patched solver
         if I['SGC']: raise SystemExit('LF_DRAINS / LF_DRAIN_DESIGN need the acceleration solver without LF_SGC (8.2 sgm_fast.cpp applies an infilfile rate per step, not per second)')
@@ -1608,7 +1616,7 @@ def main():
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import lf_drains
         sink_, drep_ = lf_drains.from_env(I['Z_RAW'], I['IMP'], I['water'] | I['chan'], BOX, RES, log=log)
         if DOM: sink_ = np.where(MSK, sink_, 0.0).astype(np.float32)
-        pr_ = probe_sink(exe, is_cuda)
+        pr_ = sink_probe_()
         if abs(pr_['volume_ratio'] - 1) > 0.05: raise SystemExit(f'LF_DRAINS: this LISFLOOD-FP build ignores the infilfile sink (probe {pr_}); rebuild it (patch_source applies the mfw-drains patch)')
         write_asc(f'{wd}/drains.asc', sink_, x0, y0, RES, fmt='%.2f'); extra.append('infilfile drains.asc')
         DRAINS = dict(drep_, probe=pr_, cells_m2=RES * RES, note='aggregate only; the per-cell raster is deleted after the run (pipe data shared for research only)')
@@ -1621,7 +1629,7 @@ def main():
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import lf_inlets
         isink_, irep_ = lf_inlets.build(I['Z_RAW'], I['water'] | I['chan'], BOX, RES, t0=S['t0'], log=log)
         if DOM: isink_ = np.where(MSK, isink_, 0.0).astype(np.float32)
-        ipr_ = probe_sink(exe, is_cuda)
+        ipr_ = sink_probe_()
         if abs(ipr_['volume_ratio'] - 1) > 0.05: raise SystemExit(f'LF_INLETS: this LISFLOOD-FP build ignores the infilfile sink (probe {ipr_}); rebuild it (patch_source applies the mfw-drains patch)')
         write_asc(f'{wd}/inlets.asc', isink_, x0, y0, RES, fmt='%.2f'); extra.append('infilfile inlets.asc')
         INLETS = dict(irep_, probe=ipr_, cells_m2=RES * RES)
@@ -1655,7 +1663,7 @@ def main():
         finally:
             if DRAINS is not None and os.path.exists(f'{wd}/drains.asc'): os.remove(f'{wd}/drains.asc')    # derived from private pipe data: never kept
     if STAGE == 'solve':
-        json.dump(dict(run_s=run_s, probe=P, model=model, build_s=build_s, cuda=bool(is_cuda), utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())),
+        json.dump(dict(run_s=run_s, probe=P, sink_probe=SINK_PROBE or None, model=model, build_s=build_s, cuda=bool(is_cuda), utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())),
                   open(STAGEF, 'w'), default=str)
         shutil.copy(LOGP, f'{wd}/w9_log_solve.txt')
         log(f'LF_STAGE=solve: solver done in {run_s:.0f}s, raw results left in {wd}/results for LF_STAGE=post'); return
