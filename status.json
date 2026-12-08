@@ -41960,7 +41960,7 @@
    "finished": "2026-12-08T21:03:10Z"
   },
   "fcd3_forecast_d3_2026120818_post": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2724116",
    "kind": "forecast_d3",
    "env": {
@@ -41984,12 +41984,13 @@
    "at": "2026-12-08T20:02:54Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 8,
-    "done": 4,
+    "done": 8,
     "failed": 0,
-    "elapsed": "01:52:36"
-   }
+    "elapsed": "02:13:16"
+   },
+   "finished": "2026-12-08T23:07:13Z"
   },
   "fg_L1_1m_bld_solve": {
    "status": "completed",
@@ -42811,7 +42812,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:29:49"
+    "elapsed": "01:03:41"
    }
   },
   "fg_L2_1m_bld_post_r2": {
@@ -42885,8 +42886,80 @@
     "failed": 0,
     "elapsed": "00:00:00"
    }
+  },
+  "fg_L1_bldcheck_r2": {
+   "status": "submitted",
+   "slurm_id": "2725939",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "bldcheck",
+    "BOXES": "L1",
+    "STORM": "sep2023",
+    "NAMES": "fg_L1_1m,fg_L1_1m_bld"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-08T23:07:14Z",
+   "error": null
+  },
+  "fg_W1_bldcheck_r2": {
+   "status": "submitted",
+   "slurm_id": "2725940",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "bldcheck",
+    "BOXES": "W1",
+    "STORM": "aug2021",
+    "NAMES": "fg_W1_1m,fg_W1_1m_bld"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-08T23:07:14Z",
+   "error": null
+  },
+  "fg_M1_bldcheck_r2": {
+   "status": "submitted",
+   "slurm_id": "2725941",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "bldcheck",
+    "BOXES": "M1",
+    "STORM": "aug2023b",
+    "NAMES": "fg_M1_1m,fg_M1_1m_bld"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-08T23:07:14Z",
+   "error": null
+  },
+  "fg_M1_sinkcheck_r3": {
+   "status": "submitted",
+   "slurm_id": "2725942",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "sinkcheck",
+    "BOXES": "M1",
+    "STORM": "aug2023b",
+    "NAMES": "fg_M1_2m_bi_cpu,fg_M1_2m_bi_gpu"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-08T23:07:14Z",
+   "error": null
   }
  },
- "updated": "2026-12-08T22:33:21Z",
+ "updated": "2026-12-08T23:07:14Z",
  "paused": false
 }
