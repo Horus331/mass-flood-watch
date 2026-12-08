@@ -1,0 +1,123 @@
+{
+ "run": "arc20261207_radar_b5",
+ "gauges": [
+  {
+   "site": "01095220",
+   "name": "STILLWATER RIVER NEAR STERLING, MA",
+   "drain_km2": 75.4,
+   "obs_rise_m": 0.16,
+   "model_rise_m": 0.14,
+   "rise_error_m": -0.02,
+   "obs_peak_utc": "2026-12-08T03:00Z",
+   "model_peak_utc": "2026-12-07T01:00Z",
+   "timing_error_h": -26.0,
+   "obs_peak_q_m3s": 3.5,
+   "obs_peak_wse_m": 122.43,
+   "model_peak_wse_m": 122.26,
+   "wse_error_m": -0.17,
+   "gap_flag": false,
+   "obs_gaps": [],
+   "obs_peak_interval_utc": [
+    "2026-12-08T03:00Z",
+    "2026-12-08T03:00Z"
+   ],
+   "peak_timing_error_interval_h": -26.0,
+   "peak_timing_error_range_h": [
+    -26.0,
+    -26.0
+   ],
+   "obs_rise50_utc": "2026-12-07T17:45Z",
+   "model_rise50_utc": "2026-12-07T00:16Z",
+   "rise50_error_h": -17.48,
+   "rise50_in_gap": false,
+   "obs_centroid_utc": "2026-12-07T21:18Z",
+   "model_centroid_utc": "2026-12-07T01:49Z",
+   "centroid_error_h": -19.49,
+   "centroid_gap_h": 0.0,
+   "timing_error_robust_h": -17.48,
+   "timing_metric": "rise50"
+  },
+  {
+   "site": "01095375",
+   "name": "QUINAPOXET RIVER AT CANADA MILLS NEAR HOLDEN, MA",
+   "drain_km2": 119.9,
+   "obs_rise_m": 0.16,
+   "model_rise_m": 0.12,
+   "rise_error_m": -0.04,
+   "obs_peak_utc": "2026-12-08T03:00Z",
+   "model_peak_utc": "2026-12-07T02:30Z",
+   "timing_error_h": -24.5,
+   "obs_peak_q_m3s": 3.4,
+   "obs_peak_wse_m": 166.9,
+   "model_peak_wse_m": 166.59,
+   "wse_error_m": -0.31,
+   "gap_flag": false,
+   "obs_gaps": [],
+   "obs_peak_interval_utc": [
+    "2026-12-08T03:00Z",
+    "2026-12-08T03:00Z"
+   ],
+   "peak_timing_error_interval_h": -24.5,
+   "peak_timing_error_range_h": [
+    -24.5,
+    -24.5
+   ],
+   "obs_rise50_utc": "2026-12-07T13:00Z",
+   "model_rise50_utc": "2026-12-07T01:15Z",
+   "rise50_error_h": -11.75,
+   "rise50_in_gap": false,
+   "obs_centroid_utc": "2026-12-07T20:07Z",
+   "model_centroid_utc": "2026-12-07T02:38Z",
+   "centroid_error_h": -17.49,
+   "centroid_gap_h": 0.0,
+   "timing_error_robust_h": -11.75,
+   "timing_metric": "rise50"
+  },
+  {
+   "site": "01095434",
+   "name": "GATES BROOK NEAR WEST BOYLSTON, MA",
+   "drain_km2": 8.1,
+   "obs_rise_m": 0.16,
+   "model_rise_m": 0.0,
+   "rise_error_m": -0.16,
+   "obs_peak_utc": "2026-12-07T12:50Z",
+   "model_peak_utc": "2026-12-07T00:00Z",
+   "timing_error_h": -12.8,
+   "obs_peak_q_m3s": 0.2,
+   "obs_peak_wse_m": 120.23,
+   "model_peak_wse_m": 129.47,
+   "wse_error_m": 9.24,
+   "gap_flag": false,
+   "obs_gaps": [],
+   "obs_peak_interval_utc": [
+    "2026-12-07T12:50Z",
+    "2026-12-07T12:50Z"
+   ],
+   "peak_timing_error_interval_h": -12.83,
+   "peak_timing_error_range_h": [
+    -12.83,
+    -12.83
+   ],
+   "obs_rise50_utc": "2026-12-07T10:30Z",
+   "model_rise50_utc": null,
+   "rise50_error_h": null,
+   "rise50_in_gap": false,
+   "obs_centroid_utc": "2026-12-07T16:36Z",
+   "model_centroid_utc": null,
+   "centroid_error_h": null,
+   "centroid_gap_h": 0.0,
+   "timing_error_robust_h": -12.83,
+   "timing_metric": "peak_interval"
+  }
+ ],
+ "mean_abs_rise_error_m": 0.07,
+ "mean_rise_bias_m": -0.07,
+ "mean_abs_timing_error_h": 14.0,
+ "mean_abs_peak_timing_error_h": 21.1,
+ "mean_abs_peak_timing_error_interval_h": 21.1,
+ "mean_abs_rise50_error_h": 14.6,
+ "mean_abs_centroid_error_h": 18.5,
+ "gauges_gap_flagged": 0,
+ "timing_note": "mean_abs_timing_error_h = mean |timing_error_robust_h| (rising-limb 50 % time; peak interval when no crossing); raw peak-time mean in mean_abs_peak_timing_error_h (until 22 Oct 2026 mean_abs_timing_error_h held that)",
+ "mean_abs_wse_error_m": 3.24
+}
