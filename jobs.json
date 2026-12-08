@@ -29414,6 +29414,197 @@
    "after": [
     "fg_M1_1m_bld_post"
    ]
+  },
+  {
+   "id": "fg_M1_2m_bi_gpu_solve_r2",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "196200,898000,198800,900400",
+    "RES": "2",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:M1_2m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/M1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_M1_2m_bi_gpu",
+    "STORM": "aug2023b",
+    "HOURS": "18",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "~/scratch/finegrid/M1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "STAGE": "solve",
+    "LF_BUILDINGS": "hf:buildings/M1_buildings_massgis.json",
+    "LF_INLETS": "1",
+    "LF_EXE": "~/scratch/lisflood_sinkgpu/build_cuda/lisflood",
+    "LF_EXE_CUDA": "1",
+    "LF_DRAIN_ALLOW_CUDA": "1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100",
+    "time": "12:00:00",
+    "mem": "160G"
+   },
+   "after": []
+  },
+  {
+   "id": "fg_M1_2m_bi_gpu_post_r2",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "196200,898000,198800,900400",
+    "RES": "2",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:M1_2m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/M1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_M1_2m_bi_gpu",
+    "STORM": "aug2023b",
+    "HOURS": "18",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "~/scratch/finegrid/M1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "STAGE": "post",
+    "LF_BUILDINGS": "hf:buildings/M1_buildings_massgis.json",
+    "LF_INLETS": "1",
+    "LF_EXE": "~/scratch/lisflood_sinkgpu/build_cuda/lisflood",
+    "LF_EXE_CUDA": "1",
+    "LF_DRAIN_ALLOW_CUDA": "1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "fg_M1_2m_bi_gpu_solve_r2"
+   ]
+  },
+  {
+   "id": "fg_M1_sinkcheck_r2",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "sinkcheck",
+    "BOXES": "M1",
+    "STORM": "aug2023b",
+    "NAMES": "fg_M1_2m_bi_cpu,fg_M1_2m_bi_gpu"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [
+    "fg_M1_2m_bi_cpu",
+    "fg_M1_2m_bi_gpu_post_r2"
+   ]
+  },
+  {
+   "id": "fg_L2_1m_bld_solve_r2",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "173800,915300,177200,917700",
+    "RES": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:L2_1m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/L2_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_L2_1m_bld",
+    "STORM": "sep2023",
+    "HOURS": "36",
+    "STAGE": "solve",
+    "LF_BUILDINGS": "hf:buildings/L2_buildings_massgis.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100",
+    "time": "12:00:00",
+    "mem": "160G"
+   },
+   "after": []
+  },
+  {
+   "id": "fg_L2_1m_bld_post_r2",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "173800,915300,177200,917700",
+    "RES": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:L2_1m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/L2_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_L2_1m_bld",
+    "STORM": "sep2023",
+    "HOURS": "36",
+    "STAGE": "post",
+    "LF_BUILDINGS": "hf:buildings/L2_buildings_massgis.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "fg_L2_1m_bld_solve_r2"
+   ]
+  },
+  {
+   "id": "fg_L2_bldcheck_r2",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "bldcheck",
+    "BOXES": "L2",
+    "STORM": "sep2023",
+    "NAMES": "fg_L2_1m,fg_L2_1m_bld"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [
+    "fg_L2_1m_bld_post_r2"
+   ]
   }
  ],
  "cancel": [
@@ -29465,7 +29656,8 @@
   "nov2026_worcester_pack5",
   "fcd3_test5_d3_2026110612",
   "fg_L2_0p5m_r2_solve",
-  "fg_L2_0p5m_r2_post"
+  "fg_L2_0p5m_r2_post",
+  "fg_M1_sinkcheck"
  ],
  "auto_d3": true
 }
