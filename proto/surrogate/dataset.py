@@ -163,6 +163,8 @@ def volume_ratio(h, P, excess_m3):
 def ref_target(ref, root=ROOT):
     """LISFLOOD-FP hmax (m) and watermask of a published run folder (hmax_cm.npz), or (None, None)."""
     p = os.path.join(root, ref, 'hmax_cm.npz')
+    if not os.path.exists(p) and os.path.exists(p + '.hf.json'):       # moved to Hugging Face with a pointer (proto/hf_store.py, 8 Dec 2026)
+        sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import hf_store; p = hf_store.local(p)
     if not os.path.exists(p): return None, None
     with np.load(p) as q: return q['hmax_cm'].astype(np.float32) / 100.0, (q['watermask'].astype(bool) if 'watermask' in q.files else None)
 
