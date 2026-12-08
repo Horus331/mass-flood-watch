@@ -1,0 +1,29 @@
+name: Site screenshots (every page of the live site; before/after a site change, for Mo)
+on:
+  workflow_dispatch:
+    inputs:
+      tag: {description: 'folder name on the site-shots branch, e.g. before / after', required: true}
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i -s playwright@1.47.2 && npx playwright install --with-deps chromium >/dev/null
+      - run: |
+          (cd docs && find . -name '*.html' | sed 's|^\./||' | sort) > /tmp/pages.txt; wc -l /tmp/pages.txt
+          timeout 6600 node proto/bench/site_shots.js https://horus331.github.io/mass-flood-watch /tmp/shots /tmp/pages.txt || true
+          ls /tmp/shots | wc -l
+      - name: commit to branch site-shots (not deployed)
+        env: {TAG: '${{ inputs.tag }}'}
+        run: |
+          [[ "$TAG" =~ ^[A-Za-z0-9_-]+$ ]] || { echo "bad tag"; exit 1; }
+          git config --global user.name 'Mohab Eldokla'; git config --global user.email 'Horus331@users.noreply.github.com'
+          R="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          for i in 1 2 3; do
+            rm -rf /tmp/br; if git clone -q --depth 1 -b site-shots "$R" /tmp/br 2>/dev/null; then :; else mkdir /tmp/br && cd /tmp/br && git init -q -b site-shots && cd -; fi
+            cd /tmp/br && rm -rf "$TAG" && cp -r /tmp/shots "$TAG" && git add -A && git commit -qm "site screenshots: $TAG" && git push -q "$R" HEAD:site-shots && break
+            cd - ; sleep 10
+          done
