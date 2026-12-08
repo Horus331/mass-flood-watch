@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-08T22:03:12Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-08T22:33:21Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1138,7 +1138,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fcd3_forecast_d3_2026120812 | forecast_d3 | completed | 2721370 | 8 / 0 | 2026-12-08T14:01:59Z | 2026-12-08T15:02:01Z |  |
 | fcd3_forecast_d3_2026120812_post | forecast_d3 | completed | 2721371 | 8 / 0 | 2026-12-08T14:01:59Z | 2026-12-08T17:02:17Z |  |
 | fcd3_forecast_d3_2026120818 | forecast_d3 | completed | 2724115 | 8 / 0 | 2026-12-08T20:02:54Z | 2026-12-08T21:03:10Z |  |
-| fcd3_forecast_d3_2026120818_post | forecast_d3 | running | 2724116 | 0 / 0 | 2026-12-08T20:02:54Z |  |  |
+| fcd3_forecast_d3_2026120818_post | forecast_d3 | running | 2724116 | 4 / 0 | 2026-12-08T20:02:54Z |  |  |
 | fg_L1_1m_bld_solve | run_storm | completed | 2724871 | 1 / 0 | 2026-12-08T21:03:11Z | 2026-12-08T22:03:11Z |  |
 | fg_L1_1m_bld_post | run_storm | completed | 2724872 | 1 / 0 | 2026-12-08T21:03:11Z | 2026-12-08T22:03:11Z |  |
 | fg_L2_1m_bld_solve |  | rejected |  |  /  | 2026-12-08T21:03:11Z |  | sbatch constraint='A100-80G' not allowed |
@@ -1156,9 +1156,9 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fg_L2_bldcheck |  | rejected |  |  /  | 2026-12-08T21:03:11Z |  | a dependency failed or was rejected |
 | fg_W1_bldcheck | finegrid | failed | 2724883 | 0 / 1 | 2026-12-08T21:03:11Z | 2026-12-08T22:03:11Z | log: logs/fg_W1_bldcheck.txt |
 | fg_M1_bldcheck | finegrid | failed | 2724884 | 0 / 1 | 2026-12-08T21:03:11Z | 2026-12-08T22:03:12Z | log: logs/fg_M1_bldcheck.txt |
-| fg_M1_2m_bi_gpu_solve_r2 | run_storm | submitted | 2725419 |  /  | 2026-12-08T22:03:12Z |  |  |
-| fg_M1_2m_bi_gpu_post_r2 | run_storm | submitted | 2725420 |  /  | 2026-12-08T22:03:12Z |  |  |
-| fg_M1_sinkcheck_r2 | finegrid | submitted | 2725421 |  /  | 2026-12-08T22:03:12Z |  |  |
-| fg_L2_1m_bld_solve_r2 | run_storm | submitted | 2725422 |  /  | 2026-12-08T22:03:12Z |  |  |
-| fg_L2_1m_bld_post_r2 | run_storm | submitted | 2725423 |  /  | 2026-12-08T22:03:12Z |  |  |
-| fg_L2_bldcheck_r2 | finegrid | submitted | 2725424 |  /  | 2026-12-08T22:03:12Z |  |  |
+| fg_M1_2m_bi_gpu_solve_r2 | run_storm | completed | 2725419 | 1 / 0 | 2026-12-08T22:03:12Z | 2026-12-08T22:33:21Z |  |
+| fg_M1_2m_bi_gpu_post_r2 | run_storm | completed | 2725420 | 1 / 0 | 2026-12-08T22:03:12Z | 2026-12-08T22:33:21Z |  |
+| fg_M1_sinkcheck_r2 | finegrid | failed | 2725421 | 0 / 1 | 2026-12-08T22:03:12Z | 2026-12-08T22:33:21Z | log: logs/fg_M1_sinkcheck_r2.txt |
+| fg_L2_1m_bld_solve_r2 | run_storm | running | 2725422 | 0 / 0 | 2026-12-08T22:03:12Z |  |  |
+| fg_L2_1m_bld_post_r2 | run_storm | pending | 2725423 | 0 / 0 | 2026-12-08T22:03:12Z |  |  |
+| fg_L2_bldcheck_r2 | finegrid | pending | 2725424 | 0 / 0 | 2026-12-08T22:03:12Z |  |  |

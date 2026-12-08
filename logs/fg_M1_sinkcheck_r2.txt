@@ -1,0 +1,16 @@
+== finegrid_2725421.out
+ERROR: Unable to locate a modulefile for '{miniconda3/25.1.1/24g7bpu <L>}'
+ERROR: Unable to locate a modulefile for '{cuda/12.9.0/b3yzg3f <L>}'
+ERROR: Unable to locate a modulefile for '{cuda/12.9.0/b3yzg3f <L>}'
+Traceback (most recent call last):
+  File "~/mass-flood-watch/proto/finegrid_nest.py", line 279, in <module>
+    {'flowlines': cmd_flowlines, 'gauges': cmd_gauges, 'inflows': cmd_inflows, 'readout': cmd_readout, 'sinkcheck': cmd_sinkcheck, 'bldcheck': cmd_bldcheck, 'selftest': lambda a: selftest()}[a.cmd](a)
+  File "~/mass-flood-watch/proto/finegrid_nest.py", line 215, in cmd_sinkcheck
+    def cmd_sinkcheck(a): sinkcheck(a.box, a.storm, a.cpu, a.gpu, a.out, a.results)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/mass-flood-watch/proto/finegrid_nest.py", line 202, in sinkcheck
+    R = readout(box, [(cpu, od(cpu), os.path.join(results, cpu, 'seg.json')), (gpu, od(gpu), os.path.join(results, gpu, 'seg.json'))], out)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/mass-flood-watch/proto/finegrid_nest.py", line 138, in readout
+    import impacts as IM, prototype as PT
+ModuleNotFoundError: No module named 'impacts'
