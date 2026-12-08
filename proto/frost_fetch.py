@@ -26,8 +26,10 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--out', required=True); ap.add_argument('--begin', default='2018-10-01'); ap.add_argument('--end', default='2026-12-05')
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
     S = []
-    for st in ('MA', 'NH', 'VT', 'CT', 'RI', 'NY'):      # one state per request (the combined request timed out at the server, 6 Dec)
-        S += get(requests, f'{API}/stations', dict(stateCds=st, elements='STO', activeOnly='false')) or []
+    # one state per request (the combined request timed out at the server, 6 Dec).  The stations endpoint has no stateCds parameter (that
+    # was attempts 1-3): state and network are chosen with stationTriplets wildcards, stationId:stateCode:networkCode (AWDB REST API spec)
+    for st in ('MA', 'NH', 'VT', 'CT', 'RI', 'NY'):
+        S += get(requests, f'{API}/stations', dict(stationTriplets=f'*:{st}:SCAN,*:{st}:SNTL', elements='STO:*', activeOnly='false')) or []
     if not S: raise SystemExit('no stations returned; nothing written')
     def km(s):
         la, lo = float(s.get('latitude') or 0), float(s.get('longitude') or 0)
