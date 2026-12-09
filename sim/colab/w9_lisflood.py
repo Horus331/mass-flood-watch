@@ -870,13 +870,27 @@ def notch_outlet_path(Z0, rq, cq, ra, ca, ny, nx, nh=1):
     return paths[int(np.argmin(hi))]
 
 
-def raise_buildings(Z, B, BOX, RES, keep, h=10.0):
+def road_cells(BOX, RES, half_m):
+    """P1.3 Amendment 3: cells within half_m of a road centreline of docs/graph_segments.json (the scored road network), so a building outline
+    that overlaps a road (structures over or beside it in the 2-D outline layer) never blocks the road.  Returns a bool grid."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'infra')); import impacts as IM
+    from scipy import ndimage
+    x0, y0, x1, y1 = BOX; ny, nx = int(round((y1 - y0) / RES)), int(round((x1 - x0) / RES))
+    S = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'docs', 'graph_segments.json')))
+    P = IM.road_points(S, dict(box=list(BOX), res_m=RES, shape=[ny, nx]), step=min(RES / 2, 1.0))
+    M = np.zeros((ny, nx), bool); r, c = P['r'], P['c']; ok = (r >= 0) & (r < ny) & (c >= 0) & (c < nx); M[r[ok], c[ok]] = True
+    k = int(np.floor(half_m / RES))
+    if k > 0: yy, xx = np.mgrid[-k:k + 1, -k:k + 1]; M = ndimage.binary_dilation(M, structure=(xx * xx + yy * yy) * RES * RES <= half_m * half_m)
+    return M
+
+
+def raise_buildings(Z, B, BOX, RES, keep, h=10.0, roof='lidar'):
     """P1.3 (opt-in LF_BUILDINGS): cells whose centre lies inside a building outline (MassGIS 2-D roof outlines, EPSG:26986; B = the
     proto/finegrid_buildings.py file) are raised h m above the lidar so water goes round them (blocked cells; the outlines carry no heights).
     Rain on a raised cell runs off it onto the ground beside it. Cells in `keep` (channels, open water, crossing notches) stay as they are.
     Holes (courtyards) stay open. Returns (Z, mask, info)."""
     from matplotlib.path import Path
-    x0, y0, x1, y1 = BOX; ny, nx = Z.shape; M = np.zeros((ny, nx), bool); n = used = 0; area = 0.0
+    x0, y0, x1, y1 = BOX; ny, nx = Z.shape; M = np.zeros((ny, nx), bool); n = used = 0; area = 0.0; FL = []
     for f in B.get('features', []):
         rings = f.get('rings') or []
         if not rings: continue
@@ -890,9 +904,20 @@ def raise_buildings(Z, B, BOX, RES, keep, h=10.0):
         k = Path(O).contains_points(P)
         for r in rings[1:]:
             if len(r) >= 3: k &= ~Path(np.asarray(r, float)).contains_points(P)
-        M[r0:r1, c0:c1] |= k.reshape(XX.shape); used += 1
+        k = k.reshape(XX.shape); M[r0:r1, c0:c1] |= k; used += 1
+        if roof == 'flat' and k.any(): FL.append((r0, c0, k))
         area += 0.5 * abs(np.dot(O[:-1, 0], O[1:, 1]) - np.dot(O[1:, 0], O[:-1, 1]))
     kept = int((M & keep).sum()); M &= ~keep
+    if roof == 'flat':     # Amendment 3: one level per outline, the highest lidar cell inside it + h, so a roof copies no ground hollow (no roof pond)
+        R = np.full((ny, nx), -np.inf, np.float32)
+        for r0, c0, k in FL:
+            sub = M[r0:r0 + k.shape[0], c0:c0 + k.shape[1]] & k
+            if sub.any():
+                lvl = float(Z[r0:r0 + k.shape[0], c0:c0 + k.shape[1]][sub].max()) + h
+                v = R[r0:r0 + k.shape[0], c0:c0 + k.shape[1]]; v[sub] = np.maximum(v[sub], lvl)
+        Z = np.where(M, R, Z).astype(np.float32)
+        return Z, M, dict(n=n, n_used=used, cells=int(M.sum()), kept_cells=kept, h_m=h, roof='flat',
+                          area_share=round(float((M.sum() + kept) * RES * RES / area), 3) if area else None)
     Z = np.where(M, Z + h, Z).astype(np.float32)
     return Z, M, dict(n=n, n_used=used, cells=int(M.sum()), kept_cells=kept, h_m=h, area_share=round(float((M.sum() + kept) * RES * RES / area), 3) if area else None)
 
@@ -1230,7 +1255,10 @@ def build_inputs(BOX, RES, S, TOK):
         fp = hf_hub_download(REPO, 'data/finegrid/' + os.environ['LF_BUILDINGS'][3:], repo_type='dataset', token=TOK) if os.environ['LF_BUILDINGS'].startswith('hf:') else os.environ['LF_BUILDINGS']
         keep = water | chan | sea
         for g in XG: keep[g['r0']:g['r1'], g['c0']:g['c1']] = True      # rivers, open water and crossing notches are never blocked
-        Z, BLDG, binfo = raise_buildings(Z, json.load(open(fp)), BOX, RES, keep, float(os.environ.get('LF_BUILDING_H', '10')))
+        rm_ = float(os.environ.get('LF_BUILDING_ROAD_M', '0') or 0)     # Amendment 3 (opt-in): road strips stay open through outlines
+        if rm_ > 0: RC_ = road_cells(BOX, RES, rm_); log(f'LF_BUILDING_ROAD_M={rm_:g}: {int(RC_.sum()):,} road cells never raised'); keep = keep | RC_
+        Z, BLDG, binfo = raise_buildings(Z, json.load(open(fp)), BOX, RES, keep, float(os.environ.get('LF_BUILDING_H', '10')),
+                                         roof=os.environ.get('LF_BUILDING_ROOF', 'lidar'))
         log(f"LF_BUILDINGS: {binfo['cells']:,} cells raised {binfo['h_m']:g} m from {binfo['n_used']:,} of {binfo['n']:,} outlines "
             f"({binfo['area_share']:.2f} of the outline area as whole cells; {binfo['kept_cells']:,} cells left open: river / water / notch)")
     DAMS = None
