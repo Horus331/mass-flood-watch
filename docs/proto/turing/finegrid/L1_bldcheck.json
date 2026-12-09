@@ -40,14 +40,14 @@
    "n_closed": 12
   },
   {
-   "label": "fg_L1_1m_bld",
+   "label": "fg_L1_1m_bld3",
    "res_m": 1.0,
    "cells": 5760000,
-   "runtime_s": 1925,
-   "total_s": 577,
+   "runtime_s": 1940,
+   "total_s": 777,
    "mass_tail": [
-    "129300.026   7.2899e-02 5.7542e-02 1773671      2.4827e+05   4.3096e+04  2.237       0.000      0.000         1.2726e+00   7.6349e+02   0.0000e+00",
-    "129600.007   7.2899e-02 5.7542e-02 1777786      2.4814e+05   4.3005e+04  2.220       0.000      0.000         1.2654e+00   7.5921e+02   0.0000e+00"
+    "129300.026   7.2899e-02 5.7542e-02 1773671      2.4514e+05   4.2946e+04  2.237       0.000      0.000         1.2726e+00   7.6349e+02   0.0000e+00",
+    "129600.007   7.2899e-02 5.7542e-02 1777786      2.4500e+05   4.2856e+04  2.220       0.000      0.000         1.2645e+00   7.5865e+02   0.0000e+00"
    ],
    "rc": {
     "tol_m": 0.1,
@@ -57,7 +57,7 @@
     "rain_onset_mm": 1.0,
     "start_snapshot_h": 3.0,
     "start_k": 6,
-    "cells_capped": 35186,
+    "cells_capped": 35200,
     "cells_startup_wet_30cm": 32053,
     "applied": "min(hmax, snapshot peak + tol) - start-up depth"
    },
@@ -67,22 +67,22 @@
  "pairs": [
   {
    "coarse": "fg_L1_1m",
-   "fine": "fg_L1_1m_bld",
+   "fine": "fg_L1_1m_bld3",
    "points": 4259,
    "median_abs_dd_cm": 0.0,
    "p90_abs_dd_cm": 0.7,
    "same_closure_share": 0.9864,
    "meets_depth": true,
    "meets_closure": true,
-   "wet_points": 1008,
+   "wet_points": 1011,
    "median_abs_dd_wet_cm": 0.3,
-   "p90_abs_dd_wet_cm": 7.66
+   "p90_abs_dd_wet_cm": 7.9
   }
  ],
  "note": "peak GPU memory not recorded by the solver; runtime_s = solver wall time on the A100 (meta.json)",
  "bldcheck": {
   "ref": "fg_L1_1m",
-  "bld": "fg_L1_1m_bld",
+  "bld": "fg_L1_1m_bld3",
   "mass_ref": {
    "rain_column_m3": 0,
    "qin_m3": 1992958,
@@ -97,24 +97,24 @@
    "rain_column_m3": 0,
    "qin_m3": 1992958,
    "qout_m3": 0,
-   "dvol_m3": 29089,
-   "removed_m3": 1963869,
+   "dvol_m3": 28940,
+   "removed_m3": 1964018,
    "booked_m3": null,
    "samples": 433,
-   "mass_error_pct": 98.54
+   "mass_error_pct": 98.548
   },
   "mass_error_ref_pct": 98.569,
-  "mass_error_bld_pct": 98.54,
+  "mass_error_bld_pct": 98.548,
   "check1_mass_ok": true,
   "road_points": 4259,
-  "road_points_on_raised": 5,
-  "road_points_on_raised_share": 0.0012,
+  "road_points_on_raised": 0,
+  "road_points_on_raised_share": 0.0,
   "check2_points_ok": true,
-  "raised_cells": 530991,
-  "raised_cells_peak_ge_030": 90,
-  "raised_cells_peak_max_m": 1.157,
-  "check3_roof_ok": false,
-  "all_checks_pass": false,
+  "raised_cells": 530341,
+  "raised_cells_peak_ge_030": 0,
+  "raised_cells_peak_max_m": 0.015,
+  "check3_roof_ok": true,
+  "all_checks_pass": true,
   "rule": "PREREG_P13_BUILDINGS.md section 4"
  }
 }
