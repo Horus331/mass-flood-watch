@@ -40,14 +40,14 @@
    "n_closed": 1
   },
   {
-   "label": "fg_L2_1m_bld",
+   "label": "fg_L2_1m_bld3",
    "res_m": 1.0,
    "cells": 8160000,
-   "runtime_s": 3661,
-   "total_s": 904,
+   "runtime_s": 3586,
+   "total_s": 902,
    "mass_tail": [
-    "129300.038   5.2068e-02 5.2068e-02 2481494      6.0560e+05   2.1364e+04  0.000       0.000      0.000         6.6409e-02   3.9847e+01   0.0000e+00",
-    "129600.052   5.2068e-02 5.2068e-02 2487256      6.0524e+05   2.1324e+04  0.000       0.000      0.000         6.5983e-02   3.9592e+01   0.0000e+00"
+    "129300.038   5.2068e-02 5.2068e-02 2481494      6.0551e+05   2.1362e+04  0.000       0.000      0.000         6.6407e-02   3.9846e+01   0.0000e+00",
+    "129600.052   5.2068e-02 5.2068e-02 2487256      6.0498e+05   2.1322e+04  0.000       0.000      0.000         6.5981e-02   3.9590e+01   0.0000e+00"
    ],
    "rc": {
     "tol_m": 0.1,
@@ -67,7 +67,7 @@
  "pairs": [
   {
    "coarse": "fg_L2_1m",
-   "fine": "fg_L2_1m_bld",
+   "fine": "fg_L2_1m_bld3",
    "points": 996,
    "median_abs_dd_cm": 0.0,
    "p90_abs_dd_cm": 0.0,
@@ -76,13 +76,13 @@
    "meets_closure": true,
    "wet_points": 166,
    "median_abs_dd_wet_cm": 0.0,
-   "p90_abs_dd_wet_cm": 0.1
+   "p90_abs_dd_wet_cm": 0.05
   }
  ],
  "note": "peak GPU memory not recorded by the solver; runtime_s = solver wall time on the A100 (meta.json)",
  "bldcheck": {
   "ref": "fg_L2_1m",
-  "bld": "fg_L2_1m_bld",
+  "bld": "fg_L2_1m_bld3",
   "mass_ref": {
    "rain_column_m3": 0,
    "qin_m3": 0,
@@ -97,22 +97,22 @@
    "rain_column_m3": 0,
    "qin_m3": 0,
    "qout_m3": 0,
-   "dvol_m3": 18634,
-   "removed_m3": -18634,
+   "dvol_m3": 18632,
+   "removed_m3": -18632,
    "booked_m3": null,
    "samples": 433,
-   "mass_error_pct": 1863400.0
+   "mass_error_pct": 1863200.0
   },
   "mass_error_ref_pct": 1863400.0,
-  "mass_error_bld_pct": 1863400.0,
+  "mass_error_bld_pct": 1863200.0,
   "check1_mass_ok": true,
   "road_points": 996,
-  "road_points_on_raised": 1,
-  "road_points_on_raised_share": 0.001,
+  "road_points_on_raised": 0,
+  "road_points_on_raised_share": 0.0,
   "check2_points_ok": true,
-  "raised_cells": 29568,
+  "raised_cells": 29546,
   "raised_cells_peak_ge_030": 0,
-  "raised_cells_peak_max_m": 0.067,
+  "raised_cells_peak_max_m": 0.01,
   "check3_roof_ok": true,
   "all_checks_pass": true,
   "rule": "PREREG_P13_BUILDINGS.md section 4"
