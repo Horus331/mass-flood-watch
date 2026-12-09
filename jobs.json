@@ -31064,6 +31064,18 @@
     "fg_M1_1m_p2c10",
     "fg_M1_1m_p2c05blk"
    ]
+  },
+  {
+   "id": "diag_m1bi_rain",
+   "kind": "diag",
+   "env": {
+    "WLOGS": "run_aug2023b_proto_fg_M1_5m_bi/out/w9_log.txt,run_aug2023b_proto_fg_M1_2m_bi/out/w9_log.txt,run_aug2023b_proto_fg_M1_1m_bi/out/w9_log.txt",
+    "TAIL": "400"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   }
   }
  ],
  "cancel": [
