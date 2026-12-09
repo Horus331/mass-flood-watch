@@ -31132,6 +31132,70 @@
     "partition": "short",
     "time": "00:30:00"
    }
+  },
+  {
+   "id": "raincheck_nc_L1",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "raincheck",
+    "BOXES": "L1",
+    "STORM": "sep2023",
+    "NAMES": "fg_L1_5m_bi,fg_L1_2m_bi,fg_L1_1m_bi,fg_L1_1m_bld3",
+    "SRC": "nc",
+    "TAG": "nc"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   }
+  },
+  {
+   "id": "raincheck_nc_L2",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "raincheck",
+    "BOXES": "L2",
+    "STORM": "sep2023",
+    "NAMES": "fg_L2_5m_bi,fg_L2_2m_bi,fg_L2_1m_bi,fg_L2_1m_bld3",
+    "SRC": "nc",
+    "TAG": "nc"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   }
+  },
+  {
+   "id": "raincheck_nc_W1",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "raincheck",
+    "BOXES": "W1",
+    "STORM": "aug2021",
+    "NAMES": "fg_W1_5m_bi,fg_W1_2m_bi,fg_W1_1m_bi,fg_W1_1m_bld3",
+    "SRC": "nc",
+    "TAG": "nc"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   }
+  },
+  {
+   "id": "raincheck_nc_M1",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "raincheck",
+    "BOXES": "M1",
+    "STORM": "aug2023b",
+    "NAMES": "fg_M1_5m_bi,fg_M1_2m_bi,fg_M1_1m_bi,fg_M1_1m_bld3,fg_M1_1m_p2ref,fg_M1_1m_p2chunk,fg_M1_1m_p2c0,fg_M1_1m_p2c05,fg_M1_1m_p2c10,fg_M1_1m_p2c05blk",
+    "SRC": "nc",
+    "TAG": "nc"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   }
   }
  ],
  "cancel": [
