@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-09T08:09:40Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-09T08:39:55Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1186,7 +1186,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fg_M1_1m_bld3_post | run_storm | completed | 2726852 | 1 / 0 | 2026-12-09T01:05:47Z | 2026-12-09T02:36:55Z |  |
 | fg_M1_bldcheck3 | finegrid | completed | 2726853 | 1 / 0 | 2026-12-09T01:05:48Z | 2026-12-09T02:36:55Z |  |
 | fg_M1_blddiag3 | finegrid | completed | 2726854 | 1 / 0 | 2026-12-09T01:05:48Z | 2026-12-09T02:36:55Z |  |
-| fcd3_forecast_d3_2026120900 | forecast_d3 | running | 2727467 | 2 / 0 | 2026-12-09T02:06:36Z |  |  |
+| fcd3_forecast_d3_2026120900 | forecast_d3 | running | 2727467 | 4 / 0 | 2026-12-09T02:06:36Z |  |  |
 | fcd3_forecast_d3_2026120900_post | forecast_d3 | running | 2727468 | 1 / 0 | 2026-12-09T02:06:36Z |  |  |
 | fg_L1_5m_bi | run_storm | completed | 2728449 | 1 / 0 | 2026-12-09T03:37:47Z | 2026-12-09T06:08:16Z |  |
 | fg_L1_2m_bi | run_storm | running | 2728450 | 0 / 0 | 2026-12-09T03:37:47Z |  |  |
@@ -1216,5 +1216,21 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | raincheck_L2 | finegrid | completed | 2730189 | 1 / 0 | 2026-12-09T07:39:08Z | 2026-12-09T08:09:40Z |  |
 | raincheck_W1 | finegrid | completed | 2730190 | 1 / 0 | 2026-12-09T07:39:08Z | 2026-12-09T08:09:40Z |  |
 | raincheck_M1 | finegrid | completed | 2730191 | 1 / 0 | 2026-12-09T07:39:08Z | 2026-12-09T08:09:40Z |  |
-| fcd3_forecast_d3_2026120906 | forecast_d3 | submitted | 2730348 |  /  | 2026-12-09T08:09:40Z |  |  |
-| fcd3_forecast_d3_2026120906_post | forecast_d3 | submitted | 2730349 |  /  | 2026-12-09T08:09:40Z |  |  |
+| fcd3_forecast_d3_2026120906 | forecast_d3 | pending | 2730348 | 0 / 0 | 2026-12-09T08:09:40Z |  |  |
+| fcd3_forecast_d3_2026120906_post | forecast_d3 | pending | 2730349 | 0 / 0 | 2026-12-09T08:09:40Z |  |  |
+| raincheck_nc_L1 | finegrid | submitted | 2730504 |  /  | 2026-12-09T08:39:55Z |  |  |
+| raincheck_nc_L2 | finegrid | submitted | 2730505 |  /  | 2026-12-09T08:39:55Z |  |  |
+| raincheck_nc_W1 | finegrid | submitted | 2730506 |  /  | 2026-12-09T08:39:55Z |  |  |
+| raincheck_nc_M1 | finegrid | submitted | 2730507 |  /  | 2026-12-09T08:39:55Z |  |  |
+| raincheck_D3_sep2023 |  | rejected |  |  /  | 2026-12-09T08:39:55Z |  | env value of NAMES has characters outside [A-Za-z0-9_.,:=/@+%~-] |
+| raincheck_box168000_aug2021 | finegrid | submitted | 2730508 |  /  | 2026-12-09T08:39:55Z |  |  |
+| raincheck_box162000_aug2026 | finegrid | submitted | 2730509 |  /  | 2026-12-09T08:39:55Z |  |  |
+| raincheck_box193000_aug2023 | finegrid | submitted | 2730510 |  /  | 2026-12-09T08:39:55Z |  |  |
+| raincheck_D3_sep2021 | finegrid | submitted | 2730511 |  /  | 2026-12-09T08:39:55Z |  |  |
+| raincheck_D3_aug2021 |  | rejected |  |  /  | 2026-12-09T08:39:55Z |  | env value of NAMES has characters outside [A-Za-z0-9_.,:=/@+%~-] |
+| raincheck_D3_jul2021 | finegrid | submitted | 2730512 |  /  | 2026-12-09T08:39:55Z |  |  |
+| raincheck_D3_sep2022 | finegrid | submitted | 2730513 |  /  | 2026-12-09T08:39:55Z |  |  |
+| raincheck_D3_jul2023 | finegrid | submitted | 2730514 |  /  | 2026-12-09T08:39:55Z |  |  |
+| raincheck_D3_aug2023 | finegrid | submitted | 2730515 |  /  | 2026-12-09T08:39:55Z |  |  |
+| raincheck_D3_aug2023b | finegrid | submitted | 2730516 |  /  | 2026-12-09T08:39:55Z |  |  |
+| raincheck_D3_aug2026 | finegrid | submitted | 2730517 |  /  | 2026-12-09T08:39:55Z |  |  |
