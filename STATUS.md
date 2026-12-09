@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-09T09:40:44Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-09T10:11:08Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1187,7 +1187,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fg_M1_bldcheck3 | finegrid | completed | 2726853 | 1 / 0 | 2026-12-09T01:05:48Z | 2026-12-09T02:36:55Z |  |
 | fg_M1_blddiag3 | finegrid | completed | 2726854 | 1 / 0 | 2026-12-09T01:05:48Z | 2026-12-09T02:36:55Z |  |
 | fcd3_forecast_d3_2026120900 | forecast_d3 | completed | 2727467 | 8 / 0 | 2026-12-09T02:06:36Z | 2026-12-09T09:40:42Z |  |
-| fcd3_forecast_d3_2026120900_post | forecast_d3 | running | 2727468 | 1 / 0 | 2026-12-09T02:06:36Z |  |  |
+| fcd3_forecast_d3_2026120900_post | forecast_d3 | running | 2727468 | 2 / 0 | 2026-12-09T02:06:36Z |  |  |
 | fg_L1_5m_bi | run_storm | completed | 2728449 | 1 / 0 | 2026-12-09T03:37:47Z | 2026-12-09T06:08:16Z |  |
 | fg_L1_2m_bi | run_storm | completed | 2728450 | 1 / 0 | 2026-12-09T03:37:47Z | 2026-12-09T09:10:18Z |  |
 | fg_L1_1m_bi | run_storm | cancelled | 2728451 | 0 / 0 | 2026-12-09T03:37:47Z | 2026-12-09T09:40:43Z | cancelled through jobs.json "cancel" |
@@ -1216,7 +1216,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | raincheck_L2 | finegrid | completed | 2730189 | 1 / 0 | 2026-12-09T07:39:08Z | 2026-12-09T08:09:40Z |  |
 | raincheck_W1 | finegrid | completed | 2730190 | 1 / 0 | 2026-12-09T07:39:08Z | 2026-12-09T08:09:40Z |  |
 | raincheck_M1 | finegrid | completed | 2730191 | 1 / 0 | 2026-12-09T07:39:08Z | 2026-12-09T08:09:40Z |  |
-| fcd3_forecast_d3_2026120906 | forecast_d3 | running | 2730348 | 1 / 0 | 2026-12-09T08:09:40Z |  |  |
+| fcd3_forecast_d3_2026120906 | forecast_d3 | running | 2730348 | 6 / 0 | 2026-12-09T08:09:40Z |  |  |
 | fcd3_forecast_d3_2026120906_post | forecast_d3 | running | 2730349 | 0 / 0 | 2026-12-09T08:09:40Z |  |  |
 | raincheck_nc_L1 | finegrid | completed | 2730504 | 1 / 0 | 2026-12-09T08:39:55Z | 2026-12-09T09:10:18Z |  |
 | raincheck_nc_L2 | finegrid | completed | 2730505 | 1 / 0 | 2026-12-09T08:39:55Z | 2026-12-09T09:10:18Z |  |
@@ -1249,30 +1249,30 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | raincheck_D3_aug2021_4 | finegrid | completed | 2730675 | 1 / 0 | 2026-12-09T09:10:19Z | 2026-12-09T09:40:43Z |  |
 | raincheck_D3_aug2021_5 | finegrid | completed | 2730676 | 1 / 0 | 2026-12-09T09:10:19Z | 2026-12-09T09:40:43Z |  |
 | raincheck_D3_aug2021_6 | finegrid | completed | 2730677 | 1 / 0 | 2026-12-09T09:10:19Z | 2026-12-09T09:40:43Z |  |
-| fg_L1_5m_bi2 | run_storm | submitted | 2730840 |  /  | 2026-12-09T09:40:43Z |  |  |
-| fg_L1_2m_bi2 | run_storm | submitted | 2730841 |  /  | 2026-12-09T09:40:43Z |  |  |
-| fg_L1_1m_bi2 | run_storm | submitted | 2730842 |  /  | 2026-12-09T09:40:43Z |  |  |
-| fg_L1_readout_bi2 | finegrid | submitted | 2730843 |  /  | 2026-12-09T09:40:43Z |  |  |
-| raincheck_L1_bi2 | finegrid | submitted | 2730844 |  /  | 2026-12-09T09:40:43Z |  |  |
-| fg_L2_5m_bi2 | run_storm | submitted | 2730845 |  /  | 2026-12-09T09:40:43Z |  |  |
-| fg_L2_2m_bi2 | run_storm | submitted | 2730846 |  /  | 2026-12-09T09:40:43Z |  |  |
-| fg_L2_1m_bi2 | run_storm | submitted | 2730847 |  /  | 2026-12-09T09:40:43Z |  |  |
-| fg_L2_readout_bi2 | finegrid | submitted | 2730848 |  /  | 2026-12-09T09:40:43Z |  |  |
-| raincheck_L2_bi2 | finegrid | submitted | 2730849 |  /  | 2026-12-09T09:40:43Z |  |  |
-| fg_W1_5m_bi2 | run_storm | submitted | 2730850 |  /  | 2026-12-09T09:40:43Z |  |  |
-| fg_W1_1m_bi2 | run_storm | submitted | 2730851 |  /  | 2026-12-09T09:40:43Z |  |  |
-| fg_W1_readout_bi2 | finegrid | submitted | 2730852 |  /  | 2026-12-09T09:40:43Z |  |  |
-| raincheck_W1_bi2 | finegrid | submitted | 2730853 |  /  | 2026-12-09T09:40:44Z |  |  |
-| fg_M1_5m_bi2 | run_storm | submitted | 2730854 |  /  | 2026-12-09T09:40:44Z |  |  |
-| fg_M1_1m_bi2 | run_storm | submitted | 2730855 |  /  | 2026-12-09T09:40:44Z |  |  |
-| fg_M1_readout_bi2 | finegrid | submitted | 2730856 |  /  | 2026-12-09T09:40:44Z |  |  |
-| raincheck_M1_bi2 | finegrid | submitted | 2730857 |  /  | 2026-12-09T09:40:44Z |  |  |
-| fg_M1_1m_p2c10b | run_storm | submitted | 2730858 |  /  | 2026-12-09T09:40:44Z |  |  |
-| fg_M1_p2check2 | finegrid | submitted | 2730859 |  /  | 2026-12-09T09:40:44Z |  |  |
-| raincheck_M1_p2 | finegrid | submitted | 2730860 |  /  | 2026-12-09T09:40:44Z |  |  |
-| raincheck_D3_sep2021_g | finegrid | submitted | 2730861 |  /  | 2026-12-09T09:40:44Z |  |  |
-| raincheck_D3_sep2023_0_g | finegrid | submitted | 2730862 |  /  | 2026-12-09T09:40:44Z |  |  |
-| raincheck_box162000_aug2026_g | finegrid | submitted | 2730863 |  /  | 2026-12-09T09:40:44Z |  |  |
-| raincheck_box168000_aug2021_g | finegrid | submitted | 2730864 |  /  | 2026-12-09T09:40:44Z |  |  |
-| raincheck_box193000_aug2023_g | finegrid | submitted | 2730865 |  /  | 2026-12-09T09:40:44Z |  |  |
-| raincheck_D3_sep2023_7g | finegrid | submitted | 2730866 |  /  | 2026-12-09T09:40:44Z |  |  |
+| fg_L1_5m_bi2 | run_storm | completed | 2730840 | 1 / 0 | 2026-12-09T09:40:43Z | 2026-12-09T10:11:07Z |  |
+| fg_L1_2m_bi2 | run_storm | running | 2730841 | 0 / 0 | 2026-12-09T09:40:43Z |  |  |
+| fg_L1_1m_bi2 | run_storm | running | 2730842 | 0 / 0 | 2026-12-09T09:40:43Z |  |  |
+| fg_L1_readout_bi2 | finegrid | pending | 2730843 | 0 / 0 | 2026-12-09T09:40:43Z |  |  |
+| raincheck_L1_bi2 | finegrid | pending | 2730844 | 0 / 0 | 2026-12-09T09:40:43Z |  |  |
+| fg_L2_5m_bi2 | run_storm | completed | 2730845 | 1 / 0 | 2026-12-09T09:40:43Z | 2026-12-09T10:11:07Z |  |
+| fg_L2_2m_bi2 | run_storm | running | 2730846 | 0 / 0 | 2026-12-09T09:40:43Z |  |  |
+| fg_L2_1m_bi2 | run_storm | running | 2730847 | 0 / 0 | 2026-12-09T09:40:43Z |  |  |
+| fg_L2_readout_bi2 | finegrid | pending | 2730848 | 0 / 0 | 2026-12-09T09:40:43Z |  |  |
+| raincheck_L2_bi2 | finegrid | pending | 2730849 | 0 / 0 | 2026-12-09T09:40:43Z |  |  |
+| fg_W1_5m_bi2 | run_storm | running | 2730850 | 0 / 0 | 2026-12-09T09:40:43Z |  |  |
+| fg_W1_1m_bi2 | run_storm | running | 2730851 | 0 / 0 | 2026-12-09T09:40:43Z |  |  |
+| fg_W1_readout_bi2 | finegrid | pending | 2730852 | 0 / 0 | 2026-12-09T09:40:43Z |  |  |
+| raincheck_W1_bi2 | finegrid | pending | 2730853 | 0 / 0 | 2026-12-09T09:40:44Z |  |  |
+| fg_M1_5m_bi2 | run_storm | completed | 2730854 | 1 / 0 | 2026-12-09T09:40:44Z | 2026-12-09T10:11:07Z |  |
+| fg_M1_1m_bi2 | run_storm | running | 2730855 | 0 / 0 | 2026-12-09T09:40:44Z |  |  |
+| fg_M1_readout_bi2 | finegrid | pending | 2730856 | 0 / 0 | 2026-12-09T09:40:44Z |  |  |
+| raincheck_M1_bi2 | finegrid | pending | 2730857 | 0 / 0 | 2026-12-09T09:40:44Z |  |  |
+| fg_M1_1m_p2c10b | run_storm | running | 2730858 | 0 / 0 | 2026-12-09T09:40:44Z |  |  |
+| fg_M1_p2check2 | finegrid | pending | 2730859 | 0 / 0 | 2026-12-09T09:40:44Z |  |  |
+| raincheck_M1_p2 | finegrid | pending | 2730860 | 0 / 0 | 2026-12-09T09:40:44Z |  |  |
+| raincheck_D3_sep2021_g | finegrid | completed | 2730861 | 1 / 0 | 2026-12-09T09:40:44Z | 2026-12-09T10:11:08Z |  |
+| raincheck_D3_sep2023_0_g | finegrid | completed | 2730862 | 1 / 0 | 2026-12-09T09:40:44Z | 2026-12-09T10:11:08Z |  |
+| raincheck_box162000_aug2026_g | finegrid | completed | 2730863 | 1 / 0 | 2026-12-09T09:40:44Z | 2026-12-09T10:11:08Z |  |
+| raincheck_box168000_aug2021_g | finegrid | completed | 2730864 | 1 / 0 | 2026-12-09T09:40:44Z | 2026-12-09T10:11:08Z |  |
+| raincheck_box193000_aug2023_g | finegrid | completed | 2730865 | 1 / 0 | 2026-12-09T09:40:44Z | 2026-12-09T10:11:08Z |  |
+| raincheck_D3_sep2023_7g | finegrid | completed | 2730866 | 1 / 0 | 2026-12-09T09:40:44Z | 2026-12-09T10:11:08Z |  |
