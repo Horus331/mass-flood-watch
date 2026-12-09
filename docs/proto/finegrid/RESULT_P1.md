@@ -41,3 +41,20 @@ The working resolution is the coarsest grid g that passes against the next finer
 
 By the frozen rule the working grid for P2–P4 is 10 m. The 0.5 m behaviour means "converged" holds for 20/10 → 1 m but not at the
 finest step; whether that reflects real street-scale water or a 0.5 m input artefact is open.
+
+## 5. Correction (9 Dec 2026): some runs used another job's rain
+
+Turing jobs running at the same time shared one MRMS scratch file, so a job could read another job's rain hour (fixed in
+`sim/colab/w9_lisflood.py`, 4a3833387). The rain check (`proto/finegrid_raincheck.py`; `docs/proto/turing/finegrid/<box>_raincheck.json`)
+compares each run's hourly box-mean rain with the other runs of its box:
+
+| Run | Box-mean storm total | Other runs of the box | Hours that differ |
+|---|---|---|---|
+| `fg_W1_5m` | 31.7 mm | 60.8 mm | hour 4 (29 mm missing) |
+| `fg_L1_5m` | 185.3 mm | 183.6 mm | hour 34 (+1.7 mm, after the rain) |
+| `fg_L1_10m` | 183.9 mm | 183.6 mm | hour 0 (+0.3 mm) |
+
+All other runs in this table (20 m parents excluded, not checked here) match their box exactly. **W1's 10 → 5 m and 5 → 2 m rows
+compared runs with different rain and are not valid**; the L1 rows are affected only marginally. The section 4 consequence was in any
+case superseded by Mo's decision of 7/8 Dec (1 m working grid; convergence re-run with buildings + inlets, PREREG Amendment 2). The
+numbers above are kept as published.
