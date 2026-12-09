@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-09T07:08:46Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-09T07:39:08Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1186,7 +1186,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fg_M1_1m_bld3_post | run_storm | completed | 2726852 | 1 / 0 | 2026-12-09T01:05:47Z | 2026-12-09T02:36:55Z |  |
 | fg_M1_bldcheck3 | finegrid | completed | 2726853 | 1 / 0 | 2026-12-09T01:05:48Z | 2026-12-09T02:36:55Z |  |
 | fg_M1_blddiag3 | finegrid | completed | 2726854 | 1 / 0 | 2026-12-09T01:05:48Z | 2026-12-09T02:36:55Z |  |
-| fcd3_forecast_d3_2026120900 | forecast_d3 | pending | 2727467 | 1 / 0 | 2026-12-09T02:06:36Z |  |  |
+| fcd3_forecast_d3_2026120900 | forecast_d3 | running | 2727467 | 1 / 0 | 2026-12-09T02:06:36Z |  |  |
 | fcd3_forecast_d3_2026120900_post | forecast_d3 | pending | 2727468 | 1 / 0 | 2026-12-09T02:06:36Z |  |  |
 | fg_L1_5m_bi | run_storm | completed | 2728449 | 1 / 0 | 2026-12-09T03:37:47Z | 2026-12-09T06:08:16Z |  |
 | fg_L1_2m_bi | run_storm | running | 2728450 | 0 / 0 | 2026-12-09T03:37:47Z |  |  |
@@ -1211,4 +1211,8 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fg_M1_1m_p2c10 | run_storm | running | 2728770 | 0 / 0 | 2026-12-09T04:07:51Z |  |  |
 | fg_M1_1m_p2c05blk | run_storm | running | 2728771 | 0 / 0 | 2026-12-09T04:07:51Z |  |  |
 | fg_M1_p2check | finegrid | pending | 2728772 | 0 / 0 | 2026-12-09T04:07:51Z |  |  |
-| diag_m1bi_rain | diag | submitted | 2730034 |  /  | 2026-12-09T07:08:46Z |  |  |
+| diag_m1bi_rain | diag | completed | 2730034 | 1 / 0 | 2026-12-09T07:08:46Z | 2026-12-09T07:39:08Z |  |
+| raincheck_L1 | finegrid | submitted | 2730188 |  /  | 2026-12-09T07:39:08Z |  |  |
+| raincheck_L2 | finegrid | submitted | 2730189 |  /  | 2026-12-09T07:39:08Z |  |  |
+| raincheck_W1 | finegrid | submitted | 2730190 |  /  | 2026-12-09T07:39:08Z |  |  |
+| raincheck_M1 | finegrid | submitted | 2730191 |  /  | 2026-12-09T07:39:08Z |  |  |
