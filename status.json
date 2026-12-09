@@ -43259,7 +43259,7 @@
    "finished": "2026-12-09T02:36:55Z"
   },
   "fg_L2_1m_bld3_solve": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2726843",
    "kind": "run_storm",
    "env": {
@@ -43298,15 +43298,16 @@
    "at": "2026-12-09T01:05:47Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:53:22"
-   }
+    "elapsed": "01:03:42"
+   },
+   "finished": "2026-12-09T03:07:23Z"
   },
   "fg_L2_1m_bld3_post": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2726844",
    "kind": "run_storm",
    "env": {
@@ -43345,15 +43346,16 @@
    "at": "2026-12-09T01:05:47Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:16:35"
+   },
+   "finished": "2026-12-09T03:07:23Z"
   },
   "fg_L2_bldcheck3": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2726845",
    "kind": "finegrid",
    "env": {
@@ -43372,15 +43374,16 @@
    "at": "2026-12-09T01:05:47Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:00:17"
+   },
+   "finished": "2026-12-09T03:07:23Z"
   },
   "fg_L2_blddiag3": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2726846",
    "kind": "finegrid",
    "env": {
@@ -43399,12 +43402,13 @@
    "at": "2026-12-09T01:05:47Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:00:11"
+   },
+   "finished": "2026-12-09T03:07:23Z"
   },
   "fg_W1_1m_bld3_solve": {
    "status": "completed",
@@ -43790,6 +43794,6 @@
    }
   }
  },
- "updated": "2026-12-09T02:36:55Z",
+ "updated": "2026-12-09T03:07:23Z",
  "paused": false
 }

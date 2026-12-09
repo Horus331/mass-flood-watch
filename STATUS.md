@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-09T02:36:55Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-09T03:07:23Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1174,10 +1174,10 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fg_L1_1m_bld3_post | run_storm | completed | 2726840 | 1 / 0 | 2026-12-09T01:05:47Z | 2026-12-09T02:36:55Z |  |
 | fg_L1_bldcheck3 | finegrid | completed | 2726841 | 1 / 0 | 2026-12-09T01:05:47Z | 2026-12-09T02:36:55Z |  |
 | fg_L1_blddiag3 | finegrid | completed | 2726842 | 1 / 0 | 2026-12-09T01:05:47Z | 2026-12-09T02:36:55Z |  |
-| fg_L2_1m_bld3_solve | run_storm | running | 2726843 | 0 / 0 | 2026-12-09T01:05:47Z |  |  |
-| fg_L2_1m_bld3_post | run_storm | pending | 2726844 | 0 / 0 | 2026-12-09T01:05:47Z |  |  |
-| fg_L2_bldcheck3 | finegrid | pending | 2726845 | 0 / 0 | 2026-12-09T01:05:47Z |  |  |
-| fg_L2_blddiag3 | finegrid | pending | 2726846 | 0 / 0 | 2026-12-09T01:05:47Z |  |  |
+| fg_L2_1m_bld3_solve | run_storm | completed | 2726843 | 1 / 0 | 2026-12-09T01:05:47Z | 2026-12-09T03:07:23Z |  |
+| fg_L2_1m_bld3_post | run_storm | completed | 2726844 | 1 / 0 | 2026-12-09T01:05:47Z | 2026-12-09T03:07:23Z |  |
+| fg_L2_bldcheck3 | finegrid | completed | 2726845 | 1 / 0 | 2026-12-09T01:05:47Z | 2026-12-09T03:07:23Z |  |
+| fg_L2_blddiag3 | finegrid | completed | 2726846 | 1 / 0 | 2026-12-09T01:05:47Z | 2026-12-09T03:07:23Z |  |
 | fg_W1_1m_bld3_solve | run_storm | completed | 2726847 | 1 / 0 | 2026-12-09T01:05:47Z | 2026-12-09T02:36:55Z |  |
 | fg_W1_1m_bld3_post | run_storm | completed | 2726848 | 1 / 0 | 2026-12-09T01:05:47Z | 2026-12-09T02:36:55Z |  |
 | fg_W1_bldcheck3 | finegrid | completed | 2726849 | 1 / 0 | 2026-12-09T01:05:47Z | 2026-12-09T02:36:55Z |  |
