@@ -44860,7 +44860,7 @@
    "finished": "2026-12-09T08:09:40Z"
   },
   "fg_M1_1m_p2c05blk": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2728771",
    "kind": "run_storm",
    "env": {
@@ -44911,12 +44911,13 @@
    "at": "2026-12-09T04:07:51Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "17:39:04"
-   }
+    "elapsed": "18:01:30"
+   },
+   "finished": "2026-12-09T22:17:16Z"
   },
   "fg_M1_p2check": {
    "status": "cancelled",
@@ -46110,7 +46111,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "12:06:16"
+    "elapsed": "12:36:13"
    }
   },
   "fg_L1_readout_bi2": {
@@ -46319,7 +46320,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "12:06:16"
+    "elapsed": "12:36:13"
    }
   },
   "fg_L2_readout_bi2": {
@@ -46486,7 +46487,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "12:06:16"
+    "elapsed": "12:36:13"
    }
   },
   "fg_W1_readout_bi2": {
@@ -46774,7 +46775,7 @@
    "finished": "2026-12-09T19:15:31Z"
   },
   "fg_M1_p2check2": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2730859",
    "kind": "finegrid",
    "env": {
@@ -46797,15 +46798,16 @@
    "at": "2026-12-09T09:40:44Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:00:41"
+   },
+   "finished": "2026-12-09T22:17:16Z"
   },
   "raincheck_M1_p2": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2730860",
    "kind": "finegrid",
    "env": {
@@ -46829,12 +46831,13 @@
    "at": "2026-12-09T09:40:44Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:00:12"
+   },
+   "finished": "2026-12-09T22:17:16Z"
   },
   "raincheck_D3_sep2021_g": {
    "status": "completed",
@@ -47091,7 +47094,7 @@
     "tasks": 2,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:07:23"
+    "elapsed": "00:37:20"
    }
   },
   "fcd3_forecast_d3_2026120918_post": {
@@ -47127,6 +47130,6 @@
    }
   }
  },
- "updated": "2026-12-09T21:47:20Z",
+ "updated": "2026-12-09T22:17:17Z",
  "paused": false
 }
