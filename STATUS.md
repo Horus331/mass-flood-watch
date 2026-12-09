@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-09T01:05:48Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-09T01:36:13Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1170,19 +1170,19 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fg_L2_blddiag | finegrid | completed | 2726164 | 1 / 0 | 2026-12-09T00:05:11Z | 2026-12-09T00:35:27Z |  |
 | fg_W1_blddiag | finegrid | completed | 2726165 | 1 / 0 | 2026-12-09T00:05:12Z | 2026-12-09T00:35:27Z |  |
 | fg_M1_blddiag | finegrid | completed | 2726166 | 1 / 0 | 2026-12-09T00:05:12Z | 2026-12-09T00:35:27Z |  |
-| fg_L1_1m_bld3_solve | run_storm | submitted | 2726839 |  /  | 2026-12-09T01:05:47Z |  |  |
-| fg_L1_1m_bld3_post | run_storm | submitted | 2726840 |  /  | 2026-12-09T01:05:47Z |  |  |
-| fg_L1_bldcheck3 | finegrid | submitted | 2726841 |  /  | 2026-12-09T01:05:47Z |  |  |
-| fg_L1_blddiag3 | finegrid | submitted | 2726842 |  /  | 2026-12-09T01:05:47Z |  |  |
-| fg_L2_1m_bld3_solve | run_storm | submitted | 2726843 |  /  | 2026-12-09T01:05:47Z |  |  |
-| fg_L2_1m_bld3_post | run_storm | submitted | 2726844 |  /  | 2026-12-09T01:05:47Z |  |  |
-| fg_L2_bldcheck3 | finegrid | submitted | 2726845 |  /  | 2026-12-09T01:05:47Z |  |  |
-| fg_L2_blddiag3 | finegrid | submitted | 2726846 |  /  | 2026-12-09T01:05:47Z |  |  |
-| fg_W1_1m_bld3_solve | run_storm | submitted | 2726847 |  /  | 2026-12-09T01:05:47Z |  |  |
-| fg_W1_1m_bld3_post | run_storm | submitted | 2726848 |  /  | 2026-12-09T01:05:47Z |  |  |
-| fg_W1_bldcheck3 | finegrid | submitted | 2726849 |  /  | 2026-12-09T01:05:47Z |  |  |
-| fg_W1_blddiag3 | finegrid | submitted | 2726850 |  /  | 2026-12-09T01:05:47Z |  |  |
-| fg_M1_1m_bld3_solve | run_storm | submitted | 2726851 |  /  | 2026-12-09T01:05:47Z |  |  |
-| fg_M1_1m_bld3_post | run_storm | submitted | 2726852 |  /  | 2026-12-09T01:05:47Z |  |  |
-| fg_M1_bldcheck3 | finegrid | submitted | 2726853 |  /  | 2026-12-09T01:05:48Z |  |  |
-| fg_M1_blddiag3 | finegrid | submitted | 2726854 |  /  | 2026-12-09T01:05:48Z |  |  |
+| fg_L1_1m_bld3_solve | run_storm | running | 2726839 | 0 / 0 | 2026-12-09T01:05:47Z |  |  |
+| fg_L1_1m_bld3_post | run_storm | pending | 2726840 | 0 / 0 | 2026-12-09T01:05:47Z |  |  |
+| fg_L1_bldcheck3 | finegrid | pending | 2726841 | 0 / 0 | 2026-12-09T01:05:47Z |  |  |
+| fg_L1_blddiag3 | finegrid | pending | 2726842 | 0 / 0 | 2026-12-09T01:05:47Z |  |  |
+| fg_L2_1m_bld3_solve | run_storm | pending | 2726843 | 0 / 0 | 2026-12-09T01:05:47Z |  |  |
+| fg_L2_1m_bld3_post | run_storm | pending | 2726844 | 0 / 0 | 2026-12-09T01:05:47Z |  |  |
+| fg_L2_bldcheck3 | finegrid | pending | 2726845 | 0 / 0 | 2026-12-09T01:05:47Z |  |  |
+| fg_L2_blddiag3 | finegrid | pending | 2726846 | 0 / 0 | 2026-12-09T01:05:47Z |  |  |
+| fg_W1_1m_bld3_solve | run_storm | pending | 2726847 | 0 / 0 | 2026-12-09T01:05:47Z |  |  |
+| fg_W1_1m_bld3_post | run_storm | pending | 2726848 | 0 / 0 | 2026-12-09T01:05:47Z |  |  |
+| fg_W1_bldcheck3 | finegrid | pending | 2726849 | 0 / 0 | 2026-12-09T01:05:47Z |  |  |
+| fg_W1_blddiag3 | finegrid | pending | 2726850 | 0 / 0 | 2026-12-09T01:05:47Z |  |  |
+| fg_M1_1m_bld3_solve | run_storm | pending | 2726851 | 0 / 0 | 2026-12-09T01:05:47Z |  |  |
+| fg_M1_1m_bld3_post | run_storm | pending | 2726852 | 0 / 0 | 2026-12-09T01:05:47Z |  |  |
+| fg_M1_bldcheck3 | finegrid | pending | 2726853 | 0 / 0 | 2026-12-09T01:05:48Z |  |  |
+| fg_M1_blddiag3 | finegrid | pending | 2726854 | 0 / 0 | 2026-12-09T01:05:48Z |  |  |
