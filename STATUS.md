@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-09T17:14:16Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-09T17:44:39Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1255,7 +1255,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fg_L1_readout_bi2 | finegrid | pending | 2730843 | 0 / 0 | 2026-12-09T09:40:43Z |  |  |
 | raincheck_L1_bi2 | finegrid | pending | 2730844 | 0 / 0 | 2026-12-09T09:40:43Z |  |  |
 | fg_L2_5m_bi2 | run_storm | completed | 2730845 | 1 / 0 | 2026-12-09T09:40:43Z | 2026-12-09T10:11:07Z |  |
-| fg_L2_2m_bi2 | run_storm | running | 2730846 | 0 / 0 | 2026-12-09T09:40:43Z |  |  |
+| fg_L2_2m_bi2 | run_storm | completed | 2730846 | 1 / 0 | 2026-12-09T09:40:43Z | 2026-12-09T17:44:38Z |  |
 | fg_L2_1m_bi2 | run_storm | running | 2730847 | 0 / 0 | 2026-12-09T09:40:43Z |  |  |
 | fg_L2_readout_bi2 | finegrid | pending | 2730848 | 0 / 0 | 2026-12-09T09:40:43Z |  |  |
 | raincheck_L2_bi2 | finegrid | pending | 2730849 | 0 / 0 | 2026-12-09T09:40:43Z |  |  |
@@ -1277,4 +1277,4 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | raincheck_box193000_aug2023_g | finegrid | completed | 2730865 | 1 / 0 | 2026-12-09T09:40:44Z | 2026-12-09T10:11:08Z |  |
 | raincheck_D3_sep2023_7g | finegrid | completed | 2730866 | 1 / 0 | 2026-12-09T09:40:44Z | 2026-12-09T10:11:08Z |  |
 | fcd3_forecast_d3_2026120912 | forecast_d3 | completed | 2732524 | 8 / 0 | 2026-12-09T14:12:52Z | 2026-12-09T15:43:21Z |  |
-| fcd3_forecast_d3_2026120912_post | forecast_d3 | running | 2732525 | 7 / 0 | 2026-12-09T14:12:52Z |  |  |
+| fcd3_forecast_d3_2026120912_post | forecast_d3 | completed | 2732525 | 8 / 0 | 2026-12-09T14:12:52Z | 2026-12-09T17:44:38Z |  |
