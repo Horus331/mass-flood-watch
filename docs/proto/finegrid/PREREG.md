@@ -130,3 +130,12 @@ readouts stay on file as the bare-surface benchmark.
    1 m vs 2 m and 2 m vs 5 m. **Production may move to 2 m only if 2 m passes against 1 m in every box under the §5 bars** (median
    |Δd| ≤ 3 cm and ≥ 95 % same closures); otherwise production stays at 1 m. 5 m vs 2 m is reported only.
 6. **Then P4** at the grid step 5 chooses (`docs/proto/P4_DESIGN_DRAFT.md`, frozen before any P4 run). Development storms only; nothing live.
+
+### Amendment 2, step 3 result (8 Dec 2026, 19:55 ET): inlet runs use the CPU build
+
+M1 at 2 m with buildings + inlets (`fg_M1_2m_bi_cpu` vs `fg_M1_2m_bi_gpu`; `docs/proto/turing/finegrid/M1_sinkcheck.json`): median road-point
+|Δd| 0.0 cm (p90 0.1 cm; wet points 0.3 / 1.7 cm), same closures 100 %. The removed-volume condition (within 1 %) **cannot be shown**: the CUDA
+solver's `.mass` file books neither rain nor outflow (both columns 0), so the water the sink removed cannot be formed from it (the number the
+check script printed is not meaningful). By the rule, the GPU is used only if all three conditions hold, so **every inlet run uses the CPU
+build** (`LF_EXE=~/scratch/lisflood/build_cpu/lisflood LF_EXE_CUDA=0`). Cost is small: M1 at 2 m took 11 min on 16 CPU cores (2.5 min on the
+A100). Buildings for those runs wait on PREREG_P13_BUILDINGS.md Amendment 3 (§5 there).
