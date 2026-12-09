@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-09T11:11:35Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-09T11:41:50Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1217,7 +1217,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | raincheck_W1 | finegrid | completed | 2730190 | 1 / 0 | 2026-12-09T07:39:08Z | 2026-12-09T08:09:40Z |  |
 | raincheck_M1 | finegrid | completed | 2730191 | 1 / 0 | 2026-12-09T07:39:08Z | 2026-12-09T08:09:40Z |  |
 | fcd3_forecast_d3_2026120906 | forecast_d3 | completed | 2730348 | 8 / 0 | 2026-12-09T08:09:40Z | 2026-12-09T10:41:25Z |  |
-| fcd3_forecast_d3_2026120906_post | forecast_d3 | running | 2730349 | 0 / 0 | 2026-12-09T08:09:40Z |  |  |
+| fcd3_forecast_d3_2026120906_post | forecast_d3 | running | 2730349 | 6 / 0 | 2026-12-09T08:09:40Z |  |  |
 | raincheck_nc_L1 | finegrid | completed | 2730504 | 1 / 0 | 2026-12-09T08:39:55Z | 2026-12-09T09:10:18Z |  |
 | raincheck_nc_L2 | finegrid | completed | 2730505 | 1 / 0 | 2026-12-09T08:39:55Z | 2026-12-09T09:10:18Z |  |
 | raincheck_nc_W1 | finegrid | completed | 2730506 | 1 / 0 | 2026-12-09T08:39:55Z | 2026-12-09T09:10:18Z |  |
