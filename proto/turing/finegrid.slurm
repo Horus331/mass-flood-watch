@@ -5,7 +5,7 @@
 #   STEP=sinkcheck BOXES=M1 STORM=aug2023b NAMES=<cpu run>,<gpu run> : CPU vs patched-GPU inlet sink -> results/finegrid/M1_sinkcheck.json
 #   STEP=bldcheck BOXES=L1 STORM=sep2023 NAMES=fg_L1_1m,fg_L1_1m_bld : P1.3 checks -> results/finegrid/L1_bldcheck.json
 #   STEP=p2check BOXES=M1 STORM=aug2023b NAMES=<ref>,<chunk>,<drain>,... : P2 drainage readouts (devcheck, sites, depth obs) -> results/finegrid/M1_p2_*
-#   STEP=raincheck BOXES=M1 STORM=aug2023b NAMES=<run>,<run>,... [TAG=x] : rain used per run vs their median -> results/finegrid/M1_raincheck.json
+#   STEP=raincheck BOXES=M1 (any label) STORM=aug2023b NAMES=<run>,<run>,... [TAG=x] [SRC=nc] : rain used per run vs their median -> results/finegrid/M1_raincheck.json
 #   STEP=diag05 BOXES=L2 STORM=sep2023 NAMES=fg_L2_1m,fg_L2_0p5m : where/why 0.5 m closes more -> results/finegrid/L2_diag05.json
 #   queue: {"id": "fg_inflows_sep2023", "kind": "finegrid", "env": {"STEP": "inflows", "BOXES": "L1,L2", "COARSE": "fg_sep2023_20m", "STORM": "sep2023"}}
 #SBATCH -J finegrid
@@ -16,7 +16,7 @@
 #SBATCH -o finegrid_%j.out
 set -eo pipefail
 source proto/turing/env.sh
-[[ "${STEP:-}" = depthobs || "${BOXES:-}" =~ ^(L1|L2|W1|M1)(,(L1|L2|W1|M1))*$ ]] || { echo "BOXES must be a comma list of L1, L2, W1, M1"; exit 2; }
+[[ "${STEP:-}" = depthobs || ( "${STEP:-}" = raincheck && "${BOXES:-}" =~ ^[A-Za-z0-9_]{1,40}$ ) || "${BOXES:-}" =~ ^(L1|L2|W1|M1)(,(L1|L2|W1|M1))*$ ]] || { echo "BOXES must be a comma list of L1, L2, W1, M1"; exit 2; }
 [[ "${STORM:-}" =~ ^[a-z0-9]+$ ]] || { echo "STORM required"; exit 2; }
 [[ "${STEP:-}" != inflows || "${COARSE:-}" =~ ^[A-Za-z0-9_]+$ ]] || { echo "COARSE required for inflows"; exit 2; }
 FG=$HOME/scratch/finegrid; mkdir -p $FG results/finegrid
