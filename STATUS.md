@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-09T18:45:06Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-09T19:15:31Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1250,7 +1250,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | raincheck_D3_aug2021_5 | finegrid | completed | 2730676 | 1 / 0 | 2026-12-09T09:10:19Z | 2026-12-09T09:40:43Z |  |
 | raincheck_D3_aug2021_6 | finegrid | completed | 2730677 | 1 / 0 | 2026-12-09T09:10:19Z | 2026-12-09T09:40:43Z |  |
 | fg_L1_5m_bi2 | run_storm | completed | 2730840 | 1 / 0 | 2026-12-09T09:40:43Z | 2026-12-09T10:11:07Z |  |
-| fg_L1_2m_bi2 | run_storm | running | 2730841 | 0 / 0 | 2026-12-09T09:40:43Z |  |  |
+| fg_L1_2m_bi2 | run_storm | completed | 2730841 | 1 / 0 | 2026-12-09T09:40:43Z | 2026-12-09T19:15:31Z |  |
 | fg_L1_1m_bi2 | run_storm | running | 2730842 | 0 / 0 | 2026-12-09T09:40:43Z |  |  |
 | fg_L1_readout_bi2 | finegrid | pending | 2730843 | 0 / 0 | 2026-12-09T09:40:43Z |  |  |
 | raincheck_L1_bi2 | finegrid | pending | 2730844 | 0 / 0 | 2026-12-09T09:40:43Z |  |  |
@@ -1267,7 +1267,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fg_M1_1m_bi2 | run_storm | completed | 2730855 | 1 / 0 | 2026-12-09T09:40:44Z | 2026-12-09T12:42:08Z |  |
 | fg_M1_readout_bi2 | finegrid | completed | 2730856 | 1 / 0 | 2026-12-09T09:40:44Z | 2026-12-09T12:42:08Z |  |
 | raincheck_M1_bi2 | finegrid | completed | 2730857 | 1 / 0 | 2026-12-09T09:40:44Z | 2026-12-09T12:42:08Z |  |
-| fg_M1_1m_p2c10b | run_storm | running | 2730858 | 0 / 0 | 2026-12-09T09:40:44Z |  |  |
+| fg_M1_1m_p2c10b | run_storm | completed | 2730858 | 1 / 0 | 2026-12-09T09:40:44Z | 2026-12-09T19:15:31Z |  |
 | fg_M1_p2check2 | finegrid | pending | 2730859 | 0 / 0 | 2026-12-09T09:40:44Z |  |  |
 | raincheck_M1_p2 | finegrid | pending | 2730860 | 0 / 0 | 2026-12-09T09:40:44Z |  |  |
 | raincheck_D3_sep2021_g | finegrid | completed | 2730861 | 1 / 0 | 2026-12-09T09:40:44Z | 2026-12-09T10:11:08Z |  |
