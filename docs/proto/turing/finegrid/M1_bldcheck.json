@@ -79,5 +79,42 @@
    "p90_abs_dd_wet_cm": 0.62
   }
  ],
- "note": "peak GPU memory not recorded by the solver; runtime_s = solver wall time on the A100 (meta.json)"
+ "note": "peak GPU memory not recorded by the solver; runtime_s = solver wall time on the A100 (meta.json)",
+ "bldcheck": {
+  "ref": "fg_M1_1m",
+  "bld": "fg_M1_1m_bld3",
+  "mass_ref": {
+   "rain_column_m3": 0,
+   "qin_m3": 14184,
+   "qout_m3": 0,
+   "dvol_m3": 7909,
+   "removed_m3": 6275,
+   "booked_m3": null,
+   "samples": 217,
+   "mass_error_pct": 44.24
+  },
+  "mass_bld": {
+   "rain_column_m3": 0,
+   "qin_m3": 14184,
+   "qout_m3": 0,
+   "dvol_m3": 7969,
+   "removed_m3": 6215,
+   "booked_m3": null,
+   "samples": 217,
+   "mass_error_pct": 43.817
+  },
+  "mass_error_ref_pct": 44.24,
+  "mass_error_bld_pct": 43.817,
+  "check1_mass_ok": true,
+  "road_points": 4492,
+  "road_points_on_raised": 0,
+  "road_points_on_raised_share": 0.0,
+  "check2_points_ok": true,
+  "raised_cells": 460487,
+  "raised_cells_peak_ge_030": 0,
+  "raised_cells_peak_max_m": 0.006,
+  "check3_roof_ok": true,
+  "all_checks_pass": true,
+  "rule": "PREREG_P13_BUILDINGS.md section 4"
+ }
 }
