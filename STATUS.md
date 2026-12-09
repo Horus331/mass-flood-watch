@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-08T23:35:04Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-09T00:05:12Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1166,3 +1166,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fg_W1_bldcheck_r2 | finegrid | completed | 2725940 | 1 / 0 | 2026-12-08T23:07:14Z | 2026-12-08T23:35:04Z |  |
 | fg_M1_bldcheck_r2 | finegrid | completed | 2725941 | 1 / 0 | 2026-12-08T23:07:14Z | 2026-12-08T23:35:04Z |  |
 | fg_M1_sinkcheck_r3 | finegrid | completed | 2725942 | 1 / 0 | 2026-12-08T23:07:14Z | 2026-12-08T23:35:04Z |  |
+| fg_L1_blddiag | finegrid | submitted | 2726163 |  /  | 2026-12-09T00:05:11Z |  |  |
+| fg_L2_blddiag | finegrid | submitted | 2726164 |  /  | 2026-12-09T00:05:11Z |  |  |
+| fg_W1_blddiag | finegrid | submitted | 2726165 |  /  | 2026-12-09T00:05:12Z |  |  |
+| fg_M1_blddiag | finegrid | submitted | 2726166 |  /  | 2026-12-09T00:05:12Z |  |  |
