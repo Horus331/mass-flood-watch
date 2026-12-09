@@ -82,7 +82,7 @@ case "${STEP:-}" in
   raincheck) # rain each run actually used (rainstats.npz) vs the median of the runs listed; shared q.grib2 check (9 Dec 2026), reporting only
     [[ "${NAMES:-}" =~ ^[A-Za-z0-9_]+(,[A-Za-z0-9_]+)+$ ]] || { echo "NAMES: comma list of >= 2 runs of one storm"; exit 2; }
     B=${BOXES%%,*}
-    python proto/finegrid_raincheck.py --storm $STORM --names $NAMES --out results/finegrid/${B}_raincheck${TAG:+_$TAG}.json
+    python proto/finegrid_raincheck.py --storm $STORM --names $NAMES ${SRC:+--source $SRC} --out results/finegrid/${B}_raincheck${TAG:+_$TAG}.json
     PUBLISH_SLIM=1 bash proto/turing/publish.sh finegrid || true ;;
   *) echo "STEP must be inflows, readout, depthobs, diag05, sinkcheck, bldcheck, blddiag, p2check or raincheck"; exit 2 ;;
 esac

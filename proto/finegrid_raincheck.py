@@ -5,6 +5,8 @@ run's rainstats.npz (hourly box-mean and box-max rain, mm, as w9 wrote it) and c
 given.  Runs of the same box should agree to sampling noise (grid size changes the cell centres only).
 
     python proto/finegrid_raincheck.py --storm aug2023b --names fg_M1_5m_bi,fg_M1_2m_bi,fg_M1_1m_bi,... --out results/finegrid/M1_raincheck.json
+    python proto/finegrid_raincheck.py --source nc ...   (runs still solving: hourly box mean of the solver's rain.nc, i.e. effective rain;
+                                                          compare only runs with the same loss settings)
     python proto/finegrid_raincheck.py selftest
 """
 import argparse, json, os, sys
@@ -26,17 +28,25 @@ def compare(series):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--storm', required=True); ap.add_argument('--names', required=True); ap.add_argument('--out', required=True)
+    ap = argparse.ArgumentParser(); ap.add_argument('--storm', required=True); ap.add_argument('--names', required=True); ap.add_argument('--out', required=True); ap.add_argument('--source', default='stats', choices=['stats', 'nc'])
     a = ap.parse_args(); W = os.environ.get('LF_WORK', os.path.expanduser('~/scratch/lisflood'))
     series, info, missing = {}, {}, []
     for n in a.names.split(','):
+        if a.source == 'nc':
+            p = os.path.join(W, f'run_{a.storm}_proto_{n}', 'rain.nc')
+            if not os.path.exists(p): missing.append(n); continue
+            import netCDF4
+            f = netCDF4.Dataset(p); v = f.variables['rainfall_depth']; v.set_auto_mask(False)
+            m = [float(np.where(v[k] < 0, 0, v[k]).mean()) for k in range(v.shape[0])]; f.close()
+            series[n] = np.asarray(m); info[n] = dict(record_mean_mm=[round(x, 3) for x in m], mtime_utc=os.path.getmtime(p))
+            continue
         p = os.path.join(W, f'run_{a.storm}_proto_{n}', 'out', 'rainstats.npz')
         if not os.path.exists(p): missing.append(n); continue
         R = np.load(p); series[n] = np.asarray(R['hourly_mean'], float)
         info[n] = dict(hourly_mean_mm=[round(float(v), 3) for v in R['hourly_mean']], hourly_max_mm=[round(float(v), 2) for v in R['hourly_max']],
                        mtime_utc=os.path.getmtime(p))
     L = {len(v) for v in series.values()}
-    rep = dict(storm=a.storm, tol=dict(mm=TOL_MM, rel=TOL_REL), missing=missing, note='reporting only; median = per-hour median of the runs listed')
+    rep = dict(storm=a.storm, source=a.source, tol=dict(mm=TOL_MM, rel=TOL_REL), missing=missing, note='reporting only; median = per-hour median of the runs listed')
     if len(L) == 1 and len(series) >= 2: rep.update(compare(series))
     else: rep['error'] = f'need >= 2 runs with equal hours (lengths {sorted(L)})'
     for n in info: rep.setdefault('runs', {}).setdefault(n, {}).update(info[n])
