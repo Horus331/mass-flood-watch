@@ -43762,7 +43762,7 @@
    }
   },
   "fcd3_forecast_d3_2026120900_post": {
-   "status": "running",
+   "status": "pending",
    "slurm_id": "2727468",
    "kind": "forecast_d3",
    "env": {
@@ -43786,15 +43786,15 @@
    "at": "2026-12-09T02:06:36Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "PENDING",
     "tasks": 2,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "01:41:27"
+    "elapsed": "01:53:05"
    }
   },
   "fg_L1_5m_bi": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2728449",
    "kind": "run_storm",
    "env": {
@@ -43839,12 +43839,13 @@
    "at": "2026-12-09T03:37:47Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "01:59:46"
-   }
+    "elapsed": "02:18:13"
+   },
+   "finished": "2026-12-09T06:08:16Z"
   },
   "fg_L1_2m_bi": {
    "status": "running",
@@ -43896,7 +43897,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "01:59:46"
+    "elapsed": "02:30:04"
    }
   },
   "fg_L1_1m_bi": {
@@ -43949,7 +43950,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "01:59:46"
+    "elapsed": "02:30:04"
    }
   },
   "fg_L1_readout_bi": {
@@ -44078,7 +44079,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "01:59:46"
+    "elapsed": "02:30:04"
    }
   },
   "fg_L2_1m_bi": {
@@ -44127,7 +44128,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "01:59:46"
+    "elapsed": "02:30:04"
    }
   },
   "fg_L2_readout_bi": {
@@ -44318,7 +44319,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "01:59:46"
+    "elapsed": "02:30:04"
    }
   },
   "fg_W1_readout_bi": {
@@ -44509,7 +44510,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "01:59:46"
+    "elapsed": "02:30:04"
    }
   },
   "fg_M1_readout_bi": {
@@ -44592,7 +44593,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "01:29:43"
+    "elapsed": "02:00:01"
    }
   },
   "fg_M1_1m_p2chunk": {
@@ -44646,7 +44647,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "01:29:43"
+    "elapsed": "02:00:01"
    }
   },
   "fg_M1_1m_p2c0": {
@@ -44703,7 +44704,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "01:29:43"
+    "elapsed": "02:00:01"
    }
   },
   "fg_M1_1m_p2c05": {
@@ -44760,7 +44761,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "01:29:43"
+    "elapsed": "02:00:01"
    }
   },
   "fg_M1_1m_p2c10": {
@@ -44817,7 +44818,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "01:29:43"
+    "elapsed": "02:00:01"
    }
   },
   "fg_M1_1m_p2c05blk": {
@@ -44876,7 +44877,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "01:29:43"
+    "elapsed": "02:00:01"
    }
   },
   "fg_M1_p2check": {
@@ -44912,6 +44913,6 @@
    }
   }
  },
- "updated": "2026-12-09T05:37:58Z",
+ "updated": "2026-12-09T06:08:17Z",
  "paused": false
 }
