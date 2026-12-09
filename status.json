@@ -43099,7 +43099,7 @@
    "finished": "2026-12-09T00:35:27Z"
   },
   "fg_L1_1m_bld3_solve": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2726839",
    "kind": "run_storm",
    "env": {
@@ -43142,15 +43142,16 @@
    "at": "2026-12-09T01:05:47Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:18:58"
-   }
+    "elapsed": "00:36:08"
+   },
+   "finished": "2026-12-09T02:06:35Z"
   },
   "fg_L1_1m_bld3_post": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2726840",
    "kind": "run_storm",
    "env": {
@@ -43193,11 +43194,11 @@
    "at": "2026-12-09T01:05:47Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "RUNNING",
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:12:54"
    }
   },
   "fg_L1_bldcheck3": {
@@ -43255,7 +43256,7 @@
    }
   },
   "fg_L2_1m_bld3_solve": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2726843",
    "kind": "run_storm",
    "env": {
@@ -43294,11 +43295,11 @@
    "at": "2026-12-09T01:05:47Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "RUNNING",
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:23:02"
    }
   },
   "fg_L2_1m_bld3_post": {
@@ -43403,7 +43404,7 @@
    }
   },
   "fg_W1_1m_bld3_solve": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2726847",
    "kind": "run_storm",
    "env": {
@@ -43446,11 +43447,11 @@
    "at": "2026-12-09T01:05:47Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "RUNNING",
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:15:27"
    }
   },
   "fg_W1_1m_bld3_post": {
@@ -43559,7 +43560,7 @@
    }
   },
   "fg_M1_1m_bld3_solve": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2726851",
    "kind": "run_storm",
    "env": {
@@ -43602,11 +43603,11 @@
    "at": "2026-12-09T01:05:47Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "RUNNING",
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:12:55"
    }
   },
   "fg_M1_1m_bld3_post": {
@@ -43713,8 +43714,57 @@
     "failed": 0,
     "elapsed": "00:00:00"
    }
+  },
+  "fcd3_forecast_d3_2026120900": {
+   "status": "submitted",
+   "slurm_id": "2727467",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-09T00Z",
+    "MEMBERS": "2026-12-09T00Z,2026-12-08T18Z,2026-12-08T12Z,2026-12-08T06Z,2026-12-08T23Z,2026-12-08T22Z,2026-12-08T21Z,2026-12-08T20Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-09T02:06:36Z",
+    "FORCE": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-7",
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00"
+   },
+   "after": [],
+   "at": "2026-12-09T02:06:36Z",
+   "error": null
+  },
+  "fcd3_forecast_d3_2026120900_post": {
+   "status": "submitted",
+   "slurm_id": "2727468",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-09T00Z",
+    "MEMBERS": "2026-12-09T00Z,2026-12-08T18Z,2026-12-08T12Z,2026-12-08T06Z,2026-12-08T23Z,2026-12-08T22Z,2026-12-08T21Z,2026-12-08T20Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-09T02:06:36Z",
+    "FORCE": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "array": "0-7",
+    "partition": "short",
+    "mem": "160G",
+    "time": "08:00:00"
+   },
+   "after": [
+    "fcd3_forecast_d3_2026120900"
+   ],
+   "at": "2026-12-09T02:06:36Z",
+   "error": null
   }
  },
- "updated": "2026-12-09T01:36:13Z",
+ "updated": "2026-12-09T02:06:36Z",
  "paused": false
 }
