@@ -43097,8 +43097,512 @@
     "elapsed": "00:00:21"
    },
    "finished": "2026-12-09T00:35:27Z"
+  },
+  "fg_L1_1m_bld3_solve": {
+   "status": "submitted",
+   "slurm_id": "2726839",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "176600,918400,179000,920800",
+    "RES": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:L1_1m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/L1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_L1_1m_bld3",
+    "STORM": "sep2023",
+    "HOURS": "36",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "/home/mgeldokla/scratch/finegrid/L1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "STAGE": "solve",
+    "LF_BUILDINGS": "hf:buildings/L1_buildings_massgis.json",
+    "LF_BUILDING_ROOF": "flat",
+    "LF_BUILDING_ROAD_M": "2"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100",
+    "time": "12:00:00",
+    "mem": "160G"
+   },
+   "after": [],
+   "at": "2026-12-09T01:05:47Z",
+   "error": null
+  },
+  "fg_L1_1m_bld3_post": {
+   "status": "submitted",
+   "slurm_id": "2726840",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "176600,918400,179000,920800",
+    "RES": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:L1_1m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/L1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_L1_1m_bld3",
+    "STORM": "sep2023",
+    "HOURS": "36",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "/home/mgeldokla/scratch/finegrid/L1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "STAGE": "post",
+    "LF_BUILDINGS": "hf:buildings/L1_buildings_massgis.json",
+    "LF_BUILDING_ROOF": "flat",
+    "LF_BUILDING_ROAD_M": "2"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "08:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "fg_L1_1m_bld3_solve"
+   ],
+   "at": "2026-12-09T01:05:47Z",
+   "error": null
+  },
+  "fg_L1_bldcheck3": {
+   "status": "submitted",
+   "slurm_id": "2726841",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "bldcheck",
+    "BOXES": "L1",
+    "STORM": "sep2023",
+    "NAMES": "fg_L1_1m,fg_L1_1m_bld3"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [
+    "fg_L1_1m_bld3_post"
+   ],
+   "at": "2026-12-09T01:05:47Z",
+   "error": null
+  },
+  "fg_L1_blddiag3": {
+   "status": "submitted",
+   "slurm_id": "2726842",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "blddiag",
+    "BOXES": "L1",
+    "STORM": "sep2023",
+    "NAMES": "fg_L1_1m,fg_L1_1m_bld3"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [
+    "fg_L1_1m_bld3_post"
+   ],
+   "at": "2026-12-09T01:05:47Z",
+   "error": null
+  },
+  "fg_L2_1m_bld3_solve": {
+   "status": "submitted",
+   "slurm_id": "2726843",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "173800,915300,177200,917700",
+    "RES": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:L2_1m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/L2_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_L2_1m_bld3",
+    "STORM": "sep2023",
+    "HOURS": "36",
+    "STAGE": "solve",
+    "LF_BUILDINGS": "hf:buildings/L2_buildings_massgis.json",
+    "LF_BUILDING_ROOF": "flat",
+    "LF_BUILDING_ROAD_M": "2"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100",
+    "time": "12:00:00",
+    "mem": "160G"
+   },
+   "after": [],
+   "at": "2026-12-09T01:05:47Z",
+   "error": null
+  },
+  "fg_L2_1m_bld3_post": {
+   "status": "submitted",
+   "slurm_id": "2726844",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "173800,915300,177200,917700",
+    "RES": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:L2_1m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/L2_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_L2_1m_bld3",
+    "STORM": "sep2023",
+    "HOURS": "36",
+    "STAGE": "post",
+    "LF_BUILDINGS": "hf:buildings/L2_buildings_massgis.json",
+    "LF_BUILDING_ROOF": "flat",
+    "LF_BUILDING_ROAD_M": "2"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "fg_L2_1m_bld3_solve"
+   ],
+   "at": "2026-12-09T01:05:47Z",
+   "error": null
+  },
+  "fg_L2_bldcheck3": {
+   "status": "submitted",
+   "slurm_id": "2726845",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "bldcheck",
+    "BOXES": "L2",
+    "STORM": "sep2023",
+    "NAMES": "fg_L2_1m,fg_L2_1m_bld3"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [
+    "fg_L2_1m_bld3_post"
+   ],
+   "at": "2026-12-09T01:05:47Z",
+   "error": null
+  },
+  "fg_L2_blddiag3": {
+   "status": "submitted",
+   "slurm_id": "2726846",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "blddiag",
+    "BOXES": "L2",
+    "STORM": "sep2023",
+    "NAMES": "fg_L2_1m,fg_L2_1m_bld3"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [
+    "fg_L2_1m_bld3_post"
+   ],
+   "at": "2026-12-09T01:05:47Z",
+   "error": null
+  },
+  "fg_W1_1m_bld3_solve": {
+   "status": "submitted",
+   "slurm_id": "2726847",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "172800,887000,175200,889400",
+    "RES": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:W1_1m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/W1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_W1_1m_bld3",
+    "STORM": "aug2021",
+    "HOURS": "18",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "/home/mgeldokla/scratch/finegrid/W1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "STAGE": "solve",
+    "LF_BUILDINGS": "hf:buildings/W1_buildings_massgis.json",
+    "LF_BUILDING_ROOF": "flat",
+    "LF_BUILDING_ROAD_M": "2"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100",
+    "time": "12:00:00",
+    "mem": "160G"
+   },
+   "after": [],
+   "at": "2026-12-09T01:05:47Z",
+   "error": null
+  },
+  "fg_W1_1m_bld3_post": {
+   "status": "submitted",
+   "slurm_id": "2726848",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "172800,887000,175200,889400",
+    "RES": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:W1_1m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/W1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_W1_1m_bld3",
+    "STORM": "aug2021",
+    "HOURS": "18",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "/home/mgeldokla/scratch/finegrid/W1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "STAGE": "post",
+    "LF_BUILDINGS": "hf:buildings/W1_buildings_massgis.json",
+    "LF_BUILDING_ROOF": "flat",
+    "LF_BUILDING_ROAD_M": "2"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "08:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "fg_W1_1m_bld3_solve"
+   ],
+   "at": "2026-12-09T01:05:47Z",
+   "error": null
+  },
+  "fg_W1_bldcheck3": {
+   "status": "submitted",
+   "slurm_id": "2726849",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "bldcheck",
+    "BOXES": "W1",
+    "STORM": "aug2021",
+    "NAMES": "fg_W1_1m,fg_W1_1m_bld3"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [
+    "fg_W1_1m_bld3_post"
+   ],
+   "at": "2026-12-09T01:05:47Z",
+   "error": null
+  },
+  "fg_W1_blddiag3": {
+   "status": "submitted",
+   "slurm_id": "2726850",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "blddiag",
+    "BOXES": "W1",
+    "STORM": "aug2021",
+    "NAMES": "fg_W1_1m,fg_W1_1m_bld3"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [
+    "fg_W1_1m_bld3_post"
+   ],
+   "at": "2026-12-09T01:05:47Z",
+   "error": null
+  },
+  "fg_M1_1m_bld3_solve": {
+   "status": "submitted",
+   "slurm_id": "2726851",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "196200,898000,198800,900400",
+    "RES": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:M1_1m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/M1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_M1_1m_bld3",
+    "STORM": "aug2023b",
+    "HOURS": "18",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "/home/mgeldokla/scratch/finegrid/M1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "STAGE": "solve",
+    "LF_BUILDINGS": "hf:buildings/M1_buildings_massgis.json",
+    "LF_BUILDING_ROOF": "flat",
+    "LF_BUILDING_ROAD_M": "2"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100",
+    "time": "12:00:00",
+    "mem": "160G"
+   },
+   "after": [],
+   "at": "2026-12-09T01:05:47Z",
+   "error": null
+  },
+  "fg_M1_1m_bld3_post": {
+   "status": "submitted",
+   "slurm_id": "2726852",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "196200,898000,198800,900400",
+    "RES": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:M1_1m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/M1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_M1_1m_bld3",
+    "STORM": "aug2023b",
+    "HOURS": "18",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "/home/mgeldokla/scratch/finegrid/M1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "STAGE": "post",
+    "LF_BUILDINGS": "hf:buildings/M1_buildings_massgis.json",
+    "LF_BUILDING_ROOF": "flat",
+    "LF_BUILDING_ROAD_M": "2"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "08:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "fg_M1_1m_bld3_solve"
+   ],
+   "at": "2026-12-09T01:05:47Z",
+   "error": null
+  },
+  "fg_M1_bldcheck3": {
+   "status": "submitted",
+   "slurm_id": "2726853",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "bldcheck",
+    "BOXES": "M1",
+    "STORM": "aug2023b",
+    "NAMES": "fg_M1_1m,fg_M1_1m_bld3"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [
+    "fg_M1_1m_bld3_post"
+   ],
+   "at": "2026-12-09T01:05:48Z",
+   "error": null
+  },
+  "fg_M1_blddiag3": {
+   "status": "submitted",
+   "slurm_id": "2726854",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "blddiag",
+    "BOXES": "M1",
+    "STORM": "aug2023b",
+    "NAMES": "fg_M1_1m,fg_M1_1m_bld3"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [
+    "fg_M1_1m_bld3_post"
+   ],
+   "at": "2026-12-09T01:05:48Z",
+   "error": null
   }
  },
- "updated": "2026-12-09T00:35:27Z",
+ "updated": "2026-12-09T01:05:48Z",
  "paused": false
 }
