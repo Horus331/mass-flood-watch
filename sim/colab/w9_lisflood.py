@@ -35,6 +35,9 @@ import math, os, sys, re, json, time, gzip, glob, shutil, zipfile, subprocess
 import numpy as np
 
 WORK = os.environ.get('LF_WORK', '/content/lisflood')
+# Scratch names private to this process: several Turing jobs share one $LF_WORK at the same time, and a shared q.grib2 / probe folder lets one
+# job read another job's MRMS hour or probe (found 9 Dec 2026: the M1 1 m and 2 m runs of one storm saw different rain-onset hours).
+PRIV = f"{os.environ.get('SLURM_JOB_ID', 'local')}_{os.getpid()}_{os.urandom(3).hex()}"
 REPO = 'mohabeldokla/mass-flood-watch-tiles'
 STORMS = {'sep2023': dict(t0='2023-09-11T16:00Z', hours=36, frame_min=30, title='Sept 11, 2023 flash floods'),
           'test_leominster': dict(t0='2023-09-11T17:00Z', hours=12, frame_min=30, title='Leominster test'),
@@ -625,7 +628,7 @@ def probe_sink(exe, cuda, rate_mmh=360.0, h0=0.1, sim_s=600):
     """Tiny closed flat box: start depth h0 everywhere, infilfile sink on the west half only.  Water flows west into the drained half,
     so the check is on volume: removed volume / (rate x west-half area x time) -> 1 when the sink works (unpatched builds ignore
     the infilfile on the acceleration solver -> 0); west_minus_east > 0 shows the sink is spatial, not a scalar rate."""
-    wd = f'{WORK}/probe_sink'; shutil.rmtree(wd, ignore_errors=True); os.makedirs(f'{wd}/results')
+    wd = f'{WORK}/probe_sink_{PRIV}'; shutil.rmtree(wd, ignore_errors=True); os.makedirs(f'{wd}/results')
     n = 8; write_asc(f'{wd}/dem.asc', np.full((n, n), 10.0), 0.0, 0.0, 100.0); write_asc(f'{wd}/start.wd', np.full((n, n), h0), 0.0, 0.0, 100.0)
     s = np.zeros((n, n)); s[:, :n // 2] = rate_mmh; write_asc(f'{wd}/sink.asc', s, 0.0, 0.0, 100.0, fmt='%.3f')
     write_par(f'{wd}/p.par', 'p', sim_s, saveint=sim_s, massint=60, cuda=cuda, start='start.wd', initial_tstep=5, extra=['infilfile sink.asc'])
@@ -636,7 +639,7 @@ def probe_sink(exe, cuda, rate_mmh=360.0, h0=0.1, sim_s=600):
                expect_west_m=round(expect, 5))
     mp = glob.glob(f'{wd}/results/p.mass')
     if mp: out['mass_last'] = open(mp[0]).read().strip().split('\n')[-1]
-    log('sink probe:', out); return out
+    shutil.rmtree(wd, ignore_errors=True); log('sink probe:', out); return out
 
 
 def build_lisflood(src, want_cuda):
@@ -720,7 +723,7 @@ def probe(exe, cuda):
     """Two 8x8 flat closed-box runs that pin the rain-file conventions (see analyse_probe)."""
     res = {}
     for name in ('A', 'B'):
-        wd = f'{WORK}/probe_{name}'; shutil.rmtree(wd, ignore_errors=True); os.makedirs(f'{wd}/results')
+        wd = f'{WORK}/probe_{name}_{PRIV}'; shutil.rmtree(wd, ignore_errors=True); os.makedirs(f'{wd}/results')
         n = 8; write_asc(f'{wd}/dem.asc', np.full((n, n), 10.0), 0.0, 0.0, 100.0)
         r = np.zeros((3, n, n), np.float32)
         if name == 'A': r[:, :n // 2, :n // 2] = 36.0      # NW quadrant (rows north->south) every record
@@ -729,6 +732,7 @@ def probe(exe, cuda):
         write_par(f'{wd}/p.par', 'p', 7200, saveint=3600, massint=600, cuda=cuda, rain='rain.nc', initial_tstep=5)
         run_lisflood(exe, wd, 'p.par', timeout=600)
         res[name] = max_depth(wd, 'p')[0]
+        shutil.rmtree(wd, ignore_errors=True)
     out = analyse_probe(res['A'], res['B']); log('probe:', out); return out
 
 
@@ -1339,7 +1343,7 @@ def build_inputs(BOX, RES, S, TOK):
         log(f"LF_LOSS=cn_dcia: DCIA {os.environ.get('LF_DCIA', 'sutherland')}, impervious depression storage {os.environ.get('LF_DCIA_IA', '2')} mm, "
             f"AMC {os.environ.get('LF_CN_AMC', 'II')}, pervious CN x {os.environ.get('LF_CN_SCALE', '1')}")
     # MRMS hourly (w4 mrms_hour): AWS Pass2 by default, IEM mtarchive (Pass2 / GaugeCorr_QPE_01H) before Oct 2020 or when AWS lacks the hour
-    gp = f'{WORK}/q.grib2'; PRODUCTS = {}
+    gp = f'{WORK}/q_{PRIV}.grib2'; PRODUCTS = {}
     def mrms_hour(ts):
         raw_, lab, url = mrms_fetch_raw(ts, mrms_http_fetch, os.environ.get('LF_MRMS_DIR'))
         PRODUCTS[ts.strftime('%Y-%m-%dT%H:%MZ')] = lab
@@ -1392,6 +1396,8 @@ def build_inputs(BOX, RES, S, TOK):
                     if kk == 3: log('  no MRMS', ts, repr(e)[:80]); RAIN.append(np.zeros((ny, nx), np.float32)); MISSING.append(ts.strftime('%Y-%m-%dT%H:%MZ'))
                     else: time.sleep(5 + 10 * kk)
     RAIN = np.stack(RAIN)
+    try: os.remove(gp)
+    except OSError: pass
     if os.environ.get('LF_RAIN_SCALE'):     # ensemble hook (proto/ensemble.py): storm-wide multiplicative radar-rain error; unset = MRMS as is
         RAIN = (RAIN * float(os.environ['LF_RAIN_SCALE'])).astype(np.float32); log(f"LF_RAIN_SCALE {os.environ['LF_RAIN_SCALE']}: MRMS rain multiplied")
     GAUGE = None
@@ -1443,7 +1449,7 @@ def lf_dams_report(D, Zm, FR, FT):
 def main():
     global LOGP
     import pandas as pd
-    t_all = time.time(); os.makedirs(WORK, exist_ok=True); LOGP = f'{WORK}/w9_log.txt'
+    t_all = time.time(); os.makedirs(WORK, exist_ok=True); LOGP = f'{WORK}/w9_log_{PRIV}.txt' if os.environ.get('SLURM_JOB_ID') else f'{WORK}/w9_log.txt'   # shared $LF_WORK on Turing: one log per job
     if os.environ.get('LF_PARITY') == '1':     # CPU/GPU parity settings (docs/proto/parity/PARITY.md); an explicit LF_INFIL_MODE / LF_INIT_TSTEP still wins
         os.environ.setdefault('LF_INFIL_MODE', 'rain'); os.environ.setdefault('LF_INIT_TSTEP', '1')
     BOX = tuple(float(v) for v in os.environ.get('BOX', '150000,905000,170000,925000').split(',')); RES = float(os.environ.get('RES', '20'))
