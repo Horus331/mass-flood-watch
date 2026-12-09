@@ -45,10 +45,14 @@ def main():
         R = np.load(p); series[n] = np.asarray(R['hourly_mean'], float)
         info[n] = dict(hourly_mean_mm=[round(float(v), 3) for v in R['hourly_mean']], hourly_max_mm=[round(float(v), 2) for v in R['hourly_max']],
                        mtime_utc=os.path.getmtime(p))
-    L = {len(v) for v in series.values()}
-    rep = dict(storm=a.storm, source=a.source, tol=dict(mm=TOL_MM, rel=TOL_REL), missing=missing, note='reporting only; median = per-hour median of the runs listed')
-    if len(L) == 1 and len(series) >= 2: rep.update(compare(series))
-    else: rep['error'] = f'need >= 2 runs with equal hours (lengths {sorted(L)})'
+    rep = dict(storm=a.storm, source=a.source, tol=dict(mm=TOL_MM, rel=TOL_REL), missing=missing, note='reporting only; median = per-hour median of the runs listed (runs grouped by their number of hours)')
+    groups = {}
+    for n, v in series.items(): groups.setdefault(len(v), {})[n] = v
+    rep['runs'], rep['median_hourly_mm'], alone = {}, {}, []
+    for L_, g in sorted(groups.items()):
+        if len(g) < 2: alone += list(g); continue
+        c = compare(g); rep['runs'].update(c['runs']); rep['median_hourly_mm'][str(L_)] = c['median_hourly_mm']
+    if alone: rep['not_compared'] = alone
     for n in info: rep.setdefault('runs', {}).setdefault(n, {}).update(info[n])
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True); json.dump(rep, open(a.out, 'w'), indent=1)
     print(json.dumps({k: (v.get('agrees'), v.get('total_mm'), v.get('onset_h_1mm'), v.get('hours_differing')) for k, v in rep.get('runs', {}).items()}, indent=1))
