@@ -43897,7 +43897,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "03:00:09"
+    "elapsed": "03:30:34"
    }
   },
   "fg_L1_1m_bi": {
@@ -43950,7 +43950,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "03:00:09"
+    "elapsed": "03:30:34"
    }
   },
   "fg_L1_readout_bi": {
@@ -44079,7 +44079,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "03:00:09"
+    "elapsed": "03:30:34"
    }
   },
   "fg_L2_1m_bi": {
@@ -44128,7 +44128,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "03:00:09"
+    "elapsed": "03:30:34"
    }
   },
   "fg_L2_readout_bi": {
@@ -44319,7 +44319,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "03:00:09"
+    "elapsed": "03:30:34"
    }
   },
   "fg_W1_readout_bi": {
@@ -44595,7 +44595,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "02:30:06"
+    "elapsed": "03:00:31"
    }
   },
   "fg_M1_1m_p2chunk": {
@@ -44649,7 +44649,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "02:30:06"
+    "elapsed": "03:00:31"
    }
   },
   "fg_M1_1m_p2c0": {
@@ -44706,7 +44706,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "02:30:06"
+    "elapsed": "03:00:31"
    }
   },
   "fg_M1_1m_p2c05": {
@@ -44763,7 +44763,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "02:30:06"
+    "elapsed": "03:00:31"
    }
   },
   "fg_M1_1m_p2c10": {
@@ -44820,7 +44820,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "02:30:06"
+    "elapsed": "03:00:31"
    }
   },
   "fg_M1_1m_p2c05blk": {
@@ -44879,7 +44879,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "02:30:06"
+    "elapsed": "03:00:31"
    }
   },
   "fg_M1_p2check": {
@@ -44913,8 +44913,24 @@
     "failed": 0,
     "elapsed": "00:00:00"
    }
+  },
+  "diag_m1bi_rain": {
+   "status": "submitted",
+   "slurm_id": "2730034",
+   "kind": "diag",
+   "env": {
+    "WLOGS": "run_aug2023b_proto_fg_M1_5m_bi/out/w9_log.txt,run_aug2023b_proto_fg_M1_2m_bi/out/w9_log.txt,run_aug2023b_proto_fg_M1_1m_bi/out/w9_log.txt",
+    "TAIL": "400"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-09T07:08:46Z",
+   "error": null
   }
  },
- "updated": "2026-12-09T06:38:22Z",
+ "updated": "2026-12-09T07:08:46Z",
  "paused": false
 }
