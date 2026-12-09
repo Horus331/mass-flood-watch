@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-09T03:07:23Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-09T03:37:47Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1186,5 +1186,21 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fg_M1_1m_bld3_post | run_storm | completed | 2726852 | 1 / 0 | 2026-12-09T01:05:47Z | 2026-12-09T02:36:55Z |  |
 | fg_M1_bldcheck3 | finegrid | completed | 2726853 | 1 / 0 | 2026-12-09T01:05:48Z | 2026-12-09T02:36:55Z |  |
 | fg_M1_blddiag3 | finegrid | completed | 2726854 | 1 / 0 | 2026-12-09T01:05:48Z | 2026-12-09T02:36:55Z |  |
-| fcd3_forecast_d3_2026120900 | forecast_d3 | pending | 2727467 | 0 / 0 | 2026-12-09T02:06:36Z |  |  |
+| fcd3_forecast_d3_2026120900 | forecast_d3 | running | 2727467 | 0 / 0 | 2026-12-09T02:06:36Z |  |  |
 | fcd3_forecast_d3_2026120900_post | forecast_d3 | pending | 2727468 | 0 / 0 | 2026-12-09T02:06:36Z |  |  |
+| fg_L1_5m_bi | run_storm | submitted | 2728449 |  /  | 2026-12-09T03:37:47Z |  |  |
+| fg_L1_2m_bi | run_storm | submitted | 2728450 |  /  | 2026-12-09T03:37:47Z |  |  |
+| fg_L1_1m_bi | run_storm | submitted | 2728451 |  /  | 2026-12-09T03:37:47Z |  |  |
+| fg_L1_readout_bi | finegrid | submitted | 2728452 |  /  | 2026-12-09T03:37:47Z |  |  |
+| fg_L2_5m_bi | run_storm | submitted | 2728453 |  /  | 2026-12-09T03:37:47Z |  |  |
+| fg_L2_2m_bi | run_storm | submitted | 2728454 |  /  | 2026-12-09T03:37:47Z |  |  |
+| fg_L2_1m_bi | run_storm | submitted | 2728455 |  /  | 2026-12-09T03:37:47Z |  |  |
+| fg_L2_readout_bi | finegrid | submitted | 2728456 |  /  | 2026-12-09T03:37:47Z |  |  |
+| fg_W1_5m_bi | run_storm | submitted | 2728457 |  /  | 2026-12-09T03:37:47Z |  |  |
+| fg_W1_2m_bi | run_storm | submitted | 2728458 |  /  | 2026-12-09T03:37:47Z |  |  |
+| fg_W1_1m_bi | run_storm | submitted | 2728459 |  /  | 2026-12-09T03:37:47Z |  |  |
+| fg_W1_readout_bi | finegrid | submitted | 2728460 |  /  | 2026-12-09T03:37:47Z |  |  |
+| fg_M1_5m_bi | run_storm | submitted | 2728461 |  /  | 2026-12-09T03:37:47Z |  |  |
+| fg_M1_2m_bi | run_storm | submitted | 2728462 |  /  | 2026-12-09T03:37:47Z |  |  |
+| fg_M1_1m_bi | run_storm | submitted | 2728463 |  /  | 2026-12-09T03:37:47Z |  |  |
+| fg_M1_readout_bi | finegrid | submitted | 2728464 |  /  | 2026-12-09T03:37:47Z |  |  |
