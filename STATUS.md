@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-09T04:07:51Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-09T04:37:51Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1204,10 +1204,10 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fg_M1_2m_bi | run_storm | completed | 2728462 | 1 / 0 | 2026-12-09T03:37:47Z | 2026-12-09T04:07:51Z |  |
 | fg_M1_1m_bi | run_storm | running | 2728463 | 0 / 0 | 2026-12-09T03:37:47Z |  |  |
 | fg_M1_readout_bi | finegrid | pending | 2728464 | 0 / 0 | 2026-12-09T03:37:47Z |  |  |
-| fg_M1_1m_p2ref | run_storm | submitted | 2728766 |  /  | 2026-12-09T04:07:51Z |  |  |
-| fg_M1_1m_p2chunk | run_storm | submitted | 2728767 |  /  | 2026-12-09T04:07:51Z |  |  |
-| fg_M1_1m_p2c0 | run_storm | submitted | 2728768 |  /  | 2026-12-09T04:07:51Z |  |  |
-| fg_M1_1m_p2c05 | run_storm | submitted | 2728769 |  /  | 2026-12-09T04:07:51Z |  |  |
-| fg_M1_1m_p2c10 | run_storm | submitted | 2728770 |  /  | 2026-12-09T04:07:51Z |  |  |
-| fg_M1_1m_p2c05blk | run_storm | submitted | 2728771 |  /  | 2026-12-09T04:07:51Z |  |  |
-| fg_M1_p2check | finegrid | submitted | 2728772 |  /  | 2026-12-09T04:07:51Z |  |  |
+| fg_M1_1m_p2ref | run_storm | running | 2728766 | 0 / 0 | 2026-12-09T04:07:51Z |  |  |
+| fg_M1_1m_p2chunk | run_storm | running | 2728767 | 0 / 0 | 2026-12-09T04:07:51Z |  |  |
+| fg_M1_1m_p2c0 | run_storm | running | 2728768 | 0 / 0 | 2026-12-09T04:07:51Z |  |  |
+| fg_M1_1m_p2c05 | run_storm | running | 2728769 | 0 / 0 | 2026-12-09T04:07:51Z |  |  |
+| fg_M1_1m_p2c10 | run_storm | running | 2728770 | 0 / 0 | 2026-12-09T04:07:51Z |  |  |
+| fg_M1_1m_p2c05blk | run_storm | running | 2728771 | 0 / 0 | 2026-12-09T04:07:51Z |  |  |
+| fg_M1_p2check | finegrid | pending | 2728772 | 0 / 0 | 2026-12-09T04:07:51Z |  |  |
