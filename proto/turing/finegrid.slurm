@@ -4,6 +4,7 @@
 #   STEP=readout BOXES=L1 STORM=sep2023 NAMES=fg_sep2023_20m,fg_L1_10m,... : convergence table -> results/finegrid/L1_readout.json
 #   STEP=sinkcheck BOXES=M1 STORM=aug2023b NAMES=<cpu run>,<gpu run> : CPU vs patched-GPU inlet sink -> results/finegrid/M1_sinkcheck.json
 #   STEP=bldcheck BOXES=L1 STORM=sep2023 NAMES=fg_L1_1m,fg_L1_1m_bld : P1.3 checks -> results/finegrid/L1_bldcheck.json
+#   STEP=p2check BOXES=M1 STORM=aug2023b NAMES=<ref>,<chunk>,<drain>,... : P2 drainage readouts (devcheck, sites, depth obs) -> results/finegrid/M1_p2_*
 #   STEP=diag05 BOXES=L2 STORM=sep2023 NAMES=fg_L2_1m,fg_L2_0p5m : where/why 0.5 m closes more -> results/finegrid/L2_diag05.json
 #   queue: {"id": "fg_inflows_sep2023", "kind": "finegrid", "env": {"STEP": "inflows", "BOXES": "L1,L2", "COARSE": "fg_sep2023_20m", "STORM": "sep2023"}}
 #SBATCH -J finegrid
@@ -62,5 +63,20 @@ case "${STEP:-}" in
       python proto/finegrid_blddiag.py --box $B --storm $STORM --ref ${NAMES%%,*} --bld ${NAMES##*,} --out results/finegrid/${B}_blddiag.json
     done
     PUBLISH_SLIM=1 bash proto/turing/publish.sh finegrid || true ;;
-  *) echo "STEP must be inflows, readout, depthobs, diag05, sinkcheck, bldcheck or blddiag"; exit 2 ;;
+  p2check)   # P2 drainage on the 1 m grid (SWMM_PLAN.md sections 8-9; development only): NAMES=<ref>,<chunk>,<drain run>[,<drain run>...]
+    [[ "${NAMES:-}" =~ ^[A-Za-z0-9_]+(,[A-Za-z0-9_]+){2,}$ ]] || { echo "NAMES: <ref>,<chunk>,<drain run>,..."; exit 2; }
+    A=(${NAMES//,/ }); B=${BOXES%%,*}
+    for N in "${A[@]}"; do
+      O=$LF_WORK/run_${STORM}_proto_${N}/out
+      [ -f $O/drainnet.json ] && cp $O/drainnet.json results/$N/ || true
+      python proto/marlborough_sites.py turing $N || true
+      python proto/depth_obs.py compare --run-dir $O --storm $STORM --out results/finegrid/depthobs_${N}.json || true
+      for f in marl_sites.json drainnet.json; do [ -f results/$N/$f ] && cp results/$N/$f results/finegrid/${B}_p2_${N}_$f || true; done
+    done
+    for N in "${A[@]:2}"; do
+      python proto/drainage/devcheck.py ${A[0]} ${A[1]} $N | tail -80 || true
+      [ -f results/$N/devcheck.md ] && cp results/$N/devcheck.md results/finegrid/${B}_p2_${N}_devcheck.md || true
+    done
+    PUBLISH_SLIM=1 bash proto/turing/publish.sh finegrid || true ;;
+  *) echo "STEP must be inflows, readout, depthobs, diag05, sinkcheck, bldcheck, blddiag or p2check"; exit 2 ;;
 esac

@@ -25,6 +25,8 @@ echo "== net check"; for u in https://huggingface.co https://noaa-mrms-pds.s3.am
 # same env: w9 post-processing + scores + map). WPI HPC flagged a GPU left idle for an hour by the CPU post-processing (1 Nov 2026).
 [[ "${STAGE:-}" =~ ^(|solve|post)$ ]] || { echo "STAGE must be solve or post"; exit 2; }
 export LF_STAGE=${STAGE:-}
+# LF_DRAINNET with the SWMM engine (SWMM_PLAN.md option b): PySWMM as in drainnet_dev.slurm
+[ "${LF_DRAINNET_ENGINE:-}" = swmm ] && { python -c "import pyswmm" 2>/dev/null || pip install -q pyswmm==2.2.0; python -c "import pyswmm; print('pyswmm', pyswmm.__version__)"; }
 time python sim/colab/w9_lisflood.py
 [ "${STAGE:-}" = solve ] && { echo "solve stage done; post-process with STAGE=post"; exit 0; }
 OUT=$(ls -d $LF_WORK/run_${STORM}_proto_${NAME}/out)

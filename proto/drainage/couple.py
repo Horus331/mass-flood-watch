@@ -15,6 +15,11 @@ cell of the run (I['chan'] | I['water']) or of a point the town marks as open dr
 Restarts carry depth only (startfile); momentum restarts from rest each chunk.  The development check measures what that costs (a
 no-drain chunked run against the single run, same storm), before any drainage result is read.
 
+Fine grid (SWMM_PLAN.md section 9, Amendment 3): nested inflow hydrographs (LF_INFLOW=file -> bdyfile run.bdy) are cut per chunk
+(chunk.bdy holds each series at t0 and t0 + DT, times shifted to 0 and DT), so every chunk gets the inflow of its own 5 minutes; and
+LF_DRAINNET_MASSDOT=1 adds MassDOT inlets (sim/colab/lf_inlets.py table; surface inlets only) that lie more than 10 m from every catch
+basin of the network as inlets with no pipe: they take the same capture, and what they take leaves the domain (own line in the report).
+
 Requirements (checked): CPU build with the mfw-drains patch (probe_sink), no scalar solver infiltration (LF_INFIL_MODE=rain / LF_PARITY=1,
 as deployed), forward hourly rain records, no LF_RAIN_DT, no LF_INLETS / LF_DRAINS in the same run.
 
@@ -36,7 +41,8 @@ MASS_COL_VOL = 5
 
 
 class Coupler:
-    def __init__(self, N, Z, BOX, RES, chan=None, open_pts=None, inlet_q=None, valid=None, log=print, engine='simple', workdir=None, hours=48):
+    def __init__(self, N, Z, BOX, RES, chan=None, open_pts=None, inlet_q=None, valid=None, log=print, engine='simple', workdir=None, hours=48,
+                 free_inlets=None):
         x0, y0, x1, y1 = BOX; ny, nx = Z.shape; self.RES, self.A, self.log = RES, RES * RES, log
         self.valid = np.ones((ny, nx), bool) if valid is None else valid
         cell = {}
@@ -82,7 +88,12 @@ class Coupler:
         q1 = inlet_q if inlet_q is not None else _hec22_q()
         self.inlets = [k for k in keep if nodes[k].get('type') == 'catch_basin']
         self.inlet_q = {k: q1 for k in self.inlets}
-        self.counts = dict(nodes=len(keep), pipes=len(pipes), inlets=len(self.inlets), inlet_q_m3s=round(q1, 4),
+        # inlets with no pipe (LF_DRAINNET_MASSDOT): captured water leaves the domain; never routed
+        self.free = []
+        for k, fx, fy in (free_inlets or []):
+            c, r = int((fx - x0) // RES), int((y1 - fy) // RES)
+            if 0 <= r < ny and 0 <= c < nx and self.valid[r, c]: self.cell[k] = (r, c); self.free.append(k); self.inlet_q[k] = q1
+        self.counts = dict(nodes=len(keep), pipes=len(pipes), inlets=len(self.inlets), free_inlets=len(self.free), inlet_q_m3s=round(q1, 4),
                            outlets_mapped=sum(1 for k in self.net.outlets if nodes[k].get('type') in ('outfall', 'headwall')),
                            outlets_dead_end_near_water=len(to_out), outlets_box_edge=len(edge_out), dead_ends_surcharging=len(self.net.dead_ends),
                            network=self.net.summary())
@@ -95,12 +106,13 @@ class Coupler:
         # running totals (m3) and the per-node record
         self.T = defaultdict(float); self.first_sur = {}; self.max_sur = defaultdict(float); self.chunks = []
         self.ret = np.zeros((ny, nx), np.float64)            # mm/h to add to the next chunk's rain
+        self.free_set = set(self.free)
 
     def plan(self, h0, rain_mmh):
         """Sink raster (mm/h) for the next chunk, and the planned capture per inlet (m3/s).  An inlet plans its full capacity when its cell is
         wet at the start of the chunk or gets rain during it; the solver takes no more than is there."""
         S = np.zeros(h0.shape, np.float64); plan = {}
-        for k in self.inlets:
+        for k in self.inlets + self.free:
             rc = self.cell[k]
             if h0[rc] > 0.001 or rain_mmh[rc] + self.ret[rc] > 0: plan[k] = self.inlet_q[k]; S[rc] += self.inlet_q[k] / self.A * 3.6e6
         return S, plan
@@ -109,7 +121,8 @@ class Coupler:
         """The solver removed removed_m3 in [t0, t0 + dt): share it over the planned inlets, route it, and set the return raster."""
         tot_plan = sum(plan.values()) * dt
         f = min(1.0, max(0.0, removed_m3 / tot_plan)) if tot_plan > 0 else 0.0
-        q_in = {k: q * f for k, q in plan.items()}
+        q_free = sum(q * f for k, q in plan.items() if k in self.free_set)
+        q_in = {k: q * f for k, q in plan.items() if k not in self.free_set}
         R = (self.eng or self.net).step(q_in, dt); self.storage_m3 = R.get('storage_m3', 0.0)
         self.ret[:] = 0.0; out_box = 0.0
         for k, q in R['surcharge'].items():
@@ -121,16 +134,16 @@ class Coupler:
         T = self.T
         T['planned_m3'] += tot_plan; T['captured_m3'] += R['inflow'] * dt; T['solver_removed_m3'] += removed_m3
         T['surcharge_m3'] += sum(R['surcharge'].values()) * dt; T['outfall_m3'] += sum(R['outfall'].values()) * dt; T['left_box_m3'] += out_box * dt
-        T['route_balance_m3'] += R['balance_m3s'] * dt
+        T['route_balance_m3'] += R['balance_m3s'] * dt; T['free_inlets_left_m3'] += q_free * dt
         self.chunks.append(dict(t_s=t0_s, removed_m3=round(removed_m3, 2), share=round(f, 4), surcharge_m3=round(sum(R['surcharge'].values()) * dt, 2),
                                 surcharging_nodes=len(R['surcharge'])))
         return R
 
     def report(self):
         T = {k: round(v, 1) for k, v in self.T.items()}
-        cap = self.T['captured_m3']; pend = float(self.ret.sum()) / 3.6e6 * self.A * DT     # returned in a chunk that never ran
+        cap = self.T['captured_m3'] + self.T['free_inlets_left_m3']; pend = float(self.ret.sum()) / 3.6e6 * self.A * DT     # returned in a chunk that never ran
         st = getattr(self, 'storage_m3', 0.0)      # water still in the pipes at the end (SWMM); 0 for the simple router
-        bal = self.T['solver_removed_m3'] - (self.T['surcharge_m3'] + self.T['outfall_m3'] + st)
+        bal = self.T['solver_removed_m3'] - (self.T['surcharge_m3'] + self.T['outfall_m3'] + st + self.T['free_inlets_left_m3'])
         err = self.eng.close() if self.eng is not None else None
         first = sorted(self.first_sur.items(), key=lambda kv: kv[1])
         return dict(counts=self.counts, totals_m3=T, pending_return_m3=round(pend, 1), storage_end_m3=round(st, 1), swmm=err,
@@ -150,6 +163,47 @@ def last_mass_row(path):
     return [float(x) for x in rows[-1]] if rows else None
 
 
+def read_bdy(path):
+    """LISFLOOD-FP .bdy (w9 LF_INFLOW): first line a comment, then per source: name, '<n> seconds', n lines 'value time'.
+    -> list of (name, t_s array, value array)."""
+    L = [l.strip() for l in open(path).read().splitlines()][1:]; out = []; i = 0
+    while i < len(L):
+        if not L[i]: i += 1; continue
+        name = L[i]; n, unit = L[i + 1].split()[:2]
+        if unit != 'seconds': raise SystemExit(f'LF_DRAINNET: bdy series {name} in {unit}, only seconds supported')
+        rows = [[float(v) for v in L[i + 2 + j].split()[:2]] for j in range(int(n))]
+        out.append((name, np.array([r[1] for r in rows]), np.array([r[0] for r in rows]))); i += 2 + int(n)
+    return out
+
+
+def bdy_chunk(B, t0, dt):
+    """The inflow of [t0, t0 + dt) as its own two-point series at 0 and dt (linear interpolation, as LISFLOOD-FP does; held at the ends)."""
+    T = ['# couple.py: run.bdy cut to one chunk']
+    for name, ts, vs in B:
+        a, b = np.interp([t0, t0 + dt], ts, vs)
+        T += [name, '2 seconds', f'{a:.5f} 0', f'{b:.5f} {dt:.0f}']
+    return '\n'.join(T) + '\n'
+
+
+def massdot_free_inlets(N, BOX, dedup_m=10.0, path=None, log=print):
+    """MassDOT surface inlets in BOX more than dedup_m from every catch basin of the network N -> [(id, x, y)] (section 9)."""
+    import lf_inlets as LI
+    from pyproj import Transformer
+    path = path or os.path.join(ROOT, 'proto', 'data', 'inlets', 'massdot_inlets.csv.gz')
+    x0, y0, x1, y1 = BOX; M = LI.read_massdot(path); tr = Transformer.from_crs(4326, 26986, always_xy=True)
+    mx, my = tr.transform(np.array([m[0] for m in M]), np.array([m[1] for m in M]))
+    cb = np.array([(n['x'], n['y']) for n in N['nodes'] if n.get('type') == 'catch_basin'], float).reshape(-1, 2)
+    out, st = [], dict(in_box=0, status_dropped=0, not_inlet=0, near_network_cb=0)
+    for i, ((lo, la, t, s_), x, y) in enumerate(zip(M, mx, my)):
+        if not (x0 <= x < x1 and y0 <= y < y1): continue
+        st['in_box'] += 1
+        if LI.DROP_STATUS.search(s_ or ''): st['status_dropped'] += 1; continue
+        if LI.inlet_kind(t)[0] is None: st['not_inlet'] += 1; continue
+        if len(cb) and float(np.hypot(cb[:, 0] - x, cb[:, 1] - y).min()) <= dedup_m: st['near_network_cb'] += 1; continue
+        out.append((f'mdot{i}', float(x), float(y)))
+    st['used'] = len(out); log('LF_DRAINNET_MASSDOT:', json.dumps(st)); return out
+
+
 def run_coupled(W, exe, wd, net_json, Z, BOX, RES, rain_hourly, hours, saveint, par_kw, chan=None, valid=None, open_pts=None,
                 flips=(False, False), scale=1.0, start=None, log=print, run_chunk=None):
     """Replace the single solver call of w9_lisflood.main().  W = the w9_lisflood module (write_asc, read_asc, write_rain_nc, write_par,
@@ -159,7 +213,12 @@ def run_coupled(W, exe, wd, net_json, Z, BOX, RES, rain_hourly, hours, saveint, 
     if saveint % DT: raise SystemExit(f'LF_DRAINNET: LF_SAVEINT {saveint} must be a multiple of the coupling step {DT:g} s')
     N = json.load(open(net_json)) if net_json else dict(nodes=[], pipes=[])     # None: LF_DRAINNET=none, the restarts alone
     eng = os.environ.get('LF_DRAINNET_ENGINE', 'simple')
-    C = Coupler(N, Z, BOX, RES, chan=chan, open_pts=open_pts, valid=valid, log=log, engine=eng, workdir=os.path.join(wd, 'swmm'), hours=hours + 1)
+    free = massdot_free_inlets(N, BOX, log=log) if os.environ.get('LF_DRAINNET_MASSDOT') == '1' else None
+    C = Coupler(N, Z, BOX, RES, chan=chan, open_pts=open_pts, valid=valid, log=log, engine=eng, workdir=os.path.join(wd, 'swmm'), hours=hours + 1,
+                free_inlets=free)
+    BDY = None
+    if any(str(e).strip() == 'bdyfile run.bdy' for e in (par_kw.get('extra') or [])):      # nested inflows: cut per chunk (section 9)
+        BDY = read_bdy(f'{wd}/run.bdy'); log('LF_DRAINNET: inflow series cut per chunk:', len(BDY), 'sources')
     log('LF_DRAINNET coupling:', json.dumps(C.counts))
     cdir = f'{wd}/chunk'; rdir = f'{wd}/results'; os.makedirs(rdir, exist_ok=True)
     nch = int(round(hours * 3600 / DT)); h = np.zeros((ny, nx)) if start is None else np.nan_to_num(W.read_asc(f'{wd}/{start}')[0])
@@ -175,7 +234,10 @@ def run_coupled(W, exe, wd, net_json, Z, BOX, RES, rain_hourly, hours, saveint, 
         W.write_asc(f'{wd}/chunk_sink.asc', S, x0, y0, RES, fmt='%.3f')
         W.write_rain_nc(f'{wd}/chunk_rain.nc', np.stack([tot / scale, np.zeros_like(tot)]).astype(np.float32), x0, y0, RES, [0.0, 1.0],
                         flip_y=flips[0], flip_x=flips[1])
-        kw = dict(par_kw); kw.update(rain='chunk_rain.nc', start='chunk_start.wd', dirroot='chunk', extra=list(par_kw.get('extra') or []) + ['infilfile chunk_sink.asc'])
+        ex = list(par_kw.get('extra') or [])
+        if BDY is not None:
+            open(f'{wd}/chunk.bdy', 'w').write(bdy_chunk(BDY, t0, DT)); ex = ['bdyfile chunk.bdy' if str(e).strip() == 'bdyfile run.bdy' else e for e in ex]
+        kw = dict(par_kw); kw.update(rain='chunk_rain.nc', start='chunk_start.wd', dirroot='chunk', extra=ex + ['infilfile chunk_sink.asc'])
         shutil.rmtree(cdir, ignore_errors=True); os.makedirs(cdir)
         W.write_par(f'{wd}/chunk.par', 'c', DT, saveint=DT, massint=60, **kw)
         run_chunk()
@@ -201,7 +263,8 @@ def run_coupled(W, exe, wd, net_json, Z, BOX, RES, rain_hourly, hours, saveint, 
                              f'nodes overflowing {len(C.first_sur)}')
     W.write_asc(f'{rdir}/res.max', hmax, x0, y0, RES)
     open(f'{rdir}/res.mass', 'w').write('\n'.join(mass_out) + '\n')
-    rep = C.report(); rep.update(dt_s=DT, chunks=nch, restart='depth only (startfile)', rain_in_cells=vcount)
+    rep = C.report(); rep.update(dt_s=DT, chunks=nch, restart='depth only (startfile)', rain_in_cells=vcount,
+                                 inflow_series='cut per chunk' if BDY is not None else 'none')
     rel = rep['mass_balance']['rel']
     if rel >= 0.01: log(f'LF_DRAINNET: mass balance FAILED ({rel:.4f} of captured)'); rep['failed'] = 'mass balance'
     return rep
@@ -252,6 +315,18 @@ def selftest():
     assert len(rep['first_overflowing_nodes']) >= 1 and os.path.exists(f'{wd}/results/res-0002.wd') and f'{wd}/results/res.max' in W.fs
     # outfall water is returned at OUT's cell (5,5): it holds water after the storm although it has no inlet
     assert W.fs[f'{wd}/results/res.max'][5, 5] > 0
+    # free inlet (no pipe): its capture leaves the domain and closes the balance
+    rain2 = np.zeros((1, 6, 6)); rain2[0] = 50.0; W2 = _FakeW(); W = W2
+    rep2 = run_coupled(W2, None, wd, net_p, Z, BOX, 10, rain2, 1, 600, {}, chan=np.zeros((6, 6), bool), log=lambda *a: None, run_chunk=fake_run)
+    C3 = Coupler(N, Z, BOX, 10, chan=np.zeros((6, 6), bool), inlet_q=q1, log=lambda *a: None, free_inlets=[('F1', 25, 15), ('Fout', 99, 99)])
+    assert C3.free == ['F1'] and C3.cell['F1'] == (4, 2), (C3.free, C3.cell.get('F1'))
+    Sx, plan = C3.plan(np.zeros((6, 6)), np.full((6, 6), 10.0)); assert 'F1' in plan and Sx[4, 2] > 0
+    C3.after(0, plan, sum(plan.values()) * DT); r3 = C3.report()
+    assert abs(C3.T['free_inlets_left_m3'] - q1 * DT) < 1e-9 and r3['mass_balance']['rel'] < 1e-9, (dict(C3.T), r3['mass_balance'])
+    # bdy cut per chunk: a ramp 0 -> 3600 s, values 0 -> 36; chunk at t0 = 600 holds 6 and 9
+    bp = os.path.join(wd, 'run.bdy'); open(bp, 'w').write('# x\nin1\n2 seconds\n0.0 0\n36.0 3600\n')
+    B = read_bdy(bp); txt = bdy_chunk(B, 600.0, DT).splitlines()
+    assert txt[1:] == ['in1', '2 seconds', '6.00000 0', '9.00000 300'], txt
     shutil.rmtree(wd, ignore_errors=True)
     print('selftest ok', json.dumps(dict(totals=T, balance=rep['mass_balance'])))
 

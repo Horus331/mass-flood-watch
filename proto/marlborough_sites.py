@@ -156,6 +156,7 @@ def cmd_turing(names):
             kp, kc = int(40.0 // res_m), max(1, int(20.0 // res_m))
             for s in S:
                 x, y = tr.transform(s['lon'], s['lat']); r0, c0 = int((y1 - y) // res_m), int((x - x0) // res_m)
+                if not (x0 <= x < x1 and y0 <= y < y1): out['sites'][s['id']] = dict(outside_run_box=True); continue   # nested fine boxes
                 sl = (slice(max(0, r0 - kp), r0 + kp + 1), slice(max(0, c0 - kp), c0 + kp + 1))
                 h = np.asarray(H[sl], np.float32); z = np.asarray(Z[sl], np.float32)
                 zc = np.asarray(ZC[sl], np.float32) if ZC is not None else z

@@ -229,3 +229,31 @@ fine grid. **Development only (Marlborough, 18 Aug 2023); `PREREG_TEST.md` stays
    concentrates at the named surcharge sites: at least 3 of M4–M8 have ≥ 0.10 m on the road (deployed closure depth) **and** at least
    one of the first 10 overflowing nodes lies within 300 m of M5, M6 or M7; and the mass balance holds. Otherwise the drainage line stays
    paused and the result is recorded in PROJECT_LOG §6 with the fine-grid numbers. Any change to this rule is a new amendment before the run.
+
+## 9. Amendment 3 (8 Dec 2026, 22:50 ET): P2 on the 1 m grid with buildings (written before any fine-grid drainage run)
+Mo's decision (work board `grid-1m`, 7 Dec 04:22 ET, confirmed 8 Dec 15:41 ET): P1.3 buildings and P2 drainage run at **1 m** in the nested
+boxes. This replaces "Grid = the P1 working resolution" in §8 item 1; the 1/2/5 m convergence with buildings + inlets runs separately and
+does not change this check. Everything else in §8 stands, including the rule in §8 item 5. **Development only; `PREREG_TEST.md` stays unspent.**
+
+1. **Runs (all M1 box, aug2023b, 1 m, nested as `fg_M1_1m`, CPU build with the sink patch, `LF_VOUT=0`):**
+   buildings in every run as P1.3 Amendment 3 (`LF_BUILDINGS=hf:buildings/M1_buildings_massgis.json`, `LF_BUILDING_ROOF=flat`,
+   `LF_BUILDING_ROAD_M=2`; all four boxes passed the three checks on 8 Dec).
+   - `fg_M1_1m_p2ref`: one solver call, no drainage (reference).
+   - `fg_M1_1m_p2chunk`: `LF_DRAINNET=none`, the same 5-min chunks and restarts with no pipes (what the restarts alone change).
+   - `fg_M1_1m_p2c0`, `_p2c05`, `_p2c10`: `LF_DRAINNET=marlborough`, `LF_DRAINNET_ENGINE=swmm`, `LF_DRAINNET_MASSDOT=1`, `LF_INLETS_CLOG` = 0, 0.5, 1.0.
+   - `fg_M1_1m_p2c05blk`: as `_p2c05` plus the two debris-blocked Mowry Brook culverts (`LF_XINGS_PARTIAL=1.0`, `LF_XINGS_SET=ids:u62560,u55932`).
+2. **Nested inflows in chunks (code fix, `proto/drainage/couple.py`).** The 20 m checks had no inflow hydrographs; on the fine grid the
+   M1 box has 5 river inflows (`bdyfile run.bdy`). Each chunk restarts the solver at t = 0, so the series is cut per chunk (`chunk.bdy`: the
+   value at t0 and t0 + 300 s, linear as LISFLOOD-FP interpolates). Without this every chunk would replay the first 5 minutes of inflow.
+3. **MassDOT inlets (§8 item 2), rule fixed from geometry only:** of the 108 MassDOT surface inlets in the run box, 100 lie within 10 m
+   (`lf_inlets.NODE_DEDUP_M`) of a city catch basin (median 1.2 m: the same structures in both inventories) and are not added twice; the
+   other 8 are added with the same capture and no pipe (what they take leaves the domain, reported as `free_inlets_left_m3` and included in
+   the mass balance).
+4. **Box edge (reported, not changed):** of the city network, 2,136 nodes lie in the run box (1,249 catch basins); 17 pipes leave the box
+   (their outlet ends are outlets) and 26 enter it from outside. Water those 26 would bring is not modelled, as the surface outside the box
+   is not modelled either; the river inflows carry the upstream stream flow.
+5. **Sites in this box:** M1-M3 and M5-M7 lie in the run box; M4 and M8 (Ripley Ave) lie about 4.5 km west, outside it. The §8 item 5
+   rule is unchanged, so in this box "at least 3 of M4-M8 with >= 0.10 m" means all three of M5, M6, M7, together with the first-10-node
+   condition and the mass balance.
+6. **Readouts (§8 item 4):** `finegrid.slurm STEP=p2check` (devcheck items 1-4 per drained run against `_p2ref` and `_p2chunk`; site grid
+   readout; `depth_obs.py compare`, MARL-* rows). If a coupled run does not finish in 24 h on one node, §8 item 1 applies (next coarser grid, reported).
