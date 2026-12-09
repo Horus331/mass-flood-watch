@@ -43756,9 +43756,9 @@
    "slurm": {
     "state": "RUNNING",
     "tasks": 8,
-    "done": 4,
+    "done": 7,
     "failed": 0,
-    "elapsed": "00:38:07"
+    "elapsed": "00:46:54"
    }
   },
   "fcd3_forecast_d3_2026120900_post": {
@@ -43787,7 +43787,7 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 5,
+    "tasks": 8,
     "done": 1,
     "failed": 0,
     "elapsed": "01:53:05"
@@ -43848,7 +43848,7 @@
    "finished": "2026-12-09T06:08:16Z"
   },
   "fg_L1_2m_bi": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2728450",
    "kind": "run_storm",
    "env": {
@@ -43893,12 +43893,13 @@
    "at": "2026-12-09T03:37:47Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "05:01:43"
-   }
+    "elapsed": "05:31:31"
+   },
+   "finished": "2026-12-09T09:10:18Z"
   },
   "fg_L1_1m_bi": {
    "status": "running",
@@ -43950,7 +43951,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "05:01:43"
+    "elapsed": "05:32:06"
    }
   },
   "fg_L1_readout_bi": {
@@ -44079,7 +44080,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "05:01:43"
+    "elapsed": "05:32:06"
    }
   },
   "fg_L2_1m_bi": {
@@ -44128,7 +44129,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "05:01:43"
+    "elapsed": "05:32:06"
    }
   },
   "fg_L2_readout_bi": {
@@ -44319,7 +44320,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "05:01:43"
+    "elapsed": "05:32:06"
    }
   },
   "fg_W1_readout_bi": {
@@ -44650,7 +44651,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "04:31:40"
+    "elapsed": "05:02:03"
    }
   },
   "fg_M1_1m_p2c0": {
@@ -44707,11 +44708,11 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "04:31:40"
+    "elapsed": "05:02:03"
    }
   },
   "fg_M1_1m_p2c05": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2728769",
    "kind": "run_storm",
    "env": {
@@ -44760,12 +44761,13 @@
    "at": "2026-12-09T04:07:51Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "04:31:40"
-   }
+    "elapsed": "04:47:20"
+   },
+   "finished": "2026-12-09T09:10:18Z"
   },
   "fg_M1_1m_p2c10": {
    "status": "completed",
@@ -44881,7 +44883,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "04:31:40"
+    "elapsed": "05:02:03"
    }
   },
   "fg_M1_p2check": {
@@ -45045,7 +45047,7 @@
    "finished": "2026-12-09T08:09:40Z"
   },
   "fcd3_forecast_d3_2026120906": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2730348",
    "kind": "forecast_d3",
    "env": {
@@ -45068,11 +45070,11 @@
    "at": "2026-12-09T08:09:40Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
-    "tasks": 1,
+    "state": "RUNNING",
+    "tasks": 5,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:18:21"
    }
   },
   "fcd3_forecast_d3_2026120906_post": {
@@ -45108,7 +45110,7 @@
    }
   },
   "raincheck_nc_L1": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2730504",
    "kind": "finegrid",
    "env": {
@@ -45125,10 +45127,18 @@
    },
    "after": [],
    "at": "2026-12-09T08:39:55Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:22"
+   },
+   "finished": "2026-12-09T09:10:18Z"
   },
   "raincheck_nc_L2": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2730505",
    "kind": "finegrid",
    "env": {
@@ -45145,10 +45155,18 @@
    },
    "after": [],
    "at": "2026-12-09T08:39:55Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:23"
+   },
+   "finished": "2026-12-09T09:10:18Z"
   },
   "raincheck_nc_W1": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2730506",
    "kind": "finegrid",
    "env": {
@@ -45165,10 +45183,18 @@
    },
    "after": [],
    "at": "2026-12-09T08:39:55Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:16"
+   },
+   "finished": "2026-12-09T09:10:18Z"
   },
   "raincheck_nc_M1": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2730507",
    "kind": "finegrid",
    "env": {
@@ -45185,7 +45211,15 @@
    },
    "after": [],
    "at": "2026-12-09T08:39:55Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:24"
+   },
+   "finished": "2026-12-09T09:10:18Z"
   },
   "raincheck_D3_sep2023": {
    "status": "rejected",
@@ -45195,7 +45229,7 @@
    "at": "2026-12-09T08:39:55Z"
   },
   "raincheck_box168000_aug2021": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2730508",
    "kind": "finegrid",
    "env": {
@@ -45211,10 +45245,18 @@
    },
    "after": [],
    "at": "2026-12-09T08:39:55Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:12"
+   },
+   "finished": "2026-12-09T09:10:18Z"
   },
   "raincheck_box162000_aug2026": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2730509",
    "kind": "finegrid",
    "env": {
@@ -45230,10 +45272,18 @@
    },
    "after": [],
    "at": "2026-12-09T08:39:55Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:14"
+   },
+   "finished": "2026-12-09T09:10:18Z"
   },
   "raincheck_box193000_aug2023": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2730510",
    "kind": "finegrid",
    "env": {
@@ -45249,10 +45299,18 @@
    },
    "after": [],
    "at": "2026-12-09T08:39:55Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:15"
+   },
+   "finished": "2026-12-09T09:10:18Z"
   },
   "raincheck_D3_sep2021": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2730511",
    "kind": "finegrid",
    "env": {
@@ -45268,7 +45326,15 @@
    },
    "after": [],
    "at": "2026-12-09T08:39:55Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:21"
+   },
+   "finished": "2026-12-09T09:10:18Z"
   },
   "raincheck_D3_aug2021": {
    "status": "rejected",
@@ -45278,7 +45344,7 @@
    "at": "2026-12-09T08:39:55Z"
   },
   "raincheck_D3_jul2021": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2730512",
    "kind": "finegrid",
    "env": {
@@ -45294,10 +45360,18 @@
    },
    "after": [],
    "at": "2026-12-09T08:39:55Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:17"
+   },
+   "finished": "2026-12-09T09:10:18Z"
   },
   "raincheck_D3_sep2022": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2730513",
    "kind": "finegrid",
    "env": {
@@ -45313,10 +45387,18 @@
    },
    "after": [],
    "at": "2026-12-09T08:39:55Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:18"
+   },
+   "finished": "2026-12-09T09:10:18Z"
   },
   "raincheck_D3_jul2023": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2730514",
    "kind": "finegrid",
    "env": {
@@ -45332,10 +45414,18 @@
    },
    "after": [],
    "at": "2026-12-09T08:39:55Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:18"
+   },
+   "finished": "2026-12-09T09:10:18Z"
   },
   "raincheck_D3_aug2023": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2730515",
    "kind": "finegrid",
    "env": {
@@ -45351,10 +45441,18 @@
    },
    "after": [],
    "at": "2026-12-09T08:39:55Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:20"
+   },
+   "finished": "2026-12-09T09:10:18Z"
   },
   "raincheck_D3_aug2023b": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2730516",
    "kind": "finegrid",
    "env": {
@@ -45370,10 +45468,18 @@
    },
    "after": [],
    "at": "2026-12-09T08:39:55Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:19"
+   },
+   "finished": "2026-12-09T09:10:18Z"
   },
   "raincheck_D3_aug2026": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2730517",
    "kind": "finegrid",
    "env": {
@@ -45389,9 +45495,302 @@
    },
    "after": [],
    "at": "2026-12-09T08:39:55Z",
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:09"
+   },
+   "finished": "2026-12-09T09:10:18Z"
+  },
+  "raincheck_D3_sep2023_0": {
+   "status": "submitted",
+   "slurm_id": "2730663",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "raincheck",
+    "BOXES": "D3",
+    "STORM": "sep2023",
+    "NAMES": "site_d3_sep2023_any,site_d3_sep2023_t2,d3_sep2023_t2,dm_sep2023_ref,dm_sep2023_xv2,dm_sep2023_imp,rc_sep2023_x1_cn80_i13_n,rc_sep2023_x1_cn80_i13_c,rc_sep2023_x1_cn80_i20_n,rc_sep2023_x1_cn80_i20_c,rc_sep2023_x1_cn80_i38_n,rc_sep2023_x1_cn80_i38_c,rc_sep2023_x1_cn84_i13_n",
+    "TAG": "sep2023_0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-09T09:10:19Z",
+   "error": null
+  },
+  "raincheck_D3_sep2023_1": {
+   "status": "submitted",
+   "slurm_id": "2730664",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "raincheck",
+    "BOXES": "D3",
+    "STORM": "sep2023",
+    "NAMES": "rc_sep2023_x1_cn84_i13_c,rc_sep2023_x1_cn84_i20_n,rc_sep2023_x1_cn84_i20_c,rc_sep2023_x1_cn84_i38_n,rc_sep2023_x1_cn84_i38_c,rc_sep2023_x1_cn88_i13_n,rc_sep2023_x1_cn88_i13_c,rc_sep2023_x1_cn88_i20_n,rc_sep2023_x1_cn88_i20_c,rc_sep2023_x1_cn88_i38_n,rc_sep2023_x1_cn88_i38_c",
+    "TAG": "sep2023_1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-09T09:10:19Z",
+   "error": null
+  },
+  "raincheck_D3_sep2023_2": {
+   "status": "submitted",
+   "slurm_id": "2730665",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "raincheck",
+    "BOXES": "D3",
+    "STORM": "sep2023",
+    "NAMES": "rc_sep2023_x1_cn92_i13_n,rc_sep2023_x1_cn92_i13_c,rc_sep2023_x1_cn92_i20_n,rc_sep2023_x1_cn92_i20_c,rc_sep2023_x1_cn92_i38_n,rc_sep2023_x1_cn92_i38_c,rc_sep2023_x1_cn96_i13_n,rc_sep2023_x1_cn96_i13_c,rc_sep2023_x1_cn96_i20_n,rc_sep2023_x1_cn96_i20_c,rc_sep2023_x1_cn96_i38_n",
+    "TAG": "sep2023_2"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-09T09:10:19Z",
+   "error": null
+  },
+  "raincheck_D3_sep2023_3": {
+   "status": "submitted",
+   "slurm_id": "2730666",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "raincheck",
+    "BOXES": "D3",
+    "STORM": "sep2023",
+    "NAMES": "rc_sep2023_x1_cn96_i38_c,rc_sep2023_x1_cn100_i13_n,rc_sep2023_x1_cn100_i13_c,rc_sep2023_x1_cn100_i20_n,rc_sep2023_x1_cn100_i20_c,rc_sep2023_x1_cn100_i38_n,rc_sep2023_x1_cn100_i38_c,rc_sep2023_x2_cn80_i13_n,rc_sep2023_x2_cn80_i13_c,rc_sep2023_x2_cn80_i20_n,rc_sep2023_x2_cn80_i20_c",
+    "TAG": "sep2023_3"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-09T09:10:19Z",
+   "error": null
+  },
+  "raincheck_D3_sep2023_4": {
+   "status": "submitted",
+   "slurm_id": "2730667",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "raincheck",
+    "BOXES": "D3",
+    "STORM": "sep2023",
+    "NAMES": "rc_sep2023_x2_cn80_i38_n,rc_sep2023_x2_cn80_i38_c,rc_sep2023_x2_cn84_i13_n,rc_sep2023_x2_cn84_i13_c,rc_sep2023_x2_cn84_i20_n,rc_sep2023_x2_cn84_i20_c,rc_sep2023_x2_cn84_i38_n,rc_sep2023_x2_cn84_i38_c,rc_sep2023_x2_cn88_i13_n,rc_sep2023_x2_cn88_i13_c,rc_sep2023_x2_cn88_i20_n",
+    "TAG": "sep2023_4"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-09T09:10:19Z",
+   "error": null
+  },
+  "raincheck_D3_sep2023_5": {
+   "status": "submitted",
+   "slurm_id": "2730668",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "raincheck",
+    "BOXES": "D3",
+    "STORM": "sep2023",
+    "NAMES": "rc_sep2023_x2_cn88_i20_c,rc_sep2023_x2_cn88_i38_n,rc_sep2023_x2_cn88_i38_c,rc_sep2023_x2_cn92_i13_n,rc_sep2023_x2_cn92_i13_c,rc_sep2023_x2_cn92_i20_n,rc_sep2023_x2_cn92_i20_c,rc_sep2023_x2_cn92_i38_n,rc_sep2023_x2_cn92_i38_c,rc_sep2023_x2_cn96_i13_n,rc_sep2023_x2_cn96_i13_c",
+    "TAG": "sep2023_5"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-09T09:10:19Z",
+   "error": null
+  },
+  "raincheck_D3_sep2023_6": {
+   "status": "submitted",
+   "slurm_id": "2730669",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "raincheck",
+    "BOXES": "D3",
+    "STORM": "sep2023",
+    "NAMES": "rc_sep2023_x2_cn96_i20_n,rc_sep2023_x2_cn96_i20_c,rc_sep2023_x2_cn96_i38_n,rc_sep2023_x2_cn96_i38_c,rc_sep2023_x2_cn100_i13_n,rc_sep2023_x2_cn100_i13_c,rc_sep2023_x2_cn100_i20_n,rc_sep2023_x2_cn100_i20_c,rc_sep2023_x2_cn100_i38_n,rc_sep2023_x2_cn100_i38_c,dm_sep2023_d1q,fg_sep2023_20m",
+    "TAG": "sep2023_6"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-09T09:10:19Z",
+   "error": null
+  },
+  "raincheck_D3_sep2023_7": {
+   "status": "submitted",
+   "slurm_id": "2730670",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "raincheck",
+    "BOXES": "D3",
+    "STORM": "sep2023",
+    "NAMES": "probe_d3_10m_sep2023",
+    "TAG": "sep2023_7"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-09T09:10:19Z",
+   "error": null
+  },
+  "raincheck_D3_aug2021_0": {
+   "status": "submitted",
+   "slurm_id": "2730671",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "raincheck",
+    "BOXES": "D3",
+    "STORM": "aug2021",
+    "NAMES": "dm_aug2021_ref,dm_aug2021_xv2,dm_aug2021_imp,rc_aug2021_x1_cn80_i13_n,rc_aug2021_x1_cn80_i13_c,rc_aug2021_x1_cn80_i20_n,rc_aug2021_x1_cn80_i20_c,rc_aug2021_x1_cn80_i38_n,rc_aug2021_x1_cn80_i38_c,rc_aug2021_x1_cn84_i13_n,rc_aug2021_x1_cn84_i13_c,rc_aug2021_x1_cn84_i20_n,rc_aug2021_x1_cn84_i20_c",
+    "TAG": "aug2021_0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-09T09:10:19Z",
+   "error": null
+  },
+  "raincheck_D3_aug2021_1": {
+   "status": "submitted",
+   "slurm_id": "2730672",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "raincheck",
+    "BOXES": "D3",
+    "STORM": "aug2021",
+    "NAMES": "rc_aug2021_x1_cn84_i38_n,rc_aug2021_x1_cn84_i38_c,rc_aug2021_x1_cn88_i13_n,rc_aug2021_x1_cn88_i13_c,rc_aug2021_x1_cn88_i20_n,rc_aug2021_x1_cn88_i20_c,rc_aug2021_x1_cn88_i38_n,rc_aug2021_x1_cn88_i38_c,rc_aug2021_x1_cn92_i13_n,rc_aug2021_x1_cn92_i13_c,rc_aug2021_x1_cn92_i20_n",
+    "TAG": "aug2021_1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-09T09:10:19Z",
+   "error": null
+  },
+  "raincheck_D3_aug2021_2": {
+   "status": "submitted",
+   "slurm_id": "2730673",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "raincheck",
+    "BOXES": "D3",
+    "STORM": "aug2021",
+    "NAMES": "rc_aug2021_x1_cn92_i20_c,rc_aug2021_x1_cn92_i38_n,rc_aug2021_x1_cn92_i38_c,rc_aug2021_x1_cn96_i13_n,rc_aug2021_x1_cn96_i13_c,rc_aug2021_x1_cn96_i20_n,rc_aug2021_x1_cn96_i20_c,rc_aug2021_x1_cn96_i38_n,rc_aug2021_x1_cn96_i38_c,rc_aug2021_x1_cn100_i13_n,rc_aug2021_x1_cn100_i13_c",
+    "TAG": "aug2021_2"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-09T09:10:19Z",
+   "error": null
+  },
+  "raincheck_D3_aug2021_3": {
+   "status": "submitted",
+   "slurm_id": "2730674",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "raincheck",
+    "BOXES": "D3",
+    "STORM": "aug2021",
+    "NAMES": "rc_aug2021_x1_cn100_i20_n,rc_aug2021_x1_cn100_i20_c,rc_aug2021_x1_cn100_i38_n,rc_aug2021_x1_cn100_i38_c,rc_aug2021_x2_cn80_i13_n,rc_aug2021_x2_cn80_i13_c,rc_aug2021_x2_cn80_i20_n,rc_aug2021_x2_cn80_i20_c,rc_aug2021_x2_cn80_i38_n,rc_aug2021_x2_cn80_i38_c,rc_aug2021_x2_cn84_i13_n",
+    "TAG": "aug2021_3"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-09T09:10:19Z",
+   "error": null
+  },
+  "raincheck_D3_aug2021_4": {
+   "status": "submitted",
+   "slurm_id": "2730675",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "raincheck",
+    "BOXES": "D3",
+    "STORM": "aug2021",
+    "NAMES": "rc_aug2021_x2_cn84_i13_c,rc_aug2021_x2_cn84_i20_n,rc_aug2021_x2_cn84_i20_c,rc_aug2021_x2_cn84_i38_n,rc_aug2021_x2_cn84_i38_c,rc_aug2021_x2_cn88_i13_n,rc_aug2021_x2_cn88_i13_c,rc_aug2021_x2_cn88_i20_n,rc_aug2021_x2_cn88_i20_c,rc_aug2021_x2_cn88_i38_n,rc_aug2021_x2_cn88_i38_c",
+    "TAG": "aug2021_4"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-09T09:10:19Z",
+   "error": null
+  },
+  "raincheck_D3_aug2021_5": {
+   "status": "submitted",
+   "slurm_id": "2730676",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "raincheck",
+    "BOXES": "D3",
+    "STORM": "aug2021",
+    "NAMES": "rc_aug2021_x2_cn92_i13_n,rc_aug2021_x2_cn92_i13_c,rc_aug2021_x2_cn92_i20_n,rc_aug2021_x2_cn92_i20_c,rc_aug2021_x2_cn92_i38_n,rc_aug2021_x2_cn92_i38_c,rc_aug2021_x2_cn96_i13_n,rc_aug2021_x2_cn96_i13_c,rc_aug2021_x2_cn96_i20_n,rc_aug2021_x2_cn96_i20_c,rc_aug2021_x2_cn96_i38_n",
+    "TAG": "aug2021_5"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-09T09:10:19Z",
+   "error": null
+  },
+  "raincheck_D3_aug2021_6": {
+   "status": "submitted",
+   "slurm_id": "2730677",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "raincheck",
+    "BOXES": "D3",
+    "STORM": "aug2021",
+    "NAMES": "rc_aug2021_x2_cn96_i38_c,rc_aug2021_x2_cn100_i13_n,rc_aug2021_x2_cn100_i13_c,rc_aug2021_x2_cn100_i20_n,rc_aug2021_x2_cn100_i20_c,rc_aug2021_x2_cn100_i38_n,rc_aug2021_x2_cn100_i38_c,dm_aug2021_d1q,fg_aug2021_20m",
+    "TAG": "aug2021_6"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-09T09:10:19Z",
    "error": null
   }
  },
- "updated": "2026-12-09T08:39:55Z",
+ "updated": "2026-12-09T09:10:19Z",
  "paused": false
 }
