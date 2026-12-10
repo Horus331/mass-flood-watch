@@ -46120,7 +46120,7 @@
    ]
   },
   "fg_L1_readout_bi2": {
-   "status": "pending",
+   "status": "cancelled",
    "slurm_id": "2730843",
    "kind": "finegrid",
    "env": {
@@ -46147,10 +46147,14 @@
     "done": 0,
     "failed": 0,
     "elapsed": "00:00:00"
-   }
+   },
+   "finished": "2026-12-10T09:23:29Z",
+   "why": [
+    "cancelled through jobs.json \"cancel\""
+   ]
   },
   "raincheck_L1_bi2": {
-   "status": "pending",
+   "status": "cancelled",
    "slurm_id": "2730844",
    "kind": "finegrid",
    "env": {
@@ -46177,7 +46181,11 @@
     "done": 0,
     "failed": 0,
     "elapsed": "00:00:00"
-   }
+   },
+   "finished": "2026-12-10T09:23:29Z",
+   "why": [
+    "cancelled through jobs.json \"cancel\""
+   ]
   },
   "fg_L2_5m_bi2": {
    "status": "completed",
@@ -46334,7 +46342,7 @@
    ]
   },
   "fg_L2_readout_bi2": {
-   "status": "pending",
+   "status": "cancelled",
    "slurm_id": "2730848",
    "kind": "finegrid",
    "env": {
@@ -46361,10 +46369,14 @@
     "done": 0,
     "failed": 0,
     "elapsed": "00:00:00"
-   }
+   },
+   "finished": "2026-12-10T09:23:29Z",
+   "why": [
+    "cancelled through jobs.json \"cancel\""
+   ]
   },
   "raincheck_L2_bi2": {
-   "status": "pending",
+   "status": "cancelled",
    "slurm_id": "2730849",
    "kind": "finegrid",
    "env": {
@@ -46391,7 +46403,11 @@
     "done": 0,
     "failed": 0,
     "elapsed": "00:00:00"
-   }
+   },
+   "finished": "2026-12-10T09:23:29Z",
+   "why": [
+    "cancelled through jobs.json \"cancel\""
+   ]
   },
   "fg_W1_5m_bi2": {
    "status": "completed",
@@ -47234,14 +47250,14 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 3,
-    "done": 0,
+    "tasks": 5,
+    "done": 2,
     "failed": 0,
-    "elapsed": "00:23:33"
+    "elapsed": "00:37:55"
    }
   },
   "fcd3_forecast_d3_2026121006_post": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2744972",
    "kind": "forecast_d3",
    "env": {
@@ -47265,14 +47281,90 @@
    "at": "2026-12-10T07:53:30Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
-    "tasks": 1,
+    "state": "RUNNING",
+    "tasks": 3,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:16:25"
    }
+  },
+  "fg_L1_readout_bi2b": {
+   "status": "submitted",
+   "slurm_id": "2745700",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "readout",
+    "BOXES": "L1",
+    "STORM": "sep2023",
+    "NAMES": "fg_L1_5m_bi2,fg_L1_2m_bi2",
+    "TAG": "bi2b"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-10T09:23:29Z",
+   "error": null
+  },
+  "raincheck_L1_bi2b": {
+   "status": "submitted",
+   "slurm_id": "2745701",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "raincheck",
+    "BOXES": "L1",
+    "STORM": "sep2023",
+    "NAMES": "fg_L1_1m_bld3,fg_L1_5m_bi2,fg_L1_2m_bi2",
+    "TAG": "bi2b"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-10T09:23:29Z",
+   "error": null
+  },
+  "fg_L2_readout_bi2b": {
+   "status": "submitted",
+   "slurm_id": "2745702",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "readout",
+    "BOXES": "L2",
+    "STORM": "sep2023",
+    "NAMES": "fg_L2_5m_bi2,fg_L2_2m_bi2",
+    "TAG": "bi2b"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-10T09:23:29Z",
+   "error": null
+  },
+  "raincheck_L2_bi2b": {
+   "status": "submitted",
+   "slurm_id": "2745703",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "raincheck",
+    "BOXES": "L2",
+    "STORM": "sep2023",
+    "NAMES": "fg_L2_1m_bld3,fg_L2_5m_bi2,fg_L2_2m_bi2",
+    "TAG": "bi2b"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-10T09:23:29Z",
+   "error": null
   }
  },
- "updated": "2026-12-10T08:53:30Z",
+ "updated": "2026-12-10T09:23:29Z",
  "paused": false
 }
