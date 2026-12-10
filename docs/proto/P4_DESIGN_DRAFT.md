@@ -49,3 +49,20 @@ A per-mechanism table: what each group changed in S, F and depth, and why it was
    snapshots would need ~6 TB unless velocity/flux snapshots are turned off or each run's folder is cleared after its post step.
 2. Whether the Marlborough sites, now development data, may still count in S (yes in this draft).
 3. Whether depth observations count in S or are reported only (counted in this draft, one point each).
+
+## 7. Update 9 Dec 2026 (still a draft; nothing run)
+
+- **Base grid:** 1 m (Mo, 7/8 Dec; PREREG Amendment 2). Convergence with buildings + inlets on clean rain: M1 passes 2 m vs 1 m
+  (100 % same closures), W1 fails (94.8 %), so 1 m stays (`docs/proto/turing/finegrid/<box>_readout_bi2.json`). §1's "10 m" is
+  superseded.
+- **Precondition (b) met:** the P1.3 building checks pass in all four boxes under Amendment 3 (flat roofs, 2 m road strips).
+- **Precondition (c):** the P2 development check is done but the coupler re-captures the water it returns
+  (`docs/proto/drainage/P2_1M_RESULT.md`), so group (4) can enter P4 only as inlets (point sinks, `LF_INLETS`) until a coupler fix
+  is amended and checked; pipes, clogging and blocked culverts wait.
+- **Measured 1 m cost with buildings + inlets (Turing CPU build, 16 cores; inlet runs cannot use the GPU build, whose mass file
+  books no sink):** M1 (6.2 km², 18 h storm) 2.6 h; W1 (5.8 km², 18 h) 14.1 h; L1/L2 (36 h storm) > 14 h, still solving. Without
+  inlets on the A100 the same 1 m boxes solved in 0.3–1.0 h (5 Dec).
+- **Consequence for open question 1:** a whole-District 1 m run is out of reach (~7 billion cells), so held-out at 1 m means one
+  nested box per held-out site cluster. With 29 (H1) + 98 (H2) sites and ~3–15 CPU-hours per box-storm, H1 alone is ~100–400
+  CPU-hours; H2 roughly 4× that. Options to decide before freezing: (i) H1 only at 1 m, H2 at the deployed 20 m as now;
+  (ii) both at 1 m with clusters merged into fewer, larger boxes; (iii) inlets on the GPU once a sink-booking build exists.
