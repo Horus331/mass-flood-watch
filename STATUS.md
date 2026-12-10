@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-10T14:26:00Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-10T14:56:14Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1382,9 +1382,9 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fg_M1_readout_bic1 | finegrid | completed | 2747863 | 1 / 0 | 2026-12-10T12:25:15Z | 2026-12-10T13:25:33Z |  |
 | raincheck_M1_bic | finegrid | completed | 2747864 | 1 / 0 | 2026-12-10T12:25:15Z | 2026-12-10T13:25:33Z |  |
 | diag_rr_fail1 | diag | completed | 2747865 | 1 / 0 | 2026-12-10T12:25:15Z | 2026-12-10T12:55:28Z |  |
-| dm_aug2023_d1q_rr2_solve | run_storm | pending | 2748281 | 0 / 0 | 2026-12-10T12:55:29Z |  |  |
-| dm_aug2023_d1q_rr2_post | run_storm | pending | 2748282 | 0 / 0 | 2026-12-10T12:55:29Z |  |  |
-| dm_aug2023b_d1q_rr2_solve | run_storm | pending | 2748283 | 0 / 0 | 2026-12-10T12:55:29Z |  |  |
+| dm_aug2023_d1q_rr2_solve | run_storm | completed | 2748281 | 1 / 0 | 2026-12-10T12:55:29Z | 2026-12-10T14:56:13Z |  |
+| dm_aug2023_d1q_rr2_post | run_storm | running | 2748282 | 0 / 0 | 2026-12-10T12:55:29Z |  |  |
+| dm_aug2023b_d1q_rr2_solve | run_storm | running | 2748283 | 0 / 0 | 2026-12-10T12:55:29Z |  |  |
 | dm_aug2023b_d1q_rr2_post | run_storm | pending | 2748284 | 0 / 0 | 2026-12-10T12:55:29Z |  |  |
 | dm_jul2021_xv2_rr2_solve | run_storm | pending | 2748285 | 0 / 0 | 2026-12-10T12:55:29Z |  |  |
 | dm_jul2021_xv2_rr2_post | run_storm | pending | 2748286 | 0 / 0 | 2026-12-10T12:55:29Z |  |  |
@@ -1434,11 +1434,11 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | rc_aug2021_x2_cn80_i38_n_rr2_post | run_storm | cancelled | 2748330 | 0 / 0 | 2026-12-10T12:55:29Z | 2026-12-10T14:26:00Z | cancelled through jobs.json "cancel" |
 | shot_W1_bare_bld | finegrid | completed | 2748331 | 1 / 0 | 2026-12-10T12:55:29Z | 2026-12-10T13:25:34Z |  |
 | shot_W1_bld_bi | finegrid | completed | 2748332 | 1 / 0 | 2026-12-10T12:55:29Z | 2026-12-10T13:25:34Z |  |
-| fcd3_forecast_d3_2026121012 | forecast_d3 | running | 2749200 | 0 / 0 | 2026-12-10T13:55:41Z |  |  |
+| fcd3_forecast_d3_2026121012 | forecast_d3 | running | 2749200 | 2 / 0 | 2026-12-10T13:55:41Z |  |  |
 | fcd3_forecast_d3_2026121012_post | forecast_d3 | deferred |  |  /  | 2026-12-10T13:55:41Z |  | QOSMaxSubmitJobPerUserLimit: waiting for a free submit slot |
-| fg_W1_2m_bldc | run_storm | submitted | 2749451 |  /  | 2026-12-10T14:26:00Z |  |  |
-| fg_W1_2m_bldg_solve | run_storm | submitted | 2749452 |  /  | 2026-12-10T14:26:00Z |  |  |
-| fg_W1_2m_bldg_post | run_storm | submitted | 2749453 |  /  | 2026-12-10T14:26:00Z |  |  |
-| shot_W1_cg2 | finegrid | submitted | 2749454 |  /  | 2026-12-10T14:26:00Z |  |  |
-| shot_W1_ci2 | finegrid | submitted | 2749455 |  /  | 2026-12-10T14:26:00Z |  |  |
-| fg_W1_readout_cg2 | finegrid | submitted | 2749456 |  /  | 2026-12-10T14:26:00Z |  |  |
+| fg_W1_2m_bldc | run_storm | running | 2749451 | 0 / 0 | 2026-12-10T14:26:00Z |  |  |
+| fg_W1_2m_bldg_solve | run_storm | pending | 2749452 | 0 / 0 | 2026-12-10T14:26:00Z |  |  |
+| fg_W1_2m_bldg_post | run_storm | pending | 2749453 | 0 / 0 | 2026-12-10T14:26:00Z |  |  |
+| shot_W1_cg2 | finegrid | pending | 2749454 | 0 / 0 | 2026-12-10T14:26:00Z |  |  |
+| shot_W1_ci2 | finegrid | pending | 2749455 | 0 / 0 | 2026-12-10T14:26:00Z |  |  |
+| fg_W1_readout_cg2 | finegrid | pending | 2749456 | 0 / 0 | 2026-12-10T14:26:00Z |  |  |
