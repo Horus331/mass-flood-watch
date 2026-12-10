@@ -63,12 +63,12 @@ run_task() {   # one run in a subshell: its env cannot leak into the next one
   source <(python proto/turing/inlets_plan.py env $PLAN $IDX)
   [[ "${NAME:-}" =~ ^[a-z0-9_]{3,80}$ && "${RESULTS_ROOT:-}" =~ ^[A-Za-z0-9_]+$ && "${STORM:-}" =~ ^[a-z0-9_]+$ ]] || { echo "plan task $IDX not readable"; return 2; }
   R=$BASEWORK/$RESULTS_ROOT/$NAME; RUN=run_${STORM}_proto_${NAME}; FINAL=$BASEWORK/$RUN
-  if [ -f $R/DONE ] && [ -f $FINAL/out/meta.json ]; then echo "== task $IDX: $NAME already done, skipped"; return 0; fi
+  if [ "${FORCE:-0}" != 1 ] && [ -f $R/DONE ] && [ -f $FINAL/out/meta.json ]; then echo "== task $IDX: $NAME already done, skipped"; return 0; fi   # FORCE=1: solve again (10 Dec 2026: the rain-bug reruns were skipped as done)
   # w9 names the run folder run_<run name> with run name = last part of RUN_DIR, prefixed with <STORM>_ unless it starts with it
   export LF_WORK=$BASEWORK/$RESULTS_ROOT/work_$NAME RUN_DIR=runs/${STORM}_proto_${NAME}
   LEGACY=$LF_WORK/run_${STORM}_run_${STORM}_proto_${NAME}     # where the first version of this script (RUN_DIR=runs/run_...) left finished runs
   SOLVED=$LF_WORK/$RUN/stage_solve.json
-  if [ "$STAGE" = solve ] && [ -f $SOLVED ]; then echo "== task $IDX: $NAME solver already done, skipped"; return 0; fi
+  if [ "${FORCE:-0}" != 1 ] && [ "$STAGE" = solve ] && [ -f $SOLVED ]; then echo "== task $IDX: $NAME solver already done, skipped"; return 0; fi
   [ "$STAGE" = post ] || { rm -rf $R; mkdir -p $R; }
   mkdir -p $R; rm -f $R/FAILED
   fail() { echo "$1" > $R/FAILED; echo "FAILED $NAME: $1"; [ "$STAGE" = solve ] && rm -rf $LF_WORK/$RUN/results; exit 1; }
