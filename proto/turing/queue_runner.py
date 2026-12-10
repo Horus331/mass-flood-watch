@@ -31,7 +31,8 @@ BAD_KEYS = {'PATH', 'HOME', 'SHELL', 'BASH_ENV', 'ENV', 'IFS', 'PS4', 'PROMPT_CO
 SBATCH_OK = {'array': re.compile(r'^[0-9][0-9,%-]{0,40}$'), 'partition': re.compile(r'^(short|long|quick|academic)$'),
              'time': re.compile(r'^[0-9]{1,2}(-[0-9]{1,2})?(:[0-9]{2}){0,2}$'), 'gres': re.compile(r'^gpu(:[A-Za-z0-9_]+)?:[1-4]$'),
              'mem': re.compile(r'^[0-9]{1,4}G$'), 'ntasks': re.compile(r'^[0-9]{1,2}$'),
-             'constraint': re.compile(r'^[A-Za-z0-9_]{1,20}(\|[A-Za-z0-9_]{1,20}){0,5}$')}   # node features, e.g. A100|H100|H200 (passed as one argv item, no shell)
+             'constraint': re.compile(r'^[A-Za-z0-9_]{1,20}(\|[A-Za-z0-9_]{1,20}){0,5}$'),
+             'exclude': re.compile(r'^[a-z]{2,10}-[0-9]{1,2}-[0-9]{1,2}(,[a-z]{2,10}-[0-9]{1,2}-[0-9]{1,2}){0,7}$')}   # nodes to avoid (10 Dec 2026: gpu-4-11 had no internet)   # node features, e.g. A100|H100|H200 (passed as one argv item, no shell)
 DONE = {'COMPLETED'}; FAILED = {'FAILED', 'CANCELLED', 'TIMEOUT', 'OUT_OF_MEMORY', 'NODE_FAIL', 'PREEMPTED', 'BOOT_FAIL', 'DEADLINE'}
 
 
