@@ -38848,6 +38848,182 @@
     "mem": "160G",
     "exclude": "gpu-4-11,compute-3-01"
    }
+  },
+  {
+   "id": "recal1_h2_rr2_solve",
+   "kind": "run_plan_display",
+   "env": {
+    "PLAN": "proto/turing/plans/recal1_h2.json",
+    "PIN": "46e63148835e60acc1041c577e20417e7af94232",
+    "IDXS": "27,28,29,33,34,36,37",
+    "PER": "1",
+    "STAGE": "solve",
+    "FORCE": "1"
+   },
+   "sbatch": {
+    "array": "0-6%6",
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G",
+    "exclude": "gpu-4-11,compute-3-01"
+   }
+  },
+  {
+   "id": "recal1_h2_rr2_post",
+   "kind": "run_plan_display",
+   "env": {
+    "PLAN": "proto/turing/plans/recal1_h2.json",
+    "PIN": "46e63148835e60acc1041c577e20417e7af94232",
+    "IDXS": "27,28,29,33,34,36,37",
+    "PER": "1",
+    "STAGE": "post",
+    "FORCE": "1"
+   },
+   "after": [
+    "recal1_h2_rr2_solve"
+   ],
+   "sbatch": {
+    "array": "0-6%6",
+    "partition": "short",
+    "time": "03:00:00",
+    "mem": "96G",
+    "exclude": "gpu-4-11,compute-3-01"
+   }
+  },
+  {
+   "id": "recal1_h2_rr2_score",
+   "kind": "score_plan",
+   "env": {
+    "PLAN": "proto/turing/plans/recal1_h2.json",
+    "PIN": "46e63148835e60acc1041c577e20417e7af94232",
+    "IDXS": "27,28,29,33,34,36,37"
+   },
+   "after": [
+    "recal1_h2_rr2_post"
+   ],
+   "sbatch": {
+    "partition": "short",
+    "time": "06:00:00",
+    "mem": "96G",
+    "exclude": "gpu-4-11,compute-3-01"
+   }
+  },
+  {
+   "id": "raincheck_H2_jun2020_rr3",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "raincheck",
+    "BOXES": "H2",
+    "STORM": "jun2020",
+    "NAMES": "rc1h2_d_jun2020,rc1h2_w_jun2020,band_dry_jun2020,band_wet_jun2020,amcnwm_base_jun2020,amcnwm_nwm_jun2020",
+    "TAG": "jun2020_rr3"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00",
+    "exclude": "gpu-4-11,compute-3-01"
+   },
+   "after": [
+    "recal1_h2_rr2_post"
+   ]
+  },
+  {
+   "id": "raincheck_H2_jun2020b_rr3",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "raincheck",
+    "BOXES": "H2",
+    "STORM": "jun2020b",
+    "NAMES": "rc1h2_d_jun2020b,rc1h2_w_jun2020b,band_dry_jun2020b,band_wet_jun2020b,amcnwm_base_jun2020b,amcnwm_nwm_jun2020b",
+    "TAG": "jun2020b_rr3"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00",
+    "exclude": "gpu-4-11,compute-3-01"
+   },
+   "after": [
+    "recal1_h2_rr2_post"
+   ]
+  },
+  {
+   "id": "raincheck_H2_sep2018_rr3",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "raincheck",
+    "BOXES": "H2",
+    "STORM": "sep2018",
+    "NAMES": "rc1h2_d_sep2018,rc1h2_w_sep2018,band_dry_sep2018,band_wet_sep2018,amcnwm_base_sep2018,amcnwm_nwm_sep2018",
+    "TAG": "sep2018_rr3"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00",
+    "exclude": "gpu-4-11,compute-3-01"
+   },
+   "after": [
+    "recal1_h2_rr2_post"
+   ]
+  },
+  {
+   "id": "raincheck_H2_sep2018b_rr3",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "raincheck",
+    "BOXES": "H2",
+    "STORM": "sep2018b",
+    "NAMES": "rc1h2_d_sep2018b,rc1h2_w_sep2018b,band_dry_sep2018b,band_wet_sep2018b,amcnwm_base_sep2018b,amcnwm_nwm_sep2018b",
+    "TAG": "sep2018b_rr3"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00",
+    "exclude": "gpu-4-11,compute-3-01"
+   },
+   "after": [
+    "recal1_h2_rr2_post"
+   ]
+  },
+  {
+   "id": "raincheck_H2_sep2018m_rr3",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "raincheck",
+    "BOXES": "H2",
+    "STORM": "sep2018m",
+    "NAMES": "rc1h2_d_sep2018m,rc1h2_w_sep2018m,band_dry_sep2018m,band_wet_sep2018m,amcnwm_base_sep2018m,amcnwm_nwm_sep2018m",
+    "TAG": "sep2018m_rr3"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00",
+    "exclude": "gpu-4-11,compute-3-01"
+   },
+   "after": [
+    "recal1_h2_rr2_post"
+   ]
+  },
+  {
+   "id": "recal1_h2_rr2_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/recal1_h2.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "recal1_h2_rr2_score",
+    "raincheck_H2_jun2020_rr3",
+    "raincheck_H2_jun2020b_rr3",
+    "raincheck_H2_sep2018_rr3",
+    "raincheck_H2_sep2018b_rr3",
+    "raincheck_H2_sep2018m_rr3"
+   ]
   }
  ],
  "cancel": [
