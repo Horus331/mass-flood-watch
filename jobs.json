@@ -34864,6 +34864,19 @@
     "fg_M1_2m_bic_gpu_post",
     "fg_M1_1m_bic_gpu_post"
    ]
+  },
+  {
+   "id": "diag_rr_fail1",
+   "kind": "diag",
+   "env": {
+    "JOBS": "2746474,2746512,2746467",
+    "LOGS": "roadflood_2746474.out",
+    "TAIL": "80"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   }
   }
  ],
  "cancel": [
