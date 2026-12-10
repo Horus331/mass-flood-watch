@@ -70,3 +70,19 @@ In sep2018m no two of the four test runs agree with each other, so which hours a
 clean by construction). All 9 are rerun with the same plan entries; then H2 and the band test are re-scored once each under their
 frozen rules. The AMC-NWM test (31 Oct, not adopted) cannot be checked for 17 storms (folders gone); where it could be checked, its runs
 agree.
+
+## Re-scored so far (10 Dec 2026, 13:00 ET; same frozen scripts, nothing re-tuned)
+
+All 11 priority reruns pass the rain check (`D3_raincheck_*_rr.json`: each equals its storm's median, e.g.
+`rc_jul2023_x1_cn96_i38_c` 10.34 mm, was 19.73 mm). Per-segment results (`seg.json`) changed only for `rc_sep2022_x1_cn96_i38_c`; for the
+other ten the published segment file is byte-identical after the rerun (the wrong hours were light hours, so no segment's probability
+changed at the precision stored).
+
+| Result | Before | After | Verdict |
+|---|---|---|---|
+| 1 m impervious (`docs/proto/imp/result_imp.json`) | as published | identical | unchanged: fails |
+| Crossings v2 no-harm (`result_xv2.json`) | as published | identical | unchanged: fails |
+| Recalibration H1 (`docs/proto/recal/h1_result.json`) | winner 4 / 29 sites, 473 flags (0.97 x deployed) | 4 / 29 sites, 461 flags (0.95 x); sep2022 35 -> 23 flags | unchanged: not worse, no gain |
+| D1 culvert sizes | | readout queued on the rerun runs | pending |
+| Recalibration development choice | | 43 reruns to go (in waves) | pending |
+| H2 and band test | | 9 reruns to go | pending |
