@@ -201,7 +201,8 @@ def tick(qdir, dry=False, kinds_path=None, jobs_path=None, state_path=None):
                 if waiting: continue                                   # a dependency is not submitted yet: try next tick
                 St[rid] = dict(status='rejected', why=['a dependency failed or was rejected'], at=now()); continue
             argv = list(spec['argv'])
-            if deps: argv.insert(2, ('--dependency=aftercorr:' if req.get('after_each') is True else '--dependency=afterok:') + ':'.join(deps))   # after_each: array task i waits for task i only (30 Nov 2026, LATENCY_D3.md)
+            if deps: argv.insert(2, ('--dependency=aftercorr:' if req.get('after_each') is True else '--dependency=afterok:') + ':'.join(deps))
+            if deps: argv.insert(3, '--kill-on-invalid-dep=yes')   # a failed dependency ends the job instead of leaving it PENDING and holding a submit slot (10 Dec 2026: 30 dead posts filled the QOS cap)   # after_each: array task i waits for task i only (30 Nov 2026, LATENCY_D3.md)
             env = dict(os.environ, **spec['env'])
             if dry: St[rid] = dict(status='submitted', slurm_id='DRY', argv=argv, env=spec['env'], at=now()); continue
             rc, out, err = sh(argv, env=env)
