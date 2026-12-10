@@ -34528,6 +34528,36 @@
    "after": [
     "fg_L2_1m_bi3"
    ]
+  },
+  {
+   "id": "shot_W1_d20b",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "shot",
+    "BOXES": "W1",
+    "STORM": "aug2021",
+    "NAMES": "dm_aug2021_ref,fg_W1_1m_bi2",
+    "TAG": "d20"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:40:00"
+   }
+  },
+  {
+   "id": "shot_W1_n20b",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "shot",
+    "BOXES": "W1",
+    "STORM": "aug2021",
+    "NAMES": "fg_aug2021_20m,fg_W1_1m_bi2",
+    "TAG": "n20"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:40:00"
+   }
   }
  ],
  "cancel": [
