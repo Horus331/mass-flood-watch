@@ -50302,7 +50302,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "01:30:06"
+    "elapsed": "02:00:12"
    }
   },
   "fg_L1_readout_bi3": {
@@ -50407,7 +50407,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "01:30:06"
+    "elapsed": "02:00:13"
    }
   },
   "fg_L2_readout_bi3": {
@@ -53153,8 +53153,39 @@
     "elapsed": "00:00:16"
    },
    "finished": "2026-12-10T13:25:34Z"
+  },
+  "fcd3_forecast_d3_2026121012": {
+   "status": "submitted",
+   "slurm_id": "2749200",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-10T12Z",
+    "MEMBERS": "2026-12-10T12Z,2026-12-10T06Z,2026-12-10T00Z,2026-12-09T18Z,2026-12-10T11Z,2026-12-10T10Z,2026-12-10T09Z,2026-12-10T08Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-10T13:55:40Z",
+    "FORCE": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-7",
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00"
+   },
+   "after": [],
+   "at": "2026-12-10T13:55:41Z",
+   "error": null
+  },
+  "fcd3_forecast_d3_2026121012_post": {
+   "status": "deferred",
+   "kind": "forecast_d3",
+   "at": "2026-12-10T13:55:41Z",
+   "tries": 1,
+   "error": "QOSMaxSubmitJobPerUserLimit: waiting for a free submit slot"
   }
  },
- "updated": "2026-12-10T13:25:34Z",
+ "updated": "2026-12-10T13:55:41Z",
  "paused": false
 }
