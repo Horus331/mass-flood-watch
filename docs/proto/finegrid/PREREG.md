@@ -139,3 +139,13 @@ solver's `.mass` file books neither rain nor outflow (both columns 0), so the wa
 check script printed is not meaningful). By the rule, the GPU is used only if all three conditions hold, so **every inlet run uses the CPU
 build** (`LF_EXE=~/scratch/lisflood/build_cpu/lisflood LF_EXE_CUDA=0`). Cost is small: M1 at 2 m took 11 min on 16 CPU cores (2.5 min on the
 A100). Buildings for those runs wait on PREREG_P13_BUILDINGS.md Amendment 3 (§5 there).
+
+### Amendment 2, deviation 1 (10 Dec 2026, 05:50 ET): Leominster at 1 m with buildings + inlets rerun beyond the 24 h limit
+
+Step 3 says a box that does not finish in 24 h at 1 m is run at 2 m and reported. `fg_L1_1m_bi2` and `fg_L2_1m_bi2` stopped at the 23 h
+solver limit (10 Dec 08:53Z); L1 and L2 were reported at 2 m as the rule says (`L1_readout_bi2b.json`, `L2_readout_bi2b.json`). **Deviation,
+Mo's yes (work board `grid-1m`, 10 Dec 05:10 / 05:33 ET):** both are rerun at 1 m with the same settings on Turing's long partition
+(`fg_L1_1m_bi3`, `fg_L2_1m_bi3`; CPU build, 16 cores, 7-day slot, solver limit 150 h), each followed by the 5 / 2 / 1 m readout (`_bi3`) and a
+rain check. The decision rule (§5 bars, 2 m must pass against 1 m in every box) is unchanged, and the working grid is already decided at 1 m
+by W1 (2→1 m 94.8 % same closures), so these runs cannot change the decision; they complete the table. Timing note: the two runs were
+queued at 05:38 ET, twelve minutes before this note was written; no output existed at either time.
