@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-10T08:23:32Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-10T08:53:30Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1251,12 +1251,12 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | raincheck_D3_aug2021_6 | finegrid | completed | 2730677 | 1 / 0 | 2026-12-09T09:10:19Z | 2026-12-09T09:40:43Z |  |
 | fg_L1_5m_bi2 | run_storm | completed | 2730840 | 1 / 0 | 2026-12-09T09:40:43Z | 2026-12-09T10:11:07Z |  |
 | fg_L1_2m_bi2 | run_storm | completed | 2730841 | 1 / 0 | 2026-12-09T09:40:43Z | 2026-12-09T19:15:31Z |  |
-| fg_L1_1m_bi2 | run_storm | running | 2730842 | 0 / 0 | 2026-12-09T09:40:43Z |  |  |
+| fg_L1_1m_bi2 | run_storm | failed | 2730842 | 0 / 1 | 2026-12-09T09:40:43Z | 2026-12-10T08:53:30Z | log: logs/fg_L1_1m_bi2.txt |
 | fg_L1_readout_bi2 | finegrid | pending | 2730843 | 0 / 0 | 2026-12-09T09:40:43Z |  |  |
 | raincheck_L1_bi2 | finegrid | pending | 2730844 | 0 / 0 | 2026-12-09T09:40:43Z |  |  |
 | fg_L2_5m_bi2 | run_storm | completed | 2730845 | 1 / 0 | 2026-12-09T09:40:43Z | 2026-12-09T10:11:07Z |  |
 | fg_L2_2m_bi2 | run_storm | completed | 2730846 | 1 / 0 | 2026-12-09T09:40:43Z | 2026-12-09T17:44:38Z |  |
-| fg_L2_1m_bi2 | run_storm | running | 2730847 | 0 / 0 | 2026-12-09T09:40:43Z |  |  |
+| fg_L2_1m_bi2 | run_storm | failed | 2730847 | 0 / 1 | 2026-12-09T09:40:43Z | 2026-12-10T08:53:30Z | log: logs/fg_L2_1m_bi2.txt |
 | fg_L2_readout_bi2 | finegrid | pending | 2730848 | 0 / 0 | 2026-12-09T09:40:43Z |  |  |
 | raincheck_L2_bi2 | finegrid | pending | 2730849 | 0 / 0 | 2026-12-09T09:40:43Z |  |  |
 | fg_W1_5m_bi2 | run_storm | completed | 2730850 | 1 / 0 | 2026-12-09T09:40:43Z | 2026-12-09T12:11:55Z |  |
@@ -1282,5 +1282,5 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fcd3_forecast_d3_2026120918_post | forecast_d3 | completed | 2735708 | 8 / 0 | 2026-12-09T20:46:42Z | 2026-12-10T01:18:53Z |  |
 | fcd3_forecast_d3_2026121000 | forecast_d3 | completed | 2740373 | 8 / 0 | 2026-12-10T01:49:12Z | 2026-12-10T05:51:49Z |  |
 | fcd3_forecast_d3_2026121000_post | forecast_d3 | completed | 2740374 | 8 / 0 | 2026-12-10T01:49:12Z | 2026-12-10T07:23:08Z |  |
-| fcd3_forecast_d3_2026121006 | forecast_d3 | pending | 2744971 | 0 / 0 | 2026-12-10T07:53:30Z |  |  |
+| fcd3_forecast_d3_2026121006 | forecast_d3 | running | 2744971 | 0 / 0 | 2026-12-10T07:53:30Z |  |  |
 | fcd3_forecast_d3_2026121006_post | forecast_d3 | pending | 2744972 | 0 / 0 | 2026-12-10T07:53:30Z |  |  |
