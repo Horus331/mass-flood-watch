@@ -41,6 +41,14 @@ def cell_window(m, shape, win):
     return slice(r0, r1), slice(c0, c1), ext
 
 
+def label(name, m):
+    r = f"{m['res_m']:g} m grid"
+    if name.startswith('dm_') or name.endswith('_20m'): return f'Deployed model, {r}'
+    if name.endswith(('_bi', '_bi2', '_bi3')): return f'{r} with buildings + street inlets'
+    if '_bld' in name: return f'{r} with buildings (no inlets)'
+    return f'{r}, bare ground (no buildings, no inlets)'
+
+
 def closed_segments(sj):
     if not os.path.exists(sj): return set(), {}
     D = json.load(open(sj)); pd_ = dict(zip(D['inbox'], D['p_depth']))
@@ -93,7 +101,7 @@ def main():
     Bm = None; bpath = os.path.join(od['f'], 'buildings.npy')
     if os.path.exists(bpath): Bm = np.load(bpath).astype(bool)
     Zf = IM.load_run(os.path.basename(od['f']), local=od['f'])['Z']
-    for i, (k, DC, kk, title) in enumerate((('c', DCc, kc, f"Deployed model, {M['c']['res_m']:g} m grid"), ('f', DCf, kf, f"{M['f']['res_m']:g} m grid with buildings + street inlets"))):
+    for i, (k, DC, kk, title) in enumerate((('c', DCc, kc, label(a.coarse, M['c'])), ('f', DCf, kf, label(a.fine, M['f'])))):
         A = ax[i]; m = M[k]; rs, cs, ext = cell_window(m, DC.shape[1:], win)
         if Zf is not None:   # hillshade from the fine run's ground, same under both panels
             rz, cz, extz = cell_window(M['f'], Zf.shape, win); Z = Zf[rz, cz]
