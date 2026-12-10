@@ -54008,7 +54008,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:29:56"
+    "elapsed": "00:59:59"
    }
   },
   "fg_W1_readout_barec": {
@@ -54738,8 +54738,146 @@
     "failed": 0,
     "elapsed": "00:00:00"
    }
+  },
+  "recal1_h2_rr_solve": {
+   "status": "submitted",
+   "slurm_id": "2752962",
+   "kind": "run_plan_display",
+   "env": {
+    "PLAN": "proto/turing/plans/recal1_h2.json",
+    "PIN": "75f5c1389a228925186ecdff2876d6a501652a9c",
+    "IDXS": "27,28,29,33,34,36,37",
+    "PER": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-6%6",
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G",
+    "exclude": "gpu-4-11,compute-3-01"
+   },
+   "after": [],
+   "at": "2026-12-10T18:27:54Z",
+   "error": null
+  },
+  "recal1_h2_rr_post": {
+   "status": "submitted",
+   "slurm_id": "2752963",
+   "kind": "run_plan_display",
+   "env": {
+    "PLAN": "proto/turing/plans/recal1_h2.json",
+    "PIN": "75f5c1389a228925186ecdff2876d6a501652a9c",
+    "IDXS": "27,28,29,33,34,36,37",
+    "PER": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "array": "0-6%6",
+    "partition": "short",
+    "time": "03:00:00",
+    "mem": "96G",
+    "exclude": "gpu-4-11,compute-3-01"
+   },
+   "after": [
+    "recal1_h2_rr_solve"
+   ],
+   "at": "2026-12-10T18:27:54Z",
+   "error": null
+  },
+  "recal1_h2_rr_score": {
+   "status": "submitted",
+   "slurm_id": "2752964",
+   "kind": "score_plan",
+   "env": {
+    "PLAN": "proto/turing/plans/recal1_h2.json",
+    "PIN": "75f5c1389a228925186ecdff2876d6a501652a9c",
+    "IDXS": "27,28,29,33,34,36,37"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "06:00:00",
+    "mem": "96G",
+    "exclude": "gpu-4-11,compute-3-01"
+   },
+   "after": [
+    "recal1_h2_rr_post"
+   ],
+   "at": "2026-12-10T18:27:54Z",
+   "error": null
+  },
+  "band_n5_rr_solve": {
+   "status": "submitted",
+   "slurm_id": "2752965",
+   "kind": "run_plan_display",
+   "env": {
+    "PLAN": "proto/turing/plans/band_n5.json",
+    "PIN": "75f5c1389a228925186ecdff2876d6a501652a9c",
+    "IDXS": "36,37",
+    "PER": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-1%6",
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G",
+    "exclude": "gpu-4-11,compute-3-01"
+   },
+   "after": [],
+   "at": "2026-12-10T18:27:54Z",
+   "error": null
+  },
+  "band_n5_rr_post": {
+   "status": "submitted",
+   "slurm_id": "2752966",
+   "kind": "run_plan_display",
+   "env": {
+    "PLAN": "proto/turing/plans/band_n5.json",
+    "PIN": "75f5c1389a228925186ecdff2876d6a501652a9c",
+    "IDXS": "36,37",
+    "PER": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "array": "0-1%6",
+    "partition": "short",
+    "time": "03:00:00",
+    "mem": "96G",
+    "exclude": "gpu-4-11,compute-3-01"
+   },
+   "after": [
+    "band_n5_rr_solve"
+   ],
+   "at": "2026-12-10T18:27:54Z",
+   "error": null
+  },
+  "band_n5_rr_score": {
+   "status": "submitted",
+   "slurm_id": "2752967",
+   "kind": "score_plan",
+   "env": {
+    "PLAN": "proto/turing/plans/band_n5.json",
+    "PIN": "75f5c1389a228925186ecdff2876d6a501652a9c",
+    "IDXS": "36,37"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "06:00:00",
+    "mem": "96G",
+    "exclude": "gpu-4-11,compute-3-01"
+   },
+   "after": [
+    "band_n5_rr_post"
+   ],
+   "at": "2026-12-10T18:27:54Z",
+   "error": null
   }
  },
- "updated": "2026-12-10T17:57:51Z",
+ "updated": "2026-12-10T18:27:54Z",
  "paused": false
 }
