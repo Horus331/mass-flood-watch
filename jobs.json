@@ -36543,6 +36543,192 @@
     "time": "00:40:00",
     "exclude": "gpu-4-11,compute-3-01"
    }
+  },
+  {
+   "id": "fg_W1_2m_bldc",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "172800,887000,175200,889400",
+    "RES": "2",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:W1_2m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/W1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_W1_2m_bldc",
+    "STORM": "aug2021",
+    "HOURS": "18",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "~/scratch/finegrid/W1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "LF_BUILDINGS": "hf:buildings/W1_buildings_massgis.json",
+    "LF_BUILDING_ROOF": "flat",
+    "LF_BUILDING_ROAD_M": "2",
+    "LF_EXE": "~/scratch/lisflood/build_cpu/lisflood",
+    "LF_EXE_CUDA": "0"
+   },
+   "sbatch": {
+    "partition": "long",
+    "ntasks": "16",
+    "time": "24:00:00",
+    "mem": "64G",
+    "exclude": "gpu-4-11,compute-3-01"
+   }
+  },
+  {
+   "id": "fg_W1_2m_bldg_solve",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "172800,887000,175200,889400",
+    "RES": "2",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:W1_2m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/W1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_W1_2m_bldg",
+    "STORM": "aug2021",
+    "HOURS": "18",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "~/scratch/finegrid/W1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "LF_BUILDINGS": "hf:buildings/W1_buildings_massgis.json",
+    "LF_BUILDING_ROOF": "flat",
+    "LF_BUILDING_ROAD_M": "2",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100",
+    "time": "06:00:00",
+    "mem": "160G",
+    "exclude": "gpu-4-11,compute-3-01"
+   }
+  },
+  {
+   "id": "fg_W1_2m_bldg_post",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "172800,887000,175200,889400",
+    "RES": "2",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:W1_2m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/W1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_W1_2m_bldg",
+    "STORM": "aug2021",
+    "HOURS": "18",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "~/scratch/finegrid/W1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "LF_BUILDINGS": "hf:buildings/W1_buildings_massgis.json",
+    "LF_BUILDING_ROOF": "flat",
+    "LF_BUILDING_ROAD_M": "2",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "160G",
+    "exclude": "gpu-4-11,compute-3-01"
+   },
+   "after": [
+    "fg_W1_2m_bldg_solve"
+   ]
+  },
+  {
+   "id": "shot_W1_cg2",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "shot",
+    "BOXES": "W1",
+    "STORM": "aug2021",
+    "NAMES": "fg_W1_2m_bldg,fg_W1_2m_bldc",
+    "TAG": "cg2",
+    "SEG": "49212"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:40:00",
+    "exclude": "gpu-4-11,compute-3-01"
+   },
+   "after": [
+    "fg_W1_2m_bldc",
+    "fg_W1_2m_bldg_post"
+   ]
+  },
+  {
+   "id": "shot_W1_ci2",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "shot",
+    "BOXES": "W1",
+    "STORM": "aug2021",
+    "NAMES": "fg_W1_2m_bldc,fg_W1_2m_bi",
+    "TAG": "ci2",
+    "SEG": "49212"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:40:00",
+    "exclude": "gpu-4-11,compute-3-01"
+   },
+   "after": [
+    "fg_W1_2m_bldc",
+    "fg_W1_2m_bldg_post"
+   ]
+  },
+  {
+   "id": "fg_W1_readout_cg2",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "readout",
+    "BOXES": "W1",
+    "STORM": "aug2021",
+    "NAMES": "fg_W1_2m_bldg,fg_W1_2m_bldc,fg_W1_2m_bi",
+    "TAG": "cg2"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00",
+    "exclude": "gpu-4-11,compute-3-01"
+   },
+   "after": [
+    "fg_W1_2m_bldc",
+    "fg_W1_2m_bldg_post"
+   ]
   }
  ],
  "cancel": [
