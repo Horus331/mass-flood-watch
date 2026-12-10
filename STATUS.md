@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-10T19:58:09Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-10T20:28:29Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1468,12 +1468,35 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | rc_aug2021_x1_cn84_i38_n_rr3_solve | run_storm | completed | 2752397 | 1 / 0 | 2026-12-10T17:27:29Z | 2026-12-10T19:58:09Z |  |
 | rc_aug2021_x1_cn84_i38_n_rr3_post | run_storm | completed | 2752398 | 1 / 0 | 2026-12-10T17:27:29Z | 2026-12-10T19:58:09Z |  |
 | rc_aug2021_x1_cn88_i13_n_rr3_solve | run_storm | completed | 2752399 | 1 / 0 | 2026-12-10T17:27:29Z | 2026-12-10T19:58:09Z |  |
-| rc_aug2021_x1_cn88_i13_n_rr3_post | run_storm | running | 2752400 | 0 / 0 | 2026-12-10T17:27:29Z |  |  |
+| rc_aug2021_x1_cn88_i13_n_rr3_post | run_storm | completed | 2752400 | 1 / 0 | 2026-12-10T17:27:29Z | 2026-12-10T20:28:28Z |  |
 | recal1_h2_rr_solve | run_plan_display | completed | 2752962 | 7 / 0 | 2026-12-10T18:27:54Z | 2026-12-10T19:58:09Z |  |
 | recal1_h2_rr_post | run_plan_display | completed | 2752963 | 7 / 0 | 2026-12-10T18:27:54Z | 2026-12-10T19:58:09Z |  |
 | recal1_h2_rr_score | score_plan | completed | 2752964 | 1 / 0 | 2026-12-10T18:27:54Z | 2026-12-10T19:58:09Z |  |
 | band_n5_rr_solve | run_plan_display | completed | 2752965 | 2 / 0 | 2026-12-10T18:27:54Z | 2026-12-10T19:58:09Z |  |
 | band_n5_rr_post | run_plan_display | completed | 2752966 | 2 / 0 | 2026-12-10T18:27:54Z | 2026-12-10T19:58:09Z |  |
 | band_n5_rr_score | score_plan | completed | 2752967 | 1 / 0 | 2026-12-10T18:27:54Z | 2026-12-10T19:58:09Z |  |
-| fcd3_forecast_d3_2026121018 | forecast_d3 | submitted | 2755084 |  /  | 2026-12-10T19:58:09Z |  |  |
-| fcd3_forecast_d3_2026121018_post | forecast_d3 | submitted | 2755086 |  /  | 2026-12-10T19:58:09Z |  |  |
+| fcd3_forecast_d3_2026121018 | forecast_d3 | running | 2755084 | 0 / 0 | 2026-12-10T19:58:09Z |  |  |
+| fcd3_forecast_d3_2026121018_post | forecast_d3 | pending | 2755086 | 0 / 0 | 2026-12-10T19:58:09Z |  |  |
+| rc_aug2021_x1_cn92_i20_c_rr3_solve | run_storm | submitted | 2755465 |  /  | 2026-12-10T20:28:28Z |  |  |
+| rc_aug2021_x1_cn92_i20_c_rr3_post | run_storm | submitted | 2755466 |  /  | 2026-12-10T20:28:28Z |  |  |
+| rc_aug2021_x2_cn100_i38_n_rr3_solve | run_storm | submitted | 2755467 |  /  | 2026-12-10T20:28:28Z |  |  |
+| rc_aug2021_x2_cn100_i38_n_rr3_post | run_storm | submitted | 2755468 |  /  | 2026-12-10T20:28:28Z |  |  |
+| rc_aug2021_x2_cn80_i13_c_rr3_solve | run_storm | submitted | 2755469 |  /  | 2026-12-10T20:28:28Z |  |  |
+| rc_aug2021_x2_cn80_i13_c_rr3_post | run_storm | submitted | 2755470 |  /  | 2026-12-10T20:28:28Z |  |  |
+| rc_aug2021_x2_cn80_i13_n_rr3_solve | run_storm | submitted | 2755471 |  /  | 2026-12-10T20:28:28Z |  |  |
+| rc_aug2021_x2_cn80_i13_n_rr3_post | run_storm | submitted | 2755472 |  /  | 2026-12-10T20:28:28Z |  |  |
+| rc_aug2021_x2_cn80_i20_n_rr3_solve | run_storm | submitted | 2755473 |  /  | 2026-12-10T20:28:28Z |  |  |
+| rc_aug2021_x2_cn80_i20_n_rr3_post | run_storm | submitted | 2755474 |  /  | 2026-12-10T20:28:28Z |  |  |
+| rc_aug2021_x2_cn80_i38_n_rr3_solve | run_storm | submitted | 2755475 |  /  | 2026-12-10T20:28:28Z |  |  |
+| rc_aug2021_x2_cn80_i38_n_rr3_post | run_storm | submitted | 2755476 |  /  | 2026-12-10T20:28:28Z |  |  |
+| rc_aug2021_x2_cn88_i38_n_rr3_solve | run_storm | submitted | 2755477 |  /  | 2026-12-10T20:28:28Z |  |  |
+| rc_aug2021_x2_cn88_i38_n_rr3_post | run_storm | submitted | 2755478 |  /  | 2026-12-10T20:28:29Z |  |  |
+| rc_aug2021_x2_cn92_i13_c_rr3_solve | run_storm | submitted | 2755479 |  /  | 2026-12-10T20:28:29Z |  |  |
+| rc_aug2021_x2_cn92_i13_c_rr3_post | run_storm | submitted | 2755480 |  /  | 2026-12-10T20:28:29Z |  |  |
+| raincheck_H2_jun2020_rr | finegrid | submitted | 2755481 |  /  | 2026-12-10T20:28:29Z |  |  |
+| raincheck_H2_jun2020b_rr | finegrid | submitted | 2755482 |  /  | 2026-12-10T20:28:29Z |  |  |
+| raincheck_H2_sep2018_rr | finegrid | submitted | 2755483 |  /  | 2026-12-10T20:28:29Z |  |  |
+| raincheck_H2_sep2018b_rr | finegrid | submitted | 2755484 |  /  | 2026-12-10T20:28:29Z |  |  |
+| raincheck_H2_sep2018m_rr | finegrid | submitted | 2755485 |  /  | 2026-12-10T20:28:29Z |  |  |
+| recal1_h2_rr_collect | collect_scores | submitted | 2755486 |  /  | 2026-12-10T20:28:29Z |  |  |
+| band_n5_rr_collect | collect_scores | submitted | 2755487 |  /  | 2026-12-10T20:28:29Z |  |  |
