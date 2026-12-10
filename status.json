@@ -50422,7 +50422,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "04:31:30"
+    "elapsed": "05:01:48"
    }
   },
   "fg_L1_readout_bi3": {
@@ -50527,7 +50527,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "04:31:30"
+    "elapsed": "05:01:48"
    }
   },
   "fg_L2_readout_bi3": {
@@ -53448,7 +53448,7 @@
    "error": "QOSMaxSubmitJobPerUserLimit: waiting for a free submit slot"
   },
   "fg_W1_2m_bldc": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2749451",
    "kind": "run_storm",
    "env": {
@@ -53492,12 +53492,13 @@
    "at": "2026-12-10T14:26:00Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "02:00:39"
-   }
+    "elapsed": "02:17:15"
+   },
+   "finished": "2026-12-10T16:57:15Z"
   },
   "fg_W1_2m_bldg_solve": {
    "status": "completed",
@@ -53606,7 +53607,7 @@
    "finished": "2026-12-10T15:56:47Z"
   },
   "shot_W1_cg2": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2749454",
    "kind": "finegrid",
    "env": {
@@ -53629,15 +53630,16 @@
    "at": "2026-12-10T14:26:00Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:00:18"
+   },
+   "finished": "2026-12-10T16:57:15Z"
   },
   "shot_W1_ci2": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2749455",
    "kind": "finegrid",
    "env": {
@@ -53660,15 +53662,16 @@
    "at": "2026-12-10T14:26:00Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:00:14"
+   },
+   "finished": "2026-12-10T16:57:15Z"
   },
   "fg_W1_readout_cg2": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2749456",
    "kind": "finegrid",
    "env": {
@@ -53690,15 +53693,16 @@
    "at": "2026-12-10T14:26:00Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:00:11"
+   },
+   "finished": "2026-12-10T16:57:15Z"
   },
   "diag_slots1": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2751509",
    "kind": "diag",
    "env": {
@@ -53710,10 +53714,18 @@
    },
    "after": [],
    "at": "2026-12-10T16:26:57Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:15"
+   },
+   "finished": "2026-12-10T16:57:15Z"
   },
   "raincheck_D3_aug2023_rr": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2751510",
    "kind": "finegrid",
    "env": {
@@ -53732,10 +53744,18 @@
     "dm_aug2023_d1q_rr2_post"
    ],
    "at": "2026-12-10T16:26:57Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:14"
+   },
+   "finished": "2026-12-10T16:57:15Z"
   },
   "raincheck_D3_aug2023b_rr": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2751511",
    "kind": "finegrid",
    "env": {
@@ -53754,10 +53774,18 @@
     "dm_aug2023b_d1q_rr2_post"
    ],
    "at": "2026-12-10T16:26:57Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:12"
+   },
+   "finished": "2026-12-10T16:57:15Z"
   },
   "raincheck_D3_jul2021_rr": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2751512",
    "kind": "finegrid",
    "env": {
@@ -53777,10 +53805,18 @@
     "rc_jul2021_x1_cn96_i38_c_rr2_post"
    ],
    "at": "2026-12-10T16:26:57Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:11"
+   },
+   "finished": "2026-12-10T16:57:15Z"
   },
   "raincheck_D3_sep2022_rr": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2751513",
    "kind": "finegrid",
    "env": {
@@ -53801,10 +53837,18 @@
     "rc_sep2022_x1_cn96_i38_c_rr2_post"
    ],
    "at": "2026-12-10T16:26:57Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:07"
+   },
+   "finished": "2026-12-10T16:57:15Z"
   },
   "raincheck_D3_sep2023_6_rr": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2751514",
    "kind": "finegrid",
    "env": {
@@ -53823,10 +53867,18 @@
     "dm_sep2023_d1q_rr2_post"
    ],
    "at": "2026-12-10T16:26:57Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:09"
+   },
+   "finished": "2026-12-10T16:57:15Z"
   },
   "raincheck_D3_jul2023_rr": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2751515",
    "kind": "finegrid",
    "env": {
@@ -53845,10 +53897,18 @@
     "rc_jul2023_x1_cn96_i38_c_rr2_post"
    ],
    "at": "2026-12-10T16:26:57Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:15"
+   },
+   "finished": "2026-12-10T16:57:15Z"
   },
   "raincheck_D3_sep2021_g_rr": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2751516",
    "kind": "finegrid",
    "env": {
@@ -53868,9 +53928,17 @@
     "rc_sep2021_x1_cn96_i38_c_rr2_post"
    ],
    "at": "2026-12-10T16:26:57Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:16"
+   },
+   "finished": "2026-12-10T16:57:15Z"
   }
  },
- "updated": "2026-12-10T16:26:57Z",
+ "updated": "2026-12-10T16:57:15Z",
  "paused": false
 }

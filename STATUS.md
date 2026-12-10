@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-10T16:26:57Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-10T16:57:15Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1436,17 +1436,17 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | shot_W1_bld_bi | finegrid | completed | 2748332 | 1 / 0 | 2026-12-10T12:55:29Z | 2026-12-10T13:25:34Z |  |
 | fcd3_forecast_d3_2026121012 | forecast_d3 | completed | 2749200 | 8 / 0 | 2026-12-10T13:55:41Z | 2026-12-10T15:56:47Z |  |
 | fcd3_forecast_d3_2026121012_post | forecast_d3 | deferred |  |  /  | 2026-12-10T13:55:41Z |  | QOSMaxSubmitJobPerUserLimit: waiting for a free submit slot |
-| fg_W1_2m_bldc | run_storm | running | 2749451 | 0 / 0 | 2026-12-10T14:26:00Z |  |  |
+| fg_W1_2m_bldc | run_storm | completed | 2749451 | 1 / 0 | 2026-12-10T14:26:00Z | 2026-12-10T16:57:15Z |  |
 | fg_W1_2m_bldg_solve | run_storm | completed | 2749452 | 1 / 0 | 2026-12-10T14:26:00Z | 2026-12-10T15:56:47Z |  |
 | fg_W1_2m_bldg_post | run_storm | completed | 2749453 | 1 / 0 | 2026-12-10T14:26:00Z | 2026-12-10T15:56:47Z |  |
-| shot_W1_cg2 | finegrid | pending | 2749454 | 0 / 0 | 2026-12-10T14:26:00Z |  |  |
-| shot_W1_ci2 | finegrid | pending | 2749455 | 0 / 0 | 2026-12-10T14:26:00Z |  |  |
-| fg_W1_readout_cg2 | finegrid | pending | 2749456 | 0 / 0 | 2026-12-10T14:26:00Z |  |  |
-| diag_slots1 | diag | submitted | 2751509 |  /  | 2026-12-10T16:26:57Z |  |  |
-| raincheck_D3_aug2023_rr | finegrid | submitted | 2751510 |  /  | 2026-12-10T16:26:57Z |  |  |
-| raincheck_D3_aug2023b_rr | finegrid | submitted | 2751511 |  /  | 2026-12-10T16:26:57Z |  |  |
-| raincheck_D3_jul2021_rr | finegrid | submitted | 2751512 |  /  | 2026-12-10T16:26:57Z |  |  |
-| raincheck_D3_sep2022_rr | finegrid | submitted | 2751513 |  /  | 2026-12-10T16:26:57Z |  |  |
-| raincheck_D3_sep2023_6_rr | finegrid | submitted | 2751514 |  /  | 2026-12-10T16:26:57Z |  |  |
-| raincheck_D3_jul2023_rr | finegrid | submitted | 2751515 |  /  | 2026-12-10T16:26:57Z |  |  |
-| raincheck_D3_sep2021_g_rr | finegrid | submitted | 2751516 |  /  | 2026-12-10T16:26:57Z |  |  |
+| shot_W1_cg2 | finegrid | completed | 2749454 | 1 / 0 | 2026-12-10T14:26:00Z | 2026-12-10T16:57:15Z |  |
+| shot_W1_ci2 | finegrid | completed | 2749455 | 1 / 0 | 2026-12-10T14:26:00Z | 2026-12-10T16:57:15Z |  |
+| fg_W1_readout_cg2 | finegrid | completed | 2749456 | 1 / 0 | 2026-12-10T14:26:00Z | 2026-12-10T16:57:15Z |  |
+| diag_slots1 | diag | completed | 2751509 | 1 / 0 | 2026-12-10T16:26:57Z | 2026-12-10T16:57:15Z |  |
+| raincheck_D3_aug2023_rr | finegrid | completed | 2751510 | 1 / 0 | 2026-12-10T16:26:57Z | 2026-12-10T16:57:15Z |  |
+| raincheck_D3_aug2023b_rr | finegrid | completed | 2751511 | 1 / 0 | 2026-12-10T16:26:57Z | 2026-12-10T16:57:15Z |  |
+| raincheck_D3_jul2021_rr | finegrid | completed | 2751512 | 1 / 0 | 2026-12-10T16:26:57Z | 2026-12-10T16:57:15Z |  |
+| raincheck_D3_sep2022_rr | finegrid | completed | 2751513 | 1 / 0 | 2026-12-10T16:26:57Z | 2026-12-10T16:57:15Z |  |
+| raincheck_D3_sep2023_6_rr | finegrid | completed | 2751514 | 1 / 0 | 2026-12-10T16:26:57Z | 2026-12-10T16:57:15Z |  |
+| raincheck_D3_jul2023_rr | finegrid | completed | 2751515 | 1 / 0 | 2026-12-10T16:26:57Z | 2026-12-10T16:57:15Z |  |
+| raincheck_D3_sep2021_g_rr | finegrid | completed | 2751516 | 1 / 0 | 2026-12-10T16:26:57Z | 2026-12-10T16:57:15Z |  |
