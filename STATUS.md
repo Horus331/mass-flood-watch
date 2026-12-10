@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-10T11:25:26Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-10T11:55:06Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1283,7 +1283,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fcd3_forecast_d3_2026121000 | forecast_d3 | completed | 2740373 | 8 / 0 | 2026-12-10T01:49:12Z | 2026-12-10T05:51:49Z |  |
 | fcd3_forecast_d3_2026121000_post | forecast_d3 | completed | 2740374 | 8 / 0 | 2026-12-10T01:49:12Z | 2026-12-10T07:23:08Z |  |
 | fcd3_forecast_d3_2026121006 | forecast_d3 | completed | 2744971 | 8 / 0 | 2026-12-10T07:53:30Z | 2026-12-10T10:54:45Z |  |
-| fcd3_forecast_d3_2026121006_post | forecast_d3 | running | 2744972 | 2 / 1 | 2026-12-10T07:53:30Z |  |  |
+| fcd3_forecast_d3_2026121006_post | forecast_d3 | running | 2744972 | 5 / 1 | 2026-12-10T07:53:30Z |  |  |
 | fg_L1_readout_bi2b | finegrid | completed | 2745700 | 1 / 0 | 2026-12-10T09:23:29Z | 2026-12-10T09:53:50Z |  |
 | raincheck_L1_bi2b | finegrid | completed | 2745701 | 1 / 0 | 2026-12-10T09:23:29Z | 2026-12-10T09:53:50Z |  |
 | fg_L2_readout_bi2b | finegrid | completed | 2745702 | 1 / 0 | 2026-12-10T09:23:29Z | 2026-12-10T09:53:51Z |  |
@@ -1363,3 +1363,12 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | rc_aug2021_x2_cn80_i38_n_rr_post | run_storm | pending | 2746517 | 0 / 0 | 2026-12-10T10:24:23Z |  |  |
 | shot_W1_d20 |  | rejected |  |  /  | 2026-12-10T10:24:23Z |  | sbatch mem='32G' not allowed |
 | shot_W1_n20 |  | rejected |  |  /  | 2026-12-10T10:24:23Z |  | sbatch mem='32G' not allowed |
+| fg_L1_1m_bi3 | run_storm | submitted | 2747556 |  /  | 2026-12-10T11:55:06Z |  |  |
+| fg_L1_readout_bi3 | finegrid | submitted | 2747557 |  /  | 2026-12-10T11:55:06Z |  |  |
+| raincheck_L1_bi3 | finegrid | submitted | 2747558 |  /  | 2026-12-10T11:55:06Z |  |  |
+| fg_L2_1m_bi3 | run_storm | submitted | 2747559 |  /  | 2026-12-10T11:55:06Z |  |  |
+| fg_L2_readout_bi3 | finegrid | submitted | 2747560 |  /  | 2026-12-10T11:55:06Z |  |  |
+| raincheck_L2_bi3 | finegrid | submitted | 2747561 |  /  | 2026-12-10T11:55:06Z |  |  |
+| shot_W1_d20b | finegrid | submitted | 2747562 |  /  | 2026-12-10T11:55:06Z |  |  |
+| shot_W1_n20b | finegrid | submitted | 2747563 |  /  | 2026-12-10T11:55:06Z |  |  |
+| diag_cuda_src1 | diag | submitted | 2747564 |  /  | 2026-12-10T11:55:06Z |  |  |
