@@ -15,6 +15,17 @@ import numpy as np
 TOL_MM, TOL_REL = 0.2, 0.05     # an hour differs when |mean - median of runs| > max(0.2 mm, 5 % of the median)
 
 
+
+def newest(W, storm, n, rel):
+    """The run's file, newest first among the folders a run can live in: run_storm.slurm ($LF_WORK/run_<storm>_proto_<name>) and the plan
+    jobs (run_plan_display / run_plan_gpu: $LF_WORK/<results_root>/work_<name>/runs/<storm>_proto_<name>).  A plan rerun writes the second,
+    so the first may hold the old run (10 Dec 2026: the H2 rerun check read the 3 Dec files)."""
+    import glob
+    c = [os.path.join(W, f'run_{storm}_proto_{n}', rel)] + glob.glob(os.path.join(W, '*', f'work_{n}', 'runs', f'{storm}_proto_{n}', rel)) + \
+        glob.glob(os.path.join(W, '*', f'work_{n}', f'run_{storm}_proto_{n}', rel))
+    c = [x for x in c if os.path.exists(x)]
+    return max(c, key=os.path.getmtime) if c else None
+
 def compare(series):
     """series: {name: hourly box-mean array} (same length) -> per-run report against the per-hour median of all runs."""
     names = sorted(series); H = np.stack([np.asarray(series[n], float) for n in names]); med = np.median(H, axis=0)
@@ -33,18 +44,18 @@ def main():
     series, info, missing = {}, {}, []
     for n in a.names.split(','):
         if a.source == 'nc':
-            p = os.path.join(W, f'run_{a.storm}_proto_{n}', 'rain.nc')
-            if not os.path.exists(p): missing.append(n); continue
+            p = newest(W, a.storm, n, 'rain.nc')
+            if not p: missing.append(n); continue
             import netCDF4
             f = netCDF4.Dataset(p); v = f.variables['rainfall_depth']; v.set_auto_mask(False)
             m = [float(np.where(v[k] < 0, 0, v[k]).mean()) for k in range(v.shape[0])]; f.close()
-            series[n] = np.asarray(m); info[n] = dict(record_mean_mm=[round(x, 3) for x in m], mtime_utc=os.path.getmtime(p))
+            series[n] = np.asarray(m); info[n] = dict(record_mean_mm=[round(x, 3) for x in m], mtime_utc=os.path.getmtime(p), path=p)
             continue
-        p = os.path.join(W, f'run_{a.storm}_proto_{n}', 'out', 'rainstats.npz')
-        if not os.path.exists(p): missing.append(n); continue
+        p = newest(W, a.storm, n, os.path.join('out', 'rainstats.npz'))
+        if not p: missing.append(n); continue
         R = np.load(p); series[n] = np.asarray(R['hourly_mean'], float)
         info[n] = dict(hourly_mean_mm=[round(float(v), 3) for v in R['hourly_mean']], hourly_max_mm=[round(float(v), 2) for v in R['hourly_max']],
-                       mtime_utc=os.path.getmtime(p))
+                       mtime_utc=os.path.getmtime(p), path=p)
     rep = dict(storm=a.storm, source=a.source, tol=dict(mm=TOL_MM, rel=TOL_REL), missing=missing, note='reporting only; median = per-hour median of the runs listed (runs grouped by their number of hours)')
     groups = {}
     for n, v in series.items(): groups.setdefault(len(v), {})[n] = v
