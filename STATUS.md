@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-10T10:54:47Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-10T11:25:26Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1283,7 +1283,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fcd3_forecast_d3_2026121000 | forecast_d3 | completed | 2740373 | 8 / 0 | 2026-12-10T01:49:12Z | 2026-12-10T05:51:49Z |  |
 | fcd3_forecast_d3_2026121000_post | forecast_d3 | completed | 2740374 | 8 / 0 | 2026-12-10T01:49:12Z | 2026-12-10T07:23:08Z |  |
 | fcd3_forecast_d3_2026121006 | forecast_d3 | completed | 2744971 | 8 / 0 | 2026-12-10T07:53:30Z | 2026-12-10T10:54:45Z |  |
-| fcd3_forecast_d3_2026121006_post | forecast_d3 | running | 2744972 | 0 / 0 | 2026-12-10T07:53:30Z |  |  |
+| fcd3_forecast_d3_2026121006_post | forecast_d3 | running | 2744972 | 2 / 1 | 2026-12-10T07:53:30Z |  |  |
 | fg_L1_readout_bi2b | finegrid | completed | 2745700 | 1 / 0 | 2026-12-10T09:23:29Z | 2026-12-10T09:53:50Z |  |
 | raincheck_L1_bi2b | finegrid | completed | 2745701 | 1 / 0 | 2026-12-10T09:23:29Z | 2026-12-10T09:53:50Z |  |
 | fg_L2_readout_bi2b | finegrid | completed | 2745702 | 1 / 0 | 2026-12-10T09:23:29Z | 2026-12-10T09:53:51Z |  |
@@ -1300,7 +1300,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | raincheck_H2_jul2023 | finegrid | completed | 2746454 | 1 / 0 | 2026-12-10T10:24:22Z | 2026-12-10T10:54:45Z |  |
 | raincheck_H2_jul2023b | finegrid | completed | 2746455 | 1 / 0 | 2026-12-10T10:24:22Z | 2026-12-10T10:54:45Z |  |
 | raincheck_H2_jul2023c | finegrid | completed | 2746456 | 1 / 0 | 2026-12-10T10:24:22Z | 2026-12-10T10:54:45Z |  |
-| raincheck_H2_jul2023d | finegrid | running | 2746457 | 0 / 0 | 2026-12-10T10:24:22Z |  |  |
+| raincheck_H2_jul2023d | finegrid | failed | 2746457 | 0 / 1 | 2026-12-10T10:24:22Z | 2026-12-10T11:25:01Z | log: logs/raincheck_H2_jul2023d.txt |
 | raincheck_H2_jun2020 | finegrid | completed | 2746458 | 1 / 0 | 2026-12-10T10:24:22Z | 2026-12-10T10:54:45Z |  |
 | raincheck_H2_jun2020b | finegrid | completed | 2746459 | 1 / 0 | 2026-12-10T10:24:22Z | 2026-12-10T10:54:45Z |  |
 | raincheck_H2_may2018 | finegrid | completed | 2746460 | 1 / 0 | 2026-12-10T10:24:22Z | 2026-12-10T10:54:45Z |  |
@@ -1310,7 +1310,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | raincheck_H2_sep2018w | finegrid | completed | 2746464 | 1 / 0 | 2026-12-10T10:24:22Z | 2026-12-10T10:54:46Z |  |
 | raincheck_H2_sep2019 | finegrid | completed | 2746465 | 1 / 0 | 2026-12-10T10:24:22Z | 2026-12-10T10:54:46Z |  |
 | raincheck_H2_sep2021 | finegrid | completed | 2746466 | 1 / 0 | 2026-12-10T10:24:22Z | 2026-12-10T10:54:46Z |  |
-| raincheck_H2_sep2022 | finegrid | running | 2746467 | 0 / 0 | 2026-12-10T10:24:22Z |  |  |
+| raincheck_H2_sep2022 | finegrid | failed | 2746467 | 0 / 1 | 2026-12-10T10:24:22Z | 2026-12-10T11:25:01Z | log: logs/raincheck_H2_sep2022.txt |
 | dm_aug2023_d1q_rr_solve | run_storm | failed | 2746468 | 0 / 1 | 2026-12-10T10:24:22Z | 2026-12-10T10:54:46Z | log: logs/dm_aug2023_d1q_rr_solve.txt |
 | dm_aug2023_d1q_rr_post | run_storm | pending | 2746469 | 0 / 0 | 2026-12-10T10:24:22Z |  |  |
 | dm_aug2023b_d1q_rr_solve | run_storm | failed | 2746470 | 0 / 1 | 2026-12-10T10:24:22Z | 2026-12-10T10:54:46Z | log: logs/dm_aug2023b_d1q_rr_solve.txt |

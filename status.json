@@ -47284,9 +47284,9 @@
    "slurm": {
     "state": "RUNNING",
     "tasks": 8,
-    "done": 0,
-    "failed": 0,
-    "elapsed": "01:47:41"
+    "done": 2,
+    "failed": 1,
+    "elapsed": "01:49:24"
    }
   },
   "fg_L1_readout_bi2b": {
@@ -47722,7 +47722,7 @@
    "finished": "2026-12-10T10:54:45Z"
   },
   "raincheck_H2_jul2023d": {
-   "status": "running",
+   "status": "failed",
    "slurm_id": "2746457",
    "kind": "finegrid",
    "env": {
@@ -47740,12 +47740,17 @@
    "at": "2026-12-10T10:24:22Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "FAILED",
     "tasks": 1,
     "done": 0,
-    "failed": 0,
-    "elapsed": "00:30:02"
-   }
+    "failed": 1,
+    "elapsed": "00:30:08"
+   },
+   "finished": "2026-12-10T11:25:01Z",
+   "log_checked": true,
+   "why": [
+    "log: logs/raincheck_H2_jul2023d.txt"
+   ]
   },
   "raincheck_H2_jun2020": {
    "status": "completed",
@@ -47991,7 +47996,7 @@
    "finished": "2026-12-10T10:54:46Z"
   },
   "raincheck_H2_sep2022": {
-   "status": "running",
+   "status": "failed",
    "slurm_id": "2746467",
    "kind": "finegrid",
    "env": {
@@ -48009,12 +48014,17 @@
    "at": "2026-12-10T10:24:22Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "FAILED",
     "tasks": 1,
     "done": 0,
-    "failed": 0,
-    "elapsed": "00:30:03"
-   }
+    "failed": 1,
+    "elapsed": "00:30:08"
+   },
+   "finished": "2026-12-10T11:25:01Z",
+   "log_checked": true,
+   "why": [
+    "log: logs/raincheck_H2_sep2022.txt"
+   ]
   },
   "dm_aug2023_d1q_rr_solve": {
    "status": "failed",
@@ -50238,6 +50248,6 @@
    "at": "2026-12-10T10:24:23Z"
   }
  },
- "updated": "2026-12-10T10:54:47Z",
+ "updated": "2026-12-10T11:25:26Z",
  "paused": false
 }
