@@ -12,7 +12,7 @@ Flood model: LISFLOOD-FP 8.2 (acceleration (local inertial, Bates et al. 2010) o
 | Road segments cut off from hospitals | 1986 |
 | Worst added trip time to a hospital | 34.0 min |
 | Heaviest hour of rain | 93.6 mm |
-| Flood model run time | 169 s |
+| Flood model run time | 240 s |
 
 ## Checks against what happened
 
@@ -29,8 +29,8 @@ Flood model: LISFLOOD-FP 8.2 (acceleration (local inertial, Bates et al. 2010) o
 | 3 | 1.00 | Cambridge Street | Worcester | 1.06 m of water at peak; over 30 cm for 11.5 h; 30 cm reached 7.0 h into the storm; worst hour 29 mm (48% of the storm); water beside the road 0.91 m above its crest (design freeboard 0.30 m; P 1.00); road sag 2.0 m deep (drains sized for the 10-yr hour, 43 mm; peak hour here 28 mm; catchment 77.2 ha) (P 1.00) |
 | 4 | 1.00 | Southbridge Street | Worcester | 0.64 m of water at peak; over 30 cm for 10.0 h; 30 cm reached 8.5 h into the storm; worst hour 28 mm (48% of the storm); water beside the road 0.57 m above its crest (design freeboard 0.30 m; P 1.00); road sag 1.2 m deep (drains sized for the 10-yr hour, 43 mm; peak hour here 28 mm; catchment 13.4 ha) (P 1.00) |
 | 5 | 1.00 | Gilboa Street | Douglas | 1.13 m of water at peak; over 30 cm for 14.0 h; 30 cm reached 4.5 h into the storm; worst hour 73 mm (67% of the storm); water beside the road 0.49 m below its crest (design freeboard 0.30 m; P 0.11); a culvert within 100 m is overtopped |
-| 6 | 1.00 | Route 12 | Auburn | 0.64 m of water at peak; over 30 cm for 11.0 h; 30 cm reached 7.5 h into the storm; worst hour 33 mm (49% of the storm) |
-| 7 | 1.00 | Auburn Street | Auburn | 0.83 m of water at peak; over 30 cm for 11.5 h; 30 cm reached 7.0 h into the storm; worst hour 30 mm (49% of the storm); water beside the road 0.38 m below its crest (design freeboard 0.30 m; P 0.31) |
+| 6 | 1.00 | Route 12 | Auburn | 0.64 m of water at peak; over 30 cm for 11.0 h; 30 cm reached 7.5 h into the storm; worst hour 33 mm (48% of the storm) |
+| 7 | 1.00 | Auburn Street | Auburn | 0.83 m of water at peak; over 30 cm for 11.5 h; 30 cm reached 7.0 h into the storm; worst hour 30 mm (48% of the storm); water beside the road 0.38 m below its crest (design freeboard 0.30 m; P 0.31) |
 | 8 | 1.00 | Linwood Avenue | Northbridge | 0.74 m of water at peak; over 30 cm for 12.0 h; 30 cm reached 6.5 h into the storm; worst hour 60 mm (60% of the storm); a culvert within 100 m is overtopped |
 | 9 | 1.00 | (unnamed) | Southbridge | 1.61 m of water at peak; over 30 cm for 13.5 h; 30 cm reached 5.0 h into the storm; worst hour 59 mm (66% of the storm); culvert (Unnamed tributary): headwater 2425.18 m vs road crest 0.49 m, 6.4 m3/s |
 | 10 | 1.00 | Village Drive | Southbridge | 0.89 m of water at peak; over 30 cm for 13.5 h; 30 cm reached 5.0 h into the storm; worst hour 62 mm (67% of the storm); a culvert within 100 m is overtopped |
