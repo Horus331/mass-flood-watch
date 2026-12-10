@@ -1,0 +1,83 @@
+{
+ "box": "L1",
+ "prereg_box": [
+  176800,
+  918600,
+  178800,
+  920600
+ ],
+ "run_box": [
+  176600,
+  918400,
+  179000,
+  920800
+ ],
+ "road_points": 4259,
+ "segments_scored": 147,
+ "runs": [
+  {
+   "label": "fg_L1_5m_bi2",
+   "res_m": 5.0,
+   "cells": 230400,
+   "runtime_s": 381,
+   "total_s": 564,
+   "mass_tail": [
+    "129300.352   1.0000     0.5518     146644       84025.0000   18964.8779  2.237       0.000      1.235            -0.0000      -0.0021  -83211.4078",
+    "129600.352   1.0000     0.5518     146944       84025.0000   18902.0241  2.220       0.000      1.225            -0.0000      -0.0022  -83573.8265"
+   ],
+   "rc": {
+    "tol_m": 0.1,
+    "start_h": 3.0,
+    "min_len_m": 20.0,
+    "snapshots": 73,
+    "rain_onset_mm": 1.0,
+    "start_snapshot_h": 3.0,
+    "start_k": 6,
+    "cells_capped": 18,
+    "cells_startup_wet_30cm": 0,
+    "applied": "min(hmax, snapshot peak + tol) - start-up depth"
+   },
+   "n_closed": 12
+  },
+  {
+   "label": "fg_L1_2m_bi2",
+   "res_m": 2.0,
+   "cells": 1440000,
+   "runtime_s": 33463,
+   "total_s": 33777,
+   "mass_tail": [
+    "129300.075   0.2397     0.1456     542691       94964.0000   52218.7817  2.237       0.000      25.074          -18.2219   -5466.5612 -194952.9436",
+    "129600.144   0.2399     0.1456     543937       95012.0000   52094.7155  2.220       0.000      3.831           -16.9427   -5082.8163 -195622.4008"
+   ],
+   "rc": {
+    "tol_m": 0.1,
+    "start_h": 3.0,
+    "min_len_m": 20.0,
+    "snapshots": 73,
+    "rain_onset_mm": 1.0,
+    "start_snapshot_h": 3.0,
+    "start_k": 6,
+    "cells_capped": 44828,
+    "cells_startup_wet_30cm": 0,
+    "applied": "min(hmax, snapshot peak + tol) - start-up depth"
+   },
+   "n_closed": 18
+  }
+ ],
+ "pairs": [
+  {
+   "coarse": "fg_L1_5m_bi2",
+   "fine": "fg_L1_2m_bi2",
+   "points": 4259,
+   "median_abs_dd_cm": 0.7,
+   "p90_abs_dd_cm": 11.72,
+   "same_closure_share": 0.9592,
+   "meets_depth": true,
+   "meets_closure": true,
+   "wet_points": 1088,
+   "median_abs_dd_wet_cm": 6.4,
+   "p90_abs_dd_wet_cm": 68.13
+  }
+ ],
+ "note": "peak GPU memory not recorded by the solver; runtime_s = solver wall time on the A100 (meta.json)"
+}
