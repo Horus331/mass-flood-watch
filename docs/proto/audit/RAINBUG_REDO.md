@@ -51,7 +51,7 @@ Then the H2 / band / AMC-NWM reruns if the audit finds any. Re-scoring as each g
 
 ## Extended audit result (10 Dec 2026, 07:30 ET; `docs/proto/turing/finegrid/H2_raincheck_<storm>.json`)
 
-104 catalogue-box runs compared (23 storms; 34 of the 31 Oct AMC-NWM run folders no longer exist on scratch, so 13 storms had four runs
+104 catalogue-box runs compared (23 storms; 34 of the 31 Oct AMC-NWM run folders no longer exist on scratch, so 17 storms had four runs
 to compare instead of six). **9 runs used rain that differs from the median of their storm:**
 
 | Run | Total mm (median) | Hours | Result that used it |
@@ -68,5 +68,5 @@ to compare instead of six). **9 runs used rain that differs from the median of t
 
 In sep2018m no two of the four test runs agree with each other, so which hours are right is settled only by the reruns (their rain is
 clean by construction). All 9 are rerun with the same plan entries; then H2 and the band test are re-scored once each under their
-frozen rules. The AMC-NWM test (31 Oct, not adopted) cannot be checked for 13 storms (folders gone); where it could be checked, its runs
+frozen rules. The AMC-NWM test (31 Oct, not adopted) cannot be checked for 17 storms (folders gone); where it could be checked, its runs
 agree.
