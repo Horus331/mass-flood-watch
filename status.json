@@ -47250,8 +47250,8 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 5,
-    "done": 2,
+    "tasks": 7,
+    "done": 3,
     "failed": 0,
     "elapsed": "00:37:55"
    }
@@ -47282,14 +47282,14 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 3,
+    "tasks": 4,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:16:25"
+    "elapsed": "00:46:46"
    }
   },
   "fg_L1_readout_bi2b": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2745700",
    "kind": "finegrid",
    "env": {
@@ -47305,10 +47305,18 @@
    },
    "after": [],
    "at": "2026-12-10T09:23:29Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:20"
+   },
+   "finished": "2026-12-10T09:53:50Z"
   },
   "raincheck_L1_bi2b": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2745701",
    "kind": "finegrid",
    "env": {
@@ -47324,10 +47332,18 @@
    },
    "after": [],
    "at": "2026-12-10T09:23:29Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:17"
+   },
+   "finished": "2026-12-10T09:53:50Z"
   },
   "fg_L2_readout_bi2b": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2745702",
    "kind": "finegrid",
    "env": {
@@ -47343,10 +47359,18 @@
    },
    "after": [],
    "at": "2026-12-10T09:23:29Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:18"
+   },
+   "finished": "2026-12-10T09:53:51Z"
   },
   "raincheck_L2_bi2b": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2745703",
    "kind": "finegrid",
    "env": {
@@ -47362,9 +47386,17 @@
    },
    "after": [],
    "at": "2026-12-10T09:23:29Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:10"
+   },
+   "finished": "2026-12-10T09:53:51Z"
   }
  },
- "updated": "2026-12-10T09:23:29Z",
+ "updated": "2026-12-10T09:53:51Z",
  "paused": false
 }
