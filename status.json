@@ -50248,7 +50248,7 @@
    "at": "2026-12-10T10:24:23Z"
   },
   "fg_L1_1m_bi3": {
-   "status": "submitted",
+   "status": "running",
    "slurm_id": "2747556",
    "kind": "run_storm",
    "env": {
@@ -50291,10 +50291,17 @@
    },
    "after": [],
    "at": "2026-12-10T11:55:06Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:29:47"
+   }
   },
   "fg_L1_readout_bi3": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2747557",
    "kind": "finegrid",
    "env": {
@@ -50312,10 +50319,17 @@
     "fg_L1_1m_bi3"
    ],
    "at": "2026-12-10T11:55:06Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   },
   "raincheck_L1_bi3": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2747558",
    "kind": "finegrid",
    "env": {
@@ -50333,10 +50347,17 @@
     "fg_L1_1m_bi3"
    ],
    "at": "2026-12-10T11:55:06Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   },
   "fg_L2_1m_bi3": {
-   "status": "submitted",
+   "status": "running",
    "slurm_id": "2747559",
    "kind": "run_storm",
    "env": {
@@ -50375,10 +50396,17 @@
    },
    "after": [],
    "at": "2026-12-10T11:55:06Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:29:47"
+   }
   },
   "fg_L2_readout_bi3": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2747560",
    "kind": "finegrid",
    "env": {
@@ -50396,10 +50424,17 @@
     "fg_L2_1m_bi3"
    ],
    "at": "2026-12-10T11:55:06Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   },
   "raincheck_L2_bi3": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2747561",
    "kind": "finegrid",
    "env": {
@@ -50417,10 +50452,17 @@
     "fg_L2_1m_bi3"
    ],
    "at": "2026-12-10T11:55:06Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   },
   "shot_W1_d20b": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2747562",
    "kind": "finegrid",
    "env": {
@@ -50436,10 +50478,18 @@
    },
    "after": [],
    "at": "2026-12-10T11:55:06Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:21"
+   },
+   "finished": "2026-12-10T12:25:14Z"
   },
   "shot_W1_n20b": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2747563",
    "kind": "finegrid",
    "env": {
@@ -50455,10 +50505,18 @@
    },
    "after": [],
    "at": "2026-12-10T11:55:06Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:18"
+   },
+   "finished": "2026-12-10T12:25:14Z"
   },
   "diag_cuda_src1": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2747564",
    "kind": "diag",
    "env": {
@@ -50471,9 +50529,357 @@
    },
    "after": [],
    "at": "2026-12-10T11:55:06Z",
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:38"
+   },
+   "finished": "2026-12-10T12:25:14Z"
+  },
+  "sinkcount_build": {
+   "status": "submitted",
+   "slurm_id": "2747856",
+   "kind": "build_sinkcount",
+   "env": {},
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100",
+    "time": "01:00:00"
+   },
+   "after": [],
+   "at": "2026-12-10T12:25:15Z",
+   "error": null
+  },
+  "fg_M1_2m_bic_cpu": {
+   "status": "submitted",
+   "slurm_id": "2747857",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "196200,898000,198800,900400",
+    "RES": "2",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:M1_2m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/M1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_M1_2m_bic_cpu",
+    "STORM": "aug2023b",
+    "HOURS": "18",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "/home/mgeldokla/scratch/finegrid/M1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "LF_BUILDINGS": "hf:buildings/M1_buildings_massgis.json",
+    "LF_BUILDING_ROOF": "flat",
+    "LF_BUILDING_ROAD_M": "2",
+    "LF_INLETS": "1",
+    "LF_EXE": "/home/mgeldokla/scratch/lisflood_sinkcount/build_cpu/lisflood",
+    "LF_EXE_CUDA": "0"
+   },
+   "sbatch": {
+    "partition": "long",
+    "ntasks": "16",
+    "time": "24:00:00",
+    "mem": "64G"
+   },
+   "after": [
+    "sinkcount_build"
+   ],
+   "at": "2026-12-10T12:25:15Z",
+   "error": null
+  },
+  "fg_M1_2m_bic_gpu_solve": {
+   "status": "submitted",
+   "slurm_id": "2747858",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "196200,898000,198800,900400",
+    "RES": "2",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:M1_2m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/M1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_M1_2m_bic_gpu",
+    "STORM": "aug2023b",
+    "HOURS": "18",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "/home/mgeldokla/scratch/finegrid/M1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "LF_BUILDINGS": "hf:buildings/M1_buildings_massgis.json",
+    "LF_BUILDING_ROOF": "flat",
+    "LF_BUILDING_ROAD_M": "2",
+    "LF_INLETS": "1",
+    "LF_EXE": "/home/mgeldokla/scratch/lisflood_sinkcount/build_cuda/lisflood",
+    "LF_EXE_CUDA": "1",
+    "LF_DRAIN_ALLOW_CUDA": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100",
+    "time": "12:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "sinkcount_build"
+   ],
+   "at": "2026-12-10T12:25:15Z",
+   "error": null
+  },
+  "fg_M1_2m_bic_gpu_post": {
+   "status": "submitted",
+   "slurm_id": "2747859",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "196200,898000,198800,900400",
+    "RES": "2",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:M1_2m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/M1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_M1_2m_bic_gpu",
+    "STORM": "aug2023b",
+    "HOURS": "18",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "/home/mgeldokla/scratch/finegrid/M1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "LF_BUILDINGS": "hf:buildings/M1_buildings_massgis.json",
+    "LF_BUILDING_ROOF": "flat",
+    "LF_BUILDING_ROAD_M": "2",
+    "LF_INLETS": "1",
+    "LF_EXE": "/home/mgeldokla/scratch/lisflood_sinkcount/build_cuda/lisflood",
+    "LF_EXE_CUDA": "1",
+    "LF_DRAIN_ALLOW_CUDA": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "06:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "fg_M1_2m_bic_gpu_solve"
+   ],
+   "at": "2026-12-10T12:25:15Z",
+   "error": null
+  },
+  "fg_M1_1m_bic_gpu_solve": {
+   "status": "submitted",
+   "slurm_id": "2747860",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "196200,898000,198800,900400",
+    "RES": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:M1_1m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/M1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_M1_1m_bic_gpu",
+    "STORM": "aug2023b",
+    "HOURS": "18",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "/home/mgeldokla/scratch/finegrid/M1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "LF_BUILDINGS": "hf:buildings/M1_buildings_massgis.json",
+    "LF_BUILDING_ROOF": "flat",
+    "LF_BUILDING_ROAD_M": "2",
+    "LF_INLETS": "1",
+    "LF_EXE": "/home/mgeldokla/scratch/lisflood_sinkcount/build_cuda/lisflood",
+    "LF_EXE_CUDA": "1",
+    "LF_DRAIN_ALLOW_CUDA": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100",
+    "time": "12:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "sinkcount_build"
+   ],
+   "at": "2026-12-10T12:25:15Z",
+   "error": null
+  },
+  "fg_M1_1m_bic_gpu_post": {
+   "status": "submitted",
+   "slurm_id": "2747861",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "196200,898000,198800,900400",
+    "RES": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:M1_1m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/M1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_M1_1m_bic_gpu",
+    "STORM": "aug2023b",
+    "HOURS": "18",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "/home/mgeldokla/scratch/finegrid/M1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "LF_BUILDINGS": "hf:buildings/M1_buildings_massgis.json",
+    "LF_BUILDING_ROOF": "flat",
+    "LF_BUILDING_ROAD_M": "2",
+    "LF_INLETS": "1",
+    "LF_EXE": "/home/mgeldokla/scratch/lisflood_sinkcount/build_cuda/lisflood",
+    "LF_EXE_CUDA": "1",
+    "LF_DRAIN_ALLOW_CUDA": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "06:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "fg_M1_1m_bic_gpu_solve"
+   ],
+   "at": "2026-12-10T12:25:15Z",
+   "error": null
+  },
+  "fg_M1_sinkcheck_bic": {
+   "status": "submitted",
+   "slurm_id": "2747862",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "sinkcheck",
+    "BOXES": "M1",
+    "STORM": "aug2023b",
+    "NAMES": "fg_M1_2m_bic_cpu,fg_M1_2m_bic_gpu"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [
+    "fg_M1_2m_bic_cpu",
+    "fg_M1_2m_bic_gpu_post"
+   ],
+   "at": "2026-12-10T12:25:15Z",
+   "error": null
+  },
+  "fg_M1_readout_bic1": {
+   "status": "submitted",
+   "slurm_id": "2747863",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "readout",
+    "BOXES": "M1",
+    "STORM": "aug2023b",
+    "NAMES": "fg_M1_1m_bi2,fg_M1_1m_bic_gpu",
+    "TAG": "bic1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [
+    "fg_M1_1m_bic_gpu_post"
+   ],
+   "at": "2026-12-10T12:25:15Z",
+   "error": null
+  },
+  "raincheck_M1_bic": {
+   "status": "submitted",
+   "slurm_id": "2747864",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "raincheck",
+    "BOXES": "M1",
+    "STORM": "aug2023b",
+    "NAMES": "fg_M1_1m_bi2,fg_M1_2m_bic_cpu,fg_M1_2m_bic_gpu,fg_M1_1m_bic_gpu",
+    "TAG": "bic"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [
+    "fg_M1_2m_bic_cpu",
+    "fg_M1_2m_bic_gpu_post",
+    "fg_M1_1m_bic_gpu_post"
+   ],
+   "at": "2026-12-10T12:25:15Z",
+   "error": null
+  },
+  "diag_rr_fail1": {
+   "status": "submitted",
+   "slurm_id": "2747865",
+   "kind": "diag",
+   "env": {
+    "JOBS": "2746474,2746512,2746467",
+    "LOGS": "roadflood_2746474.out",
+    "TAIL": "80"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-10T12:25:15Z",
    "error": null
   }
  },
- "updated": "2026-12-10T11:55:06Z",
+ "updated": "2026-12-10T12:25:15Z",
  "paused": false
 }
