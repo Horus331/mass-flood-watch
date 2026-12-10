@@ -167,3 +167,13 @@ removed volume (counters at the last common mass time) agrees within 1 %, the me
 of closures are the same. Reported only, not part of the rule: M1 at 1 m on the GPU counter build (`fg_M1_1m_bic_gpu`) against the clean
 CPU run `fg_M1_1m_bi2` (solve time, |Δd|, same closures). If the rule passes, moving inlet runs to the GPU goes to Mo before any
 production run uses it.
+
+### Amendment 2, step 3 re-check result (10 Dec 2026, 09:10 ET): GPU still not used for inlet runs
+
+`docs/proto/turing/finegrid/M1_sinkcheck.json` (`fg_M1_2m_bic_cpu` vs `fg_M1_2m_bic_gpu`, counter builds, buildings + inlets): median
+road-point |Δd| 0.0 cm (p90 0.1 cm; wet points 0.4 / 1.5 cm), same closures 100 %, but **removed volume 11,783 m³ (CPU) vs 12,208 m³ (GPU) at
+t = 64,800 s: 3.6 % apart, over the 1 % bar.** By the rule all three must hold, so inlet runs stay on the CPU build. Solve time 2,390 s (CPU,
+16 cores) vs 149 s (A100). Both counters passed the closed-box probe, so the gap is in how the two solvers apply the sink during a storm
+(source order: the CPU solver applies it after the flux step and before that step's rain, `iterateq.cpp`; the patched GPU kernel after
+that step's rain and before the time-step update, so it acts on deeper water with the previous step's dt), not in the counting. Not tuned;
+no new GPU variant is tested against this rule without a new note.
