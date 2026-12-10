@@ -37462,6 +37462,124 @@
     "mem": "160G",
     "exclude": "gpu-4-11,compute-3-01"
    }
+  },
+  {
+   "id": "recal1_h2_rr_solve",
+   "kind": "run_plan_display",
+   "env": {
+    "PLAN": "proto/turing/plans/recal1_h2.json",
+    "PIN": "75f5c1389a228925186ecdff2876d6a501652a9c",
+    "IDXS": "27,28,29,33,34,36,37",
+    "PER": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-6%6",
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G",
+    "exclude": "gpu-4-11,compute-3-01"
+   }
+  },
+  {
+   "id": "recal1_h2_rr_post",
+   "kind": "run_plan_display",
+   "env": {
+    "PLAN": "proto/turing/plans/recal1_h2.json",
+    "PIN": "75f5c1389a228925186ecdff2876d6a501652a9c",
+    "IDXS": "27,28,29,33,34,36,37",
+    "PER": "1",
+    "STAGE": "post"
+   },
+   "after": [
+    "recal1_h2_rr_solve"
+   ],
+   "sbatch": {
+    "array": "0-6%6",
+    "partition": "short",
+    "time": "03:00:00",
+    "mem": "96G",
+    "exclude": "gpu-4-11,compute-3-01"
+   }
+  },
+  {
+   "id": "recal1_h2_rr_score",
+   "kind": "score_plan",
+   "env": {
+    "PLAN": "proto/turing/plans/recal1_h2.json",
+    "PIN": "75f5c1389a228925186ecdff2876d6a501652a9c",
+    "IDXS": "27,28,29,33,34,36,37"
+   },
+   "after": [
+    "recal1_h2_rr_post"
+   ],
+   "sbatch": {
+    "partition": "short",
+    "time": "06:00:00",
+    "mem": "96G",
+    "exclude": "gpu-4-11,compute-3-01"
+   }
+  },
+  {
+   "id": "band_n5_rr_solve",
+   "kind": "run_plan_display",
+   "env": {
+    "PLAN": "proto/turing/plans/band_n5.json",
+    "PIN": "75f5c1389a228925186ecdff2876d6a501652a9c",
+    "IDXS": "36,37",
+    "PER": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-1%6",
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G",
+    "exclude": "gpu-4-11,compute-3-01"
+   }
+  },
+  {
+   "id": "band_n5_rr_post",
+   "kind": "run_plan_display",
+   "env": {
+    "PLAN": "proto/turing/plans/band_n5.json",
+    "PIN": "75f5c1389a228925186ecdff2876d6a501652a9c",
+    "IDXS": "36,37",
+    "PER": "1",
+    "STAGE": "post"
+   },
+   "after": [
+    "band_n5_rr_solve"
+   ],
+   "sbatch": {
+    "array": "0-1%6",
+    "partition": "short",
+    "time": "03:00:00",
+    "mem": "96G",
+    "exclude": "gpu-4-11,compute-3-01"
+   }
+  },
+  {
+   "id": "band_n5_rr_score",
+   "kind": "score_plan",
+   "env": {
+    "PLAN": "proto/turing/plans/band_n5.json",
+    "PIN": "75f5c1389a228925186ecdff2876d6a501652a9c",
+    "IDXS": "36,37"
+   },
+   "after": [
+    "band_n5_rr_post"
+   ],
+   "sbatch": {
+    "partition": "short",
+    "time": "06:00:00",
+    "mem": "96G",
+    "exclude": "gpu-4-11,compute-3-01"
+   }
   }
  ],
  "cancel": [
