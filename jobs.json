@@ -38192,6 +38192,30 @@
     "time": "00:30:00",
     "exclude": "gpu-4-11,compute-3-01"
    }
+  },
+  {
+   "id": "recal1_h2_rr_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/recal1_h2.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   }
+  },
+  {
+   "id": "band_n5_rr_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/band_n5.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   }
   }
  ],
  "cancel": [
