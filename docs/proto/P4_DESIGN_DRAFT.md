@@ -63,6 +63,6 @@ A per-mechanism table: what each group changed in S, F and depth, and why it was
   books no sink):** M1 (6.2 km², 18 h storm) 2.6 h; W1 (5.8 km², 18 h) 14.1 h; L1/L2 (36 h storm) > 14 h, still solving. Without
   inlets on the A100 the same 1 m boxes solved in 0.3–1.0 h (5 Dec).
 - **Consequence for open question 1:** a whole-District 1 m run is out of reach (~7 billion cells), so held-out at 1 m means one
-  nested box per held-out site cluster. With 29 (H1) + 98 (H2) sites and ~3–15 CPU-hours per box-storm, H1 alone is ~100–400
-  CPU-hours; H2 roughly 4× that. Options to decide before freezing: (i) H1 only at 1 m, H2 at the deployed 20 m as now;
+  nested box per held-out site cluster. With 29 (H1) + 98 (H2) sites and ~3–15 h per box-storm job (16 cores each), H1 alone is ~100–400
+  job-hours; H2 roughly 4× that (Turing allows many such CPU jobs at once). Options to decide before freezing: (i) H1 only at 1 m, H2 at the deployed 20 m as now;
   (ii) both at 1 m with clusters merged into fewer, larger boxes; (iii) inlets on the GPU once a sink-booking build exists.
