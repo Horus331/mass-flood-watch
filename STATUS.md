@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-10T12:25:15Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-10T12:55:29Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1372,13 +1372,65 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | shot_W1_d20b | finegrid | completed | 2747562 | 1 / 0 | 2026-12-10T11:55:06Z | 2026-12-10T12:25:14Z |  |
 | shot_W1_n20b | finegrid | completed | 2747563 | 1 / 0 | 2026-12-10T11:55:06Z | 2026-12-10T12:25:14Z |  |
 | diag_cuda_src1 | diag | completed | 2747564 | 1 / 0 | 2026-12-10T11:55:06Z | 2026-12-10T12:25:14Z |  |
-| sinkcount_build | build_sinkcount | submitted | 2747856 |  /  | 2026-12-10T12:25:15Z |  |  |
-| fg_M1_2m_bic_cpu | run_storm | submitted | 2747857 |  /  | 2026-12-10T12:25:15Z |  |  |
-| fg_M1_2m_bic_gpu_solve | run_storm | submitted | 2747858 |  /  | 2026-12-10T12:25:15Z |  |  |
-| fg_M1_2m_bic_gpu_post | run_storm | submitted | 2747859 |  /  | 2026-12-10T12:25:15Z |  |  |
-| fg_M1_1m_bic_gpu_solve | run_storm | submitted | 2747860 |  /  | 2026-12-10T12:25:15Z |  |  |
-| fg_M1_1m_bic_gpu_post | run_storm | submitted | 2747861 |  /  | 2026-12-10T12:25:15Z |  |  |
-| fg_M1_sinkcheck_bic | finegrid | submitted | 2747862 |  /  | 2026-12-10T12:25:15Z |  |  |
-| fg_M1_readout_bic1 | finegrid | submitted | 2747863 |  /  | 2026-12-10T12:25:15Z |  |  |
-| raincheck_M1_bic | finegrid | submitted | 2747864 |  /  | 2026-12-10T12:25:15Z |  |  |
-| diag_rr_fail1 | diag | submitted | 2747865 |  /  | 2026-12-10T12:25:15Z |  |  |
+| sinkcount_build | build_sinkcount | completed | 2747856 | 1 / 0 | 2026-12-10T12:25:15Z | 2026-12-10T12:55:28Z |  |
+| fg_M1_2m_bic_cpu | run_storm | running | 2747857 | 0 / 0 | 2026-12-10T12:25:15Z |  |  |
+| fg_M1_2m_bic_gpu_solve | run_storm | completed | 2747858 | 1 / 0 | 2026-12-10T12:25:15Z | 2026-12-10T12:55:28Z |  |
+| fg_M1_2m_bic_gpu_post | run_storm | completed | 2747859 | 1 / 0 | 2026-12-10T12:25:15Z | 2026-12-10T12:55:28Z |  |
+| fg_M1_1m_bic_gpu_solve | run_storm | completed | 2747860 | 1 / 0 | 2026-12-10T12:25:15Z | 2026-12-10T12:55:28Z |  |
+| fg_M1_1m_bic_gpu_post | run_storm | running | 2747861 | 0 / 0 | 2026-12-10T12:25:15Z |  |  |
+| fg_M1_sinkcheck_bic | finegrid | pending | 2747862 | 0 / 0 | 2026-12-10T12:25:15Z |  |  |
+| fg_M1_readout_bic1 | finegrid | pending | 2747863 | 0 / 0 | 2026-12-10T12:25:15Z |  |  |
+| raincheck_M1_bic | finegrid | pending | 2747864 | 0 / 0 | 2026-12-10T12:25:15Z |  |  |
+| diag_rr_fail1 | diag | completed | 2747865 | 1 / 0 | 2026-12-10T12:25:15Z | 2026-12-10T12:55:28Z |  |
+| dm_aug2023_d1q_rr2_solve | run_storm | submitted | 2748281 |  /  | 2026-12-10T12:55:29Z |  |  |
+| dm_aug2023_d1q_rr2_post | run_storm | submitted | 2748282 |  /  | 2026-12-10T12:55:29Z |  |  |
+| dm_aug2023b_d1q_rr2_solve | run_storm | submitted | 2748283 |  /  | 2026-12-10T12:55:29Z |  |  |
+| dm_aug2023b_d1q_rr2_post | run_storm | submitted | 2748284 |  /  | 2026-12-10T12:55:29Z |  |  |
+| dm_jul2021_xv2_rr2_solve | run_storm | submitted | 2748285 |  /  | 2026-12-10T12:55:29Z |  |  |
+| dm_jul2021_xv2_rr2_post | run_storm | submitted | 2748286 |  /  | 2026-12-10T12:55:29Z |  |  |
+| dm_sep2022_imp_rr2_solve | run_storm | submitted | 2748287 |  /  | 2026-12-10T12:55:29Z |  |  |
+| dm_sep2022_imp_rr2_post | run_storm | submitted | 2748288 |  /  | 2026-12-10T12:55:29Z |  |  |
+| dm_sep2023_d1q_rr2_solve | run_storm | submitted | 2748289 |  /  | 2026-12-10T12:55:29Z |  |  |
+| dm_sep2023_d1q_rr2_post | run_storm | submitted | 2748290 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_jul2021_x1_cn96_i38_c_rr2_solve | run_storm | submitted | 2748291 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_jul2021_x1_cn96_i38_c_rr2_post | run_storm | submitted | 2748292 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_jul2023_x1_cn96_i38_c_rr2_solve | run_storm | submitted | 2748293 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_jul2023_x1_cn96_i38_c_rr2_post | run_storm | submitted | 2748294 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_sep2021_x1_cn88_i20_n_rr2_solve | run_storm | submitted | 2748295 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_sep2021_x1_cn88_i20_n_rr2_post | run_storm | submitted | 2748296 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_sep2021_x1_cn96_i38_c_rr2_solve | run_storm | submitted | 2748297 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_sep2021_x1_cn96_i38_c_rr2_post | run_storm | submitted | 2748298 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_sep2022_x1_cn88_i20_n_rr2_solve | run_storm | submitted | 2748299 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_sep2022_x1_cn88_i20_n_rr2_post | run_storm | submitted | 2748300 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_sep2022_x1_cn96_i38_c_rr2_solve | run_storm | submitted | 2748301 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_sep2022_x1_cn96_i38_c_rr2_post | run_storm | submitted | 2748302 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_aug2021_x1_cn100_i13_n_rr2_solve | run_storm | submitted | 2748303 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_aug2021_x1_cn100_i13_n_rr2_post | run_storm | submitted | 2748304 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_aug2021_x1_cn100_i38_c_rr2_solve | run_storm | submitted | 2748305 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_aug2021_x1_cn100_i38_c_rr2_post | run_storm | submitted | 2748306 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_aug2021_x1_cn100_i38_n_rr2_solve | run_storm | submitted | 2748307 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_aug2021_x1_cn100_i38_n_rr2_post | run_storm | submitted | 2748308 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_aug2021_x1_cn80_i38_c_rr2_solve | run_storm | submitted | 2748309 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_aug2021_x1_cn80_i38_c_rr2_post | run_storm | submitted | 2748310 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_aug2021_x1_cn84_i20_c_rr2_solve | run_storm | submitted | 2748311 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_aug2021_x1_cn84_i20_c_rr2_post | run_storm | submitted | 2748312 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_aug2021_x1_cn84_i20_n_rr2_solve | run_storm | submitted | 2748313 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_aug2021_x1_cn84_i20_n_rr2_post | run_storm | submitted | 2748314 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_aug2021_x1_cn84_i38_n_rr2_solve | run_storm | submitted | 2748315 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_aug2021_x1_cn84_i38_n_rr2_post | run_storm | submitted | 2748316 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_aug2021_x1_cn88_i13_n_rr2_solve | run_storm | submitted | 2748317 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_aug2021_x1_cn88_i13_n_rr2_post | run_storm | submitted | 2748318 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_aug2021_x1_cn92_i20_c_rr2_solve | run_storm | submitted | 2748319 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_aug2021_x1_cn92_i20_c_rr2_post | run_storm | submitted | 2748320 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_aug2021_x2_cn100_i38_n_rr2_solve | run_storm | submitted | 2748321 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_aug2021_x2_cn100_i38_n_rr2_post | run_storm | submitted | 2748322 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_aug2021_x2_cn80_i13_c_rr2_solve | run_storm | submitted | 2748323 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_aug2021_x2_cn80_i13_c_rr2_post | run_storm | submitted | 2748324 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_aug2021_x2_cn80_i13_n_rr2_solve | run_storm | submitted | 2748325 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_aug2021_x2_cn80_i13_n_rr2_post | run_storm | submitted | 2748326 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_aug2021_x2_cn80_i20_n_rr2_solve | run_storm | submitted | 2748327 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_aug2021_x2_cn80_i20_n_rr2_post | run_storm | submitted | 2748328 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_aug2021_x2_cn80_i38_n_rr2_solve | run_storm | submitted | 2748329 |  /  | 2026-12-10T12:55:29Z |  |  |
+| rc_aug2021_x2_cn80_i38_n_rr2_post | run_storm | submitted | 2748330 |  /  | 2026-12-10T12:55:29Z |  |  |
+| shot_W1_bare_bld | finegrid | submitted | 2748331 |  /  | 2026-12-10T12:55:29Z |  |  |
+| shot_W1_bld_bi | finegrid | submitted | 2748332 |  /  | 2026-12-10T12:55:29Z |  |  |
