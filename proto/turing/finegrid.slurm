@@ -84,5 +84,10 @@ case "${STEP:-}" in
     B=${BOXES%%,*}
     python proto/finegrid_raincheck.py --storm $STORM --names $NAMES ${SRC:+--source $SRC} --out results/finegrid/${B}_raincheck${TAG:+_$TAG}.json
     PUBLISH_SLIM=1 bash proto/turing/publish.sh finegrid || true ;;
-  *) echo "STEP must be inflows, readout, depthobs, diag05, sinkcheck, bldcheck, blddiag, p2check or raincheck"; exit 2 ;;
+  shot)   # side-by-side picture, coarse vs fine run, one street at one moment (work board shot-20m-vs-1m, reporting only); NAMES=coarse,fine
+    [[ "${NAMES:-}" =~ ^[A-Za-z0-9_]+,[A-Za-z0-9_]+$ ]] || { echo "NAMES: coarse,fine"; exit 2; }
+    B=${BOXES%%,*}; C=${NAMES%%,*}; F=${NAMES##*,}
+    python proto/shot_grid_compare.py --box $B --storm $STORM --coarse $C --fine $F ${SEG:+--seg $SEG} --out results/shot_${B}${TAG:+_$TAG}/shot.png
+    bash proto/turing/publish.sh shot_${B}${TAG:+_$TAG} || true ;;   # own folder (PNG + JSON); never the shared finegrid folder
+  *) echo "STEP must be inflows, readout, depthobs, diag05, sinkcheck, bldcheck, blddiag, p2check, raincheck or shot"; exit 2 ;;
 esac
