@@ -36729,6 +36729,17 @@
     "fg_W1_2m_bldc",
     "fg_W1_2m_bldg_post"
    ]
+  },
+  {
+   "id": "diag_slots1",
+   "kind": "diag",
+   "env": {
+    "TAIL": "20"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   }
   }
  ],
  "cancel": [
