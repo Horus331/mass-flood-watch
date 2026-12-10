@@ -34558,6 +34558,18 @@
     "partition": "short",
     "time": "00:40:00"
    }
+  },
+  {
+   "id": "diag_cuda_src1",
+   "kind": "diag",
+   "env": {
+    "WLOGS": "src/cuda/acc/cuda_acc_simulate.cu,src/cuda/stats.cu,src/cuda/stats.cuh",
+    "TAIL": "400"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   }
   }
  ],
  "cancel": [
