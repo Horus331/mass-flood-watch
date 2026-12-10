@@ -149,3 +149,21 @@ Mo's yes (work board `grid-1m`, 10 Dec 05:10 / 05:33 ET):** both are rerun at 1 
 rain check. The decision rule (§5 bars, 2 m must pass against 1 m in every box) is unchanged, and the working grid is already decided at 1 m
 by W1 (2→1 m 94.8 % same closures), so these runs cannot change the decision; they complete the table. Timing note: the two runs were
 queued at 05:38 ET, twelve minutes before this note was written; no output existed at either time.
+
+### Amendment 2, step 3 re-check (10 Dec 2026, 07:10 ET; before any run of it): a counter for the water the sink removes
+
+The 8 Dec check failed only because the removed-volume condition could not be formed: the CUDA `.mass` file books neither rain nor the
+sink (`cuda/stats.cpp` writes 0 in that column). Both solvers now count it themselves (opt-in `LF_PATCH_SINK_COUNT=1`,
+`w9_lisflood.patch_sink_count`, built only by `proto/turing/build_sinkcount.slurm` into `~/scratch/lisflood_sinkcount/`; production builds
+untouched): every mass interval each writes the cumulative m³ removed to `mfw_sink.txt` (CPU: `InfilTotalLoss`, which is the sink alone
+with solver infiltration off under `LF_PARITY=1`; CUDA: an atomic sum in the sink kernel). The CUDA kernel also takes the CPU solver's
+condition for draining a cell (depth above `DepthThresh`, as `FPInfiltration`), so both solvers apply the same rule. Both builds must pass
+the closed-box probe (water removed within 5 %, counter within 1 % of the water the probe lost; the CPU counter was checked locally
+before this note: 19,200 m³ counted, 19,200 m³ lost).
+
+**Run and rule (unchanged from step 3):** M1 at 2 m with buildings (Amendment 3: flat roofs, 2 m road strips) + inlets, once on each
+counter build (`fg_M1_2m_bic_cpu`, `fg_M1_2m_bic_gpu`), then `finegrid STEP=sinkcheck`: the GPU build is used for inlet runs only if the
+removed volume (counters at the last common mass time) agrees within 1 %, the median |Δd| at the fixed road points is ≤ 1 cm and ≥ 99 %
+of closures are the same. Reported only, not part of the rule: M1 at 1 m on the GPU counter build (`fg_M1_1m_bic_gpu`) against the clean
+CPU run `fg_M1_1m_bi2` (solve time, |Δd|, same closures). If the rule passes, moving inlet runs to the GPU goes to Mo before any
+production run uses it.

@@ -389,6 +389,16 @@
     "gres",
     "constraint"
    ]
+  },
+  "build_sinkcount": {
+   "script": "proto/turing/build_sinkcount.slurm",
+   "env": [],
+   "sbatch": [
+    "partition",
+    "time",
+    "gres",
+    "constraint"
+   ]
   }
  },
  "retired": {

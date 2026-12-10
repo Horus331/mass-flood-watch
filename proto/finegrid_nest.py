@@ -194,6 +194,21 @@ def mass_removed(mass_path, rain_gross):
                 booked_m3=None if rain_gross is None else round(rain_gross - rain_net), samples=int(len(t)))
 
 
+def sink_counter(run_out):
+    """mfw_sink.txt (LF_PATCH_SINK_COUNT builds, w9_lisflood.patch_sink_count): cumulative m3 removed by the inlet sink at each mass time.
+    The file sits in the solver's working folder (run_out or its parent).  None if absent; the CPU file is used only with solver
+    infiltration off (infilrate=0, LF_PARITY=1), when InfilTotalLoss is the sink alone."""
+    for d in (run_out, os.path.dirname(run_out.rstrip('/'))):
+        f = os.path.join(d, 'mfw_sink.txt')
+        if not os.path.exists(f): continue
+        L = [l.split() for l in open(f) if l.strip()]; hdr = ' '.join(L[0])
+        if 'infilrate=' in hdr and float(hdr.split('infilrate=')[1].split()[0]) != 0: return None
+        a = np.array([[float(x) for x in r[:2]] for r in L[1:] if len(r) >= 2])
+        if not len(a): return None
+        return dict(file=f, header=hdr, t=a[:, 0].tolist(), v=a[:, 1].tolist(), final_m3=round(float(a[-1, 1])))
+    return None
+
+
 def sinkcheck(box, storm, cpu, gpu, out, results='results', work=None):
     """PREREG Amendment 2 step 3: the same run (buildings + inlets) on the CPU build and on the patched GPU build.  The GPU build is used
     for inlet runs only if all three hold: removed volume within 1 %, median |dd| <= 1 cm on the fixed road points, >= 99 % same closures."""
@@ -202,6 +217,11 @@ def sinkcheck(box, storm, cpu, gpu, out, results='results', work=None):
     R = readout(box, [(cpu, od(cpu), os.path.join(results, cpu, 'seg.json')), (gpu, od(gpu), os.path.join(results, gpu, 'seg.json'))], out)
     Mg = mass_removed(os.path.join(od(gpu), 'lisflood.mass'), None); Mc = mass_removed(os.path.join(od(cpu), 'lisflood.mass'), Mg['rain_column_m3'])
     Mg = mass_removed(os.path.join(od(gpu), 'lisflood.mass'), Mg['rain_column_m3'])
+    Cc, Cg = sink_counter(od(cpu)), sink_counter(od(gpu))
+    if Cc and Cg:   # LF_PATCH_SINK_COUNT builds: each solver's own count of the water the sink removed, at the last common mass time
+        Mc = dict(Mc, counter=Cc); Mg = dict(Mg, counter=Cg)
+        t = min(Cc['t'][-1], Cg['t'][-1]); vc = float(np.interp(t, Cc['t'], Cc['v'])); vg = float(np.interp(t, Cg['t'], Cg['v']))
+        Mc['removed_m3'], Mg['removed_m3'] = round(vc), round(vg); Mc['removed_source'] = Mg['removed_source'] = f'mfw_sink.txt at t = {t:.0f} s'
     P = R['pairs'][0]; dv = abs(Mg['removed_m3'] - Mc['removed_m3']) / max(abs(Mc['removed_m3']), 1.0)
     chk = dict(volume_rel_diff=round(dv, 4), volume_ok=bool(dv <= 0.01),
                depth_ok=bool(P['median_abs_dd_cm'] is not None and P['median_abs_dd_cm'] <= 1.0),

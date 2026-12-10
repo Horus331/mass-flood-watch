@@ -553,6 +553,7 @@ def patch_source(src):
         if t2 != t: open(p, 'w').write(t2); n += 1
     if n: log(f'patched sync() -> lfp_cuda_sync() in {n} CUDA source files')
     patch_drain_sink(src)
+    if os.environ.get('LF_PATCH_SINK_COUNT', '0') == '1': patch_sink_count(src)
 
 
 # Storm-drain sink (sim/colab/lf_drains.py, LF_DRAINS / LF_DRAIN_DESIGN).  LISFLOOD-FP 8.2 reads 'infilfile' (ESRI ascii, mm/h) into
@@ -602,6 +603,61 @@ CUDA_STEP_ANCHOR = '\t\tstats_collector.zero_instantaneous_mass(); \n\n\t\tdynam
 CUDA_STEP = '\t\tif (d_mfw_sink != nullptr) mfw_drain_sink_ACC << <grid_size, CUDA_BLOCK_SIZE >> > (d_DEM, d_U.H, d_mfw_sink);   // mfw-drains\n\n'
 
 
+# Sink volume counter (opt-in LF_PATCH_SINK_COUNT=1, build_sinkcount.slurm only; production builds never set it).  PREREG Amendment 2 step 3
+# needs the water the inlet sink removed on both solvers; the CUDA .mass file books neither rain nor the sink (cuda/stats.cpp writes 0), so
+# both builds write it themselves to mfw_sink.txt in the run folder at every mass interval: CPU = InfilTotalLoss (all sink when the solver
+# infiltration is off, LF_PARITY=1), CUDA = an atomic sum in the sink kernel.  The kernel then also skips cells at or below DepthThresh,
+# as CPU FPInfiltration does.  Output-neutral otherwise (writes a file, no change to the water).
+COUNT_MARK = 'mfw-sinkcount'
+COUNT_CUDA = [
+    ('NUMERIC_TYPE* H, NUMERIC_TYPE* sink)\n{', 'NUMERIC_TYPE* H, NUMERIC_TYPE* sink, double* removed)   // mfw-sinkcount\n{'),
+    ('if (r > C(0.0) && H[p] > C(0.0)) { NUMERIC_TYPE h = H[p] - r * lis::cuda::dt; H[p] = h > C(0.0) ? h : C(0.0); }',
+     'if (r > C(0.0) && H[p] > lis::cuda::solver_params.DepthThresh) { NUMERIC_TYPE d = r * lis::cuda::dt; if (d > H[p]) d = H[p]; H[p] -= d; '
+     'if (removed != nullptr) atomicAdd(removed, (double)d); }'),
+    ('\tNUMERIC_TYPE* d_mfw_sink = nullptr;   // mfw-drains: per-cell sink raster (infilfile, mm/h -> m/s)\n',
+     '\tNUMERIC_TYPE* d_mfw_sink = nullptr;   // mfw-drains: per-cell sink raster (infilfile, mm/h -> m/s)\n'
+     '\tdouble* d_mfw_removed = nullptr; FILE* mfw_fp = nullptr; double mfw_removed_h = 0.0;   // mfw-sinkcount\n'),
+    ('\t\tGhostRaster::copy_H(d_mfw_sink, mfw_sink, geometry);\n',
+     '\t\tGhostRaster::copy_H(d_mfw_sink, mfw_sink, geometry);\n'
+     '\t\tcudaMalloc((void**)&d_mfw_removed, sizeof(double)); cudaMemset(d_mfw_removed, 0, sizeof(double));   // mfw-sinkcount\n'
+     '\t\tmfw_fp = fopen("mfw_sink.txt", "w"); if (mfw_fp) fprintf(mfw_fp, "time removed_m3 solver=cuda\\n");\n'),
+    ('(d_DEM, d_U.H, d_mfw_sink);', '(d_DEM, d_U.H, d_mfw_sink, d_mfw_removed);'),
+    ('\t\t\tstats.write(Stats_Entry);\n',
+     '\t\t\tstats.write(Stats_Entry);\n'
+     '\t\t\tif (d_mfw_removed != nullptr && mfw_fp != nullptr) { cudaMemcpy(&mfw_removed_h, d_mfw_removed, sizeof(double), cudaMemcpyDeviceToHost); '
+     'fprintf(mfw_fp, "%.3f %.6f\\n", (double)solver.t, mfw_removed_h * (double)geometry.dx * (double)geometry.dy); fflush(mfw_fp); }   // mfw-sinkcount\n'),
+]
+COUNT_CPU = ('\t\t\tParptr->InfilLoss = Parptr->InfilTotalLoss;\n',
+             '\t\t\t{ static FILE* mfw_fp = NULL;   /* mfw-sinkcount */\n'
+             '\t\t\t  if (Arrptr->dist_infiltration != NULL) { if (!mfw_fp) { mfw_fp = fopen("mfw_sink.txt", "w"); if (mfw_fp) fprintf(mfw_fp, "time removed_m3 solver=cpu infilrate=%g\\n", (double)Parptr->InfilRate); }\n'
+             '\t\t\t    if (mfw_fp) { fprintf(mfw_fp, "%.3f %.6f\\n", (double)Solverptr->t, (double)Parptr->InfilTotalLoss); fflush(mfw_fp); } } }\n'
+             '\t\t\tParptr->InfilLoss = Parptr->InfilTotalLoss;\n')
+
+
+def patch_sink_count(src):
+    """LF_PATCH_SINK_COUNT=1 (after patch_drain_sink): the counter above in iterateq.cpp (CPU) and, if the CUDA sink patch is present, in
+    cuda_acc_simulate.cu.  Returns {'cpu': bool, 'cuda': bool} = counter present.  Refuses a partial CUDA patch (all anchors or none)."""
+    out = dict(cpu=False, cuda=False)
+    def rd(p):
+        raw = open(p, newline='', errors='replace').read(); return raw.replace('\r\n', '\n'), '\r\n' in raw
+    def wr(p, t, crlf): open(p, 'w', newline='').write(t.replace('\n', '\r\n') if crlf else t)
+    p = f'{src}/iterateq.cpp'
+    if os.path.exists(p):
+        t, crlf = rd(p)
+        if COUNT_MARK not in t and t.count(COUNT_CPU[0]) == 1: t = t.replace(COUNT_CPU[0], COUNT_CPU[1], 1); wr(p, t, crlf); log('patched iterateq.cpp: sink volume counter (mfw-sinkcount)')
+        out['cpu'] = COUNT_MARK in t
+    p = f'{src}/cuda/acc/cuda_acc_simulate.cu'
+    if os.path.exists(p):
+        t, crlf = rd(p)
+        if COUNT_MARK not in t and DRAIN_MARK in t:
+            if all(t.count(a) == 1 for a, _ in COUNT_CUDA):
+                for a, b in COUNT_CUDA: t = t.replace(a, b, 1)
+                wr(p, t, crlf); log('patched cuda_acc_simulate.cu: sink volume counter (mfw-sinkcount)')
+            else: log('sink counter: CUDA anchors missing, not patched:', [a[:40] for a, _ in COUNT_CUDA if t.count(a) != 1])
+        out['cuda'] = COUNT_MARK in t
+    return out
+
+
 def patch_drain_sink(src, cuda=None):
     """Idempotent source patch for the storm-drain sink (see the comment above).  Returns {'cpu': bool, 'cuda': bool} = patch present."""
     cuda = os.environ.get('LF_PATCH_CUDA_SINK', '0') == '1' if cuda is None else cuda; out = dict(cpu=False, cuda=False)
@@ -637,6 +693,10 @@ def probe_sink(exe, cuda, rate_mmh=360.0, h0=0.1, sim_s=600):
     expect = rate_mmh / 3.6e6 * sim_s
     out = dict(volume_ratio=round(float((h0 - h.mean()) / (0.5 * expect)), 3), west_minus_east_m=round(float(h[:, n // 2:].mean() - h[:, :n // 2].mean()), 5),
                expect_west_m=round(expect, 5))
+    cf = f'{wd}/mfw_sink.txt'
+    if os.path.exists(cf):   # LF_PATCH_SINK_COUNT builds: the solver's own count of removed water vs the depth the probe lost
+        L = [l.split() for l in open(cf)][1:]
+        if L: rem = float(L[-1][1]); out['counter_m3'] = round(rem, 3); out['counter_ratio'] = round(float(rem) / float(max((h0 - h.mean()) * n * n * 100.0 ** 2, 1e-9)), 4)
     mp = glob.glob(f'{wd}/results/p.mass')
     if mp: out['mass_last'] = open(mp[0]).read().strip().split('\n')[-1]
     shutil.rmtree(wd, ignore_errors=True); log('sink probe:', out); return out
