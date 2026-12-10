@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-10T18:27:54Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-10T18:58:00Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1469,9 +1469,9 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | rc_aug2021_x1_cn84_i38_n_rr3_post | run_storm | pending | 2752398 | 0 / 0 | 2026-12-10T17:27:29Z |  |  |
 | rc_aug2021_x1_cn88_i13_n_rr3_solve | run_storm | pending | 2752399 | 0 / 0 | 2026-12-10T17:27:29Z |  |  |
 | rc_aug2021_x1_cn88_i13_n_rr3_post | run_storm | pending | 2752400 | 0 / 0 | 2026-12-10T17:27:29Z |  |  |
-| recal1_h2_rr_solve | run_plan_display | submitted | 2752962 |  /  | 2026-12-10T18:27:54Z |  |  |
-| recal1_h2_rr_post | run_plan_display | submitted | 2752963 |  /  | 2026-12-10T18:27:54Z |  |  |
-| recal1_h2_rr_score | score_plan | submitted | 2752964 |  /  | 2026-12-10T18:27:54Z |  |  |
-| band_n5_rr_solve | run_plan_display | submitted | 2752965 |  /  | 2026-12-10T18:27:54Z |  |  |
-| band_n5_rr_post | run_plan_display | submitted | 2752966 |  /  | 2026-12-10T18:27:54Z |  |  |
-| band_n5_rr_score | score_plan | submitted | 2752967 |  /  | 2026-12-10T18:27:54Z |  |  |
+| recal1_h2_rr_solve | run_plan_display | pending | 2752962 | 0 / 0 | 2026-12-10T18:27:54Z |  |  |
+| recal1_h2_rr_post | run_plan_display | pending | 2752963 | 0 / 0 | 2026-12-10T18:27:54Z |  |  |
+| recal1_h2_rr_score | score_plan | pending | 2752964 | 0 / 0 | 2026-12-10T18:27:54Z |  |  |
+| band_n5_rr_solve | run_plan_display | pending | 2752965 | 0 / 0 | 2026-12-10T18:27:54Z |  |  |
+| band_n5_rr_post | run_plan_display | pending | 2752966 | 0 / 0 | 2026-12-10T18:27:54Z |  |  |
+| band_n5_rr_score | score_plan | pending | 2752967 | 0 / 0 | 2026-12-10T18:27:54Z |  |  |
