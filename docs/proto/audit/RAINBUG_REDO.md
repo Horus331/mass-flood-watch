@@ -90,3 +90,13 @@ changed at the precision stored).
 Not explained by the rain fault: the 4 Dec "rerun not bit-identical" finding (`dm_sep2021_d1q` 335 closed segments vs 354 in the
 published run and in a second rerun). All three runs pass the rain check (same hourly rain), so that difference has another cause
 (still open).
+
+## Correction (10 Dec 2026, 17:45 ET): band runs were right; H2 reruns had not run
+
+With the AMC-NWM folders for sep2018m now found by the check (six runs instead of four), the median for sep2018m is 56.20 mm and
+`band_dry_sep2018m` / `band_wet_sep2018m` agree with it: **the band test's own dry and wet runs used the right rain.** The band test is
+still affected through its "normal" arm, which is the H2 deployed runs (`rc1h2_d_jun2020b`, `rc1h2_d_sep2018b`, `rc1h2_d_sep2018m` wrong).
+Affected catalogue runs: **7 (all H2)**, not 9.
+
+The first H2 rerun request (10 Dec 13:30 ET) did not re-solve anything: the plan script skips entries already marked done. Plan runs now
+take `FORCE=1` (46e631488); the 7 H2 entries are re-solved with it, rain-checked from the new folders, then scored and collected.
