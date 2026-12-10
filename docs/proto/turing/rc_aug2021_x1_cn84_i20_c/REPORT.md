@@ -12,7 +12,7 @@ Flood model: LISFLOOD-FP 8.2 (acceleration (local inertial, Bates et al. 2010) o
 | Road segments cut off from hospitals | 1706 |
 | Worst added trip time to a hospital | 30.0 min |
 | Heaviest hour of rain | 93.6 mm |
-| Flood model run time | 167 s |
+| Flood model run time | 234 s |
 
 ## Checks against what happened
 
@@ -24,20 +24,20 @@ Flood model: LISFLOOD-FP 8.2 (acceleration (local inertial, Bates et al. 2010) o
 
 | # | P(close) | Road | Town | Why |
 | --- | --- | --- | --- | --- |
-| 1 | 1.00 | (unnamed) | Framingham | 1.63 m of water at peak; over 30 cm for 11.5 h; 30 cm reached 7.0 h into the storm; worst hour 26 mm (45% of the storm); water beside the road 1.36 m above its crest (design freeboard 0.30 m; P 1.00); road sag 2.9 m deep (drains sized for the 10-yr hour, 43 mm; peak hour here 24 mm; catchment 15.3 ha) (P 1.00) |
-| 2 | 1.00 | Route 117 | Lancaster | 0.73 m of water at peak; over 30 cm for 18.0 h; 30 cm reached 0.5 h into the storm; worst hour 24 mm (37% of the storm); culvert (Trib to Still River): headwater 2.49 m vs road crest 2.74 m, 14.3 m3/s |
-| 3 | 1.00 | Cambridge Street | Worcester | 0.84 m of water at peak; over 30 cm for 11.5 h; 30 cm reached 7.0 h into the storm; worst hour 29 mm (47% of the storm); water beside the road 0.69 m above its crest (design freeboard 0.30 m; P 1.00); road sag 2.0 m deep (drains sized for the 10-yr hour, 43 mm; peak hour here 28 mm; catchment 77.2 ha) (P 1.00) |
-| 4 | 1.00 | Gilboa Street | Douglas | 1.00 m of water at peak; over 30 cm for 14.0 h; 30 cm reached 4.5 h into the storm; worst hour 73 mm (69% of the storm); water beside the road 0.49 m below its crest (design freeboard 0.30 m; P 0.11); a culvert within 100 m is overtopped |
-| 5 | 1.00 | Auburn Street | Auburn | 0.69 m of water at peak; over 30 cm for 12.0 h; 30 cm reached 6.5 h into the storm; worst hour 30 mm (49% of the storm) |
-| 6 | 1.00 | (unnamed) | Southbridge | 1.42 m of water at peak; over 30 cm for 13.5 h; 30 cm reached 5.0 h into the storm; worst hour 59 mm (68% of the storm); culvert (Unnamed tributary): headwater 704.54 m vs road crest 0.49 m, 3.5 m3/s |
-| 7 | 1.00 | Village Drive | Southbridge | 0.71 m of water at peak; over 30 cm for 13.5 h; 30 cm reached 5.0 h into the storm; worst hour 62 mm (69% of the storm); a culvert within 100 m is overtopped |
-| 8 | 1.00 | Rogerson Crossing | Uxbridge | 1.05 m of water at peak; over 30 cm for 13.5 h; 30 cm reached 0.5 h into the storm; worst hour 20 mm (35% of the storm); a culvert within 100 m is overtopped |
-| 9 | 1.00 | East Park Terrace | Worcester | 0.72 m of water at peak; over 30 cm for 12.0 h; 30 cm reached 6.5 h into the storm; worst hour 23 mm (41% of the storm); water beside the road 0.62 m above its crest (design freeboard 0.30 m; P 1.00); road sag 4.3 m deep (drains sized for the 10-yr hour, 43 mm; peak hour here 23 mm; catchment 127.8 ha) (P 1.00) |
-| 10 | 1.00 | Ash Street | Clinton | 1.11 m of water at peak; over 30 cm for 8.5 h; 30 cm reached 10.0 h into the storm; worst hour 23 mm (38% of the storm); water beside the road 0.90 m above its crest (design freeboard 0.30 m; P 1.00) |
-| 11 | 1.00 | Richard Road | Holliston | 0.78 m of water at peak; over 30 cm for 3.5 h; 30 cm reached 7.5 h into the storm; worst hour 72 mm (66% of the storm); water beside the road 0.30 m below its crest (design freeboard 0.30 m; P 0.50); a culvert within 100 m is overtopped |
-| 12 | 1.00 | Ash Street | Clinton | 0.78 m of water at peak; over 30 cm for 3.5 h; 30 cm reached 15.0 h into the storm; worst hour 24 mm (38% of the storm); water beside the road 0.70 m above its crest (design freeboard 0.30 m; P 1.00) |
-| 13 | 1.00 | Linwood Avenue | Northbridge | 0.63 m of water at peak; over 30 cm for 12.0 h; 30 cm reached 6.5 h into the storm; worst hour 60 mm (61% of the storm); a culvert within 100 m is overtopped |
-| 14 | 1.00 | (unnamed) | Holliston | 0.62 m of water at peak; over 30 cm for 5.0 h; 30 cm reached 8.0 h into the storm; worst hour 40 mm (60% of the storm); a culvert within 100 m is overtopped |
-| 15 | 1.00 | (unnamed) | Oxford | 0.60 m of water at peak; over 30 cm for 7.0 h; 30 cm reached 11.5 h into the storm; worst hour 43 mm (53% of the storm); water beside the road 0.10 m below its crest (design freeboard 0.30 m; P 0.91); a culvert within 100 m is overtopped |
+| 1 | 1.00 | (unnamed) | Framingham | 1.63 m of water at peak; over 30 cm for 11.5 h; 30 cm reached 7.0 h into the storm; worst hour 26 mm (47% of the storm); water beside the road 1.36 m above its crest (design freeboard 0.30 m; P 1.00); road sag 2.9 m deep (drains sized for the 10-yr hour, 43 mm; peak hour here 24 mm; catchment 15.3 ha) (P 1.00) |
+| 2 | 1.00 | Route 117 | Lancaster | 0.73 m of water at peak; over 30 cm for 18.0 h; 30 cm reached 0.5 h into the storm; worst hour 24 mm (40% of the storm); culvert (Trib to Still River): headwater 2.49 m vs road crest 2.74 m, 14.3 m3/s |
+| 3 | 1.00 | Cambridge Street | Worcester | 0.84 m of water at peak; over 30 cm for 11.5 h; 30 cm reached 7.0 h into the storm; worst hour 29 mm (48% of the storm); water beside the road 0.69 m above its crest (design freeboard 0.30 m; P 1.00); road sag 2.0 m deep (drains sized for the 10-yr hour, 43 mm; peak hour here 28 mm; catchment 77.2 ha) (P 1.00) |
+| 4 | 1.00 | Gilboa Street | Douglas | 1.00 m of water at peak; over 30 cm for 14.0 h; 30 cm reached 4.5 h into the storm; worst hour 73 mm (67% of the storm); water beside the road 0.49 m below its crest (design freeboard 0.30 m; P 0.11); a culvert within 100 m is overtopped |
+| 5 | 1.00 | Auburn Street | Auburn | 0.69 m of water at peak; over 30 cm for 12.0 h; 30 cm reached 6.5 h into the storm; worst hour 30 mm (48% of the storm) |
+| 6 | 1.00 | (unnamed) | Southbridge | 1.42 m of water at peak; over 30 cm for 13.5 h; 30 cm reached 5.0 h into the storm; worst hour 59 mm (66% of the storm); culvert (Unnamed tributary): headwater 704.54 m vs road crest 0.49 m, 3.5 m3/s |
+| 7 | 1.00 | Village Drive | Southbridge | 0.71 m of water at peak; over 30 cm for 13.5 h; 30 cm reached 5.0 h into the storm; worst hour 62 mm (67% of the storm); a culvert within 100 m is overtopped |
+| 8 | 1.00 | Rogerson Crossing | Uxbridge | 1.05 m of water at peak; over 30 cm for 13.5 h; 30 cm reached 0.5 h into the storm; worst hour 20 mm (34% of the storm); a culvert within 100 m is overtopped |
+| 9 | 1.00 | East Park Terrace | Worcester | 0.72 m of water at peak; over 30 cm for 12.0 h; 30 cm reached 6.5 h into the storm; worst hour 23 mm (44% of the storm); water beside the road 0.62 m above its crest (design freeboard 0.30 m; P 1.00); road sag 4.3 m deep (drains sized for the 10-yr hour, 43 mm; peak hour here 23 mm; catchment 127.8 ha) (P 1.00) |
+| 10 | 1.00 | Ash Street | Clinton | 1.11 m of water at peak; over 30 cm for 8.5 h; 30 cm reached 10.0 h into the storm; worst hour 23 mm (42% of the storm); water beside the road 0.90 m above its crest (design freeboard 0.30 m; P 1.00) |
+| 11 | 1.00 | Richard Road | Holliston | 0.78 m of water at peak; over 30 cm for 3.5 h; 30 cm reached 7.5 h into the storm; worst hour 72 mm (70% of the storm); water beside the road 0.30 m below its crest (design freeboard 0.30 m; P 0.50); a culvert within 100 m is overtopped |
+| 12 | 1.00 | Ash Street | Clinton | 0.78 m of water at peak; over 30 cm for 3.5 h; 30 cm reached 15.0 h into the storm; worst hour 24 mm (42% of the storm); water beside the road 0.70 m above its crest (design freeboard 0.30 m; P 1.00) |
+| 13 | 1.00 | Linwood Avenue | Northbridge | 0.63 m of water at peak; over 30 cm for 12.0 h; 30 cm reached 6.5 h into the storm; worst hour 60 mm (60% of the storm); a culvert within 100 m is overtopped |
+| 14 | 1.00 | (unnamed) | Holliston | 0.62 m of water at peak; over 30 cm for 5.0 h; 30 cm reached 8.0 h into the storm; worst hour 40 mm (62% of the storm); a culvert within 100 m is overtopped |
+| 15 | 1.00 | (unnamed) | Oxford | 0.60 m of water at peak; over 30 cm for 7.0 h; 30 cm reached 11.5 h into the storm; worst hour 43 mm (52% of the storm); water beside the road 0.10 m below its crest (design freeboard 0.30 m; P 0.91); a culvert within 100 m is overtopped |
 
 Closure probability (depth): Phi((peak depth - 0.30) / 0.10), physics prior v0. A physics prior from published thresholds, not calibrated on observed closures.
