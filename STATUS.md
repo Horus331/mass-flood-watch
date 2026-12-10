@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-09T23:47:59Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-10T00:18:21Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1260,9 +1260,9 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fg_L2_readout_bi2 | finegrid | pending | 2730848 | 0 / 0 | 2026-12-09T09:40:43Z |  |  |
 | raincheck_L2_bi2 | finegrid | pending | 2730849 | 0 / 0 | 2026-12-09T09:40:43Z |  |  |
 | fg_W1_5m_bi2 | run_storm | completed | 2730850 | 1 / 0 | 2026-12-09T09:40:43Z | 2026-12-09T12:11:55Z |  |
-| fg_W1_1m_bi2 | run_storm | running | 2730851 | 0 / 0 | 2026-12-09T09:40:43Z |  |  |
-| fg_W1_readout_bi2 | finegrid | pending | 2730852 | 0 / 0 | 2026-12-09T09:40:43Z |  |  |
-| raincheck_W1_bi2 | finegrid | pending | 2730853 | 0 / 0 | 2026-12-09T09:40:44Z |  |  |
+| fg_W1_1m_bi2 | run_storm | completed | 2730851 | 1 / 0 | 2026-12-09T09:40:43Z | 2026-12-10T00:18:21Z |  |
+| fg_W1_readout_bi2 | finegrid | completed | 2730852 | 1 / 0 | 2026-12-09T09:40:43Z | 2026-12-10T00:18:21Z |  |
+| raincheck_W1_bi2 | finegrid | completed | 2730853 | 1 / 0 | 2026-12-09T09:40:44Z | 2026-12-10T00:18:21Z |  |
 | fg_M1_5m_bi2 | run_storm | completed | 2730854 | 1 / 0 | 2026-12-09T09:40:44Z | 2026-12-09T10:11:07Z |  |
 | fg_M1_1m_bi2 | run_storm | completed | 2730855 | 1 / 0 | 2026-12-09T09:40:44Z | 2026-12-09T12:42:08Z |  |
 | fg_M1_readout_bi2 | finegrid | completed | 2730856 | 1 / 0 | 2026-12-09T09:40:44Z | 2026-12-09T12:42:08Z |  |
@@ -1279,4 +1279,4 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fcd3_forecast_d3_2026120912 | forecast_d3 | completed | 2732524 | 8 / 0 | 2026-12-09T14:12:52Z | 2026-12-09T15:43:21Z |  |
 | fcd3_forecast_d3_2026120912_post | forecast_d3 | completed | 2732525 | 8 / 0 | 2026-12-09T14:12:52Z | 2026-12-09T17:44:38Z |  |
 | fcd3_forecast_d3_2026120918 | forecast_d3 | completed | 2735707 | 8 / 0 | 2026-12-09T20:46:42Z | 2026-12-09T23:47:59Z |  |
-| fcd3_forecast_d3_2026120918_post | forecast_d3 | running | 2735708 | 0 / 0 | 2026-12-09T20:46:42Z |  |  |
+| fcd3_forecast_d3_2026120918_post | forecast_d3 | running | 2735708 | 1 / 0 | 2026-12-09T20:46:42Z |  |  |
