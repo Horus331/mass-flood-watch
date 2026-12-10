@@ -48,3 +48,25 @@ rain are added to this list and handled the same way. Runs on GitHub runners (on
 
 Wave 1: the 6 H1 runs, the 5 `dm_*` runs and 14 development runs. Wave 2: the other 29 development runs.
 Then the H2 / band / AMC-NWM reruns if the audit finds any. Re-scoring as each group completes.
+
+## Extended audit result (10 Dec 2026, 07:30 ET; `docs/proto/turing/finegrid/H2_raincheck_<storm>.json`)
+
+104 catalogue-box runs compared (23 storms; 34 of the 31 Oct AMC-NWM run folders no longer exist on scratch, so 13 storms had four runs
+to compare instead of six). **9 runs used rain that differs from the median of their storm:**
+
+| Run | Total mm (median) | Hours | Result that used it |
+|---|---|---|---|
+| `rc1h2_w_jun2020` | 66.32 (65.63) | 9 | recalibration H2 (`h2_result.json`) |
+| `rc1h2_d_jun2020b` | 26.71 (26.27) | 6 | H2; also the band test's "normal" arm |
+| `rc1h2_w_jun2020b` | 26.61 (26.27) | 9 | H2 |
+| `rc1h2_w_sep2018` | 64.50 (70.66) | 1, 2, 7 | H2 |
+| `rc1h2_d_sep2018b` | 23.45 (28.24) | 7, 9 | H2; band normal arm |
+| `rc1h2_d_sep2018m` | 54.79 (55.50) | 6 | H2; band normal arm |
+| `rc1h2_w_sep2018m` | 53.79 (55.50) | 6, 9 | H2 |
+| `band_dry_sep2018m` | 56.20 (55.50) | 6 | band test N5 (`BAND_RESULT.md`) |
+| `band_wet_sep2018m` | 56.20 (55.50) | 6 | band test N5 |
+
+In sep2018m no two of the four test runs agree with each other, so which hours are right is settled only by the reruns (their rain is
+clean by construction). All 9 are rerun with the same plan entries; then H2 and the band test are re-scored once each under their
+frozen rules. The AMC-NWM test (31 Oct, not adopted) cannot be checked for 13 storms (folders gone); where it could be checked, its runs
+agree.
