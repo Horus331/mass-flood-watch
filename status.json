@@ -58254,7 +58254,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "06:32:53"
+    "elapsed": "07:03:07"
    }
   },
   "fg_M1_p2check_a4": {
@@ -59454,7 +59454,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "04:32:04"
+    "elapsed": "05:02:18"
    }
   },
   "diag_cpufault_mass": {
@@ -59557,14 +59557,14 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 5,
-    "done": 0,
+    "tasks": 8,
+    "done": 3,
     "failed": 0,
-    "elapsed": "00:30:00"
+    "elapsed": "00:39:51"
    }
   },
   "fcd3_forecast_d3_2026121106_post": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2764874",
    "kind": "forecast_d3",
    "env": {
@@ -59588,14 +59588,28 @@
    "at": "2026-12-11T08:04:08Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
-    "tasks": 1,
+    "state": "RUNNING",
+    "tasks": 4,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:22:09"
    }
+  },
+  "raincheck_D3_aug2021_rr3": {
+   "status": "rejected",
+   "why": [
+    "env value of NAMES has characters outside [A-Za-z0-9_.,:=/@+%~-]"
+   ],
+   "at": "2026-12-11T09:04:46Z"
+  },
+  "raincheck_D3_sep2023_rr3": {
+   "status": "rejected",
+   "why": [
+    "env value of NAMES has characters outside [A-Za-z0-9_.,:=/@+%~-]"
+   ],
+   "at": "2026-12-11T09:04:46Z"
   }
  },
- "updated": "2026-12-11T08:34:32Z",
+ "updated": "2026-12-11T09:04:46Z",
  "paused": false
 }
