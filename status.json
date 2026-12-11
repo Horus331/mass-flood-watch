@@ -60220,8 +60220,198 @@
     "failed": 0,
     "elapsed": "00:00:00"
    }
+  },
+  "fg_M1_1m_p2c0_a5": {
+   "status": "submitted",
+   "slurm_id": "2770813",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "196200,898000,198800,900400",
+    "RES": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:M1_1m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/M1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_M1_1m_p2c0_a5",
+    "STORM": "aug2023b",
+    "HOURS": "18",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "/home/mgeldokla/scratch/finegrid/M1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "LF_BUILDINGS": "hf:buildings/M1_buildings_massgis.json",
+    "LF_BUILDING_ROOF": "flat",
+    "LF_BUILDING_ROAD_M": "2",
+    "LF_EXE": "/home/mgeldokla/scratch/lisflood/build_cpu/lisflood",
+    "LF_EXE_CUDA": "0",
+    "LF_VOUT": "0",
+    "LF_SOLVE_TIMEOUT_H": "23",
+    "LF_DRAINNET": "marlborough",
+    "LF_DRAINNET_ENGINE": "swmm",
+    "LF_DRAINNET_MASSDOT": "1",
+    "LF_INLETS_CLOG": "0",
+    "LF_DRAINNET_A4": "1",
+    "LF_DRAINNET_A5": "1"
+   },
+   "sbatch": {
+    "partition": "long",
+    "ntasks": "16",
+    "time": "24:00:00",
+    "mem": "128G",
+    "exclude": "gpu-4-11,compute-3-01"
+   },
+   "after": [],
+   "at": "2026-12-11T15:07:16Z",
+   "error": null
+  },
+  "fg_M1_1m_p2c05_a5": {
+   "status": "submitted",
+   "slurm_id": "2770814",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "196200,898000,198800,900400",
+    "RES": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:M1_1m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/M1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_M1_1m_p2c05_a5",
+    "STORM": "aug2023b",
+    "HOURS": "18",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "/home/mgeldokla/scratch/finegrid/M1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "LF_BUILDINGS": "hf:buildings/M1_buildings_massgis.json",
+    "LF_BUILDING_ROOF": "flat",
+    "LF_BUILDING_ROAD_M": "2",
+    "LF_EXE": "/home/mgeldokla/scratch/lisflood/build_cpu/lisflood",
+    "LF_EXE_CUDA": "0",
+    "LF_VOUT": "0",
+    "LF_SOLVE_TIMEOUT_H": "23",
+    "LF_DRAINNET": "marlborough",
+    "LF_DRAINNET_ENGINE": "swmm",
+    "LF_DRAINNET_MASSDOT": "1",
+    "LF_INLETS_CLOG": "0.5",
+    "LF_DRAINNET_A4": "1",
+    "LF_DRAINNET_A5": "1"
+   },
+   "sbatch": {
+    "partition": "long",
+    "ntasks": "16",
+    "time": "24:00:00",
+    "mem": "128G",
+    "exclude": "gpu-4-11,compute-3-01"
+   },
+   "after": [],
+   "at": "2026-12-11T15:07:16Z",
+   "error": null
+  },
+  "fg_M1_p2check_a5": {
+   "status": "submitted",
+   "slurm_id": "2770815",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "p2check",
+    "BOXES": "M1",
+    "STORM": "aug2023b",
+    "NAMES": "fg_M1_1m_p2ref_a4,fg_M1_1m_p2chunk_a4,fg_M1_1m_p2c0_a5,fg_M1_1m_p2c05_a5,fg_M1_1m_p2c10_a4,fg_M1_1m_p2c05blk_a4",
+    "TAG": "a5"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00",
+    "exclude": "gpu-4-11,compute-3-01"
+   },
+   "after": [
+    "fg_M1_1m_p2c0_a5",
+    "fg_M1_1m_p2c05_a5"
+   ],
+   "at": "2026-12-11T15:07:16Z",
+   "error": null
+  },
+  "raincheck_M1_a5": {
+   "status": "submitted",
+   "slurm_id": "2770816",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "raincheck",
+    "BOXES": "M1",
+    "STORM": "aug2023b",
+    "NAMES": "fg_M1_1m_p2ref_a4,fg_M1_1m_p2chunk_a4,fg_M1_1m_p2c0_a5,fg_M1_1m_p2c05_a5,fg_M1_1m_p2c10_a4,fg_M1_1m_p2c05blk_a4",
+    "TAG": "a5"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00",
+    "exclude": "gpu-4-11,compute-3-01"
+   },
+   "after": [
+    "fg_M1_1m_p2c0_a5",
+    "fg_M1_1m_p2c05_a5"
+   ],
+   "at": "2026-12-11T15:07:16Z",
+   "error": null
+  },
+  "replay_L1_1m": {
+   "status": "submitted",
+   "slurm_id": "2770817",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "replay",
+    "BOXES": "L1",
+    "STORM": "sep2023",
+    "NAMES": "fg_L1_1m_bld3"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00",
+    "exclude": "gpu-4-11,compute-3-01"
+   },
+   "after": [],
+   "at": "2026-12-11T15:07:16Z",
+   "error": null
+  },
+  "replay_W1_1m": {
+   "status": "submitted",
+   "slurm_id": "2770818",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "replay",
+    "BOXES": "W1",
+    "STORM": "aug2021",
+    "NAMES": "fg_W1_1m_bld3"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00",
+    "exclude": "gpu-4-11,compute-3-01"
+   },
+   "after": [],
+   "at": "2026-12-11T15:07:16Z",
+   "error": null
   }
  },
- "updated": "2026-12-11T14:37:17Z",
+ "updated": "2026-12-11T15:07:16Z",
  "paused": false
 }

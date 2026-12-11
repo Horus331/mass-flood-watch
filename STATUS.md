@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-11T14:37:17Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-11T15:07:16Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1613,3 +1613,9 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | raincheck_M1_a4b | finegrid | completed | 2767352 | 1 / 0 | 2026-12-11T11:06:02Z | 2026-12-11T11:36:25Z |  |
 | fcd3_forecast_d3_2026121112 | forecast_d3 | pending | 2770204 | 0 / 0 | 2026-12-11T14:07:07Z |  |  |
 | fcd3_forecast_d3_2026121112_post | forecast_d3 | pending | 2770205 | 0 / 0 | 2026-12-11T14:07:07Z |  |  |
+| fg_M1_1m_p2c0_a5 | run_storm | submitted | 2770813 |  /  | 2026-12-11T15:07:16Z |  |  |
+| fg_M1_1m_p2c05_a5 | run_storm | submitted | 2770814 |  /  | 2026-12-11T15:07:16Z |  |  |
+| fg_M1_p2check_a5 | finegrid | submitted | 2770815 |  /  | 2026-12-11T15:07:16Z |  |  |
+| raincheck_M1_a5 | finegrid | submitted | 2770816 |  /  | 2026-12-11T15:07:16Z |  |  |
+| replay_L1_1m | finegrid | submitted | 2770817 |  /  | 2026-12-11T15:07:16Z |  |  |
+| replay_W1_1m | finegrid | submitted | 2770818 |  /  | 2026-12-11T15:07:16Z |  |  |
