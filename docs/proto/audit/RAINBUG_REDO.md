@@ -85,7 +85,8 @@ changed at the precision stored).
 | Recalibration H1 (`docs/proto/recal/h1_result.json`) | winner 4 / 29 sites, 473 flags (0.97 x deployed) | 4 / 29 sites, 461 flags (0.95 x); sep2022 35 -> 23 flags | unchanged: not worse, no gain |
 | D1 culvert sizes (`docs/proto/culvert_sizes/RESULT.md`) | sep2023 73 / 74, aug2021 100 / 101; held-out sites near a sized crossing 0 / 1 | identical (readout rerun 10 Dec on the rerun runs) | unchanged (reporting only) |
 | Recalibration development choice | | 43 reruns to go (in waves) | pending |
-| H2 and band test | | 9 reruns to go | pending |
+| Recalibration H2 (`h2_result.json`) | 22 vs 21 of 98 sites, Δ +0.010 (lower −0.023) | same; only `rc1h2_w_sep2018` scores changed; reported FSS Δ 0.00235 -> 0.00236 | unchanged: not worse, no gain |
+| Band test N5 (`band_result.json`) | normal 6 sites, normal-or-wet 12, flags 1.79x | identical file | unchanged: band useful |
 
 Not explained by the rain fault: the 4 Dec "rerun not bit-identical" finding (`dm_sep2021_d1q` 335 closed segments vs 354 in the
 published run and in a second rerun). All three runs pass the rain check (same hourly rain), so that difference has another cause
