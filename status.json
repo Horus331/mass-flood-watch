@@ -59409,7 +59409,7 @@
    "finished": "2026-12-11T07:33:52Z"
   },
   "fg_W1_2m_barec_t1": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2762728",
    "kind": "run_storm",
    "env": {
@@ -59451,15 +59451,16 @@
    "at": "2026-12-11T04:02:08Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "08:34:17"
-   }
+    "elapsed": "08:46:16"
+   },
+   "finished": "2026-12-11T13:06:51Z"
   },
   "diag_cpufault_mass": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2762729",
    "kind": "diag",
    "env": {
@@ -59478,12 +59479,13 @@
    "at": "2026-12-11T04:02:08Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:00:21"
+   },
+   "finished": "2026-12-11T13:06:51Z"
   },
   "diag_cpufault_mass16": {
    "status": "completed",
@@ -60157,6 +60159,6 @@
    "finished": "2026-12-11T11:36:25Z"
   }
  },
- "updated": "2026-12-11T12:36:45Z",
+ "updated": "2026-12-11T13:06:51Z",
  "paused": false
 }

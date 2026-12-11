@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-11T12:36:45Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-11T13:06:51Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1584,8 +1584,8 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | rc_sep2023_x2_cn96_i20_n_rr3_post | run_storm | completed | 2760416 | 1 / 0 | 2026-12-11T02:01:21Z | 2026-12-11T04:32:13Z |  |
 | fg_W1_2m_barec_r16 | run_storm | completed | 2762726 | 1 / 0 | 2026-12-11T04:02:08Z | 2026-12-11T05:32:34Z |  |
 | fg_W1_2m_barec_t4 | run_storm | completed | 2762727 | 1 / 0 | 2026-12-11T04:02:08Z | 2026-12-11T07:33:52Z |  |
-| fg_W1_2m_barec_t1 | run_storm | running | 2762728 | 0 / 0 | 2026-12-11T04:02:08Z |  |  |
-| diag_cpufault_mass | diag | pending | 2762729 | 0 / 0 | 2026-12-11T04:02:08Z |  |  |
+| fg_W1_2m_barec_t1 | run_storm | completed | 2762728 | 1 / 0 | 2026-12-11T04:02:08Z | 2026-12-11T13:06:51Z |  |
+| diag_cpufault_mass | diag | completed | 2762729 | 1 / 0 | 2026-12-11T04:02:08Z | 2026-12-11T13:06:51Z |  |
 | diag_cpufault_mass16 | diag | completed | 2763837 | 1 / 0 | 2026-12-11T06:02:47Z | 2026-12-11T06:33:09Z |  |
 | diag_cpufault_rain | diag | completed | 2764421 | 1 / 0 | 2026-12-11T07:03:33Z | 2026-12-11T07:33:52Z |  |
 | fcd3_forecast_d3_2026121106 | forecast_d3 | completed | 2764873 | 8 / 0 | 2026-12-11T08:04:08Z | 2026-12-11T09:34:47Z |  |
