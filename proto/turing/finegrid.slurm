@@ -89,5 +89,12 @@ case "${STEP:-}" in
     B=${BOXES%%,*}; C=${NAMES%%,*}; F=${NAMES##*,}
     python proto/shot_grid_compare.py --box $B --storm $STORM --coarse $C --fine $F ${SEG:+--seg $SEG} --out results/shot_${B}${TAG:+_$TAG}/shot.png
     bash proto/turing/publish.sh shot_${B}${TAG:+_$TAG} || true ;;   # own folder (PNG + JSON); never the shared finegrid folder
-  *) echo "STEP must be inflows, readout, depthobs, diag05, sinkcheck, bldcheck, blddiag, p2check, raincheck or shot"; exit 2 ;;
+  replay)   # close-up replay of one fine run: frames, MP4/GIF, stills (work board replay-1m-preview, reporting only); NAMES=<run> [CENTER=x,y]
+    [[ "${NAMES:-}" =~ ^[A-Za-z0-9_]+$ ]] || { echo "NAMES: one run"; exit 2; }
+    [[ -z "${CENTER:-}" || "${CENTER}" =~ ^[0-9]{6}(\.[0-9]+)?,[0-9]{6}(\.[0-9]+)?$ ]] || { echo "CENTER: x,y in EPSG:26986"; exit 2; }
+    B=${BOXES%%,*}
+    command -v ffmpeg >/dev/null || python -c "import imageio_ffmpeg" 2>/dev/null || pip install --user -q imageio-ffmpeg || true
+    python proto/replay_fine.py --box $B --storm $STORM --run $NAMES ${CENTER:+--center $CENTER} --out results/replay_${B}${TAG:+_$TAG}
+    bash proto/turing/publish.sh replay_${B}${TAG:+_$TAG} || true ;;   # own folder; not linked from the site
+  *) echo "STEP must be inflows, readout, depthobs, diag05, sinkcheck, bldcheck, blddiag, p2check, raincheck, shot or replay"; exit 2 ;;
 esac
