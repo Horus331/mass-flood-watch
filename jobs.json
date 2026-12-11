@@ -41297,6 +41297,38 @@
     "fg_M1_1m_p2c0_a5",
     "fg_M1_1m_p2c05_a5"
    ]
+  },
+  {
+   "id": "replay_L1_1m",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "replay",
+    "BOXES": "L1",
+    "STORM": "sep2023",
+    "NAMES": "fg_L1_1m_bld3"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00",
+    "exclude": "gpu-4-11,compute-3-01"
+   },
+   "after": []
+  },
+  {
+   "id": "replay_W1_1m",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "replay",
+    "BOXES": "W1",
+    "STORM": "aug2021",
+    "NAMES": "fg_W1_1m_bld3"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00",
+    "exclude": "gpu-4-11,compute-3-01"
+   },
+   "after": []
   }
  ],
  "cancel": [
