@@ -25,14 +25,15 @@ bar is changed after seeing this.
 
 | Site | Reference (no pipes) | Restarts only | Clog 1.0 | Clog 0.5 + blocked culverts |
 |---|---|---|---|---|
-| M1 | 0.67 m, pool 5.8 m below crest | 0.67 m, 5.2 m below | 0.67 m, 5.2 m below | 0.66 m, 5.2 m below |
-| M2 | 0.40 m, 0.81 m below | 0.39 m, 0.81 m below | 0.39 m, 0.81 m below | 0.66 m, 0.14 m below |
-| M3 (Royce Rd) | 0.46 m, 1.81 m below | 0.46 m, 1.44 m below | 0.46 m, 1.44 m below | 7.3 m, **4.8 m above** |
+| M1 (Phelps Rd culvert) | 0.67 m, pool 5.8 m below crest | 0.67 m, 5.2 m below | 0.67 m, 5.2 m below | 0.66 m, 5.2 m below |
+| M2 (Royce Rd culvert) | 0.40 m, 0.81 m below | 0.39 m, 0.81 m below | 0.39 m, 0.81 m below | 0.66 m, 0.14 m below |
+| M3 (Farm Rd culvert) | 0.46 m, 1.81 m below | 0.46 m, 1.44 m below | 0.46 m, 1.44 m below | 7.3 m, **4.8 m above** |
 | M5 | 0.14 m | 0.06 m | 0.06 m | 0.06 m |
-| M6 | dry | dry | dry | 2.85 m, **0.6 m above** |
+| M6 (Farm Rd at Country Ln, drain) | dry | dry | dry | 2.85 m, **0.6 m above** |
 | M7 | 0.12 m | 0.12 m | 0.12 m | 0.12 m |
 
-With the two culverts blocked, Royce Rd and the M6 crossing overtop (the city reports Royce Rd and Farm Rd overtopped on 18 Aug 2023 because
-debris clogged the culverts). The pool at Royce Rd, 4.8 m above the crest, is still high for a road overtopping and is not checked against an
-observation. M5 and M7 stay under 0.15 m in every finished run. Pipes have little effect on the surface water at these sites.
+With the two culverts blocked, the Farm Rd culvert (M3) overtops by 4.8 m and water reaches 2.85 m at Farm Rd / Country Ln (M6); Royce Rd (M2)
+rises to 0.14 m under its crest. The city reports Royce Rd and Farm Rd overtopped on 18 Aug 2023 because debris clogged the culverts, so Farm Rd
+matches in direction and Royce Rd still falls just short. A pool 4.8 m above the Farm Rd crest is high for a road overtopping and is not checked
+against an observation. M5 and M7 stay under 0.15 m in every finished run. Pipes have little effect on the surface water at these sites.
 Development only; nothing live; no tuning on these numbers.
