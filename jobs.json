@@ -41123,6 +41123,40 @@
     "exclude": "gpu-4-11,compute-3-01"
    },
    "after": []
+  },
+  {
+   "id": "fg_M1_p2check_a4b",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "p2check",
+    "BOXES": "M1",
+    "STORM": "aug2023b",
+    "NAMES": "fg_M1_1m_p2ref_a4,fg_M1_1m_p2chunk_a4,fg_M1_1m_p2c10_a4,fg_M1_1m_p2c05blk_a4",
+    "TAG": "a4b"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00",
+    "exclude": "gpu-4-11,compute-3-01"
+   },
+   "after": []
+  },
+  {
+   "id": "raincheck_M1_a4b",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "raincheck",
+    "BOXES": "M1",
+    "STORM": "aug2023b",
+    "NAMES": "fg_M1_1m_p2ref_a4,fg_M1_1m_p2chunk_a4,fg_M1_1m_p2c10_a4,fg_M1_1m_p2c05blk_a4",
+    "TAG": "a4b"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00",
+    "exclude": "gpu-4-11,compute-3-01"
+   },
+   "after": []
   }
  ],
  "cancel": [
