@@ -44,3 +44,12 @@ Nothing here changes a live setting, a frozen rule or a scored result. P4 stays 
 - What stands: in W1 2 m the CPU solver books Qerror ≈ Qin − Qout − dV/dt ≈ −160 m³/s from hour 6 on, i.e. the outflow (~173 m³/s) exceeds river inflow (~14 m³/s) with no rain and a steady volume, so water appears inside the box. In the clean W1 5 m run the outflow tracks the inflow (27.2 vs 26.9 m³/s at hour 13, Qerror 0.00).
 - The 4-thread run (`fg_W1_2m_barec_t4`) closes the same 24 segments (9.4 km) as the 16-thread runs, so a thread race is now unlikely; the 1-thread run decides.
 - Leading candidate (not yet shown): the local-inertial update is unstable on parts of the 2 m grid (the speckle pattern) and the solver resets negative depths to zero, which adds water. Next, read-only: the CPU source for the depth update and the time-step rule; the CPU source path (`src/rain/...`) did not exist in the work folder, so the file list is read first.
+
+## Result (11 Dec 2026, 09:50 ET): not a threading fault
+
+The 1-thread run (`fg_W1_2m_barec_t1`, 8.7 h solve) is identical to the 4- and 16-thread runs: every mass line the same (last interval
+Qin 13.84, Qout 173.713, Qerror −159.9151 m³/s; most negative −168.89), the same 24 segments (9.4 km) at P ≥ 0.5 (`diag_cpufault_mass`).
+By the reading fixed above: **not threading**; the water appears deterministically in the CPU solver at this grid. Next step (separate note
+before any run): the time step and depth-threshold handling at small cells, starting from the unbooked reset of negative depths in the
+CPU depth update (`iterateq.cpp` UpdateH) and the boundary outflow at 2 m. Until explained, CPU runs at ≤ 2 m in W1, L1 and L2 stay not valid;
+M1 and all 5 m CPU runs remain clean.
