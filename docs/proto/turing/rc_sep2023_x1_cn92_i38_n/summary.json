@@ -16,7 +16,7 @@
  "segments_may_close": 252,
  "km_may_close": 170.8,
  "may_close_rule": "water beside the road reaches the road crest: Phi((0 - f) / 0.15), f = lidar crest - peak water surface within 30 m; candidate, not in p_close until confirmed on a second storm",
- "segments_sag": 33,
+ "segments_sag": 27,
  "sag_rule": "optional layer: road sag / underpass in a closed lidar depression whose drains (HEC-22 10-yr, 50-yr at underpasses) are exceeded by the peak-hour rain on its catchment, or where the model ponds 0.30 m; not in p_close or p_may_close",
  "segments_edge": 53,
  "edge_rule": "optional layer: fast shallow runoff beside / along the road above the permissible speed (Fortier & Scobey; ~1.0 m/s) AND shear (HEC-15 Table 2.3 gravel, 11 Pa) of a gravel / loam shoulder; in p_close only with --edge",
@@ -28,9 +28,9 @@
  "crossings_assessed": 10736,
  "cut_off_from_hospitals": 1179,
  "worst_added_minutes": 23.7,
- "rain_max_total_mm": 201,
+ "rain_max_total_mm": 198,
  "rain_peak1h_max_mm": 102.0,
- "flood_model_runtime_s": 330,
+ "flood_model_runtime_s": 497,
  "solver": "acceleration (local inertial, Bates et al. 2010) on GPU (cuda)",
  "checks": {
   "reports": {
@@ -767,79 +767,79 @@
     },
     "sag": {
      "strict": {
-      "flagged_share": 0.0036,
-      "n_flagged": 164,
+      "flagged_share": 0.0035,
+      "n_flagged": 158,
       "all": {
        "n": 90,
        "recall": 0.378,
-       "random_recall": 0.006,
-       "lift_naive": 103.89,
-       "lift": 66.44
+       "random_recall": 0.005,
+       "lift_naive": 107.83,
+       "lift": 68.96
       },
       "flood_closure": {
        "n": 30,
        "recall": 0.4,
-       "random_recall": 0.007,
-       "lift_naive": 110.0,
-       "lift": 61.26
+       "random_recall": 0.006,
+       "lift_naive": 114.17,
+       "lift": 63.58
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.395,
        "random_recall": 0.005,
-       "lift_naive": 108.72,
-       "lift": 82.13
+       "lift_naive": 112.85,
+       "lift": 85.24
       },
       "other_damage": {
        "n": 17,
        "recall": 0.294,
        "random_recall": 0.006,
-       "lift_naive": 80.88,
-       "lift": 45.93
+       "lift_naive": 83.95,
+       "lift": 47.67
       }
      },
      "loose": {
-      "flagged_share": 0.0036,
-      "n_flagged": 164,
+      "flagged_share": 0.0035,
+      "n_flagged": 158,
       "all": {
        "n": 91,
        "recall": 0.67,
-       "random_recall": 0.045,
-       "lift_naive": 184.34,
-       "lift": 14.87
+       "random_recall": 0.043,
+       "lift_naive": 191.34,
+       "lift": 15.41
       },
       "flood_closure": {
        "n": 31,
        "recall": 0.613,
-       "random_recall": 0.054,
-       "lift_naive": 168.54,
-       "lift": 11.31
+       "random_recall": 0.052,
+       "lift_naive": 174.95,
+       "lift": 11.72
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.744,
-       "random_recall": 0.039,
-       "lift_naive": 204.65,
-       "lift": 19.21
+       "random_recall": 0.037,
+       "lift_naive": 212.42,
+       "lift": 19.92
       },
       "other_damage": {
        "n": 17,
        "recall": 0.588,
-       "random_recall": 0.045,
-       "lift_naive": 161.76,
-       "lift": 13.21
+       "random_recall": 0.043,
+       "lift_naive": 167.9,
+       "lift": 13.7
       }
      },
      "split_strict": {
       "odd": {
        "n": 45,
        "recall": 0.4,
-       "lift": 72.92
+       "lift": 75.68
       },
       "even": {
        "n": 45,
        "recall": 0.356,
-       "lift": 60.4
+       "lift": 62.69
       }
      }
     },
@@ -1391,79 +1391,79 @@
     },
     "sag+culvert": {
      "strict": {
-      "flagged_share": 0.0043,
-      "n_flagged": 194,
+      "flagged_share": 0.0042,
+      "n_flagged": 188,
       "all": {
        "n": 90,
        "recall": 0.378,
        "random_recall": 0.007,
-       "lift_naive": 87.82,
-       "lift": 56.18
+       "lift_naive": 90.62,
+       "lift": 57.97
       },
       "flood_closure": {
        "n": 30,
        "recall": 0.4,
-       "random_recall": 0.008,
-       "lift_naive": 92.99,
-       "lift": 51.81
+       "random_recall": 0.007,
+       "lift_naive": 95.96,
+       "lift": 53.46
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.395,
        "random_recall": 0.006,
-       "lift_naive": 91.91,
-       "lift": 69.44
+       "lift_naive": 94.84,
+       "lift": 71.66
       },
       "other_damage": {
        "n": 17,
        "recall": 0.294,
-       "random_recall": 0.008,
-       "lift_naive": 68.37,
-       "lift": 38.84
+       "random_recall": 0.007,
+       "lift_naive": 70.56,
+       "lift": 40.08
       }
      },
      "loose": {
-      "flagged_share": 0.0043,
-      "n_flagged": 194,
+      "flagged_share": 0.0042,
+      "n_flagged": 188,
       "all": {
        "n": 91,
        "recall": 0.681,
-       "random_recall": 0.053,
-       "lift_naive": 158.39,
-       "lift": 12.86
+       "random_recall": 0.051,
+       "lift_naive": 163.44,
+       "lift": 13.25
       },
       "flood_closure": {
        "n": 31,
        "recall": 0.613,
-       "random_recall": 0.064,
-       "lift_naive": 142.48,
-       "lift": 9.65
+       "random_recall": 0.062,
+       "lift_naive": 147.03,
+       "lift": 9.94
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.767,
-       "random_recall": 0.046,
-       "lift_naive": 178.41,
-       "lift": 16.83
+       "random_recall": 0.044,
+       "lift_naive": 184.1,
+       "lift": 17.35
       },
       "other_damage": {
        "n": 17,
        "recall": 0.588,
-       "random_recall": 0.052,
-       "lift_naive": 136.75,
-       "lift": 11.22
+       "random_recall": 0.051,
+       "lift_naive": 141.11,
+       "lift": 11.57
       }
      },
      "split_strict": {
       "odd": {
        "n": 45,
        "recall": 0.4,
-       "lift": 61.66
+       "lift": 63.62
       },
       "even": {
        "n": 45,
        "recall": 0.356,
-       "lift": 51.08
+       "lift": 52.71
       }
      }
     },
@@ -4063,8 +4063,8 @@
    "sag": {
     "sags": 2357,
     "underpasses": 176,
-    "sags_p_ge_50": 38,
-    "from_rain": 27,
+    "sags_p_ge_50": 33,
+    "from_rain": 22,
     "from_model_ponding": 23,
     "min_depth_m": 0.3,
     "radius_m": 150.0,
@@ -4111,7 +4111,7 @@
     "freeboard": 552,
     "fastwater": 133,
     "both": 552,
-    "sag": 164,
+    "sag": 158,
     "depth+edge": 192,
     "overtop+edge": 431,
     "depth+culvert": 161,
@@ -4119,7 +4119,7 @@
     "freeboard+culvert": 579,
     "fastwater+culvert": 163,
     "both+culvert": 579,
-    "sag+culvert": 194,
+    "sag+culvert": 188,
     "depth+edge+culvert": 222,
     "overtop+edge+culvert": 460
    }
@@ -4316,7 +4316,6 @@
   0.0,
   0.0,
   0.0,
-  0.1,
   0.0,
   0.0,
   0.0,
@@ -4329,10 +4328,11 @@
   0.0,
   0.0,
   0.0,
-  4.0,
+  0.0,
+  0.0,
   0.0,
   0.0
  ],
- "made": "2026-12-02 22:41",
- "prototype_runtime_s": 605.4
+ "made": "2026-12-11 00:46",
+ "prototype_runtime_s": 598.2
 }
