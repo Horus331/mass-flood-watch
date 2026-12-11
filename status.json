@@ -60278,11 +60278,11 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "04:32:35"
+    "elapsed": "05:03:01"
    }
   },
   "fg_M1_1m_p2c05_a5": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2770814",
    "kind": "run_storm",
    "env": {
@@ -60334,12 +60334,13 @@
    "at": "2026-12-11T15:07:16Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "04:32:35"
-   }
+    "elapsed": "04:52:45"
+   },
+   "finished": "2026-12-11T20:10:41Z"
   },
   "fg_M1_p2check_a5": {
    "status": "pending",
@@ -60454,8 +60455,57 @@
     "elapsed": "00:00:38"
    },
    "finished": "2026-12-11T15:37:29Z"
+  },
+  "fcd3_forecast_d3_2026121118": {
+   "status": "submitted",
+   "slurm_id": "2774299",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-11T18Z",
+    "MEMBERS": "2026-12-11T18Z,2026-12-11T12Z,2026-12-11T06Z,2026-12-11T00Z,2026-12-11T17Z,2026-12-11T16Z,2026-12-11T15Z,2026-12-11T14Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-11T20:10:41Z",
+    "FORCE": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-7",
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00"
+   },
+   "after": [],
+   "at": "2026-12-11T20:10:42Z",
+   "error": null
+  },
+  "fcd3_forecast_d3_2026121118_post": {
+   "status": "submitted",
+   "slurm_id": "2774300",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-11T18Z",
+    "MEMBERS": "2026-12-11T18Z,2026-12-11T12Z,2026-12-11T06Z,2026-12-11T00Z,2026-12-11T17Z,2026-12-11T16Z,2026-12-11T15Z,2026-12-11T14Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-11T20:10:41Z",
+    "FORCE": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "array": "0-7",
+    "partition": "short",
+    "mem": "160G",
+    "time": "08:00:00"
+   },
+   "after": [
+    "fcd3_forecast_d3_2026121118"
+   ],
+   "at": "2026-12-11T20:10:42Z",
+   "error": null
   }
  },
- "updated": "2026-12-11T19:40:15Z",
+ "updated": "2026-12-11T20:10:42Z",
  "paused": false
 }
