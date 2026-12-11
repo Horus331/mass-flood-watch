@@ -12,6 +12,8 @@ import os, re, sys, shutil, argparse
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 DOCS = os.path.join(ROOT, 'docs')
 LIMIT = 950_000_000          # bytes; GitHub Pages limit is 1 GB
+RAW = 'https://raw.githubusercontent.com/Horus331/mass-flood-watch/main/docs/'
+FRAME_JS = '`frames/f${pad(i)}.png`'   # how the run map pages (proto/**/map.html) build their frame names
 TEXT = ('.html', '.js', '.css', '.json', '.md', '.webmanifest')
 REF = re.compile(r'(?<![A-Za-z0-9_])proto/[A-Za-z0-9_./-]+')
 REL = re.compile(r'''["'`(]((?!https?:|//|#|mailto:|data:|/)[A-Za-z0-9_./-]+\.(?:png|jpe?g|webp|svg|gif|json|geojson|js|css|csv|txt|md|html|gz|npz|bin|pmtiles|pbf|mp4|webm))["'`)?#]''')
@@ -61,8 +63,15 @@ def main():
     if size > LIMIT: sys.exit(f'too big for Pages: {size / 1e6:.0f} MB > {LIMIT / 1e6:.0f} MB')
     if a.check: return
     shutil.rmtree(a.out, ignore_errors=True)
+    nraw = 0
     for r in files:
         d = os.path.join(a.out, r); os.makedirs(os.path.dirname(d), exist_ok=True); shutil.copy2(os.path.join(DOCS, r), d)
+        if r.endswith('.html') and r.startswith('proto' + os.sep):
+            t = open(d, encoding='utf-8').read()
+            if FRAME_JS in t:   # frames stay in the repository (319 MB would pass the limit); the page loads them from raw.githubusercontent.com
+                t = t.replace(FRAME_JS, '`' + RAW + os.path.dirname(r).replace(os.sep, '/') + '/frames/f${pad(i)}.png`')
+                open(d, 'w', encoding='utf-8').write(t); nraw += 1
+    print('pages pointed at repository frames:', nraw)
     print('built', a.out)
 
 
