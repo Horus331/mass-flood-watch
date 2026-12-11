@@ -243,6 +243,7 @@ def run_coupled(W, exe, wd, net_json, Z, BOX, RES, rain_hourly, hours, saveint, 
     cdir = f'{wd}/chunk'; rdir = f'{wd}/results'; os.makedirs(rdir, exist_ok=True)
     nch = int(round(hours * 3600 / DT)); h = np.zeros((ny, nx)) if start is None else np.nan_to_num(W.read_asc(f'{wd}/{start}')[0])
     hmax = h.copy(); W.write_asc(f'{rdir}/res-0000.wd', h, x0, y0, RES); mass_out = []; tshift = 0.0; net_acc = 0.0
+    rain_tot = 0.0; inflow_tot = 0.0      # Amendment 5: water entering the box (rain falling on the cells + river inflow)
     run_chunk = run_chunk or (lambda: W.run_lisflood(exe, wd, 'chunk.par', timeout=3600))
     vcount = float(valid.sum()) if valid is not None else float(ny * nx)
     for k in range(nch):
@@ -266,6 +267,11 @@ def run_coupled(W, exe, wd, net_json, Z, BOX, RES, rain_hourly, hours, saveint, 
         m = last_mass_row(f'{cdir}/c.mass')
         rain_in = float(tot.sum()) / 3.6e6 * DT * C.A          # rain falls on every DEM cell (walls of a domain run too)
         removed = max(0.0, rain_in - m[MASS_COL_NET]) if m else 0.0
+        rain_tot += rain_in
+        if os.path.exists(f'{cdir}/c.mass'):    # inflow volume = sum of Qin (column 7, m3/s) over the 60 s mass intervals of the chunk
+            for l in open(f'{cdir}/c.mass').read().splitlines()[1:]:
+                v = l.split()
+                if len(v) > 6: inflow_tot += float(v[6]) * 60.0
         C.after(t0, plan, removed)
         for l in (open(f'{cdir}/c.mass').read().splitlines() if os.path.exists(f'{cdir}/c.mass') else []):
             if not l.strip() or l.startswith('Time'):
@@ -285,8 +291,13 @@ def run_coupled(W, exe, wd, net_json, Z, BOX, RES, rain_hourly, hours, saveint, 
     open(f'{rdir}/res.mass', 'w').write('\n'.join(mass_out) + '\n')
     rep = C.report(); rep.update(dt_s=DT, chunks=nch, restart='depth only (startfile)', rain_in_cells=vcount,
                                  inflow_series='cut per chunk' if BDY is not None else 'none')
+    rep['inputs_m3'] = dict(rain=round(rain_tot, 1), inflow=round(inflow_tot, 1))
+    if os.environ.get('LF_DRAINNET_A5') == '1':    # SWMM_PLAN Amendment 5: balance judged as a share of all water entering the box
+        tot_in = rain_tot + inflow_tot; mb = rep['mass_balance']
+        mb.update(rel_captured=mb['rel'], rel=round(abs(mb['removed_minus_routed_m3']) / tot_in, 6) if tot_in > 0 else 0.0,
+                  pass_rule='< 0.01 of water entering the box (rain + river inflow), Amendment 5')
     rel = rep['mass_balance']['rel']
-    if rel >= 0.01: log(f'LF_DRAINNET: mass balance FAILED ({rel:.4f} of captured)'); rep['failed'] = 'mass balance'
+    if rel >= 0.01: log(f'LF_DRAINNET: mass balance FAILED ({rel:.4f}; {rep["mass_balance"]["pass_rule"]})'); rep['failed'] = 'mass balance'
     return rep
 
 

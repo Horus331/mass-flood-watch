@@ -278,3 +278,21 @@ rule is read: captured volume ≤ rain excess + river inflow entering the box (o
 the rule is not applied). Development only, nothing live. `PREREG_TEST.md` stays unspent until these runs are read out. Note: these are
 CPU runs; M1 CPU runs close their mass balance (10 Dec check), so the CPU water-creation fault seen in W1/L1/L2 does not apply here; each
 run's `.mass` Qerror is reported with the readout.
+
+## 11. Amendment 5 (11 Dec 2026, 10:05 ET; written before any run under it): mass-balance condition judged against the water entering the box
+
+Mo's decision (work board `drain-recapture-fix`, 11 Dec 08:47 ET, option b). **This amendment is made after seeing a failed balance check**
+in the Amendment 4 runs (`P2_1M_A4_RESULT.md`), and is recorded as such.
+
+Why: the volume the routing engine (SWMM continuity) does not account for is about 22 m³ both before and after Amendment 4. Only the
+denominator of the section 8 check changed: captured volume fell from 281,000–601,000 m³ to ~1,600 m³, so the same 22 m³ went from about
+0.007 % to 1.4 % of captured without any change in the physics. Against all the water entering the M1 box (~33,000 m³ of rain after losses
+plus river inflow), 22 m³ is about 0.07 %, too small to move any road reading.
+
+Change (opt-in `LF_DRAINNET_A5=1`, `proto/drainage/couple.py`): the coupler balance condition is |removed − routed| < 1 % of the total
+water entering the box during the run = rain fed to the solver on the box cells + river inflow (the Qin column of each chunk's mass file
+× 60 s). The 1 % figure is kept. The share of captured volume is still reported (`rel_captured`). Everything else in sections 8–10 is unchanged.
+
+Runs: only `fg_M1_1m_p2c0_a5` and `fg_M1_1m_p2c05_a5` (same settings as the `_a4` runs plus `LF_DRAINNET_A5=1`); the reference, restarts-only,
+clog 1.0 and clog 0.5 + blocked-culvert `_a4` runs are reused (the amendment does not change their solve). Then the `p2check` readout and the
+rain check on all six, the section 8 rule applied once on the clog-0.5 run, and M5–M7 depths reported. Development only, nothing live.
