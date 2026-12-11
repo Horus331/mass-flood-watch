@@ -1,0 +1,100 @@
+{
+ "run": "run_aug2023b_proto_fg_M1_1m_p2c0_a5",
+ "storm": "aug2023b",
+ "res_m": 1.0,
+ "rc": {
+  "tol_m": 0.1,
+  "start_h": 7.0,
+  "min_len_m": 20.0,
+  "snapshots": 37,
+  "rain_onset_mm": 1.0,
+  "start_snapshot_h": 7.0,
+  "start_k": 14,
+  "cells_capped": 12144,
+  "cells_startup_wet_30cm": 4107,
+  "applied": "min(hmax, snapshot peak + tol) - start-up depth"
+ },
+ "rows": [
+  {
+   "id": "MARL-M1",
+   "rule": "O",
+   "lo": 0.01,
+   "hi": null,
+   "model_depth_m": 0.233,
+   "model_crest_rel_m": -3.566,
+   "dist_m": 0.8,
+   "segment": 46257,
+   "result": "below"
+  },
+  {
+   "id": "MARL-M2",
+   "rule": "O",
+   "lo": 0.01,
+   "hi": null,
+   "model_depth_m": 0.292,
+   "model_crest_rel_m": -2.088,
+   "dist_m": 0.7,
+   "segment": 22055,
+   "result": "below"
+  },
+  {
+   "id": "MARL-M3",
+   "rule": "O",
+   "lo": 0.01,
+   "hi": null,
+   "model_depth_m": 0.248,
+   "model_crest_rel_m": -3.048,
+   "dist_m": 2.9,
+   "segment": 46245,
+   "result": "below"
+  },
+  {
+   "id": "MARL-M4",
+   "rule": "S",
+   "lo": null,
+   "hi": null,
+   "result": "outside the run box"
+  },
+  {
+   "id": "MARL-M5",
+   "rule": "S",
+   "lo": null,
+   "hi": null,
+   "model_depth_m": 0.0,
+   "model_crest_rel_m": 0.0,
+   "dist_m": 0.0,
+   "segment": 46273,
+   "result": "dry (< 5 cm)"
+  },
+  {
+   "id": "MARL-M6",
+   "rule": "S",
+   "lo": null,
+   "hi": null,
+   "model_depth_m": 0.0,
+   "model_crest_rel_m": 0.0,
+   "dist_m": 0.0,
+   "segment": 46246,
+   "result": "dry (< 5 cm)"
+  },
+  {
+   "id": "MARL-M7",
+   "rule": "S",
+   "lo": null,
+   "hi": null,
+   "model_depth_m": 0.001,
+   "model_crest_rel_m": 0.001,
+   "dist_m": 0.1,
+   "segment": 52349,
+   "result": "dry (< 5 cm)"
+  },
+  {
+   "id": "MARL-M8",
+   "rule": "S",
+   "lo": null,
+   "hi": null,
+   "result": "outside the run box"
+  }
+ ],
+ "note": "reporting only; Sept 2023 is the calibration storm"
+}

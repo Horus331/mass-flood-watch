@@ -1,0 +1,156 @@
+{
+ "counts": {
+  "nodes": 2147,
+  "pipes": 1949,
+  "inlets": 1249,
+  "free_inlets": 8,
+  "inlet_q_m3s": 0.1736,
+  "outlets_mapped": 126,
+  "outlets_dead_end_near_water": 14,
+  "outlets_box_edge": 12,
+  "dead_ends_surcharging": 112,
+  "network": {
+   "pipes": 1949,
+   "dropped_loop_edges": 21,
+   "outlets": 152,
+   "dead_ends": 112,
+   "slope_source": {
+    "filled": 1543,
+    "layer": 391,
+    "floor": 15
+   },
+   "capacity_m3s_p10_p50_p90": [
+    0.047,
+    0.129,
+    0.455
+   ]
+  },
+  "amendment4": {
+   "dead_end_capacity_m3": 198.5
+  },
+  "engine": "swmm"
+ },
+ "totals_m3": {
+  "planned_m3": 1635.2,
+  "captured_m3": 1593.3,
+  "solver_removed_m3": 1595.3,
+  "dead_end_storage_m3": 2.3,
+  "surcharge_m3": 10.8,
+  "outfall_m3": 1356.4,
+  "left_box_m3": 27.9,
+  "route_balance_m3": 22.4,
+  "free_inlets_left_m3": 2.0
+ },
+ "pending_return_m3": 8.5,
+ "storage_end_m3": 201.6,
+ "swmm": {
+  "routing_error_pct": 0.0
+ },
+ "mass_balance": {
+  "removed_minus_routed_m3": 22.327,
+  "rel": 0.000434,
+  "pass_rule": "< 0.01 of water entering the box (rain + river inflow), Amendment 5",
+  "rel_captured": 0.013996
+ },
+ "first_overflowing_nodes": [
+  {
+   "id": "J135",
+   "t_h": 8.667,
+   "max_m3s": 0.0006,
+   "cell": [
+    904,
+    80
+   ]
+  },
+  {
+   "id": "CB070-5306",
+   "t_h": 9.083,
+   "max_m3s": 0.0005,
+   "cell": [
+    970,
+    195
+   ]
+  },
+  {
+   "id": "CB082-20461",
+   "t_h": 9.25,
+   "max_m3s": 0.0003,
+   "cell": [
+    1776,
+    394
+   ]
+  },
+  {
+   "id": "CB070-959",
+   "t_h": 9.417,
+   "max_m3s": 0.0004,
+   "cell": [
+    845,
+    233
+   ]
+  },
+  {
+   "id": "CB057-3680",
+   "t_h": 9.917,
+   "max_m3s": 0.0001,
+   "cell": [
+    406,
+    66
+   ]
+  },
+  {
+   "id": "CB070-5009",
+   "t_h": 9.917,
+   "max_m3s": 0.0,
+   "cell": [
+    803,
+    203
+   ]
+  },
+  {
+   "id": "CB070-912",
+   "t_h": 11.5,
+   "max_m3s": 0.0002,
+   "cell": [
+    1154,
+    271
+   ]
+  },
+  {
+   "id": "CB070-4343",
+   "t_h": 14.0,
+   "max_m3s": 0.0,
+   "cell": [
+    762,
+    189
+   ]
+  },
+  {
+   "id": "CB070-951",
+   "t_h": 17.833,
+   "max_m3s": 0.0001,
+   "cell": [
+    980,
+    395
+   ]
+  }
+ ],
+ "nodes_overflowing": 9,
+ "dt_s": 300.0,
+ "chunks": 216,
+ "restart": "depth only (startfile)",
+ "rain_in_cells": 6240000.0,
+ "inflow_series": "cut per chunk",
+ "inputs_m3": {
+  "rain": 34464.2,
+  "inflow": 17020.8
+ },
+ "town": "marlborough",
+ "network": "data/drainage/marlborough/network.json",
+ "probe": {
+  "volume_ratio": 1.0,
+  "west_minus_east_m": 0.0505,
+  "expect_west_m": 0.06,
+  "mass_last": "600.000      5.0000     5.0000     120         640000.0000   44800.0000  0.000       0.000      0.000             0.0000       0.0000  -19200.0000"
+ }
+}
