@@ -40787,6 +40787,19 @@
     "time": "00:30:00"
    },
    "after": []
+  },
+  {
+   "id": "diag_cpufault_rain",
+   "kind": "diag",
+   "env": {
+    "WLOGS": "src/rain/rain.cpp,src/rain/rain.h,run_aug2021_proto_fg_W1_5m_bi2/results/res.mass,run_aug2023b_proto_fg_M1_2m_bi/results/res.mass,run_aug2021_proto_fg_W1_2m_barec/p.par",
+    "TAIL": "700"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": []
   }
  ],
  "cancel": [
