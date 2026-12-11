@@ -4,7 +4,7 @@ Mo 10 Dec 2026): no model reads it; any use needs a pre-registered test (P4 or t
     EARTHDATA_TOKEN=... python proto/smap_fetch.py check                 # one authenticated request; prints the HTTP status only
     EARTHDATA_TOKEN=... python proto/smap_fetch.py fetch [--storms a,b]   # -> docs/proto/obs/smap/<storm>.json (+ SUMMARY.json)
 
-Per storm: the granules at 12:00 UTC (the 10:30-13:30 UTC average) on each of the 3 days before the storm start and on the start day,
+Per storm: the 3-hour granule starting nearest 12:00 UTC on each of the 3 days before the storm start and on the start day,
 plus the granule holding the storm start. Kept: surface (0-5 cm) and root-zone (0-100 cm) volumetric soil moisture (m3/m3) on the
 9 km cells whose centres lie in the District 3 box (lon -72.37..-71.43, lat 41.95..42.77), with the box mean, and the product version.
 The token is read from the environment and never printed.
@@ -43,7 +43,10 @@ def granule(t):
         L = [l['href'] for l in e.get('links', []) if l['href'].startswith('https') and l['href'].endswith('.h5') and 'opendap' not in l['href']]
         if L: out.append((e['time_start'], L[0], e.get('title', '')))
     if not out: return None
-    out.sort(key=lambda x: x[2], reverse=True)       # titles carry the version (e.g. ..._Vv8010_001.h5): newest first
+    ts = lambda x: dt.datetime.strptime(x[0][:19], '%Y-%m-%dT%H:%M:%S')
+    best = min(abs((ts(x) - t).total_seconds()) for x in out)          # the 3-hour granule whose start is nearest t
+    out = [x for x in out if abs((ts(x) - t).total_seconds()) == best]
+    out.sort(key=lambda x: x[2], reverse=True)       # titles carry the version (e.g. ..._Vv8012_001.h5): newest first
     return out[0]
 
 
