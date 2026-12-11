@@ -1,0 +1,24 @@
+# SMAP L4 soil moisture around District 3 for the 9 District storms (proto/smap_fetch.py). Data only; nothing reads it.
+# check = one authenticated request (prints the HTTP status, never the token); fetch = the data, committed to docs/proto/obs/smap/.
+name: smap_fetch
+on:
+  workflow_dispatch:
+    inputs:
+      cmd: {description: 'check or fetch', default: 'check'}
+      storms: {description: 'comma list (default: all 9)', default: 'sep2023,aug2021,aug2023b,jul2021,sep2021,sep2022,jul2023,aug2023,aug2026'}
+permissions:
+  contents: write
+jobs:
+  smap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "proto\ntools\ndocs/proto/obs\n.github", sparse-checkout-cone-mode: true}
+      - run: pip install -q requests h5py numpy
+      - env: {EARTHDATA_TOKEN: '${{ secrets.EARTHDATA_TOKEN }}'}
+        run: python proto/smap_fetch.py ${{ inputs.cmd }} --storms ${{ inputs.storms }}
+      - if: inputs.cmd == 'fetch'
+        run: |
+          git config user.name 'github-actions'; git config user.email 'actions@github.com'
+          bash tools/commit_paths.sh "SMAP L4 soil moisture (data only): ${{ inputs.storms }}" docs/proto/obs/smap
