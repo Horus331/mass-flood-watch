@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-11T01:01:11Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-11T01:31:09Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1545,8 +1545,8 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | rc_sep2023_x1_cn96_i13_c_rr3_solve | run_storm | completed | 2758053 | 1 / 0 | 2026-12-10T23:30:22Z | 2026-12-11T00:30:44Z |  |
 | rc_sep2023_x1_cn96_i13_c_rr3_post | run_storm | completed | 2758054 | 1 / 0 | 2026-12-10T23:30:22Z | 2026-12-11T01:01:10Z |  |
 | rc_sep2023_x1_cn96_i13_n_rr3_solve | run_storm | completed | 2758055 | 1 / 0 | 2026-12-10T23:30:22Z | 2026-12-11T00:30:44Z |  |
-| rc_sep2023_x1_cn96_i13_n_rr3_post | run_storm | running | 2758056 | 0 / 0 | 2026-12-10T23:30:22Z |  |  |
+| rc_sep2023_x1_cn96_i13_n_rr3_post | run_storm | completed | 2758056 | 1 / 0 | 2026-12-10T23:30:22Z | 2026-12-11T01:31:09Z |  |
 | rc_sep2023_x2_cn80_i13_n_rr3_solve | run_storm | completed | 2758057 | 1 / 0 | 2026-12-10T23:30:22Z | 2026-12-11T00:30:44Z |  |
 | rc_sep2023_x2_cn80_i13_n_rr3_post | run_storm | completed | 2758058 | 1 / 0 | 2026-12-10T23:30:22Z | 2026-12-11T01:01:10Z |  |
-| recal1_h2_rr2_collect2 | collect_scores | submitted | 2759432 |  /  | 2026-12-11T01:01:11Z |  |  |
-| band_n5_rr2_collect2 | collect_scores | submitted | 2759433 |  /  | 2026-12-11T01:01:11Z |  |  |
+| recal1_h2_rr2_collect2 | collect_scores | completed | 2759432 | 1 / 0 | 2026-12-11T01:01:11Z | 2026-12-11T01:31:09Z |  |
+| band_n5_rr2_collect2 | collect_scores | completed | 2759433 | 1 / 0 | 2026-12-11T01:01:11Z | 2026-12-11T01:31:09Z |  |
