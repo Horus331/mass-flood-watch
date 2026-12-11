@@ -10,27 +10,27 @@
  ],
  "resolution_m": 20.0,
  "segments_in_box": 45099,
- "closures_expected": 394.6,
- "segments_p_ge_50": 240,
+ "closures_expected": 396.0,
+ "segments_p_ge_50": 242,
  "segments_p_ge_90": 119,
- "segments_may_close": 474,
- "km_may_close": 300.3,
+ "segments_may_close": 475,
+ "km_may_close": 300.7,
  "may_close_rule": "water beside the road reaches the road crest: Phi((0 - f) / 0.15), f = lidar crest - peak water surface within 30 m; candidate, not in p_close until confirmed on a second storm",
- "segments_sag": 32,
+ "segments_sag": 35,
  "sag_rule": "optional layer: road sag / underpass in a closed lidar depression whose drains (HEC-22 10-yr, 50-yr at underpasses) are exceeded by the peak-hour rain on its catchment, or where the model ponds 0.30 m; not in p_close or p_may_close",
- "segments_edge": 77,
+ "segments_edge": 81,
  "edge_rule": "optional layer: fast shallow runoff beside / along the road above the permissible speed (Fortier & Scobey; ~1.0 m/s) AND shear (HEC-15 Table 2.3 gravel, 11 Pa) of a gravel / loam shoulder; in p_close only with --edge",
- "segments_p_ge_50_depth_rule": 240,
- "segments_p_ge_50_with_culverts": 287,
- "km_p_ge_50": 175.1,
- "culverts_overtopped": 449,
+ "segments_p_ge_50_depth_rule": 242,
+ "segments_p_ge_50_with_culverts": 288,
+ "km_p_ge_50": 177.9,
+ "culverts_overtopped": 450,
  "culverts_surcharged": 13,
  "crossings_assessed": 10736,
- "cut_off_from_hospitals": 1802,
+ "cut_off_from_hospitals": 1806,
  "worst_added_minutes": 42.5,
- "rain_max_total_mm": 136,
+ "rain_max_total_mm": 198,
  "rain_peak1h_max_mm": 102.0,
- "flood_model_runtime_s": 478,
+ "flood_model_runtime_s": 511,
  "solver": "acceleration (local inertial, Bates et al. 2010) on GPU (cuda)",
  "checks": {
   "reports": {
@@ -41,14 +41,14 @@
    ],
    "n_storm_day": 11,
    "point_hit_rate": 0.909,
-   "point_any_day_rate": 0.246,
+   "point_any_day_rate": 0.247,
    "n_storm_day_near_road": 11,
    "segment_hit_rate": 0.273,
    "segment_wet10_rate": 0.273,
-   "flagged_segments": 813,
+   "flagged_segments": 814,
    "flagged_with_report_200m": 0.021,
    "all_segments_with_report_200m": 0.002,
-   "lift": 10.91
+   "lift": 10.89
   },
   "massdot_repeat_sites": {
    "in_box": 30,
@@ -111,9 +111,9 @@
     },
     {
      "site": "Pepperell, Rte 119",
-     "max_p_close": 0.934,
-     "max_depth_m": 0.45,
-     "max_p_with_culverts": 0.934
+     "max_p_close": 0.942,
+     "max_depth_m": 0.46,
+     "max_p_with_culverts": 0.942
     },
     {
      "site": "Uxbridge, Rte 146A SB",
@@ -244,355 +244,355 @@
    "labels_in_file": 93,
    "sites_matched": 90,
    "depth_rule": {
-    "flagged_share": 0.0053,
-    "n_flagged": 240,
+    "flagged_share": 0.0054,
+    "n_flagged": 242,
     "all": {
      "n": 90,
      "recall": 0.356,
      "random_recall": 0.008,
-     "lift_naive": 66.81,
-     "lift": 42.77
+     "lift_naive": 66.26,
+     "lift": 42.42
     },
     "flood_closure": {
      "n": 30,
      "recall": 0.4,
      "random_recall": 0.01,
-     "lift_naive": 75.17,
-     "lift": 41.91
+     "lift_naive": 74.54,
+     "lift": 41.56
     },
     "culvert_washout": {
      "n": 43,
      "recall": 0.372,
      "random_recall": 0.007,
-     "lift_naive": 69.92,
-     "lift": 52.85
+     "lift_naive": 69.34,
+     "lift": 52.41
     },
     "other_damage": {
      "n": 17,
      "recall": 0.235,
      "random_recall": 0.009,
-     "lift_naive": 44.21,
-     "lift": 25.14
+     "lift_naive": 43.85,
+     "lift": 24.93
     }
    },
    "with_culverts": {
     "flagged_share": 0.0064,
-    "n_flagged": 287,
+    "n_flagged": 288,
     "all": {
      "n": 90,
      "recall": 0.356,
      "random_recall": 0.01,
-     "lift_naive": 55.87,
-     "lift": 35.78
+     "lift_naive": 55.68,
+     "lift": 35.66
     },
     "flood_closure": {
      "n": 30,
      "recall": 0.4,
      "random_recall": 0.011,
-     "lift_naive": 62.86,
-     "lift": 35.07
+     "lift_naive": 62.64,
+     "lift": 34.95
     },
     "culvert_washout": {
      "n": 43,
      "recall": 0.372,
      "random_recall": 0.008,
-     "lift_naive": 58.47,
-     "lift": 44.21
+     "lift_naive": 58.27,
+     "lift": 44.06
     },
     "other_damage": {
      "n": 17,
      "recall": 0.235,
      "random_recall": 0.011,
-     "lift_naive": 36.97,
-     "lift": 21.03
+     "lift_naive": 36.85,
+     "lift": 20.96
     }
    },
    "loose": {
     "sites_matched": 91,
     "depth_rule": {
-     "flagged_share": 0.0053,
-     "n_flagged": 240,
+     "flagged_share": 0.0054,
+     "n_flagged": 242,
      "all": {
       "n": 91,
       "recall": 0.692,
       "random_recall": 0.065,
-      "lift_naive": 130.09,
-      "lift": 10.67
+      "lift_naive": 129.02,
+      "lift": 10.58
      },
      "flood_closure": {
       "n": 31,
       "recall": 0.645,
       "random_recall": 0.078,
-      "lift_naive": 121.23,
-      "lift": 8.31
+      "lift_naive": 120.23,
+      "lift": 8.25
      },
      "culvert_washout": {
       "n": 43,
       "recall": 0.767,
       "random_recall": 0.056,
-      "lift_naive": 144.21,
-      "lift": 13.71
+      "lift_naive": 143.02,
+      "lift": 13.6
      },
      "other_damage": {
       "n": 17,
       "recall": 0.588,
-      "random_recall": 0.064,
-      "lift_naive": 110.54,
-      "lift": 9.14
+      "random_recall": 0.065,
+      "lift_naive": 109.62,
+      "lift": 9.07
      }
     },
     "with_culverts": {
      "flagged_share": 0.0064,
-     "n_flagged": 287,
+     "n_flagged": 288,
      "all": {
       "n": 91,
       "recall": 0.714,
       "random_recall": 0.077,
-      "lift_naive": 112.24,
-      "lift": 9.29
+      "lift_naive": 111.85,
+      "lift": 9.26
      },
      "flood_closure": {
       "n": 31,
       "recall": 0.645,
       "random_recall": 0.092,
-      "lift_naive": 101.38,
-      "lift": 7.04
+      "lift_naive": 101.03,
+      "lift": 7.02
      },
      "culvert_washout": {
       "n": 43,
       "recall": 0.814,
-      "random_recall": 0.066,
-      "lift_naive": 127.9,
-      "lift": 12.25
+      "random_recall": 0.067,
+      "lift_naive": 127.46,
+      "lift": 12.21
      },
      "other_damage": {
       "n": 17,
       "recall": 0.588,
-      "random_recall": 0.076,
-      "lift_naive": 92.43,
-      "lift": 7.7
+      "random_recall": 0.077,
+      "lift_naive": 92.11,
+      "lift": 7.68
      }
     }
    },
    "variants": {
     "depth": {
      "strict": {
-      "flagged_share": 0.0053,
-      "n_flagged": 240,
+      "flagged_share": 0.0054,
+      "n_flagged": 242,
       "all": {
        "n": 90,
        "recall": 0.356,
        "random_recall": 0.008,
-       "lift_naive": 66.81,
-       "lift": 42.77
+       "lift_naive": 66.26,
+       "lift": 42.42
       },
       "flood_closure": {
        "n": 30,
        "recall": 0.4,
        "random_recall": 0.01,
-       "lift_naive": 75.17,
-       "lift": 41.91
+       "lift_naive": 74.54,
+       "lift": 41.56
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.372,
        "random_recall": 0.007,
-       "lift_naive": 69.92,
-       "lift": 52.85
+       "lift_naive": 69.34,
+       "lift": 52.41
       },
       "other_damage": {
        "n": 17,
        "recall": 0.235,
        "random_recall": 0.009,
-       "lift_naive": 44.21,
-       "lift": 25.14
+       "lift_naive": 43.85,
+       "lift": 24.93
       }
      },
      "loose": {
-      "flagged_share": 0.0053,
-      "n_flagged": 240,
+      "flagged_share": 0.0054,
+      "n_flagged": 242,
       "all": {
        "n": 91,
        "recall": 0.692,
        "random_recall": 0.065,
-       "lift_naive": 130.09,
-       "lift": 10.67
+       "lift_naive": 129.02,
+       "lift": 10.58
       },
       "flood_closure": {
        "n": 31,
        "recall": 0.645,
        "random_recall": 0.078,
-       "lift_naive": 121.23,
-       "lift": 8.31
+       "lift_naive": 120.23,
+       "lift": 8.25
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.767,
        "random_recall": 0.056,
-       "lift_naive": 144.21,
-       "lift": 13.71
+       "lift_naive": 143.02,
+       "lift": 13.6
       },
       "other_damage": {
        "n": 17,
        "recall": 0.588,
-       "random_recall": 0.064,
-       "lift_naive": 110.54,
-       "lift": 9.14
+       "random_recall": 0.065,
+       "lift_naive": 109.62,
+       "lift": 9.07
       }
      },
      "split_strict": {
       "odd": {
        "n": 45,
        "recall": 0.4,
-       "lift": 49.87
+       "lift": 49.46
       },
       "even": {
        "n": 45,
        "recall": 0.311,
-       "lift": 36.15
+       "lift": 35.85
       }
      }
     },
     "overtop": {
      "strict": {
-      "flagged_share": 0.0158,
-      "n_flagged": 714,
+      "flagged_share": 0.0159,
+      "n_flagged": 717,
       "all": {
        "n": 90,
        "recall": 0.667,
        "random_recall": 0.025,
-       "lift_naive": 42.11,
-       "lift": 27.11
+       "lift_naive": 41.93,
+       "lift": 26.99
       },
       "flood_closure": {
        "n": 30,
        "recall": 0.767,
        "random_recall": 0.028,
-       "lift_naive": 48.43,
-       "lift": 27.19
+       "lift_naive": 48.22,
+       "lift": 27.08
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.581,
        "random_recall": 0.021,
-       "lift_naive": 36.72,
-       "lift": 27.86
+       "lift_naive": 36.57,
+       "lift": 27.75
       },
       "other_damage": {
        "n": 17,
        "recall": 0.706,
        "random_recall": 0.028,
-       "lift_naive": 44.59,
-       "lift": 25.51
+       "lift_naive": 44.4,
+       "lift": 25.4
       }
      },
      "loose": {
-      "flagged_share": 0.0158,
-      "n_flagged": 714,
+      "flagged_share": 0.0159,
+      "n_flagged": 717,
       "all": {
        "n": 91,
        "recall": 0.923,
-       "random_recall": 0.175,
-       "lift_naive": 58.31,
-       "lift": 5.27
+       "random_recall": 0.176,
+       "lift_naive": 58.06,
+       "lift": 5.25
       },
       "flood_closure": {
        "n": 31,
        "recall": 0.935,
-       "random_recall": 0.203,
-       "lift_naive": 59.09,
-       "lift": 4.6
+       "random_recall": 0.204,
+       "lift_naive": 58.84,
+       "lift": 4.58
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.93,
-       "random_recall": 0.154,
-       "lift_naive": 58.76,
-       "lift": 6.03
+       "random_recall": 0.155,
+       "lift_naive": 58.51,
+       "lift": 6.01
       },
       "other_damage": {
        "n": 17,
        "recall": 0.882,
-       "random_recall": 0.177,
-       "lift_naive": 55.73,
-       "lift": 4.98
+       "random_recall": 0.178,
+       "lift_naive": 55.5,
+       "lift": 4.96
       }
      },
      "split_strict": {
       "odd": {
        "n": 45,
        "recall": 0.689,
-       "lift": 29.01
+       "lift": 28.89
       },
       "even": {
        "n": 45,
        "recall": 0.644,
-       "lift": 25.33
+       "lift": 25.22
       }
      }
     },
     "freeboard": {
      "strict": {
       "flagged_share": 0.0229,
-      "n_flagged": 1031,
+      "n_flagged": 1034,
       "all": {
        "n": 90,
        "recall": 0.667,
        "random_recall": 0.035,
-       "lift_naive": 29.16,
-       "lift": 18.84
+       "lift_naive": 29.08,
+       "lift": 18.79
       },
       "flood_closure": {
        "n": 30,
        "recall": 0.767,
        "random_recall": 0.041,
-       "lift_naive": 33.54,
-       "lift": 18.92
+       "lift_naive": 33.44,
+       "lift": 18.86
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.581,
        "random_recall": 0.03,
-       "lift_naive": 25.43,
-       "lift": 19.35
+       "lift_naive": 25.36,
+       "lift": 19.29
       },
       "other_damage": {
        "n": 17,
        "recall": 0.706,
        "random_recall": 0.04,
-       "lift_naive": 30.88,
-       "lift": 17.74
+       "lift_naive": 30.79,
+       "lift": 17.69
       }
      },
      "loose": {
       "flagged_share": 0.0229,
-      "n_flagged": 1031,
+      "n_flagged": 1034,
       "all": {
        "n": 91,
        "recall": 0.934,
-       "random_recall": 0.238,
-       "lift_naive": 40.86,
-       "lift": 3.92
+       "random_recall": 0.239,
+       "lift_naive": 40.74,
+       "lift": 3.91
       },
       "flood_closure": {
        "n": 31,
        "recall": 0.968,
        "random_recall": 0.272,
-       "lift_naive": 42.33,
+       "lift_naive": 42.21,
        "lift": 3.56
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.93,
-       "random_recall": 0.212,
-       "lift_naive": 40.69,
-       "lift": 4.39
+       "random_recall": 0.213,
+       "lift_naive": 40.57,
+       "lift": 4.38
       },
       "other_damage": {
        "n": 17,
        "recall": 0.882,
-       "random_recall": 0.243,
-       "lift_naive": 38.6,
+       "random_recall": 0.244,
+       "lift_naive": 38.48,
        "lift": 3.62
       }
      },
@@ -600,623 +600,623 @@
       "odd": {
        "n": 45,
        "recall": 0.689,
-       "lift": 20.16
+       "lift": 20.1
       },
       "even": {
        "n": 45,
        "recall": 0.644,
-       "lift": 17.61
+       "lift": 17.56
       }
      }
     },
     "fastwater": {
      "strict": {
-      "flagged_share": 0.0057,
-      "n_flagged": 257,
+      "flagged_share": 0.0058,
+      "n_flagged": 261,
       "all": {
        "n": 90,
        "recall": 0.356,
        "random_recall": 0.009,
-       "lift_naive": 62.39,
-       "lift": 39.95
+       "lift_naive": 61.44,
+       "lift": 39.34
       },
       "flood_closure": {
        "n": 30,
        "recall": 0.4,
        "random_recall": 0.01,
-       "lift_naive": 70.19,
-       "lift": 39.14
+       "lift_naive": 69.12,
+       "lift": 38.55
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.372,
        "random_recall": 0.008,
-       "lift_naive": 65.3,
-       "lift": 49.36
+       "lift_naive": 64.3,
+       "lift": 48.61
       },
       "other_damage": {
        "n": 17,
        "recall": 0.235,
        "random_recall": 0.01,
-       "lift_naive": 41.29,
-       "lift": 23.48
+       "lift_naive": 40.66,
+       "lift": 23.12
       }
      },
      "loose": {
-      "flagged_share": 0.0057,
-      "n_flagged": 257,
+      "flagged_share": 0.0058,
+      "n_flagged": 261,
       "all": {
        "n": 91,
-       "recall": 0.703,
-       "random_recall": 0.069,
-       "lift_naive": 123.42,
-       "lift": 10.15
+       "recall": 0.725,
+       "random_recall": 0.07,
+       "lift_naive": 125.32,
+       "lift": 10.32
       },
       "flood_closure": {
        "n": 31,
-       "recall": 0.645,
-       "random_recall": 0.083,
-       "lift_naive": 113.21,
-       "lift": 7.8
+       "recall": 0.71,
+       "random_recall": 0.084,
+       "lift_naive": 122.63,
+       "lift": 8.46
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.791,
-       "random_recall": 0.06,
-       "lift_naive": 138.75,
-       "lift": 13.23
+       "random_recall": 0.061,
+       "lift_naive": 136.63,
+       "lift": 13.03
       },
       "other_damage": {
        "n": 17,
        "recall": 0.588,
-       "random_recall": 0.069,
-       "lift_naive": 103.22,
-       "lift": 8.56
+       "random_recall": 0.07,
+       "lift_naive": 101.64,
+       "lift": 8.43
       }
      },
      "split_strict": {
       "odd": {
        "n": 45,
        "recall": 0.4,
-       "lift": 46.58
+       "lift": 45.86
       },
       "even": {
        "n": 45,
        "recall": 0.311,
-       "lift": 33.77
+       "lift": 33.25
       }
      }
     },
     "both": {
      "strict": {
-      "flagged_share": 0.0231,
-      "n_flagged": 1043,
+      "flagged_share": 0.0232,
+      "n_flagged": 1047,
       "all": {
        "n": 90,
        "recall": 0.667,
        "random_recall": 0.036,
-       "lift_naive": 28.83,
-       "lift": 18.63
+       "lift_naive": 28.72,
+       "lift": 18.56
       },
       "flood_closure": {
        "n": 30,
        "recall": 0.767,
        "random_recall": 0.041,
-       "lift_naive": 33.15,
-       "lift": 18.7
+       "lift_naive": 33.02,
+       "lift": 18.63
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.581,
-       "random_recall": 0.03,
-       "lift_naive": 25.14,
-       "lift": 19.13
+       "random_recall": 0.031,
+       "lift_naive": 25.04,
+       "lift": 19.05
       },
       "other_damage": {
        "n": 17,
        "recall": 0.706,
        "random_recall": 0.04,
-       "lift_naive": 30.52,
-       "lift": 17.54
+       "lift_naive": 30.41,
+       "lift": 17.47
       }
      },
      "loose": {
-      "flagged_share": 0.0231,
-      "n_flagged": 1043,
+      "flagged_share": 0.0232,
+      "n_flagged": 1047,
       "all": {
        "n": 91,
        "recall": 0.934,
-       "random_recall": 0.24,
-       "lift_naive": 40.39,
-       "lift": 3.89
+       "random_recall": 0.241,
+       "lift_naive": 40.23,
+       "lift": 3.87
       },
       "flood_closure": {
        "n": 31,
        "recall": 0.968,
-       "random_recall": 0.274,
-       "lift_naive": 41.84,
-       "lift": 3.53
+       "random_recall": 0.275,
+       "lift_naive": 41.68,
+       "lift": 3.52
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.93,
-       "random_recall": 0.214,
-       "lift_naive": 40.22,
-       "lift": 4.34
+       "random_recall": 0.215,
+       "lift_naive": 40.07,
+       "lift": 4.33
       },
       "other_damage": {
        "n": 17,
        "recall": 0.882,
-       "random_recall": 0.246,
-       "lift_naive": 38.15,
-       "lift": 3.59
+       "random_recall": 0.247,
+       "lift_naive": 38.01,
+       "lift": 3.58
       }
      },
      "split_strict": {
       "odd": {
        "n": 45,
        "recall": 0.689,
-       "lift": 19.93
+       "lift": 19.85
       },
       "even": {
        "n": 45,
        "recall": 0.644,
-       "lift": 17.41
+       "lift": 17.35
       }
      }
     },
     "sag": {
      "strict": {
-      "flagged_share": 0.006,
-      "n_flagged": 272,
+      "flagged_share": 0.0061,
+      "n_flagged": 277,
       "all": {
        "n": 90,
        "recall": 0.356,
-       "random_recall": 0.009,
-       "lift_naive": 58.95,
-       "lift": 37.75
+       "random_recall": 0.01,
+       "lift_naive": 57.89,
+       "lift": 37.07
       },
       "flood_closure": {
        "n": 30,
        "recall": 0.4,
        "random_recall": 0.011,
-       "lift_naive": 66.32,
-       "lift": 36.99
+       "lift_naive": 65.12,
+       "lift": 36.33
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.372,
        "random_recall": 0.008,
-       "lift_naive": 61.69,
-       "lift": 46.65
+       "lift_naive": 60.58,
+       "lift": 45.81
       },
       "other_damage": {
        "n": 17,
        "recall": 0.235,
        "random_recall": 0.011,
-       "lift_naive": 39.01,
-       "lift": 22.19
+       "lift_naive": 38.31,
+       "lift": 21.79
       }
      },
      "loose": {
-      "flagged_share": 0.006,
-      "n_flagged": 272,
+      "flagged_share": 0.0061,
+      "n_flagged": 277,
       "all": {
        "n": 91,
        "recall": 0.692,
-       "random_recall": 0.073,
-       "lift_naive": 114.79,
-       "lift": 9.47
+       "random_recall": 0.074,
+       "lift_naive": 112.72,
+       "lift": 9.31
       },
       "flood_closure": {
        "n": 31,
        "recall": 0.645,
-       "random_recall": 0.087,
-       "lift_naive": 106.97,
-       "lift": 7.4
+       "random_recall": 0.089,
+       "lift_naive": 105.04,
+       "lift": 7.28
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.767,
-       "random_recall": 0.063,
-       "lift_naive": 127.25,
-       "lift": 12.16
+       "random_recall": 0.064,
+       "lift_naive": 124.95,
+       "lift": 11.95
       },
       "other_damage": {
        "n": 17,
        "recall": 0.588,
-       "random_recall": 0.073,
-       "lift_naive": 97.53,
-       "lift": 8.11
+       "random_recall": 0.074,
+       "lift_naive": 95.77,
+       "lift": 7.97
       }
      },
      "split_strict": {
       "odd": {
        "n": 45,
        "recall": 0.4,
-       "lift": 44.01
+       "lift": 43.22
       },
       "even": {
        "n": 45,
        "recall": 0.311,
-       "lift": 31.91
+       "lift": 31.34
       }
      }
     },
     "depth+edge": {
      "strict": {
-      "flagged_share": 0.0076,
-      "n_flagged": 343,
+      "flagged_share": 0.0078,
+      "n_flagged": 350,
       "all": {
        "n": 90,
        "recall": 0.456,
        "random_recall": 0.012,
-       "lift_naive": 59.9,
-       "lift": 38.39
+       "lift_naive": 58.7,
+       "lift": 37.62
       },
       "flood_closure": {
        "n": 30,
        "recall": 0.5,
        "random_recall": 0.014,
-       "lift_naive": 65.74,
-       "lift": 36.71
+       "lift_naive": 64.43,
+       "lift": 35.98
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.488,
        "random_recall": 0.01,
-       "lift_naive": 64.21,
-       "lift": 48.58
+       "lift_naive": 62.93,
+       "lift": 47.61
       },
       "other_damage": {
        "n": 17,
        "recall": 0.294,
-       "random_recall": 0.013,
-       "lift_naive": 38.67,
-       "lift": 22.01
+       "random_recall": 0.014,
+       "lift_naive": 37.9,
+       "lift": 21.58
       }
      },
      "loose": {
-      "flagged_share": 0.0076,
-      "n_flagged": 343,
+      "flagged_share": 0.0078,
+      "n_flagged": 350,
       "all": {
        "n": 91,
-       "recall": 0.824,
-       "random_recall": 0.091,
-       "lift_naive": 108.37,
-       "lift": 9.08
+       "recall": 0.835,
+       "random_recall": 0.092,
+       "lift_naive": 107.61,
+       "lift": 9.03
       },
       "flood_closure": {
        "n": 31,
-       "recall": 0.871,
-       "random_recall": 0.108,
-       "lift_naive": 114.52,
-       "lift": 8.08
+       "recall": 0.903,
+       "random_recall": 0.11,
+       "lift_naive": 116.38,
+       "lift": 8.23
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.884,
-       "random_recall": 0.079,
-       "lift_naive": 116.2,
-       "lift": 11.24
+       "random_recall": 0.08,
+       "lift_naive": 113.87,
+       "lift": 11.02
       },
       "other_damage": {
        "n": 17,
        "recall": 0.588,
-       "random_recall": 0.09,
-       "lift_naive": 77.34,
-       "lift": 6.5
+       "random_recall": 0.092,
+       "lift_naive": 75.8,
+       "lift": 6.38
       }
      },
      "split_strict": {
       "odd": {
        "n": 45,
        "recall": 0.489,
-       "lift": 42.69
+       "lift": 41.84
       },
       "even": {
        "n": 45,
        "recall": 0.422,
-       "lift": 34.38
+       "lift": 33.69
       }
      }
     },
     "overtop+edge": {
      "strict": {
-      "flagged_share": 0.0173,
-      "n_flagged": 781,
+      "flagged_share": 0.0174,
+      "n_flagged": 785,
       "all": {
        "n": 90,
        "recall": 0.7,
        "random_recall": 0.027,
-       "lift_naive": 40.42,
-       "lift": 26.04
+       "lift_naive": 40.22,
+       "lift": 25.91
       },
       "flood_closure": {
        "n": 30,
        "recall": 0.767,
        "random_recall": 0.031,
-       "lift_naive": 44.27,
-       "lift": 24.88
+       "lift_naive": 44.05,
+       "lift": 24.76
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.651,
        "random_recall": 0.023,
-       "lift_naive": 37.6,
-       "lift": 28.55
+       "lift_naive": 37.41,
+       "lift": 28.4
       },
       "other_damage": {
        "n": 17,
        "recall": 0.706,
        "random_recall": 0.03,
-       "lift_naive": 40.76,
-       "lift": 23.34
+       "lift_naive": 40.55,
+       "lift": 23.22
       }
      },
      "loose": {
-      "flagged_share": 0.0173,
-      "n_flagged": 781,
+      "flagged_share": 0.0174,
+      "n_flagged": 785,
       "all": {
        "n": 91,
-       "recall": 0.934,
-       "random_recall": 0.189,
-       "lift_naive": 53.94,
-       "lift": 4.94
+       "recall": 0.945,
+       "random_recall": 0.19,
+       "lift_naive": 54.29,
+       "lift": 4.97
       },
       "flood_closure": {
        "n": 31,
-       "recall": 0.935,
-       "random_recall": 0.219,
-       "lift_naive": 54.02,
-       "lift": 4.28
+       "recall": 0.968,
+       "random_recall": 0.22,
+       "lift_naive": 55.6,
+       "lift": 4.41
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.953,
-       "random_recall": 0.167,
-       "lift_naive": 55.06,
-       "lift": 5.71
+       "random_recall": 0.168,
+       "lift_naive": 54.78,
+       "lift": 5.69
       },
       "other_damage": {
        "n": 17,
        "recall": 0.882,
-       "random_recall": 0.192,
-       "lift_naive": 50.95,
-       "lift": 4.6
+       "random_recall": 0.193,
+       "lift_naive": 50.69,
+       "lift": 4.58
       }
      },
      "split_strict": {
       "odd": {
        "n": 45,
        "recall": 0.711,
-       "lift": 27.4
+       "lift": 27.26
       },
       "even": {
        "n": 45,
        "recall": 0.689,
-       "lift": 24.77
+       "lift": 24.65
       }
      }
     },
     "depth+culvert": {
      "strict": {
       "flagged_share": 0.0064,
-      "n_flagged": 287,
+      "n_flagged": 288,
       "all": {
        "n": 90,
        "recall": 0.356,
        "random_recall": 0.01,
-       "lift_naive": 55.87,
-       "lift": 35.78
+       "lift_naive": 55.68,
+       "lift": 35.66
       },
       "flood_closure": {
        "n": 30,
        "recall": 0.4,
        "random_recall": 0.011,
-       "lift_naive": 62.86,
-       "lift": 35.07
+       "lift_naive": 62.64,
+       "lift": 34.95
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.372,
        "random_recall": 0.008,
-       "lift_naive": 58.47,
-       "lift": 44.21
+       "lift_naive": 58.27,
+       "lift": 44.06
       },
       "other_damage": {
        "n": 17,
        "recall": 0.235,
        "random_recall": 0.011,
-       "lift_naive": 36.97,
-       "lift": 21.03
+       "lift_naive": 36.85,
+       "lift": 20.96
       }
      },
      "loose": {
       "flagged_share": 0.0064,
-      "n_flagged": 287,
+      "n_flagged": 288,
       "all": {
        "n": 91,
        "recall": 0.714,
        "random_recall": 0.077,
-       "lift_naive": 112.24,
-       "lift": 9.29
+       "lift_naive": 111.85,
+       "lift": 9.26
       },
       "flood_closure": {
        "n": 31,
        "recall": 0.645,
        "random_recall": 0.092,
-       "lift_naive": 101.38,
-       "lift": 7.04
+       "lift_naive": 101.03,
+       "lift": 7.02
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.814,
-       "random_recall": 0.066,
-       "lift_naive": 127.9,
-       "lift": 12.25
+       "random_recall": 0.067,
+       "lift_naive": 127.46,
+       "lift": 12.21
       },
       "other_damage": {
        "n": 17,
        "recall": 0.588,
-       "random_recall": 0.076,
-       "lift_naive": 92.43,
-       "lift": 7.7
+       "random_recall": 0.077,
+       "lift_naive": 92.11,
+       "lift": 7.68
       }
      },
      "split_strict": {
       "odd": {
        "n": 45,
        "recall": 0.4,
-       "lift": 41.72
+       "lift": 41.58
       },
       "even": {
        "n": 45,
        "recall": 0.311,
-       "lift": 30.25
+       "lift": 30.14
       }
      }
     },
     "overtop+culvert": {
      "strict": {
       "flagged_share": 0.0169,
-      "n_flagged": 760,
+      "n_flagged": 762,
       "all": {
        "n": 90,
        "recall": 0.667,
        "random_recall": 0.026,
-       "lift_naive": 39.56,
-       "lift": 25.48
+       "lift_naive": 39.46,
+       "lift": 25.41
       },
       "flood_closure": {
        "n": 30,
        "recall": 0.767,
        "random_recall": 0.03,
-       "lift_naive": 45.49,
-       "lift": 25.56
+       "lift_naive": 45.38,
+       "lift": 25.49
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.581,
        "random_recall": 0.022,
-       "lift_naive": 34.5,
-       "lift": 26.19
+       "lift_naive": 34.41,
+       "lift": 26.12
       },
       "other_damage": {
        "n": 17,
        "recall": 0.706,
-       "random_recall": 0.029,
-       "lift_naive": 41.89,
-       "lift": 23.98
+       "random_recall": 0.03,
+       "lift_naive": 41.78,
+       "lift": 23.92
       }
      },
      "loose": {
       "flagged_share": 0.0169,
-      "n_flagged": 760,
+      "n_flagged": 762,
       "all": {
        "n": 91,
        "recall": 0.923,
        "random_recall": 0.185,
-       "lift_naive": 54.78,
-       "lift": 4.99
+       "lift_naive": 54.63,
+       "lift": 4.98
       },
       "flood_closure": {
        "n": 31,
        "recall": 0.935,
        "random_recall": 0.214,
-       "lift_naive": 55.51,
-       "lift": 4.37
+       "lift_naive": 55.37,
+       "lift": 4.36
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.93,
        "random_recall": 0.163,
-       "lift_naive": 55.2,
-       "lift": 5.71
+       "lift_naive": 55.06,
+       "lift": 5.69
       },
       "other_damage": {
        "n": 17,
        "recall": 0.882,
-       "random_recall": 0.187,
-       "lift_naive": 52.36,
-       "lift": 4.71
+       "random_recall": 0.188,
+       "lift_naive": 52.22,
+       "lift": 4.7
       }
      },
      "split_strict": {
       "odd": {
        "n": 45,
        "recall": 0.689,
-       "lift": 27.27
+       "lift": 27.2
       },
       "even": {
        "n": 45,
        "recall": 0.644,
-       "lift": 23.81
+       "lift": 23.75
       }
      }
     },
     "freeboard+culvert": {
      "strict": {
-      "flagged_share": 0.0238,
-      "n_flagged": 1074,
+      "flagged_share": 0.0239,
+      "n_flagged": 1076,
       "all": {
        "n": 90,
        "recall": 0.667,
        "random_recall": 0.037,
-       "lift_naive": 27.99,
-       "lift": 18.1
+       "lift_naive": 27.94,
+       "lift": 18.06
       },
       "flood_closure": {
        "n": 30,
        "recall": 0.767,
        "random_recall": 0.042,
-       "lift_naive": 32.19,
-       "lift": 18.17
+       "lift_naive": 32.13,
+       "lift": 18.14
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.581,
        "random_recall": 0.031,
-       "lift_naive": 24.41,
-       "lift": 18.58
+       "lift_naive": 24.37,
+       "lift": 18.54
       },
       "other_damage": {
        "n": 17,
        "recall": 0.706,
-       "random_recall": 0.041,
-       "lift_naive": 29.64,
-       "lift": 17.04
+       "random_recall": 0.042,
+       "lift_naive": 29.59,
+       "lift": 17.01
       }
      },
      "loose": {
-      "flagged_share": 0.0238,
-      "n_flagged": 1074,
+      "flagged_share": 0.0239,
+      "n_flagged": 1076,
       "all": {
        "n": 91,
        "recall": 0.934,
        "random_recall": 0.246,
-       "lift_naive": 39.22,
-       "lift": 3.8
+       "lift_naive": 39.15,
+       "lift": 3.79
       },
       "flood_closure": {
        "n": 31,
        "recall": 0.968,
        "random_recall": 0.28,
-       "lift_naive": 40.64,
-       "lift": 3.46
+       "lift_naive": 40.56,
+       "lift": 3.45
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.93,
-       "random_recall": 0.219,
-       "lift_naive": 39.06,
-       "lift": 4.24
+       "random_recall": 0.22,
+       "lift_naive": 38.99,
+       "lift": 4.23
       },
       "other_damage": {
        "n": 17,
        "recall": 0.882,
        "random_recall": 0.252,
-       "lift_naive": 37.05,
+       "lift_naive": 36.98,
        "lift": 3.5
       }
      },
@@ -1224,402 +1224,402 @@
       "odd": {
        "n": 45,
        "recall": 0.689,
-       "lift": 19.36
+       "lift": 19.32
       },
       "even": {
        "n": 45,
        "recall": 0.644,
-       "lift": 16.92
+       "lift": 16.89
       }
      }
     },
     "fastwater+culvert": {
      "strict": {
-      "flagged_share": 0.0067,
-      "n_flagged": 304,
+      "flagged_share": 0.0068,
+      "n_flagged": 307,
       "all": {
        "n": 90,
        "recall": 0.356,
        "random_recall": 0.011,
-       "lift_naive": 52.75,
-       "lift": 33.79
+       "lift_naive": 52.23,
+       "lift": 33.46
       },
       "flood_closure": {
        "n": 30,
        "recall": 0.4,
        "random_recall": 0.012,
-       "lift_naive": 59.34,
-       "lift": 33.12
+       "lift_naive": 58.76,
+       "lift": 32.79
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.372,
        "random_recall": 0.009,
-       "lift_naive": 55.2,
-       "lift": 41.75
+       "lift_naive": 54.66,
+       "lift": 41.34
       },
       "other_damage": {
        "n": 17,
        "recall": 0.235,
        "random_recall": 0.012,
-       "lift_naive": 34.91,
-       "lift": 19.86
+       "lift_naive": 34.57,
+       "lift": 19.67
       }
      },
      "loose": {
-      "flagged_share": 0.0067,
-      "n_flagged": 304,
+      "flagged_share": 0.0068,
+      "n_flagged": 307,
       "all": {
        "n": 91,
-       "recall": 0.725,
-       "random_recall": 0.081,
-       "lift_naive": 107.6,
-       "lift": 8.94
+       "recall": 0.747,
+       "random_recall": 0.082,
+       "lift_naive": 109.77,
+       "lift": 9.13
       },
       "flood_closure": {
        "n": 31,
-       "recall": 0.645,
+       "recall": 0.71,
        "random_recall": 0.097,
-       "lift_naive": 95.71,
-       "lift": 6.68
+       "lift_naive": 104.25,
+       "lift": 7.28
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.837,
-       "random_recall": 0.07,
-       "lift_naive": 124.2,
-       "lift": 11.93
+       "random_recall": 0.071,
+       "lift_naive": 122.99,
+       "lift": 11.82
       },
       "other_damage": {
        "n": 17,
        "recall": 0.588,
        "random_recall": 0.081,
-       "lift_naive": 87.27,
-       "lift": 7.29
+       "lift_naive": 86.41,
+       "lift": 7.22
       }
      },
      "split_strict": {
       "odd": {
        "n": 45,
        "recall": 0.4,
-       "lift": 39.39
+       "lift": 39.01
       },
       "even": {
        "n": 45,
        "recall": 0.311,
-       "lift": 28.56
+       "lift": 28.29
       }
      }
     },
     "both+culvert": {
      "strict": {
       "flagged_share": 0.0241,
-      "n_flagged": 1086,
+      "n_flagged": 1089,
       "all": {
        "n": 90,
        "recall": 0.667,
        "random_recall": 0.037,
-       "lift_naive": 27.69,
-       "lift": 17.9
+       "lift_naive": 27.61,
+       "lift": 17.85
       },
       "flood_closure": {
        "n": 30,
        "recall": 0.767,
        "random_recall": 0.043,
-       "lift_naive": 31.84,
-       "lift": 17.97
+       "lift_naive": 31.75,
+       "lift": 17.92
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.581,
        "random_recall": 0.032,
-       "lift_naive": 24.14,
-       "lift": 18.37
+       "lift_naive": 24.08,
+       "lift": 18.32
       },
       "other_damage": {
        "n": 17,
        "recall": 0.706,
        "random_recall": 0.042,
-       "lift_naive": 29.31,
-       "lift": 16.85
+       "lift_naive": 29.23,
+       "lift": 16.81
       }
      },
      "loose": {
       "flagged_share": 0.0241,
-      "n_flagged": 1086,
+      "n_flagged": 1089,
       "all": {
        "n": 91,
        "recall": 0.934,
-       "random_recall": 0.248,
-       "lift_naive": 38.79,
-       "lift": 3.76
+       "random_recall": 0.249,
+       "lift_naive": 38.68,
+       "lift": 3.75
       },
       "flood_closure": {
        "n": 31,
        "recall": 0.968,
-       "random_recall": 0.282,
-       "lift_naive": 40.19,
-       "lift": 3.43
+       "random_recall": 0.283,
+       "lift_naive": 40.08,
+       "lift": 3.42
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.93,
-       "random_recall": 0.221,
-       "lift_naive": 38.63,
-       "lift": 4.2
+       "random_recall": 0.222,
+       "lift_naive": 38.52,
+       "lift": 4.19
       },
       "other_damage": {
        "n": 17,
        "recall": 0.882,
-       "random_recall": 0.254,
-       "lift_naive": 36.64,
-       "lift": 3.47
+       "random_recall": 0.255,
+       "lift_naive": 36.54,
+       "lift": 3.46
       }
      },
      "split_strict": {
       "odd": {
        "n": 45,
        "recall": 0.689,
-       "lift": 19.15
+       "lift": 19.09
       },
       "even": {
        "n": 45,
        "recall": 0.644,
-       "lift": 16.73
+       "lift": 16.69
       }
      }
     },
     "sag+culvert": {
      "strict": {
-      "flagged_share": 0.0071,
-      "n_flagged": 319,
+      "flagged_share": 0.0072,
+      "n_flagged": 323,
       "all": {
        "n": 90,
        "recall": 0.356,
        "random_recall": 0.011,
-       "lift_naive": 50.27,
-       "lift": 32.21
+       "lift_naive": 49.64,
+       "lift": 31.81
       },
       "flood_closure": {
        "n": 30,
        "recall": 0.4,
        "random_recall": 0.013,
-       "lift_naive": 56.55,
-       "lift": 31.57
+       "lift_naive": 55.85,
+       "lift": 31.18
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.372,
        "random_recall": 0.009,
-       "lift_naive": 52.61,
-       "lift": 39.79
+       "lift_naive": 51.95,
+       "lift": 39.3
       },
       "other_damage": {
        "n": 17,
        "recall": 0.235,
-       "random_recall": 0.012,
-       "lift_naive": 33.26,
-       "lift": 18.93
+       "random_recall": 0.013,
+       "lift_naive": 32.85,
+       "lift": 18.7
       }
      },
      "loose": {
-      "flagged_share": 0.0071,
-      "n_flagged": 319,
+      "flagged_share": 0.0072,
+      "n_flagged": 323,
       "all": {
        "n": 91,
        "recall": 0.714,
-       "random_recall": 0.085,
-       "lift_naive": 100.98,
-       "lift": 8.42
+       "random_recall": 0.086,
+       "lift_naive": 99.73,
+       "lift": 8.32
       },
       "flood_closure": {
        "n": 31,
        "recall": 0.645,
-       "random_recall": 0.101,
-       "lift_naive": 91.21,
-       "lift": 6.39
+       "random_recall": 0.102,
+       "lift_naive": 90.08,
+       "lift": 6.32
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.814,
-       "random_recall": 0.073,
-       "lift_naive": 115.07,
-       "lift": 11.08
+       "random_recall": 0.074,
+       "lift_naive": 113.65,
+       "lift": 10.95
       },
       "other_damage": {
        "n": 17,
        "recall": 0.588,
-       "random_recall": 0.084,
-       "lift_naive": 83.16,
-       "lift": 6.97
+       "random_recall": 0.085,
+       "lift_naive": 82.13,
+       "lift": 6.88
       }
      },
      "split_strict": {
       "odd": {
        "n": 45,
        "recall": 0.4,
-       "lift": 37.55
+       "lift": 37.08
       },
       "even": {
        "n": 45,
        "recall": 0.311,
-       "lift": 27.23
+       "lift": 26.89
       }
      }
     },
     "depth+edge+culvert": {
      "strict": {
-      "flagged_share": 0.0086,
-      "n_flagged": 388,
+      "flagged_share": 0.0088,
+      "n_flagged": 395,
       "all": {
        "n": 90,
        "recall": 0.456,
-       "random_recall": 0.013,
-       "lift_naive": 52.95,
-       "lift": 33.95
+       "random_recall": 0.014,
+       "lift_naive": 52.01,
+       "lift": 33.35
       },
       "flood_closure": {
        "n": 30,
        "recall": 0.5,
-       "random_recall": 0.015,
-       "lift_naive": 58.12,
-       "lift": 32.47
+       "random_recall": 0.016,
+       "lift_naive": 57.09,
+       "lift": 31.9
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.488,
-       "random_recall": 0.011,
-       "lift_naive": 56.77,
-       "lift": 42.96
+       "random_recall": 0.012,
+       "lift_naive": 55.76,
+       "lift": 42.2
       },
       "other_damage": {
        "n": 17,
        "recall": 0.294,
        "random_recall": 0.015,
-       "lift_naive": 34.19,
-       "lift": 19.47
+       "lift_naive": 33.58,
+       "lift": 19.13
       }
      },
      "loose": {
-      "flagged_share": 0.0086,
-      "n_flagged": 388,
+      "flagged_share": 0.0088,
+      "n_flagged": 395,
       "all": {
        "n": 91,
-       "recall": 0.835,
-       "random_recall": 0.102,
-       "lift_naive": 97.07,
-       "lift": 8.21
+       "recall": 0.846,
+       "random_recall": 0.103,
+       "lift_naive": 96.61,
+       "lift": 8.18
       },
       "flood_closure": {
        "n": 31,
-       "recall": 0.871,
-       "random_recall": 0.12,
-       "lift_naive": 101.24,
-       "lift": 7.23
+       "recall": 0.903,
+       "random_recall": 0.122,
+       "lift_naive": 103.13,
+       "lift": 7.38
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.907,
-       "random_recall": 0.088,
-       "lift_naive": 105.42,
-       "lift": 10.27
+       "random_recall": 0.09,
+       "lift_naive": 103.55,
+       "lift": 10.1
       },
       "other_damage": {
        "n": 17,
        "recall": 0.588,
-       "random_recall": 0.102,
-       "lift_naive": 68.37,
-       "lift": 5.79
+       "random_recall": 0.103,
+       "lift_naive": 67.16,
+       "lift": 5.7
       }
      },
      "split_strict": {
       "odd": {
        "n": 45,
        "recall": 0.489,
-       "lift": 37.76
+       "lift": 37.09
       },
       "even": {
        "n": 45,
        "recall": 0.422,
-       "lift": 30.41
+       "lift": 29.87
       }
      }
     },
     "overtop+edge+culvert": {
      "strict": {
-      "flagged_share": 0.0183,
-      "n_flagged": 825,
+      "flagged_share": 0.0184,
+      "n_flagged": 829,
       "all": {
        "n": 90,
        "recall": 0.7,
-       "random_recall": 0.028,
-       "lift_naive": 38.27,
-       "lift": 24.66
+       "random_recall": 0.029,
+       "lift_naive": 38.08,
+       "lift": 24.55
       },
       "flood_closure": {
        "n": 30,
        "recall": 0.767,
        "random_recall": 0.033,
-       "lift_naive": 41.91,
-       "lift": 23.57
+       "lift_naive": 41.71,
+       "lift": 23.46
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.651,
        "random_recall": 0.024,
-       "lift_naive": 35.6,
-       "lift": 27.03
+       "lift_naive": 35.42,
+       "lift": 26.9
       },
       "other_damage": {
        "n": 17,
        "recall": 0.706,
        "random_recall": 0.032,
-       "lift_naive": 38.59,
-       "lift": 22.11
+       "lift_naive": 38.4,
+       "lift": 22.0
       }
      },
      "loose": {
-      "flagged_share": 0.0183,
-      "n_flagged": 825,
+      "flagged_share": 0.0184,
+      "n_flagged": 829,
       "all": {
        "n": 91,
-       "recall": 0.934,
-       "random_recall": 0.198,
-       "lift_naive": 51.06,
-       "lift": 4.71
+       "recall": 0.945,
+       "random_recall": 0.199,
+       "lift_naive": 51.41,
+       "lift": 4.75
       },
       "flood_closure": {
        "n": 31,
-       "recall": 0.935,
+       "recall": 0.968,
        "random_recall": 0.229,
-       "lift_naive": 51.14,
-       "lift": 4.09
+       "lift_naive": 52.65,
+       "lift": 4.22
       },
       "culvert_washout": {
        "n": 43,
        "recall": 0.953,
-       "random_recall": 0.175,
-       "lift_naive": 52.12,
-       "lift": 5.44
+       "random_recall": 0.176,
+       "lift_naive": 51.87,
+       "lift": 5.42
       },
       "other_damage": {
        "n": 17,
        "recall": 0.882,
-       "random_recall": 0.201,
-       "lift_naive": 48.23,
-       "lift": 4.38
+       "random_recall": 0.202,
+       "lift_naive": 48.0,
+       "lift": 4.37
       }
      },
      "split_strict": {
       "odd": {
        "n": 45,
        "recall": 0.711,
-       "lift": 25.95
+       "lift": 25.82
       },
       "even": {
        "n": 45,
        "recall": 0.689,
-       "lift": 23.46
+       "lift": 23.35
       }
      }
     }
@@ -1738,7 +1738,7 @@
      "p_fastwater": 0.0,
      "p_culvert": 0.0,
      "p_sag": 0.0,
-     "p_edge": 0.0,
+     "p_edge": 0.002,
      "hit": []
     },
     {
@@ -1832,7 +1832,7 @@
      "depth_m": 0.72,
      "freeboard_m": -0.73,
      "dv_m2s": 0.14,
-     "peak_speed_ms": 0.56,
+     "peak_speed_ms": 1.34,
      "p_depth": 1.0,
      "p_freeboard": 1.0,
      "p_fastwater": 0.017,
@@ -1864,7 +1864,7 @@
      "name": "722 River St area, car stuck",
      "road": "River Street",
      "n_segments": 1,
-     "depth_m": 0.03,
+     "depth_m": 0.04,
      "freeboard_m": 0.58,
      "dv_m2s": 0.01,
      "peak_speed_ms": 0.98,
@@ -2096,7 +2096,7 @@
      "depth_m": 0.72,
      "freeboard_m": -0.73,
      "dv_m2s": 0.14,
-     "peak_speed_ms": 0.56,
+     "peak_speed_ms": 1.34,
      "p_depth": 1.0,
      "p_freeboard": 1.0,
      "p_fastwater": 0.017,
@@ -2536,7 +2536,7 @@
      "p_freeboard": 1.0,
      "p_fastwater": 0.931,
      "p_culvert": 0.0,
-     "p_sag": 0.0,
+     "p_sag": 0.047,
      "p_edge": 0.56,
      "hit": [
       "depth",
@@ -3402,7 +3402,7 @@
      "depth_m": 0.19,
      "freeboard_m": -3.77,
      "dv_m2s": 0.13,
-     "peak_speed_ms": 0.86,
+     "peak_speed_ms": 0.9,
      "p_depth": 0.138,
      "p_freeboard": 1.0,
      "p_fastwater": 0.011,
@@ -3529,7 +3529,7 @@
      "depth_m": 0.0,
      "freeboard_m": null,
      "dv_m2s": 0.0,
-     "peak_speed_ms": 0.92,
+     "peak_speed_ms": 2.4,
      "p_depth": 0.002,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
@@ -3769,7 +3769,7 @@
      "depth_m": 0.1,
      "freeboard_m": 1.61,
      "dv_m2s": 0.04,
-     "peak_speed_ms": 0.58,
+     "peak_speed_ms": 0.47,
      "p_depth": 0.021,
      "p_freeboard": 0.0,
      "p_fastwater": 0.0,
@@ -4078,7 +4078,7 @@
     "radius_m": 30.0,
     "wet_m": 0.1,
     "crest": "z_raw_max10",
-    "road_points_with_water_near": 31447,
+    "road_points_with_water_near": 31584,
     "road_points": 1378208,
     "edited_cells": 877328
    },
@@ -4103,15 +4103,15 @@
     "min_h_m": 0.03,
     "speed_source": "max of snapshots",
     "duration": "peak only (no per-snapshot counts: w9 LF_VDUR)",
-    "cells_p_ge_50": 75721,
-    "road_points_p_ge_50": 493,
+    "cells_p_ge_50": 75890,
+    "road_points_p_ge_50": 528,
     "note": "candidate layer, not in p_close unless --edge; variants depth+edge, overtop+edge = 1 - prod(1 - P)"
    },
    "sag": {
     "sags": 2360,
     "underpasses": 176,
-    "sags_p_ge_50": 50,
-    "from_rain": 4,
+    "sags_p_ge_50": 55,
+    "from_rain": 22,
     "from_model_ponding": 48,
     "min_depth_m": 0.3,
     "radius_m": 150.0,
@@ -4144,8 +4144,8 @@
     "rain_onset_mm": 1.0,
     "start_snapshot_h": 3.0,
     "start_k": 6,
-    "cells_capped": 9688,
-    "cells_startup_wet_30cm": 34416,
+    "cells_capped": 9683,
+    "cells_startup_wet_30cm": 34426,
     "applied": "min(hmax, snapshot peak + tol) - start-up depth",
     "k_points": 2,
     "point_spacing_m": 10.0,
@@ -4153,29 +4153,29 @@
    },
    "applied": "depth",
    "segments_p_ge_50": {
-    "depth": 240,
-    "overtop": 714,
-    "freeboard": 1031,
-    "fastwater": 257,
-    "both": 1043,
-    "sag": 272,
-    "depth+edge": 343,
-    "overtop+edge": 781,
-    "depth+culvert": 287,
-    "overtop+culvert": 760,
-    "freeboard+culvert": 1074,
-    "fastwater+culvert": 304,
-    "both+culvert": 1086,
-    "sag+culvert": 319,
-    "depth+edge+culvert": 388,
-    "overtop+edge+culvert": 825
+    "depth": 242,
+    "overtop": 717,
+    "freeboard": 1034,
+    "fastwater": 261,
+    "both": 1047,
+    "sag": 277,
+    "depth+edge": 350,
+    "overtop+edge": 785,
+    "depth+culvert": 288,
+    "overtop+culvert": 762,
+    "freeboard+culvert": 1076,
+    "fastwater+culvert": 307,
+    "both+culvert": 1089,
+    "sag+culvert": 323,
+    "depth+edge+culvert": 395,
+    "overtop+edge+culvert": 829
    }
   },
   "culverts": {
    "surveyed_in_box": 1846,
    "with_model_flow": 1438,
    "p_ge_50": 128,
-   "segments_raised_to_p_ge_50": 47,
+   "segments_raised_to_p_ge_50": 46,
    "rule_applied_to_p_close": false,
    "blockage_factors": {
     "Poor": 0.25,
@@ -4282,20 +4282,20 @@
   17,
   50,
   72,
-  91,
+  92,
   97,
-  106,
-  113,
+  107,
+  115,
   110,
   111,
   99,
-  91,
-  76,
+  92,
+  77,
   64,
   58,
   55,
-  50,
-  47,
+  51,
+  48,
   44,
   45,
   44,
@@ -4307,7 +4307,7 @@
   39,
   39,
   38,
-  36,
+  37,
   35,
   34,
   31,
@@ -4323,7 +4323,7 @@
   27,
   27,
   26,
-  25,
+  26,
   25,
   25,
   26,
@@ -4339,7 +4339,7 @@
   28,
   28,
   28,
-  28,
+  29,
   30
  ],
  "rain_hourly_mean_mm": [
@@ -4348,21 +4348,17 @@
   0.4,
   2.2,
   4.5,
-  0.0,
+  6.6,
   8.2,
   7.8,
   4.8,
-  0.4,
-  0.0,
-  0.2,
-  0.0,
-  4.8,
-  0.1,
-  0.1,
-  0.0,
+  2.2,
+  0.9,
   0.2,
   0.0,
   0.0,
+  0.1,
+  0.1,
   0.0,
   0.0,
   0.0,
@@ -4372,7 +4368,11 @@
   0.0,
   0.0,
   0.0,
-  0.7,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
   0.0,
   0.0,
   0.0,
@@ -4380,6 +4380,6 @@
   0.0,
   0.0
  ],
- "made": "2026-12-03 04:31",
- "prototype_runtime_s": 454.1
+ "made": "2026-12-11 04:03",
+ "prototype_runtime_s": 450.5
 }
