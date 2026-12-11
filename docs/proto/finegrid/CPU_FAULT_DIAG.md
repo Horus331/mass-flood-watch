@@ -30,3 +30,10 @@ Readout: last-interval and run-total Qerror from each run's `res.mass`, and clos
 - r16 different from the first 16-thread run → non-deterministic, which by itself points to a race.
 
 Nothing here changes a live setting, a frozen rule or a scored result. P4 stays not frozen until this is explained.
+
+## Interim result 1 (11 Dec 01:45 ET): the 16-thread repeat is identical; the extra water enters as a constant "rain" term after the rain ends
+
+- `fg_W1_2m_barec_r16` reproduces `fg_W1_2m_barec` exactly: the same 24 segments at P ≥ 0.5, and every line of `res.mass` identical (last interval Qerror −159.9151 m³/s in both). So the 16-thread result is deterministic, which makes a thread race less likely (the 1- and 4-thread runs still decide).
+- The mass file (`diag_cpufault_mass16` on the turing-queue branch) shows where the water comes from. The `Rain-(Inf+Evap)` column follows the storm up to hour 5 (309, 772, 30,896 m³ per 5-min interval) and then stays at **89,539 m³ per interval from hour 6 to the end (hour 18)**, although the rain file has 0 mm in hours 6–9 and 12–17 (`W1_raincheck_bi2.json`). Qerror ≈ Qin − Qout − dV/dt (e.g. 13.8 − 173.7 − 0.8 = −160.7 vs −159.9 booked), so the negative Qerror is that rain-like term: about 160 m³/s keeps entering after the storm, the outflow stays at ~173 m³/s against ~14 m³/s of river inflow, and the low ground fills (the W1 lake).
+- Small negative Qerror already before any rain (−7 to −10 m³/s at hours 1–2).
+- Reading: the fault is in the CPU solver's source term (rain or infiltration handling) at this grid, not in the momentum solver. Next, read-only: the CPU rain source and the same column in clean CPU runs (W1 5 m, M1 2 m) and the run's parameter file (`diag_cpufault_rain`). No new run until the cause is named.
