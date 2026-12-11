@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-11T05:02:23Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-11T05:32:34Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1582,7 +1582,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | rc_sep2023_x2_cn96_i13_n_rr3_post | run_storm | completed | 2760414 | 1 / 0 | 2026-12-11T02:01:21Z | 2026-12-11T04:32:13Z |  |
 | rc_sep2023_x2_cn96_i20_n_rr3_solve | run_storm | completed | 2760415 | 1 / 0 | 2026-12-11T02:01:21Z | 2026-12-11T04:02:07Z |  |
 | rc_sep2023_x2_cn96_i20_n_rr3_post | run_storm | completed | 2760416 | 1 / 0 | 2026-12-11T02:01:21Z | 2026-12-11T04:32:13Z |  |
-| fg_W1_2m_barec_r16 | run_storm | running | 2762726 | 0 / 0 | 2026-12-11T04:02:08Z |  |  |
+| fg_W1_2m_barec_r16 | run_storm | completed | 2762726 | 1 / 0 | 2026-12-11T04:02:08Z | 2026-12-11T05:32:34Z |  |
 | fg_W1_2m_barec_t4 | run_storm | running | 2762727 | 0 / 0 | 2026-12-11T04:02:08Z |  |  |
 | fg_W1_2m_barec_t1 | run_storm | running | 2762728 | 0 / 0 | 2026-12-11T04:02:08Z |  |  |
 | diag_cpufault_mass | diag | pending | 2762729 | 0 / 0 | 2026-12-11T04:02:08Z |  |  |
