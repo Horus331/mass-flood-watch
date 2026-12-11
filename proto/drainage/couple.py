@@ -97,6 +97,14 @@ class Coupler:
                            outlets_mapped=sum(1 for k in self.net.outlets if nodes[k].get('type') in ('outfall', 'headwall')),
                            outlets_dead_end_near_water=len(to_out), outlets_box_edge=len(edge_out), dead_ends_surcharging=len(self.net.dead_ends),
                            network=self.net.summary())
+        # SWMM_PLAN.md Amendment 4 (LF_DRAINNET_A4=1): no re-capture of returned water, capture limited to the cell's own water, dead ends store
+        self.a4 = os.environ.get('LF_DRAINNET_A4') == '1'
+        self.dead_cap = defaultdict(float); self.dead_store = defaultdict(float)
+        if self.a4:
+            for p in pipes:
+                if p['to_node'] in self.net.dead_ends:
+                    D = p.get('diameter_m') or 0.305; self.dead_cap[p['to_node']] += math.pi * D * D / 4 * (p.get('length_m') or 0.0)
+            self.counts['amendment4'] = dict(dead_end_capacity_m3=round(sum(self.dead_cap.values()), 1))
         # engine: 'simple' = route.py (option a); 'swmm' = EPA SWMM dynamic wave (option b, swmm_engine.py), same outlets and inlets
         self.engine = engine; self.eng = None
         if engine == 'swmm':
@@ -114,6 +122,12 @@ class Coupler:
         S = np.zeros(h0.shape, np.float64); plan = {}
         for k in self.inlets + self.free:
             rc = self.cell[k]
+            if self.a4:      # Amendment 4: no capture on cells receiving returned water; at most the cell's own water over the chunk
+                if self.ret[rc] > 0: continue
+                own = (max(float(h0[rc]), 0.0) * self.A + float(rain_mmh[rc]) / 3.6e6 * DT * self.A) / DT
+                q = min(self.inlet_q[k], own)
+                if q > 0: plan[k] = q; S[rc] += q / self.A * 3.6e6
+                continue
             if h0[rc] > 0.001 or rain_mmh[rc] + self.ret[rc] > 0: plan[k] = self.inlet_q[k]; S[rc] += self.inlet_q[k] / self.A * 3.6e6
         return S, plan
 
@@ -125,7 +139,12 @@ class Coupler:
         q_in = {k: q * f for k, q in plan.items() if k not in self.free_set}
         R = (self.eng or self.net).step(q_in, dt); self.storage_m3 = R.get('storage_m3', 0.0)
         self.ret[:] = 0.0; out_box = 0.0
+        stored = 0.0
         for k, q in R['surcharge'].items():
+            if self.a4 and k in self.dead_cap:        # Amendment 4: a dead end fills its own pipes first
+                take = min(q * dt, max(self.dead_cap[k] - self.dead_store[k], 0.0)); self.dead_store[k] += take; stored += take
+                q = q - take / dt
+                if q <= 1e-12: continue
             self.ret[self.cell[k]] += q / self.A * 3.6e6
             self.first_sur.setdefault(k, t0_s + dt); self.max_sur[k] = max(self.max_sur[k], q)
         for k, q in R['outfall'].items():
@@ -133,7 +152,8 @@ class Coupler:
             else: out_box += q
         T = self.T
         T['planned_m3'] += tot_plan; T['captured_m3'] += R['inflow'] * dt; T['solver_removed_m3'] += removed_m3
-        T['surcharge_m3'] += sum(R['surcharge'].values()) * dt; T['outfall_m3'] += sum(R['outfall'].values()) * dt; T['left_box_m3'] += out_box * dt
+        T['dead_end_storage_m3'] += stored
+        T['surcharge_m3'] += sum(R['surcharge'].values()) * dt - stored; T['outfall_m3'] += sum(R['outfall'].values()) * dt; T['left_box_m3'] += out_box * dt
         T['route_balance_m3'] += R['balance_m3s'] * dt; T['free_inlets_left_m3'] += q_free * dt
         self.chunks.append(dict(t_s=t0_s, removed_m3=round(removed_m3, 2), share=round(f, 4), surcharge_m3=round(sum(R['surcharge'].values()) * dt, 2),
                                 surcharging_nodes=len(R['surcharge'])))
@@ -143,7 +163,7 @@ class Coupler:
         T = {k: round(v, 1) for k, v in self.T.items()}
         cap = self.T['captured_m3'] + self.T['free_inlets_left_m3']; pend = float(self.ret.sum()) / 3.6e6 * self.A * DT     # returned in a chunk that never ran
         st = getattr(self, 'storage_m3', 0.0)      # water still in the pipes at the end (SWMM); 0 for the simple router
-        bal = self.T['solver_removed_m3'] - (self.T['surcharge_m3'] + self.T['outfall_m3'] + st + self.T['free_inlets_left_m3'])
+        bal = self.T['solver_removed_m3'] - (self.T['surcharge_m3'] + self.T['outfall_m3'] + st + self.T['free_inlets_left_m3'] + self.T['dead_end_storage_m3'])
         err = self.eng.close() if self.eng is not None else None
         first = sorted(self.first_sur.items(), key=lambda kv: kv[1])
         return dict(counts=self.counts, totals_m3=T, pending_return_m3=round(pend, 1), storage_end_m3=round(st, 1), swmm=err,
@@ -327,8 +347,24 @@ def selftest():
     bp = os.path.join(wd, 'run.bdy'); open(bp, 'w').write('# x\nin1\n2 seconds\n0.0 0\n36.0 3600\n')
     B = read_bdy(bp); txt = bdy_chunk(B, 600.0, DT).splitlines()
     assert txt[1:] == ['in1', '2 seconds', '6.00000 0', '9.00000 300'], txt
+    # Amendment 4 (LF_DRAINNET_A4=1): same storm; the dead end J2 stores its pipe volume first, a cell with returned water plans no capture,
+    # and no inlet plans more than its cell's own water; the balance still closes
+    os.environ['LF_DRAINNET_A4'] = '1'
+    try:
+        W = _FakeW()
+        rep4 = run_coupled(W, None, wd, net_p, Z, BOX, 10, rain, 2, 600, {}, chan=np.zeros((6, 6), bool), log=lambda *a: None, run_chunk=fake_run)
+        T4 = rep4['totals_m3']; cap_j2 = math.pi * 0.3 * 0.3 / 4 * 10
+        assert rep4['mass_balance']['rel'] < 1e-9, rep4['mass_balance']
+        assert abs(T4['dead_end_storage_m3'] - min(cap_j2, T4['dead_end_storage_m3'])) < 0.1 and T4['dead_end_storage_m3'] > 0, T4
+        assert T4['captured_m3'] <= T['captured_m3'] + 1e-6, (T4, T)
+        C4 = Coupler(N, Z, BOX, 10, chan=np.zeros((6, 6), bool), inlet_q=q1, log=lambda *a: None)
+        C4.ret[1, 4] = 5.0                                              # returned water on CB2's cell
+        S4, p4 = C4.plan(np.full((6, 6), 0.001), np.zeros((6, 6)))
+        assert 'CB2' not in p4 and abs(p4['CB'] - 0.001 * 100 / DT) < 1e-12, p4     # CB: only its own 1 mm over the chunk
+    finally:
+        os.environ.pop('LF_DRAINNET_A4', None)
     shutil.rmtree(wd, ignore_errors=True)
-    print('selftest ok', json.dumps(dict(totals=T, balance=rep['mass_balance'])))
+    print('selftest ok', json.dumps(dict(totals=T, balance=rep['mass_balance'], a4=rep4['totals_m3'])))
 
 
 if __name__ == '__main__':
