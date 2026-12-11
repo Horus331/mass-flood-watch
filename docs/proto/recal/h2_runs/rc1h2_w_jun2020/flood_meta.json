@@ -27,7 +27,7 @@
 "dem": "HF data/dem10 averaged to RES",
 "channels": "vol",
 "manning": "0.035 water/channel, 0.10 dense urban, 0.08 other",
-"rain": "MRMS IEM GaugeCorr_QPE_01H + IEM RadarOnly_QPE_01H -> TUFLOW NetCDF dynamicrainfile",
+"rain": "MRMS IEM GaugeCorr_QPE_01H -> TUFLOW NetCDF dynamicrainfile",
 "phase": null,
 "loss": "cn",
 "boundary": "FREE on all edges",
@@ -55,20 +55,19 @@
 "infiltration": {
 "mode": "rain",
 "mmh": 3.8,
-"excess_in_mean_mm": 15.43,
-"excess_out_mean_mm": 9.01,
-"kept_share": 0.584,
+"excess_in_mean_mm": 15.14,
+"excess_out_mean_mm": 8.95,
+"kept_share": 0.591,
 "applied_by": "rain excess, hourly, before the solver (both solvers)"
 },
 "initial_tstep_s": 1.0,
 "t0_snapshot": "start file (CUDA t = 0 snapshot replaced)",
 "rain_products": {
 "hours": {
-"IEM RadarOnly_QPE_01H": 5,
-"IEM GaugeCorr_QPE_01H": 13
+"IEM GaugeCorr_QPE_01H": 18
 },
 "by_hour": {
-"2020-06-28T15:00Z": "IEM RadarOnly_QPE_01H",
+"2020-06-28T15:00Z": "IEM GaugeCorr_QPE_01H",
 "2020-06-28T16:00Z": "IEM GaugeCorr_QPE_01H",
 "2020-06-28T17:00Z": "IEM GaugeCorr_QPE_01H",
 "2020-06-28T18:00Z": "IEM GaugeCorr_QPE_01H",
@@ -77,14 +76,14 @@
 "2020-06-28T21:00Z": "IEM GaugeCorr_QPE_01H",
 "2020-06-28T22:00Z": "IEM GaugeCorr_QPE_01H",
 "2020-06-28T23:00Z": "IEM GaugeCorr_QPE_01H",
-"2020-06-29T00:00Z": "IEM RadarOnly_QPE_01H",
-"2020-06-29T01:00Z": "IEM RadarOnly_QPE_01H",
+"2020-06-29T00:00Z": "IEM GaugeCorr_QPE_01H",
+"2020-06-29T01:00Z": "IEM GaugeCorr_QPE_01H",
 "2020-06-29T02:00Z": "IEM GaugeCorr_QPE_01H",
 "2020-06-29T03:00Z": "IEM GaugeCorr_QPE_01H",
 "2020-06-29T04:00Z": "IEM GaugeCorr_QPE_01H",
 "2020-06-29T05:00Z": "IEM GaugeCorr_QPE_01H",
-"2020-06-29T06:00Z": "IEM RadarOnly_QPE_01H",
-"2020-06-29T07:00Z": "IEM RadarOnly_QPE_01H",
+"2020-06-29T06:00Z": "IEM GaugeCorr_QPE_01H",
+"2020-06-29T07:00Z": "IEM GaugeCorr_QPE_01H",
 "2020-06-29T08:00Z": "IEM GaugeCorr_QPE_01H"
 }
 }
@@ -103,17 +102,17 @@
 "convention": "forward"
 },
 "hmax_source": "max file",
-"rain_total_max_mm": 92,
+"rain_total_max_mm": 91,
 "rain_total_mean_mm": 66,
 "rain_missing_hours": [],
 "runtime_s": 32,
-"total_s": 497,
+"total_s": 127,
 "peak_wet_km2": 4.8,
 "peak_snapshot_wet_km2": 2.7,
 "mass_tail": [
 "64500.000    1.0000e+00 1.0000e+00 64500        5.1117e+07   3.1328e+06  0.000       0.000      0.000         2.2395e+01   1.3437e+04   0.0000e+00",
 "64800.000    1.0000e+00 1.0000e+00 64800        5.0914e+07   3.1193e+06  0.000       0.000      0.000         2.2395e+01   1.3437e+04   0.0000e+00"
 ],
-"git_sha": "976aa84b",
+"git_sha": "46e63148",
 "forecast": null
 }

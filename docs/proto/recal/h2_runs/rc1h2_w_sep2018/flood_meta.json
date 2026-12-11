@@ -27,7 +27,7 @@
 "dem": "HF data/dem10 averaged to RES",
 "channels": "vol",
 "manning": "0.035 water/channel, 0.10 dense urban, 0.08 other",
-"rain": "MRMS IEM GaugeCorr_QPE_01H + IEM RadarOnly_QPE_01H -> TUFLOW NetCDF dynamicrainfile",
+"rain": "MRMS IEM GaugeCorr_QPE_01H -> TUFLOW NetCDF dynamicrainfile",
 "phase": null,
 "loss": "cn",
 "boundary": "FREE on all edges",
@@ -55,27 +55,26 @@
 "infiltration": {
 "mode": "rain",
 "mmh": 3.8,
-"excess_in_mean_mm": 16.88,
-"excess_out_mean_mm": 2.79,
-"kept_share": 0.165,
+"excess_in_mean_mm": 20.24,
+"excess_out_mean_mm": 4.7,
+"kept_share": 0.232,
 "applied_by": "rain excess, hourly, before the solver (both solvers)"
 },
 "initial_tstep_s": 1.0,
 "t0_snapshot": "start file (CUDA t = 0 snapshot replaced)",
 "rain_products": {
 "hours": {
-"IEM GaugeCorr_QPE_01H": 15,
-"IEM RadarOnly_QPE_01H": 3
+"IEM GaugeCorr_QPE_01H": 18
 },
 "by_hour": {
 "2018-09-18T07:00Z": "IEM GaugeCorr_QPE_01H",
-"2018-09-18T08:00Z": "IEM RadarOnly_QPE_01H",
-"2018-09-18T09:00Z": "IEM RadarOnly_QPE_01H",
+"2018-09-18T08:00Z": "IEM GaugeCorr_QPE_01H",
+"2018-09-18T09:00Z": "IEM GaugeCorr_QPE_01H",
 "2018-09-18T10:00Z": "IEM GaugeCorr_QPE_01H",
 "2018-09-18T11:00Z": "IEM GaugeCorr_QPE_01H",
 "2018-09-18T12:00Z": "IEM GaugeCorr_QPE_01H",
 "2018-09-18T13:00Z": "IEM GaugeCorr_QPE_01H",
-"2018-09-18T14:00Z": "IEM RadarOnly_QPE_01H",
+"2018-09-18T14:00Z": "IEM GaugeCorr_QPE_01H",
 "2018-09-18T15:00Z": "IEM GaugeCorr_QPE_01H",
 "2018-09-18T16:00Z": "IEM GaugeCorr_QPE_01H",
 "2018-09-18T17:00Z": "IEM GaugeCorr_QPE_01H",
@@ -103,17 +102,17 @@
 "convention": "forward"
 },
 "hmax_source": "max file",
-"rain_total_max_mm": 74,
-"rain_total_mean_mm": 65,
+"rain_total_max_mm": 85,
+"rain_total_mean_mm": 71,
 "rain_missing_hours": [],
 "runtime_s": 31,
-"total_s": 638,
-"peak_wet_km2": 1.6,
-"peak_snapshot_wet_km2": 1.1,
+"total_s": 131,
+"peak_wet_km2": 1.7,
+"peak_snapshot_wet_km2": 1.2,
 "mass_tail": [
-"64500.000    1.0000e+00 1.0000e+00 64500        4.2832e+07   1.4633e+06  0.000       0.000      0.000         8.0470e+00   4.8282e+03   0.0000e+00",
-"64800.000    1.0000e+00 1.0000e+00 64800        4.2746e+07   1.4585e+06  0.000       0.000      0.000         8.0061e+00   4.8037e+03   0.0000e+00"
+"64500.000    1.0000e+00 1.0000e+00 64500        4.3142e+07   1.4832e+06  0.000       0.000      0.000         8.2345e+00   4.9407e+03   0.0000e+00",
+"64800.000    1.0000e+00 1.0000e+00 64800        4.3010e+07   1.4783e+06  0.000       0.000      0.000         8.1925e+00   4.9155e+03   0.0000e+00"
 ],
-"git_sha": "976aa84b",
+"git_sha": "46e63148",
 "forecast": null
 }

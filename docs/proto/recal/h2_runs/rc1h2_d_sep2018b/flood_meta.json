@@ -27,7 +27,7 @@
 "dem": "HF data/dem10 averaged to RES",
 "channels": "vol",
 "manning": "0.035 water/channel, 0.10 dense urban, 0.08 other",
-"rain": "MRMS IEM GaugeCorr_QPE_01H + IEM RadarOnly_QPE_01H -> TUFLOW NetCDF dynamicrainfile",
+"rain": "MRMS IEM GaugeCorr_QPE_01H -> TUFLOW NetCDF dynamicrainfile",
 "phase": null,
 "loss": "cn",
 "boundary": "FREE on all edges",
@@ -54,31 +54,30 @@
 "infiltration": {
 "mode": "rain",
 "mmh": 2.0,
-"excess_in_mean_mm": 1.54,
-"excess_out_mean_mm": 0.89,
-"kept_share": 0.574,
+"excess_in_mean_mm": 2.08,
+"excess_out_mean_mm": 1.12,
+"kept_share": 0.539,
 "applied_by": "rain excess, hourly, before the solver (both solvers)"
 },
 "initial_tstep_s": 1.0,
 "t0_snapshot": "start file (CUDA t = 0 snapshot replaced)",
 "rain_products": {
 "hours": {
-"IEM GaugeCorr_QPE_01H": 13,
-"IEM RadarOnly_QPE_01H": 5
+"IEM GaugeCorr_QPE_01H": 18
 },
 "by_hour": {
 "2018-09-26T19:00Z": "IEM GaugeCorr_QPE_01H",
-"2018-09-26T20:00Z": "IEM RadarOnly_QPE_01H",
+"2018-09-26T20:00Z": "IEM GaugeCorr_QPE_01H",
 "2018-09-26T21:00Z": "IEM GaugeCorr_QPE_01H",
 "2018-09-26T22:00Z": "IEM GaugeCorr_QPE_01H",
-"2018-09-26T23:00Z": "IEM RadarOnly_QPE_01H",
+"2018-09-26T23:00Z": "IEM GaugeCorr_QPE_01H",
 "2018-09-27T00:00Z": "IEM GaugeCorr_QPE_01H",
 "2018-09-27T01:00Z": "IEM GaugeCorr_QPE_01H",
-"2018-09-27T02:00Z": "IEM RadarOnly_QPE_01H",
+"2018-09-27T02:00Z": "IEM GaugeCorr_QPE_01H",
 "2018-09-27T03:00Z": "IEM GaugeCorr_QPE_01H",
-"2018-09-27T04:00Z": "IEM RadarOnly_QPE_01H",
+"2018-09-27T04:00Z": "IEM GaugeCorr_QPE_01H",
 "2018-09-27T05:00Z": "IEM GaugeCorr_QPE_01H",
-"2018-09-27T06:00Z": "IEM RadarOnly_QPE_01H",
+"2018-09-27T06:00Z": "IEM GaugeCorr_QPE_01H",
 "2018-09-27T07:00Z": "IEM GaugeCorr_QPE_01H",
 "2018-09-27T08:00Z": "IEM GaugeCorr_QPE_01H",
 "2018-09-27T09:00Z": "IEM GaugeCorr_QPE_01H",
@@ -102,17 +101,17 @@
 "convention": "forward"
 },
 "hmax_source": "max file",
-"rain_total_max_mm": 44,
-"rain_total_mean_mm": 23,
+"rain_total_max_mm": 47,
+"rain_total_mean_mm": 28,
 "rain_missing_hours": [],
-"runtime_s": 20,
-"total_s": 614,
+"runtime_s": 29,
+"total_s": 131,
 "peak_wet_km2": 0.2,
 "peak_snapshot_wet_km2": 0.1,
 "mass_tail": [
 "64500.000    1.0000e+00 1.0000e+00 64500        2.1225e+07   7.0329e+05  0.000       0.000      0.000         2.5566e+00   1.5339e+03   0.0000e+00",
 "64800.000    1.0000e+00 1.0000e+00 64800        2.1212e+07   7.0176e+05  0.000       0.000      0.000         2.5555e+00   1.5333e+03   0.0000e+00"
 ],
-"git_sha": "976aa84b",
+"git_sha": "46e63148",
 "forecast": null
 }
