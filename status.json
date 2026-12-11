@@ -59455,7 +59455,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "06:02:47"
+    "elapsed": "06:33:39"
    }
   },
   "diag_cpufault_mass": {
@@ -59592,9 +59592,9 @@
    "slurm": {
     "state": "RUNNING",
     "tasks": 8,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "01:22:38"
+    "elapsed": "01:53:30"
    }
   },
   "raincheck_D3_aug2021_rr3": {
@@ -59612,7 +59612,7 @@
    "at": "2026-12-11T09:04:46Z"
   },
   "raincheck_D3_sep2023_0_rr3": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2766454",
    "kind": "finegrid",
    "env": {
@@ -59629,10 +59629,18 @@
    },
    "after": [],
    "at": "2026-12-11T10:05:15Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:17"
+   },
+   "finished": "2026-12-11T10:36:07Z"
   },
   "raincheck_D3_sep2023_1_rr3": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2766455",
    "kind": "finegrid",
    "env": {
@@ -59649,10 +59657,18 @@
    },
    "after": [],
    "at": "2026-12-11T10:05:15Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:14"
+   },
+   "finished": "2026-12-11T10:36:07Z"
   },
   "raincheck_D3_sep2023_2_rr3": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2766456",
    "kind": "finegrid",
    "env": {
@@ -59669,10 +59685,18 @@
    },
    "after": [],
    "at": "2026-12-11T10:05:15Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:27"
+   },
+   "finished": "2026-12-11T10:36:07Z"
   },
   "raincheck_D3_sep2023_3_rr3": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2766457",
    "kind": "finegrid",
    "env": {
@@ -59689,10 +59713,18 @@
    },
    "after": [],
    "at": "2026-12-11T10:05:15Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:26"
+   },
+   "finished": "2026-12-11T10:36:07Z"
   },
   "raincheck_D3_sep2023_4_rr3": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2766458",
    "kind": "finegrid",
    "env": {
@@ -59709,10 +59741,18 @@
    },
    "after": [],
    "at": "2026-12-11T10:05:15Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:31"
+   },
+   "finished": "2026-12-11T10:36:07Z"
   },
   "raincheck_D3_sep2023_5_rr3": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2766459",
    "kind": "finegrid",
    "env": {
@@ -59729,10 +59769,18 @@
    },
    "after": [],
    "at": "2026-12-11T10:05:15Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:32"
+   },
+   "finished": "2026-12-11T10:36:07Z"
   },
   "raincheck_D3_sep2023_6_rr3": {
-   "status": "submitted",
+   "status": "failed",
    "slurm_id": "2766460",
    "kind": "finegrid",
    "env": {
@@ -59749,10 +59797,22 @@
    },
    "after": [],
    "at": "2026-12-11T10:05:15Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "FAILED",
+    "tasks": 1,
+    "done": 0,
+    "failed": 1,
+    "elapsed": "00:30:13"
+   },
+   "finished": "2026-12-11T10:36:07Z",
+   "log_checked": true,
+   "why": [
+    "log: logs/raincheck_D3_sep2023_6_rr3.txt"
+   ]
   },
   "raincheck_D3_sep2023_7_rr3": {
-   "status": "submitted",
+   "status": "failed",
    "slurm_id": "2766461",
    "kind": "finegrid",
    "env": {
@@ -59769,10 +59829,22 @@
    },
    "after": [],
    "at": "2026-12-11T10:05:15Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "FAILED",
+    "tasks": 1,
+    "done": 0,
+    "failed": 1,
+    "elapsed": "00:00:06"
+   },
+   "finished": "2026-12-11T10:36:07Z",
+   "log_checked": true,
+   "why": [
+    "log: logs/raincheck_D3_sep2023_7_rr3.txt"
+   ]
   },
   "raincheck_D3_aug2021_0_rr3": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2766462",
    "kind": "finegrid",
    "env": {
@@ -59789,10 +59861,18 @@
    },
    "after": [],
    "at": "2026-12-11T10:05:15Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:29"
+   },
+   "finished": "2026-12-11T10:36:07Z"
   },
   "raincheck_D3_aug2021_1_rr3": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2766463",
    "kind": "finegrid",
    "env": {
@@ -59809,10 +59889,18 @@
    },
    "after": [],
    "at": "2026-12-11T10:05:15Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:19"
+   },
+   "finished": "2026-12-11T10:36:07Z"
   },
   "raincheck_D3_aug2021_2_rr3": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2766464",
    "kind": "finegrid",
    "env": {
@@ -59829,10 +59917,18 @@
    },
    "after": [],
    "at": "2026-12-11T10:05:15Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:28"
+   },
+   "finished": "2026-12-11T10:36:07Z"
   },
   "raincheck_D3_aug2021_3_rr3": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2766465",
    "kind": "finegrid",
    "env": {
@@ -59849,10 +59945,18 @@
    },
    "after": [],
    "at": "2026-12-11T10:05:15Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:22"
+   },
+   "finished": "2026-12-11T10:36:07Z"
   },
   "raincheck_D3_aug2021_4_rr3": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2766466",
    "kind": "finegrid",
    "env": {
@@ -59869,10 +59973,18 @@
    },
    "after": [],
    "at": "2026-12-11T10:05:15Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:20"
+   },
+   "finished": "2026-12-11T10:36:07Z"
   },
   "raincheck_D3_aug2021_5_rr3": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2766467",
    "kind": "finegrid",
    "env": {
@@ -59889,10 +60001,18 @@
    },
    "after": [],
    "at": "2026-12-11T10:05:15Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:22"
+   },
+   "finished": "2026-12-11T10:36:07Z"
   },
   "raincheck_D3_aug2021_6_rr3": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2766468",
    "kind": "finegrid",
    "env": {
@@ -59909,10 +60029,18 @@
    },
    "after": [],
    "at": "2026-12-11T10:05:15Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:18"
+   },
+   "finished": "2026-12-11T10:36:07Z"
   },
   "raincheck_D3_sep2023_0_g_rr3": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2766469",
    "kind": "finegrid",
    "env": {
@@ -59929,10 +60057,18 @@
    },
    "after": [],
    "at": "2026-12-11T10:05:15Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:11"
+   },
+   "finished": "2026-12-11T10:36:07Z"
   },
   "raincheck_D3_sep2023_7g_rr3": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2766470",
    "kind": "finegrid",
    "env": {
@@ -59949,9 +60085,17 @@
    },
    "after": [],
    "at": "2026-12-11T10:05:15Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:08"
+   },
+   "finished": "2026-12-11T10:36:07Z"
   }
  },
- "updated": "2026-12-11T10:05:15Z",
+ "updated": "2026-12-11T10:36:37Z",
  "paused": false
 }
