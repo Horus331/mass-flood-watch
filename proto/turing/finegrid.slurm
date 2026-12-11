@@ -96,5 +96,11 @@ case "${STEP:-}" in
     command -v ffmpeg >/dev/null || python -c "import imageio_ffmpeg" 2>/dev/null || pip install --user -q imageio-ffmpeg || true
     python proto/replay_fine.py --box $B --storm $STORM --run $NAMES ${CENTER:+--center $CENTER} --out results/replay_${B}${TAG:+_$TAG}
     bash proto/turing/publish.sh replay_${B}${TAG:+_$TAG} || true ;;   # own folder; not linked from the site
-  *) echo "STEP must be inflows, readout, depthobs, diag05, sinkcheck, bldcheck, blddiag, p2check, raincheck, shot or replay"; exit 2 ;;
+  winexport) # one window of each run at one moment as a small npz + segments (figure inputs; reporting only); NAMES=run[,run] WIN=x0,y0,x1,y1 UTC=YYYY-MM-DDTHH:MM [SAVEINT=s]
+    [[ "${NAMES:-}" =~ ^[A-Za-z0-9_]+(,[A-Za-z0-9_]+)*$ && "${WIN:-}" =~ ^[0-9.]+,[0-9.]+,[0-9.]+,[0-9.]+$ && "${UTC:-}" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}$ ]] || { echo "NAMES, WIN, UTC"; exit 2; }
+    [[ -z "${SAVEINT:-}" || "${SAVEINT}" =~ ^[0-9]{1,5}$ ]] || { echo "SAVEINT: seconds"; exit 2; }
+    D=winexport${TAG:+_$TAG}; mkdir -p results/$D
+    for N in ${NAMES//,/ }; do python proto/window_export.py --storm $STORM --run $N --win $WIN --utc $UTC ${SAVEINT:+--saveint $SAVEINT} --out results/$D/$N.npz || true; done
+    bash proto/turing/publish.sh $D || true ;;
+  *) echo "STEP must be inflows, readout, depthobs, diag05, sinkcheck, bldcheck, blddiag, p2check, raincheck, shot, replay or winexport"; exit 2 ;;
 esac
