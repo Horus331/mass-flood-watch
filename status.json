@@ -58254,7 +58254,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "05:01:54"
+    "elapsed": "05:32:13"
    }
   },
   "fg_M1_p2check_a4": {
@@ -59357,7 +59357,7 @@
    "finished": "2026-12-11T05:32:34Z"
   },
   "fg_W1_2m_barec_t4": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2762727",
    "kind": "run_storm",
    "env": {
@@ -59399,12 +59399,13 @@
    "at": "2026-12-11T04:02:08Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "03:01:05"
-   }
+    "elapsed": "03:13:04"
+   },
+   "finished": "2026-12-11T07:33:52Z"
   },
   "fg_W1_2m_barec_t1": {
    "status": "running",
@@ -59453,7 +59454,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "03:01:05"
+    "elapsed": "03:31:24"
    }
   },
   "diag_cpufault_mass": {
@@ -59508,7 +59509,7 @@
    "finished": "2026-12-11T06:33:09Z"
   },
   "diag_cpufault_rain": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2764421",
    "kind": "diag",
    "env": {
@@ -59521,9 +59522,17 @@
    },
    "after": [],
    "at": "2026-12-11T07:03:33Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:19"
+   },
+   "finished": "2026-12-11T07:33:52Z"
   }
  },
- "updated": "2026-12-11T07:03:33Z",
+ "updated": "2026-12-11T07:33:53Z",
  "paused": false
 }
