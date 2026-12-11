@@ -257,3 +257,24 @@ does not change this check. Everything else in §8 stands, including the rule in
    condition and the mass balance.
 6. **Readouts (§8 item 4):** `finegrid.slurm STEP=p2check` (devcheck items 1-4 per drained run against `_p2ref` and `_p2chunk`; site grid
    readout; `depth_obs.py compare`, MARL-* rows). If a coupled run does not finish in 24 h on one node, §8 item 1 applies (next coarser grid, reported).
+
+## 10. Amendment 4 (10 Dec 2026, 21:30 ET; written before any run under it): no re-capture of returned water, capture limited to the cell's own water, dead ends as storage
+
+Mo's yes (work board `drain-recapture-fix`, 10 Dec 19:02 ET). Reason: at 1 m in M1 (`P2_1M_RESULT.md`) the coupler captured 281,000-601,000 m³
+against ~33,000 m³ of rain excess, because water the network returned to the surface in one 5-minute chunk was captured again in the
+next, and dead-end pipes returned everything they took. Changes (opt-in `LF_DRAINNET_A4=1`; everything else in sections 8-9 unchanged):
+
+1. **No re-capture of returned water.** In chunk k, an inlet whose cell receives returned water (surcharge or outfall from chunk k-1)
+   plans no capture in chunk k.
+2. **Capture limited to the cell's own water.** An inlet plans at most (water on its cell at the start of the chunk + rain on its cell
+   during the chunk) / chunk length, and never more than its HEC-22 capacity (clogging as in section 8). Returned water does not count.
+3. **Dead ends as storage.** A dead-end node that is not an outlet (section 7 rule unchanged) first stores what reaches it, up to the
+   full volume of the pipes that end at it (π D²/4 × length); only the excess surcharges. Stored water stays in the pipes (reported as
+   `dead_end_storage_m3`, part of the mass balance).
+
+Runs, readout and rule: the same six M1 runs of section 9 (`fg_M1_1m_p2ref`, `_p2chunk`, `_p2c0`, `_p2c05`, `_p2c10`, `_p2c05blk`) with
+`LF_DRAINNET_A4=1` and the suffix `_a4`, the same `finegrid STEP=p2check` readout and the unchanged section 8 rule. Added check before the
+rule is read: captured volume ≤ rain excess + river inflow entering the box (otherwise the run is reported as still recirculating and
+the rule is not applied). Development only, nothing live. `PREREG_TEST.md` stays unspent until these runs are read out. Note: these are
+CPU runs; M1 CPU runs close their mass balance (10 Dec check), so the CPU water-creation fault seen in W1/L1/L2 does not apply here; each
+run's `.mass` Qerror is reported with the readout.
