@@ -57952,7 +57952,7 @@
    "finished": "2026-12-11T06:02:46Z"
   },
   "fg_M1_1m_p2chunk_a4": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2760381",
    "kind": "run_storm",
    "env": {
@@ -58000,15 +58000,16 @@
    "at": "2026-12-11T02:01:20Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "04:31:29"
-   }
+    "elapsed": "04:36:48"
+   },
+   "finished": "2026-12-11T07:03:33Z"
   },
   "fg_M1_1m_p2c0_a4": {
-   "status": "running",
+   "status": "failed",
    "slurm_id": "2760382",
    "kind": "run_storm",
    "env": {
@@ -58059,15 +58060,20 @@
    "at": "2026-12-11T02:01:20Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "FAILED",
     "tasks": 1,
     "done": 0,
-    "failed": 0,
-    "elapsed": "04:31:29"
-   }
+    "failed": 1,
+    "elapsed": "04:33:17"
+   },
+   "finished": "2026-12-11T07:03:33Z",
+   "log_checked": true,
+   "why": [
+    "log: logs/fg_M1_1m_p2c0_a4.txt"
+   ]
   },
   "fg_M1_1m_p2c05_a4": {
-   "status": "running",
+   "status": "failed",
    "slurm_id": "2760383",
    "kind": "run_storm",
    "env": {
@@ -58118,15 +58124,20 @@
    "at": "2026-12-11T02:01:20Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "FAILED",
     "tasks": 1,
     "done": 0,
-    "failed": 0,
-    "elapsed": "04:31:29"
-   }
+    "failed": 1,
+    "elapsed": "04:50:24"
+   },
+   "finished": "2026-12-11T07:03:33Z",
+   "log_checked": true,
+   "why": [
+    "log: logs/fg_M1_1m_p2c05_a4.txt"
+   ]
   },
   "fg_M1_1m_p2c10_a4": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2760384",
    "kind": "run_storm",
    "env": {
@@ -58177,12 +58188,13 @@
    "at": "2026-12-11T02:01:20Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "04:31:29"
-   }
+    "elapsed": "04:54:09"
+   },
+   "finished": "2026-12-11T07:03:33Z"
   },
   "fg_M1_1m_p2c05blk_a4": {
    "status": "running",
@@ -58242,11 +58254,11 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "04:31:29"
+    "elapsed": "05:01:54"
    }
   },
   "fg_M1_p2check_a4": {
-   "status": "pending",
+   "status": "failed",
    "slurm_id": "2760386",
    "kind": "finegrid",
    "env": {
@@ -58271,15 +58283,17 @@
    "at": "2026-12-11T02:01:20Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "FAILED",
     "tasks": 1,
     "done": 0,
-    "failed": 0,
+    "failed": 1,
     "elapsed": "00:00:00"
-   }
+   },
+   "finished": "2026-12-11T07:03:33Z",
+   "log_checked": true
   },
   "raincheck_M1_a4": {
-   "status": "pending",
+   "status": "failed",
    "slurm_id": "2760387",
    "kind": "finegrid",
    "env": {
@@ -58305,12 +58319,14 @@
    "at": "2026-12-11T02:01:20Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "FAILED",
     "tasks": 1,
     "done": 0,
-    "failed": 0,
+    "failed": 1,
     "elapsed": "00:00:00"
-   }
+   },
+   "finished": "2026-12-11T07:03:33Z",
+   "log_checked": true
   },
   "rc_sep2023_x2_cn80_i20_c_rr3_solve": {
    "status": "completed",
@@ -59387,7 +59403,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "02:30:41"
+    "elapsed": "03:01:05"
    }
   },
   "fg_W1_2m_barec_t1": {
@@ -59437,7 +59453,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "02:30:41"
+    "elapsed": "03:01:05"
    }
   },
   "diag_cpufault_mass": {
@@ -59490,8 +59506,24 @@
     "elapsed": "00:00:36"
    },
    "finished": "2026-12-11T06:33:09Z"
+  },
+  "diag_cpufault_rain": {
+   "status": "submitted",
+   "slurm_id": "2764421",
+   "kind": "diag",
+   "env": {
+    "WLOGS": "src/rain/rain.cpp,src/rain/rain.h,run_aug2021_proto_fg_W1_5m_bi2/results/res.mass,run_aug2023b_proto_fg_M1_2m_bi/results/res.mass,run_aug2021_proto_fg_W1_2m_barec/p.par",
+    "TAIL": "700"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-11T07:03:33Z",
+   "error": null
   }
  },
- "updated": "2026-12-11T06:33:09Z",
+ "updated": "2026-12-11T07:03:33Z",
  "paused": false
 }

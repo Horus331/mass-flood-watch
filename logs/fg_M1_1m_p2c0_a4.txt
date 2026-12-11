@@ -1,0 +1,26 @@
+== roadflood_2760382.out
+02:10:07 LF_DRAINNET chunk 12/216: removed 18 m3, surcharge 0 m3, nodes overflowing 0
+02:15:37 LF_DRAINNET chunk 24/216: removed 42 m3, surcharge 0 m3, nodes overflowing 0
+02:21:39 LF_DRAINNET chunk 36/216: removed 68 m3, surcharge 0 m3, nodes overflowing 0
+02:28:00 LF_DRAINNET chunk 48/216: removed 96 m3, surcharge 0 m3, nodes overflowing 0
+02:35:03 LF_DRAINNET chunk 60/216: removed 126 m3, surcharge 0 m3, nodes overflowing 0
+02:47:38 LF_DRAINNET chunk 72/216: removed 178 m3, surcharge 0 m3, nodes overflowing 0
+03:00:36 LF_DRAINNET chunk 84/216: removed 228 m3, surcharge 0 m3, nodes overflowing 0
+03:16:23 LF_DRAINNET chunk 96/216: removed 281 m3, surcharge 0 m3, nodes overflowing 0
+03:37:46 LF_DRAINNET chunk 108/216: removed 393 m3, surcharge 1 m3, nodes overflowing 1
+03:57:41 LF_DRAINNET chunk 120/216: removed 583 m3, surcharge 3 m3, nodes overflowing 6
+04:17:13 LF_DRAINNET chunk 132/216: removed 753 m3, surcharge 5 m3, nodes overflowing 6
+04:36:57 LF_DRAINNET chunk 144/216: removed 903 m3, surcharge 6 m3, nodes overflowing 7
+04:56:35 LF_DRAINNET chunk 156/216: removed 1035 m3, surcharge 7 m3, nodes overflowing 7
+05:16:42 LF_DRAINNET chunk 168/216: removed 1162 m3, surcharge 9 m3, nodes overflowing 8
+05:36:27 LF_DRAINNET chunk 180/216: removed 1277 m3, surcharge 10 m3, nodes overflowing 8
+05:55:55 LF_DRAINNET chunk 192/216: removed 1389 m3, surcharge 10 m3, nodes overflowing 8
+06:15:23 LF_DRAINNET chunk 204/216: removed 1497 m3, surcharge 11 m3, nodes overflowing 8
+06:34:55 LF_DRAINNET chunk 216/216: removed 1601 m3, surcharge 12 m3, nodes overflowing 9
+06:34:55 LF_DRAINNET: mass balance FAILED (0.0139 of captured)
+06:34:55 LF_DRAINNET: 216 chunks in 16267s; {"planned_m3": 1643.6, "captured_m3": 1599.4, "solver_removed_m3": 1601.4, "dead_end_storage_m3": 2.3, "surcharge_m3": 11.8, "outfall_m3": 1362.0, "left_box_m3": 27.8, "route_balance_m3": 22.4, "free_inlets_left_m3": 2.0}
+LF_DRAINNET: mass balance failed: {"removed_minus_routed_m3": 22.295, "rel": 0.013922, "pass_rule": "< 0.01 of captured"}
+
+real	273m9.530s
+user	2319m23.869s
+sys	9m0.782s
