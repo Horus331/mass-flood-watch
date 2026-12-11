@@ -1,0 +1,24 @@
+name: aerial_window
+# One orthophoto window for a figure (proto/aerial_window.py); reporting only, nothing on the site.
+on:
+  workflow_dispatch:
+    inputs:
+      win: {description: 'x0,y0,x1,y1 in EPSG:26986', required: true}
+      name: {description: 'output name under docs/proto/figs/', required: true}
+      res: {description: 'metres per pixel', default: '0.3'}
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pyproj pillow numpy
+      - run: |
+          [[ "${{ inputs.win }}" =~ ^[0-9.]+,[0-9.]+,[0-9.]+,[0-9.]+$ && "${{ inputs.name }}" =~ ^[A-Za-z0-9_]+$ && "${{ inputs.res }}" =~ ^[0-9.]+$ ]] || exit 2
+          python proto/aerial_window.py --win "${{ inputs.win }}" --res "${{ inputs.res }}" --out "docs/proto/figs/${{ inputs.name }}"
+      - run: |
+          git config user.name 'Mohab Eldokla'; git config user.email 'Horus331@users.noreply.github.com'
+          git add docs/proto/figs/${{ inputs.name }}.*; git commit -qm "Aerial window ${{ inputs.name }}" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 10; done
