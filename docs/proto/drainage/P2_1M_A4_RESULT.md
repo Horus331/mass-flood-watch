@@ -1,0 +1,38 @@
+# P2 at 1 m in Marlborough (M1) under SWMM_PLAN Amendment 4: result (development only)
+
+11 Dec 2026, 07:00 ET. Runs `fg_M1_1m_p2*_a4` (18 Aug 2023, buildings, MassDOT + city inlets, SWMM routing, `LF_DRAINNET_A4=1`).
+Rain check: all finished runs 54.42 mm (`docs/proto/turing/finegrid/M1_raincheck_a4b.json`). Site readout `M1_p2_<run>_marl_sites.json`.
+
+## Recirculation check (added by Amendment 4)
+
+| Run | Captured (m³) | Unaccounted in routing | Balance check (< 1 %) |
+|---|---|---|---|
+| clog 0 (`p2c0_a4`) | 1,599 | 22.3 m³ (1.39 %) | **fails**, run stopped before writing depths |
+| clog 0.5 (`p2c05_a4`) | 1,588 | 22.3 m³ (1.40 %) | **fails**, run stopped before writing depths |
+| clog 1.0 (`p2c10_a4`) | 0 | 0 | passes (nothing captured) |
+| clog 0.5 + Royce Rd and Farm Rd culverts blocked (`p2c05blk_a4`) | 3,778 | 23.4 m³ (0.62 %) | passes |
+
+Captured volume was 281,000–601,000 m³ before Amendment 4 (`P2_1M_RESULT.md`) against ~33,000 m³ of rain excess; it is now 1,600–3,800 m³,
+so the network no longer recirculates and "captured ≤ rain excess + inflow" holds in every run. The unaccounted routing volume (~22 m³) is about
+the same in absolute terms as before; it crosses the 1 % bar only because capture is ~200 times smaller.
+
+## Section 8 rule
+
+Read on the clog 0.5 run. That run fails the mass-balance condition, so **the rule is not met and `PREREG_TEST.md` stays unspent**. No rule or
+bar is changed after seeing this.
+
+## Reported only (finished runs; peak water within 40 m of each site, pool level vs road crest)
+
+| Site | Reference (no pipes) | Restarts only | Clog 1.0 | Clog 0.5 + blocked culverts |
+|---|---|---|---|---|
+| M1 | 0.67 m, pool 5.8 m below crest | 0.67 m, 5.2 m below | 0.67 m, 5.2 m below | 0.66 m, 5.2 m below |
+| M2 | 0.40 m, 0.81 m below | 0.39 m, 0.81 m below | 0.39 m, 0.81 m below | 0.66 m, 0.14 m below |
+| M3 (Royce Rd) | 0.46 m, 1.81 m below | 0.46 m, 1.44 m below | 0.46 m, 1.44 m below | 7.3 m, **4.8 m above** |
+| M5 | 0.14 m | 0.06 m | 0.06 m | 0.06 m |
+| M6 | dry | dry | dry | 2.85 m, **0.6 m above** |
+| M7 | 0.12 m | 0.12 m | 0.12 m | 0.12 m |
+
+With the two culverts blocked, Royce Rd and the M6 crossing overtop (the city reports Royce Rd and Farm Rd overtopped on 18 Aug 2023 because
+debris clogged the culverts). The pool at Royce Rd, 4.8 m above the crest, is still high for a road overtopping and is not checked against an
+observation. M5 and M7 stay under 0.15 m in every finished run. Pipes have little effect on the surface water at these sites.
+Development only; nothing live; no tuning on these numbers.
