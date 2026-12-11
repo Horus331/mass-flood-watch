@@ -57896,7 +57896,7 @@
    "finished": "2026-12-11T05:02:23Z"
   },
   "fg_M1_1m_p2ref_a4": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2760380",
    "kind": "run_storm",
    "env": {
@@ -57943,12 +57943,13 @@
    "at": "2026-12-11T02:01:20Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "03:30:55"
-   }
+    "elapsed": "03:37:34"
+   },
+   "finished": "2026-12-11T06:02:46Z"
   },
   "fg_M1_1m_p2chunk_a4": {
    "status": "running",
@@ -58003,7 +58004,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "03:30:55"
+    "elapsed": "04:01:07"
    }
   },
   "fg_M1_1m_p2c0_a4": {
@@ -58062,7 +58063,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "03:30:55"
+    "elapsed": "04:01:07"
    }
   },
   "fg_M1_1m_p2c05_a4": {
@@ -58121,7 +58122,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "03:30:55"
+    "elapsed": "04:01:07"
    }
   },
   "fg_M1_1m_p2c10_a4": {
@@ -58180,7 +58181,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "03:30:55"
+    "elapsed": "04:01:07"
    }
   },
   "fg_M1_1m_p2c05blk_a4": {
@@ -58241,7 +58242,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "03:30:55"
+    "elapsed": "04:01:07"
    }
   },
   "fg_M1_p2check_a4": {
@@ -59386,7 +59387,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "01:30:06"
+    "elapsed": "02:00:18"
    }
   },
   "fg_W1_2m_barec_t1": {
@@ -59436,7 +59437,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "01:30:06"
+    "elapsed": "02:00:18"
    }
   },
   "diag_cpufault_mass": {
@@ -59465,8 +59466,24 @@
     "failed": 0,
     "elapsed": "00:00:00"
    }
+  },
+  "diag_cpufault_mass16": {
+   "status": "submitted",
+   "slurm_id": "2763837",
+   "kind": "diag",
+   "env": {
+    "WLOGS": "run_aug2021_proto_fg_W1_2m_barec/results/res.mass,run_aug2021_proto_fg_W1_2m_barec_r16/results/res.mass",
+    "TAIL": "400"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-11T06:02:47Z",
+   "error": null
   }
  },
- "updated": "2026-12-11T05:32:34Z",
+ "updated": "2026-12-11T06:02:47Z",
  "paused": false
 }
