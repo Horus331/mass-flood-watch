@@ -26,8 +26,7 @@ probability and the map still treat a closed segment as closed over its whole le
 
 ## Runs and what is reported
 
-- **Development:** Sept 2023 (calibration storm) and Aug 2021 District 3 runs (`d3_sep2023_t2`, `d3_sep2021_t2` cascade inputs, plus the
-  Aug 2021 development run), post step only, v2 vs whole-segment removal vs live v1: closed road length per snapshot; residents losing timely
+- **Development:** Sept 2023 (calibration storm, `d3_sep2023_t2`) and Aug 2021 (development storm, its deployed District 3 run), post step only, v2 vs whole-segment removal vs live v1: closed road length per snapshot; residents losing timely
   access per service (fire, hospital, police) at the peak and over the storm; person-hours; a map of the difference.
 - **Held-out read (H1, once):** the 7 held-out District 3 storms of recalibration H1, deployed settings, the same three variants and the same
   numbers. This is not a skill test (there are no access labels); it is a consistency read.
