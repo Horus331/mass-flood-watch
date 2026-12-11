@@ -37,3 +37,18 @@ rises to 0.14 m under its crest. The city reports Royce Rd and Farm Rd overtoppe
 matches in direction and Royce Rd still falls just short. A pool 4.8 m above the Farm Rd crest is high for a road overtopping and is not checked
 against an observation. M5 and M7 stay under 0.15 m in every finished run. Pipes have little effect on the surface water at these sites.
 Development only; nothing live; no tuning on these numbers.
+
+## Under Amendment 5 (11 Dec 2026, 18:15 ET): section 8 rule applied once — not met
+
+Amendment 5 (`SWMM_PLAN.md` §11, written after the failed balance check above, Mo's option b) judges the coupler balance against all
+water entering the box. Reruns `fg_M1_1m_p2c0_a5`, `fg_M1_1m_p2c05_a5`; rain check: all six runs 54.42 mm (`M1_raincheck_a5.json`).
+
+| Run | Captured | Unaccounted | Water entering (rain + inflow) | Balance (Amendment 5) |
+|---|---|---|---|---|
+| clog 0 | 1,595 m³ | 22.3 m³ | 51,500 m³ | 0.04 %, passes |
+| clog 0.5 | 1,590 m³ | 22.4 m³ | 51,482 m³ (34,462 + 17,021) | 0.04 %, passes |
+
+Section 8 rule on the clog 0.5 run (M1 box: all of M5, M6, M7 need ≥ 0.10 m of water on the road): **M5 0.06 m, M6 0.00 m, M7 0.12 m —
+1 of 3, not met.** The rule is not met, so `PREREG_TEST.md` stays unspent. The pipes do not change the water at M5–M7 compared with the
+reference run without pipes (M5 0.14 → 0.06 m, M6 dry in both, M7 0.12 m in both). First nodes to overflow: 8.7–10 h into the run.
+Development only; nothing live; no tuning on these numbers.
