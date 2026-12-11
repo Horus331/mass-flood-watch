@@ -40774,6 +40774,19 @@
     "fg_W1_2m_barec_t4",
     "fg_W1_2m_barec_t1"
    ]
+  },
+  {
+   "id": "diag_cpufault_mass16",
+   "kind": "diag",
+   "env": {
+    "WLOGS": "run_aug2021_proto_fg_W1_2m_barec/results/res.mass,run_aug2021_proto_fg_W1_2m_barec_r16/results/res.mass",
+    "TAIL": "400"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": []
   }
  ],
  "cancel": [
