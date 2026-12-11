@@ -1,0 +1,63 @@
+{
+ "counts": {
+  "nodes": 0,
+  "pipes": 0,
+  "inlets": 0,
+  "free_inlets": 0,
+  "inlet_q_m3s": 0.0868,
+  "outlets_mapped": 0,
+  "outlets_dead_end_near_water": 0,
+  "outlets_box_edge": 0,
+  "dead_ends_surcharging": 0,
+  "network": {
+   "pipes": 0,
+   "dropped_loop_edges": 0,
+   "outlets": 0,
+   "dead_ends": 0,
+   "slope_source": {},
+   "capacity_m3s_p10_p50_p90": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "amendment4": {
+   "dead_end_capacity_m3": 0
+  },
+  "engine": "simple"
+ },
+ "totals_m3": {
+  "planned_m3": 0.0,
+  "captured_m3": 0.0,
+  "solver_removed_m3": 0.0,
+  "dead_end_storage_m3": 0.0,
+  "surcharge_m3": 0.0,
+  "outfall_m3": 0.0,
+  "left_box_m3": 0.0,
+  "route_balance_m3": 0.0,
+  "free_inlets_left_m3": 0.0
+ },
+ "pending_return_m3": 0.0,
+ "storage_end_m3": 0.0,
+ "swmm": null,
+ "mass_balance": {
+  "removed_minus_routed_m3": 0.0,
+  "rel": 0.0,
+  "pass_rule": "< 0.01 of captured"
+ },
+ "first_overflowing_nodes": [],
+ "nodes_overflowing": 0,
+ "dt_s": 300.0,
+ "chunks": 216,
+ "restart": "depth only (startfile)",
+ "rain_in_cells": 6240000.0,
+ "inflow_series": "cut per chunk",
+ "town": "none",
+ "network": "none (restarts only, no pipes)",
+ "probe": {
+  "volume_ratio": 1.0,
+  "west_minus_east_m": 0.0505,
+  "expect_west_m": 0.06,
+  "mass_last": "600.000      5.0000     5.0000     120         640000.0000   44800.0000  0.000       0.000      0.000             0.0000       0.0000  -19200.0000"
+ }
+}
