@@ -14,6 +14,7 @@ DOCS = os.path.join(ROOT, 'docs')
 LIMIT = 950_000_000          # bytes; GitHub Pages limit is 1 GB
 TEXT = ('.html', '.js', '.css', '.json', '.md', '.webmanifest')
 REF = re.compile(r'(?<![A-Za-z0-9_])proto/[A-Za-z0-9_./-]+')
+REL = re.compile(r'''["'`(]((?!https?:|//|#|mailto:|data:|/)[A-Za-z0-9_./-]+\.(?:png|jpe?g|webp|svg|gif|json|geojson|js|css|csv|txt|md|html|gz|npz|bin|pmtiles|pbf|mp4|webm))["'`)?#]''')
 
 
 def referenced(paths):
@@ -23,6 +24,9 @@ def referenced(paths):
         if not p.endswith(TEXT) or os.path.getsize(p) > 20_000_000: continue
         try: t = open(p, encoding='utf-8', errors='ignore').read()
         except OSError: continue
+        for m in REL.findall(t):          # relative names (src="frames/f01.png", fetch('pack.json')) from the file's own folder
+            f = os.path.normpath(os.path.join(os.path.dirname(p), m.split('?')[0].split('#')[0]))
+            if f.startswith(DOCS + os.sep) and os.path.isfile(f): out.add(os.path.relpath(f, DOCS))
         for m in REF.findall(t):
             m = m.rstrip('.,)')
             f = os.path.join(DOCS, m)
