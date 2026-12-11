@@ -59455,7 +59455,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "06:33:39"
+    "elapsed": "07:03:34"
    }
   },
   "diag_cpufault_mass": {
@@ -59592,9 +59592,9 @@
    "slurm": {
     "state": "RUNNING",
     "tasks": 8,
-    "done": 1,
-    "failed": 0,
-    "elapsed": "01:53:30"
+    "done": 5,
+    "failed": 1,
+    "elapsed": "02:09:04"
    }
   },
   "raincheck_D3_aug2021_rr3": {
@@ -60094,8 +60094,48 @@
     "elapsed": "00:00:08"
    },
    "finished": "2026-12-11T10:36:07Z"
+  },
+  "fg_M1_p2check_a4b": {
+   "status": "submitted",
+   "slurm_id": "2767351",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "p2check",
+    "BOXES": "M1",
+    "STORM": "aug2023b",
+    "NAMES": "fg_M1_1m_p2ref_a4,fg_M1_1m_p2chunk_a4,fg_M1_1m_p2c10_a4,fg_M1_1m_p2c05blk_a4",
+    "TAG": "a4b"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00",
+    "exclude": "gpu-4-11,compute-3-01"
+   },
+   "after": [],
+   "at": "2026-12-11T11:06:02Z",
+   "error": null
+  },
+  "raincheck_M1_a4b": {
+   "status": "submitted",
+   "slurm_id": "2767352",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "raincheck",
+    "BOXES": "M1",
+    "STORM": "aug2023b",
+    "NAMES": "fg_M1_1m_p2ref_a4,fg_M1_1m_p2chunk_a4,fg_M1_1m_p2c10_a4,fg_M1_1m_p2c05blk_a4",
+    "TAG": "a4b"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00",
+    "exclude": "gpu-4-11,compute-3-01"
+   },
+   "after": [],
+   "at": "2026-12-11T11:06:02Z",
+   "error": null
   }
  },
- "updated": "2026-12-11T10:36:37Z",
+ "updated": "2026-12-11T11:06:02Z",
  "paused": false
 }
