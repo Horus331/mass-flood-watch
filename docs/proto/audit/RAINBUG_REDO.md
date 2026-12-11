@@ -84,7 +84,7 @@ changed at the precision stored).
 | Crossings v2 no-harm (`result_xv2.json`) | as published | identical | unchanged: fails |
 | Recalibration H1 (`docs/proto/recal/h1_result.json`) | winner 4 / 29 sites, 473 flags (0.97 x deployed) | 4 / 29 sites, 461 flags (0.95 x); sep2022 35 -> 23 flags | unchanged: not worse, no gain |
 | D1 culvert sizes (`docs/proto/culvert_sizes/RESULT.md`) | sep2023 73 / 74, aug2021 100 / 101; held-out sites near a sized crossing 0 / 1 | identical (readout rerun 10 Dec on the rerun runs) | unchanged (reporting only) |
-| Recalibration development choice | | 43 reruns to go (in waves) | pending |
+| Recalibration development choice (`docs/proto/recal/dev_table.json`) | winner `x1_cn96_i38_c`, 41 labels / 421 flags vs deployed 38 / 301 | all 43 reruns pass the rain check (144 development runs, `D3_raincheck_*_rr3.json`); 9 of 72 combinations change (largest: `x2_cn80_i13_n` 10 -> 28 labels, `x2_cn96_i13_n` 39 -> 35); winner, its numbers, the deployed row and the top 5 identical; `x2_cn92_i13_n` no longer eligible (454 > 451.5 flags) | unchanged: same winner, so by the chain rule H1 (re-scored 10 Dec), H2 and H3 stand; round verdict unchanged: not adopted |
 | Recalibration H2 (`h2_result.json`) | 22 vs 21 of 98 sites, Δ +0.010 (lower −0.023) | same; only `rc1h2_w_sep2018` scores changed; reported FSS Δ 0.00235 -> 0.00236 | unchanged: not worse, no gain |
 | Band test N5 (`band_result.json`) | normal 6 sites, normal-or-wet 12, flags 1.79x | identical file | unchanged: band useful |
 
@@ -101,3 +101,9 @@ Affected catalogue runs: **7 (all H2)**, not 9.
 
 The first H2 rerun request (10 Dec 13:30 ET) did not re-solve anything: the plan script skips entries already marked done. Plan runs now
 take `FORCE=1` (46e631488); the 7 H2 entries are re-solved with it, rain-checked from the new folders, then scored and collected.
+
+## Redo complete (11 Dec 2026, 06:00 ET)
+
+Every affected result has been rerun on clean rain and re-scored once under its frozen rules: 1 m impervious, crossings v2, D1, H1, H2,
+band test and the recalibration development choice. No verdict changed. The only open question carried over is the 4 Dec sep2021
+non-bit-identical rerun, which the rain fault does not explain.
