@@ -12,7 +12,7 @@ Flood model: LISFLOOD-FP 8.2 (acceleration (local inertial, Bates et al. 2010) o
 | Road segments cut off from hospitals | 685 |
 | Worst added trip time to a hospital | 18.4 min |
 | Heaviest hour of rain | 102.0 mm |
-| Flood model run time | 316 s |
+| Flood model run time | 434 s |
 
 ## Checks against what happened
 
