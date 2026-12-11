@@ -40800,6 +40800,40 @@
     "time": "00:30:00"
    },
    "after": []
+  },
+  {
+   "id": "raincheck_D3_aug2021_rr3",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "raincheck",
+    "BOXES": "D3",
+    "STORM": "aug2021",
+    "NAMES": "dm_aug2021_ref,dm_aug2021_xv2,dm_aug2021_imp,rc_aug2021_x1_cn80_i13_n,rc_aug2021_x1_cn80_i13_c,rc_aug2021_x1_cn80_i20_n,rc_aug2021_x1_cn80_i20_c,rc_aug2021_x1_cn80_i38_n,rc_aug2021_x1_cn80_i38_c,rc_aug2021_x1_cn84_i13_n,rc_aug2021_x1_cn84_i13_c,rc_aug2021_x1_cn84_i20_n,rc_aug2021_x1_cn84_i20_c,rc_aug2021_x1_cn84_i38_n,rc_aug2021_x1_cn84_i38_c,rc_aug2021_x1_cn88_i13_n,rc_aug2021_x1_cn88_i13_c,rc_aug2021_x1_cn88_i20_n,rc_aug2021_x1_cn88_i20_c,rc_aug2021_x1_cn88_i38_n,rc_aug2021_x1_cn88_i38_c,rc_aug2021_x1_cn92_i13_n,rc_aug2021_x1_cn92_i13_c,rc_aug2021_x1_cn92_i20_n,rc_aug2021_x1_cn92_i20_c,rc_aug2021_x1_cn92_i38_n,rc_aug2021_x1_cn92_i38_c,rc_aug2021_x1_cn96_i13_n,rc_aug2021_x1_cn96_i13_c,rc_aug2021_x1_cn96_i20_n,rc_aug2021_x1_cn96_i20_c,rc_aug2021_x1_cn96_i38_n,rc_aug2021_x1_cn96_i38_c,rc_aug2021_x1_cn100_i13_n,rc_aug2021_x1_cn100_i13_c,rc_aug2021_x1_cn100_i20_n,rc_aug2021_x1_cn100_i20_c,rc_aug2021_x1_cn100_i38_n,rc_aug2021_x1_cn100_i38_c,rc_aug2021_x2_cn80_i13_n,rc_aug2021_x2_cn80_i13_c,rc_aug2021_x2_cn80_i20_n,rc_aug2021_x2_cn80_i20_c,rc_aug2021_x2_cn80_i38_n,rc_aug2021_x2_cn80_i38_c,rc_aug2021_x2_cn84_i13_n,rc_aug2021_x2_cn84_i13_c,rc_aug2021_x2_cn84_i20_n,rc_aug2021_x2_cn84_i20_c,rc_aug2021_x2_cn84_i38_n,rc_aug2021_x2_cn84_i38_c,rc_aug2021_x2_cn88_i13_n,rc_aug2021_x2_cn88_i13_c,rc_aug2021_x2_cn88_i20_n,rc_aug2021_x2_cn88_i20_c,rc_aug2021_x2_cn88_i38_n,rc_aug2021_x2_cn88_i38_c,rc_aug2021_x2_cn92_i13_n,rc_aug2021_x2_cn92_i13_c,rc_aug2021_x2_cn92_i20_n,rc_aug2021_x2_cn92_i20_c,rc_aug2021_x2_cn92_i38_n,rc_aug2021_x2_cn92_i38_c,rc_aug2021_x2_cn96_i13_n,rc_aug2021_x2_cn96_i13_c,rc_aug2021_x2_cn96_i20_n,rc_aug2021_x2_cn96_i20_c,rc_aug2021_x2_cn96_i38_n,rc_aug2021_x2_cn96_i38_c,rc_aug2021_x2_cn100_i13_n,rc_aug2021_x2_cn100_i13_c,rc_aug2021_x2_cn100_i20_n,rc_aug2021_x2_cn100_i20_c,rc_aug2021_x2_cn100_i38_n,rc_aug2021_x2_cn100_i38_c,dm_aug2021_d1q,fg_aug2021_20m",
+    "TAG": "aug2021_rr3"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00",
+    "exclude": "gpu-4-11,compute-3-01"
+   },
+   "after": []
+  },
+  {
+   "id": "raincheck_D3_sep2023_rr3",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "raincheck",
+    "BOXES": "D3",
+    "STORM": "sep2023",
+    "NAMES": "site_d3_sep2023_any,site_d3_sep2023_t2,d3_sep2023_t2,dm_sep2023_ref,dm_sep2023_xv2,dm_sep2023_imp,rc_sep2023_x1_cn80_i13_n,rc_sep2023_x1_cn80_i13_c,rc_sep2023_x1_cn80_i20_n,rc_sep2023_x1_cn80_i20_c,rc_sep2023_x1_cn80_i38_n,rc_sep2023_x1_cn80_i38_c,rc_sep2023_x1_cn84_i13_n,rc_sep2023_x1_cn84_i13_c,rc_sep2023_x1_cn84_i20_n,rc_sep2023_x1_cn84_i20_c,rc_sep2023_x1_cn84_i38_n,rc_sep2023_x1_cn84_i38_c,rc_sep2023_x1_cn88_i13_n,rc_sep2023_x1_cn88_i13_c,rc_sep2023_x1_cn88_i20_n,rc_sep2023_x1_cn88_i20_c,rc_sep2023_x1_cn88_i38_n,rc_sep2023_x1_cn88_i38_c,rc_sep2023_x1_cn92_i13_n,rc_sep2023_x1_cn92_i13_c,rc_sep2023_x1_cn92_i20_n,rc_sep2023_x1_cn92_i20_c,rc_sep2023_x1_cn92_i38_n,rc_sep2023_x1_cn92_i38_c,rc_sep2023_x1_cn96_i13_n,rc_sep2023_x1_cn96_i13_c,rc_sep2023_x1_cn96_i20_n,rc_sep2023_x1_cn96_i20_c,rc_sep2023_x1_cn96_i38_n,rc_sep2023_x1_cn96_i38_c,rc_sep2023_x1_cn100_i13_n,rc_sep2023_x1_cn100_i13_c,rc_sep2023_x1_cn100_i20_n,rc_sep2023_x1_cn100_i20_c,rc_sep2023_x1_cn100_i38_n,rc_sep2023_x1_cn100_i38_c,rc_sep2023_x2_cn80_i13_n,rc_sep2023_x2_cn80_i13_c,rc_sep2023_x2_cn80_i20_n,rc_sep2023_x2_cn80_i20_c,rc_sep2023_x2_cn80_i38_n,rc_sep2023_x2_cn80_i38_c,rc_sep2023_x2_cn84_i13_n,rc_sep2023_x2_cn84_i13_c,rc_sep2023_x2_cn84_i20_n,rc_sep2023_x2_cn84_i20_c,rc_sep2023_x2_cn84_i38_n,rc_sep2023_x2_cn84_i38_c,rc_sep2023_x2_cn88_i13_n,rc_sep2023_x2_cn88_i13_c,rc_sep2023_x2_cn88_i20_n,rc_sep2023_x2_cn88_i20_c,rc_sep2023_x2_cn88_i38_n,rc_sep2023_x2_cn88_i38_c,rc_sep2023_x2_cn92_i13_n,rc_sep2023_x2_cn92_i13_c,rc_sep2023_x2_cn92_i20_n,rc_sep2023_x2_cn92_i20_c,rc_sep2023_x2_cn92_i38_n,rc_sep2023_x2_cn92_i38_c,rc_sep2023_x2_cn96_i13_n,rc_sep2023_x2_cn96_i13_c,rc_sep2023_x2_cn96_i20_n,rc_sep2023_x2_cn96_i20_c,rc_sep2023_x2_cn96_i38_n,rc_sep2023_x2_cn96_i38_c,rc_sep2023_x2_cn100_i13_n,rc_sep2023_x2_cn100_i13_c,rc_sep2023_x2_cn100_i20_n,rc_sep2023_x2_cn100_i20_c,rc_sep2023_x2_cn100_i38_n,rc_sep2023_x2_cn100_i38_c,dm_sep2023_d1q,fg_sep2023_20m,probe_d3_10m_sep2023",
+    "TAG": "sep2023_rr3"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00",
+    "exclude": "gpu-4-11,compute-3-01"
+   },
+   "after": []
   }
  ],
  "cancel": [
