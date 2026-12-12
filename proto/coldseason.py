@@ -49,6 +49,14 @@ def reports():
                   key=lambda r: r['t'])
 
 
+FLOODY = re.compile(r'flood|impassable|water|washed|washout|stranded|stuck|closed|ponding|overflow', re.I)
+
+
+def floodish(r):
+    """A flood report, not a rain total: FLOOD / FLASH FLOOD types, or a HEAVY RAIN row whose text describes flooding."""
+    return (r['kind'] or '').upper() in ('FLOOD', 'FLASH FLOOD') or bool(FLOODY.search(r['text']))
+
+
 def group(R, gap_h=18):
     G, cur = [], []
     for r in R:
@@ -59,7 +67,8 @@ def group(R, gap_h=18):
 
 
 def best_box(rs, size=20000.0):
-    road = [r for r in rs if ROAD.search(r['text'])] or rs
+    road = [r for r in rs if ROAD.search(r['text'])]
+    if not road: return None, 0, 0
     best = None
     xs = np.arange(math.floor(min(r['x'] for r in road) / 1000) * 1000 - size, max(r['x'] for r in road) + 1000, 1000)
     ys = np.arange(math.floor(min(r['y'] for r in road) / 1000) * 1000 - size, max(r['y'] for r in road) + 1000, 1000)
@@ -72,11 +81,11 @@ def best_box(rs, size=20000.0):
 
 
 def catalog(a):
-    R = reports(); T = proj(); ev = []
+    R = [r for r in reports() if floodish(r)]; T = proj(); ev = []
     for rs in group(R):
         box, n_in, n_road = best_box(rs)
+        if box is None or n_in < 3: continue                                  # at least 3 road flood reports in the box
         inb = [r for r in rs if box[0] <= r['x'] < box[2] and box[1] <= r['y'] < box[3]]
-        if len(inb) < 3: continue
         cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
         if not (D3_BOX[0] <= cx <= D3_BOX[2] and D3_BOX[1] <= cy <= D3_BOX[3]): continue     # box centred outside District 3
         first, last = min(r['t'] for r in inb), max(r['t'] for r in inb)

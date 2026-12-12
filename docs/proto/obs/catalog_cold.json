@@ -808,9 +808,9 @@
    "set": "cold",
    "date_local": "2018-01-12",
    "t0": "2018-01-12T13:00Z",
-   "hours": 36,
+   "hours": 24,
    "first_report_utc": "2018-01-12T21:24Z",
-   "last_report_utc": "2018-01-13T11:29Z",
+   "last_report_utc": "2018-01-13T04:17Z",
    "box_26986": [
     193000,
     883000,
@@ -824,19 +824,18 @@
     42.377
    ],
    "start": "2018-01-11",
-   "end": "2018-01-15",
+   "end": "2018-01-14",
    "towns": [
     "Felchville",
-    "Hopkinton",
     "Natick",
     "Wayland"
    ],
    "counts": {
-    "reports_in_box": 5,
+    "reports_in_box": 3,
     "road_reports_in_box": 3,
-    "lsr": 4,
+    "lsr": 2,
     "stormevents": 1,
-    "reports_storm": 17
+    "reports_storm": 11
    },
    "era": "iem",
    "reports": [
@@ -866,24 +865,6 @@
      "town": "Felchville",
      "kind": "Flood",
      "text": "At 1117 PM EST, Dartmouth Street in Natick was flooded with two feet of water. FELCHVILLE"
-    },
-    {
-     "src": "LSR",
-     "t": "2018-01-13T10:48Z",
-     "lon": -71.56,
-     "lat": 42.2,
-     "town": "Hopkinton",
-     "kind": "HEAVY RAIN",
-     "text": "TRAINED SPOTTER"
-    },
-    {
-     "src": "LSR",
-     "t": "2018-01-13T11:29Z",
-     "lon": -71.56,
-     "lat": 42.2,
-     "town": "Hopkinton",
-     "kind": "HEAVY RAIN",
-     "text": "TRAINED SPOTTER"
     }
    ],
    "locked": false
@@ -895,7 +876,7 @@
    "t0": "2018-04-16T11:00Z",
    "hours": 18,
    "first_report_utc": "2018-04-16T19:33Z",
-   "last_report_utc": "2018-04-16T23:28Z",
+   "last_report_utc": "2018-04-16T22:20Z",
    "box_26986": [
     175000,
     889000,
@@ -919,11 +900,11 @@
     "Westborough"
    ],
    "counts": {
-    "reports_in_box": 8,
+    "reports_in_box": 7,
     "road_reports_in_box": 7,
-    "lsr": 5,
+    "lsr": 4,
     "stormevents": 3,
-    "reports_storm": 35
+    "reports_storm": 10
    },
    "era": "iem",
    "reports": [
@@ -989,15 +970,6 @@
      "town": "Sterling Arpt",
      "kind": "Flood",
      "text": "At 5:20 PM EST, an amateur radio operator reported Greenland Street flooded and impassable. STERLING ARPT"
-    },
-    {
-     "src": "LSR",
-     "t": "2018-04-16T23:28Z",
-     "lon": -71.77,
-     "lat": 42.43,
-     "town": "Sterling",
-     "kind": "HEAVY RAIN",
-     "text": ""
     }
    ],
    "locked": false
@@ -1034,7 +1006,7 @@
     "road_reports_in_box": 5,
     "lsr": 3,
     "stormevents": 2,
-    "reports_storm": 26
+    "reports_storm": 10
    },
    "era": "iem",
    "reports": [
@@ -1158,252 +1130,6 @@
      "town": "Manchaug",
      "kind": "Flood",
      "text": "In Sutton, one foot of street flooding was reported on Putnam Hill Road. MANCHAUG"
-    }
-   ],
-   "locked": false
-  },
-  {
-   "id": "apr2021cold",
-   "set": "cold",
-   "date_local": "2021-04-30",
-   "t0": "2021-04-30T01:00Z",
-   "hours": 18,
-   "first_report_utc": "2021-04-30T09:30Z",
-   "last_report_utc": "2021-04-30T12:40Z",
-   "box_26986": [
-    191000,
-    905000,
-    211000,
-    925000
-   ],
-   "bbox_lonlat": [
-    -71.609,
-    42.395,
-    -71.366,
-    42.575
-   ],
-   "start": "2021-04-29",
-   "end": "2021-05-01",
-   "towns": [
-    "1 Ese Maynard",
-    "1 N Hudson",
-    "1 Nw Hudson",
-    "1 Sw Acton",
-    "1 Wnw Carlisle",
-    "1 Wsw Littleton",
-    "2 S Harvard",
-    "3 Nnw Littleton"
-   ],
-   "counts": {
-    "reports_in_box": 14,
-    "road_reports_in_box": 14,
-    "lsr": 14,
-    "stormevents": 0,
-    "reports_storm": 37
-   },
-   "era": "aws",
-   "reports": [
-    {
-     "src": "LSR",
-     "t": "2021-04-30T09:30Z",
-     "lon": -71.58,
-     "lat": 42.56,
-     "town": "Ayer",
-     "kind": "HEAVY RAIN",
-     "text": "COCORAHS STATION MA-MD-192 AYER."
-    },
-    {
-     "src": "LSR",
-     "t": "2021-04-30T09:45Z",
-     "lon": -71.59,
-     "lat": 42.56,
-     "town": "Ayer",
-     "kind": "HEAVY RAIN",
-     "text": "COCORAHS STATION MA-MD-25 AYER 0.1 SW."
-    },
-    {
-     "src": "LSR",
-     "t": "2021-04-30T10:09Z",
-     "lon": -71.39,
-     "lat": 42.5,
-     "town": "3 Sw Carlisle",
-     "kind": "HEAVY RAIN",
-     "text": "COCORAHS STATION MA-MD-53 ACTON 4.0 ENE."
-    },
-    {
-     "src": "LSR",
-     "t": "2021-04-30T10:30Z",
-     "lon": -71.46,
-     "lat": 42.43,
-     "town": "Maynard",
-     "kind": "HEAVY RAIN",
-     "text": ""
-    },
-    {
-     "src": "LSR",
-     "t": "2021-04-30T10:55Z",
-     "lon": -71.5,
-     "lat": 42.57,
-     "town": "3 Nnw Littleton",
-     "kind": "HEAVY RAIN",
-     "text": "COCORAHS STATION MA-MD-104 LITTLETON 2.8 NNW."
-    },
-    {
-     "src": "LSR",
-     "t": "2021-04-30T11:00Z",
-     "lon": -71.57,
-     "lat": 42.4,
-     "town": "1 Nw Hudson",
-     "kind": "HEAVY RAIN",
-     "text": "COCORAHS STATION MA-MD-179 HUDSON 0.7 NW."
-    },
-    {
-     "src": "LSR",
-     "t": "2021-04-30T11:00Z",
-     "lon": -71.59,
-     "lat": 42.4,
-     "town": "1 Nw Hudson",
-     "kind": "HEAVY RAIN",
-     "text": "COCORAHS STATION MA-MD-115 HUDSON 1.4 NW."
-    },
-    {
-     "src": "LSR",
-     "t": "2021-04-30T11:00Z",
-     "lon": -71.56,
-     "lat": 42.41,
-     "town": "1 N Hudson",
-     "kind": "HEAVY RAIN",
-     "text": "COCORAHS STATION MA-MD-86 HUDSON 1.0 N."
-    },
-    {
-     "src": "LSR",
-     "t": "2021-04-30T11:00Z",
-     "lon": -71.44,
-     "lat": 42.42,
-     "town": "1 Ese Maynard",
-     "kind": "HEAVY RAIN",
-     "text": "COCORAHS STATION MA-MD-51 MAYNARD 0.7 ESE."
-    },
-    {
-     "src": "LSR",
-     "t": "2021-04-30T11:00Z",
-     "lon": -71.58,
-     "lat": 42.47,
-     "town": "2 S Harvard",
-     "kind": "HEAVY RAIN",
-     "text": "COCORAHS STATION MA-WR-55 HARVARD 2.1 S."
-    },
-    {
-     "src": "LSR",
-     "t": "2021-04-30T11:00Z",
-     "lon": -71.48,
-     "lat": 42.47,
-     "town": "1 Sw Acton",
-     "kind": "HEAVY RAIN",
-     "text": "COCORAHS STATION MA-MD-12 ACTON 1.3 SW."
-    },
-    {
-     "src": "LSR",
-     "t": "2021-04-30T11:00Z",
-     "lon": -71.47,
-     "lat": 42.48,
-     "town": "1 Sw Acton",
-     "kind": "HEAVY RAIN",
-     "text": "COCORAHS STATION MA-MD-166 ACTON 0.5 SW."
-    },
-    {
-     "src": "LSR",
-     "t": "2021-04-30T11:00Z",
-     "lon": -71.49,
-     "lat": 42.53,
-     "town": "1 Wsw Littleton",
-     "kind": "HEAVY RAIN",
-     "text": "COCORAHS STATION MA-MD-105 LITTLETON 0.9 WSW."
-    },
-    {
-     "src": "LSR",
-     "t": "2021-04-30T12:40Z",
-     "lon": -71.37,
-     "lat": 42.54,
-     "town": "1 Wnw Carlisle",
-     "kind": "HEAVY RAIN",
-     "text": ""
-    }
-   ],
-   "locked": false
-  },
-  {
-   "id": "nov2021cold",
-   "set": "cold",
-   "date_local": "2021-11-12",
-   "t0": "2021-11-12T11:00Z",
-   "hours": 18,
-   "first_report_utc": "2021-11-12T19:58Z",
-   "last_report_utc": "2021-11-12T20:26Z",
-   "box_26986": [
-    188000,
-    887000,
-    208000,
-    907000
-   ],
-   "bbox_lonlat": [
-    -71.645,
-    42.233,
-    -71.403,
-    42.413
-   ],
-   "start": "2021-11-11",
-   "end": "2021-11-14",
-   "towns": [
-    "1 E Framingham",
-    "2 S Bolton",
-    "Framingham",
-    "South Bolton"
-   ],
-   "counts": {
-    "reports_in_box": 4,
-    "road_reports_in_box": 4,
-    "lsr": 2,
-    "stormevents": 2,
-    "reports_storm": 4
-   },
-   "era": "aws",
-   "reports": [
-    {
-     "src": "LSR",
-     "t": "2021-11-12T19:58Z",
-     "lon": -71.6,
-     "lat": 42.41,
-     "town": "2 S Bolton",
-     "kind": "FLOOD",
-     "text": "REPORT FROM MPING: RIVER/CREEK OVERFLOWING; CROPLAND/YARD/BASEMENT FLOODING."
-    },
-    {
-     "src": "SE",
-     "t": "2021-11-12T19:58Z",
-     "lon": -71.6,
-     "lat": 42.41,
-     "town": "South Bolton",
-     "kind": "Flood",
-     "text": "In Bolton, there was a public report (via MPING) of a river/creek overflowing with cropland/yard/basement flooding. SOUTH BOLTON"
-    },
-    {
-     "src": "LSR",
-     "t": "2021-11-12T20:26Z",
-     "lon": -71.41,
-     "lat": 42.3,
-     "town": "1 E Framingham",
-     "kind": "FLOOD",
-     "text": "REPORT FROM MPING: RIVER/CREEK OVERFLOWING; CROPLAND/YARD/BASEMENT FLOODING."
-    },
-    {
-     "src": "SE",
-     "t": "2021-11-12T20:26Z",
-     "lon": -71.41,
-     "lat": 42.3,
-     "town": "Framingham",
-     "kind": "Flood",
-     "text": "In Framingham, there was a public report (via MPING)- location unspecified - of a river/creek overflowing with cropland/yard/basement flooding. FRAMINGHAM"
     }
    ],
    "locked": false

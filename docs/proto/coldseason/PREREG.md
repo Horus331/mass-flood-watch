@@ -20,8 +20,11 @@
   no radar rain for the window, no labels left after geocoding, or no USGS gauge with data in the box (it then counts for roads only).
 - Frozen or not is decided per storm from the CFGI (proto/ground_state.py: KORH daily temperature and snow, 83 / 56 hysteresis) on the
   storm's start day, before any run.
-- Development storms: 16-17 Apr 2018 and 3 Nov 2018 (after the locked oct2016, the two not-frozen storms with the most reports, other
-  than 30 Apr 2021, which is kept held out as the largest MRMS Pass2 storm). All others are held out.
+- Development storms: 16-17 Apr 2018 and 3 Nov 2018. All others are held out.
+- Amendment 1 (12 Dec 17:40Z, before any run): only flood reports count (FLOOD / FLASH FLOOD types, or rain rows whose text describes
+  flooding); rain totals do not. That removes 30 Apr 2021 (its box was CoCoRaHS rain totals) and 12 Nov 2021 (no road report). The box needs
+  at least 3 road flood reports and must be centred inside District 3. Final list in obs/CATALOG_COLD.md: 6 held-out storms
+  (mar2014, oct2014, oct2017, oct2017b, jan2018, dec2020) and 2 development storms (apr2018, nov2018).
 
 ## Settings (fixed)
 | id | env | meaning |
