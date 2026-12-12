@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-12T07:47:22Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-12T08:17:40Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1611,15 +1611,15 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | raincheck_D3_sep2023_7g_rr3 | finegrid | completed | 2766470 | 1 / 0 | 2026-12-11T10:05:15Z | 2026-12-11T10:36:07Z |  |
 | fg_M1_p2check_a4b | finegrid | completed | 2767351 | 1 / 0 | 2026-12-11T11:06:02Z | 2026-12-11T11:36:25Z |  |
 | raincheck_M1_a4b | finegrid | completed | 2767352 | 1 / 0 | 2026-12-11T11:06:02Z | 2026-12-11T11:36:25Z |  |
-| fcd3_forecast_d3_2026121112 | forecast_d3 | running | 2770204 | 0 / 0 | 2026-12-11T14:07:07Z |  |  |
-| fcd3_forecast_d3_2026121112_post | forecast_d3 | pending | 2770205 | 0 / 0 | 2026-12-11T14:07:07Z |  |  |
+| fcd3_forecast_d3_2026121112 | forecast_d3 | running | 2770204 | 7 / 0 | 2026-12-11T14:07:07Z |  |  |
+| fcd3_forecast_d3_2026121112_post | forecast_d3 | running | 2770205 | 0 / 0 | 2026-12-11T14:07:07Z |  |  |
 | fg_M1_1m_p2c0_a5 | run_storm | completed | 2770813 | 1 / 0 | 2026-12-11T15:07:16Z | 2026-12-11T22:11:56Z |  |
 | fg_M1_1m_p2c05_a5 | run_storm | completed | 2770814 | 1 / 0 | 2026-12-11T15:07:16Z | 2026-12-11T20:10:41Z |  |
 | fg_M1_p2check_a5 | finegrid | completed | 2770815 | 1 / 0 | 2026-12-11T15:07:16Z | 2026-12-11T22:11:56Z |  |
 | raincheck_M1_a5 | finegrid | completed | 2770816 | 1 / 0 | 2026-12-11T15:07:16Z | 2026-12-11T22:11:56Z |  |
 | replay_L1_1m | finegrid | completed | 2770817 | 1 / 0 | 2026-12-11T15:07:16Z | 2026-12-11T15:37:29Z |  |
 | replay_W1_1m | finegrid | completed | 2770818 | 1 / 0 | 2026-12-11T15:07:16Z | 2026-12-11T15:37:29Z |  |
-| fcd3_forecast_d3_2026121118 | forecast_d3 | pending | 2774299 | 0 / 0 | 2026-12-11T20:10:42Z |  |  |
+| fcd3_forecast_d3_2026121118 | forecast_d3 | running | 2774299 | 0 / 0 | 2026-12-11T20:10:42Z |  |  |
 | fcd3_forecast_d3_2026121118_post | forecast_d3 | pending | 2774300 | 0 / 0 | 2026-12-11T20:10:42Z |  |  |
 | winexport_L1_pair | finegrid | completed | 2774664 | 1 / 0 | 2026-12-11T23:12:21Z | 2026-12-11T23:42:25Z |  |
 | winexport_L1_pair_1m | finegrid | completed | 2774759 | 1 / 0 | 2026-12-12T00:12:35Z | 2026-12-12T00:42:51Z |  |
@@ -1640,10 +1640,13 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fg_M1_2m_bi_cfl35 | run_storm | running | 2775514 | 0 / 0 | 2026-12-12T07:17:09Z |  |  |
 | fg_W1_1m_bi2_cfl35 | run_storm | running | 2775515 | 0 / 0 | 2026-12-12T07:17:09Z |  |  |
 | diag_cpufault_mass_cfl35b | diag | pending | 2775516 | 0 / 0 | 2026-12-12T07:17:09Z |  |  |
-| segsplit2_h1_jul2021 | finegrid | submitted | 2775570 |  /  | 2026-12-12T07:47:21Z |  |  |
-| segsplit2_h1_sep2021 | finegrid | submitted | 2775571 |  /  | 2026-12-12T07:47:21Z |  |  |
-| segsplit2_h1_sep2022 | finegrid | submitted | 2775572 |  /  | 2026-12-12T07:47:21Z |  |  |
-| segsplit2_h1_jul2023 | finegrid | submitted | 2775573 |  /  | 2026-12-12T07:47:22Z |  |  |
-| segsplit2_h1_aug2023 | finegrid | submitted | 2775574 |  /  | 2026-12-12T07:47:22Z |  |  |
-| segsplit2_h1_aug2023b | finegrid | submitted | 2775575 |  /  | 2026-12-12T07:47:22Z |  |  |
-| segsplit2_h1_aug2026 | finegrid | submitted | 2775576 |  /  | 2026-12-12T07:47:22Z |  |  |
+| segsplit2_h1_jul2021 | finegrid | completed | 2775570 | 1 / 0 | 2026-12-12T07:47:21Z | 2026-12-12T08:17:39Z |  |
+| segsplit2_h1_sep2021 | finegrid | completed | 2775571 | 1 / 0 | 2026-12-12T07:47:21Z | 2026-12-12T08:17:39Z |  |
+| segsplit2_h1_sep2022 | finegrid | completed | 2775572 | 1 / 0 | 2026-12-12T07:47:21Z | 2026-12-12T08:17:39Z |  |
+| segsplit2_h1_jul2023 | finegrid | completed | 2775573 | 1 / 0 | 2026-12-12T07:47:22Z | 2026-12-12T08:17:39Z |  |
+| segsplit2_h1_aug2023 | finegrid | completed | 2775574 | 1 / 0 | 2026-12-12T07:47:22Z | 2026-12-12T08:17:39Z |  |
+| segsplit2_h1_aug2023b | finegrid | completed | 2775575 | 1 / 0 | 2026-12-12T07:47:22Z | 2026-12-12T08:17:39Z |  |
+| segsplit2_h1_aug2026 | finegrid | completed | 2775576 | 1 / 0 | 2026-12-12T07:47:22Z | 2026-12-12T08:17:39Z |  |
+| fcd3_forecast_d3_2026121206 | forecast_d3 | submitted | 2775639 |  /  | 2026-12-12T08:17:40Z |  |  |
+| fcd3_forecast_d3_2026121206_post | forecast_d3 | submitted | 2775640 |  /  | 2026-12-12T08:17:40Z |  |  |
+| segsplit2_trace_sep2023 | finegrid | submitted | 2775641 |  /  | 2026-12-12T08:17:40Z |  |  |
