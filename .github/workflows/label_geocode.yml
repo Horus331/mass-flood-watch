@@ -4,6 +4,7 @@ on:
     inputs:
       queries: {default: 'docs/proto/obs/labels_geocode_queries.json'}
       args: {description: 'extra args, e.g. --addr-only', default: ''}
+      tag: {description: 'output name tag, e.g. _cold (keeps the existing shard files)', default: ''}
 permissions:
   contents: write
 jobs:
@@ -16,9 +17,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q requests numpy scipy pyproj
-      - run: timeout 45m python -u proto/label_geocode.py --queries ${{ inputs.queries }} --shard ${{ matrix.shard }}/6 --seed docs/proto/obs/labels_geocode_osm.json --seed2 docs/proto/obs/labels_geocode_osm_all.json --out docs/proto/obs/labels_geocode_osm_${{ matrix.shard }}.json ${{ inputs.args }} || echo stopped
+      - run: timeout 45m python -u proto/label_geocode.py --queries ${{ inputs.queries }} --shard ${{ matrix.shard }}/6 --seed docs/proto/obs/labels_geocode_osm.json --seed2 docs/proto/obs/labels_geocode_osm_all.json --out docs/proto/obs/labels_geocode_osm${{ inputs.tag }}_${{ matrix.shard }}.json ${{ inputs.args }} || echo stopped
       - if: always()
         run: |
           git config user.name 'github-actions'; git config user.email 'actions@github.com'
-          git add docs/proto/obs/labels_geocode_osm_${{ matrix.shard }}.json && git commit -qm "label geocode: OSM points, shard ${{ matrix.shard }}" || echo nothing
+          git add docs/proto/obs/labels_geocode_osm${{ inputs.tag }}_${{ matrix.shard }}.json && git commit -qm "label geocode: OSM points, shard ${{ matrix.shard }}" || echo nothing
           for i in 1 2 3 4 5; do { git pull --rebase -X theirs -q || { git rebase --abort; false; }; } && git push -q && break; sleep $((RANDOM % 20 + 5)); done
