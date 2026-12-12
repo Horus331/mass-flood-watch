@@ -51,7 +51,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--a', required=True); ap.add_argument('--b', required=True)
     ap.add_argument('--a-roads', required=True); ap.add_argument('--a-frame', type=int, required=True); ap.add_argument('--a-frame-min', type=float, default=5.0)
     ap.add_argument('--aerial'); ap.add_argument('--out', required=True); ap.add_argument('--place', default='Leominster, Depot Square / Water Street')
-    ap.add_argument('--tz', default='America/New_York'); a = ap.parse_args()
+    ap.add_argument('--tz', default='America/New_York'); ap.add_argument('--note', default=''); a = ap.parse_args()
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
     from matplotlib.colors import ListedColormap, BoundaryNorm
     from matplotlib.patches import Patch
@@ -107,7 +107,7 @@ def main():
     hd += [Line2D([], [], color=CLOSED, lw=3.4, label='closed (≥ 30 cm)'), Line2D([], [], color='#2e2e2e', lw=0.8, label='building (B)')]
     fig.legend(handles=hd, loc='lower center', ncol=6, frameon=False, fontsize=10, bbox_to_anchor=(0.5, 0.025))
     src = 'Base: MassGIS 2023 orthophoto' if aer is not None else 'Base: hillshade of the 1 m lidar'
-    fig.text(0.5, 0.005, f"{a.place}. Model output; water depth at the snapshot shown. {src}.", ha='center', fontsize=8.5, color='#555')
+    fig.text(0.5, 0.005, f"Model output; water depth at the snapshot shown (B saves every 30 min, nearest to 6:50 PM is 7:00 PM). {src}. {a.note}".strip(), ha='center', fontsize=8.5, color='#555')
     fig.suptitle(f'{a.place}: the same street at the same moment', fontsize=14, x=0.005, ha='left', y=0.985)
     os.makedirs(os.path.dirname(a.out) or '.', exist_ok=True); fig.savefig(a.out + '.png', facecolor='white')
     for k, ttl in enumerate(('A', 'B')):     # each panel alone too, for the slide layout
