@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-12T02:44:20Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-12T05:15:40Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1625,3 +1625,10 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | winexport_L1_pair_1m | finegrid | completed | 2774759 | 1 / 0 | 2026-12-12T00:12:35Z | 2026-12-12T00:42:51Z |  |
 | fcd3_forecast_d3_2026121200 | forecast_d3 | pending | 2774926 | 0 / 0 | 2026-12-12T02:13:44Z |  |  |
 | fcd3_forecast_d3_2026121200_post | forecast_d3 | pending | 2774927 | 0 / 0 | 2026-12-12T02:13:44Z |  |  |
+| segsplit2_dev_sep2023 | finegrid | submitted | 2775306 |  /  | 2026-12-12T05:15:40Z |  |  |
+| segsplit2_dev_aug2021 | finegrid | submitted | 2775307 |  /  | 2026-12-12T05:15:40Z |  |  |
+| fg_W1_2m_barec_cfl35 | run_storm | submitted | 2775308 |  /  | 2026-12-12T05:15:40Z |  |  |
+| diag_cpufault_mass_cfl35 | diag | submitted | 2775309 |  /  | 2026-12-12T05:15:40Z |  |  |
+| negh_build | build_negh | submitted | 2775310 |  /  | 2026-12-12T05:15:40Z |  |  |
+| fg_W1_2m_barec_negh | run_storm | submitted | 2775311 |  /  | 2026-12-12T05:15:40Z |  |  |
+| diag_cpufault_negh | diag | submitted | 2775312 |  /  | 2026-12-12T05:15:40Z |  |  |
