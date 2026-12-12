@@ -263,6 +263,24 @@ def heldout(a):
     print({k: v for k, v in out.items() if k != 'per_storm'})
 
 
+def quiet(a):
+    """Check 4 jobs: the 5 quiet prospective storms (docs/proto/archive, 38 radar boxes), run as S0 and as the arm --arm, same env as the
+    winter set. Prints jobs.json entries (solve + post per box); names quiet<arm>v2_<sid>_<box>."""
+    import glob
+    out = []
+    for cfg in sorted(glob.glob(os.path.join(ROOT, 'docs/proto/archive/2026*_arc*/radar/b*/config.json'))):
+        c = json.load(open(cfg))
+        for s in sorted({'S0', a.arm}):
+            name = f"quiet{s.lower()}v2_{c['sid']}_{c['id']}"
+            env = dict(BASE, **SETTINGS[s], STORM=c['sid'], BOX=c['box'], HOURS=str(c['hours']), T0=c['t0'], NAME=name)
+            out.append(dict(id=f'{name}_solve', script='proto/turing/run_storm.slurm', env=dict(env, STAGE='solve'),
+                            sbatch=dict(partition='short', gres='gpu:1', constraint='A100|H100|H200', time='03:00:00', mem='96G'), after=[]))
+            out.append(dict(id=f'{name}_post', script='proto/turing/run_storm.slurm', env=dict(env, STAGE='post'),
+                            sbatch=dict(partition='short', time='04:00:00', mem='96G'), after=[f'{name}_solve']))
+    json.dump(out, open(a.jobs_out, 'w'), indent=1) if a.jobs_out else None
+    print(len(out), 'jobs')
+
+
 def jobs(a):
     C = json.load(open(a.catalog))['events']; out = []
     for e in C:
@@ -279,6 +297,6 @@ def jobs(a):
 
 
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['catalog', 'frost', 'jobs', 'labels', 'rule', 'heldout']); ap.add_argument('--out', default=OUT)
-    ap.add_argument('--catalog', default=OUT); ap.add_argument('--only', default=''); a = ap.parse_args()
-    dict(catalog=catalog, frost=frost, jobs=jobs, labels=labels, rule=rule, heldout=heldout)[a.cmd](a)
+    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['catalog', 'frost', 'jobs', 'labels', 'rule', 'heldout', 'quiet']); ap.add_argument('--out', default=OUT)
+    ap.add_argument('--catalog', default=OUT); ap.add_argument('--only', default=''); ap.add_argument('--arm', default='S0', choices=['S0', 'S1', 'S2', 'S3']); ap.add_argument('--jobs-out', default=''); a = ap.parse_args()
+    dict(catalog=catalog, frost=frost, jobs=jobs, labels=labels, rule=rule, heldout=heldout, quiet=quiet)[a.cmd](a)

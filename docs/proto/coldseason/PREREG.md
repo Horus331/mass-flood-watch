@@ -60,3 +60,8 @@ If it fails: reported as failed, nothing changes, and the result says which chec
 - Road sites for check 3: `LABELS.md` (28 sites, built before any run finished). Check 3 is scored with `score_v2` through `score_plan` on Turing (plan `proto/turing/plans/coldseason_v1.json`).
 - Rule step: `python proto/coldseason.py rule` (development storms only).
 - 12 Dec 17:20Z, before any result: the first batch of runs (ids `cold<s>_<storm>_solve/post`, submitted 16:50Z) left out three live settings: T2 terrain (LF_NOTCH_FIX, LF_CHAN_ENFORCE), the snow split (LF_PHASE=1) and depth counted from rain onset (PROTO_RES_CONSISTENT=1, PROTO_RC_START_H=rain). The PREREG says "everything else as the live model", so that batch was cancelled unread and resubmitted as `cold<s>v2_<storm>`. Plan: `proto/turing/plans/coldseason_v2.json`.
+
+- 12 Dec 17:45Z, before any result: check 4 runs on Turing with `python proto/coldseason.py quiet --arm <R's non-frozen arm> --jobs-out x`
+  (38 radar boxes of the 5 quiet storms, S0 and R, same env as the winter set, T0/HOURS from each box's config.json). None of the 5 is
+  CFGI-frozen, so R there is its non-frozen arm. If that arm is S0, check 4 passes without a run. Held-out gauge checks 1-2 run with
+  `python proto/coldseason.py heldout`, which refuses to run until RESULT.md names the rule.
