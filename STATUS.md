@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-12T10:18:51Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-12T10:49:01Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1612,7 +1612,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fg_M1_p2check_a4b | finegrid | completed | 2767351 | 1 / 0 | 2026-12-11T11:06:02Z | 2026-12-11T11:36:25Z |  |
 | raincheck_M1_a4b | finegrid | completed | 2767352 | 1 / 0 | 2026-12-11T11:06:02Z | 2026-12-11T11:36:25Z |  |
 | fcd3_forecast_d3_2026121112 | forecast_d3 | completed | 2770204 | 8 / 0 | 2026-12-11T14:07:07Z | 2026-12-12T08:47:44Z |  |
-| fcd3_forecast_d3_2026121112_post | forecast_d3 | running | 2770205 | 7 / 0 | 2026-12-11T14:07:07Z |  |  |
+| fcd3_forecast_d3_2026121112_post | forecast_d3 | completed | 2770205 | 8 / 0 | 2026-12-11T14:07:07Z | 2026-12-12T10:49:01Z |  |
 | fg_M1_1m_p2c0_a5 | run_storm | completed | 2770813 | 1 / 0 | 2026-12-11T15:07:16Z | 2026-12-11T22:11:56Z |  |
 | fg_M1_1m_p2c05_a5 | run_storm | completed | 2770814 | 1 / 0 | 2026-12-11T15:07:16Z | 2026-12-11T20:10:41Z |  |
 | fg_M1_p2check_a5 | finegrid | completed | 2770815 | 1 / 0 | 2026-12-11T15:07:16Z | 2026-12-11T22:11:56Z |  |
@@ -1620,7 +1620,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | replay_L1_1m | finegrid | completed | 2770817 | 1 / 0 | 2026-12-11T15:07:16Z | 2026-12-11T15:37:29Z |  |
 | replay_W1_1m | finegrid | completed | 2770818 | 1 / 0 | 2026-12-11T15:07:16Z | 2026-12-11T15:37:29Z |  |
 | fcd3_forecast_d3_2026121118 | forecast_d3 | completed | 2774299 | 8 / 0 | 2026-12-11T20:10:42Z | 2026-12-12T09:18:05Z |  |
-| fcd3_forecast_d3_2026121118_post | forecast_d3 | running | 2774300 | 1 / 0 | 2026-12-11T20:10:42Z |  |  |
+| fcd3_forecast_d3_2026121118_post | forecast_d3 | running | 2774300 | 7 / 0 | 2026-12-11T20:10:42Z |  |  |
 | winexport_L1_pair | finegrid | completed | 2774664 | 1 / 0 | 2026-12-11T23:12:21Z | 2026-12-11T23:42:25Z |  |
 | winexport_L1_pair_1m | finegrid | completed | 2774759 | 1 / 0 | 2026-12-12T00:12:35Z | 2026-12-12T00:42:51Z |  |
 | fcd3_forecast_d3_2026121200 | forecast_d3 | completed | 2774926 | 8 / 0 | 2026-12-12T02:13:44Z | 2026-12-12T09:48:23Z |  |
@@ -1647,6 +1647,6 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | segsplit2_h1_aug2023 | finegrid | completed | 2775574 | 1 / 0 | 2026-12-12T07:47:22Z | 2026-12-12T08:17:39Z |  |
 | segsplit2_h1_aug2023b | finegrid | completed | 2775575 | 1 / 0 | 2026-12-12T07:47:22Z | 2026-12-12T08:17:39Z |  |
 | segsplit2_h1_aug2026 | finegrid | completed | 2775576 | 1 / 0 | 2026-12-12T07:47:22Z | 2026-12-12T08:17:39Z |  |
-| fcd3_forecast_d3_2026121206 | forecast_d3 | running | 2775639 | 7 / 0 | 2026-12-12T08:17:40Z |  |  |
+| fcd3_forecast_d3_2026121206 | forecast_d3 | completed | 2775639 | 8 / 0 | 2026-12-12T08:17:40Z | 2026-12-12T10:49:01Z |  |
 | fcd3_forecast_d3_2026121206_post | forecast_d3 | running | 2775640 | 0 / 0 | 2026-12-12T08:17:40Z |  |  |
 | segsplit2_trace_sep2023 | finegrid | completed | 2775641 | 1 / 0 | 2026-12-12T08:17:40Z | 2026-12-12T08:47:44Z |  |
