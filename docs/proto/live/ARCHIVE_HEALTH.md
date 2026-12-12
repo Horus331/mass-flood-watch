@@ -29,3 +29,10 @@
 - C4 a backfilled NWM cycle read from Google Cloud equals the AWS copy for a cycle both still hold (max abs difference 0).
 - C5 health: yesterday complete after the next run; any gap in the last 14 days listed by cycle.
 If C2–C4 fail for a source, that source's files are not uploaded and the failure is in the health file.
+
+## Result of the first catch-up (12 Dec 2026, run 48997356935)
+
+- Every cycle from 30 Oct to 12 Dec is now in the dataset: 43 of 43 days complete (8 ECMWF files and 4 NWM files a day), none missing in the last 14 days, no failed checks (C2, C3).
+- Added in this run: 166 ECMWF files (IFS and AIFS cycles that the old saver had skipped, back to 30 Oct), the ensemble file, and 11 NWM cycles (30 and 31 Oct, 12 Dec). All NWM came from AWS, so C4 (the Google Cloud copy) was not needed.
+- The Colab saver on Google Drive is no longer needed for the archive. Nothing on Drive was changed or deleted.
+- From now on the scheduled runs (09:35 and 21:35 UTC, health at 03:20 UTC) keep it current, and the autopilot reads `archive_health.json` every run.
