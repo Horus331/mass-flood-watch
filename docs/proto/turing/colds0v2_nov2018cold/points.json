@@ -1,0 +1,136 @@
+{
+ "run": "nov2018cold_proto_colds0v2_nov2018cold",
+ "summary": {
+  "LSR": {
+   "n": 3,
+   "hit_10": 0.0,
+   "hit_30": 0.0,
+   "wet_by_report": 0.0,
+   "median_lead_h": null
+  },
+  "StormEvents": {
+   "n": 2,
+   "hit_10": 0.0,
+   "hit_30": 0.0,
+   "wet_by_report": 0.0,
+   "median_lead_h": null
+  },
+  "labels": {
+   "n": 2,
+   "hit_10": 1.0,
+   "hit_30": 0.0,
+   "wet_by_report": 1.0,
+   "median_lead_h": null
+  },
+  "all": {
+   "n": 7,
+   "hit_10": 0.286,
+   "hit_30": 0.0
+  },
+  "random_road_points": {
+   "n": 2000,
+   "hit_10": 0.137,
+   "hit_30": 0.0
+  }
+ },
+ "points": [
+  {
+   "src": "LSR",
+   "lon": -71.54,
+   "lat": 42.02,
+   "t": "2018-11-03T10:22Z",
+   "text": "MAIN STREET CLOSED DUE TO FLOODING. CAR TRAPPED IN FLOODWATERS ON MAIN STREET NEAR CVS PHARMACY.",
+   "radius": 300.0,
+   "max_m": 0.0,
+   "hit_10": false,
+   "hit_30": false,
+   "first30": null,
+   "wet_by_report": false,
+   "lead_h": null
+  },
+  {
+   "src": "LSR",
+   "lon": -71.54,
+   "lat": 42.02,
+   "t": "2018-11-03T10:48Z",
+   "text": "CAR STUCK IN FLOOD WATERS ON MAIN STREET NEAR CVS",
+   "radius": 300.0,
+   "max_m": 0.0,
+   "hit_10": false,
+   "hit_30": false,
+   "first30": null,
+   "wet_by_report": false,
+   "lead_h": null
+  },
+  {
+   "src": "LSR",
+   "lon": -71.39,
+   "lat": 42.09,
+   "t": "2018-11-03T11:55Z",
+   "text": "I-495 EXIT SOUTHBOUND RAMP TO KING STREET WAS COMPLETELY FLOODED UP TO CAR DOORS.",
+   "radius": 300.0,
+   "max_m": 0.01,
+   "hit_10": false,
+   "hit_30": false,
+   "first30": null,
+   "wet_by_report": false,
+   "lead_h": null
+  },
+  {
+   "src": "StormEvents",
+   "lon": -71.4037,
+   "lat": 42.0655,
+   "t": "2018-11-03T11:55Z",
+   "text": "In Franklin, the I-495 exit southbound ramp to King Street was completely flooded and was reaching up to car doors.",
+   "radius": 150.0,
+   "max_m": 0.01,
+   "hit_10": false,
+   "hit_30": false,
+   "first30": null,
+   "wet_by_report": false,
+   "lead_h": null
+  },
+  {
+   "src": "StormEvents",
+   "lon": -71.5328,
+   "lat": 42.0191,
+   "t": "2018-11-03T10:22Z",
+   "text": "In Blackstone, Main Street was closed due to flooding. A car was stuck in flood waters on Main Street near CVS Pharmacy.",
+   "radius": 150.0,
+   "max_m": 0.01,
+   "hit_10": false,
+   "hit_30": false,
+   "first30": null,
+   "wet_by_report": false,
+   "lead_h": null
+  },
+  {
+   "src": "labels:closed",
+   "lon": -71.53291,
+   "lat": 42.01881,
+   "t": "2018-11-03T10:22Z",
+   "text": "Main Street",
+   "radius": 1000.0,
+   "max_m": 0.12,
+   "hit_10": true,
+   "hit_30": false,
+   "first30": null,
+   "wet_by_report": true,
+   "lead_h": null
+  },
+  {
+   "src": "labels:flooded",
+   "lon": -71.40312,
+   "lat": 42.06581,
+   "t": "2018-11-03T11:55Z",
+   "text": "I-495 at King Street",
+   "radius": 1000.0,
+   "max_m": 0.13,
+   "hit_10": true,
+   "hit_30": false,
+   "first30": null,
+   "wet_by_report": true,
+   "lead_h": null
+  }
+ ]
+}
