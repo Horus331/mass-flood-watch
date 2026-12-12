@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-12T07:17:09Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-12T07:47:22Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1637,6 +1637,13 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | negh_build_r2 | build_negh | completed | 2775458 | 1 / 0 | 2026-12-12T06:46:45Z | 2026-12-12T07:17:08Z |  |
 | fg_W1_2m_barec_negh_r2 | run_storm | running | 2775459 | 0 / 0 | 2026-12-12T06:46:45Z |  |  |
 | diag_cpufault_negh_r2 | diag | pending | 2775460 | 0 / 0 | 2026-12-12T06:46:45Z |  |  |
-| fg_M1_2m_bi_cfl35 | run_storm | submitted | 2775514 |  /  | 2026-12-12T07:17:09Z |  |  |
-| fg_W1_1m_bi2_cfl35 | run_storm | submitted | 2775515 |  /  | 2026-12-12T07:17:09Z |  |  |
-| diag_cpufault_mass_cfl35b | diag | submitted | 2775516 |  /  | 2026-12-12T07:17:09Z |  |  |
+| fg_M1_2m_bi_cfl35 | run_storm | running | 2775514 | 0 / 0 | 2026-12-12T07:17:09Z |  |  |
+| fg_W1_1m_bi2_cfl35 | run_storm | running | 2775515 | 0 / 0 | 2026-12-12T07:17:09Z |  |  |
+| diag_cpufault_mass_cfl35b | diag | pending | 2775516 | 0 / 0 | 2026-12-12T07:17:09Z |  |  |
+| segsplit2_h1_jul2021 | finegrid | submitted | 2775570 |  /  | 2026-12-12T07:47:21Z |  |  |
+| segsplit2_h1_sep2021 | finegrid | submitted | 2775571 |  /  | 2026-12-12T07:47:21Z |  |  |
+| segsplit2_h1_sep2022 | finegrid | submitted | 2775572 |  /  | 2026-12-12T07:47:21Z |  |  |
+| segsplit2_h1_jul2023 | finegrid | submitted | 2775573 |  /  | 2026-12-12T07:47:22Z |  |  |
+| segsplit2_h1_aug2023 | finegrid | submitted | 2775574 |  /  | 2026-12-12T07:47:22Z |  |  |
+| segsplit2_h1_aug2023b | finegrid | submitted | 2775575 |  /  | 2026-12-12T07:47:22Z |  |  |
+| segsplit2_h1_aug2026 | finegrid | submitted | 2775576 |  /  | 2026-12-12T07:47:22Z |  |  |
