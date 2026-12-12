@@ -20,7 +20,8 @@ LOCKED = {'oct2016'}                                       # PROTOCOL.md locked 
 ROAD = re.compile(r'\b(road|rd|street|st|route|rte|rt|highway|hwy|ave|avenue|lane|ln|drive|dr|blvd|boulevard|turnpike|pike|i-\d+|'
                   r'interstate|closed|closure|impassable|underpass|bridge|culvert|washed|washout|ramp|intersection)\b', re.I)
 SETTINGS = {'S0': {}, 'S1': {'LF_CN_AMC': 'III'}, 'S2': {'LF_CN_FROZEN': '1', 'LF_INFIL_MMH': '0'}, 'S3': {'LF_INFIL_MMH': '0'}}
-BASE = dict(RES='20', LF_PARITY='1', LF_LOSS='cn', LF_CN_SCALE='0.88', LF_INFIL_MMH='2', LF_CN_AMC='II', LF_QOUT='1', LF_VOUT='1', PUBLISH_SLIM='1')
+BASE = dict(RES='20', LF_PARITY='1', LF_LOSS='cn', LF_CN_SCALE='0.88', LF_INFIL_MMH='2', LF_CN_AMC='II', LF_QOUT='1', LF_VOUT='1', PUBLISH_SLIM='1',
+            LF_NOTCH_FIX='1', LF_CHAN_ENFORCE='1', LF_PHASE='1', PROTO_RES_CONSISTENT='1', PROTO_RC_START_H='rain')   # as the live forecast (forecast.yml: T2 terrain, snow kept out, depth from rain onset)
 MRMS_AWS_FIRST = dt.datetime(2020, 10, 14)
 
 
@@ -206,7 +207,7 @@ def labels(a):
 
 def _gauges(storm, s):
     """(site, obs rise, modelled rise) for one storm and setting, from the published run_storm score.json (rise floor 0.01 m)."""
-    f = os.path.join(ROOT, f'docs/proto/turing/cold{s.lower()}_{storm}/score.json')
+    f = os.path.join(ROOT, f'docs/proto/turing/cold{s.lower()}v2_{storm}/score.json')
     if not os.path.exists(f): return None
     return [(g['site'], g['obs_rise_m'], max(g['model_rise_m'] or 0, 0.01)) for g in json.load(open(f)).get('gauges', [])
             if g.get('obs_rise_m') and g['obs_rise_m'] >= 0.05 and g.get('model_rise_m') is not None]
@@ -232,7 +233,7 @@ def jobs(a):
     for e in C:
         if e.get('locked') or (a.only and e['id'] not in a.only.split(',')): continue
         for s, env in SETTINGS.items():
-            name = f"cold{s.lower()}_{e['id']}"
+            name = f"cold{s.lower()}v2_{e['id']}"   # v2 ids below: the first batch (12 Dec 16:50Z) lacked T2 / LF_PHASE and was cancelled
             E = dict(BASE, NAME=name, STORM=e['id'], BOX=','.join(str(v) for v in e['box_26986']), HOURS=str(e['hours'])); E.update(env)
             # GPU solve, then CPU post after it (docs/proto/turing/QUEUE.md: no GPU left idle during post-processing)
             out.append(dict(id=name + '_solve', kind='run_storm', env=dict(E, STAGE='solve'), after=[],

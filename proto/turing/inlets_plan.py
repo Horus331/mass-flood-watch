@@ -11,7 +11,7 @@ import json, os, re, sys, glob
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 VAL = re.compile(r'^[A-Za-z0-9_.,:=/@+%~-]{0,300}$')
-KEY = re.compile(r'^(BOX|HOURS|STORM|RES|NAME|LF_[A-Z0-9_]{1,40})$')
+KEY = re.compile(r'^(BOX|HOURS|STORM|RES|NAME|LF_[A-Z0-9_]{1,40}|PROTO_RES_CONSISTENT|PROTO_RC_START_H)$')   # PROTO_*: closure depth from rain onset, as live (coldseason_v2)
 NAME = re.compile(r'^[a-z0-9_]{3,80}$')
 DEST = re.compile(r'^docs/proto/[a-z0-9_]+/[A-Za-z0-9_]+$')
 ROOTV = re.compile(r'^[A-Za-z0-9_]+$')

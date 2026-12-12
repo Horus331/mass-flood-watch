@@ -41,7 +41,7 @@ PY
 }
 score_task() {
   IDX=$1
-  unset $(env | grep -oE '^LF_[A-Z0-9_]+' | grep -vE '^LF_WORK$') 2>/dev/null || true
+  unset $(env | grep -oE '^(LF_[A-Z0-9_]+|PROTO_RES_CONSISTENT|PROTO_RC_START_H)' | grep -vE '^LF_WORK$') 2>/dev/null || true
   source <(python proto/turing/inlets_plan.py env $PLAN $IDX)
   [[ "${NAME:-}" =~ ^[a-z0-9_]{3,80}$ && "${RESULTS_ROOT:-}" =~ ^[A-Za-z0-9_]+$ && "${STORM:-}" =~ ^[a-z0-9_]+$ ]] || { echo "plan task $IDX not readable"; return 2; }
   R=$BASEWORK/$RESULTS_ROOT/$NAME; OUT=$BASEWORK/run_${STORM}_proto_${NAME}/out; mkdir -p $R
