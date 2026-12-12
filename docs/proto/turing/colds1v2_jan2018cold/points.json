@@ -1,0 +1,108 @@
+{
+ "run": "jan2018cold_proto_colds1v2_jan2018cold",
+ "summary": {
+  "LSR": {
+   "n": 2,
+   "hit_10": 0.0,
+   "hit_30": 0.0,
+   "wet_by_report": 0.0,
+   "median_lead_h": null
+  },
+  "StormEvents": {
+   "n": 1,
+   "hit_10": 0.0,
+   "hit_30": 0.0,
+   "wet_by_report": 0.0,
+   "median_lead_h": null
+  },
+  "labels": {
+   "n": 2,
+   "hit_10": 0.0,
+   "hit_30": 0.0,
+   "wet_by_report": 0.0,
+   "median_lead_h": null
+  },
+  "all": {
+   "n": 5,
+   "hit_10": 0.0,
+   "hit_30": 0.0
+  },
+  "random_road_points": {
+   "n": 2000,
+   "hit_10": 0.113,
+   "hit_30": 0.051
+  }
+ },
+ "points": [
+  {
+   "src": "LSR",
+   "lon": -71.37,
+   "lat": 42.37,
+   "t": "2018-01-12T21:24Z",
+   "text": "GLEZEN LANE NEAR BARLEY LANE SEVERAL INCHES OF WATER",
+   "radius": 300.0,
+   "max_m": 0.01,
+   "hit_10": false,
+   "hit_30": false,
+   "first30": null,
+   "wet_by_report": false,
+   "lead_h": null
+  },
+  {
+   "src": "LSR",
+   "lon": -71.35,
+   "lat": 42.28,
+   "t": "2018-01-13T04:17Z",
+   "text": "DARTMOUTH STREET FLOODED WITH 2 FEET OF WATER.",
+   "radius": 300.0,
+   "max_m": 0.0,
+   "hit_10": false,
+   "hit_30": false,
+   "first30": null,
+   "wet_by_report": false,
+   "lead_h": null
+  },
+  {
+   "src": "StormEvents",
+   "lon": -71.3634,
+   "lat": 42.3076,
+   "t": "2018-01-13T04:17Z",
+   "text": "At 1117 PM EST, Dartmouth Street in Natick was flooded with two feet of water.",
+   "radius": 150.0,
+   "max_m": 0.0,
+   "hit_10": false,
+   "hit_30": false,
+   "first30": null,
+   "wet_by_report": false,
+   "lead_h": null
+  },
+  {
+   "src": "labels:flooded",
+   "lon": -71.36814,
+   "lat": 42.37568,
+   "t": "2018-01-12T21:24Z",
+   "text": "Glezen Lane at Barley Lane",
+   "radius": 300.0,
+   "max_m": 0.0,
+   "hit_10": false,
+   "hit_30": false,
+   "first30": null,
+   "wet_by_report": false,
+   "lead_h": null
+  },
+  {
+   "src": "labels:flooded",
+   "lon": -71.36317,
+   "lat": 42.30767,
+   "t": "2018-01-13T04:17Z",
+   "text": "Dartmouth Street",
+   "radius": 300.0,
+   "max_m": 0.0,
+   "hit_10": false,
+   "hit_30": false,
+   "first30": null,
+   "wet_by_report": false,
+   "lead_h": null
+  }
+ ]
+}
