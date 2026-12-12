@@ -60159,7 +60159,7 @@
    "finished": "2026-12-11T11:36:25Z"
   },
   "fcd3_forecast_d3_2026121112": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2770204",
    "kind": "forecast_d3",
    "env": {
@@ -60182,11 +60182,11 @@
    "at": "2026-12-11T14:07:07Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
-    "tasks": 5,
+    "state": "RUNNING",
+    "tasks": 7,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:03:09"
    }
   },
   "fcd3_forecast_d3_2026121112_post": {
@@ -60927,7 +60927,7 @@
    "finished": "2026-12-12T06:46:45Z"
   },
   "segsplit2_dev_aug2021_r2": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2775457",
    "kind": "finegrid",
    "env": {
@@ -60955,10 +60955,18 @@
    },
    "after": [],
    "at": "2026-12-12T06:46:45Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:46"
+   },
+   "finished": "2026-12-12T07:17:08Z"
   },
   "negh_build_r2": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2775458",
    "kind": "build_negh",
    "env": {},
@@ -60968,10 +60976,18 @@
    },
    "after": [],
    "at": "2026-12-12T06:46:45Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:01:50"
+   },
+   "finished": "2026-12-12T07:17:08Z"
   },
   "fg_W1_2m_barec_negh_r2": {
-   "status": "submitted",
+   "status": "running",
    "slurm_id": "2775459",
    "kind": "run_storm",
    "env": {
@@ -61013,10 +61029,17 @@
     "negh_build_r2"
    ],
    "at": "2026-12-12T06:46:45Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:28:01"
+   }
   },
   "diag_cpufault_negh_r2": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2775460",
    "kind": "diag",
    "env": {
@@ -61031,9 +61054,129 @@
     "fg_W1_2m_barec_negh_r2"
    ],
    "at": "2026-12-12T06:46:45Z",
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
+  },
+  "fg_M1_2m_bi_cfl35": {
+   "status": "submitted",
+   "slurm_id": "2775514",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "196200,898000,198800,900400",
+    "RES": "2",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:M1_2m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/M1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_M1_2m_bi_cfl35",
+    "STORM": "aug2023b",
+    "HOURS": "18",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "/home/mgeldokla/scratch/finegrid/M1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "LF_BUILDINGS": "hf:buildings/M1_buildings_massgis.json",
+    "LF_BUILDING_ROOF": "flat",
+    "LF_BUILDING_ROAD_M": "2",
+    "LF_INLETS": "1",
+    "LF_EXE": "/home/mgeldokla/scratch/lisflood/build_cpu/lisflood",
+    "LF_EXE_CUDA": "0",
+    "LF_SOLVE_TIMEOUT_H": "22",
+    "LF_CFL": "0.35"
+   },
+   "sbatch": {
+    "partition": "long",
+    "ntasks": "16",
+    "time": "24:00:00",
+    "mem": "128G"
+   },
+   "after": [],
+   "at": "2026-12-12T07:17:09Z",
+   "error": null
+  },
+  "fg_W1_1m_bi2_cfl35": {
+   "status": "submitted",
+   "slurm_id": "2775515",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "172800,887000,175200,889400",
+    "RES": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:W1_1m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/W1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_W1_1m_bi2_cfl35",
+    "STORM": "aug2021",
+    "HOURS": "18",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "/home/mgeldokla/scratch/finegrid/W1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "LF_BUILDINGS": "hf:buildings/W1_buildings_massgis.json",
+    "LF_BUILDING_ROOF": "flat",
+    "LF_BUILDING_ROAD_M": "2",
+    "LF_INLETS": "1",
+    "LF_EXE": "/home/mgeldokla/scratch/lisflood/build_cpu/lisflood",
+    "LF_EXE_CUDA": "0",
+    "LF_SOLVE_TIMEOUT_H": "70",
+    "LF_CFL": "0.35"
+   },
+   "sbatch": {
+    "partition": "long",
+    "ntasks": "16",
+    "time": "3-00:00:00",
+    "mem": "128G"
+   },
+   "after": [],
+   "at": "2026-12-12T07:17:09Z",
+   "error": null
+  },
+  "diag_cpufault_mass_cfl35b": {
+   "status": "submitted",
+   "slurm_id": "2775516",
+   "kind": "diag",
+   "env": {
+    "WLOGS": "run_aug2023b_proto_fg_M1_2m_bi_cfl35/results/res.mass,run_aug2023b_proto_fg_M1_2m_bi/results/res.mass,run_aug2021_proto_fg_W1_1m_bi2_cfl35/results/res.mass",
+    "TAIL": "120"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [
+    "fg_M1_2m_bi_cfl35",
+    "fg_W1_1m_bi2_cfl35"
+   ],
+   "at": "2026-12-12T07:17:09Z",
    "error": null
   }
  },
- "updated": "2026-12-12T06:46:45Z",
+ "updated": "2026-12-12T07:17:09Z",
  "paused": false
 }
