@@ -2351,7 +2351,23 @@
     loadData();
   }
   var styleWaiters = [], styleOk = false;
-  function styleReady() { styleOk = true; styleWaiters.splice(0).forEach(function (f) { f(); }); }
+  function styleReady() { styleOk = true; styleWaiters.splice(0).forEach(function (f) { f(); }); stillDrains(); }
+  var drnOn = false;
+  function stillDrains() {   // theme=still: mapped storm-drain pipes (dashed, underground) and catch basins in green, fetched once from zoom 14
+    if (!STILL || !map) return;
+    if (!map._drnHook) { map._drnHook = 1; map.on('zoomend', stillDrains); }
+    if (drnOn || map.getZoom() < 13.5) return;
+    drnOn = true;
+    try {
+      map.addSource('drn', { type: 'geojson', data: 'site/data/drainage_mapped.json', attribution: 'Storm drains: Marlborough, Fitchburg, Gardner, Westborough GIS' });
+      var before = map.getLayer('depth') ? 'depth' : map.getLayer('l-voy') ? 'l-voy' : undefined;
+      map.addLayer({ id: 'drn-pipe', type: 'line', source: 'drn', minzoom: 14, filter: ['==', ['get', 'k'], 0],
+        paint: { 'line-color': '#2E8B57', 'line-dasharray': [2, 1.5], 'line-opacity': 0.85, 'line-width': ['interpolate', ['linear'], ['zoom'], 14, 0.6, 16, 1.2, 19, 2.4] } }, before);
+      map.addLayer({ id: 'drn-cb', type: 'circle', source: 'drn', minzoom: 15, filter: ['==', ['get', 'k'], 1],
+        paint: { 'circle-color': '#2E8B57', 'circle-stroke-color': '#FFFFFF', 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 15, 0.4, 18, 1],
+                 'circle-radius': ['interpolate', ['linear'], ['zoom'], 15, 1.4, 17, 2.6, 19, 4] } }, before);
+    } catch (e) { drnOn = false; }
+  }
   function whenStyle(f) { if (styleOk) f(); else styleWaiters.push(f); }
 
   function loadData() {
