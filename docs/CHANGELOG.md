@@ -12,6 +12,9 @@ Newest first. Model changes, live-system changes and evaluation results that cha
   Sept 2023 District peak on Turing: 77,335 residents lose timely access (v1: 80,024), 2,645 cut off (v1: 4,159); red road length at the
   peak 0.9 km (old pieces 2.3 km). The forecast and the Turing shadow run write the stretches each cycle; the other replays get theirs
   from Turing (`finegrid` STEP=stretches).
+- Sept 2023 District access figures corrected: the published 80,901 (split v1) was computed off Turing and was ~1 % high; on Turing, where
+  the model runs, it is 80,024 (v1) and now 77,335 with v2 (`docs/proto/network/SPLIT_ACCESS_DIFF.md`). Cause: the two machines' projection
+  libraries place road points ~21 cm apart, so some Census blocks attach to another road. Access figures are computed on Turing from now on.
 
 ## 2026-11-14
 - C2 storm-drain sink on built-up road cells (25 mm/h): held-out test on 23 storms, **not adopted** (`docs/proto/drains/C2_ROADS.md`). Live forecast unchanged.

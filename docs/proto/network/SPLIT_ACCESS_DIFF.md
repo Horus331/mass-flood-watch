@@ -1,5 +1,14 @@
 # Split-at-flooded-stretch access: what would change (branch `split-access`, not merged, 2 Dec 2026)
 
+> **Correction, 12 Dec 2026 (Mo: fix it).** The numbers below were computed off Turing. The same code on the same inputs gives about 1 %
+> fewer people on Turing, where the model runs: the two machines' projection libraries put road points ~21 cm apart (same PROJ 9.8.1,
+> pyproj 3.7.2 on Turing vs 3.8.0 elsewhere; a different lon/lat → Mass State Plane operation), which moves some Census blocks to another
+> nearest road (`proto/envcheck.py`; `docs/proto/turing/envcheck_gap/turing.json` vs `docs/proto/network/envcheck/local.json`; road depths
+> identical, `docs/proto/turing/segdiff_trace/`). Sept 2023 on Turing: whole segment 83,497; split v1 **80,024** (hospital 23,576, fire
+> 42,345, police 27,677), cut off **4,159**. Segment split v2 is live since 12 Dec: **77,335** lose timely access (hospital 22,108, fire
+> 39,874, police 26,846), **2,645** cut off; `docs/proto/turing/d3_sep2023_t2/cascade.json` now holds that v2 run (Turing). Sept 2021 is
+> being recomputed the same way on Turing. Access figures are computed on Turing from now on.
+
 TAB_BOARD round 2, N2 (Mo-delegated). Mo (2 Dec 11:56): agrees in principle to switch once he has seen this list. **Nothing is merged and
 nothing live or published changes until Mo says yes.**
 
