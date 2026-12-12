@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-12T19:51:07Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-12T20:21:13Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1828,5 +1828,29 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | colds1v2_dec2020cold_cpu | run_storm | failed | 2776916 | 0 / 1 | 2026-12-12T19:20:58Z | 2026-12-12T19:51:06Z | log: logs/colds1v2_dec2020cold_cpu.txt |
 | colds2v2_dec2020cold_cpu | run_storm | failed | 2776917 | 0 / 1 | 2026-12-12T19:20:58Z | 2026-12-12T19:51:06Z | log: logs/colds2v2_dec2020cold_cpu.txt |
 | colds3v2_dec2020cold_cpu | run_storm | failed | 2776918 | 0 / 1 | 2026-12-12T19:20:58Z | 2026-12-12T19:51:06Z | log: logs/colds3v2_dec2020cold_cpu.txt |
-| fcd3_forecast_d3_2026121218 | forecast_d3 | submitted | 2777033 |  /  | 2026-12-12T19:51:07Z |  |  |
-| fcd3_forecast_d3_2026121218_post | forecast_d3 | submitted | 2777034 |  /  | 2026-12-12T19:51:07Z |  |  |
+| fcd3_forecast_d3_2026121218 | forecast_d3 | pending | 2777033 | 0 / 0 | 2026-12-12T19:51:07Z |  |  |
+| fcd3_forecast_d3_2026121218_post | forecast_d3 | pending | 2777034 | 0 / 0 | 2026-12-12T19:51:07Z |  |  |
+| colds0v2_oct2017cold_cpu2 | run_storm | submitted | 2777240 |  /  | 2026-12-12T20:21:12Z |  |  |
+| colds1v2_oct2017cold_cpu2 | run_storm | submitted | 2777241 |  /  | 2026-12-12T20:21:12Z |  |  |
+| colds2v2_oct2017cold_cpu2 | run_storm | submitted | 2777242 |  /  | 2026-12-12T20:21:12Z |  |  |
+| colds3v2_oct2017cold_cpu2 | run_storm | submitted | 2777243 |  /  | 2026-12-12T20:21:12Z |  |  |
+| colds0v2_oct2017bcold_cpu2 | run_storm | submitted | 2777244 |  /  | 2026-12-12T20:21:12Z |  |  |
+| colds1v2_oct2017bcold_cpu2 | run_storm | submitted | 2777245 |  /  | 2026-12-12T20:21:12Z |  |  |
+| colds2v2_oct2017bcold_cpu2 | run_storm | submitted | 2777246 |  /  | 2026-12-12T20:21:12Z |  |  |
+| colds3v2_oct2017bcold_cpu2 | run_storm | submitted | 2777247 |  /  | 2026-12-12T20:21:12Z |  |  |
+| colds0v2_jan2018cold_cpu2 | run_storm | submitted | 2777248 |  /  | 2026-12-12T20:21:12Z |  |  |
+| colds1v2_jan2018cold_cpu2 | run_storm | submitted | 2777249 |  /  | 2026-12-12T20:21:12Z |  |  |
+| colds2v2_jan2018cold_cpu2 | run_storm | submitted | 2777250 |  /  | 2026-12-12T20:21:12Z |  |  |
+| colds3v2_jan2018cold_cpu2 | run_storm | submitted | 2777251 |  /  | 2026-12-12T20:21:12Z |  |  |
+| colds0v2_apr2018cold_cpu2 | run_storm | submitted | 2777252 |  /  | 2026-12-12T20:21:12Z |  |  |
+| colds1v2_apr2018cold_cpu2 | run_storm | submitted | 2777253 |  /  | 2026-12-12T20:21:12Z |  |  |
+| colds2v2_apr2018cold_cpu2 | run_storm | submitted | 2777254 |  /  | 2026-12-12T20:21:12Z |  |  |
+| colds3v2_apr2018cold_cpu2 | run_storm | submitted | 2777255 |  /  | 2026-12-12T20:21:12Z |  |  |
+| colds0v2_nov2018cold_cpu2 | run_storm | submitted | 2777256 |  /  | 2026-12-12T20:21:12Z |  |  |
+| colds1v2_nov2018cold_cpu2 | run_storm | submitted | 2777257 |  /  | 2026-12-12T20:21:13Z |  |  |
+| colds2v2_nov2018cold_cpu2 | run_storm | submitted | 2777258 |  /  | 2026-12-12T20:21:13Z |  |  |
+| colds3v2_nov2018cold_cpu2 | run_storm | submitted | 2777259 |  /  | 2026-12-12T20:21:13Z |  |  |
+| colds0v2_dec2020cold_cpu2 | run_storm | submitted | 2777260 |  /  | 2026-12-12T20:21:13Z |  |  |
+| colds1v2_dec2020cold_cpu2 | run_storm | submitted | 2777261 |  /  | 2026-12-12T20:21:13Z |  |  |
+| colds2v2_dec2020cold_cpu2 | run_storm | submitted | 2777262 |  /  | 2026-12-12T20:21:13Z |  |  |
+| colds3v2_dec2020cold_cpu2 | run_storm | submitted | 2777263 |  /  | 2026-12-12T20:21:13Z |  |  |
