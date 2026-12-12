@@ -14,14 +14,14 @@
 ## Catalogue (fixed rules)
 - Candidates: every October-April day above with at least 3 District 3 reports, merged into one storm when days touch.
 - **Excluded: 21-22 Oct 2016.** It is `oct2016` in the PROTOCOL.md locked test set (never run or read until the locked set is opened),
-  so this test does not touch it. (Noted 12 Dec 17:15Z, before any run, after checking catalog.json.)
+  so this test does not touch it. (Noted 12 Dec 16:33Z, before any run, after checking catalog.json.)
 - Each storm gets the summer catalogue's treatment (obs_catalog.py fetch, labels_expand.py, label tiers; boxes of 20 x 20 km around the
   report cluster, as in CATALOG.md). A storm is dropped only for a stated reason written in CATALOG_COLD.md before its runs are scored:
   no radar rain for the window, no labels left after geocoding, or no USGS gauge with data in the box (it then counts for roads only).
 - Frozen or not is decided per storm from the CFGI (proto/ground_state.py: KORH daily temperature and snow, 83 / 56 hysteresis) on the
   storm's start day, before any run.
 - Development storms: 16-17 Apr 2018 and 3 Nov 2018. All others are held out.
-- Amendment 1 (12 Dec 17:40Z, before any run): only flood reports count (FLOOD / FLASH FLOOD types, or rain rows whose text describes
+- Amendment 1 (12 Dec 16:38Z, before any run): only flood reports count (FLOOD / FLASH FLOOD types, or rain rows whose text describes
   flooding); rain totals do not. That removes 30 Apr 2021 (its box was CoCoRaHS rain totals) and 12 Nov 2021 (no road report). The box needs
   at least 3 road flood reports and must be centred inside District 3. Final list in obs/CATALOG_COLD.md: 6 held-out storms
   (mar2014, oct2014, oct2017, oct2017b, jan2018, dec2020) and 2 development storms (apr2018, nov2018).
