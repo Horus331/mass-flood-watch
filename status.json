@@ -61181,7 +61181,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "07:02:28"
+    "elapsed": "07:32:26"
    }
   },
   "diag_cpufault_mass_cfl35b": {
@@ -61613,14 +61613,14 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 4,
-    "done": 0,
+    "tasks": 7,
+    "done": 3,
     "failed": 0,
-    "elapsed": "00:29:56"
+    "elapsed": "00:37:58"
    }
   },
   "fcd3_forecast_d3_2026121212_post": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2776326",
    "kind": "forecast_d3",
    "env": {
@@ -61644,11 +61644,11 @@
    "at": "2026-12-12T13:49:40Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
-    "tasks": 1,
+    "state": "RUNNING",
+    "tasks": 4,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:22:45"
    }
   },
   "segdiff_trace_sep2023": {
@@ -61708,7 +61708,7 @@
    "finished": "2026-12-12T14:20:01Z"
   },
   "envcheck_sep2023": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2776419",
    "kind": "finegrid",
    "env": {
@@ -61724,9 +61724,309 @@
    },
    "after": [],
    "at": "2026-12-12T14:20:01Z",
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:56"
+   },
+   "finished": "2026-12-12T14:49:59Z"
+  },
+  "stretches_sep2023": {
+   "status": "submitted",
+   "slurm_id": "2776463",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "stretches",
+    "BOXES": "D3",
+    "STORM": "sep2023",
+    "NAMES": "leominster_sep2023_t2",
+    "TAG": "v2",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "04:00:00",
+    "mem": "64G"
+   },
+   "after": [],
+   "at": "2026-12-12T14:49:59Z",
+   "error": null
+  },
+  "stretches_aug2021": {
+   "status": "submitted",
+   "slurm_id": "2776464",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "stretches",
+    "BOXES": "D3",
+    "STORM": "aug2021",
+    "NAMES": "worcester_aug2021_t2",
+    "TAG": "v2",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "04:00:00",
+    "mem": "64G"
+   },
+   "after": [],
+   "at": "2026-12-12T14:49:59Z",
+   "error": null
+  },
+  "stretches_sep2021": {
+   "status": "submitted",
+   "slurm_id": "2776465",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "stretches",
+    "BOXES": "D3",
+    "STORM": "sep2021",
+    "NAMES": "site_sep2021_worcester_t2",
+    "TAG": "v2",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "04:00:00",
+    "mem": "64G"
+   },
+   "after": [],
+   "at": "2026-12-12T14:49:59Z",
+   "error": null
+  },
+  "stretches_arc20261105": {
+   "status": "submitted",
+   "slurm_id": "2776466",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "stretches",
+    "BOXES": "D3",
+    "STORM": "arc20261105",
+    "NAMES": "site_nov2026_bellingham_5m,site_nov2026_franklin_5m,site_nov2026_worcester_5m",
+    "TAG": "v2",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G"
+   },
+   "after": [],
+   "at": "2026-12-12T14:49:59Z",
+   "error": null
+  },
+  "stretches_jul2023": {
+   "status": "submitted",
+   "slurm_id": "2776467",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "stretches",
+    "BOXES": "D3",
+    "STORM": "jul2023",
+    "NAMES": "site_jul2023_worcester_t2",
+    "TAG": "v2",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "04:00:00",
+    "mem": "64G"
+   },
+   "after": [],
+   "at": "2026-12-12T14:49:59Z",
+   "error": null
+  },
+  "stretches_sep2018": {
+   "status": "submitted",
+   "slurm_id": "2776468",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "stretches",
+    "BOXES": "D3",
+    "STORM": "sep2018",
+    "NAMES": "site_sep2018_fitchburg_t2",
+    "TAG": "v2",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "04:00:00",
+    "mem": "64G"
+   },
+   "after": [],
+   "at": "2026-12-12T14:49:59Z",
+   "error": null
+  },
+  "stretches_sep2018m": {
+   "status": "submitted",
+   "slurm_id": "2776469",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "stretches",
+    "BOXES": "D3",
+    "STORM": "sep2018m",
+    "NAMES": "site_sep2018m_milford_t2",
+    "TAG": "v2",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "04:00:00",
+    "mem": "64G"
+   },
+   "after": [],
+   "at": "2026-12-12T14:49:59Z",
+   "error": null
+  },
+  "stretches_aug2023": {
+   "status": "submitted",
+   "slurm_id": "2776470",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "stretches",
+    "BOXES": "D3",
+    "STORM": "aug2023",
+    "NAMES": "site_aug2023_metrowest_t2",
+    "TAG": "v2",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "04:00:00",
+    "mem": "64G"
+   },
+   "after": [],
+   "at": "2026-12-12T14:49:59Z",
+   "error": null
+  },
+  "stretches_aug2026": {
+   "status": "submitted",
+   "slurm_id": "2776471",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "stretches",
+    "BOXES": "D3",
+    "STORM": "aug2026",
+    "NAMES": "site_aug2026_leominster_t2",
+    "TAG": "v2",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "04:00:00",
+    "mem": "64G"
+   },
+   "after": [],
+   "at": "2026-12-12T14:49:59Z",
+   "error": null
+  },
+  "stretches_jun2020": {
+   "status": "submitted",
+   "slurm_id": "2776472",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "stretches",
+    "BOXES": "D3",
+    "STORM": "jun2020",
+    "NAMES": "site_jun2020_northbridge_t2",
+    "TAG": "v2",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "04:00:00",
+    "mem": "64G"
+   },
+   "after": [],
+   "at": "2026-12-12T14:49:59Z",
+   "error": null
+  },
+  "stretches_sep2022": {
+   "status": "submitted",
+   "slurm_id": "2776473",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "stretches",
+    "BOXES": "D3",
+    "STORM": "sep2022",
+    "NAMES": "site_sep2022_webster_t2",
+    "TAG": "v2",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "04:00:00",
+    "mem": "64G"
+   },
+   "after": [],
+   "at": "2026-12-12T14:49:59Z",
+   "error": null
+  },
+  "segsplit2_v2_sep2021": {
+   "status": "submitted",
+   "slurm_id": "2776474",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "segsplit2",
+    "BOXES": "D3",
+    "TAG": "v2",
+    "SEG": "cascade",
+    "STORM": "sep2021",
+    "NAMES": "d3_sep2021_t2",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "03:00:00",
+    "mem": "160G",
+    "exclude": "gpu-4-11,compute-3-01"
+   },
+   "after": [],
+   "at": "2026-12-12T14:49:59Z",
+   "error": null
+  },
+  "cascadev2_sep2021": {
+   "status": "submitted",
+   "slurm_id": "2776475",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "cascadev2",
+    "BOXES": "D3",
+    "STORM": "sep2021",
+    "NAMES": "d3_sep2021_t2",
+    "TAG": "v2"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00",
+    "mem": "32G"
+   },
+   "after": [
+    "segsplit2_v2_sep2021"
+   ],
+   "at": "2026-12-12T14:49:59Z",
    "error": null
   }
  },
- "updated": "2026-12-12T14:20:01Z",
+ "updated": "2026-12-12T14:49:59Z",
  "paused": false
 }

@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-12T14:20:01Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-12T14:49:59Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1650,8 +1650,21 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fcd3_forecast_d3_2026121206 | forecast_d3 | completed | 2775639 | 8 / 0 | 2026-12-12T08:17:40Z | 2026-12-12T10:49:01Z |  |
 | fcd3_forecast_d3_2026121206_post | forecast_d3 | failed | 2775640 | 7 / 1 | 2026-12-12T08:17:40Z | 2026-12-12T12:19:27Z | log: logs/fcd3_forecast_d3_2026121206_post.txt |
 | segsplit2_trace_sep2023 | finegrid | completed | 2775641 | 1 / 0 | 2026-12-12T08:17:40Z | 2026-12-12T08:47:44Z |  |
-| fcd3_forecast_d3_2026121212 | forecast_d3 | running | 2776325 | 0 / 0 | 2026-12-12T13:49:40Z |  |  |
-| fcd3_forecast_d3_2026121212_post | forecast_d3 | pending | 2776326 | 0 / 0 | 2026-12-12T13:49:40Z |  |  |
+| fcd3_forecast_d3_2026121212 | forecast_d3 | running | 2776325 | 3 / 0 | 2026-12-12T13:49:40Z |  |  |
+| fcd3_forecast_d3_2026121212_post | forecast_d3 | running | 2776326 | 0 / 0 | 2026-12-12T13:49:40Z |  |  |
 | segdiff_trace_sep2023 | finegrid | completed | 2776327 | 1 / 0 | 2026-12-12T13:49:40Z | 2026-12-12T14:20:01Z |  |
 | cascadev2_sep2023 | finegrid | completed | 2776328 | 1 / 0 | 2026-12-12T13:49:40Z | 2026-12-12T14:20:01Z |  |
-| envcheck_sep2023 | finegrid | submitted | 2776419 |  /  | 2026-12-12T14:20:01Z |  |  |
+| envcheck_sep2023 | finegrid | completed | 2776419 | 1 / 0 | 2026-12-12T14:20:01Z | 2026-12-12T14:49:59Z |  |
+| stretches_sep2023 | finegrid | submitted | 2776463 |  /  | 2026-12-12T14:49:59Z |  |  |
+| stretches_aug2021 | finegrid | submitted | 2776464 |  /  | 2026-12-12T14:49:59Z |  |  |
+| stretches_sep2021 | finegrid | submitted | 2776465 |  /  | 2026-12-12T14:49:59Z |  |  |
+| stretches_arc20261105 | finegrid | submitted | 2776466 |  /  | 2026-12-12T14:49:59Z |  |  |
+| stretches_jul2023 | finegrid | submitted | 2776467 |  /  | 2026-12-12T14:49:59Z |  |  |
+| stretches_sep2018 | finegrid | submitted | 2776468 |  /  | 2026-12-12T14:49:59Z |  |  |
+| stretches_sep2018m | finegrid | submitted | 2776469 |  /  | 2026-12-12T14:49:59Z |  |  |
+| stretches_aug2023 | finegrid | submitted | 2776470 |  /  | 2026-12-12T14:49:59Z |  |  |
+| stretches_aug2026 | finegrid | submitted | 2776471 |  /  | 2026-12-12T14:49:59Z |  |  |
+| stretches_jun2020 | finegrid | submitted | 2776472 |  /  | 2026-12-12T14:49:59Z |  |  |
+| stretches_sep2022 | finegrid | submitted | 2776473 |  /  | 2026-12-12T14:49:59Z |  |  |
+| segsplit2_v2_sep2021 | finegrid | submitted | 2776474 |  /  | 2026-12-12T14:49:59Z |  |  |
+| cascadev2_sep2021 | finegrid | submitted | 2776475 |  /  | 2026-12-12T14:49:59Z |  |  |
