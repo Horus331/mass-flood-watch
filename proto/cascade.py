@@ -173,7 +173,60 @@ def split_setup(S, P, closed_any, hpt):
     return pieces, attach, side_pt
 
 
-def cascade(D, hours, frames, box, S=None, facilities=FACILITIES, crossings=CROSSINGS, label='', verbose=True, hmax=None):
+def load_ptframes(path):
+    """pt_frames.npz (prototype.py PROTO_PTFRAMES=1): x, y, seg, dep_cm (snapshots x points, storm-added cm) -> dict or None."""
+    if not path or not os.path.exists(path): return None
+    Z = np.load(path); return dict(x=Z['x'], y=Z['y'], seg=Z['seg'].astype(int), dep_cm=Z['dep_cm'].astype(np.float32))
+
+
+def v2_setup(S, P, D, inbox, ptf):
+    """Positions along each ever-closed segment of the per-point depths (ptf) and of the road points P (blocks), and the junction positions."""
+    import segsplit as SS
+    from scipy.spatial import cKDTree
+    closed_any = np.zeros(S['n'], bool)
+    for k in range(len(D)): m_, _ = RS.speed_mult(D[k].astype(float), CLOSE_CM); closed_any |= inbox & ~np.isfinite(m_)
+    ever = np.nonzero(closed_any)[0]; V, C = SS.seg_vertices(S); TT = SS.touches(S, V, C, ever)
+    proj = lambda s, X: cKDTree(V[s]).query(X)[1]
+    tot = {int(s): float(C[s][-1]) if len(C[s]) else 0.0 for s in ever}
+    qseg = np.asarray(ptf['seg']).astype(int); QX = np.column_stack([ptf['x'], ptf['y']]); pt_seg = np.asarray(P['seg']).astype(int); XP = np.column_stack([P['x'], P['y']])
+    qidx = {int(s): np.nonzero(qseg == s)[0] for s in ever}; pidx = {int(s): np.nonzero(pt_seg == s)[0] for s in ever}
+    qpos = {s: (C[s][proj(s, QX[i])] if len(i) and len(V[s]) else np.zeros(0)) for s, i in qidx.items()}
+    ppos = {s: (C[s][proj(s, XP[i])] if len(i) and len(V[s]) else np.zeros(0)) for s, i in pidx.items()}
+    return dict(SS=SS, TT=TT, tot=tot, qidx=qidx, qpos=qpos, pidx=pidx, ppos=ppos, pt_seg=pt_seg, dep=np.asarray(ptf['dep_cm'], float), log={}, V=V, C=C)
+
+
+def v2_stretches(V2, k, cl):
+    """Stretches (m along the segment) of every closed segment at snapshot k, and its dry pieces. No per-point depth: the whole segment."""
+    SS = V2['SS']; stl, dry = {}, {}
+    for s in cl:
+        s = int(s); tot = V2['tot'].get(s, 0.0); i = V2['qidx'].get(s, ())
+        st = SS.stretches_v2(V2['qpos'][s], V2['dep'][k, i], tot) if len(i) else []
+        if not st: st = [(0.0, tot)]
+        stl[s] = [(round(a, 1), round(b, 1)) for a, b in st]; dry[s] = SS.dry_pieces(st, tot)
+    return stl, dry
+
+
+def stretches_geo(S, log, frames, V=None, C=None):
+    """Per-snapshot stretches -> map layer: one line per distinct stretch with the frame intervals it is impassable (viewer frame ids)."""
+    import segsplit as SS
+    from pyproj import Transformer
+    if V is None: V, C = SS.seg_vertices(S)
+    inv = Transformer.from_crs(26986, 4326, always_xy=True); on = {}
+    for k in sorted(log):
+        for s, st in log[k].items():
+            for a, b in st: on.setdefault((int(s), float(a), float(b)), []).append(int(k))
+    seg, lines, iv = [], [], []
+    for (s, a, b), ks in sorted(on.items()):
+        ivs = intervals(np.isin(np.arange(max(ks) + 1), ks))      # a snapshot stands until the next one (5-min packs: 6 frames)
+        fi = [[int(frames[x]), int(frames[y + 1]) - 1 if y + 1 < len(frames) else int(frames[y])] for x, y in ivs]
+        for ln in SS.cut_line(V[s], C[s], a, b, SS.part_breaks(S, s)):
+            lo, la = inv.transform([p[0] for p in ln], [p[1] for p in ln])
+            seg.append(s); lines.append([[round(x, 5), round(y, 5)] for x, y in zip(lo, la)]); iv.append(fi)
+    return dict(about='impassable stretches per snapshot (segment split v2, docs/proto/network/SEGSPLIT_PREREG_V2.md; proto/cascade.py): '
+                      'iv = viewer frame intervals when the stretch is closed to traffic; the same stretches the access step removes', seg=seg, lines=lines, iv=iv)
+
+
+def cascade(D, hours, frames, box, S=None, facilities=FACILITIES, crossings=CROSSINGS, label='', verbose=True, hmax=None, ptf=None, split=None):
     t_start = time.time(); S = S or json.load(open(SEGMENTS)); n = S['n']
     meta = dict(box=box, res_m=20.0, shape=[int(round((box[3] - box[1]) / 20.0)), int(round((box[2] - box[0]) / 20.0))])
     P = IM.road_points(S, meta); inbox = np.bincount(P['seg'], minlength=n)[:n] > 0
@@ -193,7 +246,14 @@ def cascade(D, hours, frames, box, S=None, facilities=FACILITIES, crossings=CROS
         if f0 == f1 and f0 == int(f0) and f0 > 1: hmax = np.kron(np.asarray(hmax, float), np.ones((int(f0), int(f0))))
     if hmax is not None and tuple(np.shape(hmax)) == tuple(meta['shape']): hpt = np.asarray(hmax, float)[np.asarray(P['r']), np.asarray(P['c'])]
     elif hmax is not None: print(f'cascade: peak-depth grid {np.shape(hmax)} does not match the box grid {meta["shape"]}; whole-segment access')
-    if hpt is not None and nb:
+    # v2 (docs/proto/network/SEGSPLIT_PREREG_V2.md): per snapshot, the stretch is the road points with >= 30 cm of storm-added depth at that
+    # snapshot (ptf = the per-point depth behind series d, prototype.py PROTO_PTFRAMES=1), runs < 20 m apart joined, padded 5 m. Chosen with
+    # split='v2' or CASCADE_SPLIT=v2; falls back to v1 / whole segment without ptf.
+    V2 = None; split = split or os.environ.get('CASCADE_SPLIT', 'v1')
+    if split == 'v2' and ptf is not None and nb:
+        if np.shape(ptf['dep_cm'])[0] != T: print(f'cascade: per-point depth has {np.shape(ptf["dep_cm"])[0]} snapshots, series {T}; v2 off')
+        else: V2 = v2_setup(S, P, D, inbox, ptf)
+    if V2 is None and hpt is not None and nb:
         import segsplit as SS
         closed_any = np.zeros(n, bool)
         for k in range(T): m_, _ = RS.speed_mult(D[k].astype(float), CLOSE_CM); closed_any |= inbox & ~np.isfinite(m_)
@@ -213,6 +273,8 @@ def cascade(D, hours, frames, box, S=None, facilities=FACILITIES, crossings=CROS
     for k in range(T):
         d = D[k].astype(float); mult, f = RS.speed_mult(d, CLOSE_CM); closed = inbox & ~np.isfinite(mult); slowed = inbox & np.isfinite(mult) & (mult > 1.0)
         key = (np.nonzero(closed)[0].tobytes(), np.round(np.where(slowed, mult, 1.0), 2).tobytes())
+        if V2 is not None:
+            stl, dry = v2_stretches(V2, k, np.nonzero(closed)[0]); V2['log'][k] = stl; key += (json.dumps(stl, sort_keys=True),)
         if key != cache_key:
             G = net.graph(mult); DT = detours(net, G, G0, mult, closed)
             added = np.zeros(n)
@@ -232,6 +294,21 @@ def cascade(D, hours, frames, box, S=None, facilities=FACILITIES, crossings=CROS
                 for (s_, tag), kk in piece.items():
                     m_ = (pt_seg == s_) & (side_pt == (1 if tag == 'A' else 2)); node[m_] = kk; removed[m_] = False
                 bn = node[bpt]; onst = removed[bpt]
+                for s in SV:
+                    A = RS.access_minutes(SN, GS, [j for j in FS[s] if np.isfinite(multS[j])])
+                    lost[s] = ok0[s][bseg] & ~((A[bn] <= RS.ACCESS_MIN[s]) & ~onst)
+                iso = (RS.isolated_mask(SN, multS, allsrc)[bn] | onst) & ~iso0[bseg]
+            if V2 is not None:      # per block: access over the v2 split network of this snapshot
+                SS_ = V2['SS']; cl = np.nonzero(closed)[0]; bseg = BT['seg']; pt_seg = V2['pt_seg']
+                SN, pc2 = SS_.build_split_v2(net, cl, dry, {int(s_): V2['TT'].get(s_, {}) for s_ in cl}, V2['tot'])
+                multS = np.r_[mult, np.ones(SN.n - n)]; GS = SN.graph(multS)
+                node = pt_seg.copy(); removed = closed[pt_seg].copy()
+                for s_ in cl:
+                    s_ = int(s_)
+                    for jj, q_ in zip(V2['pidx'][s_], V2['ppos'][s_]):
+                        pi = SS_.piece_of(q_, dry[s_])
+                        if pi is not None and (s_, pi) in pc2: node[jj] = pc2[(s_, pi)]; removed[jj] = False
+                bpt = BT['pt']; bn = node[bpt]; onst = removed[bpt]
                 for s in SV:
                     A = RS.access_minutes(SN, GS, [j for j in FS[s] if np.isfinite(multS[j])])
                     lost[s] = ok0[s][bseg] & ~((A[bn] <= RS.ACCESS_MIN[s]) & ~onst)
@@ -353,7 +430,8 @@ def cascade(D, hours, frames, box, S=None, facilities=FACILITIES, crossings=CROS
                       median_positive_lag_h=None if not any(o['lag_h'] is not None and o['lag_h'] > 0 for o in downs) else round(float(np.median([o['lag_h'] for o in downs if o['lag_h'] is not None and o['lag_h'] > 0])), 2)))
     rnd = {k: (np.round(v, 1) if k.endswith(('km', 'per_h')) else np.round(v)).tolist() for k, v in ser.items()}
     res = dict(made_by='proto/cascade.py', made=time.strftime('%Y-%m-%d %H:%M'), box_epsg26986=box, frames=[int(x) for x in frames], t_h=[round(float(h), 2) for h in hours],
-               params=dict(access_closure='split at the flooded stretch (road points >= 30 cm at peak)' if SPL is not None else 'whole segment', close_cm=CLOSE_CM, slow_cm=SLOW_CM, culvert_cm=CULVERT_CM, access_min=RS.ACCESS_MIN, detour_cap_min=RS.DETOUR_CAP_MIN, daytime_share=H_DAY,
+               params=dict(access_closure=('split at the flooded stretches of each snapshot (v2: road points >= 30 cm storm-added depth now, runs < 20 m apart joined, padded 5 m)' if V2 is not None
+                                          else 'split at the flooded stretch (road points >= 30 cm at peak)' if SPL is not None else 'whole segment'), split='v2' if V2 is not None else 'v1' if SPL is not None else 'whole', close_cm=CLOSE_CM, slow_cm=SLOW_CM, culvert_cm=CULVERT_CM, access_min=RS.ACCESS_MIN, detour_cap_min=RS.DETOUR_CAP_MIN, daytime_share=H_DAY,
                            cap_vph=dict(zip(('local_collector', 'arterial', 'highway'), CAP_VPH)), downstream_m=DOWN_M, occupancy=OCC, vot_usd=VOT),
                series=rnd, totals=totals, closures=closures, corridors=corridors,
                areas=dict(columns=['lon', 'lat', 'pop', 'lost_mask(1 hospital, 2 fire, 4 police, 8 isolated)', 'hours_lost', 'intervals(output frame idx)'], rows=areas,
@@ -363,6 +441,7 @@ def cascade(D, hours, frames, box, S=None, facilities=FACILITIES, crossings=CROS
                       'no traffic assignment: detour volumes are added on the single wet shortest path, so overload is an upper bound per corridor and delay a lower bound overall',
                       'AADT of most local roads is the 1,000 vpd default of graph_segments.json; population is night-time (2020 Census blocks)',
                       'culvert overtopping uses the water-on-road proxy (no headwater series in the packs); cost is replacement-cost exposure, not expected loss'])
+    if V2 is not None: res['_v2'] = dict(log=V2['log'], V=V2['V'], C=V2['C'])     # popped by the writers (stretches.json)
     return res
 
 
@@ -387,10 +466,21 @@ def pack_hmax(key, meta):
     return None if M is None else np.array([0.0, 5.0, 15.0, 30.0, 30.0])[np.minimum(M, 4)]
 
 
+def pack_ptframes(key, fr):
+    """Per-point depth of a replay pack (pt_frames.npz in the pack folder, copied from its run's post output), sampled at the cascade frames."""
+    Z = load_ptframes(os.path.join(SITE, key, 'pt_frames.npz'))
+    if Z is None: return None
+    if Z['dep_cm'].shape[0] != len(fr):
+        if Z['dep_cm'].shape[0] <= max(fr): print('cascade: pack pt_frames too short; v2 off'); return None
+        Z['dep_cm'] = Z['dep_cm'][np.asarray(fr)]
+    return Z
+
+
 def from_pack(key, S=None):
     S = S or json.load(open(SEGMENTS)); fr, h, D, box, meta = load_pack(key, S['n'])
-    res = cascade(D, h, fr, box, S, label=key, hmax=pack_hmax(key, meta)); res.update(run=key, storm_start=meta.get('storm_start'), viewer_frame_min=meta.get('frame_min'),
+    res = cascade(D, h, fr, box, S, label=key, hmax=pack_hmax(key, meta), ptf=pack_ptframes(key, fr)); v2 = res.pop('_v2', None); res.update(run=key, storm_start=meta.get('storm_start'), viewer_frame_min=meta.get('frame_min'),
                                                            frame_step=meta['frame_step'], series_segments=meta['series_segments'], source='docs/site/data/%s/roads.json' % key)
+    if v2 is not None: json.dump(stretches_geo(S, v2['log'], fr, v2['V'], v2['C']), open(os.path.join(SITE, key, 'stretches.json'), 'w'), separators=(',', ':'))
     p = os.path.join(SITE, key, 'cascade.json'); nbytes = write(res, p); print(f'wrote {p} ({nbytes / 1e6:.2f} MB, {res["runtime_s"]} s)'); return res
 
 
@@ -398,7 +488,12 @@ def from_outdir(out, S=None):
     S = S or json.load(open(SEGMENTS)); fr, h, D, box, meta = load_outdir(out, S['n'])
     if not len(h) or not D.any(): print('cascade: no depth series in', out); return None
     hp = os.path.join(out, 'hmax_cm.npz'); hm = np.load(hp)['hmax_cm'] if os.path.exists(hp) else None
-    res = cascade(D, h, fr, box, S, label=os.path.basename(out.rstrip('/')), hmax=hm); res.update(run=os.path.basename(out.rstrip('/')), storm_start=meta.get('storm_start'), source=out)
+    ptf = load_ptframes(os.path.join(out, 'pt_frames.npz'))
+    res = cascade(D, h, fr, box, S, label=os.path.basename(out.rstrip('/')), hmax=hm, ptf=ptf); res.update(run=os.path.basename(out.rstrip('/')), storm_start=meta.get('storm_start'), source=out)
+    v2 = res.pop('_v2', None)
+    if v2 is not None:
+        json.dump(stretches_geo(S, v2['log'], fr, v2['V'], v2['C']), open(os.path.join(out, 'stretches.json'), 'w'), separators=(',', ':'))
+        json.dump({str(k): v for k, v in v2['log'].items() if v}, open(os.path.join(out, 'stretches_m.json'), 'w'), separators=(',', ':'))
     p = os.path.join(out, 'cascade.json'); write(res, p); print('wrote', p); return res
 
 

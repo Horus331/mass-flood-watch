@@ -228,6 +228,38 @@ def build_split_v2(net, cl, dry, attach_pos, tot):
     return N, piece
 
 
+def part_breaks(S, s):
+    """Vertex indices where a new part of segment s starts in seg_vertices order (parts are concatenated, not joined)."""
+    out, k = [], 0
+    for d in S['geo'][s]:
+        if k: out.append(k)
+        k += len(d[0::2])
+    return out
+
+
+def cut_line(V_s, C_s, a, b, breaks=()):
+    """Piece of a segment's projected line between positions a and b (m along it) -> list of polylines [(x, y) ...]; a part boundary
+    (breaks: first vertex index of each later part) ends one polyline and starts the next, so no line is drawn across a gap."""
+    if len(V_s) < 2 or b <= a: return []
+    a, b = max(0.0, float(a)), min(float(C_s[-1]), float(b))
+    if b <= a: return []
+    br = set(int(i) for i in breaks); lines, cur = [], []
+    def at(q):
+        i = int(np.clip(np.searchsorted(C_s, q, side='right') - 1, 0, len(C_s) - 2)); L = C_s[i + 1] - C_s[i]
+        f = 0.0 if L <= 0 else (q - C_s[i]) / L; return (float(V_s[i][0] + f * (V_s[i + 1][0] - V_s[i][0])), float(V_s[i][1] + f * (V_s[i + 1][1] - V_s[i][1])))
+    cur.append(at(a))
+    for i in range(1, len(C_s)):
+        if C_s[i] <= a: continue
+        if C_s[i] >= b: break
+        if i in br:
+            if len(cur) > 1: lines.append(cur)
+            cur = []
+        cur.append((float(V_s[i][0]), float(V_s[i][1])))
+    cur.append(at(b))
+    if len(cur) > 1: lines.append(cur)
+    return lines
+
+
 def selftest_v2():
     st = stretches_v2([0, 10, 20, 30, 40, 50, 60, 70, 80, 90], [0, 35, 40, 0, 0, 0, 31, 0, 0, 0], 95)
     assert st == [(5.0, 25.0), (55.0, 65.0)], st
@@ -239,4 +271,7 @@ def selftest_v2():
     n = Net(); n.n = 3; n.t0 = np.array([1.0, 1.0, 1.0]); n.len_m = np.array([100.0, 100.0, 100.0]); n.a = np.array([0, 1, 1, 2]); n.b = np.array([1, 0, 2, 1])
     N, pc = build_split_v2(n, [1], {1: [(0.0, 40.0), (60.0, 100.0)]}, {1: {0: 0.0, 2: 100.0}}, {1: 100.0})
     assert N.n == 5 and set(pc) == {(1, 0), (1, 1)} and abs(N.t0[3] - 0.4) < 1e-9
+    V_ = np.array([[0.0, 0.0], [100.0, 0.0], [100.0, 50.0]]); C_ = np.array([0.0, 100.0, 150.0])
+    L_ = cut_line(V_, C_, 50, 120); assert len(L_) == 1 and L_[0] == [(50.0, 0.0), (100.0, 0.0), (100.0, 20.0)], L_
+    assert len(cut_line(V_, C_, 50, 120, breaks=[1])) == 1 and cut_line(V_, C_, 50, 120, breaks=[2]) == [[(50.0, 0.0), (100.0, 0.0), (100.0, 20.0)]]
     print('segsplit v2 selftest ok')
