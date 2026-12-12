@@ -61181,7 +61181,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "04:31:43"
+    "elapsed": "05:01:54"
    }
   },
   "diag_cpufault_mass_cfl35b": {
@@ -61516,7 +61516,7 @@
    "finished": "2026-12-12T10:49:01Z"
   },
   "fcd3_forecast_d3_2026121206_post": {
-   "status": "running",
+   "status": "failed",
    "slurm_id": "2775640",
    "kind": "forecast_d3",
    "env": {
@@ -61540,12 +61540,17 @@
    "at": "2026-12-12T08:17:40Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "FAILED",
     "tasks": 8,
-    "done": 5,
+    "done": 7,
     "failed": 1,
-    "elapsed": "01:49:21"
-   }
+    "elapsed": "01:58:05"
+   },
+   "finished": "2026-12-12T12:19:27Z",
+   "log_checked": true,
+   "why": [
+    "log: logs/fcd3_forecast_d3_2026121206_post.txt"
+   ]
   },
   "segsplit2_trace_sep2023": {
    "status": "completed",
@@ -61584,6 +61589,6 @@
    "finished": "2026-12-12T08:47:44Z"
   }
  },
- "updated": "2026-12-12T11:49:16Z",
+ "updated": "2026-12-12T12:19:27Z",
  "paused": false
 }

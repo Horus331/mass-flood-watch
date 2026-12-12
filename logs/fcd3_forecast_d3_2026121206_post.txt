@@ -1,0 +1,41 @@
+== fcd3_2775640_0.out
+    frame 480/577  261 s
+    frame 504/577  274 s
+    frame 528/577  286 s
+    frame 552/577  298 s
+    frame 576/577  310 s
+Traceback (most recent call last):
+  File "~/mass-flood-watch/docs/site/build_data.py", line 966, in <module>
+    build(a.run, a.src or os.path.join(P, dsrc), a.pool or (1 if a.run_dir else df), a.run_dir, a.frame_min, a.flow,
+  File "~/mass-flood-watch/docs/site/build_data.py", line 457, in build
+    return build_tiled(key, src, run_dir, frame_min, do_flow, risk_src, budget_mb)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/mass-flood-watch/docs/site/build_data.py", line 695, in build_tiled
+    size = _build_tiled_once(key, src, run_dir, step, do_flow, risk_src)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/mass-flood-watch/docs/site/build_data.py", line 887, in _build_tiled_once
+    tb_ = sum(sz(os.path.join(td, x)) for x in os.listdir(td)); ob = sum(sz(os.path.join(od, x)) for x in osheets)
+                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/mass-flood-watch/docs/site/build_data.py", line 887, in <genexpr>
+    tb_ = sum(sz(os.path.join(td, x)) for x in os.listdir(td)); ob = sum(sz(os.path.join(od, x)) for x in osheets)
+                                                                         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/mass-flood-watch/docs/site/build_data.py", line 886, in <lambda>
+    sz = lambda p: os.path.getsize(p)
+                   ^^^^^^^^^^^^^^^^^^
+  File "<frozen genericpath>", line 50, in getsize
+FileNotFoundError: [Errno 2] No such file or directory: '~/mass-flood-watch/docs/site/data/forecast_d3/depthc_000.png'
+== fcd3_2775640_1.out
+ERROR: Unable to locate a modulefile for '{miniconda3/25.1.1/24g7bpu <L>}'
+ERROR: Unable to locate a modulefile for '{cuda/12.9.0/b3yzg3f <L>}'
+ERROR: Unable to locate a modulefile for '{cuda/12.9.0/b3yzg3f <L>}'
+member 1 done; 2 of 8 finished, publishing later
+== fcd3_2775640_2.out
+ERROR: Unable to locate a modulefile for '{miniconda3/25.1.1/24g7bpu <L>}'
+ERROR: Unable to locate a modulefile for '{cuda/12.9.0/b3yzg3f <L>}'
+ERROR: Unable to locate a modulefile for '{cuda/12.9.0/b3yzg3f <L>}'
+member 2 done; 4 of 8 finished, publishing later
+== fcd3_2775640_3.out
+ERROR: Unable to locate a modulefile for '{miniconda3/25.1.1/24g7bpu <L>}'
+ERROR: Unable to locate a modulefile for '{cuda/12.9.0/b3yzg3f <L>}'
+ERROR: Unable to locate a modulefile for '{cuda/12.9.0/b3yzg3f <L>}'
+member 3 done; 3 of 8 finished, publishing later
