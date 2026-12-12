@@ -87,6 +87,10 @@
   };
   var D3_BOUNDS = [[-72.38, 41.95], [-71.43, 42.765]];
   var params = new URLSearchParams(location.search);
+  // test page only (work board map-theme-v2, Mo 11 Dec 2026): ?theme=still draws the 1 m replay-still look (grey relief, beige buildings,
+  // green drainage, a rain palette of its own: ?rain=warm|violet). The live root never reads these: the switch needs next.html.
+  var STILL = params.get('theme') === 'still' && /next\.html$/.test(location.pathname);
+  var STILL_RAIN = params.get('rain') === 'violet' ? 'violet' : 'warm';
   var runKey = RUNS[params.get('run')] ? params.get('run') : /^[a-z0-9_]{3,60}$/.test(params.get('run') || '') ? params.get('run') : 'forecast';   // opens on the light live-forecast map; replays load only when chosen (map speed plan)
   if (!RUNS[runKey]) RUNS[runKey] = { title: runKey.replace(/_/g, ' '), kind: '' }; // any other published run folder, e.g. a 5-minute rerun
   var base = 'site/data/' + runKey + '/';
@@ -570,7 +574,10 @@
   // never reads as flood water. Roads stay readable over it: road states are solid lines with a casing, the rain a translucent wash.
   var RAIN_CLASSES = [[0.5, [158, 224, 140], 'light'], [2.5, [62, 179, 78], 'moderate'], [10, [247, 211, 32], 'heavy'],
     [25, [255, 140, 0], 'very heavy'], [50, [222, 30, 45], 'violent']];
-  var RAIN_ALPHA = 0.22;   // translucent: closed (red) and at-risk (orange) roads must stay readable under heavy rain
+  if (STILL) RAIN_CLASSES = STILL_RAIN === 'violet'
+    ? [[0.5, [218, 210, 236], 'light'], [2.5, [188, 170, 220], 'moderate'], [10, [140, 107, 177], 'heavy'], [25, [110, 64, 160], 'very heavy'], [50, [74, 20, 134], 'violent']]
+    : [[0.5, [255, 245, 190], 'light'], [2.5, [254, 217, 118], 'moderate'], [10, [253, 174, 97], 'heavy'], [25, [215, 110, 80], 'very heavy'], [50, [158, 1, 66], 'violent']];
+  var RAIN_ALPHA = STILL ? 0.3 : 0.22;   // translucent: closed (red) and at-risk (orange) roads must stay readable under heavy rain
   function rainColor(mm) {
     var c = null; for (var i = 0; i < RAIN_CLASSES.length; i++) if (mm >= RAIN_CLASSES[i][0]) c = RAIN_CLASSES[i];
     return c ? c[1].concat([RAIN_ALPHA]) : [0, 0, 0, 0];
@@ -2157,6 +2164,11 @@
     caseHi: ['#4E5862', '#545E68', '#5D6670', '#646D76', '#6C747C', '#757D84', '#80878D'],
     fill: ['#FBF8F1', '#FBF8F1', '#FFFFFF', '#FFFFFF', '#FFFFFF', '#FFFFFF', '#FFFFFF']
   };
+  if (STILL) {   // the replay-still look: land in neutral greys so relief, beige buildings, blue water and green drainage carry the picture
+    ['land', 'resid', 'comm', 'indus', 'civic', 'rock', 'sand', 'farm', 'ice', 'runway'].forEach(function (k) { MC[k] = '#D9D9D6'; });
+    ['wood', 'grass', 'park', 'cem', 'sport', 'wetland'].forEach(function (k) { MC[k] = '#CFD1CC'; });
+    MC.parkLine = '#B8BAB4'; MC.bldg = '#D8D2C8'; MC.bldgLine = '#2E2E2E';
+  }
   var M_RANK = ['match', ['get', 'class'], 'motorway', 0, 'trunk', 1, 'primary', 2, 'secondary', 3, 'tertiary', 4, 'minor', 5, 6];
   function landLayers() {
     var Z = ['zoom'], C = ['get', 'class'];
@@ -2174,8 +2186,10 @@
       { id: 'bmv-park-ol', type: 'line', source: 'omt', 'source-layer': 'park', minzoom: 11, paint: { 'line-color': MC.parkLine, 'line-width': ['interpolate', ['linear'], Z, 11, 0.5, 16, 1.4], 'line-opacity': 0.7 } },
       // relief: a light hillshade (AWS Terrain Tiles, USGS 3DEP) that gives the hills of central Massachusetts shape from district
       // zoom and fades out at street zoom, where it would only muddy the streets
-      { id: 'bmv-hs', type: 'hillshade', source: 'dem', maxzoom: 16,
-        paint: { 'hillshade-exaggeration': ['interpolate', ['linear'], Z, 7, 0.42, 12, 0.3, 15, 0.12], 'hillshade-illumination-direction': 335,
+      { id: 'bmv-hs', type: 'hillshade', source: 'dem', maxzoom: STILL ? 22 : 16,
+        paint: STILL ? { 'hillshade-exaggeration': ['interpolate', ['linear'], Z, 7, 0.6, 12, 0.55, 16, 0.4], 'hillshade-illumination-direction': 315,
+          'hillshade-shadow-color': 'rgba(40,40,40,0.65)', 'hillshade-highlight-color': 'rgba(255,255,255,0.55)', 'hillshade-accent-color': 'rgba(30,30,30,0.2)' }
+          : { 'hillshade-exaggeration': ['interpolate', ['linear'], Z, 7, 0.42, 12, 0.3, 15, 0.12], 'hillshade-illumination-direction': 335,
           'hillshade-shadow-color': 'rgba(96,78,52,0.55)', 'hillshade-highlight-color': 'rgba(255,244,205,0.5)', 'hillshade-accent-color': 'rgba(110,90,60,0.18)' } },   // warm relief: hills read as hills
       { id: 'bmv-aero', type: 'fill', source: 'omt', 'source-layer': 'aeroway', minzoom: 11, filter: ['==', ['geometry-type'], 'Polygon'], paint: { 'fill-color': MC.runway, 'fill-opacity': 0.9 } }
     ];
@@ -2689,9 +2703,9 @@
   var refLayers = ['r-crossings', 'r-bridges', 'r-dams', 'r-facilities', 'r-reports', 'r-crowd', 'r-gauges'];
   var ICONS = {
     gauge: function (c, s) { c.fillStyle = '#0b7a75'; c.beginPath(); c.moveTo(s / 2, 2); c.lineTo(s - 2, s - 3); c.lineTo(2, s - 3); c.closePath(); c.fill(); c.stroke(); },
-    culvert: function (c, s) { c.fillStyle = '#8a5a2b'; c.beginPath(); c.arc(s / 2, s / 2, s / 2 - 3, 0, 7); c.fill(); c.stroke(); c.fillStyle = '#fff'; c.beginPath(); c.arc(s / 2, s / 2, s / 5, 0, 7); c.fill(); },
-    culvertRisk: function (c, s) { c.fillStyle = '#c0392b'; c.beginPath(); c.arc(s / 2, s / 2, s / 2 - 2, 0, 7); c.fill(); c.stroke(); c.fillStyle = '#fff'; c.beginPath(); c.arc(s / 2, s / 2, s / 5, 0, 7); c.fill(); },
-    bridge: function (c, s) { c.fillStyle = '#4b5966'; rr(c, 2, s * 0.3, s - 4, s * 0.4, 3); c.fill(); c.stroke(); },
+    culvert: function (c, s) { c.fillStyle = STILL ? '#2E8B57' : '#8a5a2b'; c.beginPath(); c.arc(s / 2, s / 2, s / 2 - 3, 0, 7); c.fill(); c.stroke(); c.fillStyle = '#fff'; c.beginPath(); c.arc(s / 2, s / 2, s / 5, 0, 7); c.fill(); },
+    culvertRisk: function (c, s) { c.fillStyle = STILL ? '#145A32' : '#c0392b'; c.beginPath(); c.arc(s / 2, s / 2, s / 2 - 2, 0, 7); c.fill(); c.stroke(); c.fillStyle = '#fff'; c.beginPath(); c.arc(s / 2, s / 2, s / 5, 0, 7); c.fill(); },
+    bridge: function (c, s) { c.fillStyle = STILL ? '#4F7F5F' : '#4b5966'; rr(c, 2, s * 0.3, s - 4, s * 0.4, 3); c.fill(); c.stroke(); },
     dam: function (c, s) { c.fillStyle = '#3d5a80'; c.beginPath(); c.moveTo(3, s - 3); c.lineTo(s * 0.38, 3); c.lineTo(s * 0.62, 3); c.lineTo(s - 3, s - 3); c.closePath(); c.fill(); c.stroke(); },
     hospital: function (c, s) { c.fillStyle = '#d6223a'; rr(c, 2, 2, s - 4, s - 4, 4); c.fill(); c.stroke(); cross(c, s); },
     fire: function (c, s) { c.fillStyle = '#e8590c'; rr(c, 2, 2, s - 4, s - 4, 4); c.fill(); c.stroke(); letter(c, s, 'F'); },

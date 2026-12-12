@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       page: {description: 'page to shoot (next.html = test page, index.html = live map)', default: 'next.html'}
+      qs: {description: 'extra query string, e.g. theme=still&rain=violet', default: ''}
 permissions:
   contents: write
 jobs:
@@ -12,10 +13,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: npm i -s playwright@1.47.2 http-server@14.1.1 && npx playwright install --with-deps chromium >/dev/null
-      - run: |
+      - env:
+          QS: ${{ inputs.qs }}
+        run: |
           npx http-server docs -p 8080 -s -c-1 &
           sleep 3
-          PAGE=${{ inputs.page || 'next.html' }} timeout 1500 node proto/bench/ci_shots.js http://localhost:8080 /tmp/shots || true
+          [[ "$QS" =~ ^[A-Za-z0-9=\&_-]*$ ]] || exit 2; PAGE=${{ inputs.page || 'next.html' }} timeout 1500 node proto/bench/ci_shots.js http://localhost:8080 /tmp/shots || true
           ls -la /tmp/shots
       - name: commit to branch test-shots (not deployed)
         run: |
