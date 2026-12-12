@@ -233,7 +233,8 @@ def rule(a):
     return out
 
 
-HELD = ['mar2014cold', 'oct2014cold', 'oct2017cold', 'oct2017bcold', 'jan2018cold', 'dec2020cold']
+NO_RAIN = {'mar2014cold', 'oct2014cold'}   # no MRMS hourly QPE before 2015 on AWS or the IEM mirror (Turing logs 12 Dec 19:51Z, PREREG note)
+HELD = ['oct2017cold', 'oct2017bcold', 'jan2018cold', 'dec2020cold']
 
 
 def heldout(a):
@@ -289,12 +290,12 @@ def quiet(a):
 def jobs(a):
     C = json.load(open(a.catalog))['events']; out = []
     for e in C:
-        if e.get('locked') or (a.only and e['id'] not in a.only.split(',')): continue
+        if e.get('locked') or e['id'] in NO_RAIN or (a.only and e['id'] not in a.only.split(',')): continue
         for s, env in SETTINGS.items():
             name = f"cold{s.lower()}v2_{e['id']}"   # v2 ids below: the first batch (12 Dec 16:50Z) lacked T2 / LF_PHASE and was cancelled
             E = dict(BASE, NAME=name, STORM=e['id'], BOX=','.join(str(v) for v in e['box_26986']), HOURS=str(e['hours'])); E.update(env)
             if a.cpu:   # one CPU request (solver + post): same physics as the GPU build under LF_PARITY=1 (docs/proto/parity/PARITY.md)
-                out.append(dict(id=name + '_cpu', kind='run_storm', env=dict(E, LF_FORCE_CPU='1'), after=[],
+                out.append(dict(id=name + '_cpu2', kind='run_storm', env=dict(E, LF_FORCE_CPU='1', LF_EXE='~/scratch/lisflood/build_cpu/lisflood', LF_EXE_CUDA='0'), after=[],
                                 sbatch=dict(partition='long', ntasks='16', time='12:00:00', mem='96G')))
                 continue
             # GPU solve, then CPU post after it (docs/proto/turing/QUEUE.md: no GPU left idle during post-processing)

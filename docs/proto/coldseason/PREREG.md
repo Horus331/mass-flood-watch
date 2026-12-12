@@ -72,3 +72,10 @@ If it fails: reported as failed, nothing changes, and the result says which chec
   cancelled and resent as one CPU request on Turing's long partition (`coldseason.py jobs --cpu`, LF_FORCE_CPU=1, 16 cores). Run names
   stay cold<s>v2_<storm>, so plan coldseason_v2.json is unchanged. LF_PARITY=1 gives the CPU and GPU solvers the same physics and time
   step (docs/proto/parity/PARITY.md); all 32 runs use the same solver, so the arms stay comparable.
+- 12 Dec 20:00Z, before any result (all 32 CPU requests failed before the solver ran; no depth or gauge output exists):
+  - 24 failed because the CPU request still called the CUDA build (LF_FORCE_CPU alone does not switch the binary). Resent with
+    LF_EXE=~/scratch/lisflood/build_cpu/lisflood and LF_EXE_CUDA=0, as the earlier Turing CPU runs did (ids `<name>_cpu2`).
+  - 8 failed with "no rain data at all": mar2014cold and oct2014cold have no MRMS hourly QPE on AWS or the IEM mirror (it starts later).
+    They leave the set. Held-out storms are now oct2017cold, oct2017bcold, jan2018cold, dec2020cold (16 road sites, 4 storms).
+    Only jan2018cold is CFGI-frozen, so the frozen arm stays below the 3-storm minimum and is reported, not judged (as already written).
+    Checks 1-3 keep their thresholds on the smaller set; the bootstrap resamples 4 storms.
