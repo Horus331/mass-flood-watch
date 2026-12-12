@@ -1,0 +1,34 @@
+name: River inflow inputs for a run plan (USGS / NLDI web calls done here, so Turing runs need no web access; docs/proto/inflow/PREREG.md)
+on:
+  workflow_dispatch:
+    inputs:
+      plan: {description: 'run plan (proto/turing/plans/<name>.json)', default: 'proto/turing/plans/inflow_v1.json'}
+      out: {description: 'output folder', default: 'docs/proto/inflow/prep'}
+permissions:
+  contents: write
+concurrency: {group: inflow_prep, cancel-in-progress: false}
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy scipy pandas requests pyproj huggingface_hub
+      - name: inflow entries, donors and hydrographs for every inflow task of the plan
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          PLAN: ${{ inputs.plan }}
+          OUT: ${{ inputs.out }}
+        run: |
+          [[ "$PLAN" =~ ^proto/turing/plans/[A-Za-z0-9_]+\.json$ && "$OUT" =~ ^docs/proto/[a-z0-9_]+/[a-z0-9_]+$ ]] || { echo "bad inputs"; exit 2; }
+          python -u sim/colab/lf_inflow.py --prep "$PLAN" "$OUT" 2>&1 | tee /tmp/prep.log | tail -400
+          cp /tmp/prep.log "$OUT/prep_log.txt"
+      - name: commit
+        env:
+          OUT: ${{ inputs.out }}
+          PLAN: ${{ inputs.plan }}
+        run: |
+          [[ "$PLAN" =~ ^proto/turing/plans/[A-Za-z0-9_]+\.json$ && "$OUT" =~ ^docs/proto/[a-z0-9_]+/[a-z0-9_]+$ ]] || exit 2
+          git config user.name flood-watch-bot; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add "$OUT" && git commit -q -m "inflow prep: $OUT from $PLAN" || exit 0
+          for i in 1 2 3 4 5 6; do { git pull --rebase -X theirs -q || { git rebase --abort; false; }; } && git push -q && break; sleep $((RANDOM % 20 + 5)); done

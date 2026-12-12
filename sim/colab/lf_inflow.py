@@ -314,7 +314,7 @@ def build_inflows(BOX, RES, Z, chan, t0, hours, gauges, log=print, env=os.enviro
             try: qcache[site] = gauge_q(site, t0 - pd.Timedelta(hours=6), t1 + pd.Timedelta(hours=6))
             except Exception as ex: log(f'  OGC {site}: {repr(ex)[:100]}'); qcache[site] = (None, None)
         return qcache[site]
-    series, bci = [], []
+    series, bci, raw = [], [], {}
     for i, e in enumerate(keep):
         cand = []
         for nav, dist in (('UT', '300'), ('DM', '80')):
@@ -339,7 +339,8 @@ def build_inflows(BOX, RES, Z, chan, t0, hours, gauges, log=print, env=os.enviro
         tt = pd.date_range(t0, t1, freq='15min'); qq = np.interp(tt.asi8, q.index.asi8, q.values) * ratio * scale
         r, c = source_cell(e['x'], e['y'], e['edge'], Z, chan, BOX, RES)
         xc, yc = BOX[0] + (c + 0.5) * RES, BOX[3] - (r + 0.5) * RES; name = f'IN{i:02d}'
-        series.append((name, (tt - t0).total_seconds().values, qq / RES)); bci.append(f'P {xc:.1f} {yc:.1f} QVAR {name}')
+        series.append((name, (tt - t0).total_seconds().values, qq / RES)); bci.append(f'P {xc:.1f} {yc:.1f} QVAR {name}'); e['src_name'] = name
+        raw[name] = [[float(v) for v in (tt - t0).total_seconds().values], [round(float(v), 4) for v in qq]]
         e.update(donor=sid, donor_dir='upstream' if nav == 'UT' else 'downstream', donor_km2=round(a, 1), ratio=round(ratio, 3),
                  donor_scored=sid in scored, cell=[int(r), int(c)], q_peak_m3s=round(float(qq.max()), 2), q_t0_m3s=round(float(qq[0]), 2),
                  q_peak_utc=tt[int(np.argmax(qq))].strftime('%Y-%m-%dT%H:%MZ'), volume_m3=round(float(qq.sum()) * 900.0))
@@ -347,7 +348,50 @@ def build_inflows(BOX, RES, Z, chan, t0, hours, gauges, log=print, env=os.enviro
             f"{a:.1f} km2{', SCORED gauge' if sid in scored else ''}) x {ratio:.3f}: Q {e['q_t0_m3s']} -> peak {e['q_peak_m3s']} m3/s at {e['q_peak_utc']}")
     for e in E: e.pop('_R', None)
     rep['entries'] = E; rep['n_sources'] = len(series); rep['scale'] = scale; rep['donor_mode'] = donor_mode
+    return dict(report=rep, bci_lines=bci, bdy=bdy_text(series) if series else None, n=len(series), raw=raw)
+
+
+def from_prep(P, BOX, RES, Z, chan, log=print):
+    """LF_INFLOW_PREP: the same inflows from a file made beforehand by `lf_inflow.py --prep` (web calls done on GitHub Actions), so the run
+    itself needs no USGS / NLDI access.  Source cells are placed on this run's grid exactly as build_inflows does."""
+    if [round(float(v)) for v in P['box']] != [round(float(v)) for v in BOX]: raise RuntimeError(f"prep box {P['box']} is not the run box {BOX}")
+    series, bci = [], []
+    for e in P['report']['entries']:
+        n = e.get('src_name')
+        if not n or n not in P['raw']: continue
+        t_s, q = P['raw'][n]; r, c = source_cell(e['x'], e['y'], e['edge'], Z, chan, BOX, RES)
+        xc, yc = BOX[0] + (c + 0.5) * RES, BOX[3] - (r + 0.5) * RES; e['cell'] = [int(r), int(c)]
+        series.append((n, np.asarray(t_s, float), np.asarray(q, float) / RES)); bci.append(f'P {xc:.1f} {yc:.1f} QVAR {n}')
+        log(f"inflow (prep): {n} {e['edge']} edge {e.get('up_km2')} km2, donor {e.get('donor')} x {e.get('ratio')}, peak {max(q):.2f} m3/s")
+    rep = dict(P['report'], prep=True)
     return dict(report=rep, bci_lines=bci, bdy=bdy_text(series) if series else None, n=len(series))
+
+
+def prep(plan, outdir, log=print):
+    """--prep: for every inflow task of a run plan, the web part of build_inflows (entries, comids, donors, hydrographs) -> <outdir>/<storm>.json."""
+    import sys
+    root = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import w9_lisflood as W
+    from huggingface_hub import hf_hub_download
+    from pyproj import Transformer
+    P = json.load(open(plan)); tok = os.environ.get('HF_TOKEN')
+    D = np.load(hf_hub_download(W.REPO, 'data/channels30/channels30.npz', repo_type='dataset', token=tok))
+    M = json.load(open(hf_hub_download(W.REPO, 'data/channels30/channels30_meta.json', repo_type='dataset', token=tok)))
+    area, chan30 = D['area'], D['chan']; tg = Transformer.from_crs(4326, 26986, always_xy=True); os.makedirs(outdir, exist_ok=True)
+    for t in P['tasks']:
+        E = dict(P.get('common', {}), **t['env'])
+        if E.get('LF_INFLOW') != 'usgs': continue
+        storm = E['STORM']; BOX = tuple(float(v) for v in E['BOX'].split(',')); S = W.storm_cfg(storm); hours = int(E.get('HOURS') or S['hours'])
+        gp = os.path.join(root, 'docs', 'proto', 'obs', f'gauges_{storm}.json')
+        gl = [g for g in (json.load(open(gp))['gauges'] if os.path.exists(gp) else [])
+              if BOX[0] <= tg.transform(g['lon'], g['lat'])[0] < BOX[2] and BOX[1] <= tg.transform(g['lon'], g['lat'])[1] < BOX[3]]
+        ge = grid_entries(area, chan30, M['box'], M['res_m'], BOX, float(E.get('LF_INFLOW_MIN_KM2', '10'))) if E.get('LF_INFLOW_SCOPE') == 'edge' else None
+        log(f"== {storm} box {BOX} t0 {S['t0']} {hours} h: {len(gl)} gauges in the box, {len(ge or [])} grid entries")
+        ny, nx = int((BOX[3] - BOX[1]) // 20), int((BOX[2] - BOX[0]) // 20)
+        R = build_inflows(BOX, 20.0, np.zeros((ny, nx), np.float32), np.zeros((ny, nx), bool), S['t0'], hours, gl, log=log, env=E, extra=ge)
+        json.dump(dict(storm=storm, box=list(BOX), t0=S['t0'], hours=hours, env={k: v for k, v in E.items() if k.startswith('LF_INFLOW')},
+                       report=R['report'], raw=R['raw']), open(os.path.join(outdir, f'{storm}.json'), 'w'), indent=0)
+        log(f"   {storm}: {R['n']} sources written")
 
 
 def selftest():
@@ -380,3 +424,4 @@ def selftest():
 if __name__ == '__main__':
     import sys
     if '--selftest' in sys.argv: selftest()
+    elif '--prep' in sys.argv: prep(sys.argv[sys.argv.index('--prep') + 1], sys.argv[sys.argv.index('--prep') + 2])
