@@ -93,6 +93,7 @@
   var STILL = params.get('theme') !== 'classic';
   var STILL_RAIN = params.get('rain') === 'warm' ? 'warm' : 'violet';
   if (STILL) {
+    document.documentElement.classList.add('still');   // forecast rain strip bars follow the rain palette (viewer-next.css)
     document.documentElement.style.setProperty('--rain', STILL_RAIN === 'violet' ? 'rgb(110,64,160)' : 'rgb(215,110,80)');   // timeline bars, rain numbers
     var darkUI = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;   // rain number text: a darker shade of the same hue on light panels
     document.documentElement.style.setProperty('--t-rain', STILL_RAIN === 'violet' ? (darkUI ? '#B99BE0' : '#5E3590') : (darkUI ? '#EE9C80' : '#A9472A'));
