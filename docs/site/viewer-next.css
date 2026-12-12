@@ -49,3 +49,8 @@ body,.app{font-family:var(--font)}
 
 /* road list: active MassDOT road work on a road the model floods (25 Nov 2026) */
 .rank .wz-t { color: #7A3FC4; font-size: 11.5px; }
+
+/* 12 Dec 2026: with the replay-still look (now the default) the 7-day forecast rain bars use the map's rain colour, not green */
+:root.still .six.c12 i s:not(.ov){background:var(--rain)!important}
+:root.still[data-theme=dark] .six.c12 i s:not(.ov){background:var(--t-rain)!important}
+@media (prefers-color-scheme:dark){:root.still:not([data-theme=light]) .six.c12 i s:not(.ov){background:var(--t-rain)!important}}
