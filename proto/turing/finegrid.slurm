@@ -16,7 +16,7 @@
 #SBATCH -o finegrid_%j.out
 set -eo pipefail
 source proto/turing/env.sh
-[[ "${STEP:-}" = depthobs || ( ( "${STEP:-}" = raincheck || "${STEP:-}" = segsplit2 ) && "${BOXES:-}" =~ ^[A-Za-z0-9_]{1,40}$ ) || "${BOXES:-}" =~ ^(L1|L2|W1|M1)(,(L1|L2|W1|M1))*$ ]] || { echo "BOXES must be a comma list of L1, L2, W1, M1"; exit 2; }
+[[ "${STEP:-}" = depthobs || ( ( "${STEP:-}" = raincheck || "${STEP:-}" = segsplit2 || "${STEP:-}" = segdiff ) && "${BOXES:-}" =~ ^[A-Za-z0-9_]{1,40}$ ) || "${BOXES:-}" =~ ^(L1|L2|W1|M1)(,(L1|L2|W1|M1))*$ ]] || { echo "BOXES must be a comma list of L1, L2, W1, M1"; exit 2; }
 [[ "${STORM:-}" =~ ^[a-z0-9]+$ ]] || { echo "STORM required"; exit 2; }
 [[ "${STEP:-}" != inflows || "${COARSE:-}" =~ ^[A-Za-z0-9_]+$ ]] || { echo "COARSE required for inflows"; exit 2; }
 FG=$HOME/scratch/finegrid; mkdir -p $FG results/finegrid
@@ -118,5 +118,11 @@ case "${STEP:-}" in
       fi
     done
     bash proto/turing/publish.sh $D || true ;;
-  *) echo "STEP must be inflows, readout, depthobs, diag05, sinkcheck, bldcheck, blddiag, p2check, raincheck, shot, replay, winexport or segsplit2"; exit 2 ;;
+  segdiff)   # 12 Dec 2026, Sept 2023 access gap: what differs between the published post output (results/<N>) and the segsplit2 re-run of it
+             # ($HOME/scratch/segsplit2/<N>); reporting only (proto/segdiff.py)
+    [[ "${NAMES:-}" =~ ^[A-Za-z0-9_]+(,[A-Za-z0-9_]+)*$ ]] || { echo "NAMES: comma list of runs"; exit 2; }
+    D=segdiff${TAG:+_$TAG}; mkdir -p results/$D
+    for N in ${NAMES//,/ }; do python proto/segdiff.py --a results/$N --b $HOME/scratch/segsplit2/$N --out results/$D/$N.json || true; done
+    bash proto/turing/publish.sh $D || true ;;
+  *) echo "STEP must be inflows, readout, depthobs, diag05, sinkcheck, bldcheck, blddiag, p2check, raincheck, shot, replay, winexport segsplit2 or segdiff"; exit 2 ;;
 esac
