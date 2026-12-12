@@ -60552,8 +60552,30 @@
     "elapsed": "00:00:16"
    },
    "finished": "2026-12-11T23:42:25Z"
+  },
+  "winexport_L1_pair_1m": {
+   "status": "submitted",
+   "slurm_id": "2774759",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "winexport",
+    "BOXES": "L1",
+    "STORM": "sep2023",
+    "NAMES": "fg_L1_1m_bld3",
+    "WIN": "178520,919652,179000,919992",
+    "UTC": "2023-09-11T22:50",
+    "TAG": "L1_pair1m"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00",
+    "exclude": "gpu-4-11,compute-3-01"
+   },
+   "after": [],
+   "at": "2026-12-12T00:12:35Z",
+   "error": null
   }
  },
- "updated": "2026-12-11T23:42:25Z",
+ "updated": "2026-12-12T00:12:35Z",
  "paused": false
 }
