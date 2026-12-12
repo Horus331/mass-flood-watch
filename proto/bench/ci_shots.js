@@ -10,6 +10,7 @@ const SHOTS = [
   ['desk_district', { width: 1440, height: 900 }, false, [9.3, -71.75, 42.35]],
   ['phone', { width: 390, height: 844 }, true, null],
 ];
+if (/^[0-9.]+,-?[0-9.]+,-?[0-9.]+$/.test(process.env.VIEW || '')) SHOTS.splice(4, 0, ['desk_custom', { width: 1440, height: 900 }, false, process.env.VIEW.split(',').map(Number)]);
 (async () => {
   for (const [name, vp, mobile, view] of SHOTS) {
     const b = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
