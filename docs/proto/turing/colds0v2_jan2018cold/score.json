@@ -1,0 +1,87 @@
+{
+ "run": "jan2018cold_proto_colds0v2_jan2018cold",
+ "gauges": [
+  {
+   "site": "01098500",
+   "name": "COCHITUATE BK BL LAKE COCHITUATE AT FRAMINGHAM, MA",
+   "drain_km2": 45.3,
+   "obs_rise_m": 0.23,
+   "model_rise_m": 0.03,
+   "rise_error_m": -0.2,
+   "obs_peak_utc": "2018-01-13T13:00Z",
+   "model_peak_utc": "2018-01-12T19:30Z",
+   "timing_error_h": -17.5,
+   "obs_peak_q_m3s": 3.4,
+   "obs_peak_wse_m": 41.15,
+   "model_peak_wse_m": 40.72,
+   "wse_error_m": -0.43,
+   "gap_flag": false,
+   "obs_gaps": [],
+   "obs_peak_interval_utc": [
+    "2018-01-13T13:00Z",
+    "2018-01-13T13:00Z"
+   ],
+   "peak_timing_error_interval_h": -17.5,
+   "peak_timing_error_range_h": [
+    -17.5,
+    -17.5
+   ],
+   "obs_rise50_utc": "2018-01-13T04:15Z",
+   "model_rise50_utc": "2018-01-12T18:22Z",
+   "rise50_error_h": -9.87,
+   "rise50_in_gap": false,
+   "obs_centroid_utc": "2018-01-13T06:40Z",
+   "model_centroid_utc": "2018-01-12T23:22Z",
+   "centroid_error_h": -7.3,
+   "centroid_gap_h": 0.0,
+   "timing_error_robust_h": -9.87,
+   "timing_metric": "rise50"
+  },
+  {
+   "site": "01098530",
+   "name": "SUDBURY RIVER AT SAXONVILLE, MA",
+   "drain_km2": 274.5,
+   "obs_rise_m": 1.1,
+   "model_rise_m": 0.49,
+   "rise_error_m": -0.61,
+   "obs_peak_utc": "2018-01-13T13:00Z",
+   "model_peak_utc": "2018-01-12T21:00Z",
+   "timing_error_h": -16.0,
+   "obs_peak_q_m3s": 17.3,
+   "obs_peak_wse_m": 35.95,
+   "model_peak_wse_m": 35.12,
+   "wse_error_m": -0.83,
+   "gap_flag": false,
+   "obs_gaps": [],
+   "obs_peak_interval_utc": [
+    "2018-01-13T13:00Z",
+    "2018-01-13T13:00Z"
+   ],
+   "peak_timing_error_interval_h": -16.0,
+   "peak_timing_error_range_h": [
+    -16.0,
+    -16.0
+   ],
+   "obs_rise50_utc": "2018-01-13T03:48Z",
+   "model_rise50_utc": "2018-01-12T13:26Z",
+   "rise50_error_h": -14.37,
+   "rise50_in_gap": false,
+   "obs_centroid_utc": "2018-01-13T06:33Z",
+   "model_centroid_utc": "2018-01-13T00:43Z",
+   "centroid_error_h": -5.83,
+   "centroid_gap_h": 0.0,
+   "timing_error_robust_h": -14.37,
+   "timing_metric": "rise50"
+  }
+ ],
+ "mean_abs_rise_error_m": 0.41,
+ "mean_rise_bias_m": -0.41,
+ "mean_abs_timing_error_h": 12.1,
+ "mean_abs_peak_timing_error_h": 16.8,
+ "mean_abs_peak_timing_error_interval_h": 16.8,
+ "mean_abs_rise50_error_h": 12.1,
+ "mean_abs_centroid_error_h": 6.6,
+ "gauges_gap_flagged": 0,
+ "timing_note": "mean_abs_timing_error_h = mean |timing_error_robust_h| (rising-limb 50 % time; peak interval when no crossing); raw peak-time mean in mean_abs_peak_timing_error_h (until 22 Oct 2026 mean_abs_timing_error_h held that)",
+ "mean_abs_wse_error_m": 0.63
+}
