@@ -60554,7 +60554,7 @@
    "finished": "2026-12-11T23:42:25Z"
   },
   "winexport_L1_pair_1m": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2774759",
    "kind": "finegrid",
    "env": {
@@ -60573,9 +60573,17 @@
    },
    "after": [],
    "at": "2026-12-12T00:12:35Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:12"
+   },
+   "finished": "2026-12-12T00:42:51Z"
   }
  },
- "updated": "2026-12-12T00:12:35Z",
+ "updated": "2026-12-12T00:42:51Z",
  "paused": false
 }
