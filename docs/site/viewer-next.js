@@ -91,6 +91,10 @@
   // green drainage, a rain palette of its own: ?rain=warm|violet). The live root never reads these: the switch needs next.html.
   var STILL = params.get('theme') === 'still' && /next\.html$/.test(location.pathname);
   var STILL_RAIN = params.get('rain') === 'violet' ? 'violet' : 'warm';
+  if (STILL) {
+    document.documentElement.style.setProperty('--rain', STILL_RAIN === 'violet' ? 'rgb(110,64,160)' : 'rgb(215,110,80)');   // timeline bars, rain numbers
+    var cbX = document.querySelector('input[data-ref="crossings"]'); if (cbX) cbX.checked = true;   // drainage (culverts, crossings) shown from the start
+  }
   var runKey = RUNS[params.get('run')] ? params.get('run') : /^[a-z0-9_]{3,60}$/.test(params.get('run') || '') ? params.get('run') : 'forecast';   // opens on the light live-forecast map; replays load only when chosen (map speed plan)
   if (!RUNS[runKey]) RUNS[runKey] = { title: runKey.replace(/_/g, ' '), kind: '' }; // any other published run folder, e.g. a 5-minute rerun
   var base = 'site/data/' + runKey + '/';
@@ -2236,7 +2240,7 @@
     return [
       { id: 'bmv-bldg', type: 'fill', source: 'omt', 'source-layer': 'building', minzoom: 13,
         paint: { 'fill-color': MC.bldg, 'fill-outline-color': MC.bldgLine, 'fill-opacity': ['interpolate', ['linear'], Z, 13, 0, 14.5, 0.85, 17, 1] } },
-      { id: 'bmv-bldg-ol', type: 'line', source: 'omt', 'source-layer': 'building', minzoom: 16, paint: { 'line-color': MC.bldgLine, 'line-width': ['interpolate', ['linear'], Z, 16, 0.4, 19, 1] } },
+      { id: 'bmv-bldg-ol', type: 'line', source: 'omt', 'source-layer': 'building', minzoom: STILL ? 14.5 : 16, paint: { 'line-color': MC.bldgLine, 'line-width': STILL ? ['interpolate', ['linear'], Z, 14.5, 0.3, 16, 0.8, 19, 1.6] : ['interpolate', ['linear'], Z, 16, 0.4, 19, 1] } },
       { id: 'bmv-path', type: 'line', source: 'omt', 'source-layer': 'transportation', minzoom: 14.5, filter: ['match', ['get', 'class'], ['path', 'track'], true, false],
         layout: { 'line-join': 'round' }, paint: { 'line-color': MC.path, 'line-width': ['interpolate', ['linear'], Z, 14.5, 0.6, 18, 1.8], 'line-dasharray': [2, 1.5], 'line-opacity': 0.85 } },
       { id: 'bmv-rail', type: 'line', source: 'omt', 'source-layer': 'transportation', minzoom: 10, filter: ['all', ['match', ['get', 'class'], ['rail', 'transit'], true, false], ['!=', ['get', 'brunnel'], 'tunnel']],
