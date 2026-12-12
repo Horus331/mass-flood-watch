@@ -1,0 +1,87 @@
+{
+ "totals": {
+  "segments_in_box": 45099,
+  "road_km_in_box": 15500.3,
+  "output_frames": 97,
+  "window_h": 48.0,
+  "first_closure_h": 2.0,
+  "peak": {
+   "closed_n": 252,
+   "closed_h": 14.5,
+   "delay_vehh_per_h": 35707.8,
+   "delay_h": 14.5,
+   "overloaded_n": 213,
+   "overloaded_h": 16.5,
+   "pop_lost_any": 329458,
+   "pop_lost_h": 14.0,
+   "pop_isolated": 10068,
+   "pop_isolated_h": 15.5,
+   "pop_lost_hospital": 54590,
+   "pop_lost_fire_station": 211813,
+   "pop_lost_police": 107862
+  },
+  "vehicle_hours": {
+   "total": 383477,
+   "detour": 128648,
+   "slow_wet": 254830,
+   "user_cost_usd": 11611000.0,
+   "unserved_aadt_hours": 1865938
+  },
+  "person_hours_lost": {
+   "hospital": 668077,
+   "fire_station": 1864844,
+   "police": 963332,
+   "any": 3228391,
+   "isolated": 89320
+  },
+  "detour": {
+   "segments_ever_carrying": 1770,
+   "segments_ever_over_capacity": 398,
+   "segments_ever_closed": 372
+  },
+  "knock_on": {
+   "spread_ratio": 5.7,
+   "people_losing_access_on_dry_roads_peak": 327667,
+   "people_losing_access_on_flooded_roads_peak": 2023,
+   "share_of_person_hours_on_dry_roads": 0.996,
+   "lag_first_closure_to_peak_access_loss_h": 12.0,
+   "lag_first_closure_to_peak_delay_h": 12.5
+  },
+  "culverts": {
+   "overtopped": 1604,
+   "cost_exposure_usd": [
+    105227000.0,
+    775064000.0
+   ],
+   "with_stream_links": 897,
+   "stream_links": 8152,
+   "links_direction_resolved": 0,
+   "linked_crossings_not_overtopped": 1896,
+   "links_also_overtopped": 2644,
+   "links_overtopped_later": 875,
+   "median_positive_lag_h": 0.5
+  }
+ },
+ "params": {
+  "access_closure": "split at the flooded stretches of each snapshot (v2: road points >= 30 cm storm-added depth now, runs < 20 m apart joined, padded 5 m)",
+  "split": "v2",
+  "close_cm": 30.0,
+  "slow_cm": 5.0,
+  "culvert_cm": 15.0,
+  "access_min": {
+   "hospital": 30.0,
+   "fire_station": 8.0,
+   "police": 4.0
+  },
+  "detour_cap_min": 30.0,
+  "daytime_share": 0.06,
+  "cap_vph": {
+   "local_collector": 1000.0,
+   "arterial": 2000.0,
+   "highway": 4000.0
+  },
+  "downstream_m": 3000.0,
+  "occupancy": 1.67,
+  "vot_usd": 18.13
+ }
+}
