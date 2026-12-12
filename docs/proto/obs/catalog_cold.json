@@ -1,0 +1,1412 @@
+{
+ "about": "Cold-season (Oct-Apr) District 3 storms for docs/proto/coldseason/PREREG.md; built by proto/coldseason.py catalog from the committed report files, offline. Storms marked locked are the PROTOCOL.md locked set and are never run here.",
+ "events": [
+  {
+   "id": "mar2014cold",
+   "set": "cold",
+   "date_local": "2014-03-30",
+   "t0": "2014-03-30T05:00Z",
+   "hours": 24,
+   "first_report_utc": "2014-03-30T13:31Z",
+   "last_report_utc": "2014-03-30T23:55Z",
+   "box_26986": [
+    193000,
+    917000,
+    213000,
+    937000
+   ],
+   "bbox_lonlat": [
+    -71.585,
+    42.504,
+    -71.341,
+    42.683
+   ],
+   "start": "2014-03-29",
+   "end": "2014-04-01",
+   "towns": [
+    "Chelmsford",
+    "Chelmsford Center",
+    "Graniteville",
+    "Tyngsboro",
+    "Westford"
+   ],
+   "counts": {
+    "reports_in_box": 5,
+    "road_reports_in_box": 5,
+    "lsr": 3,
+    "stormevents": 2,
+    "reports_storm": 6
+   },
+   "era": "iem",
+   "reports": [
+    {
+     "src": "LSR",
+     "t": "2014-03-30T13:31Z",
+     "lon": -71.37,
+     "lat": 42.6,
+     "town": "Chelmsford",
+     "kind": "FLASH FLOOD",
+     "text": "BOSTON ROAD NEAR BRIAN ROAD CLOSED DUE TO FLOODING. WILL REMAIN CLOSED UNTIL MID-WEEK DUE TO CULVERT WASHOUT."
+    },
+    {
+     "src": "SE",
+     "t": "2014-03-30T13:31Z",
+     "lon": -71.3472,
+     "lat": 42.5861,
+     "town": "Chelmsford Center",
+     "kind": "Flood",
+     "text": "Boston Road was closed near Brian Road due to flooding.  A culvert clogged, resulting in backwater flooding and a subsequent collapse of the culvert and the nearby section of road.  News reports indicated at least 1 flooded basement, and flood waters went into the backyards of some homes. This area "
+    },
+    {
+     "src": "LSR",
+     "t": "2014-03-30T14:40Z",
+     "lon": -71.43,
+     "lat": 42.58,
+     "town": "Westford",
+     "kind": "FLOOD",
+     "text": "GOULD ROAD CLOSED DUE TO FLOODING."
+    },
+    {
+     "src": "SE",
+     "t": "2014-03-30T14:40Z",
+     "lon": -71.4727,
+     "lat": 42.6119,
+     "town": "Graniteville",
+     "kind": "Flood",
+     "text": "Gould Road was closed due to flooding. GRANITEVILLE"
+    },
+    {
+     "src": "LSR",
+     "t": "2014-03-30T23:55Z",
+     "lon": -71.42,
+     "lat": 42.68,
+     "town": "Tyngsboro",
+     "kind": "FLOOD",
+     "text": "MASSAPOAG ROAD CLOSED DUE TO A LARGE SINKHOLE."
+    }
+   ],
+   "locked": false
+  },
+  {
+   "id": "oct2014cold",
+   "set": "cold",
+   "date_local": "2014-10-22",
+   "t0": "2014-10-22T18:00Z",
+   "hours": 18,
+   "first_report_utc": "2014-10-23T02:50Z",
+   "last_report_utc": "2014-10-23T04:20Z",
+   "box_26986": [
+    193000,
+    875000,
+    213000,
+    895000
+   ],
+   "bbox_lonlat": [
+    -71.585,
+    42.125,
+    -71.342,
+    42.305
+   ],
+   "start": "2014-10-21",
+   "end": "2014-10-24",
+   "towns": [
+    "Felchville",
+    "Natick"
+   ],
+   "counts": {
+    "reports_in_box": 7,
+    "road_reports_in_box": 7,
+    "lsr": 6,
+    "stormevents": 1,
+    "reports_storm": 16
+   },
+   "era": "iem",
+   "reports": [
+    {
+     "src": "LSR",
+     "t": "2014-10-23T02:50Z",
+     "lon": -71.35,
+     "lat": 42.28,
+     "town": "Natick",
+     "kind": "FLOOD",
+     "text": "ROUTE 9 AT ROUTE 27 FLOODED AND SHUT DOWN"
+    },
+    {
+     "src": "SE",
+     "t": "2014-10-23T02:50Z",
+     "lon": -71.3622,
+     "lat": 42.3011,
+     "town": "Felchville",
+     "kind": "Flood",
+     "text": "Route 9 was flooded and closed at Route 27.  Route 135 and Washington Avenue were flooded.  Cars were stuck in flood waters on Route 9 westbound and North Main Street.  A car was stranded by flood waters halfway up the tires on Route 27 at Washington Street. FELCHVILLE"
+    },
+    {
+     "src": "LSR",
+     "t": "2014-10-23T02:55Z",
+     "lon": -71.35,
+     "lat": 42.28,
+     "town": "Natick",
+     "kind": "FLOOD",
+     "text": "ROUTE 135 AND WASHINGTON STREET FLOODED"
+    },
+    {
+     "src": "LSR",
+     "t": "2014-10-23T03:06Z",
+     "lon": -71.35,
+     "lat": 42.28,
+     "town": "Natick",
+     "kind": "FLOOD",
+     "text": "CAR STUCK IN FLOOD WATERS ON ROUTE 9 WESTBOUND."
+    },
+    {
+     "src": "LSR",
+     "t": "2014-10-23T03:17Z",
+     "lon": -71.35,
+     "lat": 42.28,
+     "town": "Natick",
+     "kind": "FLOOD",
+     "text": "CAR STUCK IN FLOOD WATERS ON NORTH MAIN STREET."
+    },
+    {
+     "src": "LSR",
+     "t": "2014-10-23T04:20Z",
+     "lon": -71.35,
+     "lat": 42.28,
+     "town": "Natick",
+     "kind": "FLOOD",
+     "text": "CAR STRANDED BY FLOOD WATERS ON ROUTE 27 AT WASHINGTON STREET. FLOOD WATERS HALF WAY UP TIRES."
+    },
+    {
+     "src": "LSR",
+     "t": "2014-10-23T04:20Z",
+     "lon": -71.35,
+     "lat": 42.28,
+     "town": "Natick",
+     "kind": "FLOOD",
+     "text": "ROUTE 9 AT ROUTE 27 CLOSED DUE TO FLOODING."
+    }
+   ],
+   "locked": false
+  },
+  {
+   "id": "oct2016cold",
+   "set": "cold",
+   "date_local": "2016-10-21",
+   "t0": "2016-10-21T14:00Z",
+   "hours": 18,
+   "first_report_utc": "2016-10-21T22:58Z",
+   "last_report_utc": "2016-10-22T00:55Z",
+   "box_26986": [
+    171000,
+    888000,
+    191000,
+    908000
+   ],
+   "bbox_lonlat": [
+    -71.851,
+    42.242,
+    -71.609,
+    42.422
+   ],
+   "start": "2016-10-20",
+   "end": "2016-10-23",
+   "towns": [
+    "Clinton",
+    "Shrewsbury",
+    "Westborough",
+    "Worcester"
+   ],
+   "counts": {
+    "reports_in_box": 43,
+    "road_reports_in_box": 40,
+    "lsr": 43,
+    "stormevents": 0,
+    "reports_storm": 71
+   },
+   "era": "iem",
+   "reports": [
+    {
+     "src": "LSR",
+     "t": "2016-10-21T22:58Z",
+     "lon": -71.81,
+     "lat": 42.27,
+     "town": "Worcester",
+     "kind": "FLOOD",
+     "text": "WOMAN TRAPPED IN A CAR IN FLOOD WATERS ON CAMBRIDGE STREET."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-21T22:58Z",
+     "lon": -71.81,
+     "lat": 42.27,
+     "town": "Worcester",
+     "kind": "FLASH FLOOD",
+     "text": "WOMAN TRAPPED IN A CAR IN FLOOD WATERS ON CAMBRIDGE STREET."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-21T23:14Z",
+     "lon": -71.81,
+     "lat": 42.27,
+     "town": "Worcester",
+     "kind": "FLOOD",
+     "text": "CARS REPORTIED FILLING WITH WATER ON CHANDLER STREET AND ON GOLDWAITHE AND LINCOLN STREET."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-21T23:14Z",
+     "lon": -71.81,
+     "lat": 42.27,
+     "town": "Worcester",
+     "kind": "FLASH FLOOD",
+     "text": "CARS REPORTIED FILLING WITH WATER ON CHANDLER STREET AND ON GOLDWAITHE AND LINCOLN STREET."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-21T23:20Z",
+     "lon": -71.69,
+     "lat": 42.42,
+     "town": "Clinton",
+     "kind": "FLOOD",
+     "text": "BROOK STREET FLOODED AND IMPASSABLE."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-21T23:20Z",
+     "lon": -71.81,
+     "lat": 42.27,
+     "town": "Worcester",
+     "kind": "FLOOD",
+     "text": "ALL MAJOR INTERSECTIONS IN THE GREEN STREET AREA WERE FLOODED AND IMPASSABLE. ONE CAR WAS STUCK IN FLOOD WATERS ON GREEN STREEET. NUMEROUS LOW LYING AREAS WERE FLOODED."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-21T23:20Z",
+     "lon": -71.81,
+     "lat": 42.27,
+     "town": "Worcester",
+     "kind": "FLASH FLOOD",
+     "text": "ALL MAJOR INTERSECTIONS IN THE GREEN STREET AREA WERE FLOODED AND IMPASSABLE. ONE CAR WAS STUCK IN FLOOD WATERS ON GREEN STREEET. NUMEROUS LOW LYING AREAS WERE FLOODED."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-21T23:21Z",
+     "lon": -71.81,
+     "lat": 42.27,
+     "town": "Worcester",
+     "kind": "FLOOD",
+     "text": "GROVE STREET AT ROUTE 122A FLOODED OVER ONE FOOT IN DEPTH."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-21T23:21Z",
+     "lon": -71.81,
+     "lat": 42.27,
+     "town": "Worcester",
+     "kind": "FLASH FLOOD",
+     "text": "GROVE STREET AT ROUTE 122A FLOODED OVER ONE FOOT IN DEPTH."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-21T23:22Z",
+     "lon": -71.81,
+     "lat": 42.27,
+     "town": "Worcester",
+     "kind": "FLOOD",
+     "text": "CAMBRIDGE STREET CLOSED AND BARRICADED BY POLICE NEAR THE INTERSECTION WITH KANSAS STREET WHERE INTERSECTION IS FLOODED WITH 7 FEET OF WATER.."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-21T23:22Z",
+     "lon": -71.81,
+     "lat": 42.27,
+     "town": "Worcester",
+     "kind": "FLASH FLOOD",
+     "text": "CAMBRIDGE STREET CLOSED AND BARRICADED BY POLICE NEAR THE INTERSECTION WITH KANSAS STREET WHERE INTERSECTION IS FLOODED WITH 7 FEET OF WATER.."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-21T23:24Z",
+     "lon": -71.81,
+     "lat": 42.27,
+     "town": "Worcester",
+     "kind": "FLOOD",
+     "text": "2 PEOPLE STUCK IN CAR DUE TO FLOODING ON PLEASANT TERRACE."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-21T23:24Z",
+     "lon": -71.81,
+     "lat": 42.27,
+     "town": "Worcester",
+     "kind": "FLASH FLOOD",
+     "text": "2 PEOPLE STUCK IN CAR DUE TO FLOODING ON PLEASANT TERRACE."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-21T23:29Z",
+     "lon": -71.81,
+     "lat": 42.27,
+     "town": "Worcester",
+     "kind": "FLOOD",
+     "text": "CAR SUBMERGED IN FLOOD WATERS ON BRIDGE STREET."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-21T23:29Z",
+     "lon": -71.81,
+     "lat": 42.27,
+     "town": "Worcester",
+     "kind": "FLASH FLOOD",
+     "text": "CAR SUBMERGED IN FLOOD WATERS ON BRIDGE STREET."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-21T23:30Z",
+     "lon": -71.81,
+     "lat": 42.27,
+     "town": "Worcester",
+     "kind": "FLOOD",
+     "text": "CAR FILLING WITH WATER...DRIVER ON HOOD OF CAR AT THE INTERSECTION OF BANCROFT AND CHANDLER STREETS."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-21T23:30Z",
+     "lon": -71.81,
+     "lat": 42.27,
+     "town": "Worcester",
+     "kind": "FLASH FLOOD",
+     "text": "CAR FILLING WITH WATER...DRIVER ON HOOD OF CAR AT THE INTERSECTION OF BANCROFT AND CHANDLER STREETS."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-21T23:35Z",
+     "lon": -71.81,
+     "lat": 42.27,
+     "town": "Worcester",
+     "kind": "FLOOD",
+     "text": "CARS STUCK IN FLOOD WATERS ON HIGHLAND STREET. WATER HAS GONE OVER THE CURBS AND IS NEARING BUSINESSES."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-21T23:35Z",
+     "lon": -71.81,
+     "lat": 42.27,
+     "town": "Worcester",
+     "kind": "FLASH FLOOD",
+     "text": "CARS STUCK IN FLOOD WATERS ON HIGHLAND STREET. WATER HAS GONE OVER THE CURBS AND IS NEARING BUSINESSES."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-21T23:41Z",
+     "lon": -71.81,
+     "lat": 42.27,
+     "town": "Worcester",
+     "kind": "FLOOD",
+     "text": "SEVERAL CARS STUCK IN FLOOD WATERS ON I-290...WATER IS UP TO THE SUV TIRES."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-21T23:41Z",
+     "lon": -71.81,
+     "lat": 42.27,
+     "town": "Worcester",
+     "kind": "FLASH FLOOD",
+     "text": "SEVERAL CARS STUCK IN FLOOD WATERS ON I-290...WATER IS UP TO THE SUV TIRES."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-21T23:44Z",
+     "lon": -71.81,
+     "lat": 42.27,
+     "town": "Worcester",
+     "kind": "FLOOD",
+     "text": "PARK STREET AND HIGHLAND AVENUE FLOODED AND IMPASSABLE WITH SEVERAL CARS STUCK IN FLOOD WATERS."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-21T23:44Z",
+     "lon": -71.81,
+     "lat": 42.27,
+     "town": "Worcester",
+     "kind": "FLASH FLOOD",
+     "text": "PARK STREET AND HIGHLAND AVENUE FLOODED AND IMPASSABLE WITH SEVERAL CARS STUCK IN FLOOD WATERS."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-21T23:50Z",
+     "lon": -71.81,
+     "lat": 42.27,
+     "town": "Worcester",
+     "kind": "FLOOD",
+     "text": "MAJOR TAYLOR BOULEVARD AND SUMMER STREET WERE CLOSED DUE TO FLOODING. CAR STUCK IN FLOOD WATERS."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-21T23:50Z",
+     "lon": -71.81,
+     "lat": 42.27,
+     "town": "Worcester",
+     "kind": "FLASH FLOOD",
+     "text": "MAJOR TAYLOR BOULEVARD AND SUMMER STREET WERE CLOSED DUE TO FLOODING. CAR STUCK IN FLOOD WATERS."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-21T23:53Z",
+     "lon": -71.69,
+     "lat": 42.42,
+     "town": "Clinton",
+     "kind": "FLOOD",
+     "text": "CAR STUCK IN FLOOD WATERS ON HIGH STREET."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-21T23:54Z",
+     "lon": -71.72,
+     "lat": 42.3,
+     "town": "Shrewsbury",
+     "kind": "FLOOD",
+     "text": "ROUTE 9 AT OAK STREET WAS FLOODED UP TO THE TOPS OF CAR TIRES."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-21T23:54Z",
+     "lon": -71.72,
+     "lat": 42.3,
+     "town": "Shrewsbury",
+     "kind": "FLASH FLOOD",
+     "text": "ROUTE 9 AT OAK STREET WAS FLOODED UP TO THE TOPS OF CAR TIRES."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-22T00:01Z",
+     "lon": -71.81,
+     "lat": 42.27,
+     "town": "Worcester",
+     "kind": "FLASH FLOOD",
+     "text": "SEVERAL STREETS FLOODED AND IMPASSABLE UP TO 4+ FEET...INCLUDING COUNTRY CLUB BOULEVARD."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-22T00:04Z",
+     "lon": -71.81,
+     "lat": 42.27,
+     "town": "Worcester",
+     "kind": "FLOOD",
+     "text": "HARDING STREET AT POND STREET IS FLOODED. WATER IS COMING OVER THE CURBS INTO A RESTAURANT."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-22T00:04Z",
+     "lon": -71.81,
+     "lat": 42.27,
+     "town": "Worcester",
+     "kind": "FLASH FLOOD",
+     "text": "HARDING STREET AT POND STREET IS FLOODED. WATER IS COMING OVER THE CURBS INTO A RESTAURANT."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-22T00:07Z",
+     "lon": -71.81,
+     "lat": 42.27,
+     "town": "Worcester",
+     "kind": "FLASH FLOOD",
+     "text": "HAMMOND STREET. AND HIGHLAND STREET AT PARK AVENUE CLOSED DUE TO FLOODING AND FLOOD WATERS RISING. CARS STUCK...POSSIBLY FLOATING."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-22T00:22Z",
+     "lon": -71.62,
+     "lat": 42.27,
+     "town": "Westborough",
+     "kind": "FLOOD",
+     "text": "RAILROAD BRIDGE UNDERPASS FLOODED AND IMPASSABLE. ONE CAR STUCK IN FLOOD WATERS."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-22T00:24Z",
+     "lon": -71.81,
+     "lat": 42.27,
+     "town": "Worcester",
+     "kind": "FLASH FLOOD",
+     "text": "20+ CARS STUCK IN FLOODWATERS NEAR THE INTERSECTION OF HIGHLAND STREET AND PARK AVENUE. THE AREA NEAR RODMANS FURNITURE STORE IS FLOODED AND CLOSED."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-22T00:31Z",
+     "lon": -71.62,
+     "lat": 42.27,
+     "town": "Westborough",
+     "kind": "FLOOD",
+     "text": "MILK STREET AND THE INTERSECTION OF ROUTES 135 AND 9 WERE FLOODED AND IMPASSABLE."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-22T00:38Z",
+     "lon": -71.81,
+     "lat": 42.27,
+     "town": "Worcester",
+     "kind": "FLASH FLOOD",
+     "text": "THREE PEOPLE RESCUED FROM CARS STUCK IN FLOOD WATERS."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-22T00:42Z",
+     "lon": -71.81,
+     "lat": 42.27,
+     "town": "Worcester",
+     "kind": "FLASH FLOOD",
+     "text": "DRIVER RESCUED FROM ROOF OF VEHICLE ON ELLSWORTH STREET. I-290 IN BOTH DIRECTIONS WAS CLOSED AT EXIT 18 DUE TO FLOODING."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-22T00:45Z",
+     "lon": -71.81,
+     "lat": 42.27,
+     "town": "Worcester",
+     "kind": "FLASH FLOOD",
+     "text": "PLANTATION STREET FROM OAKHURST STREET TO INTERSTATE 290 WAS FLOODED WITH UP TO 4 FEET OF WATER."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-22T00:46Z",
+     "lon": -71.81,
+     "lat": 42.27,
+     "town": "Worcester",
+     "kind": "FLASH FLOOD",
+     "text": "A CAR WAS STUCK IN FLOOD WATERS ON IRVING STREET."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-22T00:49Z",
+     "lon": -71.81,
+     "lat": 42.27,
+     "town": "Worcester",
+     "kind": "FLASH FLOOD",
+     "text": "MULTIPLE PEOPLE RESCUED FROM CARS STUCK IN FLOOD WATERS AT THE INTERSECTION OF CAMBRIDGE AND KANSAS STREETS."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-22T00:51Z",
+     "lon": -71.81,
+     "lat": 42.27,
+     "town": "Worcester",
+     "kind": "FLASH FLOOD",
+     "text": "2 CARS WERE STUCK IN FLOOD WATERS ON SHORE DRIVE BY INDIAN LAKE. THE CAMBRIDGE STREET UNDERPASS WAS FLOODED AND IMPASSABLE."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-22T00:53Z",
+     "lon": -71.72,
+     "lat": 42.3,
+     "town": "Shrewsbury",
+     "kind": "FLASH FLOOD",
+     "text": "GOLD STREET WAS FLOODED WITH WATER RUSHING OVER THE ROAD."
+    },
+    {
+     "src": "LSR",
+     "t": "2016-10-22T00:55Z",
+     "lon": -71.81,
+     "lat": 42.27,
+     "town": "Worcester",
+     "kind": "FLASH FLOOD",
+     "text": "MLK BOULEVARD FLOODED UP TO THE UNDERPASS BRIDGE IN A LOW LYING AREA. MULTIPLE FLOODED BASEMENTS REPORTED."
+    }
+   ],
+   "locked": true
+  },
+  {
+   "id": "oct2017cold",
+   "set": "cold",
+   "date_local": "2017-10-24",
+   "t0": "2017-10-24T16:00Z",
+   "hours": 24,
+   "first_report_utc": "2017-10-25T00:05Z",
+   "last_report_utc": "2017-10-25T06:50Z",
+   "box_26986": [
+    166000,
+    878000,
+    186000,
+    898000
+   ],
+   "bbox_lonlat": [
+    -71.911,
+    42.152,
+    -71.67,
+    42.332
+   ],
+   "start": "2017-10-23",
+   "end": "2017-10-26",
+   "towns": [
+    "Grafton",
+    "Shrewsbury",
+    "South Shrewsbury",
+    "Summit",
+    "Worcester"
+   ],
+   "counts": {
+    "reports_in_box": 8,
+    "road_reports_in_box": 8,
+    "lsr": 6,
+    "stormevents": 2,
+    "reports_storm": 17
+   },
+   "era": "iem",
+   "reports": [
+    {
+     "src": "LSR",
+     "t": "2017-10-25T00:05Z",
+     "lon": -71.68,
+     "lat": 42.2,
+     "town": "Grafton",
+     "kind": "FLOOD",
+     "text": "HARDING STREET FLOODED."
+    },
+    {
+     "src": "LSR",
+     "t": "2017-10-25T00:23Z",
+     "lon": -71.72,
+     "lat": 42.3,
+     "town": "Shrewsbury",
+     "kind": "FLOOD",
+     "text": "ROUTE 9 AT SAYBROOK ROAD. SIGNIFICANT STREET FLOODING."
+    },
+    {
+     "src": "SE",
+     "t": "2017-10-25T00:23Z",
+     "lon": -71.7328,
+     "lat": 42.274,
+     "town": "South Shrewsbury",
+     "kind": "Flood",
+     "text": "State Route 9 at Saybrook Road in Shrewsbury was flooded.  Route 9 interchange with State Route 20...the off-ramp is flooded with cars trapped. SOUTH SHREWSBURY"
+    },
+    {
+     "src": "LSR",
+     "t": "2017-10-25T01:19Z",
+     "lon": -71.72,
+     "lat": 42.3,
+     "town": "Shrewsbury",
+     "kind": "FLOOD",
+     "text": "ROUTE 9 EASTBOUND AT ROUTE 20... OFF RAMP IS COMPLETELY FLOODED WITH CAR STUCK IN WATERS."
+    },
+    {
+     "src": "LSR",
+     "t": "2017-10-25T01:35Z",
+     "lon": -71.81,
+     "lat": 42.27,
+     "town": "Worcester",
+     "kind": "FLOOD",
+     "text": "NUMEROUS STREETS FLOODED...SEVER ST...HAMPDEN ST...FRUIT ST...PELHAM ST...MERRICK ST...HIGHLAND AT ROXBURY...ROUTE 20 AT GRAFTON...1 SECTION OF MILL ST...SOUTHBRIDGE AT SOUTHGATE UNDER BRIDGE...AND AUSTIN AT BELLEVUE"
+    },
+    {
+     "src": "SE",
+     "t": "2017-10-25T01:35Z",
+     "lon": -71.7888,
+     "lat": 42.3312,
+     "town": "Summit",
+     "kind": "Flood",
+     "text": "Numerous streets flooded in Worcester. These include Sever Street, Hampden Street, Fruit Street, Pelham Street, Merrick Street, Highland Street at Roxbury Street, U.S, Route 20 at Grafton Street, and Austin Street at Bellevue Street.  At 150 AM Southbridge Street was flooded and impassable. SUMMIT"
+    },
+    {
+     "src": "LSR",
+     "t": "2017-10-25T02:05Z",
+     "lon": -71.81,
+     "lat": 42.27,
+     "town": "Worcester",
+     "kind": "FLOOD",
+     "text": "STREET FLOODING REPORTED ON A SECTION OF WEST BOYLSTON STREET"
+    },
+    {
+     "src": "LSR",
+     "t": "2017-10-25T06:50Z",
+     "lon": -71.81,
+     "lat": 42.27,
+     "town": "Worcester",
+     "kind": "FLOOD",
+     "text": "SOUTHBRIDGE STREET FLOODED AND IMPASSABLE"
+    }
+   ],
+   "locked": false
+  },
+  {
+   "id": "oct2017bcold",
+   "set": "cold",
+   "date_local": "2017-10-30",
+   "t0": "2017-10-29T21:00Z",
+   "hours": 18,
+   "first_report_utc": "2017-10-30T05:46Z",
+   "last_report_utc": "2017-10-30T07:30Z",
+   "box_26986": [
+    193000,
+    875000,
+    213000,
+    895000
+   ],
+   "bbox_lonlat": [
+    -71.585,
+    42.125,
+    -71.342,
+    42.305
+   ],
+   "start": "2017-10-28",
+   "end": "2017-10-31",
+   "towns": [
+    "Medway",
+    "Natick",
+    "Southborough"
+   ],
+   "counts": {
+    "reports_in_box": 4,
+    "road_reports_in_box": 4,
+    "lsr": 4,
+    "stormevents": 0,
+    "reports_storm": 13
+   },
+   "era": "iem",
+   "reports": [
+    {
+     "src": "LSR",
+     "t": "2017-10-30T05:46Z",
+     "lon": -71.4,
+     "lat": 42.13,
+     "town": "Medway",
+     "kind": "FLOOD",
+     "text": "A section of Village Street was flooded."
+    },
+    {
+     "src": "LSR",
+     "t": "2017-10-30T05:54Z",
+     "lon": -71.35,
+     "lat": 42.28,
+     "town": "Natick",
+     "kind": "FLOOD",
+     "text": "Speen Street on ramp to Route 9 eastbound was flooded and impassable."
+    },
+    {
+     "src": "LSR",
+     "t": "2017-10-30T05:54Z",
+     "lon": -71.52,
+     "lat": 42.3,
+     "town": "Southborough",
+     "kind": "FLOOD",
+     "text": "Eastbound lanes of Route 9 flooded between Woodland Road and Breakneck Hill Road."
+    },
+    {
+     "src": "LSR",
+     "t": "2017-10-30T07:30Z",
+     "lon": -71.35,
+     "lat": 42.28,
+     "town": "Natick",
+     "kind": "FLOOD",
+     "text": "Route 9 Eastbound near the pumping station is flooded."
+    }
+   ],
+   "locked": false
+  },
+  {
+   "id": "jan2018cold",
+   "set": "cold",
+   "date_local": "2018-01-12",
+   "t0": "2018-01-12T13:00Z",
+   "hours": 36,
+   "first_report_utc": "2018-01-12T21:24Z",
+   "last_report_utc": "2018-01-13T11:29Z",
+   "box_26986": [
+    193000,
+    883000,
+    213000,
+    903000
+   ],
+   "bbox_lonlat": [
+    -71.585,
+    42.197,
+    -71.342,
+    42.377
+   ],
+   "start": "2018-01-11",
+   "end": "2018-01-15",
+   "towns": [
+    "Felchville",
+    "Hopkinton",
+    "Natick",
+    "Wayland"
+   ],
+   "counts": {
+    "reports_in_box": 5,
+    "road_reports_in_box": 3,
+    "lsr": 4,
+    "stormevents": 1,
+    "reports_storm": 17
+   },
+   "era": "iem",
+   "reports": [
+    {
+     "src": "LSR",
+     "t": "2018-01-12T21:24Z",
+     "lon": -71.37,
+     "lat": 42.37,
+     "town": "Wayland",
+     "kind": "FLOOD",
+     "text": "GLEZEN LANE NEAR BARLEY LANE SEVERAL INCHES OF WATER"
+    },
+    {
+     "src": "LSR",
+     "t": "2018-01-13T04:17Z",
+     "lon": -71.35,
+     "lat": 42.28,
+     "town": "Natick",
+     "kind": "FLOOD",
+     "text": "DARTMOUTH STREET FLOODED WITH 2 FEET OF WATER."
+    },
+    {
+     "src": "SE",
+     "t": "2018-01-13T04:17Z",
+     "lon": -71.3634,
+     "lat": 42.3076,
+     "town": "Felchville",
+     "kind": "Flood",
+     "text": "At 1117 PM EST, Dartmouth Street in Natick was flooded with two feet of water. FELCHVILLE"
+    },
+    {
+     "src": "LSR",
+     "t": "2018-01-13T10:48Z",
+     "lon": -71.56,
+     "lat": 42.2,
+     "town": "Hopkinton",
+     "kind": "HEAVY RAIN",
+     "text": "TRAINED SPOTTER"
+    },
+    {
+     "src": "LSR",
+     "t": "2018-01-13T11:29Z",
+     "lon": -71.56,
+     "lat": 42.2,
+     "town": "Hopkinton",
+     "kind": "HEAVY RAIN",
+     "text": "TRAINED SPOTTER"
+    }
+   ],
+   "locked": false
+  },
+  {
+   "id": "apr2018cold",
+   "set": "cold",
+   "date_local": "2018-04-16",
+   "t0": "2018-04-16T11:00Z",
+   "hours": 18,
+   "first_report_utc": "2018-04-16T19:33Z",
+   "last_report_utc": "2018-04-16T23:28Z",
+   "box_26986": [
+    175000,
+    889000,
+    195000,
+    909000
+   ],
+   "bbox_lonlat": [
+    -71.803,
+    42.251,
+    -71.561,
+    42.432
+   ],
+   "start": "2018-04-15",
+   "end": "2018-04-18",
+   "towns": [
+    "Cordaville",
+    "Shrewsbury",
+    "Sterling",
+    "Sterling Arpt",
+    "Turnpike",
+    "Westborough"
+   ],
+   "counts": {
+    "reports_in_box": 8,
+    "road_reports_in_box": 7,
+    "lsr": 5,
+    "stormevents": 3,
+    "reports_storm": 35
+   },
+   "era": "iem",
+   "reports": [
+    {
+     "src": "LSR",
+     "t": "2018-04-16T19:33Z",
+     "lon": -71.72,
+     "lat": 42.3,
+     "town": "Shrewsbury",
+     "kind": "FLOOD",
+     "text": "CAR STUCK IN FLOOD WATERS ON OAK STREET"
+    },
+    {
+     "src": "SE",
+     "t": "2018-04-16T19:33Z",
+     "lon": -71.747,
+     "lat": 42.263,
+     "town": "Turnpike",
+     "kind": "Flood",
+     "text": "At 2:33 PM EST, an amateur radio operator reported a car was trapped in flood waters on Oak Street in Shrewsbury. TURNPIKE"
+    },
+    {
+     "src": "LSR",
+     "t": "2018-04-16T20:02Z",
+     "lon": -71.72,
+     "lat": 42.3,
+     "town": "Shrewsbury",
+     "kind": "FLOOD",
+     "text": "ROUTE 9 WESTBOUND FLOODED AND IMPASSABLE"
+    },
+    {
+     "src": "LSR",
+     "t": "2018-04-16T20:35Z",
+     "lon": -71.62,
+     "lat": 42.27,
+     "town": "Westborough",
+     "kind": "FLOOD",
+     "text": "SECTIONS OF ROUTE 9 ARE FLOODED AND IMPASSABLE"
+    },
+    {
+     "src": "SE",
+     "t": "2018-04-16T20:35Z",
+     "lon": -71.5627,
+     "lat": 42.2913,
+     "town": "Cordaville",
+     "kind": "Flood",
+     "text": "At 3:35 PM EST, an amateur radio operator reported several sections of State Route 9 in Westborough were flooded and impassable. CORDAVILLE"
+    },
+    {
+     "src": "LSR",
+     "t": "2018-04-16T22:20Z",
+     "lon": -71.75,
+     "lat": 42.43,
+     "town": "Sterling",
+     "kind": "FLOOD",
+     "text": "GREENLAND STREET FLOODED AND IMPASSABLE"
+    },
+    {
+     "src": "SE",
+     "t": "2018-04-16T22:20Z",
+     "lon": -71.7847,
+     "lat": 42.4201,
+     "town": "Sterling Arpt",
+     "kind": "Flood",
+     "text": "At 5:20 PM EST, an amateur radio operator reported Greenland Street flooded and impassable. STERLING ARPT"
+    },
+    {
+     "src": "LSR",
+     "t": "2018-04-16T23:28Z",
+     "lon": -71.77,
+     "lat": 42.43,
+     "town": "Sterling",
+     "kind": "HEAVY RAIN",
+     "text": ""
+    }
+   ],
+   "locked": false
+  },
+  {
+   "id": "nov2018cold",
+   "set": "cold",
+   "date_local": "2018-11-03",
+   "t0": "2018-11-03T02:00Z",
+   "hours": 18,
+   "first_report_utc": "2018-11-03T10:22Z",
+   "last_report_utc": "2018-11-03T11:55Z",
+   "box_26986": [
+    190000,
+    852000,
+    210000,
+    872000
+   ],
+   "bbox_lonlat": [
+    -71.621,
+    41.918,
+    -71.379,
+    42.098
+   ],
+   "start": "2018-11-02",
+   "end": "2018-11-04",
+   "towns": [
+    "Blackstone",
+    "East Blackstone",
+    "Franklin"
+   ],
+   "counts": {
+    "reports_in_box": 5,
+    "road_reports_in_box": 5,
+    "lsr": 3,
+    "stormevents": 2,
+    "reports_storm": 26
+   },
+   "era": "iem",
+   "reports": [
+    {
+     "src": "LSR",
+     "t": "2018-11-03T10:22Z",
+     "lon": -71.54,
+     "lat": 42.02,
+     "town": "Blackstone",
+     "kind": "FLOOD",
+     "text": "MAIN STREET CLOSED DUE TO FLOODING. CAR TRAPPED IN FLOODWATERS ON MAIN STREET NEAR CVS PHARMACY."
+    },
+    {
+     "src": "SE",
+     "t": "2018-11-03T10:22Z",
+     "lon": -71.5328,
+     "lat": 42.0191,
+     "town": "East Blackstone",
+     "kind": "Flood",
+     "text": "In Blackstone, Main Street was closed due to flooding. A car was stuck in flood waters on Main Street near CVS Pharmacy. EAST BLACKSTONE"
+    },
+    {
+     "src": "LSR",
+     "t": "2018-11-03T10:48Z",
+     "lon": -71.54,
+     "lat": 42.02,
+     "town": "Blackstone",
+     "kind": "FLOOD",
+     "text": "CAR STUCK IN FLOOD WATERS ON MAIN STREET NEAR CVS"
+    },
+    {
+     "src": "LSR",
+     "t": "2018-11-03T11:55Z",
+     "lon": -71.39,
+     "lat": 42.09,
+     "town": "Franklin",
+     "kind": "FLOOD",
+     "text": "I-495 EXIT SOUTHBOUND RAMP TO KING STREET WAS COMPLETELY FLOODED UP TO CAR DOORS."
+    },
+    {
+     "src": "SE",
+     "t": "2018-11-03T11:55Z",
+     "lon": -71.4037,
+     "lat": 42.0655,
+     "town": "Franklin",
+     "kind": "Flood",
+     "text": "In Franklin, the I-495 exit southbound ramp to King Street was completely flooded and was reaching up to car doors. FRANKLIN"
+    }
+   ],
+   "locked": false
+  },
+  {
+   "id": "dec2020cold",
+   "set": "cold",
+   "date_local": "2020-12-25",
+   "t0": "2020-12-25T07:00Z",
+   "hours": 18,
+   "first_report_utc": "2020-12-25T15:49Z",
+   "last_report_utc": "2020-12-25T20:30Z",
+   "box_26986": [
+    158000,
+    860000,
+    178000,
+    880000
+   ],
+   "bbox_lonlat": [
+    -72.007,
+    41.989,
+    -71.766,
+    42.17
+   ],
+   "start": "2020-12-24",
+   "end": "2020-12-27",
+   "towns": [
+    "Manchaug",
+    "Oxford",
+    "Sutton",
+    "Texas"
+   ],
+   "counts": {
+    "reports_in_box": 4,
+    "road_reports_in_box": 4,
+    "lsr": 2,
+    "stormevents": 2,
+    "reports_storm": 7
+   },
+   "era": "aws",
+   "reports": [
+    {
+     "src": "LSR",
+     "t": "2020-12-25T15:49Z",
+     "lon": -71.87,
+     "lat": 42.12,
+     "town": "Oxford",
+     "kind": "FLOOD",
+     "text": "OXFORD PD POSTED VIDEO TO SOCIAL MEDIA OF MINOR STREET FLOODING NEAR RTE 20 EAST BEFORE RTE 56."
+    },
+    {
+     "src": "SE",
+     "t": "2020-12-25T15:49Z",
+     "lon": -71.8945,
+     "lat": 42.1677,
+     "town": "Texas",
+     "kind": "Flood",
+     "text": "Oxford Police Department posted video to social media showing minor street flooding on Route 20 eastbound before Route 56. TEXAS"
+    },
+    {
+     "src": "LSR",
+     "t": "2020-12-25T20:30Z",
+     "lon": -71.77,
+     "lat": 42.15,
+     "town": "Sutton",
+     "kind": "FLOOD",
+     "text": "IN THE AREA OF PUTNAM HILL ROAD_ 1 FOOT OF STREET FLOODING_ ROAD CLOSED."
+    },
+    {
+     "src": "SE",
+     "t": "2020-12-25T20:30Z",
+     "lon": -71.7677,
+     "lat": 42.115,
+     "town": "Manchaug",
+     "kind": "Flood",
+     "text": "In Sutton, one foot of street flooding was reported on Putnam Hill Road. MANCHAUG"
+    }
+   ],
+   "locked": false
+  },
+  {
+   "id": "apr2021cold",
+   "set": "cold",
+   "date_local": "2021-04-30",
+   "t0": "2021-04-30T01:00Z",
+   "hours": 18,
+   "first_report_utc": "2021-04-30T09:30Z",
+   "last_report_utc": "2021-04-30T12:40Z",
+   "box_26986": [
+    191000,
+    905000,
+    211000,
+    925000
+   ],
+   "bbox_lonlat": [
+    -71.609,
+    42.395,
+    -71.366,
+    42.575
+   ],
+   "start": "2021-04-29",
+   "end": "2021-05-01",
+   "towns": [
+    "1 Ese Maynard",
+    "1 N Hudson",
+    "1 Nw Hudson",
+    "1 Sw Acton",
+    "1 Wnw Carlisle",
+    "1 Wsw Littleton",
+    "2 S Harvard",
+    "3 Nnw Littleton"
+   ],
+   "counts": {
+    "reports_in_box": 14,
+    "road_reports_in_box": 14,
+    "lsr": 14,
+    "stormevents": 0,
+    "reports_storm": 37
+   },
+   "era": "aws",
+   "reports": [
+    {
+     "src": "LSR",
+     "t": "2021-04-30T09:30Z",
+     "lon": -71.58,
+     "lat": 42.56,
+     "town": "Ayer",
+     "kind": "HEAVY RAIN",
+     "text": "COCORAHS STATION MA-MD-192 AYER."
+    },
+    {
+     "src": "LSR",
+     "t": "2021-04-30T09:45Z",
+     "lon": -71.59,
+     "lat": 42.56,
+     "town": "Ayer",
+     "kind": "HEAVY RAIN",
+     "text": "COCORAHS STATION MA-MD-25 AYER 0.1 SW."
+    },
+    {
+     "src": "LSR",
+     "t": "2021-04-30T10:09Z",
+     "lon": -71.39,
+     "lat": 42.5,
+     "town": "3 Sw Carlisle",
+     "kind": "HEAVY RAIN",
+     "text": "COCORAHS STATION MA-MD-53 ACTON 4.0 ENE."
+    },
+    {
+     "src": "LSR",
+     "t": "2021-04-30T10:30Z",
+     "lon": -71.46,
+     "lat": 42.43,
+     "town": "Maynard",
+     "kind": "HEAVY RAIN",
+     "text": ""
+    },
+    {
+     "src": "LSR",
+     "t": "2021-04-30T10:55Z",
+     "lon": -71.5,
+     "lat": 42.57,
+     "town": "3 Nnw Littleton",
+     "kind": "HEAVY RAIN",
+     "text": "COCORAHS STATION MA-MD-104 LITTLETON 2.8 NNW."
+    },
+    {
+     "src": "LSR",
+     "t": "2021-04-30T11:00Z",
+     "lon": -71.57,
+     "lat": 42.4,
+     "town": "1 Nw Hudson",
+     "kind": "HEAVY RAIN",
+     "text": "COCORAHS STATION MA-MD-179 HUDSON 0.7 NW."
+    },
+    {
+     "src": "LSR",
+     "t": "2021-04-30T11:00Z",
+     "lon": -71.59,
+     "lat": 42.4,
+     "town": "1 Nw Hudson",
+     "kind": "HEAVY RAIN",
+     "text": "COCORAHS STATION MA-MD-115 HUDSON 1.4 NW."
+    },
+    {
+     "src": "LSR",
+     "t": "2021-04-30T11:00Z",
+     "lon": -71.56,
+     "lat": 42.41,
+     "town": "1 N Hudson",
+     "kind": "HEAVY RAIN",
+     "text": "COCORAHS STATION MA-MD-86 HUDSON 1.0 N."
+    },
+    {
+     "src": "LSR",
+     "t": "2021-04-30T11:00Z",
+     "lon": -71.44,
+     "lat": 42.42,
+     "town": "1 Ese Maynard",
+     "kind": "HEAVY RAIN",
+     "text": "COCORAHS STATION MA-MD-51 MAYNARD 0.7 ESE."
+    },
+    {
+     "src": "LSR",
+     "t": "2021-04-30T11:00Z",
+     "lon": -71.58,
+     "lat": 42.47,
+     "town": "2 S Harvard",
+     "kind": "HEAVY RAIN",
+     "text": "COCORAHS STATION MA-WR-55 HARVARD 2.1 S."
+    },
+    {
+     "src": "LSR",
+     "t": "2021-04-30T11:00Z",
+     "lon": -71.48,
+     "lat": 42.47,
+     "town": "1 Sw Acton",
+     "kind": "HEAVY RAIN",
+     "text": "COCORAHS STATION MA-MD-12 ACTON 1.3 SW."
+    },
+    {
+     "src": "LSR",
+     "t": "2021-04-30T11:00Z",
+     "lon": -71.47,
+     "lat": 42.48,
+     "town": "1 Sw Acton",
+     "kind": "HEAVY RAIN",
+     "text": "COCORAHS STATION MA-MD-166 ACTON 0.5 SW."
+    },
+    {
+     "src": "LSR",
+     "t": "2021-04-30T11:00Z",
+     "lon": -71.49,
+     "lat": 42.53,
+     "town": "1 Wsw Littleton",
+     "kind": "HEAVY RAIN",
+     "text": "COCORAHS STATION MA-MD-105 LITTLETON 0.9 WSW."
+    },
+    {
+     "src": "LSR",
+     "t": "2021-04-30T12:40Z",
+     "lon": -71.37,
+     "lat": 42.54,
+     "town": "1 Wnw Carlisle",
+     "kind": "HEAVY RAIN",
+     "text": ""
+    }
+   ],
+   "locked": false
+  },
+  {
+   "id": "nov2021cold",
+   "set": "cold",
+   "date_local": "2021-11-12",
+   "t0": "2021-11-12T11:00Z",
+   "hours": 18,
+   "first_report_utc": "2021-11-12T19:58Z",
+   "last_report_utc": "2021-11-12T20:26Z",
+   "box_26986": [
+    188000,
+    887000,
+    208000,
+    907000
+   ],
+   "bbox_lonlat": [
+    -71.645,
+    42.233,
+    -71.403,
+    42.413
+   ],
+   "start": "2021-11-11",
+   "end": "2021-11-14",
+   "towns": [
+    "1 E Framingham",
+    "2 S Bolton",
+    "Framingham",
+    "South Bolton"
+   ],
+   "counts": {
+    "reports_in_box": 4,
+    "road_reports_in_box": 4,
+    "lsr": 2,
+    "stormevents": 2,
+    "reports_storm": 4
+   },
+   "era": "aws",
+   "reports": [
+    {
+     "src": "LSR",
+     "t": "2021-11-12T19:58Z",
+     "lon": -71.6,
+     "lat": 42.41,
+     "town": "2 S Bolton",
+     "kind": "FLOOD",
+     "text": "REPORT FROM MPING: RIVER/CREEK OVERFLOWING; CROPLAND/YARD/BASEMENT FLOODING."
+    },
+    {
+     "src": "SE",
+     "t": "2021-11-12T19:58Z",
+     "lon": -71.6,
+     "lat": 42.41,
+     "town": "South Bolton",
+     "kind": "Flood",
+     "text": "In Bolton, there was a public report (via MPING) of a river/creek overflowing with cropland/yard/basement flooding. SOUTH BOLTON"
+    },
+    {
+     "src": "LSR",
+     "t": "2021-11-12T20:26Z",
+     "lon": -71.41,
+     "lat": 42.3,
+     "town": "1 E Framingham",
+     "kind": "FLOOD",
+     "text": "REPORT FROM MPING: RIVER/CREEK OVERFLOWING; CROPLAND/YARD/BASEMENT FLOODING."
+    },
+    {
+     "src": "SE",
+     "t": "2021-11-12T20:26Z",
+     "lon": -71.41,
+     "lat": 42.3,
+     "town": "Framingham",
+     "kind": "Flood",
+     "text": "In Framingham, there was a public report (via MPING)- location unspecified - of a river/creek overflowing with cropland/yard/basement flooding. FRAMINGHAM"
+    }
+   ],
+   "locked": false
+  }
+ ]
+}

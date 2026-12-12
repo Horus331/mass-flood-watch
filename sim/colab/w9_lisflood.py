@@ -152,7 +152,8 @@ def storm_cfg(sid):
     """STORMS entry, else the storm catalogue (docs/proto/obs/catalog.json: t0, hours) for the storms added there."""
     if sid in STORMS: return dict(STORMS[sid])
     cat = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'docs', 'proto', 'obs', 'catalog.json')
-    for e in json.load(open(cat))['events']:
+    cold = os.path.join(os.path.dirname(cat), 'catalog_cold.json')     # cold-season storms (docs/proto/coldseason/PREREG.md)
+    for e in json.load(open(cat))['events'] + (json.load(open(cold))['events'] if os.path.exists(cold) else []):
         if e['id'] == sid:
             return dict(t0=e['t0'], hours=int(e['hours']), frame_min=30,
                         title=f"{e.get('date_local', sid)} flash floods, {', '.join((e.get('towns') or [e.get('area', '')])[:3])} (catalogue {sid})")

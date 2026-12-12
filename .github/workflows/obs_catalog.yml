@@ -5,6 +5,8 @@ on:
       mode: {description: 'discover (all MA flood LSR + Storm Events rows) or fetch (obs for each storm in catalog.json)', default: 'discover'}
       years: {default: '2014-2026'}
       only: {description: 'fetch: comma-separated storm ids (empty = all)', default: ''}
+      catalog: {description: 'catalogue file (fetch)', default: 'docs/proto/obs/catalog.json'}
+      cold_frost: {description: 'also write the CFGI frost state into catalog_cold.json', type: boolean, default: false}
 permissions:
   contents: write
 jobs:
@@ -13,8 +15,10 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q requests
-      - run: python proto/obs_catalog.py ${{ inputs.mode }} --years ${{ inputs.years }} --only '${{ inputs.only }}' 2>&1 | tail -150
+      - run: pip install -q requests pyproj numpy
+      - run: python proto/obs_catalog.py ${{ inputs.mode }} --years ${{ inputs.years }} --only '${{ inputs.only }}' --catalog '${{ inputs.catalog }}' 2>&1 | tail -150
+      - if: inputs.cold_frost
+        run: python proto/coldseason.py frost
       - run: |
           git config user.name 'github-actions'; git config user.email 'actions@github.com'
           git add docs/proto/obs && git commit -qm "storm catalogue: ${{ inputs.mode }}" || echo nothing
