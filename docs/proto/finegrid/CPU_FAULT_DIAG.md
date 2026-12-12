@@ -88,3 +88,19 @@ grid**; the W1 lake at 2 m came from that. The reset counter run (`fg_W1_2m_bare
 whether the extra water entered through the unbooked negative-depth reset. Next, as fixed above: a separate note proposing a CFL value for
 fine-grid CPU runs, checked on M1 (whose CPU runs were clean and must not change) before any use. Until then the CPU runs at ≤ 2 m in W1,
 L1 and L2 stay not valid; nothing live or scored changes.
+
+## Next step, written 12 Dec 2026 (02:30 ET) before any run: is CFL 0.35 safe for the clean boxes, and does it fix 1 m too?
+
+Two runs on the CPU build, identical to their reference except `LF_CFL=0.35`:
+
+| Run | Reference (CFL 0.7) | Why |
+|---|---|---|
+| `fg_M1_2m_bi_cfl35` | `fg_M1_2m_bi` (buildings + inlets; clean, Qerror ≈ 0) | a box with no fault must not change |
+| `fg_W1_1m_bi2_cfl35` | `fg_W1_1m_bi2` (buildings + inlets; Qerror −244 m³/s) | the 1 m working grid in the faulty box |
+
+Reading, fixed now:
+- M1: same segments at P ≥ 0.5 and median |Δd| on wet road points ≤ 1 cm → CFL 0.35 does not move a clean run;
+- W1 1 m: last-interval |Qerror| below 10 % of 244 m³/s → the 1 m CPU runs carried the same fault;
+- both → proposed to Mo: fine-grid CPU runs use CFL 0.35, and the W1/L1/L2 fine-grid results that rested on CPU runs (the W1 2 vs 1 m
+  verdict of 9 Dec, the L1/L2 2 m numbers) are redone once under their own frozen rules. Nothing is redone or changed before his yes.
+- M1 moves → CFL 0.35 is not neutral; no proposal; next: a note on the depth threshold instead.
