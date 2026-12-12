@@ -1680,7 +1680,15 @@ def main():
             from pyproj import Transformer
             tg_ = Transformer.from_crs(4326, 26986, always_xy=True); gp_ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'docs', 'proto', 'obs', f'gauges_{STORM}.json')
             gl_ = [g for g in (json.load(open(gp_))['gauges'] if os.path.exists(gp_) else []) if x0 <= tg_.transform(g['lon'], g['lat'])[0] < x1 and y0 <= tg_.transform(g['lon'], g['lat'])[1] < y1]
-            INFLOW = lf_inflow.build_inflows(BOX, RES, I['Z'], I['chan'], S['t0'], S['hours'], gl_, log=log)
+            GE_ = None
+            if os.environ.get('LF_INFLOW_SCOPE', 'gauges') == 'edge':   # opt-in (docs/proto/inflow/PREREG.md): every river entering the box, not only gauged ones
+                from huggingface_hub import hf_hub_download as hfd_
+                D_ = np.load(hfd_(REPO, 'data/channels30/channels30.npz', repo_type='dataset', token=TOK))
+                M_ = json.load(open(hfd_(REPO, 'data/channels30/channels30_meta.json', repo_type='dataset', token=TOK)))
+                GE_ = lf_inflow.grid_entries(D_['area'], D_['chan'], M_['box'], M_['res_m'], BOX, float(os.environ.get('LF_INFLOW_MIN_KM2', '10')))
+                log(f'LF_INFLOW_SCOPE=edge: {len(GE_)} rivers enter the box (channel grid, >= {os.environ.get("LF_INFLOW_MIN_KM2", "10")} km2): '
+                    + ', '.join(f"{g['edge']} {g['up_km2_grid']:.0f}" for g in GE_[:12]))
+            INFLOW = lf_inflow.build_inflows(BOX, RES, I['Z'], I['chan'], S['t0'], S['hours'], gl_, log=log, extra=GE_)
             if INFLOW['n']:
                 with open(f'{wd}/run.bci', 'a') as f_: f_.write('\n'.join(INFLOW['bci_lines']) + '\n')
                 open(f'{wd}/run.bdy', 'w').write(INFLOW['bdy']); extra.append('bdyfile run.bdy')

@@ -1,0 +1,48 @@
+# River inflow at the box edge: pre-registration (written 12 Dec 2026, before any run of this test)
+
+## Why
+- Every scored and live box is a closed 20 x 20 km square: rain that falls upstream of the box never arrives. A river that enters the box
+  carries none of its upstream water (`sim/colab/w9_lisflood.py`: "inflows: none"). This was tried only in Vermont (`vermont_jul2023/`)
+  and never in District 3 (IMPROVE_20.md item 9).
+- The model's river rises are low on 22 of 24 storms (`parity/BIAS_BY_STORM.md`). From the existing runs' `score.json` files
+  (baseline runs only, read before this test, no candidate exists yet): median modelled / observed rise 0.34 over 72 gauge-storms; by
+  drainage area < 30 km2 0.04, 30-100 km2 0.33, 100-300 km2 0.44, > 300 km2 0.67. Gauge basins reach outside their box (aug2021 box:
+  64-81 % of the basin inside).
+- Honest prior, written now: most missed road sites are on small streets where the water comes out of the drainage system
+  (`district/MISSES.md`), so I expect the road gain to be small. The test is cheap (50 CPU runs) and closes the question either way.
+
+## What changes (candidate arm `inflow`)
+`LF_INFLOW=usgs LF_INFLOW_SCOPE=edge LF_INFLOW_DONOR=external LF_INFLOW_MIN_KM2=10`, everything else as live.
+- `LF_INFLOW_SCOPE=edge` (new, `sim/colab/lf_inflow.py grid_entries`): every river that enters the box with at least 10 km2 upstream,
+  found on the state channel grid (channels30, NHDPlus HR areas), not only the rivers above a scored gauge. Its NHDPlus V2 catchment comes
+  from NLDI (the candidate whose basin area is closest to the grid area, within a factor 2; otherwise the entry is skipped and logged).
+- Discharge: the existing `lf_inflow` donor rule (largest gauge upstream, else the first gauge downstream on the main stem; USGS 15-min
+  discharge times the area ratio). `LF_INFLOW_DONOR=external`: never a gauge inside the box that the run is scored on.
+- Point sources 3 cells inside the edge on the channel, as in Vermont.
+
+**This arm uses observed river flow, so it is an upper bound, not a forecast.** It cannot go live as it is.
+
+## Runs (`proto/turing/plans/inflow_v1.json`, made by `proto/turing/inflow_plan.py make`)
+- Base arm = live settings (20 m, CN x 0.88, AMC II, 2 mm/h, LF_PARITY=1, T2 terrain, LF_PHASE=1, depth from rain onset), on the same
+  catalogue boxes, hours and pinned commit as the candidate. Both arms on Turing's CPU (`run_inlets.slurm`), so they are paired.
+- Storms: development sep2023, aug2021 (reported only); decision set held-out 23 (PROTOCOL v2). Locked storms are never run.
+
+## Decision (all on held-out 23)
+1. **Roads (decides):** PROTOCOL v2 §5a, k = 1, with `python proto/inlets_eval.py --dir docs/proto/inflow/inflow_v1` (run prefix `inf1`
+   read as the candidate). All five conditions must hold.
+2. **Gauges (reported, does not decide):** `python proto/inflow_gauges.py`: median modelled / observed rise and median |ln| per arm, by
+   drainage area, and coverage (entries found, entries with a donor, upstream km2 fed).
+
+## What a result means
+- **§5a pass:** a forecast version is worth building. Stage B (its own pre-registration, before any run): the same entries, with flow from
+  the National Water Model instead of gauges; it must pass §5a too before anything goes live.
+- **§5a fail:** river inflow does not improve the road ranking even with observed flow, so no forecast version is built for roads. Nothing
+  changes live. The gauge readout is still reported (it says how much of the low river rise is the closed box).
+
+## Execution (fixed now)
+- Base arms (indices 0-24) and the two development inflow runs (25-26) go first. The development inflow runs are a smoke test: they are
+  read only for whether sources were built (log line "LF_INFLOW_SCOPE=edge: N rivers enter the box" and the sources count). No setting may
+  change after them; only a code error that stops sources being built may be fixed (then noted here, before the held-out inflow runs).
+- Held-out inflow runs (27-49) go after the smoke test.
+- A held-out inflow run whose inflow step fails on web errors (log "LF_INFLOW failed") is re-run once with a new id; if it fails again it
+  is scored as it is (no inflow), which counts against the candidate.

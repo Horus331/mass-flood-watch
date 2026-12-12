@@ -189,7 +189,47 @@ def project(tf, coords):
     a = np.asarray(coords, float)[:, :2]; x, y = tf.transform(a[:, 0], a[:, 1]); return list(zip(x, y))
 
 
-def build_inflows(BOX, RES, Z, chan, t0, hours, gauges, log=print, env=os.environ):
+def grid_entries(area, chan, gbox, gres, box, min_km2=10.0, band=10):
+    """LF_INFLOW_SCOPE=edge: every river that ENTERS the box, from the state-wide channel grid (channels30: chan, area = NHDPlus HR
+    upstream km2), not only the rivers above a scored gauge.  Pure numpy/scipy, no web.
+    The channel cells within `band` grid cells of the box edge (both sides) are grouped (8-connected); a group that has cells outside and
+    inside the box is a crossing.  Upstream area grows downstream, so the crossing is an ENTRY when the largest area inside the box is at
+    least the largest area outside (a_in >= a_out); a river leaving the box has a_out > a_in.  Entries with a_out < min_km2 are dropped, and
+    a second crossing of the same river (a_out within 10 % and within 1.5 km) is dropped.  Returns [dict(x, y, edge, up_km2_grid, cand)]
+    with x, y on the edge line and cand = up to 3 (x, y) points just outside the edge on the river (for the NHDPlus V2 comid lookup)."""
+    from scipy import ndimage
+    sx0, sy0, sx1, sy1 = gbox; x0, y0, x1, y1 = box; H, W = area.shape
+    c0 = max(int((x0 - sx0) // gres) - band - 1, 0); c1 = min(int(np.ceil((x1 - sx0) / gres)) + band + 1, W)
+    r0 = max(int((sy1 - y1) // gres) - band - 1, 0); r1 = min(int(np.ceil((sy1 - y0) / gres)) + band + 1, H)
+    A = np.asarray(area[r0:r1, c0:c1], np.float32); C = np.asarray(chan[r0:r1, c0:c1]).astype(bool) & (A > 0)
+    xc = sx0 + (np.arange(c0, c1) + 0.5) * gres; yc = sy1 - (np.arange(r0, r1) + 0.5) * gres
+    X, Y = np.meshgrid(xc, yc)
+    inside = (X > x0) & (X < x1) & (Y > y0) & (Y < y1)
+    dist = np.where(inside, np.minimum.reduce([X - x0, x1 - X, Y - y0, y1 - Y]),          # distance to the box edge (m), both sides
+                    np.maximum.reduce([x0 - X, X - x1, y0 - Y, Y - y1]))
+    near = C & (np.abs(dist) <= band * gres)
+    lab, n = ndimage.label(near, structure=np.ones((3, 3), bool))
+    out = []
+    for k in range(1, n + 1):
+        m = lab == k; mi, mo = m & inside, m & ~inside
+        if not mi.any() or not mo.any(): continue
+        a_in, a_out = float(A[mi].max()), float(A[mo].max())
+        if a_out < min_km2 or a_in < a_out: continue
+        ro, co = np.nonzero(mo); j = np.argsort(np.abs(dist[ro, co]))
+        xo, yo = X[ro[j[0]], co[j[0]]], Y[ro[j[0]], co[j[0]]]
+        d = {'W': x0 - xo, 'E': xo - x1, 'S': y0 - yo, 'N': yo - y1}; edge = max(d, key=d.get)
+        xe, ye = (x0 if edge == 'W' else x1 if edge == 'E' else min(max(xo, x0), x1), y0 if edge == 'S' else y1 if edge == 'N' else min(max(yo, y0), y1))
+        big = np.argsort(-A[ro, co])[:3]       # the river itself (largest area) just outside the edge, not a side ditch
+        cand = [(float(X[ro[i], co[i]]), float(Y[ro[i], co[i]])) for i in big]
+        out.append(dict(x=int(round(float(xe))), y=int(round(float(ye))), edge=edge, up_km2_grid=round(a_out, 2), a_in_km2_grid=round(a_in, 2), cand=cand))
+    out.sort(key=lambda e: -e['up_km2_grid']); keep = []
+    for e in out:
+        if any(abs(e['up_km2_grid'] - k['up_km2_grid']) <= 0.1 * k['up_km2_grid'] and math.hypot(e['x'] - k['x'], e['y'] - k['y']) <= 1500 for k in keep): continue
+        keep.append(e)
+    return keep
+
+
+def build_inflows(BOX, RES, Z, chan, t0, hours, gauges, log=print, env=os.environ, extra=None):
     """gauges: [{site, name, lon, lat, drain_mi2}] in the box (the scored ones).  Returns dict(report, bci_lines, bdy, n)."""
     import pandas as pd
     from pyproj import Transformer
@@ -233,7 +273,29 @@ def build_inflows(BOX, RES, Z, chan, t0, hours, gauges, log=print, env=os.enviro
         if c in seen: continue
         seen.add(c); E.append(dict(comid=c, x=int(round(float(x))), y=int(round(float(y))), edge=edge))
     log(f'inflow: {len(E)} flowline crossings of the box edge')
+    for g in (extra or []):      # LF_INFLOW_SCOPE=edge: rivers entering the box from the channel grid (grid_entries), comid by NLDI position
+        best = None
+        for (x, y) in g['cand']:
+            try:
+                lon, lat = Transformer.from_crs(26986, 4326, always_xy=True).transform(x, y)
+                P = nldi('comid/position', dict(coords=f'POINT({lon:.6f} {lat:.6f})'))
+                c = str(P['features'][0]['properties'].get('comid') or P['features'][0]['properties'].get('identifier'))
+            except Exception as ex: log(f"  NLDI position ({x:.0f}, {y:.0f}): {repr(ex)[:100]}"); continue
+            if c in seen: best = None; break
+            try:
+                B = nldi(f'comid/{c}/basin', dict(simplified='false'))
+                R = [(project(tf, o), [project(tf, h) for h in hs]) for f in B['features'] for o, hs in poly_rings(f['geometry'])]
+                tot, ins = poly_area_in_box(R, BOX)
+            except Exception as ex: log(f'  NLDI basin comid {c}: {repr(ex)[:100]}'); continue
+            err = abs(math.log(max(tot, 1e-3) / g['up_km2_grid']))
+            if best is None or err < best[0]: best = (err, c, tot, ins, R)
+        if best is None or best[0] > math.log(2.0):
+            log(f"inflow: grid entry {g['edge']} ({g['x']}, {g['y']}) {g['up_km2_grid']} km2: no matching NHDPlus V2 catchment, skipped"); continue
+        _, c, tot, ins, R = best; seen.add(c)
+        E.append(dict(comid=c, x=g['x'], y=g['y'], edge=g['edge'], src='grid', up_km2_grid=g['up_km2_grid'], up_km2=round(tot, 2), up_in_box_km2=round(ins, 2), _R=R))
+    log(f'inflow: {len(E)} entries after the grid scan (LF_INFLOW_SCOPE={env.get("LF_INFLOW_SCOPE", "gauges")})')
     for e in E:
+        if '_R' in e: continue           # grid entry: basin already fetched
         try:
             B = nldi(f"comid/{e['comid']}/basin", dict(simplified='false'))
             R = [(project(tf, o), [project(tf, h) for h in hs]) for f in B['features'] for o, hs in poly_rings(f['geometry'])]
@@ -301,7 +363,18 @@ def selftest():
     r, c = source_cell(435.0, 1000.0, 'N', Z, ch, box, 20.0); assert (r, c) == (3, 22), (r, c)
     t = bdy_text([('IN00', np.array([0, 900.0]), np.array([0.5, 1.25]))]).split('\n')
     assert t[1] == 'IN00' and t[2] == '2 seconds' and t[3] == '0.50000 0' and t[4] == '1.25000 900'
-    print('lf_inflow selftest OK: clip area, holes, point-in-polygon, edge entries, source cell, .bdy format')
+    # grid_entries: a river entering from the west (area 50 -> 60 km2 eastward), a river leaving to the east (80 -> 90), a small entering
+    # stream (5 km2, below min) and a river running in and out along the north edge twice (one entry kept)
+    gb = (0.0, 0.0, 3000.0, 3000.0); A = np.zeros((100, 100), np.float32); Ch = np.zeros(A.shape, bool)
+    A[50, :] = np.linspace(50, 60, 100); Ch[50, :] = True                      # W -> E through the box (box = cols/rows 30..69 at 30 m)
+    A[20, 25:100] = 5.0; Ch[20, 25:100] = True                                 # small, enters from the W edge... rows 20 is outside (north of box)
+    A[60, 60:100] = np.linspace(80, 90, 40); Ch[60, 60:100] = True             # leaves through the E edge
+    A[40, 20:45] = np.linspace(12, 13, 25); Ch[40, 20:45] = True               # enters from the W edge (rows 30..69 are inside)
+    A[75, 20:45] = np.linspace(12, 13, 25); Ch[75, 20:45] = True               # row 75 is south of the box: never crosses an edge
+    G = grid_entries(A, Ch, gb, 30.0, (900.0, 900.0, 2100.0, 2100.0), min_km2=10.0, band=5)
+    assert [(g['edge'], round(g['up_km2_grid'])) for g in G] == [('W', 53), ('W', 12)], G
+    assert G[0]['x'] == 900 and G[0]['y'] == 1485 and len(G[0]['cand']) == 3 and all(c[0] < 900 for c in G[0]['cand']), G
+    print('lf_inflow selftest OK: clip area, holes, point-in-polygon, edge entries, source cell, .bdy format, grid entries')
 
 
 if __name__ == '__main__':
