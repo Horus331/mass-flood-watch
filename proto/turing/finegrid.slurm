@@ -109,6 +109,7 @@ case "${STEP:-}" in
     for N in ${NAMES//,/ }; do
       W=$HOME/scratch/segsplit2/$N; mkdir -p $W
       [ -f $W/pt_frames.npz ] && [ "${REDO:-0}" != 1 ] && echo "reusing $W" || PROTO_PTFRAMES=1 PROTO_FRAME_PNG=0 python proto/prototype.py --run-dir $LF_WORK/run_${STORM}_proto_${N}/out --storm $STORM --out $W | tail -3 || true
+      [ -f results/$N/hmax_cm.npz ] || [ -f $W/hmax_cm.npz ] || python proto/parity_pack.py $LF_WORK/run_${STORM}_proto_${N}/out $W || true
       python proto/segsplit_v2_dev.py --rerun $W --orig results/$N --out results/$D/$N.json --label $N || true
     done
     bash proto/turing/publish.sh $D || true ;;

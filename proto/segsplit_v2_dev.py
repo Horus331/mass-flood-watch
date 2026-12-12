@@ -62,7 +62,9 @@ def main():
                 p_close_max_abs_diff=float(np.abs(pc(props) - pc(props_o)).max()))
     chk3['pass'] = chk3['closed_counts_identical'] and chk3['p_close_max_abs_diff'] < 1e-6
     # v1 (live): peak total depth per road point from the original run's hmax_cm.npz
-    hm = np.load(os.path.join(a.orig, 'hmax_cm.npz'))['hmax_cm'].astype(float)
+    hp = os.path.join(a.orig, 'hmax_cm.npz')
+    if not os.path.exists(hp): hp = os.path.join(a.rerun, 'hmax_cm.npz')    # runs kept slim: parity_pack of the same solver output, written by finegrid STEP=segsplit2
+    hm = np.load(hp)['hmax_cm'].astype(float)
     hpt = hm[np.asarray(P['r']), np.asarray(P['c'])] if hm.shape == tuple(int(round(v)) for v in ((box[3] - box[1]) / summ['resolution_m'], (box[2] - box[0]) / summ['resolution_m'])) else None
     if hpt is None: raise SystemExit('hmax grid does not match the box grid')
     pieces1, attach1, side1 = CA.split_setup(S, P, closed_any, hpt)

@@ -6,7 +6,7 @@
 #SBATCH -J lf_negh
 #SBATCH -p short
 #SBATCH -c 8
-#SBATCH --mem=16G
+#SBATCH --mem=64G
 #SBATCH -t 01:00:00
 #SBATCH -o build_negh_%j.log
 set -eo pipefail
