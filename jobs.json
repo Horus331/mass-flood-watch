@@ -41542,6 +41542,20 @@
    "after": [
     "fg_W1_2m_barec_negh"
    ]
+  },
+  {
+   "id": "diag_segsplit2_negh",
+   "kind": "diag",
+   "env": {
+    "JOBS": "2775307,2775310",
+    "LOGS": "finegrid_2775307.out,build_negh_2775310.log",
+    "TAIL": "120"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": []
   }
  ],
  "cancel": [
