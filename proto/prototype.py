@@ -698,6 +698,11 @@ def run(run_dir, out, segments, crossings, reports, facilities, repeat_csv, top=
         k0 = rc_info.get('start_k') if (RESC and rc_info) else None
         base = DC[k0][Q['r'], Q['c']].astype(np.float32) if k0 is not None else 0.0
         for k in range(len(DC)): seg_t[k] = np.round(seg_top2(n, Q['seg'], np.maximum(DC[k][Q['r'], Q['c']].astype(np.float32) - base - dzc, 0))).astype(np.uint16)
+        if os.environ.get('PROTO_PTFRAMES', '0') == '1':   # segment split v2 development (docs/proto/network/SEGSPLIT_PREREG_V2.md): the per-point storm-added
+            ev = np.nonzero((seg_t >= 30).any(axis=0))[0]; m_ = np.isin(Q['seg'], ev)   # depth behind series d, for points on segments closed at any snapshot
+            dep_ = np.stack([np.round(np.maximum(DC[k][Q['r'], Q['c']].astype(np.float32) - base - dzc, 0))[m_] for k in range(len(DC))]).astype(np.uint16)
+            np.savez_compressed(os.path.join(out, 'pt_frames.npz'), x=np.asarray(Q['x'])[m_], y=np.asarray(Q['y'])[m_], seg=np.asarray(Q['seg'])[m_].astype(np.int32),
+                                dep_cm=dep_, hours=np.asarray(FRM['hours'], float), k_points=np.int32(_k))
         os.makedirs(os.path.join(out, 'frames'), exist_ok=True)
         for k in (range(len(DC)) if os.environ.get('PROTO_FRAME_PNG', '1') == '1' else ()): depth_png(os.path.join(out, 'frames', f'f{k:03d}.png'), np.where(WM, 0, DC[k]).astype(np.float32) / 100.0 if WM is not None else DC[k].astype(np.float32) / 100.0)
 

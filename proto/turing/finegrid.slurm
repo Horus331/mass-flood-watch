@@ -16,7 +16,7 @@
 #SBATCH -o finegrid_%j.out
 set -eo pipefail
 source proto/turing/env.sh
-[[ "${STEP:-}" = depthobs || ( "${STEP:-}" = raincheck && "${BOXES:-}" =~ ^[A-Za-z0-9_]{1,40}$ ) || "${BOXES:-}" =~ ^(L1|L2|W1|M1)(,(L1|L2|W1|M1))*$ ]] || { echo "BOXES must be a comma list of L1, L2, W1, M1"; exit 2; }
+[[ "${STEP:-}" = depthobs || ( ( "${STEP:-}" = raincheck || "${STEP:-}" = segsplit2 ) && "${BOXES:-}" =~ ^[A-Za-z0-9_]{1,40}$ ) || "${BOXES:-}" =~ ^(L1|L2|W1|M1)(,(L1|L2|W1|M1))*$ ]] || { echo "BOXES must be a comma list of L1, L2, W1, M1"; exit 2; }
 [[ "${STORM:-}" =~ ^[a-z0-9]+$ ]] || { echo "STORM required"; exit 2; }
 [[ "${STEP:-}" != inflows || "${COARSE:-}" =~ ^[A-Za-z0-9_]+$ ]] || { echo "COARSE required for inflows"; exit 2; }
 FG=$HOME/scratch/finegrid; mkdir -p $FG results/finegrid
@@ -102,5 +102,15 @@ case "${STEP:-}" in
     D=winexport${TAG:+_$TAG}; mkdir -p results/$D
     for N in ${NAMES//,/ }; do python proto/window_export.py --storm $STORM --run $N --win $WIN --utc $UTC ${SAVEINT:+--saveint $SAVEINT} --out results/$D/$N.npz || true; done
     bash proto/turing/publish.sh $D || true ;;
-  *) echo "STEP must be inflows, readout, depthobs, diag05, sinkcheck, bldcheck, blddiag, p2check, raincheck, shot, replay or winexport"; exit 2 ;;
+  segsplit2) # segment split v2 (docs/proto/network/SEGSPLIT_PREREG_V2.md; reporting only): prototype post step again into its own folder with the
+             # per-point depth (PROTO_PTFRAMES=1; the job env carries the run's own post settings), then whole / v1 / v2 access and the 4 checks
+    [[ "${NAMES:-}" =~ ^[A-Za-z0-9_]+(,[A-Za-z0-9_]+)*$ ]] || { echo "NAMES: comma list of runs of one storm"; exit 2; }
+    D=segsplit2${TAG:+_$TAG}; mkdir -p results/$D
+    for N in ${NAMES//,/ }; do
+      W=$HOME/scratch/segsplit2/$N; mkdir -p $W
+      [ -f $W/pt_frames.npz ] && [ "${REDO:-0}" != 1 ] && echo "reusing $W" || PROTO_PTFRAMES=1 PROTO_FRAME_PNG=0 python proto/prototype.py --run-dir $LF_WORK/run_${STORM}_proto_${N}/out --storm $STORM --out $W | tail -3 || true
+      python proto/segsplit_v2_dev.py --rerun $W --orig results/$N --out results/$D/$N.json --label $N || true
+    done
+    bash proto/turing/publish.sh $D || true ;;
+  *) echo "STEP must be inflows, readout, depthobs, diag05, sinkcheck, bldcheck, blddiag, p2check, raincheck, shot, replay, winexport or segsplit2"; exit 2 ;;
 esac

@@ -202,16 +202,17 @@ def piece_of(q, dry):
     return None
 
 
-def build_split_v2(net, cl, dry, attach_pos):
+def build_split_v2(net, cl, dry, attach_pos, tot):
     """Copy of the network where each closed segment s is replaced by its dry intervals dry[s] (list of (a, b) m); a neighbour j that
     touches s at position attach_pos[s][j] links to the interval holding that position (none if it lies on a stretch).  Two closed
-    neighbours link piece to piece.  -> (network, {(s, i): node})."""
+    neighbours link piece to piece.  tot[s] = geometric length (m) the positions are measured on; a piece takes that share of t0.
+    -> (network, {(s, i): node})."""
     import copy
     N = copy.copy(net); t0 = list(net.t0); a, b = list(net.a), list(net.b); piece = {}; closed = set(int(x) for x in cl)
     for s in cl:
-        tot = max((iv[1] for iv in dry[s]), default=0.0) or 1.0
+        L = float(tot[s]) if tot[s] > 0 else 1.0
         for i, (q0, q1) in enumerate(dry[s]):
-            if q1 > q0: piece[(s, i)] = len(t0); t0.append(net.t0[s] * (q1 - q0) / max(net.len_m[s], tot))
+            if q1 > q0: piece[(s, i)] = len(t0); t0.append(net.t0[s] * (q1 - q0) / L)
     for s in cl:
         for j, q in attach_pos[s].items():
             i = piece_of(q, dry[s])
@@ -236,6 +237,6 @@ def selftest_v2():
     assert piece_of(30, [(0.0, 5.0), (25.0, 55.0)]) == 1 and piece_of(10, [(0.0, 5.0), (25.0, 55.0)]) is None
     class Net: pass
     n = Net(); n.n = 3; n.t0 = np.array([1.0, 1.0, 1.0]); n.len_m = np.array([100.0, 100.0, 100.0]); n.a = np.array([0, 1, 1, 2]); n.b = np.array([1, 0, 2, 1])
-    N, pc = build_split_v2(n, [1], {1: [(0.0, 40.0), (60.0, 100.0)]}, {1: {0: 0.0, 2: 100.0}})
+    N, pc = build_split_v2(n, [1], {1: [(0.0, 40.0), (60.0, 100.0)]}, {1: {0: 0.0, 2: 100.0}}, {1: 100.0})
     assert N.n == 5 and set(pc) == {(1, 0), (1, 1)} and abs(N.t0[3] - 0.4) < 1e-9
     print('segsplit v2 selftest ok')
