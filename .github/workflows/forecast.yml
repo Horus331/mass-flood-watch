@@ -226,6 +226,7 @@ jobs:
         env:
           PROTO_RES_CONSISTENT: '1'   # closure depth = water above what was on the road when the rain began (CHANGE_2026-11-05.md)
           PROTO_RC_START_H: rain
+          PROTO_PTFRAMES: '1'         # per-point depth on closed roads -> the map's impassable stretches (segment split v2, live 12 Dec 2026)
           # per-frame depth PNGs (793 at 5 min) are only a fallback for the map pack, which reads frames_cm.npz from the issue cycle's run;
           # the other members skip them (13 Nov 2026: the closure step took 45-75 min per member, most of it writing these images)
           PROTO_FRAME_PNG: ${{ matrix.b.init == needs.gate.outputs.init && !matrix.b.band && '1' || '0' }}
@@ -304,6 +305,7 @@ jobs:
               RD=""; [ -f $dir/run_out/frames_cm.npz ] && RD="--run-dir $(realpath $dir/run_out) --flow"   # continuous depth + flow when the frames came along
               python docs/site/build_data.py --run $key --src $(realpath $dir) $RD || python docs/site/build_data.py --run $key --src $(realpath $dir) || continue
               python proto/build_network.py $key || true      # the model's road network in the box (street layout, AADT in the road panel)
+              if [ -f $dir/pt_frames.npz ]; then python proto/cascade.py stretches $key $dir/pt_frames.npz || true; fi   # impassable stretches (split v2)
               if [ -n "$KOFN" ]; then python proto/forecast_kofn.py pack --kofn kofn.json --key $key --box $box; fi
               RUNS="$RUNS --run $key=$(realpath $dir)"
             done < viewers.txt

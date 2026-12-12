@@ -2,6 +2,17 @@
 
 Newest first. Model changes, live-system changes and evaluation results that change what the site says.
 
+## 2026-12-12
+- Map look: the quiet map theme with violet rain is now the default (`?theme=classic` and `?rain=warm` keep the old look); the forecast
+  rain bars follow the rain colour.
+- Segment split v2 live (Mo: yes, after the test page): a closed road is cut only where it is under 30 cm or more of storm-added water at
+  that moment (road points ≥ 30 cm, runs < 20 m apart joined, padded 5 m; `docs/proto/network/SEGSPLIT_PREREG_V2.md`); its dry pieces
+  stay in the road network. The map draws exactly those stretches in red (`stretches.json` per replay pack) instead of the old 30 cm
+  pieces; packs without the file keep the old pieces. `proto/cascade.py` uses v2 by default (`CASCADE_SPLIT=v1` for the old split).
+  Sept 2023 District peak on Turing: 77,335 residents lose timely access (v1: 80,024), 2,645 cut off (v1: 4,159); red road length at the
+  peak 0.9 km (old pieces 2.3 km). The forecast and the Turing shadow run write the stretches each cycle; the other replays get theirs
+  from Turing (`finegrid` STEP=stretches).
+
 ## 2026-11-14
 - C2 storm-drain sink on built-up road cells (25 mm/h): held-out test on 23 storms, **not adopted** (`docs/proto/drains/C2_ROADS.md`). Live forecast unchanged.
 - 13 Nov storm results: `docs/proto/prospective/storm_2026-11-13_results.md` (forecast and radar replay both 0 closures; HRRR ~35 % low).

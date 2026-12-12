@@ -16,7 +16,7 @@
 #SBATCH -o finegrid_%j.out
 set -eo pipefail
 source proto/turing/env.sh
-[[ "${STEP:-}" = depthobs || ( ( "${STEP:-}" = raincheck || "${STEP:-}" = segsplit2 || "${STEP:-}" = segdiff || "${STEP:-}" = cascadev2 || "${STEP:-}" = envcheck ) && "${BOXES:-}" =~ ^[A-Za-z0-9_]{1,40}$ ) || "${BOXES:-}" =~ ^(L1|L2|W1|M1)(,(L1|L2|W1|M1))*$ ]] || { echo "BOXES must be a comma list of L1, L2, W1, M1"; exit 2; }
+[[ "${STEP:-}" = depthobs || ( ( "${STEP:-}" = raincheck || "${STEP:-}" = segsplit2 || "${STEP:-}" = segdiff || "${STEP:-}" = cascadev2 || "${STEP:-}" = envcheck || "${STEP:-}" = stretches ) && "${BOXES:-}" =~ ^[A-Za-z0-9_]{1,40}$ ) || "${BOXES:-}" =~ ^(L1|L2|W1|M1)(,(L1|L2|W1|M1))*$ ]] || { echo "BOXES must be a comma list of L1, L2, W1, M1"; exit 2; }
 [[ "${STORM:-}" =~ ^[a-z0-9]+$ ]] || { echo "STORM required"; exit 2; }
 [[ "${STEP:-}" != inflows || "${COARSE:-}" =~ ^[A-Za-z0-9_]+$ ]] || { echo "COARSE required for inflows"; exit 2; }
 FG=$HOME/scratch/finegrid; mkdir -p $FG results/finegrid
@@ -136,9 +136,24 @@ case "${STEP:-}" in
       cp $W/cascade.json $W/stretches.json $W/stretches_m.json $W/pt_frames.npz results/$D/$N/ || true
     done
     bash proto/turing/publish.sh $D || true ;;
+  stretches) # 12 Dec 2026, segment split v2 live (Mo: yes): the map's impassable stretches for a published 5-min replay pack. Post step of the
+             # pack's own run again with the per-point depth (PROTO_PTFRAMES=1; give the run's own post settings, e.g. PROTO_RES_CONSISTENT=1
+             # PROTO_RC_START_H=rain as in its repack), then proto/cascade.py stretches on the pack docs/site/data/<SITE>/ (SITE = NAME without
+             # site_ / _t2 / _5m) -> results/stretches_<TAG>/<SITE>/stretches.json (copied into the pack from there). Computed here on Turing,
+             # where the packs' depths were made (the projection differs slightly elsewhere: docs/proto/turing/envcheck_gap/).
+    [[ "${NAMES:-}" =~ ^[A-Za-z0-9_]+(,[A-Za-z0-9_]+)*$ ]] || { echo "NAMES: comma list of runs of one storm"; exit 2; }
+    D=stretches${TAG:+_$TAG}; mkdir -p results/$D
+    for N in ${NAMES//,/ }; do
+      SITE=${N#site_}; SITE=${SITE%_t2}; SITE=${SITE%_5m}
+      [ -f docs/site/data/$SITE/meta.json ] || { echo "no pack docs/site/data/$SITE"; continue; }
+      W=$HOME/scratch/ptframes/$N; mkdir -p $W results/$D/$SITE
+      [ -f $W/pt_frames.npz ] && [ "${REDO:-0}" != 1 ] && echo "reusing $W" || PROTO_PTFRAMES=1 PROTO_FRAME_PNG=0 python proto/prototype.py --run-dir $LF_WORK/run_${STORM}_proto_${N}/out --storm $STORM --out $W | tail -3 || true
+      python proto/cascade.py stretches $SITE $W/pt_frames.npz results/$D/$SITE/stretches.json 2>&1 | tail -2 | tee results/$D/$SITE/log.txt || true
+    done
+    bash proto/turing/publish.sh $D || true ;;
   envcheck)  # 12 Dec 2026, Sept 2023 access gap: the same code on the same published inputs, on Turing (compare with a run elsewhere); reporting only
     D=envcheck${TAG:+_$TAG}; mkdir -p results/$D
     python proto/envcheck.py --out results/$D/turing.json | tail -5 || true
     bash proto/turing/publish.sh $D || true ;;
-  *) echo "STEP must be inflows, readout, depthobs, diag05, sinkcheck, bldcheck, blddiag, p2check, raincheck, shot, replay, winexport segsplit2, segdiff, cascadev2 or envcheck"; exit 2 ;;
+  *) echo "STEP must be inflows, readout, depthobs, diag05, sinkcheck, bldcheck, blddiag, p2check, raincheck, shot, replay, winexport segsplit2, segdiff, cascadev2, envcheck or stretches"; exit 2 ;;
 esac

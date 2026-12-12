@@ -2,6 +2,7 @@
 
     python proto/cascade.py pack <site key> [<site key> ...]   # from the public replay packs docs/site/data/<key>/ -> docs/site/data/<key>/cascade.json
     python proto/cascade.py outdir <prototype --out folder>     # from a prototype.py output (segments.geojson 'd' + summary.json) -> <out>/cascade.json
+    python proto/cascade.py stretches <site key> <pt_frames.npz> [<out.json>]   # map layer only: the v2 impassable stretches of a replay pack
     python proto/cascade.py --selftest                          # offline, synthetic ladder network
 
 Write-up: docs/proto/cascade/CASCADE.md.  Nothing here changes p_close or any prototype / resilience output.  proto/prototype.py calls
@@ -249,7 +250,7 @@ def cascade(D, hours, frames, box, S=None, facilities=FACILITIES, crossings=CROS
     # v2 (docs/proto/network/SEGSPLIT_PREREG_V2.md): per snapshot, the stretch is the road points with >= 30 cm of storm-added depth at that
     # snapshot (ptf = the per-point depth behind series d, prototype.py PROTO_PTFRAMES=1), runs < 20 m apart joined, padded 5 m. Chosen with
     # split='v2' or CASCADE_SPLIT=v2; falls back to v1 / whole segment without ptf.
-    V2 = None; split = split or os.environ.get('CASCADE_SPLIT', 'v1')
+    V2 = None; split = split or os.environ.get('CASCADE_SPLIT', 'v2')   # v2 live 12 Dec 2026 (Mo: yes); v1 / whole with CASCADE_SPLIT
     if split == 'v2' and ptf is not None and nb:
         if np.shape(ptf['dep_cm'])[0] != T: print(f'cascade: per-point depth has {np.shape(ptf["dep_cm"])[0]} snapshots, series {T}; v2 off')
         else: V2 = v2_setup(S, P, D, inbox, ptf)
@@ -476,6 +477,34 @@ def pack_ptframes(key, fr):
     return Z
 
 
+def sub_ptframes(Z, fr):
+    """Per-point depth at the cascade frames (a 5-min pack's pt_frames has every frame; the cascade reads every 6th)."""
+    if Z is None: return None
+    if Z['dep_cm'].shape[0] != len(fr):
+        if Z['dep_cm'].shape[0] <= max(fr): print(f"cascade: pt_frames has {Z['dep_cm'].shape[0]} snapshots, pack frames up to {max(fr)}; v2 off"); return None
+        Z = dict(Z, dep_cm=Z['dep_cm'][np.asarray(fr)])
+    return Z
+
+
+def stretches_only(key, ptf_path, out=None, S=None):
+    """Map layer of segment split v2 for a replay pack, without the access step: per cascade frame, the closed segments (d >= 30 cm, as in
+    cascade()) and their impassable stretches from the per-point depth (prototype.py PROTO_PTFRAMES=1 on the pack's run) -> stretches.json."""
+    S = S or json.load(open(SEGMENTS)); fr, h, D, box, meta = load_pack(key, S['n'])
+    ptf = sub_ptframes(load_ptframes(ptf_path), fr)
+    if ptf is None: print('cascade stretches: no usable pt_frames for', key); return None
+    mt = dict(box=box, res_m=20.0, shape=[int(round((box[3] - box[1]) / 20.0)), int(round((box[2] - box[0]) / 20.0))])
+    P = IM.road_points(S, mt); inbox = np.bincount(P['seg'], minlength=S['n'])[:S['n']] > 0
+    D = D.copy(); D[:, ~inbox] = 0; V2 = v2_setup(S, P, D, inbox, ptf); log = {}; n_cl = n_whole = 0
+    for k in range(len(fr)):
+        mult, _ = RS.speed_mult(D[k].astype(float), CLOSE_CM); cl = np.nonzero(inbox & ~np.isfinite(mult))[0]
+        stl, _ = v2_stretches(V2, k, cl); log[k] = stl; n_cl += len(cl)
+        n_whole += sum(1 for s_ in cl if stl[int(s_)] == [(0.0, round(V2['tot'].get(int(s_), 0.0), 1))])
+    g = stretches_geo(S, log, fr, V2['V'], V2['C'])
+    g['check'] = dict(closed_segment_snapshots=n_cl, whole_segment_fallback=n_whole, frames=len(fr), made=time.strftime('%Y-%m-%d %H:%M'))
+    out = out or os.path.join(SITE, key, 'stretches.json'); json.dump(g, open(out, 'w'), separators=(',', ':'))
+    print(f'wrote {out}: {len(g["seg"])} stretches; {n_cl} closed segment-snapshots, {n_whole} drawn whole (no wet point)'); return g
+
+
 def from_pack(key, S=None):
     S = S or json.load(open(SEGMENTS)); fr, h, D, box, meta = load_pack(key, S['n'])
     res = cascade(D, h, fr, box, S, label=key, hmax=pack_hmax(key, meta), ptf=pack_ptframes(key, fr)); v2 = res.pop('_v2', None); res.update(run=key, storm_start=meta.get('storm_start'), viewer_frame_min=meta.get('frame_min'),
@@ -527,8 +556,9 @@ def selftest():
 
 
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0]); ap.add_argument('cmd', nargs='?', choices=['pack', 'outdir']); ap.add_argument('args', nargs='*')
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0]); ap.add_argument('cmd', nargs='?', choices=['pack', 'outdir', 'stretches']); ap.add_argument('args', nargs='*')
     ap.add_argument('--selftest', action='store_true'); a = ap.parse_args()
     if a.selftest: sys.exit(0 if selftest() else 1)
     S = json.load(open(SEGMENTS))
+    if a.cmd == 'stretches': sys.exit(0 if stretches_only(a.args[0], a.args[1], a.args[2] if len(a.args) > 2 else None, S) is not None else 1)
     for x in a.args: (from_pack if a.cmd == 'pack' else from_outdir)(x, S)

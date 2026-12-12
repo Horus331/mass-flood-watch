@@ -233,9 +233,9 @@
   var flowRGB = { hi: [0.216, 0.278, 0.31], dk: 0.2 }; // flow lines: blue-grey #37474F on light maps, pale on dark and satellite
   var IMPSEG = null; // segment ids that have pieces
   var IMP = null; // pieces.json: ~40 m pieces with the frames when 30 cm or more covers the piece (impassable stretch)
-  // segment split v2 (12 Dec 2026, Mo: yes; test page first): stretches.json = the impassable stretches per snapshot, the same ones the
-  // access step removes (proto/cascade.py CASCADE_SPLIT=v2). Read on the test page only until Mo has seen it; drawn red in place of w30.
-  var STR = null, STRTEST = /next\.html$/.test(location.pathname);
+  // segment split v2 (live 12 Dec 2026, Mo: yes after the test page): stretches.json = the impassable stretches per snapshot, the same ones
+  // the access step removes (proto/cascade.py, split v2). Drawn red in place of the w30 pieces; packs without it keep the pieces.
+  var STR = null;
   var NETP = {}; // segment id -> { a: AADT veh/day, l: length m, c: class } from network.json
   var segs = [], segById = {}, ready = false, popup = null, hover = null, refs = null, rain = null, flowInfo = null, cascade = null;
   var nWet = 0, nClosedNow = 0, sparkRange = [0, 1], rtip = null, rtipId = null, rtipLL = null;
@@ -2401,7 +2401,7 @@
       jobs.push(needP);
     }
     var later = [];   // map speed plan: the rain, water-flow and terrain pictures load after the map opens (not needed for the first frame)
-    if (!WION && STRTEST) later.push(getJson(base + 'stretches.json').then(function (x) { if (x && x.seg && x.iv) { STR = x; impSig = ''; impUpdate(); } }).catch(function () { STR = null; }));
+    if (!WION) later.push(getJson(base + 'stretches.json').then(function (x) { if (x && x.seg && x.iv) { STR = x; impSig = ''; impUpdate(); } }).catch(function () { STR = null; }));
     if (!WION) jobs.push(Promise.all([getJson(base + 'roads.json'), getJson(base + 'pieces.json').then(function (p) { if (p && p.w30) { IMP = p; IMPSEG = {}; p.seg.forEach(function (sid) { IMPSEG[sid] = 1; }); } return null; }).catch(function () { return null; })]).then(function (a) {
       // road state on whole segments (the unit that is closed); pieces.json is no longer drawn
       return new Promise(function (res) { whenStyle(function () { addRoads(a[0]); progress(); res(); }); });
@@ -3499,9 +3499,11 @@
     if (!IMP || !map || !map.getSource('imp')) return;
     var sig = '', by = {};
     var gate = meta && meta.spin_k0 != null && t < meta.spin_k0; // start-up water (spinup): nothing drawn before 5 mm of rain, as on the segments
+    var strOn = {};   // v2: closed segments with a stretch now; a closed segment without one (between snapshots) keeps its w30 pieces
+    if (STR && !gate) for (var j0 = 0; j0 < STR.seg.length; j0++) { var s0 = segById[STR.seg[j0]]; if (s0 && s0.cl && inIv(STR.iv[j0])) strOn[STR.seg[j0]] = 1; }
     if (!gate) for (var i = 0; i < IMP.seg.length; i++) {
       var sg = segById[IMP.seg[i]]; if (!sg || sg.v < 3) continue;     // only roads the segment state counts as wet now (start-up ponds stay off)
-      var k = !STR && IMP.w30 && IMP.w30[i] && sg.cl && inIv(IMP.w30[i]) ? 3 : IMP.w15 ? (IMP.w15[i] && inIv(IMP.w15[i]) ? 2 : IMP.w[i] && inIv(IMP.w[i]) ? 1 : 0)
+      var k = !strOn[IMP.seg[i]] && IMP.w30 && IMP.w30[i] && sg.cl && inIv(IMP.w30[i]) ? 3 : IMP.w15 ? (IMP.w15[i] && inIv(IMP.w15[i]) ? 2 : IMP.w[i] && inIv(IMP.w[i]) ? 1 : 0)
         : IMP.w && IMP.w[i] && inIv(IMP.w[i]) ? (sg.v >= 15 ? 2 : 1) : 0;   // older packs have no w15: the segment's own state sets at risk
       if (!k) continue; sig += i + ':' + k + ',';
       var key = IMP.seg[i] + '_' + k; (by[key] = by[key] || []).push(IMP.lines[i]);

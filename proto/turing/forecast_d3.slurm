@@ -59,7 +59,7 @@ if [ "$STAGE" = solve ]; then   # GPU: the solver only; never a non-zero exit (t
 fi
 if [ "$STAGE" = post ] && [ ! -f $R/SOLVED ]; then echo "member $J: no solve ($( [ -f $R/FAILED ] && echo failed || echo missing))"; [ -f $R/FAILED ] || { echo "finish=$(now)" >> $R/times; touch $R/FAILED; }
 elif python sim/colab/w9_lisflood.py > $R/w9.txt 2>&1 && [ -f $OUT/meta.json ] && echo "post_w9=$(now)" >> $R/times && \
-     python -m cProfile -o $R/proto.prof proto/prototype.py --run-dir $OUT --out $R/proto --storm forecast > $R/proto.txt 2>&1; then   # fix 4 (LATENCY_D3.md): profile the post
+     PROTO_PTFRAMES=1 python -m cProfile -o $R/proto.prof proto/prototype.py --run-dir $OUT --out $R/proto --storm forecast > $R/proto.txt 2>&1; then   # fix 4 (LATENCY_D3.md): profile the post
   python -c "import pstats,sys;pstats.Stats(sys.argv[1]).sort_stats('cumulative').print_stats(30)" $R/proto.prof > $R/proto_prof.txt 2>&1 || true
   cp $OUT/meta.json $R/proto/flood_meta.json; echo "$OUT" > $R/OUTDIR; rm -rf $LF_WORK/run_forecast_$NAME/results; echo "finish=$(now)" >> $R/times; touch $R/DONE
 else
@@ -112,6 +112,7 @@ flock -u 8
 git fetch -q "$(git remote get-url --push origin)" main && git show FETCH_HEAD:docs/site/data/forecast_status.json > docs/site/data/forecast_status.json || true
 python docs/site/build_data.py --run $PFX --src $DIR --run-dir $RD --frame-min 5 --budget-mb 400   # shadow map: 5-min frames, 80 m overview + 20 m tiles, no flow; all image sheets go to the frames branch below
 python proto/forecast_kofn.py pack --kofn $P/kofn.json --key $PFX --box b1
+[ -f $DIR/pt_frames.npz ] && { python proto/cascade.py stretches $PFX $DIR/pt_frames.npz || true; }   # impassable stretches (segment split v2, live 12 Dec 2026)
 # image sheets -> branch frames-$PFX (one commit, replaced every cycle; raw.githubusercontent.com), main keeps the JSON (tools/frames_push.sh)
 if ! GIT_AUTHOR_NAME="Mohab Eldokla" GIT_AUTHOR_EMAIL="Horus331@users.noreply.github.com" bash tools/frames_push.sh frames-$PFX $(echo $CYCLE | tr -dc 0-9 | cut -c1-10) docs/site/data/$PFX; then
   echo "frames push failed: this cycle keeps the 80 m overview on main, without the 20 m tiles (Pages size)"
