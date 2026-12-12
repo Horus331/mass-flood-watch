@@ -48124,6 +48124,18 @@
     "partition": "short",
     "time": "00:30:00"
    }
+  },
+  {
+   "id": "inf1_base_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/inflow_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   }
   }
  ],
  "cancel": [
@@ -48381,7 +48393,9 @@
   "run_t2_sep2018m_milford",
   "run_t2_sep2021_worcester",
   "run_t2_sep2022_webster",
-  "run_t2_worcester_aug2021"
+  "run_t2_worcester_aug2021",
+  "inf1_smoke",
+  "inf1_smoke_collect"
  ],
  "auto_d3": true
 }
