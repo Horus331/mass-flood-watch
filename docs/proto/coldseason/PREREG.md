@@ -54,3 +54,8 @@ Frozen arm (S2): judged only if at least 3 held-out storms are frozen; otherwise
 ## If it passes
 Live: forecast.yml picks the ground setting from the date and the live CFGI. Changelog entry and a note on the site's method page.
 If it fails: reported as failed, nothing changes, and the result says which check failed.
+
+## Execution notes (12 Dec 17:15Z, before any result)
+- Gauge ratio inputs come from each run's `score.json` (proto/score.py). A gauge counts when its observed rise is at least 0.05 m. A modelled rise below 0.01 m is set to 0.01 m, so the log stays finite.
+- Road sites for check 3: `LABELS.md` (28 sites, built before any run finished). Check 3 is scored with `score_v2` through `score_plan` on Turing (plan `proto/turing/plans/coldseason_v1.json`).
+- Rule step: `python proto/coldseason.py rule` (development storms only).

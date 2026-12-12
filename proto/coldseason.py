@@ -204,6 +204,29 @@ def labels(a):
     print('not placed:', miss)
 
 
+def _gauges(storm, s):
+    """(site, obs rise, modelled rise) for one storm and setting, from the published run_storm score.json (rise floor 0.01 m)."""
+    f = os.path.join(ROOT, f'docs/proto/turing/cold{s.lower()}_{storm}/score.json')
+    if not os.path.exists(f): return None
+    return [(g['site'], g['obs_rise_m'], max(g['model_rise_m'] or 0, 0.01)) for g in json.load(open(f)).get('gauges', [])
+            if g.get('obs_rise_m') and g['obs_rise_m'] >= 0.05 and g.get('model_rise_m') is not None]
+
+
+def rule(a):
+    """Development step: median |ln(mod/obs rise)| per setting over apr2018cold + nov2018cold gauges -> the non-frozen arm of rule R."""
+    dev = ['apr2018cold', 'nov2018cold']; out = {}
+    for s in ('S0', 'S1', 'S3', 'S2'):
+        G = [g for st in dev for g in (_gauges(st, s) or [])]
+        miss = [st for st in dev if _gauges(st, s) is None]
+        lr = [abs(math.log(m / o)) for _, o, m in G]
+        out[s] = dict(n=len(G), missing_runs=miss, median_abs_ln=round(float(np.median(lr)), 3) if lr else None,
+                      median_ratio=round(float(np.median([m / o for _, o, m in G])), 3) if G else None,
+                      gauges=[dict(storm=st, site=g[0], obs=g[1], mod=g[2]) for st in dev for g in (_gauges(st, s) or [])])
+        print(s, {k: v for k, v in out[s].items() if k != 'gauges'})
+    print(json.dumps(out, indent=1) if a.out == '-' else '')
+    return out
+
+
 def jobs(a):
     C = json.load(open(a.catalog))['events']; out = []
     for e in C:
@@ -220,6 +243,6 @@ def jobs(a):
 
 
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['catalog', 'frost', 'jobs', 'labels']); ap.add_argument('--out', default=OUT)
+    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['catalog', 'frost', 'jobs', 'labels', 'rule']); ap.add_argument('--out', default=OUT)
     ap.add_argument('--catalog', default=OUT); ap.add_argument('--only', default=''); a = ap.parse_args()
-    dict(catalog=catalog, frost=frost, jobs=jobs, labels=labels)[a.cmd](a)
+    dict(catalog=catalog, frost=frost, jobs=jobs, labels=labels, rule=rule)[a.cmd](a)
