@@ -21,3 +21,9 @@ t0 = 8 h before the first report in the box; 18 h window (24 h or 36 h when repo
 Dropped by the rules: 30 Apr 2021 (its reports are CoCoRaHS rain totals, not floods), 12 Nov 2021 (no road report), 4 Feb 2022 (box centred in Ludlow / Wilbraham, outside District 3), 10 Jan 2024 (2 reports).
 Next: gauges, MRMS check and CFGI frost state per storm (`obs_catalog.yml` fetch with `catalog_cold.json`), then road labels for the
 roads check (the reports are kept in `catalog_cold.json` with their text; geocoding as in LABELS_EXPANSION.md).
+
+## Gauges and frost (fetched 12 Dec 2026, obs_catalog.yml run 48998470939, before any model run)
+- Every storm has at least one USGS gauge in its box: 16 gauge-storms (`gauges_<id>.json`).
+- CFGI on the day before t0 (KORH): **frozen** for mar2014cold (101) and jan2018cold (164); thawed for all others (dec2020cold 17).
+  Only 2 held-out storms are frozen, so under PREREG.md the frozen arm S2 is reported, not judged; the frozen storms are scored with the
+  rest for checks 1-3 under rule R as written (R uses S2 on frozen days).
