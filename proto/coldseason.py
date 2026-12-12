@@ -293,6 +293,10 @@ def jobs(a):
         for s, env in SETTINGS.items():
             name = f"cold{s.lower()}v2_{e['id']}"   # v2 ids below: the first batch (12 Dec 16:50Z) lacked T2 / LF_PHASE and was cancelled
             E = dict(BASE, NAME=name, STORM=e['id'], BOX=','.join(str(v) for v in e['box_26986']), HOURS=str(e['hours'])); E.update(env)
+            if a.cpu:   # one CPU request (solver + post): same physics as the GPU build under LF_PARITY=1 (docs/proto/parity/PARITY.md)
+                out.append(dict(id=name + '_cpu', kind='run_storm', env=dict(E, LF_FORCE_CPU='1'), after=[],
+                                sbatch=dict(partition='long', ntasks='16', time='12:00:00', mem='96G')))
+                continue
             # GPU solve, then CPU post after it (docs/proto/turing/QUEUE.md: no GPU left idle during post-processing)
             out.append(dict(id=name + '_solve', kind='run_storm', env=dict(E, STAGE='solve'), after=[],
                             sbatch=dict(partition='short', gres='gpu:1', constraint='A100|H100|H200', time='03:00:00', mem='96G')))
@@ -303,5 +307,5 @@ def jobs(a):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['catalog', 'frost', 'jobs', 'labels', 'rule', 'heldout', 'quiet']); ap.add_argument('--out', default=OUT)
-    ap.add_argument('--catalog', default=OUT); ap.add_argument('--only', default=''); ap.add_argument('--arm', default='S0', choices=['S0', 'S1', 'S2', 'S3']); ap.add_argument('--jobs-out', default=''); a = ap.parse_args()
+    ap.add_argument('--catalog', default=OUT); ap.add_argument('--only', default=''); ap.add_argument('--arm', default='S0', choices=['S0', 'S1', 'S2', 'S3']); ap.add_argument('--jobs-out', default=''); ap.add_argument('--cpu', action='store_true'); a = ap.parse_args()
     dict(catalog=catalog, frost=frost, jobs=jobs, labels=labels, rule=rule, heldout=heldout, quiet=quiet)[a.cmd](a)
