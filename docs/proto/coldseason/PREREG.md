@@ -68,3 +68,7 @@ If it fails: reported as failed, nothing changes, and the result says which chec
 - 12 Dec 18:05Z, before any result: the rule step (`python proto/coldseason.py rule`) picks the lowest median |ln| of S0, S1, S3 on the
   two development storms; an exact tie keeps S0 (the live setting). It writes dev_gauges.json and prints the line "non-frozen arm: Sx",
   which RESULT.md quotes.
+- 12 Dec 18:52Z, before any result: no GPU had started any of the 64 v2 requests in 90 min, so each still-pending solve/post pair was
+  cancelled and resent as one CPU request on Turing's long partition (`coldseason.py jobs --cpu`, LF_FORCE_CPU=1, 16 cores). Run names
+  stay cold<s>v2_<storm>, so plan coldseason_v2.json is unchanged. LF_PARITY=1 gives the CPU and GPU solvers the same physics and time
+  step (docs/proto/parity/PARITY.md); all 32 runs use the same solver, so the arms stay comparable.
