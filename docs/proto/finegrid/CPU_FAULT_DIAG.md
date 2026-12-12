@@ -53,3 +53,24 @@ By the reading fixed above: **not threading**; the water appears deterministical
 before any run): the time step and depth-threshold handling at small cells, starting from the unbooked reset of negative depths in the
 CPU depth update (`iterateq.cpp` UpdateH) and the boundary outflow at 2 m. Until explained, CPU runs at ≤ 2 m in W1, L1 and L2 stay not valid;
 M1 and all 5 m CPU runs remain clean.
+
+## Next step, written 12 Dec 2026 (00:40 ET) before any run: time step vs depth reset
+
+Source facts (read-only, `tools/lisflood_src/iterateq.cpp` UpdateH): each floodplain cell gets `h += Tstep·(net face flux)/dA`, then
+`if (h < 0) h = 0` with no entry in the mass account. Any step whose outgoing fluxes exceed the water in a cell therefore creates the
+missing water silently, and the mass file shows it only as Qerror. Whether that happens often enough here depends on the time step.
+
+Two diagnostics on the same inputs and settings as `fg_W1_2m_barec` (W1, 2 m, bare ground, CPU, 16 threads):
+
+| Run | Change | What it shows |
+|---|---|---|
+| `fg_W1_2m_barec_cfl35` | `LF_CFL=0.35` (default 0.7) | whether the water creation depends on the time step |
+| `fg_W1_2m_barec_negh` | opt-in counter build: the volume added by the negative-depth reset (Σ −h·dA) written per mass interval, as `LF_PATCH_SINK_COUNT` does for the sink; production builds untouched | how much water the reset adds |
+
+Reading, fixed now:
+- reset volume per interval within 10 % of |Qerror|·interval from hour 6 on → the reset is where the water comes from;
+- `cfl35` last-interval |Qerror| below 10 % of 159.9 m³/s and closures within ±2 of the GPU bare 2 m run (4) → the CPU time step is too
+  long for this grid; next note proposes a CFL setting for fine-grid CPU runs, tested on M1 (must stay unchanged) before any use;
+- both → the instability shows up through the reset; the time-step fix is the remedy, the counter the check;
+- neither → the reset and the time step are ruled out; next: the boundary outflow at 2 m (separate note).
+Reporting only; no live setting, frozen rule or scored result changes. P4 stays not frozen.
