@@ -60494,7 +60494,7 @@
    "finished": "2026-12-12T09:18:05Z"
   },
   "fcd3_forecast_d3_2026121118_post": {
-   "status": "running",
+   "status": "failed",
    "slurm_id": "2774300",
    "kind": "forecast_d3",
    "env": {
@@ -60518,12 +60518,17 @@
    "at": "2026-12-11T20:10:42Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "FAILED",
     "tasks": 8,
     "done": 7,
-    "failed": 0,
+    "failed": 1,
     "elapsed": "02:12:08"
-   }
+   },
+   "finished": "2026-12-12T11:19:07Z",
+   "log_checked": true,
+   "why": [
+    "log: logs/fcd3_forecast_d3_2026121118_post.txt"
+   ]
   },
   "winexport_L1_pair": {
    "status": "completed",
@@ -60645,9 +60650,9 @@
    "slurm": {
     "state": "RUNNING",
     "tasks": 8,
-    "done": 0,
+    "done": 7,
     "failed": 0,
-    "elapsed": "01:37:38"
+    "elapsed": "01:52:13"
    }
   },
   "segsplit2_dev_sep2023": {
@@ -61175,7 +61180,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "03:31:28"
+    "elapsed": "04:01:35"
    }
   },
   "diag_cpufault_mass_cfl35b": {
@@ -61538,7 +61543,7 @@
     "tasks": 8,
     "done": 0,
     "failed": 0,
-    "elapsed": "01:00:16"
+    "elapsed": "01:30:23"
    }
   },
   "segsplit2_trace_sep2023": {
@@ -61578,6 +61583,6 @@
    "finished": "2026-12-12T08:47:44Z"
   }
  },
- "updated": "2026-12-12T10:49:01Z",
+ "updated": "2026-12-12T11:19:08Z",
  "paused": false
 }
