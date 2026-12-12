@@ -228,6 +228,41 @@ def rule(a):
     return out
 
 
+HELD = ['mar2014cold', 'oct2014cold', 'oct2017cold', 'oct2017bcold', 'jan2018cold', 'dec2020cold']
+
+
+def heldout(a):
+    """Checks 1-2 on the held-out storms, for the rule written in docs/proto/coldseason/RESULT.md (refuses to run before it exists).
+    R per storm: S2 on CFGI-frozen storms, else the non-frozen arm chosen on the development storms. Storm-block bootstrap, 10000 draws."""
+    res = os.path.join(ROOT, 'docs/proto/coldseason/RESULT.md')
+    if not os.path.exists(res): raise SystemExit('RESULT.md with the rule must be committed first')
+    m = re.search(r'non-frozen arm:\s*(S[013])', open(res).read())
+    if not m: raise SystemExit('RESULT.md does not name the non-frozen arm')
+    arm = m.group(1); C = {e['id']: e for e in json.load(open(a.catalog))['events']}
+    per = {}
+    for st in HELD:
+        frozen = (C[st].get('frost') or {}).get('state') == 'frozen'
+        R = _gauges(st, 'S2' if frozen else arm); S0 = _gauges(st, 'S0')
+        if R is None or S0 is None: per[st] = dict(missing=True); continue
+        d0 = {g[0]: g for g in S0}; rows = [(d0[g[0]], g) for g in R if g[0] in d0]
+        per[st] = dict(frozen=frozen, arm='S2' if frozen else arm,
+                       pairs=[dict(site=r[0], obs=r[1], s0=b[2], r=r[2], ln_s0=abs(math.log(b[2] / b[1])), ln_r=abs(math.log(r[2] / r[1]))) for b, r in rows])
+    use = [st for st in HELD if per[st].get('pairs')]
+    def stat(sts):
+        P = [p for st in sts for p in per[st]['pairs']]
+        return float(np.median([p['ln_s0'] for p in P]) - np.median([p['ln_r'] for p in P])), float(np.median([p['r'] / p['obs'] for p in P]))
+    d, ratio = stat(use); rng = np.random.default_rng(20261212); B = []
+    for _ in range(10000):
+        smp = list(rng.choice(use, len(use)))
+        if any(per[s]['pairs'] for s in smp): B.append(stat(smp)[0])
+    lo = float(np.percentile(B, 2.5))
+    out = dict(arm=arm, storms=use, n_pairs=sum(len(per[s]['pairs']) for s in use), improvement_median_abs_ln=round(d, 3), boot_p2_5=round(lo, 3),
+               check1_pass=bool(d >= 0.25 and lo > 0), R_median_ratio=round(ratio, 3), check2_pass=bool(0.67 <= ratio <= 1.5),
+               frozen_storms=[s for s in use if per[s]['frozen']], per_storm=per)
+    json.dump(out, open(os.path.join(ROOT, 'docs/proto/coldseason/heldout_gauges.json'), 'w'), indent=1)
+    print({k: v for k, v in out.items() if k != 'per_storm'})
+
+
 def jobs(a):
     C = json.load(open(a.catalog))['events']; out = []
     for e in C:
@@ -244,6 +279,6 @@ def jobs(a):
 
 
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['catalog', 'frost', 'jobs', 'labels', 'rule']); ap.add_argument('--out', default=OUT)
+    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['catalog', 'frost', 'jobs', 'labels', 'rule', 'heldout']); ap.add_argument('--out', default=OUT)
     ap.add_argument('--catalog', default=OUT); ap.add_argument('--only', default=''); a = ap.parse_args()
-    dict(catalog=catalog, frost=frost, jobs=jobs, labels=labels, rule=rule)[a.cmd](a)
+    dict(catalog=catalog, frost=frost, jobs=jobs, labels=labels, rule=rule, heldout=heldout)[a.cmd](a)
