@@ -166,3 +166,76 @@ if __name__ == '__main__':
     if a[:1] == ['ends']: ends()
     elif a[:1] == ['split']: [split(r) for r in a[1:]]
     else: print(__doc__)
+
+# ---------------------------------------------------------------- v2 (docs/proto/network/SEGSPLIT_PREREG_V2.md, opt-in PROTO_SEGSPLIT_V2=1)
+GAP_M = 20.0        # runs of flooded points closer than this are one stretch
+PAD_M = 5.0         # each stretch reaches half a 10 m point spacing beyond its first and last point
+
+
+def stretches_v2(pos, dep, total, thr=30.0, gap=GAP_M, pad=PAD_M):
+    """Flooded stretches of one segment at one snapshot: pos = road-point positions (m along the segment), dep = storm-added depth (cm)
+    at those points.  -> list of (a, b) in metres, clipped to [0, total], sorted; runs closer than `gap` joined."""
+    pos = np.asarray(pos, float); dep = np.asarray(dep, float); o = np.argsort(pos); pos, dep = pos[o], dep[o]
+    wet = pos[dep >= thr]
+    if not len(wet): return []
+    out = [[wet[0], wet[0]]]
+    for q in wet[1:]:
+        if q - out[-1][1] < gap: out[-1][1] = q
+        else: out.append([q, q])
+    return [(max(0.0, a - pad), min(float(total), b + pad)) for a, b in out]
+
+
+def dry_pieces(stretch, total):
+    """Dry intervals of a segment between its stretches (zero-length ones dropped)."""
+    out, x = [], 0.0
+    for a, b in stretch:
+        if a > x: out.append((x, a))
+        x = max(x, b)
+    if x < total: out.append((x, float(total)))
+    return out
+
+
+def piece_of(q, dry):
+    """Index of the dry interval holding position q (m), or None when q lies on a stretch."""
+    for i, (a, b) in enumerate(dry):
+        if a <= q <= b: return i
+    return None
+
+
+def build_split_v2(net, cl, dry, attach_pos):
+    """Copy of the network where each closed segment s is replaced by its dry intervals dry[s] (list of (a, b) m); a neighbour j that
+    touches s at position attach_pos[s][j] links to the interval holding that position (none if it lies on a stretch).  Two closed
+    neighbours link piece to piece.  -> (network, {(s, i): node})."""
+    import copy
+    N = copy.copy(net); t0 = list(net.t0); a, b = list(net.a), list(net.b); piece = {}; closed = set(int(x) for x in cl)
+    for s in cl:
+        tot = max((iv[1] for iv in dry[s]), default=0.0) or 1.0
+        for i, (q0, q1) in enumerate(dry[s]):
+            if q1 > q0: piece[(s, i)] = len(t0); t0.append(net.t0[s] * (q1 - q0) / max(net.len_m[s], tot))
+    for s in cl:
+        for j, q in attach_pos[s].items():
+            i = piece_of(q, dry[s])
+            if i is None or (s, i) not in piece: continue
+            if j in closed:
+                qj = attach_pos.get(j, {}).get(s)
+                ij = piece_of(qj, dry[j]) if qj is not None else None
+                if ij is None or (j, ij) not in piece: continue
+                if s < j: a += [piece[(s, i)], piece[(j, ij)]]; b += [piece[(j, ij)], piece[(s, i)]]
+            else:
+                a += [piece[(s, i)], j]; b += [j, piece[(s, i)]]
+    N.n = len(t0); N.t0 = np.asarray(t0); N.a = np.asarray(a); N.b = np.asarray(b)
+    return N, piece
+
+
+def selftest_v2():
+    st = stretches_v2([0, 10, 20, 30, 40, 50, 60, 70, 80, 90], [0, 35, 40, 0, 0, 0, 31, 0, 0, 0], 95)
+    assert st == [(5.0, 25.0), (55.0, 65.0)], st
+    st2 = stretches_v2([0, 10, 20, 30], [40, 0, 40, 0], 35); assert st2 == [(0.0, 5.0), (15.0, 25.0)], st2   # gap of exactly 20 m is not joined
+    st3 = stretches_v2([0, 10, 20, 30], [40, 0, 0, 40], 35); assert st3 == [(0.0, 5.0), (25.0, 35.0)], st3
+    assert dry_pieces([(5.0, 25.0), (55.0, 65.0)], 95) == [(0.0, 5.0), (25.0, 55.0), (65.0, 95.0)]
+    assert piece_of(30, [(0.0, 5.0), (25.0, 55.0)]) == 1 and piece_of(10, [(0.0, 5.0), (25.0, 55.0)]) is None
+    class Net: pass
+    n = Net(); n.n = 3; n.t0 = np.array([1.0, 1.0, 1.0]); n.len_m = np.array([100.0, 100.0, 100.0]); n.a = np.array([0, 1, 1, 2]); n.b = np.array([1, 0, 2, 1])
+    N, pc = build_split_v2(n, [1], {1: [(0.0, 40.0), (60.0, 100.0)]}, {1: {0: 0.0, 2: 100.0}})
+    assert N.n == 5 and set(pc) == {(1, 0), (1, 1)} and abs(N.t0[3] - 0.4) < 1e-9
+    print('segsplit v2 selftest ok')
