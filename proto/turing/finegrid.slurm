@@ -16,7 +16,7 @@
 #SBATCH -o finegrid_%j.out
 set -eo pipefail
 source proto/turing/env.sh
-[[ "${STEP:-}" = depthobs || ( ( "${STEP:-}" = raincheck || "${STEP:-}" = segsplit2 || "${STEP:-}" = segdiff || "${STEP:-}" = cascadev2 ) && "${BOXES:-}" =~ ^[A-Za-z0-9_]{1,40}$ ) || "${BOXES:-}" =~ ^(L1|L2|W1|M1)(,(L1|L2|W1|M1))*$ ]] || { echo "BOXES must be a comma list of L1, L2, W1, M1"; exit 2; }
+[[ "${STEP:-}" = depthobs || ( ( "${STEP:-}" = raincheck || "${STEP:-}" = segsplit2 || "${STEP:-}" = segdiff || "${STEP:-}" = cascadev2 || "${STEP:-}" = envcheck ) && "${BOXES:-}" =~ ^[A-Za-z0-9_]{1,40}$ ) || "${BOXES:-}" =~ ^(L1|L2|W1|M1)(,(L1|L2|W1|M1))*$ ]] || { echo "BOXES must be a comma list of L1, L2, W1, M1"; exit 2; }
 [[ "${STORM:-}" =~ ^[a-z0-9]+$ ]] || { echo "STORM required"; exit 2; }
 [[ "${STEP:-}" != inflows || "${COARSE:-}" =~ ^[A-Za-z0-9_]+$ ]] || { echo "COARSE required for inflows"; exit 2; }
 FG=$HOME/scratch/finegrid; mkdir -p $FG results/finegrid
@@ -136,5 +136,9 @@ case "${STEP:-}" in
       cp $W/cascade.json $W/stretches.json $W/stretches_m.json $W/pt_frames.npz results/$D/$N/ || true
     done
     bash proto/turing/publish.sh $D || true ;;
-  *) echo "STEP must be inflows, readout, depthobs, diag05, sinkcheck, bldcheck, blddiag, p2check, raincheck, shot, replay, winexport segsplit2, segdiff or cascadev2"; exit 2 ;;
+  envcheck)  # 12 Dec 2026, Sept 2023 access gap: the same code on the same published inputs, on Turing (compare with a run elsewhere); reporting only
+    D=envcheck${TAG:+_$TAG}; mkdir -p results/$D
+    python proto/envcheck.py --out results/$D/turing.json | tail -5 || true
+    bash proto/turing/publish.sh $D || true ;;
+  *) echo "STEP must be inflows, readout, depthobs, diag05, sinkcheck, bldcheck, blddiag, p2check, raincheck, shot, replay, winexport segsplit2, segdiff, cascadev2 or envcheck"; exit 2 ;;
 esac
