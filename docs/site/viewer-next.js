@@ -87,10 +87,11 @@
   };
   var D3_BOUNDS = [[-72.38, 41.95], [-71.43, 42.765]];
   var params = new URLSearchParams(location.search);
-  // test page only (work board map-theme-v2, Mo 11 Dec 2026): ?theme=still draws the 1 m replay-still look (grey relief, beige buildings,
-  // green drainage, a rain palette of its own: ?rain=warm|violet). The live root never reads these: the switch needs next.html.
-  var STILL = params.get('theme') === 'still' && /next\.html$/.test(location.pathname);
-  var STILL_RAIN = params.get('rain') === 'violet' ? 'violet' : 'warm';
+  // the 1 m replay-still look (grey relief, beige buildings, green drainage, violet rain) is the default on every page since 12 Dec 2026
+  // (Mo: new look live; violet chosen over warm because warm rain tints the land tan and its bars read like the orange closure curve).
+  // ?theme=classic brings back the previous look; ?rain=warm the warm palette.
+  var STILL = params.get('theme') !== 'classic';
+  var STILL_RAIN = params.get('rain') === 'warm' ? 'warm' : 'violet';
   if (STILL) {
     document.documentElement.style.setProperty('--rain', STILL_RAIN === 'violet' ? 'rgb(110,64,160)' : 'rgb(215,110,80)');   // timeline bars, rain numbers
     var darkUI = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;   // rain number text: a darker shade of the same hue on light panels
