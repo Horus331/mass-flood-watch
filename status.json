@@ -60768,7 +60768,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:30:13"
+    "elapsed": "01:00:31"
    }
   },
   "diag_cpufault_mass_cfl35": {
@@ -60898,8 +60898,25 @@
    },
    "finished": "2026-12-12T05:46:05Z",
    "log_checked": true
+  },
+  "diag_segsplit2_negh": {
+   "status": "submitted",
+   "slurm_id": "2775420",
+   "kind": "diag",
+   "env": {
+    "JOBS": "2775307,2775310",
+    "LOGS": "finegrid_2775307.out,build_negh_2775310.log",
+    "TAIL": "120"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-12T06:16:23Z",
+   "error": null
   }
  },
- "updated": "2026-12-12T05:46:06Z",
+ "updated": "2026-12-12T06:16:23Z",
  "paused": false
 }
