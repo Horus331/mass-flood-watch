@@ -18,6 +18,7 @@ Updated 12 Dec 2026 15:25 UTC. Newest first. Remove an item once it is done.
   the other four have none). Sept 2021 District v2 figures published (cascade.json, SPLIT_ACCESS_DIFF.md, RESULT.md, CHANGELOG).
   Known: about a third of stretch segments have no 30 cm piece in the pack, same as the live Sept 2023 District file; the viewer only
   draws a stretch while the pack itself shows the segment closed.
-- Still to word: `docs/proto/network/RDI_RESULT.md` isolated counts; How it works step 5 ("the whole segment ... is closed and taken
-  out of the road network"); model tree access node text. Never Paper 1 (private repo, out of scope).
+- Method text done 12 Dec: model tree access node (tree.json edited by hand: `python proto/model_tree.py build` fails on a pre-existing
+  resolver error, LF_CN_AMC is an expression in forecast.yml since 4 Dec); How it works already says the flooded stretch is removed.
+- Still open: recompute RDI (docs/proto/network/RDI_RESULT.md, marked as v1) with v2 on Turing; fix the model_tree resolver. Never Paper 1.
 - Access figures are computed on Turing only (the projection differs ~21 cm elsewhere; `docs/proto/turing/envcheck_gap/`).
