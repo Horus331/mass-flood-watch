@@ -74,3 +74,17 @@ Reading, fixed now:
 - both → the instability shows up through the reset; the time-step fix is the remedy, the counter the check;
 - neither → the reset and the time step are ruled out; next: the boundary outflow at 2 m (separate note).
 Reporting only; no live setting, frozen rule or scored result changes. P4 stays not frozen.
+
+## Result 2 (12 Dec 2026, 02:15 ET): with half the time step the water creation is gone
+
+`fg_W1_2m_barec_cfl35` (same inputs, `LF_CFL=0.35`, 16 threads; mass file `diag_cpufault_mass_cfl35` on the turing-queue branch):
+- last interval Qin 13.84, Qout 15.60, **Qerror −0.30 m³/s** (was −159.9 at CFL 0.7); most negative over the run −1.10 m³/s (was −168.9);
+  run-total net rain the same (89,538.6 m³), so the inputs are unchanged;
+- **5 segments at P ≥ 0.5** (was 24 at CFL 0.7; the GPU bare 2 m run closes 4);
+- job time 1 h 24 min in all (solve + post), shorter than the CFL 0.7 runs.
+
+By the reading fixed above (|Qerror| < 10 % of 159.9 m³/s and closures within ±2 of the GPU): **the CPU time step is too long for this
+grid**; the W1 lake at 2 m came from that. The reset counter run (`fg_W1_2m_barec_negh`, rebuilt after an out-of-memory build) will show
+whether the extra water entered through the unbooked negative-depth reset. Next, as fixed above: a separate note proposing a CFL value for
+fine-grid CPU runs, checked on M1 (whose CPU runs were clean and must not change) before any use. Until then the CPU runs at ≤ 2 m in W1,
+L1 and L2 stay not valid; nothing live or scored changes.
