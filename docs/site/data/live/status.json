@@ -1,53 +1,53 @@
 {
- "made": "2026-12-12T05:03Z",
+ "made": "2026-12-12T05:58Z",
  "made_by": "proto/live_feeds.py run",
  "doc": "docs/proto/live/LIVE_FEEDS.md",
  "feeds": {
   "rain": {
    "state": "ok",
-   "last_success": "2026-12-12T05:03Z",
-   "last_attempt": "2026-12-12T05:03Z",
-   "seconds": 5.7,
+   "last_success": "2026-12-12T05:58Z",
+   "last_attempt": "2026-12-12T05:58Z",
+   "seconds": 4.6,
    "error": null,
    "file": "rain.json"
   },
   "nowcast": {
    "state": "ok",
-   "last_success": "2026-12-12T05:03Z",
-   "last_attempt": "2026-12-12T05:03Z",
-   "seconds": 4.1,
+   "last_success": "2026-12-12T05:58Z",
+   "last_attempt": "2026-12-12T05:58Z",
+   "seconds": 4.4,
    "error": null,
    "file": "nowcast.json"
   },
   "flash": {
    "state": "ok",
-   "last_success": "2026-12-12T05:03Z",
-   "last_attempt": "2026-12-12T05:03Z",
-   "seconds": 4.5,
+   "last_success": "2026-12-12T05:58Z",
+   "last_attempt": "2026-12-12T05:58Z",
+   "seconds": 4.2,
    "error": null,
    "file": "flash.json"
   },
   "nwm": {
    "state": "ok",
-   "last_success": "2026-12-12T05:03Z",
-   "last_attempt": "2026-12-12T05:03Z",
-   "seconds": 29.8,
+   "last_success": "2026-12-12T05:58Z",
+   "last_attempt": "2026-12-12T05:58Z",
+   "seconds": 44.5,
    "error": null,
    "file": "nwm.json"
   },
   "snow": {
-   "state": "failed",
-   "last_success": "2026-12-12T04:06Z",
-   "last_attempt": "2026-12-12T05:03Z",
-   "seconds": 45.9,
-   "error": "exit 1: RuntimeError: SNODAS: nothing in the last 5 days: ConnectionError(MaxRetryError('HTTPSConnectionPool(host=\\'noaadata.apps.nsidc.org\\', port=443): Max retries exceeded with url: /NOAA/G02158/masked/2026/12_Dec/SNODAS_20261208.tar (Caused by NewConnectionError(\"HTTPSConnection(host=\\'noaadata.apps.nsidc.org\\', port <-     raise RuntimeError(f'SNODAS: nothing in the last 5 days: {last!r}'[:30",
+   "state": "ok",
+   "last_success": "2026-12-12T05:58Z",
+   "last_attempt": "2026-12-12T05:58Z",
+   "seconds": 7.1,
+   "error": null,
    "file": "snow.json"
   },
   "validation": {
    "state": "ok",
-   "last_success": "2026-12-12T05:03Z",
-   "last_attempt": "2026-12-12T05:03Z",
-   "seconds": 2.9,
+   "last_success": "2026-12-12T05:58Z",
+   "last_attempt": "2026-12-12T05:58Z",
+   "seconds": 2.7,
    "error": null,
    "file": "validation.json"
   },
@@ -67,7 +67,8 @@
   "nwm_exceed": [
    "u119634",
    "u55268"
-  ]
+  ],
+  "snow": false
  },
  "material": {
   "rain": {
@@ -92,7 +93,11 @@
    ],
    "top": 2.1
   },
-  "snow": "failed",
+  "snow": {
+   "date": "2026-12-11",
+   "d": 0,
+   "s": 0
+  },
   "validation": {
    "ids": [
     "scf:23409395",
@@ -137,13 +142,13 @@
    "nowcast": "ok",
    "flash": "ok",
    "nwm": "ok",
-   "snow": "failed",
+   "snow": "ok",
    "validation": "ok",
    "workzones": "ok"
   }
  },
  "committed": {
-  "utc": "2026-12-12T05:03Z",
+  "utc": "2026-12-12T05:58Z",
   "reason": "alert change"
  }
 }
