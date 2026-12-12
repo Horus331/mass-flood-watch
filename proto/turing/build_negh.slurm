@@ -19,6 +19,7 @@ if [ -d "$SRC_FROM" ]; then cp -r "$SRC_FROM" $LF_WORK/src; else cp -r tools/lis
 python - <<'PY'
 import os, sys, numpy as np; sys.path.insert(0, 'sim/colab'); import w9_lisflood as W
 s = W.find_source(f'{W.WORK}/src')
+W.patch_drain_sink(s, cuda=False)   # as the production CPU build (inert without an infilfile)
 if not W.patch_negh_count(s): raise SystemExit('negh counter patch did not apply')
 exe, cuda = W.build_lisflood(s, want_cuda=False); print('BUILT', exe, 'CUDA', cuda)
 wd = f'{W.WORK}/probe_negh'; import shutil; shutil.rmtree(wd, ignore_errors=True); os.makedirs(f'{wd}/results'); n = 20
