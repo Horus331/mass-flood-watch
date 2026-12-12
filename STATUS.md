@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-12T23:22:42Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-12T23:52:58Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1854,8 +1854,8 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | colds1v2_dec2020cold_cpu2 | run_storm | completed | 2777261 | 1 / 0 | 2026-12-12T20:21:13Z | 2026-12-12T20:51:24Z |  |
 | colds2v2_dec2020cold_cpu2 | run_storm | completed | 2777262 | 1 / 0 | 2026-12-12T20:21:13Z | 2026-12-12T20:51:24Z |  |
 | colds3v2_dec2020cold_cpu2 | run_storm | completed | 2777263 | 1 / 0 | 2026-12-12T20:21:13Z | 2026-12-12T20:51:24Z |  |
-| inf1_base | run_inlets | running | 2777495 | 24 / 0 | 2026-12-12T21:21:43Z |  |  |
+| inf1_base | run_inlets | completed | 2777495 | 25 / 0 | 2026-12-12T21:21:43Z | 2026-12-12T23:52:58Z |  |
 | inf1_smoke | run_inlets | cancelled | 2777496 | 0 / 0 | 2026-12-12T21:21:43Z | 2026-12-12T23:22:41Z | cancelled through jobs.json "cancel" |
 | inf1_smoke_collect | collect_scores | cancelled | 2777497 | 0 / 0 | 2026-12-12T21:21:43Z | 2026-12-12T23:22:41Z | cancelled through jobs.json "cancel" |
 | inf1_diag1 | diag | completed | 2777826 | 1 / 0 | 2026-12-12T22:52:24Z | 2026-12-12T23:22:41Z |  |
-| inf1_base_collect | collect_scores | submitted | 2777989 |  /  | 2026-12-12T23:22:42Z |  |  |
+| inf1_base_collect | collect_scores | completed | 2777989 | 1 / 0 | 2026-12-12T23:22:42Z | 2026-12-12T23:52:58Z |  |

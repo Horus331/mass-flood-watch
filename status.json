@@ -69435,7 +69435,7 @@
     "tasks": 8,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:47:14"
+    "elapsed": "01:17:31"
    }
   },
   "colds0v2_oct2017cold_cpu2": {
@@ -70525,7 +70525,7 @@
    "finished": "2026-12-12T20:51:24Z"
   },
   "inf1_base": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2777495",
    "kind": "run_inlets",
    "env": {
@@ -70542,12 +70542,13 @@
    "at": "2026-12-12T21:21:43Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 25,
-    "done": 24,
+    "done": 25,
     "failed": 0,
-    "elapsed": "02:00:42"
-   }
+    "elapsed": "02:05:02"
+   },
+   "finished": "2026-12-12T23:52:58Z"
   },
   "inf1_smoke": {
    "status": "cancelled",
@@ -70633,7 +70634,7 @@
    "finished": "2026-12-12T23:22:41Z"
   },
   "inf1_base_collect": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2777989",
    "kind": "collect_scores",
    "env": {
@@ -70646,9 +70647,17 @@
    },
    "after": [],
    "at": "2026-12-12T23:22:42Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:14"
+   },
+   "finished": "2026-12-12T23:52:58Z"
   }
  },
- "updated": "2026-12-12T23:22:42Z",
+ "updated": "2026-12-12T23:52:58Z",
  "paused": false
 }
