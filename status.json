@@ -69400,13 +69400,13 @@
    "slurm": {
     "state": "RUNNING",
     "tasks": 8,
-    "done": 0,
+    "done": 5,
     "failed": 0,
-    "elapsed": "00:22:13"
+    "elapsed": "00:38:47"
    }
   },
   "fcd3_forecast_d3_2026121218_post": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2777034",
    "kind": "forecast_d3",
    "env": {
@@ -69430,11 +69430,11 @@
    "at": "2026-12-12T19:51:07Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
-    "tasks": 1,
+    "state": "RUNNING",
+    "tasks": 6,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:16:57"
    }
   },
   "colds0v2_oct2017cold_cpu2": {
@@ -70545,7 +70545,7 @@
     "tasks": 25,
     "done": 24,
     "failed": 0,
-    "elapsed": "00:59:56"
+    "elapsed": "01:30:25"
    }
   },
   "inf1_smoke": {
@@ -70570,7 +70570,7 @@
     "tasks": 2,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:59:56"
+    "elapsed": "01:30:25"
    }
   },
   "inf1_smoke_collect": {
@@ -70597,8 +70597,25 @@
     "failed": 0,
     "elapsed": "00:00:00"
    }
+  },
+  "inf1_diag1": {
+   "status": "submitted",
+   "slurm_id": "2777826",
+   "kind": "diag",
+   "env": {
+    "JOBS": "2777496,2777495",
+    "WLOGS": "inflow_v1/inf1_sep2023_leominster_20m_inflow/w9_stdout.txt,inflow_v1/inf1_aug2021_worcester_20m_inflow/w9_stdout.txt",
+    "TAIL": "80"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-12T22:52:24Z",
+   "error": null
   }
  },
- "updated": "2026-12-12T22:21:55Z",
+ "updated": "2026-12-12T22:52:24Z",
  "paused": false
 }
