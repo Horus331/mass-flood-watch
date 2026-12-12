@@ -1,0 +1,50 @@
+# Cold-season runoff: pre-registration (written 12 Dec 2026, before any run)
+
+## Why this is first
+- The live model's ground setting (AMC II, CN x 0.88, infiltration 2 mm/h) was fitted on June-September storms only. No storm below
+  2 degC and no October-April storm has ever been scored (STATUS.md C1 row; forecast/ANTECEDENT_BAND_PROPOSAL.md).
+- Frozen ground is the model's largest single setting: +174 % closed km in the parametric test (phase1/PARAMETRIC_CLEAN.md); wet ground +67 %.
+- From now to April every live storm is a cold-season storm.
+- The repo already holds the reports to test it: NWS Local Storm Reports and NOAA Storm Events for Massachusetts 2014-2026
+  (obs/catalog/lsr_ma_flood_2014_2026.csv, stormevents_ma_flood_2014_2026.csv). Inside a box around District 3 (lon -72.35 to -71.35,
+  lat 41.98 to 42.72), October-April days with reports: 21-22 Oct 2016 (67 LSR), 30 Apr 2021 (31), 16-17 Apr 2018 (28), 3 Nov 2018 (20),
+  25 Oct 2017 (11), 12-13 Jan 2018 (10, ice jam / January thaw), 30 Oct 2017 (8), 4 Feb 2022 (5), 23 Oct 2014 (4), 30 Mar 2014 (4),
+  25 Dec 2020 (3), 10 Jan 2024 (2). This count was made before any model run; it fixes the candidate list.
+
+## Catalogue (fixed rules)
+- Candidates: every October-April day above with at least 3 District 3 reports, merged into one storm when days touch.
+- Each storm gets the summer catalogue's treatment (obs_catalog.py fetch, labels_expand.py, label tiers; boxes of 20 x 20 km around the
+  report cluster, as in CATALOG.md). A storm is dropped only for a stated reason written in CATALOG_COLD.md before its runs are scored:
+  no radar rain for the window, no labels left after geocoding, or no USGS gauge with data in the box (it then counts for roads only).
+- Frozen or not is decided per storm from the CFGI (proto/ground_state.py: KORH daily temperature and snow, 83 / 56 hysteresis) on the
+  storm's start day, before any run.
+- Development storms: 21-22 Oct 2016 and 16-17 Apr 2018 (the two with the most reports that are not frozen). All others are held out.
+
+## Settings (fixed)
+| id | env | meaning |
+|---|---|---|
+| S0 | as live (LF_CN_AMC=II, CN x 0.88, LF_INFIL_MMH=2) | today's model |
+| S1 | LF_CN_AMC=III | wet dormant ground |
+| S2 | LF_CN_FROZEN=1, LF_INFIL_MMH=0 | frozen ground (as proto/whatif.py) |
+| S3 | LF_CN_AMC=II, LF_INFIL_MMH=0 | dormant season, no deep infiltration |
+Everything else as the live box replays (20 m, T2 terrain, LF_PARITY=1, LF_PHASE=1, radar rain). Runs on Turing.
+
+## Rule chosen from the development storms
+Cold-season rule R: on days the CFGI says frozen, S2; on other October-April days, whichever of S0 / S1 / S3 has the lowest median
+|ln(modelled rise / observed rise)| over the development storms' gauges (ties: the one with fewer flagged roads). The choice is written
+to RESULT.md and committed before the held-out storms are scored.
+
+## Checks on the held-out storms (all must pass for R to go live)
+1. Gauges (main): median |ln(modelled / observed rise)| over held-out gauge-storms is lower for R than S0 by at least 0.25, with the
+   2.5th percentile of the storm-block bootstrap of the difference above 0.
+2. No overshoot: R's median modelled / observed rise is between 0.67 and 1.5.
+3. Roads: share of report sites in the top 3 % of roads (score_v2, 30 m, sites clustered at 150 m) is not lower for R than S0: the
+   2.5th percentile of the paired difference is at least -0.03.
+4. Quiet storms: on the five live Nov-Dec 2026 storms with no reports (prospective/RESULTS.md), R flags at most 1.5 x S0's segments,
+   pooled (replayed with their radar rain).
+5. Summer untouched: R changes nothing June-September; the summer catalogue scores must be bit-identical.
+Frozen arm (S2): judged only if at least 3 held-out storms are frozen; otherwise S2 stays as today (what-if only) and is reported.
+
+## If it passes
+Live: forecast.yml picks the ground setting from the date and the live CFGI. Changelog entry and a note on the site's method page.
+If it fails: reported as failed, nothing changes, and the result says which check failed.

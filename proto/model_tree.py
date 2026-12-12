@@ -446,6 +446,8 @@ def _yml_env():
     env = {}
     for m in re.finditer(r"^\s+(LF_[A-Z0-9_]+|RES):\s*'?([^'#\n$]+?)'?\s*(#.*)?$", _read(YML), re.M):
         env.setdefault(m.group(1), m.group(2).strip())
+    for m in re.finditer(r"^\s+(LF_[A-Z0-9_]+|RES):\s*'?\$\{\{[^}]*\|\|\s*'([^']+)'\s*\}\}'?\s*(#.*)?$", _read(YML), re.M):
+        env.setdefault(m.group(1), m.group(2).strip())   # matrix expressions: take the `|| 'X'` default (the issued run)
     return env
 
 
