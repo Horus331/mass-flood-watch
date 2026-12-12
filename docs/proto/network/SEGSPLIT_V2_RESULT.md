@@ -38,7 +38,7 @@ Reading:
 - The impassable length falls by an order of magnitude against v1 (the stretch is now only the points ≥ 30 cm at that snapshot, ±5 m), and by ~50× against whole-segment removal.
 - Residents cut off from every service fall most (Sept 2021: 27,691 / 12,604 / 10,068). Residents losing *timely* access change little on light storms: most of that loss comes from slowed and closed segments elsewhere on their routes, not from the closed segment they live on.
 - v2 is not always below v1 (Jul 2023 person-hours 156,476 vs 156,428): v1 uses one storm-wide stretch without padding, v2 pads each stretch by 5 m, so a block point within 5 m of a stretch end can lose access in v2. Not a condition; reported as found.
-- Caveat: these numbers come from `segsplit_v2_dev.py`; its whole and v1 totals sit ~1 % below the published District cascade on Sept 2023 (v1 80,024 vs 80,901). A trace with the live cascade code on the same rerun is queued; the comparison between variants is like for like.
+- Trace of the ~1 % gap (12 Dec 04:10 ET, `docs/proto/turing/segsplit2_trace/`): the live `proto/cascade.py` run today on the same Sept 2023 rerun gives exactly this script's v1 numbers (80,024 losing timely access, 4,159 cut off, hospital 23,576, fire 42,345, police 27,677). So the script matches the live code; the published `d3_sep2023_t2/cascade.json` (80,901; regenerated 3 Dec) predates a later input or code change and is ~1 % high. Closures, delay and cut-off counts are identical; which input changed is not yet found. Published cascade figures (Paper 1, How it works) are left as they are until Mo decides.
 
 ## What a live switch would change (for Mo, not done)
 
