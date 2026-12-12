@@ -421,6 +421,14 @@
     "constraint",
     "exclude"
    ]
+  },
+  "build_negh": {
+   "script": "proto/turing/build_negh.slurm",
+   "env": [],
+   "sbatch": [
+    "partition",
+    "time"
+   ]
   }
  },
  "retired": {

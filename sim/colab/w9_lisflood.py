@@ -554,6 +554,7 @@ def patch_source(src):
     if n: log(f'patched sync() -> lfp_cuda_sync() in {n} CUDA source files')
     patch_drain_sink(src)
     if os.environ.get('LF_PATCH_SINK_COUNT', '0') == '1': patch_sink_count(src)
+    if os.environ.get('LF_PATCH_NEGH_COUNT', '0') == '1': patch_negh_count(src)
 
 
 # Storm-drain sink (sim/colab/lf_drains.py, LF_DRAINS / LF_DRAIN_DESIGN).  LISFLOOD-FP 8.2 reads 'infilfile' (ESRI ascii, mm/h) into
@@ -657,6 +658,33 @@ def patch_sink_count(src):
         out['cuda'] = COUNT_MARK in t
     return out
 
+
+# CPU fault diagnostic (docs/proto/finegrid/CPU_FAULT_DIAG.md, next step of 12 Dec 2026): UpdateH in iterateq.cpp sets negative depths to
+# zero without booking the water it adds.  LF_PATCH_NEGH_COUNT=1 (own build folder only) sums that volume (-h * dA at each reset) and writes
+# the running total to mfw_negh.txt at every mass interval.  Diagnostic only; never in a production build.
+NEGH_MARK = 'mfw-neghcount'
+NEGH_DECL = '/* mfw-neghcount */ static double mfw_negh_m = 0.0;\n'
+NEGH_RESET = ('\t\t\t\t\t(*hptr) += dV / Parptr->dA;\n\t\t\t\t\tif (*hptr<C(0.0)) *hptr = C(0.0);\n',
+              '\t\t\t\t\t(*hptr) += dV / Parptr->dA;\n\t\t\t\t\tif (*hptr<C(0.0)) {\n#pragma omp atomic\n\t\t\t\t\t\tmfw_negh_m -= (double)(*hptr);   /* mfw-neghcount */\n'
+              '\t\t\t\t\t\t*hptr = C(0.0); }\n')
+NEGH_WRITE = ('\t\t\tParptr->InfilLoss = Parptr->InfilTotalLoss;\n',
+              '\t\t\tParptr->InfilLoss = Parptr->InfilTotalLoss;\n'
+              '\t\t\t{ static FILE* mfw_nf = NULL;   /* mfw-neghcount */\n'
+              '\t\t\t  if (!mfw_nf) { mfw_nf = fopen("mfw_negh.txt", "w"); if (mfw_nf) fprintf(mfw_nf, "time reset_added_m3\\n"); }\n'
+              '\t\t\t  if (mfw_nf) { fprintf(mfw_nf, "%.3f %.6f\\n", (double)Solverptr->t, mfw_negh_m * (double)Parptr->dA); fflush(mfw_nf); } }\n')
+
+
+def patch_negh_count(src):
+    """LF_PATCH_NEGH_COUNT=1: the reset counter above in iterateq.cpp (CPU only).  Returns True when present; all anchors or none."""
+    p = f'{src}/iterateq.cpp'
+    if not os.path.exists(p): return False
+    raw = open(p, newline='', errors='replace').read(); crlf = '\r\n' in raw; t = raw.replace('\r\n', '\n')
+    if NEGH_MARK not in t:
+        if t.count(NEGH_RESET[0]) != 1 or t.count(NEGH_WRITE[0]) != 1:
+            log('negh counter: anchors missing, not patched', t.count(NEGH_RESET[0]), t.count(NEGH_WRITE[0])); return False
+        t = NEGH_DECL + t.replace(NEGH_RESET[0], NEGH_RESET[1], 1).replace(NEGH_WRITE[0], NEGH_WRITE[1], 1)
+        open(p, 'w', newline='').write(t.replace('\n', '\r\n') if crlf else t); log('patched iterateq.cpp: negative-depth reset counter (mfw-neghcount)')
+    return NEGH_MARK in t
 
 def patch_drain_sink(src, cuda=None):
     """Idempotent source patch for the storm-drain sink (see the comment above).  Returns {'cpu': bool, 'cuda': bool} = patch present."""
