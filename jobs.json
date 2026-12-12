@@ -42009,6 +42009,22 @@
     "mem": "32G"
    },
    "after": []
+  },
+  {
+   "id": "envcheck_sep2023",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "envcheck",
+    "BOXES": "D3",
+    "STORM": "sep2023",
+    "TAG": "gap"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00",
+    "mem": "16G"
+   },
+   "after": []
   }
  ],
  "cancel": [
