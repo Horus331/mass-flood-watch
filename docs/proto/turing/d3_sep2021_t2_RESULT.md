@@ -38,3 +38,11 @@ recomputed with `proto/cascade.py` (peak-depth grid `hmax_cm.npz`). Peak: 333,45
 57,311, fire 215,187, police 108,034); 12,209 cut off from every service;
 330,269 (99.0 %) are not on a flooded stretch; 98.7 % of lost-access person-hours off the
 flooded stretches. Closures and delay unchanged.
+
+**Update 12 Dec 2026 (segment split v2 live, Mo's yes; computed on Turing):** `cascade.json` replaced by the Turing v2 run
+(`docs/proto/turing/cascadev2_v2/d3_sep2021_t2/`; pre-registered checks c1–c4 all pass, `docs/proto/turing/segsplit2_v2/d3_sep2021_t2.json`).
+Peak: 329,458 residents lose timely access (hospital 54,590, fire 211,813, police 107,862); 10,068 cut off from every service; 327,667
+(99.5 %) are not on a flooded stretch; 99.6 % of lost-access person-hours off the flooded stretches. Closed road length at the peak
+3.4 km of flooded stretches (whole segments 176.6 km). The 3 Dec figures were computed off Turing, whose projection places road points
+~21 cm differently (`docs/proto/network/SPLIT_ACCESS_DIFF.md`), so the change mixes the machine and v2. Closures and delay unchanged.
+

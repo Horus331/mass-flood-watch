@@ -3,6 +3,14 @@
 Newest first. Model changes, live-system changes and evaluation results that change what the site says.
 
 ## 2026-12-12
+- Culverts on the live map: no more "may overtop" from a bigger stream's flow. Two culverts (Allen Rd; State Rte 122, Northbridge) showed
+  as over capacity on most hourly runs with no rain, because each was matched to a larger NHDPlus stream than its own. New checks move
+  such culverts to `suspect` with the reason (`proto/live_feeds.py suspect_culverts`, `docs/proto/live/LIVE_FEEDS.md`): reach low flow
+  ≥ 25 % of the crest capacity, or ≥ 30 m off the flowline while a culvert at most half as far on the same reach has ≥ 3× the capacity.
+  Replayed on 843 earlier runs: the five always-on alarms drop out; the rest came on storm days.
+- Segment split v2 on the other replays: the stretches from Turing (`finegrid` STEP=stretches) are in nine replay packs. Sept 2021
+  District peak on Turing with v2: 329,458 residents lose timely access (hospital 54,590, fire 211,813, police 107,862; published v1,
+  computed off Turing: 333,451), 10,068 cut off (v1: 12,209).
 - Map look: the quiet map theme with violet rain is now the default (`?theme=classic` and `?rain=warm` keep the old look); the forecast
   rain bars follow the rain colour.
 - Segment split v2 live (Mo: yes, after the test page): a closed road is cut only where it is under 30 cm or more of storm-added water at

@@ -6,8 +6,9 @@
 > nearest road (`proto/envcheck.py`; `docs/proto/turing/envcheck_gap/turing.json` vs `docs/proto/network/envcheck/local.json`; road depths
 > identical, `docs/proto/turing/segdiff_trace/`). Sept 2023 on Turing: whole segment 83,497; split v1 **80,024** (hospital 23,576, fire
 > 42,345, police 27,677), cut off **4,159**. Segment split v2 is live since 12 Dec: **77,335** lose timely access (hospital 22,108, fire
-> 39,874, police 26,846), **2,645** cut off; `docs/proto/turing/d3_sep2023_t2/cascade.json` now holds that v2 run (Turing). Sept 2021 is
-> being recomputed the same way on Turing. Access figures are computed on Turing from now on.
+> 39,874, police 26,846), **2,645** cut off; `docs/proto/turing/d3_sep2023_t2/cascade.json` now holds that v2 run (Turing). Sept 2021 on Turing
+> with v2: **329,458** lose timely access (hospital 54,590, fire 211,813, police 107,862), **10,068** cut off;
+> `docs/proto/turing/d3_sep2021_t2/cascade.json` now holds that run. Access figures are computed on Turing from now on.
 
 TAB_BOARD round 2, N2 (Mo-delegated). Mo (2 Dec 11:56): agrees in principle to switch once he has seen this list. **Nothing is merged and
 nothing live or published changes until Mo says yes.**
