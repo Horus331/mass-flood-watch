@@ -93,6 +93,8 @@
   var STILL_RAIN = params.get('rain') === 'violet' ? 'violet' : 'warm';
   if (STILL) {
     document.documentElement.style.setProperty('--rain', STILL_RAIN === 'violet' ? 'rgb(110,64,160)' : 'rgb(215,110,80)');   // timeline bars, rain numbers
+    var darkUI = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;   // rain number text: a darker shade of the same hue on light panels
+    document.documentElement.style.setProperty('--t-rain', STILL_RAIN === 'violet' ? (darkUI ? '#B99BE0' : '#5E3590') : (darkUI ? '#EE9C80' : '#A9472A'));
     var cbX = document.querySelector('input[data-ref="crossings"]'); if (cbX) cbX.checked = true;   // drainage (culverts, crossings) shown from the start
   }
   var runKey = RUNS[params.get('run')] ? params.get('run') : /^[a-z0-9_]{3,60}$/.test(params.get('run') || '') ? params.get('run') : 'forecast';   // opens on the light live-forecast map; replays load only when chosen (map speed plan)
@@ -581,6 +583,10 @@
   if (STILL) RAIN_CLASSES = STILL_RAIN === 'violet'
     ? [[0.5, [218, 210, 236], 'light'], [2.5, [188, 170, 220], 'moderate'], [10, [140, 107, 177], 'heavy'], [25, [110, 64, 160], 'very heavy'], [50, [74, 20, 134], 'violent']]
     : [[0.5, [255, 245, 190], 'light'], [2.5, [254, 217, 118], 'moderate'], [10, [253, 174, 97], 'heavy'], [25, [215, 110, 80], 'very heavy'], [50, [158, 1, 66], 'violent']];
+  function stillOutlines() {   // theme=still: building outlines drawn above the translucent rain so streets stay legible at street zoom
+    if (!STILL || !map.getLayer('bmv-bldg-ol') || !map.getLayer('rain')) return;
+    try { map.moveLayer('bmv-bldg-ol', map.getLayer('depth') ? 'depth' : map.getLayer('cov-out') ? 'cov-out' : 'l-voy'); } catch (e) {}
+  }
   var RAIN_ALPHA = STILL ? 0.3 : 0.22;   // translucent: closed (red) and at-risk (orange) roads must stay readable under heavy rain
   function rainColor(mm) {
     var c = null; for (var i = 0; i < RAIN_CLASSES.length; i++) if (mm >= RAIN_CLASSES[i][0]) c = RAIN_CLASSES[i];
@@ -1658,7 +1664,7 @@
     rainLayer.set(r._img); r._img = null;
     whenStyle(function () {
       map.addLayer(rainLayer.layer, map.getLayer('depth') ? 'depth' : map.getLayer('cov-out') ? 'cov-out' : 'l-voy');
-      vis('rain', $('lyRain').checked); map.triggerRepaint();
+      stillOutlines(); vis('rain', $('lyRain').checked); map.triggerRepaint();
     });
     document.documentElement.classList.add('fr-on');
     $('rainRow').hidden = false; $('rainKey').hidden = !$('lyRain').checked;
@@ -2387,7 +2393,7 @@
       return getBitmap(base + r.sheet).then(function (img) {
         r.off = (new Date(r.start.replace(/Z$/, ':00Z')) - t0) / 60000;
         rain = r; rainLayer.set(img);
-        whenStyle(function () { map.addLayer(rainLayer.layer, map.getLayer('depth') ? 'depth' : 'l-voy'); vis('rain', $('lyRain').checked); });
+        whenStyle(function () { map.addLayer(rainLayer.layer, map.getLayer('depth') ? 'depth' : 'l-voy'); stillOutlines(); vis('rain', $('lyRain').checked); });
         $('rainRow').hidden = false; $('rainKey').hidden = !$('lyRain').checked;
         progress();
       });
