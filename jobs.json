@@ -41476,6 +41476,72 @@
    "after": [
     "fg_W1_2m_barec_cfl35"
    ]
+  },
+  {
+   "id": "negh_build",
+   "kind": "build_negh",
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": []
+  },
+  {
+   "id": "fg_W1_2m_barec_negh",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "172800,887000,175200,889400",
+    "RES": "2",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:W1_2m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/W1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_W1_2m_barec_negh",
+    "STORM": "aug2021",
+    "HOURS": "18",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "~/scratch/finegrid/W1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "LF_EXE": "~/scratch/lisflood_negh/build_cpu/lisflood",
+    "LF_EXE_CUDA": "0",
+    "LF_SOLVE_TIMEOUT_H": "23"
+   },
+   "sbatch": {
+    "partition": "long",
+    "ntasks": "16",
+    "time": "24:00:00",
+    "mem": "64G",
+    "exclude": "gpu-4-11,compute-3-01"
+   },
+   "after": [
+    "negh_build"
+   ]
+  },
+  {
+   "id": "diag_cpufault_negh",
+   "kind": "diag",
+   "env": {
+    "WLOGS": "run_aug2021_proto_fg_W1_2m_barec_negh/mfw_negh.txt,run_aug2021_proto_fg_W1_2m_barec_negh/results/mfw_negh.txt,run_aug2021_proto_fg_W1_2m_barec_negh/results/res.mass",
+    "TAIL": "400"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [
+    "fg_W1_2m_barec_negh"
+   ]
   }
  ],
  "cancel": [
