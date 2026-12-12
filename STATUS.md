@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-12T15:50:14Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-12T16:20:16Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1638,8 +1638,8 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fg_W1_2m_barec_negh_r2 | run_storm | completed | 2775459 | 1 / 0 | 2026-12-12T06:46:45Z | 2026-12-12T09:18:06Z |  |
 | diag_cpufault_negh_r2 | diag | completed | 2775460 | 1 / 0 | 2026-12-12T06:46:45Z | 2026-12-12T09:18:06Z |  |
 | fg_M1_2m_bi_cfl35 | run_storm | completed | 2775514 | 1 / 0 | 2026-12-12T07:17:09Z | 2026-12-12T08:47:44Z |  |
-| fg_W1_1m_bi2_cfl35 | run_storm | running | 2775515 | 0 / 0 | 2026-12-12T07:17:09Z |  |  |
-| diag_cpufault_mass_cfl35b | diag | pending | 2775516 | 0 / 0 | 2026-12-12T07:17:09Z |  |  |
+| fg_W1_1m_bi2_cfl35 | run_storm | completed | 2775515 | 1 / 0 | 2026-12-12T07:17:09Z | 2026-12-12T16:20:16Z |  |
+| diag_cpufault_mass_cfl35b | diag | completed | 2775516 | 1 / 0 | 2026-12-12T07:17:09Z | 2026-12-12T16:20:16Z |  |
 | segsplit2_h1_jul2021 | finegrid | completed | 2775570 | 1 / 0 | 2026-12-12T07:47:21Z | 2026-12-12T08:17:39Z |  |
 | segsplit2_h1_sep2021 | finegrid | completed | 2775571 | 1 / 0 | 2026-12-12T07:47:21Z | 2026-12-12T08:17:39Z |  |
 | segsplit2_h1_sep2022 | finegrid | completed | 2775572 | 1 / 0 | 2026-12-12T07:47:21Z | 2026-12-12T08:17:39Z |  |
@@ -1650,7 +1650,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fcd3_forecast_d3_2026121206 | forecast_d3 | completed | 2775639 | 8 / 0 | 2026-12-12T08:17:40Z | 2026-12-12T10:49:01Z |  |
 | fcd3_forecast_d3_2026121206_post | forecast_d3 | failed | 2775640 | 7 / 1 | 2026-12-12T08:17:40Z | 2026-12-12T12:19:27Z | log: logs/fcd3_forecast_d3_2026121206_post.txt |
 | segsplit2_trace_sep2023 | finegrid | completed | 2775641 | 1 / 0 | 2026-12-12T08:17:40Z | 2026-12-12T08:47:44Z |  |
-| fcd3_forecast_d3_2026121212 | forecast_d3 | running | 2776325 | 7 / 0 | 2026-12-12T13:49:40Z |  |  |
+| fcd3_forecast_d3_2026121212 | forecast_d3 | completed | 2776325 | 8 / 0 | 2026-12-12T13:49:40Z | 2026-12-12T16:20:16Z |  |
 | fcd3_forecast_d3_2026121212_post | forecast_d3 | running | 2776326 | 0 / 0 | 2026-12-12T13:49:40Z |  |  |
 | segdiff_trace_sep2023 | finegrid | completed | 2776327 | 1 / 0 | 2026-12-12T13:49:40Z | 2026-12-12T14:20:01Z |  |
 | cascadev2_sep2023 | finegrid | completed | 2776328 | 1 / 0 | 2026-12-12T13:49:40Z | 2026-12-12T14:20:01Z |  |

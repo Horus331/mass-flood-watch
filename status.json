@@ -61131,7 +61131,7 @@
    "finished": "2026-12-12T08:47:44Z"
   },
   "fg_W1_1m_bi2_cfl35": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2775515",
    "kind": "run_storm",
    "env": {
@@ -61177,15 +61177,16 @@
    "at": "2026-12-12T07:17:09Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "08:32:40"
-   }
+    "elapsed": "08:50:54"
+   },
+   "finished": "2026-12-12T16:20:16Z"
   },
   "diag_cpufault_mass_cfl35b": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2775516",
    "kind": "diag",
    "env": {
@@ -61203,12 +61204,13 @@
    "at": "2026-12-12T07:17:09Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:00:24"
+   },
+   "finished": "2026-12-12T16:20:16Z"
   },
   "segsplit2_h1_jul2021": {
    "status": "completed",
@@ -61589,7 +61591,7 @@
    "finished": "2026-12-12T08:47:44Z"
   },
   "fcd3_forecast_d3_2026121212": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2776325",
    "kind": "forecast_d3",
    "env": {
@@ -61612,12 +61614,13 @@
    "at": "2026-12-12T13:49:40Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 8,
-    "done": 7,
+    "done": 8,
     "failed": 0,
     "elapsed": "00:38:03"
-   }
+   },
+   "finished": "2026-12-12T16:20:16Z"
   },
   "fcd3_forecast_d3_2026121212_post": {
    "status": "running",
@@ -61648,7 +61651,7 @@
     "tasks": 8,
     "done": 0,
     "failed": 0,
-    "elapsed": "01:23:00"
+    "elapsed": "01:53:02"
    }
   },
   "segdiff_trace_sep2023": {
@@ -62131,6 +62134,6 @@
    "finished": "2026-12-12T15:20:05Z"
   }
  },
- "updated": "2026-12-12T15:50:14Z",
+ "updated": "2026-12-12T16:20:16Z",
  "paused": false
 }
