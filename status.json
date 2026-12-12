@@ -61181,7 +61181,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "06:32:07"
+    "elapsed": "07:02:28"
    }
   },
   "diag_cpufault_mass_cfl35b": {
@@ -61589,7 +61589,7 @@
    "finished": "2026-12-12T08:47:44Z"
   },
   "fcd3_forecast_d3_2026121212": {
-   "status": "submitted",
+   "status": "running",
    "slurm_id": "2776325",
    "kind": "forecast_d3",
    "env": {
@@ -61610,10 +61610,17 @@
    },
    "after": [],
    "at": "2026-12-12T13:49:40Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 4,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:29:56"
+   }
   },
   "fcd3_forecast_d3_2026121212_post": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2776326",
    "kind": "forecast_d3",
    "env": {
@@ -61635,10 +61642,17 @@
     "fcd3_forecast_d3_2026121212"
    ],
    "at": "2026-12-12T13:49:40Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   },
   "segdiff_trace_sep2023": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2776327",
    "kind": "finegrid",
    "env": {
@@ -61655,10 +61669,18 @@
    },
    "after": [],
    "at": "2026-12-12T13:49:40Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:07"
+   },
+   "finished": "2026-12-12T14:20:01Z"
   },
   "cascadev2_sep2023": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2776328",
    "kind": "finegrid",
    "env": {
@@ -61675,9 +61697,36 @@
    },
    "after": [],
    "at": "2026-12-12T13:49:40Z",
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:45"
+   },
+   "finished": "2026-12-12T14:20:01Z"
+  },
+  "envcheck_sep2023": {
+   "status": "submitted",
+   "slurm_id": "2776419",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "envcheck",
+    "BOXES": "D3",
+    "STORM": "sep2023",
+    "TAG": "gap"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00",
+    "mem": "16G"
+   },
+   "after": [],
+   "at": "2026-12-12T14:20:01Z",
    "error": null
   }
  },
- "updated": "2026-12-12T13:49:40Z",
+ "updated": "2026-12-12T14:20:01Z",
  "paused": false
 }
