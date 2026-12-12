@@ -224,7 +224,12 @@ def rule(a):
                       median_ratio=round(float(np.median([m / o for _, o, m in G])), 3) if G else None,
                       gauges=[dict(storm=st, site=g[0], obs=g[1], mod=g[2]) for st in dev for g in (_gauges(st, s) or [])])
         print(s, {k: v for k, v in out[s].items() if k != 'gauges'})
-    print(json.dumps(out, indent=1) if a.out == '-' else '')
+    ok = {s: out[s]['median_abs_ln'] for s in ('S0', 'S1', 'S3') if out[s]['median_abs_ln'] is not None and not out[s]['missing_runs']}
+    if len(ok) == 3:   # PREREG: best of S0/S1/S3 on the development storms; a tie keeps S0 (the live setting)
+        best = min(ok, key=lambda s: (ok[s], s != 'S0'))
+        print(f'non-frozen arm: {best}  (median |ln| ' + ', '.join(f'{s} {v}' for s, v in ok.items()) + ')')
+    else: print('not all three non-frozen arms have both development storms; no rule yet')
+    json.dump(out, open(os.path.join(ROOT, 'docs/proto/coldseason/dev_gauges.json'), 'w'), indent=1) if len(ok) == 3 else None
     return out
 
 

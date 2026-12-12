@@ -65,3 +65,6 @@ If it fails: reported as failed, nothing changes, and the result says which chec
   (38 radar boxes of the 5 quiet storms, S0 and R, same env as the winter set, T0/HOURS from each box's config.json). None of the 5 is
   CFGI-frozen, so R there is its non-frozen arm. If that arm is S0, check 4 passes without a run. Held-out gauge checks 1-2 run with
   `python proto/coldseason.py heldout`, which refuses to run until RESULT.md names the rule.
+- 12 Dec 18:05Z, before any result: the rule step (`python proto/coldseason.py rule`) picks the lowest median |ln| of S0, S1, S3 on the
+  two development storms; an exact tie keeps S0 (the live setting). It writes dev_gauges.json and prints the line "non-frozen arm: Sx",
+  which RESULT.md quotes.
