@@ -1,0 +1,86 @@
+{
+ "totals": {
+  "segments_in_box": 45099,
+  "road_km_in_box": 15500.3,
+  "output_frames": 97,
+  "window_h": 48.0,
+  "first_closure_h": 0.5,
+  "peak": {
+   "closed_n": 70,
+   "closed_h": 8.0,
+   "delay_vehh_per_h": 7379.2,
+   "delay_h": 7.5,
+   "overloaded_n": 38,
+   "overloaded_h": 6.0,
+   "pop_lost_any": 80024,
+   "pop_lost_h": 9.0,
+   "pop_isolated": 4159,
+   "pop_isolated_h": 6.5,
+   "pop_lost_hospital": 23576,
+   "pop_lost_fire_station": 42345,
+   "pop_lost_police": 27677
+  },
+  "vehicle_hours": {
+   "total": 119739,
+   "detour": 63160,
+   "slow_wet": 56579,
+   "user_cost_usd": 3625000.0,
+   "unserved_aadt_hours": 1338285
+  },
+  "person_hours_lost": {
+   "hospital": 429447,
+   "fire_station": 475960,
+   "police": 253883,
+   "any": 1057993,
+   "isolated": 58044
+  },
+  "detour": {
+   "segments_ever_carrying": 500,
+   "segments_ever_over_capacity": 111,
+   "segments_ever_closed": 127
+  },
+  "knock_on": {
+   "spread_ratio": 4.8,
+   "people_losing_access_on_dry_roads_peak": 79590,
+   "people_losing_access_on_flooded_roads_peak": 940,
+   "share_of_person_hours_on_dry_roads": 0.989,
+   "lag_first_closure_to_peak_access_loss_h": 8.5,
+   "lag_first_closure_to_peak_delay_h": 7.0
+  },
+  "culverts": {
+   "overtopped": 414,
+   "cost_exposure_usd": [
+    32139000.0,
+    202280000.0
+   ],
+   "with_stream_links": 256,
+   "stream_links": 1745,
+   "links_direction_resolved": 0,
+   "linked_crossings_not_overtopped": 460,
+   "links_also_overtopped": 586,
+   "links_overtopped_later": 167,
+   "median_positive_lag_h": 0.5
+  }
+ },
+ "params": {
+  "access_closure": "split at the flooded stretch (road points >= 30 cm at peak)",
+  "close_cm": 30.0,
+  "slow_cm": 5.0,
+  "culvert_cm": 15.0,
+  "access_min": {
+   "hospital": 30.0,
+   "fire_station": 8.0,
+   "police": 4.0
+  },
+  "detour_cap_min": 30.0,
+  "daytime_share": 0.06,
+  "cap_vph": {
+   "local_collector": 1000.0,
+   "arterial": 2000.0,
+   "highway": 4000.0
+  },
+  "downstream_m": 3000.0,
+  "occupancy": 1.67,
+  "vot_usd": 18.13
+ }
+}
