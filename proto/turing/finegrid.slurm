@@ -16,7 +16,7 @@
 #SBATCH -o finegrid_%j.out
 set -eo pipefail
 source proto/turing/env.sh
-[[ "${STEP:-}" = depthobs || ( ( "${STEP:-}" = raincheck || "${STEP:-}" = segsplit2 || "${STEP:-}" = segdiff ) && "${BOXES:-}" =~ ^[A-Za-z0-9_]{1,40}$ ) || "${BOXES:-}" =~ ^(L1|L2|W1|M1)(,(L1|L2|W1|M1))*$ ]] || { echo "BOXES must be a comma list of L1, L2, W1, M1"; exit 2; }
+[[ "${STEP:-}" = depthobs || ( ( "${STEP:-}" = raincheck || "${STEP:-}" = segsplit2 || "${STEP:-}" = segdiff || "${STEP:-}" = cascadev2 ) && "${BOXES:-}" =~ ^[A-Za-z0-9_]{1,40}$ ) || "${BOXES:-}" =~ ^(L1|L2|W1|M1)(,(L1|L2|W1|M1))*$ ]] || { echo "BOXES must be a comma list of L1, L2, W1, M1"; exit 2; }
 [[ "${STORM:-}" =~ ^[a-z0-9]+$ ]] || { echo "STORM required"; exit 2; }
 [[ "${STEP:-}" != inflows || "${COARSE:-}" =~ ^[A-Za-z0-9_]+$ ]] || { echo "COARSE required for inflows"; exit 2; }
 FG=$HOME/scratch/finegrid; mkdir -p $FG results/finegrid
@@ -124,5 +124,17 @@ case "${STEP:-}" in
     D=segdiff${TAG:+_$TAG}; mkdir -p results/$D
     for N in ${NAMES//,/ }; do python proto/segdiff.py --a results/$N --b $HOME/scratch/segsplit2/$N --out results/$D/$N.json || true; done
     bash proto/turing/publish.sh $D || true ;;
-  *) echo "STEP must be inflows, readout, depthobs, diag05, sinkcheck, bldcheck, blddiag, p2check, raincheck, shot, replay, winexport segsplit2 or segdiff"; exit 2 ;;
+  cascadev2) # 12 Dec 2026, segment split v2 in the access step itself (proto/cascade.py CASCADE_SPLIT=v2; Mo: yes, test page first) on the
+             # per-point re-run of each run ($HOME/scratch/segsplit2/<N>, from STEP=segsplit2): cascade.json, the per-snapshot stretches for the
+             # map (stretches.json) and the per-point depth for the replay pack (pt_frames.npz)
+    [[ "${NAMES:-}" =~ ^[A-Za-z0-9_]+(,[A-Za-z0-9_]+)*$ ]] || { echo "NAMES: comma list of runs"; exit 2; }
+    D=cascadev2${TAG:+_$TAG}; mkdir -p results/$D
+    for N in ${NAMES//,/ }; do
+      W=$HOME/scratch/cascadev2/$N; mkdir -p $W results/$D/$N
+      cp $HOME/scratch/segsplit2/$N/summary.json $HOME/scratch/segsplit2/$N/segments.geojson $HOME/scratch/segsplit2/$N/pt_frames.npz $W/ || continue
+      CASCADE_SPLIT=v2 python proto/cascade.py outdir $W | tail -2 || true
+      cp $W/cascade.json $W/stretches.json $W/stretches_m.json $W/pt_frames.npz results/$D/$N/ || true
+    done
+    bash proto/turing/publish.sh $D || true ;;
+  *) echo "STEP must be inflows, readout, depthobs, diag05, sinkcheck, bldcheck, blddiag, p2check, raincheck, shot, replay, winexport segsplit2, segdiff or cascadev2"; exit 2 ;;
 esac
