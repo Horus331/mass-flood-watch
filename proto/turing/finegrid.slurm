@@ -111,6 +111,11 @@ case "${STEP:-}" in
       [ -f $W/pt_frames.npz ] && [ "${REDO:-0}" != 1 ] && echo "reusing $W" || PROTO_PTFRAMES=1 PROTO_FRAME_PNG=0 python proto/prototype.py --run-dir $LF_WORK/run_${STORM}_proto_${N}/out --storm $STORM --out $W | tail -3 || true
       [ -f results/$N/hmax_cm.npz ] || [ -f $W/hmax_cm.npz ] || python proto/parity_pack.py $LF_WORK/run_${STORM}_proto_${N}/out $W || true
       python proto/segsplit_v2_dev.py --rerun $W --orig results/$N --out results/$D/$N.json --label $N || true
+      if [ "${SEG:-}" = cascade ]; then   # trace: the live cascade code on the same rerun, totals beside the v2 result
+        [ -f $W/hmax_cm.npz ] || cp results/$N/hmax_cm.npz $W/ 2>/dev/null || true
+        python proto/cascade.py outdir $W | tail -2 || true
+        python -c "import json,sys;C=json.load(open(sys.argv[1]));json.dump(dict(totals=C['totals'],params=C.get('params')),open(sys.argv[2],'w'),indent=1,default=str)" $W/cascade.json results/$D/${N}_cascade_live_code.json || true
+      fi
     done
     bash proto/turing/publish.sh $D || true ;;
   *) echo "STEP must be inflows, readout, depthobs, diag05, sinkcheck, bldcheck, blddiag, p2check, raincheck, shot, replay, winexport or segsplit2"; exit 2 ;;
