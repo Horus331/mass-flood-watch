@@ -41975,6 +41975,23 @@
     "exclude": "gpu-4-11,compute-3-01"
    },
    "after": []
+  },
+  {
+   "id": "segdiff_trace_sep2023",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "segdiff",
+    "BOXES": "D3",
+    "STORM": "sep2023",
+    "NAMES": "d3_sep2023_t2",
+    "TAG": "trace"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00",
+    "mem": "16G"
+   },
+   "after": []
   }
  ],
  "cancel": [
