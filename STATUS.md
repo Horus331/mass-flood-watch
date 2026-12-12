@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-12T17:20:41Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-12T17:50:45Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1651,7 +1651,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fcd3_forecast_d3_2026121206_post | forecast_d3 | failed | 2775640 | 7 / 1 | 2026-12-12T08:17:40Z | 2026-12-12T12:19:27Z | log: logs/fcd3_forecast_d3_2026121206_post.txt |
 | segsplit2_trace_sep2023 | finegrid | completed | 2775641 | 1 / 0 | 2026-12-12T08:17:40Z | 2026-12-12T08:47:44Z |  |
 | fcd3_forecast_d3_2026121212 | forecast_d3 | completed | 2776325 | 8 / 0 | 2026-12-12T13:49:40Z | 2026-12-12T16:20:16Z |  |
-| fcd3_forecast_d3_2026121212_post | forecast_d3 | running | 2776326 | 7 / 0 | 2026-12-12T13:49:40Z |  |  |
+| fcd3_forecast_d3_2026121212_post | forecast_d3 | completed | 2776326 | 8 / 0 | 2026-12-12T13:49:40Z | 2026-12-12T17:50:43Z |  |
 | segdiff_trace_sep2023 | finegrid | completed | 2776327 | 1 / 0 | 2026-12-12T13:49:40Z | 2026-12-12T14:20:01Z |  |
 | cascadev2_sep2023 | finegrid | completed | 2776328 | 1 / 0 | 2026-12-12T13:49:40Z | 2026-12-12T14:20:01Z |  |
 | envcheck_sep2023 | finegrid | completed | 2776419 | 1 / 0 | 2026-12-12T14:20:01Z | 2026-12-12T14:49:59Z |  |
@@ -1732,67 +1732,67 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | colds2_dec2020cold_post | run_storm | cancelled | 2776674 | 0 / 0 | 2026-12-12T16:50:31Z | 2026-12-12T17:20:39Z | cancelled through jobs.json "cancel" |
 | colds3_dec2020cold_solve | run_storm | cancelled | 2776675 | 0 / 0 | 2026-12-12T16:50:31Z | 2026-12-12T17:20:39Z | cancelled through jobs.json "cancel" |
 | colds3_dec2020cold_post | run_storm | cancelled | 2776676 | 0 / 0 | 2026-12-12T16:50:31Z | 2026-12-12T17:20:40Z | cancelled through jobs.json "cancel" |
-| colds0v2_mar2014cold_solve | run_storm | submitted | 2776706 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds0v2_mar2014cold_post | run_storm | submitted | 2776707 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds1v2_mar2014cold_solve | run_storm | submitted | 2776708 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds1v2_mar2014cold_post | run_storm | submitted | 2776709 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds2v2_mar2014cold_solve | run_storm | submitted | 2776710 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds2v2_mar2014cold_post | run_storm | submitted | 2776711 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds3v2_mar2014cold_solve | run_storm | submitted | 2776712 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds3v2_mar2014cold_post | run_storm | submitted | 2776713 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds0v2_oct2014cold_solve | run_storm | submitted | 2776714 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds0v2_oct2014cold_post | run_storm | submitted | 2776715 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds1v2_oct2014cold_solve | run_storm | submitted | 2776716 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds1v2_oct2014cold_post | run_storm | submitted | 2776717 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds2v2_oct2014cold_solve | run_storm | submitted | 2776718 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds2v2_oct2014cold_post | run_storm | submitted | 2776719 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds3v2_oct2014cold_solve | run_storm | submitted | 2776720 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds3v2_oct2014cold_post | run_storm | submitted | 2776721 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds0v2_oct2017cold_solve | run_storm | submitted | 2776722 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds0v2_oct2017cold_post | run_storm | submitted | 2776723 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds1v2_oct2017cold_solve | run_storm | submitted | 2776724 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds1v2_oct2017cold_post | run_storm | submitted | 2776725 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds2v2_oct2017cold_solve | run_storm | submitted | 2776726 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds2v2_oct2017cold_post | run_storm | submitted | 2776727 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds3v2_oct2017cold_solve | run_storm | submitted | 2776728 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds3v2_oct2017cold_post | run_storm | submitted | 2776729 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds0v2_oct2017bcold_solve | run_storm | submitted | 2776730 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds0v2_oct2017bcold_post | run_storm | submitted | 2776731 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds1v2_oct2017bcold_solve | run_storm | submitted | 2776732 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds1v2_oct2017bcold_post | run_storm | submitted | 2776733 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds2v2_oct2017bcold_solve | run_storm | submitted | 2776734 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds2v2_oct2017bcold_post | run_storm | submitted | 2776735 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds3v2_oct2017bcold_solve | run_storm | submitted | 2776736 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds3v2_oct2017bcold_post | run_storm | submitted | 2776737 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds0v2_jan2018cold_solve | run_storm | submitted | 2776738 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds0v2_jan2018cold_post | run_storm | submitted | 2776739 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds1v2_jan2018cold_solve | run_storm | submitted | 2776740 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds1v2_jan2018cold_post | run_storm | submitted | 2776741 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds2v2_jan2018cold_solve | run_storm | submitted | 2776742 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds2v2_jan2018cold_post | run_storm | submitted | 2776743 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds3v2_jan2018cold_solve | run_storm | submitted | 2776744 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds3v2_jan2018cold_post | run_storm | submitted | 2776745 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds0v2_apr2018cold_solve | run_storm | submitted | 2776746 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds0v2_apr2018cold_post | run_storm | submitted | 2776747 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds1v2_apr2018cold_solve | run_storm | submitted | 2776748 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds1v2_apr2018cold_post | run_storm | submitted | 2776749 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds2v2_apr2018cold_solve | run_storm | submitted | 2776750 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds2v2_apr2018cold_post | run_storm | submitted | 2776751 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds3v2_apr2018cold_solve | run_storm | submitted | 2776752 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds3v2_apr2018cold_post | run_storm | submitted | 2776753 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds0v2_nov2018cold_solve | run_storm | submitted | 2776754 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds0v2_nov2018cold_post | run_storm | submitted | 2776755 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds1v2_nov2018cold_solve | run_storm | submitted | 2776756 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds1v2_nov2018cold_post | run_storm | submitted | 2776757 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds2v2_nov2018cold_solve | run_storm | submitted | 2776758 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds2v2_nov2018cold_post | run_storm | submitted | 2776759 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds3v2_nov2018cold_solve | run_storm | submitted | 2776760 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds3v2_nov2018cold_post | run_storm | submitted | 2776761 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds0v2_dec2020cold_solve | run_storm | submitted | 2776762 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds0v2_dec2020cold_post | run_storm | submitted | 2776763 |  /  | 2026-12-12T17:20:40Z |  |  |
-| colds1v2_dec2020cold_solve | run_storm | submitted | 2776764 |  /  | 2026-12-12T17:20:41Z |  |  |
-| colds1v2_dec2020cold_post | run_storm | submitted | 2776765 |  /  | 2026-12-12T17:20:41Z |  |  |
-| colds2v2_dec2020cold_solve | run_storm | submitted | 2776766 |  /  | 2026-12-12T17:20:41Z |  |  |
-| colds2v2_dec2020cold_post | run_storm | submitted | 2776767 |  /  | 2026-12-12T17:20:41Z |  |  |
-| colds3v2_dec2020cold_solve | run_storm | submitted | 2776768 |  /  | 2026-12-12T17:20:41Z |  |  |
-| colds3v2_dec2020cold_post | run_storm | submitted | 2776769 |  /  | 2026-12-12T17:20:41Z |  |  |
+| colds0v2_mar2014cold_solve | run_storm | pending | 2776706 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds0v2_mar2014cold_post | run_storm | pending | 2776707 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds1v2_mar2014cold_solve | run_storm | pending | 2776708 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds1v2_mar2014cold_post | run_storm | pending | 2776709 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds2v2_mar2014cold_solve | run_storm | pending | 2776710 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds2v2_mar2014cold_post | run_storm | pending | 2776711 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds3v2_mar2014cold_solve | run_storm | pending | 2776712 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds3v2_mar2014cold_post | run_storm | pending | 2776713 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds0v2_oct2014cold_solve | run_storm | pending | 2776714 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds0v2_oct2014cold_post | run_storm | pending | 2776715 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds1v2_oct2014cold_solve | run_storm | pending | 2776716 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds1v2_oct2014cold_post | run_storm | pending | 2776717 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds2v2_oct2014cold_solve | run_storm | pending | 2776718 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds2v2_oct2014cold_post | run_storm | pending | 2776719 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds3v2_oct2014cold_solve | run_storm | pending | 2776720 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds3v2_oct2014cold_post | run_storm | pending | 2776721 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds0v2_oct2017cold_solve | run_storm | pending | 2776722 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds0v2_oct2017cold_post | run_storm | pending | 2776723 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds1v2_oct2017cold_solve | run_storm | pending | 2776724 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds1v2_oct2017cold_post | run_storm | pending | 2776725 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds2v2_oct2017cold_solve | run_storm | pending | 2776726 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds2v2_oct2017cold_post | run_storm | pending | 2776727 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds3v2_oct2017cold_solve | run_storm | pending | 2776728 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds3v2_oct2017cold_post | run_storm | pending | 2776729 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds0v2_oct2017bcold_solve | run_storm | pending | 2776730 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds0v2_oct2017bcold_post | run_storm | pending | 2776731 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds1v2_oct2017bcold_solve | run_storm | pending | 2776732 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds1v2_oct2017bcold_post | run_storm | pending | 2776733 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds2v2_oct2017bcold_solve | run_storm | pending | 2776734 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds2v2_oct2017bcold_post | run_storm | pending | 2776735 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds3v2_oct2017bcold_solve | run_storm | pending | 2776736 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds3v2_oct2017bcold_post | run_storm | pending | 2776737 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds0v2_jan2018cold_solve | run_storm | pending | 2776738 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds0v2_jan2018cold_post | run_storm | pending | 2776739 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds1v2_jan2018cold_solve | run_storm | pending | 2776740 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds1v2_jan2018cold_post | run_storm | pending | 2776741 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds2v2_jan2018cold_solve | run_storm | pending | 2776742 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds2v2_jan2018cold_post | run_storm | pending | 2776743 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds3v2_jan2018cold_solve | run_storm | pending | 2776744 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds3v2_jan2018cold_post | run_storm | pending | 2776745 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds0v2_apr2018cold_solve | run_storm | pending | 2776746 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds0v2_apr2018cold_post | run_storm | pending | 2776747 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds1v2_apr2018cold_solve | run_storm | pending | 2776748 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds1v2_apr2018cold_post | run_storm | pending | 2776749 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds2v2_apr2018cold_solve | run_storm | pending | 2776750 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds2v2_apr2018cold_post | run_storm | pending | 2776751 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds3v2_apr2018cold_solve | run_storm | pending | 2776752 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds3v2_apr2018cold_post | run_storm | pending | 2776753 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds0v2_nov2018cold_solve | run_storm | pending | 2776754 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds0v2_nov2018cold_post | run_storm | pending | 2776755 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds1v2_nov2018cold_solve | run_storm | pending | 2776756 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds1v2_nov2018cold_post | run_storm | pending | 2776757 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds2v2_nov2018cold_solve | run_storm | pending | 2776758 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds2v2_nov2018cold_post | run_storm | pending | 2776759 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds3v2_nov2018cold_solve | run_storm | pending | 2776760 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds3v2_nov2018cold_post | run_storm | pending | 2776761 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds0v2_dec2020cold_solve | run_storm | pending | 2776762 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds0v2_dec2020cold_post | run_storm | pending | 2776763 | 0 / 0 | 2026-12-12T17:20:40Z |  |  |
+| colds1v2_dec2020cold_solve | run_storm | pending | 2776764 | 0 / 0 | 2026-12-12T17:20:41Z |  |  |
+| colds1v2_dec2020cold_post | run_storm | pending | 2776765 | 0 / 0 | 2026-12-12T17:20:41Z |  |  |
+| colds2v2_dec2020cold_solve | run_storm | pending | 2776766 | 0 / 0 | 2026-12-12T17:20:41Z |  |  |
+| colds2v2_dec2020cold_post | run_storm | pending | 2776767 | 0 / 0 | 2026-12-12T17:20:41Z |  |  |
+| colds3v2_dec2020cold_solve | run_storm | pending | 2776768 | 0 / 0 | 2026-12-12T17:20:41Z |  |  |
+| colds3v2_dec2020cold_post | run_storm | pending | 2776769 | 0 / 0 | 2026-12-12T17:20:41Z |  |  |
