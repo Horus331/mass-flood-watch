@@ -46,3 +46,19 @@
 - Held-out inflow runs (27-49) go after the smoke test.
 - A held-out inflow run whose inflow step fails on web errors (log "LF_INFLOW failed") is re-run once with a new id; if it fails again it
   is scored as it is (no inflow), which counts against the candidate.
+
+## Execution note, 12 Dec 2026 ~23:10 UTC (written before any held-out inflow run; no setting changed)
+The two development smoke runs (sep2023, aug2021) found the rivers (7 and 6 grid entries) but built no source: on Turing the donor
+step asked the USGS OGC API once or twice per candidate gauge and was held for over an hour by HTTP 429 (rate limit), and several
+grid entries were dropped as "no matching NHDPlus V2 catchment" because the 30 m channel cell sat in a side catchment next to the
+NHDPlus line (sep2023's 286 km2 east river among them). Both are code errors that stop sources being built. Fixes (code only):
+1. Web calls move off Turing: `.github/workflows/inflow_prep.yml` runs `lf_inflow.py --prep` on GitHub Actions (with the repo's USGS
+   key) and writes `docs/proto/inflow/prep/<storm>.json`; the Turing runs read it through `LF_INFLOW_PREP` and make no web calls.
+   The entries, donors and hydrographs are built by the same `build_inflows` code with the same settings.
+2. Donor gauges: drainage areas for all candidates now come from one bbox query, and discharge is fetched in choice order (largest
+   upstream area first, nearest downstream first) until the first gauge with data. The chosen donor is the same as before.
+3. Grid entry matching: when the NHDPlus catchment at the channel cell is under half the grid's upstream area, the next comids
+   downstream (3 km) are tried too, with the same x2 tolerance.
+The base runs (0-24) were made at the earlier code pin; the inflow-off path is unchanged by these fixes. The inflow runs (development
+and held-out) are re-made at the new pin as plan `inflow_v2` with the same storms, boxes and settings plus `LF_INFLOW_PREP`, and are
+scored against the same base runs (results still under docs/proto/inflow/inflow_v1).

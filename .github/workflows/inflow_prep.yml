@@ -17,6 +17,7 @@ jobs:
       - name: inflow entries, donors and hydrographs for every inflow task of the plan
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          API_USGS_PAT: ${{ secrets.API_USGS_PAT || secrets.USGS_API_KEY }}   # free USGS Water Data key (higher rate limit); never printed
           PLAN: ${{ inputs.plan }}
           OUT: ${{ inputs.out }}
         run: |

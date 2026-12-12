@@ -185,6 +185,38 @@ def gauge_q(site, t0, t1):
     return pd.Series(np.array(v) * CFS, index=pd.to_datetime(list(t), utc=True)).sort_index(), area
 
 
+def site_areas(pts, log=print, pad=0.02):
+    """{site: drainage km2} for the gauges in pts {site: (lon, lat)} from one bbox query of the OGC API 'monitoring-locations'
+    (paged, few requests).  None if it failed (the caller then falls back to one metadata request per gauge)."""
+    if not pts: return {}
+    import sys
+    try:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'proto')); import usgs_api as U
+    except ImportError: return None
+    lo = [p[0] for p in pts.values()]; la = [p[1] for p in pts.values()]
+    try: M = U.ogc_sites_meta(bbox=(min(lo) - pad, min(la) - pad, max(lo) + pad, max(la) + pad))
+    except Exception as ex: log(f'  OGC monitoring-locations bbox: {repr(ex)[:100]}'); return None
+    if not M: log('  OGC monitoring-locations bbox: nothing; one request per gauge instead'); return None
+    out = {s: M[s]['drain_mi2'] * 2.58999 for s in pts if s in M and M[s].get('drain_mi2')}
+    log(f'inflow: drainage areas for {len(out)} of {len(pts)} candidate gauges from one bbox query ({len(M)} locations)')
+    return out
+
+
+def gauge_series(site, t0, t1):
+    """15-min discharge (UTC pandas Series, m3/s) from the OGC API 'continuous' (one request), legacy fallback through usgs_api.iv."""
+    import sys
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'proto')); import usgs_api as U
+    S = U.ogc_series([site], ('00060',), t0, t1)
+    if S and S.get((site, '00060')):
+        import pandas as pd
+        t, v = zip(*S[(site, '00060')])
+        return pd.Series(np.array(v) * CFS, index=pd.to_datetime(list(t), utc=True)).sort_index()
+    if os.environ.get('USGS_SOURCE', 'auto').lower() == 'ogc': return None
+    G, used = U.iv(sites=[site], start=t0, end=t1, params=('00060',), source='legacy', meta=False)   # same fallback as usgs_api.iv's auto
+    q = U.to_pandas(G, site, '00060')
+    return None if q is None else q * CFS
+
+
 def project(tf, coords):
     a = np.asarray(coords, float)[:, :2]; x, y = tf.transform(a[:, 0], a[:, 1]); return list(zip(x, y))
 
@@ -282,13 +314,26 @@ def build_inflows(BOX, RES, Z, chan, t0, hours, gauges, log=print, env=os.enviro
                 c = str(P['features'][0]['properties'].get('comid') or P['features'][0]['properties'].get('identifier'))
             except Exception as ex: log(f"  NLDI position ({x:.0f}, {y:.0f}): {repr(ex)[:100]}"); continue
             if c in seen: best = None; break
-            try:
-                B = nldi(f'comid/{c}/basin', dict(simplified='false'))
-                R = [(project(tf, o), [project(tf, h) for h in hs]) for f in B['features'] for o, hs in poly_rings(f['geometry'])]
-                tot, ins = poly_area_in_box(R, BOX)
-            except Exception as ex: log(f'  NLDI basin comid {c}: {repr(ex)[:100]}'); continue
-            err = abs(math.log(max(tot, 1e-3) / g['up_km2_grid']))
-            if best is None or err < best[0]: best = (err, c, tot, ins, R)
+            # the 30 m channel cell can sit in a side catchment next to the NHDPlus line (13 Dec 2026: the 286 km2 east river of
+            # sep2023 was skipped this way), so when its basin is far too small also try the next few comids downstream
+            todo, tried = [c], set()
+            while todo:
+                cc = todo.pop(0)
+                if cc in tried or cc in seen: continue
+                tried.add(cc)
+                try:
+                    B = nldi(f'comid/{cc}/basin', dict(simplified='false'))
+                    R = [(project(tf, o), [project(tf, h) for h in hs]) for f in B['features'] for o, hs in poly_rings(f['geometry'])]
+                    tot, ins = poly_area_in_box(R, BOX)
+                except Exception as ex: log(f'  NLDI basin comid {cc}: {repr(ex)[:100]}'); continue
+                err = abs(math.log(max(tot, 1e-3) / g['up_km2_grid']))
+                if best is None or err < best[0]: best = (err, cc, tot, ins, R)
+                if cc == c and tot < 0.5 * g['up_km2_grid']:
+                    try:
+                        D = nldi(f'comid/{c}/navigation/DM/flowlines', dict(distance='3'))
+                        todo += [str(f['properties'].get('nhdplus_comid')) for f in (D or {}).get('features', [])][:5]
+                    except Exception as ex: log(f'  NLDI downstream of comid {c}: {repr(ex)[:100]}')
+            if best is not None and best[0] <= math.log(1.25): break
         if best is None or best[0] > math.log(2.0):
             log(f"inflow: grid entry {g['edge']} ({g['x']}, {g['y']}) {g['up_km2_grid']} km2: no matching NHDPlus V2 catchment, skipped"); continue
         _, c, tot, ins, R = best; seen.add(c)
@@ -307,32 +352,49 @@ def build_inflows(BOX, RES, Z, chan, t0, hours, gauges, log=print, env=os.enviro
     for e in E:      # nested: this entry's point lies inside a bigger kept entry's basin (river leaves and re-enters the box)
         if any(in_poly(e['x'] + 0.0, e['y'] + 0.0, k['_R']) for k in keep): e['nested'] = True; continue
         keep.append(e)
-    # 3. donors
-    qcache = {}
-    def q_of(site):
-        if site not in qcache:
-            try: qcache[site] = gauge_q(site, t0 - pd.Timedelta(hours=6), t1 + pd.Timedelta(hours=6))
-            except Exception as ex: log(f'  OGC {site}: {repr(ex)[:100]}'); qcache[site] = (None, None)
-        return qcache[site]
-    series, bci, raw = [], [], {}
-    for i, e in enumerate(keep):
+    # 3. donors.  Candidate gauges for every entry first (NLDI), then their drainage areas in one bbox query of the OGC API, then
+    #    discharge only for the gauges that can be chosen, in choice order (largest upstream area first / nearest downstream first),
+    #    stopping at the first with data.  Same choice as fetching every candidate, with far fewer USGS requests (13 Dec 2026: one
+    #    request per candidate ran into HTTP 429 for hours on Turing).
+    T0, T1 = t0 - pd.Timedelta(hours=6), t1 + pd.Timedelta(hours=6)
+    cands, pts = {}, {}
+    for e in keep:
         cand = []
         for nav, dist in (('UT', '300'), ('DM', '80')):
             try:
                 S = nldi(f"comid/{e['comid']}/navigation/{nav}/nwissite", dict(distance=dist))
                 for f in (S or {}).get('features', []):
                     sid = f['properties']['identifier'].replace('USGS-', '')
-                    if len(sid) <= 10: cand.append((nav, sid))
+                    if len(sid) > 10: continue
+                    cand.append((nav, sid))
+                    c = (f.get('geometry') or {}).get('coordinates')
+                    if c and len(c) >= 2: pts[sid] = (float(c[0]), float(c[1]))
             except Exception as ex: log(f"  NLDI sites {e['comid']} {nav}: {repr(ex)[:100]}")
+        cands[e['comid']] = cand
+    areas = site_areas(pts, log)
+    qcache = {}
+    def q_of(site):
+        if site not in qcache:
+            try:
+                if areas is not None and site in areas: qcache[site] = (gauge_series(site, T0, T1), areas[site])
+                else: qcache[site] = gauge_q(site, T0, T1)
+            except Exception as ex: log(f'  OGC {site}: {repr(ex)[:100]}'); qcache[site] = (None, None)
+        return qcache[site]
+    series, bci, raw = [], [], {}
+    for i, e in enumerate(keep):
+        cand = cands[e['comid']]
         donor = None
         for nav in ('UT', 'DM'):
             best = None
-            for nv, sid in cand:
-                if nv != nav or (donor_mode == 'external' and sid in scored): continue
+            L = [sid for nv, sid in cand if nv == nav and not (donor_mode == 'external' and sid in scored)]
+            if nav == 'UT' and areas is not None:      # largest known area first; gauges with no area can never be chosen
+                L = sorted((s for s in dict.fromkeys(L) if areas.get(s)), key=lambda s: -areas[s])
+            for sid in L:
                 q, a = q_of(sid)
                 if q is None or not a or len(q) < 8: continue
                 if nav == 'UT' and (best is None or a > best[2]): best = (sid, q, a)
                 if nav == 'DM' and best is None: best = (sid, q, a)       # NLDI lists downstream sites nearest first
+                if areas is not None or nav == 'DM': break               # sorted (UT) or nearest-first (DM): the first with data wins
             if best: donor = (nav,) + best; break
         if donor is None: e.update(donor=None); log(f"inflow: entry {e['comid']} {e['edge']} ({e['up_km2']} km2): no donor gauge with discharge, skipped"); continue
         nav, sid, q, a = donor; ratio = e['up_km2'] / a
