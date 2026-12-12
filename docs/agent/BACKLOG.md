@@ -7,8 +7,12 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
   `error` is set, or when `made` is more than 30 h old (the job did not run). Plan and checks: docs/proto/live/ARCHIVE_HEALTH.md.
 
 ## Model
-- Frozen-ground backtest: find cold-season District 3 events with MassDOT closures (e.g. the Dec 2023 and Jan 2024 rain-on-snow storms)
-  and score CFGI-frozen runs against the normal setting. Needs a winter replay pack on Turing.
+- Frozen-ground backtest: claimed by the thread 12 Dec (docs/proto/coldseason/PREREG.md; 32 Turing CPU runs queued 18:52Z).
 - Culvert drainage-area ratio: compare each culvert's drainage area with the matched NHDPlus reach's TOT_BASIN_AREA (better than the
   12 Dec low-flow / side-stream checks). Unclaimed.
 - RDI recompute with split v2 on Turing.
+- Weakness #2, crossings (thread plan 12 Dec): Leominster sep2023 lost 26 of 33 missed sites to crossing washouts. The stream-power damage
+  layer (docs/proto/damage/DAMAGE.md) catches 11 of 35 vs 8 but is not adopted. Two blockers, both read-only research first:
+  (a) a second storm with crossing-damage labels (FEMA Public Assistance category C sites with places, MassDOT or town DPW records;
+  Vermont Jul 2023 is out of District 3 but has FEMA sites); (b) a slope cap for big rivers (NHDPlus HR reach slope, or the structure
+  span) chosen and written down before that storm is scored. Unclaimed.
