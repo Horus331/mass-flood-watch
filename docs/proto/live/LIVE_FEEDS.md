@@ -99,6 +99,17 @@ against District 3 closures.
   `exceed`. The baseline is the lowest NWM flow seen so far, first filled on a dry 31 Oct. On the first run, two such culverts
   (Barker Hill Rd and Turnpike Rd / Squannacook River, capacity 0.7–0.8 m³/s against 1.3 m³/s dry-day flow) showed as "over capacity".
   They are now among the 3 suspects.
+- *Reach checks (12 Dec 2026).* That rule missed two culverts that the live map showed as "may overtop" every hour for weeks with no
+  rain: Allen Rd (0.32 m³/s pipe, 64 m from a reach whose dry flow is 0.6 m³/s and that also carries a West St crossing 5 m away with
+  265× the capacity) and State Rte 122 in Northbridge (an unnamed tributary matched to the Blackstone River, dry-weather flow 51 % of
+  the barrel's capacity). Both compared a small barrel with a bigger stream's flow. A culvert now goes to `suspect`, with the reason in
+  `suspect_why`, when (a) the reach's low flow is at least 25 % of its crest capacity, since a barrel is built for flood flows far
+  above low flow, or (b) it is at least 30 m from the flowline while another culvert on the same reach sits at most half as far with at
+  least 3× the capacity. An NHDPlus reach has no confluence inside it, so two crossings truly on it see about the same flow, and the
+  far, small one is most likely on a side stream that 1:100k NHDPlus does not map. 28 of the 500 culverts with a capacity are now
+  suspects. Replayed on the 843 earlier `nwm.json` runs, the five culverts that were "over" on most runs whatever the weather
+  (Rte 122, Allen Rd, Pond St, Old Battery Rd, Old Douglas Rd) drop out, and what is left came on the storm days (5–7 Nov,
+  26–30 Nov, 6 Dec). The right fix is the culvert's own drainage area over the reach's; only 5 culverts have one today.
 - *Probability.* `p_overtop` = Φ(ln(Q/Q_crest)/0.30), as in the prototype.
 - *Status.* Nothing here is validated.
 

@@ -481,6 +481,36 @@ def nwps_series(comid):
     return s.get('referenceTime'), pts, units, sorted(J)[:8]
 
 
+BASE_FRAC_MAX = 0.25   # reach dry-weather low flow / crest capacity above this: not the barrel's stream (a barrel is sized for floods)
+SIDE_CAP_X = 3.0       # a culvert nearer the same reach's flowline with this many times the capacity ...
+SIDE_SNAP_M = 30.0     # ... while this one is at least this far from the flowline (and twice as far as it): this one is on a side stream
+
+
+def suspect_culverts(cap, mapped):
+    """Culverts whose NWM reach is probably not their own stream (the reach flow is the whole reach drainage, so comparing a small
+    barrel with it gives false 'may overtop'). Sets x['suspect_why'] on each and returns them.
+      low_flow    - the reach's lowest flow seen (dry 31 Oct 2026 onwards) is >= BASE_FRAC_MAX of the crest capacity;
+      side_stream - this culvert is >= SIDE_SNAP_M from the reach's flowline, and another culvert on the same reach sits at most half
+                    as far with >= SIDE_CAP_X times the capacity (an NHDPlus reach has no confluence inside it, so two crossings truly on
+                    it see about the same flow; the far, small one is most likely on a side stream that 1:100k NHDPlus does not map)."""
+    by = {}
+    for r in mapped:
+        if r.get('q_crest'): by.setdefault(r['comid'], []).append(r)
+    out = []
+    for x in cap:
+        why = []
+        if x.get('q_base') is not None and x['q_base'] >= BASE_FRAC_MAX * x['q_crest']:
+            why.append('low_flow: reach low flow %.2f m3/s is %.0f %% of the crest capacity' % (x['q_base'], 100 * x['q_base'] / max(x['q_crest'], 1e-6)))
+        sib = [y for y in by.get(x['comid'], []) if y['id'] != x['id'] and x['snap_m'] >= SIDE_SNAP_M and 2 * y['snap_m'] <= x['snap_m']
+               and y['q_crest'] >= SIDE_CAP_X * x['q_crest']] if x.get('snap_m') is not None else []
+        if sib:
+            y = min(sib, key=lambda y: y['snap_m'])
+            why.append('side_stream: %s (%s) is %.0f m from the same reach with %.1fx the capacity; this one is %.0f m away'
+                       % (y['id'], y.get('road') or '?', y['snap_m'], y['q_crest'] / max(x['q_crest'], 1e-6), x['snap_m']))
+        if why: x['suspect_why'] = '; '.join(why); out.append(x)
+    return out
+
+
 def feed_nwm(now=None):
     from concurrent.futures import ThreadPoolExecutor
     now = now or utcnow()
@@ -516,7 +546,7 @@ def feed_nwm(now=None):
         if np.isfinite(v).any(): B[str(int(c))] = round(min(float(np.nanmin(v)), B.get(str(int(c)), 1e9)), 3)
     json.dump(B, open(bp, 'w'), separators=(',', ':'), sort_keys=True)
     for x in cap: x['q_base'] = B.get(str(x['comid']))
-    sus = [x for x in cap if x['q_base'] is not None and x['q_base'] >= x['q_crest']]; sid = {x['id'] for x in sus}
+    sus = suspect_culverts(cap, X); sid = {x['id'] for x in sus}
     exc = sorted([x for x in cap if x['ratio'] > 1.0 and x['id'] not in sid], key=lambda x: -x['ratio'])
     out = dict(made=iso(now), made_by='proto/live_feeds.py nwm', cycle=iso(cyc), valid=[iso(T[0]), iso(T[-1])], n_culverts=len(rows), n_with_capacity=len(cap),
                n_reaches=int(len(comids)), mb_downloaded=round(sum(b for _, _, b in R) / 1e6, 1), exceed=exc,
@@ -525,7 +555,10 @@ def feed_nwm(now=None):
                method=('NWM v3 short_range channel_rt (18 hourly steps) at the NHDPlus v2 reach nearest each culvert (NLDI, <= %.0f m); peak flow vs '
                        'the HDS-5 flow at which headwater reaches the road crest (sim/infra/culvert.py, NAACC barrel + blockage). The NWM flow is '
                        'the reach-outlet flow (whole reach drainage), usually larger than at the culvert: an upper bound, not a prediction of '
-                       'overtopping. `suspect` = capacity at or below the reach low-flow baseline (mapping or barrel record wrong), excluded.' % SNAP_MAX_M),
+                       'overtopping. `suspect` (excluded, reason in suspect_why) = the reach is probably not the culvert\'s own stream: its dry-weather '
+                       'low flow is >= %.0f %% of the crest capacity, or it is >= %.0f m from the flowline while a culvert at most half as far on the '
+                       'same reach has >= %.0fx the capacity (along one reach the flow barely changes, so the far, small barrel is most likely on a '
+                       'side stream NHDPlus does not map).' % (SNAP_MAX_M, 100 * BASE_FRAC_MAX, SIDE_SNAP_M, SIDE_CAP_X)),
                source='NOAA National Water Model on AWS (s3://noaa-nwm-pds/nwm.YYYYMMDD/short_range/)')
     chk = list({x['comid']: x for x in (exc + out['top'])}.values())[:2]; out['nwps_check'] = []
     for x in chk:
@@ -864,6 +897,12 @@ def selftest():
     # q_crest: a 0.9 m circular culvert with 1 m fill passes a few m3/s at the crest
     q = q_crest(dict(shape='circular', rise_m=0.9, span_m=0.9, fill_m=1.0, material='concrete', inlet='headwall'))
     assert 0.5 < q < 6, q; print('ok   HDS-5 Q_crest, 0.9 m concrete pipe, 1 m fill:', round(q, 2), 'm3/s')
+    # culvert reach checks: 12 Dec 2026 false alarms (Allen Rd on a side stream, Rte 122 on the Blackstone) go to suspect, a matched one stays
+    big = dict(id='a', road='West St', comid=1, snap_m=5.0, q_crest=85.0, q_base=0.02); small = dict(id='b', road='Allen Rd', comid=1, snap_m=64.0, q_crest=0.32, q_base=0.02)
+    near = dict(id='c', road='Collins Rd', comid=1, snap_m=21.0, q_crest=1.5, q_base=0.02); river = dict(id='d', road='Rte 122', comid=2, snap_m=59.0, q_crest=5.8, q_base=2.97)
+    S = {x['id']: x.get('suspect_why', '') for x in suspect_culverts([dict(x) for x in (big, small, near, river)], [big, small, near, river])}
+    assert set(S) == {'b', 'd'} and S['b'].startswith('side_stream') and S['d'].startswith('low_flow'), S
+    print('ok   culvert reach checks: side stream and big-river matches excluded, a nearby matched culvert kept')
     # commit decision
     t = dt.datetime(2026, 10, 31, 12, 0); prev = dict(committed=dict(utc='2026-10-31T11:00Z'), alerts=dict(rain_level=0), material=dict(rain=dict(m1=0)))
     assert decide(prev, dict(alerts=dict(rain_level=0), material=dict(rain=dict(m1=3))), t)[0] is False
