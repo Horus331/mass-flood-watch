@@ -61,4 +61,6 @@ NHDPlus line (sep2023's 286 km2 east river among them). Both are code errors tha
    downstream (3 km) are tried too, with the same x2 tolerance.
 The base runs (0-24) were made at the earlier code pin; the inflow-off path is unchanged by these fixes. The inflow runs (development
 and held-out) are re-made at the new pin as plan `inflow_v2` with the same storms, boxes and settings plus `LF_INFLOW_PREP`, and are
-scored against the same base runs (results still under docs/proto/inflow/inflow_v1).
+scored against the same base runs: results go to docs/proto/inflow/inflow_v2, and `proto/inflow_join.py` copies the 25 base runs
+(inflow_v1) and the 25 inflow runs (inflow_v2) into docs/proto/inflow/scored, which the decision command then reads
+(`python proto/inlets_eval.py --dir docs/proto/inflow/scored`).

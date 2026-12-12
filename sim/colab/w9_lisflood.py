@@ -1682,7 +1682,9 @@ def main():
             gl_ = [g for g in (json.load(open(gp_))['gauges'] if os.path.exists(gp_) else []) if x0 <= tg_.transform(g['lon'], g['lat'])[0] < x1 and y0 <= tg_.transform(g['lon'], g['lat'])[1] < y1]
             GE_ = None
             if os.environ.get('LF_INFLOW_PREP'):     # inflows prepared beforehand (lf_inflow.py --prep on Actions): no web calls in the run
-                INFLOW = lf_inflow.from_prep(json.load(open(os.environ['LF_INFLOW_PREP'])), BOX, RES, I['Z'], I['chan'], log=log)
+                pp_ = os.environ['LF_INFLOW_PREP']
+                if not os.path.isabs(pp_) and not os.path.exists(pp_): pp_ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', pp_)   # repo-relative
+                INFLOW = lf_inflow.from_prep(json.load(open(pp_)), BOX, RES, I['Z'], I['chan'], log=log)
             elif os.environ.get('LF_INFLOW_SCOPE', 'gauges') == 'edge':   # opt-in (docs/proto/inflow/PREREG.md): every river entering the box, not only gauged ones
                 from huggingface_hub import hf_hub_download as hfd_
                 D_ = np.load(hfd_(REPO, 'data/channels30/channels30.npz', repo_type='dataset', token=TOK))

@@ -34,7 +34,24 @@ def make(out=os.path.join(HERE, 'plans', 'inflow_v1.json')):
     IP.check(P); json.dump(P, open(out, 'w'), indent=1); print(out, len(T), 'tasks'); return P
 
 
+def make_v2(out=os.path.join(HERE, 'plans', 'inflow_v2.json'), prep='docs/proto/inflow/prep'):
+    """The 25 inflow runs again at the fixed code (PREREG execution note, 12 Dec 2026): same names, storms, boxes and settings, plus
+    LF_INFLOW_PREP (inputs made on GitHub Actions); pushed to docs/proto/inflow/inflow_v2 and scored together with the base runs of
+    inflow_v1 (proto/inflow_join.py puts both in docs/proto/inflow/scored)."""
+    V1 = make(out=os.path.join(HERE, 'plans', 'inflow_v1.json'))
+    T = []
+    for t in V1['tasks']:
+        if t['arm'] != 'inflow': continue
+        f = f"{prep}/{t['storm']}.json"
+        if not os.path.exists(os.path.join(ROOT, f)): raise SystemExit(f'no prepared inputs {f}: run .github/workflows/inflow_prep.yml first')
+        T.append(dict(t, env=dict(t['env'], LF_INFLOW_PREP=f)))
+    P = dict(V1, id='inflow_v2', about=V1['about'] + ' (inflow runs at the fixed code, inputs prepared on Actions)', results_root='inflow_v2', dest='docs/proto/inflow/inflow_v2', tasks=T)
+    IP.check(P); json.dump(P, open(out, 'w'), indent=1); print(out, len(T), 'tasks'); return P
+
+
 if __name__ == '__main__':
+    if sys.argv[1:] == ['make_v2']:
+        P = make_v2(); assert len(P['tasks']) == 25 and [t['storm'] for t in P['tasks'][:2]] == list(DEV); raise SystemExit
     P = make() if sys.argv[1:] == ['make'] else None
     if P is None: raise SystemExit(__doc__)
     assert [t['storm'] for t in P['tasks'][:2]] == list(DEV) and P['tasks'][25]['arm'] == 'inflow' and len(P['tasks']) == 50
