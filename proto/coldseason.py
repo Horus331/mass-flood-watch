@@ -20,7 +20,7 @@ LOCKED = {'oct2016'}                                       # PROTOCOL.md locked 
 ROAD = re.compile(r'\b(road|rd|street|st|route|rte|rt|highway|hwy|ave|avenue|lane|ln|drive|dr|blvd|boulevard|turnpike|pike|i-\d+|'
                   r'interstate|closed|closure|impassable|underpass|bridge|culvert|washed|washout|ramp|intersection)\b', re.I)
 SETTINGS = {'S0': {}, 'S1': {'LF_CN_AMC': 'III'}, 'S2': {'LF_CN_FROZEN': '1', 'LF_INFIL_MMH': '0'}, 'S3': {'LF_INFIL_MMH': '0'}}
-BASE = dict(RES='20', LF_PARITY='1', LF_LOSS='cn', LF_CN_SCALE='0.88', LF_INFIL_MMH='2', LF_CN_AMC='II', LF_QOUT='1', LF_VOUT='1', PUBLISH='0')
+BASE = dict(RES='20', LF_PARITY='1', LF_LOSS='cn', LF_CN_SCALE='0.88', LF_INFIL_MMH='2', LF_CN_AMC='II', LF_QOUT='1', LF_VOUT='1', PUBLISH_SLIM='1')
 MRMS_AWS_FIRST = dt.datetime(2020, 10, 14)
 
 
@@ -135,7 +135,11 @@ def jobs(a):
         for s, env in SETTINGS.items():
             name = f"cold{s.lower()}_{e['id']}"
             E = dict(BASE, NAME=name, STORM=e['id'], BOX=','.join(str(v) for v in e['box_26986']), HOURS=str(e['hours'])); E.update(env)
-            out.append(dict(id=name, kind='run_storm', env=E, sbatch=dict(partition='quick', time='06:00:00', mem='96G')))
+            # GPU solve, then CPU post after it (docs/proto/turing/QUEUE.md: no GPU left idle during post-processing)
+            out.append(dict(id=name + '_solve', kind='run_storm', env=dict(E, STAGE='solve'), after=[],
+                            sbatch=dict(partition='short', gres='gpu:1', constraint='A100|H100|H200', time='03:00:00', mem='96G')))
+            out.append(dict(id=name + '_post', kind='run_storm', env=dict(E, STAGE='post'), after=[name + '_solve'],
+                            sbatch=dict(partition='short', time='04:00:00', mem='96G')))
     print(json.dumps(out, indent=1))
 
 
