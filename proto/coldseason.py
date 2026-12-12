@@ -127,6 +127,82 @@ def frost(a):
         print(e['id'], e['frost'])
     json.dump(C, open(a.catalog, 'w'), indent=1)
 
+# Road-level labels for the roads check (PREREG check 3): one row per named road site in the reports, placed with OpenStreetMap by
+# proto/label_geocode.py on GitHub Actions (queries docs/proto/obs/labels_geocode_queries_cold*.json, written by hand from the report
+# texts in catalog_cold.json). Vague sites ("sections of Route 9", "near the pumping station") and the Tyngsborough sinkhole are left out.
+# time_local follows the label-file convention of UTC-4 (validate_points.py), whatever the season.
+SITE_TYPE = {'mar2014cold:000': 'closed', 'mar2014cold:001': 'closed', 'oct2014cold:000': 'closed', 'oct2017cold:011': 'impassable',
+             'oct2017bcold:001': 'impassable', 'apr2018cold:001': 'impassable', 'nov2018cold:000': 'closed', 'dec2020cold:001': 'closed'}
+SITE_TIME = {'mar2014cold:000': '2014-03-30T13:31Z', 'mar2014cold:001': '2014-03-30T14:40Z', 'oct2014cold:000': '2014-10-23T02:50Z',
+             'oct2014cold:001': '2014-10-23T02:55Z', 'oct2014cold:002': '2014-10-23T03:17Z', 'oct2014cold:003': '2014-10-23T04:20Z',
+             'oct2017cold:000': '2017-10-25T00:05Z', 'oct2017cold:001': '2017-10-25T00:23Z', 'oct2017cold:002': '2017-10-25T01:19Z',
+             'oct2017cold:010': '2017-10-25T02:05Z',
+             **{f'oct2017cold:{i:03d}': '2017-10-25T01:35Z' for i in range(3, 10)}, 'oct2017cold:011': '2017-10-25T06:50Z', 'oct2017bcold:000': '2017-10-30T05:46Z',
+             'oct2017bcold:001': '2017-10-30T05:54Z', 'oct2017bcold:002': '2017-10-30T05:54Z', 'oct2017bcold:003': '2017-10-30T05:54Z',
+             'jan2018cold:000': '2018-01-12T21:24Z', 'jan2018cold:001': '2018-01-13T04:17Z', 'apr2018cold:000': '2018-04-16T19:33Z',
+             'apr2018cold:001': '2018-04-16T22:20Z', 'nov2018cold:000': '2018-11-03T10:22Z', 'nov2018cold:001': '2018-11-03T11:55Z',
+             'dec2020cold:000': '2020-12-25T15:49Z', 'dec2020cold:001': '2020-12-25T20:30Z'}
+
+
+def net_place(q):
+    """MassGIS road-network fallback (labels_expand.py helpers): crossing of a and b when they meet within 400 m, else the vertex of a
+    nearest the report point; 'town' quality when the road's points near the report span more than 1.5 km."""
+    import numpy as np
+    sys.path.insert(0, HERE); import labels_expand as L
+    from scipy.spatial import cKDTree
+    global _NET
+    if '_NET' not in globals(): _NET = L._net()
+    G, T, TI = _NET; A = L._netpts(G, T, q['a'], [q['town']], q['near'])
+    if A is None: return None
+    if q.get('b'):
+        B = L._netpts(G, T, q['b'], [q['town']], q['near'])
+        if B is not None:
+            d, j = cKDTree(B).query(A); i = d.argmin()
+            if d[i] <= 400:
+                lo, la = TI.transform(*((A[i] + B[j[i]]) / 2)); return lo, la, 'approx', f'graph_segments crossing, gap {d[i]:.0f} m'
+    nx, ny = T.transform(*q['near']); d = np.hypot(A[:, 0] - nx, A[:, 1] - ny); i = d.argmin(); lo, la = TI.transform(*A[i])
+    span = float(np.hypot(*(A.max(0) - A.min(0))))
+    if d[i] > 3000: return None                       # the named road is nowhere near the report point: too unsure to place
+    return lo, la, ('approx' if span <= 1500 else 'town'), f'graph_segments road vertex {d[i]:.0f} m from the report point (span {span:.0f} m)'
+
+
+def labels(a):
+    import glob
+    R = {}
+    for f in sorted(glob.glob(os.path.join(ROOT, 'docs/proto/obs/labels_geocode_osm_cold*_*.json'))):
+        d = json.load(open(f)); d = d.get('results', d)
+        for k, v in d.items():
+            if v.get('pair') or v.get('single'): R[k] = v          # a later retry file fills what an earlier one missed
+    C = {e['id']: e for e in json.load(open(a.catalog))['events']}
+    Q = json.load(open(os.path.join(ROOT, 'docs/proto/obs/labels_geocode_queries_cold.json')))
+    T_ = proj(); fwd = T_.transform; rows = {}; miss = []
+    for q in Q:
+        k = q['key']; sid = k.split(':')[0]; e = C[sid]; v = R.get(k); cq = 'approx'
+        if not v:                     # OSM (Overpass) gave nothing: fall back on the MassGIS road names of docs/graph_segments.json
+            P = net_place(q)
+            if not P: miss.append(k); continue
+            lon, lat, cq, how = P
+        elif v.get('pair'): lon, lat = v['pair']['candidates'][0]['lonlat']; how = f"osm crossing, gap {v['pair']['candidates'][0]['gap_m']} m"
+        else:
+            s_ = v['single']; lon, lat = s_.get('nearest_vertex') or s_['centroid_vertex']; how = f"osm road vertex nearest the report point (road {s_['length_m']} m)"
+            if s_['length_m'] > 1500: cq = 'town'         # a long road with only a town-rounded report point: the place along it is not known
+        x, y = fwd(lon, lat); b = e['box_26986']
+        if not (b[0] <= x <= b[2] and b[1] <= y <= b[3]): miss.append(k + ' (outside box)'); continue
+        t = dt.datetime.strptime(SITE_TIME.get(k, e['first_report_utc']), '%Y-%m-%dT%H:%MZ') - dt.timedelta(hours=4)
+        def nm(spec):
+            alt = [v for v in spec.split('|') if not v.startswith('ref:')]
+            return alt[0] if alt else ('I-' + spec[6:] if spec.startswith('ref:I ') else 'Route ' + spec.split()[-1])
+        road = nm(q['a']); name = road + (f" at {nm(q['b'])}" if q['b'] else '')
+        rows.setdefault(sid, []).append(dict(id=k.upper().replace(':', '-'), name=name, road=road, town=q['town'], type=SITE_TYPE.get(k, 'flooded'),
+                                             time_local=t.strftime('%Y-%m-%dT%H:%M'), time_quality='report', lon=f'{lon:.5f}', lat=f'{lat:.5f}',
+                                             coord_quality=cq, source_url='', quote=how, source='LSR/StormEvents (catalog_cold.json)'))
+    for sid, rr in rows.items():
+        p_ = os.path.join(ROOT, f'proto/data/labels_{sid}_reports.csv')
+        with open(p_, 'w', newline='') as f:
+            w = csv.DictWriter(f, fieldnames=list(rr[0])); w.writeheader(); w.writerows(rr)
+        print(sid, len(rr), 'sites ->', os.path.relpath(p_, ROOT))
+    print('not placed:', miss)
+
 
 def jobs(a):
     C = json.load(open(a.catalog))['events']; out = []
@@ -144,6 +220,6 @@ def jobs(a):
 
 
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['catalog', 'frost', 'jobs']); ap.add_argument('--out', default=OUT)
+    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['catalog', 'frost', 'jobs', 'labels']); ap.add_argument('--out', default=OUT)
     ap.add_argument('--catalog', default=OUT); ap.add_argument('--only', default=''); a = ap.parse_args()
-    dict(catalog=catalog, frost=frost, jobs=jobs)[a.cmd](a)
+    dict(catalog=catalog, frost=frost, jobs=jobs, labels=labels)[a.cmd](a)
