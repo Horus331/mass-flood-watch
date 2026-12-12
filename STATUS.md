@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-12T11:19:08Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-12T11:49:16Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1624,7 +1624,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | winexport_L1_pair | finegrid | completed | 2774664 | 1 / 0 | 2026-12-11T23:12:21Z | 2026-12-11T23:42:25Z |  |
 | winexport_L1_pair_1m | finegrid | completed | 2774759 | 1 / 0 | 2026-12-12T00:12:35Z | 2026-12-12T00:42:51Z |  |
 | fcd3_forecast_d3_2026121200 | forecast_d3 | completed | 2774926 | 8 / 0 | 2026-12-12T02:13:44Z | 2026-12-12T09:48:23Z |  |
-| fcd3_forecast_d3_2026121200_post | forecast_d3 | running | 2774927 | 7 / 0 | 2026-12-12T02:13:44Z |  |  |
+| fcd3_forecast_d3_2026121200_post | forecast_d3 | completed | 2774927 | 8 / 0 | 2026-12-12T02:13:44Z | 2026-12-12T11:49:16Z |  |
 | segsplit2_dev_sep2023 | finegrid | completed | 2775306 | 1 / 0 | 2026-12-12T05:15:40Z | 2026-12-12T05:46:05Z |  |
 | segsplit2_dev_aug2021 | finegrid | completed | 2775307 | 1 / 0 | 2026-12-12T05:15:40Z | 2026-12-12T05:46:05Z |  |
 | fg_W1_2m_barec_cfl35 | run_storm | completed | 2775308 | 1 / 0 | 2026-12-12T05:15:40Z | 2026-12-12T06:46:45Z |  |
@@ -1648,5 +1648,5 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | segsplit2_h1_aug2023b | finegrid | completed | 2775575 | 1 / 0 | 2026-12-12T07:47:22Z | 2026-12-12T08:17:39Z |  |
 | segsplit2_h1_aug2026 | finegrid | completed | 2775576 | 1 / 0 | 2026-12-12T07:47:22Z | 2026-12-12T08:17:39Z |  |
 | fcd3_forecast_d3_2026121206 | forecast_d3 | completed | 2775639 | 8 / 0 | 2026-12-12T08:17:40Z | 2026-12-12T10:49:01Z |  |
-| fcd3_forecast_d3_2026121206_post | forecast_d3 | running | 2775640 | 0 / 0 | 2026-12-12T08:17:40Z |  |  |
+| fcd3_forecast_d3_2026121206_post | forecast_d3 | running | 2775640 | 5 / 1 | 2026-12-12T08:17:40Z |  |  |
 | segsplit2_trace_sep2023 | finegrid | completed | 2775641 | 1 / 0 | 2026-12-12T08:17:40Z | 2026-12-12T08:47:44Z |  |

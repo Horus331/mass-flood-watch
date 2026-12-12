@@ -60624,7 +60624,7 @@
    "finished": "2026-12-12T09:48:23Z"
   },
   "fcd3_forecast_d3_2026121200_post": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2774927",
    "kind": "forecast_d3",
    "env": {
@@ -60648,12 +60648,13 @@
    "at": "2026-12-12T02:13:44Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 8,
-    "done": 7,
+    "done": 8,
     "failed": 0,
     "elapsed": "01:52:13"
-   }
+   },
+   "finished": "2026-12-12T11:49:16Z"
   },
   "segsplit2_dev_sep2023": {
    "status": "completed",
@@ -61180,7 +61181,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "04:01:35"
+    "elapsed": "04:31:43"
    }
   },
   "diag_cpufault_mass_cfl35b": {
@@ -61541,9 +61542,9 @@
    "slurm": {
     "state": "RUNNING",
     "tasks": 8,
-    "done": 0,
-    "failed": 0,
-    "elapsed": "01:30:23"
+    "done": 5,
+    "failed": 1,
+    "elapsed": "01:49:21"
    }
   },
   "segsplit2_trace_sep2023": {
@@ -61583,6 +61584,6 @@
    "finished": "2026-12-12T08:47:44Z"
   }
  },
- "updated": "2026-12-12T11:19:08Z",
+ "updated": "2026-12-12T11:49:16Z",
  "paused": false
 }
