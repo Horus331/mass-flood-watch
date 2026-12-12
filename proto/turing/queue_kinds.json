@@ -378,7 +378,18 @@
     "CENTER",
     "WIN",
     "UTC",
-    "SAVEINT"
+    "SAVEINT",
+    "REDO",
+    "PROTO_RES_CONSISTENT",
+    "PROTO_RC_START_H",
+    "LF_CN_SCALE",
+    "LF_PARITY",
+    "LF_NOTCH_FIX",
+    "LF_CHAN_ENFORCE",
+    "LF_LOSS",
+    "LF_CN_AMC",
+    "LF_INFIL_MMH",
+    "LF_QOUT"
    ],
    "required": [
     "STEP"
@@ -386,7 +397,8 @@
    "sbatch": [
     "partition",
     "time",
-    "exclude"
+    "exclude",
+    "mem"
    ]
   },
   "build_sink": {
