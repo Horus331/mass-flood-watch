@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-12T06:16:23Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-12T06:46:45Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1627,9 +1627,13 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fcd3_forecast_d3_2026121200_post | forecast_d3 | pending | 2774927 | 0 / 0 | 2026-12-12T02:13:44Z |  |  |
 | segsplit2_dev_sep2023 | finegrid | completed | 2775306 | 1 / 0 | 2026-12-12T05:15:40Z | 2026-12-12T05:46:05Z |  |
 | segsplit2_dev_aug2021 | finegrid | completed | 2775307 | 1 / 0 | 2026-12-12T05:15:40Z | 2026-12-12T05:46:05Z |  |
-| fg_W1_2m_barec_cfl35 | run_storm | running | 2775308 | 0 / 0 | 2026-12-12T05:15:40Z |  |  |
-| diag_cpufault_mass_cfl35 | diag | pending | 2775309 | 0 / 0 | 2026-12-12T05:15:40Z |  |  |
+| fg_W1_2m_barec_cfl35 | run_storm | completed | 2775308 | 1 / 0 | 2026-12-12T05:15:40Z | 2026-12-12T06:46:45Z |  |
+| diag_cpufault_mass_cfl35 | diag | completed | 2775309 | 1 / 0 | 2026-12-12T05:15:40Z | 2026-12-12T06:46:45Z |  |
 | negh_build | build_negh | failed | 2775310 | 0 / 1 | 2026-12-12T05:15:40Z | 2026-12-12T05:46:05Z |  |
 | fg_W1_2m_barec_negh | run_storm | failed | 2775311 | 0 / 1 | 2026-12-12T05:15:40Z | 2026-12-12T05:46:05Z |  |
 | diag_cpufault_negh | diag | failed | 2775312 | 0 / 1 | 2026-12-12T05:15:40Z | 2026-12-12T05:46:05Z |  |
-| diag_segsplit2_negh | diag | submitted | 2775420 |  /  | 2026-12-12T06:16:23Z |  |  |
+| diag_segsplit2_negh | diag | completed | 2775420 | 1 / 0 | 2026-12-12T06:16:23Z | 2026-12-12T06:46:45Z |  |
+| segsplit2_dev_aug2021_r2 | finegrid | submitted | 2775457 |  /  | 2026-12-12T06:46:45Z |  |  |
+| negh_build_r2 | build_negh | submitted | 2775458 |  /  | 2026-12-12T06:46:45Z |  |  |
+| fg_W1_2m_barec_negh_r2 | run_storm | submitted | 2775459 |  /  | 2026-12-12T06:46:45Z |  |  |
+| diag_cpufault_negh_r2 | diag | submitted | 2775460 |  /  | 2026-12-12T06:46:45Z |  |  |

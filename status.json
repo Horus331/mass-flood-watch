@@ -60721,7 +60721,7 @@
    "finished": "2026-12-12T05:46:05Z"
   },
   "fg_W1_2m_barec_cfl35": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2775308",
    "kind": "run_storm",
    "env": {
@@ -60764,15 +60764,16 @@
    "at": "2026-12-12T05:15:40Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "01:00:31"
-   }
+    "elapsed": "01:24:02"
+   },
+   "finished": "2026-12-12T06:46:45Z"
   },
   "diag_cpufault_mass_cfl35": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2775309",
    "kind": "diag",
    "env": {
@@ -60789,12 +60790,13 @@
    "at": "2026-12-12T05:15:40Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:00:23"
+   },
+   "finished": "2026-12-12T06:46:45Z"
   },
   "negh_build": {
    "status": "failed",
@@ -60900,7 +60902,7 @@
    "log_checked": true
   },
   "diag_segsplit2_negh": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2775420",
    "kind": "diag",
    "env": {
@@ -60914,9 +60916,124 @@
    },
    "after": [],
    "at": "2026-12-12T06:16:23Z",
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:36"
+   },
+   "finished": "2026-12-12T06:46:45Z"
+  },
+  "segsplit2_dev_aug2021_r2": {
+   "status": "submitted",
+   "slurm_id": "2775457",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "segsplit2",
+    "BOXES": "D3",
+    "STORM": "aug2021",
+    "NAMES": "rc_aug2021_x1_cn88_i20_n",
+    "TAG": "dev",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "160G",
+    "exclude": "gpu-4-11,compute-3-01"
+   },
+   "after": [],
+   "at": "2026-12-12T06:46:45Z",
+   "error": null
+  },
+  "negh_build_r2": {
+   "status": "submitted",
+   "slurm_id": "2775458",
+   "kind": "build_negh",
+   "env": {},
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [],
+   "at": "2026-12-12T06:46:45Z",
+   "error": null
+  },
+  "fg_W1_2m_barec_negh_r2": {
+   "status": "submitted",
+   "slurm_id": "2775459",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "172800,887000,175200,889400",
+    "RES": "2",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:W1_2m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/W1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_W1_2m_barec_negh",
+    "STORM": "aug2021",
+    "HOURS": "18",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "/home/mgeldokla/scratch/finegrid/W1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "LF_EXE": "/home/mgeldokla/scratch/lisflood_negh/build_cpu/lisflood",
+    "LF_EXE_CUDA": "0",
+    "LF_SOLVE_TIMEOUT_H": "23"
+   },
+   "sbatch": {
+    "partition": "long",
+    "ntasks": "16",
+    "time": "24:00:00",
+    "mem": "64G",
+    "exclude": "gpu-4-11,compute-3-01"
+   },
+   "after": [
+    "negh_build_r2"
+   ],
+   "at": "2026-12-12T06:46:45Z",
+   "error": null
+  },
+  "diag_cpufault_negh_r2": {
+   "status": "submitted",
+   "slurm_id": "2775460",
+   "kind": "diag",
+   "env": {
+    "WLOGS": "run_aug2021_proto_fg_W1_2m_barec_negh/mfw_negh.txt,run_aug2021_proto_fg_W1_2m_barec_negh/results/mfw_negh.txt,run_aug2021_proto_fg_W1_2m_barec_negh/results/res.mass",
+    "TAIL": "400"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [
+    "fg_W1_2m_barec_negh_r2"
+   ],
+   "at": "2026-12-12T06:46:45Z",
    "error": null
   }
  },
- "updated": "2026-12-12T06:16:23Z",
+ "updated": "2026-12-12T06:46:45Z",
  "paused": false
 }
