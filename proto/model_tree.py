@@ -284,7 +284,7 @@ node(id='edge', stage=5, type='check', title='Edge erosion along the road', plai
 
 # ---------------- 6 access
 node(id='graph', stage=6, title='Road network graph', plain='All road pieces joined at junctions, so we can find routes like a GPS does.',
-     what='District 3 MassDOT graph; free-flow travel time per segment by class; a wet segment is slowed; a closed segment is cut at its flooded stretch (first to last road point at 30 cm or more at the storm peak): that stretch is removed for everyone, while the dry ends stay joined to their own junctions for residents and access (through traffic still cannot cross).', source=['massdot'],
+     what='District 3 MassDOT graph; free-flow travel time per segment by class; a wet segment is slowed; a closed segment is cut at its flooded stretches at each moment (road points with 30 cm or more of storm-added water, runs under 20 m apart joined, padded 5 m): those stretches are removed for everyone, while the dry ends stay joined to their own junctions for residents and access (through traffic still cannot cross).', source=['massdot'],
      output='graph with travel times', code=[code(RS, 'graph'), code(CS, '')], limits='Daily traffic only (flat profile); no traffic assignment.')
 node(id='pregnolato', stage=6, title='Slower on wet roads (Pregnolato curve)', plain='Cars drive slower through water; at 30 cm they stop.',
      what='Speed reduction by depth (5–30 cm) from the depth–disruption function.', source=['pregnolato2017'],

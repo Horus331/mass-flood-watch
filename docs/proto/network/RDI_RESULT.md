@@ -14,6 +14,10 @@ performance loss) and the published limits (hospital 30 min, Carr et al. 2009; f
 
 ## Numbers at the storm peak (whole District 3, 1.21 million residents)
 
+> **12 Dec 2026:** these figures use the 3 Dec split (v1, computed off Turing). Segment split v2 is live since 12 Dec, and the cut-off
+> counts it gives on Turing are lower (Sept 2023: 2,645; Sept 2021: 10,068; `SPLIT_ACCESS_DIFF.md`). The RDI rows here are not yet
+> recomputed with v2.
+
 | | Sept 2023 (calibration, 8.0 h, 70 closed) | Sept 2021 (held-out, 14.5 h, 252 closed) |
 |---|---|---|
 | **RDI fire / hospital / police** | **0.06 / 0.04 / 0.11** | **0.24 / 0.17 / 0.47** |
