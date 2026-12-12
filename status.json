@@ -70524,7 +70524,7 @@
    "finished": "2026-12-12T20:51:24Z"
   },
   "inf1_base": {
-   "status": "submitted",
+   "status": "running",
    "slurm_id": "2777495",
    "kind": "run_inlets",
    "env": {
@@ -70539,10 +70539,17 @@
    },
    "after": [],
    "at": "2026-12-12T21:21:43Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 25,
+    "done": 19,
+    "failed": 0,
+    "elapsed": "00:29:57"
+   }
   },
   "inf1_smoke": {
-   "status": "submitted",
+   "status": "running",
    "slurm_id": "2777496",
    "kind": "run_inlets",
    "env": {
@@ -70557,10 +70564,17 @@
    },
    "after": [],
    "at": "2026-12-12T21:21:43Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 2,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:29:57"
+   }
   },
   "inf1_smoke_collect": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2777497",
    "kind": "collect_scores",
    "env": {
@@ -70575,9 +70589,16 @@
     "inf1_smoke"
    ],
    "at": "2026-12-12T21:21:43Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   }
  },
- "updated": "2026-12-12T21:21:43Z",
+ "updated": "2026-12-12T21:51:56Z",
  "paused": false
 }
