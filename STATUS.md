@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-12T19:20:58Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-12T19:51:07Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1796,35 +1796,37 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | colds2v2_dec2020cold_post | run_storm | cancelled | 2776767 | 0 / 0 | 2026-12-12T17:20:41Z | 2026-12-12T19:20:57Z | cancelled through jobs.json "cancel" |
 | colds3v2_dec2020cold_solve | run_storm | cancelled | 2776768 | 0 / 0 | 2026-12-12T17:20:41Z | 2026-12-12T19:20:57Z | cancelled through jobs.json "cancel" |
 | colds3v2_dec2020cold_post | run_storm | cancelled | 2776769 | 0 / 0 | 2026-12-12T17:20:41Z | 2026-12-12T19:20:57Z | cancelled through jobs.json "cancel" |
-| colds0v2_mar2014cold_cpu | run_storm | submitted | 2776887 |  /  | 2026-12-12T19:20:57Z |  |  |
-| colds1v2_mar2014cold_cpu | run_storm | submitted | 2776888 |  /  | 2026-12-12T19:20:57Z |  |  |
-| colds2v2_mar2014cold_cpu | run_storm | submitted | 2776889 |  /  | 2026-12-12T19:20:57Z |  |  |
-| colds3v2_mar2014cold_cpu | run_storm | submitted | 2776890 |  /  | 2026-12-12T19:20:58Z |  |  |
-| colds0v2_oct2014cold_cpu | run_storm | submitted | 2776891 |  /  | 2026-12-12T19:20:58Z |  |  |
-| colds1v2_oct2014cold_cpu | run_storm | submitted | 2776892 |  /  | 2026-12-12T19:20:58Z |  |  |
-| colds2v2_oct2014cold_cpu | run_storm | submitted | 2776893 |  /  | 2026-12-12T19:20:58Z |  |  |
-| colds3v2_oct2014cold_cpu | run_storm | submitted | 2776894 |  /  | 2026-12-12T19:20:58Z |  |  |
-| colds0v2_oct2017cold_cpu | run_storm | submitted | 2776895 |  /  | 2026-12-12T19:20:58Z |  |  |
-| colds1v2_oct2017cold_cpu | run_storm | submitted | 2776896 |  /  | 2026-12-12T19:20:58Z |  |  |
-| colds2v2_oct2017cold_cpu | run_storm | submitted | 2776897 |  /  | 2026-12-12T19:20:58Z |  |  |
-| colds3v2_oct2017cold_cpu | run_storm | submitted | 2776898 |  /  | 2026-12-12T19:20:58Z |  |  |
-| colds0v2_oct2017bcold_cpu | run_storm | submitted | 2776899 |  /  | 2026-12-12T19:20:58Z |  |  |
-| colds1v2_oct2017bcold_cpu | run_storm | submitted | 2776900 |  /  | 2026-12-12T19:20:58Z |  |  |
-| colds2v2_oct2017bcold_cpu | run_storm | submitted | 2776901 |  /  | 2026-12-12T19:20:58Z |  |  |
-| colds3v2_oct2017bcold_cpu | run_storm | submitted | 2776902 |  /  | 2026-12-12T19:20:58Z |  |  |
-| colds0v2_jan2018cold_cpu | run_storm | submitted | 2776903 |  /  | 2026-12-12T19:20:58Z |  |  |
-| colds1v2_jan2018cold_cpu | run_storm | submitted | 2776904 |  /  | 2026-12-12T19:20:58Z |  |  |
-| colds2v2_jan2018cold_cpu | run_storm | submitted | 2776905 |  /  | 2026-12-12T19:20:58Z |  |  |
-| colds3v2_jan2018cold_cpu | run_storm | submitted | 2776906 |  /  | 2026-12-12T19:20:58Z |  |  |
-| colds0v2_apr2018cold_cpu | run_storm | submitted | 2776907 |  /  | 2026-12-12T19:20:58Z |  |  |
-| colds1v2_apr2018cold_cpu | run_storm | submitted | 2776908 |  /  | 2026-12-12T19:20:58Z |  |  |
-| colds2v2_apr2018cold_cpu | run_storm | submitted | 2776909 |  /  | 2026-12-12T19:20:58Z |  |  |
-| colds3v2_apr2018cold_cpu | run_storm | submitted | 2776910 |  /  | 2026-12-12T19:20:58Z |  |  |
-| colds0v2_nov2018cold_cpu | run_storm | submitted | 2776911 |  /  | 2026-12-12T19:20:58Z |  |  |
-| colds1v2_nov2018cold_cpu | run_storm | submitted | 2776912 |  /  | 2026-12-12T19:20:58Z |  |  |
-| colds2v2_nov2018cold_cpu | run_storm | submitted | 2776913 |  /  | 2026-12-12T19:20:58Z |  |  |
-| colds3v2_nov2018cold_cpu | run_storm | submitted | 2776914 |  /  | 2026-12-12T19:20:58Z |  |  |
-| colds0v2_dec2020cold_cpu | run_storm | submitted | 2776915 |  /  | 2026-12-12T19:20:58Z |  |  |
-| colds1v2_dec2020cold_cpu | run_storm | submitted | 2776916 |  /  | 2026-12-12T19:20:58Z |  |  |
-| colds2v2_dec2020cold_cpu | run_storm | submitted | 2776917 |  /  | 2026-12-12T19:20:58Z |  |  |
-| colds3v2_dec2020cold_cpu | run_storm | submitted | 2776918 |  /  | 2026-12-12T19:20:58Z |  |  |
+| colds0v2_mar2014cold_cpu | run_storm | failed | 2776887 | 0 / 1 | 2026-12-12T19:20:57Z | 2026-12-12T19:51:06Z | log: logs/colds0v2_mar2014cold_cpu.txt |
+| colds1v2_mar2014cold_cpu | run_storm | failed | 2776888 | 0 / 1 | 2026-12-12T19:20:57Z | 2026-12-12T19:51:06Z | log: logs/colds1v2_mar2014cold_cpu.txt |
+| colds2v2_mar2014cold_cpu | run_storm | failed | 2776889 | 0 / 1 | 2026-12-12T19:20:57Z | 2026-12-12T19:51:06Z | log: logs/colds2v2_mar2014cold_cpu.txt |
+| colds3v2_mar2014cold_cpu | run_storm | failed | 2776890 | 0 / 1 | 2026-12-12T19:20:58Z | 2026-12-12T19:51:06Z | log: logs/colds3v2_mar2014cold_cpu.txt |
+| colds0v2_oct2014cold_cpu | run_storm | failed | 2776891 | 0 / 1 | 2026-12-12T19:20:58Z | 2026-12-12T19:51:06Z | log: logs/colds0v2_oct2014cold_cpu.txt |
+| colds1v2_oct2014cold_cpu | run_storm | failed | 2776892 | 0 / 1 | 2026-12-12T19:20:58Z | 2026-12-12T19:51:06Z | log: logs/colds1v2_oct2014cold_cpu.txt |
+| colds2v2_oct2014cold_cpu | run_storm | failed | 2776893 | 0 / 1 | 2026-12-12T19:20:58Z | 2026-12-12T19:51:06Z | log: logs/colds2v2_oct2014cold_cpu.txt |
+| colds3v2_oct2014cold_cpu | run_storm | failed | 2776894 | 0 / 1 | 2026-12-12T19:20:58Z | 2026-12-12T19:51:06Z | log: logs/colds3v2_oct2014cold_cpu.txt |
+| colds0v2_oct2017cold_cpu | run_storm | failed | 2776895 | 0 / 1 | 2026-12-12T19:20:58Z | 2026-12-12T19:51:06Z | log: logs/colds0v2_oct2017cold_cpu.txt |
+| colds1v2_oct2017cold_cpu | run_storm | failed | 2776896 | 0 / 1 | 2026-12-12T19:20:58Z | 2026-12-12T19:51:06Z | log: logs/colds1v2_oct2017cold_cpu.txt |
+| colds2v2_oct2017cold_cpu | run_storm | failed | 2776897 | 0 / 1 | 2026-12-12T19:20:58Z | 2026-12-12T19:51:06Z | log: logs/colds2v2_oct2017cold_cpu.txt |
+| colds3v2_oct2017cold_cpu | run_storm | failed | 2776898 | 0 / 1 | 2026-12-12T19:20:58Z | 2026-12-12T19:51:06Z | log: logs/colds3v2_oct2017cold_cpu.txt |
+| colds0v2_oct2017bcold_cpu | run_storm | failed | 2776899 | 0 / 1 | 2026-12-12T19:20:58Z | 2026-12-12T19:51:06Z | log: logs/colds0v2_oct2017bcold_cpu.txt |
+| colds1v2_oct2017bcold_cpu | run_storm | failed | 2776900 | 0 / 1 | 2026-12-12T19:20:58Z | 2026-12-12T19:51:06Z | log: logs/colds1v2_oct2017bcold_cpu.txt |
+| colds2v2_oct2017bcold_cpu | run_storm | failed | 2776901 | 0 / 1 | 2026-12-12T19:20:58Z | 2026-12-12T19:51:06Z | log: logs/colds2v2_oct2017bcold_cpu.txt |
+| colds3v2_oct2017bcold_cpu | run_storm | failed | 2776902 | 0 / 1 | 2026-12-12T19:20:58Z | 2026-12-12T19:51:06Z | log: logs/colds3v2_oct2017bcold_cpu.txt |
+| colds0v2_jan2018cold_cpu | run_storm | failed | 2776903 | 0 / 1 | 2026-12-12T19:20:58Z | 2026-12-12T19:51:06Z | log: logs/colds0v2_jan2018cold_cpu.txt |
+| colds1v2_jan2018cold_cpu | run_storm | failed | 2776904 | 0 / 1 | 2026-12-12T19:20:58Z | 2026-12-12T19:51:06Z | log: logs/colds1v2_jan2018cold_cpu.txt |
+| colds2v2_jan2018cold_cpu | run_storm | failed | 2776905 | 0 / 1 | 2026-12-12T19:20:58Z | 2026-12-12T19:51:06Z | log: logs/colds2v2_jan2018cold_cpu.txt |
+| colds3v2_jan2018cold_cpu | run_storm | failed | 2776906 | 0 / 1 | 2026-12-12T19:20:58Z | 2026-12-12T19:51:06Z | log: logs/colds3v2_jan2018cold_cpu.txt |
+| colds0v2_apr2018cold_cpu | run_storm | failed | 2776907 | 0 / 1 | 2026-12-12T19:20:58Z | 2026-12-12T19:51:06Z | log: logs/colds0v2_apr2018cold_cpu.txt |
+| colds1v2_apr2018cold_cpu | run_storm | failed | 2776908 | 0 / 1 | 2026-12-12T19:20:58Z | 2026-12-12T19:51:06Z | log: logs/colds1v2_apr2018cold_cpu.txt |
+| colds2v2_apr2018cold_cpu | run_storm | failed | 2776909 | 0 / 1 | 2026-12-12T19:20:58Z | 2026-12-12T19:51:06Z | log: logs/colds2v2_apr2018cold_cpu.txt |
+| colds3v2_apr2018cold_cpu | run_storm | failed | 2776910 | 0 / 1 | 2026-12-12T19:20:58Z | 2026-12-12T19:51:06Z | log: logs/colds3v2_apr2018cold_cpu.txt |
+| colds0v2_nov2018cold_cpu | run_storm | failed | 2776911 | 0 / 1 | 2026-12-12T19:20:58Z | 2026-12-12T19:51:06Z | log: logs/colds0v2_nov2018cold_cpu.txt |
+| colds1v2_nov2018cold_cpu | run_storm | failed | 2776912 | 0 / 1 | 2026-12-12T19:20:58Z | 2026-12-12T19:51:06Z | log: logs/colds1v2_nov2018cold_cpu.txt |
+| colds2v2_nov2018cold_cpu | run_storm | failed | 2776913 | 0 / 1 | 2026-12-12T19:20:58Z | 2026-12-12T19:51:06Z | log: logs/colds2v2_nov2018cold_cpu.txt |
+| colds3v2_nov2018cold_cpu | run_storm | failed | 2776914 | 0 / 1 | 2026-12-12T19:20:58Z | 2026-12-12T19:51:06Z | log: logs/colds3v2_nov2018cold_cpu.txt |
+| colds0v2_dec2020cold_cpu | run_storm | failed | 2776915 | 0 / 1 | 2026-12-12T19:20:58Z | 2026-12-12T19:51:06Z | log: logs/colds0v2_dec2020cold_cpu.txt |
+| colds1v2_dec2020cold_cpu | run_storm | failed | 2776916 | 0 / 1 | 2026-12-12T19:20:58Z | 2026-12-12T19:51:06Z | log: logs/colds1v2_dec2020cold_cpu.txt |
+| colds2v2_dec2020cold_cpu | run_storm | failed | 2776917 | 0 / 1 | 2026-12-12T19:20:58Z | 2026-12-12T19:51:06Z | log: logs/colds2v2_dec2020cold_cpu.txt |
+| colds3v2_dec2020cold_cpu | run_storm | failed | 2776918 | 0 / 1 | 2026-12-12T19:20:58Z | 2026-12-12T19:51:06Z | log: logs/colds3v2_dec2020cold_cpu.txt |
+| fcd3_forecast_d3_2026121218 | forecast_d3 | submitted | 2777033 |  /  | 2026-12-12T19:51:07Z |  |  |
+| fcd3_forecast_d3_2026121218_post | forecast_d3 | submitted | 2777034 |  /  | 2026-12-12T19:51:07Z |  |  |

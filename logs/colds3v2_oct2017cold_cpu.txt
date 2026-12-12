@@ -1,0 +1,26 @@
+== roadflood_2776898.out
+Start Date: 12/12/2026 
+Start Time: 19:23:29 
+
+Loading DEM1000x1000
+BL corner	(166000.000000,878000.000000)
+NODATA_value	-9999.000000
+Done.
+
+CUDA error at ~/scratch/lisflood/src/LISFLOOD-FP/cuda/cuda_util.cu:94 code=100(cudaErrorNoDevice) "cudaGetDevice(&device)" 
+
+Traceback (most recent call last):
+  File "~/mass-flood-watch/sim/colab/w9_lisflood.py", line 2186, in <module>
+    else: main()
+          ^^^^^^
+  File "~/mass-flood-watch/sim/colab/w9_lisflood.py", line 1785, in main
+    try: run_s, out = run_lisflood(exe, wd, 'run.par'); log(f'LISFLOOD-FP run {run_s:.0f}s'); log(out[-1200:])
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/mass-flood-watch/sim/colab/w9_lisflood.py", line 795, in run_lisflood
+    if p.returncode != 0: log(out[-3000:]); raise RuntimeError(f'lisflood exited {p.returncode}')
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: lisflood exited 1
+
+real	2m3.823s
+user	1m28.736s
+sys	0m24.290s
