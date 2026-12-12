@@ -6,6 +6,7 @@ const SHOTS = [
   ['desk_forecast', { width: 1440, height: 900 }, false, 'fc'],
   ['phone_forecast', { width: 390, height: 844 }, true, 'fc'],
   ['desk_town', { width: 1440, height: 900 }, false, [12.5, -71.76, 42.53]],
+  ['desk_street', { width: 1440, height: 900 }, false, [16.2, -71.7578, 42.5275]],
   ['desk_district', { width: 1440, height: 900 }, false, [9.3, -71.75, 42.35]],
   ['phone', { width: 390, height: 844 }, true, null],
 ];
