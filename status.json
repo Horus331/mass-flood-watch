@@ -61649,9 +61649,9 @@
    "slurm": {
     "state": "RUNNING",
     "tasks": 8,
-    "done": 0,
+    "done": 5,
     "failed": 0,
-    "elapsed": "01:53:02"
+    "elapsed": "01:58:15"
    }
   },
   "segdiff_trace_sep2023": {
@@ -62132,8 +62132,2008 @@
     "elapsed": "00:01:09"
    },
    "finished": "2026-12-12T15:20:05Z"
+  },
+  "colds0_mar2014cold_solve": {
+   "status": "submitted",
+   "slurm_id": "2776613",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds0_mar2014cold",
+    "STORM": "mar2014cold",
+    "BOX": "193000,917000,213000,937000",
+    "HOURS": "24",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G"
+   },
+   "after": [],
+   "at": "2026-12-12T16:50:30Z",
+   "error": null
+  },
+  "colds0_mar2014cold_post": {
+   "status": "submitted",
+   "slurm_id": "2776614",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds0_mar2014cold",
+    "STORM": "mar2014cold",
+    "BOX": "193000,917000,213000,937000",
+    "HOURS": "24",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "96G"
+   },
+   "after": [
+    "colds0_mar2014cold_solve"
+   ],
+   "at": "2026-12-12T16:50:30Z",
+   "error": null
+  },
+  "colds1_mar2014cold_solve": {
+   "status": "submitted",
+   "slurm_id": "2776615",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "III",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds1_mar2014cold",
+    "STORM": "mar2014cold",
+    "BOX": "193000,917000,213000,937000",
+    "HOURS": "24",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G"
+   },
+   "after": [],
+   "at": "2026-12-12T16:50:30Z",
+   "error": null
+  },
+  "colds1_mar2014cold_post": {
+   "status": "submitted",
+   "slurm_id": "2776616",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "III",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds1_mar2014cold",
+    "STORM": "mar2014cold",
+    "BOX": "193000,917000,213000,937000",
+    "HOURS": "24",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "96G"
+   },
+   "after": [
+    "colds1_mar2014cold_solve"
+   ],
+   "at": "2026-12-12T16:50:30Z",
+   "error": null
+  },
+  "colds2_mar2014cold_solve": {
+   "status": "submitted",
+   "slurm_id": "2776617",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "0",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds2_mar2014cold",
+    "STORM": "mar2014cold",
+    "BOX": "193000,917000,213000,937000",
+    "HOURS": "24",
+    "LF_CN_FROZEN": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G"
+   },
+   "after": [],
+   "at": "2026-12-12T16:50:30Z",
+   "error": null
+  },
+  "colds2_mar2014cold_post": {
+   "status": "submitted",
+   "slurm_id": "2776618",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "0",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds2_mar2014cold",
+    "STORM": "mar2014cold",
+    "BOX": "193000,917000,213000,937000",
+    "HOURS": "24",
+    "LF_CN_FROZEN": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "96G"
+   },
+   "after": [
+    "colds2_mar2014cold_solve"
+   ],
+   "at": "2026-12-12T16:50:30Z",
+   "error": null
+  },
+  "colds3_mar2014cold_solve": {
+   "status": "submitted",
+   "slurm_id": "2776619",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "0",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds3_mar2014cold",
+    "STORM": "mar2014cold",
+    "BOX": "193000,917000,213000,937000",
+    "HOURS": "24",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G"
+   },
+   "after": [],
+   "at": "2026-12-12T16:50:30Z",
+   "error": null
+  },
+  "colds3_mar2014cold_post": {
+   "status": "submitted",
+   "slurm_id": "2776620",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "0",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds3_mar2014cold",
+    "STORM": "mar2014cold",
+    "BOX": "193000,917000,213000,937000",
+    "HOURS": "24",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "96G"
+   },
+   "after": [
+    "colds3_mar2014cold_solve"
+   ],
+   "at": "2026-12-12T16:50:30Z",
+   "error": null
+  },
+  "colds0_oct2014cold_solve": {
+   "status": "submitted",
+   "slurm_id": "2776621",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds0_oct2014cold",
+    "STORM": "oct2014cold",
+    "BOX": "193000,875000,213000,895000",
+    "HOURS": "18",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G"
+   },
+   "after": [],
+   "at": "2026-12-12T16:50:30Z",
+   "error": null
+  },
+  "colds0_oct2014cold_post": {
+   "status": "submitted",
+   "slurm_id": "2776622",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds0_oct2014cold",
+    "STORM": "oct2014cold",
+    "BOX": "193000,875000,213000,895000",
+    "HOURS": "18",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "96G"
+   },
+   "after": [
+    "colds0_oct2014cold_solve"
+   ],
+   "at": "2026-12-12T16:50:30Z",
+   "error": null
+  },
+  "colds1_oct2014cold_solve": {
+   "status": "submitted",
+   "slurm_id": "2776623",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "III",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds1_oct2014cold",
+    "STORM": "oct2014cold",
+    "BOX": "193000,875000,213000,895000",
+    "HOURS": "18",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G"
+   },
+   "after": [],
+   "at": "2026-12-12T16:50:30Z",
+   "error": null
+  },
+  "colds1_oct2014cold_post": {
+   "status": "submitted",
+   "slurm_id": "2776624",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "III",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds1_oct2014cold",
+    "STORM": "oct2014cold",
+    "BOX": "193000,875000,213000,895000",
+    "HOURS": "18",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "96G"
+   },
+   "after": [
+    "colds1_oct2014cold_solve"
+   ],
+   "at": "2026-12-12T16:50:30Z",
+   "error": null
+  },
+  "colds2_oct2014cold_solve": {
+   "status": "submitted",
+   "slurm_id": "2776625",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "0",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds2_oct2014cold",
+    "STORM": "oct2014cold",
+    "BOX": "193000,875000,213000,895000",
+    "HOURS": "18",
+    "LF_CN_FROZEN": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G"
+   },
+   "after": [],
+   "at": "2026-12-12T16:50:30Z",
+   "error": null
+  },
+  "colds2_oct2014cold_post": {
+   "status": "submitted",
+   "slurm_id": "2776626",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "0",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds2_oct2014cold",
+    "STORM": "oct2014cold",
+    "BOX": "193000,875000,213000,895000",
+    "HOURS": "18",
+    "LF_CN_FROZEN": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "96G"
+   },
+   "after": [
+    "colds2_oct2014cold_solve"
+   ],
+   "at": "2026-12-12T16:50:30Z",
+   "error": null
+  },
+  "colds3_oct2014cold_solve": {
+   "status": "submitted",
+   "slurm_id": "2776627",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "0",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds3_oct2014cold",
+    "STORM": "oct2014cold",
+    "BOX": "193000,875000,213000,895000",
+    "HOURS": "18",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G"
+   },
+   "after": [],
+   "at": "2026-12-12T16:50:30Z",
+   "error": null
+  },
+  "colds3_oct2014cold_post": {
+   "status": "submitted",
+   "slurm_id": "2776628",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "0",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds3_oct2014cold",
+    "STORM": "oct2014cold",
+    "BOX": "193000,875000,213000,895000",
+    "HOURS": "18",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "96G"
+   },
+   "after": [
+    "colds3_oct2014cold_solve"
+   ],
+   "at": "2026-12-12T16:50:30Z",
+   "error": null
+  },
+  "colds0_oct2017cold_solve": {
+   "status": "submitted",
+   "slurm_id": "2776629",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds0_oct2017cold",
+    "STORM": "oct2017cold",
+    "BOX": "166000,878000,186000,898000",
+    "HOURS": "24",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G"
+   },
+   "after": [],
+   "at": "2026-12-12T16:50:30Z",
+   "error": null
+  },
+  "colds0_oct2017cold_post": {
+   "status": "submitted",
+   "slurm_id": "2776630",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds0_oct2017cold",
+    "STORM": "oct2017cold",
+    "BOX": "166000,878000,186000,898000",
+    "HOURS": "24",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "96G"
+   },
+   "after": [
+    "colds0_oct2017cold_solve"
+   ],
+   "at": "2026-12-12T16:50:30Z",
+   "error": null
+  },
+  "colds1_oct2017cold_solve": {
+   "status": "submitted",
+   "slurm_id": "2776631",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "III",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds1_oct2017cold",
+    "STORM": "oct2017cold",
+    "BOX": "166000,878000,186000,898000",
+    "HOURS": "24",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G"
+   },
+   "after": [],
+   "at": "2026-12-12T16:50:30Z",
+   "error": null
+  },
+  "colds1_oct2017cold_post": {
+   "status": "submitted",
+   "slurm_id": "2776632",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "III",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds1_oct2017cold",
+    "STORM": "oct2017cold",
+    "BOX": "166000,878000,186000,898000",
+    "HOURS": "24",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "96G"
+   },
+   "after": [
+    "colds1_oct2017cold_solve"
+   ],
+   "at": "2026-12-12T16:50:30Z",
+   "error": null
+  },
+  "colds2_oct2017cold_solve": {
+   "status": "submitted",
+   "slurm_id": "2776633",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "0",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds2_oct2017cold",
+    "STORM": "oct2017cold",
+    "BOX": "166000,878000,186000,898000",
+    "HOURS": "24",
+    "LF_CN_FROZEN": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G"
+   },
+   "after": [],
+   "at": "2026-12-12T16:50:30Z",
+   "error": null
+  },
+  "colds2_oct2017cold_post": {
+   "status": "submitted",
+   "slurm_id": "2776634",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "0",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds2_oct2017cold",
+    "STORM": "oct2017cold",
+    "BOX": "166000,878000,186000,898000",
+    "HOURS": "24",
+    "LF_CN_FROZEN": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "96G"
+   },
+   "after": [
+    "colds2_oct2017cold_solve"
+   ],
+   "at": "2026-12-12T16:50:30Z",
+   "error": null
+  },
+  "colds3_oct2017cold_solve": {
+   "status": "submitted",
+   "slurm_id": "2776635",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "0",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds3_oct2017cold",
+    "STORM": "oct2017cold",
+    "BOX": "166000,878000,186000,898000",
+    "HOURS": "24",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G"
+   },
+   "after": [],
+   "at": "2026-12-12T16:50:30Z",
+   "error": null
+  },
+  "colds3_oct2017cold_post": {
+   "status": "submitted",
+   "slurm_id": "2776636",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "0",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds3_oct2017cold",
+    "STORM": "oct2017cold",
+    "BOX": "166000,878000,186000,898000",
+    "HOURS": "24",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "96G"
+   },
+   "after": [
+    "colds3_oct2017cold_solve"
+   ],
+   "at": "2026-12-12T16:50:30Z",
+   "error": null
+  },
+  "colds0_oct2017bcold_solve": {
+   "status": "submitted",
+   "slurm_id": "2776637",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds0_oct2017bcold",
+    "STORM": "oct2017bcold",
+    "BOX": "193000,875000,213000,895000",
+    "HOURS": "18",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G"
+   },
+   "after": [],
+   "at": "2026-12-12T16:50:30Z",
+   "error": null
+  },
+  "colds0_oct2017bcold_post": {
+   "status": "submitted",
+   "slurm_id": "2776638",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds0_oct2017bcold",
+    "STORM": "oct2017bcold",
+    "BOX": "193000,875000,213000,895000",
+    "HOURS": "18",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "96G"
+   },
+   "after": [
+    "colds0_oct2017bcold_solve"
+   ],
+   "at": "2026-12-12T16:50:30Z",
+   "error": null
+  },
+  "colds1_oct2017bcold_solve": {
+   "status": "submitted",
+   "slurm_id": "2776639",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "III",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds1_oct2017bcold",
+    "STORM": "oct2017bcold",
+    "BOX": "193000,875000,213000,895000",
+    "HOURS": "18",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G"
+   },
+   "after": [],
+   "at": "2026-12-12T16:50:30Z",
+   "error": null
+  },
+  "colds1_oct2017bcold_post": {
+   "status": "submitted",
+   "slurm_id": "2776640",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "III",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds1_oct2017bcold",
+    "STORM": "oct2017bcold",
+    "BOX": "193000,875000,213000,895000",
+    "HOURS": "18",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "96G"
+   },
+   "after": [
+    "colds1_oct2017bcold_solve"
+   ],
+   "at": "2026-12-12T16:50:30Z",
+   "error": null
+  },
+  "colds2_oct2017bcold_solve": {
+   "status": "submitted",
+   "slurm_id": "2776641",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "0",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds2_oct2017bcold",
+    "STORM": "oct2017bcold",
+    "BOX": "193000,875000,213000,895000",
+    "HOURS": "18",
+    "LF_CN_FROZEN": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G"
+   },
+   "after": [],
+   "at": "2026-12-12T16:50:30Z",
+   "error": null
+  },
+  "colds2_oct2017bcold_post": {
+   "status": "submitted",
+   "slurm_id": "2776642",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "0",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds2_oct2017bcold",
+    "STORM": "oct2017bcold",
+    "BOX": "193000,875000,213000,895000",
+    "HOURS": "18",
+    "LF_CN_FROZEN": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "96G"
+   },
+   "after": [
+    "colds2_oct2017bcold_solve"
+   ],
+   "at": "2026-12-12T16:50:30Z",
+   "error": null
+  },
+  "colds3_oct2017bcold_solve": {
+   "status": "submitted",
+   "slurm_id": "2776643",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "0",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds3_oct2017bcold",
+    "STORM": "oct2017bcold",
+    "BOX": "193000,875000,213000,895000",
+    "HOURS": "18",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G"
+   },
+   "after": [],
+   "at": "2026-12-12T16:50:30Z",
+   "error": null
+  },
+  "colds3_oct2017bcold_post": {
+   "status": "submitted",
+   "slurm_id": "2776644",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "0",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds3_oct2017bcold",
+    "STORM": "oct2017bcold",
+    "BOX": "193000,875000,213000,895000",
+    "HOURS": "18",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "96G"
+   },
+   "after": [
+    "colds3_oct2017bcold_solve"
+   ],
+   "at": "2026-12-12T16:50:30Z",
+   "error": null
+  },
+  "colds0_jan2018cold_solve": {
+   "status": "submitted",
+   "slurm_id": "2776645",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds0_jan2018cold",
+    "STORM": "jan2018cold",
+    "BOX": "193000,883000,213000,903000",
+    "HOURS": "24",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G"
+   },
+   "after": [],
+   "at": "2026-12-12T16:50:30Z",
+   "error": null
+  },
+  "colds0_jan2018cold_post": {
+   "status": "submitted",
+   "slurm_id": "2776646",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds0_jan2018cold",
+    "STORM": "jan2018cold",
+    "BOX": "193000,883000,213000,903000",
+    "HOURS": "24",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "96G"
+   },
+   "after": [
+    "colds0_jan2018cold_solve"
+   ],
+   "at": "2026-12-12T16:50:30Z",
+   "error": null
+  },
+  "colds1_jan2018cold_solve": {
+   "status": "submitted",
+   "slurm_id": "2776647",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "III",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds1_jan2018cold",
+    "STORM": "jan2018cold",
+    "BOX": "193000,883000,213000,903000",
+    "HOURS": "24",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G"
+   },
+   "after": [],
+   "at": "2026-12-12T16:50:31Z",
+   "error": null
+  },
+  "colds1_jan2018cold_post": {
+   "status": "submitted",
+   "slurm_id": "2776648",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "III",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds1_jan2018cold",
+    "STORM": "jan2018cold",
+    "BOX": "193000,883000,213000,903000",
+    "HOURS": "24",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "96G"
+   },
+   "after": [
+    "colds1_jan2018cold_solve"
+   ],
+   "at": "2026-12-12T16:50:31Z",
+   "error": null
+  },
+  "colds2_jan2018cold_solve": {
+   "status": "submitted",
+   "slurm_id": "2776649",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "0",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds2_jan2018cold",
+    "STORM": "jan2018cold",
+    "BOX": "193000,883000,213000,903000",
+    "HOURS": "24",
+    "LF_CN_FROZEN": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G"
+   },
+   "after": [],
+   "at": "2026-12-12T16:50:31Z",
+   "error": null
+  },
+  "colds2_jan2018cold_post": {
+   "status": "submitted",
+   "slurm_id": "2776650",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "0",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds2_jan2018cold",
+    "STORM": "jan2018cold",
+    "BOX": "193000,883000,213000,903000",
+    "HOURS": "24",
+    "LF_CN_FROZEN": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "96G"
+   },
+   "after": [
+    "colds2_jan2018cold_solve"
+   ],
+   "at": "2026-12-12T16:50:31Z",
+   "error": null
+  },
+  "colds3_jan2018cold_solve": {
+   "status": "submitted",
+   "slurm_id": "2776651",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "0",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds3_jan2018cold",
+    "STORM": "jan2018cold",
+    "BOX": "193000,883000,213000,903000",
+    "HOURS": "24",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G"
+   },
+   "after": [],
+   "at": "2026-12-12T16:50:31Z",
+   "error": null
+  },
+  "colds3_jan2018cold_post": {
+   "status": "submitted",
+   "slurm_id": "2776652",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "0",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds3_jan2018cold",
+    "STORM": "jan2018cold",
+    "BOX": "193000,883000,213000,903000",
+    "HOURS": "24",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "96G"
+   },
+   "after": [
+    "colds3_jan2018cold_solve"
+   ],
+   "at": "2026-12-12T16:50:31Z",
+   "error": null
+  },
+  "colds0_apr2018cold_solve": {
+   "status": "submitted",
+   "slurm_id": "2776653",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds0_apr2018cold",
+    "STORM": "apr2018cold",
+    "BOX": "175000,889000,195000,909000",
+    "HOURS": "18",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G"
+   },
+   "after": [],
+   "at": "2026-12-12T16:50:31Z",
+   "error": null
+  },
+  "colds0_apr2018cold_post": {
+   "status": "submitted",
+   "slurm_id": "2776654",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds0_apr2018cold",
+    "STORM": "apr2018cold",
+    "BOX": "175000,889000,195000,909000",
+    "HOURS": "18",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "96G"
+   },
+   "after": [
+    "colds0_apr2018cold_solve"
+   ],
+   "at": "2026-12-12T16:50:31Z",
+   "error": null
+  },
+  "colds1_apr2018cold_solve": {
+   "status": "submitted",
+   "slurm_id": "2776655",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "III",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds1_apr2018cold",
+    "STORM": "apr2018cold",
+    "BOX": "175000,889000,195000,909000",
+    "HOURS": "18",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G"
+   },
+   "after": [],
+   "at": "2026-12-12T16:50:31Z",
+   "error": null
+  },
+  "colds1_apr2018cold_post": {
+   "status": "submitted",
+   "slurm_id": "2776656",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "III",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds1_apr2018cold",
+    "STORM": "apr2018cold",
+    "BOX": "175000,889000,195000,909000",
+    "HOURS": "18",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "96G"
+   },
+   "after": [
+    "colds1_apr2018cold_solve"
+   ],
+   "at": "2026-12-12T16:50:31Z",
+   "error": null
+  },
+  "colds2_apr2018cold_solve": {
+   "status": "submitted",
+   "slurm_id": "2776657",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "0",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds2_apr2018cold",
+    "STORM": "apr2018cold",
+    "BOX": "175000,889000,195000,909000",
+    "HOURS": "18",
+    "LF_CN_FROZEN": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G"
+   },
+   "after": [],
+   "at": "2026-12-12T16:50:31Z",
+   "error": null
+  },
+  "colds2_apr2018cold_post": {
+   "status": "submitted",
+   "slurm_id": "2776658",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "0",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds2_apr2018cold",
+    "STORM": "apr2018cold",
+    "BOX": "175000,889000,195000,909000",
+    "HOURS": "18",
+    "LF_CN_FROZEN": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "96G"
+   },
+   "after": [
+    "colds2_apr2018cold_solve"
+   ],
+   "at": "2026-12-12T16:50:31Z",
+   "error": null
+  },
+  "colds3_apr2018cold_solve": {
+   "status": "submitted",
+   "slurm_id": "2776659",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "0",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds3_apr2018cold",
+    "STORM": "apr2018cold",
+    "BOX": "175000,889000,195000,909000",
+    "HOURS": "18",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G"
+   },
+   "after": [],
+   "at": "2026-12-12T16:50:31Z",
+   "error": null
+  },
+  "colds3_apr2018cold_post": {
+   "status": "submitted",
+   "slurm_id": "2776660",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "0",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds3_apr2018cold",
+    "STORM": "apr2018cold",
+    "BOX": "175000,889000,195000,909000",
+    "HOURS": "18",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "96G"
+   },
+   "after": [
+    "colds3_apr2018cold_solve"
+   ],
+   "at": "2026-12-12T16:50:31Z",
+   "error": null
+  },
+  "colds0_nov2018cold_solve": {
+   "status": "submitted",
+   "slurm_id": "2776661",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds0_nov2018cold",
+    "STORM": "nov2018cold",
+    "BOX": "190000,852000,210000,872000",
+    "HOURS": "18",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G"
+   },
+   "after": [],
+   "at": "2026-12-12T16:50:31Z",
+   "error": null
+  },
+  "colds0_nov2018cold_post": {
+   "status": "submitted",
+   "slurm_id": "2776662",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds0_nov2018cold",
+    "STORM": "nov2018cold",
+    "BOX": "190000,852000,210000,872000",
+    "HOURS": "18",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "96G"
+   },
+   "after": [
+    "colds0_nov2018cold_solve"
+   ],
+   "at": "2026-12-12T16:50:31Z",
+   "error": null
+  },
+  "colds1_nov2018cold_solve": {
+   "status": "submitted",
+   "slurm_id": "2776663",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "III",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds1_nov2018cold",
+    "STORM": "nov2018cold",
+    "BOX": "190000,852000,210000,872000",
+    "HOURS": "18",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G"
+   },
+   "after": [],
+   "at": "2026-12-12T16:50:31Z",
+   "error": null
+  },
+  "colds1_nov2018cold_post": {
+   "status": "submitted",
+   "slurm_id": "2776664",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "III",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds1_nov2018cold",
+    "STORM": "nov2018cold",
+    "BOX": "190000,852000,210000,872000",
+    "HOURS": "18",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "96G"
+   },
+   "after": [
+    "colds1_nov2018cold_solve"
+   ],
+   "at": "2026-12-12T16:50:31Z",
+   "error": null
+  },
+  "colds2_nov2018cold_solve": {
+   "status": "submitted",
+   "slurm_id": "2776665",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "0",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds2_nov2018cold",
+    "STORM": "nov2018cold",
+    "BOX": "190000,852000,210000,872000",
+    "HOURS": "18",
+    "LF_CN_FROZEN": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G"
+   },
+   "after": [],
+   "at": "2026-12-12T16:50:31Z",
+   "error": null
+  },
+  "colds2_nov2018cold_post": {
+   "status": "submitted",
+   "slurm_id": "2776666",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "0",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds2_nov2018cold",
+    "STORM": "nov2018cold",
+    "BOX": "190000,852000,210000,872000",
+    "HOURS": "18",
+    "LF_CN_FROZEN": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "96G"
+   },
+   "after": [
+    "colds2_nov2018cold_solve"
+   ],
+   "at": "2026-12-12T16:50:31Z",
+   "error": null
+  },
+  "colds3_nov2018cold_solve": {
+   "status": "submitted",
+   "slurm_id": "2776667",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "0",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds3_nov2018cold",
+    "STORM": "nov2018cold",
+    "BOX": "190000,852000,210000,872000",
+    "HOURS": "18",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G"
+   },
+   "after": [],
+   "at": "2026-12-12T16:50:31Z",
+   "error": null
+  },
+  "colds3_nov2018cold_post": {
+   "status": "submitted",
+   "slurm_id": "2776668",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "0",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds3_nov2018cold",
+    "STORM": "nov2018cold",
+    "BOX": "190000,852000,210000,872000",
+    "HOURS": "18",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "96G"
+   },
+   "after": [
+    "colds3_nov2018cold_solve"
+   ],
+   "at": "2026-12-12T16:50:31Z",
+   "error": null
+  },
+  "colds0_dec2020cold_solve": {
+   "status": "submitted",
+   "slurm_id": "2776669",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds0_dec2020cold",
+    "STORM": "dec2020cold",
+    "BOX": "158000,860000,178000,880000",
+    "HOURS": "18",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G"
+   },
+   "after": [],
+   "at": "2026-12-12T16:50:31Z",
+   "error": null
+  },
+  "colds0_dec2020cold_post": {
+   "status": "submitted",
+   "slurm_id": "2776670",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds0_dec2020cold",
+    "STORM": "dec2020cold",
+    "BOX": "158000,860000,178000,880000",
+    "HOURS": "18",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "96G"
+   },
+   "after": [
+    "colds0_dec2020cold_solve"
+   ],
+   "at": "2026-12-12T16:50:31Z",
+   "error": null
+  },
+  "colds1_dec2020cold_solve": {
+   "status": "submitted",
+   "slurm_id": "2776671",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "III",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds1_dec2020cold",
+    "STORM": "dec2020cold",
+    "BOX": "158000,860000,178000,880000",
+    "HOURS": "18",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G"
+   },
+   "after": [],
+   "at": "2026-12-12T16:50:31Z",
+   "error": null
+  },
+  "colds1_dec2020cold_post": {
+   "status": "submitted",
+   "slurm_id": "2776672",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "III",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds1_dec2020cold",
+    "STORM": "dec2020cold",
+    "BOX": "158000,860000,178000,880000",
+    "HOURS": "18",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "96G"
+   },
+   "after": [
+    "colds1_dec2020cold_solve"
+   ],
+   "at": "2026-12-12T16:50:31Z",
+   "error": null
+  },
+  "colds2_dec2020cold_solve": {
+   "status": "submitted",
+   "slurm_id": "2776673",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "0",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds2_dec2020cold",
+    "STORM": "dec2020cold",
+    "BOX": "158000,860000,178000,880000",
+    "HOURS": "18",
+    "LF_CN_FROZEN": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G"
+   },
+   "after": [],
+   "at": "2026-12-12T16:50:31Z",
+   "error": null
+  },
+  "colds2_dec2020cold_post": {
+   "status": "submitted",
+   "slurm_id": "2776674",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "0",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds2_dec2020cold",
+    "STORM": "dec2020cold",
+    "BOX": "158000,860000,178000,880000",
+    "HOURS": "18",
+    "LF_CN_FROZEN": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "96G"
+   },
+   "after": [
+    "colds2_dec2020cold_solve"
+   ],
+   "at": "2026-12-12T16:50:31Z",
+   "error": null
+  },
+  "colds3_dec2020cold_solve": {
+   "status": "submitted",
+   "slurm_id": "2776675",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "0",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds3_dec2020cold",
+    "STORM": "dec2020cold",
+    "BOX": "158000,860000,178000,880000",
+    "HOURS": "18",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00",
+    "mem": "96G"
+   },
+   "after": [],
+   "at": "2026-12-12T16:50:31Z",
+   "error": null
+  },
+  "colds3_dec2020cold_post": {
+   "status": "submitted",
+   "slurm_id": "2776676",
+   "kind": "run_storm",
+   "env": {
+    "RES": "20",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "0",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "PUBLISH_SLIM": "1",
+    "NAME": "colds3_dec2020cold",
+    "STORM": "dec2020cold",
+    "BOX": "158000,860000,178000,880000",
+    "HOURS": "18",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "96G"
+   },
+   "after": [
+    "colds3_dec2020cold_solve"
+   ],
+   "at": "2026-12-12T16:50:31Z",
+   "error": null
   }
  },
- "updated": "2026-12-12T16:20:16Z",
+ "updated": "2026-12-12T16:50:31Z",
  "paused": false
 }
