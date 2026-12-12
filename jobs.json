@@ -41368,6 +41368,58 @@
     "exclude": "gpu-4-11,compute-3-01"
    },
    "after": []
+  },
+  {
+   "id": "segsplit2_dev_sep2023",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "segsplit2",
+    "BOXES": "D3",
+    "STORM": "sep2023",
+    "NAMES": "d3_sep2023_t2",
+    "TAG": "dev",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "10:00:00",
+    "mem": "160G",
+    "exclude": "gpu-4-11,compute-3-01"
+   },
+   "after": []
+  },
+  {
+   "id": "segsplit2_dev_aug2021",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "segsplit2",
+    "BOXES": "D3",
+    "STORM": "aug2021",
+    "NAMES": "rc_aug2021_x1_cn88_i20_n",
+    "TAG": "dev",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "10:00:00",
+    "mem": "160G",
+    "exclude": "gpu-4-11,compute-3-01"
+   },
+   "after": []
   }
  ],
  "cancel": [
