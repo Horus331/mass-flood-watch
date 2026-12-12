@@ -104,3 +104,14 @@ Reading, fixed now:
 - both → proposed to Mo: fine-grid CPU runs use CFL 0.35, and the W1/L1/L2 fine-grid results that rested on CPU runs (the W1 2 vs 1 m
   verdict of 9 Dec, the L1/L2 2 m numbers) are redone once under their own frozen rules. Nothing is redone or changed before his yes.
 - M1 moves → CFL 0.35 is not neutral; no proposal; next: a note on the depth threshold instead.
+
+## Result 3 (12 Dec 2026, 05:15 ET): the water enters through the unbooked negative-depth reset
+
+`fg_W1_2m_barec_negh` (counter build, CFL 0.7, otherwise identical; `diag_cpufault_negh_r2` on the turing-queue branch). The counter's
+running total of water added by `if (h < 0) h = 0` in UpdateH: 6.67 million m³ at 57,300 s → 7.81 million m³ at 64,500 s, i.e.
+**159.1 m³/s** over the last two hours, against the mass file's Qerror of −156.8 to −162.4 m³/s in the same intervals (−158.4 at
+64,200 s). Within 2 %, inside the 10 % bar. The run itself repeats the CFL 0.7 behaviour (same mass lines as before).
+
+By the reading fixed on 12 Dec 00:40 ET, with result 2: **the instability shows up through the reset.** At CFL 0.7 on this 2 m grid the
+explicit update over-drains cells; the solver sets the negative depth to zero and the missing water is created without being booked.
+The time-step fix (CFL 0.35) is the remedy; the counter is the check. Pending: M1 2 m and W1 1 m at CFL 0.35 (note of 02:30 ET).
