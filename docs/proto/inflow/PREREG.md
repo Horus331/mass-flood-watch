@@ -75,3 +75,5 @@ scored against the same base runs: results go to docs/proto/inflow/inflow_v2, an
   that gets no answer is retried twice more after a pause; if it still gets none, the gauge is listed in `failed_ahead` of that entry and
   the storm is written as `<storm>.incomplete.json` and redone by the next dispatch, so every donor is chosen on real answers. All 25
   storms are prepared again with this rule; the one storm prepared before it (aug2023) is kept for comparison in prep/old_code.
+  Downstream candidates with no drainage area in the site service are passed over without a request (they could never be chosen:
+  the donor needs an area); asking the OGC API for their area paged through the state's locations into HTTP 429 for hours.

@@ -459,6 +459,8 @@ def build_inflows(BOX, RES, Z, chan, t0, hours, gauges, log=print, env=os.enviro
             L = [sid for nv, sid in cand if nv == nav and not (donor_mode == 'external' and sid in scored)]
             if nav == 'UT' and areas is not None:      # largest known area first; gauges with no area can never be chosen
                 L = sorted((s for s in dict.fromkeys(L) if areas.get(s)), key=lambda s: -areas[s])
+            if nav == 'DM' and areas is not None:      # nearest first, as NLDI lists them; a gauge with no area can't be chosen either
+                L = [s for s in dict.fromkeys(L) if areas.get(s)]   # (13 Dec: asking OGC for its area paged the whole state into HTTP 429)
             if areas is not None: prefetch([x for x in L if x not in qcache and areas.get(x)][:40], qcache, areas, T0, T1, log)   # batched, same values
             for sid in L:
                 q, a = q_of(sid)
