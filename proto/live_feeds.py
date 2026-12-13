@@ -511,6 +511,24 @@ def suspect_culverts(cap, mapped):
     return out
 
 
+AREA_FILE = os.path.join(ROOT, 'docs', 'proto', 'live', 'culvert_area.json')
+
+
+def area_shadow(cap):
+    """What the live lists would be with Q scaled by the culvert's drainage area (report only)."""
+    if not os.path.exists(AREA_FILE): return None
+    A = json.load(open(AREA_FILE)).get('rows', {}); rows = []
+    for x in cap:
+        a = A.get(x['id']) or {}; cls = a.get('cls'); f = None
+        if cls in ('on_reach', 'side_stream') and a.get('A_km2') and a.get('TOT_km2'): f = min(1.0, a['A_km2'] / a['TOT_km2'])
+        if f is None: continue
+        qp = x['q_peak'] * f; rows.append(dict(id=x['id'], cls=cls, area_frac=round(f, 4), q_peak=round(qp, 3), ratio=round(qp / max(x['q_crest'], 1e-6), 3)))
+    big = sorted(i for i, a in A.items() if a.get('cls') == 'bigger_stream' and any(x['id'] == i for x in cap))
+    return dict(n=len(rows), exceed=sorted([r for r in rows if r['ratio'] > 1.0], key=lambda r: -r['ratio']),
+                top=sorted(rows, key=lambda r: -r['ratio'])[:15], bigger_stream=big,
+                note='Q_reach x min(1, A/TOT); A, TOT from the 20 m lidar flow grid (proto/culvert_area.py). Shadow only.')
+
+
 def feed_nwm(now=None):
     from concurrent.futures import ThreadPoolExecutor
     now = now or utcnow()
@@ -566,6 +584,9 @@ def feed_nwm(now=None):
             ref, pts, units, keys = nwps_series(x['comid']); pk = max((p[1] for p in pts), default=None)
             out['nwps_check'].append(dict(comid=x['comid'], reference=ref, n=len(pts), peak_m3s=r1(pk, 2), s3_peak_m3s=x['q_peak'], units=units))
         except Exception as e: out['nwps_check'].append(dict(comid=x['comid'], error=repr(e)[:200]))
+    # Drainage-area shadow (docs/proto/live/RESULT_CULVERT_AREA.md): the same culverts with the reach flow scaled by the culvert's own
+    # lidar drainage area, Q_culvert = Q_reach x min(1, A / TOT). Written beside the live lists only; nothing shown on the map changes.
+    out['area_shadow'] = area_shadow(cap)
     material = dict(exceed=sorted(x['id'] for x in exc), top=round(out['top'][0]['ratio'], 1) if out['top'] else None)
     return out, material, dict(nwm_exceed=sorted(x['id'] for x in exc))
 

@@ -22,3 +22,7 @@ Today's live suspects (2026-12-13T12:54Z): 27. Area says side stream: 14; on the
   says the other 13 really are on their reach (those should not be hidden). It finds 115 more side-stream culverts the rules miss.
 - **Next step (after the 14–15 Dec storm test, its own changelog entry):** scale the reach flow to each culvert by its area,
   `Q_culvert = Q_reach × A / TOT`, in place of the two guess rules. `A`, `TOT` and the class per culvert are in `culvert_area.json`.
+- **Shadow from now on.** Each live NWM run also writes `area_shadow` into `nwm.json`: the same culverts with the reach flow scaled by
+  their own area. The map is unchanged. This gives a side-by-side record through the 14–15 Dec storm. Early sign: one culvert the
+  `low_flow` rule hides is on its reach by area and still over capacity in dry weather, so its barrel record is likely wrong; the
+  `low_flow` rule should stay for barrel errors when the scaling goes live.
