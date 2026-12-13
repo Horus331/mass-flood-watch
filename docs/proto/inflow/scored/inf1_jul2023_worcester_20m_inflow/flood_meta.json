@@ -1,0 +1,206 @@
+{
+"run": "jul2023_proto_inf1_jul2023_worcester_20m_inflow",
+"title": "July 14, 2023 flash floods, Worcester-Holden \u00b7 LISFLOOD-FP benchmark",
+"box": [
+157000.0,
+882000.0,
+177000.0,
+902000.0
+],
+"res_m": 20.0,
+"shape": [
+1000,
+1000
+],
+"t0": "2023-07-14T08:00Z",
+"frame_min": 30,
+"crs": "EPSG:26986",
+"model": "LISFLOOD-FP 8.2",
+"model_source": "https://doi.org/10.5281/zenodo.13121102",
+"model_build": {
+"cuda": false,
+"exe": "lisflood",
+"build_s": 0
+},
+"solver": "acceleration (local inertial, Bates et al. 2010) on CPU (OpenMP)",
+"inputs": {
+"dem": "HF data/dem10 averaged to RES",
+"channels": "vol",
+"manning": "0.035 water/channel, 0.10 dense urban, 0.08 other",
+"rain": "MRMS AWS MultiSensor_QPE_01H_Pass2 -> TUFLOW NetCDF dynamicrainfile",
+"phase": {
+"precip_total_mm_cellsum": 22750908.0,
+"frozen_share": 0.0,
+"swe_max_mm": 0.0,
+"hours_wet": 5,
+"hours_without_temperature": 0,
+"t2m_min_c": 18.811737060546875
+},
+"loss": "cn",
+"boundary": "FREE on all edges",
+"baseflow": true,
+"inflows": {
+"gauges": [
+{
+"site": "01175670",
+"name": "SEVENMILE RIVER NEAR SPENCER, MA",
+"drain_km2_usgs": 22.8,
+"basin_km2": 24.4,
+"in_box_km2": 24.4,
+"share_in_box": 1.0,
+"basin_bbox": [
+157093,
+889723,
+160871,
+900599
+],
+"upstream_flowlines": 21
+}
+],
+"entries": [
+{
+"comid": "6078339",
+"x": 171525,
+"y": 902000,
+"edge": "N",
+"src": "grid",
+"up_km2_grid": 91.98,
+"up_km2": 93.3,
+"up_in_box_km2": 31.55,
+"failed_ahead": [],
+"src_name": "IN00",
+"donor": "01095503",
+"donor_dir": "downstream",
+"donor_km2": 284.9,
+"ratio": 0.327,
+"donor_scored": false,
+"cell": [
+4,
+730
+],
+"q_peak_m3s": 4.98,
+"q_t0_m3s": 4.13,
+"q_peak_utc": "2023-07-14T16:30Z",
+"volume_m3": 283288
+},
+{
+"comid": "6116958",
+"x": 174495,
+"y": 882000,
+"edge": "S",
+"src": "grid",
+"up_km2_grid": 12.07,
+"up_km2": 12.91,
+"up_in_box_km2": 0.96,
+"failed_ahead": [],
+"src_name": "IN01",
+"donor": "01111212",
+"donor_dir": "downstream",
+"donor_km2": 632.0,
+"ratio": 0.02,
+"donor_scored": false,
+"cell": [
+995,
+871
+],
+"q_peak_m3s": 0.54,
+"q_t0_m3s": 0.39,
+"q_peak_utc": "2023-07-15T02:00Z",
+"volume_m3": 28825
+}
+],
+"note": "NLDI (NHDPlus V2) basins; areas km2; share_in_box = basin area inside the model box / basin area",
+"fetch_failed": [],
+"incomplete": false,
+"n_sources": 2,
+"scale": 1.0,
+"donor_mode": "external",
+"prep": true
+},
+"env": {
+"LF_CHAN_ENFORCE": "1",
+"LF_CN_AMC": "II",
+"LF_CN_SCALE": "0.88",
+"LF_EXE": "/home/mgeldokla/scratch/lisflood/build_cpu/lisflood",
+"LF_EXE_CUDA": "0",
+"LF_INFIL_MMH": "2",
+"LF_INFIL_MODE": "rain",
+"LF_INFLOW": "usgs",
+"LF_INFLOW_DONOR": "external",
+"LF_INFLOW_MIN_KM2": "10",
+"LF_INFLOW_PREP": "docs/proto/inflow/prep/jul2023.json",
+"LF_INFLOW_SCOPE": "edge",
+"LF_INIT_TSTEP": "1",
+"LF_LOSS": "cn",
+"LF_NOTCH_FIX": "1",
+"LF_NO_UPLOAD": "1",
+"LF_PARITY": "1",
+"LF_PHASE": "1",
+"LF_QOUT": "1",
+"LF_VOUT": "1"
+},
+"drains": "none",
+"infiltration": {
+"mode": "rain",
+"mmh": 2.0,
+"excess_in_mean_mm": 2.14,
+"excess_out_mean_mm": 1.54,
+"kept_share": 0.722,
+"applied_by": "rain excess, hourly, before the solver (both solvers)"
+},
+"initial_tstep_s": 1.0,
+"t0_snapshot": "solver",
+"rain_products": {
+"hours": {
+"AWS MultiSensor_QPE_01H_Pass2": 18
+},
+"by_hour": {
+"2023-07-14T09:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2023-07-14T10:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2023-07-14T11:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2023-07-14T12:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2023-07-14T13:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2023-07-14T14:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2023-07-14T15:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2023-07-14T16:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2023-07-14T17:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2023-07-14T18:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2023-07-14T19:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2023-07-14T20:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2023-07-14T21:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2023-07-14T22:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2023-07-14T23:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2023-07-15T00:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2023-07-15T01:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2023-07-15T02:00Z": "AWS MultiSensor_QPE_01H_Pass2"
+}
+}
+},
+"rain_probe": {
+"quadrants": {
+"NW": 0.05369,
+"NE": 0.00894,
+"SW": 0.00894,
+"SE": 0.00031
+},
+"flip_y": false,
+"flip_x": false,
+"scale": 1.0,
+"probe_B_ratio": 1.0,
+"convention": "forward"
+},
+"hmax_source": "max file",
+"rain_total_max_mm": 32,
+"rain_total_mean_mm": 23,
+"rain_missing_hours": [],
+"runtime_s": 294,
+"total_s": 398,
+"peak_wet_km2": 0.3,
+"peak_snapshot_wet_km2": 0.2,
+"mass_tail": [
+"64500.000    1.0000     1.0000     64500      11146800.0000  874438.8670  4.948       0.000      11.334           -0.0000      -0.0000  617403.8595",
+"64800.000    1.0000     1.0000     64800      11113600.0000  872524.5882  4.944       0.000      11.319            0.0000       0.0000  617403.8595"
+],
+"git_sha": "15704555",
+"forecast": null
+}
