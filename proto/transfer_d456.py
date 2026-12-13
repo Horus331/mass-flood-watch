@@ -901,10 +901,11 @@ def osm_geocode(pbf):
     json.dump(R, open(OSM_PATH, 'w'), indent=0); log('geocoded', n, 'new;', sum(1 for v in R.values() if v.get('pair') or v.get('single')), 'placed of', len(R))
 
 
-def osm_roads(pbf, cases, out_dir):
-    """Road graphs (docs/graph_segments.json layout) for every run box from one extract -> <out_dir>/<name>.json.gz + roads_info.json."""
+def osm_roads(pbf, cases, out_dir, bbox=None):
+    """Road graphs (docs/graph_segments.json layout) for every run box from one extract -> <out_dir>/<name>.json.gz + roads_info.json.
+    bbox (lon0, lat0, lon1, lat1): which ways to read; default the eastern-MA box of the D4-6 test (statewide plans pass the whole state)."""
     import gzip
-    W = [w for w in osm_ways(pbf) if w['tags'].get('highway') in OSM_CLASSES]; towns = town_polys(); os.makedirs(out_dir, exist_ok=True); info = {}
+    W = [w for w in (osm_ways(pbf, bbox) if bbox else osm_ways(pbf)) if w['tags'].get('highway') in OSM_CLASSES]; towns = town_polys(); os.makedirs(out_dir, exist_ok=True); info = {}
     from pyproj import Transformer
     TI = Transformer.from_crs(26986, 4326, always_xy=True)
     for c in cases:
@@ -1152,13 +1153,16 @@ if __name__ == '__main__':
     ap.add_argument('cmd', choices=['discover', 'queries', 'build', 'roads', 'extract', 'score', 'osm-geocode', 'osm-roads', 'gauges-fast'])
     ap.add_argument('--pbf')
     ap.add_argument('--box'); ap.add_argument('--out'); ap.add_argument('--run-dir'); ap.add_argument('--storm'); ap.add_argument('--segments')
-    ap.add_argument('--dest'); ap.add_argument('--run', default='r1'); ap.add_argument('--parts', default='districts,boston311,seeclickfix')
+    ap.add_argument('--dest'); ap.add_argument('--plan'); ap.add_argument('--run', default='r1'); ap.add_argument('--parts', default='districts,boston311,seeclickfix')
     a = ap.parse_args()
     if a.cmd == 'discover': discover(tuple(a.parts.split(',')))
     elif a.cmd == 'queries': queries()
     elif a.cmd == 'build': build(); report()
     elif a.cmd == 'roads': roads(tuple(float(v) for v in a.box.split(',')), a.out)
     elif a.cmd == 'osm-geocode': osm_geocode(a.pbf)
+    elif a.cmd == 'osm-roads' and a.plan:   # 13 Dec 2026: one graph per task box of a run plan (statewide fast map, docs/proto/statewide/PLAN.md)
+        P = json.load(open(a.plan)); osm_roads(a.pbf, [dict(name=t['name'], box=t['env']['BOX']) for t in P['tasks']], a.out,
+                                               bbox=(-73.6, 41.2, -69.85, 42.95))
     elif a.cmd == 'osm-roads': osm_roads(a.pbf, cases_all(), a.out or os.path.join(TD, 'roads_osm'))
     elif a.cmd == 'gauges-fast': gauges_fast(a.out or os.path.join(TD, 'gauges'))
     elif a.cmd == 'extract': extract(a.run_dir, a.storm, a.segments, a.dest)
