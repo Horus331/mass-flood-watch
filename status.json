@@ -71205,7 +71205,7 @@
    "at": "2026-12-13T11:30:00Z"
   },
   "diag_d3lat1": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2779027",
    "kind": "diag",
    "env": {
@@ -71219,10 +71219,18 @@
    },
    "after": [],
    "at": "2026-12-13T11:30:00Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:59"
+   },
+   "finished": "2026-12-13T12:00:16Z"
   },
   "open1_smoke": {
-   "status": "submitted",
+   "status": "running",
    "slurm_id": "2779028",
    "kind": "run_inlets",
    "env": {
@@ -71237,10 +71245,17 @@
    },
    "after": [],
    "at": "2026-12-13T11:30:00Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:29:54"
+   }
   },
   "open1_smoke_diag": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2779029",
    "kind": "diag",
    "env": {
@@ -71255,7 +71270,14 @@
     "open1_smoke"
    ],
    "at": "2026-12-13T11:30:00Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   },
   "open1_runs": {
    "status": "rejected",
@@ -71270,8 +71292,69 @@
     "a dependency failed or was rejected"
    ],
    "at": "2026-12-13T11:30:00Z"
+  },
+  "cv1b_runs": {
+   "status": "submitted",
+   "slurm_id": "2779104",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/culvert_v1.json",
+    "PIN": "c062fd63644c70b0a2e68c2d9f0fa056681694d3"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-24%12"
+   },
+   "after": [],
+   "at": "2026-12-13T12:00:17Z",
+   "error": null
+  },
+  "cv1b_collect": {
+   "status": "submitted",
+   "slurm_id": "2779105",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/culvert_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "cv1b_runs"
+   ],
+   "at": "2026-12-13T12:00:17Z",
+   "error": null
+  },
+  "cv1b_diag1": {
+   "status": "submitted",
+   "slurm_id": "2779106",
+   "kind": "diag",
+   "env": {
+    "WLOGS": "culvert_v1/cv1_sep2023_leominster_20m_sized/w9_stdout.txt,culvert_v1/cv1_aug2021_worcester_20m_sized/w9_stdout.txt",
+    "TAIL": "60"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [
+    "cv1b_runs"
+   ],
+   "at": "2026-12-13T12:00:17Z",
+   "error": null
+  },
+  "loso1b_runs_a": {
+   "status": "deferred",
+   "kind": "run_inlets",
+   "at": "2026-12-13T12:00:17Z",
+   "tries": 1,
+   "error": "QOSMaxSubmitJobPerUserLimit: waiting for a free submit slot"
   }
  },
- "updated": "2026-12-13T11:30:00Z",
+ "updated": "2026-12-13T12:00:17Z",
  "paused": false
 }
