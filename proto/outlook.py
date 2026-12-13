@@ -35,6 +35,12 @@ ERO_GEOJSON = 'https://www.wpc.ncep.noaa.gov/exper/eromap/geojson/Day{n}_Latest.
 ERO_MAPSERVER = 'https://mapservices.weather.noaa.gov/vector/rest/services/hazards/wpc_precip_hazards/MapServer'
 ERO_LEVELS = ['none', 'marginal', 'slight', 'moderate', 'high']
 FLOOD_WORDS = ('flood', 'hurricane', 'tropical storm', 'excessive rain')
+# ECMWF IFS ensemble (51 members, 0.25 deg) probabilities of 24 h rain >= 25 / 50 mm, open data on AWS: a second, independent model and days 8-10
+ECMWF = 'https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com'
+EC_PARAMS = ('tpg25', 'tpg50')
+EC_DAYS = 10
+EC_FLAG25 = float(os.environ.get('EC_FLAG25', '50'))   # heads-up: P(>= 25 mm in 24 h) >= 50 % in a town, or
+EC_FLAG50 = float(os.environ.get('EC_FLAG50', '10'))   #           P(>= 50 mm in 24 h) >= 10 % (starting values, not yet scored: OUTLOOK.md)
 
 
 def log(*a): print(*a, flush=True, file=sys.stderr)
@@ -419,6 +425,86 @@ def fetch_alerts(now):
 
 
 # ------------------------------------------------------------------ fetch everything
+# ------------------------------------------------------------------ ECMWF ensemble heavy-rain probabilities (days 1-10)
+def ec_base(t): return f'{ECMWF}/{t:%Y%m%d}/{t:%H}z/ifs/0p25/enfo/{t:%Y%m%d%H}0000-240h-enfo-ep'
+
+
+def ec_select(text):
+    """ECMWF .index (one JSON per line) -> {(param, a, b): (offset, length)} for the 24 h rain probabilities."""
+    out = {}
+    for ln in text.splitlines():
+        try: x = json.loads(ln)
+        except ValueError: continue
+        st = str(x.get('step', ''))
+        if x.get('param') in EC_PARAMS and re.fullmatch(r'\d+-\d+', st):
+            a, b = (int(v) for v in st.split('-'))
+            if b - a == 24: out[(x['param'], a, b)] = (int(x['_offset']), int(x['_length']))
+    return out
+
+
+def fetch_ecmwf(now, back=4):
+    """Newest 00z/12z IFS ensemble run with its 'ep' file: P(24 h rain >= 25 / 50 mm) per 24 h window (12 h apart, to +240 h) on the District 3 points."""
+    from concurrent.futures import ThreadPoolExecutor
+    import pygrib
+    errs = []; t0 = now.replace(minute=0, second=0); t0 = t0.replace(hour=12 if t0.hour >= 12 else 0)
+    for k in range(back):
+        t = t0 - dt.timedelta(hours=12 * k); base = ec_base(t)
+        r = http(base + '.index', timeout=60, tries=2)
+        if r is None: errs.append(f'{t:%Y-%m-%dT%H}Z: no index'); continue
+        sel = ec_select(r.text); wins = sorted({(a, b) for _, a, b in sel if all((p, a, b) in sel for p in EC_PARAMS)})
+        if len(wins) < 10: errs.append(f'{t:%Y-%m-%dT%H}Z: only {len(wins)} windows'); continue
+        pts = {}
+        def get(key):
+            o, n = sel[key]; q = http(base + '.grib2', headers={'Range': f'bytes={o}-{o + n - 1}'}, timeout=120)
+            if q is None or len(q.content) != n: return key, None
+            m = pygrib.fromstring(q.content)
+            if 'P' not in pts:
+                la, lo = m.latlons(); pts['P'] = Points(la, lo)
+            x = np.ma.filled(m.values, np.nan).astype(np.float32); return key, x
+        first = get((EC_PARAMS[0],) + wins[0])
+        with ThreadPoolExecutor(8) as ex: got = dict([first] + list(ex.map(get, [(p,) + w for p in EC_PARAMS for w in wins if (p,) + w != first[0]])))
+        P = pts.get('P')
+        if P is None or any(got.get((p,) + w) is None for p in EC_PARAMS for w in wins):
+            errs.append(f'{t:%Y-%m-%dT%H}Z: {sum(v is None for v in got.values())} messages unreadable'); continue
+        prob = {p: np.stack([np.clip(np.nan_to_num(P.cut(got[(p,) + w]), nan=0.0), 0, 100) for w in wins]) for p in EC_PARAMS}
+        return dict(ok=True, model='ECMWF IFS ensemble (51 members, 0.25 deg)', run=t.strftime('%Y-%m-%dT%HZ'), source='ECMWF open data, AWS ecmwf-forecasts (enfo ep)',
+                    params={p: f'P(24 h rain >= {p[3:]} mm), %' for p in EC_PARAMS}, n_points=int(P.inside.sum()), notes=errs,
+                    windows=[[iso(t + dt.timedelta(hours=a)), iso(t + dt.timedelta(hours=b))] for a, b in wins], _prob=prob, _P=P)
+    return dict(ok=False, error='; '.join(errs) or 'no ECMWF run')
+
+
+def ec_days(raw, dates):
+    """{date: ECMWF record}: per local day the 24 h windows overlapping it by >= 12 h; per town the highest probability over them."""
+    E = (raw or {}).get('ecmwf') or {}
+    if not E.get('ok') or not (raw or {}).get('ecmwf_prob'): return {}
+    G = raw['ecmwf_grid']; TP = [np.asarray(ix, int) for ix in G['town_pts']]; names = G['towns']
+    W = [(parse_utc(a), parse_utc(b)) for a, b in E['windows']]
+    PR = {p: np.asarray(v, np.float32) for p, v in raw['ecmwf_prob'].items()}
+    out = {}
+    for d in dates:
+        s, e = local_midnight_utc(d), local_midnight_utc(d + dt.timedelta(days=1))
+        iw = [i for i, (a, b) in enumerate(W) if (min(b, e) - max(a, s)).total_seconds() >= 12 * 3600]
+        if not iw: continue
+        rec = dict(run=E['run'], windows=[E['windows'][i] for i in iw])
+        for p in EC_PARAMS:
+            tm = np.array([max(float(PR[p][i][ix].max()) for i in iw) for ix in TP]); j = int(np.argmax(tm)); k = 'p' + p[3:]
+            rec[k] = int(round(tm[j])); rec[k + '_town'] = names[j] if tm[j] >= 1 else None
+            rec[k + '_mean'] = int(round(float(np.mean([PR[p][i].mean() for i in iw]))))
+        lim = {'p25': EC_FLAG25, 'p50': EC_FLAG50}
+        rec['towns_flag'] = sorted({names[t] for t, ix in enumerate(TP) for p in EC_PARAMS
+                                    if max(float(PR[p][i][ix].max()) for i in iw) >= lim['p' + p[3:]]})
+        rec['flag'] = bool(rec['p25'] >= EC_FLAG25 or rec['p50'] >= EC_FLAG50)
+        out[d] = rec
+    return out
+
+
+def ec_text(r):
+    """One line for a flagged day: '45% chance of 25 mm+ in 24 h (Fitchburg), 12% of 50 mm+'."""
+    t = f"{r['p25']}% chance of 25 mm+ in 24 h" + (f" ({r['p25_town']})" if r.get('p25_town') else '')
+    if r['p50'] >= 5: t += f", {r['p50']}% of 50 mm+"
+    return 'ECMWF ensemble: ' + t
+
+
 def cmd_fetch(a, now=None):
     now = now or (parse_utc(a.now) if getattr(a, 'now', None) else utcnow())
     t_ = time.time(); rain = fetch_rain(now, getattr(a, 'model', None)); log('rain', rain.get('model'), rain.get('run'), rain.get('error', ''), f'{time.time() - t_:.0f} s')
@@ -431,7 +517,15 @@ def cmd_fetch(a, now=None):
     try: al = fetch_alerts(now)
     except Exception as e: al = dict(ok=False, error=repr(e)[:200])
     log('alerts', len(al.get('alerts', [])), al.get('error', ''))
+    try: ec = fetch_ecmwf(now)
+    except Exception as e: ec = dict(ok=False, error=repr(e)[:200])
+    log('ecmwf', ec.get('run'), ec.get('error', ''), len(ec.get('windows') or []), 'windows')
     raw = dict(fetched=iso(now), fetch_s=round(time.time() - t_), ero=ero, alerts=al, hourly=hourly)
+    if ec.get('ok'):
+        PE, PRB = ec.pop('_P'), ec.pop('_prob')
+        raw['ecmwf_grid'] = dict(towns=PE.names, town_pts=[[int(np.searchsorted(np.nonzero(PE.inside)[0], i)) for i in idx] for idx in PE.town_pts])
+        raw['ecmwf_prob'] = {p: np.round(v[:, PE.inside]).astype(int).tolist() for p, v in PRB.items()}
+    raw['ecmwf'] = ec
     if rain.get('ok'):
         R, P, RF, P12 = rain.pop('_R'), rain.pop('_P'), rain.pop('_RF', None), rain.pop('_P12', None)
         if P12 is not None: raw['pop12'] = np.round(P12[:, P.inside]).astype(int).tolist()
@@ -506,6 +600,8 @@ def build(raw, status=None, workflow=None, prev=None, now=None):
     if not rain.get('ok'): problems.append('rain: ' + str(rain.get('error', 'missing'))[:200])
     if not ero.get('ok'): problems.append('ERO: ' + '; '.join(ero.get('errors') or [str(ero.get('error', 'missing'))])[:200])
     if not al.get('ok'): problems.append('alerts: ' + str(al.get('error', 'missing'))[:200])
+    ec = (raw or {}).get('ecmwf') or dict(ok=False, error='no fetch result')
+    ECD = ec_days(raw, [today + dt.timedelta(days=k) for k in range(EC_DAYS)])
     # ---- rain per local day
     days = []
     R = np.asarray(raw.get('rain_mm'), np.float32) if rain.get('ok') else None
@@ -574,6 +670,9 @@ def build(raw, status=None, workflow=None, prev=None, now=None):
         else:
             lev, verdict, det = 0, 'Quiet', 'little or no rain'
         day.update(level=lev, verdict=verdict, detail=det)
+        # ECMWF ensemble: a second opinion beside the NBM verdict (it does not change the level; OUTLOOK.md 'ECMWF heads-up')
+        er_ = ECD.get(d); day['ecmwf'] = er_
+        if er_ and er_['flag'] and (lev or 0) < 3: day['ecmwf_note'] = ec_text(er_)
         days.append(day)
     # ---- storms: runs of consecutive days at level >= 2
     storms, cur = [], []
@@ -593,6 +692,13 @@ def build(raw, status=None, workflow=None, prev=None, now=None):
                               max24h_mm=max24({dt.date.fromisoformat(x['date']) for x in cur}))
             else: st.update(start=cur[0]['start'], end=cur[-1]['end'])
             storms.append(st); cur = []
+    # ---- days 8-10: ECMWF ensemble only (the NBM rain stops at day 7)
+    extended = []
+    for k in range(NDAYS, EC_DAYS):
+        d = today + dt.timedelta(days=k); er_ = ECD.get(d)
+        if not er_: continue
+        extended.append(dict(day=k + 1, date=d.isoformat(), label=d.strftime('%a %-d %b'), start=iso(local_midnight_utc(d)),
+                             end=iso(local_midnight_utc(d + dt.timedelta(days=1))), ecmwf=er_, heads_up=er_['flag'], note=ec_text(er_) if er_['flag'] else None))
     # ---- headline
     def span(s): return days[s['days'][0] - 1]['label'].split()[0] + ('' if len(s['days']) == 1 else '–' + days[s['days'][-1] - 1]['label'].split()[0])
     if R is None and not any(d['ero'] for d in days): headline = 'Week outlook unavailable (rain forecast missing)'
@@ -604,6 +710,9 @@ def build(raw, status=None, workflow=None, prev=None, now=None):
         if s0['level'] == 3 and not s0.get('towns_over') and ERO_LEVELS.index(s0.get('ero_max') or 'none') < 2 and fw:
             headline = f"NWS {fw[0]} {span(s0)}{amt}, below the flood-model threshold"   # level 3 only because of an NWS alert: do not call 12 mm heavy rain
         if len(storms) > 1: headline += f" ({len(storms)} rain spells this week)"
+    if not storms and (R is not None or any(d['ero'] for d in days)):
+        hu = [x for x in days if x.get('ecmwf_note')] + [x for x in extended if x['heads_up']]
+        if hu: headline += f"; the ECMWF ensemble hints at heavy rain {hu[0]['label'].rsplit(' ', 1)[0]}"
     # ---- health
     status_ = 'failed' if not rain.get('ok') else 'ok' if not problems else 'partial'
     nx = next_run(now, times)
@@ -611,19 +720,23 @@ def build(raw, status=None, workflow=None, prev=None, now=None):
                if os.environ.get('GITHUB_RUN_ID') and os.environ.get('GITHUB_REPOSITORY') else None)
     out = dict(schema=SCHEMA, issued=iso(now), tz=TZ, headline=headline,
                thresholds=dict(max6h_mm=GATE_6H_MM, max24h_mm=GATE_24H_MM, rain_day_mm=RAIN_MM, light_mm=LIGHT_MM, basis='docs/proto/forecast/GATE.md'),
-               days=days, storms=storms, alerts=(al.get('alerts') or [])[:20], towns=((raw or {}).get('hourly') or {}).get('towns'),
+               days=days, extended=extended, storms=storms, alerts=(al.get('alerts') or [])[:20], towns=((raw or {}).get('hourly') or {}).get('towns'),
                sources=dict(rain={k: v for k, v in rain.items() if not k.startswith('_') and k != 'buckets'},
                             ero={k: v for k, v in ero.items() if k != 'days'} | dict(days=[{k: v for k, v in x.items() if k != 'towns'} for x in ero.get('days') or []]),
                             alerts={k: v for k, v in al.items() if k != 'alerts'},
+                            ecmwf={k: v for k, v in ec.items() if not k.startswith('_') and k != 'windows'} | dict(n_windows=len(ec.get('windows') or []),
+                                   flag=dict(p25=EC_FLAG25, p50=EC_FLAG50)),
                             hourly={k: v for k, v in ((raw or {}).get('hourly') or {}).items() if k not in ('mm', 'times', 'towns', 'pop')}),
-               health=dict(status=status_, problems=problems, issued=iso(now), fetched=(raw or {}).get('fetched'), rain_run=rain.get('run'),
+               health=dict(status=status_, problems=problems, notes=([] if ec.get('ok') else ['ECMWF ensemble: ' + str(ec.get('error', 'missing'))[:200]]), issued=iso(now), fetched=(raw or {}).get('fetched'), rain_run=rain.get('run'),
                            next_update=iso(nx), schedule_cron=cr, schedule_utc=[f'{h:02d}:{m:02d}' for h, m in times], typical_delay_min=[10, 60],
                            stale_after_h=STALE_H, workflow='.github/workflows/forecast.yml', run_url=run_url,
                            forecast_cycle=dict(issued=S.get('issued'), built=S.get('built'), state=S.get('state'), headline=S.get('headline'), valid=S.get('valid')) if S else None),
                method=('Daily rain: NOAA NBM deterministic QPF (fallback GFS) in 6 h buckets, each bucket counted in the local day holding its mid-point '
                        '(so a day runs about 02:00-02:00 EDT / 01:00-01:00 EST); per town the maximum over the grid points inside it. Over-threshold towns '
                        'use the flood-model gate (6 h >= 25 mm, 24 h >= 40 mm) on these 6 h buckets. ERO: WPC days 1-5, the period whose 00z mid-point falls in '
-                       'the local day. Week-ahead rain is uncertain and smoothed; the flood model itself runs only on the 48 h HRRR (docs/proto/forecast/OUTLOOK.md).'))
+                       'the local day. ECMWF: IFS ensemble probability of 24 h rain >= 25 / 50 mm, per local day the 24 h windows overlapping it by 12 h or more, '
+                       'per town the highest over its grid points; a heads-up only, it does not set the level. Week-ahead rain is uncertain and smoothed; '
+                       'the flood model itself runs only on the 48 h HRRR (docs/proto/forecast/OUTLOOK.md).'))
     if status_ == 'failed' and prev and prev.get('days'):          # keep the last good days, flagged, so the strip is not empty
         out['days_from_previous'] = prev.get('issued'); out['previous'] = dict(issued=prev.get('issued'), headline=prev.get('headline'), days=prev.get('days'), storms=prev.get('storms'))
     return out
@@ -642,7 +755,9 @@ def cmd_build(a, raw=None):
     for d in O['days']:
         r = d.get('rain') or {}
         log(f"  {d['label']:<11} {str(r.get('d3_mean_mm', '-')):>5} / {str(r.get('town_max_mm', '-')):>5} mm  6h {str(r.get('max6h_mm', '-')):>5}  ERO {(d['ero'] or {}).get('category', '-'):<9} "
-            f"{','.join(d['alerts'])[:30]:<30} L{d['level']} {d['verdict']}")
+            f"{','.join(d['alerts'])[:30]:<30} L{d['level']} {d['verdict']}" + (f"  EC p25 {d['ecmwf']['p25']}% p50 {d['ecmwf']['p50']}%" if d.get('ecmwf') else ''))
+    for d in O.get('extended') or []:
+        log(f"  {d['label']:<11} ECMWF p25 {d['ecmwf']['p25']}% p50 {d['ecmwf']['p50']}%" + ('  heads-up' if d['heads_up'] else ''))
     for p in O['health']['problems']: log('  problem:', p)
     return O
 
@@ -692,6 +807,27 @@ def selftest():
     F = build(dict(fetched=iso(now), rain=dict(ok=False, error='x'), ero=raw['ero'], alerts=raw['alerts']), S, prev=O, now=now)
     assert F['health']['status'] == 'failed' and F['previous']['days'], F['health']
     P = build(dict(raw, alerts=dict(ok=False, error='down')), S, now=now); assert P['health']['status'] == 'partial'
+    # ECMWF ensemble heads-up: a second opinion that never changes the level; days 8-10 from ECMWF alone
+    te = dt.datetime(2026, 10, 28, 12); wins = [(12 * i, 12 * i + 24) for i in range(19)]
+    E25 = np.zeros((19, 5), int); E50 = np.zeros((19, 5), int)
+    E25[11, 4] = 60                     # window 3 Nov 00Z-4 Nov 00Z (19 h of local 3 Nov EST), town Tiny
+    E50[17, 2] = 15                     # window 6 Nov 00Z-7 Nov 00Z: day 10, Leominster
+    E25[2, 0] = 90                      # 29 Oct 12Z-30 Oct 12Z: overlaps local 29 Oct by 16 h and 30 Oct by 8 h
+    rawE = dict(raw, ecmwf=dict(ok=True, run='2026-10-28T12Z', windows=[[iso(te + dt.timedelta(hours=a)), iso(te + dt.timedelta(hours=b))] for a, b in wins]),
+                ecmwf_grid=dict(towns=names, town_pts=TP), ecmwf_prob=dict(tpg25=E25.tolist(), tpg50=E50.tolist()))
+    OE = build(rawE, S, now=now); DE = {d['date']: d for d in OE['days']}
+    assert DE['2026-11-03']['ecmwf']['p25'] == 60 and DE['2026-11-03']['ecmwf']['p25_town'] == 'Tiny' and DE['2026-11-03']['level'] == 0, DE['2026-11-03']
+    assert DE['2026-11-03']['ecmwf_note'].startswith('ECMWF ensemble: 60% chance of 25 mm+ in 24 h (Tiny)'), DE['2026-11-03'].get('ecmwf_note')
+    assert DE['2026-11-02']['ecmwf']['p25'] == 0 and 'ecmwf_note' not in DE['2026-11-02'], DE['2026-11-02']
+    assert DE['2026-10-29']['ecmwf']['p25'] == 90 and DE['2026-10-30']['ecmwf']['p25'] == 0, (DE['2026-10-29']['ecmwf'], DE['2026-10-30']['ecmwf'])
+    assert [x['date'] for x in OE['extended']] == ['2026-11-04', '2026-11-05', '2026-11-06'] and [x['heads_up'] for x in OE['extended']] == [False, False, True], OE['extended']
+    assert OE['extended'][2]['ecmwf']['p50_town'] == 'Leominster' and OE['extended'][2]['ecmwf']['towns_flag'] == ['Leominster'], OE['extended'][2]
+    assert [d['level'] for d in OE['days']] == [d['level'] for d in O['days']] and OE['headline'] == O['headline'], (OE['headline'], O['headline'])
+    assert O['extended'] == [] and O['days'][0]['ecmwf'] is None and O['health']['notes'], O['health']
+    Q = build(dict(rawE, rain_mm=np.zeros_like(R).tolist(), ero=dict(ok=True, days=[]), alerts=dict(ok=True, alerts=[])), dict(S, valid=None), now=now)
+    assert Q['headline'] == 'No storm in District 3 in the next 7 days; the ECMWF ensemble hints at heavy rain Thu 29', Q['headline']
+    assert ec_select('{"param":"tpg25","step":"12-36","_offset":5,"_length":7}\n{"param":"tpg25","step":"36","_offset":1,"_length":2}\n'
+                     '{"param":"tp","step":"0-24","_offset":1,"_length":2}\nnot json') == {('tpg25', 12, 36): (5, 7)}
     assert ero_category({'dn': 2}) == 2 and ero_category({'OUTLOOK': 'Marginal (At Least 5%)'}) == 1 and ero_category({'outlook': 'MDT'}) == 3
     print('outlook selftest ok:', O['headline'])
 

@@ -4070,6 +4070,7 @@
           (tv == null ? '–' : tv < 0.05 ? '0 mm' : (tv < 10 ? tv.toFixed(1) : Math.round(tv)) + ' mm') + '</span>' +
           '<span class="pop' + (pop >= 10 ? '' : ' dry') + '">' + (pop != null ? (pop >= 10 ? '<svg viewBox="0 0 10 13" aria-hidden="true"><path d="M5 0C5 0 0 6 0 8.5A5 5 0 0 0 10 8.5C10 6 5 0 5 0Z"/></svg>' : '') + pop + '%' : '') + '</span>';
         ol.appendChild(li);
+        if (d && d.ecmwf_note && !(lv >= 3)) { var ecl = document.createElement('li'); ecl.className = 'day-why ec'; ecl.textContent = d.ecmwf_note + ' (a second model; the flood model runs on the 48 h HRRR)'; ol.appendChild(ecl); }
         if (lv >= 3 && R) {   // the reason, in numbers, under the row
           var tw = (d.towns_over || []), why = document.createElement('li'); why.className = 'day-why ' + vc;
           why.innerHTML = (r24 ? 'Up to <b>' + Math.round(R.max24h_mm) + ' mm in 24 h</b> (limit ' + t24 + ')' : '') + (r24 && r6 ? ' · ' : '') +
@@ -4087,6 +4088,10 @@
         '<span class="vd ' + vc + '">' + esc(txt) + (det ? ' <span class="tw">· ' + esc(det) + '</span>' : '') + (d && d.alerts && d.alerts.length ? ' <span class="al">' + esc(d.alerts.join(', ')) + '</span>' : '') + '</span>';
       ol.appendChild(li);
     }
+    var EX = (O && O.extended) || [];   // days 8-10: ECMWF ensemble only (OUTLOOK.md)
+    if (EX.length) { var exl = document.createElement('li'); exl.className = 'day-why ec' + (EX.some(function (x) { return x.heads_up; }) ? ' hot' : '');
+      exl.innerHTML = '<b>Days 8–10</b>, ECMWF ensemble, chance of 25 mm+ in 24 h somewhere in District 3: ' + EX.map(function (x) { var e = x.ecmwf || {}; return esc(x.label.split(' ')[0]) + ' ' + (x.heads_up ? '<b>' + e.p25 + '%</b>' : e.p25 + '%') + (e.p50 >= 5 ? ' (50 mm+: ' + e.p50 + '%)' : ''); }).join(' · ');
+      ol.appendChild(exl); }
     var key = document.createElement('li'); key.className = 'ero-key';
     if (HAS2) { key.className = 'wk-key'; key.innerHTML = 'Bars and total: the wettest town in District 3 · <i class="trig"></i> 25 mm in 6 h · <i class="cumk"></i> rain in the last 24 h in the wettest town; it reaches the top of the strip at 40 mm, the other flood-model trigger · after about 36 h NOAA gives 6-hour totals, shared evenly across their bars · NOAA NBM via Open-Meteo · <a href="about-2026-11.html#forecast-rain">how this works</a>'; ol.appendChild(key); }
     else if (!HAS2) key.innerHTML = ( days.some(function (x) { return x && x.rain && x.rain.bars; }) ? '<span>Each column is 2 hours of rain, District 3 average (darker columns are night). Hourly forecast for about the next 36 hours; after that NOAA gives 3- and 6-hour totals, shared evenly across their hours. A full column is ' + BAR_FULL.toFixed(1) + ' mm. NOAA National Blend of Models.</span>' : '<span>Each bar is 6 hours: fill = District 3 average rain, line = wettest town; a full bar is ' + SIX_FULL + ' mm. NOAA National Blend of Models.</span>') +
@@ -4116,6 +4121,7 @@
       ['Next update', H.next ? fmtShort.format(H.next) + ' (results usually 10–60 min later)' : '–'],
       ['Rain, days 1–7', src.rain ? (src.rain.ok ? 'NOAA ' + (src.rain.model || '') + ' run ' + (zt(src.rain.run) ? fmtShort.format(zt(src.rain.run)) : src.rain.run || '') : 'missing: ' + (src.rain.error || '')) : '–'],
       ['Excessive rain outlook', src.ero ? (src.ero.ok ? 'NWS WPC, days 1–5' + (src.ero.partial ? ' (some days missing)' : '') : 'missing') : '–'],
+      ['Heavy-rain chance, days 1–10', src.ecmwf ? (src.ecmwf.ok ? 'ECMWF ensemble run ' + (zt(src.ecmwf.run) ? fmtShort.format(zt(src.ecmwf.run)) : src.ecmwf.run || '') : 'missing (the week outlook still works without it)') : '–'],
       ['NWS alerts', src.alerts ? (src.alerts.ok ? 'fetched ' + (zt(src.alerts.fetched) ? fmtShort.format(zt(src.alerts.fetched)) : '') : 'missing') : '–'],
       ['Flood forecast (HRRR, 48 h)', H.cyc && H.cyc.issued ? 'cycle ' + fmtShort.format(zt(H.cyc.issued)) + ', built ' + (zt(H.cyc.built) ? fmtShort.format(zt(H.cyc.built)) : '–') : (s && s.issued ? 'cycle ' + fmtShort.format(zt(s.issued)) : '–')],
       ['Flood model', (H.cyc.state || (s && s.state)) === 'run' ? 'ran for this cycle: the map shows its closures' : (H.cyc.state || (s && s.state)) === 'error' ? 'run failed' : 'not needed: no town over the rain gate']];

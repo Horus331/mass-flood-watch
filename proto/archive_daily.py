@@ -5,6 +5,8 @@ re-run only adds what is missing.
          -> archive/ecmwf/<model>_<YYYYMMDDHH>_tp_NE.nc ; plus the IFS ensemble heavy-rain probabilities -> archive/ecmwf/ifs_ep_<..>.grib2
   nwm    National Water Model short-range streamflow (f001-f018) at the culvert crossings' reaches (docs/proto/live/crossing_comids.json),
          every 00Z/06Z/12Z/18Z cycle of the last 3 days (AWS, else NOAA's Google Cloud copy) -> archive/nwm/<YYYYMMDD>_t<HH>z_short_range_crossings.csv.gz
+  nwm_mr NWM medium-range blend streamflow (every 3 h to +240 h) at the same reaches, 00Z cycle of the last 2 days
+         -> archive/nwm_mr/<YYYYMMDD>_t00z_medium_range_blend_crossings.csv.gz (for the days-ahead river heads-up test; not in the health counts yet)
   backfill --since YYYY-MM-DD   the same for older days, as far as the providers still hold them (resumable, time budget)
   health   per-day coverage in the dataset -> docs/proto/live/archive_health.json (plan and checks: docs/proto/live/ARCHIVE_HEALTH.md)
 The MassDOT roadway-events log (events_log.yml) and REFS / SPoRT-LIS (archive_feeds.yml) already run on GitHub; the REFS check of the old
@@ -127,6 +129,41 @@ def nwm(dry=False, since=None, budget_s=2400):
     return len(msgs), fails
 
 
+def nwm_mr(dry=False, since=None, budget_s=1800, cycles_=(0,), step=3, fmax=240):
+    """NWM medium-range blend (NBM-forced) streamflow at the crossings' reaches, every 3 h to +240 h, of each day's 00Z cycle in the last
+    2 days -> archive/nwm_mr/<YYYYMMDD>_t00z_medium_range_blend_crossings.csv.gz. Recorded to test a days-ahead river heads-up
+    (docs/proto/forecast/OUTLOOK.md, 'NWM medium range') before anything is shown on the site."""
+    comids = nwm_comids()
+    try: have = set(hf_names('archive/nwm_mr'))
+    except Exception: have = set()                     # a new folder: nothing there yet
+    now = utcnow(); t_end = time.time() + budget_s; since = since or (now - dt.timedelta(days=2)).date()
+    put, msgs, fails = {}, [], []
+    for c in [c for c in cycles(since, now - dt.timedelta(hours=8)) if c.hour in cycles_]:
+        name = f'{c:%Y%m%d}_t{c.hour:02d}z_medium_range_blend_crossings.csv.gz'
+        if name in have: continue
+        if time.time() > t_end: log('time budget reached'); break
+        pre = f'nwm.{c:%Y%m%d}/medium_range_blend/nwm.t{c.hour:02d}z.medium_range_blend.channel_rt.f'
+        want = {f'{pre}{h:03d}.conus.nc' for h in range(step, fmax + 1, step)}
+        K = sorted(k for k in LF.s3_list(LF.NWM_S3, pre) if k in want)
+        if len(K) < len(want): fails.append(name); log(f'{name}: {len(K)} of {len(want)} files on AWS'); continue
+        cols, rows = [], []
+        try:
+            for k in K:
+                if time.time() > t_end + 600: raise TimeoutError('time budget')
+                tv, v, _ = LF.nwm_read(LF.http_get(f'{LF.NWM_S3}/{k}', timeout=180, tries=3).content, comids)
+                cols.append(tv.strftime('%Y-%m-%dT%H:%MZ')); rows.append(v)
+            Q = np.array(rows).T; fin = np.isfinite(Q)
+            if Q.shape != (len(comids), len(want)) or fin.mean() < 0.95 or (Q[fin] < 0).any():
+                raise ValueError(f'C3 failed: shape {Q.shape}, finite {fin.mean():.3f}')
+        except Exception as e: fails.append(name); log(f'{name}: {repr(e)[:200]}'); continue
+        buf = io.StringIO(); buf.write('feature_id,' + ','.join(cols) + '\n')
+        for fid, r in zip(comids, Q): buf.write(f'{fid},' + ','.join('' if np.isnan(x) else f'{x:.3f}' for x in r) + '\n')
+        put[f'archive/nwm_mr/{name}'] = gzip.compress(buf.getvalue().encode()); msgs.append(name)
+        log('saved', name, len(comids), 'reaches x', len(K), 'times')
+    hf_put(put, 'NWM medium range (blend) at the crossings: ' + ', '.join(msgs), dry=dry)
+    return len(msgs), fails
+
+
 def c4_gcs_equals_aws(comids):
     """C4: one recent cycle read from both copies must give identical flows at the crossings' reaches."""
     try:
@@ -171,7 +208,7 @@ def health(fails=None):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0]); ap.add_argument('what', choices=['ecmwf', 'nwm', 'all', 'backfill', 'health'])
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0]); ap.add_argument('what', choices=['ecmwf', 'nwm', 'nwm_mr', 'all', 'backfill', 'health'])
     ap.add_argument('--dry', action='store_true'); ap.add_argument('--since', default='', help='backfill: first day YYYY-MM-DD')
     ap.add_argument('--budget-min', type=float, default=70.0); a = ap.parse_args()
     since = dt.date.fromisoformat(a.since) if a.since else None
@@ -181,6 +218,9 @@ def main():
         k, f = ecmwf(a.dry, since, budget_s=60 * a.budget_min * 0.35); n += k; fails += f
     if a.what in ('nwm', 'all', 'backfill'):
         k, f = nwm(a.dry, since, budget_s=60 * a.budget_min * 0.55); n += k; fails += f
+    if a.what in ('nwm_mr', 'all'):
+        try: k, f = nwm_mr(a.dry, budget_s=60 * a.budget_min * 0.3); n += k; log('nwm medium range: added', k, 'failed', f)   # not counted in health yet
+        except Exception as e: log('nwm medium range failed:', repr(e)[:200])
     log('files added:', n, 'failed:', len(fails))
     health(fails)
 

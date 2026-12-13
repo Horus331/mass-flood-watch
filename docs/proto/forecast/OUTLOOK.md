@@ -159,3 +159,30 @@ town smaller than a cell. This matches the HRRR gate.
   - the outlook job ran alongside the gate (~1 min);
   - publish wrote `outlooktest_outlook.json`;
   - nothing was committed.
+
+## 6. ECMWF heads-up and NWM medium range (added 13 Dec 2026)
+
+Aim: an earlier, independent warning of a heavy-rain day in District 3, before NBM shows it and before the 48 h HRRR flood model can run.
+
+**ECMWF ensemble (live in the outlook, information only).**
+- Source: ECMWF open data on AWS (`ecmwf-forecasts`, `enfo` `ep` file of the newest 00z/12z run), parameters `tpg25` and `tpg50`:
+  the share of the 51 IFS ensemble members with 24 h rain ≥ 25 mm and ≥ 50 mm, for 24 h windows every 12 h out to +240 h. Only those
+  messages are read (byte ranges from the `.index`, about 5 MB per run).
+- Per local day: the windows that overlap it by ≥ 12 h; per town the highest probability over its 0.25° points (nearest point for small
+  towns), as for the NBM rain.
+- Schema additions (still `outlook/1`; readers ignore unknown keys):
+  - `days[].ecmwf`: `{run, windows, p25, p25_town, p25_mean, p50, p50_town, p50_mean, towns_flag, flag}` or null.
+  - `days[].ecmwf_note`: one line, only when `flag` is set and the NBM level is below 3.
+  - `extended[]`: days 8–10 from ECMWF alone (`day, date, label, start, end, ecmwf, heads_up, note`).
+  - `sources.ecmwf`; `health.notes` holds an ECMWF failure. ECMWF never changes `health.status`.
+- **Flag (starting values, not yet scored):** P(≥ 25 mm) ≥ 50 % or P(≥ 50 mm) ≥ 10 % in any town (`EC_FLAG25`, `EC_FLAG50`).
+  The flag never changes a day's level or verdict. When the week has no storm it adds "the ECMWF ensemble hints at heavy rain <day>" to the
+  headline. The site shows the note under the day and one line for days 8–10.
+- **Check before the flag may set levels:** score the flag against the District 3 event database (`docs/proto/events`, open storms only,
+  never the frozen final set) once enough ECMWF runs are archived (`archive/ecmwf/ifs_ep_*`, since 2 Nov 2026): hit rate of storm days
+  flagged 3–9 days ahead, and false flags per month. Until then it is a heads-up only.
+
+**NWM medium range (recorded, not shown).** `proto/archive_daily.py nwm_mr` saves the NWM medium-range blend (NBM-forced) streamflow
+every 3 h to +240 h at the crossings' reaches, 00z cycle daily (`archive/nwm_mr/`). Small District 3 streams have no flood thresholds in
+the repo and NWM is weak on them, so nothing goes on the site until a test shows that the 3–7 day NWM peak, as a ratio to each reach's own
+baseline (`docs/proto/live/nwm_baseline.json`), separates storm days from quiet days on the archived record.

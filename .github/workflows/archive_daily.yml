@@ -9,7 +9,7 @@ on:
     - cron: '20 3 * * *'      # GitHub often skips or delays scheduled runs; a third slot keeps yesterday complete
   workflow_dispatch:
     inputs:
-      what: {description: 'ecmwf | nwm | all | backfill | health', default: 'all'}
+      what: {description: 'ecmwf | nwm | nwm_mr | all | backfill | health', default: 'all'}
       since: {description: 'backfill: first day YYYY-MM-DD', default: ''}
       budget_min: {description: 'time budget in minutes', default: '70'}
       dry: {description: 'do not upload', type: boolean, default: false}

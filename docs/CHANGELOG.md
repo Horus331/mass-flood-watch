@@ -3,6 +3,13 @@
 Newest first. Model changes, live-system changes and evaluation results that change what the site says.
 
 ## 2026-12-13
+- Week outlook: a second model for an earlier heads-up. The Live tab's week strip now also reads the ECMWF ensemble (51 members): the
+  chance of 24 h rain of 25 mm or more, and 50 mm or more, in each District 3 town, for days 1-10. It is information only: it never
+  changes a day's level, verdict or the flood model. A day where ECMWF passes 50 % (25 mm+) or 10 % (50 mm+) while NBM is calm gets a
+  note under it, and days 8-10 (beyond NBM) get one line. The flag levels are starting values, to be scored on the event database before
+  they may do more. Checked live with `outlook_test.yml` (13 Dec 00z run: 19 windows read; Mon 14 Dec 56 % for 25 mm+, NBM 15 mm).
+  `proto/outlook.py fetch_ecmwf`, `docs/proto/forecast/OUTLOOK.md` §6. Also starts recording the NWM 10-day river forecast at the
+  crossings (`proto/archive_daily.py nwm_mr`), not shown until tested.
 - District 3 test map on Turing: faster post-processing, same numbers. The CPU step after each forecast run read every 5-minute water
   grid two to four times, one after another (about 90 of its ~115 minutes; the 06Z run of 13 Dec took 1 h 36 min for this part). It now
   reads each grid once, on the job's 8 cores (`sim/colab/w9_lisflood.py post_snapshot_pass`, `LF_POST_WORKERS`), with a faster text
