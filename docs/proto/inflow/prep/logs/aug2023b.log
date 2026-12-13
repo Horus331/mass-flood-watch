@@ -1,0 +1,22 @@
+== aug2023b box (165000.0, 874000.0, 185000.0, 894000.0) t0 2023-08-18T05:00Z 18 h: 2 gauges in the box, 8 grid entries
+  NLDI basin 01109730 split=true: RuntimeError('HTTP 502')
+inflow: basin 01109730 BLACKSTONE RIVER, W. MAIN ST., AT MILLBU: NLDI 185.7 km2 (USGS 184.9), 150.6 km2 in the box = 81%, basin bbox [164300, 876059, 178393, 898813]
+  NLDI basin 01110000 split=true: RuntimeError('HTTP 502')
+inflow: basin 01110000 QUINSIGAMOND RIVER AT NORTH GRAFTON, MA: NLDI 66.3 km2 (USGS 66.3), 37.2 km2 in the box = 56%, basin bbox [175568, 884971, 183044, 900049]
+inflow: 8 flowline crossings of the box edge
+inflow: grid entry N (178965, 894000) 26.56 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry N (169815, 894000) 13.83 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry N (174045, 894000) 11.89 km2: no matching NHDPlus V2 catchment, skipped
+inflow: 13 entries after the grid scan (LF_INFLOW_SCOPE=edge)
+inflow: drainage areas for 53 of 76 candidate gauges from the site service
+03:01:48   http 503 https://waterservices.usgs.gov/nwis/iv/ retry in 15 s
+  discharge for 6 candidate gauges in batches: 0 with data
+03:02:39   http 503 https://waterservices.usgs.gov/nwis/iv/ retry in 15 s
+03:02:58   err ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))) https://waterservices.usgs.gov/nwis/iv/
+03:03:42   http 503 https://waterservices.usgs.gov/nwis/iv/ retry in 45 s
+  discharge for 12 candidate gauges in batches: 3 with data
+03:07:09   http 429 https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items?cursor=VVNHUy00MzI4N retry in 600 s
+03:17:09   http 429 https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items?cursor=VVNHUy00MzI4N retry in 600 s
+03:27:10   http 429 https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items?cursor=VVNHUy00MzI4N retry in 600 s
+03:37:10   http 429 https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items?cursor=VVNHUy00MzI4N retry in 600 s
+03:47:11   http 429 https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items?cursor=VVNHUy00MzI4N retry in 600 s
