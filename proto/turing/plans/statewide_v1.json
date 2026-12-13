@@ -1,0 +1,79 @@
+{
+ "id": "statewide_v1",
+ "about": "Statewide fast map, step 1 (docs/proto/statewide/PLAN.md): the five MassDOT districts other than District 3 at 20 m for the Sept 11-12 2023 storm, with the frozen display settings of d3all_v3 (same common env) plus closure depth from rain onset as live (PROTO_RES_CONSISTENT=1, PROTO_RC_START_H=rain). District 3 is d3t5_sep2023 in d3all_v3 (box 128000,856000,206000,946000). Boxes: docs/proto/transfer/raw/districts.json bounds + 2 km, EPSG:26986. Ocean cells (no DEM) are sea at -2 m as in every run. No scoring: display only. Runner: proto/turing/run_plan_display.slurm, STAGE solve then post.",
+ "results_root": "statewide_v1",
+ "dest": "docs/proto/statewide/runs_v1",
+ "common": {
+  "RES": "20",
+  "LF_PARITY": "1",
+  "LF_LOSS": "cn",
+  "LF_CN_SCALE": "0.88",
+  "LF_INFIL_MMH": "2",
+  "LF_QOUT": "1",
+  "LF_VOUT": "1",
+  "LF_SAVEINT": "300",
+  "LF_VFRAMES": "1",
+  "LF_NOTCH_FIX": "1",
+  "LF_CHAN_ENFORCE": "1",
+  "LF_COMPACT": "1",
+  "PROTO_RES_CONSISTENT": "1",
+  "PROTO_RC_START_H": "rain"
+ },
+ "tasks": [
+  {
+   "name": "sw1_d6_sep2023",
+   "storm": "sep2023",
+   "arm": "display",
+   "role": "MassDOT District D6 (polygon bounds + 2 km pad, 1 km grid); 48 h like d3t5_sep2023",
+   "env": {
+    "BOX": "210000,874000,251000,910000",
+    "HOURS": "48",
+    "STORM": "sep2023"
+   }
+  },
+  {
+   "name": "sw1_d4_sep2023",
+   "storm": "sep2023",
+   "arm": "display",
+   "role": "MassDOT District D4 (polygon bounds + 2 km pad, 1 km grid); 48 h like d3t5_sep2023",
+   "env": {
+    "BOX": "198000,898000,277000,962000",
+    "HOURS": "48",
+    "STORM": "sep2023"
+   }
+  },
+  {
+   "name": "sw1_d2_sep2023",
+   "storm": "sep2023",
+   "arm": "display",
+   "role": "MassDOT District D2 (polygon bounds + 2 km pad, 1 km grid); 48 h like d3t5_sep2023",
+   "env": {
+    "BOX": "86000,859000,163000,946000",
+    "HOURS": "48",
+    "STORM": "sep2023"
+   }
+  },
+  {
+   "name": "sw1_d1_sep2023",
+   "storm": "sep2023",
+   "arm": "display",
+   "role": "MassDOT District D1 (polygon bounds + 2 km pad, 1 km grid); 48 h like d3t5_sep2023",
+   "env": {
+    "BOX": "31000,864000,111000,948000",
+    "HOURS": "48",
+    "STORM": "sep2023"
+   }
+  },
+  {
+   "name": "sw1_d5_sep2023",
+   "storm": "sep2023",
+   "arm": "display",
+   "role": "MassDOT District D5 (polygon bounds + 2 km pad, 1 km grid); 48 h like d3t5_sep2023",
+   "env": {
+    "BOX": "201000,775000,333000,902000",
+    "HOURS": "48",
+    "STORM": "sep2023"
+   }
+  }
+ ]
+}
