@@ -162,7 +162,7 @@ def load_se():
         typ = x['EVENT_TYPE']; txt = x.get('EVENT_NARRATIVE') or ''
         if t.year > 2030: t = t.replace(year=t.year - 100)
         if lon is None:                                  # zone-based rows (most of 1996-2006): one record per District 3 town named in the text
-            full = f"{txt} {x.get('EPISODE_NARRATIVE') or ''}".upper()
+            full = (txt or x.get('EPISODE_NARRATIVE') or '').upper()
             named = [n for n in D3NAMES if re.search(r'\b' + re.escape(n) + r'\b', full)]
             zone_d3 = re.search(r'WORCESTER|WESTERN MIDDLESEX|NORTHWEST MIDDLESEX|WESTERN NORFOLK', x.get('CZ_NAME', '').upper())
             for n in named or (['(ZONE)'] if zone_d3 else []):
@@ -391,6 +391,11 @@ def main():
                 near = (r['x'], r['y']) if r['loc'] in ('point', 'exact') else None
                 twn = r['d3town'] or (r['town'] if r['town'] in geo.names else '')
                 placed = place_roads(geo, roads, twn or None, near) if roads else []
+                if r['src'] == 'NOAA Storm Events' and r['loc'] in ('town', 'zone'):     # county narratives name roads in many towns: keep only roads found in the named town
+                    placed = [p for p in placed if p[1] is not None]
+                    if not placed: continue
+                placed = [(rd_, x_, y_, ('town' if q_ == 'approx' and near is not None and 'from the report point' in how_ and float(how_.split()[2]) > 3000 else q_), how_)
+                          for rd_, x_, y_, q_, how_ in placed]
                 if not placed:
                     key = ('town:' + norm(r['text'][:60]), twn); sites.setdefault(key, dict(storm=sid, road='(unnamed road)', town=twn, x=r['x'], y=r['y'], coord_quality='town',
                                                                                          how=r['src'], kind=r['kind'], sources=set(), urls=set(), quote=r['text'][:200], t_utc=r['t']))
@@ -447,9 +452,9 @@ def main():
                                  lon=round(lo, 5), lat=round(la, 5), coord_quality=r['loc'], text=re.sub(r'\s+', ' ', r['text'])[:300], url=r['url']))
     # rain events: link storms
     for e in rain_ev.values(): e['flood_storms'] = ' '.join(s['id'] for s in S_out if s['rain_event'] == e['id'])
-    # frozen final test set: new tier-A storms, deterministic hash pick (salt fixed 13 Dec 2026), about 1 in 3, both seasons
+    # frozen final test set: new tier-A and B+ storms, deterministic hash pick (salt fixed 13 Dec 2026), about 1 in 3, both seasons
     salt = 'mfw-events-final-2026-12-13'
-    newA = [s for s in S_out if s['tier'] == 'A' and s['role'] == 'new']
+    newA = [s for s in S_out if s['tier'] in ('A', 'B+') and s['role'] == 'new']
     for s in S_out: s['final_test'] = False
     for s in newA:
         h = int(hashlib.sha256((salt + s['id']).encode()).hexdigest()[:8], 16)
@@ -468,7 +473,7 @@ def write(S_out, site_rows, rep_rows, rain_ev, n_src, dropped, salt):
             'max_station_rain_in', 'rain_total_max_in', 'rain_total_p50_in', 'rain_grid', 'role', 'final_test', 'in_catalogue', 'towns', 'start_utc', 'end_utc', 'box_26986', 'rain_event']
     flat = [dict(s, in_catalogue=' '.join(s['in_catalogue']), towns=' '.join(s['towns']), box_26986=' '.join(map(str, s['box_26986'] or []))) for s in S_out]
     w('storms.csv', flat, cols)
-    json.dump(dict(made_by='proto/events_db.py build', built_utc=dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'), loaded=n_src, dropped=dict(dropped),
+    json.dump(dict(made_by='proto/events_db.py build', built_utc=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), loaded=n_src, dropped=dict(dropped),
                    storms=S_out), open(os.path.join(OUT, 'storms.json'), 'w'), indent=0, default=str)
     w('sites.csv', site_rows, ['storm', 'road', 'town', 'kind', 'coord_quality', 'lon', 'lat', 't_utc', 'sources', 'in_best_box', 'how', 'url', 'quote'])
     with gzip.open(os.path.join(OUT, 'reports.csv.gz'), 'wt', newline='', encoding='utf-8') as f:
@@ -477,7 +482,7 @@ def write(S_out, site_rows, rep_rows, rain_ev, n_src, dropped, salt):
     w('rain_events.csv', sorted(rain_ev.values(), key=lambda e: e['start']), ['id', 'start', 'end', 'days', 'season', 'n_stations', 'max_total_in', 'max_station',
                                                                               'p50_total_in', 'p90_total_in', 'max_1day_in', 'flood_storms'])
     F = sorted(s['id'] for s in S_out if s['final_test'])
-    json.dump(dict(rule=f"new tier-A storms (not in an existing catalogue, not locked) with int(sha256('{salt}' + id)[:8], 16) % 3 == 0",
+    json.dump(dict(rule=f"new tier-A and tier-B+ storms (not in an existing catalogue, not locked) with int(sha256('{salt}' + id)[:8], 16) % 3 == 0",
                    frozen_utc='2026-12-13 (before any model run on these storms)', storms=F,
                    sha256_of_list=hashlib.sha256(' '.join(F).encode()).hexdigest()), open(os.path.join(OUT, 'FROZEN_FINAL.json'), 'w'), indent=1)
     print('frozen final', len(F))
