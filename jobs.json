@@ -48272,6 +48272,78 @@
     "partition": "short",
     "time": "00:30:00"
    }
+  },
+  {
+   "id": "fastmap_L1",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "fastmap",
+    "BOXES": "L1",
+    "STORM": "sep2023",
+    "NAMES": "fg_sep2023_20m,fg_L1_1m_bld3",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00",
+    "mem": "64G"
+   },
+   "after": []
+  },
+  {
+   "id": "fastmap_L2",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "fastmap",
+    "BOXES": "L2",
+    "STORM": "sep2023",
+    "NAMES": "fg_sep2023_20m,fg_L2_1m_bld3",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00",
+    "mem": "64G"
+   },
+   "after": []
+  },
+  {
+   "id": "fastmap_W1",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "fastmap",
+    "BOXES": "W1",
+    "STORM": "aug2021",
+    "NAMES": "fg_aug2021_20m,fg_W1_1m_bld3",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00",
+    "mem": "64G"
+   },
+   "after": []
+  },
+  {
+   "id": "fastmap_M1",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "fastmap",
+    "BOXES": "M1",
+    "STORM": "aug2023b",
+    "NAMES": "fg_aug2023b_20m,fg_M1_1m_bld3",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00",
+    "mem": "64G"
+   },
+   "after": []
   }
  ],
  "cancel": [
