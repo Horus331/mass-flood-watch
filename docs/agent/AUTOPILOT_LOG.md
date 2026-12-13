@@ -48,3 +48,26 @@ Hand-offs are plans to check, not orders. Entries are in the thread's words, new
   start-up water fix already passed its checks on the 12 Dec 12Z, 18Z and 13 Dec 00Z cycles and has been live since 13 Dec ~10:50Z
   (main 05bab387b, CHANGELOG 2026-12-13, CHANGE_2026-12-13.md "Result"), before the storm and before the issue cycle. CHANGE_2026-12-13.md
   check 3 shows members that reach the rain onset are unchanged, so the forward test is scored as pre-registered.
+
+## 13 Dec 2026, 16:44Z run (saved 18:55Z)
+- Live: sentinel WATCH (06Z forecast gate), radar 0.0 mm for 48 h, no NWS alerts in the repo feeds. HRRR 06Z: District mean 22.1 mm
+  over 48 h, peak 14.1 mm/h, rain start about 18Z Mon 14 Dec. Not significant.
+- 12Z cycle not yet on the ledger at 16:44Z (06Z took 6.1 h).
+- Proposed: a ranking check for the Dec 14-15 PREREG (ranking beside its chance baseline, apart from the yes/no alert), and a plan for
+  the local rain onset item (per-segment onset from the segment's own rain cell, behind a flag, live only after the Dec 14-15 scoring).
+
+## 13 Dec 2026, 17:44Z run (saved 18:55Z)
+- Live: radar 0.0 mm, no NWS alerts, sentinel raw state QUIET (WATCH held). 12Z HRRR: District max 6 h 20.4 mm, max 24 h 29.4 mm,
+  mean 17.9 mm, peak 23Z Mon to 05Z Tue; gate did not fire; both boxes 0 likely, 0 possible. The live headline matches the data.
+- Proposed: a spatial hold-out of the crossings damage ranking on the Sept 2023 District run, and a pre-storm watch list variant.
+
+## 13 Dec 2026, 18:45Z run (saved 18:55Z)
+- Live quiet: sentinel QUIET since 17:59Z, no NWS alerts, radar 0.0 mm, 48 h District mean 0.0 mm; all FLASH ratios 0.0.
+- 12Z HRRR: District mean 22 mm over 48 h, peak 13.4 mm/h; gate false on 12Z, 0 segments. Storm stays archived as arc20261214 from
+  the 06Z fire. Frames 13-18Z on 15 Dec missing (42 of 48 h). Not significant.
+- Archive health (17:55Z): complete, 44 of 44 days. Turing queue still stopped since 13:00Z.
+
+## Thread actions (18:55Z)
+- Ranking check added as PREREG Amendment 1 (check 6) before any rain. Segments only; the crossings watch list waits for a fixed
+  slope cap.
+- Local onset and crossings hold-out: recorded, not claimed. They wait behind culverts, soak-in and calibration, and behind Turing.
