@@ -48189,6 +48189,35 @@
     "partition": "short",
     "time": "01:00:00"
    }
+  },
+  {
+   "id": "inf2_runs",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/inflow_v2.json",
+    "PIN": "157045552bff3eff523542ee3ce2312457544a9d"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-24%12"
+   }
+  },
+  {
+   "id": "inf2_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/inflow_v2.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "inf2_runs"
+   ]
   }
  ],
  "cancel": [
