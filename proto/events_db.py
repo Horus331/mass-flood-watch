@@ -95,12 +95,12 @@ def f_se():
     wcsv(os.path.join(RAW, 'stormevents_ma_1993_now.csv.gz'), out, list(SE_COLS), gz=True)
 
 
-def openfema(ds, flt, sel=None, top=10000):
+def openfema(ds, flt, sel=None, top=10000, ver='v2'):
     out, skip = [], 0
     while True:
         p = {'$filter': flt, '$top': str(top), '$skip': str(skip)}
         if sel: p['$select'] = sel
-        r = http(f'https://www.fema.gov/api/open/v2/{ds}', p)
+        r = http(f'https://www.fema.gov/api/open/{ver}/{ds}', p)
         if r is None or r.status_code != 200: log('openfema fail', ds, None if r is None else (r.status_code, r.text[:200])); break
         rows = r.json().get(ds, []); out += rows; skip += len(rows)
         if len(rows) < top: break
@@ -111,7 +111,16 @@ def f_nfip():
     sel = ('dateOfLoss,yearOfLoss,countyCode,censusTract,reportedZipCode,latitude,longitude,floodEvent,causeOfDamage,occupancyType,'
            'amountPaidOnBuildingClaim,amountPaidOnContentsClaim,buildingDamageAmount,waterDepth,floodZoneCurrent,ratedFloodZone')
     flt = "state eq 'MA' and (" + ' or '.join(f"countyCode eq '{c}'" for c in COUNTIES) + ')'
-    rows = openfema('FimaNfipClaims', flt, sel)
+    rows = []
+    for ver, ds in (('v2', 'FimaNfipClaims'), ('v1', 'FimaNfipClaims'), ('v2', 'FimaNfipClaimsV2'), ('v3', 'FimaNfipClaims')):
+        r = http(f'https://www.fema.gov/api/open/{ver}/{ds}', {'$top': '1'}, tries=2)
+        log('probe', ver, ds, None if r is None else r.status_code, '' if r is None else r.text[:160].replace('\n', ' '))
+        if r is not None and r.status_code == 200:
+            rows = openfema(ds, flt, sel, ver=ver)
+            if rows: break
+    if not rows:
+        r = http('https://www.fema.gov/api/open/v1/OpenFemaDataSets', {'$filter': "contains(name,'Nfip')", '$select': 'name,version,apiEndpoint'}, tries=2)
+        log('datasets', None if r is None else r.text[:1500])
     for r in rows: r['dateOfLoss'] = (r.get('dateOfLoss') or '')[:10]
     rows.sort(key=lambda r: r['dateOfLoss'])
     wcsv(os.path.join(RAW, 'nfip_claims_d3counties.csv.gz'), rows, sel.split(','), gz=True)

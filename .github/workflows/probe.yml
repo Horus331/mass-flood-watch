@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: [lsr, se, nfip, femadecl, crash_old, scf_old, acis, wx1box]
+        mode: [nfip]
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get install -y -q poppler-utils >/dev/null 2>&1 || true
