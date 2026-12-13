@@ -69433,9 +69433,9 @@
    "slurm": {
     "state": "RUNNING",
     "tasks": 8,
-    "done": 0,
+    "done": 3,
     "failed": 0,
-    "elapsed": "01:17:31"
+    "elapsed": "01:47:48"
    }
   },
   "colds0v2_oct2017cold_cpu2": {
@@ -70656,8 +70656,24 @@
     "elapsed": "00:00:14"
    },
    "finished": "2026-12-12T23:52:58Z"
+  },
+  "inf1_base_collect2": {
+   "status": "submitted",
+   "slurm_id": "2778121",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/inflow_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [],
+   "at": "2026-12-13T00:23:15Z",
+   "error": null
   }
  },
- "updated": "2026-12-12T23:52:58Z",
+ "updated": "2026-12-13T00:23:15Z",
  "paused": false
 }
