@@ -75,6 +75,6 @@ jobs:
           for f in /tmp/a/*.json; do python -c "import json,sys; json.load(open(sys.argv[1]))" "$f" && cp "$f" "$OUT/"; done
           for f in /tmp/a/*.log; do cp "$f" "$OUT/logs/"; done
           ls "$OUT"
-          git config user.name flood-watch-bot; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git config user.name flood-watch-bot; shopt -u nullglob; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "$OUT" && git commit -q -m "inflow prep: $OUT from $PLAN" || exit 0
           for i in 1 2 3 4 5 6; do { git pull --rebase -X theirs -q origin main || { git rebase --abort; false; }; } && git push -q origin HEAD:main && break; sleep $((RANDOM % 20 + 5)); done
