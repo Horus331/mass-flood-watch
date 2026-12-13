@@ -1,0 +1,17 @@
+== sep2018m box (188000.0, 863000.0, 208000.0, 883000.0) t0 2018-09-18T08:00Z 18 h: 1 gauges in the box, 5 grid entries
+  NLDI basin 01111212 split=true: RuntimeError('HTTP 502')
+inflow: basin 01111212 BLACKSTONE RIVER, RT 122 BRIDGE NEAR UXB: NLDI 632.7 km2 (USGS 632.0), 94.8 km2 in the box = 15%, basin bbox [164300, 865318, 195076, 900049]
+inflow: 9 flowline crossings of the box edge
+inflow: grid entry W (188000, 877665) 351.94 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry W (188000, 871335) 130.71 km2: no matching NHDPlus V2 catchment, skipped
+inflow: 12 entries after the grid scan (LF_INFLOW_SCOPE=edge)
+inflow: drainage areas for 66 of 88 candidate gauges from the site service
+04:01:34   err ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))) https://waterservices.usgs.gov/nwis/iv/
+04:02:17   http 503 https://waterservices.usgs.gov/nwis/iv/ retry in 30 s
+04:03:07   http 503 https://waterservices.usgs.gov/nwis/iv/ retry in 45 s
+  discharge for 65 candidate gauges in batches: 4 with data
+inflow: IN00 W edge at (188000, 877616) comid 6116708: 365.44 km2 upstream; donor 01109730 (upstream, 184.9 km2) x 1.976: Q 8.67 -> peak 72.19 m3/s at 2018-09-18T17:30Z
+inflow: IN01 W edge at (188000, 871389) comid 6116070: 131.89 km2 upstream; donor 01112500 (downstream, 1077.4 km2) x 0.122: Q 1.35 -> peak 8.42 m3/s at 2018-09-18T20:30Z
+inflow: IN02 W edge at (188000, 881207) comid 6116928: 19.69 km2 upstream; donor 01112500 (downstream, 1077.4 km2) x 0.018: Q 0.2 -> peak 1.26 m3/s at 2018-09-18T20:30Z
+inflow: IN03 W edge at (188000, 866325) comid 6117158: 14.77 km2 upstream; donor 01112500 (downstream, 1077.4 km2) x 0.014: Q 0.15 -> peak 0.94 m3/s at 2018-09-18T20:30Z
+   sep2018m: 4 sources written

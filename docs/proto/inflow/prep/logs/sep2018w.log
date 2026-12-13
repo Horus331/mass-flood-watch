@@ -1,0 +1,13 @@
+== sep2018w box (179000.0, 883000.0, 199000.0, 903000.0) t0 2018-09-18T07:00Z 18 h: 1 gauges in the box, 6 grid entries
+  NLDI basin 01110000 split=true: RuntimeError('HTTP 502')
+inflow: basin 01110000 QUINSIGAMOND RIVER AT NORTH GRAFTON, MA: NLDI 66.3 km2 (USGS 66.3), 41.3 km2 in the box = 62%, basin bbox [175568, 884971, 183044, 900049]
+inflow: 6 flowline crossings of the box edge
+inflow: grid entry E (199000, 895725) 351.81 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry N (187875, 903000) 318.36 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry W (179000, 895275) 40.76 km2: no matching NHDPlus V2 catchment, skipped
+inflow: 9 entries after the grid scan (LF_INFLOW_SCOPE=edge)
+inflow: drainage areas for 40 of 69 candidate gauges from the site service
+  discharge for 39 candidate gauges in batches: 8 with data
+inflow: IN00 W edge at (179000, 901395) comid 6078851: 267.93 km2 upstream; donor 01095375 (upstream, 119.9 km2) x 2.234: Q 0.64 -> peak 4.74 m3/s at 2018-09-18T19:00Z
+inflow: IN01 W edge at (179000, 894155) comid 166196339: 31.23 km2 upstream; donor 01111212 (downstream, 632.0 km2) x 0.049: Q 0.36 -> peak 1.38 m3/s at 2018-09-19T01:00Z
+   sep2018w: 2 sources written

@@ -1,0 +1,15 @@
+== jul2023c box (166000.0, 915000.0, 186000.0, 935000.0) t0 2023-07-16T07:00Z 18 h: 2 gauges in the box, 9 grid entries
+  NLDI basin 01094400 split=true: RuntimeError('HTTP 502')
+inflow: basin 01094400 NORTH NASHUA RIVER AT FITCHBURG, MA: NLDI 171.7 km2 (USGS 166.3), 120.3 km2 in the box = 70%, basin bbox [160468, 915376, 178123, 936832]
+  NLDI basin 01094500 split=true: RuntimeError('HTTP 502')
+inflow: basin 01094500 NORTH NASHUA RIVER NEAR LEOMINSTER, MA: NLDI 282.7 km2 (USGS 284.9), 230.5 km2 in the box = 82%, basin bbox [160468, 914407, 182967, 936832]
+inflow: 6 flowline crossings of the box edge
+inflow: grid entry W (166000, 927765) 23.7 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry N (174975, 935000) 17.29 km2: no matching NHDPlus V2 catchment, skipped
+inflow: 13 entries after the grid scan (LF_INFLOW_SCOPE=edge)
+inflow: drainage areas for 19 of 52 candidate gauges from the site service
+  discharge for 17 candidate gauges in batches: 2 with data
+inflow: IN00 N edge at (182715, 935000) comid 6075409: 135.16 km2 upstream; donor 01096000 (downstream, 170.7 km2) x 0.792: Q 3.03 -> peak 14.01 m3/s at 2023-07-17T01:00Z
+inflow: IN01 W edge at (166000, 927755) comid 6076283: 28.79 km2 upstream; donor 01096500 (downstream, 1126.6 km2) x 0.026: Q 1.12 -> peak 1.48 m3/s at 2023-07-17T00:45Z
+inflow: IN02 S edge at (181905, 915000) comid 6078063: 25.99 km2 upstream; donor 01096500 (downstream, 1126.6 km2) x 0.023: Q 1.01 -> peak 1.34 m3/s at 2023-07-17T00:45Z
+   jul2023c: 3 sources written

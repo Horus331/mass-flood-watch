@@ -1,0 +1,13 @@
+== jul2021 box (159000.0, 872000.0, 179000.0, 892000.0) t0 2021-07-09T08:00Z 18 h: 1 gauges in the box, 5 grid entries
+  NLDI basin 01109730 split=true: RuntimeError('HTTP 502')
+inflow: basin 01109730 BLACKSTONE RIVER, W. MAIN ST., AT MILLBU: NLDI 185.7 km2 (USGS 184.9), 127.8 km2 in the box = 69%, basin bbox [164300, 876059, 178393, 898813]
+inflow: 5 flowline crossings of the box edge
+inflow: grid entry N (170595, 892000) 21.34 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry N (174765, 892000) 17.29 km2: no matching NHDPlus V2 catchment, skipped
+inflow: 8 entries after the grid scan (LF_INFLOW_SCOPE=edge)
+inflow: drainage areas for 29 of 53 candidate gauges from the site service
+  discharge for 28 candidate gauges in batches: 5 with data
+inflow: IN00 W edge at (159000, 890025) comid 7690411: 44.85 km2 upstream; donor 01176000 (downstream, 388.5 km2) x 0.115: Q 0.95 -> peak 1.81 m3/s at 2021-07-09T19:00Z
+inflow: IN01 N edge at (170606, 892000) comid 6115678: 21.82 km2 upstream; donor 01111212 (downstream, 632.0 km2) x 0.035: Q 0.74 -> peak 2.37 m3/s at 2021-07-10T02:00Z
+inflow: IN02 N edge at (174779, 892000) comid 166196311: 19.98 km2 upstream; donor 01111212 (downstream, 632.0 km2) x 0.032: Q 0.68 -> peak 2.17 m3/s at 2021-07-10T02:00Z
+   jul2021: 3 sources written

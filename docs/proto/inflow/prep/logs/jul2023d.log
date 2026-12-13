@@ -1,0 +1,14 @@
+== jul2023d box (148000.0, 904000.0, 168000.0, 924000.0) t0 2023-07-21T15:00Z 18 h: 2 gauges in the box, 2 grid entries
+  NLDI basin 01172500 split=true: RuntimeError('HTTP 502')
+inflow: basin 01172500 WARE RIVER NEAR BARRE, MA: NLDI 144.8 km2 (USGS 142.7), 123.5 km2 in the box = 85%, basin bbox [154907, 898884, 168180, 920082]
+  NLDI basin 01173000 split=true: RuntimeError('HTTP 502')
+inflow: basin 01173000 WARE RIVER AT INTAKE WORKS NEAR BARRE, M: NLDI 252.4 km2 (USGS 249.4), 218.1 km2 in the box = 86%, basin bbox [148660, 898884, 168180, 923793]
+inflow: 5 flowline crossings of the box edge
+inflow: grid entry S (159645, 904000) 16.18 km2: no matching NHDPlus V2 catchment, skipped
+inflow: 6 entries after the grid scan (LF_INFLOW_SCOPE=edge)
+inflow: drainage areas for 10 of 18 candidate gauges from the site service
+04:08:38   err ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))) https://waterservices.usgs.gov/nwis/iv/
+04:09:12   http 503 https://waterservices.usgs.gov/nwis/iv/ retry in 30 s
+  discharge for 8 candidate gauges in batches: 2 with data
+inflow: IN00 S edge at (159659, 904000) comid 7688567: 16.69 km2 upstream; donor 01173500 (downstream, 510.2 km2) x 0.033: Q 0.73 -> peak 1.35 m3/s at 2023-07-22T09:00Z
+   jul2023d: 1 sources written

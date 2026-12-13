@@ -1,0 +1,18 @@
+== aug2023 box (193000.0, 879000.0, 213000.0, 899000.0) t0 2023-08-08T07:00Z 18 h: 2 gauges in the box, 8 grid entries
+  NLDI basin 01098500 split=true: RuntimeError('HTTP 502')
+inflow: basin 01098500 COCHITUATE BK BL LAKE COCHITUATE AT FRAM: NLDI 46.8 km2 (USGS 45.3), 44.2 km2 in the box = 94%, basin bbox [203722, 887129, 214112, 899962]
+  NLDI basin 01098530 split=true: RuntimeError('HTTP 502')
+inflow: basin 01098530 SUDBURY RIVER AT SAXONVILLE, MA: NLDI 274.7 km2 (USGS 274.5), 229.2 km2 in the box = 84%, basin bbox [189039, 883016, 214112, 901822]
+inflow: 6 flowline crossings of the box edge
+inflow: grid entry E (213000, 897435) 377.08 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry W (193000, 896295) 319.4 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry W (193000, 890745) 23.33 km2: no matching NHDPlus V2 catchment, skipped
+inflow: 11 entries after the grid scan (LF_INFLOW_SCOPE=edge)
+inflow: drainage areas for 61 of 121 candidate gauges from the site service
+03:56:50   http 503 https://waterservices.usgs.gov/nwis/iv/ retry in 15 s
+03:57:20   http 503 https://waterservices.usgs.gov/nwis/iv/ retry in 30 s
+03:58:09   err ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))) https://waterservices.usgs.gov/nwis/iv/
+  discharge for 60 candidate gauges in batches: 6 with data
+inflow: IN00 E edge at (213000, 891705) comid 5868257: 403.72 km2 upstream; donor 01103280 (upstream, 170.2 km2) x 2.373: Q 4.09 -> peak 45.62 m3/s at 2023-08-08T18:45Z
+inflow: IN01 W edge at (193000, 890741) comid 24901734: 21.74 km2 upstream; donor 01100000 (downstream, 12004.6 km2) x 0.002: Q 0.35 -> peak 0.45 m3/s at 2023-08-08T14:45Z
+   aug2023: 2 sources written

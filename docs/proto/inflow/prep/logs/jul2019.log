@@ -1,0 +1,12 @@
+== jul2019 box (157000.0, 874000.0, 177000.0, 894000.0) t0 2019-07-06T14:00Z 18 h: 1 gauges in the box, 7 grid entries
+  NLDI basin 01175670 split=true: RuntimeError('HTTP 502')
+inflow: basin 01175670 SEVENMILE RIVER NEAR SPENCER, MA: NLDI 24.4 km2 (USGS 22.8), 8.2 km2 in the box = 34%, basin bbox [157093, 889723, 160871, 900599]
+inflow: 1 flowline crossings of the box edge
+inflow: grid entry N (158445, 894000) 15.14 km2: no matching NHDPlus V2 catchment, skipped
+inflow: 7 entries after the grid scan (LF_INFLOW_SCOPE=edge)
+inflow: drainage areas for 27 of 49 candidate gauges from the site service
+  discharge for 26 candidate gauges in batches: 5 with data
+inflow: IN00 N edge at (160635, 894000) comid 7688583: 25.69 km2 upstream; donor 01176000 (downstream, 388.5 km2) x 0.066: Q 0.12 -> peak 0.3 m3/s at 2019-07-07T00:45Z
+inflow: IN01 N edge at (158462, 894000) comid 7690319: 16.14 km2 upstream; donor 01176000 (downstream, 388.5 km2) x 0.042: Q 0.08 -> peak 0.19 m3/s at 2019-07-07T00:45Z
+inflow: IN02 N edge at (169815, 894000) comid 6115660: 13.92 km2 upstream; donor 01111212 (downstream, 632.0 km2) x 0.022: Q 0.1 -> peak 0.14 m3/s at 2019-07-07T08:00Z
+   jul2019: 3 sources written

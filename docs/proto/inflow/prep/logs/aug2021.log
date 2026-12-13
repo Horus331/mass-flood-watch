@@ -1,0 +1,20 @@
+== aug2021 box (168000.0, 875000.0, 188000.0, 895000.0) t0 2021-08-19T09:00Z 18 h: 3 gauges in the box, 6 grid entries
+  NLDI basin 01109730 split=true: RuntimeError('HTTP 502')
+inflow: basin 01109730 BLACKSTONE RIVER, W. MAIN ST., AT MILLBU: NLDI 185.7 km2 (USGS 184.9), 144.9 km2 in the box = 78%, basin bbox [164300, 876059, 178393, 898813]
+  NLDI basin 01110000 split=true: RuntimeError('HTTP 502')
+inflow: basin 01110000 QUINSIGAMOND RIVER AT NORTH GRAFTON, MA: NLDI 66.3 km2 (USGS 66.3), 43.4 km2 in the box = 65%, basin bbox [175568, 884971, 183044, 900049]
+  NLDI basin 01110500 split=true: RuntimeError('HTTP 502')
+inflow: basin 01110500 BLACKSTONE RIVER AT NORTHBRIDGE, MA: NLDI 365.4 km2 (USGS 365.2), 300.2 km2 in the box = 82%, basin bbox [164300, 874334, 188968, 900049]
+inflow: 11 flowline crossings of the box edge
+inflow: grid entry N (169335, 895000) 12.83 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry W (168000, 888855) 12.02 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry N (179355, 895000) 11.44 km2: no matching NHDPlus V2 catchment, skipped
+inflow: 14 entries after the grid scan (LF_INFLOW_SCOPE=edge)
+inflow: drainage areas for 54 of 77 candidate gauges from the site service
+03:56:58   http 503 https://waterservices.usgs.gov/nwis/iv/ retry in 15 s
+  discharge for 51 candidate gauges in batches: 6 with data
+inflow: IN00 W edge at (168000, 879765) comid 6144293: 62.3 km2 upstream; donor 01125000 (downstream, 222.7 km2) x 0.280: Q 0.27 -> peak 5.88 m3/s at 2021-08-19T14:30Z
+inflow: IN01 W edge at (168000, 888789) comid 166196328: 13.76 km2 upstream; donor 01111212 (downstream, 632.0 km2) x 0.022: Q 0.13 -> peak 0.85 m3/s at 2021-08-20T03:00Z
+inflow: IN02 N edge at (169368, 895000) comid 6116794: 13.73 km2 upstream; donor 01111212 (downstream, 632.0 km2) x 0.022: Q 0.13 -> peak 0.85 m3/s at 2021-08-20T03:00Z
+inflow: IN03 N edge at (179303, 895000) comid 6116674: 11.91 km2 upstream; donor 01111212 (downstream, 632.0 km2) x 0.019: Q 0.11 -> peak 0.74 m3/s at 2021-08-20T03:00Z
+   aug2021: 4 sources written

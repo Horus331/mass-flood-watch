@@ -1,0 +1,21 @@
+== sep2022 box (151000.0, 855000.0, 171000.0, 875000.0) t0 2022-09-05T06:00Z 18 h: 1 gauges in the box, 9 grid entries
+  NLDI basin 01123600 split=true: RuntimeError('HTTP 502')
+inflow: basin 01123600 QUINEBAUG R BL WESTVILLE DAM NR SOUTHBRI: NLDI 245.4 km2 (USGS 244.5), 31.1 km2 in the box = 13%, basin bbox [138427, 860929, 155689, 882787]
+inflow: 10 flowline crossings of the box edge
+inflow: grid entry W (151000, 874995) 184.14 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry N (153525, 875000) 11.12 km2: no matching NHDPlus V2 catchment, skipped
+inflow: 17 entries after the grid scan (LF_INFLOW_SCOPE=edge)
+  site service: ConnectionError, retry
+inflow: drainage areas for 62 of 83 candidate gauges from the site service
+04:00:51   http 503 https://waterservices.usgs.gov/nwis/iv/ retry in 15 s
+04:01:46   http 503 https://waterservices.usgs.gov/nwis/iv/ retry in 15 s
+  discharge for 61 candidate gauges in batches: 6 with data
+inflow: IN00 W edge at (151000, 872432) comid 6147593: 183.1 km2 upstream; donor 01123360 (upstream, 162.1 km2) x 1.129: Q 0.17 -> peak 0.31 m3/s at 2022-09-05T23:45Z
+inflow: IN01 N edge at (168555, 875000) comid 6144323: 79.82 km2 upstream; donor 01125500 (downstream, 849.5 km2) x 0.094: Q 0.11 -> peak 0.8 m3/s at 2022-09-06T00:00Z
+inflow: IN02 N edge at (165795, 875000) comid 6144941: 36.35 km2 upstream; donor 01125500 (downstream, 849.5 km2) x 0.043: Q 0.05 -> peak 0.36 m3/s at 2022-09-06T00:00Z
+inflow: IN03 E edge at (171000, 867255) comid 6145007: 26.46 km2 upstream; donor 01127000 (downstream, 1846.7 km2) x 0.014: Q 0.05 -> peak 0.6 m3/s at 2022-09-05T23:45Z
+inflow: IN04 N edge at (158175, 875000) comid 6146869: 25.63 km2 upstream; donor 01124151 (downstream, 445.5 km2) x 0.058: Q 0.04 -> peak 0.06 m3/s at 2022-09-05T22:45Z
+inflow: IN05 N edge at (153330, 875000) comid 6147569: 13.4 km2 upstream; donor 01124151 (downstream, 445.5 km2) x 0.030: Q 0.02 -> peak 0.03 m3/s at 2022-09-05T22:45Z
+inflow: IN06 E edge at (171000, 873345) comid 6144347: 12.03 km2 upstream; donor 01125500 (downstream, 849.5 km2) x 0.014: Q 0.02 -> peak 0.12 m3/s at 2022-09-06T00:00Z
+inflow: IN07 W edge at (151000, 872162) comid 6146895: 10.19 km2 upstream; donor 01124151 (downstream, 445.5 km2) x 0.023: Q 0.02 -> peak 0.02 m3/s at 2022-09-05T22:45Z
+   sep2022: 8 sources written

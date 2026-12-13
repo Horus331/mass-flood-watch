@@ -1,0 +1,11 @@
+== sep2018b box (149000.0, 914000.0, 169000.0, 934000.0) t0 2018-09-26T18:00Z 18 h: 1 gauges in the box, 10 grid entries
+  NLDI basin 01163200 split=true: RuntimeError('HTTP 502')
+inflow: basin 01163200 OTTER RIVER AT OTTER RIVER, MA: NLDI 88.0 km2 (USGS 88.3), 88.0 km2 in the box = 100%, basin bbox [153273, 917653, 163899, 932294]
+inflow: 0 flowline crossings of the box edge
+inflow: grid entry N (150105, 934000) 57.42 km2: no matching NHDPlus V2 catchment, skipped
+inflow: 9 entries after the grid scan (LF_INFLOW_SCOPE=edge)
+inflow: drainage areas for 19 of 37 candidate gauges from the site service
+  discharge for 18 candidate gauges in batches: 4 with data
+inflow: IN00 W edge at (149000, 931455) comid 9343765: 482.9 km2 upstream; donor 01162000 (upstream, 211.9 km2) x 2.279: Q 21.43 -> peak 28.14 m3/s at 2018-09-27T11:15Z
+inflow: IN01 W edge at (149000, 927795) comid 9343797: 19.67 km2 upstream; donor 01170500 (downstream, 20357.3 km2) x 0.001: Q 0.58 -> peak 0.78 m3/s at 2018-09-27T03:15Z
+   sep2018b: 2 sources written

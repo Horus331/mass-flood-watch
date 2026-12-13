@@ -1,0 +1,13 @@
+== sep2021 box (160000.0, 882000.0, 180000.0, 902000.0) t0 2021-09-01T18:00Z 24 h: 2 gauges in the box, 6 grid entries
+  NLDI basin 01095434 split=true: RuntimeError('HTTP 502')
+inflow: basin 01095434 GATES BROOK NEAR WEST BOYLSTON, MA: NLDI 8.2 km2 (USGS 8.1), 8.2 km2 in the box = 100%, basin bbox [173339, 898141, 177505, 901780]
+  NLDI basin 01109730 split=true: RuntimeError('HTTP 502')
+inflow: basin 01109730 BLACKSTONE RIVER, W. MAIN ST., AT MILLBU: NLDI 185.7 km2 (USGS 184.9), 159.0 km2 in the box = 86%, basin bbox [164300, 876059, 178393, 898813]
+inflow: 5 flowline crossings of the box edge
+inflow: grid entry S (174495, 882000) 12.07 km2: no matching NHDPlus V2 catchment, skipped
+inflow: 10 entries after the grid scan (LF_INFLOW_SCOPE=edge)
+inflow: drainage areas for 40 of 67 candidate gauges from the site service
+  discharge for 39 candidate gauges in batches: 6 with data
+inflow: IN00 N edge at (178125, 902000) comid 6078841: 254.94 km2 upstream; donor 01095375 (upstream, 119.9 km2) x 2.126: Q 2.19 -> peak 71.64 m3/s at 2021-09-02T18:00Z
+inflow: IN01 S edge at (174439, 882000) comid 6116958: 12.91 km2 upstream; donor 01111212 (downstream, 632.0 km2) x 0.020: Q 0.22 -> peak 1.97 m3/s at 2021-09-02T18:00Z
+   sep2021: 2 sources written

@@ -1,0 +1,18 @@
+== aug2023b box (165000.0, 874000.0, 185000.0, 894000.0) t0 2023-08-18T05:00Z 18 h: 2 gauges in the box, 8 grid entries
+  NLDI basin 01109730 split=true: RuntimeError('HTTP 502')
+inflow: basin 01109730 BLACKSTONE RIVER, W. MAIN ST., AT MILLBU: NLDI 185.7 km2 (USGS 184.9), 150.6 km2 in the box = 81%, basin bbox [164300, 876059, 178393, 898813]
+  NLDI basin 01110000 split=true: RuntimeError('HTTP 502')
+inflow: basin 01110000 QUINSIGAMOND RIVER AT NORTH GRAFTON, MA: NLDI 66.3 km2 (USGS 66.3), 37.2 km2 in the box = 56%, basin bbox [175568, 884971, 183044, 900049]
+inflow: 8 flowline crossings of the box edge
+inflow: grid entry N (178965, 894000) 26.56 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry N (169815, 894000) 13.83 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry N (174045, 894000) 11.89 km2: no matching NHDPlus V2 catchment, skipped
+inflow: 13 entries after the grid scan (LF_INFLOW_SCOPE=edge)
+inflow: drainage areas for 53 of 76 candidate gauges from the site service
+03:56:17   http 503 https://waterservices.usgs.gov/nwis/iv/ retry in 15 s
+  discharge for 51 candidate gauges in batches: 5 with data
+inflow: IN00 N edge at (178904, 894000) comid 166196339: 31.23 km2 upstream; donor 01111212 (downstream, 632.0 km2) x 0.049: Q 0.66 -> peak 1.46 m3/s at 2023-08-18T23:00Z
+inflow: IN01 W edge at (165000, 884535) comid 6144871: 23.58 km2 upstream; donor 01125500 (downstream, 849.5 km2) x 0.028: Q 0.44 -> peak 1.09 m3/s at 2023-08-18T22:45Z
+inflow: IN02 W edge at (165000, 879375) comid 6144291: 18.98 km2 upstream; donor 01125500 (downstream, 849.5 km2) x 0.022: Q 0.35 -> peak 0.88 m3/s at 2023-08-18T22:45Z
+inflow: IN03 N edge at (169854, 894000) comid 6115660: 13.92 km2 upstream; donor 01111212 (downstream, 632.0 km2) x 0.022: Q 0.29 -> peak 0.65 m3/s at 2023-08-18T23:00Z
+   aug2023b: 4 sources written

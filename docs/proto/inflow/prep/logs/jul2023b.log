@@ -1,0 +1,13 @@
+== jul2023b box (161000.0, 886000.0, 181000.0, 906000.0) t0 2023-07-10T08:00Z 18 h: 2 gauges in the box, 6 grid entries
+  NLDI basin 01095375 split=true: RuntimeError('HTTP 502')
+inflow: basin 01095375 QUINAPOXET RIVER AT CANADA MILLS NEAR HO: NLDI 116.6 km2 (USGS 119.9), 85.0 km2 in the box = 73%, basin bbox [162677, 894304, 174607, 914085]
+  NLDI basin 01095434 split=true: RuntimeError('HTTP 502')
+inflow: basin 01095434 GATES BROOK NEAR WEST BOYLSTON, MA: NLDI 8.2 km2 (USGS 8.1), 8.2 km2 in the box = 100%, basin bbox [173339, 898141, 177505, 901780]
+inflow: 1 flowline crossings of the box edge
+inflow: grid entry N (168195, 906000) 30.0 km2: no matching NHDPlus V2 catchment, skipped
+inflow: 6 entries after the grid scan (LF_INFLOW_SCOPE=edge)
+inflow: drainage areas for 55 of 87 candidate gauges from the site service
+  discharge for 53 candidate gauges in batches: 7 with data
+inflow: IN00 E edge at (181000, 903225) comid 6078827: 296.45 km2 upstream; donor 01095220 (upstream, 75.4 km2) x 3.933: Q 6.87 -> peak 30.74 m3/s at 2023-07-11T02:00Z
+inflow: IN01 S edge at (173265, 886000) comid 6116892: 79.47 km2 upstream; donor 01111212 (downstream, 632.0 km2) x 0.126: Q 1.16 -> peak 3.13 m3/s at 2023-07-11T02:00Z
+   jul2023b: 2 sources written

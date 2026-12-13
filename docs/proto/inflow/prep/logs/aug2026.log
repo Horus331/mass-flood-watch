@@ -1,0 +1,19 @@
+== aug2026 box (162000.0, 908000.0, 182000.0, 928000.0) t0 2026-08-03T04:00Z 18 h: 2 gauges in the box, 7 grid entries
+  NLDI basin 01094400 split=true: RuntimeError('HTTP 502')
+inflow: basin 01094400 NORTH NASHUA RIVER AT FITCHBURG, MA: NLDI 171.7 km2 (USGS 166.3), 114.0 km2 in the box = 66%, basin bbox [160468, 915376, 178123, 936832]
+  NLDI basin 01094500 split=true: RuntimeError('HTTP 502')
+inflow: basin 01094500 NORTH NASHUA RIVER NEAR LEOMINSTER, MA: NLDI 282.7 km2 (USGS 284.9), 195.5 km2 in the box = 69%, basin bbox [160468, 914407, 182967, 936832]
+inflow: 10 flowline crossings of the box edge
+inflow: grid entry E (182000, 916125) 285.58 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry N (170055, 928000) 29.44 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry N (175485, 928000) 25.48 km2: no matching NHDPlus V2 catchment, skipped
+inflow: 14 entries after the grid scan (LF_INFLOW_SCOPE=edge)
+inflow: drainage areas for 12 of 26 candidate gauges from the site service
+03:56:14   http 503 https://waterservices.usgs.gov/nwis/iv/ retry in 15 s
+03:56:47   http 503 https://waterservices.usgs.gov/nwis/iv/ retry in 30 s
+03:57:27   err ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))) https://waterservices.usgs.gov/nwis/iv/
+  discharge for 10 candidate gauges in batches: 1 with data
+inflow: IN00 N edge at (170051, 928000) comid 6075613: 32.4 km2 upstream; donor 01096500 (downstream, 1126.6 km2) x 0.029: Q 0.34 -> peak 0.63 m3/s at 2026-08-03T20:00Z
+inflow: IN01 N edge at (165848, 928000) comid 6076283: 28.79 km2 upstream; donor 01096500 (downstream, 1126.6 km2) x 0.026: Q 0.31 -> peak 0.56 m3/s at 2026-08-03T20:00Z
+inflow: IN02 N edge at (175462, 928000) comid 6075603: 22.69 km2 upstream; donor 01096500 (downstream, 1126.6 km2) x 0.020: Q 0.24 -> peak 0.44 m3/s at 2026-08-03T20:00Z
+   aug2026: 3 sources written

@@ -1,0 +1,20 @@
+== aug2018b box (167000.0, 894000.0, 187000.0, 914000.0) t0 2018-08-11T08:00Z 22 h: 4 gauges in the box, 9 grid entries
+  NLDI basin 01095220 split=true: RuntimeError('HTTP 502')
+inflow: basin 01095220 STILLWATER RIVER NEAR STERLING, MA: NLDI 79.6 km2 (USGS 75.4), 51.7 km2 in the box = 65%, basin bbox [167289, 905425, 177167, 919478]
+  NLDI basin 01095375 split=true: RuntimeError('HTTP 502')
+inflow: basin 01095375 QUINAPOXET RIVER AT CANADA MILLS NEAR HO: NLDI 116.6 km2 (USGS 119.9), 64.7 km2 in the box = 56%, basin bbox [162677, 894304, 174607, 914085]
+  NLDI basin 01095434 split=true: RuntimeError('HTTP 502')
+inflow: basin 01095434 GATES BROOK NEAR WEST BOYLSTON, MA: NLDI 8.2 km2 (USGS 8.1), 8.2 km2 in the box = 100%, basin bbox [173339, 898141, 177505, 901780]
+  NLDI basin 01095503 split=true: RuntimeError('HTTP 502')
+inflow: basin 01095503 NASHUA RIVER, WATER STREET BRIDGE, AT CL: NLDI 326.7 km2 (USGS 284.9), 246.7 km2 in the box = 76%, basin bbox [162677, 894304, 187364, 919478]
+inflow: 16 flowline crossings of the box edge
+inflow: grid entry E (187000, 903705) 318.36 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry W (167000, 909045) 16.65 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry N (173055, 914000) 13.18 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry N (171225, 914000) 12.63 km2: no matching NHDPlus V2 catchment, skipped
+inflow: 21 entries after the grid scan (LF_INFLOW_SCOPE=edge)
+inflow: drainage areas for 40 of 78 candidate gauges from the site service
+04:02:00   http 503 https://waterservices.usgs.gov/nwis/iv/ retry in 15 s
+  discharge for 36 candidate gauges in batches: 3 with data
+inflow: IN00 E edge at (187000, 911655) comid 6078161: 685.54 km2 upstream; donor 01094500 (upstream, 284.9 km2) x 2.406: Q 5.4 -> peak 79.72 m3/s at 2018-08-12T03:45Z
+   aug2018b: 1 sources written

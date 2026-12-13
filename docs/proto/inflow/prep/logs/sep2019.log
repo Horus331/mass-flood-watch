@@ -1,0 +1,24 @@
+== sep2019 box (183000.0, 865000.0, 203000.0, 885000.0) t0 2019-09-02T14:00Z 18 h: 2 gauges in the box, 4 grid entries
+  NLDI basin 01110500 split=true: RuntimeError('HTTP 502')
+inflow: basin 01110500 BLACKSTONE RIVER AT NORTHBRIDGE, MA: NLDI 365.4 km2 (USGS 365.2), 25.3 km2 in the box = 7%, basin bbox [164300, 874334, 188968, 900049]
+  NLDI basin 01111212 split=true: RuntimeError('HTTP 502')
+inflow: basin 01111212 BLACKSTONE RIVER, RT 122 BRIDGE NEAR UXB: NLDI 632.7 km2 (USGS 632.0), 189.4 km2 in the box = 30%, basin bbox [164300, 865318, 195076, 900049]
+inflow: 10 flowline crossings of the box edge
+inflow: grid entry W (183000, 881865) 239.06 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry N (184005, 885000) 82.11 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry W (183000, 869865) 76.72 km2: no matching NHDPlus V2 catchment, skipped
+inflow: 11 entries after the grid scan (LF_INFLOW_SCOPE=edge)
+inflow: drainage areas for 57 of 76 candidate gauges from the site service
+04:04:50   http 503 https://waterservices.usgs.gov/nwis/iv/ retry in 15 s
+04:05:20   http 503 https://waterservices.usgs.gov/nwis/iv/ retry in 30 s
+04:06:20   http 503 https://waterservices.usgs.gov/nwis/iv/ retry in 15 s
+04:06:39   err ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))) https://waterservices.usgs.gov/nwis/iv/
+04:07:25   http 503 https://waterservices.usgs.gov/nwis/iv/ retry in 45 s
+04:08:28   http 503 https://waterservices.usgs.gov/nwis/iv/ retry in 60 s
+  discharge for 55 candidate gauges in batches: 4 with data
+inflow: IN00 W edge at (183000, 881815) comid 6115862: 252.54 km2 upstream; donor 01109730 (upstream, 184.9 km2) x 1.366: Q 1.72 -> peak 38.4 m3/s at 2019-09-03T00:00Z
+inflow: IN01 N edge at (183582, 885000) comid 6116858: 82.14 km2 upstream; donor 01110000 (upstream, 66.3 km2) x 1.239: Q 0.35 -> peak 0.91 m3/s at 2019-09-03T07:45Z
+04:09:45   http 503 https://waterservices.usgs.gov/nwis/iv/ retry in 15 s
+  discharge for 1 candidate gauges in batches: 0 with data
+inflow: IN02 W edge at (183000, 869770) comid 6116734: 77.33 km2 upstream; donor 01112500 (downstream, 1077.4 km2) x 0.072: Q 0.56 -> peak 2.07 m3/s at 2019-09-02T22:30Z
+   sep2019: 3 sources written

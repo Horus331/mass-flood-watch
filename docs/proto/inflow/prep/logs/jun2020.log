@@ -1,0 +1,53 @@
+== jun2020 box (190000.0, 859000.0, 210000.0, 879000.0) t0 2020-06-28T14:00Z 18 h: 2 gauges in the box, 10 grid entries
+  NLDI basin 01103280 split=true: RuntimeError('HTTP 502')
+inflow: basin 01103280 CHARLES RIVER AT MEDWAY, MA: NLDI 169.2 km2 (USGS 170.2), 117.4 km2 in the box = 69%, basin bbox [195911, 864412, 209830, 886624]
+  NLDI basin 01111212 split=true: RuntimeError('HTTP 502')
+inflow: basin 01111212 BLACKSTONE RIVER, RT 122 BRIDGE NEAR UXB: NLDI 632.7 km2 (USGS 632.0), 49.2 km2 in the box = 8%, basin bbox [164300, 865318, 195076, 900049]
+inflow: 15 flowline crossings of the box edge
+inflow: grid entry W (190000, 873135) 369.8 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry W (190000, 878235) 37.72 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry N (202335, 879000) 20.26 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry N (190965, 879000) 15.79 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry N (205515, 879000) 11.18 km2: no matching NHDPlus V2 catchment, skipped
+inflow: 20 entries after the grid scan (LF_INFLOW_SCOPE=edge)
+inflow: drainage areas for 136 of 177 candidate gauges from the site service
+04:05:32   err ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))) https://waterservices.usgs.gov/nwis/iv/
+04:06:14   http 503 https://waterservices.usgs.gov/nwis/iv/ retry in 30 s
+04:07:33   http 503 https://waterservices.usgs.gov/nwis/iv/ retry in 15 s
+04:08:06   http 503 https://waterservices.usgs.gov/nwis/iv/ retry in 30 s
+04:08:51   http 503 https://waterservices.usgs.gov/nwis/iv/ retry in 45 s
+04:09:50   http 503 https://waterservices.usgs.gov/nwis/iv/ retry in 60 s
+  discharge for 134 candidate gauges in batches: 8 with data
+inflow: IN00 W edge at (190000, 870774) comid 6116156: 384.52 km2 upstream; donor 01109730 (upstream, 184.9 km2) x 2.079: Q 2.51 -> peak 46.04 m3/s at 2020-06-29T03:00Z
+inflow: IN01 S edge at (191595, 859000) comid 6119292: 222.09 km2 upstream; donor 01111300 (upstream, 41.4 km2) x 5.359: Q 1.45 -> peak 27.77 m3/s at 2020-06-29T01:15Z
+inflow: IN02 W edge at (190000, 869301) comid 6116164: 145.55 km2 upstream; donor 01112500 (downstream, 1077.4 km2) x 0.135: Q 0.57 -> peak 8.49 m3/s at 2020-06-29T08:00Z
+04:11:13   http 503 https://waterservices.usgs.gov/nwis/iv/ retry in 15 s
+04:11:42   http 503 https://waterservices.usgs.gov/nwis/iv/ retry in 30 s
+04:12:33   http 503 https://waterservices.usgs.gov/nwis/iv/ retry in 45 s
+04:13:32   http 503 https://waterservices.usgs.gov/nwis/iv/ retry in 60 s
+  discharge for 1 candidate gauges in batches: 0 with data
+inflow: IN03 W edge at (190000, 878130) comid 6115948: 40.42 km2 upstream; donor 01112500 (downstream, 1077.4 km2) x 0.038: Q 0.16 -> peak 2.36 m3/s at 2020-06-29T08:00Z
+  discharge for 1 candidate gauges in batches: 0 with data
+  discharge for 8 candidate gauges in batches: 0 with data
+inflow: IN04 N edge at (202342, 879000) comid 5867565: 26.21 km2 upstream; donor 01104200 (downstream, 546.5 km2) x 0.048: Q 0.07 -> peak 0.18 m3/s at 2020-06-29T05:30Z
+04:15:10   err ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))) https://waterservices.usgs.gov/nwis/iv/
+04:15:54   http 503 https://waterservices.usgs.gov/nwis/iv/ retry in 30 s
+04:16:38   http 503 https://waterservices.usgs.gov/nwis/iv/ retry in 45 s
+04:17:52   http 503 https://waterservices.usgs.gov/nwis/iv/ retry in 60 s
+  discharge for 2 candidate gauges in batches: 0 with data
+inflow: IN05 W edge at (190000, 866055) comid 6116272: 20.09 km2 upstream; donor 01112500 (downstream, 1077.4 km2) x 0.019: Q 0.08 -> peak 1.17 m3/s at 2020-06-29T08:00Z
+  discharge for 3 candidate gauges in batches: 0 with data
+04:19:46   http 503 https://waterservices.usgs.gov/nwis/iv/ retry in 15 s
+04:21:40   http 503 https://waterservices.usgs.gov/nwis/iv/ retry in 30 s
+  discharge for 1 candidate gauges in batches: 0 with data
+inflow: IN06 N edge at (191377, 879000) comid 6115946: 19.24 km2 upstream; donor 01112500 (downstream, 1077.4 km2) x 0.018: Q 0.07 -> peak 1.12 m3/s at 2020-06-29T08:00Z
+04:22:29   err ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))) https://waterservices.usgs.gov/nwis/iv/
+  discharge for 1 candidate gauges in batches: 0 with data
+04:23:19   http 503 https://waterservices.usgs.gov/nwis/iv/ retry in 15 s
+  discharge for 8 candidate gauges in batches: 0 with data
+inflow: IN07 N edge at (194745, 879000) comid 6116710: 16.71 km2 upstream; donor 01112500 (downstream, 1077.4 km2) x 0.016: Q 0.06 -> peak 0.97 m3/s at 2020-06-29T08:00Z
+04:24:04   http 503 https://waterservices.usgs.gov/nwis/iv/ retry in 15 s
+  discharge for 1 candidate gauges in batches: 0 with data
+  discharge for 1 candidate gauges in batches: 0 with data
+inflow: IN08 N edge at (205253, 879000) comid 5866795: 14.84 km2 upstream; donor 01104200 (downstream, 546.5 km2) x 0.027: Q 0.04 -> peak 0.1 m3/s at 2020-06-29T05:30Z
+   jun2020: 9 sources written
