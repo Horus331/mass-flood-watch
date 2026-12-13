@@ -64,6 +64,12 @@ case "${STEP:-}" in
       python proto/finegrid_nest.py bldcheck --box $B --storm $STORM --ref ${NAMES%%,*} --bld ${NAMES##*,} --out results/finegrid/${B}_bldcheck.json
     done
     PUBLISH_SLIM=1 bash proto/turing/publish.sh finegrid || true ;;
+  curbcheck) # curbs 1 m box test (docs/proto/curbs/PREREG_CURBS1.md section 4): NAMES=<reference run>,<curbs run>, one box at a time
+    [[ "${NAMES:-}" =~ ^[A-Za-z0-9_]+,[A-Za-z0-9_]+$ ]] || { echo "NAMES: <reference run>,<curbs run>"; exit 2; }
+    for B in ${BOXES//,/ }; do
+      python proto/finegrid_nest.py curbcheck --box $B --storm $STORM --ref ${NAMES%%,*} --curb ${NAMES##*,} --out results/finegrid/${B}_curbcheck.json
+    done
+    PUBLISH_SLIM=1 bash proto/turing/publish.sh finegrid || true ;;
   blddiag)   # P1.3 failure diagnostic (reporting only): NAMES=<reference run>,<buildings run>
     [[ "${NAMES:-}" =~ ^[A-Za-z0-9_]+,[A-Za-z0-9_]+$ ]] || { echo "NAMES: <reference run>,<buildings run>"; exit 2; }
     for B in ${BOXES//,/ }; do
@@ -161,5 +167,5 @@ case "${STEP:-}" in
     D=envcheck${TAG:+_$TAG}; mkdir -p results/$D
     python proto/envcheck.py --out results/$D/turing.json | tail -5 || true
     bash proto/turing/publish.sh $D || true ;;
-  *) echo "STEP must be inflows, readout, fastmap, depthobs, diag05, sinkcheck, bldcheck, blddiag, p2check, raincheck, shot, replay, winexport segsplit2, segdiff, cascadev2, envcheck or stretches"; exit 2 ;;
+  *) echo "STEP must be inflows, readout, fastmap, depthobs, diag05, sinkcheck, bldcheck, curbcheck, blddiag, p2check, raincheck, shot, replay, winexport segsplit2, segdiff, cascadev2, envcheck or stretches"; exit 2 ;;
 esac

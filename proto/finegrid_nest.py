@@ -272,6 +272,50 @@ def cmd_bldcheck(a):
     bldcheck(a.box, a.storm, a.ref, a.bld, a.out, a.results)
 
 
+def curbcheck(box, storm, ref, cur, out, results='results', work=None):
+    """docs/proto/curbs/PREREG_CURBS1.md section 4: reference vs the same run with LF_CURBS=1.
+    1. solver volume error sum and end volume within 2.5 % of the reference;  2. <= 1 % of the readout road points on walled cells;
+    3. >= 80 % of segments whose closure changes have a walled cell within 15 m."""
+    import impacts as IM
+    from scipy import ndimage
+    work = work or os.path.expanduser(os.environ.get('LF_WORK', '~/scratch/lisflood'))
+    od = lambda n: os.path.join(work, f'run_{storm}_proto_{n}', 'out')
+    R = readout(box, [(ref, od(ref), os.path.join(results, ref, 'seg.json')), (cur, od(cur), os.path.join(results, cur, 'seg.json'))], out)
+    def vol(n):
+        L = [l.split() for l in open(os.path.join(od(n), 'lisflood.mass')) if l.strip()]; hdr = L[0]; c = {k: i for i, k in enumerate(hdr)}
+        a = np.array([[float(v) for v in r] for r in L[1:] if len(r) == len(hdr)])
+        return dict(verror_abs_sum_m3=round(float(np.abs(a[:, c['Verror']]).sum())), end_vol_m3=round(float(a[-1, c['Vol']])))
+    Vr, Vc = vol(ref), vol(cur)
+    rel = lambda a, b: abs(a - b) / max(abs(b), 1.0)
+    C = np.load(os.path.join(od(cur), 'curbs.npy')).astype(bool); Rn = IM.load_run(cur, local=od(cur)); m = Rn['meta']
+    bx0, by0, bx1, by1 = m['box']; res = m['res_m']; ny, nx = C.shape
+    S = json.load(open(os.path.join(ROOT, 'docs', 'graph_segments.json'))); x0, y0, x1, y1 = BOXES[box]
+    nb = dict(box=[x0, y0, x1, y1], res_m=STEP_M, shape=[int((y1 - y0) / STEP_M), int((x1 - x0) / STEP_M)])
+    P = IM.road_points(S, nb, step=STEP_M); px, py, ps = P['x'], P['y'], P['seg']
+    r = np.floor((by1 - py) / res).astype(int); c = np.floor((px - bx0) / res).astype(int); ok = (r >= 0) & (r < ny) & (c >= 0) & (c < nx)
+    on = int(C[r[ok], c[ok]].sum())
+    k = int(round(15.0 / res)); yy, xx = np.mgrid[-k:k + 1, -k:k + 1]; NEAR = ndimage.binary_dilation(C, structure=(xx * xx + yy * yy) <= k * k)
+    near_pt = np.zeros(len(px), bool); near_pt[ok] = NEAR[r[ok], c[ok]]
+    dec = {}
+    for n in (ref, cur):
+        D = json.load(open(os.path.join(results, n, 'seg.json'))); dec[n] = {s: p_ >= 0.5 for s, p_ in zip(D['inbox'], D['p_depth'])}
+    segs = sorted(set(ps.tolist())); changed = [s for s in segs if dec[ref].get(s, False) != dec[cur].get(s, False)]
+    near_seg = [s for s in changed if near_pt[ps == s].any()]
+    chk = dict(vol_ref=Vr, vol_curb=Vc, check1_volume_ok=bool(rel(Vc['verror_abs_sum_m3'], Vr['verror_abs_sum_m3']) <= 0.025 and rel(Vc['end_vol_m3'], Vr['end_vol_m3']) <= 0.025),
+               road_points=int(ok.sum()), road_points_on_wall=on, road_points_on_wall_share=round(on / max(int(ok.sum()), 1), 4), check2_points_ok=bool(on <= 0.01 * max(int(ok.sum()), 1)),
+               wall_cells=int(C.sum()), segments_changed=len(changed), segments_changed_near_wall=len(near_seg),
+               opened=[s for s in changed if dec[ref].get(s, False)], closed=[s for s in changed if dec[cur].get(s, False)],
+               check3_near_ok=bool(len(changed) == 0 or len(near_seg) >= 0.8 * len(changed)))
+    chk['all_checks_pass'] = chk['check1_volume_ok'] and chk['check2_points_ok'] and chk['check3_near_ok']
+    R.update(curbcheck=dict(ref=ref, curb=cur, **chk, rule='docs/proto/curbs/PREREG_CURBS1.md section 4'))
+    json.dump(R, open(out, 'w'), indent=1, default=float); print(json.dumps(R['curbcheck'], indent=1, default=float)); return R
+
+
+def cmd_curbcheck(a):
+    sys.path.insert(0, os.path.join(ROOT, 'sim', 'infra'))
+    curbcheck(a.box, a.storm, a.ref, a.curb, a.out, a.results)
+
+
 def selftest():
     rb = (0.0, 0.0, 1000.0, 1000.0)
     LX = [dict(a=5.0, n='A', xy=[[-100, 500], [100, 500], [500, 400]]), dict(a=0.2, n='tiny', xy=[[500, 1100], [500, 900]]),
@@ -297,7 +341,9 @@ if __name__ == '__main__':
     p.add_argument('--names', required=True, help='coarse -> fine, e.g. fg_sep2023_20m,fg_L1_10m,fg_L1_5m'); p.add_argument('--results', default='results'); p.add_argument('--out', required=True)
     p = sp.add_parser('sinkcheck'); p.add_argument('--box', choices=sorted(BOXES), required=True); p.add_argument('--storm', required=True)
     p.add_argument('--cpu', required=True); p.add_argument('--gpu', required=True); p.add_argument('--out', required=True); p.add_argument('--results', default='results')
+    p = sp.add_parser('curbcheck'); p.add_argument('--box', choices=sorted(BOXES), required=True); p.add_argument('--storm', required=True)
+    p.add_argument('--ref', required=True); p.add_argument('--curb', required=True); p.add_argument('--out', required=True); p.add_argument('--results', default='results')
     p = sp.add_parser('bldcheck'); p.add_argument('--box', choices=sorted(BOXES), required=True); p.add_argument('--storm', required=True)
     p.add_argument('--ref', required=True); p.add_argument('--bld', required=True); p.add_argument('--out', required=True); p.add_argument('--results', default='results')
     sp.add_parser('selftest'); a = ap.parse_args()
-    {'flowlines': cmd_flowlines, 'gauges': cmd_gauges, 'inflows': cmd_inflows, 'readout': cmd_readout, 'sinkcheck': cmd_sinkcheck, 'bldcheck': cmd_bldcheck, 'selftest': lambda a: selftest()}[a.cmd](a)
+    {'flowlines': cmd_flowlines, 'gauges': cmd_gauges, 'inflows': cmd_inflows, 'readout': cmd_readout, 'sinkcheck': cmd_sinkcheck, 'bldcheck': cmd_bldcheck, 'curbcheck': cmd_curbcheck, 'selftest': lambda a: selftest()}[a.cmd](a)
