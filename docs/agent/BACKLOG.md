@@ -16,6 +16,13 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
      with a final test set kept untouched. RESULT_XV2 already shows the sep2023 fit leans on misplaced culverts. Pre-register first.
   3. Starting ground wetness from NASA SMAP L4 (docs/proto/obs/smap, fetched, unused) in place of fixed AMC II.
   4. Storm pipes with outfall return and clogging, Fitchburg first (NETWORK_*.md); fix the SWMM mass balance under a new amendment first.
+- Curbs at 1 m (Mo 13 Dec: "a small curb can hold water and block a road"), in the District 3 1 m boxes (L1, L2, W1, M1):
+  (a) check whether the 1 m and 0.5 m lidar show the curb step: road cross-sections where MassDOT Road Inventory `Curb` >= 1
+  (DATA_IDEAS item 29, not pulled yet) vs `Curb` = 0; (b) if not, raise road-edge cells by the curb height from Road Inventory and town
+  planimetric layers, with a pre-registered box test; curbs keep water on the road, so test with and without the inlet sink.
+  (c) First fix the fine-grid start-up water: finegrid/DIAG05.md shows 30 of 34 extra 0.5 m closures are water present before the rain
+  or in cut channel/notch cells, the same kind of fault as the 13 Dec forecast fix.
+  GPU: 1 m boxes already run on one A100 (19-60 min solver time); 0.5 m takes 4-8 h (RESULT_P1). No extra GitHub accounts for compute.
 - Culvert drainage-area ratio: compare each culvert's drainage area with the matched NHDPlus reach's TOT_BASIN_AREA (better than the
   12 Dec low-flow / side-stream checks). Unclaimed.
 - RDI recompute with split v2 on Turing.
