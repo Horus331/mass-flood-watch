@@ -70857,7 +70857,7 @@
    "finished": "2026-12-13T09:59:33Z"
   },
   "fcd3_forecast_d3_2026121306_post": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2778875",
    "kind": "forecast_d3",
    "env": {
@@ -70881,12 +70881,13 @@
    "at": "2026-12-13T07:58:03Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 8,
-    "done": 3,
+    "done": 8,
     "failed": 0,
     "elapsed": "02:01:26"
-   }
+   },
+   "finished": "2026-12-13T11:30:00Z"
   },
   "fastmap_L1": {
    "status": "completed",
@@ -71099,7 +71100,7 @@
    "finished": "2026-12-13T10:29:41Z"
   },
   "cv1_runs": {
-   "status": "submitted",
+   "status": "failed",
    "slurm_id": "2778992",
    "kind": "run_inlets",
    "env": {
@@ -71114,10 +71115,22 @@
    },
    "after": [],
    "at": "2026-12-13T11:00:01Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "FAILED",
+    "tasks": 25,
+    "done": 0,
+    "failed": 25,
+    "elapsed": "00:00:28"
+   },
+   "finished": "2026-12-13T11:30:00Z",
+   "log_checked": true,
+   "why": [
+    "log: logs/cv1_runs.txt"
+   ]
   },
   "cv1_collect": {
-   "status": "submitted",
+   "status": "failed",
    "slurm_id": "2778993",
    "kind": "collect_scores",
    "env": {
@@ -71132,10 +71145,19 @@
     "cv1_runs"
    ],
    "at": "2026-12-13T11:00:01Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "FAILED",
+    "tasks": 1,
+    "done": 0,
+    "failed": 1,
+    "elapsed": "00:00:00"
+   },
+   "finished": "2026-12-13T11:30:00Z",
+   "log_checked": true
   },
   "cv1_diag1": {
-   "status": "submitted",
+   "status": "failed",
    "slurm_id": "2778994",
    "kind": "diag",
    "env": {
@@ -71150,16 +71172,106 @@
     "cv1_runs"
    ],
    "at": "2026-12-13T11:00:01Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "FAILED",
+    "tasks": 1,
+    "done": 0,
+    "failed": 1,
+    "elapsed": "00:00:00"
+   },
+   "finished": "2026-12-13T11:30:00Z",
+   "log_checked": true
   },
   "loso1_runs_a": {
-   "status": "deferred",
+   "status": "rejected",
+   "why": [
+    "a dependency failed or was rejected"
+   ],
+   "at": "2026-12-13T11:30:00Z"
+  },
+  "loso1_runs_b": {
+   "status": "rejected",
+   "why": [
+    "a dependency failed or was rejected"
+   ],
+   "at": "2026-12-13T11:30:00Z"
+  },
+  "loso1_collect": {
+   "status": "rejected",
+   "why": [
+    "a dependency failed or was rejected"
+   ],
+   "at": "2026-12-13T11:30:00Z"
+  },
+  "diag_d3lat1": {
+   "status": "submitted",
+   "slurm_id": "2779027",
+   "kind": "diag",
+   "env": {
+    "JOBS": "2778874,2778875,2778311,2778312",
+    "WLOGS": "fcd3_forecast_d3_2026121306/m0/w9.txt,fcd3_forecast_d3_2026121306/m0/times",
+    "TAIL": "200"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-13T11:30:00Z",
+   "error": null
+  },
+  "open1_smoke": {
+   "status": "submitted",
+   "slurm_id": "2779028",
    "kind": "run_inlets",
-   "at": "2026-12-13T11:00:01Z",
-   "tries": 1,
-   "error": "QOSMaxSubmitJobPerUserLimit: waiting for a free submit slot"
+   "env": {
+    "PLAN": "proto/turing/plans/open_base_v1.json",
+    "PIN": "7c1aee215f017f6c5fa49aff0446d9f59e77e59d"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-0"
+   },
+   "after": [],
+   "at": "2026-12-13T11:30:00Z",
+   "error": null
+  },
+  "open1_smoke_diag": {
+   "status": "submitted",
+   "slurm_id": "2779029",
+   "kind": "diag",
+   "env": {
+    "WLOGS": "open_base_v1/open1_ev20140707_base/w9_tail.txt,open_base_v1/open1_ev20140707_base/score_v2.json",
+    "TAIL": "80"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [
+    "open1_smoke"
+   ],
+   "at": "2026-12-13T11:30:00Z",
+   "error": null
+  },
+  "open1_runs": {
+   "status": "rejected",
+   "why": [
+    "a dependency failed or was rejected"
+   ],
+   "at": "2026-12-13T11:30:00Z"
+  },
+  "open1_collect": {
+   "status": "rejected",
+   "why": [
+    "a dependency failed or was rejected"
+   ],
+   "at": "2026-12-13T11:30:00Z"
   }
  },
- "updated": "2026-12-13T11:00:01Z",
+ "updated": "2026-12-13T11:30:00Z",
  "paused": false
 }
