@@ -35,3 +35,10 @@ A second leave-one-storm-out calibration (LOSO2) over these 73 plus the 25 non-l
 ## 4. Never
 
 The 38 frozen final-test storms (`docs/proto/events/FROZEN_FINAL.json`) and the 5 locked storms are not run, scored or read for any of this.
+
+## Amendment 1 (13 Dec 2026, before any open-set score)
+
+The smoke run (`open1_ev20140707_base`) found no rain: the MRMS hourly archive the model reads (IEM) starts in October 2014, not at the
+start of 2014. The 4 storms before October 2014 (ev20140707, ev20140727, ev20140728, ev20140801; plan indices 0–3) are left out for the
+same reason as the 20 Stage IV storms. No score was seen. The smoke test moves to `open1_ev20150531_base` (index 4); the rest run as
+indices 5–72. The plan file is unchanged; the 4 show as `missing` in the collected manifest. 69 storms remain.
