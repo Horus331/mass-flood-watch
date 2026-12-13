@@ -247,12 +247,14 @@ def prefetch(sites, qcache, areas, t0, t1, log=print):
         if S.get((s, '00060')): qcache[s] = (ser(S[(s, '00060')]), areas.get(s))
         else: rest.append(s)
     if rest and os.environ.get('USGS_SOURCE', 'auto').lower() != 'ogc':
-        try: G, used = U.iv(sites=rest, start=t0, end=t1, params=('00060',), source='legacy', meta=False)
-        except Exception as ex: log(f'  legacy batch: {repr(ex)[:100]}'); return
-        if used == 'none': return                       # the service failed: leave these to one-at-a-time
-        for s in rest:
-            rows = ((G.get(s) or {}).get('series') or {}).get('00060')
-            qcache[s] = (ser(rows) if rows else None, areas.get(s))
+        for j in range(0, len(rest), 50):
+            part = rest[j:j + 50]
+            try: G, used = U.iv(sites=part, start=t0, end=t1, params=('00060',), source='legacy', meta=False)
+            except Exception as ex: log(f'  legacy batch: {repr(ex)[:100]}'); continue
+            if used == 'none': continue                 # the service failed: leave these to one-at-a-time
+            for s in part:
+                rows = ((G.get(s) or {}).get('series') or {}).get('00060')
+                qcache[s] = (ser(rows) if rows else None, areas.get(s))
     log(f'  discharge for {len(sites)} candidate gauges in batches: {sum(1 for s in sites if s in qcache and qcache[s][0] is not None)} with data')
 
 
@@ -434,6 +436,10 @@ def build_inflows(BOX, RES, Z, chan, t0, hours, gauges, log=print, env=os.enviro
                 else: qcache[site] = gauge_q(site, T0, T1)
             except Exception as ex: log(f'  OGC {site}: {repr(ex)[:100]}'); qcache[site] = (None, None)
         return qcache[site]
+    if areas is not None:       # every candidate of every entry in one batch (one slow WaterServices round instead of one per entry)
+        allc = list(dict.fromkeys(sid for e in keep for _, sid in cands[e['comid']]
+                                  if areas.get(sid) and not (donor_mode == 'external' and sid in scored)))
+        prefetch(allc, qcache, areas, T0, T1, log)
     series, bci, raw = [], [], {}
     for i, e in enumerate(keep):
         cand = cands[e['comid']]
