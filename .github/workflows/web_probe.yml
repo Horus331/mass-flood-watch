@@ -1,0 +1,30 @@
+name: Web probe (one USGS OGC request with and without the key, one NLDI request; prints status, rate-limit headers and timing)
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: pip install -q requests
+      - env:
+          API_USGS_PAT: ${{ secrets.API_USGS_PAT || secrets.USGS_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os, time, requests
+          k = (os.environ.get('API_USGS_PAT') or '').strip()
+          print('key present:', bool(k))
+          U = 'https://api.waterdata.usgs.gov/ogcapi/v0/collections/monitoring-locations/items'
+          for lab, h in (('with key', {'X-Api-Key': k} if k else {}), ('no key', {})):
+              t = time.time()
+              try:
+                  r = requests.get(U, params=dict(id='USGS-01098530', f='json'), headers=h, timeout=120)
+                  print('OGC', lab, r.status_code, 'remaining', r.headers.get('x-ratelimit-remaining'), 'limit', r.headers.get('x-ratelimit-limit'),
+                        'retry-after', r.headers.get('Retry-After'), f'{time.time() - t:.1f}s')
+              except Exception as e: print('OGC', lab, type(e).__name__)
+          for path in ('linked-data/comid/position?coords=POINT(-71.4%2042.3)', 'linked-data/nwissite/USGS-01098530/navigation/UT/nwissite?distance=300'):
+              t = time.time()
+              try:
+                  r = requests.get('https://api.water.usgs.gov/nldi/' + path, timeout=180)
+                  print('NLDI', path[:40], r.status_code, f'{time.time() - t:.1f}s', r.headers.get('Retry-After'))
+              except Exception as e: print('NLDI', path[:40], type(e).__name__, f'{time.time() - t:.1f}s')
+          PY
