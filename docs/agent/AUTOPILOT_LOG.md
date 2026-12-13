@@ -27,3 +27,24 @@ Hand-offs are plans to check, not orders. Entries are in the thread's words, new
   and wrote the change and its checks: docs/proto/prospective/CHANGE_2026-12-13.md. Read-only re-score queued (noonset_check_1);
   the code change stays off main until checks 1 to 3 pass.
 - New backlog item: a local rain onset (segment's own HRRR cell or within 5 km) against the District-mean onset.
+
+## Lost hand-offs, 13 Dec 2026 (10:44Z, 11:45Z, 12:44Z, 13:45Z runs)
+- These four were posted to the channel and never reached the thread; they are not in the channel timeline either, so their text is
+  lost. Per the 15:44Z run they covered: sentinel QUIET to WATCH, a backlog item and plan (10:44Z, 11:45Z), the local rain onset item
+  (12:44Z), and the crossings item plus two backlog edits (13:45Z). The crossings and local-onset items stay unclaimed in BACKLOG.md.
+  From the 15:44Z run on, hand-offs come straight to the task.
+
+## 13 Dec 2026, 15:44Z run (saved 15:55Z)
+- Live: 0.0 mm in District 3 over the past 48 h (MRMS). HRRR 06Z: District mean 22 mm in the next 48 h, peak 14 mm/h around 02-05Z
+  Tue 15 Dec. The gate fired on the 06Z cycle (Sturbridge, Southbridge, Charlton, Dudley, Spencer; max 6 h 26-29 mm, window 00-06Z
+  15 Dec); storm archived as arc20261214. 20 m ensemble: 0 of 8 members close a road. District run: 0 likely, 2 possible. Ground dry.
+  Not a significant storm on these numbers. NWS pages are blocked from the routine; alerts read from the repo feeds only.
+- 06Z cycle reached the ledger at 12:06Z (6.1 h after issue).
+- Archive health (11:16Z): yesterday complete, 44 of 44 days, nothing missing in 14 days.
+- Turing queue silent since 13:00Z; Mo was told at 15:11Z. The Dec 14-15 test is scored on the GitHub side; Turing is needed only for
+  check 5 (a replay if a miss is found).
+- Advisor-notes read is due (last saved 12 Dec 15:45Z); the next run takes it.
+- Proposed PREREG amendment (secondary re-score from the rain-onset frame): not made. The routine's premise is out of date: the
+  start-up water fix already passed its checks on the 12 Dec 12Z, 18Z and 13 Dec 00Z cycles and has been live since 13 Dec ~10:50Z
+  (main 05bab387b, CHANGELOG 2026-12-13, CHANGE_2026-12-13.md "Result"), before the storm and before the issue cycle. CHANGE_2026-12-13.md
+  check 3 shows members that reach the rain onset are unchanged, so the forward test is scored as pre-registered.
