@@ -1,0 +1,28 @@
+name: culvert drainage area vs NWM reach (report only, docs/proto/live/PREREG_CULVERT_AREA.md)
+on:
+  workflow_dispatch:
+    inputs:
+      res: {description: 'grid size in m (multiple of 10)', default: '20'}
+permissions:
+  contents: write
+jobs:
+  area:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q numpy requests pyproj affine pysheds huggingface_hub
+      - run: python proto/culvert_area.py selftest
+      - run: python proto/culvert_area.py run --res ${{ inputs.res }} --out $RUNNER_TEMP/ca
+      - name: commit the report
+        if: always()
+        run: |
+          [ -f $RUNNER_TEMP/ca/culvert_area.json ] || exit 0
+          git config user.name 'github-actions'; git config user.email 'actions@github.com'
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main && cp $RUNNER_TEMP/ca/* docs/proto/live/ &&
+            git add docs/proto/live/culvert_area.json docs/proto/live/RESULT_CULVERT_AREA.md && git commit -qm "culvert area: report" && git push -q origin HEAD:main && break; sleep $((i * 7))
+          done
