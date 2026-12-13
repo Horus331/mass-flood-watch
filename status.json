@@ -70748,7 +70748,7 @@
    "finished": "2026-12-13T05:26:42Z"
   },
   "inf2_runs": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2778663",
    "kind": "run_inlets",
    "env": {
@@ -70765,15 +70765,16 @@
    "at": "2026-12-13T04:56:20Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 25,
-    "done": 24,
+    "done": 25,
     "failed": 0,
-    "elapsed": "01:00:20"
-   }
+    "elapsed": "01:05:14"
+   },
+   "finished": "2026-12-13T06:27:21Z"
   },
   "inf2_collect": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2778664",
    "kind": "collect_scores",
    "env": {
@@ -70790,12 +70791,13 @@
    "at": "2026-12-13T04:56:20Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:00:24"
+   },
+   "finished": "2026-12-13T06:27:21Z"
   },
   "inf2_diag1": {
    "status": "completed",
@@ -70823,6 +70825,6 @@
    "finished": "2026-12-13T05:56:59Z"
   }
  },
- "updated": "2026-12-13T05:57:00Z",
+ "updated": "2026-12-13T06:27:21Z",
  "paused": false
 }
