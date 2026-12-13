@@ -22,9 +22,9 @@ jobs:
           OUT: ${{ inputs.out }}
         run: |
           [[ "$PLAN" =~ ^proto/turing/plans/[A-Za-z0-9_]+\.json$ && "$OUT" =~ ^docs/proto/[a-z0-9_]+/[a-z0-9_]+$ ]] || { echo "bad inputs"; exit 2; }
-          python -u sim/colab/lf_inflow.py --prep "$PLAN" "$OUT" 2>&1 | tee /tmp/prep.log | tail -400
-          cp /tmp/prep.log "$OUT/prep_log.txt"
-      - name: commit
+          mkdir -p "$OUT"; python -u sim/colab/lf_inflow.py --prep "$PLAN" "$OUT" 2>&1 | tee -a "$OUT/prep_log.txt" | tail -400
+      - name: commit (also after a failure or time-out, so a re-run picks up where this one stopped)
+        if: always()
         env:
           OUT: ${{ inputs.out }}
           PLAN: ${{ inputs.plan }}

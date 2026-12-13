@@ -444,6 +444,7 @@ def prep(plan, outdir, log=print):
         E = dict(P.get('common', {}), **t['env'])
         if E.get('LF_INFLOW') != 'usgs': continue
         storm = E['STORM']; BOX = tuple(float(v) for v in E['BOX'].split(',')); S = W.storm_cfg(storm); hours = int(E.get('HOURS') or S['hours'])
+        if os.path.exists(os.path.join(outdir, f'{storm}.json')): log(f'== {storm}: already prepared, kept'); continue   # resume after a stop
         gp = os.path.join(root, 'docs', 'proto', 'obs', f'gauges_{storm}.json')
         gl = [g for g in (json.load(open(gp))['gauges'] if os.path.exists(gp) else [])
               if BOX[0] <= tg.transform(g['lon'], g['lat'])[0] < BOX[2] and BOX[1] <= tg.transform(g['lon'], g['lat'])[1] < BOX[3]]
