@@ -16,7 +16,7 @@ WANT = re.compile(r'curb|shld|shoulder|surface_wd|surf_wd|med_type|street|rt_num
 def get(url, params=None, tries=4):
     for k in range(tries):
         try:
-            r = requests.get(url, params=dict(params or {}, f='json'), timeout=120)
+            r = requests.get(url, params=dict(params or {}, f='json'), timeout=60)
             if r.status_code == 200:
                 j = r.json()
                 if 'error' not in j: return j
@@ -27,24 +27,37 @@ def get(url, params=None, tries=4):
     return None
 
 
+KNOWN = ['https://gis.massdot.state.ma.us/arcgis/rest/services/Roads/RoadInventory/MapServer/0',      # used by tools/road_attrs.py (8 Nov 2026)
+         'https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/MassDOT_Roads/MapServer/0']
+
+
 def discover():
+    """The Road Inventory layer that tools/road_attrs.py already reads first (one request each, short timeouts); the slow walk of every
+    folder on the MassDOT host only if none of them has a curb field (the first run spent its whole hour on that walk)."""
     found = []
-    for h in HOSTS:
-        root = get(h)
-        if not root: continue
-        folders = [''] + root.get('folders', [])
-        for f in folders:
-            j = get(f'{h}/{f}' if f else h)
-            for s in (j or {}).get('services', []):
-                if not re.search(r'road|invent|street', s['name'], re.I): continue
-                u = f"{h}/{s['name']}/{s['type']}"; m = get(u)
-                for L in (m or {}).get('layers', []):
-                    lj = get(f"{u}/{L['id']}")
-                    flds = [x['name'] for x in (lj or {}).get('fields', []) or []]
-                    curb = [x for x in flds if re.search('curb', x, re.I)]
-                    found.append(dict(url=f"{u}/{L['id']}", name=L.get('name'), geom=(lj or {}).get('geometryType'), n_fields=len(flds),
-                                      curb_fields=curb, fields=flds))
-                    print(('CURB ' if curb else '     ') + f"{u}/{L['id']}", L.get('name'), curb)
+    for u in KNOWN:
+        lj = get(u, tries=2)
+        flds = [x['name'] for x in (lj or {}).get('fields', []) or []]
+        curb = [x for x in flds if re.search('curb', x, re.I)]
+        found.append(dict(url=u, name=(lj or {}).get('name'), geom=(lj or {}).get('geometryType'), n_fields=len(flds), curb_fields=curb, fields=flds))
+        print(('CURB ' if curb else '     ') + u, (lj or {}).get('name'), curb, len(flds), 'fields')
+        if curb: break
+    if not any(x['curb_fields'] for x in found):
+        for h in HOSTS[:1]:
+            root = get(h, tries=2)
+            if not root: continue
+            for f in [''] + root.get('folders', []):
+                j = get(f'{h}/{f}' if f else h, tries=2)
+                for s in (j or {}).get('services', []):
+                    if not re.search(r'road|invent|street', s['name'], re.I): continue
+                    u = f"{h}/{s['name']}/{s['type']}"; m = get(u, tries=2)
+                    for L in (m or {}).get('layers', []):
+                        lj = get(f"{u}/{L['id']}", tries=2)
+                        flds = [x['name'] for x in (lj or {}).get('fields', []) or []]
+                        curb = [x for x in flds if re.search('curb', x, re.I)]
+                        found.append(dict(url=f"{u}/{L['id']}", name=L.get('name'), geom=(lj or {}).get('geometryType'), n_fields=len(flds),
+                                          curb_fields=curb, fields=flds))
+                        print(('CURB ' if curb else '     ') + f"{u}/{L['id']}", L.get('name'), curb)
     os.makedirs(OUT, exist_ok=True); json.dump(dict(made=time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime()), layers=found), open(f'{OUT}/services.json', 'w'), indent=1)
     return found
 
