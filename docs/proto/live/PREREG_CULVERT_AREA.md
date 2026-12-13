@@ -28,3 +28,7 @@ suspects. The direct fix is the culvert's own drainage area over the reach's. On
 If (a) and (b) pass, the report lists which of today's 27 suspects the area confirms, which it clears, and which culverts it would add.
 A change to the live suspect rule is a separate step, after the 14–15 Dec storm test, with its own entry in `CHANGELOG.md`.
 If either check fails, the result says so and the live rules stay as they are.
+
+**Note (13 Dec, before any number was seen).** The first run spent over an hour on per-reach NLDI calls and was stopped. The same
+NHDPlus v2 values (TotDASqKM, AreaSqKM) are now read first from the USGS network-flowline service for the whole box, then EPA WATERS,
+then NLDI. The method and the checks are unchanged.

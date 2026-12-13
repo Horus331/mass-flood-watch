@@ -86,21 +86,61 @@ def snap(acc, edge, box, res, x, y):
     return float(acc[best]) * res * res / 1e6, bool(edge[best] > 0)
 
 
-def nldi_area(comid, which):
+def _get(url, params, timeout=40, tries=2):
     import requests
-    cid = 'TOT_BASIN_AREA' if which == 'tot' else 'CAT_BASIN_AREA'
-    for base in NLDI:
-        for k in range(3):
-            try:
-                r = requests.get(f'{base}/comid/{comid}/{which}', params={'characteristicId': cid}, timeout=60)
-                if r.status_code == 200:
-                    for c in r.json().get('characteristics', []):
-                        if c.get('characteristic_id') == cid and c.get('characteristic_value') not in (None, ''):
-                            return float(c['characteristic_value'])
-                    break
-            except Exception: pass
-            time.sleep(2 + 3 * k)
+    for k in range(tries):
+        try:
+            r = requests.get(url, params=params, timeout=timeout)
+            if r.status_code == 200: return r.json()
+            log('  http', r.status_code, url[:80])
+        except Exception as e: log('  err', repr(e)[:100], url[:80])
+        time.sleep(3 + 5 * k)
     return None
+
+
+def reach_areas(comids, bbox_ll):
+    """{comid: (TOT km2, CAT km2)} for NHDPlus v2 reaches: (1) USGS network flowlines (pygeoapi, totdasqkm/areasqkm) by bounding box,
+    (2) EPA WATERS NHDPlus by COMID, (3) NLDI tot/local characteristics per reach. Each source fills what the one before left out."""
+    want = set(int(c) for c in comids); out = {}
+    def take(props):
+        kl = {k.lower(): v for k, v in props.items()}
+        c = kl.get('comid') or kl.get('featureid') or kl.get('nhdplus_comid')
+        t, a = kl.get('totdasqkm'), kl.get('areasqkm')
+        if c is not None and int(c) in want and t is not None and a is not None: out[int(c)] = (float(t), float(a))
+    # (1) by bbox, paged
+    base = 'https://api.water.usgs.gov/fabric/pygeoapi/collections/nhdflowline_network/items'
+    off = 0
+    while True:
+        J = _get(base, {'bbox': ','.join(f'{v:.4f}' for v in bbox_ll), 'limit': 5000, 'offset': off, 'f': 'json', 'skipGeometry': 'true'}, timeout=120)
+        feats = (J or {}).get('features') or []
+        for f in feats: take(f.get('properties') or {})
+        log('  usgs flowlines offset', off, 'features', len(feats), 'reaches found', len(out))
+        if len(feats) < 5000: break
+        off += 5000
+    # (2) EPA WATERS by COMID in batches
+    miss = sorted(want - set(out))
+    for i in range(0, len(miss), 80):
+        q = 'COMID IN (' + ','.join(str(c) for c in miss[i:i + 80]) + ')'
+        J = _get('https://watersgeo.epa.gov/arcgis/rest/services/NHDPlus_NP21/NHDSnapshot_NP21/MapServer/0/query',
+                 {'where': q, 'outFields': '*', 'returnGeometry': 'false', 'f': 'json'}, timeout=60)
+        for f in (J or {}).get('features') or []: take(f.get('attributes') or {})
+        if J is None: break
+    log('  after EPA', len(out), 'of', len(want))
+    # (3) NLDI per reach
+    miss = sorted(want - set(out)); t0 = time.time()
+    for n, c in enumerate(miss):
+        v = {}
+        for which, cid in (('tot', 'TOT_BASIN_AREA'), ('local', 'CAT_BASIN_AREA')):
+            for base_ in NLDI:
+                J = _get(f'{base_}/comid/{c}/{which}', {'characteristicId': cid}, timeout=20, tries=1)
+                for ch in (J or {}).get('characteristics', []):
+                    if ch.get('characteristic_id') == cid and ch.get('characteristic_value') not in (None, ''): v[which] = float(ch['characteristic_value'])
+                if which in v: break
+        if len(v) == 2: out[c] = (v['tot'], v['local'])
+        if n % 25 == 0: log('  nldi', n, 'of', len(miss), 'found', len(out), round(time.time() - t0), 's')
+        if n == 10 and len(out) == len(want) - len(miss): log('  NLDI gives nothing; stopping'); break
+        if time.time() - t0 > 1800: log('  NLDI time cap'); break
+    return out
 
 
 def cmd_run(a):
@@ -108,16 +148,16 @@ def cmd_run(a):
     X, d3box = crossings()
     M = json.load(open(os.path.join(ROOT, 'docs', 'proto', 'live', 'crossing_comids.json')))['map']
     box = [d3box[0] - BUF, d3box[1] - BUF, d3box[2] + BUF, d3box[3] + BUF]
-    Z = ground(box, a.res); log('ground', Z.shape, 'valid', round(float(np.isfinite(Z).mean()), 3))
-    acc, edge = flow(Z, box, a.res); del Z
     tr = Transformer.from_crs(4326, 26986, always_xy=True)
     ids = sorted(set(M) | {i for i, r in X.items() if r.get('drn_km2') is not None})
     comids = sorted({M[i]['comid'] for i in ids if i in M})
-    from concurrent.futures import ThreadPoolExecutor
-    with ThreadPoolExecutor(6) as ex:
-        TOT = dict(zip(comids, ex.map(lambda c: nldi_area(c, 'tot'), comids)))
-        CAT = dict(zip(comids, ex.map(lambda c: nldi_area(c, 'local'), comids)))
+    back = Transformer.from_crs(26986, 4326, always_xy=True)
+    lo0, la0 = back.transform(d3box[0], d3box[1]); lo1, la1 = back.transform(d3box[2], d3box[3])
+    RA = reach_areas(comids, [lo0 - 0.05, la0 - 0.05, lo1 + 0.05, la1 + 0.05])
+    TOT = {c: v[0] for c, v in RA.items()}; CAT = {c: v[1] for c, v in RA.items()}
     log('reaches', len(comids), 'with TOT', sum(v is not None for v in TOT.values()), 'with CAT', sum(v is not None for v in CAT.values()))
+    Z = ground(box, a.res); log('ground', Z.shape, 'valid', round(float(np.isfinite(Z).mean()), 3))
+    acc, edge = flow(Z, box, a.res); del Z
     rows = {}
     for i in ids:
         r = X.get(i)
