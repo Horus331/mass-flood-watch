@@ -19,7 +19,14 @@ OUT=$(ls -d $LF_WORK/run_${STORM}_proto_${NAME}/out)
 R=results/$NAME; mkdir -p $R
 python proto/score.py --run-dir $OUT --storm $STORM --out $R/score.json | tail -3 || true
 python proto/validate_points.py --run-dir $OUT --storm $STORM --out $R/points.json | tail -3 || true
-python proto/prototype.py --run-dir $OUT --storm $STORM --out $R | tail -3
+# SEGMENTS (13 Dec 2026, statewide map): road graph for a run outside District 3, a repo path docs/proto/statewide/roads_v1/<name>.json.gz
+SEGARG=""
+if [ -n "${SEGMENTS:-}" ]; then
+  [[ "$SEGMENTS" =~ ^docs/proto/[a-z0-9_]+/[a-z0-9_]+/[a-z0-9_]+\.json(\.gz)?$ && -f "$SEGMENTS" ]] || { echo "SEGMENTS not allowed or missing: $SEGMENTS"; exit 2; }
+  case "$SEGMENTS" in *.gz) zcat "$SEGMENTS" > $R/segments_in.json ;; *) cp "$SEGMENTS" $R/segments_in.json ;; esac
+  SEGARG="--segments $R/segments_in.json"
+fi
+python proto/prototype.py --run-dir $OUT --storm $STORM --out $R $SEGARG | tail -3
 python docs/site/build_data.py --run $SITE --src $R --run-dir $OUT $([ "${FLOW:-1}" = 1 ] && echo --flow) ${POOL:+--pool $POOL} ${BUDGET:+--budget-mb $BUDGET}
 du -sh docs/site/data/$SITE
 # several packs and the queue runner share this repository: take turns on git (index.lock clashes failed 2 of 10 repacks on 7 Nov)
