@@ -3,6 +3,13 @@
 Newest first. Model changes, live-system changes and evaluation results that change what the site says.
 
 ## 2026-12-13
+- District 3 test map on Turing: faster post-processing, same numbers. The CPU step after each forecast run read every 5-minute water
+  grid two to four times, one after another (about 90 of its ~115 minutes; the 06Z run of 13 Dec took 1 h 36 min for this part). It now
+  reads each grid once, on the job's 8 cores (`sim/colab/w9_lisflood.py post_snapshot_pass`, `LF_POST_WORKERS`), with a faster text
+  parser that gives the same values, and keeps the culvert flows at the road crest between cycles instead of recomputing them
+  (`sim/infra/culvert.py` memo, `CULVERT_QCACHE`; 740 s of the 19-min closure step). Outputs are identical by test (w9 selftest: frames,
+  timing grids and crossing flows equal to the old loops with 1 and 3 workers; culvert selftest). Expected: the step drops from about
+  1.5-2 h to about 20-30 min. The public map (GitHub boxes) is unchanged. `docs/proto/forecast/LATENCY_D3.md` fix 4, step 2.
 - Forecast: no more "roads likely closed" from forecasts with almost no rain. When a forecast member never reached the rain-start
   threshold (1 mm), the model counted storm water from the first hour, so the start-up water already on the ground read as flooding.
   The 13 Dec 00Z District forecast showed 9 roads likely closed this way. Now such a member counts no storm water at all

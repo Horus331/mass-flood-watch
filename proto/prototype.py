@@ -30,6 +30,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.normpath(os.pa
 sys.path.insert(0, os.path.join(ROOT, 'sim', 'infra'))
 import impacts as IM
 import culvert as CV
+if os.environ.get('CULVERT_QCACHE'):   # culvert flows at the road crest kept between runs (sim/infra/culvert.py; identical values, 13 Dec 2026)
+    import atexit; CV.qcache_load(os.environ['CULVERT_QCACHE']); atexit.register(CV.qcache_save, os.environ['CULVERT_QCACHE'])
 
 FAIL_M = 0.30          # closure depth (ordinary car stops)
 SIGMA_M = 0.10         # depth uncertainty for the v0 probability

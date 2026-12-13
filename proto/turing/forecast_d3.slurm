@@ -51,6 +51,9 @@ export LF_LOSS=cn LF_CN_AMC=II LF_CN_SCALE=0.88 LF_PARITY=1 LF_INFIL_MMH=2 LF_QO
 # No velocity output (the shadow map has no flow layer)
 export LF_SAVEINT=300 LF_COMPACT=1 PROTO_FRAME_PNG=0
 export RUN_DIR=runs/forecast_$NAME LF_STAGE=$STAGE
+# post speed (13 Dec 2026, LATENCY_D3.md fix 4 step 2): the snapshots are read once, by the job's 8 cores (identical outputs, w9 selftest), and
+# the culvert flows at the road crest (same every cycle) are kept between cycles (sim/infra/culvert.py memo; identical values)
+export LF_POST_WORKERS=${SLURM_NTASKS:-8} CULVERT_QCACHE=$LF_WORK/cache/culvert_q_v1.json
 OUT=$LF_WORK/run_forecast_$NAME/out
 if [ "$STAGE" = solve ]; then   # GPU: the solver only; never a non-zero exit (the post job depends on this one with afterok)
   if python sim/colab/w9_lisflood.py > $R/w9_solve.txt 2>&1 && [ -f $LF_WORK/run_forecast_$NAME/stage_solve.json ]; then echo "solved=$(now)" >> $R/times; touch $R/SOLVED

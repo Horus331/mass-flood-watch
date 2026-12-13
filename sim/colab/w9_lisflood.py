@@ -256,11 +256,15 @@ def read_asc(path):
     else:
         with open(path) as f:
             txt = f.read()
-    lines = txt.split('\n'); i = 0
-    while i < len(lines) and re.match(r'^\s*[A-Za-z_]+\s', lines[i]):
-        k, v = lines[i].split()[:2]; hdr[k.lower()] = float(v); i += 1
+    pos = 0
+    while True:   # header lines (13 Dec 2026: values parsed in C by np.fromstring, ~1.4x faster; identical float32, see selftest)
+        e_ = txt.find('\n', pos); line = txt[pos:] if e_ < 0 else txt[pos:e_]
+        if not re.match(r'^\s*[A-Za-z_]+\s', line): break
+        k, v = line.split()[:2]; hdr[k.lower()] = float(v)
+        if e_ < 0: pos = len(txt); break
+        pos = e_ + 1
     ny, nx = int(hdr['nrows']), int(hdr['ncols'])
-    a = np.array(' '.join(lines[i:]).split(), dtype=np.float32)
+    a = np.fromstring(txt[pos:], dtype=np.float64, sep=' ').astype(np.float32)   # str -> double -> float32, as np.array(str list, float32)
     if a.size != ny * nx: raise ValueError(f'{path}: {a.size} values for {ny}x{nx}')
     a = a.reshape(ny, nx); nd = hdr.get('nodata_value', NODATA)
     a[a == nd] = np.nan
@@ -1117,6 +1121,73 @@ def block_throughflow(Qx, Qy, r0, r1, c0, c1):
     return float(inw[inw > 0].sum()), float(-inw[inw < 0].sum())
 
 
+_POSTW = {}   # post_snapshot_pass: set before the worker processes fork
+
+
+def _post_snap(task):
+    """One snapshot of post_snapshot_pass: read the depth grid and the flux pair once; flow through each block from the fluxes."""
+    j, pwd, pqx = task; W = _POSTW; r = dict(j=j)
+    if pwd is not None: r['h'] = np.nan_to_num(read_asc(pwd)[0], nan=0.0)
+    if pqx is not None:
+        pqy = pqx[:-3] + '.Qy'
+        if not _rexists(pqy): r['flux'] = ('no_qy',)
+        else:
+            try: Qx = np.nan_to_num(read_asc(pqx)[0]); Qy = np.nan_to_num(read_asc(pqy)[0])
+            except Exception as e: r['flux'] = ('unreadable', repr(e)[:80])
+            else:
+                if W['qscale'] != 1.0: Qx = Qx * W['qscale']; Qy = Qy * W['qscale']
+                ny, nx = W['shape']
+                if Qx.shape != (ny, nx + 1) or Qy.shape != (ny + 1, nx): r['flux'] = ('shape', Qx.shape, Qy.shape)
+                else:
+                    qq = [block_throughflow(Qx, Qy, *b) for b in W['blocks']]
+                    r['flux'] = ('ok', np.array([a for a, _ in qq], np.float64), np.array([b for _, b in qq], np.float64))
+    return r
+
+
+def post_snapshot_pass(snaps, qfiles, frame_js, land, res, saveint, shape, blocks, qscale=1.0, workers=1):
+    """Everything the post-processing takes from the solver snapshots, in ONE read of each file (13 Dec 2026; it read every depth
+    snapshot twice and the fluxes once more: 1.5 h for a 5-min whole-district run).  snaps {j: .wd path}; qfiles .Qx paths (empty: no
+    fluxes); frame_js the snapshot numbers that are map frames.  workers > 1: that many forked processes read the files; the results are
+    used in snapshot order, so the outputs are identical to workers = 1 (checked in the selftest).  Returns dict(hsnap, FR, FT, tover15,
+    tover30, tarr30, fstats {j: wet_km2/deep_km2}, flux {j: ('ok', inflow[], outflow[]) | ('no_qy',) | ('unreadable', msg) | ('shape', ..)})."""
+    ny, nx = shape
+    qj = {int(re.search(r'-(\d+)\.Qx$', q).group(1)): q for q in qfiles}
+    tasks = [(j, snaps.get(j), qj.get(j)) for j in sorted(set(snaps) | set(qj))]
+    tover15 = np.zeros((ny, nx), np.float32); tover30 = np.zeros((ny, nx), np.float32); tarr30 = np.full((ny, nx), np.nan, np.float32)
+    FR = np.empty((len(snaps), ny, nx), np.uint16); FT = []   # filled in place: a list + np.stack held the frames twice (5-min district runs)
+    hsnap = None; fstats = {}; flux = {}
+    _POSTW.clear(); _POSTW.update(shape=(ny, nx), blocks=list(blocks), qscale=float(qscale))
+    workers = max(1, min(int(workers), len(tasks) or 1))
+    pool = None
+    if workers > 1:
+        import multiprocessing as mp_, concurrent.futures as cf_   # a worker that dies (out of memory) raises BrokenProcessPool, never hangs
+        def _windowed(ex_, n_):   # in order, at most 2 x workers results waiting (each holds a whole grid)
+            from collections import deque
+            q_ = deque(); k_ = 0
+            while k_ < len(tasks) or q_:
+                while k_ < len(tasks) and len(q_) < 2 * n_: q_.append(ex_.submit(_post_snap, tasks[k_])); k_ += 1
+                yield q_.popleft().result()
+        try: pool = cf_.ProcessPoolExecutor(workers, mp_context=mp_.get_context('fork')); it = _windowed(pool, workers)
+        except Exception as e: log('post: worker pool failed, reading in this process:', repr(e)[:120]); pool = None; workers = 1
+    if pool is None: it = map(_post_snap, tasks)
+    try:
+        for r in it:
+            j = r['j']
+            if 'flux' in r: flux[j] = r['flux']
+            h = r.get('h')
+            if h is None: continue
+            if j in frame_js:
+                hsnap = h if hsnap is None else np.maximum(hsnap, h)
+                fstats[j] = dict(wet_km2=round(float(((h >= 0.1) & land).sum() * res * res / 1e6), 1), deep_km2=round(float(((h >= 0.5) & land).sum() * res * res / 1e6), 1))
+            if h.shape != (ny, nx): continue
+            FR[len(FT)] = np.clip(np.round(h * 100), 0, 65000); FT.append(j * saveint / 3600.0)
+            tover15 += (h >= 0.15) * (saveint / 3600.0); tover30 += (h >= 0.30) * (saveint / 3600.0)
+            tarr30 = np.where(np.isnan(tarr30) & (h >= 0.30), j * saveint / 3600.0, tarr30)
+    finally:
+        if pool is not None: pool.shutdown(wait=True, cancel_futures=True)
+    return dict(hsnap=hsnap, FR=FR, FT=FT, tover15=tover15, tover30=tover30, tarr30=tarr30, fstats=fstats, flux=flux, workers=workers)
+
+
 def cell_speed(Vx, Vy):
     """Cell-centre speed (m/s) from LISFLOOD-FP face velocities, the way its own UpdateV does it (util.cpp): the larger |V| of the two x faces
     and of the two y faces, combined as a vector.  Vx (ny, nx+1), Vy (ny+1, nx), as the .Vx / .Vy snapshot grids (voutput)."""
@@ -1813,26 +1884,6 @@ def main():
     if hmax.shape != (ny, nx): raise SystemExit(f'output shape {hmax.shape} != grid {(ny, nx)}')
     land = ~I['chan']; t0 = pd.Timestamp(S['t0']); nfr = int(S['hours'] * 60 / S['frame_min']) + 1
     snaps = {int(re.search(r'-(\d+)\.wd$', p).group(1)): p for p in _sglob(f'{wd}/results/res-*.wd')}
-    frames, hsnap = [], None
-    for i in range(nfr):
-        j = int(round(i * S['frame_min'] * 60 / SAVEINT)) if SAVEINT else -1
-        fr = dict(t=(t0 + pd.Timedelta(minutes=S['frame_min'] * i)).strftime('%Y-%m-%dT%H:%MZ'))
-        if j in snaps and abs(j * SAVEINT - i * S['frame_min'] * 60) < 1:
-            h = np.nan_to_num(read_asc(snaps[j])[0], nan=0.0); hsnap = h if hsnap is None else np.maximum(hsnap, h)
-            fr.update(wet_km2=round(float(((h >= 0.1) & land).sum() * RES * RES / 1e6), 1), deep_km2=round(float(((h >= 0.5) & land).sum() * RES * RES / 1e6), 1))
-        frames.append(fr)
-    # time above the car-stalling depths (from every snapshot, not only frame times) and first arrival, hours
-    tover15 = np.zeros((ny, nx), np.float32); tover30 = np.zeros((ny, nx), np.float32); tarr30 = np.full((ny, nx), np.nan, np.float32)
-    FR = np.empty((len(snaps), ny, nx), np.uint16); FT = []   # filled in place: a list + np.stack held the frames twice (5-min district runs)
-    for j in sorted(snaps):
-        h = np.nan_to_num(read_asc(snaps[j])[0], nan=0.0)
-        if h.shape != (ny, nx): continue
-        FR[len(FT)] = np.clip(np.round(h * 100), 0, 65000); FT.append(j * SAVEINT / 3600.0)
-        tover15 += (h >= 0.15) * (SAVEINT / 3600.0); tover30 += (h >= 0.30) * (SAVEINT / 3600.0)
-        tarr30 = np.where(np.isnan(tarr30) & (h >= 0.30), j * SAVEINT / 3600.0, tarr30)
-    peak_wet = round(float(((hmax >= 0.1) & land).sum() * RES * RES / 1e6), 1)
-    peak_frame_wet = max([f.get('wet_km2', 0) for f in frames] or [0])
-    log(f'peak wet (hmax >= 10 cm, land) {peak_wet} km2; largest snapshot wet area {peak_frame_wet} km2; {len(snaps)} snapshots')
     # flow through every crossing notch and past every gauge from the face fluxes (LF_QOUT=1): peak over the snapshots
     XG = I['XG']; GQ = []
     gp_ = os.environ.get('LF_GAUGES') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'docs', 'proto', 'obs', f'gauges_{STORM}.json')
@@ -1845,28 +1896,45 @@ def main():
                 rg, cg = int((y1 - gy) // RES), int((gx - x0) // RES); kg = max(2, int(math.ceil(100 / RES)))
                 GQ.append(dict(site=g['site'], name=g['name'], r0=max(0, rg - kg), r1=min(ny, rg + kg + 1), c0=max(0, cg - kg), c1=min(nx, cg + kg + 1),
                                obs_peak_q_m3s=round(g['peak_q_cfs'][1] * 0.0283168, 1) if g.get('peak_q_cfs') else None))
-    qfiles = _sglob(f'{wd}/results/res-*.Qx')
+    qfiles = _sglob(f'{wd}/results/res-*.Qx') if QOUT else []
+    # the CUDA acceleration solver keeps unit-width flux q (m2/s; cuda_acc_solver.cu) and writes it to .Qx/.Qy, the CPU solver writes
+    # face discharge (m3/s): scale by the cell width for GPU runs (LF_QX_SCALE overrides)
+    QSCALE = float(os.environ.get('LF_QX_SCALE') or (RES if is_cuda else 1.0))
+    if qfiles and QSCALE != 1.0: log(f'flux files scaled by {QSCALE:g} (unit-width q from the CUDA solver -> m3/s)')
+    # one pass over the snapshots (13 Dec 2026, docs/proto/forecast/LATENCY_D3.md fix 4): each depth snapshot and flux pair is read once,
+    # by LF_POST_WORKERS processes (default 1); results are used in the same order as before, so every output is identical
+    frame_j = {}
+    for i in range(nfr):
+        j = int(round(i * S['frame_min'] * 60 / SAVEINT)) if SAVEINT else -1
+        if j in snaps and abs(j * SAVEINT - i * S['frame_min'] * 60) < 1: frame_j[i] = j
+    t_ = time.time()
+    PS = post_snapshot_pass(snaps, qfiles, set(frame_j.values()), land, RES, SAVEINT, (ny, nx), [(B['r0'], B['r1'], B['c0'], B['c1']) for B in XG + GQ],
+                            QSCALE, int(os.environ.get('LF_POST_WORKERS', '1') or 1))
+    hsnap, FR, FT, tover15, tover30, tarr30 = PS['hsnap'], PS['FR'], PS['FT'], PS['tover15'], PS['tover30'], PS['tarr30']
+    frames = []
+    for i in range(nfr):
+        fr = dict(t=(t0 + pd.Timedelta(minutes=S['frame_min'] * i)).strftime('%Y-%m-%dT%H:%MZ'))
+        if i in frame_j: fr.update(PS['fstats'][frame_j[i]])
+        frames.append(fr)
+    log(f'snapshots: {len(snaps)} depth and {len(qfiles)} flux snapshots read in {time.time() - t_:.0f}s ({PS["workers"]} worker(s))')
+    peak_wet = round(float(((hmax >= 0.1) & land).sum() * RES * RES / 1e6), 1)
+    peak_frame_wet = max([f.get('wet_km2', 0) for f in frames] or [0])
+    log(f'peak wet (hmax >= 10 cm, land) {peak_wet} km2; largest snapshot wet area {peak_frame_wet} km2; {len(snaps)} snapshots')
     if QOUT and qfiles:
-        t_ = time.time()
-        # the CUDA acceleration solver keeps unit-width flux q (m2/s; cuda_acc_solver.cu) and writes it to .Qx/.Qy, the CPU solver writes
-        # face discharge (m3/s): scale by the cell width for GPU runs (LF_QX_SCALE overrides)
-        QSCALE = float(os.environ.get('LF_QX_SCALE') or (RES if is_cuda else 1.0))
-        if QSCALE != 1.0: log(f'flux files scaled by {QSCALE:g} (unit-width q from the CUDA solver -> m3/s)')
         for B in XG: B.update(q_peak_m3s=0.0, q_peak_h=None)
         for B in GQ: B.update(q_peak_m3s=0.0, q_peak_h=None, q_series=[])
         for fq in qfiles:
-            j = int(re.search(r'-(\d+)\.Qx$', fq).group(1)); fy = fq[:-3] + '.Qy'
-            if not _rexists(fy): continue
-            try: Qx = np.nan_to_num(read_asc(fq)[0]); Qy = np.nan_to_num(read_asc(fy)[0])
-            except Exception as e: log('flux file unreadable', fq, repr(e)[:80]); continue
-            if QSCALE != 1.0: Qx = Qx * QSCALE; Qy = Qy * QSCALE
-            if Qx.shape != (ny, nx + 1) or Qy.shape != (ny + 1, nx): log('unexpected flux grid shapes', Qx.shape, Qy.shape); break
-            for B in XG + GQ:
-                qi, qo = block_throughflow(Qx, Qy, B['r0'], B['r1'], B['c0'], B['c1']); q = 0.5 * (qi + qo)
+            j = int(re.search(r'-(\d+)\.Qx$', fq).group(1)); fy = fq[:-3] + '.Qy'; R_ = PS['flux'].get(j)
+            if R_ is None or R_[0] == 'no_qy': continue
+            if R_[0] == 'unreadable': log('flux file unreadable', fq, R_[1]); continue
+            if R_[0] == 'shape': log('unexpected flux grid shapes', R_[1], R_[2]); break
+            QI, QO = R_[1], R_[2]
+            for k_, B in enumerate(XG + GQ):
+                qi, qo = float(QI[k_]), float(QO[k_]); q = 0.5 * (qi + qo)
                 if 'q_series' in B: B['q_series'].append(round(qo, 2))
                 if j > 0 and q > B['q_peak_m3s']: B['q_peak_m3s'] = round(q, 3); B['q_peak_h'] = round(j * SAVEINT / 3600.0, 2)   # j = 0: start-file transient (channels start a third full), not flow
             _rremove(fq); _rremove(fy)
-        log(f'fluxes: {len(qfiles)} snapshots read in {time.time() - t_:.0f}s; gauge peak flow ' + ', '.join(f"{g['site']} {g['q_peak_m3s']:.1f} m3/s (obs {g['obs_peak_q_m3s']})" for g in GQ))
+        log(f'fluxes: {len(qfiles)} snapshots; gauge peak flow ' + ', '.join(f"{g['site']} {g['q_peak_m3s']:.1f} m3/s (obs {g['obs_peak_q_m3s']})" for g in GQ))
     VEL = None
     if VOUT:
         try:
@@ -2047,6 +2115,45 @@ def selftest():
     assert block_throughflow(Qx, Qy, 1, 4, 1, 4) == (3.0, 3.0)
     Qy[:, 2] = -2.0; Qx[:] = 0                                              # 2 m3/s northwards along column 2
     assert block_throughflow(Qx, Qy, 1, 4, 1, 4) == (2.0, 2.0); ok.append('flow through a block from LISFLOOD-FP face fluxes')
+    # one-pass snapshot reading (post_snapshot_pass, LF_POST_WORKERS): identical to the old loops (two depth reads + a flux loop), 1 or 3 workers
+    rs_ = np.random.default_rng(7); dps = tempfile.mkdtemp(prefix='w9ps_'); ny_, nx_ = 9, 11; SV_ = 300; snp_ = {}; qf_ = []
+    for j_ in range(13):
+        h_ = np.where(rs_.random((ny_, nx_)) < 0.4, rs_.random((ny_, nx_)) * 0.8, 0.0); h_[0, 0] = np.nan
+        write_asc(f'{dps}/res-{j_:04d}.wd', h_, 0, 0, 20.0); snp_[j_] = f'{dps}/res-{j_:04d}.wd'
+        write_asc(f'{dps}/res-{j_:04d}.Qx', rs_.standard_normal((ny_, nx_ + 1)), 0, 0, 20.0)
+        if j_ != 5: write_asc(f'{dps}/res-{j_:04d}.Qy', rs_.standard_normal((ny_ + 1, nx_)), 0, 0, 20.0)
+        qf_.append(f'{dps}/res-{j_:04d}.Qx')
+    with open(f'{dps}/res-0003.wd') as f_, gzip.open(f'{dps}/res-0003.wd.gz', 'wt') as g_: g_.write(f_.read())
+    os.remove(f'{dps}/res-0003.wd')
+    land_ = rs_.random((ny_, nx_)) < 0.8; blk_ = [(1, 4, 1, 4), (0, 9, 0, 11), (5, 8, 2, 9)]; fj_ = {0, 2, 4, 6, 8, 10, 12}
+    # reference: the loops as they were before 13 Dec 2026
+    hs_r = None; fs_r = {}
+    for j_ in sorted(fj_):
+        h_ = np.nan_to_num(read_asc(snp_[j_])[0], nan=0.0); hs_r = h_ if hs_r is None else np.maximum(hs_r, h_)
+        fs_r[j_] = dict(wet_km2=round(float(((h_ >= 0.1) & land_).sum() * 400 / 1e6), 1), deep_km2=round(float(((h_ >= 0.5) & land_).sum() * 400 / 1e6), 1))
+    t15 = np.zeros((ny_, nx_), np.float32); t30 = np.zeros((ny_, nx_), np.float32); ta_ = np.full((ny_, nx_), np.nan, np.float32); FR_r = []; FT_r = []
+    for j_ in sorted(snp_):
+        h_ = np.nan_to_num(read_asc(snp_[j_])[0], nan=0.0); FR_r.append(np.clip(np.round(h_ * 100), 0, 65000).astype(np.uint16)); FT_r.append(j_ * SV_ / 3600.0)
+        t15 += (h_ >= 0.15) * (SV_ / 3600.0); t30 += (h_ >= 0.30) * (SV_ / 3600.0); ta_ = np.where(np.isnan(ta_) & (h_ >= 0.30), j_ * SV_ / 3600.0, ta_)
+    fl_r = {}
+    for fq_ in qf_:
+        j_ = int(re.search(r'-(\d+)\.Qx$', fq_).group(1)); fy_ = fq_[:-3] + '.Qy'
+        if not _rexists(fy_): continue
+        Qx_ = np.nan_to_num(read_asc(fq_)[0]) * 20.0; Qy_ = np.nan_to_num(read_asc(fy_)[0]) * 20.0
+        fl_r[j_] = [block_throughflow(Qx_, Qy_, *b_) for b_ in blk_]
+    for nw_ in (1, 3):
+        P_ = post_snapshot_pass(snp_, qf_, fj_, land_, 20.0, SV_, (ny_, nx_), blk_, 20.0, nw_)
+        assert P_['workers'] == nw_ and np.array_equal(P_['hsnap'], hs_r) and P_['fstats'] == fs_r and P_['FT'] == FT_r
+        assert np.array_equal(P_['FR'][:len(P_['FT'])], np.stack(FR_r)) and np.array_equal(P_['tover15'], t15) and np.array_equal(P_['tover30'], t30)
+        assert np.array_equal(P_['tarr30'], ta_, equal_nan=True) and P_['flux'][5] == ('no_qy',)
+        assert sorted(j_ for j_, v_ in P_['flux'].items() if v_[0] == 'ok') == sorted(fl_r)
+        for j_, v_ in fl_r.items(): assert [(float(a_), float(b_)) for a_, b_ in zip(P_['flux'][j_][1], P_['flux'][j_][2])] == v_
+    # the C parser gives the same float32 as the old str-split parser
+    vv_ = np.concatenate([rs_.random(2000) * 100, 10 ** rs_.uniform(-8, 4, 2000)]); tx_ = ' '.join('%.6g' % v_ for v_ in vv_)
+    write_asc(f'{dps}/p.asc', vv_.reshape(40, 100), 0, 0, 1.0, fmt='%.6g')
+    assert np.array_equal(read_asc(f'{dps}/p.asc')[0].ravel(), np.array(tx_.split(), dtype=np.float32))
+    shutil.rmtree(dps, ignore_errors=True)
+    ok.append('one pass over the snapshots (1 and 3 workers): frames, timing grids and flux blocks identical to the old loops; C ascii parser identical')
     Zr = np.full((20, 20), 103.0, np.float32); Zr[:, 10] = 100.0                     # stream along column 10 under a road fill on row 5
     Zr[4:7, :] = 104.0
     rows_x = [dict(id='a', **small), dict(id='b', shape='bridge', rise_m=2.0, span_m=8.0), dict(id='out')]

@@ -20,7 +20,7 @@ Status at a crossing (assess_crossing): headwater HW (m above the inlet invert) 
     ok           otherwise;  unknown when there is no geometry and no crest.
 These are hydraulic states (L2 in docs/validation/protocol.md), not structural failure predictions.
 """
-import math, sys
+import functools, json, math, os, sys
 
 G_US, G_SI, FT = 32.174, 9.80665, 0.3048
 CFS = FT ** 3
@@ -98,6 +98,7 @@ def flow_area(shape, B, D, y, n=200):
         th = 2 * math.acos(1 - 2 * y / D); return D * D / 8 * (th - math.sin(th))
     dy = y / n; return sum(top_width(shape, B, D, (k + 0.5) * dy) for k in range(n)) * dy
 
+@functools.lru_cache(maxsize=None)
 def full_area(shape, B, D): return flow_area(shape, B, D, D)
 
 def wetted_perimeter_full(shape, B, D):
@@ -155,8 +156,42 @@ def headwater(Q, shape, span, rise, material='concrete', inlet='headwall', S=0.0
     hi = hw_inlet(Q, shape, span, rise, material, inlet, S, nb); ho = hw_outlet(Q, shape, span, rise, length, material, inlet, S, tw, nb)
     return dict(hw_inlet=hi, hw_outlet=ho, hw=max(hi, ho), control='inlet' if hi >= ho else 'outlet')
 
+_QMEMO = {}          # q_at_headwater results by exact arguments (13 Dec 2026): the flow at the road crest depends only on the barrel, so the
+_QMEMO_N0 = 0        # live forecast recomputed the same bisections every cycle (740 s of the 19 min district post).  CULVERT_QCACHE=<file.json>
+                     # keeps them between runs; a cached value is the value the bisection returned (floats round-trip exactly through repr).
+
+
+def _qkey(*a): return json.dumps([float(x) if isinstance(x, (int, float)) and not isinstance(x, bool) else x for x in a])
+
+
+def qcache_load(path):
+    global _QMEMO_N0
+    try:
+        with open(path) as f: d = json.load(f)
+        if d.get('v') == 1: _QMEMO.update({k: float(v) for k, v in d['q'].items()}); _QMEMO_N0 = len(_QMEMO)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError): pass
+
+
+def qcache_save(path):
+    """Write the memo (atomic replace; several post jobs may save at once: the last one wins, every entry in any of them is valid)."""
+    if len(_QMEMO) == _QMEMO_N0 or len(_QMEMO) > 2_000_000: return
+    tmp = f'{path}.{os.getpid()}.tmp'
+    try:
+        os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+        with open(tmp, 'w') as f: json.dump(dict(v=1, q={k: repr(v) for k, v in _QMEMO.items()}), f)
+        os.replace(tmp, path)
+    except OSError:
+        if os.path.exists(tmp): os.remove(tmp)
+
+
 def q_at_headwater(HW, shape, span, rise, material='concrete', inlet='headwall', S=0.01, length=20.0, tw=0.0, nb=1):
-    """Flow (m3/s) that the barrel(s) pass at headwater HW (m above invert): invert max(HWi, HWo)(Q) = HW by bisection."""
+    """Flow (m3/s) that the barrel(s) pass at headwater HW (m above invert): invert max(HWi, HWo)(Q) = HW by bisection (memoised)."""
+    k_ = _qkey(HW, shape, span, rise, material, inlet, S, length, tw, nb)
+    if k_ in _QMEMO: return _QMEMO[k_]
+    q_ = _q_at_headwater(HW, shape, span, rise, material, inlet, S, length, tw, nb); _QMEMO[k_] = q_; return q_
+
+
+def _q_at_headwater(HW, shape, span, rise, material='concrete', inlet='headwall', S=0.01, length=20.0, tw=0.0, nb=1):
     if HW <= 0: return 0.0
     f = lambda Q: headwater(Q, shape, span, rise, material, inlet, S, length, tw, nb)['hw'] - HW
     lo, hi = 0.0, 1.0
@@ -225,6 +260,13 @@ def selftest():
     a = assess_crossing(1.4, 'circular', 1.0, 1.0, 'concrete', 'headwall', crest_m=2.0); check('surcharged', a['status'] == 'surcharged' and 0 < a['q_pass_m3s'] < a['q_cap_crest_m3s'], a)
     a = assess_crossing(0.6, 'box', 2.0, 1.5, 'concrete', 'wingwall', crest_m=2.5); check('ok', a['status'] == 'ok' and a['hw_rise'] == 0.4 and a['q_pass_m3s'] > 0, a)
     check('unknown without geometry', assess_crossing(1.0)['status'] == 'unknown' and assess_crossing(3.0, crest_m=2.0)['status'] == 'overtopped')
+    # 8. memo and on-disk cache: same values as the bisection itself, exact round trip
+    import tempfile
+    args = [(1.7, 'elliptical', 1.8, 1.2, 'concrete', 'headwall', 0.012, 23.0, 0.0, 1), (2.3, 'pipe_arch', 2.1, 1.5, 'metal', 'projecting', 0.02, 31.5, 0.0, 2),
+            (0.9, 'arch_open', 3.0, 2.0, 'concrete', 'wingwall', 0.01, 18.0, 0.0, 1), (1.1, 'circular', 0.9, 0.9, 'plastic', 'mitered', 0.005, 12.0, 0.0, 1)]
+    fresh = [_q_at_headwater(*a) for a in args]; memo = [q_at_headwater(*a) for a in args]; again = [q_at_headwater(*a) for a in args]
+    pth = os.path.join(tempfile.mkdtemp(), 'q.json'); qcache_save(pth); keep = dict(_QMEMO); _QMEMO.clear(); qcache_load(pth)
+    check('memo and disk cache return the bisection values exactly', fresh == memo == again == [q_at_headwater(*a) for a in args] and _QMEMO == keep)
     print('culvert selftest', 'OK' if ok else 'FAILED'); return ok
 
 if __name__ == '__main__':

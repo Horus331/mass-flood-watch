@@ -50,3 +50,13 @@ is untouched.
   `prototype.py` (cProfile); the issue member's profile is published as `d3_post_profile.txt`. Step 2 (the speed-up itself) follows from
   that profile.
 - **Fix 5 live** (private-index commit).
+
+## Fix 4, step 2 (13 Dec 2026)
+Measured on the 13 Dec 06Z cycle (issue member): HRRR issue 06:00Z, queue request 07:58 (+2.0 h; Turing queues it itself, fix 1),
+GPU start 08:10, solved 08:45 (35 min), w9 post finished 10:21, closure step (`prototype.py`) 10:40, map 10:46: **4.8 h** in all.
+The w9 post read each 5-min depth snapshot twice plus the .Qx/.Qy flux pair, one at a time: 577 snapshots x 4 ASCII grids of 17.6 M
+cells (~2.3 s each). `prototype.py` took 1,128 s, 740 s of it in HDS-5 bisections for culvert flows (`d3_post_profile.txt`), two thirds
+of them at the road crest, which does not change between cycles.
+Change: one pass over the snapshots on 8 processes, a C text parser (same float32), and a memo of `q_at_headwater` kept on Turing
+scratch between cycles. Identical outputs (selftests). Expected total after it: about 3-3.5 h from HRRR issue to the district map,
+most of it now HRRR's own delay (1 h 45 min) and the GPU solve. Next measured on the first cycle after the change.
