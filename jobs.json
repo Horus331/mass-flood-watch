@@ -48441,6 +48441,55 @@
    "after": [
     "cv1_runs"
    ]
+  },
+  {
+   "id": "loso1_runs_a",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/loso_v1.json",
+    "PIN": "c062fd63644c70b0a2e68c2d9f0fa056681694d3"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-99%12"
+   },
+   "after": [
+    "cv1_runs"
+   ]
+  },
+  {
+   "id": "loso1_runs_b",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/loso_v1.json",
+    "PIN": "c062fd63644c70b0a2e68c2d9f0fa056681694d3"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "100-199%12"
+   },
+   "after": [
+    "loso1_runs_a"
+   ]
+  },
+  {
+   "id": "loso1_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/loso_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "loso1_runs_b"
+   ]
   }
  ],
  "cancel": [
