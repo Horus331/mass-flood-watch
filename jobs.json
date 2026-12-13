@@ -48707,39 +48707,6 @@
    ]
   },
   {
-   "id": "open1b_runs",
-   "kind": "run_inlets",
-   "env": {
-    "PLAN": "proto/turing/plans/open_base_v1.json",
-    "PIN": "7c1aee215f017f6c5fa49aff0446d9f59e77e59d"
-   },
-   "sbatch": {
-    "partition": "long",
-    "time": "08:00:00",
-    "mem": "64G",
-    "array": "1-72%12"
-   },
-   "after": [
-    "loso1b_runs_b",
-    "open1_smoke"
-   ]
-  },
-  {
-   "id": "open1b_collect",
-   "kind": "collect_scores",
-   "env": {
-    "PLAN": "proto/turing/plans/open_base_v1.json",
-    "WAIT_H": "0"
-   },
-   "sbatch": {
-    "partition": "short",
-    "time": "01:00:00"
-   },
-   "after": [
-    "open1b_runs"
-   ]
-  },
-  {
    "id": "cb_L1_cref_solve",
    "kind": "run_storm",
    "env": {
@@ -49253,6 +49220,68 @@
    "after": [
     "cb_M1_cref_post",
     "cb_M1_curb_post"
+   ]
+  },
+  {
+   "id": "open1c_smoke",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/open_base_v1.json",
+    "PIN": "7c1aee215f017f6c5fa49aff0446d9f59e77e59d"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "4-4"
+   }
+  },
+  {
+   "id": "open1c_smoke_diag",
+   "kind": "diag",
+   "env": {
+    "WLOGS": "open_base_v1/open1_ev20150531_base/w9_tail.txt,open_base_v1/open1_ev20150531_base/score_v2.json",
+    "TAIL": "80"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [
+    "open1c_smoke"
+   ]
+  },
+  {
+   "id": "open1c_runs",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/open_base_v1.json",
+    "PIN": "7c1aee215f017f6c5fa49aff0446d9f59e77e59d"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "5-72%12"
+   },
+   "after": [
+    "loso1b_runs_b",
+    "open1c_smoke"
+   ]
+  },
+  {
+   "id": "open1c_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_base_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "open1c_runs"
    ]
   }
  ],
