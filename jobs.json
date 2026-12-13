@@ -48218,6 +48218,19 @@
    "after": [
     "inf2_runs"
    ]
+  },
+  {
+   "id": "inf2_diag1",
+   "kind": "diag",
+   "env": {
+    "JOBS": "2778663",
+    "WLOGS": "inflow_v2/inf1_sep2023_leominster_20m_inflow/w9_stdout.txt,inflow_v2/inf1_aug2021_worcester_20m_inflow/w9_stdout.txt",
+    "TAIL": "60"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   }
   }
  ],
  "cancel": [
