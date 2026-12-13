@@ -102,6 +102,19 @@ def cmd_run(a):
     os.makedirs(a.out, exist_ok=True); json.dump(out, open(os.path.join(a.out, 'lidar_check.json'), 'w'), indent=1)
 
 
+def cmd_burnstats(a):
+    """What LF_CURBS would raise on each box's 1 m grid (sim/colab/lf_curbs.py; no channel or notch mask here, so an upper bound)."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'sim', 'colab')); import lf_curbs
+    roads = lf_curbs.load(ROADS); out = {}
+    for b in BOXES:
+        f = os.path.join(a.grids, f'{b}_1m.npz')
+        if not os.path.exists(f): continue
+        Z = np.load(f); z = Z['z'].astype(np.float32); z = np.where(np.isfinite(z), z, np.nanmin(z))
+        _, M, info = lf_curbs.burn(z, roads, tuple(float(v) for v in Z['box']), float(Z['res_m']), np.zeros(z.shape, bool))
+        out[b] = info; print(b, info, flush=True)
+    os.makedirs(a.out, exist_ok=True); json.dump(out, open(os.path.join(a.out, 'burn_stats.json'), 'w'), indent=1)
+
+
 def selftest():
     """Synthetic street: 10 m wide road, 0.15 m curb at the edge on one street, none on the other."""
     res = 0.5; n = 200; x = (np.arange(n) + 0.5) * res
@@ -120,6 +133,8 @@ def selftest():
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest='cmd')
     r = sp.add_parser('run'); r.add_argument('--grids', required=True); r.add_argument('--out', default='docs/proto/curbs')
+    k = sp.add_parser('burnstats'); k.add_argument('--grids', required=True); k.add_argument('--out', default='docs/proto/curbs')
     sp.add_parser('selftest'); a = ap.parse_args()
     if a.cmd == 'run': cmd_run(a)
+    elif a.cmd == 'burnstats': cmd_burnstats(a)
     else: print(selftest())

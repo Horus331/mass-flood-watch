@@ -1426,6 +1426,18 @@ def build_inputs(BOX, RES, S, TOK):
                                          roof=os.environ.get('LF_BUILDING_ROOF', 'lidar'))
         log(f"LF_BUILDINGS: {binfo['cells']:,} cells raised {binfo['h_m']:g} m from {binfo['n_used']:,} of {binfo['n']:,} outlines "
             f"({binfo['area_share']:.2f} of the outline area as whole cells; {binfo['kept_cells']:,} cells left open: river / water / notch)")
+    CURB = None
+    if os.environ.get('LF_CURBS', '0') == '1':   # opt-in (docs/proto/curbs/PREREG_CURBS1.md): MassDOT Road Inventory curbs as low walls, fine grids only
+        if RES > 1.0 + 1e-9: log(f'LF_CURBS skipped: the run is at {RES:g} m; curbs are for grids of 1 m or finer')
+        else:
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import lf_curbs
+            keep_c = water | chan | sea
+            for g in XG: keep_c[g['r0']:g['r1'], g['c0']:g['c1']] = True     # rivers, open water and crossing notches are never raised
+            if BLDG is not None: keep_c = keep_c | BLDG
+            Z, CURB, cinfo = lf_curbs.burn(Z, lf_curbs.load(os.environ.get('LF_CURBS_FILE') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'docs', 'proto', 'curbs', 'road_inventory_d3.json.gz')),
+                                           BOX, RES, keep_c, float(os.environ.get('LF_CURB_H', '0.15')), float(os.environ.get('LF_CURB_RIDGE', '0.10')))
+            log(f"LF_CURBS: {cinfo['cells']:,} cells raised (mean {cinfo['mean_lift_m']} m) on {cinfo['walled']:,} of {cinfo['sides']:,} curbed road-side stretches; "
+                f"{cinfo['skipped_ridge']:,} already hold a lidar ridge >= {cinfo['ridge_m']:g} m, {cinfo['skipped_nodata']:,} off the grid")
     DAMS = None
     if os.environ.get('LF_DAMS', '0') == '1':      # opt-in: dams / mill ponds / lake outlets hold their pool (sim/colab/lf_dams.py)
         if SGC: log('LF_DAMS skipped: not set up for the sub-grid channel model (LF_SGC=1)')
@@ -1454,7 +1466,7 @@ def build_inputs(BOX, RES, S, TOK):
     if os.environ.get('LF_BREACH_DEPRESSIONS', '1') == '1':
         t_ = time.time(); mcc = os.environ.get('LF_BREACH_CHAN_MAX')
         D4 = os.environ.get('LF_BREACH_D4', '1') == '1'     # carve 4-connected outlets (the solver's face fluxes; default since 22 Oct 2026); LF_BREACH_D4=0 restores the old 8-connected carving
-        Z, carved, st_ = breach_depressions(Z, float(os.environ.get('LF_BREACH_MAX', '4')), chan if mcc else None, float(mcc) if mcc else None, d4=D4, protect=_bprot((DAMS['protect'] | XPROT) if (DAMS and XPROT is not None) else DAMS['protect'] if DAMS else XPROT, BLDG))
+        Z, carved, st_ = breach_depressions(Z, float(os.environ.get('LF_BREACH_MAX', '4')), chan if mcc else None, float(mcc) if mcc else None, d4=D4, protect=_bprot((DAMS['protect'] | XPROT) if (DAMS and XPROT is not None) else DAMS['protect'] if DAMS else XPROT, BLDG if CURB is None else (CURB if BLDG is None else (BLDG | CURB))))
         log(f'depressions ({"4" if D4 else "8"}-connected): {st_["cells"]:,} cells carved (mean {st_["mean_cut_m"]} m, max {st_["max_cut_m"]} m), {st_["kept_deep"]} basins deeper than the cap kept'
             + (f', {st_["chan_deep_cut"]} channel pits cut deeper than the cap (LF_BREACH_CHAN_MAX={mcc})' if mcc else '') + f', {time.time() - t_:.0f}s')
     loss = None
@@ -1617,7 +1629,7 @@ def build_inputs(BOX, RES, S, TOK):
         cnt_ = {}
         for v_ in PRODUCTS.values(): cnt_[v_] = cnt_.get(v_, 0) + 1
         log(f'MRMS products (hours): {cnt_}')
-    return dict(BLDG=BLDG, Z=Z, sea=sea, water=water, chan=chan, burn=burn, IMP=IMP, CN=CNG, RAIN=RAIN, rain_total=tot, missing=MISSING, rain_products=PRODUCTS, phase=PHASE, ny=ny, nx=nx, RAIN_OBS=RAIN_OBS, carved=carved, CW=CW, CD=CD, SGC=SGC,
+    return dict(BLDG=BLDG, CURB=CURB, Z=Z, sea=sea, water=water, chan=chan, burn=burn, IMP=IMP, CN=CNG, RAIN=RAIN, rain_total=tot, missing=MISSING, rain_products=PRODUCTS, phase=PHASE, ny=ny, nx=nx, RAIN_OBS=RAIN_OBS, carved=carved, CW=CW, CD=CD, SGC=SGC,
                 NOV=NOV, XG=XG, Z_RAW=Z_RAW, ZMAX10=ZMAX10, DAMS=DAMS, DOM=DOM, SUB=SUB, GAUGE=GAUGE)
 
 
@@ -1991,6 +2003,7 @@ def main():
         else: raise RuntimeError('frames_cm.npz could not be written (EAGAIN 5 times)')
     np.save(f'{OUT}/watermask.npy', (I['water'] | I['chan'] | I['carved']).astype(np.uint8))
     if I.get('BLDG') is not None: np.save(f'{OUT}/buildings.npy', I['BLDG'].astype(np.uint8))
+    if I.get('CURB') is not None: np.save(f'{OUT}/curbs.npy', I['CURB'].astype(np.uint8))
     np.savez_compressed(f'{OUT}/z_raw.npz', z_raw=I['Z_RAW'], z_raw_max10=I['ZMAX10'],
                         note='lidar DEM at RES before channel burn / crossing notches / depression breaching (m); z_raw_max10 = highest 10 m cell in each cell')
     if VEL is not None: np.savez_compressed(f'{OUT}/vel_max.npz', **VEL)
@@ -2321,6 +2334,7 @@ def selftest():
     import lf_antecedent; ok += lf_antecedent.selftest()
     import lf_nwm_soil; ok += lf_nwm_soil.selftest()
     import lf_greenampt; ok += lf_greenampt.selftest()     # LF_LOSS=ga (docs/proto/runoff/PREREG_GA1.md)     # LF_CN_AMC=nwm (docs/proto/runoff/NWM_AMC_PREREG.md)
+    import lf_curbs; ok += lf_curbs.selftest()     # LF_CURBS=1 (docs/proto/curbs/PREREG_CURBS1.md)
     for o in ok: print('ok  ', o)
     print(f'SELFTEST PASSED ({len(ok)} checks)')
 

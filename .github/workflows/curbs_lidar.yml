@@ -1,6 +1,8 @@
 name: curbs lidar check (does the 1 m / 0.5 m lidar show the curb step? data check only)
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      mode: {description: 'check (lidar check) or burnstats (what LF_CURBS would raise)', default: 'check'}
 permissions:
   contents: write
 jobs:
@@ -27,14 +29,18 @@ jobs:
           if ls g/*_0p5m.npz >/dev/null 2>&1; then exit 0; fi
           python proto/finegrid_dem.py tiles05 --out $RUNNER_TEMP/p --work $RUNNER_TEMP/w
           for B in L1 L2 W1 M1; do [ -f $RUNNER_TEMP/w/${B}_massgis05.npz ] && cp $RUNNER_TEMP/w/${B}_massgis05.npz g/${B}_0p5m.npz; done; ls g
-      - run: python proto/curbs_lidar.py run --grids g --out docs/proto/curbs
+      - if: inputs.mode != 'burnstats'
+        run: python proto/curbs_lidar.py run --grids g --out docs/proto/curbs
+      - if: inputs.mode == 'burnstats'
+        run: python sim/colab/lf_curbs.py && python proto/curbs_lidar.py burnstats --grids g --out docs/proto/curbs
       - name: commit the report
         if: always()
         run: |
-          [ -f docs/proto/curbs/lidar_check.json ] || exit 0
-          cp docs/proto/curbs/lidar_check.json $RUNNER_TEMP/lc.json
+          F=lidar_check.json; [ "${{ inputs.mode }}" = burnstats ] && F=burn_stats.json
+          [ -f docs/proto/curbs/$F ] || exit 0
+          cp docs/proto/curbs/$F $RUNNER_TEMP/lc.json
           git config user.name 'github-actions'; git config user.email 'actions@github.com'
           for i in 1 2 3 4 5; do
-            git fetch -q origin main && git reset -q --hard origin/main && cp $RUNNER_TEMP/lc.json docs/proto/curbs/lidar_check.json &&
-            git add docs/proto/curbs/lidar_check.json && git commit -qm "curbs: lidar check result" && git push -q origin HEAD:main && break; sleep $((i * 7))
+            git fetch -q origin main && git reset -q --hard origin/main && cp $RUNNER_TEMP/lc.json docs/proto/curbs/$F &&
+            git add docs/proto/curbs/$F && git commit -qm "curbs: $F" && git push -q origin HEAD:main && break; sleep $((i * 7))
           done
