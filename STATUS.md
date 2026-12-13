@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-13T12:30:22Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-13T13:00:46Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1885,10 +1885,10 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | open1_smoke_diag | diag | failed | 2779029 | 0 / 1 | 2026-12-13T11:30:00Z | 2026-12-13T12:30:21Z |  |
 | open1_runs |  | rejected |  |  /  | 2026-12-13T11:30:00Z |  | a dependency failed or was rejected |
 | open1_collect |  | rejected |  |  /  | 2026-12-13T11:30:00Z |  | a dependency failed or was rejected |
-| cv1b_runs | run_inlets | running | 2779104 | 20 / 0 | 2026-12-13T12:00:17Z |  |  |
+| cv1b_runs | run_inlets | running | 2779104 | 24 / 0 | 2026-12-13T12:00:17Z |  |  |
 | cv1b_collect | collect_scores | pending | 2779105 | 0 / 0 | 2026-12-13T12:00:17Z |  |  |
 | cv1b_diag1 | diag | pending | 2779106 | 0 / 0 | 2026-12-13T12:00:17Z |  |  |
-| loso1b_runs_a | run_inlets | deferred |  |  /  | 2026-12-13T12:30:22Z |  | QOSMaxSubmitJobPerUserLimit: waiting for a free submit slot |
-| ga1_runs | run_inlets | submitted | 2779138 |  /  | 2026-12-13T12:30:22Z |  |  |
-| ga1_collect | collect_scores | submitted | 2779139 |  /  | 2026-12-13T12:30:22Z |  |  |
-| ga1_diag1 | diag | submitted | 2779140 |  /  | 2026-12-13T12:30:22Z |  |  |
+| loso1b_runs_a | run_inlets | deferred |  |  /  | 2026-12-13T13:00:46Z |  | QOSMaxSubmitJobPerUserLimit: waiting for a free submit slot |
+| ga1_runs | run_inlets | pending | 2779138 | 0 / 0 | 2026-12-13T12:30:22Z |  |  |
+| ga1_collect | collect_scores | pending | 2779139 | 0 / 0 | 2026-12-13T12:30:22Z |  |  |
+| ga1_diag1 | diag | pending | 2779140 | 0 / 0 | 2026-12-13T12:30:22Z |  |  |
