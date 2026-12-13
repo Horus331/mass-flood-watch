@@ -70767,9 +70767,9 @@
    "slurm": {
     "state": "RUNNING",
     "tasks": 25,
-    "done": 20,
+    "done": 24,
     "failed": 0,
-    "elapsed": "00:30:03"
+    "elapsed": "01:00:20"
    }
   },
   "inf2_collect": {
@@ -70798,7 +70798,7 @@
    }
   },
   "inf2_diag1": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2778712",
    "kind": "diag",
    "env": {
@@ -70812,9 +70812,17 @@
    },
    "after": [],
    "at": "2026-12-13T05:26:42Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:42"
+   },
+   "finished": "2026-12-13T05:56:59Z"
   }
  },
- "updated": "2026-12-13T05:26:42Z",
+ "updated": "2026-12-13T05:57:00Z",
  "paused": false
 }

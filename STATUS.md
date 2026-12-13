@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-13T05:26:42Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-13T05:57:00Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1862,6 +1862,6 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | inf1_base_collect2 | collect_scores | completed | 2778121 | 1 / 0 | 2026-12-13T00:23:15Z | 2026-12-13T00:53:39Z |  |
 | fcd3_forecast_d3_2026121300 | forecast_d3 | completed | 2778311 | 8 / 0 | 2026-12-13T01:54:19Z | 2026-12-13T03:25:21Z |  |
 | fcd3_forecast_d3_2026121300_post | forecast_d3 | completed | 2778312 | 8 / 0 | 2026-12-13T01:54:19Z | 2026-12-13T05:26:42Z |  |
-| inf2_runs | run_inlets | running | 2778663 | 20 / 0 | 2026-12-13T04:56:20Z |  |  |
+| inf2_runs | run_inlets | running | 2778663 | 24 / 0 | 2026-12-13T04:56:20Z |  |  |
 | inf2_collect | collect_scores | pending | 2778664 | 0 / 0 | 2026-12-13T04:56:20Z |  |  |
-| inf2_diag1 | diag | submitted | 2778712 |  /  | 2026-12-13T05:26:42Z |  |  |
+| inf2_diag1 | diag | completed | 2778712 | 1 / 0 | 2026-12-13T05:26:42Z | 2026-12-13T05:56:59Z |  |
