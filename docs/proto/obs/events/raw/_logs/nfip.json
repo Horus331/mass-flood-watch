@@ -1,8 +1,12 @@
 {
 "mode": "nfip",
-"utc": "2026-12-13T10:44+00:00",
+"utc": "2026-12-13T11:03+00:00",
 "log": [
-"openfema fail FimaNfipClaims (404, '<!DOCTYPE html>\\n<html lang=en dir=ltr prefix=\"og: https://ogp.me/ns#\"\\n  class=\"js tablesaw-enhanced\"\\n  data-once=\"drupal-dialog-deprecation-listener tablesaw-create\" style>\\n<meta charset=utf-8>\\n<meta ')",
+"probe v2 FimaNfipClaims 404 <!DOCTYPE html> <html lang=en dir=ltr prefix=\"og: https://ogp.me/ns#\"   class=\"js tablesaw-enhanced\"   data-once=\"drupal-dialog-deprecation-listener tablesaw-cr",
+"probe v1 FimaNfipClaims 404 <!DOCTYPE html> <html lang=en dir=ltr prefix=\"og: https://ogp.me/ns#\"   class=\"js tablesaw-enhanced\"   data-once=\"drupal-dialog-deprecation-listener tablesaw-cr",
+"probe v2 FimaNfipClaimsV2 404 <!DOCTYPE html> <html lang=en dir=ltr prefix=\"og: https://ogp.me/ns#\"   class=\"js tablesaw-enhanced\"   data-once=\"drupal-dialog-deprecation-listener tablesaw-cr",
+"probe v3 FimaNfipClaims 404 <!DOCTYPE html> <html lang=en dir=ltr prefix=\"og: https://ogp.me/ns#\"   class=\"js tablesaw-enhanced\"   data-once=\"drupal-dialog-deprecation-listener tablesaw-cr",
+"datasets {\"error\":[{\"name\":\"OData Query Parser Error\",\"code\":\"OF_OQP_003\",\"type\":\"$select criteria error\",\"message\":\"Criteria includes field \\\"apiEndpoint\\\" not found in the data model.  Please check to ensure the fields are valid.\"}]}",
 "wrote docs/proto/obs/events/raw/nfip_claims_d3counties.csv.gz 0 rows"
 ]
 }
