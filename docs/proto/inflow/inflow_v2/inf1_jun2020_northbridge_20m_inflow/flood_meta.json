@@ -1,0 +1,395 @@
+{
+"run": "jun2020_proto_inf1_jun2020_northbridge_20m_inflow",
+"title": "2020-06-28 flash floods, Blackstone, Franklin, Hopedale (catalogue jun2020) \u00b7 LISFLOOD-FP benchmark",
+"box": [
+190000.0,
+859000.0,
+210000.0,
+879000.0
+],
+"res_m": 20.0,
+"shape": [
+1000,
+1000
+],
+"t0": "2020-06-28T14:00Z",
+"frame_min": 30,
+"crs": "EPSG:26986",
+"model": "LISFLOOD-FP 8.2",
+"model_source": "https://doi.org/10.5281/zenodo.13121102",
+"model_build": {
+"cuda": false,
+"exe": "lisflood",
+"build_s": 0
+},
+"solver": "acceleration (local inertial, Bates et al. 2010) on CPU (OpenMP)",
+"inputs": {
+"dem": "HF data/dem10 averaged to RES",
+"channels": "vol",
+"manning": "0.035 water/channel, 0.10 dense urban, 0.08 other",
+"rain": "MRMS IEM GaugeCorr_QPE_01H -> TUFLOW NetCDF dynamicrainfile",
+"phase": {
+"precip_total_mm_cellsum": 65628264.0,
+"frozen_share": 0.0,
+"swe_max_mm": 0.0,
+"hours_wet": 11,
+"hours_without_temperature": 0,
+"t2m_min_c": 17.0411376953125
+},
+"loss": "cn",
+"boundary": "FREE on all edges",
+"baseflow": true,
+"inflows": {
+"gauges": [
+{
+"site": "01103280",
+"name": "CHARLES RIVER AT MEDWAY, MA",
+"drain_km2_usgs": 170.2,
+"basin_km2": 169.2,
+"in_box_km2": 117.4,
+"share_in_box": 0.694,
+"basin_bbox": [
+195911,
+864412,
+209830,
+886624
+],
+"upstream_flowlines": 113
+},
+{
+"site": "01111212",
+"name": "BLACKSTONE RIVER, RT 122 BRIDGE NEAR UXBRIDGE, MA",
+"drain_km2_usgs": 632.0,
+"basin_km2": 632.7,
+"in_box_km2": 49.2,
+"share_in_box": 0.078,
+"basin_bbox": [
+164300,
+865318,
+195076,
+900049
+],
+"upstream_flowlines": 577
+}
+],
+"entries": [
+{
+"comid": "6116156",
+"x": 190000,
+"y": 870774,
+"edge": "W",
+"up_km2": 384.52,
+"up_in_box_km2": 2.18,
+"failed_ahead": [],
+"src_name": "IN00",
+"donor": "01109730",
+"donor_dir": "upstream",
+"donor_km2": 184.9,
+"ratio": 2.079,
+"donor_scored": false,
+"cell": [
+408,
+4
+],
+"q_peak_m3s": 46.04,
+"q_t0_m3s": 2.51,
+"q_peak_utc": "2020-06-29T03:00Z",
+"volume_m3": 803659
+},
+{
+"comid": "6119292",
+"x": 191595,
+"y": 859000,
+"edge": "S",
+"src": "grid",
+"up_km2_grid": 222.19,
+"up_km2": 222.09,
+"up_in_box_km2": 2.55,
+"failed_ahead": [],
+"src_name": "IN01",
+"donor": "01111300",
+"donor_dir": "upstream",
+"donor_km2": 41.4,
+"ratio": 5.359,
+"donor_scored": false,
+"cell": [
+995,
+82
+],
+"q_peak_m3s": 27.77,
+"q_t0_m3s": 1.45,
+"q_peak_utc": "2020-06-29T01:15Z",
+"volume_m3": 629945
+},
+{
+"comid": "6118840",
+"x": 190245,
+"y": 859000,
+"edge": "S",
+"src": "grid",
+"up_km2_grid": 189.77,
+"up_km2": 191.66,
+"up_in_box_km2": 0.29,
+"nested": true
+},
+{
+"comid": "6116164",
+"x": 190000,
+"y": 869301,
+"edge": "W",
+"up_km2": 145.55,
+"up_in_box_km2": 0.01,
+"failed_ahead": [],
+"src_name": "IN02",
+"donor": "01112500",
+"donor_dir": "downstream",
+"donor_km2": 1077.4,
+"ratio": 0.135,
+"donor_scored": false,
+"cell": [
+487,
+4
+],
+"q_peak_m3s": 8.49,
+"q_t0_m3s": 0.57,
+"q_peak_utc": "2020-06-29T08:00Z",
+"volume_m3": 271300
+},
+{
+"comid": "6115948",
+"x": 190000,
+"y": 878130,
+"edge": "W",
+"up_km2": 40.42,
+"up_in_box_km2": 2.12,
+"failed_ahead": [],
+"src_name": "IN03",
+"donor": "01112500",
+"donor_dir": "downstream",
+"donor_km2": 1077.4,
+"ratio": 0.038,
+"donor_scored": false,
+"cell": [
+45,
+3
+],
+"q_peak_m3s": 2.36,
+"q_t0_m3s": 0.16,
+"q_peak_utc": "2020-06-29T08:00Z",
+"volume_m3": 75342
+},
+{
+"comid": "5867565",
+"x": 202342,
+"y": 879000,
+"edge": "N",
+"up_km2": 26.21,
+"up_in_box_km2": 6.03,
+"failed_ahead": [],
+"src_name": "IN04",
+"donor": "01104200",
+"donor_dir": "downstream",
+"donor_km2": 546.5,
+"ratio": 0.048,
+"donor_scored": false,
+"cell": [
+3,
+616
+],
+"q_peak_m3s": 0.18,
+"q_t0_m3s": 0.07,
+"q_peak_utc": "2020-06-29T05:30Z",
+"volume_m3": 7526
+},
+{
+"comid": "6116272",
+"x": 190000,
+"y": 866055,
+"edge": "W",
+"src": "grid",
+"up_km2_grid": 19.96,
+"up_km2": 20.09,
+"up_in_box_km2": 0.44,
+"failed_ahead": [],
+"src_name": "IN05",
+"donor": "01112500",
+"donor_dir": "downstream",
+"donor_km2": 1077.4,
+"ratio": 0.019,
+"donor_scored": false,
+"cell": [
+643,
+4
+],
+"q_peak_m3s": 1.17,
+"q_t0_m3s": 0.08,
+"q_peak_utc": "2020-06-29T08:00Z",
+"volume_m3": 37447
+},
+{
+"comid": "6115946",
+"x": 191377,
+"y": 879000,
+"edge": "N",
+"up_km2": 19.24,
+"up_in_box_km2": 4.66,
+"failed_ahead": [],
+"src_name": "IN06",
+"donor": "01112500",
+"donor_dir": "downstream",
+"donor_km2": 1077.4,
+"ratio": 0.018,
+"donor_scored": false,
+"cell": [
+4,
+65
+],
+"q_peak_m3s": 1.12,
+"q_t0_m3s": 0.07,
+"q_peak_utc": "2020-06-29T08:00Z",
+"volume_m3": 35863
+},
+{
+"comid": "6116710",
+"x": 194745,
+"y": 879000,
+"edge": "N",
+"src": "grid",
+"up_km2_grid": 16.01,
+"up_km2": 16.71,
+"up_in_box_km2": 1.43,
+"failed_ahead": [],
+"src_name": "IN07",
+"donor": "01112500",
+"donor_dir": "downstream",
+"donor_km2": 1077.4,
+"ratio": 0.016,
+"donor_scored": false,
+"cell": [
+3,
+237
+],
+"q_peak_m3s": 0.97,
+"q_t0_m3s": 0.06,
+"q_peak_utc": "2020-06-29T08:00Z",
+"volume_m3": 31147
+},
+{
+"comid": "5866795",
+"x": 205253,
+"y": 879000,
+"edge": "N",
+"up_km2": 14.84,
+"up_in_box_km2": 1.67,
+"failed_ahead": [],
+"src_name": "IN08",
+"donor": "01104200",
+"donor_dir": "downstream",
+"donor_km2": 546.5,
+"ratio": 0.027,
+"donor_scored": false,
+"cell": [
+3,
+765
+],
+"q_peak_m3s": 0.1,
+"q_t0_m3s": 0.04,
+"q_peak_utc": "2020-06-29T05:30Z",
+"volume_m3": 4261
+}
+],
+"note": "NLDI (NHDPlus V2) basins; areas km2; share_in_box = basin area inside the model box / basin area",
+"fetch_failed": [],
+"incomplete": false,
+"n_sources": 9,
+"scale": 1.0,
+"donor_mode": "external",
+"prep": true
+},
+"env": {
+"LF_CHAN_ENFORCE": "1",
+"LF_CN_AMC": "II",
+"LF_CN_SCALE": "0.88",
+"LF_EXE": "/home/mgeldokla/scratch/lisflood/build_cpu/lisflood",
+"LF_EXE_CUDA": "0",
+"LF_INFIL_MMH": "2",
+"LF_INFIL_MODE": "rain",
+"LF_INFLOW": "usgs",
+"LF_INFLOW_DONOR": "external",
+"LF_INFLOW_MIN_KM2": "10",
+"LF_INFLOW_PREP": "docs/proto/inflow/prep/jun2020.json",
+"LF_INFLOW_SCOPE": "edge",
+"LF_INIT_TSTEP": "1",
+"LF_LOSS": "cn",
+"LF_NOTCH_FIX": "1",
+"LF_NO_UPLOAD": "1",
+"LF_PARITY": "1",
+"LF_PHASE": "1",
+"LF_QOUT": "1",
+"LF_VOUT": "1"
+},
+"drains": "none",
+"infiltration": {
+"mode": "rain",
+"mmh": 2.0,
+"excess_in_mean_mm": 12.49,
+"excess_out_mean_mm": 8.93,
+"kept_share": 0.715,
+"applied_by": "rain excess, hourly, before the solver (both solvers)"
+},
+"initial_tstep_s": 1.0,
+"t0_snapshot": "solver",
+"rain_products": {
+"hours": {
+"IEM GaugeCorr_QPE_01H": 18
+},
+"by_hour": {
+"2020-06-28T15:00Z": "IEM GaugeCorr_QPE_01H",
+"2020-06-28T16:00Z": "IEM GaugeCorr_QPE_01H",
+"2020-06-28T17:00Z": "IEM GaugeCorr_QPE_01H",
+"2020-06-28T18:00Z": "IEM GaugeCorr_QPE_01H",
+"2020-06-28T19:00Z": "IEM GaugeCorr_QPE_01H",
+"2020-06-28T20:00Z": "IEM GaugeCorr_QPE_01H",
+"2020-06-28T21:00Z": "IEM GaugeCorr_QPE_01H",
+"2020-06-28T22:00Z": "IEM GaugeCorr_QPE_01H",
+"2020-06-28T23:00Z": "IEM GaugeCorr_QPE_01H",
+"2020-06-29T00:00Z": "IEM GaugeCorr_QPE_01H",
+"2020-06-29T01:00Z": "IEM GaugeCorr_QPE_01H",
+"2020-06-29T02:00Z": "IEM GaugeCorr_QPE_01H",
+"2020-06-29T03:00Z": "IEM GaugeCorr_QPE_01H",
+"2020-06-29T04:00Z": "IEM GaugeCorr_QPE_01H",
+"2020-06-29T05:00Z": "IEM GaugeCorr_QPE_01H",
+"2020-06-29T06:00Z": "IEM GaugeCorr_QPE_01H",
+"2020-06-29T07:00Z": "IEM GaugeCorr_QPE_01H",
+"2020-06-29T08:00Z": "IEM GaugeCorr_QPE_01H"
+}
+}
+},
+"rain_probe": {
+"quadrants": {
+"NW": 0.05369,
+"NE": 0.00894,
+"SW": 0.00894,
+"SE": 0.00031
+},
+"flip_y": false,
+"flip_x": false,
+"scale": 1.0,
+"probe_B_ratio": 1.0,
+"convention": "forward"
+},
+"hmax_source": "max file",
+"rain_total_max_mm": 91,
+"rain_total_mean_mm": 66,
+"rain_missing_hours": [],
+"runtime_s": 550,
+"total_s": 673,
+"peak_wet_km2": 4.5,
+"peak_snapshot_wet_km2": 2.5,
+"mass_tail": [
+"64500.000    1.0000     1.0000     64500      23005200.0000 3851716.4143  38.065      0.000      64.414            0.0000       0.0000 3571498.0250",
+"64800.000    1.0000     1.0000     64800      22912000.0000 3843763.4036  37.749      0.000      64.414           -0.0000      -0.0000 3571498.0250"
+],
+"git_sha": "15704555",
+"forecast": null
+}
