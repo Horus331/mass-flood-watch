@@ -1,0 +1,39 @@
+{
+"storm": "sep2023",
+"run_dir": "../../_temp/lf/run_sep2023_loss_ga_smoke_sep2023/out",
+"labels": [
+"proto/data/labels_sep2023_leominster.csv",
+"proto/data/labels_sep2023_leominster_dpw.csv"
+],
+"segments": 231,
+"positives": 4,
+"sites_matched": 4,
+"matches": {
+"labels_sep2023_leominster.csv:L026": {
+"type": "flooded",
+"segs": [
+21148
+]
+},
+"labels_sep2023_leominster.csv:L041": {
+"type": "closed",
+"segs": [
+27276,
+48699,
+48703
+]
+},
+"labels_sep2023_leominster.csv:L059": {
+"type": "culvert_failure",
+"segs": [
+27276
+]
+},
+"labels_sep2023_leominster_dpw.csv:D013": {
+"type": "washout",
+"segs": [
+48703
+]
+}
+}
+}

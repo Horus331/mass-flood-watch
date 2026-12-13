@@ -1,0 +1,144 @@
+11:24:58 w9 LISFLOOD-FP benchmark: sep2023_loss_ga_smoke_sep2023 box (166000.0, 912000.0, 174000.0, 920000.0) res 20.0 m, 12 h from 2023-09-11T16:00Z; GPU False, nvcc None
+11:24:59 downloading LISFLOOD-FP 8.2 from zenodo 13121102: LISFLOOD-FP-v8.2.zip (348 MB)
+11:27:34 source tree: /home/runner/work/_temp/lf/src/LISFLOOD-FP
+11:27:34 $ apt-get -qq update && DEBIAN_FRONTEND=noninteractive apt-get -qq install -y cmake libnetcdf-dev netcdf-bin libnuma-dev > /dev/null
+11:27:34 E: Could not open lock file /var/lib/apt/lists/lock - open (13: Permission denied)
+E: Unable to lock directory /var/lib/apt/lists/
+W: Problem unlinking the file /var/cache/apt/pkgcache.bin - RemoveCaches (13: Permission denied)
+W: Problem unlinking the file /var/cache/apt/srcpkgcache.bin - RemoveCaches (13: Permission denied)
+
+11:27:34 cmake files: ['config.default.cmake', 'CMakeLists.txt']
+11:27:34 build switches found: ['CMAKE_CUDA_ARCHITECTURES', 'CMAKE_CUDA_COMPILER', '_NETCDF']
+11:27:34 config.cmake from config.default.cmake
+11:27:34 patched sync() -> lfp_cuda_sync() in 4 CUDA source files
+11:27:34 patched infevap.cpp FPInfiltration: + per-cell infilfile sink (mfw-drains)
+11:27:34 config.cmake used:
+set(_NETCDF ON)
+add_compile_definitions(_NUMERIC_MODE=1)
+add_compile_definitions(_ONLY_RECT=1)
+add_compile_definitions(_PROFILE_MODE=0)
+add_compile_definitions(_DISABLE_WET_DRY=0)
+add_compile_definitions(_CALCULATE_Q_MODE=1)
+add_compile_definitions(_SGM_BY_BLOCKS=0)
+add_compile_definitions(_BALANCE_TYPE=0)
+
+11:27:34 $ cmake -S /home/runner/work/_temp/lf/src/LISFLOOD-FP -B /home/runner/work/_temp/lf/build_cpu -DCMAKE_BUILD_TYPE=Release -D_NETCDF=ON
+11:27:37 $ cmake --build /home/runner/work/_temp/lf/build_cpu -j 4
+11:28:00 $ ldd /home/runner/work/_temp/lf/build_cpu/lisflood
+11:28:00 built /home/runner/work/_temp/lf/build_cpu/lisflood (CUDA False) in 181s
+11:28:00 probe: {'quadrants': {'NW': 0.05369, 'NE': 0.00894, 'SW': 0.00894, 'SE': 0.00031}, 'flip_y': False, 'flip_x': False, 'scale': 1.0, 'probe_B_ratio': 1.0, 'convention': 'forward'}
+11:28:00 elevation: 1 tiles of 10 m
+11:28:00 edges (raw DEM at RES): N: nan 0, z 223.6..343.7, median 282.7, >1 m below inner 103 | S: nan 0, z 153.3..401.1, median 282.3, >1 m below inner 83 | W: nan 0, z 313.5..386.1, median 345.8, >1 m below inner 60 | E: nan 0, z 176.1..287.1, median 246.8, >1 m below inner 23
+11:28:00 row 0 (north edge) every 20th cell: 313.5 331.1 320.4 292.8 306.0 286.0 271.9 272.9 271.9 281.8 306.5 314.6 258.5 250.9 296.5 312.3 288.9 261.5 232.2 223.6
+11:28:00 row 1 every 20th cell: 313.5 332.3 321.1 292.5 305.5 286.3 271.6 272.8 272.2 281.9 309.3 316.2 258.2 251.9 298.5 310.9 288.9 261.2 232.4 223.6
+11:28:00 grid 400 x 400 = 0.16 M cells at 20 m; sea 0.0%
+11:28:00 NLCD impervious: 1/1 tiles, mean 5.6% paved
+11:28:01 channels: 5,133 cells burnt, mean 0.09 m (volume-equivalent)
+11:28:01 crossings: 48 road fills opened to the lowest ground within 40 m
+11:28:01 depressions (4-connected): 2,066 cells carved (mean 0.26 m, max 2.87 m), 0 basins deeper than the cap kept, 0s
+11:28:03 LF_LOSS=ga: unpaved K mean 33.5 mm/h (median 18.0, 3% from HSG), suction mean 104 mm, dtheta mean 0.138, shallow water table 42%
+11:28:48 rain: max 155 mm, mean 129 mm over 12 h; missing []
+11:28:48 effective rain (Green-Ampt) mean 34 mm of 129 mm (26% kept), unpaved soak-in mean 97.2 mm
+11:28:48 MRMS products (hours): {'AWS MultiSensor_QPE_01H_Pass2': 12}
+11:28:48 edges (model DEM): N: nan 0, z 223.4..343.7, median 282.7, >1 m below inner 103 | S: nan 0, z 153.0..401.1, median 282.3, >1 m below inner 82 | W: nan 0, z 313.5..386.1, median 345.8, >1 m below inner 60 | E: nan 0, z 176.1..287.1, median 246.8, >1 m below inner 23
+11:28:48 model row 0 every 20th cell: 313.5 331.1 320.4 292.8 306.0 286.0 271.9 272.9 271.9 281.8 306.5 314.6 258.5 250.9 296.5 312.3 288.9 261.5 232.2 223.6
+11:28:48 edge flags: sea N/S/W/E 0/0/0/0, chan 9/7/22/4, water 22/9/12/15, rain total row 0 mean 43 mm vs box 34 mm
+11:28:48 Manning n: channel/water 0.035, land mean 0.082
+11:28:48 par: DEMfile dem.asc | resroot res | dirroot results | sim_time 43200 | initial_tstep 1 | massint 300 | saveint 1800 | fpfric 0.08 | acceleration | manningfile n.asc | dynamicrainfile rain.nc | bcifile run.bci | startfile start.wd | qoutput | hazard
+11:30:59 LISFLOOD-FP run 131s
+11:30:59 LISFLOOD-FP version 8.1.0 (double)
+Rectangular channels only.
+_CALCULATE_Q_MODE 1.
+***************************
+
+Loading parameters... 'run.par'
+DEMfile = dem.asc
+resroot = res
+dirroot = results
+sim_time = 43200.000
+initial_tstep = 1.000
+massint = 300.000
+saveint = 1800.000
+fpfric = 0.080
+acceleration
+
+Using acceleration formulation for floodplain flow
+manningfile = n.asc
+dynamicrainfile = rain.nc
+bcifile = run.bci
+startfile = start.wd
+qoutput
+hazard
+
+Hazard mode on
+Reading parameters done.
+
+Reading command line.
+Reading command line done.
+
+
+Start Date: 13/12/2026 
+Start Time: 11:28:48 
+
+Loading DEM400x400
+BL corner	(166000.000000,912000.000000)
+NODATA_value	-9999.000000
+Done.
+
+Loading startfile Done.
+
+Loading boundary condition IDs
+FREE on N side start 166000.000000 end 174000.000000
+FREE on S side start 166000.000000 end 174000.000000
+FREE on W side start 912000.000000 end 920000.000000
+FREE on E side start 912000.000000 end 920000.000000
+Done.
+
+No bdyfile used
+Done.
+
+Loading floodplain Manning's n dataDone.
+
+Porosity off
+
+Starting time steps: acceleration mode
+
+loop time 131.000000
+Finished.
+
+
+Finish Date: 13/12/2026 
+Finish Time: 11:30:59 
+
+
+  Total computation time: 2.18 mins
+
+
+11:31:00 snapshots: 25 depth and 25 flux snapshots read in 1s (1 worker(s))
+11:31:00 peak wet (hmax >= 10 cm, land) 3.5 km2; largest snapshot wet area 2.9 km2; 25 snapshots
+11:31:00 fluxes: 25 snapshots; gauge peak flow 
+11:31:01 velocity ({'snapshots': 25, 'vmax_source': 'maxVc (every time step)', 'dv_source': 'max(snapshot h x speed, maxVc x maxVcd)'}): peak speed on wet land p50/p95/max 0.21/1.05/14.92 m/s, peak dv max 3.66 m2/s, 1s
+11:31:01 no upload: outputs left in /home/runner/work/_temp/lf/run_sep2023_loss_ga_smoke_sep2023/out
+	Command being timed: "python sim/colab/w9_lisflood.py"
+	User time (seconds): 635.91
+	System time (seconds): 16.12
+	Percent of CPU this job got: 179%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 6:03.64
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1136276
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 960
+	Minor (reclaiming a frame) page faults: 9051349
+	Voluntary context switches: 19613
+	Involuntary context switches: 82037
+	Swaps: 0
+	File system inputs: 148792
+	File system outputs: 3140384
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

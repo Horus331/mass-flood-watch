@@ -1,0 +1,66 @@
+{
+ "run": "sep2023_loss_ga_smoke_sep2023",
+ "summary": {
+  "labels": {
+   "n": 3,
+   "hit_10": 1.0,
+   "hit_30": 0.0,
+   "wet_by_report": 0.667,
+   "median_lead_h": null
+  },
+  "all": {
+   "n": 3,
+   "hit_10": 1.0,
+   "hit_30": 0.0
+  },
+  "random_road_points": {
+   "n": 2000,
+   "hit_10": 0.561,
+   "hit_30": 0.307
+  }
+ },
+ "points": [
+  {
+   "src": "labels:flooded",
+   "lon": -71.86018,
+   "lat": 42.48129,
+   "t": "2023-09-12T02:05Z",
+   "text": "Beaman Road (72 Beaman Rd) car stuck in flood",
+   "radius": 300.0,
+   "max_m": 0.19,
+   "hit_10": true,
+   "hit_30": false,
+   "first30": null,
+   "wet_by_report": true,
+   "lead_h": null
+  },
+  {
+   "src": "labels:closed",
+   "lon": -71.81902,
+   "lat": 42.49379,
+   "t": "2023-09-12T14:49Z",
+   "text": "Wachusett St & Elm St closed",
+   "radius": 100.0,
+   "max_m": 0.15,
+   "hit_10": true,
+   "hit_30": false,
+   "first30": null,
+   "wet_by_report": true,
+   "lead_h": null
+  },
+  {
+   "src": "labels:culvert_failure",
+   "lon": -71.819113,
+   "lat": 42.497657,
+   "t": "2023-09-11T04:00Z",
+   "text": "Elm St Bartlett Pond Tributary",
+   "radius": 100.0,
+   "max_m": 0.24,
+   "hit_10": true,
+   "hit_30": false,
+   "first30": null,
+   "wet_by_report": false,
+   "lead_h": null
+  }
+ ]
+}
