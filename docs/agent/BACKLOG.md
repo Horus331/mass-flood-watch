@@ -19,3 +19,6 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
   (a) a second storm with crossing-damage labels (FEMA Public Assistance category C sites with places, MassDOT or town DPW records;
   Vermont Jul 2023 is out of District 3 but has FEMA sites); (b) a slope cap for big rivers (NHDPlus HR reach slope, or the structure
   span) chosen and written down before that storm is scored. Unclaimed.
+- Local rain onset for the start state (autopilot 13 Dec): in a 45,000-segment District box a 1 mm District-mean onset can come hours
+  after rain starts locally. Test an onset from the segment's own HRRR cell (or within 5 km) against the District mean on the Sept 2023
+  District hindcast. Unclaimed.
