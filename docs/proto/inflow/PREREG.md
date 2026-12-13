@@ -70,3 +70,8 @@ scored against the same base runs: results go to docs/proto/inflow/inflow_v2, an
 - Addendum 13 Dec 2026 ~03:00 UTC (before any held-out inflow run): candidate gauges' discharge is fetched in batches (OGC 10 per request,
   then one WaterServices request for the rest), because the old service answered one-at-a-time requests slowly (HTTP 503). Same values,
   same donor rule.
+- Addendum 13 Dec 2026 ~04:15 UTC (before any held-out inflow run): a gauge whose discharge request got no answer (WaterServices HTTP 503
+  after all retries) was treated like a gauge with no data, so a service outage could move the choice to the next gauge. Now a request
+  that gets no answer is retried twice more after a pause; if it still gets none, the gauge is listed in `failed_ahead` of that entry and
+  the storm is written as `<storm>.incomplete.json` and redone by the next dispatch, so every donor is chosen on real answers. All 25
+  storms are prepared again with this rule; the one storm prepared before it (aug2023) is kept for comparison in prep/old_code.

@@ -37,7 +37,7 @@ jobs:
     timeout-minutes: 240
     strategy:
       fail-fast: false
-      max-parallel: 4        # NLDI and the USGS API are shared services: a few storms at a time
+      max-parallel: 6        # NLDI and the USGS API are shared services: a few storms at a time (most of each job is waiting on retries)
       matrix:
         storm: ${{ fromJSON(needs.storms.outputs.list) }}
     steps:

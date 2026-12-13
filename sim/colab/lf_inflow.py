@@ -258,6 +258,10 @@ def prefetch(sites, qcache, areas, t0, t1, log=print):
     log(f'  discharge for {len(sites)} candidate gauges in batches: {sum(1 for s in sites if s in qcache and qcache[s][0] is not None)} with data')
 
 
+class FetchFailed(RuntimeError):
+    """The gauge service did not answer (as opposed to answering 'no data'): a donor ranked behind this gauge would be a different choice."""
+
+
 def gauge_series(site, t0, t1):
     """15-min discharge (UTC pandas Series, m3/s) from the OGC API 'continuous' (one request), legacy fallback through usgs_api.iv."""
     import sys
@@ -269,6 +273,7 @@ def gauge_series(site, t0, t1):
         return pd.Series(np.array(v) * CFS, index=pd.to_datetime(list(t), utc=True)).sort_index()
     if os.environ.get('USGS_SOURCE', 'auto').lower() == 'ogc': return None
     G, used = U.iv(sites=[site], start=t0, end=t1, params=('00060',), source='legacy', meta=False)   # same fallback as usgs_api.iv's auto
+    if used == 'none': raise FetchFailed(f'WaterServices gave no answer for {site}')   # a service failure is not 'no data'
     q = U.to_pandas(G, site, '00060')
     return None if q is None else q * CFS
 
@@ -428,13 +433,18 @@ def build_inflows(BOX, RES, Z, chan, t0, hours, gauges, log=print, env=os.enviro
             except Exception as ex: log(f"  NLDI sites {e['comid']} {nav}: {repr(ex)[:100]}")
         cands[e['comid']] = cand
     areas = site_areas(pts, log)
-    qcache = {}
+    qcache, failed = {}, set()
+    pause = float(os.environ.get('LF_INFLOW_RETRY_S', '90'))
     def q_of(site):
         if site not in qcache:
-            try:
-                if areas is not None and site in areas: qcache[site] = (gauge_series(site, T0, T1), areas[site])
-                else: qcache[site] = gauge_q(site, T0, T1)
-            except Exception as ex: log(f'  OGC {site}: {repr(ex)[:100]}'); qcache[site] = (None, None)
+            for k in range(3):                          # a failed answer is retried after a pause; only a real 'no data' moves on
+                try:
+                    if areas is not None and site in areas: qcache[site] = (gauge_series(site, T0, T1), areas[site])
+                    else: qcache[site] = gauge_q(site, T0, T1)
+                    failed.discard(site); break
+                except Exception as ex:
+                    log(f'  gauge {site} try {k + 1}: {repr(ex)[:100]}'); qcache[site] = (None, None); failed.add(site)
+                    if k < 2: time.sleep(pause * (k + 1))
         return qcache[site]
     if areas is not None:       # every candidate of every entry in one batch (one slow WaterServices round instead of one per entry)
         allc = list(dict.fromkeys(sid for e in keep for _, sid in cands[e['comid']]
@@ -443,7 +453,7 @@ def build_inflows(BOX, RES, Z, chan, t0, hours, gauges, log=print, env=os.enviro
     series, bci, raw = [], [], {}
     for i, e in enumerate(keep):
         cand = cands[e['comid']]
-        donor = None
+        donor, ahead = None, []
         for nav in ('UT', 'DM'):
             best = None
             L = [sid for nv, sid in cand if nv == nav and not (donor_mode == 'external' and sid in scored)]
@@ -452,11 +462,13 @@ def build_inflows(BOX, RES, Z, chan, t0, hours, gauges, log=print, env=os.enviro
             if areas is not None: prefetch([x for x in L if x not in qcache and areas.get(x)][:40], qcache, areas, T0, T1, log)   # batched, same values
             for sid in L:
                 q, a = q_of(sid)
+                if sid in failed: ahead.append(sid); continue          # unknown, not 'no data': recorded, the storm is redone
                 if q is None or not a or len(q) < 8: continue
                 if nav == 'UT' and (best is None or a > best[2]): best = (sid, q, a)
                 if nav == 'DM' and best is None: best = (sid, q, a)       # NLDI lists downstream sites nearest first
                 if areas is not None or nav == 'DM': break               # sorted (UT) or nearest-first (DM): the first with data wins
             if best: donor = (nav,) + best; break
+        e['failed_ahead'] = ahead
         if donor is None: e.update(donor=None); log(f"inflow: entry {e['comid']} {e['edge']} ({e['up_km2']} km2): no donor gauge with discharge, skipped"); continue
         nav, sid, q, a = donor; ratio = e['up_km2'] / a
         tt = pd.date_range(t0, t1, freq='15min'); qq = np.interp(tt.asi8, q.index.asi8, q.values) * ratio * scale
@@ -470,6 +482,7 @@ def build_inflows(BOX, RES, Z, chan, t0, hours, gauges, log=print, env=os.enviro
         log(f"inflow: {name} {e['edge']} edge at ({e['x']}, {e['y']}) comid {e['comid']}: {e['up_km2']} km2 upstream; donor {sid} ({e['donor_dir']}, "
             f"{a:.1f} km2{', SCORED gauge' if sid in scored else ''}) x {ratio:.3f}: Q {e['q_t0_m3s']} -> peak {e['q_peak_m3s']} m3/s at {e['q_peak_utc']}")
     for e in E: e.pop('_R', None)
+    rep['fetch_failed'] = sorted(failed); rep['incomplete'] = any(e.get('failed_ahead') for e in E)
     rep['entries'] = E; rep['n_sources'] = len(series); rep['scale'] = scale; rep['donor_mode'] = donor_mode
     return dict(report=rep, bci_lines=bci, bdy=bdy_text(series) if series else None, n=len(series), raw=raw)
 
@@ -514,9 +527,11 @@ def prep(plan, outdir, log=print, only=None):
         log(f"== {storm} box {BOX} t0 {S['t0']} {hours} h: {len(gl)} gauges in the box, {len(ge or [])} grid entries")
         ny, nx = int((BOX[3] - BOX[1]) // 20), int((BOX[2] - BOX[0]) // 20)
         R = build_inflows(BOX, 20.0, np.zeros((ny, nx), np.float32), np.zeros((ny, nx), bool), S['t0'], hours, gl, log=log, env=E, extra=ge)
+        bad = R['report'].get('incomplete')     # a gauge ranked ahead of a chosen donor never answered: kept aside, the next dispatch redoes it
+        fn = f'{storm}.incomplete.json' if bad else f'{storm}.json'
         json.dump(dict(storm=storm, box=list(BOX), t0=S['t0'], hours=hours, env={k: v for k, v in E.items() if k.startswith('LF_INFLOW')},
-                       report=R['report'], raw=R['raw']), open(os.path.join(outdir, f'{storm}.json'), 'w'), indent=0)
-        log(f"   {storm}: {R['n']} sources written")
+                       report=R['report'], raw=R['raw']), open(os.path.join(outdir, fn), 'w'), indent=0)
+        log(f"   {storm}: {R['n']} sources written" + (f" as {fn}: no answer for {R['report']['fetch_failed']}, to be redone" if bad else ''))
 
 
 def selftest():
