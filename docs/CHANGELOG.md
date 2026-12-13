@@ -2,6 +2,15 @@
 
 Newest first. Model changes, live-system changes and evaluation results that change what the site says.
 
+## 2026-12-13
+- Forecast: no more "roads likely closed" from forecasts with almost no rain. When a forecast member never reached the rain-start
+  threshold (1 mm), the model counted storm water from the first hour, so the start-up water already on the ground read as flooding.
+  The 13 Dec 00Z District forecast showed 9 roads likely closed this way. Now such a member counts no storm water at all
+  (`proto/forecast.py onset_frame`, `proto/prototype.py res_consistent_depth`). Checked on Turing against the 12 Dec 12Z, 18Z and 13 Dec 00Z
+  forecasts (`docs/proto/turing/noonset_*/noonset.json`, `docs/proto/prospective/CHANGE_2026-12-13.md`): every flagging member had no
+  rain start (0.0 to 0.8 mm); with the fix they give 0 closures, "likely" drops from 9 roads to 0, and members that did start raining are
+  unchanged. The Dec 14-15 test (`docs/proto/prospective/dec2026/PREREG.md`) is not affected: it is a real storm with a rain start.
+
 ## 2026-12-12
 - Culverts on the live map: no more "may overtop" from a bigger stream's flow. Two culverts (Allen Rd; State Rte 122, Northbridge) showed
   as over capacity on most hourly runs with no rain, because each was matched to a larger NHDPlus stream than its own. New checks move

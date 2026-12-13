@@ -191,10 +191,15 @@ def rises(d, i0, cm=RISE_CM):
 
 
 def onset_frame(rain, fh, hours=None):
-    """Frame index at which the box-mean rain since the start of the run first reaches RAIN_ONSET_MM (0 if never or no rain series).
-    hours: the frames' times in hours (summary.json frame_hours) when known, else frames are fh hours apart."""
+    """Frame index at which the box-mean rain since the start of the run first reaches RAIN_ONSET_MM (0 when there is no rain series).
+    hours: the frames' times in hours (summary.json frame_hours) when known, else frames are fh hours apart.
+    13 Dec 2026 (CHANGE_2026-12-13.md): a rain series that never reaches the onset gives the LAST frame (no rain-driven closure can follow), not 0;
+    before, a member whose 48 h window ended before the rain counted the start-up spill of the channels at t = 0 as forecast closures."""
     c = np.cumsum([v or 0 for v in rain]); k = np.nonzero(c >= RAIN_ONSET_MM)[0]
-    if not len(k): return 0
+    if not len(k):
+        if not any(v is not None for v in rain): return 0                    # no series (or all missing): as before
+        if hours: return len(hours) - 1
+        return int(round(len(rain) / fh)) if fh else 10 ** 6               # past the last frame: rises() and the start filter see the end state
     if hours: return next((i for i, h in enumerate(hours) if h >= float(k[0]) - 1e-6), len(hours) - 1)
     return int(round(float(k[0]) / fh)) if fh else 0
 
@@ -471,6 +476,10 @@ def selftest():
     b = E['boxes'][0]['box']; assert b[2] - b[0] == 20000 and b[0] >= D3_BOX[0] and b[2] <= D3_BOX[2] and b[0] <= g.X[w] < b[2] and b[1] <= g.Y[w] < b[3], b
     assert len(g.town_pts[1]) == 1, 'tiny town gets its nearest point'
     m, i = running_max(np.array([[1.0], [5.0], [5.0], [0.0]]), 2); assert m[0] == 10 and i[0] == 1
+    # onset: reached -> that frame (unchanged); never reached with a series -> last frame, so start-up spill is not a forecast closure
+    assert onset_frame([0, 0.6, 0.6, 2], 0.5) == 4 and onset_frame([], 0.5) == 0 and onset_frame([None, None], 0.5) == 0
+    assert onset_frame([0.1] * 8, None, [0, 1, 2, 3, 4, 5, 6, 7, 8]) == 8 and onset_frame([0.1] * 8, 0.5) == 16 and onset_frame([0.1] * 8, None) == 10 ** 6
+    assert not rises([0, 40, 35], onset_frame([0.0, 0.1, 0.1], None, [0, 1, 2])) and rises([0, 40, 35], onset_frame([2.0, 0, 0], None, [0, 1, 2]))
     print('forecast selftest ok:', E['district'], E['boxes'][0]['box'])
 
 

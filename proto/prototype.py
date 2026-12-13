@@ -228,10 +228,13 @@ def res_consistent_depth(H, run_dir):
             RSx = load_npz(os.path.join(run_dir, 'rainstats.npz'))   # during which channels started a third full spread into low ground and pits)
             hm = np.asarray(RSx['hourly_mean'], float) if RSx is not None and 'hourly_mean' in RSx else np.zeros(0)
             k_ = np.nonzero(np.cumsum(np.nan_to_num(hm)) >= RC_RAIN_ONSET_MM)[0]
-            h_start = max(RC_START_H, float(k_[0])) if len(k_) else RC_START_H; info['rain_onset_mm'] = RC_RAIN_ONSET_MM
+            if len(k_): h_start = max(RC_START_H, float(k_[0]))
+            elif np.isfinite(hm).any(): h_start = float('inf'); info['no_rain_onset'] = True   # 13 Dec 2026 (CHANGE_2026-12-13.md): rain never reaches the onset ->
+            else: h_start = RC_START_H                                         # the start state is the LAST snapshot (was RC_START_H)
+            info['rain_onset_mm'] = RC_RAIN_ONSET_MM
         elif sh: h_start = float(sh)
-        info['start_h'] = h_start
-        j = np.nonzero(hrs >= h_start - 1e-6)[0]
+        info['start_h'] = h_start if np.isfinite(h_start) else None
+        j = np.nonzero(hrs >= h_start - 1e-6)[0] if np.isfinite(h_start) else np.array([len(hrs) - 1])
         if len(j) and os.environ.get('PROTO_RC_STARTUP', '1') == '1':      # PROTO_RC_STARTUP=0: keep start-up water (spike cap and k only)
             h0 = DC[j[0]].astype(np.float32) / 100.0; info['start_snapshot_h'] = round(float(hrs[j[0]]), 2); info['start_k'] = int(j[0])
     hp = os.path.join(run_dir, 'hsnap.npy')
@@ -243,6 +246,8 @@ def res_consistent_depth(H, run_dir):
     He = np.minimum(H, hs + RC_TOL_M); info['cells_capped'] = int((H > hs + RC_TOL_M).sum())
     if h0 is not None:
         He = np.maximum(He - h0, 0.0); info['cells_startup_wet_30cm'] = int((h0 >= 0.30).sum())
+    if info.get('no_rain_onset') and h0 is not None:
+        He = np.zeros_like(He)     # no rain-driven depth when the rain never reaches the onset in the window (the peak before it is start-up spill)
     info['applied'] = 'min(hmax, snapshot peak + tol)' + (' - start-up depth' if h0 is not None else '')
     return He.astype(np.float32), info
 
