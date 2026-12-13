@@ -83,3 +83,21 @@ error and bias (`score.py`); rule-flagged segments per storm; the DRAINS failure
 - **One calibration storm.** The model's CN scale was fitted on sep2023 alone. Moving to calibration across several storms with rotating
   held-out folds is the next planned step after this culvert test (13 Dec plan, before the infiltration and pipe tests, which would otherwise each be
   judged against a fit to one storm); this test does not retune anything.
+
+## Amendment A1 (13 Dec 2026, 10:40 UTC, after the runs were queued and before any sized run had started or any number existed)
+
+Mo, 13 Dec 10:34Z (voice, relayed): take any improvement, even a small one. A second route to adoption is added. §4's five-condition
+rule still decides first; if it fails, the change is **adopted** when all of these hold (the "small gain, no loss" route):
+- S1. Pooled held-out site hits at 3 % flagged go up by **at least 1 site** (98 sites, held-out 23, box-wide).
+- S2. **No held-out storm loses a site**, at 3 % flagged and at the rule (`p_close ≥ 0.5`), counted storm by storm.
+- S3. **No extra false alarms:** pooled rule-flagged segments over the held-out 23 rise by **no more than 5 %**, and the pooled rule
+  lift is **≥ the base's** (not 0.8 ×).
+- S4. FSS at 300 m at 3 % does not drop by more than 0.005 (§4 condition 3 allowed no drop; the inflow test showed the score moves by
+  about 0.0001 from noise in the ranking, so a strict zero would block on rounding).
+- sep2023 and aug2021 stay report-only. A loss there is explained in the result, as §5 expects for sep2023.
+- With S1–S4 met and §4's bars 1–2 not met, the result says plainly that the gain is too small to tell from chance on 98 sites. It goes
+  live because it is a physics correction that loses nothing, not because the gain is proven.
+
+Why this is still a fair test: S2 is stricter than §4 condition 4 (no storm may lose any site), and S3 is stricter than §4 condition 5.
+The cost, stated now: each change adopted on the held-out 23 makes those storms a little less "unseen". So the new storms from the
+13 Dec storm search are kept as a separate final set that no adoption decision uses until it is opened once.
