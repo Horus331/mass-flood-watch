@@ -70825,7 +70825,7 @@
    "finished": "2026-12-13T05:56:59Z"
   },
   "fcd3_forecast_d3_2026121306": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2778874",
    "kind": "forecast_d3",
    "env": {
@@ -70848,12 +70848,13 @@
    "at": "2026-12-13T07:58:03Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 8,
-    "done": 7,
+    "done": 8,
     "failed": 0,
     "elapsed": "00:37:03"
-   }
+   },
+   "finished": "2026-12-13T09:59:33Z"
   },
   "fcd3_forecast_d3_2026121306_post": {
    "status": "running",
@@ -70884,10 +70885,158 @@
     "tasks": 8,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:43:40"
+    "elapsed": "01:14:01"
    }
+  },
+  "fastmap_L1": {
+   "status": "submitted",
+   "slurm_id": "2778958",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "fastmap",
+    "BOXES": "L1",
+    "STORM": "sep2023",
+    "NAMES": "fg_sep2023_20m,fg_L1_1m_bld3",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00",
+    "mem": "64G"
+   },
+   "after": [],
+   "at": "2026-12-13T09:59:33Z",
+   "error": null
+  },
+  "fastmap_L2": {
+   "status": "submitted",
+   "slurm_id": "2778959",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "fastmap",
+    "BOXES": "L2",
+    "STORM": "sep2023",
+    "NAMES": "fg_sep2023_20m,fg_L2_1m_bld3",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00",
+    "mem": "64G"
+   },
+   "after": [],
+   "at": "2026-12-13T09:59:33Z",
+   "error": null
+  },
+  "fastmap_W1": {
+   "status": "submitted",
+   "slurm_id": "2778960",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "fastmap",
+    "BOXES": "W1",
+    "STORM": "aug2021",
+    "NAMES": "fg_aug2021_20m,fg_W1_1m_bld3",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00",
+    "mem": "64G"
+   },
+   "after": [],
+   "at": "2026-12-13T09:59:33Z",
+   "error": null
+  },
+  "fastmap_M1": {
+   "status": "submitted",
+   "slurm_id": "2778961",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "fastmap",
+    "BOXES": "M1",
+    "STORM": "aug2023b",
+    "NAMES": "fg_aug2023b_20m,fg_M1_1m_bld3",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00",
+    "mem": "64G"
+   },
+   "after": [],
+   "at": "2026-12-13T09:59:33Z",
+   "error": null
+  },
+  "sw1_solve": {
+   "status": "submitted",
+   "slurm_id": "2778962",
+   "kind": "run_plan_display",
+   "env": {
+    "PLAN": "proto/turing/plans/statewide_v1.json",
+    "PIN": "68ebde8a8fc84ab4c05c82508d13b5f85536e86f",
+    "IDXS": "0-4",
+    "PER": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-4%2",
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "06:00:00",
+    "mem": "160G",
+    "exclude": "gpu-4-11,compute-3-01"
+   },
+   "after": [],
+   "at": "2026-12-13T09:59:33Z",
+   "error": null
+  },
+  "sw1_post": {
+   "status": "submitted",
+   "slurm_id": "2778963",
+   "kind": "run_plan_display",
+   "env": {
+    "PLAN": "proto/turing/plans/statewide_v1.json",
+    "PIN": "68ebde8a8fc84ab4c05c82508d13b5f85536e86f",
+    "IDXS": "0-4",
+    "PER": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "array": "0-4%2",
+    "partition": "short",
+    "time": "08:00:00",
+    "mem": "240G",
+    "exclude": "gpu-4-11,compute-3-01"
+   },
+   "after": [
+    "sw1_solve"
+   ],
+   "at": "2026-12-13T09:59:33Z",
+   "error": null
+  },
+  "noonset_check_1": {
+   "status": "submitted",
+   "slurm_id": "2778964",
+   "kind": "site_readout",
+   "env": {
+    "NAMES": "noonset_2026121300,noonset_2026121306,noonset_2026121218,noonset_2026121212",
+    "SCRIPT": "noonset_check"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-13T09:59:33Z",
+   "error": null
   }
  },
- "updated": "2026-12-13T09:29:13Z",
+ "updated": "2026-12-13T09:59:33Z",
  "paused": false
 }
