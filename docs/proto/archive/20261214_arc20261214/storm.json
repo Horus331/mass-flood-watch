@@ -1,0 +1,100 @@
+{
+ "id": "arc20261214",
+ "folder": "20261214_arc20261214",
+ "created": "2026-12-13T10:21Z",
+ "evidence": {
+  "start": "2026-12-15T00:00Z",
+  "end": "2026-12-15T06:00Z"
+ },
+ "cycles": [
+  {
+   "cycle": "2026-12-13T06:00Z",
+   "gate": true,
+   "forced": false,
+   "towns_over": [
+    "Sturbridge",
+    "Southbridge",
+    "Charlton",
+    "Dudley",
+    "Spencer"
+   ],
+   "alerts": [],
+   "reports": [],
+   "state": "run",
+   "likely_closed": 0,
+   "possible": 0,
+   "forecast_boxes": [
+    [
+     137000,
+     856000,
+     157000,
+     876000
+    ],
+    [
+     152000,
+     863000,
+     172000,
+     883000
+    ]
+   ],
+   "n_members": 8,
+   "dir": "forecast/2026121306"
+  }
+ ],
+ "boxes": [
+  {
+   "box": [
+    137000,
+    856000,
+    157000,
+    876000
+   ],
+   "source": "gate 2026-12-13T06Z",
+   "towns": [
+    "Charlton",
+    "Southbridge",
+    "Sturbridge"
+   ],
+   "id": "b1"
+  },
+  {
+   "box": [
+    152000,
+    863000,
+    172000,
+    883000
+   ],
+   "source": "gate 2026-12-13T06Z",
+   "towns": [
+    "Auburn",
+    "Brookfield",
+    "Charlton",
+    "Dudley",
+    "East Brookfield",
+    "Oxford",
+    "Southbridge",
+    "Spencer",
+    "Sturbridge",
+    "Webster"
+   ],
+   "id": "b2"
+  }
+ ],
+ "radar": {
+  "status": "pending",
+  "attempts": 0,
+  "boxes": {}
+ },
+ "labels": {
+  "collected_at": null,
+  "checks": 0,
+  "counts": {},
+  "stormevents_found": false
+ },
+ "verify": null,
+ "window": {
+  "t0": "2026-12-14T18:00Z",
+  "hours": 24
+ },
+ "updated": "2026-12-13T10:21Z"
+}
