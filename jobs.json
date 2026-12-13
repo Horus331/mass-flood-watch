@@ -48385,6 +48385,18 @@
     "mem": "240G",
     "exclude": "gpu-4-11,compute-3-01"
    }
+  },
+  {
+   "id": "noonset_check_1",
+   "kind": "site_readout",
+   "env": {
+    "NAMES": "noonset_2026121300,noonset_2026121306,noonset_2026121218,noonset_2026121212",
+    "SCRIPT": "noonset_check"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   }
   }
  ],
  "cancel": [
