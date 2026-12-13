@@ -70885,11 +70885,11 @@
     "tasks": 8,
     "done": 0,
     "failed": 0,
-    "elapsed": "01:14:01"
+    "elapsed": "01:44:09"
    }
   },
   "fastmap_L1": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2778958",
    "kind": "finegrid",
    "env": {
@@ -70907,10 +70907,18 @@
    },
    "after": [],
    "at": "2026-12-13T09:59:33Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:56"
+   },
+   "finished": "2026-12-13T10:29:41Z"
   },
   "fastmap_L2": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2778959",
    "kind": "finegrid",
    "env": {
@@ -70928,10 +70936,18 @@
    },
    "after": [],
    "at": "2026-12-13T09:59:33Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:57"
+   },
+   "finished": "2026-12-13T10:29:41Z"
   },
   "fastmap_W1": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2778960",
    "kind": "finegrid",
    "env": {
@@ -70949,10 +70965,18 @@
    },
    "after": [],
    "at": "2026-12-13T09:59:33Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:32"
+   },
+   "finished": "2026-12-13T10:29:41Z"
   },
   "fastmap_M1": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2778961",
    "kind": "finegrid",
    "env": {
@@ -70970,10 +70994,18 @@
    },
    "after": [],
    "at": "2026-12-13T09:59:33Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:54"
+   },
+   "finished": "2026-12-13T10:29:41Z"
   },
   "sw1_solve": {
-   "status": "submitted",
+   "status": "cancelled",
    "slurm_id": "2778962",
    "kind": "run_plan_display",
    "env": {
@@ -70994,10 +71026,21 @@
    },
    "after": [],
    "at": "2026-12-13T09:59:33Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 5,
+    "done": 1,
+    "failed": 1,
+    "elapsed": "00:26:51"
+   },
+   "finished": "2026-12-13T10:29:41Z",
+   "why": [
+    "cancelled through jobs.json \"cancel\""
+   ]
   },
   "sw1_post": {
-   "status": "submitted",
+   "status": "cancelled",
    "slurm_id": "2778963",
    "kind": "run_plan_display",
    "env": {
@@ -71018,10 +71061,21 @@
     "sw1_solve"
    ],
    "at": "2026-12-13T09:59:33Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   },
+   "finished": "2026-12-13T10:29:41Z",
+   "why": [
+    "cancelled through jobs.json \"cancel\""
+   ]
   },
   "noonset_check_1": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2778964",
    "kind": "site_readout",
    "env": {
@@ -71034,9 +71088,17 @@
    },
    "after": [],
    "at": "2026-12-13T09:59:33Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:25"
+   },
+   "finished": "2026-12-13T10:29:41Z"
   }
  },
- "updated": "2026-12-13T09:59:33Z",
+ "updated": "2026-12-13T10:29:41Z",
  "paused": false
 }

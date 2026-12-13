@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-13T09:59:33Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-13T10:29:41Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1867,10 +1867,10 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | inf2_diag1 | diag | completed | 2778712 | 1 / 0 | 2026-12-13T05:26:42Z | 2026-12-13T05:56:59Z |  |
 | fcd3_forecast_d3_2026121306 | forecast_d3 | completed | 2778874 | 8 / 0 | 2026-12-13T07:58:03Z | 2026-12-13T09:59:33Z |  |
 | fcd3_forecast_d3_2026121306_post | forecast_d3 | running | 2778875 | 0 / 0 | 2026-12-13T07:58:03Z |  |  |
-| fastmap_L1 | finegrid | submitted | 2778958 |  /  | 2026-12-13T09:59:33Z |  |  |
-| fastmap_L2 | finegrid | submitted | 2778959 |  /  | 2026-12-13T09:59:33Z |  |  |
-| fastmap_W1 | finegrid | submitted | 2778960 |  /  | 2026-12-13T09:59:33Z |  |  |
-| fastmap_M1 | finegrid | submitted | 2778961 |  /  | 2026-12-13T09:59:33Z |  |  |
-| sw1_solve | run_plan_display | submitted | 2778962 |  /  | 2026-12-13T09:59:33Z |  |  |
-| sw1_post | run_plan_display | submitted | 2778963 |  /  | 2026-12-13T09:59:33Z |  |  |
-| noonset_check_1 | site_readout | submitted | 2778964 |  /  | 2026-12-13T09:59:33Z |  |  |
+| fastmap_L1 | finegrid | completed | 2778958 | 1 / 0 | 2026-12-13T09:59:33Z | 2026-12-13T10:29:41Z |  |
+| fastmap_L2 | finegrid | completed | 2778959 | 1 / 0 | 2026-12-13T09:59:33Z | 2026-12-13T10:29:41Z |  |
+| fastmap_W1 | finegrid | completed | 2778960 | 1 / 0 | 2026-12-13T09:59:33Z | 2026-12-13T10:29:41Z |  |
+| fastmap_M1 | finegrid | completed | 2778961 | 1 / 0 | 2026-12-13T09:59:33Z | 2026-12-13T10:29:41Z |  |
+| sw1_solve | run_plan_display | cancelled | 2778962 | 1 / 1 | 2026-12-13T09:59:33Z | 2026-12-13T10:29:41Z | cancelled through jobs.json "cancel" |
+| sw1_post | run_plan_display | cancelled | 2778963 | 0 / 0 | 2026-12-13T09:59:33Z | 2026-12-13T10:29:41Z | cancelled through jobs.json "cancel" |
+| noonset_check_1 | site_readout | completed | 2778964 | 1 / 0 | 2026-12-13T09:59:33Z | 2026-12-13T10:29:41Z |  |
