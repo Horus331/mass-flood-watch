@@ -74,3 +74,12 @@ G2 or G4; the value is in seeing where soak-in shape matters.
 - One soak-in parameter set, no calibration; a later round could fit the K factor leave-one-storm-out on gauges, as T4 did for the curve number.
 - Run-on from roofs and pavement onto lawns is not soaked in (the solver has no spatial soak-in).
 - No recovery between bursts; starting wetness is fixed. SMAP L4 wetness (`docs/proto/obs/smap`) covers 9 storms only and is not used here.
+
+## 8. Process
+
+- Pin `677202dbe9e3f60682c9c38ed7bba013ac5bceb7`. Queue (`turing-queue`): `ga1_runs` (array 0-27, after `cv1_runs`), `ga1_collect`, `ga1_diag1`.
+- Smoke test before queuing (Actions `parity_test.yml`, run 49103491489, `docs/proto/runoff/ga_smoke/`): sep2023 (development), 8 km box,
+  12 h. The option loads and runs end to end: unpaved K mean 33.5 mm/h (median 18.0, 3 % from the HSG fallback), suction mean 104 mm,
+  Δθ mean 0.138, shallow water table on 42 % of cells; 26 % of the rain kept as excess (the deployed loss keeps 24 % on the full
+  sep2023 box). Not scored: development storm, sub-box.
+- Verdict by `python proto/runoff/ga_eval.py` into `RESULT_GA1.md`, whatever it is.
