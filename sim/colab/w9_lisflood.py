@@ -4,7 +4,7 @@
     python w9_lisflood.py --selftest            (offline: checks the input writers on a tiny synthetic grid)
 
 env: HF_TOKEN, RUN_DIR, GIT_SHA, BOX 'x0,y0,x1,y1' (EPSG:26986), RES (m, multiple of 10), STORM (default sep2023), T0, HOURS,
-     LF_LOSS none|fc|cn|cn_dcia (default none; LF_CN_AMC I|II|III|auto|nwm (nwm: NWM SOILSAT_TOP -> continuous CN, lf_nwm_soil.py), LF_CN_FROZEN 1 (what-if: frozen ground = paved CN everywhere), LF_XINGS_BLOCKED 1 (what-if: culverts pass no water; LF_XING_BLOCK_M) (default II; auto = class from 5-day MRMS rain, lf_antecedent.py); cn_dcia: LF_DCIA sutherland|sutherland_high|<fraction of TIA>, LF_DCIA_IA mm, see cn_dcia_excess), LF_CHAN vol|none (default vol), LF_BASEFLOW 1|0, LF_ZENODO (record id override),
+     LF_LOSS none|fc|cn|cn_dcia|ga (default none; ga: Green-Ampt on the unpaved share from SSURGO, LF_INFIL_MMH=0, lf_greenampt.py; LF_CN_AMC I|II|III|auto|nwm (nwm: NWM SOILSAT_TOP -> continuous CN, lf_nwm_soil.py), LF_CN_FROZEN 1 (what-if: frozen ground = paved CN everywhere), LF_XINGS_BLOCKED 1 (what-if: culverts pass no water; LF_XING_BLOCK_M) (default II; auto = class from 5-day MRMS rain, lf_antecedent.py); cn_dcia: LF_DCIA sutherland|sutherland_high|<fraction of TIA>, LF_DCIA_IA mm, see cn_dcia_excess), LF_CHAN vol|none (default vol), LF_BASEFLOW 1|0, LF_ZENODO (record id override),
      LF_INFIL_MMH (constant infiltration mm/h, default 4) + LF_INFIL_MODE solver|rain (default solver = the solver's keyword, CPU only;
      rain = out of the hourly rain excess, identical on CPU and GPU; docs/proto/parity/PARITY.md),
      LF_PARITY 1 (= LF_INFIL_MODE rain + LF_INIT_TSTEP 1: the same physics and time step on the CPU and CUDA builds),
@@ -1503,6 +1503,25 @@ def build_inputs(BOX, RES, S, TOK):
         CNP_D = np.array([77.0, 36.0, 60.0, 73.0, 79.0], np.float32)[grp]      # same pervious CN table as LF_LOSS=cn
         log(f"LF_LOSS=cn_dcia: DCIA {os.environ.get('LF_DCIA', 'sutherland')}, impervious depression storage {os.environ.get('LF_DCIA_IA', '2')} mm, "
             f"AMC {os.environ.get('LF_CN_AMC', 'II')}, pervious CN x {os.environ.get('LF_CN_SCALE', '1')}")
+    # ---- begin LF_LOSS=ga (opt-in; Green-Ampt soak-in on the unpaved share from SSURGO, sim/colab/lf_greenampt.py,
+    #      docs/proto/runoff/PREREG_GA1.md). Not entered unless LF_LOSS=ga: the default path is unchanged. ----
+    GA = None
+    if os.environ.get('LF_LOSS', 'none') == 'ga':
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import lf_greenampt
+        if float(os.environ.get('LF_INFIL_MMH', '4')) != 0: raise SystemExit('LF_LOSS=ga replaces the constant soak-in: set LF_INFIL_MMH=0')
+        SO = hf_grid('soils30/soils30.npz', 'soils30/soils30_meta.json', ['hydgrp', 'wtd'])
+        GM = json.load(open(hf_hub_download(REPO, 'data/soils_ga/ga_params.json', repo_type='dataset', token=TOK)))
+        MK = np.load(hf_hub_download(REPO, 'data/soils_ga/mukey30_d3.npz', repo_type='dataset', token=TOK))['mukey']
+        gx0, gy0, gx1, gy1 = GM['box']; gres = GM['res_m']
+        if not (x0 >= gx0 - 1 and y0 >= gy0 - 1 and x1 <= gx1 + 1 and y1 <= gy1 + 1): raise SystemExit('LF_LOSS=ga: run box outside the SSURGO grid (District 3 only)')
+        rr_ = np.clip(((gy1 - (y1 - (np.arange(ny) + 0.5) * RES)) / gres).astype(int), 0, MK.shape[0] - 1)
+        cc_ = np.clip(((x0 + (np.arange(nx) + 0.5) * RES - gx0) / gres).astype(int), 0, MK.shape[1] - 1)
+        Kg_, Pg_, Dg_, gst_ = lf_greenampt.params_grid(MK[rr_][:, cc_], GM['params'], SO['hydgrp'], SO['wtd'],
+                                                       float(os.environ.get('LF_GA_KFACTOR', '0.5')), float(os.environ.get('LF_GA_SE0', '0.5')))
+        GA = (Kg_, Pg_, Dg_); os.environ['LF_GA_RESOLVED'] = json.dumps(gst_)
+        log(f'LF_LOSS=ga: unpaved K mean {gst_["k_mean"]:.1f} mm/h (median {gst_["k_median"]:.1f}, {100 * gst_["k_fallback_share"]:.0f}% from HSG), '
+            f'suction mean {gst_["psi_mean"]:.0f} mm, dtheta mean {gst_["dtheta_mean"]:.3f}, shallow water table {100 * gst_["shallow_wt_share"]:.0f}%')
+    # ---- end LF_LOSS=ga ----
     # MRMS hourly (w4 mrms_hour): AWS Pass2 by default, IEM mtarchive (Pass2 / GaugeCorr_QPE_01H) before Oct 2020 or when AWS lacks the hour
     gp = f'{WORK}/q_{PRIV}.grib2'; PRODUCTS = {}
     def mrms_hour(ts):
@@ -1585,6 +1604,10 @@ def build_inputs(BOX, RES, S, TOK):
         Q = np.where(P > Ia, (P - Ia) ** 2 / np.maximum(P - Ia + Sx, 1e-6), 0.0)
         RAIN = np.diff(np.concatenate([np.zeros_like(Q[:1]), Q]), axis=0).astype(np.float32)
         log(f'effective rain (CN) mean {RAIN.sum(0).mean():.0f} mm of {RAIN_OBS.sum(0).mean():.0f} mm ({100 * RAIN.sum() / max(RAIN_OBS.sum(), 1):.0f}%)')
+    if GA is not None:     # LF_LOSS=ga (opt-in block above)
+        RAIN, gst2_ = lf_greenampt.excess(RAIN, IMP, water, *GA, ia_imp=float(os.environ.get('LF_GA_IA', '2')))
+        log(f"effective rain (Green-Ampt) mean {RAIN.sum(0).mean():.0f} mm of {RAIN_OBS.sum(0).mean():.0f} mm ({100 * (gst2_['kept_share'] or 0):.0f}% kept), "
+            f"unpaved soak-in mean {gst2_['soaked_mean_mm']} mm")
     if CNP_D is not None:
         RAIN, dst_ = cn_dcia_excess(RAIN, IMP, CNP_D, water, float(os.environ.get('LF_CN_SCALE', '1')), os.environ.get('LF_CN_AMC', 'II'),
                                     float(os.environ.get('LF_DCIA_IA', '2')), os.environ.get('LF_DCIA', 'sutherland'))
@@ -2296,7 +2319,8 @@ def selftest():
     import lf_subhourly; ok += ['lf_subhourly: ' + o for o in lf_subhourly.selftest(sys.modules[__name__])]
     import lf_raingauge; ok += lf_raingauge.selftest()
     import lf_antecedent; ok += lf_antecedent.selftest()
-    import lf_nwm_soil; ok += lf_nwm_soil.selftest()     # LF_CN_AMC=nwm (docs/proto/runoff/NWM_AMC_PREREG.md)
+    import lf_nwm_soil; ok += lf_nwm_soil.selftest()
+    import lf_greenampt; ok += lf_greenampt.selftest()     # LF_LOSS=ga (docs/proto/runoff/PREREG_GA1.md)     # LF_CN_AMC=nwm (docs/proto/runoff/NWM_AMC_PREREG.md)
     for o in ok: print('ok  ', o)
     print(f'SELFTEST PASSED ({len(ok)} checks)')
 
