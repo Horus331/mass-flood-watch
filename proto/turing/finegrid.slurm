@@ -52,6 +52,12 @@ case "${STEP:-}" in
       python proto/finegrid_nest.py sinkcheck --box $B --storm $STORM --cpu ${NAMES%%,*} --gpu ${NAMES##*,} --out results/finegrid/${B}_sinkcheck.json
     done
     PUBLISH_SLIM=1 bash proto/turing/publish.sh finegrid || true ;;
+  fastmap)   # docs/proto/statewide/PREREG_FASTMAP.md: NAMES=<20 m parent>,<1 m buildings run>, one box at a time
+    [[ "${NAMES:-}" =~ ^[A-Za-z0-9_]+,[A-Za-z0-9_]+$ ]] || { echo "NAMES: <20 m parent>,<1 m buildings run>"; exit 2; }
+    for B in ${BOXES//,/ }; do
+      python proto/fastmap.py check --box $B --storm $STORM --parent ${NAMES%%,*} --truth ${NAMES##*,} --out results/finegrid/${B}_fastmap.json || true
+    done
+    PUBLISH_SLIM=1 bash proto/turing/publish.sh finegrid || true ;;
   bldcheck)  # P1.3 checks (PREREG_P13_BUILDINGS.md section 4): NAMES=<reference run>,<buildings run>, one box at a time
     [[ "${NAMES:-}" =~ ^[A-Za-z0-9_]+,[A-Za-z0-9_]+$ ]] || { echo "NAMES: <reference run>,<buildings run>"; exit 2; }
     for B in ${BOXES//,/ }; do
@@ -155,5 +161,5 @@ case "${STEP:-}" in
     D=envcheck${TAG:+_$TAG}; mkdir -p results/$D
     python proto/envcheck.py --out results/$D/turing.json | tail -5 || true
     bash proto/turing/publish.sh $D || true ;;
-  *) echo "STEP must be inflows, readout, depthobs, diag05, sinkcheck, bldcheck, blddiag, p2check, raincheck, shot, replay, winexport segsplit2, segdiff, cascadev2, envcheck or stretches"; exit 2 ;;
+  *) echo "STEP must be inflows, readout, fastmap, depthobs, diag05, sinkcheck, bldcheck, blddiag, p2check, raincheck, shot, replay, winexport segsplit2, segdiff, cascadev2, envcheck or stretches"; exit 2 ;;
 esac
