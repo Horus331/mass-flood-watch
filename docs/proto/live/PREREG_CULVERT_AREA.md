@@ -32,3 +32,10 @@ If either check fails, the result says so and the live rules stay as they are.
 **Note (13 Dec, before any number was seen).** The first run spent over an hour on per-reach NLDI calls and was stopped. The same
 NHDPlus v2 values (TotDASqKM, AreaSqKM) are now read first from the USGS network-flowline service for the whole box, then EPA WATERS,
 then NLDI. The method and the checks are unchanged.
+
+**Note 2 (13 Dec, after check (a) was seen, before any reach area was).** No service gave the NHDPlus v2 area values from the runner
+(NLDI characteristics answer 404, the flowline service returned nothing). The reach areas now come from the same flow grid as the
+culvert areas: `TOT` = the largest snapped area along the reach's NHDPlus v2 flowline (from NLDI), `UP` = the snapped area 5 % of the
+way down from its upper end, `CAT = TOT − UP`. A reach whose flowline touches the grid edge makes its culverts `unknown`. Using one
+grid for both sides of the ratio removes the bias between the lidar and the 1:100k map. Check (a) used only the culvert areas and is
+not affected; check (b) and the classes are as pre-registered.
