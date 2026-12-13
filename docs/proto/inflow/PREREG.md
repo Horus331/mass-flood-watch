@@ -64,3 +64,6 @@ and held-out) are re-made at the new pin as plan `inflow_v2` with the same storm
 scored against the same base runs: results go to docs/proto/inflow/inflow_v2, and `proto/inflow_join.py` copies the 25 base runs
 (inflow_v1) and the 25 inflow runs (inflow_v2) into docs/proto/inflow/scored, which the decision command then reads
 (`python proto/inlets_eval.py --dir docs/proto/inflow/scored`).
+- Addendum 13 Dec 2026 ~02:20 UTC (still before any held-out inflow run): the inputs are made one storm per Actions job. Drainage areas of the
+  candidate gauges come from the WaterServices site service (many gauges per request); the OGC bbox query paged through thousands of
+  locations and used up the repository's shared USGS key quota, so the prep jobs no longer use the key. Same donor rule, same settings.

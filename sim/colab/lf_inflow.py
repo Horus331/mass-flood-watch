@@ -193,12 +193,42 @@ def site_areas(pts, log=print, pad=0.02):
     try:
         sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'proto')); import usgs_api as U
     except ImportError: return None
+    out = legacy_areas(list(pts), log)            # one request per 100 gauges (13 Dec 2026: the OGC bbox query pages through thousands
+    if out is not None: return out                # of locations and used up the shared hourly key quota)
     lo = [p[0] for p in pts.values()]; la = [p[1] for p in pts.values()]
     try: M = U.ogc_sites_meta(bbox=(min(lo) - pad, min(la) - pad, max(lo) + pad, max(la) + pad))
     except Exception as ex: log(f'  OGC monitoring-locations bbox: {repr(ex)[:100]}'); return None
     if not M: log('  OGC monitoring-locations bbox: nothing; one request per gauge instead'); return None
     out = {s: M[s]['drain_mi2'] * 2.58999 for s in pts if s in M and M[s].get('drain_mi2')}
     log(f'inflow: drainage areas for {len(out)} of {len(pts)} candidate gauges from one bbox query ({len(M)} locations)')
+    return out
+
+
+def legacy_areas(sites, log=print, chunk=100):
+    """{site: drainage km2} from the WaterServices site service (rdb, siteOutput=expanded), many sites per request.  None if it failed."""
+    import requests
+    out = {}
+    for i in range(0, len(sites), chunk):
+        ids = sites[i:i + chunk]; txt = None
+        for k in range(4):
+            try:
+                r = requests.get('https://waterservices.usgs.gov/nwis/site/', params=dict(format='rdb', sites=','.join(ids), siteOutput='expanded',
+                                 siteStatus='all'), timeout=120)
+                if r.status_code == 200: txt = r.text; break
+                if r.status_code == 404: txt = ''; break         # none of these sites known
+                log(f'  site service HTTP {r.status_code}, retry')
+            except Exception as ex: log(f'  site service: {type(ex).__name__}, retry')
+            time.sleep(10 * (k + 1))
+        if txt is None: return None
+        L = [l for l in txt.splitlines() if l and not l.startswith('#')]
+        if len(L) < 2: continue
+        H = L[0].split('\t')
+        for row in L[2:]:
+            d = dict(zip(H, row.split('\t')))
+            try:
+                if d.get('drain_area_va'): out[d['site_no']] = float(d['drain_area_va']) * 2.58999
+            except ValueError: pass
+    log(f'inflow: drainage areas for {len(out)} of {len(sites)} candidate gauges from the site service')
     return out
 
 
