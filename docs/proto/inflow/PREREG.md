@@ -67,3 +67,6 @@ scored against the same base runs: results go to docs/proto/inflow/inflow_v2, an
 - Addendum 13 Dec 2026 ~02:20 UTC (still before any held-out inflow run): the inputs are made one storm per Actions job. Drainage areas of the
   candidate gauges come from the WaterServices site service (many gauges per request); the OGC bbox query paged through thousands of
   locations and used up the repository's shared USGS key quota, so the prep jobs no longer use the key. Same donor rule, same settings.
+- Addendum 13 Dec 2026 ~03:00 UTC (before any held-out inflow run): candidate gauges' discharge is fetched in batches (OGC 10 per request,
+  then one WaterServices request for the rest), because the old service answered one-at-a-time requests slowly (HTTP 503). Same values,
+  same donor rule.

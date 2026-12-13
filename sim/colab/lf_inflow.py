@@ -232,6 +232,30 @@ def legacy_areas(sites, log=print, chunk=100):
     return out
 
 
+def prefetch(sites, qcache, areas, t0, t1, log=print):
+    """Discharge for many candidate gauges at once (OGC 'continuous', 10 gauges per request; those with nothing there from one
+    WaterServices request), into qcache as gauge_series would one at a time.  Gauges it can't settle are left for gauge_series."""
+    if not sites: return
+    import sys, pandas as pd
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'proto')); import usgs_api as U
+    def ser(rows): t, v = zip(*rows); return pd.Series(np.array(v) * CFS, index=pd.to_datetime(list(t), utc=True)).sort_index()
+    try: S = U.ogc_series(sites, ('00060',), t0, t1)
+    except Exception as ex: log(f'  OGC batch: {repr(ex)[:100]}'); S = None
+    if S is None: return
+    rest = []
+    for s in sites:
+        if S.get((s, '00060')): qcache[s] = (ser(S[(s, '00060')]), areas.get(s))
+        else: rest.append(s)
+    if rest and os.environ.get('USGS_SOURCE', 'auto').lower() != 'ogc':
+        try: G, used = U.iv(sites=rest, start=t0, end=t1, params=('00060',), source='legacy', meta=False)
+        except Exception as ex: log(f'  legacy batch: {repr(ex)[:100]}'); return
+        if used == 'none': return                       # the service failed: leave these to one-at-a-time
+        for s in rest:
+            rows = ((G.get(s) or {}).get('series') or {}).get('00060')
+            qcache[s] = (ser(rows) if rows else None, areas.get(s))
+    log(f'  discharge for {len(sites)} candidate gauges in batches: {sum(1 for s in sites if s in qcache and qcache[s][0] is not None)} with data')
+
+
 def gauge_series(site, t0, t1):
     """15-min discharge (UTC pandas Series, m3/s) from the OGC API 'continuous' (one request), legacy fallback through usgs_api.iv."""
     import sys
@@ -419,6 +443,7 @@ def build_inflows(BOX, RES, Z, chan, t0, hours, gauges, log=print, env=os.enviro
             L = [sid for nv, sid in cand if nv == nav and not (donor_mode == 'external' and sid in scored)]
             if nav == 'UT' and areas is not None:      # largest known area first; gauges with no area can never be chosen
                 L = sorted((s for s in dict.fromkeys(L) if areas.get(s)), key=lambda s: -areas[s])
+            if areas is not None: prefetch([x for x in L if x not in qcache and areas.get(x)][:40], qcache, areas, T0, T1, log)   # batched, same values
             for sid in L:
                 q, a = q_of(sid)
                 if q is None or not a or len(q) < 8: continue
