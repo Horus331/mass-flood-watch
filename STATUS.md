@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-13T00:23:15Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-13T00:53:39Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1829,7 +1829,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | colds2v2_dec2020cold_cpu | run_storm | failed | 2776917 | 0 / 1 | 2026-12-12T19:20:58Z | 2026-12-12T19:51:06Z | log: logs/colds2v2_dec2020cold_cpu.txt |
 | colds3v2_dec2020cold_cpu | run_storm | failed | 2776918 | 0 / 1 | 2026-12-12T19:20:58Z | 2026-12-12T19:51:06Z | log: logs/colds3v2_dec2020cold_cpu.txt |
 | fcd3_forecast_d3_2026121218 | forecast_d3 | completed | 2777033 | 8 / 0 | 2026-12-12T19:51:07Z | 2026-12-12T23:22:41Z |  |
-| fcd3_forecast_d3_2026121218_post | forecast_d3 | running | 2777034 | 3 / 0 | 2026-12-12T19:51:07Z |  |  |
+| fcd3_forecast_d3_2026121218_post | forecast_d3 | running | 2777034 | 7 / 0 | 2026-12-12T19:51:07Z |  |  |
 | colds0v2_oct2017cold_cpu2 | run_storm | completed | 2777240 | 1 / 0 | 2026-12-12T20:21:12Z | 2026-12-12T20:51:24Z |  |
 | colds1v2_oct2017cold_cpu2 | run_storm | completed | 2777241 | 1 / 0 | 2026-12-12T20:21:12Z | 2026-12-12T20:51:24Z |  |
 | colds2v2_oct2017cold_cpu2 | run_storm | completed | 2777242 | 1 / 0 | 2026-12-12T20:21:12Z | 2026-12-12T20:51:24Z |  |
@@ -1859,4 +1859,4 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | inf1_smoke_collect | collect_scores | cancelled | 2777497 | 0 / 0 | 2026-12-12T21:21:43Z | 2026-12-12T23:22:41Z | cancelled through jobs.json "cancel" |
 | inf1_diag1 | diag | completed | 2777826 | 1 / 0 | 2026-12-12T22:52:24Z | 2026-12-12T23:22:41Z |  |
 | inf1_base_collect | collect_scores | completed | 2777989 | 1 / 0 | 2026-12-12T23:22:42Z | 2026-12-12T23:52:58Z |  |
-| inf1_base_collect2 | collect_scores | submitted | 2778121 |  /  | 2026-12-13T00:23:15Z |  |  |
+| inf1_base_collect2 | collect_scores | completed | 2778121 | 1 / 0 | 2026-12-13T00:23:15Z | 2026-12-13T00:53:39Z |  |

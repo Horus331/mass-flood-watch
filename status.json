@@ -69433,9 +69433,9 @@
    "slurm": {
     "state": "RUNNING",
     "tasks": 8,
-    "done": 3,
+    "done": 7,
     "failed": 0,
-    "elapsed": "01:47:48"
+    "elapsed": "01:55:12"
    }
   },
   "colds0v2_oct2017cold_cpu2": {
@@ -70658,7 +70658,7 @@
    "finished": "2026-12-12T23:52:58Z"
   },
   "inf1_base_collect2": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2778121",
    "kind": "collect_scores",
    "env": {
@@ -70671,9 +70671,17 @@
    },
    "after": [],
    "at": "2026-12-13T00:23:15Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:08"
+   },
+   "finished": "2026-12-13T00:53:39Z"
   }
  },
- "updated": "2026-12-13T00:23:15Z",
+ "updated": "2026-12-13T00:53:39Z",
  "paused": false
 }
