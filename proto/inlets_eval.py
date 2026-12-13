@@ -18,7 +18,7 @@ DIR = os.path.join(ROOT, 'docs', 'proto', 'drains', 'inlets_v1')
 NAME = re.compile(r'^inl1_(?P<cat>(?P<storm>[a-z]{3}20\d\d[a-z]?)_[a-z]+_20m)_(?P<arm>base|inlets|inlets_clog0|inlets_clog065)$')
 HELD = SV.HELDOUT + SV.NEW16
 CALIB = 'sep2023'
-ALIAS = {'c2v1': 'c2', 'inf1': 'inflow'}    # run prefix -> candidate arm name, read as 'inlets' (docs/proto/drains/PREREG_C2_ROADS.md; inf1: docs/proto/inflow/PREREG.md)
+ALIAS = {'c2v1': 'c2', 'inf1': 'inflow', 'cv1': 'sized'}    # run prefix -> candidate arm name, read as 'inlets' (docs/proto/drains/PREREG_C2_ROADS.md; inf1: docs/proto/inflow/PREREG.md; cv1: docs/proto/culverts/PREREG_SIZED.md)
 PROP_RATIO = 0.8        # failure-mode flag (pre-registered): sites lost at the rule >= 0.8 x the share of flagged segments removed
 
 

@@ -9,8 +9,13 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
 ## Model
 - Frozen-ground backtest: done 12 Dec, not adopted (docs/proto/coldseason/RESULT.md). Frozen arm stays opt-in; needs 3 frozen storms
   with radar rain (2015 onward) and gauges to be judged.
-- River inflow at the box edge in District 3 (IMPROVE_20 item 9, LF_INFLOW, only tried in Vermont): winter replays show gauged rivers
-  barely rise because the boxes take no upstream flow. Needs its own pre-registration. Next for the thread.
+- River inflow at the box edge: done 13 Dec, not adopted (docs/proto/inflow/RESULT.md).
+- Model gaps, order set 13 Dec (Mo: "you decide what's priority"), all District 3, each with a held-out test written first:
+  1. Culverts sized to the surveyed barrel (LF_BREACH_SIZED): docs/proto/culverts/PREREG_SIZED.md, runs cv1_* queued 13 Dec. Thread.
+  2. Calibration across several storms (Mo asked 13 Dec why only Sept 2023): leave-one-storm-out or k-fold over the development storms,
+     with a final test set kept untouched. RESULT_XV2 already shows the sep2023 fit leans on misplaced culverts. Pre-register first.
+  3. Starting ground wetness from NASA SMAP L4 (docs/proto/obs/smap, fetched, unused) in place of fixed AMC II.
+  4. Storm pipes with outfall return and clogging, Fitchburg first (NETWORK_*.md); fix the SWMM mass balance under a new amendment first.
 - Culvert drainage-area ratio: compare each culvert's drainage area with the matched NHDPlus reach's TOT_BASIN_AREA (better than the
   12 Dec low-flow / side-stream checks). Unclaimed.
 - RDI recompute with split v2 on Turing.
