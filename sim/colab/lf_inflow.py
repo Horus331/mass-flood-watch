@@ -429,7 +429,7 @@ def from_prep(P, BOX, RES, Z, chan, log=print):
     return dict(report=rep, bci_lines=bci, bdy=bdy_text(series) if series else None, n=len(series))
 
 
-def prep(plan, outdir, log=print):
+def prep(plan, outdir, log=print, only=None):
     """--prep: for every inflow task of a run plan, the web part of build_inflows (entries, comids, donors, hydrographs) -> <outdir>/<storm>.json."""
     import sys
     root = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -444,6 +444,7 @@ def prep(plan, outdir, log=print):
         E = dict(P.get('common', {}), **t['env'])
         if E.get('LF_INFLOW') != 'usgs': continue
         storm = E['STORM']; BOX = tuple(float(v) for v in E['BOX'].split(',')); S = W.storm_cfg(storm); hours = int(E.get('HOURS') or S['hours'])
+        if only and storm not in only: continue
         if os.path.exists(os.path.join(outdir, f'{storm}.json')): log(f'== {storm}: already prepared, kept'); continue   # resume after a stop
         gp = os.path.join(root, 'docs', 'proto', 'obs', f'gauges_{storm}.json')
         gl = [g for g in (json.load(open(gp))['gauges'] if os.path.exists(gp) else [])
@@ -487,4 +488,6 @@ def selftest():
 if __name__ == '__main__':
     import sys
     if '--selftest' in sys.argv: selftest()
-    elif '--prep' in sys.argv: prep(sys.argv[sys.argv.index('--prep') + 1], sys.argv[sys.argv.index('--prep') + 2])
+    elif '--prep' in sys.argv:      # --prep PLAN OUTDIR [--storm s1,s2]  (one storm per Actions job: inflow_prep.yml runs them side by side)
+        i = sys.argv.index('--prep'); st_ = sys.argv[sys.argv.index('--storm') + 1].split(',') if '--storm' in sys.argv else None
+        prep(sys.argv[i + 1], sys.argv[i + 2], only=st_)

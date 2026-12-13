@@ -8,28 +8,72 @@ permissions:
   contents: write
 concurrency: {group: inflow_prep, cancel-in-progress: false}
 jobs:
-  prep:
+  storms:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    outputs:
+      list: ${{ steps.l.outputs.list }}
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q numpy scipy pandas requests pyproj huggingface_hub
-      - name: inflow entries, donors and hydrographs for every inflow task of the plan
+      - id: l
         env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          API_USGS_PAT: ${{ secrets.API_USGS_PAT || secrets.USGS_API_KEY }}   # free USGS Water Data key (higher rate limit); never printed
           PLAN: ${{ inputs.plan }}
           OUT: ${{ inputs.out }}
         run: |
           [[ "$PLAN" =~ ^proto/turing/plans/[A-Za-z0-9_]+\.json$ && "$OUT" =~ ^docs/proto/[a-z0-9_]+/[a-z0-9_]+$ ]] || { echo "bad inputs"; exit 2; }
-          mkdir -p "$OUT"; python -u sim/colab/lf_inflow.py --prep "$PLAN" "$OUT" 2>&1 | tee -a "$OUT/prep_log.txt" | tail -400
-      - name: commit (also after a failure or time-out, so a re-run picks up where this one stopped)
-        if: always()
+          # storms with an inflow task and no prepared file yet (a re-run picks up where the last one stopped)
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, re
+          P = json.load(open(os.environ['PLAN'])); out = os.environ['OUT']; S = []
+          for t in P['tasks']:
+              E = dict(P.get('common', {}), **t['env']); s = E.get('STORM', '')
+              if E.get('LF_INFLOW') == 'usgs' and re.fullmatch(r'[a-z]{3}\d{4}[a-z]?', s) and s not in S and not os.path.exists(f'{out}/{s}.json'): S.append(s)
+          print('list=' + json.dumps(S))
+          PY
+          cat "$GITHUB_OUTPUT"
+  prep:
+    needs: storms
+    if: needs.storms.outputs.list != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 6        # NLDI and the USGS API are shared services: a few storms at a time
+      matrix:
+        storm: ${{ fromJSON(needs.storms.outputs.list) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy scipy pandas requests pyproj huggingface_hub
+      - name: inflow entries, donors and hydrographs for ${{ matrix.storm }}
         env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          API_USGS_PAT: ${{ secrets.API_USGS_PAT || secrets.USGS_API_KEY }}   # free USGS Water Data key (higher rate limit); never printed
+          PLAN: ${{ inputs.plan }}
+          STORM: ${{ matrix.storm }}
+        run: |
+          [[ "$PLAN" =~ ^proto/turing/plans/[A-Za-z0-9_]+\.json$ && "$STORM" =~ ^[a-z]{3}[0-9]{4}[a-z]?$ ]] || exit 2
+          mkdir -p /tmp/o; python -u sim/colab/lf_inflow.py --prep "$PLAN" /tmp/o --storm "$STORM" 2>&1 | tee "/tmp/o/$STORM.log"
+          test -s "/tmp/o/$STORM.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'prep-${{ matrix.storm }}', path: /tmp/o/, if-no-files-found: ignore}
+  commit:
+    needs: prep
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: /tmp/a, pattern: 'prep-*', merge-multiple: true}
+        continue-on-error: true
+      - env:
           OUT: ${{ inputs.out }}
           PLAN: ${{ inputs.plan }}
         run: |
           [[ "$PLAN" =~ ^proto/turing/plans/[A-Za-z0-9_]+\.json$ && "$OUT" =~ ^docs/proto/[a-z0-9_]+/[a-z0-9_]+$ ]] || exit 2
+          mkdir -p "$OUT/logs"; shopt -s nullglob
+          for f in /tmp/a/*.json; do python -c "import json,sys; json.load(open(sys.argv[1]))" "$f" && cp "$f" "$OUT/"; done
+          for f in /tmp/a/*.log; do cp "$f" "$OUT/logs/"; done
+          ls "$OUT"
           git config user.name flood-watch-bot; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git add "$OUT" && git commit -q -m "inflow prep: $OUT from $PLAN" || exit 0
           for i in 1 2 3 4 5 6; do { git pull --rebase -X theirs -q || { git rebase --abort; false; }; } && git push -q && break; sleep $((RANDOM % 20 + 5)); done
