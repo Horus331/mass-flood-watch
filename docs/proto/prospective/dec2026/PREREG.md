@@ -17,3 +17,22 @@ Checks, scored after the storm with no change to the model in between:
    for coldseason/PREREG.md.
 4. During the storm: live map checked for warnings where radar shows no rain, and the reverse.
 5. If 2 finds a miss: one Turing replay of the issue cycle with radar rain, to separate rain error from model error.
+
+## Amendment 1 (13 Dec 2026, ~18:50Z, before any rain in District 3; radar 0.0 mm)
+
+Added from the autopilot hand-offs of 13 Dec 16:44Z, 17:44Z and 18:45Z, checked by the thread. Descriptive only; it changes no setting and
+no pass/fail rule above.
+
+6. Ranking, scored apart from the yes/no alert (checks 1 and 2).
+   - Run: the issue cycle's whole-District 3 shadow run (member m0) if one finishes before radar first shows more than 2 mm anywhere in
+     District 3; otherwise the newest finished District run before that moment. Today that is `fcd3_forecast_d3_2026121306` (13 Dec 06Z,
+     finished 10:40Z), because the Turing queue has been stopped since 13:00Z. Its output already sits unchanged on Turing; the ranking is
+     a fixed function of it, so only this definition has to be committed before the rain.
+   - Score per segment: peak depth from the rain-onset frame on, minus the depth at that frame (the deployed closure depth,
+     CHANGELOG 2026-11-05, with the no-onset rule of CHANGE_2026-12-13), so start-up water does not rank.
+   - List: the top 3 % of the District's road segments by that score, written to
+     `docs/proto/archive/20261214_arc20261214/forecast/top3pct.csv` with the run id and the commit used.
+   - Score: for every flood report with a place found under check 2, whether it lies within 30 m of a listed segment. Report the hit rate
+     beside the matched-random rate for the same 3 % share and 30 m rule, computed as for the held-out 23 storms
+     (`docs/proto/obs/round2/score_round2_table.md`, chance 0.066 at 3 %). With fewer than 5 located reports, report counts only and
+     claim no skill. One storm changes no setting.
