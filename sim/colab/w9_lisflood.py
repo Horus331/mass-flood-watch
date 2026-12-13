@@ -153,7 +153,8 @@ def storm_cfg(sid):
     if sid in STORMS: return dict(STORMS[sid])
     cat = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'docs', 'proto', 'obs', 'catalog.json')
     cold = os.path.join(os.path.dirname(cat), 'catalog_cold.json')     # cold-season storms (docs/proto/coldseason/PREREG.md)
-    for e in json.load(open(cat))['events'] + (json.load(open(cold))['events'] if os.path.exists(cold) else []):
+    opn = os.path.join(os.path.dirname(cat), 'catalog_open.json')      # open event-database storms (proto/events_import.py)
+    for e in json.load(open(cat))['events'] + sum((json.load(open(f))['events'] for f in (cold, opn) if os.path.exists(f)), []):
         if e['id'] == sid:
             return dict(t0=e['t0'], hours=int(e['hours']), frame_min=30,
                         title=f"{e.get('date_local', sid)} flash floods, {', '.join((e.get('towns') or [e.get('area', '')])[:3])} (catalogue {sid})")

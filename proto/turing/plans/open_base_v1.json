@@ -1,0 +1,826 @@
+{
+ "id": "open_base_v1",
+ "about": "Baseline runs of the open event-database storms (deployed settings), docs/proto/events_open/PREREG_OPEN1.md",
+ "results_root": "open_base_v1",
+ "dest": "docs/proto/events_open/base_v1",
+ "common": {
+  "RES": "20",
+  "LF_PARITY": "1",
+  "LF_LOSS": "cn",
+  "LF_CN_SCALE": "0.88",
+  "LF_INFIL_MMH": "2",
+  "LF_CN_AMC": "II",
+  "LF_QOUT": "1",
+  "LF_VOUT": "1",
+  "LF_NOTCH_FIX": "1",
+  "LF_CHAN_ENFORCE": "1",
+  "LF_PHASE": "1",
+  "PROTO_RES_CONSISTENT": "1",
+  "PROTO_RC_START_H": "rain"
+ },
+ "tasks": [
+  {
+   "name": "open1_ev20140707_base",
+   "storm": "ev20140707",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "171000,907000,191000,927000",
+    "HOURS": "44",
+    "STORM": "ev20140707"
+   }
+  },
+  {
+   "name": "open1_ev20140727_base",
+   "storm": "ev20140727",
+   "arm": "base",
+   "role": "open set (A, warm)",
+   "env": {
+    "BOX": "159000,879000,179000,899000",
+    "HOURS": "24",
+    "STORM": "ev20140727"
+   }
+  },
+  {
+   "name": "open1_ev20140728_base",
+   "storm": "ev20140728",
+   "arm": "base",
+   "role": "open set (A, warm)",
+   "env": {
+    "BOX": "194000,888000,214000,908000",
+    "HOURS": "24",
+    "STORM": "ev20140728"
+   }
+  },
+  {
+   "name": "open1_ev20140801_base",
+   "storm": "ev20140801",
+   "arm": "base",
+   "role": "open set (A, warm)",
+   "env": {
+    "BOX": "189000,877000,209000,897000",
+    "HOURS": "24",
+    "STORM": "ev20140801"
+   }
+  },
+  {
+   "name": "open1_ev20150531_base",
+   "storm": "ev20150531",
+   "arm": "base",
+   "role": "open set (A, warm)",
+   "env": {
+    "BOX": "192000,892000,212000,912000",
+    "HOURS": "33",
+    "STORM": "ev20150531"
+   }
+  },
+  {
+   "name": "open1_ev20150929_base",
+   "storm": "ev20150929",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "189000,878000,209000,898000",
+    "HOURS": "48",
+    "STORM": "ev20150929"
+   }
+  },
+  {
+   "name": "open1_ev20151112_base",
+   "storm": "ev20151112",
+   "arm": "base",
+   "role": "open set (B+, cold)",
+   "env": {
+    "BOX": "156000,907000,176000,927000",
+    "HOURS": "47",
+    "STORM": "ev20151112"
+   }
+  },
+  {
+   "name": "open1_ev20151215_base",
+   "storm": "ev20151215",
+   "arm": "base",
+   "role": "open set (B+, cold)",
+   "env": {
+    "BOX": "157000,906000,177000,926000",
+    "HOURS": "24",
+    "STORM": "ev20151215"
+   }
+  },
+  {
+   "name": "open1_ev20160729_base",
+   "storm": "ev20160729",
+   "arm": "base",
+   "role": "open set (A, warm)",
+   "env": {
+    "BOX": "162000,872000,182000,892000",
+    "HOURS": "24",
+    "STORM": "ev20160729"
+   }
+  },
+  {
+   "name": "open1_ev20161027_base",
+   "storm": "ev20161027",
+   "arm": "base",
+   "role": "open set (B+, cold)",
+   "env": {
+    "BOX": "156000,906000,176000,926000",
+    "HOURS": "24",
+    "STORM": "ev20161027"
+   }
+  },
+  {
+   "name": "open1_ev20170627_base",
+   "storm": "ev20170627",
+   "arm": "base",
+   "role": "open set (A, warm)",
+   "env": {
+    "BOX": "162000,883000,182000,903000",
+    "HOURS": "48",
+    "STORM": "ev20170627"
+   }
+  },
+  {
+   "name": "open1_ev20170712_base",
+   "storm": "ev20170712",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "197000,909000,217000,929000",
+    "HOURS": "48",
+    "STORM": "ev20170712"
+   }
+  },
+  {
+   "name": "open1_ev20170821_base",
+   "storm": "ev20170821",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "162000,905000,182000,925000",
+    "HOURS": "48",
+    "STORM": "ev20170821"
+   }
+  },
+  {
+   "name": "open1_ev20170905_base",
+   "storm": "ev20170905",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "155000,907000,175000,927000",
+    "HOURS": "24",
+    "STORM": "ev20170905"
+   }
+  },
+  {
+   "name": "open1_ev20180123_base",
+   "storm": "ev20180123",
+   "arm": "base",
+   "role": "open set (B+, cold)",
+   "env": {
+    "BOX": "185000,899000,205000,919000",
+    "HOURS": "47",
+    "STORM": "ev20180123"
+   }
+  },
+  {
+   "name": "open1_ev20180302_base",
+   "storm": "ev20180302",
+   "arm": "base",
+   "role": "open set (A, cold)",
+   "env": {
+    "BOX": "190000,887000,210000,907000",
+    "HOURS": "24",
+    "STORM": "ev20180302"
+   }
+  },
+  {
+   "name": "open1_ev20180814_base",
+   "storm": "ev20180814",
+   "arm": "base",
+   "role": "open set (A, warm)",
+   "env": {
+    "BOX": "160000,902000,180000,922000",
+    "HOURS": "24",
+    "STORM": "ev20180814"
+   }
+  },
+  {
+   "name": "open1_ev20190606_base",
+   "storm": "ev20190606",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "158000,907000,178000,927000",
+    "HOURS": "44",
+    "STORM": "ev20190606"
+   }
+  },
+  {
+   "name": "open1_ev20200412_base",
+   "storm": "ev20200412",
+   "arm": "base",
+   "role": "open set (B+, cold)",
+   "env": {
+    "BOX": "157000,910000,177000,930000",
+    "HOURS": "48",
+    "STORM": "ev20200412"
+   }
+  },
+  {
+   "name": "open1_ev20200430_base",
+   "storm": "ev20200430",
+   "arm": "base",
+   "role": "open set (B+, cold)",
+   "env": {
+    "BOX": "156000,909000,176000,929000",
+    "HOURS": "43",
+    "STORM": "ev20200430"
+   }
+  },
+  {
+   "name": "open1_ev20200607_base",
+   "storm": "ev20200607",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "156000,905000,176000,925000",
+    "HOURS": "31",
+    "STORM": "ev20200607"
+   }
+  },
+  {
+   "name": "open1_ev20201201_base",
+   "storm": "ev20201201",
+   "arm": "base",
+   "role": "open set (B+, cold)",
+   "env": {
+    "BOX": "155000,906000,175000,926000",
+    "HOURS": "46",
+    "STORM": "ev20201201"
+   }
+  },
+  {
+   "name": "open1_ev20210429_base",
+   "storm": "ev20210429",
+   "arm": "base",
+   "role": "open set (B+, cold)",
+   "env": {
+    "BOX": "158000,907000,178000,927000",
+    "HOURS": "24",
+    "STORM": "ev20210429"
+   }
+  },
+  {
+   "name": "open1_ev20210504_base",
+   "storm": "ev20210504",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "157000,909000,177000,929000",
+    "HOURS": "48",
+    "STORM": "ev20210504"
+   }
+  },
+  {
+   "name": "open1_ev20210527_base",
+   "storm": "ev20210527",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "156000,909000,176000,929000",
+    "HOURS": "33",
+    "STORM": "ev20210527"
+   }
+  },
+  {
+   "name": "open1_ev20210731_base",
+   "storm": "ev20210731",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "157000,905000,177000,925000",
+    "HOURS": "24",
+    "STORM": "ev20210731"
+   }
+  },
+  {
+   "name": "open1_ev20220805_base",
+   "storm": "ev20220805",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "192000,876000,212000,896000",
+    "HOURS": "29",
+    "STORM": "ev20220805"
+   }
+  },
+  {
+   "name": "open1_ev20221017_base",
+   "storm": "ev20221017",
+   "arm": "base",
+   "role": "open set (B+, cold)",
+   "env": {
+    "BOX": "172000,878000,192000,898000",
+    "HOURS": "44",
+    "STORM": "ev20221017"
+   }
+  },
+  {
+   "name": "open1_ev20221222_base",
+   "storm": "ev20221222",
+   "arm": "base",
+   "role": "open set (B+, cold)",
+   "env": {
+    "BOX": "162000,907000,182000,927000",
+    "HOURS": "41",
+    "STORM": "ev20221222"
+   }
+  },
+  {
+   "name": "open1_ev20230125_base",
+   "storm": "ev20230125",
+   "arm": "base",
+   "role": "open set (B+, cold)",
+   "env": {
+    "BOX": "163000,908000,183000,928000",
+    "HOURS": "35",
+    "STORM": "ev20230125"
+   }
+  },
+  {
+   "name": "open1_ev20230314_base",
+   "storm": "ev20230314",
+   "arm": "base",
+   "role": "open set (A, cold)",
+   "env": {
+    "BOX": "161000,903000,181000,923000",
+    "HOURS": "29",
+    "STORM": "ev20230314"
+   }
+  },
+  {
+   "name": "open1_ev20230501_base",
+   "storm": "ev20230501",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "159000,908000,179000,928000",
+    "HOURS": "48",
+    "STORM": "ev20230501"
+   }
+  },
+  {
+   "name": "open1_ev20230520_base",
+   "storm": "ev20230520",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "157000,912000,177000,932000",
+    "HOURS": "44",
+    "STORM": "ev20230520"
+   }
+  },
+  {
+   "name": "open1_ev20230702_base",
+   "storm": "ev20230702",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "156000,908000,176000,928000",
+    "HOURS": "40",
+    "STORM": "ev20230702"
+   }
+  },
+  {
+   "name": "open1_ev20230706_base",
+   "storm": "ev20230706",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "157000,908000,177000,928000",
+    "HOURS": "40",
+    "STORM": "ev20230706"
+   }
+  },
+  {
+   "name": "open1_ev20230920_base",
+   "storm": "ev20230920",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "158000,907000,178000,927000",
+    "HOURS": "48",
+    "STORM": "ev20230920"
+   }
+  },
+  {
+   "name": "open1_ev20231007_base",
+   "storm": "ev20231007",
+   "arm": "base",
+   "role": "open set (B+, cold)",
+   "env": {
+    "BOX": "156000,909000,176000,929000",
+    "HOURS": "39",
+    "STORM": "ev20231007"
+   }
+  },
+  {
+   "name": "open1_ev20231021_base",
+   "storm": "ev20231021",
+   "arm": "base",
+   "role": "open set (B+, cold)",
+   "env": {
+    "BOX": "157000,906000,177000,926000",
+    "HOURS": "47",
+    "STORM": "ev20231021"
+   }
+  },
+  {
+   "name": "open1_ev20231218_base",
+   "storm": "ev20231218",
+   "arm": "base",
+   "role": "open set (B+, cold)",
+   "env": {
+    "BOX": "160000,911000,180000,931000",
+    "HOURS": "48",
+    "STORM": "ev20231218"
+   }
+  },
+  {
+   "name": "open1_ev20240109_base",
+   "storm": "ev20240109",
+   "arm": "base",
+   "role": "open set (A, cold)",
+   "env": {
+    "BOX": "160000,870000,180000,890000",
+    "HOURS": "47",
+    "STORM": "ev20240109"
+   }
+  },
+  {
+   "name": "open1_ev20240111_base",
+   "storm": "ev20240111",
+   "arm": "base",
+   "role": "open set (B+, cold)",
+   "env": {
+    "BOX": "157000,867000,177000,887000",
+    "HOURS": "41",
+    "STORM": "ev20240111"
+   }
+  },
+  {
+   "name": "open1_ev20240124_base",
+   "storm": "ev20240124",
+   "arm": "base",
+   "role": "open set (B+, cold)",
+   "env": {
+    "BOX": "166000,873000,186000,893000",
+    "HOURS": "48",
+    "STORM": "ev20240124"
+   }
+  },
+  {
+   "name": "open1_ev20240306_base",
+   "storm": "ev20240306",
+   "arm": "base",
+   "role": "open set (B+, cold)",
+   "env": {
+    "BOX": "157000,908000,177000,928000",
+    "HOURS": "48",
+    "STORM": "ev20240306"
+   }
+  },
+  {
+   "name": "open1_ev20240327_base",
+   "storm": "ev20240327",
+   "arm": "base",
+   "role": "open set (B+, cold)",
+   "env": {
+    "BOX": "158000,908000,178000,928000",
+    "HOURS": "48",
+    "STORM": "ev20240327"
+   }
+  },
+  {
+   "name": "open1_ev20240411_base",
+   "storm": "ev20240411",
+   "arm": "base",
+   "role": "open set (B+, cold)",
+   "env": {
+    "BOX": "156000,909000,176000,929000",
+    "HOURS": "38",
+    "STORM": "ev20240411"
+   }
+  },
+  {
+   "name": "open1_ev20240501_base",
+   "storm": "ev20240501",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "158000,905000,178000,925000",
+    "HOURS": "40",
+    "STORM": "ev20240501"
+   }
+  },
+  {
+   "name": "open1_ev20240523_base",
+   "storm": "ev20240523",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "155000,874000,175000,894000",
+    "HOURS": "48",
+    "STORM": "ev20240523"
+   }
+  },
+  {
+   "name": "open1_ev20240622_base",
+   "storm": "ev20240622",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "159000,875000,179000,895000",
+    "HOURS": "43",
+    "STORM": "ev20240622"
+   }
+  },
+  {
+   "name": "open1_ev20240625_base",
+   "storm": "ev20240625",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "159000,871000,179000,891000",
+    "HOURS": "48",
+    "STORM": "ev20240625"
+   }
+  },
+  {
+   "name": "open1_ev20240716_base",
+   "storm": "ev20240716",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "158000,912000,178000,932000",
+    "HOURS": "48",
+    "STORM": "ev20240716"
+   }
+  },
+  {
+   "name": "open1_ev20241219_base",
+   "storm": "ev20241219",
+   "arm": "base",
+   "role": "open set (B+, cold)",
+   "env": {
+    "BOX": "157000,908000,177000,928000",
+    "HOURS": "41",
+    "STORM": "ev20241219"
+   }
+  },
+  {
+   "name": "open1_ev20250216_base",
+   "storm": "ev20250216",
+   "arm": "base",
+   "role": "open set (B+, cold)",
+   "env": {
+    "BOX": "159000,876000,179000,896000",
+    "HOURS": "48",
+    "STORM": "ev20250216"
+   }
+  },
+  {
+   "name": "open1_ev20250306_base",
+   "storm": "ev20250306",
+   "arm": "base",
+   "role": "open set (B+, cold)",
+   "env": {
+    "BOX": "156000,905000,176000,925000",
+    "HOURS": "30",
+    "STORM": "ev20250306"
+   }
+  },
+  {
+   "name": "open1_ev20250314_base",
+   "storm": "ev20250314",
+   "arm": "base",
+   "role": "open set (B+, cold)",
+   "env": {
+    "BOX": "169000,908000,189000,928000",
+    "HOURS": "48",
+    "STORM": "ev20250314"
+   }
+  },
+  {
+   "name": "open1_ev20250428_base",
+   "storm": "ev20250428",
+   "arm": "base",
+   "role": "open set (B+, cold)",
+   "env": {
+    "BOX": "157000,876000,177000,896000",
+    "HOURS": "46",
+    "STORM": "ev20250428"
+   }
+  },
+  {
+   "name": "open1_ev20250504_base",
+   "storm": "ev20250504",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "155000,874000,175000,894000",
+    "HOURS": "36",
+    "STORM": "ev20250504"
+   }
+  },
+  {
+   "name": "open1_ev20250510_base",
+   "storm": "ev20250510",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "157000,908000,177000,928000",
+    "HOURS": "38",
+    "STORM": "ev20250510"
+   }
+  },
+  {
+   "name": "open1_ev20250515_base",
+   "storm": "ev20250515",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "158000,870000,178000,890000",
+    "HOURS": "38",
+    "STORM": "ev20250515"
+   }
+  },
+  {
+   "name": "open1_ev20250517_base",
+   "storm": "ev20250517",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "158000,870000,178000,890000",
+    "HOURS": "45",
+    "STORM": "ev20250517"
+   }
+  },
+  {
+   "name": "open1_ev20251020_base",
+   "storm": "ev20251020",
+   "arm": "base",
+   "role": "open set (B+, cold)",
+   "env": {
+    "BOX": "172000,878000,192000,898000",
+    "HOURS": "27",
+    "STORM": "ev20251020"
+   }
+  },
+  {
+   "name": "open1_ev20251023_base",
+   "storm": "ev20251023",
+   "arm": "base",
+   "role": "open set (B+, cold)",
+   "env": {
+    "BOX": "157000,905000,177000,925000",
+    "HOURS": "41",
+    "STORM": "ev20251023"
+   }
+  },
+  {
+   "name": "open1_ev20251219_base",
+   "storm": "ev20251219",
+   "arm": "base",
+   "role": "open set (B+, cold)",
+   "env": {
+    "BOX": "159000,877000,179000,897000",
+    "HOURS": "40",
+    "STORM": "ev20251219"
+   }
+  },
+  {
+   "name": "open1_ev20260224_base",
+   "storm": "ev20260224",
+   "arm": "base",
+   "role": "open set (B+, cold)",
+   "env": {
+    "BOX": "159000,876000,179000,896000",
+    "HOURS": "40",
+    "STORM": "ev20260224"
+   }
+  },
+  {
+   "name": "open1_ev20260303_base",
+   "storm": "ev20260303",
+   "arm": "base",
+   "role": "open set (B+, cold)",
+   "env": {
+    "BOX": "157000,907000,177000,927000",
+    "HOURS": "48",
+    "STORM": "ev20260303"
+   }
+  },
+  {
+   "name": "open1_ev20260415_base",
+   "storm": "ev20260415",
+   "arm": "base",
+   "role": "open set (B+, cold)",
+   "env": {
+    "BOX": "156000,911000,176000,931000",
+    "HOURS": "48",
+    "STORM": "ev20260415"
+   }
+  },
+  {
+   "name": "open1_ev20260514_base",
+   "storm": "ev20260514",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "156000,911000,176000,931000",
+    "HOURS": "46",
+    "STORM": "ev20260514"
+   }
+  },
+  {
+   "name": "open1_ev20260618_base",
+   "storm": "ev20260618",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "157000,874000,177000,894000",
+    "HOURS": "45",
+    "STORM": "ev20260618"
+   }
+  },
+  {
+   "name": "open1_ev20260707_base",
+   "storm": "ev20260707",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "159000,868000,179000,888000",
+    "HOURS": "48",
+    "STORM": "ev20260707"
+   }
+  },
+  {
+   "name": "open1_ev20260729_base",
+   "storm": "ev20260729",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "159000,873000,179000,893000",
+    "HOURS": "48",
+    "STORM": "ev20260729"
+   }
+  },
+  {
+   "name": "open1_ev20260806_base",
+   "storm": "ev20260806",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "158000,873000,178000,893000",
+    "HOURS": "48",
+    "STORM": "ev20260806"
+   }
+  },
+  {
+   "name": "open1_ev20260809_base",
+   "storm": "ev20260809",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "157000,871000,177000,891000",
+    "HOURS": "48",
+    "STORM": "ev20260809"
+   }
+  },
+  {
+   "name": "open1_ev20261130_base",
+   "storm": "ev20261130",
+   "arm": "base",
+   "role": "open set (A, cold)",
+   "env": {
+    "BOX": "159000,871000,179000,891000",
+    "HOURS": "47",
+    "STORM": "ev20261130"
+   }
+  },
+  {
+   "name": "open1_ev20261207_base",
+   "storm": "ev20261207",
+   "arm": "base",
+   "role": "open set (A, cold)",
+   "env": {
+    "BOX": "161000,870000,181000,890000",
+    "HOURS": "24",
+    "STORM": "ev20261207"
+   }
+  }
+ ]
+}
