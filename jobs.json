@@ -48344,6 +48344,47 @@
     "mem": "64G"
    },
    "after": []
+  },
+  {
+   "id": "sw1_solve",
+   "kind": "run_plan_display",
+   "env": {
+    "PLAN": "proto/turing/plans/statewide_v1.json",
+    "PIN": "68ebde8a8fc84ab4c05c82508d13b5f85536e86f",
+    "IDXS": "0-4",
+    "PER": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-4%2",
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "06:00:00",
+    "mem": "160G",
+    "exclude": "gpu-4-11,compute-3-01"
+   }
+  },
+  {
+   "id": "sw1_post",
+   "kind": "run_plan_display",
+   "env": {
+    "PLAN": "proto/turing/plans/statewide_v1.json",
+    "PIN": "68ebde8a8fc84ab4c05c82508d13b5f85536e86f",
+    "IDXS": "0-4",
+    "PER": "1",
+    "STAGE": "post"
+   },
+   "after": [
+    "sw1_solve"
+   ],
+   "sbatch": {
+    "array": "0-4%2",
+    "partition": "short",
+    "time": "08:00:00",
+    "mem": "240G",
+    "exclude": "gpu-4-11,compute-3-01"
+   }
   }
  ],
  "cancel": [
