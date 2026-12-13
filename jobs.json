@@ -48897,11 +48897,10 @@
    "id": "cb_L1_readout",
    "kind": "finegrid",
    "env": {
-    "STEP": "readout",
+    "STEP": "curbcheck",
     "BOXES": "L1",
     "STORM": "sep2023",
-    "NAMES": "fg_L1_1m_cref,fg_L1_1m_curb",
-    "TAG": "curbs"
+    "NAMES": "fg_L1_1m_cref,fg_L1_1m_curb"
    },
    "sbatch": {
     "partition": "short",
@@ -49070,11 +49069,10 @@
    "id": "cb_W1_readout",
    "kind": "finegrid",
    "env": {
-    "STEP": "readout",
+    "STEP": "curbcheck",
     "BOXES": "W1",
     "STORM": "aug2021",
-    "NAMES": "fg_W1_1m_cref,fg_W1_1m_curb",
-    "TAG": "curbs"
+    "NAMES": "fg_W1_1m_cref,fg_W1_1m_curb"
    },
    "sbatch": {
     "partition": "short",
@@ -49243,11 +49241,10 @@
    "id": "cb_M1_readout",
    "kind": "finegrid",
    "env": {
-    "STEP": "readout",
+    "STEP": "curbcheck",
     "BOXES": "M1",
     "STORM": "aug2023b",
-    "NAMES": "fg_M1_1m_cref,fg_M1_1m_curb",
-    "TAG": "curbs"
+    "NAMES": "fg_M1_1m_cref,fg_M1_1m_curb"
    },
    "sbatch": {
     "partition": "short",
