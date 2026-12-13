@@ -1,0 +1,63 @@
+{
+ "box": "L1",
+ "storm": "sep2023",
+ "parent": "fg_sep2023_20m",
+ "truth": "fg_L1_1m_bld3",
+ "prereg": "docs/proto/statewide/PREREG_FASTMAP.md",
+ "missing": [],
+ "arms": {
+  "picture": {
+   "csi10": {
+    "csi": 0.574,
+    "hits": 402329,
+    "misses": 62535,
+    "false": 236105
+   },
+   "csi30": {
+    "csi": 0.523,
+    "hits": 238973,
+    "misses": 26682,
+    "false": 191265
+   },
+   "road": {
+    "points": 4259,
+    "median_abs_dd_cm": 1.4,
+    "same_30cm_share": 0.95
+   }
+  },
+  "blocks": {
+   "csi10": {
+    "csi": 0.538,
+    "hits": 327202,
+    "misses": 137662,
+    "false": 143304
+   },
+   "csi30": {
+    "csi": 0.5206,
+    "hits": 194201,
+    "misses": 71454,
+    "false": 107411
+   },
+   "road": {
+    "points": 4259,
+    "median_abs_dd_cm": 1.1,
+    "same_30cm_share": 0.969
+   }
+  }
+ },
+ "cells_scored": 3558658,
+ "building_cells": 364638,
+ "permanent_water_cells": 76704,
+ "permanent_water_info": {
+  "onset_h": 3.0,
+  "snapshot_h": 3.0
+ },
+ "bytes": {
+  "surface_20m_wet_cells": 779873,
+  "surface_20m_bytes_2B_per_wet": 1559746,
+  "depth_1m_wet_cells_box": 1023610,
+  "depth_1m_bytes_1B_per_wet": 1023610
+ },
+ "pass_csi10": true,
+ "pass_road": true
+}
