@@ -77,7 +77,7 @@ G2 or G4; the value is in seeing where soak-in shape matters.
 
 ## 8. Process
 
-- Pin `677202dbe9e3f60682c9c38ed7bba013ac5bceb7`. Queue (`turing-queue`): `ga1_runs` (array 0-27, after `cv1_runs`), `ga1_collect`, `ga1_diag1`.
+- Pin `677202dbe9e3f60682c9c38ed7bba013ac5bceb7`. Queue (`turing-queue`): `ga1_runs` (array 0-27, after the culvert runs `cv1b_runs`; the first culvert submission `cv1_runs` failed on a plan path, fixed in `run_inlets.slurm`, main cd47764), `ga1_collect`, `ga1_diag1`.
 - Smoke test before queuing (Actions `parity_test.yml`, run 49103491489, `docs/proto/runoff/ga_smoke/`): sep2023 (development), 8 km box,
   12 h. The option loads and runs end to end: unpaved K mean 33.5 mm/h (median 18.0, 3 % from the HSG fallback), suction mean 104 mm,
   Δθ mean 0.138, shallow water table on 42 % of cells; 26 % of the rain kept as excess (the deployed loss keeps 24 % on the full
