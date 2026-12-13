@@ -48490,6 +48490,19 @@
    "after": [
     "loso1_runs_b"
    ]
+  },
+  {
+   "id": "diag_d3lat1",
+   "kind": "diag",
+   "env": {
+    "JOBS": "2778874,2778875,2778311,2778312",
+    "WLOGS": "fcd3_forecast_d3_2026121306/m0/w9.txt,fcd3_forecast_d3_2026121306/m0/times",
+    "TAIL": "200"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   }
   }
  ],
  "cancel": [
