@@ -26,7 +26,7 @@ mkdir -p $BASEWORK
 ) 9>$BASEWORK/code_$PIN.lock
 cd $CODE; echo "code $(git rev-parse HEAD) in $CODE"
 unset LF_INLETS LF_INLETS_CLOG LF_INLETS_D LF_INLETS_LEAF LF_INLETS_NETCAP LF_DRAINS LF_DRAIN_DESIGN LF_EXE LF_EXE_CUDA
-source <(python proto/turing/inlets_plan.py env $PLAN $IDX)
+source <(cd $REPO && python proto/turing/inlets_plan.py env $PLAN $IDX)     # the plan is read from the queue checkout (main): a plan made after PIN still runs at PIN
 [[ "${NAME:-}" =~ ^[a-z0-9_]{3,80}$ && "${RESULTS_ROOT:-}" =~ ^[A-Za-z0-9_]+$ && -n "${STORM:-}" ]] || { echo "plan task $IDX not readable"; exit 2; }
 R=$BASEWORK/$RESULTS_ROOT/$NAME; rm -rf $R; mkdir -p $R
 echo "== task $IDX: $NAME ($TASK_STORM, $TASK_ARM) box $BOX hours $HOURS"; env | grep -E '^(LF_|BOX|HOURS|STORM|RES|NAME)' | sort | grep -v LF_WORK || true
