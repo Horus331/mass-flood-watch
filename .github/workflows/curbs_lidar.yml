@@ -1,0 +1,40 @@
+name: curbs lidar check (does the 1 m / 0.5 m lidar show the curb step? data check only)
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy requests pyshp rasterio huggingface_hub
+      - run: python proto/curbs_lidar.py selftest
+      - name: ground grids (3DEP 1 m and MassGIS 0.5 m from the data repository when there)
+        run: |
+          python - <<'PY'
+          from huggingface_hub import hf_hub_download
+          import shutil, os
+          os.makedirs('g', exist_ok=True)
+          for b in ('L1','L2','W1','M1'):
+              for tag in ('1m', '0p5m'):
+                  try: shutil.copy(hf_hub_download('mohabeldokla/mass-flood-watch-tiles', f'data/finegrid/{b}_{tag}.npz', repo_type='dataset'), f'g/{b}_{tag}.npz'); print('got', b, tag)
+                  except Exception as e: print('no', b, tag, repr(e)[:120])
+          PY
+      - name: build the 0.5 m grids from the MassGIS tiles if the data repository has none
+        run: |
+          if ls g/*_0p5m.npz >/dev/null 2>&1; then exit 0; fi
+          python proto/finegrid_dem.py tiles05 --out $RUNNER_TEMP/p --work $RUNNER_TEMP/w
+          for B in L1 L2 W1 M1; do [ -f $RUNNER_TEMP/w/${B}_massgis05.npz ] && cp $RUNNER_TEMP/w/${B}_massgis05.npz g/${B}_0p5m.npz; done; ls g
+      - run: python proto/curbs_lidar.py run --grids g --out docs/proto/curbs
+      - name: commit the report
+        if: always()
+        run: |
+          [ -f docs/proto/curbs/lidar_check.json ] || exit 0
+          cp docs/proto/curbs/lidar_check.json $RUNNER_TEMP/lc.json
+          git config user.name 'github-actions'; git config user.email 'actions@github.com'
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main && cp $RUNNER_TEMP/lc.json docs/proto/curbs/lidar_check.json &&
+            git add docs/proto/curbs/lidar_check.json && git commit -qm "curbs: lidar check result" && git push -q origin HEAD:main && break; sleep $((i * 7))
+          done
