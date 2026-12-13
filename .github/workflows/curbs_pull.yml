@@ -1,0 +1,22 @@
+name: curbs pull (MassDOT Road Inventory curb fields, District 3)
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {description: 'discover, pull, or both', default: 'both'}
+permissions:
+  contents: write
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - if: inputs.mode != 'pull'
+        run: python proto/curbs_pull.py discover 2>&1 | tail -80
+      - if: inputs.mode != 'discover'
+        run: python proto/curbs_pull.py pull 2>&1 | tail -40
+      - run: |
+          git config user.name 'github-actions'; git config user.email 'actions@github.com'
+          git add docs/proto/curbs && git commit -qm "curbs: MassDOT Road Inventory curb fields (${{ inputs.mode }})" || echo nothing
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
