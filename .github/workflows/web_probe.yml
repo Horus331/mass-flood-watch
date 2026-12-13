@@ -21,6 +21,12 @@ jobs:
                   print('OGC', lab, r.status_code, 'remaining', r.headers.get('x-ratelimit-remaining'), 'limit', r.headers.get('x-ratelimit-limit'),
                         'retry-after', r.headers.get('Retry-After'), f'{time.time() - t:.1f}s')
               except Exception as e: print('OGC', lab, type(e).__name__)
+          for lab, url, prm in (('legacy iv', 'https://waterservices.usgs.gov/nwis/iv/', dict(format='json', sites='01098530,01100000', parameterCd='00060', startDT='2023-09-10', endDT='2023-09-14')),
+                                ('legacy site', 'https://waterservices.usgs.gov/nwis/site/', dict(format='rdb', sites='01098530', siteOutput='expanded'))):
+              t = time.time()
+              try:
+                  r = requests.get(url, params=prm, timeout=180); print(lab, r.status_code, len(r.content), f'{time.time() - t:.1f}s')
+              except Exception as e: print(lab, type(e).__name__, f'{time.time() - t:.1f}s')
           for path in ('linked-data/comid/position?coords=POINT(-71.4%2042.3)', 'linked-data/nwissite/USGS-01098530/navigation/UT/nwissite?distance=300'):
               t = time.time()
               try:
