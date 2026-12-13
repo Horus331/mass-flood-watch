@@ -33,7 +33,7 @@ count, report site or depth observation is used to choose the height, the ridge 
 
 ## 5. Process
 Burn statistics on the 1 m grids before the runs (`proto/curbs_lidar.py burnstats`, `burn_stats.json`) are recorded below as facts about
-the input, not results. Queue ids: `cb_<box>_cref_solve/post`, `cb_<box>_curb_solve/post`, `cb_<box>_readout`.
+the input, not results. Queue ids: `cb_<box>_cref_solve/post`, `cb_<box>_curb_solve/post`, `cb_<box>_readout` (runs `STEP=curbcheck`: the readout of section 3 and the checks of section 4, `results/finegrid/<box>_curbcheck.json`).
 
 Burn statistics (Actions run 49105393000, 1 m grids, no channel or notch mask, so an upper bound): road-side stretches walled /
 curbed stretches: L1 1,627 / 5,442 (9,296 cells), W1 3,706 / 17,748 (21,597 cells), M1 2,806 / 9,291 (15,879 cells); mean lift
