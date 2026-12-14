@@ -3,6 +3,13 @@
 Newest first. Model changes, live-system changes and evaluation results that change what the site says.
 
 ## 2026-12-14
+- Labels: Worcester's own 2021 flood calls added (public records request W099082). 30 of 64 street-flooding and washout 311 calls
+  could be placed on a road (29 for 19 Aug 2021, 1 for Ida, 13 Scott St); 34 had no house number on a long road or a street the model
+  network lacks. They sit in their own files tagged `Worcester PRR W099082` and the old label files are unchanged. **The test set grew**:
+  sep2021 (held-out) goes from 8 to 9 report sites, so the held-out pool goes from 98 to 99 sites and the 23.5 % baseline must be
+  re-scored on the new list before comparing anything with it. On the parity run the new Ida site is inside the top 3 %, which would
+  put the headline at about 24/99 (24.2 %), within noise of 23.5 %. aug2021 is a dev storm and does not enter the headline.
+  `docs/proto/obs/WORCESTER_PRR_W099082.md`.
 - Scoring: one headline measure from now on (Mo: yes). Every model change and test is stated first as the **prediction rate at a 3 %
   road budget on the 23 held-out storms** (share of 98 report sites inside the model's top 3 % of roads; Chung & Fabbri 2003), with the
   red-line rate and the share of roads the rule flags beside it. Baseline 23.5 % (23/98); red-line 6.1 % (6/98). Changes under about
