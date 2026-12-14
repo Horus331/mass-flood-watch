@@ -64,6 +64,9 @@ The published row reproduces the published 23.5 % exactly, so the rescoring is s
 by +3.3 points, under the ~5 point noise level: the published score was neither flattered nor hurt by the reports it left out. The 19
 extra 311/crash sites are hit at about the same rate (4 of 19).
 
+Calibration storm sep2023 (report only, not part of the decision): published 39.2 % (31/79), + written records including the
+unused MEMA DR-4780 rows 38.4 % (33/86), + 311/crashes 33.3 % (33/99). The 13 extra 311/crash sites in that storm are all missed.
+
 **Decision:** tests already running (culvert sizes, soak-in, leave-one-storm-out) are judged on the published labels they were
 registered with. From the next test on, the 3 % headline is scored on published + written records (123 sites, baseline **26.8 %**,
 red-line 8.1 %), with the 311/crash set shown beside it. The scoring default switches (`SCORE_AUDIT=1`) once those three tests are scored.
