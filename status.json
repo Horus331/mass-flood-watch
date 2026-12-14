@@ -72683,7 +72683,7 @@
    "finished": "2026-12-14T18:56:52Z"
   },
   "loso1c_r5": {
-   "status": "submitted",
+   "status": "running",
    "slurm_id": "2781652",
    "kind": "run_inlets",
    "env": {
@@ -72700,10 +72700,17 @@
     "loso1c_r4"
    ],
    "at": "2026-12-14T18:56:52Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 23,
+    "done": 10,
+    "failed": 0,
+    "elapsed": "00:29:51"
+   }
   },
   "cv1b_diag4": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2781651",
    "kind": "diag",
    "env": {
@@ -72716,7 +72723,15 @@
    },
    "after": [],
    "at": "2026-12-14T18:56:52Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:36"
+   },
+   "finished": "2026-12-14T19:26:58Z"
   },
   "ga1b_diag2": {
    "status": "rejected",
@@ -72726,7 +72741,7 @@
    "at": "2026-12-14T18:56:52Z"
   },
   "loso1c_r6": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2781653",
    "kind": "run_inlets",
    "env": {
@@ -72743,10 +72758,17 @@
     "loso1c_r5"
    ],
    "at": "2026-12-14T18:56:52Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   },
   "loso1c_r7": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2781654",
    "kind": "run_inlets",
    "env": {
@@ -72763,16 +72785,61 @@
     "loso1c_r6"
    ],
    "at": "2026-12-14T18:56:52Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   },
   "loso1c_r8": {
+   "status": "submitted",
+   "slurm_id": "2781771",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/loso_v1.json",
+    "PIN": "c062fd63644c70b0a2e68c2d9f0fa056681694d3"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "175-199%12"
+   },
+   "after": [
+    "loso1c_r7"
+   ],
+   "at": "2026-12-14T19:26:58Z",
+   "error": null
+  },
+  "loso1c_collect": {
+   "status": "submitted",
+   "slurm_id": "2781772",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/loso_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "loso1c_r8"
+   ],
+   "at": "2026-12-14T19:26:58Z",
+   "error": null
+  },
+  "open1d_runs": {
    "status": "deferred",
    "kind": "run_inlets",
-   "at": "2026-12-14T18:56:52Z",
+   "at": "2026-12-14T19:26:58Z",
    "tries": 1,
-   "error": "long: 75 tasks queued, 25 more would pass 90: waiting"
+   "error": "long: 90 tasks queued, 68 more would pass 90: waiting"
   }
  },
- "updated": "2026-12-14T18:56:52Z",
+ "updated": "2026-12-14T19:26:58Z",
  "paused": false
 }
