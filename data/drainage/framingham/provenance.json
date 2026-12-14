@@ -1,0 +1,46 @@
+{
+ "town": "framingham",
+ "downloaded_utc": "2026-12-14T20:06Z",
+ "access": "public ArcGIS REST query, no token",
+ "layers": [
+  {
+   "service": "https://maps.framinghamma.gov/server/rest/services/Live_Drain_Data/MapServer",
+   "id": 1,
+   "name": "Drain Segment",
+   "where": "1=1",
+   "file": "1_drain_segment.geojson",
+   "count_ids": 15779,
+   "count_fetched": 15779,
+   "geometry": "esriGeometryPolyline",
+   "copyright": "",
+   "service_copyright": "",
+   "description": ""
+  },
+  {
+   "service": "https://maps.framinghamma.gov/server/rest/services/Live_Drain_Data/MapServer",
+   "id": 0,
+   "name": "Drain Structure",
+   "where": "1=1",
+   "file": "0_drain_structure.geojson",
+   "count_ids": 16555,
+   "count_fetched": 16555,
+   "geometry": "esriGeometryPoint",
+   "copyright": "",
+   "service_copyright": "",
+   "description": ""
+  },
+  {
+   "service": "https://maps.framinghamma.gov/server/rest/services/Live_Drain_Data/MapServer",
+   "id": 2,
+   "name": "Drain Catchment",
+   "where": "1=1",
+   "file": "2_drain_catchment.geojson",
+   "count_ids": 495,
+   "count_fetched": 495,
+   "geometry": "esriGeometryPolygon",
+   "copyright": "",
+   "service_copyright": "",
+   "description": ""
+  }
+ ]
+}
