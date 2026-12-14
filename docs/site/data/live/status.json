@@ -1,61 +1,61 @@
 {
- "made": "2026-12-14T13:19Z",
+ "made": "2026-12-14T14:15Z",
  "made_by": "proto/live_feeds.py run",
  "doc": "docs/proto/live/LIVE_FEEDS.md",
  "feeds": {
   "rain": {
    "state": "ok",
-   "last_success": "2026-12-14T13:19Z",
-   "last_attempt": "2026-12-14T13:19Z",
+   "last_success": "2026-12-14T14:15Z",
+   "last_attempt": "2026-12-14T14:15Z",
    "seconds": 3.9,
    "error": null,
    "file": "rain.json"
   },
   "nowcast": {
    "state": "ok",
-   "last_success": "2026-12-14T13:19Z",
-   "last_attempt": "2026-12-14T13:19Z",
-   "seconds": 3.9,
+   "last_success": "2026-12-14T14:15Z",
+   "last_attempt": "2026-12-14T14:15Z",
+   "seconds": 3.6,
    "error": null,
    "file": "nowcast.json"
   },
   "flash": {
    "state": "ok",
-   "last_success": "2026-12-14T13:19Z",
-   "last_attempt": "2026-12-14T13:19Z",
-   "seconds": 3.2,
+   "last_success": "2026-12-14T14:15Z",
+   "last_attempt": "2026-12-14T14:15Z",
+   "seconds": 3.3,
    "error": null,
    "file": "flash.json"
   },
   "nwm": {
    "state": "ok",
-   "last_success": "2026-12-14T13:19Z",
-   "last_attempt": "2026-12-14T13:19Z",
-   "seconds": 44.9,
+   "last_success": "2026-12-14T14:15Z",
+   "last_attempt": "2026-12-14T14:15Z",
+   "seconds": 44.7,
    "error": null,
    "file": "nwm.json"
   },
   "snow": {
    "state": "ok",
-   "last_success": "2026-12-14T13:19Z",
-   "last_attempt": "2026-12-14T13:19Z",
-   "seconds": 2.1,
+   "last_success": "2026-12-14T14:15Z",
+   "last_attempt": "2026-12-14T14:15Z",
+   "seconds": 1.8,
    "error": null,
    "file": "snow.json"
   },
   "validation": {
    "state": "ok",
-   "last_success": "2026-12-14T13:19Z",
-   "last_attempt": "2026-12-14T13:19Z",
+   "last_success": "2026-12-14T14:15Z",
+   "last_attempt": "2026-12-14T14:15Z",
    "seconds": 2.0,
    "error": null,
    "file": "validation.json"
   },
   "workzones": {
    "state": "ok",
-   "last_success": "2026-12-14T13:19Z",
-   "last_attempt": "2026-12-14T13:19Z",
-   "seconds": 0.9,
+   "last_success": "2026-12-14T14:15Z",
+   "last_attempt": "2026-12-14T14:15Z",
+   "seconds": 0.7,
    "error": null,
    "file": "workzones.json"
   }
@@ -65,10 +65,12 @@
   "nowcast_level": 0,
   "flash_towns": [],
   "nwm_exceed": [
+   "u118216",
    "u137299",
    "u52309",
    "u55123",
-   "u63516"
+   "u63516",
+   "u68402"
   ],
   "snow": false
  },
@@ -90,15 +92,17 @@
   },
   "nwm": {
    "exceed": [
+    "u118216",
     "u137299",
     "u52309",
     "u55123",
-    "u63516"
+    "u63516",
+    "u68402"
    ],
    "top": 1.6
   },
   "snow": {
-   "date": "2026-12-13",
+   "date": "2026-12-14",
    "d": 0,
    "s": 0
   },
@@ -143,7 +147,7 @@
   }
  },
  "committed": {
-  "utc": "2026-12-14T13:19Z",
+  "utc": "2026-12-14T14:15Z",
   "reason": "alert change"
  }
 }
