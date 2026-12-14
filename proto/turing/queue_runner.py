@@ -88,6 +88,26 @@ def sh(cmd, env=None, timeout=300):
     return r.returncode, (r.stdout or '').strip(), (r.stderr or '').strip()
 
 
+# The per-user submit cap (QOS MaxSubmitPU, 100 array tasks per partition on Turing) also refuses the runner's own resubmit when the queue
+# fills, which ended the tick chain on 14 Dec 2026 (14:46Z). So requests stop at Q_CAP queued tasks per partition, leaving room for the
+# runner and diagnostics.
+Q_CAP = int(os.environ.get('Q_CAP', '90'))
+
+
+def ntasks(arr):
+    """Array tasks in an sbatch --array spec ('0-24%12' -> 25, '4-4' -> 1, '1,3,5-6' -> 4); 1 for a plain job."""
+    if not arr: return 1
+    n = 0
+    for part in str(arr).split('%')[0].split(','):
+        a, _, b = part.partition('-'); n += (int(b) - int(a) + 1) if b else 1
+    return n
+
+
+def queued(part):
+    rc, out, _ = sh(['squeue', '-u', os.environ.get('USER', ''), '-r', '-h', '-p', part, '-o', '%i'])
+    return len([x for x in out.splitlines() if x.strip()]) if rc == 0 else 0
+
+
 SECRET = re.compile(r'(token|passw|secret|api[_-]?key|BEGIN [A-Z ]*PRIVATE)', re.I)
 
 
@@ -186,6 +206,7 @@ def tick(qdir, dry=False, kinds_path=None, jobs_path=None, state_path=None):
         except Exception as e: log('auto_d3 skipped:', repr(e)[:200])
     # 2. submit new requests
     if not J.get('paused'):
+        qn = {}
         for req in J.get('jobs', []):
             rid = str(req.get('id', ''))
             if not rid or (rid in St and St[rid].get('status') != 'deferred'): continue    # 'deferred' = refused by the per-user job cap: retried
@@ -205,12 +226,19 @@ def tick(qdir, dry=False, kinds_path=None, jobs_path=None, state_path=None):
             if deps: argv.insert(3, '--kill-on-invalid-dep=yes')   # a failed dependency ends the job instead of leaving it PENDING and holding a submit slot (10 Dec 2026: 30 dead posts filled the QOS cap)   # after_each: array task i waits for task i only (30 Nov 2026, LATENCY_D3.md)
             env = dict(os.environ, **spec['env'])
             if dry: St[rid] = dict(status='submitted', slurm_id='DRY', argv=argv, env=spec['env'], at=now()); continue
+            part = str((req.get('sbatch') or {}).get('partition') or 'short'); k = ntasks((req.get('sbatch') or {}).get('array'))
+            if part not in qn: qn[part] = queued(part)
+            if qn[part] + k > Q_CAP:     # keep headroom under the per-user cap (see Q_CAP)
+                St[rid] = dict(status='deferred', kind=req['kind'], at=now(), tries=(St.get(rid) or {}).get('tries', 0) + 1,
+                               error=f'{part}: {qn[part]} tasks queued, {k} more would pass {Q_CAP}: waiting')
+                log('deferred (headroom)', rid, part, qn[part], k); break
             rc, out, err = sh(argv, env=env)
             jid = out.split(';')[0] if rc == 0 else None
             if not jid and 'QOSMaxSubmitJobPerUserLimit' in (err or out):     # the cluster's cap on submitted jobs per user: not a failure,
                 St[rid] = dict(status='deferred', kind=req['kind'], at=now(), tries=(St.get(rid) or {}).get('tries', 0) + 1,   # retry next tick,
                                error='QOSMaxSubmitJobPerUserLimit: waiting for a free submit slot')                          # in jobs.json order
                 log('deferred', rid); break
+            if jid: qn[part] += k
             St[rid] = dict(status='submitted' if jid else 'failed', slurm_id=jid, kind=req['kind'], env=spec['env'], sbatch=req.get('sbatch') or {},
                            after=req.get('after') or [], at=now(), error=None if jid else (err or out)[:300])
             log('submit', rid, jid, err[:200])

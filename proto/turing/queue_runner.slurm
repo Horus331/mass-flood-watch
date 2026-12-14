@@ -16,7 +16,8 @@ echo "== tick $(date -u +%FT%TZ) on $(hostname) job ${SLURM_JOB_ID:-local}"
 cd ~/mass-flood-watch || exit 1
 # 1. next tick first, so one failure does not end the chain (singleton: never two queued ticks)
 if [ ! -f $QDIR/STOP ]; then
-  sbatch --parsable --begin=now+${TICK_MIN}minutes --dependency=singleton proto/turing/queue_runner.slurm || echo "resubmit failed"
+  # retried: a full per-user submit cap refused this once and ended the chain (14 Dec 2026)
+  for t in 1 2 3 4 5 6; do sbatch --parsable --begin=now+${TICK_MIN}minutes --dependency=singleton proto/turing/queue_runner.slurm && break; echo "resubmit failed (try $t)"; sleep 60; done
 else echo "STOP file present: not resubmitting"; fi
 source proto/turing/env.sh >/dev/null 2>&1
 # compute nodes cannot fetch over https here ("could not read Username"); use the deploy-key ssh URL (the pushurl) for every fetch
