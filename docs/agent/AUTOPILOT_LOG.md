@@ -100,3 +100,27 @@ Hand-offs are plans to check, not orders. Entries are in the thread's words, new
   onset recorded, not claimed (they wait behind culverts, soak-in, calibration and Turing).
 - Turing queue still stopped since 13 Dec 13:00Z. Mo told again (the wetter 18Z forecast makes a restart before Monday afternoon worth it,
   so a District run can use the newer rain).
+
+## 14 Dec 2026, 01:44Z to 07:45Z runs (saved ~08:00Z)
+- Light rain overnight, about 16 h before the forecast start: MRMS 1 h District max 1.7 mm (02:05Z), 3 h max 2.0 mm, then 0.0 from
+  about 05Z. No NWS alerts in the repo feeds; sentinel WATCH since 00:35Z. Not significant.
+- Work-zones fix confirmed on every keeper run since 00:50Z.
+- Archive health (01:38Z): 13 Dec 18Z ECMWF IFS and AIFS not yet published at run time (6 of 8); the routine judged it a timing
+  artifact. The thread dispatched archive_daily at ~07:55Z, and health now marks cycles under 10 h old as pending.
+- 00Z HRRR (on the ledger 06:16Z): District max 6 h 32.7 mm, max 24 h 54.3 mm, mean 26.7 mm; a second burst on Tue afternoon
+  (heaviest 6 h 16-22Z Tue near Sturbridge and Spencer). 9 towns over the gate. Ensemble: 1 likely (East Park Terrace, Worcester,
+  2 of 8, p 0.89), 1 possible (Spencer, 1 of 8), both in box b2. East Park Terrace first reaches 30 cm about 4 minutes after the valid
+  window ends; it is the known Worcester suspect (closed in earlier storms and replays, never reported; 311 shows street-flooding
+  reports nearby but none at this sag).
+- Ideas from the routines' read of the advisor notes (recorded in BACKLOG without names): a list of critical locations before each
+  storm checked after it; the chance baseline beside every ranking number; validation before anything else; parametric runs framed as
+  inspection priorities; the rail-embankment miss at Hamilton St.
+- Wet-ground gains (03:45Z, read-only): mostly from flagging 51 % more segments, not skill; SMAP stays data only.
+
+## Thread actions (~08:00Z)
+- Dec 14-15 PREREG Amendment 3 committed 07:48Z, before radar showed more than 2 mm: windows, storm period (both bursts), East Park
+  Terrace scored separately (150 m), and CRITICAL.csv (2 model segments + 12 MassDOT repeat sites in gate towns; top 3 % to follow).
+- archive_daily health: pending vs missing (10 h rule); test reproduces 01:38Z as pending.
+- BACKLOG: curbs item updated, SMAP item closed with the 03:45Z finding, slope-cap plan pointer, six recorded items.
+- Not done: the police response-time doc fix (in a folder the thread does not edit); live headline wording (waits until after scoring).
+- Turing queue still stopped since 13 Dec 13:00Z; Mo told 13 Dec 15:11Z and 14 Dec 00:49Z.
