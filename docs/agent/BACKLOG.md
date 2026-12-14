@@ -13,8 +13,13 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
 - Model gaps, order set 13 Dec (Mo: "you decide what's priority"), all District 3, each with a held-out test written first:
   1. Culverts sized to the surveyed barrel (LF_BREACH_SIZED): docs/proto/culverts/PREREG_SIZED.md, runs cv1_* queued 13 Dec. Thread.
   2. Calibration across several storms (Mo asked 13 Dec why only Sept 2023): leave-one-storm-out or k-fold over the development storms,
-     with a final test set kept untouched. RESULT_XV2 already shows the sep2023 fit leans on misplaced culverts. Pre-register first.
-  3. Starting ground wetness from NASA SMAP L4 (docs/proto/obs/smap, fetched, unused) in place of fixed AMC II.
+     with a final test set kept untouched. RESULT_XV2 already shows the sep2023 fit leans on misplaced culverts. Pre-registered:
+     docs/proto/recal/PREREG_LOSO1.md (13 Dec, 25 storms); runs loso1b_* queued behind cv1b_runs on Turing. Thread.
+  3. Starting ground wetness from NASA SMAP L4 (docs/proto/obs/smap, fetched, unused) in place of fixed AMC II. Autopilot 13 Dec 19:44Z
+     (read-only, held-out 23): the wetter-ground run's extra sites do not follow measured wetness (AUC 0.50; sep2022, the driest storm,
+     still gained a site), so SMAP stays data only for now. If tried, it is a LOSO2 arm after LOSO1 reports, with CN refit per fold.
+     First, a read-only table of what the wet-only sites have in common (soil group, paved share, inlets, culverts; autopilot plan
+     13 Dec 19:44Z). Unclaimed.
   4. Storm pipes with outfall return and clogging, Fitchburg first (NETWORK_*.md); fix the SWMM mass balance under a new amendment first.
 - Curbs at 1 m (Mo 13 Dec: "a small curb can hold water and block a road"), in the District 3 1 m boxes (L1, L2, W1, M1):
   (a) check whether the 1 m and 0.5 m lidar show the curb step: road cross-sections where MassDOT Road Inventory `Curb` >= 1
@@ -29,7 +34,10 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
 - Weakness #2, crossings (thread plan 12 Dec): Leominster sep2023 lost 26 of 33 missed sites to crossing washouts. The stream-power damage
   layer (docs/proto/damage/DAMAGE.md) catches 11 of 35 vs 8 but is not adopted. Two blockers, both read-only research first:
   (a) a second storm with crossing-damage labels (FEMA Public Assistance category C sites with places, MassDOT or town DPW records;
-  Vermont Jul 2023 is out of District 3 but has FEMA sites); (b) a slope cap for big rivers (NHDPlus HR reach slope, or the structure
+  Vermont Jul 2023 is out of District 3 but has FEMA sites). Autopilot 13 Dec 22:44Z: the stored NOAA Storm Events and LSR files hold only
+  two District 3 crossing-damage storms (Sept 2023 Leominster, already scored; Sept 2021 West Boylston, street unknown), so NOAA cannot
+  supply (a); it waits on records already requested or on new storms. A same-storm spatial hold-out (MEMA sites outside the Leominster
+  box) was proposed 13 Dec 17:44Z; it is not the second storm adoption needs. (b) a slope cap for big rivers (NHDPlus HR reach slope, or the structure
   span) chosen and written down before that storm is scored. Unclaimed.
 - Local rain onset for the start state (autopilot 13 Dec): in a 45,000-segment District box a 1 mm District-mean onset can come hours
   after rain starts locally. Test an onset from the segment's own HRRR cell (or within 5 km) against the District mean on the Sept 2023
