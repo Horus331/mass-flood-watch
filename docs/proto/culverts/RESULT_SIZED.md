@@ -18,7 +18,7 @@ Amendment A1 ("small gain, no loss"): S1 fails (one site fewer, not one more), S
 
 What happened: sizing 942 surveyed crossings to their real barrels holds water back behind road fills. That adds one red-line hit, but
 it flags 62 % more road segments, so each flag is worth less, and the 3 % ranking loses one site. The calibration storm (sep2023,
-report only) loses 4 of its 31 hits at 3 %, as §5 expected, and the Leominster gauge rise error grows from 0.10 m to 0.15 m.
+report only) loses 4 of its 31 hits at 3 %, as §5 expected, and its mean gauge rise error grows from 0.10 m to 0.15 m.
 
 What this means for the model: real culvert sizes alone make the model pond too much at crossings. The pre-registered limits (§7) name
 the likely reasons: one-headwater capacity under-states flow above the crown, and the CN scale was fitted to one storm with the
