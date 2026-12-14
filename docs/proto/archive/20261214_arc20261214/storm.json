@@ -4,7 +4,7 @@
  "created": "2026-12-13T12:07Z",
  "evidence": {
   "start": "2026-12-15T00:00Z",
-  "end": "2026-12-15T06:00Z"
+  "end": "2026-12-15T07:00Z"
  },
  "cycles": [
   {
@@ -39,6 +39,66 @@
    ],
    "n_members": 8,
    "dir": "forecast/2026121306"
+  },
+  {
+   "cycle": "2026-12-13T18:00Z",
+   "gate": true,
+   "forced": false,
+   "towns_over": [
+    "Westborough",
+    "Southbridge",
+    "Webster",
+    "Douglas",
+    "Charlton",
+    "Sturbridge",
+    "Upton",
+    "Grafton",
+    "Spencer",
+    "Hopkinton",
+    "Dudley",
+    "Oxford",
+    "Northbridge",
+    "Uxbridge",
+    "Sutton",
+    "Southborough",
+    "Leicester",
+    "Paxton",
+    "East Brookfield",
+    "Marlborough"
+   ],
+   "alerts": [],
+   "reports": [],
+   "state": "run",
+   "likely_closed": 0,
+   "possible": 0,
+   "forecast_boxes": [
+    [
+     181000,
+     877000,
+     201000,
+     897000
+    ],
+    [
+     144000,
+     856000,
+     164000,
+     876000
+    ],
+    [
+     159000,
+     856000,
+     179000,
+     876000
+    ],
+    [
+     152000,
+     873000,
+     172000,
+     893000
+    ]
+   ],
+   "n_members": 8,
+   "dir": "forecast/2026121318"
   }
  ],
  "boxes": [
@@ -78,6 +138,29 @@
     "Webster"
    ],
    "id": "b2"
+  },
+  {
+   "box": [
+    181000,
+    877000,
+    201000,
+    897000
+   ],
+   "source": "gate 2026-12-13T18Z",
+   "towns": [
+    "Ashland",
+    "Grafton",
+    "Hopkinton",
+    "Milford",
+    "Northborough",
+    "Northbridge",
+    "Shrewsbury",
+    "Southborough",
+    "Sutton",
+    "Upton",
+    "Westborough"
+   ],
+   "id": "b3"
   }
  ],
  "radar": {
@@ -94,7 +177,7 @@
  "verify": null,
  "window": {
   "t0": "2026-12-14T18:00Z",
-  "hours": 24
+  "hours": 25
  },
- "updated": "2026-12-13T14:57Z"
+ "updated": "2026-12-14T00:19Z"
 }

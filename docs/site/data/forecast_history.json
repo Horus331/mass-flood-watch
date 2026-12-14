@@ -1,5 +1,69 @@
 {
- "issued": "2026-12-13T12:00Z",
- "storm": null,
- "cycles": []
+ "issued": "2026-12-13T18:00Z",
+ "storm": {
+  "id": "arc20261214",
+  "evidence": {
+   "start": "2026-12-15T00:00Z",
+   "end": "2026-12-15T07:00Z"
+  },
+  "window": {
+   "t0": "2026-12-14T18:00Z",
+   "hours": 25
+  }
+ },
+ "cycles": [
+  {
+   "cycle": "2026-12-13T06:00Z",
+   "state": "run",
+   "forced": false,
+   "headline": "Heavy rain forecast; none of the 8 forecast runs closes a road in the next 48 h",
+   "model": "v2",
+   "likely": 0,
+   "possible": 0,
+   "max6h_mm": 29.2,
+   "max24h_mm": 30.8,
+   "max6h_window": [
+    "2026-12-15T00:00Z",
+    "2026-12-15T06:00Z"
+   ],
+   "towns_over": [
+    "Sturbridge",
+    "Southbridge",
+    "Charlton",
+    "Dudley",
+    "Spencer"
+   ],
+   "alerts": 0,
+   "reports": 0,
+   "roads": []
+  },
+  {
+   "cycle": "2026-12-13T18:00Z",
+   "state": "run",
+   "forced": false,
+   "headline": "Heavy rain forecast; none of the 8 forecast runs closes a road in the next 48 h",
+   "model": "v2",
+   "likely": 0,
+   "possible": 0,
+   "max6h_mm": 30.6,
+   "max24h_mm": 45.3,
+   "max6h_window": [
+    "2026-12-15T00:00Z",
+    "2026-12-15T06:00Z"
+   ],
+   "towns_over": [
+    "Westborough",
+    "Southbridge",
+    "Webster",
+    "Douglas",
+    "Charlton",
+    "Sturbridge",
+    "Upton",
+    "Grafton"
+   ],
+   "alerts": 0,
+   "reports": 0,
+   "roads": []
+  }
+ ]
 }
