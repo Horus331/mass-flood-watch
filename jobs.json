@@ -49379,6 +49379,129 @@
     "partition": "short",
     "time": "00:30:00"
    }
+  },
+  {
+   "id": "ga1b_runs",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/ga_v1.json",
+    "PIN": "677202dbe9e3f60682c9c38ed7bba013ac5bceb7"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-27%12"
+   }
+  },
+  {
+   "id": "ga1b_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/ga_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "ga1b_runs"
+   ]
+  },
+  {
+   "id": "ga1b_diag1",
+   "kind": "diag",
+   "env": {
+    "WLOGS": "ga_v1/ga1_sep2023_leominster_20m_ga/w9_tail.txt,ga_v1/ga1_sep2023_leominster_20m_base/w9_tail.txt",
+    "TAIL": "60"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [
+    "ga1b_runs"
+   ]
+  },
+  {
+   "id": "loso1c_runs_a",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/loso_v1.json",
+    "PIN": "c062fd63644c70b0a2e68c2d9f0fa056681694d3"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-99%12"
+   }
+  },
+  {
+   "id": "loso1c_runs_b",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/loso_v1.json",
+    "PIN": "c062fd63644c70b0a2e68c2d9f0fa056681694d3"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "100-199%12"
+   },
+   "after": [
+    "loso1c_runs_a"
+   ]
+  },
+  {
+   "id": "loso1c_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/loso_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "loso1c_runs_b"
+   ]
+  },
+  {
+   "id": "open1d_runs",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/open_base_v1.json",
+    "PIN": "7c1aee215f017f6c5fa49aff0446d9f59e77e59d"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "5-72%12"
+   },
+   "after": [
+    "loso1c_runs_b",
+    "open1c_smoke"
+   ]
+  },
+  {
+   "id": "open1d_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_base_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "open1d_runs"
+   ]
   }
  ],
  "cancel": [
