@@ -72704,9 +72704,9 @@
    "slurm": {
     "state": "RUNNING",
     "tasks": 25,
-    "done": 22,
+    "done": 24,
     "failed": 0,
-    "elapsed": "01:00:10"
+    "elapsed": "01:15:12"
    }
   },
   "cv1b_diag4": {
@@ -72849,12 +72849,12 @@
   "open1d_runs": {
    "status": "deferred",
    "kind": "run_inlets",
-   "at": "2026-12-14T19:57:17Z",
-   "tries": 2,
-   "error": "long: 78 tasks queued, 68 more would pass 90: waiting"
+   "at": "2026-12-14T20:27:48Z",
+   "tries": 3,
+   "error": "long: 76 tasks queued, 68 more would pass 90: waiting"
   },
   "fcd3_forecast_d3_2026121418": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2781856",
    "kind": "forecast_d3",
    "env": {
@@ -72875,10 +72875,17 @@
    },
    "after": [],
    "at": "2026-12-14T19:57:17Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   },
   "fcd3_forecast_d3_2026121418_post": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2781857",
    "kind": "forecast_d3",
    "env": {
@@ -72900,9 +72907,16 @@
     "fcd3_forecast_d3_2026121418"
    ],
    "at": "2026-12-14T19:57:17Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   }
  },
- "updated": "2026-12-14T19:57:17Z",
+ "updated": "2026-12-14T20:27:48Z",
  "paused": false
 }

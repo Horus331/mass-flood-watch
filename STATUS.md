@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-14T19:57:17Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-14T20:27:48Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1929,13 +1929,13 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | loso1c_r2 | run_inlets | completed | 2780817 | 25 / 0 | 2026-12-14T14:16:18Z | 2026-12-14T18:56:52Z |  |
 | loso1c_r3 | run_inlets | completed | 2780818 | 25 / 0 | 2026-12-14T14:16:18Z | 2026-12-14T18:56:52Z |  |
 | loso1c_r4 | run_inlets | completed | 2780819 | 25 / 0 | 2026-12-14T14:16:18Z | 2026-12-14T18:56:52Z |  |
-| loso1c_r5 | run_inlets | running | 2781652 | 22 / 0 | 2026-12-14T18:56:52Z |  |  |
+| loso1c_r5 | run_inlets | running | 2781652 | 24 / 0 | 2026-12-14T18:56:52Z |  |  |
 | cv1b_diag4 | diag | completed | 2781651 | 1 / 0 | 2026-12-14T18:56:52Z | 2026-12-14T19:26:58Z |  |
 | ga1b_diag2 |  | rejected |  |  /  | 2026-12-14T18:56:52Z |  | env value of LOGS has characters outside [A-Za-z0-9_.,:=/@+%~-] |
 | loso1c_r6 | run_inlets | pending | 2781653 | 0 / 0 | 2026-12-14T18:56:52Z |  |  |
 | loso1c_r7 | run_inlets | pending | 2781654 | 0 / 0 | 2026-12-14T18:56:52Z |  |  |
 | loso1c_r8 | run_inlets | pending | 2781771 | 0 / 0 | 2026-12-14T19:26:58Z |  |  |
 | loso1c_collect | collect_scores | pending | 2781772 | 0 / 0 | 2026-12-14T19:26:58Z |  |  |
-| open1d_runs | run_inlets | deferred |  |  /  | 2026-12-14T19:57:17Z |  | long: 78 tasks queued, 68 more would pass 90: waiting |
-| fcd3_forecast_d3_2026121418 | forecast_d3 | submitted | 2781856 |  /  | 2026-12-14T19:57:17Z |  |  |
-| fcd3_forecast_d3_2026121418_post | forecast_d3 | submitted | 2781857 |  /  | 2026-12-14T19:57:17Z |  |  |
+| open1d_runs | run_inlets | deferred |  |  /  | 2026-12-14T20:27:48Z |  | long: 76 tasks queued, 68 more would pass 90: waiting |
+| fcd3_forecast_d3_2026121418 | forecast_d3 | pending | 2781856 | 0 / 0 | 2026-12-14T19:57:17Z |  |  |
+| fcd3_forecast_d3_2026121418_post | forecast_d3 | pending | 2781857 | 0 / 0 | 2026-12-14T19:57:17Z |  |  |
