@@ -71,3 +71,32 @@ Hand-offs are plans to check, not orders. Entries are in the thread's words, new
 - Ranking check added as PREREG Amendment 1 (check 6) before any rain. Segments only; the crossings watch list waits for a fixed
   slope cap.
 - Local onset and crossings hold-out: recorded, not claimed. They wait behind culverts, soak-in and calibration, and behind Turing.
+
+## 13 Dec 2026, 19:44Z to 23:45Z runs (saved 14 Dec ~01:05Z)
+- 19:44Z: live quiet (sentinel QUIET since 17:59Z, radar 0.0 mm, all feeds ok). Read-only finding on the held-out 23 storms: the
+  wetter-ground run adds report sites in 5 storms, and measured soil wetness does not separate them (AUC 0.50); sep2022, the driest
+  storm, still gained one. Proposed: SMAP data only; a read-only site table; a PREREG line on ground at the issue cycle; and softer viewer
+  wording for "closes only if the ground is wet" (text only, not done: waits until after the Dec 14-15 test).
+- 20:44Z: the 18Z HRRR was on AWS but not yet published; the routine's own read showed it much wetter than 12Z (District mean 31.5 mm,
+  max 24 h 47.8 mm, max 6 h 31.3 mm near Webster/Dudley ending 06Z Tue). Proposed a PREREG note on rain by cycle.
+- 21:44Z: still quiet; 18Z still unpublished. Proposed a SMAP start-state plan (conflicts with 19:44Z).
+- 22:44Z: settled SMAP in favour of 19:44Z; LOSO1 already pre-registered; NOAA files hold no second District 3 crossing-damage storm.
+  Proposed a forward crossing-damage label ledger from the MassDOT events log (Actions, no Turing).
+- 23:45Z: found the work-zones feed skipped since 13 Dec 10:07Z: the keeper dispatches live_feeds.yml with an input default that leaves
+  workzones out, while the feed kept reading "ok".
+
+## 14 Dec 2026, 00:45Z run (saved ~01:05Z)
+- Sentinel QUIET to WATCH at 00:35Z on the 18Z gate. Radar max 0.3 mm/h. No NWS alerts in the feeds.
+- 18Z HRRR on the ledger at 00:18Z (6.3 h after issue). District max 6 h 30.6 mm (12Z 20.4), max 24 h 45.3 mm (12Z 29.4), mean total
+  32.1 mm; heaviest 6 h 00-06Z Tue 15 Dec near Westborough/Grafton. 25 towns over the gate (06Z: 5); 4 boxes. Ensemble: 0 likely,
+  0 possible in all 4 boxes. Ground dry. Not significant on these numbers.
+
+## Thread actions (~01:05Z)
+- Work-zones feed: `workzones` added to the live_feeds.yml dispatch default. Check on the next keeper run: workzones.last_attempt equals
+  that run's time. live_feeds selftest passes. The "stale after 3 h" status idea is not done.
+- Dec 14-15 PREREG Amendment 2 (lines 7-9, descriptive): rain by cycle, per-member max probability and max 6 h rain, ground at the issue
+  cycle. Committed before any rain.
+- BACKLOG: LOSO1 pointer, SMAP evidence (data only), crossings blocker (a) rewritten. Crossing-damage ledger, wet-site table and local
+  onset recorded, not claimed (they wait behind culverts, soak-in, calibration and Turing).
+- Turing queue still stopped since 13 Dec 13:00Z. Mo told again (the wetter 18Z forecast makes a restart before Monday afternoon worth it,
+  so a District run can use the newer rain).
