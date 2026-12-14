@@ -177,6 +177,9 @@ def c4_gcs_equals_aws(comids):
         log(f'C4 could not run: {repr(e)[:200]}'); return False
 
 
+PENDING_H = 10   # autopilot 14 Dec 02:44Z: a cycle younger than this is pending, not missing
+
+
 def health(fails=None):
     """Per-day coverage since START -> docs/proto/live/archive_health.json; GitHub warning when yesterday is incomplete."""
     now = utcnow(); today = now.date(); out = dict(made=now.strftime('%Y-%m-%dT%H:%MZ'), made_by='proto/archive_daily.py health',
@@ -187,23 +190,29 @@ def health(fails=None):
     except Exception as e:
         out['error'] = 'dataset listing failed: ' + repr(e)[:200]; print(f'::error title=archive health::{out["error"]}')
         json.dump(out, open(HEALTH, 'w'), indent=1); return out
-    days, missing = [], []
+    days, missing, pending = [], [], []
     d = START
     while d < today:
         want_e = [f'{m}_{d:%Y%m%d}{h:02d}_tp_NE.nc' for m, _ in MODELS for h in CYCLES]
         want_n = [f'{d:%Y%m%d}_t{h:02d}z_short_range_crossings.csv.gz' for h in CYCLES]
         me = [x for x in want_e if x not in E]; mn = [x for x in want_n if x not in N]
         days.append(dict(day=d.isoformat(), ecmwf=len(want_e) - len(me), nwm=len(want_n) - len(mn)))
-        if (today - d).days <= 14: missing += me + mn
+        if (today - d).days <= 14:
+            for x in me + mn:   # a cycle issued less than PENDING_H ago may not be published yet: pending, not missing
+                h = int(x.split('_t')[1][:2]) if x.endswith('.csv.gz') else int(x.split('_')[-3][-2:])
+                age = (now.replace(tzinfo=None) - dt.datetime(d.year, d.month, d.day, h)).total_seconds() / 3600
+                (pending if age < PENDING_H else missing).append(x)
         d += dt.timedelta(days=1)
     y = days[-1] if days else None
-    out.update(days=days, missing_last_14_days=missing, failed_this_run=fails or [],
+    out.update(days=days, missing_last_14_days=missing, pending=pending, pending_rule=f'cycles issued less than {PENDING_H} h ago',
+               failed_this_run=fails or [],
                full_days=sum(1 for x in days if x['ecmwf'] == out['expected_per_day']['ecmwf'] and x['nwm'] == out['expected_per_day']['nwm']),
                n_days=len(days), yesterday=y, yesterday_complete=bool(y and y['ecmwf'] == out['expected_per_day']['ecmwf'] and y['nwm'] == out['expected_per_day']['nwm']),
                files=dict(ecmwf=len([x for x in E if x.endswith('_tp_NE.nc')]), nwm=len(N)))
     json.dump(out, open(HEALTH, 'w'), indent=1)
     log(f"health: {out['full_days']}/{out['n_days']} full days since {START}; yesterday {y}; missing in last 14 days: {len(missing)}")
-    if not out['yesterday_complete']: print(f"::warning title=archive health::yesterday incomplete: {y}; missing (14 d): {len(missing)}")
+    if not out['yesterday_complete'] and missing:
+        print(f"::warning title=archive health::yesterday incomplete: {y}; missing (14 d): {len(missing)}; pending: {len(pending)}")
     return out
 
 

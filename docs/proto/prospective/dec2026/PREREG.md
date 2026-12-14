@@ -50,3 +50,27 @@ checks 1 to 6; no pass/fail rule changes and no setting changes.
    k >= 2 of 8 rule can be traced to older, drier members versus the model.
 9. Ground at the issue cycle: P5, the NWM top-soil percentile and CFGI; and how many located reports fall on segments flagged only in
    the wetter-ground run, against the likely and possible classes.
+
+## Amendment 3 (14 Dec 2026, ~08:00Z; radar has not yet shown more than 2 mm anywhere in District 3)
+
+From the autopilot hand-offs of 14 Dec 01:44Z to 07:45Z, checked by the thread. Descriptive lines only; no pass/fail rule and no setting
+changes. Light rain fell overnight before this was written (live MRMS RadarOnly, District 3 towns: 1 h maximum 1.7 mm at 02:05Z, 3 h
+maximum 2.0 mm at 03:03-04:55Z, instantaneous rate up to 6.9 mm/h); none of these is an amount over 2 mm, so the issue cycle is not yet
+set. The archive holds the 13 Dec 06Z, 18Z and 14 Dec 00Z cycles.
+
+10. Windows. For every likely or possible segment of the issue cycle, report its first-30 cm time against that cycle's valid window,
+    and give check 1's count also with closures after the window set aside (the 00Z cycle's East Park Terrace first reaches 30 cm about
+    4 minutes after its window ends). Tag each located report as inside the issue cycle's window or after it; reports after it are scored
+    against the newest cycle whose window covers them and reported apart, never as hits or misses of the issue run.
+11. Storm period. Check 1's radar 24 h maximum is taken over 14 Dec 12Z to 16 Dec 06Z, so it covers both forecast bursts (Monday night
+    and Tuesday afternoon). Reports count until 12 h after the last hour with radar over 2 mm anywhere in District 3, and no later than
+    16 Dec 12Z. A second reading of checks 1 and 6 is also given from the last cycle before the first hour when the District-mean radar
+    rate reaches 1 mm/h.
+12. East Park Terrace, Worcester (segment 24147) is a known suspect from earlier storms (modelled closed, never reported). It is reported
+    separately and counts as a hit only if a report under check 2 lies within 150 m of it.
+13. Critical locations frozen before the rain: `docs/proto/archive/20261214_arc20261214/forecast/CRITICAL.csv`, built from repo files
+    only: (a) every segment classed likely or possible in any archived cycle (today 24147 and 43653, both 14 Dec 00Z); (b) the MassDOT
+    repeat-flood sites (`proto/data/massdot_repeat_flood_d3.csv`) whose town is in any archived cycle's gate list (12 sites), a naive
+    "it floods where it flooded before" baseline; (c) check 6's top 3 % list once Turing writes it. After the storm, record for each
+    located report which of (a), (b) and (c) it lies within 30 m of, and give the model's ranking hit rate beside the matched-random rate
+    and the repeat-site rate. Fewer than 5 located reports: counts only. Lists only; nothing here is an alert or a map change.
