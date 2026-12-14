@@ -206,7 +206,7 @@ def tick(qdir, dry=False, kinds_path=None, jobs_path=None, state_path=None):
         except Exception as e: log('auto_d3 skipped:', repr(e)[:200])
     # 2. submit new requests
     if not J.get('paused'):
-        qn = {}
+        qn, full = {}, set()
         for req in J.get('jobs', []):
             rid = str(req.get('id', ''))
             if not rid or (rid in St and St[rid].get('status') != 'deferred'): continue    # 'deferred' = refused by the per-user job cap: retried
@@ -228,10 +228,10 @@ def tick(qdir, dry=False, kinds_path=None, jobs_path=None, state_path=None):
             if dry: St[rid] = dict(status='submitted', slurm_id='DRY', argv=argv, env=spec['env'], at=now()); continue
             part = str((req.get('sbatch') or {}).get('partition') or 'short'); k = ntasks((req.get('sbatch') or {}).get('array'))
             if part not in qn: qn[part] = queued(part)
-            if qn[part] + k > Q_CAP:     # keep headroom under the per-user cap (see Q_CAP)
+            if part in full or qn[part] + k > Q_CAP:     # keep headroom under the per-user cap (see Q_CAP)
                 St[rid] = dict(status='deferred', kind=req['kind'], at=now(), tries=(St.get(rid) or {}).get('tries', 0) + 1,
                                error=f'{part}: {qn[part]} tasks queued, {k} more would pass {Q_CAP}: waiting')
-                log('deferred (headroom)', rid, part, qn[part], k); break
+                full.add(part); log('deferred (headroom)', rid, part, qn[part], k); continue   # 14 Dec: a full long partition no longer holds back short jobs
             rc, out, err = sh(argv, env=env)
             jid = out.split(';')[0] if rc == 0 else None
             if not jid and 'QOSMaxSubmitJobPerUserLimit' in (err or out):     # the cluster's cap on submitted jobs per user: not a failure,
