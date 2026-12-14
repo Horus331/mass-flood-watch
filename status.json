@@ -71498,14 +71498,14 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 3,
-    "done": 0,
+    "tasks": 7,
+    "done": 2,
     "failed": 0,
-    "elapsed": "00:29:52"
+    "elapsed": "00:37:23"
    }
   },
   "fcd3_forecast_d3_2026121406_post": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2780585",
    "kind": "forecast_d3",
    "env": {
@@ -71528,11 +71528,11 @@
    "at": "2026-12-14T12:16:08Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
-    "tasks": 1,
+    "state": "RUNNING",
+    "tasks": 3,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:24:43"
    }
   },
   "fcd3_forecast_d3_2026121400": {
@@ -72277,7 +72277,7 @@
    }
   },
   "open1c_smoke": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2780610",
    "kind": "run_inlets",
    "env": {
@@ -72294,15 +72294,16 @@
    "at": "2026-12-14T12:16:08Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:29:52"
-   }
+    "elapsed": "00:54:35"
+   },
+   "finished": "2026-12-14T13:16:04Z"
   },
   "open1c_smoke_diag": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2780611",
    "kind": "diag",
    "env": {
@@ -72319,12 +72320,13 @@
    "at": "2026-12-14T12:16:08Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:02:20"
+   },
+   "finished": "2026-12-14T13:16:04Z"
   },
   "open1c_runs": {
    "status": "rejected",
@@ -72339,8 +72341,87 @@
     "a dependency failed or was rejected"
    ],
    "at": "2026-12-14T12:16:08Z"
+  },
+  "cv1b_diag2": {
+   "status": "submitted",
+   "slurm_id": "2780684",
+   "kind": "diag",
+   "env": {
+    "JOBS": "2779104",
+    "WORKDIRS": "culvert_v1",
+    "WLOGS": "culvert_v1/cv1_sep2023_leominster_20m_sized/w9_stdout.txt,culvert_v1/cv1_aug2021_worcester_20m_sized/w9_stdout.txt",
+    "TAIL": "80"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-14T13:16:04Z",
+   "error": null
+  },
+  "ga1b_runs": {
+   "status": "submitted",
+   "slurm_id": "2780685",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/ga_v1.json",
+    "PIN": "677202dbe9e3f60682c9c38ed7bba013ac5bceb7"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-27%12"
+   },
+   "after": [],
+   "at": "2026-12-14T13:16:04Z",
+   "error": null
+  },
+  "ga1b_collect": {
+   "status": "submitted",
+   "slurm_id": "2780686",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/ga_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "ga1b_runs"
+   ],
+   "at": "2026-12-14T13:16:04Z",
+   "error": null
+  },
+  "ga1b_diag1": {
+   "status": "submitted",
+   "slurm_id": "2780687",
+   "kind": "diag",
+   "env": {
+    "WLOGS": "ga_v1/ga1_sep2023_leominster_20m_ga/w9_tail.txt,ga_v1/ga1_sep2023_leominster_20m_base/w9_tail.txt",
+    "TAIL": "60"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [
+    "ga1b_runs"
+   ],
+   "at": "2026-12-14T13:16:04Z",
+   "error": null
+  },
+  "loso1c_runs_a": {
+   "status": "deferred",
+   "kind": "run_inlets",
+   "at": "2026-12-14T13:16:04Z",
+   "tries": 1,
+   "error": "QOSMaxSubmitJobPerUserLimit: waiting for a free submit slot"
   }
  },
- "updated": "2026-12-14T12:46:04Z",
+ "updated": "2026-12-14T13:16:04Z",
  "paused": false
 }
