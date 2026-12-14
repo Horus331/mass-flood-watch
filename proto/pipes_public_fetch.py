@@ -57,10 +57,16 @@ def get(url, params):
     raise err
 
 prov = {}
+failed = []
 for town, svc, lid, name, where in LAYERS:
-    d = os.path.join(OUT, town); os.makedirs(d, exist_ok=True)
-    meta = get(f'{svc}/{lid}', {'f': 'json'}); svcmeta = get(svc, {'f': 'json'})
-    ids = get(f'{svc}/{lid}/query', {'where': where, 'returnIdsOnly': 'true', 'f': 'json'}).get('objectIds') or []
+    d = os.path.join(OUT, town); fn0 = f'{lid}_{name}.geojson'
+    if os.path.exists(os.path.join(d, fn0)) or os.path.exists(os.path.join(d, fn0 + '.gz')): print('have', town, fn0); continue
+    try:
+        meta = get(f'{svc}/{lid}', {'f': 'json'}); svcmeta = get(svc, {'f': 'json'})
+        ids = get(f'{svc}/{lid}/query', {'where': where, 'returnIdsOnly': 'true', 'f': 'json'}).get('objectIds') or []
+    except Exception as e:                      # one dead service must not stop the other towns (Leominster's host gave 404, 14 Dec)
+        failed.append((town, lid, name, str(e)[:120])); print('FAILED', town, lid, name, e, flush=True); continue
+    os.makedirs(d, exist_ok=True)
     ids.sort(); feats = []
     for i in range(0, len(ids), 500):
         chunk = ids[i:i + 500]
@@ -76,3 +82,4 @@ for town, svc, lid, name, where in LAYERS:
                         'description': (meta.get('description') or '')[:2000]})
     print(town, lid, name, len(ids), len(feats), flush=True)
     json.dump(p, open(os.path.join(d, 'provenance.json'), 'w'), indent=1)
+print('failed layers:', json.dumps(failed, indent=0))
