@@ -49640,6 +49640,35 @@
    }
   },
   {
+   "id": "ga1c_task",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/ga_v1.json",
+    "PIN": "677202dbe9e3f60682c9c38ed7bba013ac5bceb7"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "5,21"
+   }
+  },
+  {
+   "id": "ga1c_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/ga_v1.json",
+    "WAIT_H": "0"
+   },
+   "after": [
+    "ga1c_task"
+   ],
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   }
+  },
+  {
    "id": "open1d_runs",
    "kind": "run_inlets",
    "env": {
