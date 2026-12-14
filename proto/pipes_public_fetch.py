@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""Download the public storm-drain layers found in the 14 Dec 2026 District 3 pipe audit (anonymous ArcGIS REST queries, no token; Mo asked
+for the public layers to be downloaded, contact no one). Run by .github/workflows/pipes_public.yml (the sandbox cannot reach these hosts):
+Run on a machine whose network allows these hosts (they were refused from the audit sandbox):
+    python3 fetch_public_layers.py <out_dir>
+Writes <out_dir>/<town>/<layerid>_<name>.geojson (EPSG:4326) and <town>/provenance.json. Standard library only."""
+import json, os, sys, time, urllib.parse, urllib.request
+OUT = sys.argv[1] if len(sys.argv) > 1 else 'pipes_audit'
+TB2 = 'https://hostingdata2.tighebond.com/arcgis/rest/services'
+LAYERS = [  # (town, service, layer id, short name, where)
+ ('framingham', 'https://maps.framinghamma.gov/server/rest/services/Live_Drain_Data/MapServer', 1, 'drain_segment', '1=1'),
+ ('framingham', 'https://maps.framinghamma.gov/server/rest/services/Live_Drain_Data/MapServer', 0, 'drain_structure', '1=1'),
+ ('framingham', 'https://maps.framinghamma.gov/server/rest/services/Live_Drain_Data/MapServer', 2, 'drain_catchment', '1=1'),
+ ('leominster', 'https://hostingdata3.tighebond.com/arcgis/rest/services/LeominsterMA/LeominsterDynamic/MapServer', 37, 'storm_pipes', '1=1'),
+ ('leominster', 'https://hostingdata3.tighebond.com/arcgis/rest/services/LeominsterMA/LeominsterDynamic/MapServer', 35, 'catchbasin', '1=1'),
+ ('leominster', 'https://hostingdata3.tighebond.com/arcgis/rest/services/LeominsterMA/LeominsterDynamic/MapServer', 36, 'storm_manhole', '1=1'),
+ ('leominster', 'https://hostingdata3.tighebond.com/arcgis/rest/services/LeominsterMA/LeominsterDynamic/MapServer', 34, 'outfall', '1=1'),
+ ('ashland', f'{TB2}/AshlandMA/AshlandStormwater/FeatureServer', 7, 'drainline', '1=1'),
+ ('ashland', f'{TB2}/AshlandMA/AshlandStormwater/FeatureServer', 0, 'catchbasin', '1=1'),
+ ('ashland', f'{TB2}/AshlandMA/AshlandStormwater/FeatureServer', 2, 'drain_manhole', '1=1'),
+ ('ashland', f'{TB2}/AshlandMA/AshlandStormwater/FeatureServer', 3, 'outfall', '1=1'),
+ ('ashland', f'{TB2}/AshlandMA/AshlandStormwater/FeatureServer', 5, 'culvert', '1=1'),
+ ('northborough', f'{TB2}/NorthboroughMA/NorthboroughStormwater/FeatureServer', 4, 'drain_line', '1=1'),
+ ('northborough', f'{TB2}/NorthboroughMA/NorthboroughStormwater/FeatureServer', 0, 'catch_basin', '1=1'),
+ ('northborough', f'{TB2}/NorthboroughMA/NorthboroughStormwater/FeatureServer', 1, 'drain_manhole', '1=1'),
+ ('northborough', f'{TB2}/NorthboroughMA/NorthboroughStormwater/FeatureServer', 2, 'outfall', '1=1'),
+ ('northborough', f'{TB2}/NorthboroughMA/NorthboroughStormwater/FeatureServer', 6, 'drain_culvert', '1=1'),
+ ('mendon', f'{TB2}/Mendon/MendonStormwater/FeatureServer', 4, 'drain_line', '1=1'),
+ ('mendon', f'{TB2}/Mendon/MendonStormwater/FeatureServer', 3, 'catch_basin', '1=1'),
+ ('mendon', f'{TB2}/Mendon/MendonStormwater/FeatureServer', 2, 'drain_manhole', '1=1'),
+ ('mendon', f'{TB2}/Mendon/MendonStormwater/FeatureServer', 1, 'outfall', '1=1'),
+ ('sturbridge', f'{TB2}/SturbridgeMA/SturbridgeStormwater/FeatureServer', 3, 'gravity_drains', '1=1'),
+ ('sturbridge', f'{TB2}/SturbridgeMA/SturbridgeStormwater/FeatureServer', 2, 'catchbasin', '1=1'),
+ ('sturbridge', f'{TB2}/SturbridgeMA/SturbridgeStormwater/FeatureServer', 1, 'manhole', '1=1'),
+ ('sturbridge', f'{TB2}/SturbridgeMA/SturbridgeStormwater/FeatureServer', 0, 'outfall', '1=1'),
+ ('webster', f'{TB2}/WebsterMA/WebsterStormwater/FeatureServer', 5, 'drain_line', '1=1'),
+ ('webster', f'{TB2}/WebsterMA/WebsterStormwater/FeatureServer', 0, 'catch_basin', '1=1'),
+ ('webster', f'{TB2}/WebsterMA/WebsterStormwater/FeatureServer', 2, 'drain_manhole', '1=1'),
+ ('webster', f'{TB2}/WebsterMA/WebsterStormwater/FeatureServer', 3, 'outfalls', '1=1'),
+ ('webster', f'{TB2}/WebsterMA/WebsterStormwater/FeatureServer', 4, 'culverts', '1=1'),
+ ('worcester', 'https://services1.arcgis.com/j8dqo2DJE7mVUBU1/arcgis/rest/services/Catch_Basins_app_view/FeatureServer', 0, 'catch_basins', '1=1'),
+ ('worcester', 'https://services1.arcgis.com/j8dqo2DJE7mVUBU1/arcgis/rest/services/Environmental/FeatureServer', 13, 'drainage_culverts', '1=1'),
+]
+NMSC = 'https://services2.arcgis.com/8sfNXBvIUURUO8wz/arcgis/rest/services/NMSC_Stormwater_Regional_Database_2025_Public_View_Layer/FeatureServer'
+for town, tw in (('westford', 'Westford'), ('pepperell', 'Pepperell'), ('dunstable', 'Dunstable')):
+    for lid, nm in ((6, 'storm_gravity_main'), (2, 'cb_inlet'), (0, 'drain_manhole'), (1, 'outfall'), (7, 'culvert')):
+        LAYERS.append((town, NMSC, lid, nm, f"TownSource LIKE '%{tw}%'"))
+
+def get(url, params):
+    q = url + '?' + urllib.parse.urlencode(params)
+    for i in range(4):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(q, headers={'User-Agent': 'research-download'}), timeout=120) as r:
+                return json.load(r)
+        except Exception as e:
+            err = e; time.sleep(3 * (i + 1))
+    raise err
+
+prov = {}
+for town, svc, lid, name, where in LAYERS:
+    d = os.path.join(OUT, town); os.makedirs(d, exist_ok=True)
+    meta = get(f'{svc}/{lid}', {'f': 'json'}); svcmeta = get(svc, {'f': 'json'})
+    ids = get(f'{svc}/{lid}/query', {'where': where, 'returnIdsOnly': 'true', 'f': 'json'}).get('objectIds') or []
+    ids.sort(); feats = []
+    for i in range(0, len(ids), 500):
+        chunk = ids[i:i + 500]
+        r = get(f'{svc}/{lid}/query', {'objectIds': ','.join(map(str, chunk)), 'outFields': '*', 'outSR': 4326, 'f': 'geojson'})
+        feats += r.get('features', [])
+    fn = f'{lid}_{name}.geojson'
+    json.dump({'type': 'FeatureCollection', 'features': feats}, open(os.path.join(d, fn), 'w'))
+    p = prov.setdefault(town, {'town': town, 'downloaded_utc': time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime()),
+                               'access': 'public ArcGIS REST query, no token', 'layers': []})
+    p['layers'].append({'service': svc, 'id': lid, 'name': meta.get('name'), 'where': where, 'file': fn,
+                        'count_ids': len(ids), 'count_fetched': len(feats), 'geometry': meta.get('geometryType'),
+                        'copyright': meta.get('copyrightText', ''), 'service_copyright': svcmeta.get('copyrightText', ''),
+                        'description': (meta.get('description') or '')[:2000]})
+    print(town, lid, name, len(ids), len(feats), flush=True)
+    json.dump(p, open(os.path.join(d, 'provenance.json'), 'w'), indent=1)

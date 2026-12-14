@@ -1,0 +1,23 @@
+name: Public town storm-drain layers (District 3 pipe audit, 14 Dec 2026)
+# docs/proto/audit/DATA_REASSESS.md step 5. Data only: pipes are not wired into the model until coverage is enough. Writes data/drainage/<town>/.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -u proto/pipes_public_fetch.py data/drainage || true
+      - name: compress and list
+        run: |
+          find data/drainage -newer proto/pipes_public_fetch.py -name '*.geojson' -size +40M -exec gzip -9 {} \;
+          du -sh data/drainage/*; find data/drainage -newer proto/pipes_public_fetch.py -type f | sort
+      - name: commit
+        run: |
+          git config user.name "Mohab Eldokla"; git config user.email "Horus331@users.noreply.github.com"
+          git add data/drainage
+          git commit -qm "Public storm-drain layers: District 3 towns (pipes_public.yml, provenance.json per town)" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && exit 0; sleep 10; done; exit 1
