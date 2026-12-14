@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-14T14:46:42Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-14T18:56:52Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1894,25 +1894,25 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | ga1_diag1 | diag | failed | 2779140 | 0 / 1 | 2026-12-13T12:30:22Z | 2026-12-14T12:16:07Z |  |
 | fcd3_forecast_d3_2026121406 | forecast_d3 | completed | 2780584 | 8 / 0 | 2026-12-14T12:16:07Z | 2026-12-14T14:16:18Z |  |
 | fcd3_forecast_d3_2026121406_post | forecast_d3 | failed | 2780585 | 7 / 1 | 2026-12-14T12:16:08Z | 2026-12-14T14:46:41Z | log: logs/fcd3_forecast_d3_2026121406_post.txt |
-| fcd3_forecast_d3_2026121400 | forecast_d3 | running | 2780593 | 7 / 0 | 2026-12-14T12:16:08Z |  |  |
-| fcd3_forecast_d3_2026121400_post | forecast_d3 | running | 2780594 | 2 / 0 | 2026-12-14T12:16:08Z |  |  |
+| fcd3_forecast_d3_2026121400 | forecast_d3 | completed | 2780593 | 8 / 0 | 2026-12-14T12:16:08Z | 2026-12-14T18:56:51Z |  |
+| fcd3_forecast_d3_2026121400_post | forecast_d3 | completed | 2780594 | 8 / 0 | 2026-12-14T12:16:08Z | 2026-12-14T18:56:51Z |  |
 | loso1b_runs_b |  | rejected |  |  /  | 2026-12-14T12:16:08Z |  | a dependency failed or was rejected |
 | loso1b_collect |  | rejected |  |  /  | 2026-12-14T12:16:08Z |  | a dependency failed or was rejected |
-| cb_L1_cref_solve | run_storm | running | 2780595 | 0 / 0 | 2026-12-14T12:16:08Z |  |  |
-| cb_L1_cref_post | run_storm | pending | 2780596 | 0 / 0 | 2026-12-14T12:16:08Z |  |  |
-| cb_L1_curb_solve | run_storm | running | 2780597 | 0 / 0 | 2026-12-14T12:16:08Z |  |  |
-| cb_L1_curb_post | run_storm | pending | 2780598 | 0 / 0 | 2026-12-14T12:16:08Z |  |  |
-| cb_L1_readout | finegrid | pending | 2780599 | 0 / 0 | 2026-12-14T12:16:08Z |  |  |
-| cb_W1_cref_solve | run_storm | pending | 2780600 | 0 / 0 | 2026-12-14T12:16:08Z |  |  |
-| cb_W1_cref_post | run_storm | pending | 2780601 | 0 / 0 | 2026-12-14T12:16:08Z |  |  |
-| cb_W1_curb_solve | run_storm | pending | 2780602 | 0 / 0 | 2026-12-14T12:16:08Z |  |  |
-| cb_W1_curb_post | run_storm | pending | 2780603 | 0 / 0 | 2026-12-14T12:16:08Z |  |  |
-| cb_W1_readout | finegrid | pending | 2780604 | 0 / 0 | 2026-12-14T12:16:08Z |  |  |
-| cb_M1_cref_solve | run_storm | pending | 2780605 | 0 / 0 | 2026-12-14T12:16:08Z |  |  |
-| cb_M1_cref_post | run_storm | pending | 2780606 | 0 / 0 | 2026-12-14T12:16:08Z |  |  |
-| cb_M1_curb_solve | run_storm | pending | 2780607 | 0 / 0 | 2026-12-14T12:16:08Z |  |  |
-| cb_M1_curb_post | run_storm | pending | 2780608 | 0 / 0 | 2026-12-14T12:16:08Z |  |  |
-| cb_M1_readout | finegrid | pending | 2780609 | 0 / 0 | 2026-12-14T12:16:08Z |  |  |
+| cb_L1_cref_solve | run_storm | completed | 2780595 | 1 / 0 | 2026-12-14T12:16:08Z | 2026-12-14T18:56:51Z |  |
+| cb_L1_cref_post | run_storm | completed | 2780596 | 1 / 0 | 2026-12-14T12:16:08Z | 2026-12-14T18:56:51Z |  |
+| cb_L1_curb_solve | run_storm | completed | 2780597 | 1 / 0 | 2026-12-14T12:16:08Z | 2026-12-14T18:56:51Z |  |
+| cb_L1_curb_post | run_storm | completed | 2780598 | 1 / 0 | 2026-12-14T12:16:08Z | 2026-12-14T18:56:51Z |  |
+| cb_L1_readout | finegrid | completed | 2780599 | 1 / 0 | 2026-12-14T12:16:08Z | 2026-12-14T18:56:51Z |  |
+| cb_W1_cref_solve | run_storm | completed | 2780600 | 1 / 0 | 2026-12-14T12:16:08Z | 2026-12-14T18:56:51Z |  |
+| cb_W1_cref_post | run_storm | completed | 2780601 | 1 / 0 | 2026-12-14T12:16:08Z | 2026-12-14T18:56:51Z |  |
+| cb_W1_curb_solve | run_storm | completed | 2780602 | 1 / 0 | 2026-12-14T12:16:08Z | 2026-12-14T18:56:51Z |  |
+| cb_W1_curb_post | run_storm | completed | 2780603 | 1 / 0 | 2026-12-14T12:16:08Z | 2026-12-14T18:56:51Z |  |
+| cb_W1_readout | finegrid | completed | 2780604 | 1 / 0 | 2026-12-14T12:16:08Z | 2026-12-14T18:56:51Z |  |
+| cb_M1_cref_solve | run_storm | completed | 2780605 | 1 / 0 | 2026-12-14T12:16:08Z | 2026-12-14T18:56:51Z |  |
+| cb_M1_cref_post | run_storm | completed | 2780606 | 1 / 0 | 2026-12-14T12:16:08Z | 2026-12-14T18:56:51Z |  |
+| cb_M1_curb_solve | run_storm | completed | 2780607 | 1 / 0 | 2026-12-14T12:16:08Z | 2026-12-14T18:56:51Z |  |
+| cb_M1_curb_post | run_storm | completed | 2780608 | 1 / 0 | 2026-12-14T12:16:08Z | 2026-12-14T18:56:52Z |  |
+| cb_M1_readout | finegrid | completed | 2780609 | 1 / 0 | 2026-12-14T12:16:08Z | 2026-12-14T18:56:52Z |  |
 | open1c_smoke | run_inlets | completed | 2780610 | 1 / 0 | 2026-12-14T12:16:08Z | 2026-12-14T13:16:04Z |  |
 | open1c_smoke_diag | diag | completed | 2780611 | 1 / 0 | 2026-12-14T12:16:08Z | 2026-12-14T13:16:04Z |  |
 | open1c_runs |  | rejected |  |  /  | 2026-12-14T12:16:08Z |  | a dependency failed or was rejected |
@@ -1922,12 +1922,16 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | ga1b_collect | collect_scores | failed | 2780686 | 0 / 1 | 2026-12-14T13:16:04Z | 2026-12-14T14:16:18Z |  |
 | ga1b_diag1 | diag | failed | 2780687 | 0 / 1 | 2026-12-14T13:16:04Z | 2026-12-14T14:16:18Z |  |
 | loso1c_runs_a | run_inlets | deferred |  |  /  | 2026-12-14T13:46:20Z |  | QOSMaxSubmitJobPerUserLimit: waiting for a free submit slot |
-| fcd3_forecast_d3_2026121412 | forecast_d3 | running | 2780813 | 0 / 0 | 2026-12-14T14:16:18Z |  |  |
-| fcd3_forecast_d3_2026121412_post | forecast_d3 | pending | 2780814 | 0 / 0 | 2026-12-14T14:16:18Z |  |  |
+| fcd3_forecast_d3_2026121412 | forecast_d3 | completed | 2780813 | 8 / 0 | 2026-12-14T14:16:18Z | 2026-12-14T18:56:52Z |  |
+| fcd3_forecast_d3_2026121412_post | forecast_d3 | completed | 2780814 | 8 / 0 | 2026-12-14T14:16:18Z | 2026-12-14T18:56:52Z |  |
 | cv1b_diag3 | diag | completed | 2780815 | 1 / 0 | 2026-12-14T14:16:18Z | 2026-12-14T14:46:41Z |  |
-| loso1c_r1 | run_inlets | running | 2780816 | 21 / 0 | 2026-12-14T14:16:18Z |  |  |
-| loso1c_r2 | run_inlets | pending | 2780817 | 0 / 0 | 2026-12-14T14:16:18Z |  |  |
-| loso1c_r3 | run_inlets | pending | 2780818 | 0 / 0 | 2026-12-14T14:16:18Z |  |  |
-| loso1c_r4 | run_inlets | pending | 2780819 | 0 / 0 | 2026-12-14T14:16:18Z |  |  |
-| loso1c_r5 | run_inlets | deferred |  |  /  | 2026-12-14T14:16:18Z |  | QOSMaxSubmitJobPerUserLimit: waiting for a free submit slot |
-| cv1b_diag4 | diag | deferred |  |  /  | 2026-12-14T14:46:42Z |  | QOSMaxSubmitJobPerUserLimit: waiting for a free submit slot |
+| loso1c_r1 | run_inlets | completed | 2780816 | 25 / 0 | 2026-12-14T14:16:18Z | 2026-12-14T18:56:52Z |  |
+| loso1c_r2 | run_inlets | completed | 2780817 | 25 / 0 | 2026-12-14T14:16:18Z | 2026-12-14T18:56:52Z |  |
+| loso1c_r3 | run_inlets | completed | 2780818 | 25 / 0 | 2026-12-14T14:16:18Z | 2026-12-14T18:56:52Z |  |
+| loso1c_r4 | run_inlets | completed | 2780819 | 25 / 0 | 2026-12-14T14:16:18Z | 2026-12-14T18:56:52Z |  |
+| loso1c_r5 | run_inlets | submitted | 2781652 |  /  | 2026-12-14T18:56:52Z |  |  |
+| cv1b_diag4 | diag | submitted | 2781651 |  /  | 2026-12-14T18:56:52Z |  |  |
+| ga1b_diag2 |  | rejected |  |  /  | 2026-12-14T18:56:52Z |  | env value of LOGS has characters outside [A-Za-z0-9_.,:=/@+%~-] |
+| loso1c_r6 | run_inlets | submitted | 2781653 |  /  | 2026-12-14T18:56:52Z |  |  |
+| loso1c_r7 | run_inlets | submitted | 2781654 |  /  | 2026-12-14T18:56:52Z |  |  |
+| loso1c_r8 | run_inlets | deferred |  |  /  | 2026-12-14T18:56:52Z |  | long: 75 tasks queued, 25 more would pass 90: waiting |
