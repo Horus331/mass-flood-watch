@@ -3,6 +3,7 @@
 Newest first. Model changes, live-system changes and evaluation results that change what the site says.
 
 ## 2026-12-14
+- **Storm-drain maps: 11 more towns downloaded, no model change.** Public layers for Leominster, Ashland, Northborough, Mendon, Sturbridge, Webster, Westford, Pepperell, Dunstable and Worcester (catch basins only) are now in `data/drainage` (pipes_public.yml). With the earlier towns, 22 % of the model's road length is within 30 m of a mapped pipe and 21 % within 30 m of a mapped catch basin; 17 towns are at least half mapped. Worcester's pipes are not public, so the Worcester storm boxes sit at 0-22 % pipe coverage. The bar for wiring pipes into the model, set now before any pipe test, is 50 % of road length near a pipe in District 3 and in every held-out box; it is not met, so pipes stay out. Details: `docs/proto/drains/PIPE_COVERAGE.md`.
 - Data reassessment (Mo: use every report we hold). `proto/labels_audit.py` placed the flood reports that the scored storms' label files
   did not use (NOAA / NWS reports, MEMA Sept 2023 town records, Worcester public-records calls, SeeClickFix 311, water-surface crashes):
   +36 written-record rows and +22 311/crash rows in the 23 held-out storm boxes (104 rows before). Opt-in for now (`SCORE_AUDIT=1/2`);
