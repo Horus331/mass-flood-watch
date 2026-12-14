@@ -2,6 +2,12 @@
 
 Newest first. Model changes, live-system changes and evaluation results that change what the site says.
 
+## 2026-12-14
+- Scoring: one headline measure from now on (Mo: yes). Every model change and test is stated first as the **prediction rate at a 3 %
+  road budget on the 23 held-out storms** (share of 98 report sites inside the model's top 3 % of roads; Chung & Fabbri 2003), with the
+  red-line rate and the share of roads the rule flags beside it. Baseline 23.5 % (23/98); red-line 6.1 % (6/98). Changes under about
+  5 points are reported as possible noise. Pass rules in the pre-registrations are unchanged. `docs/proto/scoring/MEASURE.md`.
+
 ## 2026-12-13
 - Week outlook: a second model for an earlier heads-up. The Live tab's week strip now also reads the ECMWF ensemble (51 members): the
   chance of 24 h rain of 25 mm or more, and 50 mm or more, in each District 3 town, for days 1-10. It is information only: it never
