@@ -1,0 +1,323 @@
+{
+ "built": "2026-12-14",
+ "sources": {
+  "MEMA DR-4780": {
+   "received": 36,
+   "in a scored storm": 36,
+   "dropped: one long road, no cross street": 20,
+   "placed now (short road)": 5,
+   "dropped: no road name in the report": 3,
+   "placed now (intersection)": 5,
+   "added as new label row": 11,
+   "already a label (within 30 m)": 2
+  },
+  "MassDOT crash": {
+   "received": 364,
+   "not a scored storm (kept in event DB)": 316,
+   "in a scored storm": 48,
+   "added as new label row": 50,
+   "already a label (within 30 m)": 6
+  },
+  "NOAA Storm Events": {
+   "received": 352,
+   "not a scored storm (kept in event DB)": 267,
+   "in a scored storm": 85,
+   "dropped: no road name in the report": 46,
+   "placed now (short road)": 8,
+   "placed now (intersection)": 4,
+   "added as new label row": 38,
+   "merged with another new row": 14,
+   "already a label (within 30 m)": 7
+  },
+  "NOAA Storm Events; NWS LSR": {
+   "received": 160,
+   "not a scored storm (kept in event DB)": 87,
+   "in a scored storm": 73,
+   "dropped: one long road, no cross street": 7,
+   "dropped: only placed at the middle of a long road": 17,
+   "dropped: no road name in the report": 5,
+   "placed now (short road)": 1,
+   "already a label (within 30 m)": 16,
+   "added as new label row": 22,
+   "merged with another new row": 14
+  },
+  "NOAA Storm Events; NWS LSR; curated label": {
+   "received": 63,
+   "not a scored storm (kept in event DB)": 4,
+   "in a scored storm": 59,
+   "dropped: only placed at the middle of a long road": 21,
+   "dropped: no road name in the report": 3,
+   "already a label (within 30 m)": 17,
+   "added as new label row": 29,
+   "merged with another new row": 2
+  },
+  "NOAA Storm Events; NWS LSR; curated label; news": {
+   "received": 1,
+   "not a scored storm (kept in event DB)": 1
+  },
+  "NOAA Storm Events; NWS LSR; news": {
+   "received": 34,
+   "not a scored storm (kept in event DB)": 34
+  },
+  "NOAA Storm Events; curated label": {
+   "received": 19,
+   "not a scored storm (kept in event DB)": 4,
+   "in a scored storm": 15,
+   "dropped: no road name in the report": 2,
+   "already a label (within 30 m)": 9,
+   "added as new label row": 8,
+   "merged with another new row": 1
+  },
+  "NWS LSR": {
+   "received": 236,
+   "not a scored storm (kept in event DB)": 177,
+   "in a scored storm": 59,
+   "dropped: one long road, no cross street": 9,
+   "dropped: only placed at the middle of a long road": 12,
+   "dropped: no road name in the report": 15,
+   "placed now (short road)": 4,
+   "placed now (intersection)": 1,
+   "merged with another new row": 11,
+   "already a label (within 30 m)": 6,
+   "added as new label row": 17
+  },
+  "NWS LSR; curated label": {
+   "received": 23,
+   "not a scored storm (kept in event DB)": 3,
+   "in a scored storm": 20,
+   "dropped: only placed at the middle of a long road": 6,
+   "placed now (intersection)": 1,
+   "already a label (within 30 m)": 8,
+   "added as new label row": 8,
+   "merged with another new row": 5
+  },
+  "NWS LSR; news": {
+   "received": 119,
+   "not a scored storm (kept in event DB)": 119
+  },
+  "SeeClickFix 311": {
+   "received": 975,
+   "not a scored storm (kept in event DB)": 832,
+   "in a scored storm": 143,
+   "already a label (within 30 m)": 19,
+   "added as new label row": 129,
+   "merged with another new row": 5
+  },
+  "Worcester PRR W099082": {
+   "received": 65,
+   "in a scored storm": 65,
+   "dropped: one long road, no cross street": 9,
+   "placed now (short road)": 22,
+   "dropped: no road name in the report": 4,
+   "added as new label row": 48,
+   "merged with another new row": 4
+  },
+  "curated label": {
+   "received": 172,
+   "not a scored storm (kept in event DB)": 43,
+   "in a scored storm": 129,
+   "already a label (within 30 m)": 101,
+   "added as new label row": 37
+  },
+  "news": {
+   "received": 189,
+   "not a scored storm (kept in event DB)": 189
+  }
+ },
+ "storms": {
+  "aug2023": {
+   "heldout": true,
+   "official": 8,
+   "low": 4,
+   "duplicates": 12
+  },
+  "aug2023b": {
+   "heldout": true,
+   "official": 5,
+   "low": 6,
+   "duplicates": 4
+  },
+  "aug2026": {
+   "heldout": true,
+   "official": 6,
+   "low": 12,
+   "duplicates": 10
+  },
+  "jul2021": {
+   "heldout": true,
+   "official": 7,
+   "low": 11,
+   "duplicates": 4
+  },
+  "jul2023": {
+   "heldout": true,
+   "official": 0,
+   "low": 1,
+   "duplicates": 0
+  },
+  "sep2021": {
+   "heldout": true,
+   "official": 11,
+   "low": 5,
+   "duplicates": 7
+  },
+  "sep2022": {
+   "heldout": true,
+   "official": 4,
+   "low": 5,
+   "duplicates": 4
+  },
+  "may2018": {
+   "heldout": true,
+   "official": 1,
+   "low": 0,
+   "duplicates": 2
+  },
+  "aug2018b": {
+   "heldout": true,
+   "official": 0,
+   "low": 2,
+   "duplicates": 1
+  },
+  "sep2018": {
+   "heldout": true,
+   "official": 16,
+   "low": 4,
+   "duplicates": 3
+  },
+  "sep2018w": {
+   "heldout": true,
+   "official": 17,
+   "low": 4,
+   "duplicates": 1
+  },
+  "sep2018m": {
+   "heldout": true,
+   "official": 17,
+   "low": 4,
+   "duplicates": 2
+  },
+  "sep2018b": {
+   "heldout": true,
+   "official": 0,
+   "low": 0,
+   "duplicates": 6
+  },
+  "jul2019": {
+   "heldout": true,
+   "official": 8,
+   "low": 3,
+   "duplicates": 0
+  },
+  "aug2019": {
+   "heldout": true,
+   "official": 3,
+   "low": 6,
+   "duplicates": 2
+  },
+  "sep2019": {
+   "heldout": true,
+   "official": 2,
+   "low": 4,
+   "duplicates": 4
+  },
+  "jun2020": {
+   "heldout": true,
+   "official": 12,
+   "low": 10,
+   "duplicates": 10
+  },
+  "jun2020b": {
+   "heldout": true,
+   "official": 15,
+   "low": 10,
+   "duplicates": 2
+  },
+  "aug2020b": {
+   "heldout": true,
+   "official": 0,
+   "low": 0,
+   "duplicates": 3
+  },
+  "jul2021b": {
+   "heldout": true,
+   "official": 3,
+   "low": 14,
+   "duplicates": 7
+  },
+  "jul2023b": {
+   "heldout": true,
+   "official": 0,
+   "low": 13,
+   "duplicates": 4
+  },
+  "jul2023c": {
+   "heldout": true,
+   "official": 4,
+   "low": 19,
+   "duplicates": 8
+  },
+  "jul2023d": {
+   "heldout": true,
+   "official": 10,
+   "low": 5,
+   "duplicates": 1
+  },
+  "sep2023": {
+   "heldout": false,
+   "official": 19,
+   "low": 25,
+   "duplicates": 81
+  },
+  "aug2021": {
+   "heldout": false,
+   "official": 50,
+   "low": 12,
+   "duplicates": 13
+  }
+ },
+ "files": {
+  "proto/data/audit_aug2023.csv": 8,
+  "proto/data/audit311_aug2023.csv": 4,
+  "proto/data/audit_aug2023b.csv": 5,
+  "proto/data/audit311_aug2023b.csv": 6,
+  "proto/data/audit_aug2026.csv": 6,
+  "proto/data/audit311_aug2026.csv": 12,
+  "proto/data/audit_jul2021.csv": 7,
+  "proto/data/audit311_jul2021.csv": 11,
+  "proto/data/audit311_jul2023.csv": 1,
+  "proto/data/audit_sep2021.csv": 11,
+  "proto/data/audit311_sep2021.csv": 5,
+  "proto/data/audit_sep2022.csv": 4,
+  "proto/data/audit311_sep2022.csv": 5,
+  "proto/data/audit_may2018.csv": 1,
+  "proto/data/audit311_aug2018b.csv": 2,
+  "proto/data/audit_sep2018.csv": 16,
+  "proto/data/audit311_sep2018.csv": 4,
+  "proto/data/audit_sep2018w.csv": 17,
+  "proto/data/audit311_sep2018w.csv": 4,
+  "proto/data/audit_sep2018m.csv": 17,
+  "proto/data/audit311_sep2018m.csv": 4,
+  "proto/data/audit_jul2019.csv": 8,
+  "proto/data/audit311_jul2019.csv": 3,
+  "proto/data/audit_aug2019.csv": 3,
+  "proto/data/audit311_aug2019.csv": 6,
+  "proto/data/audit_sep2019.csv": 2,
+  "proto/data/audit311_sep2019.csv": 4,
+  "proto/data/audit_jun2020.csv": 12,
+  "proto/data/audit311_jun2020.csv": 10,
+  "proto/data/audit_jun2020b.csv": 15,
+  "proto/data/audit311_jun2020b.csv": 10,
+  "proto/data/audit_jul2021b.csv": 3,
+  "proto/data/audit311_jul2021b.csv": 14,
+  "proto/data/audit311_jul2023b.csv": 13,
+  "proto/data/audit_jul2023c.csv": 4,
+  "proto/data/audit311_jul2023c.csv": 19,
+  "proto/data/audit_jul2023d.csv": 10,
+  "proto/data/audit311_jul2023d.csv": 5,
+  "proto/data/audit_sep2023.csv": 19,
+  "proto/data/audit311_sep2023.csv": 25,
+  "proto/data/audit_aug2021.csv": 50,
+  "proto/data/audit311_aug2021.csv": 12
+ }
+}

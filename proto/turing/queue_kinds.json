@@ -430,6 +430,20 @@
     "partition",
     "time"
    ]
+  },
+  "relabel_plan": {
+   "script": "proto/turing/relabel_plan.slurm",
+   "env": [
+    "PLAN",
+    "ARM"
+   ],
+   "required": [
+    "PLAN"
+   ],
+   "sbatch": [
+    "partition",
+    "time"
+   ]
   }
  },
  "retired": {

@@ -3,6 +3,10 @@
 Newest first. Model changes, live-system changes and evaluation results that change what the site says.
 
 ## 2026-12-14
+- Data reassessment (Mo: use every report we hold). `proto/labels_audit.py` placed the flood reports that the scored storms' label files
+  did not use (NOAA / NWS reports, MEMA Sept 2023 town records, Worcester public-records calls, SeeClickFix 311, water-surface crashes):
+  +36 written-record rows and +22 311/crash rows in the 23 held-out storm boxes (104 rows before). Opt-in for now (`SCORE_AUDIT=1/2`);
+  the 3 % score old vs new is being run on Turing (`relabel_plan`) before the headline switches. `docs/proto/audit/DATA_REASSESS.md`.
 - Turing queue: keeps itself running without a sign-in (Mo: yes, 14 Dec). The queue runner stopped on 13 Dec when Turing's per-user
   submit limit refused its self-resubmit. A Slurm cron (scrontab) watchdog was tried first and is not possible: scrontab is disabled on
   Turing ("scrontab is disabled on this cluster", install job 2781848). So the runner now never just ends when the limit is full: it

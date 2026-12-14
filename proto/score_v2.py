@@ -162,6 +162,9 @@ def label_files(storm):
     if os.environ.get('SCORE_CRASHWATER') == '1': F += sorted(glob.glob(os.path.join(LABELS_DIR, f'crashwater_{storm}.csv')))
     if os.environ.get('SCORE_SCF') == '1': F += sorted(glob.glob(os.path.join(LABELS_DIR, f'scf_{storm}.csv')))   # SeeClickFix (LABELS_ROUND3.md)
     if os.environ.get('SCORE_CROWD') == '1': F += sorted(glob.glob(os.path.join(LABELS_DIR, f'crowd_{storm}.csv')))   # resident crowdsource maps (obs/CROWD.md)
+    A = os.environ.get('SCORE_AUDIT', '0')      # data reassessment 14 Dec 2026 (proto/labels_audit.py, docs/proto/audit/DATA_REASSESS.md):
+    if A in ('1', '2'): F += sorted(glob.glob(os.path.join(LABELS_DIR, f'audit_{storm}.csv')))       # 1 = + official / written records
+    if A == '2': F += sorted(glob.glob(os.path.join(LABELS_DIR, f'audit311_{storm}.csv')))           # 2 = + 311 and water-surface crashes
     return F
 
 
