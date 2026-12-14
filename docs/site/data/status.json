@@ -1,35 +1,35 @@
 {
- "made": "2026-12-14T08:13Z",
+ "made": "2026-12-14T08:27Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "WATCH",
  "blind": false,
  "since": "2026-12-14T00:35Z",
  "raw_state": "WATCH",
- "last_condition": "2026-12-14T08:13Z",
+ "last_condition": "2026-12-14T08:27Z",
  "reasons": [
   "forecast rain over the flood-model trigger (issued 2026-12-14T00:00Z)"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-14T08:13Z",
+   "last": "2026-12-14T08:27Z",
    "next": "real time (checked every run)",
    "alerts": []
   },
   "radar": {
-   "last": "2026-12-14T08:10Z",
-   "next": "2026-12-14T08:12Z",
+   "last": "2026-12-14T08:24Z",
+   "next": "2026-12-14T08:26Z",
    "product": "MRMS RadarOnly QPE 1 h",
    "max_1h_mm": 0.0
   },
   "hrrr": {
-   "last": "2026-12-14T06:00Z",
-   "next": "2026-12-14T07:50Z",
-   "cycle": "2026-12-14 06Z",
+   "last": "2026-12-14T07:00Z",
+   "next": "2026-12-14T08:50Z",
+   "cycle": "2026-12-14 07Z",
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
-   "last": "2026-12-14T06:16Z",
+   "last": "2026-12-14T08:16Z",
    "issued": "2026-12-14T00:00Z",
    "next": "every 6 h (HRRR 00/06/12/18Z cycles, ~4 h later)",
    "state": "run",
