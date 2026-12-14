@@ -52,4 +52,18 @@ calibration task (task 5) and the final test.
 5. Pipes: held back until coverage is enough not to favour the few towns that have them (`/mnt/project-files/mass-flood-watch/pipes_audit`).
 
 ## Result (3 % measure, held-out 23 storms)
-Pending: `relabel_plan` on Turing scores the 25 base runs of `inflow_v1` with audit 0 / 1 / 2 (`score_v2_audit*.json`).
+Same model runs (the 25 base runs of `inflow_v1`), three label sets (`relabel_plan` on Turing, 14 Dec 21:28Z; `proto/audit_eval.py`, table in `RESULT.md`):
+
+| labels | sites | inside top 3 % | rate @3 % | 90 % CI | red-line rate | roads flagged |
+|---|---|---|---|---|---|---|
+| published | 98 | 23 | 0.235 | 0.138-0.333 | 0.061 (6) | 0.0019 |
+| + written records (MEMA, Worcester city records, NWS, curated) | 123 | 33 | 0.268 | 0.163-0.366 | 0.081 (10) | 0.0019 |
+| + also 311 calls and crash records | 142 | 37 | 0.261 | 0.156-0.351 | 0.070 (10) | 0.0019 |
+
+The published row reproduces the published 23.5 % exactly, so the rescoring is sound. Adding the 25 written-record sites moves the rate
+by +3.3 points, under the ~5 point noise level: the published score was neither flattered nor hurt by the reports it left out. The 19
+extra 311/crash sites are hit at about the same rate (4 of 19).
+
+**Decision:** tests already running (culvert sizes, soak-in, leave-one-storm-out) are judged on the published labels they were
+registered with. From the next test on, the 3 % headline is scored on published + written records (123 sites, baseline **26.8 %**,
+red-line 8.1 %), with the 311/crash set shown beside it. The scoring default switches (`SCORE_AUDIT=1`) once those three tests are scored.
