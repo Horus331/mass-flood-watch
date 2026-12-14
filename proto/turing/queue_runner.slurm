@@ -8,7 +8,7 @@
 #SBATCH -N 1
 #SBATCH -c 1
 #SBATCH --mem=2G
-#SBATCH -t 00:20:00
+#SBATCH -t 00:45:00
 #SBATCH -o /dev/null
 QDIR=${QDIR:-$HOME/scratch/queue}; TICK_MIN=${TICK_MIN:-30}; mkdir -p $QDIR
 exec >> $QDIR/runner.log 2>&1
