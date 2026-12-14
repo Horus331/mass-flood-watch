@@ -49365,6 +49365,20 @@
    "after": [
     "open1c_runs"
    ]
+  },
+  {
+   "id": "cv1b_diag2",
+   "kind": "diag",
+   "env": {
+    "JOBS": "2779104",
+    "WORKDIRS": "culvert_v1",
+    "WLOGS": "culvert_v1/cv1_sep2023_leominster_20m_sized/w9_stdout.txt,culvert_v1/cv1_aug2021_worcester_20m_sized/w9_stdout.txt",
+    "TAIL": "80"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   }
   }
  ],
  "cancel": [
