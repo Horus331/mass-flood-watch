@@ -1,0 +1,72 @@
+{
+ "town": "dunstable",
+ "downloaded_utc": "2026-12-14T20:14Z",
+ "access": "public ArcGIS REST query, no token",
+ "layers": [
+  {
+   "service": "https://services2.arcgis.com/8sfNXBvIUURUO8wz/arcgis/rest/services/NMSC_Stormwater_Regional_Database_2025_Public_View_Layer/FeatureServer",
+   "id": 6,
+   "name": "Storm Gravity Main",
+   "where": "TownSource LIKE '%Dunstable%'",
+   "file": "6_storm_gravity_main.geojson",
+   "count_ids": 0,
+   "count_fetched": 0,
+   "geometry": "esriGeometryPolyline",
+   "copyright": "",
+   "service_copyright": "",
+   "description": ""
+  },
+  {
+   "service": "https://services2.arcgis.com/8sfNXBvIUURUO8wz/arcgis/rest/services/NMSC_Stormwater_Regional_Database_2025_Public_View_Layer/FeatureServer",
+   "id": 2,
+   "name": "CB/Inlet",
+   "where": "TownSource LIKE '%Dunstable%'",
+   "file": "2_cb_inlet.geojson",
+   "count_ids": 155,
+   "count_fetched": 155,
+   "geometry": "esriGeometryPoint",
+   "copyright": "",
+   "service_copyright": "",
+   "description": ""
+  },
+  {
+   "service": "https://services2.arcgis.com/8sfNXBvIUURUO8wz/arcgis/rest/services/NMSC_Stormwater_Regional_Database_2025_Public_View_Layer/FeatureServer",
+   "id": 0,
+   "name": "Drain Manhole",
+   "where": "TownSource LIKE '%Dunstable%'",
+   "file": "0_drain_manhole.geojson",
+   "count_ids": 67,
+   "count_fetched": 67,
+   "geometry": "esriGeometryPoint",
+   "copyright": "",
+   "service_copyright": "",
+   "description": ""
+  },
+  {
+   "service": "https://services2.arcgis.com/8sfNXBvIUURUO8wz/arcgis/rest/services/NMSC_Stormwater_Regional_Database_2025_Public_View_Layer/FeatureServer",
+   "id": 1,
+   "name": "Outfall",
+   "where": "TownSource LIKE '%Dunstable%'",
+   "file": "1_outfall.geojson",
+   "count_ids": 18,
+   "count_fetched": 18,
+   "geometry": "esriGeometryPoint",
+   "copyright": "",
+   "service_copyright": "",
+   "description": ""
+  },
+  {
+   "service": "https://services2.arcgis.com/8sfNXBvIUURUO8wz/arcgis/rest/services/NMSC_Stormwater_Regional_Database_2025_Public_View_Layer/FeatureServer",
+   "id": 7,
+   "name": "Culvert",
+   "where": "TownSource LIKE '%Dunstable%'",
+   "file": "7_culvert.geojson",
+   "count_ids": 0,
+   "count_fetched": 0,
+   "geometry": "esriGeometryPolyline",
+   "copyright": "",
+   "service_copyright": "",
+   "description": ""
+  }
+ ]
+}

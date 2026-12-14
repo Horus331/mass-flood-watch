@@ -1,0 +1,33 @@
+{
+ "town": "worcester",
+ "downloaded_utc": "2026-12-14T20:14Z",
+ "access": "public ArcGIS REST query, no token",
+ "layers": [
+  {
+   "service": "https://services1.arcgis.com/j8dqo2DJE7mVUBU1/arcgis/rest/services/Catch_Basins_app_view/FeatureServer",
+   "id": 0,
+   "name": "Catch Basins",
+   "where": "1=1",
+   "file": "0_catch_basins.geojson",
+   "count_ids": 21735,
+   "count_fetched": 21735,
+   "geometry": "esriGeometryPoint",
+   "copyright": "City of Worcester, MA",
+   "service_copyright": "",
+   "description": "Drain/Surface Valves Layer for City of Worcester, MA. Created from original \"Catch_Basins\" layer of previously existing Worcester \"Sewer_System\" data."
+  },
+  {
+   "service": "https://services1.arcgis.com/j8dqo2DJE7mVUBU1/arcgis/rest/services/Environmental/FeatureServer",
+   "id": 13,
+   "name": "Drainage Culverts",
+   "where": "1=1",
+   "file": "13_drainage_culverts.geojson",
+   "count_ids": 18,
+   "count_fetched": 18,
+   "geometry": "esriGeometryPolyline",
+   "copyright": "",
+   "service_copyright": "Department of Innovation and Technology, GIS Section, City of Worcester, MA",
+   "description": ""
+  }
+ ]
+}

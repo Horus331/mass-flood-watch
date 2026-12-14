@@ -1,0 +1,72 @@
+{
+ "town": "webster",
+ "downloaded_utc": "2026-12-14T20:14Z",
+ "access": "public ArcGIS REST query, no token",
+ "layers": [
+  {
+   "service": "https://hostingdata2.tighebond.com/arcgis/rest/services/WebsterMA/WebsterStormwater/FeatureServer",
+   "id": 5,
+   "name": "DrainLine",
+   "where": "1=1",
+   "file": "5_drain_line.geojson",
+   "count_ids": 2166,
+   "count_fetched": 2166,
+   "geometry": "esriGeometryPolyline",
+   "copyright": "",
+   "service_copyright": "Tighe & Bond",
+   "description": ""
+  },
+  {
+   "service": "https://hostingdata2.tighebond.com/arcgis/rest/services/WebsterMA/WebsterStormwater/FeatureServer",
+   "id": 0,
+   "name": "CatchBasin",
+   "where": "1=1",
+   "file": "0_catch_basin.geojson",
+   "count_ids": 2464,
+   "count_fetched": 2464,
+   "geometry": "esriGeometryPoint",
+   "copyright": "",
+   "service_copyright": "Tighe & Bond",
+   "description": ""
+  },
+  {
+   "service": "https://hostingdata2.tighebond.com/arcgis/rest/services/WebsterMA/WebsterStormwater/FeatureServer",
+   "id": 2,
+   "name": "DrainManhole",
+   "where": "1=1",
+   "file": "2_drain_manhole.geojson",
+   "count_ids": 881,
+   "count_fetched": 881,
+   "geometry": "esriGeometryPoint",
+   "copyright": "",
+   "service_copyright": "Tighe & Bond",
+   "description": ""
+  },
+  {
+   "service": "https://hostingdata2.tighebond.com/arcgis/rest/services/WebsterMA/WebsterStormwater/FeatureServer",
+   "id": 3,
+   "name": "Outfalls",
+   "where": "1=1",
+   "file": "3_outfalls.geojson",
+   "count_ids": 315,
+   "count_fetched": 315,
+   "geometry": "esriGeometryPoint",
+   "copyright": "",
+   "service_copyright": "Tighe & Bond",
+   "description": ""
+  },
+  {
+   "service": "https://hostingdata2.tighebond.com/arcgis/rest/services/WebsterMA/WebsterStormwater/FeatureServer",
+   "id": 4,
+   "name": "Culverts",
+   "where": "1=1",
+   "file": "4_culverts.geojson",
+   "count_ids": 57,
+   "count_fetched": 57,
+   "geometry": "esriGeometryPolyline",
+   "copyright": "",
+   "service_copyright": "Tighe & Bond",
+   "description": ""
+  }
+ ]
+}

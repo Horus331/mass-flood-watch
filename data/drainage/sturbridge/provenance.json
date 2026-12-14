@@ -1,0 +1,59 @@
+{
+ "town": "sturbridge",
+ "downloaded_utc": "2026-12-14T20:13Z",
+ "access": "public ArcGIS REST query, no token",
+ "layers": [
+  {
+   "service": "https://hostingdata2.tighebond.com/arcgis/rest/services/SturbridgeMA/SturbridgeStormwater/FeatureServer",
+   "id": 3,
+   "name": "GravityDrains",
+   "where": "1=1",
+   "file": "3_gravity_drains.geojson",
+   "count_ids": 2079,
+   "count_fetched": 2079,
+   "geometry": "esriGeometryPolyline",
+   "copyright": "",
+   "service_copyright": "",
+   "description": ""
+  },
+  {
+   "service": "https://hostingdata2.tighebond.com/arcgis/rest/services/SturbridgeMA/SturbridgeStormwater/FeatureServer",
+   "id": 2,
+   "name": "CatchBasin",
+   "where": "1=1",
+   "file": "2_catchbasin.geojson",
+   "count_ids": 1573,
+   "count_fetched": 1573,
+   "geometry": "esriGeometryPoint",
+   "copyright": "",
+   "service_copyright": "",
+   "description": ""
+  },
+  {
+   "service": "https://hostingdata2.tighebond.com/arcgis/rest/services/SturbridgeMA/SturbridgeStormwater/FeatureServer",
+   "id": 1,
+   "name": "Manhole",
+   "where": "1=1",
+   "file": "1_manhole.geojson",
+   "count_ids": 460,
+   "count_fetched": 460,
+   "geometry": "esriGeometryPoint",
+   "copyright": "",
+   "service_copyright": "",
+   "description": ""
+  },
+  {
+   "service": "https://hostingdata2.tighebond.com/arcgis/rest/services/SturbridgeMA/SturbridgeStormwater/FeatureServer",
+   "id": 0,
+   "name": "Outfall",
+   "where": "1=1",
+   "file": "0_outfall.geojson",
+   "count_ids": 641,
+   "count_fetched": 641,
+   "geometry": "esriGeometryPoint",
+   "copyright": "",
+   "service_copyright": "",
+   "description": ""
+  }
+ ]
+}
