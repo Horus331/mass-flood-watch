@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-14T22:29:04Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-14T22:59:26Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1933,12 +1933,12 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | cv1b_diag4 | diag | completed | 2781651 | 1 / 0 | 2026-12-14T18:56:52Z | 2026-12-14T19:26:58Z |  |
 | ga1b_diag2 |  | rejected |  |  /  | 2026-12-14T18:56:52Z |  | env value of LOGS has characters outside [A-Za-z0-9_.,:=/@+%~-] |
 | loso1c_r6 | run_inlets | completed | 2781653 | 25 / 0 | 2026-12-14T18:56:52Z | 2026-12-14T21:58:42Z |  |
-| loso1c_r7 | run_inlets | running | 2781654 | 21 / 0 | 2026-12-14T18:56:52Z |  |  |
-| loso1c_r8 | run_inlets | pending | 2781771 | 0 / 0 | 2026-12-14T19:26:58Z |  |  |
+| loso1c_r7 | run_inlets | completed | 2781654 | 25 / 0 | 2026-12-14T18:56:52Z | 2026-12-14T22:59:25Z |  |
+| loso1c_r8 | run_inlets | running | 2781771 | 0 / 0 | 2026-12-14T19:26:58Z |  |  |
 | loso1c_collect | collect_scores | pending | 2781772 | 0 / 0 | 2026-12-14T19:26:58Z |  |  |
-| open1d_runs | run_inlets | deferred |  |  /  | 2026-12-14T22:29:04Z |  | long: 29 tasks queued, 68 more would pass 90: waiting |
+| open1d_runs | run_inlets | deferred |  |  /  | 2026-12-14T22:59:26Z |  | long: 25 tasks queued, 68 more would pass 90: waiting |
 | fcd3_forecast_d3_2026121418 | forecast_d3 | pending | 2781856 | 2 / 0 | 2026-12-14T19:57:17Z |  |  |
-| fcd3_forecast_d3_2026121418_post | forecast_d3 | running | 2781857 | 1 / 0 | 2026-12-14T19:57:17Z |  |  |
+| fcd3_forecast_d3_2026121418_post | forecast_d3 | pending | 2781857 | 2 / 0 | 2026-12-14T19:57:17Z |  |  |
 | cv1c_task | run_inlets | completed | 2782063 | 1 / 0 | 2026-12-14T20:58:02Z | 2026-12-14T21:28:29Z |  |
 | cv1c_collect | collect_scores | completed | 2782064 | 1 / 0 | 2026-12-14T20:58:02Z | 2026-12-14T21:28:29Z |  |
 | audit1_relabel | relabel_plan | completed | 2782065 | 1 / 0 | 2026-12-14T20:58:02Z | 2026-12-14T21:28:29Z |  |

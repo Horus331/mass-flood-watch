@@ -72770,7 +72770,7 @@
    "finished": "2026-12-14T21:58:42Z"
   },
   "loso1c_r7": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2781654",
    "kind": "run_inlets",
    "env": {
@@ -72789,15 +72789,16 @@
    "at": "2026-12-14T18:56:52Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 25,
-    "done": 21,
+    "done": 25,
     "failed": 0,
-    "elapsed": "00:48:44"
-   }
+    "elapsed": "01:06:48"
+   },
+   "finished": "2026-12-14T22:59:25Z"
   },
   "loso1c_r8": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2781771",
    "kind": "run_inlets",
    "env": {
@@ -72816,11 +72817,11 @@
    "at": "2026-12-14T19:26:58Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
-    "tasks": 1,
+    "state": "RUNNING",
+    "tasks": 13,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:11:51"
    }
   },
   "loso1c_collect": {
@@ -72851,9 +72852,9 @@
   "open1d_runs": {
    "status": "deferred",
    "kind": "run_inlets",
-   "at": "2026-12-14T22:29:04Z",
-   "tries": 7,
-   "error": "long: 29 tasks queued, 68 more would pass 90: waiting"
+   "at": "2026-12-14T22:59:26Z",
+   "tries": 8,
+   "error": "long: 25 tasks queued, 68 more would pass 90: waiting"
   },
   "fcd3_forecast_d3_2026121418": {
    "status": "pending",
@@ -72887,7 +72888,7 @@
    }
   },
   "fcd3_forecast_d3_2026121418_post": {
-   "status": "running",
+   "status": "pending",
    "slurm_id": "2781857",
    "kind": "forecast_d3",
    "env": {
@@ -72911,9 +72912,9 @@
    "at": "2026-12-14T19:57:17Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "PENDING",
     "tasks": 3,
-    "done": 1,
+    "done": 2,
     "failed": 0,
     "elapsed": "00:27:06"
    }
@@ -73146,6 +73147,6 @@
    "finished": "2026-12-14T22:29:04Z"
   }
  },
- "updated": "2026-12-14T22:29:04Z",
+ "updated": "2026-12-14T22:59:26Z",
  "paused": false
 }
