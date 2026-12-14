@@ -49502,6 +49502,19 @@
    "after": [
     "open1d_runs"
    ]
+  },
+  {
+   "id": "cv1b_diag3",
+   "kind": "diag",
+   "env": {
+    "WORKDIRS": "culvert_v1/cv1_sep2018w_shrewsbury_20m_sized,culvert_v1/work_cv1_sep2018w_shrewsbury_20m_sized",
+    "WLOGS": "culvert_v1/cv1_sep2018w_shrewsbury_20m_sized/w9_stdout.txt",
+    "TAIL": "300"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   }
   }
  ],
  "cancel": [
