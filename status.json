@@ -72683,7 +72683,7 @@
    "finished": "2026-12-14T18:56:52Z"
   },
   "loso1c_r5": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2781652",
    "kind": "run_inlets",
    "env": {
@@ -72702,12 +72702,13 @@
    "at": "2026-12-14T18:56:52Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 25,
-    "done": 24,
+    "done": 25,
     "failed": 0,
     "elapsed": "01:15:12"
-   }
+   },
+   "finished": "2026-12-14T20:58:01Z"
   },
   "cv1b_diag4": {
    "status": "completed",
@@ -72741,7 +72742,7 @@
    "at": "2026-12-14T18:56:52Z"
   },
   "loso1c_r6": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2781653",
    "kind": "run_inlets",
    "env": {
@@ -72760,11 +72761,11 @@
    "at": "2026-12-14T18:56:52Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
-    "tasks": 1,
-    "done": 0,
+    "state": "RUNNING",
+    "tasks": 19,
+    "done": 6,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:14:48"
    }
   },
   "loso1c_r7": {
@@ -72849,12 +72850,12 @@
   "open1d_runs": {
    "status": "deferred",
    "kind": "run_inlets",
-   "at": "2026-12-14T20:27:48Z",
-   "tries": 3,
-   "error": "long: 76 tasks queued, 68 more would pass 90: waiting"
+   "at": "2026-12-14T20:58:02Z",
+   "tries": 4,
+   "error": "long: 70 tasks queued, 68 more would pass 90: waiting"
   },
   "fcd3_forecast_d3_2026121418": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2781856",
    "kind": "forecast_d3",
    "env": {
@@ -72877,11 +72878,11 @@
    "at": "2026-12-14T19:57:17Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
-    "tasks": 1,
+    "state": "RUNNING",
+    "tasks": 2,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:22:25"
    }
   },
   "fcd3_forecast_d3_2026121418_post": {
@@ -72915,8 +72916,127 @@
     "failed": 0,
     "elapsed": "00:00:00"
    }
+  },
+  "cv1c_task": {
+   "status": "submitted",
+   "slurm_id": "2782063",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/culvert_v1.json",
+    "PIN": "c062fd63644c70b0a2e68c2d9f0fa056681694d3"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "24:00:00",
+    "mem": "64G",
+    "array": "12-12"
+   },
+   "after": [],
+   "at": "2026-12-14T20:58:02Z",
+   "error": null
+  },
+  "cv1c_collect": {
+   "status": "submitted",
+   "slurm_id": "2782064",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/culvert_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "cv1c_task"
+   ],
+   "at": "2026-12-14T20:58:02Z",
+   "error": null
+  },
+  "audit1_relabel": {
+   "status": "submitted",
+   "slurm_id": "2782065",
+   "kind": "relabel_plan",
+   "env": {
+    "PLAN": "proto/turing/plans/inflow_v1.json",
+    "ARM": "base"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00"
+   },
+   "after": [],
+   "at": "2026-12-14T20:58:02Z",
+   "error": null
+  },
+  "audit1_collect": {
+   "status": "submitted",
+   "slurm_id": "2782066",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/inflow_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "audit1_relabel"
+   ],
+   "at": "2026-12-14T20:58:02Z",
+   "error": null
+  },
+  "ga1b_diag3a": {
+   "status": "submitted",
+   "slurm_id": "2782067",
+   "kind": "diag",
+   "env": {
+    "JOBS": "2780685",
+    "LOGS": "inlets_2780685_0.out,inlets_2780685_1.out,inlets_2780685_2.out,inlets_2780685_3.out,inlets_2780685_4.out,inlets_2780685_5.out,inlets_2780685_6.out,inlets_2780685_7.out,inlets_2780685_8.out,inlets_2780685_9.out",
+    "TAIL": "25"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-14T20:58:02Z",
+   "error": null
+  },
+  "ga1b_diag3b": {
+   "status": "submitted",
+   "slurm_id": "2782068",
+   "kind": "diag",
+   "env": {
+    "LOGS": "inlets_2780685_10.out,inlets_2780685_11.out,inlets_2780685_12.out,inlets_2780685_13.out,inlets_2780685_14.out,inlets_2780685_15.out,inlets_2780685_16.out,inlets_2780685_17.out,inlets_2780685_18.out,inlets_2780685_19.out",
+    "TAIL": "25"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-14T20:58:02Z",
+   "error": null
+  },
+  "ga1b_diag3c": {
+   "status": "submitted",
+   "slurm_id": "2782069",
+   "kind": "diag",
+   "env": {
+    "LOGS": "inlets_2780685_20.out,inlets_2780685_21.out,inlets_2780685_22.out,inlets_2780685_23.out,inlets_2780685_24.out,inlets_2780685_25.out,inlets_2780685_26.out,inlets_2780685_27.out",
+    "TAIL": "25"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-14T20:58:02Z",
+   "error": null
   }
  },
- "updated": "2026-12-14T20:27:48Z",
+ "updated": "2026-12-14T20:58:02Z",
  "paused": false
 }
