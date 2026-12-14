@@ -1,6 +1,6 @@
 """P5 d-greenampt (data only): Green-Ampt infiltration parameters for District 3 from USDA SSURGO (Soil Data Access, free).
 
-Outputs (EPSG:26986, District 3 box 128000,856000,206000,946000 + 2 km, 30 m):
+Outputs (EPSG:26986, District 3 box 128000,856000,206000,946000 + 2 km, extended east to 216000 for the storm boxes, 30 m):
     mukey30_d3.npz   mukey int32 grid (0 = no map unit)
     ga_params.json   per map unit, dominant component, shallowest horizon with sand/clay (organic surface layers skipped; hz_top_cm): ksat_mmh (SSURGO ksat_r), wsat (SSURGO wsatiated_r, %),
                      sand / clay (%), USDA texture class from sand/clay, and the Rawls, Brakensiek & Miller (1983) texture-class
@@ -17,7 +17,7 @@ from pyproj import Transformer
 from shapely.ops import transform as shp_transform
 
 SDA = 'https://sdmdataaccess.sc.egov.usda.gov/tabular/post.rest'
-BOX = (126000, 854000, 208000, 948000); RES = 30
+BOX = (126000, 854000, 216000, 948000); RES = 30   # east edge 208000 -> 216000 (14 Dec 2026): the metrowest and northbridge storm boxes reach 213000; origin (west, north) unchanged, so existing cells keep their values
 nx, ny = int((BOX[2] - BOX[0]) / RES), int((BOX[3] - BOX[1]) / RES); tr = from_origin(BOX[0], BOX[3], RES, RES)
 log = lambda *a: print(time.strftime('%H:%M:%S'), *a, flush=True)
 # Rawls, Brakensiek & Miller (1983), J. Hydraul. Eng. 109(1): total porosity, effective porosity, wetting-front suction head (cm)
