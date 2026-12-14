@@ -49425,21 +49425,20 @@
    ]
   },
   {
-   "id": "loso1c_runs_a",
-   "kind": "run_inlets",
+   "id": "cv1b_diag3",
+   "kind": "diag",
    "env": {
-    "PLAN": "proto/turing/plans/loso_v1.json",
-    "PIN": "c062fd63644c70b0a2e68c2d9f0fa056681694d3"
+    "WORKDIRS": "culvert_v1/cv1_sep2018w_shrewsbury_20m_sized,culvert_v1/work_cv1_sep2018w_shrewsbury_20m_sized",
+    "WLOGS": "culvert_v1/cv1_sep2018w_shrewsbury_20m_sized/w9_stdout.txt",
+    "TAIL": "300"
    },
    "sbatch": {
-    "partition": "long",
-    "time": "08:00:00",
-    "mem": "64G",
-    "array": "0-99%12"
+    "partition": "short",
+    "time": "00:30:00"
    }
   },
   {
-   "id": "loso1c_runs_b",
+   "id": "loso1c_r1",
    "kind": "run_inlets",
    "env": {
     "PLAN": "proto/turing/plans/loso_v1.json",
@@ -49449,10 +49448,126 @@
     "partition": "long",
     "time": "08:00:00",
     "mem": "64G",
-    "array": "100-199%12"
+    "array": "0-24%12"
+   }
+  },
+  {
+   "id": "loso1c_r2",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/loso_v1.json",
+    "PIN": "c062fd63644c70b0a2e68c2d9f0fa056681694d3"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "25-49%12"
    },
    "after": [
-    "loso1c_runs_a"
+    "loso1c_r1"
+   ]
+  },
+  {
+   "id": "loso1c_r3",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/loso_v1.json",
+    "PIN": "c062fd63644c70b0a2e68c2d9f0fa056681694d3"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "50-74%12"
+   },
+   "after": [
+    "loso1c_r2"
+   ]
+  },
+  {
+   "id": "loso1c_r4",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/loso_v1.json",
+    "PIN": "c062fd63644c70b0a2e68c2d9f0fa056681694d3"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "75-99%12"
+   },
+   "after": [
+    "loso1c_r3"
+   ]
+  },
+  {
+   "id": "loso1c_r5",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/loso_v1.json",
+    "PIN": "c062fd63644c70b0a2e68c2d9f0fa056681694d3"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "100-124%12"
+   },
+   "after": [
+    "loso1c_r4"
+   ]
+  },
+  {
+   "id": "loso1c_r6",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/loso_v1.json",
+    "PIN": "c062fd63644c70b0a2e68c2d9f0fa056681694d3"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "125-149%12"
+   },
+   "after": [
+    "loso1c_r5"
+   ]
+  },
+  {
+   "id": "loso1c_r7",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/loso_v1.json",
+    "PIN": "c062fd63644c70b0a2e68c2d9f0fa056681694d3"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "150-174%12"
+   },
+   "after": [
+    "loso1c_r6"
+   ]
+  },
+  {
+   "id": "loso1c_r8",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/loso_v1.json",
+    "PIN": "c062fd63644c70b0a2e68c2d9f0fa056681694d3"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "175-199%12"
+   },
+   "after": [
+    "loso1c_r7"
    ]
   },
   {
@@ -49467,7 +49582,7 @@
     "time": "01:00:00"
    },
    "after": [
-    "loso1c_runs_b"
+    "loso1c_r8"
    ]
   },
   {
@@ -49484,7 +49599,7 @@
     "array": "5-72%12"
    },
    "after": [
-    "loso1c_runs_b",
+    "loso1c_r8",
     "open1c_smoke"
    ]
   },
@@ -49502,19 +49617,6 @@
    "after": [
     "open1d_runs"
    ]
-  },
-  {
-   "id": "cv1b_diag3",
-   "kind": "diag",
-   "env": {
-    "WORKDIRS": "culvert_v1/cv1_sep2018w_shrewsbury_20m_sized,culvert_v1/work_cv1_sep2018w_shrewsbury_20m_sized",
-    "WLOGS": "culvert_v1/cv1_sep2018w_shrewsbury_20m_sized/w9_stdout.txt",
-    "TAIL": "300"
-   },
-   "sbatch": {
-    "partition": "short",
-    "time": "00:30:00"
-   }
   }
  ],
  "cancel": [
