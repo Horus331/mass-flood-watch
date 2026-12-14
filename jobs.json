@@ -49642,6 +49642,33 @@
    "after": [
     "open1d_runs"
    ]
+  },
+  {
+   "id": "audit1_relabel",
+   "kind": "relabel_plan",
+   "env": {
+    "PLAN": "proto/turing/plans/inflow_v1.json",
+    "ARM": "base"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00"
+   }
+  },
+  {
+   "id": "audit1_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/inflow_v1.json",
+    "WAIT_H": "0"
+   },
+   "after": [
+    "audit1_relabel"
+   ],
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   }
   }
  ],
  "cancel": [
