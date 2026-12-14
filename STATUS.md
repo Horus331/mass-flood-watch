@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-14T13:16:04Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-14T13:46:20Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1892,9 +1892,9 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | ga1_runs | run_inlets | failed | 2779138 | 0 / 1 | 2026-12-13T12:30:22Z | 2026-12-14T12:16:07Z |  |
 | ga1_collect | collect_scores | failed | 2779139 | 0 / 1 | 2026-12-13T12:30:22Z | 2026-12-14T12:16:07Z |  |
 | ga1_diag1 | diag | failed | 2779140 | 0 / 1 | 2026-12-13T12:30:22Z | 2026-12-14T12:16:07Z |  |
-| fcd3_forecast_d3_2026121406 | forecast_d3 | running | 2780584 | 2 / 0 | 2026-12-14T12:16:07Z |  |  |
-| fcd3_forecast_d3_2026121406_post | forecast_d3 | running | 2780585 | 0 / 0 | 2026-12-14T12:16:08Z |  |  |
-| fcd3_forecast_d3_2026121400 | forecast_d3 | pending | 2780593 | 0 / 0 | 2026-12-14T12:16:08Z |  |  |
+| fcd3_forecast_d3_2026121406 | forecast_d3 | running | 2780584 | 6 / 0 | 2026-12-14T12:16:07Z |  |  |
+| fcd3_forecast_d3_2026121406_post | forecast_d3 | running | 2780585 | 2 / 0 | 2026-12-14T12:16:08Z |  |  |
+| fcd3_forecast_d3_2026121400 | forecast_d3 | running | 2780593 | 0 / 0 | 2026-12-14T12:16:08Z |  |  |
 | fcd3_forecast_d3_2026121400_post | forecast_d3 | pending | 2780594 | 0 / 0 | 2026-12-14T12:16:08Z |  |  |
 | loso1b_runs_b |  | rejected |  |  /  | 2026-12-14T12:16:08Z |  | a dependency failed or was rejected |
 | loso1b_collect |  | rejected |  |  /  | 2026-12-14T12:16:08Z |  | a dependency failed or was rejected |
@@ -1917,8 +1917,8 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | open1c_smoke_diag | diag | completed | 2780611 | 1 / 0 | 2026-12-14T12:16:08Z | 2026-12-14T13:16:04Z |  |
 | open1c_runs |  | rejected |  |  /  | 2026-12-14T12:16:08Z |  | a dependency failed or was rejected |
 | open1c_collect |  | rejected |  |  /  | 2026-12-14T12:16:08Z |  | a dependency failed or was rejected |
-| cv1b_diag2 | diag | submitted | 2780684 |  /  | 2026-12-14T13:16:04Z |  |  |
-| ga1b_runs | run_inlets | submitted | 2780685 |  /  | 2026-12-14T13:16:04Z |  |  |
-| ga1b_collect | collect_scores | submitted | 2780686 |  /  | 2026-12-14T13:16:04Z |  |  |
-| ga1b_diag1 | diag | submitted | 2780687 |  /  | 2026-12-14T13:16:04Z |  |  |
-| loso1c_runs_a | run_inlets | deferred |  |  /  | 2026-12-14T13:16:04Z |  | QOSMaxSubmitJobPerUserLimit: waiting for a free submit slot |
+| cv1b_diag2 | diag | completed | 2780684 | 1 / 0 | 2026-12-14T13:16:04Z | 2026-12-14T13:46:19Z |  |
+| ga1b_runs | run_inlets | running | 2780685 | 16 / 2 | 2026-12-14T13:16:04Z |  |  |
+| ga1b_collect | collect_scores | pending | 2780686 | 0 / 0 | 2026-12-14T13:16:04Z |  |  |
+| ga1b_diag1 | diag | pending | 2780687 | 0 / 0 | 2026-12-14T13:16:04Z |  |  |
+| loso1c_runs_a | run_inlets | deferred |  |  /  | 2026-12-14T13:46:20Z |  | QOSMaxSubmitJobPerUserLimit: waiting for a free submit slot |

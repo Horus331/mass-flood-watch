@@ -71498,8 +71498,8 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 7,
-    "done": 2,
+    "tasks": 8,
+    "done": 6,
     "failed": 0,
     "elapsed": "00:37:23"
    }
@@ -71529,14 +71529,14 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 3,
-    "done": 0,
+    "tasks": 6,
+    "done": 2,
     "failed": 0,
-    "elapsed": "00:24:43"
+    "elapsed": "00:44:10"
    }
   },
   "fcd3_forecast_d3_2026121400": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2780593",
    "kind": "forecast_d3",
    "env": {
@@ -71558,11 +71558,11 @@
    "at": "2026-12-14T12:16:08Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
-    "tasks": 1,
+    "state": "RUNNING",
+    "tasks": 3,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:19:20"
    }
   },
   "fcd3_forecast_d3_2026121400_post": {
@@ -72343,7 +72343,7 @@
    "at": "2026-12-14T12:16:08Z"
   },
   "cv1b_diag2": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2780684",
    "kind": "diag",
    "env": {
@@ -72358,10 +72358,18 @@
    },
    "after": [],
    "at": "2026-12-14T13:16:04Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:01:38"
+   },
+   "finished": "2026-12-14T13:46:19Z"
   },
   "ga1b_runs": {
-   "status": "submitted",
+   "status": "running",
    "slurm_id": "2780685",
    "kind": "run_inlets",
    "env": {
@@ -72376,10 +72384,17 @@
    },
    "after": [],
    "at": "2026-12-14T13:16:04Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 28,
+    "done": 16,
+    "failed": 2,
+    "elapsed": "00:29:52"
+   }
   },
   "ga1b_collect": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2780686",
    "kind": "collect_scores",
    "env": {
@@ -72394,10 +72409,17 @@
     "ga1b_runs"
    ],
    "at": "2026-12-14T13:16:04Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   },
   "ga1b_diag1": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2780687",
    "kind": "diag",
    "env": {
@@ -72412,16 +72434,23 @@
     "ga1b_runs"
    ],
    "at": "2026-12-14T13:16:04Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   },
   "loso1c_runs_a": {
    "status": "deferred",
    "kind": "run_inlets",
-   "at": "2026-12-14T13:16:04Z",
-   "tries": 1,
+   "at": "2026-12-14T13:46:20Z",
+   "tries": 2,
    "error": "QOSMaxSubmitJobPerUserLimit: waiting for a free submit slot"
   }
  },
- "updated": "2026-12-14T13:16:04Z",
+ "updated": "2026-12-14T13:46:20Z",
  "paused": false
 }
