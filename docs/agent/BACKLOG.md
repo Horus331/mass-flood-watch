@@ -52,6 +52,15 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
   - Worcester sags with no reports (East Park Terrace and others closed in 3+ storms): read-only 311 evidence within 400 m and a
     "repeat suspect" list, fixed rules first; candidates for the pipe-network test set, not a model change. Worcester's pipe data
     request is Mo's to send.
+    Extended 14 Dec (autopilot 21:45Z): **filling without draining.** In the 18Z Dec 14 forecast (m0), Ash Street Clinton (2 segments),
+    East Park Terrace Worcester, an unnamed Oxford road and Shrewsbury Street Worcester are still rising at the last frame, hours
+    after the rain ends; 5 of the run's 9 "possible" closures are these. Likely closed depressions with no outlet (DEM sink, or a
+    missed culvert or pipe). Plan, checks fixed before running (read-only): (a) in m0 of 12Z and 18Z, list P >= 0.5 segments whose
+    depth rose over the last 6 h while District rain was under 0.2 mm/h; (b) for each, sink depth and whether a NAACC culvert, a
+    public pipe (data/drainage) or an NHD flowline lies within 100 m; (c) on the 23 held-out storms, count fillers in the top 3 % and
+    their hit rate against the other top-3 % segments. Propose a Turing outlet test (closed-depression drain rate) only if fillers
+    are >= 10 % of the top 3 % and hit at no more than half the rate of the rest. Scored on the 3 % rate (26.8 % with written
+    records; 23.5 % published), red-line rate and roads flagged; under 5 points is noise unless fewer roads are flagged.
   - Rail-embankment cascade (Hamilton St, Leominster, Sept 2023): share of missed sites with a rail culvert upstream within 1 km on
     the same flow path, against hits and matched random roads; record a candidate flag only, tested on a second storm.
   - Culvert inspection list: after the sized-culvert runs, clog the top 30 culverts one at a time (50 %, 100 %) on Sept 2023 and rank

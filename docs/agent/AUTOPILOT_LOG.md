@@ -124,3 +124,16 @@ Hand-offs are plans to check, not orders. Entries are in the thread's words, new
 - BACKLOG: curbs item updated, SMAP item closed with the 03:45Z finding, slope-cap plan pointer, six recorded items.
 - Not done: the police response-time doc fix (in a folder the thread does not edit); live headline wording (waits until after scoring).
 - Turing queue still stopped since 13 Dec 13:00Z; Mo told 13 Dec 15:11Z and 14 Dec 00:49Z.
+
+## 14 Dec 2026, 21:45Z run (saved ~21:55Z)
+- Light rain (radar peak ~6 mm/h, flash-flood ratios <= 0.15, sentinel WATCH): not significant yet.
+- 18Z District run: 1 of 8 members finished, so "0 likely, 9 possible" is not a result (likely needs 2 of 8). Not to be quoted as one
+  until all 8 finish.
+- Start-up pulses (frames 1-3) are held out by onset (frame 12) and rise(). Check done by the thread: all 9 "possible" segments'
+  30 cm intervals end at frame 34 or later (Route 9 Framingham 22-40, Salem End Rd 29-34, Route 117 Lancaster 120-312, the other 5
+  run to the last frame). Raw-P map colouring can still show the pulses red: display only.
+- Filling-without-draining idea recorded in BACKLOG (Worcester sags item): 5 of the 9 possibles are still rising at the last frame.
+- NWM culvert feed 19Z: 6 crossings over capacity, top W Princeton Rd at ratio 1.98, peak 04Z Tue (descriptive; CRITICAL.csv frozen).
+  NWPS cross-check units are right (ft3/s to m3/s).
+- Advisor notes and literature not re-read this run (read earlier today).
+
