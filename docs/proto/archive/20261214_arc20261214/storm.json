@@ -148,6 +148,53 @@
    ],
    "n_members": 8,
    "dir": "forecast/2026121400"
+  },
+  {
+   "cycle": "2026-12-14T06:00Z",
+   "gate": true,
+   "forced": false,
+   "towns_over": [
+    "Franklin",
+    "Bellingham",
+    "Charlton",
+    "Southbridge",
+    "Dudley",
+    "Oxford",
+    "Douglas"
+   ],
+   "alerts": [],
+   "reports": [],
+   "state": "run",
+   "likely_closed": 1,
+   "possible": 2,
+   "forecast_boxes": [
+    [
+     186000,
+     856000,
+     206000,
+     876000
+    ],
+    [
+     152000,
+     863000,
+     172000,
+     883000
+    ],
+    [
+     168000,
+     856000,
+     188000,
+     876000
+    ],
+    [
+     158000,
+     883000,
+     178000,
+     903000
+    ]
+   ],
+   "n_members": 8,
+   "dir": "forecast/2026121406"
   }
  ],
  "boxes": [
@@ -231,6 +278,45 @@
     "Worcester"
    ],
    "id": "b4"
+  },
+  {
+   "box": [
+    186000,
+    856000,
+    206000,
+    876000
+   ],
+   "source": "gate 2026-12-14T06Z",
+   "towns": [
+    "Bellingham",
+    "Blackstone",
+    "Franklin",
+    "Hopedale",
+    "Mendon",
+    "Milford",
+    "Millville",
+    "Northbridge",
+    "Uxbridge"
+   ],
+   "id": "b5"
+  },
+  {
+   "box": [
+    168000,
+    856000,
+    188000,
+    876000
+   ],
+   "source": "gate 2026-12-14T06Z",
+   "towns": [
+    "Douglas",
+    "Northbridge",
+    "Oxford",
+    "Sutton",
+    "Uxbridge",
+    "Webster"
+   ],
+   "id": "b6"
   }
  ],
  "radar": {
@@ -249,5 +335,5 @@
   "t0": "2026-12-14T18:00Z",
   "hours": 40
  },
- "updated": "2026-12-14T08:16Z"
+ "updated": "2026-12-14T12:04Z"
 }
