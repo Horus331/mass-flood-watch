@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-14T12:16:08Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-14T12:46:04Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1892,28 +1892,28 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | ga1_runs | run_inlets | failed | 2779138 | 0 / 1 | 2026-12-13T12:30:22Z | 2026-12-14T12:16:07Z |  |
 | ga1_collect | collect_scores | failed | 2779139 | 0 / 1 | 2026-12-13T12:30:22Z | 2026-12-14T12:16:07Z |  |
 | ga1_diag1 | diag | failed | 2779140 | 0 / 1 | 2026-12-13T12:30:22Z | 2026-12-14T12:16:07Z |  |
-| fcd3_forecast_d3_2026121406 | forecast_d3 | submitted | 2780584 |  /  | 2026-12-14T12:16:07Z |  |  |
-| fcd3_forecast_d3_2026121406_post | forecast_d3 | submitted | 2780585 |  /  | 2026-12-14T12:16:08Z |  |  |
-| fcd3_forecast_d3_2026121400 | forecast_d3 | submitted | 2780593 |  /  | 2026-12-14T12:16:08Z |  |  |
-| fcd3_forecast_d3_2026121400_post | forecast_d3 | submitted | 2780594 |  /  | 2026-12-14T12:16:08Z |  |  |
+| fcd3_forecast_d3_2026121406 | forecast_d3 | running | 2780584 | 0 / 0 | 2026-12-14T12:16:07Z |  |  |
+| fcd3_forecast_d3_2026121406_post | forecast_d3 | pending | 2780585 | 0 / 0 | 2026-12-14T12:16:08Z |  |  |
+| fcd3_forecast_d3_2026121400 | forecast_d3 | pending | 2780593 | 0 / 0 | 2026-12-14T12:16:08Z |  |  |
+| fcd3_forecast_d3_2026121400_post | forecast_d3 | pending | 2780594 | 0 / 0 | 2026-12-14T12:16:08Z |  |  |
 | loso1b_runs_b |  | rejected |  |  /  | 2026-12-14T12:16:08Z |  | a dependency failed or was rejected |
 | loso1b_collect |  | rejected |  |  /  | 2026-12-14T12:16:08Z |  | a dependency failed or was rejected |
-| cb_L1_cref_solve | run_storm | submitted | 2780595 |  /  | 2026-12-14T12:16:08Z |  |  |
-| cb_L1_cref_post | run_storm | submitted | 2780596 |  /  | 2026-12-14T12:16:08Z |  |  |
-| cb_L1_curb_solve | run_storm | submitted | 2780597 |  /  | 2026-12-14T12:16:08Z |  |  |
-| cb_L1_curb_post | run_storm | submitted | 2780598 |  /  | 2026-12-14T12:16:08Z |  |  |
-| cb_L1_readout | finegrid | submitted | 2780599 |  /  | 2026-12-14T12:16:08Z |  |  |
-| cb_W1_cref_solve | run_storm | submitted | 2780600 |  /  | 2026-12-14T12:16:08Z |  |  |
-| cb_W1_cref_post | run_storm | submitted | 2780601 |  /  | 2026-12-14T12:16:08Z |  |  |
-| cb_W1_curb_solve | run_storm | submitted | 2780602 |  /  | 2026-12-14T12:16:08Z |  |  |
-| cb_W1_curb_post | run_storm | submitted | 2780603 |  /  | 2026-12-14T12:16:08Z |  |  |
-| cb_W1_readout | finegrid | submitted | 2780604 |  /  | 2026-12-14T12:16:08Z |  |  |
-| cb_M1_cref_solve | run_storm | submitted | 2780605 |  /  | 2026-12-14T12:16:08Z |  |  |
-| cb_M1_cref_post | run_storm | submitted | 2780606 |  /  | 2026-12-14T12:16:08Z |  |  |
-| cb_M1_curb_solve | run_storm | submitted | 2780607 |  /  | 2026-12-14T12:16:08Z |  |  |
-| cb_M1_curb_post | run_storm | submitted | 2780608 |  /  | 2026-12-14T12:16:08Z |  |  |
-| cb_M1_readout | finegrid | submitted | 2780609 |  /  | 2026-12-14T12:16:08Z |  |  |
-| open1c_smoke | run_inlets | submitted | 2780610 |  /  | 2026-12-14T12:16:08Z |  |  |
-| open1c_smoke_diag | diag | submitted | 2780611 |  /  | 2026-12-14T12:16:08Z |  |  |
+| cb_L1_cref_solve | run_storm | pending | 2780595 | 0 / 0 | 2026-12-14T12:16:08Z |  |  |
+| cb_L1_cref_post | run_storm | pending | 2780596 | 0 / 0 | 2026-12-14T12:16:08Z |  |  |
+| cb_L1_curb_solve | run_storm | pending | 2780597 | 0 / 0 | 2026-12-14T12:16:08Z |  |  |
+| cb_L1_curb_post | run_storm | pending | 2780598 | 0 / 0 | 2026-12-14T12:16:08Z |  |  |
+| cb_L1_readout | finegrid | pending | 2780599 | 0 / 0 | 2026-12-14T12:16:08Z |  |  |
+| cb_W1_cref_solve | run_storm | pending | 2780600 | 0 / 0 | 2026-12-14T12:16:08Z |  |  |
+| cb_W1_cref_post | run_storm | pending | 2780601 | 0 / 0 | 2026-12-14T12:16:08Z |  |  |
+| cb_W1_curb_solve | run_storm | pending | 2780602 | 0 / 0 | 2026-12-14T12:16:08Z |  |  |
+| cb_W1_curb_post | run_storm | pending | 2780603 | 0 / 0 | 2026-12-14T12:16:08Z |  |  |
+| cb_W1_readout | finegrid | pending | 2780604 | 0 / 0 | 2026-12-14T12:16:08Z |  |  |
+| cb_M1_cref_solve | run_storm | pending | 2780605 | 0 / 0 | 2026-12-14T12:16:08Z |  |  |
+| cb_M1_cref_post | run_storm | pending | 2780606 | 0 / 0 | 2026-12-14T12:16:08Z |  |  |
+| cb_M1_curb_solve | run_storm | pending | 2780607 | 0 / 0 | 2026-12-14T12:16:08Z |  |  |
+| cb_M1_curb_post | run_storm | pending | 2780608 | 0 / 0 | 2026-12-14T12:16:08Z |  |  |
+| cb_M1_readout | finegrid | pending | 2780609 | 0 / 0 | 2026-12-14T12:16:08Z |  |  |
+| open1c_smoke | run_inlets | running | 2780610 | 0 / 0 | 2026-12-14T12:16:08Z |  |  |
+| open1c_smoke_diag | diag | pending | 2780611 | 0 / 0 | 2026-12-14T12:16:08Z |  |  |
 | open1c_runs |  | rejected |  |  /  | 2026-12-14T12:16:08Z |  | a dependency failed or was rejected |
 | open1c_collect |  | rejected |  |  /  | 2026-12-14T12:16:08Z |  | a dependency failed or was rejected |
