@@ -1,14 +1,14 @@
 {
- "issued": "2026-12-13T18:00Z",
+ "issued": "2026-12-14T00:00Z",
  "storm": {
   "id": "arc20261214",
   "evidence": {
    "start": "2026-12-15T00:00Z",
-   "end": "2026-12-15T07:00Z"
+   "end": "2026-12-15T22:00Z"
   },
   "window": {
    "t0": "2026-12-14T18:00Z",
-   "hours": 25
+   "hours": 40
   }
  },
  "cycles": [
@@ -64,6 +64,49 @@
    "alerts": 0,
    "reports": 0,
    "roads": []
+  },
+  {
+   "cycle": "2026-12-14T00:00Z",
+   "state": "run",
+   "forced": false,
+   "headline": "1 road segment likely closed in the next 48 h, 1 more possible",
+   "model": "v2",
+   "likely": 1,
+   "possible": 1,
+   "max6h_mm": 32.7,
+   "max24h_mm": 54.3,
+   "max6h_window": [
+    "2026-12-15T16:00Z",
+    "2026-12-15T22:00Z"
+   ],
+   "towns_over": [
+    "Sturbridge",
+    "East Brookfield",
+    "Spencer",
+    "Leicester",
+    "Brookfield",
+    "Paxton",
+    "Southbridge",
+    "Holden"
+   ],
+   "alerts": 0,
+   "reports": 0,
+   "roads": [
+    {
+     "segment": 24147,
+     "road": "East Park Terrace",
+     "town": "Worcester",
+     "k": 2,
+     "cls": "likely"
+    },
+    {
+     "segment": 43653,
+     "road": "",
+     "town": "Spencer",
+     "k": 1,
+     "cls": "possible"
+    }
+   ]
   }
  ]
 }

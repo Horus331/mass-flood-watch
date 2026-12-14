@@ -4,7 +4,7 @@
  "created": "2026-12-13T12:07Z",
  "evidence": {
   "start": "2026-12-15T00:00Z",
-  "end": "2026-12-15T07:00Z"
+  "end": "2026-12-15T22:00Z"
  },
  "cycles": [
   {
@@ -99,6 +99,55 @@
    ],
    "n_members": 8,
    "dir": "forecast/2026121318"
+  },
+  {
+   "cycle": "2026-12-14T00:00Z",
+   "gate": true,
+   "forced": false,
+   "towns_over": [
+    "Sturbridge",
+    "East Brookfield",
+    "Spencer",
+    "Leicester",
+    "Brookfield",
+    "Paxton",
+    "Southbridge",
+    "Holden",
+    "Charlton"
+   ],
+   "alerts": [],
+   "reports": [],
+   "state": "run",
+   "likely_closed": 1,
+   "possible": 1,
+   "forecast_boxes": [
+    [
+     141000,
+     867000,
+     161000,
+     887000
+    ],
+    [
+     158000,
+     883000,
+     178000,
+     903000
+    ],
+    [
+     181000,
+     877000,
+     201000,
+     897000
+    ],
+    [
+     159000,
+     856000,
+     179000,
+     876000
+    ]
+   ],
+   "n_members": 8,
+   "dir": "forecast/2026121400"
   }
  ],
  "boxes": [
@@ -161,6 +210,27 @@
     "Westborough"
    ],
    "id": "b3"
+  },
+  {
+   "box": [
+    158000,
+    883000,
+    178000,
+    903000
+   ],
+   "source": "gate 2026-12-14T00Z",
+   "towns": [
+    "Auburn",
+    "Holden",
+    "Leicester",
+    "Oakham",
+    "Paxton",
+    "Rutland",
+    "Spencer",
+    "West Boylston",
+    "Worcester"
+   ],
+   "id": "b4"
   }
  ],
  "radar": {
@@ -177,7 +247,7 @@
  "verify": null,
  "window": {
   "t0": "2026-12-14T18:00Z",
-  "hours": 25
+  "hours": 40
  },
- "updated": "2026-12-14T02:18Z"
+ "updated": "2026-12-14T06:16Z"
 }
