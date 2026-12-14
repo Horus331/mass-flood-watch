@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-14T22:59:26Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-14T23:29:41Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1934,9 +1934,9 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | ga1b_diag2 |  | rejected |  |  /  | 2026-12-14T18:56:52Z |  | env value of LOGS has characters outside [A-Za-z0-9_.,:=/@+%~-] |
 | loso1c_r6 | run_inlets | completed | 2781653 | 25 / 0 | 2026-12-14T18:56:52Z | 2026-12-14T21:58:42Z |  |
 | loso1c_r7 | run_inlets | completed | 2781654 | 25 / 0 | 2026-12-14T18:56:52Z | 2026-12-14T22:59:25Z |  |
-| loso1c_r8 | run_inlets | running | 2781771 | 0 / 0 | 2026-12-14T19:26:58Z |  |  |
+| loso1c_r8 | run_inlets | running | 2781771 | 21 / 0 | 2026-12-14T19:26:58Z |  |  |
 | loso1c_collect | collect_scores | pending | 2781772 | 0 / 0 | 2026-12-14T19:26:58Z |  |  |
-| open1d_runs | run_inlets | deferred |  |  /  | 2026-12-14T22:59:26Z |  | long: 25 tasks queued, 68 more would pass 90: waiting |
+| open1d_runs | run_inlets | submitted | 2782517 |  /  | 2026-12-14T23:29:41Z |  |  |
 | fcd3_forecast_d3_2026121418 | forecast_d3 | pending | 2781856 | 2 / 0 | 2026-12-14T19:57:17Z |  |  |
 | fcd3_forecast_d3_2026121418_post | forecast_d3 | pending | 2781857 | 2 / 0 | 2026-12-14T19:57:17Z |  |  |
 | cv1c_task | run_inlets | completed | 2782063 | 1 / 0 | 2026-12-14T20:58:02Z | 2026-12-14T21:28:29Z |  |
@@ -1948,3 +1948,4 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | ga1b_diag3c | diag | completed | 2782069 | 1 / 0 | 2026-12-14T20:58:02Z | 2026-12-14T21:28:29Z |  |
 | ga1c_task | run_inlets | completed | 2782167 | 2 / 0 | 2026-12-14T21:28:29Z | 2026-12-14T22:29:04Z |  |
 | ga1c_collect | collect_scores | completed | 2782168 | 1 / 0 | 2026-12-14T21:28:29Z | 2026-12-14T22:29:04Z |  |
+| open1d_collect | collect_scores | submitted | 2782518 |  /  | 2026-12-14T23:29:41Z |  |  |

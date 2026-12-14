@@ -72818,10 +72818,10 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 13,
-    "done": 0,
+    "tasks": 25,
+    "done": 21,
     "failed": 0,
-    "elapsed": "00:11:51"
+    "elapsed": "00:29:05"
    }
   },
   "loso1c_collect": {
@@ -72850,11 +72850,25 @@
    }
   },
   "open1d_runs": {
-   "status": "deferred",
+   "status": "submitted",
+   "slurm_id": "2782517",
    "kind": "run_inlets",
-   "at": "2026-12-14T22:59:26Z",
-   "tries": 8,
-   "error": "long: 25 tasks queued, 68 more would pass 90: waiting"
+   "env": {
+    "PLAN": "proto/turing/plans/open_base_v1.json",
+    "PIN": "7c1aee215f017f6c5fa49aff0446d9f59e77e59d"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "5-72%12"
+   },
+   "after": [
+    "loso1c_r8",
+    "open1c_smoke"
+   ],
+   "at": "2026-12-14T23:29:41Z",
+   "error": null
   },
   "fcd3_forecast_d3_2026121418": {
    "status": "pending",
@@ -73145,8 +73159,26 @@
     "elapsed": "00:00:09"
    },
    "finished": "2026-12-14T22:29:04Z"
+  },
+  "open1d_collect": {
+   "status": "submitted",
+   "slurm_id": "2782518",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_base_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "open1d_runs"
+   ],
+   "at": "2026-12-14T23:29:41Z",
+   "error": null
   }
  },
- "updated": "2026-12-14T22:59:26Z",
+ "updated": "2026-12-14T23:29:41Z",
  "paused": false
 }
