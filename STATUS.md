@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-13T13:00:46Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-14T12:16:08Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1885,10 +1885,35 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | open1_smoke_diag | diag | failed | 2779029 | 0 / 1 | 2026-12-13T11:30:00Z | 2026-12-13T12:30:21Z |  |
 | open1_runs |  | rejected |  |  /  | 2026-12-13T11:30:00Z |  | a dependency failed or was rejected |
 | open1_collect |  | rejected |  |  /  | 2026-12-13T11:30:00Z |  | a dependency failed or was rejected |
-| cv1b_runs | run_inlets | running | 2779104 | 24 / 0 | 2026-12-13T12:00:17Z |  |  |
-| cv1b_collect | collect_scores | pending | 2779105 | 0 / 0 | 2026-12-13T12:00:17Z |  |  |
-| cv1b_diag1 | diag | pending | 2779106 | 0 / 0 | 2026-12-13T12:00:17Z |  |  |
-| loso1b_runs_a | run_inlets | deferred |  |  /  | 2026-12-13T13:00:46Z |  | QOSMaxSubmitJobPerUserLimit: waiting for a free submit slot |
-| ga1_runs | run_inlets | pending | 2779138 | 0 / 0 | 2026-12-13T12:30:22Z |  |  |
-| ga1_collect | collect_scores | pending | 2779139 | 0 / 0 | 2026-12-13T12:30:22Z |  |  |
-| ga1_diag1 | diag | pending | 2779140 | 0 / 0 | 2026-12-13T12:30:22Z |  |  |
+| cv1b_runs | run_inlets | failed | 2779104 | 24 / 1 | 2026-12-13T12:00:17Z | 2026-12-14T12:16:07Z | log: logs/cv1b_runs.txt |
+| cv1b_collect | collect_scores | failed | 2779105 | 0 / 1 | 2026-12-13T12:00:17Z | 2026-12-14T12:16:07Z |  |
+| cv1b_diag1 | diag | failed | 2779106 | 0 / 1 | 2026-12-13T12:00:17Z | 2026-12-14T12:16:07Z |  |
+| loso1b_runs_a |  | rejected |  |  /  | 2026-12-14T12:16:08Z |  | a dependency failed or was rejected |
+| ga1_runs | run_inlets | failed | 2779138 | 0 / 1 | 2026-12-13T12:30:22Z | 2026-12-14T12:16:07Z |  |
+| ga1_collect | collect_scores | failed | 2779139 | 0 / 1 | 2026-12-13T12:30:22Z | 2026-12-14T12:16:07Z |  |
+| ga1_diag1 | diag | failed | 2779140 | 0 / 1 | 2026-12-13T12:30:22Z | 2026-12-14T12:16:07Z |  |
+| fcd3_forecast_d3_2026121406 | forecast_d3 | submitted | 2780584 |  /  | 2026-12-14T12:16:07Z |  |  |
+| fcd3_forecast_d3_2026121406_post | forecast_d3 | submitted | 2780585 |  /  | 2026-12-14T12:16:08Z |  |  |
+| fcd3_forecast_d3_2026121400 | forecast_d3 | submitted | 2780593 |  /  | 2026-12-14T12:16:08Z |  |  |
+| fcd3_forecast_d3_2026121400_post | forecast_d3 | submitted | 2780594 |  /  | 2026-12-14T12:16:08Z |  |  |
+| loso1b_runs_b |  | rejected |  |  /  | 2026-12-14T12:16:08Z |  | a dependency failed or was rejected |
+| loso1b_collect |  | rejected |  |  /  | 2026-12-14T12:16:08Z |  | a dependency failed or was rejected |
+| cb_L1_cref_solve | run_storm | submitted | 2780595 |  /  | 2026-12-14T12:16:08Z |  |  |
+| cb_L1_cref_post | run_storm | submitted | 2780596 |  /  | 2026-12-14T12:16:08Z |  |  |
+| cb_L1_curb_solve | run_storm | submitted | 2780597 |  /  | 2026-12-14T12:16:08Z |  |  |
+| cb_L1_curb_post | run_storm | submitted | 2780598 |  /  | 2026-12-14T12:16:08Z |  |  |
+| cb_L1_readout | finegrid | submitted | 2780599 |  /  | 2026-12-14T12:16:08Z |  |  |
+| cb_W1_cref_solve | run_storm | submitted | 2780600 |  /  | 2026-12-14T12:16:08Z |  |  |
+| cb_W1_cref_post | run_storm | submitted | 2780601 |  /  | 2026-12-14T12:16:08Z |  |  |
+| cb_W1_curb_solve | run_storm | submitted | 2780602 |  /  | 2026-12-14T12:16:08Z |  |  |
+| cb_W1_curb_post | run_storm | submitted | 2780603 |  /  | 2026-12-14T12:16:08Z |  |  |
+| cb_W1_readout | finegrid | submitted | 2780604 |  /  | 2026-12-14T12:16:08Z |  |  |
+| cb_M1_cref_solve | run_storm | submitted | 2780605 |  /  | 2026-12-14T12:16:08Z |  |  |
+| cb_M1_cref_post | run_storm | submitted | 2780606 |  /  | 2026-12-14T12:16:08Z |  |  |
+| cb_M1_curb_solve | run_storm | submitted | 2780607 |  /  | 2026-12-14T12:16:08Z |  |  |
+| cb_M1_curb_post | run_storm | submitted | 2780608 |  /  | 2026-12-14T12:16:08Z |  |  |
+| cb_M1_readout | finegrid | submitted | 2780609 |  /  | 2026-12-14T12:16:08Z |  |  |
+| open1c_smoke | run_inlets | submitted | 2780610 |  /  | 2026-12-14T12:16:08Z |  |  |
+| open1c_smoke_diag | diag | submitted | 2780611 |  /  | 2026-12-14T12:16:08Z |  |  |
+| open1c_runs |  | rejected |  |  /  | 2026-12-14T12:16:08Z |  | a dependency failed or was rejected |
+| open1c_collect |  | rejected |  |  /  | 2026-12-14T12:16:08Z |  | a dependency failed or was rejected |

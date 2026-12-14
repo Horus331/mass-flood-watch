@@ -71301,7 +71301,7 @@
    "at": "2026-12-13T11:30:00Z"
   },
   "cv1b_runs": {
-   "status": "running",
+   "status": "failed",
    "slurm_id": "2779104",
    "kind": "run_inlets",
    "env": {
@@ -71318,15 +71318,20 @@
    "at": "2026-12-13T12:00:17Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "FAILED",
     "tasks": 25,
     "done": 24,
-    "failed": 0,
-    "elapsed": "00:50:10"
-   }
+    "failed": 1,
+    "elapsed": "08:00:12"
+   },
+   "finished": "2026-12-14T12:16:07Z",
+   "log_checked": true,
+   "why": [
+    "log: logs/cv1b_runs.txt"
+   ]
   },
   "cv1b_collect": {
-   "status": "pending",
+   "status": "failed",
    "slurm_id": "2779105",
    "kind": "collect_scores",
    "env": {
@@ -71343,15 +71348,17 @@
    "at": "2026-12-13T12:00:17Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "FAILED",
     "tasks": 1,
     "done": 0,
-    "failed": 0,
+    "failed": 1,
     "elapsed": "00:00:00"
-   }
+   },
+   "finished": "2026-12-14T12:16:07Z",
+   "log_checked": true
   },
   "cv1b_diag1": {
-   "status": "pending",
+   "status": "failed",
    "slurm_id": "2779106",
    "kind": "diag",
    "env": {
@@ -71368,22 +71375,24 @@
    "at": "2026-12-13T12:00:17Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "FAILED",
     "tasks": 1,
     "done": 0,
-    "failed": 0,
+    "failed": 1,
     "elapsed": "00:00:00"
-   }
+   },
+   "finished": "2026-12-14T12:16:07Z",
+   "log_checked": true
   },
   "loso1b_runs_a": {
-   "status": "deferred",
-   "kind": "run_inlets",
-   "at": "2026-12-13T13:00:46Z",
-   "tries": 3,
-   "error": "QOSMaxSubmitJobPerUserLimit: waiting for a free submit slot"
+   "status": "rejected",
+   "why": [
+    "a dependency failed or was rejected"
+   ],
+   "at": "2026-12-14T12:16:08Z"
   },
   "ga1_runs": {
-   "status": "pending",
+   "status": "failed",
    "slurm_id": "2779138",
    "kind": "run_inlets",
    "env": {
@@ -71402,15 +71411,17 @@
    "at": "2026-12-13T12:30:22Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "FAILED",
     "tasks": 1,
     "done": 0,
-    "failed": 0,
+    "failed": 1,
     "elapsed": "00:00:00"
-   }
+   },
+   "finished": "2026-12-14T12:16:07Z",
+   "log_checked": true
   },
   "ga1_collect": {
-   "status": "pending",
+   "status": "failed",
    "slurm_id": "2779139",
    "kind": "collect_scores",
    "env": {
@@ -71427,15 +71438,17 @@
    "at": "2026-12-13T12:30:22Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "FAILED",
     "tasks": 1,
     "done": 0,
-    "failed": 0,
+    "failed": 1,
     "elapsed": "00:00:00"
-   }
+   },
+   "finished": "2026-12-14T12:16:07Z",
+   "log_checked": true
   },
   "ga1_diag1": {
-   "status": "pending",
+   "status": "failed",
    "slurm_id": "2779140",
    "kind": "diag",
    "env": {
@@ -71452,14 +71465,735 @@
    "at": "2026-12-13T12:30:22Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "FAILED",
     "tasks": 1,
     "done": 0,
-    "failed": 0,
+    "failed": 1,
     "elapsed": "00:00:00"
-   }
+   },
+   "finished": "2026-12-14T12:16:07Z",
+   "log_checked": true
+  },
+  "fcd3_forecast_d3_2026121406": {
+   "status": "submitted",
+   "slurm_id": "2780584",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-14T06Z",
+    "MEMBERS": "2026-12-14T06Z,2026-12-14T00Z,2026-12-13T18Z,2026-12-13T12Z,2026-12-14T05Z,2026-12-14T04Z,2026-12-14T03Z,2026-12-14T02Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-14T12:07:49Z",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-7",
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00"
+   },
+   "after": [],
+   "at": "2026-12-14T12:16:07Z",
+   "error": null
+  },
+  "fcd3_forecast_d3_2026121406_post": {
+   "status": "submitted",
+   "slurm_id": "2780585",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-14T06Z",
+    "MEMBERS": "2026-12-14T06Z,2026-12-14T00Z,2026-12-13T18Z,2026-12-13T12Z,2026-12-14T05Z,2026-12-14T04Z,2026-12-14T03Z,2026-12-14T02Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-14T12:07:49Z",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "array": "0-7",
+    "partition": "short",
+    "mem": "160G",
+    "time": "08:00:00"
+   },
+   "after": [
+    "fcd3_forecast_d3_2026121406"
+   ],
+   "at": "2026-12-14T12:16:08Z",
+   "error": null
+  },
+  "fcd3_forecast_d3_2026121400": {
+   "status": "submitted",
+   "slurm_id": "2780593",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-14T00Z",
+    "MEMBERS": "2026-12-14T00Z,2026-12-13T18Z,2026-12-13T12Z,2026-12-13T06Z,2026-12-13T23Z,2026-12-13T22Z,2026-12-13T21Z,2026-12-13T20Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-14T06:19:27Z",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-7",
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00"
+   },
+   "after": [],
+   "at": "2026-12-14T12:16:08Z",
+   "error": null
+  },
+  "fcd3_forecast_d3_2026121400_post": {
+   "status": "submitted",
+   "slurm_id": "2780594",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-14T00Z",
+    "MEMBERS": "2026-12-14T00Z,2026-12-13T18Z,2026-12-13T12Z,2026-12-13T06Z,2026-12-13T23Z,2026-12-13T22Z,2026-12-13T21Z,2026-12-13T20Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-14T06:19:27Z",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "array": "0-7",
+    "partition": "short",
+    "mem": "160G",
+    "time": "08:00:00"
+   },
+   "after": [
+    "fcd3_forecast_d3_2026121400"
+   ],
+   "at": "2026-12-14T12:16:08Z",
+   "error": null
+  },
+  "loso1b_runs_b": {
+   "status": "rejected",
+   "why": [
+    "a dependency failed or was rejected"
+   ],
+   "at": "2026-12-14T12:16:08Z"
+  },
+  "loso1b_collect": {
+   "status": "rejected",
+   "why": [
+    "a dependency failed or was rejected"
+   ],
+   "at": "2026-12-14T12:16:08Z"
+  },
+  "cb_L1_cref_solve": {
+   "status": "submitted",
+   "slurm_id": "2780595",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "176600,918400,179000,920800",
+    "RES": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:L1_1m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/L1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_L1_1m_cref",
+    "STORM": "sep2023",
+    "HOURS": "36",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "/home/mgeldokla/scratch/finegrid/L1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100",
+    "time": "12:00:00",
+    "mem": "160G"
+   },
+   "after": [],
+   "at": "2026-12-14T12:16:08Z",
+   "error": null
+  },
+  "cb_L1_cref_post": {
+   "status": "submitted",
+   "slurm_id": "2780596",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "176600,918400,179000,920800",
+    "RES": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:L1_1m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/L1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_L1_1m_cref",
+    "STORM": "sep2023",
+    "HOURS": "36",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "/home/mgeldokla/scratch/finegrid/L1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "08:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "cb_L1_cref_solve"
+   ],
+   "at": "2026-12-14T12:16:08Z",
+   "error": null
+  },
+  "cb_L1_curb_solve": {
+   "status": "submitted",
+   "slurm_id": "2780597",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "176600,918400,179000,920800",
+    "RES": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:L1_1m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/L1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_L1_1m_curb",
+    "STORM": "sep2023",
+    "HOURS": "36",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "/home/mgeldokla/scratch/finegrid/L1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "STAGE": "solve",
+    "LF_CURBS": "1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100",
+    "time": "12:00:00",
+    "mem": "160G"
+   },
+   "after": [],
+   "at": "2026-12-14T12:16:08Z",
+   "error": null
+  },
+  "cb_L1_curb_post": {
+   "status": "submitted",
+   "slurm_id": "2780598",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "176600,918400,179000,920800",
+    "RES": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:L1_1m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/L1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_L1_1m_curb",
+    "STORM": "sep2023",
+    "HOURS": "36",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "/home/mgeldokla/scratch/finegrid/L1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "STAGE": "post",
+    "LF_CURBS": "1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "08:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "cb_L1_curb_solve"
+   ],
+   "at": "2026-12-14T12:16:08Z",
+   "error": null
+  },
+  "cb_L1_readout": {
+   "status": "submitted",
+   "slurm_id": "2780599",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "curbcheck",
+    "BOXES": "L1",
+    "STORM": "sep2023",
+    "NAMES": "fg_L1_1m_cref,fg_L1_1m_curb"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "cb_L1_cref_post",
+    "cb_L1_curb_post"
+   ],
+   "at": "2026-12-14T12:16:08Z",
+   "error": null
+  },
+  "cb_W1_cref_solve": {
+   "status": "submitted",
+   "slurm_id": "2780600",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "172800,887000,175200,889400",
+    "RES": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:W1_1m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/W1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_W1_1m_cref",
+    "STORM": "aug2021",
+    "HOURS": "18",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "/home/mgeldokla/scratch/finegrid/W1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100",
+    "time": "12:00:00",
+    "mem": "160G"
+   },
+   "after": [],
+   "at": "2026-12-14T12:16:08Z",
+   "error": null
+  },
+  "cb_W1_cref_post": {
+   "status": "submitted",
+   "slurm_id": "2780601",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "172800,887000,175200,889400",
+    "RES": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:W1_1m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/W1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_W1_1m_cref",
+    "STORM": "aug2021",
+    "HOURS": "18",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "/home/mgeldokla/scratch/finegrid/W1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "08:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "cb_W1_cref_solve"
+   ],
+   "at": "2026-12-14T12:16:08Z",
+   "error": null
+  },
+  "cb_W1_curb_solve": {
+   "status": "submitted",
+   "slurm_id": "2780602",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "172800,887000,175200,889400",
+    "RES": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:W1_1m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/W1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_W1_1m_curb",
+    "STORM": "aug2021",
+    "HOURS": "18",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "/home/mgeldokla/scratch/finegrid/W1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "STAGE": "solve",
+    "LF_CURBS": "1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100",
+    "time": "12:00:00",
+    "mem": "160G"
+   },
+   "after": [],
+   "at": "2026-12-14T12:16:08Z",
+   "error": null
+  },
+  "cb_W1_curb_post": {
+   "status": "submitted",
+   "slurm_id": "2780603",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "172800,887000,175200,889400",
+    "RES": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:W1_1m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/W1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_W1_1m_curb",
+    "STORM": "aug2021",
+    "HOURS": "18",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "/home/mgeldokla/scratch/finegrid/W1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "STAGE": "post",
+    "LF_CURBS": "1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "08:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "cb_W1_curb_solve"
+   ],
+   "at": "2026-12-14T12:16:08Z",
+   "error": null
+  },
+  "cb_W1_readout": {
+   "status": "submitted",
+   "slurm_id": "2780604",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "curbcheck",
+    "BOXES": "W1",
+    "STORM": "aug2021",
+    "NAMES": "fg_W1_1m_cref,fg_W1_1m_curb"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "cb_W1_cref_post",
+    "cb_W1_curb_post"
+   ],
+   "at": "2026-12-14T12:16:08Z",
+   "error": null
+  },
+  "cb_M1_cref_solve": {
+   "status": "submitted",
+   "slurm_id": "2780605",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "196200,898000,198800,900400",
+    "RES": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:M1_1m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/M1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_M1_1m_cref",
+    "STORM": "aug2023b",
+    "HOURS": "18",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "/home/mgeldokla/scratch/finegrid/M1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100",
+    "time": "12:00:00",
+    "mem": "160G"
+   },
+   "after": [],
+   "at": "2026-12-14T12:16:08Z",
+   "error": null
+  },
+  "cb_M1_cref_post": {
+   "status": "submitted",
+   "slurm_id": "2780606",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "196200,898000,198800,900400",
+    "RES": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:M1_1m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/M1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_M1_1m_cref",
+    "STORM": "aug2023b",
+    "HOURS": "18",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "/home/mgeldokla/scratch/finegrid/M1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "08:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "cb_M1_cref_solve"
+   ],
+   "at": "2026-12-14T12:16:08Z",
+   "error": null
+  },
+  "cb_M1_curb_solve": {
+   "status": "submitted",
+   "slurm_id": "2780607",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "196200,898000,198800,900400",
+    "RES": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:M1_1m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/M1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_M1_1m_curb",
+    "STORM": "aug2023b",
+    "HOURS": "18",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "/home/mgeldokla/scratch/finegrid/M1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "STAGE": "solve",
+    "LF_CURBS": "1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100",
+    "time": "12:00:00",
+    "mem": "160G"
+   },
+   "after": [],
+   "at": "2026-12-14T12:16:08Z",
+   "error": null
+  },
+  "cb_M1_curb_post": {
+   "status": "submitted",
+   "slurm_id": "2780608",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "196200,898000,198800,900400",
+    "RES": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "SEGDUMP": "1",
+    "LF_FINE_DEM": "hf:M1_1m.npz",
+    "LF_FINE_CHAN": "docs/proto/finegrid/inputs/M1_flowlines.json",
+    "LF_NOTCH_M": "60",
+    "NAME": "fg_M1_1m_curb",
+    "STORM": "aug2023b",
+    "HOURS": "18",
+    "LF_INFLOW": "file",
+    "LF_INFLOW_FILE": "/home/mgeldokla/scratch/finegrid/M1_inflows.json",
+    "LF_INFLOW_INSET_M": "60",
+    "LF_INFLOW_SEARCH_M": "80",
+    "STAGE": "post",
+    "LF_CURBS": "1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "08:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "cb_M1_curb_solve"
+   ],
+   "at": "2026-12-14T12:16:08Z",
+   "error": null
+  },
+  "cb_M1_readout": {
+   "status": "submitted",
+   "slurm_id": "2780609",
+   "kind": "finegrid",
+   "env": {
+    "STEP": "curbcheck",
+    "BOXES": "M1",
+    "STORM": "aug2023b",
+    "NAMES": "fg_M1_1m_cref,fg_M1_1m_curb"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "cb_M1_cref_post",
+    "cb_M1_curb_post"
+   ],
+   "at": "2026-12-14T12:16:08Z",
+   "error": null
+  },
+  "open1c_smoke": {
+   "status": "submitted",
+   "slurm_id": "2780610",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/open_base_v1.json",
+    "PIN": "7c1aee215f017f6c5fa49aff0446d9f59e77e59d"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "4-4"
+   },
+   "after": [],
+   "at": "2026-12-14T12:16:08Z",
+   "error": null
+  },
+  "open1c_smoke_diag": {
+   "status": "submitted",
+   "slurm_id": "2780611",
+   "kind": "diag",
+   "env": {
+    "WLOGS": "open_base_v1/open1_ev20150531_base/w9_tail.txt,open_base_v1/open1_ev20150531_base/score_v2.json",
+    "TAIL": "80"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [
+    "open1c_smoke"
+   ],
+   "at": "2026-12-14T12:16:08Z",
+   "error": null
+  },
+  "open1c_runs": {
+   "status": "rejected",
+   "why": [
+    "a dependency failed or was rejected"
+   ],
+   "at": "2026-12-14T12:16:08Z"
+  },
+  "open1c_collect": {
+   "status": "rejected",
+   "why": [
+    "a dependency failed or was rejected"
+   ],
+   "at": "2026-12-14T12:16:08Z"
   }
  },
- "updated": "2026-12-13T13:00:46Z",
+ "updated": "2026-12-14T12:16:08Z",
  "paused": false
 }
