@@ -3,6 +3,12 @@
 Newest first. Model changes, live-system changes and evaluation results that change what the site says.
 
 ## 2026-12-14
+- Turing queue: keeps itself running without a sign-in (Mo: yes, 14 Dec). The queue runner stopped on 13 Dec when Turing's per-user
+  submit limit refused its self-resubmit. A Slurm cron (scrontab) watchdog was tried first and is not possible: scrontab is disabled on
+  Turing ("scrontab is disabled on this cluster", install job 2781848). So the runner now never just ends when the limit is full: it
+  tries 6 times at the start of each tick, and if all fail it keeps waiting and retrying every minute until about 40 minutes into its
+  45-minute job, on every exit path. The watchdog script was tested once on Turing (runner present: nothing done; dry run with a missing
+  runner: would resubmit). `proto/turing/queue_runner.slurm`, `proto/turing/watchdog.sh`, `proto/turing/install_watchdog.sh`.
 - Scoring: one headline measure from now on (Mo: yes). Every model change and test is stated first as the **prediction rate at a 3 %
   road budget on the 23 held-out storms** (share of 98 report sites inside the model's top 3 % of roads; Chung & Fabbri 2003), with the
   red-line rate and the share of roads the rule flags beside it. Baseline 23.5 % (23/98); red-line 6.1 % (6/98). Changes under about

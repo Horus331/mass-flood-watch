@@ -2,6 +2,7 @@
 
 | item | who | since | state |
 |---|---|---|---|
+| Turing queue keeps itself alive (Mo: yes 14 Dec) | thread | 14 Dec | scrontab disabled on Turing (job 2781848); runner waits and retries resubmit for its whole job instead; watchdog.sh kept for manual/OnDemand use |
 | Dec 14-15 first cold-season prospective test | thread (plan from autopilot 15:45Z) | 12 Dec | freeze before rain; PREREG in docs/proto/prospective/dec2026/ |
 | Forecast archive: every cycle, backfill, daily health | thread | 12 Dec | running (archive_daily.yml) |
 | Cold-season runoff (winter catalogue, 4 ground settings on Turing) | thread | 12 Dec | pre-registered: docs/proto/coldseason/PREREG.md |

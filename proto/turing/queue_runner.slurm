@@ -17,8 +17,19 @@ cd ~/mass-flood-watch || exit 1
 # 1. next tick first, so one failure does not end the chain (singleton: never two queued ticks)
 if [ ! -f $QDIR/STOP ]; then
   # retried: a full per-user submit cap refused this once and ended the chain (14 Dec 2026)
-  for t in 1 2 3 4 5 6; do sbatch --parsable --begin=now+${TICK_MIN}minutes --dependency=singleton proto/turing/queue_runner.slurm && break; echo "resubmit failed (try $t)"; sleep 60; done
-else echo "STOP file present: not resubmitting"; fi
+  for t in 1 2 3 4 5 6; do sbatch --parsable --begin=now+${TICK_MIN}minutes --dependency=singleton proto/turing/queue_runner.slurm && { CHAINED=1; break; }; echo "resubmit failed (try $t)"; sleep 60; done
+else echo "STOP file present: not resubmitting"; CHAINED=1; fi
+# if the cap is still full, the end of this script keeps waiting and retrying (scrontab is disabled on Turing: checked 14 Dec 2026, job 2781848)
+T0=$SECONDS
+# runs on every exit path (also the early "repository busy" exits): if the chain was not renewed, wait and retry every 60 s until ~40 min
+# into this 45 min job instead of just ending
+keep_chain() {
+  while [ "${CHAINED:-0}" != 1 ] && [ ! -f $QDIR/STOP ] && [ $((SECONDS - T0)) -lt 2100 ]; do
+    sleep 60; (cd ~/mass-flood-watch && sbatch --parsable --begin=now+5minutes --dependency=singleton proto/turing/queue_runner.slurm) && { CHAINED=1; echo "resubmit ok after wait"; } || echo "resubmit still refused"
+  done
+  [ "${CHAINED:-0}" = 1 ] || echo "CHAIN ENDED: resubmit refused for the whole job; restart with: sbatch proto/turing/queue_runner.slurm"
+}
+trap keep_chain EXIT
 source proto/turing/env.sh >/dev/null 2>&1
 # compute nodes cannot fetch over https here ("could not read Username"); use the deploy-key ssh URL (the pushurl) for every fetch
 exec 8>"$HOME/.mfw_repo_git.lock"; flock -w 900 8 || { echo "repository busy (a pack is pushing): skip this tick"; exit 0; }
