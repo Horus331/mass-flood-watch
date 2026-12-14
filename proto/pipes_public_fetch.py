@@ -46,15 +46,33 @@ for town, tw in (('westford', 'Westford'), ('pepperell', 'Pepperell'), ('dunstab
     for lid, nm in ((6, 'storm_gravity_main'), (2, 'cb_inlet'), (0, 'drain_manhole'), (1, 'outfall'), (7, 'culvert')):
         LAYERS.append((town, NMSC, lid, nm, f"TownSource LIKE '%{tw}%'"))
 
-def get(url, params):
-    q = url + '?' + urllib.parse.urlencode(params)
+def get(url, params, post=False):
+    body = urllib.parse.urlencode(params)
+    req = (urllib.request.Request(url, data=body.encode(), headers={'User-Agent': 'research-download', 'Content-Type': 'application/x-www-form-urlencoded'})
+           if post else urllib.request.Request(url + '?' + body, headers={'User-Agent': 'research-download'}))
     for i in range(4):
         try:
-            with urllib.request.urlopen(urllib.request.Request(q, headers={'User-Agent': 'research-download'}), timeout=120) as r:
-                return json.load(r)
+            with urllib.request.urlopen(req, timeout=120) as r:
+                out = json.load(r)
+            if isinstance(out, dict) and 'error' in out: raise RuntimeError(str(out['error'])[:200])
+            return out
         except Exception as e:
             err = e; time.sleep(3 * (i + 1))
     raise err
+
+def esri2geo(f):                                # for servers without f=geojson (older MapServers): Esri JSON -> GeoJSON
+    g = f.get('geometry') or {}
+    if 'x' in g: geom = {'type': 'Point', 'coordinates': [g['x'], g['y']]}
+    elif 'paths' in g: geom = {'type': 'MultiLineString', 'coordinates': g['paths']}
+    elif 'rings' in g: geom = {'type': 'Polygon', 'coordinates': g['rings']}
+    else: geom = None
+    return {'type': 'Feature', 'properties': f.get('attributes', {}), 'geometry': geom}
+
+def fetch_chunk(svc, lid, chunk):               # 14 Dec: Leominster's MapServer answered 404 to the long GET; POST, then Esri JSON
+    q = {'objectIds': ','.join(map(str, chunk)), 'outFields': '*', 'outSR': 4326}
+    try: return get(f'{svc}/{lid}/query', dict(q, f='geojson'), post=True).get('features', [])
+    except Exception:
+        return [esri2geo(f) for f in get(f'{svc}/{lid}/query', dict(q, f='json'), post=True).get('features', [])]
 
 prov = {}
 failed = []
@@ -68,10 +86,11 @@ for town, svc, lid, name, where in LAYERS:
         failed.append((town, lid, name, str(e)[:120])); print('FAILED', town, lid, name, e, flush=True); continue
     os.makedirs(d, exist_ok=True)
     ids.sort(); feats = []
-    for i in range(0, len(ids), 500):
-        chunk = ids[i:i + 500]
-        r = get(f'{svc}/{lid}/query', {'objectIds': ','.join(map(str, chunk)), 'outFields': '*', 'outSR': 4326, 'f': 'geojson'})
-        feats += r.get('features', [])
+    try:
+        for i in range(0, len(ids), 500):
+            feats += fetch_chunk(svc, lid, ids[i:i + 500])
+    except Exception as e:
+        failed.append((town, lid, name, 'chunk: ' + str(e)[:120])); print('FAILED', town, lid, name, e, flush=True); continue
     fn = f'{lid}_{name}.geojson'
     json.dump({'type': 'FeatureCollection', 'features': feats}, open(os.path.join(d, fn), 'w'))
     p = prov.setdefault(town, {'town': town, 'downloaded_utc': time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime()),
