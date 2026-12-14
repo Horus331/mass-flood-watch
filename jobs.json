@@ -49611,6 +49611,35 @@
    ]
   },
   {
+   "id": "cv1c_task",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/culvert_v1.json",
+    "PIN": "c062fd63644c70b0a2e68c2d9f0fa056681694d3"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "24:00:00",
+    "mem": "64G",
+    "array": "12-12"
+   }
+  },
+  {
+   "id": "cv1c_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/culvert_v1.json",
+    "WAIT_H": "0"
+   },
+   "after": [
+    "cv1c_task"
+   ],
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   }
+  },
+  {
    "id": "open1d_runs",
    "kind": "run_inlets",
    "env": {
@@ -49664,35 +49693,6 @@
    },
    "after": [
     "audit1_relabel"
-   ],
-   "sbatch": {
-    "partition": "short",
-    "time": "01:00:00"
-   }
-  },
-  {
-   "id": "cv1c_task",
-   "kind": "run_inlets",
-   "env": {
-    "PLAN": "proto/turing/plans/culvert_v1.json",
-    "PIN": "c062fd63644c70b0a2e68c2d9f0fa056681694d3"
-   },
-   "sbatch": {
-    "partition": "long",
-    "time": "24:00:00",
-    "mem": "64G",
-    "array": "12-12"
-   }
-  },
-  {
-   "id": "cv1c_collect",
-   "kind": "collect_scores",
-   "env": {
-    "PLAN": "proto/turing/plans/culvert_v1.json",
-    "WAIT_H": "0"
-   },
-   "after": [
-    "cv1c_task"
    ],
    "sbatch": {
     "partition": "short",
