@@ -36,3 +36,17 @@ no pass/fail rule above.
      beside the matched-random rate for the same 3 % share and 30 m rule, computed as for the held-out 23 storms
      (`docs/proto/obs/round2/score_round2_table.md`, chance 0.066 at 3 %). With fewer than 5 located reports, report counts only and
      claim no skill. One storm changes no setting.
+
+## Amendment 2 (14 Dec 2026, ~01:00Z, before any rain in District 3; radar max 0.3 mm/h)
+
+From the autopilot hand-offs of 13 Dec 19:44Z, 20:44Z and 14 Dec 00:45Z, checked by the thread. Descriptive lines only, reported beside
+checks 1 to 6; no pass/fail rule changes and no setting changes.
+
+7. Rain by cycle: for every HRRR cycle from 13 Dec 06Z to the issue cycle, the District 3 mean total, max 6 h, max 24 h and whether the
+   gate fired (from the ledger and the storm archive). The 18Z cycle was much wetter than 12Z (per the routine: max 24 h about 45 mm
+   against 29 mm), so if check 6 scores a District run older than the issue cycle, report the rain gap between that run, the issue cycle
+   and radar beside its result, so a ranking miss can be split into old rain and model.
+8. Ensemble members: for each forecast box, each member's maximum closure probability and maximum 6 h rain, so a miss under the
+   k >= 2 of 8 rule can be traced to older, drier members versus the model.
+9. Ground at the issue cycle: P5, the NWM top-soil percentile and CFGI; and how many located reports fall on segments flagged only in
+   the wetter-ground run, against the likely and possible classes.

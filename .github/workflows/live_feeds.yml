@@ -8,7 +8,7 @@ on:
     - cron: '26 * * * *'
   workflow_dispatch:
     inputs:
-      feeds: {description: 'comma list of rain,nowcast,flash,nwm,snow,validation', default: 'rain,nowcast,flash,nwm,snow,validation'}
+      feeds: {description: 'comma list of rain,nowcast,flash,nwm,snow,validation,workzones', default: 'rain,nowcast,flash,nwm,snow,validation,workzones'}
       force: {description: 'commit even if nothing material changed', type: boolean, default: false}
       map_comids: {description: 'first (re)build the culvert -> NHDPlus COMID map (USGS NLDI; resumable, 12 min budget per run)', type: boolean, default: false}
       nowcast_check: {description: 'comma list of past UTC times YYYY-MM-DDTHH:MMZ: nowcast vs the radar rain that followed', default: ''}
