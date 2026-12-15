@@ -73332,8 +73332,57 @@
     "elapsed": "00:33:45"
    },
    "finished": "2026-12-15T12:37:26Z"
+  },
+  "fcd3_forecast_d3_2026121512": {
+   "status": "submitted",
+   "slurm_id": "2784190",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-15T12Z",
+    "MEMBERS": "2026-12-15T12Z,2026-12-15T06Z,2026-12-15T00Z,2026-12-14T18Z,2026-12-15T11Z,2026-12-15T10Z,2026-12-15T09Z,2026-12-15T08Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-15T14:08:16Z",
+    "FORCE": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-7",
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00"
+   },
+   "after": [],
+   "at": "2026-12-15T14:08:17Z",
+   "error": null
+  },
+  "fcd3_forecast_d3_2026121512_post": {
+   "status": "submitted",
+   "slurm_id": "2784191",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-15T12Z",
+    "MEMBERS": "2026-12-15T12Z,2026-12-15T06Z,2026-12-15T00Z,2026-12-14T18Z,2026-12-15T11Z,2026-12-15T10Z,2026-12-15T09Z,2026-12-15T08Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-15T14:08:16Z",
+    "FORCE": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "array": "0-7",
+    "partition": "short",
+    "mem": "160G",
+    "time": "08:00:00"
+   },
+   "after": [
+    "fcd3_forecast_d3_2026121512"
+   ],
+   "at": "2026-12-15T14:08:17Z",
+   "error": null
   }
  },
- "updated": "2026-12-15T12:37:26Z",
+ "updated": "2026-12-15T14:08:17Z",
  "paused": false
 }
