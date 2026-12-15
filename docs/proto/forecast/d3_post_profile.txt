@@ -1,40 +1,40 @@
-Mon Dec 14 21:31:51 2026    /home/mgeldokla/scratch/lisflood/fcd3_forecast_d3_2026121418/m0/proto.prof
+Tue Dec 15 04:21:07 2026    /home/mgeldokla/scratch/lisflood/fcd3_forecast_d3_2026121500/m0/proto.prof
 
-         1379506492 function calls (1377789990 primitive calls) in 460.537 seconds
+         1232169271 function calls (1228468731 primitive calls) in 479.461 seconds
 
    Ordered by: cumulative time
    List reduced from 5835 to 30 due to restriction <30>
 
    ncalls  tottime  percall  cumtime  percall filename:lineno(function)
-    711/1    0.133    0.000  460.599  460.599 {built-in method builtins.exec}
-        1    0.140    0.140  460.599  460.599 proto/prototype.py:1(<module>)
-        1    8.454    8.454  460.347  460.347 proto/prototype.py:574(run)
-        1    0.004    0.004  192.895  192.895 /home/mgeldokla/mass-flood-watch/sim/infra/impacts.py:413(analyse)
-    73064    0.088    0.000  180.726    0.002 /home/mgeldokla/mass-flood-watch/sim/infra/culvert.py:155(headwater)
-   209208    2.310    0.000  178.163    0.001 /home/mgeldokla/mass-flood-watch/sim/infra/culvert.py:110(critical_depth)
-        1    0.412    0.412  177.974  177.974 /home/mgeldokla/mass-flood-watch/sim/infra/impacts.py:341(assess_crossings)
-    10736    0.020    0.000  176.952    0.016 /home/mgeldokla/mass-flood-watch/sim/infra/culvert.py:205(assess_crossing)
- 12758928    6.702    0.000  175.853    0.000 /home/mgeldokla/mass-flood-watch/sim/infra/culvert.py:113(<lambda>)
-     5538    0.008    0.000  172.739    0.031 /home/mgeldokla/mass-flood-watch/sim/infra/culvert.py:187(q_at_headwater)
-     1370    0.022    0.000  172.668    0.126 /home/mgeldokla/mass-flood-watch/sim/infra/culvert.py:194(_q_at_headwater)
-    69873    0.029    0.000  172.646    0.002 /home/mgeldokla/mass-flood-watch/sim/infra/culvert.py:196(<lambda>)
- 12896000    6.953    0.000  164.171    0.000 /home/mgeldokla/mass-flood-watch/sim/infra/culvert.py:92(flow_area)
-  1250272   12.599    0.000  153.963    0.000 {built-in method builtins.sum}
-        1    0.263    0.263  150.903  150.903 proto/prototype.py:304(sag_probability)
-251285376   42.823    0.000  141.344    0.000 /home/mgeldokla/mass-flood-watch/sim/infra/culvert.py:99(<genexpr>)
-    73064    0.206    0.000  125.071    0.002 /home/mgeldokla/mass-flood-watch/sim/infra/culvert.py:141(hw_outlet)
-   146128    0.222    0.000  111.044    0.001 /home/mgeldokla/mass-flood-watch/sim/infra/culvert.py:123(hw_inlet)
-   143296    0.139    0.000  110.646    0.001 /home/mgeldokla/mass-flood-watch/sim/infra/culvert.py:129(unsub)
-262794128   80.417    0.000  104.178    0.000 /home/mgeldokla/mass-flood-watch/sim/infra/culvert.py:81(top_width)
-        2   50.954   25.477   61.188   30.594 /home/mgeldokla/mass-flood-watch/sim/infra/impacts.py:148(profile_rims)
-        1    2.705    2.705   61.089   61.089 /home/mgeldokla/mass-flood-watch/sim/infra/impacts.py:218(closed_depressions)
-        1   40.338   40.338   58.046   58.046 /home/mgeldokla/mass-flood-watch/sim/infra/impacts.py:198(priority_flood)
-       30    8.736    0.291   53.470    1.782 /home/mgeldokla/envs/roadflood/lib/python3.11/site-packages/numpy/lib/_format_impl.py:780(read_array)
-        8    0.000    0.000   53.426    6.678 proto/prototype.py:173(load_npz)
-        7    0.000    0.000   53.409    7.630 proto/prototype.py:175(<dictcomp>)
-       26    0.000    0.000   53.409    2.054 /home/mgeldokla/envs/roadflood/lib/python3.11/site-packages/numpy/lib/_npyio_impl.py:239(__getitem__)
-   158367    0.141    0.000   44.507    0.000 /home/mgeldokla/envs/roadflood/lib/python3.11/site-packages/numpy/lib/_format_impl.py:998(_read_bytes)
-   158381    0.205    0.000   44.339    0.000 /home/mgeldokla/envs/roadflood/lib/python3.11/zipfile.py:966(read)
-   158294    1.499    0.000   44.105    0.000 /home/mgeldokla/envs/roadflood/lib/python3.11/zipfile.py:1048(_read1)
+    711/1    0.009    0.000  479.553  479.553 {built-in method builtins.exec}
+        1    0.132    0.132  479.553  479.553 proto/prototype.py:1(<module>)
+        1    9.017    9.017  479.210  479.210 proto/prototype.py:574(run)
+        1    0.004    0.004  182.045  182.045 /home/mgeldokla/mass-flood-watch/sim/infra/impacts.py:413(analyse)
+    66961    0.087    0.000  169.940    0.003 /home/mgeldokla/mass-flood-watch/sim/infra/culvert.py:155(headwater)
+        1    0.259    0.259  169.769  169.769 proto/prototype.py:304(sag_probability)
+   192473    2.363    0.000  167.446    0.001 /home/mgeldokla/mass-flood-watch/sim/infra/culvert.py:110(critical_depth)
+        1    0.435    0.435  166.679  166.679 /home/mgeldokla/mass-flood-watch/sim/infra/impacts.py:341(assess_crossings)
+    10736    0.022    0.000  165.602    0.015 /home/mgeldokla/mass-flood-watch/sim/infra/culvert.py:205(assess_crossing)
+ 11737913    6.882    0.000  165.083    0.000 /home/mgeldokla/mass-flood-watch/sim/infra/culvert.py:113(<lambda>)
+     5538    0.008    0.000  160.777    0.029 /home/mgeldokla/mass-flood-watch/sim/infra/culvert.py:187(q_at_headwater)
+     1245    0.022    0.000  160.697    0.129 /home/mgeldokla/mass-flood-watch/sim/infra/culvert.py:194(_q_at_headwater)
+    63504    0.029    0.000  160.676    0.003 /home/mgeldokla/mass-flood-watch/sim/infra/culvert.py:196(<lambda>)
+ 11864367    7.129    0.000  152.783    0.000 /home/mgeldokla/mass-flood-watch/sim/infra/culvert.py:92(flow_area)
+  1035731   11.087    0.000  142.268    0.000 {built-in method builtins.sum}
+208162635   38.969    0.000  131.160    0.000 /home/mgeldokla/mass-flood-watch/sim/infra/culvert.py:99(<genexpr>)
+    66961    0.212    0.000  116.882    0.002 /home/mgeldokla/mass-flood-watch/sim/infra/culvert.py:141(hw_outlet)
+   133922    0.227    0.000  105.847    0.001 /home/mgeldokla/mass-flood-watch/sim/infra/culvert.py:123(hw_inlet)
+   130850    0.143    0.000  105.439    0.001 /home/mgeldokla/mass-flood-watch/sim/infra/culvert.py:129(unsub)
+218864913   75.457    0.000   98.196    0.000 /home/mgeldokla/mass-flood-watch/sim/infra/culvert.py:81(top_width)
+        2   55.873   27.936   67.305   33.653 /home/mgeldokla/mass-flood-watch/sim/infra/impacts.py:148(profile_rims)
+        1    2.668    2.668   63.348   63.348 /home/mgeldokla/mass-flood-watch/sim/infra/impacts.py:218(closed_depressions)
+        1   42.330   42.330   60.366   60.366 /home/mgeldokla/mass-flood-watch/sim/infra/impacts.py:198(priority_flood)
+       30    6.765    0.225   56.296    1.877 /home/mgeldokla/envs/roadflood/lib/python3.11/site-packages/numpy/lib/_format_impl.py:780(read_array)
+        8    0.000    0.000   56.251    7.031 proto/prototype.py:173(load_npz)
+        7    0.000    0.000   56.230    8.033 proto/prototype.py:175(<dictcomp>)
+       26    0.000    0.000   56.230    2.163 /home/mgeldokla/envs/roadflood/lib/python3.11/site-packages/numpy/lib/_npyio_impl.py:239(__getitem__)
+   158367    0.150    0.000   49.297    0.000 /home/mgeldokla/envs/roadflood/lib/python3.11/site-packages/numpy/lib/_format_impl.py:998(_read_bytes)
+   158381    0.221    0.000   49.116    0.000 /home/mgeldokla/envs/roadflood/lib/python3.11/zipfile.py:966(read)
+   158294    1.501    0.000   48.862    0.000 /home/mgeldokla/envs/roadflood/lib/python3.11/zipfile.py:1048(_read1)
 
 
