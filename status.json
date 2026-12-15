@@ -73423,10 +73423,10 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 2,
-    "done": 0,
+    "tasks": 3,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:31:38"
+    "elapsed": "00:35:06"
    }
   },
   "fcd3_forecast_d3_2026121518_post": {
@@ -73455,14 +73455,14 @@
    "error": null,
    "slurm": {
     "state": "PENDING",
-    "tasks": 1,
-    "done": 0,
+    "tasks": 2,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:22:09"
    }
   },
   "open1d_diag1": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2786631",
    "kind": "diag",
    "env": {
@@ -73476,9 +73476,17 @@
    },
    "after": [],
    "at": "2026-12-15T21:12:07Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:01:54"
+   },
+   "finished": "2026-12-15T21:41:59Z"
   }
  },
- "updated": "2026-12-15T21:12:07Z",
+ "updated": "2026-12-15T21:41:59Z",
  "paused": false
 }
