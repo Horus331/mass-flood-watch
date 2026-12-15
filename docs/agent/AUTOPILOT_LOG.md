@@ -137,3 +137,46 @@ Hand-offs are plans to check, not orders. Entries are in the thread's words, new
   NWPS cross-check units are right (ft3/s to m3/s).
 - Advisor notes and literature not re-read this run (read earlier today).
 
+## 14 Dec 22:45Z to 15 Dec 08:44Z runs (saved 15 Dec ~09:40Z, one block; hand-offs 22:45Z, 23:45Z, 00:45Z, 01:44Z, 02:45Z, 04:44Z, 05:45Z, 06:45Z, 07:45Z, 08:44Z)
+- **Soak-in GA1 (22:45Z):** all 28 runs back 22:11Z. Not adopted (G1, G4 pass; G2, G3 fail): 3 % rate 29.6 % (29/98) vs 23.5 % (23/98),
+  red-line 14/98 vs 6/98, roads flagged 0.70 % vs 0.19 % (891 vs 244), lift 8.1 vs 10.1, gauge error 0.285 vs 0.368 m. Re-run by the
+  thread 15 Dec: same numbers. RESULT_GA1.md. Follow-up GA2 (cut-off from development storms only) pre-registered in PREREG_GA2.md;
+  02:45Z: needs one collect job for per-segment p, since the run folders keep hits only at fixed budgets.
+- **Calibration LOSO1 (23:45Z):** all 200 runs back 23:35Z. Not adopted: A1 22/98 vs 23/98, A2 fails (aug2020b -1, sep2018w -2,
+  sep2021 -1), A3 passes (cn80_i38, 57 flagged vs 244). 24 of 25 folds pick 0.80 / 3.8. All 9 settings give 21-24 of 98 at 3 %.
+  RESULT_LOSO1.md. SMAP reopen condition not met; SMAP stays data only.
+- **Dec 14-15 storm test:** main rain from ~23Z 14 Dec; radar 1 h peak 21.1 mm (23:35Z), one cell ~105 mm/h; flash-flood ratios <= 0.3
+  all night; no NWS alerts in the repo feed (api.weather.gov unreachable from the autopilot); sentinel WATCH since 14 Dec 00:35Z. Not
+  significant. Rivers all below action stage: French at Webster peaked 5.57 ft at 04Z; North Nashua at Fitchburg peaked 3.54 ft 05:30Z;
+  Leominster 4.02 ft and Blackstone at Millbury 3.57 ft still rising at 07Z; Blackstone at Woonsocket forecast peak 00Z Wed (3.4 ft).
+  Keep the gauge record through Wednesday. Ware near Barre (3.18 ft for 23 h) and East Branch Tully (3.32 ft) read flat: mark "flat",
+  not "no rise", in the check 3 table. No located report under check 2 yet (LSR, Storm Events, MassDOT log).
+- **18Z 14 Dec District forecast (00:45Z, all 8 members):** likely Ash Street Clinton 25330 (8/8, peak 1.26 m) and 25331 (4/8), East Park
+  Terrace Worcester 24147 (6/8); possible Shrewsbury Street Worcester 45262, Pine Grove Ave Bellingham 24879. Pre-run note (descriptive,
+  PREREG unchanged): the likely three peak 16-18Z Wed, ~9 h after the rain, stay >= 30 cm for 31-39 h, and were also closed and unreported
+  on 6 Nov, 26 Nov and 7 Dec. Ash Street is not in CRITICAL.csv: a named watch site only. Check MassDOT log, Clinton and Worcester 311 and
+  local news for Ash Street and East Park Terrace, 06-24Z Tue.
+- **00Z 15 Dec District shadow (05:45Z, all 8 members):** 12 likely, 12 possible; 18Z: 8 likely, 8 possible. About half of the 00Z likely
+  are start-up water: Route 9 Framingham x2 (frames 22-40) and Salem End Rd (29-34) close at the same frames and depths in both cycles
+  though the rain moved ~6 h; Route 62 Berlin, Little Tree Lane and Knight Rd Framingham close before rain-driven rise because rain
+  reaches 1 mm in hour 0, so onset is frame 0. Net ~6 real likely. Score as pre-registered, plus a descriptive version without them,
+  labelled not pre-registered.
+- **00Z box forecast (06:45Z, all members):** 0 likely, 13 possible, each 1 of 8; 11 in one Worcester cluster (Green Island / Kelley Sq:
+  Cambridge St, Parker, Dewey, MLK Jr Blvd, McGrath Blvd, Wellington, Murray, Hermon, Coolidge, Kinnicutt, Maybrook), 2 unnamed in
+  Brimfield. 08:44Z: the Worcester cluster closes 07:45-10:49Z 16 Dec, 1-4 h after the forecast second burst (rain, not start-up);
+  Cambridge St and MLK Jr Blvd stay >= 30 cm for 21-22 h (filling watch). Next to the Mill Brook conduit (T2 channel enforcement): score
+  the cluster separately after the storm. Brimfield 554/555 first reach 30 cm after the 48 h window ends: second headline-window case.
+- **Filling without draining:** 00:45Z step (b) by hand: Worcester catch basins 18 m from East Park Terrace and 8 m from Shrewsbury St
+  (the model has no pipes, so these sags can only fill); no drainage data within 300 m of Ash St Clinton (positions approximate). 04:44Z
+  step (a) on 00Z m0: 4 of 29 P >= 0.5 segments still rising in the last 3 dry hours (Route 117 Lancaster +8 cm, Oxford unnamed +5 cm, Ash
+  St x2 +2 cm); Ash St rises 0 -> 23 cm in a 10 h lull and never falls: looks like a model artifact.
+- **Culvert feed (descriptive, CRITICAL.csv frozen):** W Princeton Rd ratio 1.98 (19Z) -> 1.49 (23Z); 02Z: 3 over capacity, top Route 148
+  N Brookfield Rd 1.30.
+- **Nowcast:** pysteps still fails on every run ("copy() got an unexpected keyword argument 'deep'"; pysteps 2.x, unpinned). Fix waits until
+  the storm is scored (no change during the test); archived nowcasts until then are phase-correlation.
+- **SeeClickFix:** Auburn 10:34 ET and Marlborough 12:43 ET drainage items came before the rain: pre-storm, outside the hit window. A Sudbury
+  road-repair item matched the flood keywords (SeeClickFix is not a scored source).
+- **Measure context (07:45Z):** the 3 % headline was shown without the repo's own comparisons (static H x V x C 31.6 %, chance 6.6 % on the
+  same 23 storms, HYBRID_v3). Rescored on the MEASURE.md site sets by the thread: STATIC_COMPARE.md.
+- Advisor notes, literature, data scouting: done 14 Dec, not repeated overnight.
+

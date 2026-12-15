@@ -2,6 +2,16 @@
 
 Newest first. Model changes, live-system changes and evaluation results that change what the site says.
 
+## 2026-12-15
+- Soak-in (Green-Ampt) GA1 scored: not adopted. 3 % prediction rate 29.6 % (29/98) vs 23.5 % (23/98), the first change past the noise line,
+  but the red line flags 3.7x as many roads (0.70 % vs 0.19 %) and two single-site storms lose their site. Ranking gain recorded; GA2
+  (closure cut-off from development storms only) pre-registered. docs/proto/runoff/RESULT_GA1.md, PREREG_GA2.md.
+- Leave-one-storm-out calibration LOSO1 scored: not adopted. 22/98 vs 23/98; 24 of 25 folds pick the same setting. Deployed runoff settings
+  stay; SMAP stays data only. docs/proto/recal/RESULT_LOSO1.md.
+- Measure context: static H x V x C and chance rescored on the MEASURE.md sites (proto/static_compare.py, STATIC_COMPARE.md). Static 31.6 %
+  vs model 23.5 % (published), 29.3 % vs 26.8 % (with written records); chance 6.6 % / 7.2 %. Added beside the headline in MEASURE.md.
+  Nothing on the live site changes.
+
 ## 2026-12-14
 - **Real culvert sizes tested, not adopted (no model change).** Sizing 942 surveyed crossings to their NAACC barrels moved the 3 % rate from 23.5 % to 22.4 % on the 23 held-out storms, with 62 % more roads flagged at the red line (red-line rate 6.1 % -> 7.1 %). It fails both the main rule and the small-gain route. Stays opt-in. `docs/proto/culverts/RESULT_SIZED.md`.
 - **Rescore with the recovered flood reports: 23.5 % -> 26.8 % at 3 % (within noise; model unchanged).** The same 23 held-out runs scored on the published labels (98 sites: 23.5 %, reproduced), plus 25 written-record sites (123 sites: 26.8 %, red-line 8.1 %), plus 19 city-call and crash sites (142 sites: 26.1 %). The change is under the ~5 point noise level. Running tests keep the published labels; from the next test the headline uses published + written records (baseline 26.8 %). Details: `docs/proto/audit/DATA_REASSESS.md`, `RESULT.md`.

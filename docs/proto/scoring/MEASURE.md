@@ -10,7 +10,7 @@ read at one fixed budget, and is the same quantity as `site recall @3 %` in `pro
 | item | value (13 Dec 2026, pin c062fd6) |
 |---|---|
 | held-out pool | 23 storms, 98 report sites (`heldout23`) |
-| baseline prediction rate @3 % | **23.5 %** (23 / 98) |
+| baseline prediction rate @3 % | **23.5 %** (23 / 98); **26.8 %** (33 / 123) with written records, from 15 Dec |
 | next target | 30-35 % |
 | long-term aim | about 70 % at a 10 % budget (today 46 %) |
 
@@ -18,6 +18,13 @@ Always reported beside it:
 - **Red-line rate**: share of the same sites on roads the live rule paints red (p_close >= 0.5). Baseline 6.1 % (6 / 98).
 - **Share of roads flagged** by the rule, so a higher red-line rate can't come from painting more roads.
 - Storm count and site count, and the 90 % cluster-bootstrap interval where the run computes it.
+- **Comparisons on the same sites** (added 15 Dec, `STATIC_COMPARE.md`): chance 6.6 % (7.2 % with written records); the static
+  flood-zone x low-ground x road-type x traffic score (H x V x C) **31.6 %** (31 / 98), or 29.3 % (36 / 123) with written records,
+  against the model's 23.5 % and 26.8 %. In District 3 the static score matches or beats the model at 3 % (difference not significant
+  with written records), because District 3 reports lean to busy roads (reported segments are 25 % arterials vs 4 % of all roads, BENCHMARK_v3): traffic
+  finds where floods get *reported*. The model's added value shows where reports are more varied: Districts 4-6, model 20.6 % vs static
+  9.6 % (HYBRID_v3, Test 2). At the red line the model holds level (6/98 each; 10/123 vs 7/123). The 30-35 % target is about where the
+  static score already sits in District 3, so a District 3 gain is only claimed with this comparison beside it.
 
 Reading a change:
 - A change smaller than about **5 points** (about 5 of 98 sites) may be noise and is reported as "no clear change".
