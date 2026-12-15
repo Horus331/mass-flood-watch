@@ -1,35 +1,35 @@
 {
- "made": "2026-12-15T19:10Z",
+ "made": "2026-12-15T19:56Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
- "state": "QUIET",
+ "state": "WATCH",
  "blind": false,
- "since": "2026-12-15T14:05Z",
- "raw_state": "QUIET",
- "last_condition": "2026-12-15T19:10Z",
+ "since": "2026-12-15T19:56Z",
+ "raw_state": "WATCH",
+ "last_condition": "2026-12-15T19:56Z",
  "reasons": [
-  "no warning, watch or heavy rain in District 3"
+  "radar 1 h rain 11.5 mm >= 10"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-15T19:10Z",
+   "last": "2026-12-15T19:56Z",
    "next": "real time (checked every run)",
    "alerts": []
   },
   "radar": {
-   "last": "2026-12-15T19:06Z",
-   "next": "2026-12-15T19:08Z",
+   "last": "2026-12-15T19:52Z",
+   "next": "2026-12-15T19:54Z",
    "product": "MRMS RadarOnly QPE 1 h",
-   "max_1h_mm": 6.2
+   "max_1h_mm": 11.5
   },
   "hrrr": {
-   "last": "2026-12-15T17:00Z",
-   "next": "2026-12-15T18:50Z",
-   "cycle": "2026-12-15 17Z",
+   "last": "2026-12-15T18:00Z",
+   "next": "2026-12-15T19:50Z",
+   "cycle": "2026-12-15 18Z",
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
-   "last": "2026-12-15T17:42Z",
+   "last": "2026-12-15T19:38Z",
    "issued": "2026-12-15T12:00Z",
    "next": "every 6 h (HRRR 00/06/12/18Z cycles, ~4 h later)",
    "state": "run",
