@@ -1,14 +1,14 @@
 {
- "issued": "2026-12-14T18:00Z",
+ "issued": "2026-12-15T00:00Z",
  "storm": {
   "id": "arc20261214",
   "evidence": {
    "start": "2026-12-15T00:00Z",
-   "end": "2026-12-15T22:00Z"
+   "end": "2026-12-16T07:00Z"
   },
   "window": {
    "t0": "2026-12-14T18:00Z",
-   "hours": 40
+   "hours": 48
   }
  },
  "cycles": [
@@ -252,6 +252,124 @@
      "segment": 24879,
      "road": "Pine Grove Avenue",
      "town": "Bellingham",
+     "k": 1,
+     "cls": "possible"
+    }
+   ]
+  },
+  {
+   "cycle": "2026-12-15T00:00Z",
+   "state": "run",
+   "forced": false,
+   "headline": "0 road segments likely closed in the next 48 h, 13 more possible",
+   "model": "v2",
+   "likely": 0,
+   "possible": 13,
+   "max6h_mm": 31.2,
+   "max24h_mm": 40.5,
+   "max6h_window": [
+    "2026-12-15T01:00Z",
+    "2026-12-15T07:00Z"
+   ],
+   "towns_over": [
+    "Franklin",
+    "Bellingham",
+    "Ashby",
+    "Ashburnham",
+    "Paxton",
+    "Sturbridge"
+   ],
+   "alerts": 0,
+   "reports": 0,
+   "roads": [
+    {
+     "segment": 46660,
+     "road": "Cambridge Street",
+     "town": "Worcester",
+     "k": 1,
+     "cls": "possible"
+    },
+    {
+     "segment": 33437,
+     "road": "Coolidge Road",
+     "town": "Worcester",
+     "k": 1,
+     "cls": "possible"
+    },
+    {
+     "segment": 16629,
+     "road": "Kinnicutt Road",
+     "town": "Worcester",
+     "k": 1,
+     "cls": "possible"
+    },
+    {
+     "segment": 18648,
+     "road": "Wellington Street",
+     "town": "Worcester",
+     "k": 1,
+     "cls": "possible"
+    },
+    {
+     "segment": 23809,
+     "road": "Murray Avenue",
+     "town": "Worcester",
+     "k": 1,
+     "cls": "possible"
+    },
+    {
+     "segment": 28628,
+     "road": "Maybrook Place",
+     "town": "Worcester",
+     "k": 1,
+     "cls": "possible"
+    },
+    {
+     "segment": 45260,
+     "road": "Martin Luther King Jr Boulevard",
+     "town": "Worcester",
+     "k": 1,
+     "cls": "possible"
+    },
+    {
+     "segment": 554,
+     "road": "",
+     "town": "Brimfield",
+     "k": 1,
+     "cls": "possible"
+    },
+    {
+     "segment": 555,
+     "road": "",
+     "town": "Brimfield",
+     "k": 1,
+     "cls": "possible"
+    },
+    {
+     "segment": 14056,
+     "road": "Dewey Street",
+     "town": "Worcester",
+     "k": 1,
+     "cls": "possible"
+    },
+    {
+     "segment": 17602,
+     "road": "Parker Street",
+     "town": "Worcester",
+     "k": 1,
+     "cls": "possible"
+    },
+    {
+     "segment": 45267,
+     "road": "Francis J. Mcgrath Boulevard",
+     "town": "Worcester",
+     "k": 1,
+     "cls": "possible"
+    },
+    {
+     "segment": 25867,
+     "road": "Hermon Street",
+     "town": "Worcester",
      "k": 1,
      "cls": "possible"
     }
