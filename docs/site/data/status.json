@@ -1,31 +1,31 @@
 {
- "made": "2026-12-15T21:12Z",
+ "made": "2026-12-15T22:13Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "QUIET",
  "blind": false,
  "since": "2026-12-15T21:12Z",
  "raw_state": "QUIET",
- "last_condition": "2026-12-15T21:12Z",
+ "last_condition": "2026-12-15T22:13Z",
  "reasons": [
   "no warning, watch or heavy rain in District 3"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-15T21:12Z",
+   "last": "2026-12-15T22:13Z",
    "next": "real time (checked every run)",
    "alerts": []
   },
   "radar": {
-   "last": "2026-12-15T21:08Z",
-   "next": "2026-12-15T21:10Z",
+   "last": "2026-12-15T22:10Z",
+   "next": "2026-12-15T22:12Z",
    "product": "MRMS RadarOnly QPE 1 h",
-   "max_1h_mm": 0.4
+   "max_1h_mm": 3.6
   },
   "hrrr": {
-   "last": "2026-12-15T19:00Z",
-   "next": "2026-12-15T20:50Z",
-   "cycle": "2026-12-15 19Z",
+   "last": "2026-12-15T20:00Z",
+   "next": "2026-12-15T21:50Z",
+   "cycle": "2026-12-15 20Z",
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
@@ -41,8 +41,8 @@
    ]
   },
   "live_feeds": {
-   "last": "2026-12-15T20:52Z",
-   "next": "2026-12-15T21:52Z",
+   "last": "2026-12-15T21:48Z",
+   "next": "2026-12-15T22:48Z",
    "feeds": {
     "rain": "ok",
     "nowcast": "ok",
@@ -54,8 +54,8 @@
    }
   },
   "usgs_gauges": {
-   "last": "2026-12-15T20:53Z",
-   "next": "2026-12-15T21:53Z",
+   "last": "2026-12-15T21:49Z",
+   "next": "2026-12-15T22:49Z",
    "gauges": 35,
    "note": "USGS updates every ~15 min; this site reads them hourly (live feeds)"
   }
