@@ -1,61 +1,61 @@
 {
- "made": "2026-12-15T05:56Z",
+ "made": "2026-12-15T06:52Z",
  "made_by": "proto/live_feeds.py run",
  "doc": "docs/proto/live/LIVE_FEEDS.md",
  "feeds": {
   "rain": {
    "state": "ok",
-   "last_success": "2026-12-15T05:56Z",
-   "last_attempt": "2026-12-15T05:56Z",
-   "seconds": 3.9,
+   "last_success": "2026-12-15T06:52Z",
+   "last_attempt": "2026-12-15T06:52Z",
+   "seconds": 6.6,
    "error": null,
    "file": "rain.json"
   },
   "nowcast": {
    "state": "ok",
-   "last_success": "2026-12-15T05:56Z",
-   "last_attempt": "2026-12-15T05:56Z",
-   "seconds": 3.8,
+   "last_success": "2026-12-15T06:52Z",
+   "last_attempt": "2026-12-15T06:52Z",
+   "seconds": 4.4,
    "error": null,
    "file": "nowcast.json"
   },
   "flash": {
    "state": "ok",
-   "last_success": "2026-12-15T05:56Z",
-   "last_attempt": "2026-12-15T05:56Z",
-   "seconds": 3.3,
+   "last_success": "2026-12-15T06:52Z",
+   "last_attempt": "2026-12-15T06:52Z",
+   "seconds": 4.5,
    "error": null,
    "file": "flash.json"
   },
   "nwm": {
    "state": "ok",
-   "last_success": "2026-12-15T05:56Z",
-   "last_attempt": "2026-12-15T05:56Z",
-   "seconds": 43.8,
+   "last_success": "2026-12-15T06:52Z",
+   "last_attempt": "2026-12-15T06:52Z",
+   "seconds": 33.5,
    "error": null,
    "file": "nwm.json"
   },
   "snow": {
    "state": "ok",
-   "last_success": "2026-12-15T05:56Z",
-   "last_attempt": "2026-12-15T05:56Z",
-   "seconds": 2.3,
+   "last_success": "2026-12-15T06:52Z",
+   "last_attempt": "2026-12-15T06:52Z",
+   "seconds": 1.2,
    "error": null,
    "file": "snow.json"
   },
   "validation": {
    "state": "ok",
-   "last_success": "2026-12-15T05:56Z",
-   "last_attempt": "2026-12-15T05:56Z",
-   "seconds": 2.2,
+   "last_success": "2026-12-15T06:52Z",
+   "last_attempt": "2026-12-15T06:52Z",
+   "seconds": 2.6,
    "error": null,
    "file": "validation.json"
   },
   "workzones": {
    "state": "ok",
-   "last_success": "2026-12-15T05:56Z",
-   "last_attempt": "2026-12-15T05:56Z",
-   "seconds": 0.6,
+   "last_success": "2026-12-15T06:52Z",
+   "last_attempt": "2026-12-15T06:52Z",
+   "seconds": 0.9,
    "error": null,
    "file": "workzones.json"
   }
@@ -67,7 +67,6 @@
   "nwm_exceed": [
    "u137299",
    "u52309",
-   "u55252",
    "u63516",
    "u68402"
   ],
@@ -75,83 +74,32 @@
  },
  "material": {
   "rain": {
-   "m1": 6,
-   "m3": 15,
+   "m1": 4,
+   "m3": 14,
    "wet": [
-    "ASHBURNHAM",
-    "ASHBY",
-    "ASHLAND",
-    "AUBURN",
     "BELLINGHAM",
-    "BERLIN",
     "BLACKSTONE",
-    "BOLTON",
-    "BOXBOROUGH",
     "BOYLSTON",
     "CHARLTON",
     "DOUGLAS",
-    "DUDLEY",
-    "DUNSTABLE",
-    "FITCHBURG",
-    "FRAMINGHAM",
     "FRANKLIN",
-    "GRAFTON",
-    "GROTON",
-    "HARVARD",
-    "HOLDEN",
-    "HOLLISTON",
-    "HOPEDALE",
-    "HOPKINTON",
-    "HUBBARDSTON",
-    "HUDSON",
-    "LITTLETON",
-    "LUNENBURG",
-    "MARLBOROUGH",
+    "LEICESTER",
     "MEDWAY",
-    "MENDON",
-    "MILFORD",
     "MILLIS",
     "MILLVILLE",
-    "NATICK",
     "NORTHBRIDGE",
     "OXFORD",
-    "PEPPERELL",
-    "PRINCETON",
-    "RUTLAND",
-    "SHERBORN",
-    "SHREWSBURY",
-    "SOUTHBOROUGH",
-    "SOUTHBRIDGE",
     "STERLING",
-    "STOW",
-    "SUDBURY",
+    "STURBRIDGE",
     "SUTTON",
-    "TOWNSEND",
     "UPTON",
-    "UXBRIDGE",
-    "WAYLAND",
-    "WEBSTER",
-    "WEST BOYLSTON",
-    "WESTBOROUGH",
-    "WESTFORD",
-    "WESTMINSTER",
-    "WORCESTER"
+    "UXBRIDGE"
    ]
   },
   "nowcast": {
-   "m1": 4,
-   "m2": 7,
-   "wet": [
-    "ASHLAND",
-    "DOUGLAS",
-    "FRAMINGHAM",
-    "HOLLISTON",
-    "MILFORD",
-    "NATICK",
-    "NORTHBRIDGE",
-    "SHERBORN",
-    "UXBRIDGE"
-   ]
+   "m1": 2,
+   "m2": 2,
+   "wet": []
   },
   "flash": {
    "flagged": [],
@@ -162,11 +110,10 @@
    "exceed": [
     "u137299",
     "u52309",
-    "u55252",
     "u63516",
     "u68402"
    ],
-   "top": 1.4
+   "top": 1.5
   },
   "snow": {
    "date": "2026-12-14",
@@ -216,7 +163,7 @@
   }
  },
  "committed": {
-  "utc": "2026-12-15T05:56Z",
+  "utc": "2026-12-15T06:52Z",
   "reason": "alert change"
  }
 }
