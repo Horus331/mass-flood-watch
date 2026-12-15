@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-15T04:02:42Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-15T04:32:44Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1938,7 +1938,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | loso1c_collect | collect_scores | completed | 2781772 | 1 / 0 | 2026-12-14T19:26:58Z | 2026-12-15T00:01:21Z |  |
 | open1d_runs | run_inlets | failed | 2782517 | 61 / 7 | 2026-12-14T23:29:41Z | 2026-12-15T03:02:32Z | log: logs/open1d_runs.txt |
 | fcd3_forecast_d3_2026121418 | forecast_d3 | completed | 2781856 | 8 / 0 | 2026-12-14T19:57:17Z | 2026-12-15T04:02:42Z |  |
-| fcd3_forecast_d3_2026121418_post | forecast_d3 | running | 2781857 | 7 / 0 | 2026-12-14T19:57:17Z |  |  |
+| fcd3_forecast_d3_2026121418_post | forecast_d3 | completed | 2781857 | 8 / 0 | 2026-12-14T19:57:17Z | 2026-12-15T04:32:44Z |  |
 | cv1c_task | run_inlets | completed | 2782063 | 1 / 0 | 2026-12-14T20:58:02Z | 2026-12-14T21:28:29Z |  |
 | cv1c_collect | collect_scores | completed | 2782064 | 1 / 0 | 2026-12-14T20:58:02Z | 2026-12-14T21:28:29Z |  |
 | audit1_relabel | relabel_plan | completed | 2782065 | 1 / 0 | 2026-12-14T20:58:02Z | 2026-12-14T21:28:29Z |  |
@@ -1949,5 +1949,5 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | ga1c_task | run_inlets | completed | 2782167 | 2 / 0 | 2026-12-14T21:28:29Z | 2026-12-14T22:29:04Z |  |
 | ga1c_collect | collect_scores | completed | 2782168 | 1 / 0 | 2026-12-14T21:28:29Z | 2026-12-14T22:29:04Z |  |
 | open1d_collect | collect_scores | failed | 2782518 | 0 / 1 | 2026-12-14T23:29:41Z | 2026-12-15T03:02:32Z |  |
-| fcd3_forecast_d3_2026121500 | forecast_d3 | running | 2782837 | 2 / 0 | 2026-12-15T02:01:51Z |  |  |
-| fcd3_forecast_d3_2026121500_post | forecast_d3 | running | 2782838 | 0 / 0 | 2026-12-15T02:01:51Z |  |  |
+| fcd3_forecast_d3_2026121500 | forecast_d3 | running | 2782837 | 6 / 0 | 2026-12-15T02:01:51Z |  |  |
+| fcd3_forecast_d3_2026121500_post | forecast_d3 | running | 2782838 | 3 / 0 | 2026-12-15T02:01:51Z |  |  |
