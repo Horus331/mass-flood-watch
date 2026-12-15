@@ -1,26 +1,27 @@
 {
- "made": "2026-12-15T00:51Z",
+ "made": "2026-12-15T01:06Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "WATCH",
  "blind": false,
  "since": "2026-12-14T00:35Z",
  "raw_state": "WATCH",
- "last_condition": "2026-12-15T00:51Z",
+ "last_condition": "2026-12-15T01:06Z",
  "reasons": [
+  "radar 1 h rain 10.7 mm >= 10",
   "forecast rain over the flood-model trigger (issued 2026-12-14T18:00Z)"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-15T00:51Z",
+   "last": "2026-12-15T01:06Z",
    "next": "real time (checked every run)",
    "alerts": []
   },
   "radar": {
-   "last": "2026-12-15T00:48Z",
-   "next": "2026-12-15T00:50Z",
+   "last": "2026-12-15T01:02Z",
+   "next": "2026-12-15T01:04Z",
    "product": "MRMS RadarOnly QPE 1 h",
-   "max_1h_mm": 9.2
+   "max_1h_mm": 10.7
   },
   "hrrr": {
    "last": "2026-12-14T22:00Z",
