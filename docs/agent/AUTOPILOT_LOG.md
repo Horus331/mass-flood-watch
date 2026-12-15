@@ -180,3 +180,42 @@ Hand-offs are plans to check, not orders. Entries are in the thread's words, new
   same 23 storms, HYBRID_v3). Rescored on the MEASURE.md site sets by the thread: STATIC_COMPARE.md.
 - Advisor notes, literature, data scouting: done 14 Dec, not repeated overnight.
 
+## 15 Dec 09:45Z to 20:44Z runs (saved ~20:55Z, one block; 12 hand-offs, one per hour)
+- **Weather:** a light second round 09-12Z that the 06Z HRRR missed (District mean 0.69 mm/h at 09:42Z vs 0.14 mm forecast for 09-11Z):
+  log as a forecast miss beside the storm, not in the PREREG. Dry from ~12:45Z; a short shower ~19:52Z (radar 1 h max 11.5 mm, ratio 0.25)
+  put the sentinel on WATCH 19:56Z, QUIET again from 20:11Z. No NWS alerts in the repo feed all day.
+- **12Z HRRR:** no District 3 town over the gate (6 h max 16.3 mm Dunstable, 24 h max 34.9 mm); the second burst's core moved west of
+  District 3. 06Z and 12Z cycles ran forced. Box: 06Z 0 likely / 0 possible (1 may close), 12Z 0 / 0. District shadow: 06Z 0 likely /
+  9 possible; 12Z 12 likely / 12 possible, but the two newest members flag only Ash Street Clinton x2; the rest come from older, wetter
+  members. Log "likely in the newest 4 members" beside the 2-of-8 count, labelled not pre-registered. Cycle table for the result:
+  18Z, 00Z, 06Z, 12Z (12Z town gate recomputed locally by the autopilot, matched the site's 06Z numbers exactly).
+- **Start-up water:** the same Framingham/Berlin segments close at the same frames in 18Z, 00Z and 06Z though the issue time moved; 12Z
+  member 0 has ~40 of 44 P >= 0.5 segments closing in the first ~10 h, before rain. The onset rule kept them out of the headline count,
+  but the map colours them red. Water Street Clinton 45406 reaches 30 cm at 0.1 h and stays 30 h: confirm the onset rule excludes it.
+  **Likely cause, checked by the thread:** proto/turing/forecast_d3.slurm never sets LF_SPINUP_H, while forecast.yml sets 12 (since 8 Nov),
+  so the District runs start cold at the cycle time although the slurm comment says the settings match.
+- **Ash Street Clinton 25330/25331:** closes in every cycle (8/8 at 12Z), rises from ~23-27 h to a flat 1.33 m and never falls; worst hour of
+  rain 7 mm. Looks like a closed hollow in the ground model filling to its spill level. No NAACC crossing within 400 m, no Clinton layer in
+  data/drainage. Route 117 Lancaster: NAACC 230 m and 354 m away. Oxford unnamed: none within 400 m. NHD and OSM lookups blocked for the
+  autopilot. A SeeClickFix "Drainage & Stormwater" item in Oxford at 12:41 ET (light rain): note beside the Oxford segment (not scored).
+- **Forecast history wiped (13:03Z):** forced cycles get no evidence, so cmd_history found no storm and wrote an empty history; the Forecast
+  tab lost the 13 Dec 06Z to 15 Dec 00Z cycles. Confirmed by the thread (forecast_history.json storm null at 12Z). Display only.
+- **Gauges (check 3), all below action stage:** Blackstone rising downstream all day (Rt 122 Uxbridge 9.48 ft, 922 cfs at 17Z; Woonsocket
+  4.07 ft at 20Z, NWS peak forecast raised to 4.7 ft at 06Z Wed, action 8.0); French at Webster 5.78 ft and rising at 20Z; North Nashua
+  peaked 4.13 ft (Leominster, 08Z); Millbury peaked 3.62 ft (07:30Z). Stuck, not flat: Ware near Barre and East Branch Tully held the same
+  reading to the hundredth ~14 Dec 17Z to 15 Dec 15Z, then jumped: mark "stuck, excluded", re-pull after Wednesday. Regulated (dam steps):
+  Quinebaug below Westville Dam (4.19 -> 3.02 -> 4.55 ft, 174 -> 13.2 -> 318 cfs, 14-16Z; 141 % of a small reference), East Brimfield Dam
+  tailwater (Fiskdale), West Hill Dam (West River near Uxbridge), Nashua at East Pepperell (step 2.11 -> 2.80 ft, outside District 3).
+- **Culverts (NWM, descriptive, CRITICAL.csv frozen):** over capacity at times: Route 148 N Brookfield Rd 1.45, Sheehan Rd 1.16, Route 56
+  Leicester St 1.03; later 4-5 exceedances (top ratio 3.4).
+- **Nowcast:** pysteps still fails; at 09:38Z phase correlation also returned 0.0 km/h (rain held in place, level 1 for Franklin and
+  Bellingham); earlier vectors 57-133 km/h, too fast.
+- **Faster forecast:** box 06Z cycle ran twice (13:03Z 3053 s, 15:06Z 5426 s) because the scheduled gate resolves the latest complete cycle,
+  not the expected one. Latency: 12Z box issued 5.7 h after cycle time, 06Z 7.1 h. Profile of 06Z m0 post (442 s): ~55 % recomputes
+  terrain-only results (priority flood 81 s, profile rims 79 s), critical_depth bisection ~70 s, z_raw loaded twice (67 s).
+- **Literature (10:45Z):** Annis, Badas & Mascaro 2026, Advances in Water Resources 209, 105223 (as cited by the autopilot, not yet read by
+  the thread): LISFLOOD-FP at 1 m in Brooklyn; inlet sinks with depth-dependent removal (k ~0.226, inlet 0.4 m2) cut depth bias to RMSE
+  0.05-0.13 m. Basis for the Inlets v2 backlog item. **Data scouting:** USGS Neponset 1 m DEM with inlets as sinks (method reference
+  only, outside District 3); Clinton's MS4 annual report says its drain map is ~81 % complete (data candidate).
+- Archive health: 46/46 days, yesterday complete.
+

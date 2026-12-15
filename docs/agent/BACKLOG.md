@@ -93,9 +93,48 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
     before running: (1) the dry control closes Route 9 Framingham x2 and Salem End Rd and nothing outside the 6 named segments; (2) after
     the filter no likely closure in the 18Z or 00Z cycle starts before rain-driven rise; (3) held-out 3 % rate (baseline 26.8 %, 33/123)
     moves by at most 1 point, with red-line rate and roads flagged beside it. After the storm is scored. Unclaimed.
+    **15 Dec, cause found:** proto/turing/forecast_d3.slurm never sets LF_SPINUP_H (forecast.yml sets 12 since 8 Nov), so District runs
+    start cold. First fix, after scoring: add LF_SPINUP_H=12 there and rerun the 00Z 15 Dec District cycle as a shadow (8 members).
+    Checks fixed before running: (1) at least 5 of the 6 named start-up segments fall from likely to possible or lower; (2) Ash Street
+    Clinton x2 and East Park Terrace keep k-of-n within 1 (if they drop, report them as start-up water too, do not adopt); (3) the log
+    shows MRMS fetched for the 12 spin-up hours (else it is a dry spin-up: report, do not adopt); (4) solve time per member +30 % at most.
+    Revised check (1) for the dry-control version (15 Dec 19:45Z, before anything runs; the start-up set moves between cycles): per cycle,
+    the dry control closes >= 90 % of the wet member's closures that end before rain-driven rise, and nothing the wet member does not
+    also close early. Cheaper alternative: tag a segment as start-up when its onset frame matches within 1 frame in two cycles 6 h apart
+    (proto/forecast_kofn.py; must tag 20776, 27813, 46437, 52428, 52497, 50340 on 00Z vs 06Z 15 Dec). Display: colour the map by the
+    onset-filtered P, not raw P. Confirm Water Street Clinton 45406 (closed from 0.1 h for 30 h) is excluded by the onset rule.
   - Nowcast pysteps: pin `pysteps<2` in live_feeds.yml, nowcast_flood.yml, nowcast_hindcast.yml and forecast.yml (or do the dB step by
     hand in proto/live_feeds.py advect_pysteps). Check: next run's nowcast.json has no pysteps_error and method reads pysteps. After the
     storm is scored. Also under Watch every run: flag any pysteps_error in nowcast.json.
+    15 Dec addition: phase correlation also gave 0.0 km/h (09:38Z) and 57-133 km/h earlier. When speed is 0 or over 90 km/h, fall back
+    to the HRRR 700 hPa wind or the previous vector and flag it. Check: no 15 Dec archived nowcast has speed 0 after replay.
   - SeeClickFix feed: store the matched keyword on each record so street-flooding items can be told from road repairs; check: the feed's
     selftest passes and archived items keep their ids. Not a scored source.
+  - Ash Street Clinton step (b), checks fixed 15 Dec 16:45Z: from 12Z member 0 on Turing, hollow depth (filled minus raw ground) at both
+    segments, spill level, contributing area, and any NHD line, NAACC culvert or mapped pipe within 100 m. If the flat 1.33 m top is within
+    5 cm of the spill level and no outlet lies within 100 m: a ground-model hollow with no outlet; after scoring propose a Clinton entry in
+    known_artifacts.json (display wording only). Otherwise a watch site. Data candidate: Clinton's own drain map (MS4 report, ~81 %
+    complete); check the data-requests list before raising it with Mo, and only after Ash Street is scored.
+  - Inlets v2, depth-dependent removal (after the storm and after GA2; literature lead Annis et al. 2026, read the paper first): in
+    sim/colab/lf_inlets.py add Q = k A sqrt(2 g h) per inlet cell (A = 0.4 m2, capped by the network limit) as LF_INLETS_MODE=depth, box W1
+    at 1 m (CPU build). Fit k on development storms only (0.15 / 0.226 / 0.30). Write docs/proto/drains/PREREG_INLETS2.md first, checks:
+    held-out W1 3 % rate no worse by more than 1 site; roads flagged falls; at least half of unreported closures that stay >= 30 cm for
+    24 h after the rain are gone; sink probe ratio 1.00 with Leominster gauge error beside it.
+  - Forecast history fallback (display only, after scoring): in proto/storm_archive.py cmd_history, when no storm holds the issued cycle,
+    use the newest storm whose evidence end >= issued - 48 h and add the forced cycle as a row "forced, gate quiet, not archived". Checks:
+    rebuilt history shows arc20261214 with all cycles plus 06Z/12Z; selftest passes; a quiet cycle with no open storm still writes an empty
+    history; no archived storm.json, RESULT or PREREG changes. Separate question for after scoring: should forced cycles inside an open
+    storm window be archived (changes what the prospective test counts).
+  - Duplicate-cycle reruns (Faster forecast): the scheduled gate in forecast.yml re-ran the published 06Z cycle (13:03Z 3053 s, 15:06Z
+    5426 s). Fix: on scheduled runs, stop with run=false when the resolved init equals forecast_status.json issued. Checks: replay of the
+    14:40Z case starts no Turing job; with 12Z complete it runs; manual --init 06 still runs; backup crons still pick up 12Z.
+  - Post-processing speed (Faster forecast, checks fixed 15 Dec 11:44Z): cache terrain-only sag work keyed by sha1 of z_raw and the road
+    graph; closed-form flow area in critical_depth; load z_raw.npz once. Expected 442 s -> ~200 s per member. Checks: roads.json,
+    stretches.json and the sag list identical on 06Z all 8 members (depths within 1 mm, no culvert status flips); self-tests pass; post
+    time <= 60 % of 442 s; a mismatched hash rebuilds the cache. Speed change only, no rescore. Then, if needed, a faster priority flood.
+  - Gauges: (a) stuck-gauge flag in proto/live_feeds.py (identical stage over >= 12 readings while basin rain > 0); must fire on Ware near
+    Barre and East Branch Tully 14-15 Dec and on no real flat response in the committed storm files. (b) Regulated gauges (Westville,
+    East Brimfield, West Hill tailwaters): no "% of reference" on the site for regulated gauges or where the reference storm is below the
+    2-year flow; check selftest passes and the other gauges keep identical numbers. In the check 3 table: a separate "regulated" block,
+    rises from the 14 Dec 22Z stage, outside the "closest band" count.
 
