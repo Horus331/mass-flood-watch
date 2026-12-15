@@ -73426,7 +73426,7 @@
     "tasks": 2,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:01:18"
+    "elapsed": "00:31:38"
    }
   },
   "fcd3_forecast_d3_2026121518_post": {
@@ -73460,8 +73460,25 @@
     "failed": 0,
     "elapsed": "00:00:00"
    }
+  },
+  "open1d_diag1": {
+   "status": "submitted",
+   "slurm_id": "2786631",
+   "kind": "diag",
+   "env": {
+    "JOBS": "2782517",
+    "LOGS": "inlets_2782517_5.out",
+    "TAIL": "40"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-15T21:12:07Z",
+   "error": null
   }
  },
- "updated": "2026-12-15T20:41:47Z",
+ "updated": "2026-12-15T21:12:07Z",
  "paused": false
 }
