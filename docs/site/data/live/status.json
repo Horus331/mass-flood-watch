@@ -1,61 +1,61 @@
 {
- "made": "2026-12-16T10:51Z",
+ "made": "2026-12-16T11:47Z",
  "made_by": "proto/live_feeds.py run",
  "doc": "docs/proto/live/LIVE_FEEDS.md",
  "feeds": {
   "rain": {
    "state": "ok",
-   "last_success": "2026-12-16T10:51Z",
-   "last_attempt": "2026-12-16T10:51Z",
-   "seconds": 3.4,
+   "last_success": "2026-12-16T11:47Z",
+   "last_attempt": "2026-12-16T11:47Z",
+   "seconds": 4.8,
    "error": null,
    "file": "rain.json"
   },
   "nowcast": {
    "state": "ok",
-   "last_success": "2026-12-16T10:51Z",
-   "last_attempt": "2026-12-16T10:51Z",
-   "seconds": 3.1,
+   "last_success": "2026-12-16T11:47Z",
+   "last_attempt": "2026-12-16T11:47Z",
+   "seconds": 3.7,
    "error": null,
    "file": "nowcast.json"
   },
   "flash": {
    "state": "ok",
-   "last_success": "2026-12-16T10:51Z",
-   "last_attempt": "2026-12-16T10:51Z",
-   "seconds": 3.2,
+   "last_success": "2026-12-16T11:47Z",
+   "last_attempt": "2026-12-16T11:47Z",
+   "seconds": 3.7,
    "error": null,
    "file": "flash.json"
   },
   "nwm": {
    "state": "ok",
-   "last_success": "2026-12-16T10:51Z",
-   "last_attempt": "2026-12-16T10:51Z",
-   "seconds": 30.3,
+   "last_success": "2026-12-16T11:47Z",
+   "last_attempt": "2026-12-16T11:47Z",
+   "seconds": 29.3,
    "error": null,
    "file": "nwm.json"
   },
   "snow": {
    "state": "ok",
-   "last_success": "2026-12-16T10:51Z",
-   "last_attempt": "2026-12-16T10:51Z",
-   "seconds": 1.9,
+   "last_success": "2026-12-16T11:47Z",
+   "last_attempt": "2026-12-16T11:47Z",
+   "seconds": 2.1,
    "error": null,
    "file": "snow.json"
   },
   "validation": {
    "state": "ok",
-   "last_success": "2026-12-16T10:51Z",
-   "last_attempt": "2026-12-16T10:51Z",
-   "seconds": 2.8,
+   "last_success": "2026-12-16T11:47Z",
+   "last_attempt": "2026-12-16T11:47Z",
+   "seconds": 2.9,
    "error": null,
    "file": "validation.json"
   },
   "workzones": {
    "state": "ok",
-   "last_success": "2026-12-16T10:51Z",
-   "last_attempt": "2026-12-16T10:51Z",
-   "seconds": 0.6,
+   "last_success": "2026-12-16T11:47Z",
+   "last_attempt": "2026-12-16T11:47Z",
+   "seconds": 0.7,
    "error": null,
    "file": "workzones.json"
   }
@@ -65,11 +65,11 @@
   "nowcast_level": 0,
   "flash_towns": [],
   "nwm_exceed": [
-   "u118216",
    "u137299",
    "u52309",
    "u55252",
    "u56036",
+   "u56894",
    "u63516",
    "u64673",
    "u68402"
@@ -79,25 +79,36 @@
  "material": {
   "rain": {
    "m1": 6,
-   "m3": 5,
+   "m3": 6,
    "wet": [
+    "ASHLAND",
+    "BELLINGHAM",
+    "BLACKSTONE",
+    "CHARLTON",
     "DOUGLAS",
-    "DUDLEY",
-    "GRAFTON",
+    "FRANKLIN",
+    "HOLLISTON",
+    "HOPEDALE",
     "HOPKINTON",
+    "LEICESTER",
+    "MEDWAY",
+    "MENDON",
+    "MILFORD",
+    "MILLVILLE",
     "NORTHBOROUGH",
     "NORTHBRIDGE",
-    "OAKHAM",
-    "OXFORD",
-    "PAXTON",
-    "PEPPERELL",
+    "SHIRLEY",
+    "SOUTHBRIDGE",
+    "SPENCER",
+    "STERLING",
+    "STURBRIDGE",
     "SUTTON",
     "UXBRIDGE",
     "WESTBOROUGH"
    ]
   },
   "nowcast": {
-   "m1": 2,
+   "m1": 4,
    "m2": 5,
    "wet": []
   },
@@ -108,16 +119,16 @@
   },
   "nwm": {
    "exceed": [
-    "u118216",
     "u137299",
     "u52309",
     "u55252",
     "u56036",
+    "u56894",
     "u63516",
     "u64673",
     "u68402"
    ],
-   "top": 3.9
+   "top": 3.1
   },
   "snow": {
    "date": "2026-12-15",
@@ -170,7 +181,7 @@
   }
  },
  "committed": {
-  "utc": "2026-12-16T10:51Z",
+  "utc": "2026-12-16T11:47Z",
   "reason": "alert change"
  }
 }
