@@ -1,26 +1,26 @@
 {
- "made": "2026-12-16T17:29Z",
+ "made": "2026-12-16T17:44Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "WATCH",
  "blind": false,
  "since": "2026-12-16T05:35Z",
- "raw_state": "WATCH",
+ "raw_state": "QUIET",
  "last_condition": "2026-12-16T17:29Z",
  "reasons": [
-  "forecast rain over the flood-model trigger (issued 2026-12-16T06:00Z)"
+  "no warning, watch or heavy rain in District 3"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-16T17:29Z",
+   "last": "2026-12-16T17:44Z",
    "next": "real time (checked every run)",
    "alerts": []
   },
   "radar": {
-   "last": "2026-12-16T17:26Z",
-   "next": "2026-12-16T17:28Z",
+   "last": "2026-12-16T17:40Z",
+   "next": "2026-12-16T17:42Z",
    "product": "MRMS RadarOnly QPE 1 h",
-   "max_1h_mm": 8.0
+   "max_1h_mm": 8.5
   },
   "hrrr": {
    "last": "2026-12-16T16:00Z",
@@ -29,15 +29,15 @@
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
-   "last": "2026-12-16T14:00Z",
-   "issued": "2026-12-16T06:00Z",
+   "last": "2026-12-16T17:37Z",
+   "issued": "2026-12-16T12:00Z",
    "next": "every 6 h (HRRR 00/06/12/18Z cycles, ~4 h later)",
    "state": "run",
-   "headline": "5 road segments likely closed in the next 48 h, 1 more possible",
-   "gate": true,
+   "headline": "3 road segments likely closed in the next 48 h, 3 more possible",
+   "gate": false,
    "valid": [
-    "2026-12-16T06:00Z",
-    "2026-12-18T06:00Z"
+    "2026-12-16T12:00Z",
+    "2026-12-18T12:00Z"
    ]
   },
   "live_feeds": {
