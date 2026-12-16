@@ -1,31 +1,31 @@
 {
- "made": "2026-12-16T06:21Z",
+ "made": "2026-12-16T06:37Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "WATCH",
  "blind": false,
  "since": "2026-12-16T05:35Z",
  "raw_state": "WATCH",
- "last_condition": "2026-12-16T06:21Z",
+ "last_condition": "2026-12-16T06:37Z",
  "reasons": [
-  "radar 1 h rain 13.7 mm >= 10"
+  "radar 1 h rain 14.1 mm >= 10"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-16T06:21Z",
+   "last": "2026-12-16T06:37Z",
    "next": "real time (checked every run)",
    "alerts": []
   },
   "radar": {
-   "last": "2026-12-16T06:18Z",
-   "next": "2026-12-16T06:20Z",
+   "last": "2026-12-16T06:34Z",
+   "next": "2026-12-16T06:36Z",
    "product": "MRMS RadarOnly QPE 1 h",
-   "max_1h_mm": 13.7
+   "max_1h_mm": 14.1
   },
   "hrrr": {
-   "last": "2026-12-16T04:00Z",
-   "next": "2026-12-16T05:50Z",
-   "cycle": "2026-12-16 04Z",
+   "last": "2026-12-16T05:00Z",
+   "next": "2026-12-16T06:50Z",
+   "cycle": "2026-12-16 05Z",
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
@@ -41,8 +41,8 @@
    ]
   },
   "live_feeds": {
-   "last": "2026-12-16T05:15Z",
-   "next": "2026-12-16T06:15Z",
+   "last": "2026-12-16T06:17Z",
+   "next": "2026-12-16T07:17Z",
    "feeds": {
     "rain": "ok",
     "nowcast": "ok",
@@ -54,8 +54,8 @@
    }
   },
   "usgs_gauges": {
-   "last": "2026-12-16T05:16Z",
-   "next": "2026-12-16T06:16Z",
+   "last": "2026-12-16T06:18Z",
+   "next": "2026-12-16T07:18Z",
    "gauges": 35,
    "note": "USGS updates every ~15 min; this site reads them hourly (live feeds)"
   }
