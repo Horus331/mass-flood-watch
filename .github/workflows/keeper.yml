@@ -7,6 +7,7 @@ name: Keeper (re-runs the live feeds and the forecast when GitHub's schedule ski
 #   events_log.yml   no run started in the last 20 min
 #   refresh.yml      no run started in the last 6 h 10 min
 #   archive_followup.yml  no run started in the last 13 h (its twice-a-day schedule was 7 h late on 8 Nov; its plan job exits when nothing is due)
+#   turing_watch.yml  no run started in the last 2 h 5 min (hourly Turing health line, 17 Dec)
 # Then it starts its own next run, so the chain does not depend on the schedule; the cron entries below only restart a broken chain.
 on:
   schedule:
@@ -48,7 +49,7 @@ jobs:
           # one keeper at a time
           other = [r for r in runs('keeper.yml') if r['status'] == 'in_progress' and r['databaseId'] != me]
           if other: print('another keeper is running; exit'); raise SystemExit
-          RULES = [('sentinel.yml', 14, []), ('storm_watch.yml', 62, []), ('live_feeds.yml', 55, []), ('forecast.yml', 60, ['-f', 'turing=0']), ('events_log.yml', 20, []), ('refresh.yml', 370, []), ('archive_followup.yml', 780, [])]
+          RULES = [('sentinel.yml', 14, []), ('storm_watch.yml', 62, []), ('live_feeds.yml', 55, []), ('forecast.yml', 60, ['-f', 'turing=0']), ('events_log.yml', 20, []), ('refresh.yml', 370, []), ('archive_followup.yml', 780, []), ('turing_watch.yml', 125, [])]
           end = time.time() + 5 * 3600 + 45 * 60
           while time.time() < end:
               for wf, lim, extra in RULES:

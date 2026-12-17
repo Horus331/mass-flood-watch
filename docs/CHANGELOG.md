@@ -4,6 +4,12 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 
 ## 2026-12-17
 
+- Turing no longer waits on a sign-in when it is Turing that stopped. On 16-17 Dec Turing stopped starting anyone's jobs (834 waiting,
+  nodes reserved); our runner was fine and still queued. New: the runner writes `heartbeat.json` to `turing-queue` every tick (next tick
+  queued?, our jobs, Turing's reservations; proto/turing/heartbeat.py); `turing_watch.yml` reads it hourly on GitHub and writes one
+  plain line to `docs/site/data/turing_health.json` (running / WPI maintenance / Turing not starting jobs / runner down). A guard job
+  (proto/turing/queue_guard.slurm, every 3 h) restarts the runner if it dies, and the runner starts the guard, so each restarts the other.
+  Both start on the first tick after Turing resumes. No model or published figure changed.
 - Dec 14-15 forward test, preliminary score (docs/proto/prospective/dec2026/RESULT_PRELIM.md): issue cycle 14 Dec 12Z forecast 0 likely
   and 1 possible closure; 24 h radar maximum 39.5 mm; no flood report yet from the scored sources, so counts only. No published figure
   and no model setting changed.

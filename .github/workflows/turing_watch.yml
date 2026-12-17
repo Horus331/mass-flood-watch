@@ -1,0 +1,36 @@
+name: Turing watch (is Turing work running, and does anything need Mo?)
+# Hourly, no Turing sign-in needed (17 Dec 2026). Reads the turing-queue branch (status.json, jobs.json and the heartbeat.json that
+# proto/turing/queue_runner.slurm writes every 30 min) and writes docs/site/data/turing_health.json with one plain-words line:
+# running / WPI maintenance window / Turing not starting jobs (WPI side, resumes by itself) / runner down (needs one sign-in).
+# Commits only when that answer changes. Logic: proto/turing/turing_watch.py. The public forecast never depends on Turing.
+on:
+  schedule:
+    - cron: '41 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: turing_watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - name: read the turing-queue branch
+        run: |
+          git fetch -q --depth=1 origin turing-queue
+          mkdir -p /tmp/q
+          for f in status.json jobs.json heartbeat.json; do git show FETCH_HEAD:$f > /tmp/q/$f 2>/dev/null || rm -f /tmp/q/$f; done
+          ls -la /tmp/q
+      - name: assess
+        id: w
+        run: python3 proto/turing/turing_watch.py --queue /tmp/q --out docs/site/data/turing_health.json
+      - name: commit when the answer changed
+        if: steps.w.outputs.changed == 'true'
+        run: |
+          git config user.name 'github-actions'; git config user.email 'actions@github.com'
+          git add docs/site/data/turing_health.json && git commit -qm "Turing watch: ${{ steps.w.outputs.state }}" || exit 0
+          for i in 1 2 3; do { git pull --rebase -X theirs -q || { git rebase --abort; false; }; } && git push && break; sleep 7; done

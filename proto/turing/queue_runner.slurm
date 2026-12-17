@@ -17,7 +17,9 @@ cd ~/mass-flood-watch || exit 1
 # 1. next tick first, so one failure does not end the chain (singleton: never two queued ticks)
 if [ ! -f $QDIR/STOP ]; then
   # retried: a full per-user submit cap refused this once and ended the chain (14 Dec 2026)
-  for t in 1 2 3 4 5 6; do sbatch --parsable --begin=now+${TICK_MIN}minutes --dependency=singleton proto/turing/queue_runner.slurm && { CHAINED=1; break; }; echo "resubmit failed (try $t)"; sleep 60; done
+  for t in 1 2 3 4 5 6; do NEXT=$(sbatch --parsable --begin=now+${TICK_MIN}minutes --dependency=singleton proto/turing/queue_runner.slurm) && { CHAINED=1; break; }; echo "resubmit failed (try $t)"; sleep 60; done
+  # the guard (queue_guard.slurm, every 3 h) restarts this runner if it ever dies; start it if it is missing (17 Dec 2026)
+  if G=$(squeue --me -h -n mfw_guard -o %i 2>/dev/null) && [ -z "$G" ]; then sbatch --parsable --begin=now+3hours --dependency=singleton proto/turing/queue_guard.slurm && echo "guard started" || echo "guard submit refused"; fi
 else echo "STOP file present: not resubmitting"; CHAINED=1; fi
 # if the cap is still full, the end of this script keeps waiting and retrying (scrontab is disabled on Turing: checked 14 Dec 2026, job 2781848)
 T0=$SECONDS
@@ -49,8 +51,9 @@ if [ ! -d $QDIR/repo/.git ]; then git clone -q -b turing-queue --single-branch "
 git -C $QDIR/repo pull -q --rebase "$R" turing-queue || echo "pull turing-queue failed"
 # 3. tick
 python proto/turing/queue_runner.py tick --qdir $QDIR || echo "tick failed"
-# 4. status back (only if it changed)
-cd $QDIR/repo && git add -A status.json STATUS.md 2>/dev/null; [ -d logs ] && git add -A logs 2>/dev/null
+# 4. heartbeat (proto/turing/heartbeat.py: next tick queued?, our jobs, Turing reservations) for the GitHub check turing_watch.yml, then status back
+python proto/turing/heartbeat.py --out $QDIR/repo/heartbeat.json --chained "${CHAINED:-0}" --next "${NEXT:-}" || echo "heartbeat failed"
+cd $QDIR/repo && git add -A status.json STATUS.md heartbeat.json 2>/dev/null; [ -d logs ] && git add -A logs 2>/dev/null
 if ! git diff --cached --quiet; then
   git -c user.name="Mohab Eldokla" -c user.email="Horus331@users.noreply.github.com" commit -qm "queue status $(date -u +%FT%TZ)"
   for i in 1 2 3; do git pull -q --rebase "$R" turing-queue && git push -q "$R" HEAD:turing-queue && break; sleep 10; done
