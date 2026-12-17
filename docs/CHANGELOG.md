@@ -2,6 +2,12 @@
 
 Newest first. Model changes, live-system changes and evaluation results that change what the site says.
 
+## 2026-12-17
+
+- Dec 14-15 forward test, preliminary score (docs/proto/prospective/dec2026/RESULT_PRELIM.md): issue cycle 14 Dec 12Z forecast 0 likely
+  and 1 possible closure; 24 h radar maximum 39.5 mm; no flood report yet from the scored sources, so counts only. No published figure
+  and no model setting changed.
+
 ## 2026-12-15
 - Soak-in (Green-Ampt) GA1 scored: not adopted. 3 % prediction rate 29.6 % (29/98) vs 23.5 % (23/98), the first change past the noise line,
   but the red line flags 3.7x as many roads (0.70 % vs 0.19 %) and two single-site storms lose their site. Ranking gain recorded; GA2

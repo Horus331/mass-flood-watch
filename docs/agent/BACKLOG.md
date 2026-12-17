@@ -138,3 +138,15 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
     2-year flow; check selftest passes and the other gauges keep identical numbers. In the check 3 table: a separate "regulated" block,
     rises from the 14 Dec 22Z stage, outside the "closest band" count.
 
+## 17 Dec items (from the scoring of the Dec 14-15 test)
+
+- **Score the Dec 14-15 test, final:** RESULT_PRELIM.md is written. Still to do: LSR / Storm Events labels from archive_followup.yml
+  (after ~17 Dec 22Z), the top3pct.csv collect job on the frozen 13 Dec 06Z District run (checks 6 and 13c), modelled gauge rises
+  (check 3), per-member maxima (check 8). Then RESULT.md.
+- **PREREG template lesson:** tie the report window to the radar rule (12 h after the last hour over 2 mm), not a fixed clock cap.
+- **storm_archive.py merge:** MERGE_H = 12 folded the 16 Dec burst into arc20261214 while the radar replay window stays t0 + 48 h
+  (ends 16 Dec 18Z). Either give a second burst its own entry or let the window follow the evidence end. Fix after the final score.
+- **open1d failed runs:** indices 20, 25, 35, 40, 50, 62, 70 exited 1 after 2-4 min. Diag open1d_diag2 queued for their logs; rerun
+  those indices and open1d_collect once the cause is known.
+- **Turing runner stopped again:** STATUS.md unchanged since 16 Dec 16:51Z. The self-retry did not hold. After the restart, read the
+  runner's own log for why it stopped.

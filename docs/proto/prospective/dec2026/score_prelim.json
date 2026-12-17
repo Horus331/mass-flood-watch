@@ -1,0 +1,957 @@
+{
+ "made": "2026-12-17T07:54Z",
+ "status": "preliminary",
+ "issue_cycle": "2026-12-14T12:00Z",
+ "issue_rule": "last cycle at or before 2026-12-14T15:00Z (radar first over 2 mm in the hour ending 2026-12-14T16:00Z)",
+ "issue_cycle_result": {
+  "likely": 0,
+  "possible": 1,
+  "segments": [
+   {
+    "cycle": "2026-12-14T12:00Z",
+    "seg": 24879,
+    "road": "Pine Grove Avenue",
+    "town": "Bellingham",
+    "cls": "possible",
+    "k": 1,
+    "p_max": 0.59,
+    "x": 201283.0,
+    "y": 864144.0
+   }
+  ]
+ },
+ "second_reading_cycle": "2026-12-14T12:00Z",
+ "check1": {
+  "max_24h_mm": 39.5,
+  "ending": "2026-12-15T20:00Z",
+  "threshold_mm": 25,
+  "applies": false,
+  "note": "24 h radar maximum over 25 mm, so the false-alarm-only rule does not apply; check 2 decides"
+ },
+ "check11": {
+  "report_cap": "2026-12-16T12:00Z",
+  "last_hour_over_2mm": "2026-12-16T22:00Z",
+  "first_mean_1mmh_hour_ending": "2026-12-14T17:00Z"
+ },
+ "storm_total": {
+  "max": 67.8,
+  "mean": 43.4,
+  "top_towns": [
+   [
+    "BELLINGHAM",
+    67.8
+   ],
+   [
+    "FRANKLIN",
+    67.6
+   ],
+   [
+    "SOUTHBRIDGE",
+    67.4
+   ],
+   [
+    "DOUGLAS",
+    63.5
+   ],
+   [
+    "HOLLISTON",
+    62.9
+   ],
+   [
+    "PAXTON",
+    61.7
+   ],
+   [
+    "LEICESTER",
+    60.0
+   ],
+   [
+    "CHARLTON",
+    59.7
+   ]
+  ]
+ },
+ "check2": {
+  "located_reports_from_check2_sources": 0,
+  "note": "LSR and Storm Events are collected by archive_followup.yml once the evidence window is 24 h old; this session cannot reach IEM. MassDOT events log: no flood event 14-17 Dec."
+ },
+ "seeclickfix_descriptive": [
+  {
+   "id": "scf:23441337",
+   "src": "seeclickfix",
+   "town": "OXFORD",
+   "t": "2026-12-15T17:41Z",
+   "category": "Drainage & Stormwater",
+   "in_rule_window": true,
+   "nearest_flagged_m": 12014,
+   "nearest_flagged": {
+    "seg": 46660,
+    "road": "Cambridge Street",
+    "cycle": "2026-12-15T00:00Z",
+    "cls": "possible"
+   },
+   "nearest_critical_m": 5301,
+   "nearest_critical": {
+    "source": "b_massdot_repeat_site",
+    "id": "repeat_10",
+    "road": "Rte 20 EB, East of Prospect St by TJ Maxx"
+   },
+   "within_30m_critical": [],
+   "east_park_terrace_150m": false
+  },
+  {
+   "id": "scf:23445292",
+   "src": "seeclickfix",
+   "town": "WORCESTER",
+   "t": "2026-12-16T02:33Z",
+   "category": "Catch Basin - Blocked",
+   "in_rule_window": true,
+   "nearest_flagged_m": 2592,
+   "nearest_flagged": {
+    "seg": 16629,
+    "road": "Kinnicutt Road",
+    "cycle": "2026-12-15T00:00Z",
+    "cls": "possible"
+   },
+   "nearest_critical_m": 4328,
+   "nearest_critical": {
+    "source": "b_massdot_repeat_site",
+    "id": "repeat_114",
+    "road": "Chapel St., "
+   },
+   "within_30m_critical": [],
+   "east_park_terrace_150m": false
+  },
+  {
+   "id": "scf:23446802",
+   "src": "seeclickfix",
+   "town": "WORCESTER",
+   "t": "2026-12-16T14:33Z",
+   "category": "Flooding Condition on Street",
+   "in_rule_window": false,
+   "nearest_flagged_m": 546,
+   "nearest_flagged": {
+    "seg": 14056,
+    "road": "Dewey Street",
+    "cycle": "2026-12-15T00:00Z",
+    "cls": "possible"
+   },
+   "nearest_critical_m": 2732,
+   "nearest_critical": {
+    "source": "a_model_likely_2026121400",
+    "id": "24147",
+    "road": "East Park Terrace"
+   },
+   "within_30m_critical": [],
+   "east_park_terrace_150m": false
+  },
+  {
+   "id": "scf:23449163",
+   "src": "seeclickfix",
+   "town": "FITCHBURG",
+   "t": "2026-12-16T18:37Z",
+   "category": "Storm Drains",
+   "in_rule_window": false,
+   "nearest_flagged_m": 19803,
+   "nearest_flagged": {
+    "seg": 25331,
+    "road": "Ash Street",
+    "cycle": "2026-12-14T18:00Z",
+    "cls": "likely"
+   },
+   "nearest_critical_m": 22937,
+   "nearest_critical": {
+    "source": "b_massdot_repeat_site",
+    "id": "repeat_103",
+    "road": "Rte 31, "
+   },
+   "within_30m_critical": [],
+   "east_park_terrace_150m": false
+  },
+  {
+   "id": "scf:23449657",
+   "src": "seeclickfix",
+   "town": "FITCHBURG",
+   "t": "2026-12-16T19:23Z",
+   "category": "Stormwater NBS Maintenance",
+   "in_rule_window": false,
+   "nearest_flagged_m": 20763,
+   "nearest_flagged": {
+    "seg": 25331,
+    "road": "Ash Street",
+    "cycle": "2026-12-14T18:00Z",
+    "cls": "likely"
+   },
+   "nearest_critical_m": 23824,
+   "nearest_critical": {
+    "source": "b_massdot_repeat_site",
+    "id": "repeat_103",
+    "road": "Rte 31, "
+   },
+   "within_30m_critical": [],
+   "east_park_terrace_150m": false
+  }
+ ],
+ "all_flagged_by_cycle": {
+  "2026-12-13T06:00Z": [],
+  "2026-12-13T18:00Z": [],
+  "2026-12-14T00:00Z": [
+   {
+    "cycle": "2026-12-14T00:00Z",
+    "seg": 24147,
+    "road": "East Park Terrace",
+    "town": "Worcester",
+    "cls": "likely",
+    "k": 2,
+    "p_max": 0.89,
+    "x": 176510.0,
+    "y": 890829.0
+   },
+   {
+    "cycle": "2026-12-14T00:00Z",
+    "seg": 43653,
+    "road": "",
+    "town": "Spencer",
+    "cls": "possible",
+    "k": 1,
+    "p_max": 0.62,
+    "x": 158283.0,
+    "y": 889620.0
+   }
+  ],
+  "2026-12-14T06:00Z": [
+   {
+    "cycle": "2026-12-14T06:00Z",
+    "seg": 24147,
+    "road": "East Park Terrace",
+    "town": "Worcester",
+    "cls": "likely",
+    "k": 2,
+    "p_max": 0.89,
+    "x": 176510.0,
+    "y": 890829.0
+   },
+   {
+    "cycle": "2026-12-14T06:00Z",
+    "seg": 43653,
+    "road": "",
+    "town": "Spencer",
+    "cls": "possible",
+    "k": 1,
+    "p_max": 0.61,
+    "x": 158283.0,
+    "y": 889620.0
+   },
+   {
+    "cycle": "2026-12-14T06:00Z",
+    "seg": 24879,
+    "road": "Pine Grove Avenue",
+    "town": "Bellingham",
+    "cls": "possible",
+    "k": 1,
+    "p_max": 0.59,
+    "x": 201283.0,
+    "y": 864144.0
+   }
+  ],
+  "2026-12-14T12:00Z": [
+   {
+    "cycle": "2026-12-14T12:00Z",
+    "seg": 24879,
+    "road": "Pine Grove Avenue",
+    "town": "Bellingham",
+    "cls": "possible",
+    "k": 1,
+    "p_max": 0.59,
+    "x": 201283.0,
+    "y": 864144.0
+   }
+  ],
+  "2026-12-14T18:00Z": [
+   {
+    "cycle": "2026-12-14T18:00Z",
+    "seg": 25330,
+    "road": "Ash Street",
+    "town": "Clinton",
+    "cls": "likely",
+    "k": 8,
+    "p_max": 1.0,
+    "x": 184668.0,
+    "y": 907644.0
+   },
+   {
+    "cycle": "2026-12-14T18:00Z",
+    "seg": 24147,
+    "road": "East Park Terrace",
+    "town": "Worcester",
+    "cls": "likely",
+    "k": 6,
+    "p_max": 1.0,
+    "x": 176510.0,
+    "y": 890829.0
+   },
+   {
+    "cycle": "2026-12-14T18:00Z",
+    "seg": 25331,
+    "road": "Ash Street",
+    "town": "Clinton",
+    "cls": "likely",
+    "k": 4,
+    "p_max": 1.0,
+    "x": 184626.0,
+    "y": 907682.0
+   },
+   {
+    "cycle": "2026-12-14T18:00Z",
+    "seg": 45262,
+    "road": "Shrewsbury Street",
+    "town": "Worcester",
+    "cls": "possible",
+    "k": 1,
+    "p_max": 0.73,
+    "x": 176587.0,
+    "y": 890750.0
+   },
+   {
+    "cycle": "2026-12-14T18:00Z",
+    "seg": 24879,
+    "road": "Pine Grove Avenue",
+    "town": "Bellingham",
+    "cls": "possible",
+    "k": 1,
+    "p_max": 0.68,
+    "x": 201283.0,
+    "y": 864144.0
+   }
+  ],
+  "2026-12-15T00:00Z": [
+   {
+    "cycle": "2026-12-15T00:00Z",
+    "seg": 46660,
+    "road": "Cambridge Street",
+    "town": "Worcester",
+    "cls": "possible",
+    "k": 1,
+    "p_max": 0.99,
+    "x": 174316.0,
+    "y": 888239.0
+   },
+   {
+    "cycle": "2026-12-15T00:00Z",
+    "seg": 33437,
+    "road": "Coolidge Road",
+    "town": "Worcester",
+    "cls": "possible",
+    "k": 1,
+    "p_max": 0.94,
+    "x": 173161.0,
+    "y": 890632.0
+   },
+   {
+    "cycle": "2026-12-15T00:00Z",
+    "seg": 16629,
+    "road": "Kinnicutt Road",
+    "town": "Worcester",
+    "cls": "possible",
+    "k": 1,
+    "p_max": 0.91,
+    "x": 172926.0,
+    "y": 892104.0
+   },
+   {
+    "cycle": "2026-12-15T00:00Z",
+    "seg": 18648,
+    "road": "Wellington Street",
+    "town": "Worcester",
+    "cls": "possible",
+    "k": 1,
+    "p_max": 0.85,
+    "x": 174547.0,
+    "y": 889929.0
+   },
+   {
+    "cycle": "2026-12-15T00:00Z",
+    "seg": 23809,
+    "road": "Murray Avenue",
+    "town": "Worcester",
+    "cls": "possible",
+    "k": 1,
+    "p_max": 0.85,
+    "x": 174526.0,
+    "y": 889833.0
+   },
+   {
+    "cycle": "2026-12-15T00:00Z",
+    "seg": 28628,
+    "road": "Maybrook Place",
+    "town": "Worcester",
+    "cls": "possible",
+    "k": 1,
+    "p_max": 0.76,
+    "x": 173001.0,
+    "y": 889719.0
+   },
+   {
+    "cycle": "2026-12-15T00:00Z",
+    "seg": 45260,
+    "road": "Martin Luther King Jr Boulevard",
+    "town": "Worcester",
+    "cls": "possible",
+    "k": 1,
+    "p_max": 0.65,
+    "x": 175471.0,
+    "y": 890735.0
+   },
+   {
+    "cycle": "2026-12-15T00:00Z",
+    "seg": 554,
+    "road": "",
+    "town": "Brimfield",
+    "cls": "possible",
+    "k": 1,
+    "p_max": 0.61,
+    "x": 146337.0,
+    "y": 872881.0
+   },
+   {
+    "cycle": "2026-12-15T00:00Z",
+    "seg": 555,
+    "road": "",
+    "town": "Brimfield",
+    "cls": "possible",
+    "k": 1,
+    "p_max": 0.61,
+    "x": 147098.0,
+    "y": 873273.0
+   },
+   {
+    "cycle": "2026-12-15T00:00Z",
+    "seg": 14056,
+    "road": "Dewey Street",
+    "town": "Worcester",
+    "cls": "possible",
+    "k": 1,
+    "p_max": 0.59,
+    "x": 173503.0,
+    "y": 889857.0
+   },
+   {
+    "cycle": "2026-12-15T00:00Z",
+    "seg": 17602,
+    "road": "Parker Street",
+    "town": "Worcester",
+    "cls": "possible",
+    "k": 1,
+    "p_max": 0.59,
+    "x": 173451.0,
+    "y": 889846.0
+   },
+   {
+    "cycle": "2026-12-15T00:00Z",
+    "seg": 45267,
+    "road": "Francis J. Mcgrath Boulevard",
+    "town": "Worcester",
+    "cls": "possible",
+    "k": 1,
+    "p_max": 0.53,
+    "x": 175082.0,
+    "y": 889734.0
+   },
+   {
+    "cycle": "2026-12-15T00:00Z",
+    "seg": 25867,
+    "road": "Hermon Street",
+    "town": "Worcester",
+    "cls": "possible",
+    "k": 1,
+    "p_max": 0.53,
+    "x": 174815.0,
+    "y": 889541.0
+   }
+  ],
+  "2026-12-16T00:00Z": [],
+  "2026-12-16T06:00Z": [
+   {
+    "cycle": "2026-12-16T06:00Z",
+    "seg": 52428,
+    "road": "Route 9",
+    "town": "Framingham",
+    "cls": "likely",
+    "k": 3,
+    "p_max": 0.75,
+    "x": 204762.0,
+    "y": 894318.0
+   },
+   {
+    "cycle": "2026-12-16T06:00Z",
+    "seg": 52497,
+    "road": "Route 9",
+    "town": "Framingham",
+    "cls": "likely",
+    "k": 3,
+    "p_max": 0.75,
+    "x": 204482.0,
+    "y": 894256.0
+   },
+   {
+    "cycle": "2026-12-16T06:00Z",
+    "seg": 46437,
+    "road": "Salem End Road",
+    "town": "Framingham",
+    "cls": "likely",
+    "k": 3,
+    "p_max": 0.52,
+    "x": 204586.0,
+    "y": 894002.0
+   },
+   {
+    "cycle": "2026-12-16T06:00Z",
+    "seg": 20776,
+    "road": "Little Tree Lane",
+    "town": "Framingham",
+    "cls": "likely",
+    "k": 2,
+    "p_max": 0.98,
+    "x": 203983.0,
+    "y": 895078.0
+   },
+   {
+    "cycle": "2026-12-16T06:00Z",
+    "seg": 27813,
+    "road": "Knight Road",
+    "town": "Framingham",
+    "cls": "likely",
+    "k": 2,
+    "p_max": 0.84,
+    "x": 203813.0,
+    "y": 895242.0
+   },
+   {
+    "cycle": "2026-12-16T06:00Z",
+    "seg": 235,
+    "road": "",
+    "town": "Framingham",
+    "cls": "possible",
+    "k": 1,
+    "p_max": 1.0,
+    "x": 201854.0,
+    "y": 894259.0
+   }
+  ]
+ },
+ "check3_gauges": [
+  {
+   "site": "01094500",
+   "name": "NORTH NASHUA RIVER NEAR LEOMINSTER, MA",
+   "stage_at_start_ft": 2.8,
+   "peak_ft": 5.82,
+   "peak_t": "2026-12-17T00:00Z",
+   "rise_m": 0.92,
+   "tag": "",
+   "action_ft": null,
+   "hours": 103
+  },
+  {
+   "site": "01165150",
+   "name": "MILLERS RIVER AT ATHOL, MASS.",
+   "stage_at_start_ft": 6.85,
+   "peak_ft": 8.88,
+   "peak_t": "2026-12-17T06:00Z",
+   "rise_m": 0.62,
+   "tag": "",
+   "action_ft": null,
+   "hours": 82
+  },
+  {
+   "site": "01112500",
+   "name": "BLACKSTONE RIVER AT WOONSOCKET, RI",
+   "stage_at_start_ft": 2.37,
+   "peak_ft": 4.33,
+   "peak_t": "2026-12-16T01:00Z",
+   "rise_m": 0.6,
+   "tag": "",
+   "action_ft": 8.0,
+   "hours": 103
+  },
+  {
+   "site": "01096508",
+   "name": "MERRIMACK RIVER AT NASHUA, NH",
+   "stage_at_start_ft": 4.97,
+   "peak_ft": 6.87,
+   "peak_t": "2026-12-17T06:00Z",
+   "rise_m": 0.58,
+   "tag": "",
+   "action_ft": 16.0,
+   "hours": 103
+  },
+  {
+   "site": "01095375",
+   "name": "QUINAPOXET RIVER AT CANADA MILLS NEAR HOLDEN, MA",
+   "stage_at_start_ft": 7.29,
+   "peak_ft": 9.16,
+   "peak_t": "2026-12-17T06:00Z",
+   "rise_m": 0.57,
+   "tag": "",
+   "action_ft": null,
+   "hours": 103
+  },
+  {
+   "site": "01162000",
+   "name": "MILLERS RIVER NEAR WINCHENDON, MA",
+   "stage_at_start_ft": 4.51,
+   "peak_ft": 6.39,
+   "peak_t": "2026-12-17T02:00Z",
+   "rise_m": 0.57,
+   "tag": "",
+   "action_ft": null,
+   "hours": 101
+  },
+  {
+   "site": "01111212",
+   "name": "BLACKSTONE RIVER, RT 122 BRIDGE NEAR UXBRIDGE, MA",
+   "stage_at_start_ft": 7.96,
+   "peak_ft": 9.75,
+   "peak_t": "2026-12-15T21:00Z",
+   "rise_m": 0.55,
+   "tag": "",
+   "action_ft": null,
+   "hours": 104
+  },
+  {
+   "site": "01173180",
+   "name": "WARE RIVER AT BARRE PLAINS, MA",
+   "stage_at_start_ft": 0.44,
+   "peak_ft": 2.22,
+   "peak_t": "2026-12-17T04:00Z",
+   "rise_m": 0.54,
+   "tag": "",
+   "action_ft": null,
+   "hours": 103
+  },
+  {
+   "site": "01094400",
+   "name": "NORTH NASHUA RIVER AT FITCHBURG, MA",
+   "stage_at_start_ft": 2.84,
+   "peak_ft": 4.42,
+   "peak_t": "2026-12-17T03:00Z",
+   "rise_m": 0.48,
+   "tag": "",
+   "action_ft": 5.0,
+   "hours": 103
+  },
+  {
+   "site": "01096500",
+   "name": "NASHUA RIVER AT EAST PEPPERELL, MA",
+   "stage_at_start_ft": 1.98,
+   "peak_ft": 3.5,
+   "peak_t": "2026-12-17T06:00Z",
+   "rise_m": 0.46,
+   "tag": "regulated",
+   "action_ft": 7.0,
+   "hours": 103
+  },
+  {
+   "site": "01110500",
+   "name": "BLACKSTONE RIVER AT NORTHBRIDGE, MA",
+   "stage_at_start_ft": 3.49,
+   "peak_ft": 5.0,
+   "peak_t": "2026-12-17T05:00Z",
+   "rise_m": 0.46,
+   "tag": "",
+   "action_ft": 8.0,
+   "hours": 103
+  },
+  {
+   "site": "01095220",
+   "name": "STILLWATER RIVER NEAR STERLING, MA",
+   "stage_at_start_ft": 4.64,
+   "peak_ft": 6.12,
+   "peak_t": "2026-12-17T06:00Z",
+   "rise_m": 0.45,
+   "tag": "",
+   "action_ft": null,
+   "hours": 103
+  },
+  {
+   "site": "01111500",
+   "name": "BRANCH RIVER AT FORESTDALE, RI",
+   "stage_at_start_ft": 2.78,
+   "peak_ft": 4.27,
+   "peak_t": "2026-12-15T22:00Z",
+   "rise_m": 0.45,
+   "tag": "",
+   "action_ft": 9.0,
+   "hours": 103
+  },
+  {
+   "site": "01096000",
+   "name": "SQUANNACOOK RIVER NEAR WEST GROTON, MA",
+   "stage_at_start_ft": 2.42,
+   "peak_ft": 3.83,
+   "peak_t": "2026-12-17T07:00Z",
+   "rise_m": 0.43,
+   "tag": "",
+   "action_ft": 6.0,
+   "hours": 104
+  },
+  {
+   "site": "01173000",
+   "name": "WARE RIVER AT INTAKE WORKS NEAR BARRE, MA",
+   "stage_at_start_ft": 4.16,
+   "peak_ft": 5.56,
+   "peak_t": "2026-12-17T07:00Z",
+   "rise_m": 0.43,
+   "tag": "",
+   "action_ft": null,
+   "hours": 104
+  },
+  {
+   "site": "01109730",
+   "name": "BLACKSTONE RIVER, W. MAIN ST., AT MILLBURY, MA",
+   "stage_at_start_ft": 2.24,
+   "peak_ft": 3.62,
+   "peak_t": "2026-12-15T07:00Z",
+   "rise_m": 0.42,
+   "tag": "",
+   "action_ft": null,
+   "hours": 104
+  },
+  {
+   "site": "01111300",
+   "name": "NIPMUC RIVER NEAR HARRISVILLE, RI",
+   "stage_at_start_ft": 3.35,
+   "peak_ft": 4.66,
+   "peak_t": "2026-12-15T13:00Z",
+   "rise_m": 0.4,
+   "tag": "",
+   "action_ft": null,
+   "hours": 104
+  },
+  {
+   "site": "01123360",
+   "name": "QUINEBAUG R BL E BRIMFIELD DAM AT FISKDALE, MA",
+   "stage_at_start_ft": 2.7,
+   "peak_ft": 3.91,
+   "peak_t": "2026-12-17T06:00Z",
+   "rise_m": 0.37,
+   "tag": "",
+   "action_ft": null,
+   "hours": 103
+  },
+  {
+   "site": "01173500",
+   "name": "WARE RIVER AT GIBBS CROSSING, MA",
+   "stage_at_start_ft": 2.63,
+   "peak_ft": 3.8,
+   "peak_t": "2026-12-17T06:00Z",
+   "rise_m": 0.36,
+   "tag": "",
+   "action_ft": 5.0,
+   "hours": 103
+  },
+  {
+   "site": "01163200",
+   "name": "OTTER RIVER AT OTTER RIVER, MA",
+   "stage_at_start_ft": 1.13,
+   "peak_ft": 2.23,
+   "peak_t": "2026-12-17T06:00Z",
+   "rise_m": 0.34,
+   "tag": "",
+   "action_ft": null,
+   "hours": 103
+  },
+  {
+   "site": "01124000",
+   "name": "QUINEBAUG RIVER AT QUINEBAUG, CT",
+   "stage_at_start_ft": 2.81,
+   "peak_ft": 3.8,
+   "peak_t": "2026-12-17T05:00Z",
+   "rise_m": 0.3,
+   "tag": "",
+   "action_ft": null,
+   "hours": 104
+  },
+  {
+   "site": "01125000",
+   "name": "FRENCH RIVER AT WEBSTER, MA",
+   "stage_at_start_ft": 5.25,
+   "peak_ft": 6.21,
+   "peak_t": "2026-12-16T17:00Z",
+   "rise_m": 0.29,
+   "tag": "",
+   "action_ft": 7.0,
+   "hours": 103
+  },
+  {
+   "site": "01123600",
+   "name": "QUINEBAUG R BL WESTVILLE DAM NR SOUTHBRIDGE, MA",
+   "stage_at_start_ft": 3.7,
+   "peak_ft": 4.56,
+   "peak_t": "2026-12-17T06:00Z",
+   "rise_m": 0.26,
+   "tag": "regulated",
+   "action_ft": null,
+   "hours": 103
+  },
+  {
+   "site": "01125100",
+   "name": "FRENCH RIVER AT NORTH GROSVENORDALE, CT",
+   "stage_at_start_ft": 7.29,
+   "peak_ft": 8.07,
+   "peak_t": "2026-12-17T04:00Z",
+   "rise_m": 0.24,
+   "tag": "",
+   "action_ft": null,
+   "hours": 103
+  },
+  {
+   "site": "01097000",
+   "name": "ASSABET RIVER AT MAYNARD, MA",
+   "stage_at_start_ft": 2.31,
+   "peak_ft": 3.08,
+   "peak_t": "2026-12-17T01:00Z",
+   "rise_m": 0.23,
+   "tag": "",
+   "action_ft": 4.5,
+   "hours": 103
+  },
+  {
+   "site": "01097480",
+   "name": "SUDBURY RIVER AT ASHLAND, MA",
+   "stage_at_start_ft": 1.2,
+   "peak_ft": 1.89,
+   "peak_t": "2026-12-16T23:00Z",
+   "rise_m": 0.21,
+   "tag": "",
+   "action_ft": null,
+   "hours": 84
+  },
+  {
+   "site": "01162500",
+   "name": "PRIEST BROOK NEAR WINCHENDON, MA",
+   "stage_at_start_ft": 2.81,
+   "peak_ft": 3.51,
+   "peak_t": "2026-12-17T06:00Z",
+   "rise_m": 0.21,
+   "tag": "",
+   "action_ft": 5.0,
+   "hours": 103
+  },
+  {
+   "site": "01175670",
+   "name": "SEVENMILE RIVER NEAR SPENCER, MA",
+   "stage_at_start_ft": 9.47,
+   "peak_ft": 10.12,
+   "peak_t": "2026-12-17T03:00Z",
+   "rise_m": 0.2,
+   "tag": "",
+   "action_ft": null,
+   "hours": 103
+  },
+  {
+   "site": "01176000",
+   "name": "QUABOAG RIVER AT WEST BRIMFIELD, MA",
+   "stage_at_start_ft": 3.3,
+   "peak_ft": 3.96,
+   "peak_t": "2026-12-16T22:00Z",
+   "rise_m": 0.2,
+   "tag": "",
+   "action_ft": 5.0,
+   "hours": 104
+  },
+  {
+   "site": "01095434",
+   "name": "GATES BROOK NEAR WEST BOYLSTON, MA",
+   "stage_at_start_ft": 1.59,
+   "peak_ft": 2.13,
+   "peak_t": "2026-12-15T05:00Z",
+   "rise_m": 0.16,
+   "tag": "",
+   "action_ft": null,
+   "hours": 103
+  },
+  {
+   "site": "01174500",
+   "name": "EAST BRANCH SWIFT RIVER NEAR HARDWICK, MA",
+   "stage_at_start_ft": 19.53,
+   "peak_ft": 20.01,
+   "peak_t": "2026-12-17T06:00Z",
+   "rise_m": 0.15,
+   "tag": "",
+   "action_ft": null,
+   "hours": 103
+  },
+  {
+   "site": "01111200",
+   "name": "WEST RIVER BELOW WEST HILL DAM, NR UXBRIDGE, MA",
+   "stage_at_start_ft": 1.79,
+   "peak_ft": 2.25,
+   "peak_t": "2026-12-16T13:00Z",
+   "rise_m": 0.14,
+   "tag": "regulated",
+   "action_ft": 3.0,
+   "hours": 103
+  },
+  {
+   "site": "01172500",
+   "name": "WARE RIVER NEAR BARRE, MA",
+   "stage_at_start_ft": 3.18,
+   "peak_ft": 3.61,
+   "peak_t": "2026-12-17T06:00Z",
+   "rise_m": 0.13,
+   "tag": "stuck",
+   "action_ft": null,
+   "hours": 103
+  },
+  {
+   "site": "01110000",
+   "name": "QUINSIGAMOND RIVER AT NORTH GRAFTON, MA",
+   "stage_at_start_ft": 1.55,
+   "peak_ft": 1.77,
+   "peak_t": "2026-12-17T07:00Z",
+   "rise_m": 0.07,
+   "tag": "",
+   "action_ft": null,
+   "hours": 104
+  },
+  {
+   "site": "01095503",
+   "name": "NASHUA RIVER, WATER STREET BRIDGE, AT CLINTON, MA",
+   "stage_at_start_ft": 0.79,
+   "peak_ft": 0.98,
+   "peak_t": "2026-12-15T05:00Z",
+   "rise_m": 0.06,
+   "tag": "",
+   "action_ft": null,
+   "hours": 104
+  },
+  {
+   "site": "01165000",
+   "name": "EAST BRANCH TULLY RIVER NEAR ATHOL, MA",
+   "stage_at_start_ft": 3.32,
+   "peak_ft": 3.37,
+   "peak_t": "2026-12-17T06:00Z",
+   "rise_m": 0.02,
+   "tag": "stuck",
+   "action_ft": null,
+   "hours": 103
+  },
+  {
+   "site": "01175500",
+   "name": "SWIFT RIVER AT WEST WARE, MA",
+   "stage_at_start_ft": 2.16,
+   "peak_ft": 2.24,
+   "peak_t": "2026-12-15T06:00Z",
+   "rise_m": 0.02,
+   "tag": "",
+   "action_ft": null,
+   "hours": 104
+  }
+ ],
+ "pending": [
+  "check 2/6/13: LSR and Storm Events from archive_followup.yml",
+  "check 6 and 13(c): top3pct.csv was never written (needs a Turing collect job on the 13 Dec 06Z District run)",
+  "check 3: modelled rises of the issue run and bands I/III",
+  "check 8: per-member maxima (kofn_meta.json)"
+ ]
+}

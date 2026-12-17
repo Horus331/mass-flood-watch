@@ -219,3 +219,121 @@ Hand-offs are plans to check, not orders. Entries are in the thread's words, new
   only, outside District 3); Clinton's MS4 annual report says its drain map is ~81 % complete (data candidate).
 - Archive health: 46/46 days, yesterday complete.
 
+## 15 Dec 21:45Z to 16 Dec 23:45Z runs (saved 17 Dec ~08:30Z, one block; 26 hand-offs, condensed: each run's opening and its bullet heads, in the autopilot's words)
+
+- **15 Dec 21:45Z:** It's quiet and nothing needs Mo. No gauge on the feed is above 70 % of its action stage, the 18Z HRRR is under the gate, and the archive is complete. One new item came from the advisor notes: the forecast gate has never been checked on a cold-season storm.
+  - 18Z District shadow run (published 21:38Z): 0 likely, 5 possible, 24 segments at P ≥ 0.5, solve 1963 s
+  - Rain ahead (18Z HRRR): District 6 h max 15.8 mm (03-09Z Wed, near 42.70 N, 71.96 W), 24 h max 34.2 mm, mean total 14.5 mm
+  - Ash Street Clinton 25330/25331: P 1.00 again
+  - Cold start, fifth cycle: Route 62 Berlin, Amy Road Framingham, Barnes Hill Road Berlin, Route 85 and School Street Southborough, and Hudson Street Northborough all reach 30 cm at 0.1-0
+- **15 Dec 22:45Z:** It's dry and quiet (radar 1 h max 0.2 mm at 21:44Z, rate max 1.3 mm/h, no NWS alerts, WPC rain outlook "none" days 1-5), so nothing needs Mo. Archive health is fine (46/46, yesterday complete). One new finding and one new backlog item.
+  - 18Z box forecast (built 22:11Z): 0 likely, 0 possible in both boxes, all 8 members finished
+  - Two forecasts disagree on tonight's rain: HRRR 18Z gives Ashburnham 34.6 mm in total, with 15.8 mm in 6 h (03-09Z 16 Dec)
+  - ECMWF ensemble: still "no index" for 14 Dec 00Z through 15 Dec 12Z in the outlook's notes
+  - Why: this storm has already had one burst the 06Z HRRR missed, and now HRRR and NBM differ by about 3x
+- **15 Dec 23:44Z:** It's dry now (radar 1 h max 0.2 mm at 23:36Z, flash-flood ratio 0.15, rain and nowcast level 0), so nothing needs Mo. A light overnight round is forecast for the north of the District, under the gate. The 23:41Z "alert change" commit was the model's own culvert list changing, not an NWS alert.
+  - 18Z HRRR: no town over the gate
+  - 18Z District shadow run (8 of 8 finished 23:43Z): 9 likely, 15 possible
+  - Only Ash Street Clinton 25330/25331 closes in all 8 members.: Route 9 Framingham 52428/52497 and Salem End Rd 46437 close in 3 of 8 (18Z, 06Z, 00Z), each closed for only 2.5-8.5 h
+  - Ash St 18Z member: reaches 30 cm at 26.4 h (20:24Z Wed), peaks at 1.29 m at 47.2 h with a worst hour of 5 mm
+- **16 Dec 00:45Z:** It's dry now (rain and nowcast level 0, no flagged towns, sentinel QUIET), so nothing needs Mo. One new finding: the onset rule did not stop start-up water from reaching the 18Z District headline.
+  - 18Z District shadow, all 8 members (23:43Z): 9 likely and 15 possible
+  - Where the 9 likely come from: Ash Street Clinton x2 (8 of 8, the known hollow that fills)
+  - Route 9 and Salem End Road: in the 18Z member they reach 30 cm 1.8 to 2.4 h in (19:50 to 20:25Z)
+  - Headline count: unlike at 12Z, the onset rule did not keep it out, so an arterial now sits in the likely list
+- **16 Dec 01:45Z:** Light rain is starting in the north of the District (radar 1 h max 1.1 mm, nowcast level 1 for 29 towns, flash-flood ratio 0.1, no flagged towns), and nothing needs Mo. NWS could not be reached from the autopilot this hour (api.weather.gov refused); the repo feeds show no alert.
+  - 18Z HRRR, tonight's round: under the gate
+  - 18Z District shadow, where the flags sit (new, descriptive): all 26 segments at P >= 0.5 are in 6 towns in the southeast: Framingham 9, Berlin 6, Northborough 5, Clinton 2, Southborough 2 and Marlborough 2
+  - Check to fix before the spin-up rerun (add to the checks already in BACKLOG): (5) on a rerun of the 18Z 15 Dec District cycle, P >= 0.5 segments that reach 30 cm within 1 h of issue drop from 11 to 2 or fewer
+- **16 Dec 02:45Z:** It's light rain only (radar 1 h max 9.1 mm, District mean 0.4 mm, flash-flood ratio 0.25, rain and nowcast level 0, no flagged towns, sentinel QUIET), so nothing needs Mo. The 18Z box forecast shows 0 segments at P >= 0.5. One new finding is in the culvert feed. NWS alerts could not be checked from this run (api.weather.gov is blocked here).
+  - 00Z NWM roughly doubled the over-capacity ratios: compared with 22Z
+  - 10 of the 13 peaks fall exactly at 18Z, the last hour of the window.: So q_peak is where the window ends, not the true crest, and the real peak may come later
+  - Log the ratio jump beside the Dec 14-15 storm: (00Z vs 22Z NWM cycle), so it can be compared with the gauges after Wednesday
+  - HRRR 18Z (whole box, larger than District 3): two more light rounds, 03-10Z (hourly peak 19.6 mm/h at 05Z) and 14-23Z (peaks 4-9 mm/h), then dry from 17 Dec 04Z
+- **16 Dec 03:44Z:** Light rain only, so nothing needs Mo. The radar 1 h max is 8.1 mm at 03:30Z. The flash-flood ratio is 0.35 at most, and peak unit streamflow is 1.3 against a threshold of 2.0. The NWS feed on the site shows no alerts (api.weather.gov is still blocked for the autopilot). The sentinel shows WATCH from 02:48Z only because of the 60-minute hold, and its raw state is QUIET.
+  - Same cycle run twice again: the box forecast ran the 18Z cycle a second time (built 01:32Z, again 03:12Z, both 0 likely and 0 possible)
+  - Rain gate: this run was forced (no town over the gate)
+  - Box and Turing disagree on 18Z: the box run shows 0 closures, but the Turing District 3 shadow run at 23:43Z shows 9 likely and 15 possible
+  - New report: SeeClickFix logged a blocked catch basin in Worcester at 21:33 ET on 15 Dec (42.302, -71.825), status Acknowledged, during light rain
+- **16 Dec 04:45Z:** The 00Z HRRR now shows a real rain burst over District 3 on Wednesday afternoon, and it passes the flood-model gate without forcing for the first time since the 14-15 Dec storm. It's dry now, there's no flood risk tonight, and Mo doesn't need to act. The 5 AM brief can tell him.
+  - 00Z gate (site status): trigger true, forced false, 22 towns over the gate
+  - Checked locally on the District 3 box (not town maxima): the 01Z HRRR gives 22.6 mm in 6 h (13-19Z) and the 03Z gives 28.9 mm (15-21Z) with up to 54 mm by 21Z, so the newer cycles keep the burst
+  - 00Z District shadow run: 0 likely, 12 possible (all from 1 of 8 members)
+  - Do before the rain (~15Z): confirm that cmd_history / storm_archive opens a new storm for the 00Z unforced trigger, so that this burst counts as a prospective test, separate from arc20261
+- **16 Dec 05:45Z:** Light rain is passing through the north of the District, and nothing needs Mo. The sentinel went to WATCH at 05:35Z only because radar 1 h max reached 12.5 mm. District mean is 0.81 mm, flash-flood ratio 0.25 at most, unit streamflow 1.3 against a threshold of 2.0, and the repo feed shows no NWS alerts. (api.weather.gov is blocked for the autopilot.)
+  - NWM 03Z culverts (descriptive, CRITICAL.csv frozen): the ratios rose sharply for Wednesday afternoon
+  - Site headline is behind: the sentinel still shows the 18Z issue ("No road closures expected", gate false)
+- **16 Dec 06:45Z:** Moderate rain is passing over the east of the District, with no alerts and no flagged towns, so nothing needs Mo.
+  - Now: the sentinel has been on WATCH since 05:35Z only because of the radar rule (1 h max 14.1 mm at 06:34Z)
+  - Nowcast at 06:14Z: the wettest 0-2 h totals are Franklin 15.0 mm, Holliston 14.1, Medway 13.2, Ashland 12.3 and Framingham 9.9
+- **16 Dec 07:45Z:** Light rain now (radar 1 h max 6.6 mm at 07:34Z, flash-flood ratio 0.3, no NWS alerts, no flagged towns), so nothing needs Mo. The 00Z District forecast finished at 07:33Z with 0 likely and 0 possible closures in all 4 boxes, even though up to 62 mm is forecast for Hubbardston today between 16Z and 22Z. One new bug: the storm archive folded today's rain into the Dec 14-15 storm, and the radar check window now stops at
+  - What happened: at 07:33Z, storm_archive.py (MERGE_H = 12) joined the 00Z cycle to arc20261214
+  - Second problem: the merge only checks time, not place
+  - Plan (please save): (1) Data fix, deleting nothing: put arc20261214's evidence end back to 16 Dec 07:00Z and its window back to what it was before 07:33Z, using the commit before 7
+  - Checks, set before running: replay cmd_archive on every gate in docs/proto/archive
+- **16 Dec 08:45Z:** Light rain now (radar 1 h max 4.9 mm at 08:36Z, flash-flood ratio 0.35, unit streamflow 1.3 against 2.0, no NWS alerts in the repo feed). Nothing needs Mo. The main burst is still on for this afternoon: 00Z HRRR, 16-22Z, 6 h max 37 mm (Oakham, North Brookfield), 24 h max 62 mm (Hubbardston), 22 towns over the gate with no forcing.
+- **16 Dec 09:45Z:** Light rain now (radar 1 h max 3.9 mm at 09:36Z), no NWS alerts in the repo feed, so nothing needs Mo. One new finding below needs fixing before the 14-15 Dec storm's radar run.
+  - Finding: the 16 Dec 00Z cycle (Wednesday burst, max 6 h window 16-22Z) was archived into arc20261214 at 07:33Z and again at 09:38Z
+  - Cause: proto/storm_archive.py merges when evidence windows overlap within MERGE_H = 12 h
+  - PREREG is safe: Amendment 3 item 11 already limits the test to 14 Dec 12Z to 16 Dec 06Z (reports until 16 Dec 12Z at the latest)
+  - Plan: (1) Before the arc20261214 radar run, move forecast/2026121600 out to a new storm arc20261216 and restore arc20261214's evidence end to 16 Dec 07Z
+- **16 Dec 10:45Z:** Light rain now (radar 1 h max 5.5 mm at 10:38Z, peak unit streamflow 1.3 against 2.0, 3 h flash-flood ratio 0.1 at most, no flagged towns, no NWS alerts in the repo feed). Nothing needs Mo. The 00Z run still shows the afternoon burst (HRRR peak 12.8 mm/h, District mean 22.4 mm over the next 48 h) with 0 likely closures in 8 of 8 members. The sentinel has been on WATCH since 05:35Z because of the forecast gate, which 
+  - Gap: proto/forecast.py run_summary drops a segment as start state only when it already holds 30 cm or more at the onset frame (box-mean cumulative rain reaches 1 mm)
+  - Fix: for each box and start setting, run one member with zero rain over the same 48 h
+  - Files: proto/forecast.py (new rises_vs_dry(d, d_dry) beside rises(); run_summary reads `<box>/dry/segments.geojson` when present and falls back to the current rule), p
+  - Checks, written before running: (1) On stored 15 Dec 06Z and 12Z District members, the dry run alone closes the Framingham/Berlin segments and most of the ~40 early 12Z m0 closures
+- **16 Dec 12:44Z:** Light rain now (radar 1 h max 7.3 mm at 12:40Z, rain and nowcast level 0, no flagged towns, no NWS alerts in the repo feed; api.weather.gov is blocked for the autopilot). Nothing needs Mo. The main burst is still forecast for 16-22Z today, heaviest in the west of the District (00Z HRRR 6 h max 37.3 mm Oakham, 24 h max 62.1 mm).
+- **16 Dec 13:45Z:** Light rain now (radar 1 h max 8.9 mm at 13:42Z, sentinel WATCH only for forecast rain, no NWS alerts in the repo feed; api.weather.gov still blocked for the autopilot). Nothing needs Mo. One gap below is worth fixing before about 16Z, when the main burst starts.
+  - Gap: today's burst falls outside the test's own window
+  - Plan (write before about 16Z): add a short separate pre-registration, docs/proto/prospective/dec2026/PREREG_DEC16.md
+  - Still open: proto/turing/forecast_d3.slurm still does not set LF_SPINUP_H; forecast.yml sets it to 12
+  - Box ledger: ledger.csv ends at 00Z 16 Dec
+- **16 Dec 14:44Z:** Light rain now and nothing needs Mo. The main burst is still forecast for 16-22Z (06Z HRRR: District 6 h max 36.7 mm near Framingham, 1 h max 19.8 mm). Rain and nowcast level 0, no flash-flood towns (peak unit streamflow 1.3 against 2.0, 3 h ratio 0.25 at most). api.weather.gov is still blocked for the autopilot.
+  - New report: a SeeClickFix "Flooding Condition on Street" in Worcester at 09:33 ET (scf:23446802, 42.2627, -71.8172), during light rain before the burst
+  - During the burst (16-22Z): archive every MassDOT event and SeeClickFix flood item, and the 12Z and 18Z District cycles, so the burst can be scored against the 06Z forecast (0 likely, 8 po
+- **16 Dec 15:44Z:** Light rain now and nothing needs Mo. Radar 1 h max is 7.5 mm at 15:28Z, rain and nowcast level 0, and there are no flagged towns or NWS alerts in the repo feed (api.weather.gov is still blocked for the autopilot). The main burst is still forecast for 16-22Z, with a District 6 h max of 36.7 mm and a 24 h max of 39.9 mm. That's over the gate, but it isn't a significant storm.
+  - 06Z District shadow done (15:30Z): 8 of 8 members finished, 13 likely and 1 possible (it read 0 likely and 8 possible at 13:03Z with 1 member)
+  - What the 13 are: about 5 are start-up water
+  - LF_SPINUP_H: still absent from proto/turing/forecast_d3.slurm (forecast.yml sets 12)
+- **16 Dec 16:45Z:** Rain is picking up but stays below flood levels, and nothing needs Mo. Radar 1 h max is 11.1 mm at 16:40Z, flash-flood ratio 0.35 at most, unit streamflow 1.3 against 2.0, no NWS alerts in the repo feed. The 06Z HRRR still shows a 19.7 mm/h peak in the next 2-3 h.
+  - 12Z HRRR moved the burst north: no District 3 town is over the gate
+  - 12Z District shadow run (16:39Z): 7 likely, 6 possible.: Only Ash Street Clinton x2 holds 8 of 8 (first reaches 30 cm at 23.8 h and 28.5 h)
+  - Observed flood report the model misses: a SeeClickFix "Flooding Condition on Street" item in Worcester at 09:33 ET (42.2627, -71.8172; archived 14:37Z)
+- **16 Dec 17:45Z:** Moderate rain, below flood levels, and nothing needs Mo. The 12Z HRRR weakened this afternoon's burst, and two known bugs showed up again in today's runs.
+  - Now: radar 1 h max 8.5 mm at 17:40Z, rain and nowcast level 0, no flagged towns, flash-flood ratio 0.3
+  - 12Z HRRR downgrade: District 6 h max is 22.0 mm (Ashby, 16-22Z), against 36.7 mm in the 06Z run
+  - New report, possible miss: SeeClickFix scf:23446802, "Flooding Condition on Street", Worcester (42.26267, -71.81717), 14:33Z, during light rain (radar about 7 mm)
+  - Gauges: all below action stage
+- **16 Dec 18:44Z:** Moderate rain, well below flood levels, and nothing needs Mo. Radar 1 h max is 11.8 mm at 18:26Z (sentinel on WATCH for that reason only). District mean is 2.9 mm, 3 h max 18.2 mm, flash-flood ratio 0.4 at most, and unit streamflow 1.4 against 2.0. No NWS alerts in the repo feed. The 12Z District forecast still shows 3 likely and 3 possible.
+  - Gauges, all below action stage: North Nashua at Fitchburg rose 119 cfs in 3 h to 390 cfs (4.15 ft)
+  - Reference check: Millers near Winchendon shows 88 % of its reference peak flow (285 cfs, 5.64 ft) and Westville 129 %
+- **16 Dec 19:44Z:** The rain is easing, it stays well below flood levels, and nothing needs Mo.
+  - Now (19:11Z feed): radar 1 h max 7.7 mm (down from 11.8 mm at 18:26Z), 3 h max 18.6 mm
+  - 12Z box forecast (issued 19:24Z, 3811 s run): 0 segments at P >= 0.5, 0 may close, 0 culverts overtopped; storm total max 43 mm, peak hour 8.4 mm
+  - SeeClickFix: Fitchburg "Storm Drains" item at 13:37 ET (42.5766, -71.8008), during this afternoon's rain
+- **16 Dec 20:44Z:** The rain is ending, every river gauge stays below its action stage, and nothing needs Mo.
+  - Now: the sentinel went back to QUIET at 20:16Z, with no NWS alerts
+  - Rain total and end: the District mean over the past 48 h is 43.0 mm (MRMS Pass 2)
+  - Gauges at ~19:30Z: the closest to action is French River at Webster, 6.18 ft against 7.0
+  - Stuck gauge again: Ware River near Barre read exactly 3.40 ft from 15 Dec 20Z to 16 Dec 13Z, then jumped to 3.59 ft
+- **16 Dec 21:45Z:** Moderate rain is still passing through, every reading stays below flood levels, and nothing needs Mo.
+  - Now: the sentinel went back to WATCH at 20:47Z because radar 1 h max reached 10.3 mm at 21:33Z (at 20:58Z it was 8.9 mm, with a District mean of 2.9 mm)
+  - 21:04Z "alert change": this only reflects NWM exceedances on 6 segments (u137299, u52309, u55252, u56036, u63516, u68402)
+  - 18Z District forecast: 0 segments at P >= 0.5 (12Z had 3)
+- **16 Dec 22:45Z:** The rain is over, the sentinel went back to QUIET at 22:33Z (radar 1 h max 4.8 mm, no NWS alerts), and nothing needs Mo.
+  - Forecast: the 18Z cycle ran at 21:30Z with 0 segments flagged
+  - Report to keep for scoring: SeeClickFix "Flooding Condition on Street", Worcester (about 42.263, -71.817), 16 Dec 09:33 ET
+  - Plan (checks set before running): after the storm, score raw NWM exceedances and area-shadow exceedances against reports within 300 m and ±12 h of the peak
+- **16 Dec 23:45Z:** The storm is over, the sentinel stays QUIET (radar 1 h max 1.8 mm at 23:36Z, no NWS alerts), and nothing needs Mo. The log still has nothing saved after 15 Dec 20:55Z, so save today's hand-offs in one block first.
+  - 18Z box forecast: gate not met (District 6 h max 16.5 mm, 24 h max 16.8 mm), but it ran forced: 0 likely, 0 may close, 0 culverts overtopped
+  - Rivers after the rain (check 3, descriptive): North Nashua near Leominster is still rising, at 907 cfs at 22:15Z (+277 cfs in 3 h, from 409 cfs)
+
+## Thread actions (17 Dec ~08:30Z)
+
+- Scored the Dec 14-15 test as far as the repo and public radar allow: docs/proto/prospective/dec2026/RESULT_PRELIM.md (issue cycle
+  14 Dec 12Z, 0 likely / 1 possible; 24 h radar max 39.5 mm; no report from LSR / Storm Events / MassDOT yet; counts only).
+- open1d: the 7 failed runs are array indices 20, 25, 35, 40, 50, 62 and 70; each stopped after 2-4 min with exit 1. Their logs are not
+  read yet (the diag tailed index 5, which succeeded).
+- Turing queue STATUS.md has not changed since 16 Dec 16:51Z, so the runner looks stopped; the 16 Dec 18Z District forecast request
+  (queued 19:54Z) has not run. A restart needs Mo's sign-in.
+- 17 Dec 00:45Z to 07:45Z hand-offs other than 07:45Z are not in the thread; the 07:45Z one is the source of this block's list.
