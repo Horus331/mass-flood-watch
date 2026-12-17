@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-17T14:51:37Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-17T15:22:06Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1965,9 +1965,9 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fcd3_forecast_d3_2026121612 | forecast_d3 | completed | 2789549 | 8 / 0 | 2026-12-16T13:49:42Z | 2026-12-16T16:21:04Z |  |
 | fcd3_forecast_d3_2026121612_post | forecast_d3 | completed | 2789550 | 8 / 0 | 2026-12-16T13:49:42Z | 2026-12-16T16:51:21Z |  |
 | fcd3_forecast_d3_2026121706 | forecast_d3 | completed | 2794768 | 8 / 0 | 2026-12-17T12:34:10Z | 2026-12-17T13:50:29Z |  |
-| fcd3_forecast_d3_2026121706_post | forecast_d3 | running | 2794769 | 7 / 0 | 2026-12-17T12:34:10Z |  |  |
+| fcd3_forecast_d3_2026121706_post | forecast_d3 | completed | 2794769 | 8 / 0 | 2026-12-17T12:34:10Z | 2026-12-17T15:22:06Z |  |
 | fcd3_forecast_d3_2026121618 | forecast_d3 | completed | 2794770 | 8 / 0 | 2026-12-17T12:34:10Z | 2026-12-17T13:50:29Z |  |
-| fcd3_forecast_d3_2026121618_post | forecast_d3 | running | 2794771 | 7 / 0 | 2026-12-17T12:34:10Z |  |  |
+| fcd3_forecast_d3_2026121618_post | forecast_d3 | completed | 2794771 | 8 / 0 | 2026-12-17T12:34:10Z | 2026-12-17T15:22:06Z |  |
 | open1d_diag2 | diag | completed | 2794772 | 1 / 0 | 2026-12-17T12:34:10Z | 2026-12-17T13:50:29Z |  |
-| fcd3_forecast_d3_2026121712 | forecast_d3 | running | 2794888 | 3 / 0 | 2026-12-17T13:50:29Z |  |  |
-| fcd3_forecast_d3_2026121712_post | forecast_d3 | running | 2794889 | 0 / 0 | 2026-12-17T13:50:29Z |  |  |
+| fcd3_forecast_d3_2026121712 | forecast_d3 | completed | 2794888 | 8 / 0 | 2026-12-17T13:50:29Z | 2026-12-17T15:22:06Z |  |
+| fcd3_forecast_d3_2026121712_post | forecast_d3 | running | 2794889 | 5 / 0 | 2026-12-17T13:50:29Z |  |  |
