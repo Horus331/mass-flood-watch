@@ -73742,9 +73742,9 @@
    "slurm": {
     "state": "RUNNING",
     "tasks": 8,
-    "done": 0,
+    "done": 7,
     "failed": 0,
-    "elapsed": "00:00:11"
+    "elapsed": "01:01:19"
    }
   },
   "fcd3_forecast_d3_2026121618": {
@@ -73804,9 +73804,9 @@
    "slurm": {
     "state": "RUNNING",
     "tasks": 8,
-    "done": 0,
+    "done": 7,
     "failed": 0,
-    "elapsed": "00:00:11"
+    "elapsed": "01:01:19"
    }
   },
   "open1d_diag2": {
@@ -73835,7 +73835,7 @@
    "finished": "2026-12-17T13:50:29Z"
   },
   "fcd3_forecast_d3_2026121712": {
-   "status": "submitted",
+   "status": "running",
    "slurm_id": "2794888",
    "kind": "forecast_d3",
    "env": {
@@ -73856,10 +73856,17 @@
    },
    "after": [],
    "at": "2026-12-17T13:50:29Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 8,
+    "done": 3,
+    "failed": 0,
+    "elapsed": "00:37:27"
+   }
   },
   "fcd3_forecast_d3_2026121712_post": {
-   "status": "submitted",
+   "status": "running",
    "slurm_id": "2794889",
    "kind": "forecast_d3",
    "env": {
@@ -73881,9 +73888,16 @@
     "fcd3_forecast_d3_2026121712"
    ],
    "at": "2026-12-17T13:50:29Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 4,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:10"
+   }
   }
  },
- "updated": "2026-12-17T13:50:29Z",
+ "updated": "2026-12-17T14:51:37Z",
  "paused": false
 }
