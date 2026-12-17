@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-17T12:34:10Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-17T13:50:29Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1964,8 +1964,10 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fcd3_forecast_d3_2026121606_post | forecast_d3 | completed | 2789019 | 8 / 0 | 2026-12-16T07:47:06Z | 2026-12-16T15:50:50Z |  |
 | fcd3_forecast_d3_2026121612 | forecast_d3 | completed | 2789549 | 8 / 0 | 2026-12-16T13:49:42Z | 2026-12-16T16:21:04Z |  |
 | fcd3_forecast_d3_2026121612_post | forecast_d3 | completed | 2789550 | 8 / 0 | 2026-12-16T13:49:42Z | 2026-12-16T16:51:21Z |  |
-| fcd3_forecast_d3_2026121706 | forecast_d3 | submitted | 2794768 |  /  | 2026-12-17T12:34:10Z |  |  |
-| fcd3_forecast_d3_2026121706_post | forecast_d3 | submitted | 2794769 |  /  | 2026-12-17T12:34:10Z |  |  |
-| fcd3_forecast_d3_2026121618 | forecast_d3 | submitted | 2794770 |  /  | 2026-12-17T12:34:10Z |  |  |
-| fcd3_forecast_d3_2026121618_post | forecast_d3 | submitted | 2794771 |  /  | 2026-12-17T12:34:10Z |  |  |
-| open1d_diag2 | diag | submitted | 2794772 |  /  | 2026-12-17T12:34:10Z |  |  |
+| fcd3_forecast_d3_2026121706 | forecast_d3 | completed | 2794768 | 8 / 0 | 2026-12-17T12:34:10Z | 2026-12-17T13:50:29Z |  |
+| fcd3_forecast_d3_2026121706_post | forecast_d3 | running | 2794769 | 0 / 0 | 2026-12-17T12:34:10Z |  |  |
+| fcd3_forecast_d3_2026121618 | forecast_d3 | completed | 2794770 | 8 / 0 | 2026-12-17T12:34:10Z | 2026-12-17T13:50:29Z |  |
+| fcd3_forecast_d3_2026121618_post | forecast_d3 | running | 2794771 | 0 / 0 | 2026-12-17T12:34:10Z |  |  |
+| open1d_diag2 | diag | completed | 2794772 | 1 / 0 | 2026-12-17T12:34:10Z | 2026-12-17T13:50:29Z |  |
+| fcd3_forecast_d3_2026121712 | forecast_d3 | submitted | 2794888 |  /  | 2026-12-17T13:50:29Z |  |  |
+| fcd3_forecast_d3_2026121712_post | forecast_d3 | submitted | 2794889 |  /  | 2026-12-17T13:50:29Z |  |  |
