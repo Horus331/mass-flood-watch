@@ -1,0 +1,148 @@
+{
+"run": "ev20251023_proto_open3_ev20251023_ga",
+"title": "2025-10-23 flash floods, Fitchburg, Worcester (catalogue ev20251023) \u00b7 LISFLOOD-FP benchmark",
+"box": [
+157000.0,
+905000.0,
+177000.0,
+925000.0
+],
+"res_m": 20.0,
+"shape": [
+1000,
+1000
+],
+"t0": "2025-10-23T14:00Z",
+"frame_min": 30,
+"crs": "EPSG:26986",
+"model": "LISFLOOD-FP 8.2",
+"model_source": "https://doi.org/10.5281/zenodo.13121102",
+"model_build": {
+"cuda": false,
+"exe": "lisflood",
+"build_s": 0
+},
+"solver": "acceleration (local inertial, Bates et al. 2010) on CPU (OpenMP)",
+"inputs": {
+"dem": "HF data/dem10 averaged to RES",
+"channels": "vol",
+"manning": "0.035 water/channel, 0.10 dense urban, 0.08 other",
+"rain": "MRMS AWS MultiSensor_QPE_01H_Pass2 -> TUFLOW NetCDF dynamicrainfile",
+"phase": {
+"precip_total_mm_cellsum": 274832.15625,
+"frozen_share": 0.0,
+"swe_max_mm": 0.0,
+"hours_wet": 4,
+"hours_without_temperature": 0,
+"t2m_min_c": 8.82586669921875
+},
+"loss": "ga",
+"boundary": "FREE on all edges",
+"baseflow": true,
+"inflows": "none",
+"env": {
+"LF_CHAN_ENFORCE": "1",
+"LF_CN_AMC": "II",
+"LF_CN_SCALE": "0.88",
+"LF_EXE": "/home/mgeldokla/scratch/lisflood/build_cpu/lisflood",
+"LF_EXE_CUDA": "0",
+"LF_GA_IA": "2",
+"LF_GA_KFACTOR": "0.5",
+"LF_GA_RESOLVED": "{\"k_mean\": 40.346534729003906, \"k_median\": 18.0, \"k_fallback_share\": 0.04, \"psi_mean\": 102.54003143310547, \"dtheta_mean\": 0.14574559032917023, \"shallow_wt_share\": 0.368}",
+"LF_GA_SE0": "0.5",
+"LF_INFIL_MMH": "0",
+"LF_INFIL_MODE": "rain",
+"LF_INIT_TSTEP": "1",
+"LF_LOSS": "ga",
+"LF_NOTCH_FIX": "1",
+"LF_NO_UPLOAD": "1",
+"LF_PARITY": "1",
+"LF_PHASE": "1",
+"LF_QOUT": "1",
+"LF_VOUT": "1"
+},
+"drains": "none",
+"infiltration": {
+"mode": "rain",
+"mmh": 0.0,
+"applied_by": "none (LF_INFIL_MMH=0)"
+},
+"initial_tstep_s": 1.0,
+"t0_snapshot": "solver",
+"rain_products": {
+"hours": {
+"AWS MultiSensor_QPE_01H_Pass2": 41
+},
+"by_hour": {
+"2025-10-23T15:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-23T16:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-23T17:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-23T18:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-23T19:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-23T20:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-23T21:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-23T22:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-23T23:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-24T00:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-24T01:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-24T02:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-24T03:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-24T04:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-24T05:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-24T06:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-24T07:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-24T08:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-24T09:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-24T10:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-24T11:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-24T12:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-24T13:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-24T14:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-24T15:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-24T16:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-24T17:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-24T18:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-24T19:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-24T20:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-24T21:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-24T22:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-24T23:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-25T00:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-25T01:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-25T02:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-25T03:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-25T04:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-25T05:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-25T06:00Z": "AWS MultiSensor_QPE_01H_Pass2",
+"2025-10-25T07:00Z": "AWS MultiSensor_QPE_01H_Pass2"
+}
+}
+},
+"rain_probe": {
+"quadrants": {
+"NW": 0.05369,
+"NE": 0.00894,
+"SW": 0.00894,
+"SE": 0.00031
+},
+"flip_y": false,
+"flip_x": false,
+"scale": 1.0,
+"probe_B_ratio": 1.0,
+"convention": "forward"
+},
+"hmax_source": "max file",
+"rain_total_max_mm": 1,
+"rain_total_mean_mm": 0,
+"rain_missing_hours": [],
+"runtime_s": 617,
+"total_s": 828,
+"peak_wet_km2": 0.1,
+"peak_snapshot_wet_km2": 0.1,
+"mass_tail": [
+"147300.000   1.0000     1.0000     147300     3782000.0000  177105.0647  0.000       0.000      0.680             0.0000       0.0000    5516.0657",
+"147600.000   1.0000     1.0000     147600     3776000.0000  176900.9442  0.000       0.000      0.677            -0.0000      -0.0000    5516.0657"
+],
+"git_sha": "9d1267d6",
+"forecast": null
+}

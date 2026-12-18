@@ -1,0 +1,66 @@
+{
+ "run": "ev20240523_proto_open3_ev20240523_ga",
+ "summary": {
+  "labels": {
+   "n": 3,
+   "hit_10": 0.667,
+   "hit_30": 0.333,
+   "wet_by_report": 0.333,
+   "median_lead_h": -4.4
+  },
+  "all": {
+   "n": 3,
+   "hit_10": 0.667,
+   "hit_30": 0.333
+  },
+  "random_road_points": {
+   "n": 2000,
+   "hit_10": 0.138,
+   "hit_30": 0.019
+  }
+ },
+ "points": [
+  {
+   "src": "labels:flooded",
+   "lon": -71.86492,
+   "lat": 42.29206,
+   "t": "2024-05-23T12:09Z",
+   "text": "257-267 Olean St Worcester, MA, 01602: flooded",
+   "radius": 100.0,
+   "max_m": 0.0,
+   "hit_10": false,
+   "hit_30": false,
+   "first30": null,
+   "wet_by_report": false,
+   "lead_h": null
+  },
+  {
+   "src": "labels:flooded",
+   "lon": -71.81259,
+   "lat": 42.26895,
+   "t": "2024-05-23T13:05Z",
+   "text": "17 Roxbury St Worcester MA 01609: flooded",
+   "radius": 100.0,
+   "max_m": 0.34,
+   "hit_10": true,
+   "hit_30": true,
+   "first30": "2024-05-23T17:30Z",
+   "wet_by_report": false,
+   "lead_h": -4.4
+  },
+  {
+   "src": "labels:flooded",
+   "lon": -71.81718,
+   "lat": 42.24549,
+   "t": "2024-05-23T17:10Z",
+   "text": "4 Camp St Worcester MA 01603: flooded",
+   "radius": 100.0,
+   "max_m": 0.2,
+   "hit_10": true,
+   "hit_30": false,
+   "first30": null,
+   "wet_by_report": true,
+   "lead_h": null
+  }
+ ]
+}
