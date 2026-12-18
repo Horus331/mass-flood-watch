@@ -74273,7 +74273,7 @@
    "log_checked": true
   },
   "fcd3_forecast_d3_2026121812": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2798247",
    "kind": "forecast_d3",
    "env": {
@@ -74296,15 +74296,16 @@
    "at": "2026-12-18T13:50:52Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 8,
-    "done": 0,
+    "done": 8,
     "failed": 0,
-    "elapsed": "00:29:25"
-   }
+    "elapsed": "00:39:20"
+   },
+   "finished": "2026-12-18T14:51:33Z"
   },
   "fcd3_forecast_d3_2026121812_post": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2798248",
    "kind": "forecast_d3",
    "env": {
@@ -74328,11 +74329,11 @@
    "at": "2026-12-18T13:50:52Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
-    "tasks": 1,
+    "state": "RUNNING",
+    "tasks": 8,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:24:27"
    }
   },
   "ga3_cutoff": {
@@ -74483,7 +74484,7 @@
    }
   },
   "design_smoke": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2798311",
    "kind": "design_storm",
    "env": {
@@ -74498,24 +74499,31 @@
    },
    "after": [],
    "at": "2026-12-18T14:21:22Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   },
   "design_runs": {
    "status": "deferred",
    "kind": "design_storm",
-   "at": "2026-12-18T14:21:22Z",
-   "tries": 1,
+   "at": "2026-12-18T14:51:33Z",
+   "tries": 2,
    "error": "long: 72 tasks queued, 51 more would pass 90: waiting"
   },
   "design_collect": {
    "status": "deferred",
    "kind": "collect_scores",
-   "at": "2026-12-18T14:21:22Z",
-   "tries": 1,
+   "at": "2026-12-18T14:51:33Z",
+   "tries": 2,
    "error": "long: 72 tasks queued, 1 more would pass 90: waiting"
   },
   "depth_rescore": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2798312",
    "kind": "gauge_rescore",
    "env": {
@@ -74527,10 +74535,18 @@
    },
    "after": [],
    "at": "2026-12-18T14:21:22Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:48"
+   },
+   "finished": "2026-12-18T14:51:33Z"
   },
   "depth_collect_base": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2798313",
    "kind": "collect_scores",
    "env": {
@@ -74545,10 +74561,18 @@
     "depth_rescore"
    ],
    "at": "2026-12-18T14:21:22Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:12"
+   },
+   "finished": "2026-12-18T14:51:33Z"
   },
   "depth_collect_a2": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2798314",
    "kind": "collect_scores",
    "env": {
@@ -74563,9 +74587,17 @@
     "depth_rescore"
    ],
    "at": "2026-12-18T14:21:22Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:08"
+   },
+   "finished": "2026-12-18T14:51:33Z"
   }
  },
- "updated": "2026-12-18T14:21:22Z",
+ "updated": "2026-12-18T14:51:33Z",
  "paused": false
 }
