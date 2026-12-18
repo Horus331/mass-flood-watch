@@ -6,14 +6,24 @@ data/rain/stage4_<storm>.npz for sim/colab/lf_stage4.py (docs/proto/depth/PREREG
 import datetime as dt, gzip, io, json, os, re, subprocess, sys, tempfile, time
 import numpy as np, requests
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASE = 'https://mtarchive.geol.iastate.edu/{:%Y/%m/%d}/stage4/'
+BASES = ['https://mesonet.agron.iastate.edu/archive/data/{:%Y/%m/%d}/stage4/', 'https://mtarchive.geol.iastate.edu/{:%Y/%m/%d}/stage4/']
+BASE = BASES[0]
+GUESS = ['.gz', '.Z', '', '.grb2', '.grib', '.grb']
 CROP = (41.85, 42.75, -72.35, -71.05)     # lat min/max, lon min/max: District 3 with a margin
 H = {'User-Agent': 'mass-flood-watch research script'}
 
 
 def listing(day):
-    r = requests.get(BASE.format(day), headers=H, timeout=60); r.raise_for_status()
-    return sorted(set(re.findall(r'href="(ST4\.\d{10}\.01h[^"]*)"', r.text)))
+    """-> (base, names): the first archive whose day folder lists Stage IV 1-h files; else (None, []) and the fetch guesses names."""
+    for b in BASES:
+        try:
+            r = requests.get(b.format(day), headers=H, timeout=60)
+            if r.status_code != 200: print('  ', b.format(day), r.status_code); continue
+            n = sorted(set(re.findall(r'href="(?:[^"]*/)?(ST4\.\d{10}\.01h[^"]*)"', r.text)))
+            if n: return b, n
+            print('  ', b.format(day), 'no 01h files listed; sample:', re.findall(r'href="([^"]+)"', r.text)[:8])
+        except Exception as ex: print('  ', b.format(day), repr(ex)[:100])
+    return None, []
 
 
 def decode(raw, name):
@@ -32,17 +42,19 @@ def fetch(e):
     L = {}; rain = []; keys = []; miss = []; box = None; LA = LO = None
     for t in ends:
         day = t.date()
-        if day not in L:
-            try: L[day] = listing(day)
-            except Exception as ex: print('listing failed', day, repr(ex)[:100]); L[day] = []
-        want = f'ST4.{t:%Y%m%d%H}.01h'; names = [n for n in L[day] if n.startswith(want)]
+        if day not in L: L[day] = listing(day)
+        base, lst = L[day]; want = f'ST4.{t:%Y%m%d%H}.01h'
+        names = [(base, n) for n in lst if n.startswith(want)] or [(b_, want + g) for b_ in BASES for g in GUESS]
         v = None
-        for n in sorted(names, key=lambda n: (n.endswith('.Z'), n.endswith('.gz'))):
-            for k in range(3):
+        for b_, n in names:
+            a = None
+            for k in range(2 if lst else 1):
                 try:
-                    r = requests.get(BASE.format(day) + n, headers=H, timeout=120); r.raise_for_status()
+                    r = requests.get(b_.format(day) + n, headers=H, timeout=120)
+                    if r.status_code == 404: break
+                    r.raise_for_status()
                     la, lo, a = decode(r.content, n); break
-                except Exception as ex: print('  ', n, repr(ex)[:100]); a = None; time.sleep(3)
+                except Exception as ex: print('  ', n, repr(ex)[:100]); a = None; time.sleep(2)
             if a is None: continue
             if box is None:
                 ok = (la >= CROP[0]) & (la <= CROP[1]) & (lo >= CROP[2]) & (lo <= CROP[3]); ii, jj = np.nonzero(ok)
