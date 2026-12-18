@@ -1,0 +1,1453 @@
+{
+ "id": "design_v2",
+ "about": "Atlas 14 2/25/50/200/500-year 24-hour design storms over District 3 tiles (docs/proto/design/PREREG_LADDER1.md)",
+ "results_root": "design_v2",
+ "dest": "docs/proto/design/design_v2",
+ "common": {
+  "RES": "20",
+  "LF_PARITY": "1",
+  "LF_LOSS": "cn",
+  "LF_CN_SCALE": "0.88",
+  "LF_INFIL_MMH": "2",
+  "LF_CN_AMC": "II",
+  "LF_QOUT": "1",
+  "LF_VOUT": "1",
+  "LF_NOTCH_FIX": "1",
+  "LF_CHAN_ENFORCE": "1",
+  "LF_PHASE": "0",
+  "PROTO_RES_CONSISTENT": "1",
+  "PROTO_RC_START_H": "rain"
+ },
+ "tasks": [
+  {
+   "name": "des1_2yr_128_856",
+   "storm": "design2yr24h",
+   "arm": "design",
+   "role": "Atlas 14 2-yr 24-h, tile 128000,856000",
+   "env": {
+    "BOX": "128000,856000,148000,876000",
+    "HOURS": "36",
+    "STORM": "design2yr24h"
+   }
+  },
+  {
+   "name": "des1_2yr_128_872",
+   "storm": "design2yr24h",
+   "arm": "design",
+   "role": "Atlas 14 2-yr 24-h, tile 128000,872000",
+   "env": {
+    "BOX": "128000,872000,148000,892000",
+    "HOURS": "36",
+    "STORM": "design2yr24h"
+   }
+  },
+  {
+   "name": "des1_2yr_144_856",
+   "storm": "design2yr24h",
+   "arm": "design",
+   "role": "Atlas 14 2-yr 24-h, tile 144000,856000",
+   "env": {
+    "BOX": "144000,856000,164000,876000",
+    "HOURS": "36",
+    "STORM": "design2yr24h"
+   }
+  },
+  {
+   "name": "des1_2yr_144_872",
+   "storm": "design2yr24h",
+   "arm": "design",
+   "role": "Atlas 14 2-yr 24-h, tile 144000,872000",
+   "env": {
+    "BOX": "144000,872000,164000,892000",
+    "HOURS": "36",
+    "STORM": "design2yr24h"
+   }
+  },
+  {
+   "name": "des1_2yr_144_888",
+   "storm": "design2yr24h",
+   "arm": "design",
+   "role": "Atlas 14 2-yr 24-h, tile 144000,888000",
+   "env": {
+    "BOX": "144000,888000,164000,908000",
+    "HOURS": "36",
+    "STORM": "design2yr24h"
+   }
+  },
+  {
+   "name": "des1_2yr_144_904",
+   "storm": "design2yr24h",
+   "arm": "design",
+   "role": "Atlas 14 2-yr 24-h, tile 144000,904000",
+   "env": {
+    "BOX": "144000,904000,164000,924000",
+    "HOURS": "36",
+    "STORM": "design2yr24h"
+   }
+  },
+  {
+   "name": "des1_2yr_144_920",
+   "storm": "design2yr24h",
+   "arm": "design",
+   "role": "Atlas 14 2-yr 24-h, tile 144000,920000",
+   "env": {
+    "BOX": "144000,920000,164000,940000",
+    "HOURS": "36",
+    "STORM": "design2yr24h"
+   }
+  },
+  {
+   "name": "des1_2yr_144_926",
+   "storm": "design2yr24h",
+   "arm": "design",
+   "role": "Atlas 14 2-yr 24-h, tile 144000,926000",
+   "env": {
+    "BOX": "144000,926000,164000,946000",
+    "HOURS": "36",
+    "STORM": "design2yr24h"
+   }
+  },
+  {
+   "name": "des1_2yr_160_856",
+   "storm": "design2yr24h",
+   "arm": "design",
+   "role": "Atlas 14 2-yr 24-h, tile 160000,856000",
+   "env": {
+    "BOX": "160000,856000,180000,876000",
+    "HOURS": "36",
+    "STORM": "design2yr24h"
+   }
+  },
+  {
+   "name": "des1_2yr_160_872",
+   "storm": "design2yr24h",
+   "arm": "design",
+   "role": "Atlas 14 2-yr 24-h, tile 160000,872000",
+   "env": {
+    "BOX": "160000,872000,180000,892000",
+    "HOURS": "36",
+    "STORM": "design2yr24h"
+   }
+  },
+  {
+   "name": "des1_2yr_160_888",
+   "storm": "design2yr24h",
+   "arm": "design",
+   "role": "Atlas 14 2-yr 24-h, tile 160000,888000",
+   "env": {
+    "BOX": "160000,888000,180000,908000",
+    "HOURS": "36",
+    "STORM": "design2yr24h"
+   }
+  },
+  {
+   "name": "des1_2yr_160_904",
+   "storm": "design2yr24h",
+   "arm": "design",
+   "role": "Atlas 14 2-yr 24-h, tile 160000,904000",
+   "env": {
+    "BOX": "160000,904000,180000,924000",
+    "HOURS": "36",
+    "STORM": "design2yr24h"
+   }
+  },
+  {
+   "name": "des1_2yr_160_920",
+   "storm": "design2yr24h",
+   "arm": "design",
+   "role": "Atlas 14 2-yr 24-h, tile 160000,920000",
+   "env": {
+    "BOX": "160000,920000,180000,940000",
+    "HOURS": "36",
+    "STORM": "design2yr24h"
+   }
+  },
+  {
+   "name": "des1_2yr_160_926",
+   "storm": "design2yr24h",
+   "arm": "design",
+   "role": "Atlas 14 2-yr 24-h, tile 160000,926000",
+   "env": {
+    "BOX": "160000,926000,180000,946000",
+    "HOURS": "36",
+    "STORM": "design2yr24h"
+   }
+  },
+  {
+   "name": "des1_2yr_176_856",
+   "storm": "design2yr24h",
+   "arm": "design",
+   "role": "Atlas 14 2-yr 24-h, tile 176000,856000",
+   "env": {
+    "BOX": "176000,856000,196000,876000",
+    "HOURS": "36",
+    "STORM": "design2yr24h"
+   }
+  },
+  {
+   "name": "des1_2yr_176_872",
+   "storm": "design2yr24h",
+   "arm": "design",
+   "role": "Atlas 14 2-yr 24-h, tile 176000,872000",
+   "env": {
+    "BOX": "176000,872000,196000,892000",
+    "HOURS": "36",
+    "STORM": "design2yr24h"
+   }
+  },
+  {
+   "name": "des1_2yr_176_888",
+   "storm": "design2yr24h",
+   "arm": "design",
+   "role": "Atlas 14 2-yr 24-h, tile 176000,888000",
+   "env": {
+    "BOX": "176000,888000,196000,908000",
+    "HOURS": "36",
+    "STORM": "design2yr24h"
+   }
+  },
+  {
+   "name": "des1_2yr_176_904",
+   "storm": "design2yr24h",
+   "arm": "design",
+   "role": "Atlas 14 2-yr 24-h, tile 176000,904000",
+   "env": {
+    "BOX": "176000,904000,196000,924000",
+    "HOURS": "36",
+    "STORM": "design2yr24h"
+   }
+  },
+  {
+   "name": "des1_2yr_176_920",
+   "storm": "design2yr24h",
+   "arm": "design",
+   "role": "Atlas 14 2-yr 24-h, tile 176000,920000",
+   "env": {
+    "BOX": "176000,920000,196000,940000",
+    "HOURS": "36",
+    "STORM": "design2yr24h"
+   }
+  },
+  {
+   "name": "des1_2yr_176_926",
+   "storm": "design2yr24h",
+   "arm": "design",
+   "role": "Atlas 14 2-yr 24-h, tile 176000,926000",
+   "env": {
+    "BOX": "176000,926000,196000,946000",
+    "HOURS": "36",
+    "STORM": "design2yr24h"
+   }
+  },
+  {
+   "name": "des1_2yr_186_856",
+   "storm": "design2yr24h",
+   "arm": "design",
+   "role": "Atlas 14 2-yr 24-h, tile 186000,856000",
+   "env": {
+    "BOX": "186000,856000,206000,876000",
+    "HOURS": "36",
+    "STORM": "design2yr24h"
+   }
+  },
+  {
+   "name": "des1_2yr_186_872",
+   "storm": "design2yr24h",
+   "arm": "design",
+   "role": "Atlas 14 2-yr 24-h, tile 186000,872000",
+   "env": {
+    "BOX": "186000,872000,206000,892000",
+    "HOURS": "36",
+    "STORM": "design2yr24h"
+   }
+  },
+  {
+   "name": "des1_2yr_186_888",
+   "storm": "design2yr24h",
+   "arm": "design",
+   "role": "Atlas 14 2-yr 24-h, tile 186000,888000",
+   "env": {
+    "BOX": "186000,888000,206000,908000",
+    "HOURS": "36",
+    "STORM": "design2yr24h"
+   }
+  },
+  {
+   "name": "des1_2yr_186_904",
+   "storm": "design2yr24h",
+   "arm": "design",
+   "role": "Atlas 14 2-yr 24-h, tile 186000,904000",
+   "env": {
+    "BOX": "186000,904000,206000,924000",
+    "HOURS": "36",
+    "STORM": "design2yr24h"
+   }
+  },
+  {
+   "name": "des1_2yr_186_920",
+   "storm": "design2yr24h",
+   "arm": "design",
+   "role": "Atlas 14 2-yr 24-h, tile 186000,920000",
+   "env": {
+    "BOX": "186000,920000,206000,940000",
+    "HOURS": "36",
+    "STORM": "design2yr24h"
+   }
+  },
+  {
+   "name": "des1_2yr_186_926",
+   "storm": "design2yr24h",
+   "arm": "design",
+   "role": "Atlas 14 2-yr 24-h, tile 186000,926000",
+   "env": {
+    "BOX": "186000,926000,206000,946000",
+    "HOURS": "36",
+    "STORM": "design2yr24h"
+   }
+  },
+  {
+   "name": "des1_25yr_128_856",
+   "storm": "design25yr24h",
+   "arm": "design",
+   "role": "Atlas 14 25-yr 24-h, tile 128000,856000",
+   "env": {
+    "BOX": "128000,856000,148000,876000",
+    "HOURS": "36",
+    "STORM": "design25yr24h"
+   }
+  },
+  {
+   "name": "des1_25yr_128_872",
+   "storm": "design25yr24h",
+   "arm": "design",
+   "role": "Atlas 14 25-yr 24-h, tile 128000,872000",
+   "env": {
+    "BOX": "128000,872000,148000,892000",
+    "HOURS": "36",
+    "STORM": "design25yr24h"
+   }
+  },
+  {
+   "name": "des1_25yr_144_856",
+   "storm": "design25yr24h",
+   "arm": "design",
+   "role": "Atlas 14 25-yr 24-h, tile 144000,856000",
+   "env": {
+    "BOX": "144000,856000,164000,876000",
+    "HOURS": "36",
+    "STORM": "design25yr24h"
+   }
+  },
+  {
+   "name": "des1_25yr_144_872",
+   "storm": "design25yr24h",
+   "arm": "design",
+   "role": "Atlas 14 25-yr 24-h, tile 144000,872000",
+   "env": {
+    "BOX": "144000,872000,164000,892000",
+    "HOURS": "36",
+    "STORM": "design25yr24h"
+   }
+  },
+  {
+   "name": "des1_25yr_144_888",
+   "storm": "design25yr24h",
+   "arm": "design",
+   "role": "Atlas 14 25-yr 24-h, tile 144000,888000",
+   "env": {
+    "BOX": "144000,888000,164000,908000",
+    "HOURS": "36",
+    "STORM": "design25yr24h"
+   }
+  },
+  {
+   "name": "des1_25yr_144_904",
+   "storm": "design25yr24h",
+   "arm": "design",
+   "role": "Atlas 14 25-yr 24-h, tile 144000,904000",
+   "env": {
+    "BOX": "144000,904000,164000,924000",
+    "HOURS": "36",
+    "STORM": "design25yr24h"
+   }
+  },
+  {
+   "name": "des1_25yr_144_920",
+   "storm": "design25yr24h",
+   "arm": "design",
+   "role": "Atlas 14 25-yr 24-h, tile 144000,920000",
+   "env": {
+    "BOX": "144000,920000,164000,940000",
+    "HOURS": "36",
+    "STORM": "design25yr24h"
+   }
+  },
+  {
+   "name": "des1_25yr_144_926",
+   "storm": "design25yr24h",
+   "arm": "design",
+   "role": "Atlas 14 25-yr 24-h, tile 144000,926000",
+   "env": {
+    "BOX": "144000,926000,164000,946000",
+    "HOURS": "36",
+    "STORM": "design25yr24h"
+   }
+  },
+  {
+   "name": "des1_25yr_160_856",
+   "storm": "design25yr24h",
+   "arm": "design",
+   "role": "Atlas 14 25-yr 24-h, tile 160000,856000",
+   "env": {
+    "BOX": "160000,856000,180000,876000",
+    "HOURS": "36",
+    "STORM": "design25yr24h"
+   }
+  },
+  {
+   "name": "des1_25yr_160_872",
+   "storm": "design25yr24h",
+   "arm": "design",
+   "role": "Atlas 14 25-yr 24-h, tile 160000,872000",
+   "env": {
+    "BOX": "160000,872000,180000,892000",
+    "HOURS": "36",
+    "STORM": "design25yr24h"
+   }
+  },
+  {
+   "name": "des1_25yr_160_888",
+   "storm": "design25yr24h",
+   "arm": "design",
+   "role": "Atlas 14 25-yr 24-h, tile 160000,888000",
+   "env": {
+    "BOX": "160000,888000,180000,908000",
+    "HOURS": "36",
+    "STORM": "design25yr24h"
+   }
+  },
+  {
+   "name": "des1_25yr_160_904",
+   "storm": "design25yr24h",
+   "arm": "design",
+   "role": "Atlas 14 25-yr 24-h, tile 160000,904000",
+   "env": {
+    "BOX": "160000,904000,180000,924000",
+    "HOURS": "36",
+    "STORM": "design25yr24h"
+   }
+  },
+  {
+   "name": "des1_25yr_160_920",
+   "storm": "design25yr24h",
+   "arm": "design",
+   "role": "Atlas 14 25-yr 24-h, tile 160000,920000",
+   "env": {
+    "BOX": "160000,920000,180000,940000",
+    "HOURS": "36",
+    "STORM": "design25yr24h"
+   }
+  },
+  {
+   "name": "des1_25yr_160_926",
+   "storm": "design25yr24h",
+   "arm": "design",
+   "role": "Atlas 14 25-yr 24-h, tile 160000,926000",
+   "env": {
+    "BOX": "160000,926000,180000,946000",
+    "HOURS": "36",
+    "STORM": "design25yr24h"
+   }
+  },
+  {
+   "name": "des1_25yr_176_856",
+   "storm": "design25yr24h",
+   "arm": "design",
+   "role": "Atlas 14 25-yr 24-h, tile 176000,856000",
+   "env": {
+    "BOX": "176000,856000,196000,876000",
+    "HOURS": "36",
+    "STORM": "design25yr24h"
+   }
+  },
+  {
+   "name": "des1_25yr_176_872",
+   "storm": "design25yr24h",
+   "arm": "design",
+   "role": "Atlas 14 25-yr 24-h, tile 176000,872000",
+   "env": {
+    "BOX": "176000,872000,196000,892000",
+    "HOURS": "36",
+    "STORM": "design25yr24h"
+   }
+  },
+  {
+   "name": "des1_25yr_176_888",
+   "storm": "design25yr24h",
+   "arm": "design",
+   "role": "Atlas 14 25-yr 24-h, tile 176000,888000",
+   "env": {
+    "BOX": "176000,888000,196000,908000",
+    "HOURS": "36",
+    "STORM": "design25yr24h"
+   }
+  },
+  {
+   "name": "des1_25yr_176_904",
+   "storm": "design25yr24h",
+   "arm": "design",
+   "role": "Atlas 14 25-yr 24-h, tile 176000,904000",
+   "env": {
+    "BOX": "176000,904000,196000,924000",
+    "HOURS": "36",
+    "STORM": "design25yr24h"
+   }
+  },
+  {
+   "name": "des1_25yr_176_920",
+   "storm": "design25yr24h",
+   "arm": "design",
+   "role": "Atlas 14 25-yr 24-h, tile 176000,920000",
+   "env": {
+    "BOX": "176000,920000,196000,940000",
+    "HOURS": "36",
+    "STORM": "design25yr24h"
+   }
+  },
+  {
+   "name": "des1_25yr_176_926",
+   "storm": "design25yr24h",
+   "arm": "design",
+   "role": "Atlas 14 25-yr 24-h, tile 176000,926000",
+   "env": {
+    "BOX": "176000,926000,196000,946000",
+    "HOURS": "36",
+    "STORM": "design25yr24h"
+   }
+  },
+  {
+   "name": "des1_25yr_186_856",
+   "storm": "design25yr24h",
+   "arm": "design",
+   "role": "Atlas 14 25-yr 24-h, tile 186000,856000",
+   "env": {
+    "BOX": "186000,856000,206000,876000",
+    "HOURS": "36",
+    "STORM": "design25yr24h"
+   }
+  },
+  {
+   "name": "des1_25yr_186_872",
+   "storm": "design25yr24h",
+   "arm": "design",
+   "role": "Atlas 14 25-yr 24-h, tile 186000,872000",
+   "env": {
+    "BOX": "186000,872000,206000,892000",
+    "HOURS": "36",
+    "STORM": "design25yr24h"
+   }
+  },
+  {
+   "name": "des1_25yr_186_888",
+   "storm": "design25yr24h",
+   "arm": "design",
+   "role": "Atlas 14 25-yr 24-h, tile 186000,888000",
+   "env": {
+    "BOX": "186000,888000,206000,908000",
+    "HOURS": "36",
+    "STORM": "design25yr24h"
+   }
+  },
+  {
+   "name": "des1_25yr_186_904",
+   "storm": "design25yr24h",
+   "arm": "design",
+   "role": "Atlas 14 25-yr 24-h, tile 186000,904000",
+   "env": {
+    "BOX": "186000,904000,206000,924000",
+    "HOURS": "36",
+    "STORM": "design25yr24h"
+   }
+  },
+  {
+   "name": "des1_25yr_186_920",
+   "storm": "design25yr24h",
+   "arm": "design",
+   "role": "Atlas 14 25-yr 24-h, tile 186000,920000",
+   "env": {
+    "BOX": "186000,920000,206000,940000",
+    "HOURS": "36",
+    "STORM": "design25yr24h"
+   }
+  },
+  {
+   "name": "des1_25yr_186_926",
+   "storm": "design25yr24h",
+   "arm": "design",
+   "role": "Atlas 14 25-yr 24-h, tile 186000,926000",
+   "env": {
+    "BOX": "186000,926000,206000,946000",
+    "HOURS": "36",
+    "STORM": "design25yr24h"
+   }
+  },
+  {
+   "name": "des1_50yr_128_856",
+   "storm": "design50yr24h",
+   "arm": "design",
+   "role": "Atlas 14 50-yr 24-h, tile 128000,856000",
+   "env": {
+    "BOX": "128000,856000,148000,876000",
+    "HOURS": "36",
+    "STORM": "design50yr24h"
+   }
+  },
+  {
+   "name": "des1_50yr_128_872",
+   "storm": "design50yr24h",
+   "arm": "design",
+   "role": "Atlas 14 50-yr 24-h, tile 128000,872000",
+   "env": {
+    "BOX": "128000,872000,148000,892000",
+    "HOURS": "36",
+    "STORM": "design50yr24h"
+   }
+  },
+  {
+   "name": "des1_50yr_144_856",
+   "storm": "design50yr24h",
+   "arm": "design",
+   "role": "Atlas 14 50-yr 24-h, tile 144000,856000",
+   "env": {
+    "BOX": "144000,856000,164000,876000",
+    "HOURS": "36",
+    "STORM": "design50yr24h"
+   }
+  },
+  {
+   "name": "des1_50yr_144_872",
+   "storm": "design50yr24h",
+   "arm": "design",
+   "role": "Atlas 14 50-yr 24-h, tile 144000,872000",
+   "env": {
+    "BOX": "144000,872000,164000,892000",
+    "HOURS": "36",
+    "STORM": "design50yr24h"
+   }
+  },
+  {
+   "name": "des1_50yr_144_888",
+   "storm": "design50yr24h",
+   "arm": "design",
+   "role": "Atlas 14 50-yr 24-h, tile 144000,888000",
+   "env": {
+    "BOX": "144000,888000,164000,908000",
+    "HOURS": "36",
+    "STORM": "design50yr24h"
+   }
+  },
+  {
+   "name": "des1_50yr_144_904",
+   "storm": "design50yr24h",
+   "arm": "design",
+   "role": "Atlas 14 50-yr 24-h, tile 144000,904000",
+   "env": {
+    "BOX": "144000,904000,164000,924000",
+    "HOURS": "36",
+    "STORM": "design50yr24h"
+   }
+  },
+  {
+   "name": "des1_50yr_144_920",
+   "storm": "design50yr24h",
+   "arm": "design",
+   "role": "Atlas 14 50-yr 24-h, tile 144000,920000",
+   "env": {
+    "BOX": "144000,920000,164000,940000",
+    "HOURS": "36",
+    "STORM": "design50yr24h"
+   }
+  },
+  {
+   "name": "des1_50yr_144_926",
+   "storm": "design50yr24h",
+   "arm": "design",
+   "role": "Atlas 14 50-yr 24-h, tile 144000,926000",
+   "env": {
+    "BOX": "144000,926000,164000,946000",
+    "HOURS": "36",
+    "STORM": "design50yr24h"
+   }
+  },
+  {
+   "name": "des1_50yr_160_856",
+   "storm": "design50yr24h",
+   "arm": "design",
+   "role": "Atlas 14 50-yr 24-h, tile 160000,856000",
+   "env": {
+    "BOX": "160000,856000,180000,876000",
+    "HOURS": "36",
+    "STORM": "design50yr24h"
+   }
+  },
+  {
+   "name": "des1_50yr_160_872",
+   "storm": "design50yr24h",
+   "arm": "design",
+   "role": "Atlas 14 50-yr 24-h, tile 160000,872000",
+   "env": {
+    "BOX": "160000,872000,180000,892000",
+    "HOURS": "36",
+    "STORM": "design50yr24h"
+   }
+  },
+  {
+   "name": "des1_50yr_160_888",
+   "storm": "design50yr24h",
+   "arm": "design",
+   "role": "Atlas 14 50-yr 24-h, tile 160000,888000",
+   "env": {
+    "BOX": "160000,888000,180000,908000",
+    "HOURS": "36",
+    "STORM": "design50yr24h"
+   }
+  },
+  {
+   "name": "des1_50yr_160_904",
+   "storm": "design50yr24h",
+   "arm": "design",
+   "role": "Atlas 14 50-yr 24-h, tile 160000,904000",
+   "env": {
+    "BOX": "160000,904000,180000,924000",
+    "HOURS": "36",
+    "STORM": "design50yr24h"
+   }
+  },
+  {
+   "name": "des1_50yr_160_920",
+   "storm": "design50yr24h",
+   "arm": "design",
+   "role": "Atlas 14 50-yr 24-h, tile 160000,920000",
+   "env": {
+    "BOX": "160000,920000,180000,940000",
+    "HOURS": "36",
+    "STORM": "design50yr24h"
+   }
+  },
+  {
+   "name": "des1_50yr_160_926",
+   "storm": "design50yr24h",
+   "arm": "design",
+   "role": "Atlas 14 50-yr 24-h, tile 160000,926000",
+   "env": {
+    "BOX": "160000,926000,180000,946000",
+    "HOURS": "36",
+    "STORM": "design50yr24h"
+   }
+  },
+  {
+   "name": "des1_50yr_176_856",
+   "storm": "design50yr24h",
+   "arm": "design",
+   "role": "Atlas 14 50-yr 24-h, tile 176000,856000",
+   "env": {
+    "BOX": "176000,856000,196000,876000",
+    "HOURS": "36",
+    "STORM": "design50yr24h"
+   }
+  },
+  {
+   "name": "des1_50yr_176_872",
+   "storm": "design50yr24h",
+   "arm": "design",
+   "role": "Atlas 14 50-yr 24-h, tile 176000,872000",
+   "env": {
+    "BOX": "176000,872000,196000,892000",
+    "HOURS": "36",
+    "STORM": "design50yr24h"
+   }
+  },
+  {
+   "name": "des1_50yr_176_888",
+   "storm": "design50yr24h",
+   "arm": "design",
+   "role": "Atlas 14 50-yr 24-h, tile 176000,888000",
+   "env": {
+    "BOX": "176000,888000,196000,908000",
+    "HOURS": "36",
+    "STORM": "design50yr24h"
+   }
+  },
+  {
+   "name": "des1_50yr_176_904",
+   "storm": "design50yr24h",
+   "arm": "design",
+   "role": "Atlas 14 50-yr 24-h, tile 176000,904000",
+   "env": {
+    "BOX": "176000,904000,196000,924000",
+    "HOURS": "36",
+    "STORM": "design50yr24h"
+   }
+  },
+  {
+   "name": "des1_50yr_176_920",
+   "storm": "design50yr24h",
+   "arm": "design",
+   "role": "Atlas 14 50-yr 24-h, tile 176000,920000",
+   "env": {
+    "BOX": "176000,920000,196000,940000",
+    "HOURS": "36",
+    "STORM": "design50yr24h"
+   }
+  },
+  {
+   "name": "des1_50yr_176_926",
+   "storm": "design50yr24h",
+   "arm": "design",
+   "role": "Atlas 14 50-yr 24-h, tile 176000,926000",
+   "env": {
+    "BOX": "176000,926000,196000,946000",
+    "HOURS": "36",
+    "STORM": "design50yr24h"
+   }
+  },
+  {
+   "name": "des1_50yr_186_856",
+   "storm": "design50yr24h",
+   "arm": "design",
+   "role": "Atlas 14 50-yr 24-h, tile 186000,856000",
+   "env": {
+    "BOX": "186000,856000,206000,876000",
+    "HOURS": "36",
+    "STORM": "design50yr24h"
+   }
+  },
+  {
+   "name": "des1_50yr_186_872",
+   "storm": "design50yr24h",
+   "arm": "design",
+   "role": "Atlas 14 50-yr 24-h, tile 186000,872000",
+   "env": {
+    "BOX": "186000,872000,206000,892000",
+    "HOURS": "36",
+    "STORM": "design50yr24h"
+   }
+  },
+  {
+   "name": "des1_50yr_186_888",
+   "storm": "design50yr24h",
+   "arm": "design",
+   "role": "Atlas 14 50-yr 24-h, tile 186000,888000",
+   "env": {
+    "BOX": "186000,888000,206000,908000",
+    "HOURS": "36",
+    "STORM": "design50yr24h"
+   }
+  },
+  {
+   "name": "des1_50yr_186_904",
+   "storm": "design50yr24h",
+   "arm": "design",
+   "role": "Atlas 14 50-yr 24-h, tile 186000,904000",
+   "env": {
+    "BOX": "186000,904000,206000,924000",
+    "HOURS": "36",
+    "STORM": "design50yr24h"
+   }
+  },
+  {
+   "name": "des1_50yr_186_920",
+   "storm": "design50yr24h",
+   "arm": "design",
+   "role": "Atlas 14 50-yr 24-h, tile 186000,920000",
+   "env": {
+    "BOX": "186000,920000,206000,940000",
+    "HOURS": "36",
+    "STORM": "design50yr24h"
+   }
+  },
+  {
+   "name": "des1_50yr_186_926",
+   "storm": "design50yr24h",
+   "arm": "design",
+   "role": "Atlas 14 50-yr 24-h, tile 186000,926000",
+   "env": {
+    "BOX": "186000,926000,206000,946000",
+    "HOURS": "36",
+    "STORM": "design50yr24h"
+   }
+  },
+  {
+   "name": "des1_200yr_128_856",
+   "storm": "design200yr24h",
+   "arm": "design",
+   "role": "Atlas 14 200-yr 24-h, tile 128000,856000",
+   "env": {
+    "BOX": "128000,856000,148000,876000",
+    "HOURS": "36",
+    "STORM": "design200yr24h"
+   }
+  },
+  {
+   "name": "des1_200yr_128_872",
+   "storm": "design200yr24h",
+   "arm": "design",
+   "role": "Atlas 14 200-yr 24-h, tile 128000,872000",
+   "env": {
+    "BOX": "128000,872000,148000,892000",
+    "HOURS": "36",
+    "STORM": "design200yr24h"
+   }
+  },
+  {
+   "name": "des1_200yr_144_856",
+   "storm": "design200yr24h",
+   "arm": "design",
+   "role": "Atlas 14 200-yr 24-h, tile 144000,856000",
+   "env": {
+    "BOX": "144000,856000,164000,876000",
+    "HOURS": "36",
+    "STORM": "design200yr24h"
+   }
+  },
+  {
+   "name": "des1_200yr_144_872",
+   "storm": "design200yr24h",
+   "arm": "design",
+   "role": "Atlas 14 200-yr 24-h, tile 144000,872000",
+   "env": {
+    "BOX": "144000,872000,164000,892000",
+    "HOURS": "36",
+    "STORM": "design200yr24h"
+   }
+  },
+  {
+   "name": "des1_200yr_144_888",
+   "storm": "design200yr24h",
+   "arm": "design",
+   "role": "Atlas 14 200-yr 24-h, tile 144000,888000",
+   "env": {
+    "BOX": "144000,888000,164000,908000",
+    "HOURS": "36",
+    "STORM": "design200yr24h"
+   }
+  },
+  {
+   "name": "des1_200yr_144_904",
+   "storm": "design200yr24h",
+   "arm": "design",
+   "role": "Atlas 14 200-yr 24-h, tile 144000,904000",
+   "env": {
+    "BOX": "144000,904000,164000,924000",
+    "HOURS": "36",
+    "STORM": "design200yr24h"
+   }
+  },
+  {
+   "name": "des1_200yr_144_920",
+   "storm": "design200yr24h",
+   "arm": "design",
+   "role": "Atlas 14 200-yr 24-h, tile 144000,920000",
+   "env": {
+    "BOX": "144000,920000,164000,940000",
+    "HOURS": "36",
+    "STORM": "design200yr24h"
+   }
+  },
+  {
+   "name": "des1_200yr_144_926",
+   "storm": "design200yr24h",
+   "arm": "design",
+   "role": "Atlas 14 200-yr 24-h, tile 144000,926000",
+   "env": {
+    "BOX": "144000,926000,164000,946000",
+    "HOURS": "36",
+    "STORM": "design200yr24h"
+   }
+  },
+  {
+   "name": "des1_200yr_160_856",
+   "storm": "design200yr24h",
+   "arm": "design",
+   "role": "Atlas 14 200-yr 24-h, tile 160000,856000",
+   "env": {
+    "BOX": "160000,856000,180000,876000",
+    "HOURS": "36",
+    "STORM": "design200yr24h"
+   }
+  },
+  {
+   "name": "des1_200yr_160_872",
+   "storm": "design200yr24h",
+   "arm": "design",
+   "role": "Atlas 14 200-yr 24-h, tile 160000,872000",
+   "env": {
+    "BOX": "160000,872000,180000,892000",
+    "HOURS": "36",
+    "STORM": "design200yr24h"
+   }
+  },
+  {
+   "name": "des1_200yr_160_888",
+   "storm": "design200yr24h",
+   "arm": "design",
+   "role": "Atlas 14 200-yr 24-h, tile 160000,888000",
+   "env": {
+    "BOX": "160000,888000,180000,908000",
+    "HOURS": "36",
+    "STORM": "design200yr24h"
+   }
+  },
+  {
+   "name": "des1_200yr_160_904",
+   "storm": "design200yr24h",
+   "arm": "design",
+   "role": "Atlas 14 200-yr 24-h, tile 160000,904000",
+   "env": {
+    "BOX": "160000,904000,180000,924000",
+    "HOURS": "36",
+    "STORM": "design200yr24h"
+   }
+  },
+  {
+   "name": "des1_200yr_160_920",
+   "storm": "design200yr24h",
+   "arm": "design",
+   "role": "Atlas 14 200-yr 24-h, tile 160000,920000",
+   "env": {
+    "BOX": "160000,920000,180000,940000",
+    "HOURS": "36",
+    "STORM": "design200yr24h"
+   }
+  },
+  {
+   "name": "des1_200yr_160_926",
+   "storm": "design200yr24h",
+   "arm": "design",
+   "role": "Atlas 14 200-yr 24-h, tile 160000,926000",
+   "env": {
+    "BOX": "160000,926000,180000,946000",
+    "HOURS": "36",
+    "STORM": "design200yr24h"
+   }
+  },
+  {
+   "name": "des1_200yr_176_856",
+   "storm": "design200yr24h",
+   "arm": "design",
+   "role": "Atlas 14 200-yr 24-h, tile 176000,856000",
+   "env": {
+    "BOX": "176000,856000,196000,876000",
+    "HOURS": "36",
+    "STORM": "design200yr24h"
+   }
+  },
+  {
+   "name": "des1_200yr_176_872",
+   "storm": "design200yr24h",
+   "arm": "design",
+   "role": "Atlas 14 200-yr 24-h, tile 176000,872000",
+   "env": {
+    "BOX": "176000,872000,196000,892000",
+    "HOURS": "36",
+    "STORM": "design200yr24h"
+   }
+  },
+  {
+   "name": "des1_200yr_176_888",
+   "storm": "design200yr24h",
+   "arm": "design",
+   "role": "Atlas 14 200-yr 24-h, tile 176000,888000",
+   "env": {
+    "BOX": "176000,888000,196000,908000",
+    "HOURS": "36",
+    "STORM": "design200yr24h"
+   }
+  },
+  {
+   "name": "des1_200yr_176_904",
+   "storm": "design200yr24h",
+   "arm": "design",
+   "role": "Atlas 14 200-yr 24-h, tile 176000,904000",
+   "env": {
+    "BOX": "176000,904000,196000,924000",
+    "HOURS": "36",
+    "STORM": "design200yr24h"
+   }
+  },
+  {
+   "name": "des1_200yr_176_920",
+   "storm": "design200yr24h",
+   "arm": "design",
+   "role": "Atlas 14 200-yr 24-h, tile 176000,920000",
+   "env": {
+    "BOX": "176000,920000,196000,940000",
+    "HOURS": "36",
+    "STORM": "design200yr24h"
+   }
+  },
+  {
+   "name": "des1_200yr_176_926",
+   "storm": "design200yr24h",
+   "arm": "design",
+   "role": "Atlas 14 200-yr 24-h, tile 176000,926000",
+   "env": {
+    "BOX": "176000,926000,196000,946000",
+    "HOURS": "36",
+    "STORM": "design200yr24h"
+   }
+  },
+  {
+   "name": "des1_200yr_186_856",
+   "storm": "design200yr24h",
+   "arm": "design",
+   "role": "Atlas 14 200-yr 24-h, tile 186000,856000",
+   "env": {
+    "BOX": "186000,856000,206000,876000",
+    "HOURS": "36",
+    "STORM": "design200yr24h"
+   }
+  },
+  {
+   "name": "des1_200yr_186_872",
+   "storm": "design200yr24h",
+   "arm": "design",
+   "role": "Atlas 14 200-yr 24-h, tile 186000,872000",
+   "env": {
+    "BOX": "186000,872000,206000,892000",
+    "HOURS": "36",
+    "STORM": "design200yr24h"
+   }
+  },
+  {
+   "name": "des1_200yr_186_888",
+   "storm": "design200yr24h",
+   "arm": "design",
+   "role": "Atlas 14 200-yr 24-h, tile 186000,888000",
+   "env": {
+    "BOX": "186000,888000,206000,908000",
+    "HOURS": "36",
+    "STORM": "design200yr24h"
+   }
+  },
+  {
+   "name": "des1_200yr_186_904",
+   "storm": "design200yr24h",
+   "arm": "design",
+   "role": "Atlas 14 200-yr 24-h, tile 186000,904000",
+   "env": {
+    "BOX": "186000,904000,206000,924000",
+    "HOURS": "36",
+    "STORM": "design200yr24h"
+   }
+  },
+  {
+   "name": "des1_200yr_186_920",
+   "storm": "design200yr24h",
+   "arm": "design",
+   "role": "Atlas 14 200-yr 24-h, tile 186000,920000",
+   "env": {
+    "BOX": "186000,920000,206000,940000",
+    "HOURS": "36",
+    "STORM": "design200yr24h"
+   }
+  },
+  {
+   "name": "des1_200yr_186_926",
+   "storm": "design200yr24h",
+   "arm": "design",
+   "role": "Atlas 14 200-yr 24-h, tile 186000,926000",
+   "env": {
+    "BOX": "186000,926000,206000,946000",
+    "HOURS": "36",
+    "STORM": "design200yr24h"
+   }
+  },
+  {
+   "name": "des1_500yr_128_856",
+   "storm": "design500yr24h",
+   "arm": "design",
+   "role": "Atlas 14 500-yr 24-h, tile 128000,856000",
+   "env": {
+    "BOX": "128000,856000,148000,876000",
+    "HOURS": "36",
+    "STORM": "design500yr24h"
+   }
+  },
+  {
+   "name": "des1_500yr_128_872",
+   "storm": "design500yr24h",
+   "arm": "design",
+   "role": "Atlas 14 500-yr 24-h, tile 128000,872000",
+   "env": {
+    "BOX": "128000,872000,148000,892000",
+    "HOURS": "36",
+    "STORM": "design500yr24h"
+   }
+  },
+  {
+   "name": "des1_500yr_144_856",
+   "storm": "design500yr24h",
+   "arm": "design",
+   "role": "Atlas 14 500-yr 24-h, tile 144000,856000",
+   "env": {
+    "BOX": "144000,856000,164000,876000",
+    "HOURS": "36",
+    "STORM": "design500yr24h"
+   }
+  },
+  {
+   "name": "des1_500yr_144_872",
+   "storm": "design500yr24h",
+   "arm": "design",
+   "role": "Atlas 14 500-yr 24-h, tile 144000,872000",
+   "env": {
+    "BOX": "144000,872000,164000,892000",
+    "HOURS": "36",
+    "STORM": "design500yr24h"
+   }
+  },
+  {
+   "name": "des1_500yr_144_888",
+   "storm": "design500yr24h",
+   "arm": "design",
+   "role": "Atlas 14 500-yr 24-h, tile 144000,888000",
+   "env": {
+    "BOX": "144000,888000,164000,908000",
+    "HOURS": "36",
+    "STORM": "design500yr24h"
+   }
+  },
+  {
+   "name": "des1_500yr_144_904",
+   "storm": "design500yr24h",
+   "arm": "design",
+   "role": "Atlas 14 500-yr 24-h, tile 144000,904000",
+   "env": {
+    "BOX": "144000,904000,164000,924000",
+    "HOURS": "36",
+    "STORM": "design500yr24h"
+   }
+  },
+  {
+   "name": "des1_500yr_144_920",
+   "storm": "design500yr24h",
+   "arm": "design",
+   "role": "Atlas 14 500-yr 24-h, tile 144000,920000",
+   "env": {
+    "BOX": "144000,920000,164000,940000",
+    "HOURS": "36",
+    "STORM": "design500yr24h"
+   }
+  },
+  {
+   "name": "des1_500yr_144_926",
+   "storm": "design500yr24h",
+   "arm": "design",
+   "role": "Atlas 14 500-yr 24-h, tile 144000,926000",
+   "env": {
+    "BOX": "144000,926000,164000,946000",
+    "HOURS": "36",
+    "STORM": "design500yr24h"
+   }
+  },
+  {
+   "name": "des1_500yr_160_856",
+   "storm": "design500yr24h",
+   "arm": "design",
+   "role": "Atlas 14 500-yr 24-h, tile 160000,856000",
+   "env": {
+    "BOX": "160000,856000,180000,876000",
+    "HOURS": "36",
+    "STORM": "design500yr24h"
+   }
+  },
+  {
+   "name": "des1_500yr_160_872",
+   "storm": "design500yr24h",
+   "arm": "design",
+   "role": "Atlas 14 500-yr 24-h, tile 160000,872000",
+   "env": {
+    "BOX": "160000,872000,180000,892000",
+    "HOURS": "36",
+    "STORM": "design500yr24h"
+   }
+  },
+  {
+   "name": "des1_500yr_160_888",
+   "storm": "design500yr24h",
+   "arm": "design",
+   "role": "Atlas 14 500-yr 24-h, tile 160000,888000",
+   "env": {
+    "BOX": "160000,888000,180000,908000",
+    "HOURS": "36",
+    "STORM": "design500yr24h"
+   }
+  },
+  {
+   "name": "des1_500yr_160_904",
+   "storm": "design500yr24h",
+   "arm": "design",
+   "role": "Atlas 14 500-yr 24-h, tile 160000,904000",
+   "env": {
+    "BOX": "160000,904000,180000,924000",
+    "HOURS": "36",
+    "STORM": "design500yr24h"
+   }
+  },
+  {
+   "name": "des1_500yr_160_920",
+   "storm": "design500yr24h",
+   "arm": "design",
+   "role": "Atlas 14 500-yr 24-h, tile 160000,920000",
+   "env": {
+    "BOX": "160000,920000,180000,940000",
+    "HOURS": "36",
+    "STORM": "design500yr24h"
+   }
+  },
+  {
+   "name": "des1_500yr_160_926",
+   "storm": "design500yr24h",
+   "arm": "design",
+   "role": "Atlas 14 500-yr 24-h, tile 160000,926000",
+   "env": {
+    "BOX": "160000,926000,180000,946000",
+    "HOURS": "36",
+    "STORM": "design500yr24h"
+   }
+  },
+  {
+   "name": "des1_500yr_176_856",
+   "storm": "design500yr24h",
+   "arm": "design",
+   "role": "Atlas 14 500-yr 24-h, tile 176000,856000",
+   "env": {
+    "BOX": "176000,856000,196000,876000",
+    "HOURS": "36",
+    "STORM": "design500yr24h"
+   }
+  },
+  {
+   "name": "des1_500yr_176_872",
+   "storm": "design500yr24h",
+   "arm": "design",
+   "role": "Atlas 14 500-yr 24-h, tile 176000,872000",
+   "env": {
+    "BOX": "176000,872000,196000,892000",
+    "HOURS": "36",
+    "STORM": "design500yr24h"
+   }
+  },
+  {
+   "name": "des1_500yr_176_888",
+   "storm": "design500yr24h",
+   "arm": "design",
+   "role": "Atlas 14 500-yr 24-h, tile 176000,888000",
+   "env": {
+    "BOX": "176000,888000,196000,908000",
+    "HOURS": "36",
+    "STORM": "design500yr24h"
+   }
+  },
+  {
+   "name": "des1_500yr_176_904",
+   "storm": "design500yr24h",
+   "arm": "design",
+   "role": "Atlas 14 500-yr 24-h, tile 176000,904000",
+   "env": {
+    "BOX": "176000,904000,196000,924000",
+    "HOURS": "36",
+    "STORM": "design500yr24h"
+   }
+  },
+  {
+   "name": "des1_500yr_176_920",
+   "storm": "design500yr24h",
+   "arm": "design",
+   "role": "Atlas 14 500-yr 24-h, tile 176000,920000",
+   "env": {
+    "BOX": "176000,920000,196000,940000",
+    "HOURS": "36",
+    "STORM": "design500yr24h"
+   }
+  },
+  {
+   "name": "des1_500yr_176_926",
+   "storm": "design500yr24h",
+   "arm": "design",
+   "role": "Atlas 14 500-yr 24-h, tile 176000,926000",
+   "env": {
+    "BOX": "176000,926000,196000,946000",
+    "HOURS": "36",
+    "STORM": "design500yr24h"
+   }
+  },
+  {
+   "name": "des1_500yr_186_856",
+   "storm": "design500yr24h",
+   "arm": "design",
+   "role": "Atlas 14 500-yr 24-h, tile 186000,856000",
+   "env": {
+    "BOX": "186000,856000,206000,876000",
+    "HOURS": "36",
+    "STORM": "design500yr24h"
+   }
+  },
+  {
+   "name": "des1_500yr_186_872",
+   "storm": "design500yr24h",
+   "arm": "design",
+   "role": "Atlas 14 500-yr 24-h, tile 186000,872000",
+   "env": {
+    "BOX": "186000,872000,206000,892000",
+    "HOURS": "36",
+    "STORM": "design500yr24h"
+   }
+  },
+  {
+   "name": "des1_500yr_186_888",
+   "storm": "design500yr24h",
+   "arm": "design",
+   "role": "Atlas 14 500-yr 24-h, tile 186000,888000",
+   "env": {
+    "BOX": "186000,888000,206000,908000",
+    "HOURS": "36",
+    "STORM": "design500yr24h"
+   }
+  },
+  {
+   "name": "des1_500yr_186_904",
+   "storm": "design500yr24h",
+   "arm": "design",
+   "role": "Atlas 14 500-yr 24-h, tile 186000,904000",
+   "env": {
+    "BOX": "186000,904000,206000,924000",
+    "HOURS": "36",
+    "STORM": "design500yr24h"
+   }
+  },
+  {
+   "name": "des1_500yr_186_920",
+   "storm": "design500yr24h",
+   "arm": "design",
+   "role": "Atlas 14 500-yr 24-h, tile 186000,920000",
+   "env": {
+    "BOX": "186000,920000,206000,940000",
+    "HOURS": "36",
+    "STORM": "design500yr24h"
+   }
+  },
+  {
+   "name": "des1_500yr_186_926",
+   "storm": "design500yr24h",
+   "arm": "design",
+   "role": "Atlas 14 500-yr 24-h, tile 186000,926000",
+   "env": {
+    "BOX": "186000,926000,206000,946000",
+    "HOURS": "36",
+    "STORM": "design500yr24h"
+   }
+  }
+ ]
+}

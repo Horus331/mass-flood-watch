@@ -2,12 +2,14 @@
 4 km (box EPSG:26986 128000,856000 - 206000,946000), tiles touching no District 3 town dropped, each run for the 10-year and 100-year
 24-hour storm at the deployed settings (the open-storm common block) with LF_PHASE off (a design storm has no temperatures).
 
-    python proto/design_plan.py      -> proto/turing/plans/design_v1.json
+    python proto/design_plan.py            -> proto/turing/plans/design_v1.json   (10 and 100 years)
+    python proto/design_plan.py --ladder   -> proto/turing/plans/design_v2.json   (2, 25, 50, 200, 500 years; docs/proto/design/PREREG_LADDER1.md)
 """
 import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 XS = [128000, 144000, 160000, 176000, 186000]; YS = [856000, 872000, 888000, 904000, 920000, 926000]; W = 20000
 TS = [10, 100]
+TS_LADDER = [2, 25, 50, 200, 500]
 
 
 def tiles():
@@ -28,14 +30,16 @@ def tiles():
 def main():
     base = json.load(open(os.path.join(ROOT, 'proto', 'turing', 'plans', 'open_base_v1.json')))
     common = dict(base['common']); common['LF_PHASE'] = '0'
+    ladder = '--ladder' in sys.argv; pid = 'design_v2' if ladder else 'design_v1'
     T = tiles(); tasks = []
-    for t in TS:
+    for t in (TS_LADDER if ladder else TS):
         for x, y in T:
             tasks.append(dict(name=f'des1_{t}yr_{x // 1000}_{y // 1000}', storm=f'design{t}yr24h', arm='design', role=f'Atlas 14 {t}-yr 24-h, tile {x},{y}',
                               env=dict(BOX=f'{x},{y},{x + W},{y + W}', HOURS='36', STORM=f'design{t}yr24h')))
-    plan = dict(id='design_v1', about='Atlas 14 10-year and 100-year 24-hour design storms over District 3 tiles (docs/proto/design/PREREG_DESIGN1.md)',
-                results_root='design_v1', dest='docs/proto/design/design_v1', common=common, tasks=tasks)
-    json.dump(plan, open(os.path.join(ROOT, 'proto', 'turing', 'plans', 'design_v1.json'), 'w'), indent=1)
+    about = ('Atlas 14 2/25/50/200/500-year 24-hour design storms over District 3 tiles (docs/proto/design/PREREG_LADDER1.md)' if ladder else
+             'Atlas 14 10-year and 100-year 24-hour design storms over District 3 tiles (docs/proto/design/PREREG_DESIGN1.md)')
+    plan = dict(id=pid, about=about, results_root=pid, dest=f'docs/proto/design/{pid}', common=common, tasks=tasks)
+    json.dump(plan, open(os.path.join(ROOT, 'proto', 'turing', 'plans', f'{pid}.json'), 'w'), indent=1)
     print(len(T), 'tiles,', len(tasks), 'tasks')
 
 
