@@ -1,0 +1,87 @@
+{
+ "run": "mar2010b_proto_hwm1_mar2010b_200_876",
+ "gauges": [
+  {
+   "site": "01103280",
+   "name": "CHARLES RIVER AT MEDWAY, MA",
+   "drain_km2": 170.2,
+   "obs_rise_m": 1.49,
+   "model_rise_m": 0.0,
+   "rise_error_m": -1.49,
+   "obs_peak_utc": "2010-03-31T12:45Z",
+   "model_peak_utc": "2010-03-28T12:30Z",
+   "timing_error_h": -72.2,
+   "obs_peak_q_m3s": 51.5,
+   "obs_peak_wse_m": 55.33,
+   "model_peak_wse_m": 39.07,
+   "wse_error_m": -16.26,
+   "gap_flag": false,
+   "obs_gaps": [],
+   "obs_peak_interval_utc": [
+    "2010-03-31T12:45Z",
+    "2010-03-31T12:45Z"
+   ],
+   "peak_timing_error_interval_h": -72.25,
+   "peak_timing_error_range_h": [
+    -72.25,
+    -72.25
+   ],
+   "obs_rise50_utc": "2010-03-30T10:14Z",
+   "model_rise50_utc": null,
+   "rise50_error_h": null,
+   "rise50_in_gap": false,
+   "obs_centroid_utc": "2010-03-31T23:48Z",
+   "model_centroid_utc": null,
+   "centroid_error_h": null,
+   "centroid_gap_h": 0.0,
+   "timing_error_robust_h": -72.25,
+   "timing_metric": "peak_interval"
+  },
+  {
+   "site": "01103500",
+   "name": "CHARLES RIVER AT DOVER, MA",
+   "drain_km2": 474.0,
+   "obs_rise_m": 0.83,
+   "model_rise_m": 0.0,
+   "rise_error_m": -0.83,
+   "obs_peak_utc": "2010-04-02T23:15Z",
+   "model_peak_utc": "2010-03-28T12:00Z",
+   "timing_error_h": -131.2,
+   "obs_peak_q_m3s": 79.0,
+   "obs_peak_wse_m": 29.57,
+   "model_peak_wse_m": 30.65,
+   "wse_error_m": 1.07,
+   "gap_flag": false,
+   "obs_gaps": [],
+   "obs_peak_interval_utc": [
+    "2010-04-02T23:15Z",
+    "2010-04-02T23:15Z"
+   ],
+   "peak_timing_error_interval_h": -131.25,
+   "peak_timing_error_range_h": [
+    -131.25,
+    -131.25
+   ],
+   "obs_rise50_utc": "2010-03-30T21:30Z",
+   "model_rise50_utc": null,
+   "rise50_error_h": null,
+   "rise50_in_gap": false,
+   "obs_centroid_utc": "2010-04-01T11:13Z",
+   "model_centroid_utc": null,
+   "centroid_error_h": null,
+   "centroid_gap_h": 0.0,
+   "timing_error_robust_h": -131.25,
+   "timing_metric": "peak_interval"
+  }
+ ],
+ "mean_abs_rise_error_m": 1.16,
+ "mean_rise_bias_m": -1.16,
+ "mean_abs_timing_error_h": 101.8,
+ "mean_abs_peak_timing_error_h": 101.7,
+ "mean_abs_peak_timing_error_interval_h": 101.8,
+ "mean_abs_rise50_error_h": null,
+ "mean_abs_centroid_error_h": null,
+ "gauges_gap_flagged": 0,
+ "timing_note": "mean_abs_timing_error_h = mean |timing_error_robust_h| (rising-limb 50 % time; peak interval when no crossing); raw peak-time mean in mean_abs_peak_timing_error_h (until 22 Oct 2026 mean_abs_timing_error_h held that)",
+ "mean_abs_wse_error_m": 8.67
+}

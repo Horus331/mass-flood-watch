@@ -1,0 +1,93 @@
+{
+ "run": "mar2010a_proto_hwm1_mar2010a_174_904",
+ "gauges": [
+  {
+   "site": "01094500",
+   "name": "NORTH NASHUA RIVER NEAR LEOMINSTER, MA",
+   "drain_km2": 284.9,
+   "obs_rise_m": 2.65,
+   "model_rise_m": 0.84,
+   "rise_error_m": -1.81,
+   "obs_peak_utc": "2010-03-15T18:30Z",
+   "model_peak_utc": "2010-03-14T19:00Z",
+   "timing_error_h": -23.5,
+   "obs_peak_q_m3s": 152.6,
+   "obs_peak_wse_m": 83.52,
+   "model_peak_wse_m": 80.7,
+   "wse_error_m": -2.83,
+   "gap_flag": false,
+   "obs_gaps": [
+    {
+     "start_utc": "2010-03-15T13:00Z",
+     "end_utc": "2010-03-15T14:45Z",
+     "hours": 1.75
+    }
+   ],
+   "obs_peak_interval_utc": [
+    "2010-03-15T18:30Z",
+    "2010-03-15T18:30Z"
+   ],
+   "peak_timing_error_interval_h": -23.5,
+   "peak_timing_error_range_h": [
+    -23.5,
+    -23.5
+   ],
+   "obs_rise50_utc": "2010-03-14T10:49Z",
+   "model_rise50_utc": "2010-03-14T15:34Z",
+   "rise50_error_h": 4.75,
+   "rise50_in_gap": false,
+   "obs_centroid_utc": "2010-03-16T01:31Z",
+   "model_centroid_utc": "2010-03-14T15:03Z",
+   "centroid_error_h": -34.47,
+   "centroid_gap_h": 48.5,
+   "timing_error_robust_h": 4.75,
+   "timing_metric": "rise50"
+  },
+  {
+   "site": "01095220",
+   "name": "STILLWATER RIVER NEAR STERLING, MA",
+   "drain_km2": 75.4,
+   "obs_rise_m": 0.94,
+   "model_rise_m": 0.14,
+   "rise_error_m": -0.8,
+   "obs_peak_utc": "2010-03-14T20:00Z",
+   "model_peak_utc": "2010-03-12T13:00Z",
+   "timing_error_h": -55.0,
+   "obs_peak_q_m3s": 46.2,
+   "obs_peak_wse_m": 123.55,
+   "model_peak_wse_m": 122.26,
+   "wse_error_m": -1.29,
+   "gap_flag": false,
+   "obs_gaps": [],
+   "obs_peak_interval_utc": [
+    "2010-03-14T20:00Z",
+    "2010-03-14T20:00Z"
+   ],
+   "peak_timing_error_interval_h": -55.0,
+   "peak_timing_error_range_h": [
+    -55.0,
+    -55.0
+   ],
+   "obs_rise50_utc": "2010-03-14T10:48Z",
+   "model_rise50_utc": "2010-03-12T12:16Z",
+   "rise50_error_h": -46.54,
+   "rise50_in_gap": false,
+   "obs_centroid_utc": "2010-03-15T22:15Z",
+   "model_centroid_utc": "2010-03-13T08:48Z",
+   "centroid_error_h": -61.45,
+   "centroid_gap_h": 0.0,
+   "timing_error_robust_h": -46.54,
+   "timing_metric": "rise50"
+  }
+ ],
+ "mean_abs_rise_error_m": 1.31,
+ "mean_rise_bias_m": -1.31,
+ "mean_abs_timing_error_h": 25.6,
+ "mean_abs_peak_timing_error_h": 39.2,
+ "mean_abs_peak_timing_error_interval_h": 39.2,
+ "mean_abs_rise50_error_h": 25.6,
+ "mean_abs_centroid_error_h": 48.0,
+ "gauges_gap_flagged": 0,
+ "timing_note": "mean_abs_timing_error_h = mean |timing_error_robust_h| (rising-limb 50 % time; peak interval when no crossing); raw peak-time mean in mean_abs_peak_timing_error_h (until 22 Oct 2026 mean_abs_timing_error_h held that)",
+ "mean_abs_wse_error_m": 2.06
+}

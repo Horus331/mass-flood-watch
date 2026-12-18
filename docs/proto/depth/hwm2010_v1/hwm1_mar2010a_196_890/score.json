@@ -1,0 +1,87 @@
+{
+ "run": "mar2010a_proto_hwm1_mar2010a_196_890",
+ "gauges": [
+  {
+   "site": "01097000",
+   "name": "ASSABET RIVER AT MAYNARD, MA",
+   "drain_km2": 300.4,
+   "obs_rise_m": 1.18,
+   "model_rise_m": 0.01,
+   "rise_error_m": -1.17,
+   "obs_peak_utc": "2010-03-16T04:45Z",
+   "model_peak_utc": "2010-03-12T12:30Z",
+   "timing_error_h": -88.2,
+   "obs_peak_q_m3s": 71.6,
+   "obs_peak_wse_m": 46.67,
+   "model_peak_wse_m": 43.36,
+   "wse_error_m": -3.31,
+   "gap_flag": false,
+   "obs_gaps": [],
+   "obs_peak_interval_utc": [
+    "2010-03-16T04:45Z",
+    "2010-03-16T04:45Z"
+   ],
+   "peak_timing_error_interval_h": -88.25,
+   "peak_timing_error_range_h": [
+    -88.25,
+    -88.25
+   ],
+   "obs_rise50_utc": "2010-03-14T18:15Z",
+   "model_rise50_utc": "2010-03-12T12:15Z",
+   "rise50_error_h": -54.0,
+   "rise50_in_gap": false,
+   "obs_centroid_utc": "2010-03-16T07:58Z",
+   "model_centroid_utc": "2010-03-12T12:30Z",
+   "centroid_error_h": -91.48,
+   "centroid_gap_h": 0.0,
+   "timing_error_robust_h": -54.0,
+   "timing_metric": "rise50"
+  },
+  {
+   "site": "01098530",
+   "name": "SUDBURY RIVER AT SAXONVILLE, MA",
+   "drain_km2": 274.5,
+   "obs_rise_m": 1.72,
+   "model_rise_m": 0.54,
+   "rise_error_m": -1.18,
+   "obs_peak_utc": "2010-03-16T04:15Z",
+   "model_peak_utc": "2010-03-14T22:30Z",
+   "timing_error_h": -29.8,
+   "obs_peak_q_m3s": 56.4,
+   "obs_peak_wse_m": 37.39,
+   "model_peak_wse_m": 35.17,
+   "wse_error_m": -2.22,
+   "gap_flag": false,
+   "obs_gaps": [],
+   "obs_peak_interval_utc": [
+    "2010-03-16T04:15Z",
+    "2010-03-16T04:15Z"
+   ],
+   "peak_timing_error_interval_h": -29.75,
+   "peak_timing_error_range_h": [
+    -29.75,
+    -29.75
+   ],
+   "obs_rise50_utc": "2010-03-14T10:56Z",
+   "model_rise50_utc": "2010-03-12T12:28Z",
+   "rise50_error_h": -46.46,
+   "rise50_in_gap": false,
+   "obs_centroid_utc": "2010-03-16T05:20Z",
+   "model_centroid_utc": "2010-03-14T21:02Z",
+   "centroid_error_h": -32.31,
+   "centroid_gap_h": 0.0,
+   "timing_error_robust_h": -46.46,
+   "timing_metric": "rise50"
+  }
+ ],
+ "mean_abs_rise_error_m": 1.17,
+ "mean_rise_bias_m": -1.17,
+ "mean_abs_timing_error_h": 50.2,
+ "mean_abs_peak_timing_error_h": 59.0,
+ "mean_abs_peak_timing_error_interval_h": 59.0,
+ "mean_abs_rise50_error_h": 50.2,
+ "mean_abs_centroid_error_h": 61.9,
+ "gauges_gap_flagged": 0,
+ "timing_note": "mean_abs_timing_error_h = mean |timing_error_robust_h| (rising-limb 50 % time; peak interval when no crossing); raw peak-time mean in mean_abs_peak_timing_error_h (until 22 Oct 2026 mean_abs_timing_error_h held that)",
+ "mean_abs_wse_error_m": 2.77
+}
