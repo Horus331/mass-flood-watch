@@ -509,6 +509,19 @@
     "time",
     "mem"
    ]
+  },
+  "segpd_dump": {
+   "script": "proto/turing/segpd_dump.slurm",
+   "env": [
+    "PLAN"
+   ],
+   "required": [
+    "PLAN"
+   ],
+   "sbatch": [
+    "partition",
+    "time"
+   ]
   }
  },
  "retired": {
