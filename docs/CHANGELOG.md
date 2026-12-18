@@ -3,6 +3,8 @@
 Newest first. Model changes, live-system changes and evaluation results that change what the site says.
 
 ## 2026-12-18
+- Green-Ampt soak-in GA2 result (docs/proto/runoff/ga2_eval.md): cut-off p_close >= 0.991 set on the 2 practice storms (118 flags vs 120 deployed). On the 23 held-out storms: 3% rate 29.6% (29/98) vs 23.5% deployed; with written records 34.1% (42/123) vs 26.8% (33/123); red-line hits 8 vs 6; roads flagged 0.20% vs 0.19%; no storm loses more than 1 site. Check 2 fails: 269 red-line flags vs cap 256 (1.05 x 244), though lift is 14.7 vs 10.1. Verdict per PREREG_GA2: not adopted, no shadow run. Deployed model unchanged; headline stays 26.8%.
+- Dec 14-15 forward test, check 6: top 3% list written (docs/proto/archive/20261214_arc20261214/forecast/top3pct.csv, 316 roads = 0.70%; proto/top3pct_csv.py). No located official report yet, so no rate. RESULT_PRELIM updated.
 - Open storms, Amendment 2 (docs/proto/events_open/PREREG_OPEN1.md): new 48 h rain windows found for the 7 storms whose first run had no rain (proto/events_open_a2.py; docs/proto/events_open/a2_windows*.json). All 7 have at least 10 mm District-max rain in the block, so none is dropped. They rerun on Turing as storms <id>w2 (plan proto/turing/plans/open_a2_v1.json, same labels and boxes, deployed settings) and are reported apart. No model change; the 3% headline is not touched.
 
 - Green-Ampt soak-in, step GA2 started (docs/proto/runoff/PREREG_GA2.md). New Turing job `ga2_cutoff` (proto/runoff/ga2_cutoff.py) reads

@@ -19,11 +19,11 @@ counts only, no skill claim.
 | 1. Dry-storm false alarms | Does not apply: largest 24 h radar total over 14 Dec 12Z - 16 Dec 06Z is 39.5 mm (24 h ending 15 Dec 20Z), above 25 mm. Storm total 14 Dec 12Z - 17 Dec 00Z: District max 67.8 mm (Bellingham), mean 43.4 mm. |
 | 2. Reports (LSR, Storm Events, MassDOT) | MassDOT events log: no flood event 14-17 Dec (bridge lifts only). LSR and Storm Events: pending (`archive_followup.yml` collects them; this session cannot reach IEM). |
 | 3. Gauges (rise >= 0.3 m, from the 14 Dec 22Z stage) | Observed side only, and not final: many rivers were still rising at 17 Dec 06-07Z after the 16 Dec rain. Largest so far: North Nashua near Leominster +0.92 m, Millers at Athol +0.62 m, Blackstone at Woonsocket +0.60 m, Quinapoxet near Holden +0.57 m, Blackstone at Uxbridge (Rt 122) +0.55 m. East Pepperell tagged regulated. Modelled rises of the issue run and bands I / III: pending. No gauge reached action stage. |
-| 6. Ranking (top 3 %) | Pending: `top3pct.csv` was never written, because the Turing queue was stopped when it was due. It needs one collect job on the frozen 13 Dec 06Z District run. |
+| 6. Ranking (top 3 %) | List written 18 Dec (`docs/proto/archive/20261214_arc20261214/forecast/top3pct.csv`, run `fcd3_forecast_d3_2026121306`, commit daaa1c42, readout `docs/proto/turing/top3pct2_2026121306/top3pct.json`). Budget 3 % of 45,099 District road segments = 1,353; only 316 segments had a positive score (rise after the onset frame), so the list holds 316 (0.70 % of roads). Located reports from check 2 sources: 0 so far, so no rate yet. The 5 SeeClickFix reports (descriptive only) lie 926 m to 2,946 m from the nearest listed segment: none within 30 m. |
 | 10. Windows | Issue cycle valid 14 Dec 12Z - 16 Dec 12Z. |
 | 11. Storm period | Last hour over 2 mm ended 16 Dec 22Z; the fixed cap (16 Dec 12Z) bites first, so reports after 16 Dec 12Z are listed apart, unscored. |
 | 12. East Park Terrace (24147) | No report of any source within 150 m. Flagged likely at 14 Dec 00Z, 06Z and 18Z (not in the issue cycle): a false alarm again, descriptive. |
-| 13. CRITICAL.csv | No report of any source within 30 m of any (a) model or (b) MassDOT repeat site. (c) waits for check 6. |
+| 13. CRITICAL.csv | No report of any source within 30 m of any (a) model or (b) MassDOT repeat site. (c) top 3 % list: no report of any source within 30 m (nearest 926 m). |
 
 ## SeeClickFix (not a check 2 source; descriptive only)
 
@@ -46,7 +46,7 @@ all Framingham) / 1. Several District-run flags are start-up water (BACKLOG: LF_
 ## Pending (final result)
 
 1. LSR / Storm Events labels from `archive_followup.yml` (evidence window now ends 16 Dec 22Z, so due after ~17 Dec 22Z).
-2. Check 6 / 13(c): one Turing collect job writing top3pct.csv from the frozen 13 Dec 06Z District run.
+2. Check 6 / 13(c): list written 18 Dec; scoring waits for located LSR / Storm Events reports (check 2).
 3. Check 3 modelled rises (issue run, bands I / III); observed rises re-read once rivers fall.
 4. Check 8 per-member maxima from kofn_meta.json.
 
