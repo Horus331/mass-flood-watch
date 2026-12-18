@@ -1,0 +1,25 @@
+name: Open storms Amendment 2 windows (proto/events_open_a2.py; IEM mirror for storms before Oct 2020)
+on:
+  workflow_dispatch:
+    inputs:
+      storms:
+        description: 'space-separated storm ids'
+        required: true
+        default: 'ev20200607'
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy scipy requests pygrib matplotlib
+      - run: python proto/events_open_a2.py selftest
+      - run: python proto/events_open_a2.py windows --only ${{ inputs.storms }} --out docs/proto/events_open/a2_windows_actions.json 2>&1 | tail -60
+      - name: commit
+        if: always()
+        run: |
+          git config user.name 'github-actions'; git config user.email 'actions@github.com'
+          git add docs/proto/events_open/a2_windows_actions.json; git commit -qm "Amendment 2 windows: ${{ inputs.storms }}" || exit 0
+          for i in 1 2 3 4 5 6 7 8; do git pull --rebase -q && git push -q && break; sleep $((RANDOM % 30 + 5)); done
