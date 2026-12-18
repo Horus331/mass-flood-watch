@@ -50248,6 +50248,52 @@
     "partition": "long",
     "time": "08:00:00"
    }
+  },
+  {
+   "id": "design_smoke",
+   "kind": "design_storm",
+   "env": {
+    "PLAN": "proto/turing/plans/design_v1.json",
+    "PIN": "54205386a2ab95b60541194ee872ce97b9d9cb3f"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-0"
+   }
+  },
+  {
+   "id": "design_runs",
+   "kind": "design_storm",
+   "env": {
+    "PLAN": "proto/turing/plans/design_v1.json",
+    "PIN": "54205386a2ab95b60541194ee872ce97b9d9cb3f"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "1-51%10"
+   },
+   "after": [
+    "design_smoke"
+   ]
+  },
+  {
+   "id": "design_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/design_v1.json",
+    "WAIT_H": "20"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "22:00:00"
+   },
+   "after": [
+    "design_smoke"
+   ]
   }
  ],
  "cancel": [
