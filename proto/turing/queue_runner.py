@@ -231,7 +231,8 @@ def tick(qdir, dry=False, kinds_path=None, jobs_path=None, state_path=None):
             if part in full or qn[part] + k > Q_CAP:     # keep headroom under the per-user cap (see Q_CAP)
                 St[rid] = dict(status='deferred', kind=req['kind'], at=now(), tries=(St.get(rid) or {}).get('tries', 0) + 1,
                                error=f'{part}: {qn[part]} tasks queued, {k} more would pass {Q_CAP}: waiting')
-                full.add(part); log('deferred (headroom)', rid, part, qn[part], k); continue   # 14 Dec: a full long partition no longer holds back short jobs
+                if qn[part] >= Q_CAP: full.add(part)   # 18 Dec: a big array that does not fit no longer holds back a 1-2 task smoke job behind it
+                log('deferred (headroom)', rid, part, qn[part], k); continue   # 14 Dec: a full long partition no longer holds back short jobs
             rc, out, err = sh(argv, env=env)
             jid = out.split(';')[0] if rc == 0 else None
             if not jid and 'QOSMaxSubmitJobPerUserLimit' in (err or out):     # the cluster's cap on submitted jobs per user: not a failure,
