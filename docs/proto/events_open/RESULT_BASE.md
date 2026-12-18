@@ -5,7 +5,7 @@ Nothing is tuned on these numbers. Changes under 5 points are possible noise.
 
 ## base_v1: first runs (Amendment 1: 69 storms from Oct 2014)
 
-- 62 storms with a score (collected 2026-12-18T10:49Z).
+- 62 storms with a score (collected 2026-12-18T14:22Z).
 - Official: 40 sites; red-line 2/40 = 5.0%; 3 % rate 11/40 = 27.5%.
 - Crowd: 195 sites; red-line 0/195 = 0.0%; 3 % rate 17/195 = 8.5%.
 - Red-line flags 130 of 291105 segments in the boxes (0.04%).
@@ -75,5 +75,19 @@ Nothing is tuned on these numbers. Changes under 5 points are possible noise.
 | ev20261130 | 0 | 4 / 0 / 2 | 0 / 0 / 0 |
 | ev20261207 | 0 | 4 / 0 / 0 | 0 / 0 / 0 |
 
-## a2_v1: not collected yet
+## a2_v1: Amendment 2 reruns (re-set windows)
+
+- 6 storms with a score (collected 2026-12-18T16:29Z).
+- Official: 0 sites; red-line 0/0 = 0.0%; 3 % rate 0/0 = 0.0%.
+- Crowd: 16 sites; red-line 0/16 = 0.0%; 3 % rate 0/16 = 0.0%.
+- Red-line flags 4 of 21337 segments in the boxes (0.02%).
+
+| storm | flags | official sites / red-line / 3 % | crowd sites / red-line / 3 % |
+|---|---|---|---|
+| ev20200607w2 | 0 | 0 / 0 / 0 | 3 / 0 / 0 |
+| ev20210731w2 | 0 | 0 / 0 / 0 | 2 / 0 / 0 |
+| ev20230920w2 | 1 | 0 / 0 / 0 | 6 / 0 / 0 |
+| ev20240111w2 | 3 | 0 / 0 / 0 | 1 / 0 / 0 |
+| ev20241219w2 | 0 | 0 / 0 / 0 | 1 / 0 / 0 |
+| ev20260809w2 | 0 | 0 / 0 / 0 | 3 / 0 / 0 |
 
