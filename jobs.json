@@ -50089,6 +50089,30 @@
     "partition": "short",
     "time": "00:30:00"
    }
+  },
+  {
+   "id": "ga2_cutoff",
+   "kind": "ga2_cutoff",
+   "env": {},
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00"
+   }
+  },
+  {
+   "id": "ga2_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/ga_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "ga2_cutoff"
+   ]
   }
  ],
  "cancel": [
