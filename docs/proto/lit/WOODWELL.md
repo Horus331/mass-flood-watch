@@ -29,3 +29,16 @@ any of them is in MFW's top 3 % for:
 - (b) the 100-year, 24-hour design storm (`design_v1`, the run closest in kind to Woodwell's).
 Also list MFW's top-10 Leominster segments in each run that sit near none of Woodwell's places. Report agreements and differences in a
 table; nothing in MFW changes because of it.
+
+## Where each place is, for the comparison (fixed 18 Dec 2026, before reading any MFW output for Leominster)
+
+Places are found from road names in the MFW road graph and from the stream crossings list (`docs/network/crossings_all_v2.json`);
+"near" means a road point within 150 m.
+1. Monoosnoc Brook below Rockwell Pond: main-stem Monoosnoc Brook crossings (not tributaries) east of the pond, whose position is
+   42.5272051, -71.7682881 (USGS GNIS via geo.mytopo.com).
+2 and 3. Commercial Road (Whitney Field Mall): every Commercial Road segment.
+4. Central Street (Route 12) between Mechanic Street and the Leominster Connector: Route 12 segments inside the box spanned by the
+   points where Mechanic Street and the Leominster Connector come nearest to Route 12, widened by 150 m.
+5. Route 2 and Route 12: the centre of the ramps named "Rt 12 ... Rt 2".
+6. Route 2 just south of the airport: Route 2 segments within 1.5 km of Fitchburg Municipal Airport, 42.55417, -71.75889 (Wikipedia).
+Top 3 % = the run's own top 3 % of all its road segments, as in the headline.
