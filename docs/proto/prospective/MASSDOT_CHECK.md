@@ -11,6 +11,7 @@ Reporting only (rules `MASSDOT_EVENTS_PREREG.md`, frozen in e82b274fb before any
 | arc20261126 | 2026-11-26T17:00Z – 2026-11-27T21:00Z | 0 (0 / 0 / 0) | 0 | - | - | - | - | no class-F events in the window |
 | arc20261130 | 2026-11-30T03:00Z – 2026-12-01T05:00Z | 0 (0 / 0 / 0) | 0 | - | - | - | - | no class-F events in the window |
 | arc20261207 | 2026-12-07T00:00Z – 2026-12-08T03:00Z | 0 (0 / 0 / 0) | 0 | - | - | - | - | no class-F events in the window |
+| arc20261214 | 2026-12-14T18:00Z – 2026-12-17T10:00Z | 0 (0 / 0 / 0) | 0 | - | - | - | - | no class-F events in the window |
 
 ## Pooled (primary: 30 m match, latest cycle issued at least 1 h before the first flood event)
 
