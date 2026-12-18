@@ -73,7 +73,9 @@ def main():
                 glob.glob(os.path.join(ROOT, 'docs', 'proto', 'events_open', 'a2_v1', 'open2_*', 'score.json')))
     if FB:      # tier B: the open storms, once proto/depth_gauges_fetch.py and the gauge_rescore job have run
         B = summarize(pairs(FB)); rb = B['rise']; S['tier_b'] = {k: v for k, v in B.items() if k != 'pairs_list'}
-        L[5:5] = [f"| open storms, peak stage rise (tier B, {B['storms']} storms) | {rb.get('n')} | {rb.get('bias_m')} | {rb.get('mae_m')} | {rb.get('rmse_m')} | {rb.get('r2')} | {rb.get('nse')} | {rb.get('kge')} |"]
+        L[L.index('|---|---|---|---|---|---|---|---|') + 2:L.index('|---|---|---|---|---|---|---|---|') + 2] = [f"| open storms, peak stage rise (tier B, {B['storms']} storms) | {rb.get('n')} | {rb.get('bias_m')} | {rb.get('mae_m')} | {rb.get('rmse_m')} | {rb.get('r2')} | {rb.get('nse')} | {rb.get('kge')} |"]
+        L += ['', f"Tier B (open storms, written down before any number): mean observed rise {rb.get('obs_mean_m')} m, modelled {rb.get('model_mean_m')} m; "
+                  f"river rose at least 0.3 m but the model shows no rise at {B['zero_rise']} of {B['pooled_pairs']} pairs; gap-flagged pairs apart: {len(B['gap_pairs'])}."]
     json.dump(S, open(os.path.join(ROOT, 'docs', 'proto', 'depth', 'DEPTH1.json'), 'w'), indent=1)
     open(os.path.join(ROOT, 'docs', 'proto', 'depth', 'DEPTH1.md'), 'w').write('\n'.join(L) + '\n'); print('\n'.join(L[:16]))
 

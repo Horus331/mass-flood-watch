@@ -5,6 +5,7 @@ Tier A, deployed model, 23 catalogue storms, 40 gauge-storm pairs (gap-flagged p
 | quantity | n | bias (m) | MAE (m) | RMSE (m) | R² | NSE | KGE |
 |---|---|---|---|---|---|---|---|
 | peak stage rise (primary) | 40 | -0.33 | 0.36 | 0.48 | 0.64 | 0.34 | 0.46 |
+| open storms, peak stage rise (tier B, 57 storms) | 76 | -0.13 | 0.25 | 0.41 | 0.15 | -0.02 | 0.22 |
 | peak water-surface elevation (inflated, see prereg) | 40 | 0.49 | 2.68 | 4.95 | 0.99 | 0.99 | 0.96 |
 | Texas State poster, Hurricane Ike depths (context only) | | | 0.48 | 0.64 | 0.65 | 0.57 | 0.76 |
 
@@ -82,3 +83,5 @@ Tier A, deployed model, 23 catalogue storms, 40 gauge-storm pairs (gap-flagged p
 | sep2021 | 01095434 GATES BROOK NEAR WEST BOYLSTON, MA | 0.77 | 0.0 |
 | sep2021 | 01109730 BLACKSTONE RIVER, W. MAIN ST., AT MILLBURY, MA | 2.14 | 0.74 |
 | sep2022 | 01123600 QUINEBAUG R BL WESTVILLE DAM NR SOUTHBRIDGE, MA | 0.14 | 0.0 |
+
+Tier B (open storms, written down before any number): mean observed rise 0.34 m, modelled 0.22 m; river rose at least 0.3 m but the model shows no rise at 1 of 76 pairs; gap-flagged pairs apart: 0.
