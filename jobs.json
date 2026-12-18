@@ -50137,6 +50137,35 @@
     "partition": "short",
     "time": "01:00:00"
    }
+  },
+  {
+   "id": "open2_runs",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/open_a2_v1.json",
+    "PIN": "a82b0dd13773b62a96a6002d635f147e1f6e8637"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-6%7"
+   }
+  },
+  {
+   "id": "open2_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_a2_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "open2_runs"
+   ]
   }
  ],
  "cancel": [
