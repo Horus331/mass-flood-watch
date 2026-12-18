@@ -7,6 +7,8 @@ env: HF_TOKEN, RUN_DIR, GIT_SHA, BOX 'x0,y0,x1,y1' (EPSG:26986), RES (m, multipl
      LF_LOSS none|fc|cn|cn_dcia|ga (default none; ga: Green-Ampt on the unpaved share from SSURGO, LF_INFIL_MMH=0, lf_greenampt.py; LF_CN_AMC I|II|III|auto|nwm (nwm: NWM SOILSAT_TOP -> continuous CN, lf_nwm_soil.py), LF_CN_FROZEN 1 (what-if: frozen ground = paved CN everywhere), LF_XINGS_BLOCKED 1 (what-if: culverts pass no water; LF_XING_BLOCK_M) (default II; auto = class from 5-day MRMS rain, lf_antecedent.py); cn_dcia: LF_DCIA sutherland|sutherland_high|<fraction of TIA>, LF_DCIA_IA mm, see cn_dcia_excess), LF_CHAN vol|none (default vol), LF_BASEFLOW 1|0, LF_ZENODO (record id override),
      LF_INFIL_MMH (constant infiltration mm/h, default 4) + LF_INFIL_MODE solver|rain (default solver = the solver's keyword, CPU only;
      rain = out of the hourly rain excess, identical on CPU and GPU; docs/proto/parity/PARITY.md),
+     LF_URBAN_DRAIN_MMH (opt-in, default 0: drain-off mm/h out of the hourly rain excess in built-up cells, impervious >= LF_URBAN_IMP_MIN
+     (default 0.20); needs LF_INFIL_MODE=rain; docs/proto/runoff/PREREG_DRAIN1.md),
      LF_PARITY 1 (= LF_INFIL_MODE rain + LF_INIT_TSTEP 1: the same physics and time step on the CPU and CUDA builds),
      LF_INIT_TSTEP (s, default 10; the CUDA build also caps every step at it), LF_CUDA_T0_FROM_START 1|0 (CUDA: t = 0 snapshot = start file, default 1),
      LF_SAVEINT (s, default 1800), LF_QOUT 1 (face fluxes -> flow through crossings and gauges),
@@ -405,6 +407,18 @@ def rain_minus_infil(RAIN, mmh):
     tin, tout = float(R.sum()), float(out.sum())
     return out, dict(excess_in_mean_mm=round(tin / max(R[0].size, 1), 2), excess_out_mean_mm=round(tout / max(R[0].size, 1), 2),
                      kept_share=round(tout / tin, 3) if tin > 0 else None)
+
+
+def urban_drain(RAIN, mmh, dev):
+    """LF_URBAN_DRAIN_MMH: a uniform drain-off rate (mm/h) taken out of the hourly rain excess in built-up cells only (dev: impervious
+    share >= LF_URBAN_IMP_MIN, water and channel cells excluded), after the constant soak-in. The Environment Agency surface-water map's
+    default loss in urban areas (18 mm/h; 12 mm/h national default) stands for the storm-drain network where no pipe map exists.
+    Returns (rain, stats)."""
+    R = np.asarray(RAIN, np.float32); d = np.asarray(dev, bool)
+    out = np.where(d[None, :, :], np.maximum(R - np.float32(mmh), 0), R).astype(np.float32)
+    nd = max(int(d.sum()), 1)
+    return out, dict(mmh=float(mmh), dev_share=round(float(d.mean()), 4), dev_in_mean_mm=round(float(R[:, d].sum()) / nd, 2),
+                     dev_out_mean_mm=round(float(out[:, d].sum()) / nd, 2))
 
 
 def manning_map(water, chan, imp, lc=None):
@@ -1775,6 +1789,14 @@ def main():
         log(f'WARNING: LF_INFIL_MMH={infil_mmh:g} with LF_INFIL_MODE=solver on the CUDA build: the GPU solver has no infiltration, so this run '
             'is NOT comparable with CPU runs (docs/proto/parity/PARITY.md). Set LF_INFIL_MODE=rain on both solvers for parity.')
     else: INFIL['applied_by'] = 'solver (CPU FPInfiltration: every cell deeper than 1 mm, whole run)'
+    URB_MMH = float(os.environ.get('LF_URBAN_DRAIN_MMH', '0') or 0)   # opt-in drain-off in built-up cells (docs/proto/runoff/PREREG_DRAIN1.md)
+    if URB_MMH > 0:
+        if INFIL_MODE != 'rain' or I.get('SUB') is not None:
+            raise SystemExit('LF_URBAN_DRAIN_MMH needs LF_INFIL_MODE=rain (LF_PARITY=1) and hourly rain (no LF_RAIN_DT)')
+        dev_ = (np.asarray(I['IMP']) >= float(os.environ.get('LF_URBAN_IMP_MIN', '0.20'))) & ~(I['water'] | I['chan'])
+        RAIN_LF, st_ = urban_drain(RAIN_LF, URB_MMH, dev_); INFIL['urban_drain'] = st_
+        log(f"LF_URBAN_DRAIN_MMH={URB_MMH:g}: {100 * st_['dev_share']:.1f}% of cells built up (impervious >= "
+            f"{os.environ.get('LF_URBAN_IMP_MIN', '0.20')}); their rain excess {st_['dev_in_mean_mm']} -> {st_['dev_out_mean_mm']} mm")
     SUBR = None
     if I.get('SUB') is not None:     # LF_RAIN_DT: the same hourly excess, split into LF_RAIN_DT-minute records by the radar's timing (lf_subhourly)
         import lf_subhourly
@@ -2308,6 +2330,9 @@ def selftest():
     assert np.allclose(ri_[:, 0, :], [[3.0, 0.0], [0.0, 1.0], [0.0, 0.0]]) and abs(si_['kept_share'] - 4.0 / 11.5) < 1e-3
     assert rain_minus_infil(np.ones((2, 1, 1), np.float32), 0.0)[0].sum() == 2.0
     ok.append('LF_INFIL_MODE=rain: max(R - mmh, 0) per cell and hour, kept share')
+    Ru, su = urban_drain(np.full((2, 2, 3), 10.0, np.float32), 12.0, np.array([[True, False, True], [False, False, True]]))
+    assert float(Ru[:, 0, 0].sum()) == 0.0 and float(Ru[:, 0, 1].sum()) == 20.0 and su['dev_share'] == 0.5, (Ru, su)
+    ok.append('LF_URBAN_DRAIN_MMH: built-up cells only, max(R - mmh, 0)')
     ok.append('LF_LOSS=cn reproduces FINDINGS table; cn_dcia: connected pavement = IMP (P - 2 mm), CN on pervious only, event-cumulative, water = rain')
     import pandas as pd_
     t19 = pd_.Timestamp('2019-07-06T18:00Z'); t21 = pd_.Timestamp('2021-07-09T12:00Z')

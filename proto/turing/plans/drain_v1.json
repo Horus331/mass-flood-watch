@@ -1,0 +1,956 @@
+{
+ "id": "drain_v1",
+ "about": "Drain-off in built-up cells (LF_URBAN_DRAIN_MMH 12/18/6), docs/proto/runoff/PREREG_DRAIN1.md",
+ "results_root": "drain_v1",
+ "dest": "docs/proto/runoff/drain_v1",
+ "common": {
+  "RES": "20",
+  "LF_PARITY": "1",
+  "LF_LOSS": "cn",
+  "LF_CN_SCALE": "0.88",
+  "LF_INFIL_MMH": "2",
+  "LF_CN_AMC": "II",
+  "LF_QOUT": "1",
+  "LF_VOUT": "1",
+  "LF_NOTCH_FIX": "1",
+  "LF_CHAN_ENFORCE": "1",
+  "LF_PHASE": "1",
+  "PROTO_RES_CONSISTENT": "1",
+  "PROTO_RC_START_H": "rain"
+ },
+ "tasks": [
+  {
+   "name": "drn0_sep2023_leominster_20m",
+   "storm": "sep2023",
+   "arm": "base",
+   "role": "parity rerun of the deployed settings at the DRAIN1 pin",
+   "env": {
+    "BOX": "162000,908000,182000,928000",
+    "HOURS": "36",
+    "STORM": "sep2023"
+   }
+  },
+  {
+   "name": "drn0_jul2021_worcester_20m",
+   "storm": "jul2021",
+   "arm": "base",
+   "role": "parity rerun of the deployed settings at the DRAIN1 pin",
+   "env": {
+    "BOX": "159000,872000,179000,892000",
+    "HOURS": "18",
+    "STORM": "jul2021"
+   }
+  },
+  {
+   "name": "drn0_sep2018_fitchburg_20m",
+   "storm": "sep2018",
+   "arm": "base",
+   "role": "parity rerun of the deployed settings at the DRAIN1 pin",
+   "env": {
+    "BOX": "156000,913000,176000,933000",
+    "HOURS": "18",
+    "STORM": "sep2018"
+   }
+  },
+  {
+   "name": "drn12_sep2023_leominster_20m",
+   "storm": "sep2023",
+   "arm": "drn12",
+   "role": "development (report only)",
+   "env": {
+    "BOX": "162000,908000,182000,928000",
+    "HOURS": "36",
+    "STORM": "sep2023",
+    "LF_URBAN_DRAIN_MMH": "12"
+   }
+  },
+  {
+   "name": "drn12_aug2021_worcester_20m",
+   "storm": "aug2021",
+   "arm": "drn12",
+   "role": "development (report only)",
+   "env": {
+    "BOX": "168000,875000,188000,895000",
+    "HOURS": "18",
+    "STORM": "aug2021",
+    "LF_URBAN_DRAIN_MMH": "12"
+   }
+  },
+  {
+   "name": "drn12_aug2023_metrowest_20m",
+   "storm": "aug2023",
+   "arm": "drn12",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "193000,879000,213000,899000",
+    "HOURS": "18",
+    "STORM": "aug2023",
+    "LF_URBAN_DRAIN_MMH": "12"
+   }
+  },
+  {
+   "name": "drn12_aug2023b_millbury_20m",
+   "storm": "aug2023b",
+   "arm": "drn12",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "165000,874000,185000,894000",
+    "HOURS": "18",
+    "STORM": "aug2023b",
+    "LF_URBAN_DRAIN_MMH": "12"
+   }
+  },
+  {
+   "name": "drn12_aug2026_leominster_20m",
+   "storm": "aug2026",
+   "arm": "drn12",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "162000,908000,182000,928000",
+    "HOURS": "18",
+    "STORM": "aug2026",
+    "LF_URBAN_DRAIN_MMH": "12"
+   }
+  },
+  {
+   "name": "drn12_jul2021_worcester_20m",
+   "storm": "jul2021",
+   "arm": "drn12",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "159000,872000,179000,892000",
+    "HOURS": "18",
+    "STORM": "jul2021",
+    "LF_URBAN_DRAIN_MMH": "12"
+   }
+  },
+  {
+   "name": "drn12_jul2023_worcester_20m",
+   "storm": "jul2023",
+   "arm": "drn12",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "157000,882000,177000,902000",
+    "HOURS": "18",
+    "STORM": "jul2023",
+    "LF_URBAN_DRAIN_MMH": "12"
+   }
+  },
+  {
+   "name": "drn12_sep2021_worcester_20m",
+   "storm": "sep2021",
+   "arm": "drn12",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "160000,882000,180000,902000",
+    "HOURS": "24",
+    "STORM": "sep2021",
+    "LF_URBAN_DRAIN_MMH": "12"
+   }
+  },
+  {
+   "name": "drn12_sep2022_webster_20m",
+   "storm": "sep2022",
+   "arm": "drn12",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "151000,855000,171000,875000",
+    "HOURS": "18",
+    "STORM": "sep2022",
+    "LF_URBAN_DRAIN_MMH": "12"
+   }
+  },
+  {
+   "name": "drn12_may2018_shrewsbury_20m",
+   "storm": "may2018",
+   "arm": "drn12",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "169000,881000,189000,901000",
+    "HOURS": "18",
+    "STORM": "may2018",
+    "LF_URBAN_DRAIN_MMH": "12"
+   }
+  },
+  {
+   "name": "drn12_aug2018b_holden_20m",
+   "storm": "aug2018b",
+   "arm": "drn12",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "167000,894000,187000,914000",
+    "HOURS": "22",
+    "STORM": "aug2018b",
+    "LF_URBAN_DRAIN_MMH": "12"
+   }
+  },
+  {
+   "name": "drn12_sep2018_fitchburg_20m",
+   "storm": "sep2018",
+   "arm": "drn12",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "156000,913000,176000,933000",
+    "HOURS": "18",
+    "STORM": "sep2018",
+    "LF_URBAN_DRAIN_MMH": "12"
+   }
+  },
+  {
+   "name": "drn12_sep2018w_shrewsbury_20m",
+   "storm": "sep2018w",
+   "arm": "drn12",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "179000,883000,199000,903000",
+    "HOURS": "18",
+    "STORM": "sep2018w",
+    "LF_URBAN_DRAIN_MMH": "12"
+   }
+  },
+  {
+   "name": "drn12_sep2018m_milford_20m",
+   "storm": "sep2018m",
+   "arm": "drn12",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "188000,863000,208000,883000",
+    "HOURS": "18",
+    "STORM": "sep2018m",
+    "LF_URBAN_DRAIN_MMH": "12"
+   }
+  },
+  {
+   "name": "drn12_sep2018b_gardner_20m",
+   "storm": "sep2018b",
+   "arm": "drn12",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "149000,914000,169000,934000",
+    "HOURS": "18",
+    "STORM": "sep2018b",
+    "LF_URBAN_DRAIN_MMH": "12"
+   }
+  },
+  {
+   "name": "drn12_jul2019_spencer_20m",
+   "storm": "jul2019",
+   "arm": "drn12",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "157000,874000,177000,894000",
+    "HOURS": "18",
+    "STORM": "jul2019",
+    "LF_URBAN_DRAIN_MMH": "12"
+   }
+  },
+  {
+   "name": "drn12_aug2019_oxford_20m",
+   "storm": "aug2019",
+   "arm": "drn12",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "162000,871000,182000,891000",
+    "HOURS": "18",
+    "STORM": "aug2019",
+    "LF_URBAN_DRAIN_MMH": "12"
+   }
+  },
+  {
+   "name": "drn12_sep2019_northbridge_20m",
+   "storm": "sep2019",
+   "arm": "drn12",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "183000,865000,203000,885000",
+    "HOURS": "18",
+    "STORM": "sep2019",
+    "LF_URBAN_DRAIN_MMH": "12"
+   }
+  },
+  {
+   "name": "drn12_jun2020_northbridge_20m",
+   "storm": "jun2020",
+   "arm": "drn12",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "190000,859000,210000,879000",
+    "HOURS": "18",
+    "STORM": "jun2020",
+    "LF_URBAN_DRAIN_MMH": "12"
+   }
+  },
+  {
+   "name": "drn12_jun2020b_gardner_20m",
+   "storm": "jun2020b",
+   "arm": "drn12",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "152000,914000,172000,934000",
+    "HOURS": "18",
+    "STORM": "jun2020b",
+    "LF_URBAN_DRAIN_MMH": "12"
+   }
+  },
+  {
+   "name": "drn12_aug2020b_worcester_20m",
+   "storm": "aug2020b",
+   "arm": "drn12",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "166000,877000,186000,897000",
+    "HOURS": "18",
+    "STORM": "aug2020b",
+    "LF_URBAN_DRAIN_MMH": "12"
+   }
+  },
+  {
+   "name": "drn12_jul2021b_worcester_20m",
+   "storm": "jul2021b",
+   "arm": "drn12",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "163000,880000,183000,900000",
+    "HOURS": "24",
+    "STORM": "jul2021b",
+    "LF_URBAN_DRAIN_MMH": "12"
+   }
+  },
+  {
+   "name": "drn12_jul2023b_worcester_20m",
+   "storm": "jul2023b",
+   "arm": "drn12",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "161000,886000,181000,906000",
+    "HOURS": "18",
+    "STORM": "jul2023b",
+    "LF_URBAN_DRAIN_MMH": "12"
+   }
+  },
+  {
+   "name": "drn12_jul2023c_fitchburg_20m",
+   "storm": "jul2023c",
+   "arm": "drn12",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "166000,915000,186000,935000",
+    "HOURS": "18",
+    "STORM": "jul2023c",
+    "LF_URBAN_DRAIN_MMH": "12"
+   }
+  },
+  {
+   "name": "drn12_jul2023d_hubbardston_20m",
+   "storm": "jul2023d",
+   "arm": "drn12",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "148000,904000,168000,924000",
+    "HOURS": "18",
+    "STORM": "jul2023d",
+    "LF_URBAN_DRAIN_MMH": "12"
+   }
+  },
+  {
+   "name": "drn18_sep2023_leominster_20m",
+   "storm": "sep2023",
+   "arm": "drn18",
+   "role": "development (report only)",
+   "env": {
+    "BOX": "162000,908000,182000,928000",
+    "HOURS": "36",
+    "STORM": "sep2023",
+    "LF_URBAN_DRAIN_MMH": "18"
+   }
+  },
+  {
+   "name": "drn18_aug2021_worcester_20m",
+   "storm": "aug2021",
+   "arm": "drn18",
+   "role": "development (report only)",
+   "env": {
+    "BOX": "168000,875000,188000,895000",
+    "HOURS": "18",
+    "STORM": "aug2021",
+    "LF_URBAN_DRAIN_MMH": "18"
+   }
+  },
+  {
+   "name": "drn18_aug2023_metrowest_20m",
+   "storm": "aug2023",
+   "arm": "drn18",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "193000,879000,213000,899000",
+    "HOURS": "18",
+    "STORM": "aug2023",
+    "LF_URBAN_DRAIN_MMH": "18"
+   }
+  },
+  {
+   "name": "drn18_aug2023b_millbury_20m",
+   "storm": "aug2023b",
+   "arm": "drn18",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "165000,874000,185000,894000",
+    "HOURS": "18",
+    "STORM": "aug2023b",
+    "LF_URBAN_DRAIN_MMH": "18"
+   }
+  },
+  {
+   "name": "drn18_aug2026_leominster_20m",
+   "storm": "aug2026",
+   "arm": "drn18",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "162000,908000,182000,928000",
+    "HOURS": "18",
+    "STORM": "aug2026",
+    "LF_URBAN_DRAIN_MMH": "18"
+   }
+  },
+  {
+   "name": "drn18_jul2021_worcester_20m",
+   "storm": "jul2021",
+   "arm": "drn18",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "159000,872000,179000,892000",
+    "HOURS": "18",
+    "STORM": "jul2021",
+    "LF_URBAN_DRAIN_MMH": "18"
+   }
+  },
+  {
+   "name": "drn18_jul2023_worcester_20m",
+   "storm": "jul2023",
+   "arm": "drn18",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "157000,882000,177000,902000",
+    "HOURS": "18",
+    "STORM": "jul2023",
+    "LF_URBAN_DRAIN_MMH": "18"
+   }
+  },
+  {
+   "name": "drn18_sep2021_worcester_20m",
+   "storm": "sep2021",
+   "arm": "drn18",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "160000,882000,180000,902000",
+    "HOURS": "24",
+    "STORM": "sep2021",
+    "LF_URBAN_DRAIN_MMH": "18"
+   }
+  },
+  {
+   "name": "drn18_sep2022_webster_20m",
+   "storm": "sep2022",
+   "arm": "drn18",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "151000,855000,171000,875000",
+    "HOURS": "18",
+    "STORM": "sep2022",
+    "LF_URBAN_DRAIN_MMH": "18"
+   }
+  },
+  {
+   "name": "drn18_may2018_shrewsbury_20m",
+   "storm": "may2018",
+   "arm": "drn18",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "169000,881000,189000,901000",
+    "HOURS": "18",
+    "STORM": "may2018",
+    "LF_URBAN_DRAIN_MMH": "18"
+   }
+  },
+  {
+   "name": "drn18_aug2018b_holden_20m",
+   "storm": "aug2018b",
+   "arm": "drn18",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "167000,894000,187000,914000",
+    "HOURS": "22",
+    "STORM": "aug2018b",
+    "LF_URBAN_DRAIN_MMH": "18"
+   }
+  },
+  {
+   "name": "drn18_sep2018_fitchburg_20m",
+   "storm": "sep2018",
+   "arm": "drn18",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "156000,913000,176000,933000",
+    "HOURS": "18",
+    "STORM": "sep2018",
+    "LF_URBAN_DRAIN_MMH": "18"
+   }
+  },
+  {
+   "name": "drn18_sep2018w_shrewsbury_20m",
+   "storm": "sep2018w",
+   "arm": "drn18",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "179000,883000,199000,903000",
+    "HOURS": "18",
+    "STORM": "sep2018w",
+    "LF_URBAN_DRAIN_MMH": "18"
+   }
+  },
+  {
+   "name": "drn18_sep2018m_milford_20m",
+   "storm": "sep2018m",
+   "arm": "drn18",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "188000,863000,208000,883000",
+    "HOURS": "18",
+    "STORM": "sep2018m",
+    "LF_URBAN_DRAIN_MMH": "18"
+   }
+  },
+  {
+   "name": "drn18_sep2018b_gardner_20m",
+   "storm": "sep2018b",
+   "arm": "drn18",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "149000,914000,169000,934000",
+    "HOURS": "18",
+    "STORM": "sep2018b",
+    "LF_URBAN_DRAIN_MMH": "18"
+   }
+  },
+  {
+   "name": "drn18_jul2019_spencer_20m",
+   "storm": "jul2019",
+   "arm": "drn18",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "157000,874000,177000,894000",
+    "HOURS": "18",
+    "STORM": "jul2019",
+    "LF_URBAN_DRAIN_MMH": "18"
+   }
+  },
+  {
+   "name": "drn18_aug2019_oxford_20m",
+   "storm": "aug2019",
+   "arm": "drn18",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "162000,871000,182000,891000",
+    "HOURS": "18",
+    "STORM": "aug2019",
+    "LF_URBAN_DRAIN_MMH": "18"
+   }
+  },
+  {
+   "name": "drn18_sep2019_northbridge_20m",
+   "storm": "sep2019",
+   "arm": "drn18",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "183000,865000,203000,885000",
+    "HOURS": "18",
+    "STORM": "sep2019",
+    "LF_URBAN_DRAIN_MMH": "18"
+   }
+  },
+  {
+   "name": "drn18_jun2020_northbridge_20m",
+   "storm": "jun2020",
+   "arm": "drn18",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "190000,859000,210000,879000",
+    "HOURS": "18",
+    "STORM": "jun2020",
+    "LF_URBAN_DRAIN_MMH": "18"
+   }
+  },
+  {
+   "name": "drn18_jun2020b_gardner_20m",
+   "storm": "jun2020b",
+   "arm": "drn18",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "152000,914000,172000,934000",
+    "HOURS": "18",
+    "STORM": "jun2020b",
+    "LF_URBAN_DRAIN_MMH": "18"
+   }
+  },
+  {
+   "name": "drn18_aug2020b_worcester_20m",
+   "storm": "aug2020b",
+   "arm": "drn18",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "166000,877000,186000,897000",
+    "HOURS": "18",
+    "STORM": "aug2020b",
+    "LF_URBAN_DRAIN_MMH": "18"
+   }
+  },
+  {
+   "name": "drn18_jul2021b_worcester_20m",
+   "storm": "jul2021b",
+   "arm": "drn18",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "163000,880000,183000,900000",
+    "HOURS": "24",
+    "STORM": "jul2021b",
+    "LF_URBAN_DRAIN_MMH": "18"
+   }
+  },
+  {
+   "name": "drn18_jul2023b_worcester_20m",
+   "storm": "jul2023b",
+   "arm": "drn18",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "161000,886000,181000,906000",
+    "HOURS": "18",
+    "STORM": "jul2023b",
+    "LF_URBAN_DRAIN_MMH": "18"
+   }
+  },
+  {
+   "name": "drn18_jul2023c_fitchburg_20m",
+   "storm": "jul2023c",
+   "arm": "drn18",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "166000,915000,186000,935000",
+    "HOURS": "18",
+    "STORM": "jul2023c",
+    "LF_URBAN_DRAIN_MMH": "18"
+   }
+  },
+  {
+   "name": "drn18_jul2023d_hubbardston_20m",
+   "storm": "jul2023d",
+   "arm": "drn18",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "148000,904000,168000,924000",
+    "HOURS": "18",
+    "STORM": "jul2023d",
+    "LF_URBAN_DRAIN_MMH": "18"
+   }
+  },
+  {
+   "name": "drn6_sep2023_leominster_20m",
+   "storm": "sep2023",
+   "arm": "drn6",
+   "role": "development (report only)",
+   "env": {
+    "BOX": "162000,908000,182000,928000",
+    "HOURS": "36",
+    "STORM": "sep2023",
+    "LF_URBAN_DRAIN_MMH": "6"
+   }
+  },
+  {
+   "name": "drn6_aug2021_worcester_20m",
+   "storm": "aug2021",
+   "arm": "drn6",
+   "role": "development (report only)",
+   "env": {
+    "BOX": "168000,875000,188000,895000",
+    "HOURS": "18",
+    "STORM": "aug2021",
+    "LF_URBAN_DRAIN_MMH": "6"
+   }
+  },
+  {
+   "name": "drn6_aug2023_metrowest_20m",
+   "storm": "aug2023",
+   "arm": "drn6",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "193000,879000,213000,899000",
+    "HOURS": "18",
+    "STORM": "aug2023",
+    "LF_URBAN_DRAIN_MMH": "6"
+   }
+  },
+  {
+   "name": "drn6_aug2023b_millbury_20m",
+   "storm": "aug2023b",
+   "arm": "drn6",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "165000,874000,185000,894000",
+    "HOURS": "18",
+    "STORM": "aug2023b",
+    "LF_URBAN_DRAIN_MMH": "6"
+   }
+  },
+  {
+   "name": "drn6_aug2026_leominster_20m",
+   "storm": "aug2026",
+   "arm": "drn6",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "162000,908000,182000,928000",
+    "HOURS": "18",
+    "STORM": "aug2026",
+    "LF_URBAN_DRAIN_MMH": "6"
+   }
+  },
+  {
+   "name": "drn6_jul2021_worcester_20m",
+   "storm": "jul2021",
+   "arm": "drn6",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "159000,872000,179000,892000",
+    "HOURS": "18",
+    "STORM": "jul2021",
+    "LF_URBAN_DRAIN_MMH": "6"
+   }
+  },
+  {
+   "name": "drn6_jul2023_worcester_20m",
+   "storm": "jul2023",
+   "arm": "drn6",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "157000,882000,177000,902000",
+    "HOURS": "18",
+    "STORM": "jul2023",
+    "LF_URBAN_DRAIN_MMH": "6"
+   }
+  },
+  {
+   "name": "drn6_sep2021_worcester_20m",
+   "storm": "sep2021",
+   "arm": "drn6",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "160000,882000,180000,902000",
+    "HOURS": "24",
+    "STORM": "sep2021",
+    "LF_URBAN_DRAIN_MMH": "6"
+   }
+  },
+  {
+   "name": "drn6_sep2022_webster_20m",
+   "storm": "sep2022",
+   "arm": "drn6",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "151000,855000,171000,875000",
+    "HOURS": "18",
+    "STORM": "sep2022",
+    "LF_URBAN_DRAIN_MMH": "6"
+   }
+  },
+  {
+   "name": "drn6_may2018_shrewsbury_20m",
+   "storm": "may2018",
+   "arm": "drn6",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "169000,881000,189000,901000",
+    "HOURS": "18",
+    "STORM": "may2018",
+    "LF_URBAN_DRAIN_MMH": "6"
+   }
+  },
+  {
+   "name": "drn6_aug2018b_holden_20m",
+   "storm": "aug2018b",
+   "arm": "drn6",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "167000,894000,187000,914000",
+    "HOURS": "22",
+    "STORM": "aug2018b",
+    "LF_URBAN_DRAIN_MMH": "6"
+   }
+  },
+  {
+   "name": "drn6_sep2018_fitchburg_20m",
+   "storm": "sep2018",
+   "arm": "drn6",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "156000,913000,176000,933000",
+    "HOURS": "18",
+    "STORM": "sep2018",
+    "LF_URBAN_DRAIN_MMH": "6"
+   }
+  },
+  {
+   "name": "drn6_sep2018w_shrewsbury_20m",
+   "storm": "sep2018w",
+   "arm": "drn6",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "179000,883000,199000,903000",
+    "HOURS": "18",
+    "STORM": "sep2018w",
+    "LF_URBAN_DRAIN_MMH": "6"
+   }
+  },
+  {
+   "name": "drn6_sep2018m_milford_20m",
+   "storm": "sep2018m",
+   "arm": "drn6",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "188000,863000,208000,883000",
+    "HOURS": "18",
+    "STORM": "sep2018m",
+    "LF_URBAN_DRAIN_MMH": "6"
+   }
+  },
+  {
+   "name": "drn6_sep2018b_gardner_20m",
+   "storm": "sep2018b",
+   "arm": "drn6",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "149000,914000,169000,934000",
+    "HOURS": "18",
+    "STORM": "sep2018b",
+    "LF_URBAN_DRAIN_MMH": "6"
+   }
+  },
+  {
+   "name": "drn6_jul2019_spencer_20m",
+   "storm": "jul2019",
+   "arm": "drn6",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "157000,874000,177000,894000",
+    "HOURS": "18",
+    "STORM": "jul2019",
+    "LF_URBAN_DRAIN_MMH": "6"
+   }
+  },
+  {
+   "name": "drn6_aug2019_oxford_20m",
+   "storm": "aug2019",
+   "arm": "drn6",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "162000,871000,182000,891000",
+    "HOURS": "18",
+    "STORM": "aug2019",
+    "LF_URBAN_DRAIN_MMH": "6"
+   }
+  },
+  {
+   "name": "drn6_sep2019_northbridge_20m",
+   "storm": "sep2019",
+   "arm": "drn6",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "183000,865000,203000,885000",
+    "HOURS": "18",
+    "STORM": "sep2019",
+    "LF_URBAN_DRAIN_MMH": "6"
+   }
+  },
+  {
+   "name": "drn6_jun2020_northbridge_20m",
+   "storm": "jun2020",
+   "arm": "drn6",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "190000,859000,210000,879000",
+    "HOURS": "18",
+    "STORM": "jun2020",
+    "LF_URBAN_DRAIN_MMH": "6"
+   }
+  },
+  {
+   "name": "drn6_jun2020b_gardner_20m",
+   "storm": "jun2020b",
+   "arm": "drn6",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "152000,914000,172000,934000",
+    "HOURS": "18",
+    "STORM": "jun2020b",
+    "LF_URBAN_DRAIN_MMH": "6"
+   }
+  },
+  {
+   "name": "drn6_aug2020b_worcester_20m",
+   "storm": "aug2020b",
+   "arm": "drn6",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "166000,877000,186000,897000",
+    "HOURS": "18",
+    "STORM": "aug2020b",
+    "LF_URBAN_DRAIN_MMH": "6"
+   }
+  },
+  {
+   "name": "drn6_jul2021b_worcester_20m",
+   "storm": "jul2021b",
+   "arm": "drn6",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "163000,880000,183000,900000",
+    "HOURS": "24",
+    "STORM": "jul2021b",
+    "LF_URBAN_DRAIN_MMH": "6"
+   }
+  },
+  {
+   "name": "drn6_jul2023b_worcester_20m",
+   "storm": "jul2023b",
+   "arm": "drn6",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "161000,886000,181000,906000",
+    "HOURS": "18",
+    "STORM": "jul2023b",
+    "LF_URBAN_DRAIN_MMH": "6"
+   }
+  },
+  {
+   "name": "drn6_jul2023c_fitchburg_20m",
+   "storm": "jul2023c",
+   "arm": "drn6",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "166000,915000,186000,935000",
+    "HOURS": "18",
+    "STORM": "jul2023c",
+    "LF_URBAN_DRAIN_MMH": "6"
+   }
+  },
+  {
+   "name": "drn6_jul2023d_hubbardston_20m",
+   "storm": "jul2023d",
+   "arm": "drn6",
+   "role": "held-out 23 (decision)",
+   "env": {
+    "BOX": "148000,904000,168000,924000",
+    "HOURS": "18",
+    "STORM": "jul2023d",
+    "LF_URBAN_DRAIN_MMH": "6"
+   }
+  }
+ ]
+}
