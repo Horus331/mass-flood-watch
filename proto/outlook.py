@@ -14,7 +14,7 @@ The flood model (proto/forecast.py, forecast.yml) only looks 48 h ahead on the H
   alerts api.weather.gov active alerts for MA touching a District 3 town (any event; flood-related ones flagged).
 Schema, verdict rules and caveats: docs/proto/forecast/OUTLOOK.md.  Written by forecast.yml in the same commit as forecast_status.json.
 """
-import os, sys, re, json, time, argparse, datetime as dt
+import os, sys, re, json, time, random, argparse, datetime as dt
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.normpath(os.path.join(HERE, '..'))
@@ -37,6 +37,7 @@ ERO_LEVELS = ['none', 'marginal', 'slight', 'moderate', 'high']
 FLOOD_WORDS = ('flood', 'hurricane', 'tropical storm', 'excessive rain')
 # ECMWF IFS ensemble (51 members, 0.25 deg) probabilities of 24 h rain >= 25 / 50 mm, open data on AWS: a second, independent model and days 8-10
 ECMWF = 'https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com'
+EC_MIRRORS = ['https://storage.googleapis.com/ecmwf-open-data', ECMWF]   # 18 Dec: AWS answers 503 SlowDown since 17 Dec; the Google Cloud mirror has the same paths, so it goes first
 EC_PARAMS = ('tpg25', 'tpg50')
 EC_DAYS = 10
 EC_FLAG25 = float(os.environ.get('EC_FLAG25', '50'))   # heads-up: P(>= 25 mm in 24 h) >= 50 % in a town, or
@@ -82,6 +83,8 @@ def http(url, params=None, headers=None, timeout=60, tries=3, method='GET'):
             if r.status_code in (200, 206): return r
             if r.status_code in (400, 403, 404): return None
             log('  HTTP', r.status_code, url[:140])
+            if r.status_code in (429, 503) and k < tries - 1:   # rate-limited: back off 5, 10, 20 s with jitter
+                time.sleep(5 * 2 ** k + random.uniform(0, 2)); continue
         except Exception as e:
             log('  error', url[:140], repr(e)[:160])
         time.sleep(2 + 3 * k)
@@ -426,7 +429,7 @@ def fetch_alerts(now):
 
 # ------------------------------------------------------------------ fetch everything
 # ------------------------------------------------------------------ ECMWF ensemble heavy-rain probabilities (days 1-10)
-def ec_base(t): return f'{ECMWF}/{t:%Y%m%d}/{t:%H}z/ifs/0p25/enfo/{t:%Y%m%d%H}0000-240h-enfo-ep'
+def ec_base(t, mirror=ECMWF): return f'{mirror}/{t:%Y%m%d}/{t:%H}z/ifs/0p25/enfo/{t:%Y%m%d%H}0000-240h-enfo-ep'
 
 
 def ec_select(text):
@@ -443,33 +446,39 @@ def ec_select(text):
 
 
 def fetch_ecmwf(now, back=4):
-    """Newest 00z/12z IFS ensemble run with its 'ep' file: P(24 h rain >= 25 / 50 mm) per 24 h window (12 h apart, to +240 h) on the District 3 points."""
+    """Newest 00z/12z IFS ensemble run with its 'ep' file: P(24 h rain >= 25 / 50 mm) per 24 h window (12 h apart, to +240 h) on the District 3 points.
+    18 Dec 2026: tries each mirror in EC_MIRRORS per run (index and grib from the same mirror), 3 threads, and one serial retry of failed messages."""
     from concurrent.futures import ThreadPoolExecutor
     import pygrib
     errs = []; t0 = now.replace(minute=0, second=0); t0 = t0.replace(hour=12 if t0.hour >= 12 else 0)
     for k in range(back):
-        t = t0 - dt.timedelta(hours=12 * k); base = ec_base(t)
-        r = http(base + '.index', timeout=60, tries=2)
-        if r is None: errs.append(f'{t:%Y-%m-%dT%H}Z: no index'); continue
-        sel = ec_select(r.text); wins = sorted({(a, b) for _, a, b in sel if all((p, a, b) in sel for p in EC_PARAMS)})
-        if len(wins) < 10: errs.append(f'{t:%Y-%m-%dT%H}Z: only {len(wins)} windows'); continue
-        pts = {}
-        def get(key):
-            o, n = sel[key]; q = http(base + '.grib2', headers={'Range': f'bytes={o}-{o + n - 1}'}, timeout=120)
-            if q is None or len(q.content) != n: return key, None
-            m = pygrib.fromstring(q.content)
-            if 'P' not in pts:
-                la, lo = m.latlons(); pts['P'] = Points(la, lo)
-            x = np.ma.filled(m.values, np.nan).astype(np.float32); return key, x
-        first = get((EC_PARAMS[0],) + wins[0])
-        with ThreadPoolExecutor(8) as ex: got = dict([first] + list(ex.map(get, [(p,) + w for p in EC_PARAMS for w in wins if (p,) + w != first[0]])))
-        P = pts.get('P')
-        if P is None or any(got.get((p,) + w) is None for p in EC_PARAMS for w in wins):
-            errs.append(f'{t:%Y-%m-%dT%H}Z: {sum(v is None for v in got.values())} messages unreadable'); continue
-        prob = {p: np.stack([np.clip(np.nan_to_num(P.cut(got[(p,) + w]), nan=0.0), 0, 100) for w in wins]) for p in EC_PARAMS}
-        return dict(ok=True, model='ECMWF IFS ensemble (51 members, 0.25 deg)', run=t.strftime('%Y-%m-%dT%HZ'), source='ECMWF open data, AWS ecmwf-forecasts (enfo ep)',
-                    params={p: f'P(24 h rain >= {p[3:]} mm), %' for p in EC_PARAMS}, n_points=int(P.inside.sum()), notes=errs,
-                    windows=[[iso(t + dt.timedelta(hours=a)), iso(t + dt.timedelta(hours=b))] for a, b in wins], _prob=prob, _P=P)
+        t = t0 - dt.timedelta(hours=12 * k)
+        for mirror in EC_MIRRORS:
+            host = mirror.split('//')[1].split('/')[0]; tag = f'{t:%Y-%m-%dT%H}Z {host}'; base = ec_base(t, mirror)
+            r = http(base + '.index', timeout=60, tries=4)
+            if r is None: errs.append(f'{tag}: no index'); continue
+            sel = ec_select(r.text); wins = sorted({(a, b) for _, a, b in sel if all((p, a, b) in sel for p in EC_PARAMS)})
+            if len(wins) < 10: errs.append(f'{tag}: only {len(wins)} windows'); continue
+            pts = {}
+            def get(key, base=base, sel=sel, pts=pts):
+                o, n = sel[key]; q = http(base + '.grib2', headers={'Range': f'bytes={o}-{o + n - 1}'}, timeout=120, tries=4)
+                if q is None or len(q.content) != n: return key, None
+                m = pygrib.fromstring(q.content)
+                if 'P' not in pts:
+                    la, lo = m.latlons(); pts['P'] = Points(la, lo)
+                x = np.ma.filled(m.values, np.nan).astype(np.float32); return key, x
+            keys = [(p,) + w for p in EC_PARAMS for w in wins]
+            first = get(keys[0])
+            with ThreadPoolExecutor(3) as ex: got = dict([first] + list(ex.map(get, keys[1:])))
+            for key in [kk for kk in keys if got.get(kk) is None]:   # one more try, one at a time
+                time.sleep(2); got[key] = get(key)[1]
+            P = pts.get('P')
+            if P is None or any(got.get(kk) is None for kk in keys):
+                errs.append(f'{tag}: {sum(got.get(kk) is None for kk in keys)} messages unreadable'); continue
+            prob = {p: np.stack([np.clip(np.nan_to_num(P.cut(got[(p,) + w]), nan=0.0), 0, 100) for w in wins]) for p in EC_PARAMS}
+            return dict(ok=True, model='ECMWF IFS ensemble (51 members, 0.25 deg)', run=t.strftime('%Y-%m-%dT%HZ'), source=f'ECMWF open data, {host} (enfo ep)',
+                        params={p: f'P(24 h rain >= {p[3:]} mm), %' for p in EC_PARAMS}, n_points=int(P.inside.sum()), notes=errs,
+                        windows=[[iso(t + dt.timedelta(hours=a)), iso(t + dt.timedelta(hours=b))] for a, b in wins], _prob=prob, _P=P)
     return dict(ok=False, error='; '.join(errs) or 'no ECMWF run')
 
 
