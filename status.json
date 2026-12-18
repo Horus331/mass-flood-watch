@@ -74385,7 +74385,7 @@
    "finished": "2026-12-18T14:21:22Z"
   },
   "open3_smoke": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2798251",
    "kind": "run_inlets",
    "env": {
@@ -74402,15 +74402,16 @@
    "at": "2026-12-18T13:50:52Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:24:04"
+   },
+   "finished": "2026-12-18T16:53:24Z"
   },
   "open3_runs": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2798252",
    "kind": "run_inlets",
    "env": {
@@ -74429,11 +74430,11 @@
    "at": "2026-12-18T13:50:52Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
-    "tasks": 1,
+    "state": "RUNNING",
+    "tasks": 13,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:00:07"
    }
   },
   "open3_collect": {
@@ -74462,7 +74463,7 @@
    }
   },
   "open2_collect2": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2798254",
    "kind": "collect_scores",
    "env": {
@@ -74477,12 +74478,13 @@
    "at": "2026-12-18T13:50:52Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:00:13"
+   },
+   "finished": "2026-12-18T16:53:24Z"
   },
   "design_smoke": {
    "status": "completed",
@@ -74513,12 +74515,12 @@
   "design_runs": {
    "status": "deferred",
    "kind": "design_storm",
-   "at": "2026-12-18T16:23:03Z",
-   "tries": 5,
-   "error": "long: 76 tasks queued, 51 more would pass 90: waiting"
+   "at": "2026-12-18T16:53:24Z",
+   "tries": 6,
+   "error": "long: 73 tasks queued, 51 more would pass 90: waiting"
   },
   "design_collect": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2798548",
    "kind": "collect_scores",
    "env": {
@@ -74535,11 +74537,11 @@
    "at": "2026-12-18T15:52:32Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "RUNNING",
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:24:29"
    }
   },
   "depth_rescore": {
@@ -74618,7 +74620,7 @@
    "finished": "2026-12-18T14:51:33Z"
   },
   "hwm2010_smoke": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2798549",
    "kind": "hist_storm",
    "env": {
@@ -74635,12 +74637,13 @@
    "at": "2026-12-18T15:52:32Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:15:29"
-   }
+    "elapsed": "00:41:23"
+   },
+   "finished": "2026-12-18T16:53:24Z"
   },
   "lit1_segpd": {
    "status": "completed",
@@ -74718,11 +74721,24 @@
    "finished": "2026-12-18T16:23:03Z"
   },
   "hwm2010_runs": {
-   "status": "deferred",
+   "status": "submitted",
+   "slurm_id": "2798704",
    "kind": "hist_storm",
-   "at": "2026-12-18T16:23:03Z",
-   "tries": 2,
-   "error": "long: 76 tasks queued, 17 more would pass 90: waiting"
+   "env": {
+    "PLAN": "proto/turing/plans/hwm2010_v1.json",
+    "PIN": "99275767b79fabf701451294039d09d293a44618"
+   },
+   "sbatch": {
+    "array": "1-17%9",
+    "partition": "long",
+    "time": "16:00:00",
+    "mem": "64G"
+   },
+   "after": [
+    "hwm2010_smoke"
+   ],
+   "at": "2026-12-18T16:53:24Z",
+   "error": null
   },
   "hwm2010_collect": {
    "status": "pending",
@@ -74752,12 +74768,12 @@
   "drain1_runs": {
    "status": "deferred",
    "kind": "run_inlets",
-   "at": "2026-12-18T16:23:03Z",
-   "tries": 2,
-   "error": "long: 76 tasks queued, 76 more would pass 90: waiting"
+   "at": "2026-12-18T16:53:24Z",
+   "tries": 3,
+   "error": "long: 90 tasks queued, 76 more would pass 90: waiting"
   },
   "drain1_collect": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2798552",
    "kind": "collect_scores",
    "env": {
@@ -74774,11 +74790,11 @@
    "at": "2026-12-18T15:52:32Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "RUNNING",
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:24:29"
    }
   },
   "ladder_smoke": {
@@ -74810,7 +74826,7 @@
    "finished": "2026-12-18T16:23:03Z"
   },
   "ladder_collect": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2798554",
    "kind": "collect_scores",
    "env": {
@@ -74827,14 +74843,14 @@
    "at": "2026-12-18T15:52:32Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "RUNNING",
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:24:29"
    }
   }
  },
- "updated": "2026-12-18T16:23:03Z",
+ "updated": "2026-12-18T16:53:24Z",
  "paused": false
 }
