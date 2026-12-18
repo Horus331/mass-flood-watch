@@ -8,7 +8,7 @@ nothing, and the 3 % headline is unchanged.
 hyetograph per Atlas 14 cell, point rainfall with no areal reduction, deployed settings, LF_PHASE off, 20 m, the same 26 tiles, one pinned
 commit. New return periods: 2, 25, 50, 200 and 500 years (plan `design_v2`, 130 tasks, `python proto/design_plan.py --ladder`). The 200-
 and 500-year grids were added to `data/atlas14/na14_d3_pds.npz` on 18 Dec 2026 from the NOAA HDSC service (median District 3 24-hour
-depth: 2-yr 80.9, 10-yr about 125, 25-yr 153.7, 50-yr 174.3, 100-yr 197.0, 200-yr 224.9, 500-yr 267.5 mm); the older grids are unchanged
+depth: 2-yr 80.9, 10-yr 125.8, 25-yr 153.7, 50-yr 174.3, 100-yr 197.0, 200-yr 224.9, 500-yr 267.5 mm); the older grids are unchanged
 byte for byte.
 
 **Order.** The design_v1 smoke tile must finish cleanly first. Then one ladder smoke tile (the 2-year storm on the first tile), then the
