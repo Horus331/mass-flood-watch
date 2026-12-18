@@ -50166,6 +50166,88 @@
    "after": [
     "open2_runs"
    ]
+  },
+  {
+   "id": "ga3_cutoff",
+   "kind": "ga3_cutoff",
+   "env": {},
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00"
+   }
+  },
+  {
+   "id": "ga3_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/ga_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "ga3_cutoff"
+   ]
+  },
+  {
+   "id": "open3_smoke",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/open_ga3_v1.json",
+    "PIN": "9d1267d6b787906d3519f1239e1553502f226e4a"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-0"
+   }
+  },
+  {
+   "id": "open3_runs",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/open_ga3_v1.json",
+    "PIN": "9d1267d6b787906d3519f1239e1553502f226e4a"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "1-68%12"
+   },
+   "after": [
+    "open3_smoke"
+   ]
+  },
+  {
+   "id": "open3_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_ga3_v1.json",
+    "WAIT_H": "14"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "16:00:00"
+   },
+   "after": [
+    "open3_smoke"
+   ]
+  },
+  {
+   "id": "open2_collect2",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_a2_v1.json",
+    "WAIT_H": "6"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00"
+   }
   }
  ],
  "cancel": [
