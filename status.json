@@ -74216,7 +74216,7 @@
    "finished": "2026-12-18T11:19:45Z"
   },
   "open2_runs": {
-   "status": "running",
+   "status": "failed",
    "slurm_id": "2798095",
    "kind": "run_inlets",
    "env": {
@@ -74233,15 +74233,20 @@
    "at": "2026-12-18T10:49:17Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "FAILED",
     "tasks": 7,
-    "done": 5,
+    "done": 6,
     "failed": 1,
-    "elapsed": "00:47:33"
-   }
+    "elapsed": "01:09:56"
+   },
+   "finished": "2026-12-18T13:50:51Z",
+   "log_checked": true,
+   "why": [
+    "log: logs/open2_runs.txt"
+   ]
   },
   "open2_collect": {
-   "status": "pending",
+   "status": "failed",
    "slurm_id": "2798096",
    "kind": "collect_scores",
    "env": {
@@ -74258,14 +74263,168 @@
    "at": "2026-12-18T10:49:18Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "FAILED",
     "tasks": 1,
     "done": 0,
-    "failed": 0,
+    "failed": 1,
     "elapsed": "00:00:00"
-   }
+   },
+   "finished": "2026-12-18T13:50:51Z",
+   "log_checked": true
+  },
+  "fcd3_forecast_d3_2026121812": {
+   "status": "submitted",
+   "slurm_id": "2798247",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-18T12Z",
+    "MEMBERS": "2026-12-18T12Z,2026-12-18T06Z,2026-12-18T00Z,2026-12-17T18Z,2026-12-18T11Z,2026-12-18T10Z,2026-12-18T09Z,2026-12-18T08Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-18T13:50:51Z",
+    "FORCE": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-7",
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00"
+   },
+   "after": [],
+   "at": "2026-12-18T13:50:52Z",
+   "error": null
+  },
+  "fcd3_forecast_d3_2026121812_post": {
+   "status": "submitted",
+   "slurm_id": "2798248",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-18T12Z",
+    "MEMBERS": "2026-12-18T12Z,2026-12-18T06Z,2026-12-18T00Z,2026-12-17T18Z,2026-12-18T11Z,2026-12-18T10Z,2026-12-18T09Z,2026-12-18T08Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-18T13:50:51Z",
+    "FORCE": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "array": "0-7",
+    "partition": "short",
+    "mem": "160G",
+    "time": "08:00:00"
+   },
+   "after": [
+    "fcd3_forecast_d3_2026121812"
+   ],
+   "at": "2026-12-18T13:50:52Z",
+   "error": null
+  },
+  "ga3_cutoff": {
+   "status": "submitted",
+   "slurm_id": "2798249",
+   "kind": "ga3_cutoff",
+   "env": {},
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00"
+   },
+   "after": [],
+   "at": "2026-12-18T13:50:52Z",
+   "error": null
+  },
+  "ga3_collect": {
+   "status": "submitted",
+   "slurm_id": "2798250",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/ga_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "ga3_cutoff"
+   ],
+   "at": "2026-12-18T13:50:52Z",
+   "error": null
+  },
+  "open3_smoke": {
+   "status": "submitted",
+   "slurm_id": "2798251",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/open_ga3_v1.json",
+    "PIN": "9d1267d6b787906d3519f1239e1553502f226e4a"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-0"
+   },
+   "after": [],
+   "at": "2026-12-18T13:50:52Z",
+   "error": null
+  },
+  "open3_runs": {
+   "status": "submitted",
+   "slurm_id": "2798252",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/open_ga3_v1.json",
+    "PIN": "9d1267d6b787906d3519f1239e1553502f226e4a"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "1-68%12"
+   },
+   "after": [
+    "open3_smoke"
+   ],
+   "at": "2026-12-18T13:50:52Z",
+   "error": null
+  },
+  "open3_collect": {
+   "status": "submitted",
+   "slurm_id": "2798253",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_ga3_v1.json",
+    "WAIT_H": "14"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "16:00:00"
+   },
+   "after": [
+    "open3_smoke"
+   ],
+   "at": "2026-12-18T13:50:52Z",
+   "error": null
+  },
+  "open2_collect2": {
+   "status": "submitted",
+   "slurm_id": "2798254",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_a2_v1.json",
+    "WAIT_H": "6"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00"
+   },
+   "after": [],
+   "at": "2026-12-18T13:50:52Z",
+   "error": null
   }
  },
- "updated": "2026-12-18T13:20:17Z",
+ "updated": "2026-12-18T13:50:52Z",
  "paused": false
 }

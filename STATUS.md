@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-18T13:20:17Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-18T13:50:52Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1982,5 +1982,13 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | ga2_collect | collect_scores | completed | 2798056 | 1 / 0 | 2026-12-18T10:18:57Z | 2026-12-18T10:49:17Z |  |
 | top3pct2_2026121306 | site_readout | completed | 2798057 | 1 / 0 | 2026-12-18T10:18:57Z | 2026-12-18T10:49:17Z |  |
 | open1e_collect | collect_scores | completed | 2798094 | 1 / 0 | 2026-12-18T10:49:17Z | 2026-12-18T11:19:45Z |  |
-| open2_runs | run_inlets | running | 2798095 | 5 / 1 | 2026-12-18T10:49:17Z |  |  |
-| open2_collect | collect_scores | pending | 2798096 | 0 / 0 | 2026-12-18T10:49:18Z |  |  |
+| open2_runs | run_inlets | failed | 2798095 | 6 / 1 | 2026-12-18T10:49:17Z | 2026-12-18T13:50:51Z | log: logs/open2_runs.txt |
+| open2_collect | collect_scores | failed | 2798096 | 0 / 1 | 2026-12-18T10:49:18Z | 2026-12-18T13:50:51Z |  |
+| fcd3_forecast_d3_2026121812 | forecast_d3 | submitted | 2798247 |  /  | 2026-12-18T13:50:52Z |  |  |
+| fcd3_forecast_d3_2026121812_post | forecast_d3 | submitted | 2798248 |  /  | 2026-12-18T13:50:52Z |  |  |
+| ga3_cutoff | ga3_cutoff | submitted | 2798249 |  /  | 2026-12-18T13:50:52Z |  |  |
+| ga3_collect | collect_scores | submitted | 2798250 |  /  | 2026-12-18T13:50:52Z |  |  |
+| open3_smoke | run_inlets | submitted | 2798251 |  /  | 2026-12-18T13:50:52Z |  |  |
+| open3_runs | run_inlets | submitted | 2798252 |  /  | 2026-12-18T13:50:52Z |  |  |
+| open3_collect | collect_scores | submitted | 2798253 |  /  | 2026-12-18T13:50:52Z |  |  |
+| open2_collect2 | collect_scores | submitted | 2798254 |  /  | 2026-12-18T13:50:52Z |  |  |
