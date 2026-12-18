@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-18T02:13:30Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-18T02:44:00Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1974,5 +1974,5 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | top3pct_2026121306 | site_readout | completed | 2795644 | 1 / 0 | 2026-12-17T16:53:04Z | 2026-12-17T17:23:29Z |  |
 | fcd3_forecast_d3_2026121718 | forecast_d3 | completed | 2796416 | 8 / 0 | 2026-12-17T19:54:18Z | 2026-12-17T22:42:41Z |  |
 | fcd3_forecast_d3_2026121718_post | forecast_d3 | completed | 2796417 | 8 / 0 | 2026-12-17T19:54:18Z | 2026-12-17T23:13:08Z |  |
-| fcd3_forecast_d3_2026121800 | forecast_d3 | submitted | 2797221 |  /  | 2026-12-18T02:13:30Z |  |  |
-| fcd3_forecast_d3_2026121800_post | forecast_d3 | submitted | 2797222 |  /  | 2026-12-18T02:13:30Z |  |  |
+| fcd3_forecast_d3_2026121800 | forecast_d3 | running | 2797221 | 0 / 0 | 2026-12-18T02:13:30Z |  |  |
+| fcd3_forecast_d3_2026121800_post | forecast_d3 | pending | 2797222 | 0 / 0 | 2026-12-18T02:13:30Z |  |  |
