@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-18T01:43:37Z",
- "job": "2797141",
+ "updated": "2026-12-18T02:13:30Z",
+ "job": "2797180",
  "host": "compute-2-04.int.turing.wpi.edu",
  "chained": true,
- "next_tick": "2797180",
+ "next_tick": "2797220",
  "cluster_tz": "+0000",
  "reservations": [
   {
@@ -62,22 +62,38 @@
    "start": "2026-12-18T03:11:31"
   },
   {
-   "id": "2797180",
+   "id": "2797220",
    "name": "flood_queue",
    "state": "PENDING",
    "reason": "Dependency",
    "partition": "short",
-   "start": "2026-12-18T02:13:20"
+   "start": "2026-12-18T02:43:23"
   },
   {
-   "id": "2797141",
+   "id": "2797222_[0-7]",
+   "name": "q_fcd3_forecast_d3_2026121800_post",
+   "state": "PENDING",
+   "reason": "None",
+   "partition": "short",
+   "start": "N/A"
+  },
+  {
+   "id": "2797221_[0-7]",
+   "name": "q_fcd3_forecast_d3_2026121800",
+   "state": "PENDING",
+   "reason": "None",
+   "partition": "short",
+   "start": "N/A"
+  },
+  {
+   "id": "2797180",
    "name": "flood_queue",
    "state": "RUNNING",
    "reason": "None",
    "partition": "short",
-   "start": "2026-12-18T01:43:18"
+   "start": "2026-12-18T02:13:22"
   }
  ],
- "short_pending": 435,
- "short_running": 165
+ "short_pending": 423,
+ "short_running": 173
 }
