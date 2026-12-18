@@ -6,7 +6,7 @@ Run on a GitHub runner (the sandbox cannot reach NOAA): python proto/atlas14.py 
 import io, json, os, zipfile, hashlib, urllib.request, datetime as dt
 import numpy as np
 BASE = 'https://hdsc.nws.noaa.gov/pub/hdsc/data/ne/'
-T = [1, 2, 5, 10, 25, 50, 100]
+T = [1, 2, 5, 10, 25, 50, 100, 200, 500]
 DUR = ['60m', '02h', '03h', '06h', '12h', '24h']
 LON0, LAT0, LON1, LAT1 = -72.40, 41.90, -71.20, 42.80      # District 3 box (EPSG:26986 128000,856000-206000,946000) plus a margin
 OUT = 'data/atlas14'

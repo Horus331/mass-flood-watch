@@ -153,7 +153,7 @@ def surr_pack(path, I, BOX, RES, S, coarsen=5):
 def storm_cfg(sid):
     """STORMS entry, else the storm catalogue (docs/proto/obs/catalog.json: t0, hours) for the storms added there."""
     if sid in STORMS: return dict(STORMS[sid])
-    md = re.match(r'^design(1|2|5|10|25|50|100)yr24h', sid)     # Atlas 14 design storm (sim/colab/lf_design.py, docs/proto/design/PREREG_DESIGN1.md)
+    md = re.match(r'^design(1|2|5|10|25|50|100|200|500)yr24h', sid)     # Atlas 14 design storm (sim/colab/lf_design.py, docs/proto/design/PREREG_DESIGN1.md)
     if md:     # a nominal date only (no observed data is read for it); 24 rain hours then drain-down to HOURS (default 36)
         return dict(t0='2030-07-01T00:00Z', hours=int(os.environ.get('HOURS') or 36), frame_min=30, rain_src='design', design_T=int(md.group(1)),
                     title=f'NOAA Atlas 14 {md.group(1)}-year 24-hour design storm (alternating block)')
