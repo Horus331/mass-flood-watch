@@ -74431,14 +74431,14 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 13,
-    "done": 0,
-    "failed": 0,
-    "elapsed": "00:00:07"
+    "tasks": 21,
+    "done": 10,
+    "failed": 1,
+    "elapsed": "00:30:07"
    }
   },
   "open3_collect": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2798253",
    "kind": "collect_scores",
    "env": {
@@ -74455,11 +74455,11 @@
    "at": "2026-12-18T13:50:52Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "RUNNING",
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:17:53"
    }
   },
   "open2_collect2": {
@@ -74515,9 +74515,9 @@
   "design_runs": {
    "status": "deferred",
    "kind": "design_storm",
-   "at": "2026-12-18T16:53:24Z",
-   "tries": 6,
-   "error": "long: 73 tasks queued, 51 more would pass 90: waiting"
+   "at": "2026-12-18T17:23:24Z",
+   "tries": 7,
+   "error": "long: 79 tasks queued, 51 more would pass 90: waiting"
   },
   "design_collect": {
    "status": "running",
@@ -74541,7 +74541,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:24:29"
+    "elapsed": "00:54:29"
    }
   },
   "depth_rescore": {
@@ -74721,7 +74721,7 @@
    "finished": "2026-12-18T16:23:03Z"
   },
   "hwm2010_runs": {
-   "status": "submitted",
+   "status": "running",
    "slurm_id": "2798704",
    "kind": "hist_storm",
    "env": {
@@ -74738,10 +74738,17 @@
     "hwm2010_smoke"
    ],
    "at": "2026-12-18T16:53:24Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 7,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:29:37"
+   }
   },
   "hwm2010_collect": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2798550",
    "kind": "collect_scores",
    "env": {
@@ -74758,19 +74765,19 @@
    "at": "2026-12-18T15:52:32Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "RUNNING",
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:17:53"
    }
   },
   "drain1_runs": {
    "status": "deferred",
    "kind": "run_inlets",
-   "at": "2026-12-18T16:53:24Z",
-   "tries": 3,
-   "error": "long: 90 tasks queued, 76 more would pass 90: waiting"
+   "at": "2026-12-18T17:23:24Z",
+   "tries": 4,
+   "error": "long: 79 tasks queued, 76 more would pass 90: waiting"
   },
   "drain1_collect": {
    "status": "running",
@@ -74794,7 +74801,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:24:29"
+    "elapsed": "00:54:29"
    }
   },
   "ladder_smoke": {
@@ -74847,10 +74854,10 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:24:29"
+    "elapsed": "00:54:29"
    }
   }
  },
- "updated": "2026-12-18T16:53:24Z",
+ "updated": "2026-12-18T17:23:24Z",
  "paused": false
 }
