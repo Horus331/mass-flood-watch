@@ -3,6 +3,7 @@
 Newest first. Model changes, live-system changes and evaluation results that change what the site says.
 
 ## 2026-12-18
+- DEPTH1 split by drainage area (descriptive): at gauges draining under 100 km² the model's peak rise is 0.02 m against 0.34 m observed (13 of 15 pairs barely rise); at 300-1000 km² it matches (0.74 m both). The low-depth bias sits in small streams. No change made.
 - Open storms, Amendment 2 reruns reported (docs/proto/events_open/RESULT_BASE.md): 6 of the 7 re-windowed storms scored, with 0 official sites and 16 crowd sites (red-line 0/16, 3 % rate 0/16; 4 red-line flags in 21,337 segments). The Feb 2026 rerun failed in the solver step; a diagnostic is queued. Headline unchanged at 26.8%.
 - Scorer check (from the 17:45Z autopilot note): proto/lit/segpd_dump.py now also writes which road segments each flood report matched in the deployed held-out runs, the segments within 60 m with distances, and a fingerprint of the road geometry, so the one-site gap between the deployed scorer and the catalogue re-read (aug2026 written record X01) can be traced. On the catalogue geometry X01 sits 4.7 m from segment 22329 and 17.5 m from 22328 and matches both. Read only; queued on Turing.
 - 24 Dec 2026 storm forward test written before any HRRR cycle covers it (docs/proto/prospective/dec2026_24/PREREG.md): the 14-15 Dec rules with their amendments built in, the report window tied to radar with no fixed cap, a static H x V x C top 3 % list beside the model's list, two label reads because of the holidays, and a rain-on-snow tag. Changes no setting.

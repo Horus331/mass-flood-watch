@@ -85,3 +85,17 @@ Tier A, deployed model, 23 catalogue storms, 40 gauge-storm pairs (gap-flagged p
 | sep2022 | 01123600 QUINEBAUG R BL WESTVILLE DAM NR SOUTHBRIDGE, MA | 0.14 | 0.0 |
 
 Tier B (open storms, written down before any number): mean observed rise 0.34 m, modelled 0.22 m; river rose at least 0.3 m but the model shows no rise at 1 of 76 pairs; gap-flagged pairs apart: 0.
+
+## Split by drainage area (added 18 Dec 2026, descriptive; from the 15:45Z autopilot backlog item)
+
+Tier A pairs (40 gauge-storm pairs, deployed runs), peak stage rise, grouped by the gauge's drainage area:
+
+| drainage area | pairs | observed rise | model rise | mean error | model rise under 5 cm |
+|---|---|---|---|---|---|
+| under 100 km² | 15 | 0.34 m | 0.02 m | -0.32 m | 13 of 15 |
+| 100-300 km² | 20 | 0.96 m | 0.55 m | -0.41 m | 2 of 20 |
+| 300-1000 km² | 5 | 0.74 m | 0.74 m | 0.00 m | 0 of 5 |
+
+The low bias is not uniform: on the big rivers the model's rise matches, while at small-stream gauges it barely rises at all. That points to
+runoff or channel conveyance in small catchments (or a 20 m grid that cannot hold a narrow channel), not to missing inflow at the box edge.
+Nothing is changed from this; any fix gets its own pre-registration. Script: inline readout of DEPTH1.json pairs_list.
