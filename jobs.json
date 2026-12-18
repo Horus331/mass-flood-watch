@@ -50453,6 +50453,73 @@
    "after": [
     "drain1_smoke"
    ]
+  },
+  {
+   "id": "ladder_smoke",
+   "kind": "design_storm",
+   "env": {
+    "PLAN": "proto/turing/plans/design_v2.json",
+    "PIN": "271ae2ef6d8517f7fd946d7fda0a1ea90900b686"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-0"
+   },
+   "after": [
+    "design_smoke"
+   ]
+  },
+  {
+   "id": "ladder_runs_a",
+   "kind": "design_storm",
+   "env": {
+    "PLAN": "proto/turing/plans/design_v2.json",
+    "PIN": "271ae2ef6d8517f7fd946d7fda0a1ea90900b686"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "1-64%10"
+   },
+   "after": [
+    "ladder_smoke",
+    "design_runs"
+   ]
+  },
+  {
+   "id": "ladder_runs_b",
+   "kind": "design_storm",
+   "env": {
+    "PLAN": "proto/turing/plans/design_v2.json",
+    "PIN": "271ae2ef6d8517f7fd946d7fda0a1ea90900b686"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "65-129%10"
+   },
+   "after": [
+    "ladder_runs_a"
+   ]
+  },
+  {
+   "id": "ladder_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/design_v2.json",
+    "WAIT_H": "44"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "2-00:00:00"
+   },
+   "after": [
+    "ladder_smoke"
+   ]
   }
  ],
  "cancel": [
