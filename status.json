@@ -74305,7 +74305,7 @@
    "finished": "2026-12-18T14:51:33Z"
   },
   "fcd3_forecast_d3_2026121812_post": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2798248",
    "kind": "forecast_d3",
    "env": {
@@ -74329,12 +74329,13 @@
    "at": "2026-12-18T13:50:52Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 8,
-    "done": 0,
+    "done": 8,
     "failed": 0,
-    "elapsed": "00:24:27"
-   }
+    "elapsed": "00:30:33"
+   },
+   "finished": "2026-12-18T15:22:04Z"
   },
   "ga3_cutoff": {
    "status": "completed",
@@ -74511,15 +74512,15 @@
   "design_runs": {
    "status": "deferred",
    "kind": "design_storm",
-   "at": "2026-12-18T14:51:33Z",
-   "tries": 2,
+   "at": "2026-12-18T15:22:04Z",
+   "tries": 3,
    "error": "long: 72 tasks queued, 51 more would pass 90: waiting"
   },
   "design_collect": {
    "status": "deferred",
    "kind": "collect_scores",
-   "at": "2026-12-18T14:51:33Z",
-   "tries": 2,
+   "at": "2026-12-18T15:22:04Z",
+   "tries": 3,
    "error": "long: 72 tasks queued, 1 more would pass 90: waiting"
   },
   "depth_rescore": {
@@ -74596,8 +74597,55 @@
     "elapsed": "00:00:08"
    },
    "finished": "2026-12-18T14:51:33Z"
+  },
+  "hwm2010_smoke": {
+   "status": "deferred",
+   "kind": "hist_storm",
+   "at": "2026-12-18T15:22:04Z",
+   "tries": 1,
+   "error": "long: 72 tasks queued, 1 more would pass 90: waiting"
+  },
+  "lit1_segpd": {
+   "status": "submitted",
+   "slurm_id": "2798399",
+   "kind": "segpd_dump",
+   "env": {
+    "PLAN": "proto/turing/plans/lit_v1.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "03:00:00"
+   },
+   "after": [],
+   "at": "2026-12-18T15:22:04Z",
+   "error": null
+  },
+  "lit1_collect": {
+   "status": "submitted",
+   "slurm_id": "2798400",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/lit_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "lit1_segpd"
+   ],
+   "at": "2026-12-18T15:22:04Z",
+   "error": null
+  },
+  "drain1_smoke": {
+   "status": "deferred",
+   "kind": "run_inlets",
+   "at": "2026-12-18T15:22:04Z",
+   "tries": 1,
+   "error": "long: 72 tasks queued, 2 more would pass 90: waiting"
   }
  },
- "updated": "2026-12-18T14:51:33Z",
+ "updated": "2026-12-18T15:22:04Z",
  "paused": false
 }
