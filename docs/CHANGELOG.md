@@ -175,3 +175,4 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 ## 13 Nov 2026 — LISFLOOD-FP source cached
 - The 08:29Z forecast run failed because one member could not reach Zenodo (the LISFLOOD-FP 8.2 source; non-JSON answers for 3 min:
   rate limit or outage). The source zip is now kept in the Actions cache with its md5 and used without any Zenodo call when present.
+- 2026-12-18: Soak-in GA3 (cut-off 0.997, set on practice storms only) passed checks 1-4 on the 23 held-out storms: 3% rate 34.1% (42/123) vs 26.8% deployed, red-line 11/123 (8.9%) vs 10, roads flagged 0.17% vs 0.19%. Not live yet: the open-storm check G5 and a shadow run come first (docs/proto/runoff/ga3_eval.md).
