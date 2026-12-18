@@ -8,6 +8,10 @@ Newest first. Model changes, live-system changes and evaluation results that cha
   per-segment closure chance from the 25 GA1 runs, sets the closure cut-off on the two development storms only (target: the deployed
   model's 120 development flags), and re-scores the Green-Ampt runs with it; proto/runoff/ga2_eval.py then runs checks 1-4 locally.
   `score_v2.py` gained `SCORE_RULE_P` (default 0.5, so every existing score is unchanged). No model or published figure changed.
+- Radar nowcast: pysteps 2 (released 8 Dec) expects xarray input, so the Lucas-Kanade nowcast failed (`copy() got an unexpected keyword
+  argument 'deep'`) and every nowcast since fell back to one uniform motion vector. The nowcast workflows now install `pysteps<2`.
+- Dec 14-15 test, check 6: the first top 3 % list took 3 % of the 924 segments the run wrote (those that got water) instead of 3 % of the
+  District's 45,099 segments. Fixed in proto/top3pct_dec2026.py before any report was scored against it; the list is re-made on Turing.
 
 ## 2026-12-17
 

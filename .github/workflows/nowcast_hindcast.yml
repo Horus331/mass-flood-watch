@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
-      - run: pip install -q numpy scipy pandas requests pygrib pyproj pillow netCDF4 matplotlib pysteps opencv-python-headless
+      - run: pip install -q numpy scipy pandas requests pygrib pyproj pillow netCDF4 matplotlib 'pysteps<2' opencv-python-headless
       - run: python proto/nowcast_hindcast.py selftest
       - run: |
           set -o pipefail
