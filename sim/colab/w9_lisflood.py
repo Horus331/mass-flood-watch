@@ -151,6 +151,10 @@ def surr_pack(path, I, BOX, RES, S, coarsen=5):
 def storm_cfg(sid):
     """STORMS entry, else the storm catalogue (docs/proto/obs/catalog.json: t0, hours) for the storms added there."""
     if sid in STORMS: return dict(STORMS[sid])
+    md = re.match(r'^design(1|2|5|10|25|50|100)yr24h', sid)     # Atlas 14 design storm (sim/colab/lf_design.py, docs/proto/design/PREREG_DESIGN1.md)
+    if md:     # a nominal date only (no observed data is read for it); 24 rain hours then drain-down to HOURS (default 36)
+        return dict(t0='2030-07-01T00:00Z', hours=int(os.environ.get('HOURS') or 36), frame_min=30, rain_src='design', design_T=int(md.group(1)),
+                    title=f'NOAA Atlas 14 {md.group(1)}-year 24-hour design storm (alternating block)')
     cat = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'docs', 'proto', 'obs', 'catalog.json')
     cold = os.path.join(os.path.dirname(cat), 'catalog_cold.json')     # cold-season storms (docs/proto/coldseason/PREREG.md)
     opn = os.path.join(os.path.dirname(cat), 'catalog_open.json')      # open event-database storms (proto/events_import.py)
@@ -1542,7 +1546,10 @@ def build_inputs(BOX, RES, S, TOK):
         return mrms_sample(raw_, lat_r, lon_r, gp)
     t0 = pd.Timestamp(S['t0']); hours = [t0 + pd.Timedelta(hours=h + 1) for h in range(S['hours'])]
     RAIN, MISSING = [], []
-    if S.get('rain_src') == 'hrrr':      # LF_RAIN=hrrr: NOAA HRRR forecast buckets; forecast hour fh = model hour fh - 1 (hrrr_rain.py), zero rain after the horizon (drain-down)
+    if S.get('rain_src') == 'design':    # Atlas 14 design storm (sim/colab/lf_design.py): no observed rain is read
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import lf_design
+        RAIN = lf_design.design_rain(S['design_T'], lat_c, lon_c, S['hours'], log=log)
+    elif S.get('rain_src') == 'hrrr':      # LF_RAIN=hrrr: NOAA HRRR forecast buckets; forecast hour fh = model hour fh - 1 (hrrr_rain.py), zero rain after the horizon (drain-down)
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import hrrr_rain
         SP = int(S.get('spinup_h') or 0)
         for ts in hours[:SP]:                                    # LF_SPINUP_H: observed MRMS hours before the cycle (zero when the hour is not on AWS yet)
@@ -2022,7 +2029,7 @@ def main():
                 crs='EPSG:26986', model=model, model_source=src_url, model_build=dict(cuda=bool(is_cuda), exe=os.path.basename(exe), build_s=round(build_s)),
                 solver='acceleration (local inertial, Bates et al. 2010)' + (' on GPU (cuda)' if is_cuda else ' on CPU (OpenMP)'),
                 inputs=dict(dem='HF data/dem10 averaged to RES', channels=os.environ.get('LF_CHAN', 'vol'), manning=f"{os.environ.get('LF_N_CHAN', '0.035')} water/channel, 0.10 dense urban, " + ('NLCD table (forest ' + os.environ.get('LF_N_FOREST', '0.12') + ')' if LC is not None else os.environ.get('LF_N_FP', '0.08') + ' other'),
-                            rain=(f"NOAA HRRR forecast APCP 1-h buckets, cycle {S['hrrr_init']}Z, forecast hours 1-{S['hrrr_hours']} (bilinear from the 3 km Lambert grid), then dry" if S.get('rain_src') == 'hrrr' else 'MRMS ' + ' + '.join(sorted(set(I.get('rain_products', {}).values())) or ['AWS MultiSensor_QPE_01H_Pass2'])) + ' -> TUFLOW NetCDF dynamicrainfile', phase=I.get('phase'), loss=os.environ.get('LF_LOSS', 'none'),
+                            rain=(f"NOAA HRRR forecast APCP 1-h buckets, cycle {S['hrrr_init']}Z, forecast hours 1-{S['hrrr_hours']} (bilinear from the 3 km Lambert grid), then dry" if S.get('rain_src') == 'hrrr' else f"NOAA Atlas 14 {S.get('design_T')}-yr 24-h design storm (alternating block, sim/colab/lf_design.py), then dry" if S.get('rain_src') == 'design' else 'MRMS ' + ' + '.join(sorted(set(I.get('rain_products', {}).values())) or ['AWS MultiSensor_QPE_01H_Pass2'])) + ' -> TUFLOW NetCDF dynamicrainfile', phase=I.get('phase'), loss=os.environ.get('LF_LOSS', 'none'),
                             boundary='FREE on all edges', baseflow=start is not None, inflows=INFLOW['report'] if INFLOW else 'none',
                             env={k: ('set (private file; path not recorded)' if k == 'LF_DRAINS' else os.environ[k]) for k in sorted(os.environ) if k.startswith('LF_') and k not in ('LF_WORK',)},
                             drains=DRAINS or 'none', infiltration=INFIL, initial_tstep_s=INIT_TSTEP, t0_snapshot=T0_SNAP),

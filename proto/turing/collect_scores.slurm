@@ -35,7 +35,7 @@ python - $PLAN <<'PY'
 import json, os, sys, shutil, re, datetime as dt
 sys.path.insert(0, 'proto/turing'); import inlets_plan as IP
 P = json.load(open(sys.argv[1])); IP.check(P); root = os.path.join(os.environ['LF_WORK'], P['results_root']); dest = P['dest']
-KEEP = ('score_v2.json', 'score.json', 'points.json', 'flood_meta.json', 'w9_tail.txt', 'flagged.json', 'FAILED', 'score_v2_audit0.json', 'score_v2_audit1.json', 'score_v2_audit2.json', 'score_v2_ga2.json', 'score_v2_ga2_audit1.json', 'segp.json', 'score_v2_ga3.json', 'score_v2_ga3_audit1.json'); MAXB = 400_000
+KEEP = ('score_v2.json', 'score.json', 'points.json', 'flood_meta.json', 'w9_tail.txt', 'flagged.json', 'FAILED', 'score_v2_audit0.json', 'score_v2_audit1.json', 'score_v2_audit2.json', 'score_v2_ga2.json', 'score_v2_ga2_audit1.json', 'segp.json', 'score_v2_ga3.json', 'score_v2_ga3_audit1.json', 'design_roads.csv'); MAXB = 400_000
 man = dict(plan=sys.argv[1], dest=dest, collected_utc=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), tasks={})
 for t in P['tasks']:
     src = os.path.join(root, t['name']); d = os.path.join(dest, t['name']); st = 'missing'

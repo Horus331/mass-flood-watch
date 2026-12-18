@@ -1,0 +1,43 @@
+"""Plan for the Atlas 14 design-storm runs (docs/proto/design/PREREG_DESIGN1.md): District 3 cut into 20 km tiles that overlap by at least
+4 km (box EPSG:26986 128000,856000 - 206000,946000), tiles touching no District 3 town dropped, each run for the 10-year and 100-year
+24-hour storm at the deployed settings (the open-storm common block) with LF_PHASE off (a design storm has no temperatures).
+
+    python proto/design_plan.py      -> proto/turing/plans/design_v1.json
+"""
+import json, os, sys
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+XS = [128000, 144000, 160000, 176000, 186000]; YS = [856000, 872000, 888000, 904000, 920000, 926000]; W = 20000
+TS = [10, 100]
+
+
+def tiles():
+    sys.path.insert(0, os.path.join(ROOT, 'proto')); import live_feeds as LF
+    from pyproj import Transformer
+    tr = Transformer.from_crs(4326, 26986, always_xy=True); keep = []
+    rings = [tr.transform(r[:, 0], r[:, 1]) for _, _, rr in LF.towns() for r in rr]
+    from matplotlib.path import Path
+    import numpy as np
+    P = [Path(np.c_[x, y]) for x, y in rings]
+    for x in XS:
+        for y in YS:
+            gx, gy = np.meshgrid(np.arange(x + 500, x + W, 1000), np.arange(y + 500, y + W, 1000)); pts = np.c_[gx.ravel(), gy.ravel()]
+            if any(p.contains_points(pts).any() for p in P): keep.append((x, y))
+    return keep
+
+
+def main():
+    base = json.load(open(os.path.join(ROOT, 'proto', 'turing', 'plans', 'open_base_v1.json')))
+    common = dict(base['common']); common['LF_PHASE'] = '0'
+    T = tiles(); tasks = []
+    for t in TS:
+        for x, y in T:
+            tasks.append(dict(name=f'des1_{t}yr_{x // 1000}_{y // 1000}', storm=f'design{t}yr24h', arm='design', role=f'Atlas 14 {t}-yr 24-h, tile {x},{y}',
+                              env=dict(BOX=f'{x},{y},{x + W},{y + W}', HOURS='36', STORM=f'design{t}yr24h')))
+    plan = dict(id='design_v1', about='Atlas 14 10-year and 100-year 24-hour design storms over District 3 tiles (docs/proto/design/PREREG_DESIGN1.md)',
+                results_root='design_v1', dest='docs/proto/design/design_v1', common=common, tasks=tasks)
+    json.dump(plan, open(os.path.join(ROOT, 'proto', 'turing', 'plans', 'design_v1.json'), 'w'), indent=1)
+    print(len(T), 'tiles,', len(tasks), 'tasks')
+
+
+if __name__ == '__main__':
+    main()

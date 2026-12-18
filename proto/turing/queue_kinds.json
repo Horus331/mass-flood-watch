@@ -460,6 +460,24 @@
     "partition",
     "time"
    ]
+  },
+  "design_storm": {
+   "script": "proto/turing/design_storm.slurm",
+   "env": [
+    "PLAN",
+    "PIN",
+    "IDX"
+   ],
+   "required": [
+    "PLAN",
+    "PIN"
+   ],
+   "sbatch": [
+    "array",
+    "partition",
+    "time",
+    "mem"
+   ]
   }
  },
  "retired": {
