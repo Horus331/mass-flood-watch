@@ -50407,6 +50407,52 @@
    "after": [
     "lit1_segpd"
    ]
+  },
+  {
+   "id": "drain1_smoke",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/drain_v1.json",
+    "PIN": "b0cae190aa9bef0343e70c11cde89429148d3091"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0,3"
+   }
+  },
+  {
+   "id": "drain1_runs",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/drain_v1.json",
+    "PIN": "b0cae190aa9bef0343e70c11cde89429148d3091"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "1-2,4-77%8"
+   },
+   "after": [
+    "drain1_smoke"
+   ]
+  },
+  {
+   "id": "drain1_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/drain_v1.json",
+    "WAIT_H": "48"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "2-00:00:00"
+   },
+   "after": [
+    "drain1_smoke"
+   ]
   }
  ],
  "cancel": [
