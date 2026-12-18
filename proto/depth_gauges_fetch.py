@@ -49,13 +49,13 @@ def stn():
                 try: return r.json()
                 except Exception: pass
             print('http', r.status_code, u); time.sleep(5 + 5 * k)
-    ev = {e['event_id']: e for e in (get(f'{B}/events/') or [])}
+    ev = {(e.get('event_id') or e.get('id')): e for e in (get(f'{B}/events/') or [])}
     hw = get(f'{B}/hwms/filteredhwms/?States=MA') or []
     pts = [(x.get('longitude_dd'), x.get('latitude_dd')) for x in hw]
     ok = [i for i, p in enumerate(pts) if p[0] is not None and p[1] is not None]
     towns = LF.town_of_points([pts[i][0] for i in ok], [pts[i][1] for i in ok])
     D3 = [dict(id=hw[i]['hwm_id'] if 'hwm_id' in hw[i] else hw[i].get('id'), event=hw[i].get('event_id') or hw[i].get('event'),
-               event_name=(ev.get(hw[i].get('event_id')) or {}).get('event_name') or hw[i].get('eventName'), town=t,
+               event_name=(lambda e_: e_.get('event_name') or e_.get('name'))(ev.get(hw[i].get('event_id') or hw[i].get('event')) or {}) or hw[i].get('eventName'), town=t,
                lat=pts[i][1], lon=pts[i][0], elev_ft=hw[i].get('elev_ft'), height_above_gnd=hw[i].get('height_above_gnd') or hw[i].get('height_above_ground'),
                waterbody=hw[i].get('waterbody'), location=(hw[i].get('hwm_locationdescription') or hw[i].get('location_description') or '')[:100])
           for i, t in zip(ok, towns) if t]
