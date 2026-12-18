@@ -50547,6 +50547,21 @@
    "after": [
     "lit1_geom"
    ]
+  },
+  {
+   "id": "diag_open2_feb24",
+   "kind": "diag",
+   "env": {
+    "JOBS": "2798095",
+    "LOGS": "inlets_2798095_5.out",
+    "WLOGS": "open_a2_v1/open2_ev20260224w2_base/w9_tail.txt",
+    "WORKDIRS": "open_a2_v1/open2_ev20260224w2_base",
+    "TAIL": "120"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   }
   }
  ],
  "cancel": [
