@@ -17,6 +17,10 @@ CAT = os.path.join(ROOT, 'docs/proto/parity/catalog'); SEGPD = os.path.join(ROOT
 DEP = os.path.join(ROOT, 'docs/proto/inflow/inflow_v1'); OUT = os.path.join(ROOT, 'docs/proto/lit')
 HELD = tuple(IP.DECISION); DEV = ('sep2023', 'aug2021'); SEEDS = 5; NBOOT = 2000; LINK = 150.0
 DEPTHS = (0.15, 0.30, 0.50); RADII = (0, 20, 30, 50, 100, 150); ALPHA = 50.0; DBINS = (0.0, 0.15, 0.30)
+CHECK_NOTE = ('The pre-registered check did not pass exactly, so every comparison below is against this re-read of the deployed model, on the '
+              'same sites: aug2026 scores 1 site more here (written record AUG2026-X01 matches road segment 22328 within 30 m on the catalogue '
+              'road geometry, which the deployed run scored as a miss), and sep2018 has 2 more road segments here (3097 vs 3095; same hits). '
+              'Official deployed figures stay 23/98 and 33/123.')
 PHI = np.vectorize(lambda z: 0.5 * (1.0 + math.erf(z / math.sqrt(2.0))))
 
 
@@ -210,7 +214,7 @@ def main(dry):
         return
     json.dump(dict(prereg=['docs/proto/lit/PREREG_LIT1.md', 'docs/proto/lit/PREREG_LIT2.md'], made_by='proto/lit/lit_eval.py', results=res), open(os.path.join(OUT, 'LIT1.json'), 'w'), indent=1)
     L = ['# LIT1 results: closure depth, match distance, depth inside H x V x C classes', '',
-         'Pre-registration: `PREREG_LIT1.md`. Deployed held-out runs, read only. No model change.', '']
+         'Pre-registration: `PREREG_LIT1.md`. Deployed held-out runs, read only. No model change.', '', CHECK_NOTE, '']
     for name, v in res.items():
         s = v['summary']; L += [f'## {name} ({s["sites"]} sites, 23 storms)', '', f'- Check: {"passed" if v["check_ok"] else "FAILED " + str(v["check_failed_storms"])}.',
                                 f'- Deployed model at 3 %: {s["model3"]:.1f}/{s["sites"]} = {fmt(s["model3"] / s["sites"])}; chance {fmt(s["chance3"] / s["sites"])}.', '',
@@ -224,7 +228,7 @@ def main(dry):
               f'(model {fmt(s["model3"] / s["sites"])}, static {fmt(s["C"]["static3"])}); difference from the model, 95 % interval '
               f'{100 * s["C"]["diff_vs_model_ci95"][0]:+.1f} to {100 * s["C"]["diff_vs_model_ci95"][1]:+.1f} points.', '']
     open(os.path.join(OUT, 'LIT1.md'), 'w').write('\n'.join(L) + '\n'); print('\n'.join(L))
-    L = ['# LIT2 test D results: bridge and culvert condition (NBI) as a multiplier', '', 'Pre-registration: `PREREG_LIT2.md`. Deployed held-out runs, read only. No model change.', '']
+    L = ['# LIT2 test D results: bridge and culvert condition (NBI) as a multiplier', '', 'Pre-registration: `PREREG_LIT2.md`. Deployed held-out runs, read only. No model change.', '', CHECK_NOTE, '']
     for name, v in res.items():
         d = v['summary']['D']; S_ = v['summary']['sites']
         L += [f'## {name} ({S_} sites)', '', f"- Roads with an NBI structure over water within 60 m: {d['roads_with_structure']} (storm-summed); with one or more flags: {d['roads_flagged']}; "
