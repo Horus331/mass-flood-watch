@@ -2,6 +2,13 @@
 
 Newest first. Model changes, live-system changes and evaluation results that change what the site says.
 
+## 2026-12-18
+
+- Green-Ampt soak-in, step GA2 started (docs/proto/runoff/PREREG_GA2.md). New Turing job `ga2_cutoff` (proto/runoff/ga2_cutoff.py) reads
+  per-segment closure chance from the 25 GA1 runs, sets the closure cut-off on the two development storms only (target: the deployed
+  model's 120 development flags), and re-scores the Green-Ampt runs with it; proto/runoff/ga2_eval.py then runs checks 1-4 locally.
+  `score_v2.py` gained `SCORE_RULE_P` (default 0.5, so every existing score is unchanged). No model or published figure changed.
+
 ## 2026-12-17
 
 - Turing no longer waits on a sign-in when it is Turing that stopped. On 16-17 Dec Turing stopped starting anyone's jobs (834 waiting,

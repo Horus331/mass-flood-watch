@@ -168,6 +168,7 @@ def label_files(storm):
     return F
 
 
+RULE_P = float(os.environ.get('SCORE_RULE_P', '0.5'))   # closure cut-off of the 'rule' tier; 0.5 = published flag. GA2 (docs/proto/runoff/PREREG_GA2.md) re-sets it
 TIERED = os.environ.get('SCORE_TIERS') == '1'     # opt-in evidence-ladder weights (proto/label_tiers.py; docs/proto/obs/LABELS_ROUND3.md)
 
 
@@ -293,7 +294,7 @@ def fss_pack(num_den):
 # ------------------------------------------------------------------------------------------------ scoring one run
 def score_domain(R, dm, towns):
     n_all = len(R['seg']); ix = np.nonzero(dm)[0]; n = len(ix); remap = -np.ones(n_all, int); remap[ix] = np.arange(n)
-    key = rank_key(R['p'], R['depth'])[ix]; rule = (R['p'] >= 0.5)[ix]; may = ((R['p'] >= 0.5) | (R['pm'] >= 0.5))[ix]
+    key = rank_key(R['p'], R['depth'])[ix]; rule = (R['p'] >= RULE_P)[ix]; may = ((R['p'] >= RULE_P) | (R['pm'] >= 0.5))[ix]
     # sites (strict matches restricted to the domain), clustered within 150 m
     labs = {l['key']: l for l in R['labels']}
     mk = [k for k, v in R['matches'].items() if k in labs and (remap[v] >= 0).any()]
@@ -381,6 +382,7 @@ def score_run(R):
                                                        'locked' if R['storm'] in LOCKED else 'd456' if R['storm'] in D456 else 'other'),
                universe=R['universe'], matches=R['match_src'], label_files=[os.path.basename(f) for f in label_files(R['storm'])],
                labels_in_box=len(R['labels']), domains={})
+    if RULE_P != 0.5: out['rule_p'] = RULE_P
     out['domains']['box'] = score_domain(R, np.ones(len(R['seg']), bool), None)
     towns = DOMAIN_OVERRIDE.get(R['storm']) or tuple(sorted({R['town'][s] for v in R['matches'].values() for s in v}))
     if towns: out['domains']['towns'] = score_domain(R, np.isin(R['town'], list(towns)), towns)
