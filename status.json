@@ -74056,7 +74056,7 @@
    "finished": "2026-12-18T04:44:45Z"
   },
   "fcd3_forecast_d3_2026121806": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2797897",
    "kind": "forecast_d3",
    "env": {
@@ -74079,12 +74079,13 @@
    "at": "2026-12-18T07:46:41Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 8,
-    "done": 4,
+    "done": 8,
     "failed": 0,
     "elapsed": "00:38:57"
-   }
+   },
+   "finished": "2026-12-18T10:18:57Z"
   },
   "fcd3_forecast_d3_2026121806_post": {
    "status": "running",
@@ -74112,13 +74113,60 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 5,
-    "done": 1,
+    "tasks": 8,
+    "done": 4,
     "failed": 0,
     "elapsed": "00:31:00"
    }
+  },
+  "ga2_cutoff": {
+   "status": "submitted",
+   "slurm_id": "2798055",
+   "kind": "ga2_cutoff",
+   "env": {},
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00"
+   },
+   "after": [],
+   "at": "2026-12-18T10:18:57Z",
+   "error": null
+  },
+  "ga2_collect": {
+   "status": "submitted",
+   "slurm_id": "2798056",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/ga_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "ga2_cutoff"
+   ],
+   "at": "2026-12-18T10:18:57Z",
+   "error": null
+  },
+  "top3pct2_2026121306": {
+   "status": "submitted",
+   "slurm_id": "2798057",
+   "kind": "site_readout",
+   "env": {
+    "NAMES": "top3pct2_2026121306",
+    "SCRIPT": "top3pct_dec2026"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-18T10:18:57Z",
+   "error": null
   }
  },
- "updated": "2026-12-18T09:48:27Z",
+ "updated": "2026-12-18T10:18:57Z",
  "paused": false
 }
