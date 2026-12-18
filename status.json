@@ -74432,9 +74432,9 @@
    "slurm": {
     "state": "RUNNING",
     "tasks": 68,
-    "done": 56,
+    "done": 64,
     "failed": 2,
-    "elapsed": "01:48:06"
+    "elapsed": "02:18:22"
    }
   },
   "open3_collect": {
@@ -74459,7 +74459,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "02:18:36"
+    "elapsed": "02:48:52"
    }
   },
   "open2_collect2": {
@@ -74513,7 +74513,7 @@
    "finished": "2026-12-18T16:23:03Z"
   },
   "design_runs": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2799166",
    "kind": "design_storm",
    "env": {
@@ -74532,11 +74532,11 @@
    "at": "2026-12-18T18:53:56Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
-    "tasks": 1,
-    "done": 0,
+    "state": "RUNNING",
+    "tasks": 19,
+    "done": 9,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:24:05"
    }
   },
   "design_collect": {
@@ -74561,7 +74561,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "02:55:12"
+    "elapsed": "03:25:29"
    }
   },
   "depth_rescore": {
@@ -74762,7 +74762,7 @@
    "slurm": {
     "state": "RUNNING",
     "tasks": 17,
-    "done": 13,
+    "done": 15,
     "failed": 0,
     "elapsed": "01:06:13"
    }
@@ -74789,15 +74789,15 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "02:18:36"
+    "elapsed": "02:48:53"
    }
   },
   "drain1_runs": {
    "status": "deferred",
    "kind": "run_inlets",
-   "at": "2026-12-18T19:24:07Z",
-   "tries": 8,
-   "error": "long: 71 tasks queued, 76 more would pass 90: waiting"
+   "at": "2026-12-18T19:54:24Z",
+   "tries": 9,
+   "error": "long: 51 tasks queued, 76 more would pass 90: waiting"
   },
   "drain1_collect": {
    "status": "running",
@@ -74821,7 +74821,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "02:55:12"
+    "elapsed": "03:25:29"
    }
   },
   "ladder_smoke": {
@@ -74874,17 +74874,99 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "02:55:12"
+    "elapsed": "03:25:29"
    }
   },
   "ladder_runs_a": {
    "status": "deferred",
    "kind": "design_storm",
-   "at": "2026-12-18T19:24:07Z",
-   "tries": 2,
-   "error": "long: 71 tasks queued, 64 more would pass 90: waiting"
+   "at": "2026-12-18T19:54:24Z",
+   "tries": 3,
+   "error": "long: 51 tasks queued, 64 more would pass 90: waiting"
+  },
+  "fcd3_forecast_d3_2026121818": {
+   "status": "submitted",
+   "slurm_id": "2799387",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-18T18Z",
+    "MEMBERS": "2026-12-18T18Z,2026-12-18T12Z,2026-12-18T06Z,2026-12-18T00Z,2026-12-18T17Z,2026-12-18T16Z,2026-12-18T15Z,2026-12-18T14Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-18T19:54:24Z",
+    "FORCE": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-7",
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00"
+   },
+   "after": [],
+   "at": "2026-12-18T19:54:24Z",
+   "error": null
+  },
+  "fcd3_forecast_d3_2026121818_post": {
+   "status": "submitted",
+   "slurm_id": "2799388",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-18T18Z",
+    "MEMBERS": "2026-12-18T18Z,2026-12-18T12Z,2026-12-18T06Z,2026-12-18T00Z,2026-12-18T17Z,2026-12-18T16Z,2026-12-18T15Z,2026-12-18T14Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-18T19:54:24Z",
+    "FORCE": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "array": "0-7",
+    "partition": "short",
+    "mem": "160G",
+    "time": "08:00:00"
+   },
+   "after": [
+    "fcd3_forecast_d3_2026121818"
+   ],
+   "at": "2026-12-18T19:54:24Z",
+   "error": null
+  },
+  "lit1_geom": {
+   "status": "rejected",
+   "why": [
+    "env key 'SCORE_AUDIT' not listed for kind"
+   ],
+   "at": "2026-12-18T19:54:24Z"
+  },
+  "lit1_geom_collect": {
+   "status": "rejected",
+   "why": [
+    "a dependency failed or was rejected"
+   ],
+   "at": "2026-12-18T19:54:24Z"
+  },
+  "diag_open2_feb24": {
+   "status": "submitted",
+   "slurm_id": "2799389",
+   "kind": "diag",
+   "env": {
+    "JOBS": "2798095",
+    "LOGS": "inlets_2798095_5.out",
+    "WLOGS": "open_a2_v1/open2_ev20260224w2_base/w9_tail.txt",
+    "WORKDIRS": "open_a2_v1/open2_ev20260224w2_base",
+    "TAIL": "120"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-18T19:54:24Z",
+   "error": null
   }
  },
- "updated": "2026-12-18T19:24:07Z",
+ "updated": "2026-12-18T19:54:24Z",
  "paused": false
 }
