@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       what:
-        description: "gauges, stn, both or ofr2010"
+        description: "gauges, stn, both, ofr2010, stage4 or hist (stage4 + 2010 gauges)"
         default: "both"
       only:
         description: "comma-separated storm ids (gauges only; empty = all open storms)"
@@ -24,6 +24,10 @@ jobs:
       - run: pip install -q requests numpy pandas pyproj matplotlib
       - if: inputs.what == 'stn' || inputs.what == 'both'
         run: python proto/depth_gauges_fetch.py stn || echo "stn step failed"
+      - if: inputs.what == 'stage4' || inputs.what == 'hist'
+        run: pip install -q pygrib scipy && python proto/stage4_fetch.py
+      - if: inputs.what == 'hist'
+        run: python proto/depth_gauges_fetch.py gauges --hist || echo "2010 gauges failed"
       - if: inputs.what == 'ofr2010'
         run: pip install -q pyshp && python proto/ofr2010_hwm.py
       - if: inputs.what == 'gauges' || inputs.what == 'both'
@@ -32,6 +36,6 @@ jobs:
         run: python proto/depth_gauges_fetch.py gauges --only "$ONLY"
       - run: |
           git config user.name "flood-bot"; git config user.email "bot@users.noreply.github.com"
-          git add docs/proto/obs/gauges_ev*.json docs/proto/depth/ data/validation/ofr2010_1315/ || true
+          git add docs/proto/obs/gauges_ev*.json docs/proto/depth/ data/validation/ofr2010_1315/ data/rain/ || true
           git commit -qm "data: DEPTH1 measured water levels (open-storm USGS gauges, District 3 high-water-mark check)" || exit 0
           for i in $(seq 1 10); do git pull -q --rebase && git push -q && break; sleep 10; done

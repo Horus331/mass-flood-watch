@@ -158,8 +158,11 @@ def storm_cfg(sid):
     cat = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'docs', 'proto', 'obs', 'catalog.json')
     cold = os.path.join(os.path.dirname(cat), 'catalog_cold.json')     # cold-season storms (docs/proto/coldseason/PREREG.md)
     opn = os.path.join(os.path.dirname(cat), 'catalog_open.json')      # open event-database storms (proto/events_import.py)
-    for e in json.load(open(cat))['events'] + sum((json.load(open(f))['events'] for f in (cold, opn) if os.path.exists(f)), []):
+    hst = os.path.join(os.path.dirname(cat), 'catalog_hist.json')      # storms before MRMS, Stage IV rain (docs/proto/depth/PREREG_HWM2010.md)
+    for e in json.load(open(cat))['events'] + sum((json.load(open(f))['events'] for f in (cold, opn, hst) if os.path.exists(f)), []):
         if e['id'] == sid:
+            if e.get('rain_src'):
+                return dict(t0=e['t0'], hours=int(os.environ.get('HOURS') or e['hours']), frame_min=30, rain_src=e['rain_src'], title=e.get('title', sid))
             return dict(t0=e['t0'], hours=int(e['hours']), frame_min=30,
                         title=f"{e.get('date_local', sid)} flash floods, {', '.join((e.get('towns') or [e.get('area', '')])[:3])} (catalogue {sid})")
     if os.environ.get('T0') and os.environ.get('HOURS'):      # auto-archived storms (proto/storm_archive.py): window given by T0 / HOURS
@@ -1549,6 +1552,9 @@ def build_inputs(BOX, RES, S, TOK):
     if S.get('rain_src') == 'design':    # Atlas 14 design storm (sim/colab/lf_design.py): no observed rain is read
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import lf_design
         RAIN = lf_design.design_rain(S['design_T'], lat_c, lon_c, S['hours'], log=log)
+    elif S.get('rain_src') == 'stage4':  # NCEP Stage IV hourly (sim/colab/lf_stage4.py): storms before the MRMS record
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import lf_stage4
+        RAIN = lf_stage4.rain(os.environ.get('STORM', ''), lat_c, lon_c, hours, log=log)
     elif S.get('rain_src') == 'hrrr':      # LF_RAIN=hrrr: NOAA HRRR forecast buckets; forecast hour fh = model hour fh - 1 (hrrr_rain.py), zero rain after the horizon (drain-down)
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import hrrr_rain
         SP = int(S.get('spinup_h') or 0)
@@ -2029,7 +2035,7 @@ def main():
                 crs='EPSG:26986', model=model, model_source=src_url, model_build=dict(cuda=bool(is_cuda), exe=os.path.basename(exe), build_s=round(build_s)),
                 solver='acceleration (local inertial, Bates et al. 2010)' + (' on GPU (cuda)' if is_cuda else ' on CPU (OpenMP)'),
                 inputs=dict(dem='HF data/dem10 averaged to RES', channels=os.environ.get('LF_CHAN', 'vol'), manning=f"{os.environ.get('LF_N_CHAN', '0.035')} water/channel, 0.10 dense urban, " + ('NLCD table (forest ' + os.environ.get('LF_N_FOREST', '0.12') + ')' if LC is not None else os.environ.get('LF_N_FP', '0.08') + ' other'),
-                            rain=(f"NOAA HRRR forecast APCP 1-h buckets, cycle {S['hrrr_init']}Z, forecast hours 1-{S['hrrr_hours']} (bilinear from the 3 km Lambert grid), then dry" if S.get('rain_src') == 'hrrr' else f"NOAA Atlas 14 {S.get('design_T')}-yr 24-h design storm (alternating block, sim/colab/lf_design.py), then dry" if S.get('rain_src') == 'design' else 'MRMS ' + ' + '.join(sorted(set(I.get('rain_products', {}).values())) or ['AWS MultiSensor_QPE_01H_Pass2'])) + ' -> TUFLOW NetCDF dynamicrainfile', phase=I.get('phase'), loss=os.environ.get('LF_LOSS', 'none'),
+                            rain=(f"NOAA HRRR forecast APCP 1-h buckets, cycle {S['hrrr_init']}Z, forecast hours 1-{S['hrrr_hours']} (bilinear from the 3 km Lambert grid), then dry" if S.get('rain_src') == 'hrrr' else f"NOAA Atlas 14 {S.get('design_T')}-yr 24-h design storm (alternating block, sim/colab/lf_design.py), then dry" if S.get('rain_src') == 'design' else "NCEP Stage IV hourly 4 km (IEM archive, sim/colab/lf_stage4.py)" if S.get('rain_src') == 'stage4' else 'MRMS ' + ' + '.join(sorted(set(I.get('rain_products', {}).values())) or ['AWS MultiSensor_QPE_01H_Pass2'])) + ' -> TUFLOW NetCDF dynamicrainfile', phase=I.get('phase'), loss=os.environ.get('LF_LOSS', 'none'),
                             boundary='FREE on all edges', baseflow=start is not None, inflows=INFLOW['report'] if INFLOW else 'none',
                             env={k: ('set (private file; path not recorded)' if k == 'LF_DRAINS' else os.environ[k]) for k in sorted(os.environ) if k.startswith('LF_') and k not in ('LF_WORK',)},
                             drains=DRAINS or 'none', infiltration=INFIL, initial_tstep_s=INIT_TSTEP, t0_snapshot=T0_SNAP),

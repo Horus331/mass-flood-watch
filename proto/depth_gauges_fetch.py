@@ -13,6 +13,8 @@ sys.path.insert(0, os.path.join(ROOT, 'proto'))
 
 
 def storms():
+    if '--hist' in sys.argv:     # storms before MRMS (docs/proto/obs/catalog_hist.json, docs/proto/depth/PREREG_HWM2010.md)
+        return json.load(open(os.path.join(ROOT, 'docs', 'proto', 'obs', 'catalog_hist.json')))['events']
     P = json.load(open(os.path.join(ROOT, 'proto', 'turing', 'plans', 'open_ga3_v1.json')))
     ids = [t['storm'] for t in P['tasks']]
     C = {e['id']: e for e in json.load(open(os.path.join(ROOT, 'docs', 'proto', 'obs', 'catalog_open.json')))['events']}
@@ -36,7 +38,7 @@ def gauges(only=None):
             print(e['id'], 'failed', repr(ex)[:120]); out[e['id']] = 'failed'; continue
         json.dump(dict(bbox=[w, s, E_, n], start=a, end=b, gauges=list(G.values())), open(f, 'w'))
         out[e['id']] = f'{len(G)} gauges via {used}'; print(e['id'], out[e['id']]); time.sleep(1)
-    json.dump(out, open(os.path.join(ROOT, 'docs', 'proto', 'depth', 'gauges_fetch_log.json'), 'w'), indent=1)
+    json.dump(out, open(os.path.join(ROOT, 'docs', 'proto', 'depth', 'gauges_fetch_log_hist.json' if '--hist' in sys.argv else 'gauges_fetch_log.json'), 'w'), indent=1)
 
 
 def stn():
@@ -67,6 +69,6 @@ def stn():
 
 
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser(); ap.add_argument('what', choices=['gauges', 'stn']); ap.add_argument('--only', default='')
+    ap = argparse.ArgumentParser(); ap.add_argument('what', choices=['gauges', 'stn']); ap.add_argument('--only', default=''); ap.add_argument('--hist', action='store_true')
     a = ap.parse_args(); os.makedirs(os.path.join(ROOT, 'docs', 'proto', 'depth'), exist_ok=True)
     gauges(set(filter(None, a.only.split(',')))) if a.what == 'gauges' else stn()
