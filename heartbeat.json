@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-18T03:14:07Z",
- "job": "2797348",
+ "updated": "2026-12-18T03:44:16Z",
+ "job": "2797418",
  "host": "compute-2-04.int.turing.wpi.edu",
  "chained": true,
- "next_tick": "2797418",
+ "next_tick": "2797494",
  "cluster_tz": "+0000",
  "reservations": [
   {
@@ -54,22 +54,6 @@
  ],
  "my_jobs": [
   {
-   "id": "2797221_[6-7]",
-   "name": "q_fcd3_forecast_d3_2026121800",
-   "state": "PENDING",
-   "reason": "Priority",
-   "partition": "short",
-   "start": "2026-12-18T04:27:44"
-  },
-  {
-   "id": "2797222_0",
-   "name": "q_fcd3_forecast_d3_2026121800_post",
-   "state": "PENDING",
-   "reason": "Priority",
-   "partition": "short",
-   "start": "2026-12-18T03:14:07"
-  },
-  {
    "id": "2797222_7",
    "name": "q_fcd3_forecast_d3_2026121800_post",
    "state": "PENDING",
@@ -94,38 +78,6 @@
    "start": "N/A"
   },
   {
-   "id": "2797222_4",
-   "name": "q_fcd3_forecast_d3_2026121800_post",
-   "state": "PENDING",
-   "reason": "Dependency",
-   "partition": "short",
-   "start": "N/A"
-  },
-  {
-   "id": "2797222_3",
-   "name": "q_fcd3_forecast_d3_2026121800_post",
-   "state": "PENDING",
-   "reason": "Dependency",
-   "partition": "short",
-   "start": "N/A"
-  },
-  {
-   "id": "2797222_2",
-   "name": "q_fcd3_forecast_d3_2026121800_post",
-   "state": "PENDING",
-   "reason": "Dependency",
-   "partition": "short",
-   "start": "N/A"
-  },
-  {
-   "id": "2797222_1",
-   "name": "q_fcd3_forecast_d3_2026121800_post",
-   "state": "PENDING",
-   "reason": "Dependency",
-   "partition": "short",
-   "start": "N/A"
-  },
-  {
    "id": "2797416",
    "name": "mfw_guard",
    "state": "PENDING",
@@ -134,12 +86,68 @@
    "start": "2026-12-18T06:11:52"
   },
   {
-   "id": "2797418",
+   "id": "2797494",
    "name": "flood_queue",
    "state": "PENDING",
    "reason": "Dependency",
    "partition": "short",
-   "start": "2026-12-18T03:43:55"
+   "start": "2026-12-18T04:14:07"
+  },
+  {
+   "id": "2797222_0",
+   "name": "q_fcd3_forecast_d3_2026121800_post",
+   "state": "RUNNING",
+   "reason": "None",
+   "partition": "short",
+   "start": "2026-12-18T03:26:42"
+  },
+  {
+   "id": "2797222_1",
+   "name": "q_fcd3_forecast_d3_2026121800_post",
+   "state": "RUNNING",
+   "reason": "None",
+   "partition": "short",
+   "start": "2026-12-18T03:26:42"
+  },
+  {
+   "id": "2797222_2",
+   "name": "q_fcd3_forecast_d3_2026121800_post",
+   "state": "RUNNING",
+   "reason": "None",
+   "partition": "short",
+   "start": "2026-12-18T03:26:42"
+  },
+  {
+   "id": "2797222_3",
+   "name": "q_fcd3_forecast_d3_2026121800_post",
+   "state": "RUNNING",
+   "reason": "None",
+   "partition": "short",
+   "start": "2026-12-18T03:26:42"
+  },
+  {
+   "id": "2797222_4",
+   "name": "q_fcd3_forecast_d3_2026121800_post",
+   "state": "RUNNING",
+   "reason": "None",
+   "partition": "short",
+   "start": "2026-12-18T03:26:42"
+  },
+  {
+   "id": "2797221_6",
+   "name": "q_fcd3_forecast_d3_2026121800",
+   "state": "RUNNING",
+   "reason": "None",
+   "partition": "short",
+   "start": "2026-12-18T03:18:29"
+  },
+  {
+   "id": "2797221_7",
+   "name": "q_fcd3_forecast_d3_2026121800",
+   "state": "RUNNING",
+   "reason": "None",
+   "partition": "short",
+   "start": "2026-12-18T03:18:29"
   },
   {
    "id": "2797221_5",
@@ -150,46 +158,14 @@
    "start": "2026-12-18T03:11:51"
   },
   {
-   "id": "2797221_1",
-   "name": "q_fcd3_forecast_d3_2026121800",
-   "state": "RUNNING",
-   "reason": "None",
-   "partition": "short",
-   "start": "2026-12-18T02:41:48"
-  },
-  {
-   "id": "2797221_2",
-   "name": "q_fcd3_forecast_d3_2026121800",
-   "state": "RUNNING",
-   "reason": "None",
-   "partition": "short",
-   "start": "2026-12-18T02:41:48"
-  },
-  {
-   "id": "2797221_3",
-   "name": "q_fcd3_forecast_d3_2026121800",
-   "state": "RUNNING",
-   "reason": "None",
-   "partition": "short",
-   "start": "2026-12-18T02:41:48"
-  },
-  {
-   "id": "2797221_4",
-   "name": "q_fcd3_forecast_d3_2026121800",
-   "state": "RUNNING",
-   "reason": "None",
-   "partition": "short",
-   "start": "2026-12-18T02:41:48"
-  },
-  {
-   "id": "2797348",
+   "id": "2797418",
    "name": "flood_queue",
    "state": "RUNNING",
    "reason": "None",
    "partition": "short",
-   "start": "2026-12-18T03:13:53"
+   "start": "2026-12-18T03:44:06"
   }
  ],
- "short_pending": 426,
- "short_running": 256
+ "short_pending": 422,
+ "short_running": 262
 }
