@@ -74434,7 +74434,7 @@
     "tasks": 68,
     "done": 65,
     "failed": 2,
-    "elapsed": "03:18:26"
+    "elapsed": "03:48:54"
    }
   },
   "open3_collect": {
@@ -74459,7 +74459,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "03:48:56"
+    "elapsed": "04:19:24"
    }
   },
   "open2_collect2": {
@@ -74533,10 +74533,10 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 49,
-    "done": 38,
+    "tasks": 51,
+    "done": 50,
     "failed": 0,
-    "elapsed": "00:36:28"
+    "elapsed": "00:50:30"
    }
   },
   "design_collect": {
@@ -74561,7 +74561,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "04:25:32"
+    "elapsed": "04:56:00"
    }
   },
   "depth_rescore": {
@@ -74797,9 +74797,9 @@
   "drain1_runs": {
    "status": "deferred",
    "kind": "run_inlets",
-   "at": "2026-12-18T20:54:28Z",
-   "tries": 11,
-   "error": "long: 18 tasks queued, 76 more would pass 90: waiting"
+   "at": "2026-12-18T21:24:56Z",
+   "tries": 12,
+   "error": "long: 70 tasks queued, 76 more would pass 90: waiting"
   },
   "drain1_collect": {
    "status": "running",
@@ -74823,7 +74823,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "04:25:32"
+    "elapsed": "04:56:01"
    }
   },
   "ladder_smoke": {
@@ -74876,11 +74876,11 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "04:25:32"
+    "elapsed": "04:56:01"
    }
   },
   "ladder_runs_a": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2799586",
    "kind": "design_storm",
    "env": {
@@ -74898,10 +74898,17 @@
     "design_runs"
    ],
    "at": "2026-12-18T20:54:28Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   },
   "fcd3_forecast_d3_2026121818": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2799387",
    "kind": "forecast_d3",
    "env": {
@@ -74924,12 +74931,13 @@
    "at": "2026-12-18T19:54:24Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 8,
-    "done": 2,
+    "done": 8,
     "failed": 0,
-    "elapsed": "00:37:10"
-   }
+    "elapsed": "00:40:18"
+   },
+   "finished": "2026-12-18T21:24:56Z"
   },
   "fcd3_forecast_d3_2026121818_post": {
    "status": "running",
@@ -74957,10 +74965,10 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 3,
-    "done": 0,
+    "tasks": 8,
+    "done": 4,
     "failed": 0,
-    "elapsed": "00:15:28"
+    "elapsed": "00:25:47"
    }
   },
   "lit1_geom": {
@@ -75007,11 +75015,11 @@
   "ladder_runs_b": {
    "status": "deferred",
    "kind": "design_storm",
-   "at": "2026-12-18T20:54:28Z",
-   "tries": 1,
-   "error": "long: 82 tasks queued, 65 more would pass 90: waiting"
+   "at": "2026-12-18T21:24:56Z",
+   "tries": 2,
+   "error": "long: 70 tasks queued, 65 more would pass 90: waiting"
   }
  },
- "updated": "2026-12-18T20:54:28Z",
+ "updated": "2026-12-18T21:24:56Z",
  "paused": false
 }
