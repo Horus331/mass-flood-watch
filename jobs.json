@@ -50294,6 +50294,47 @@
    "after": [
     "design_smoke"
    ]
+  },
+  {
+   "id": "depth_rescore",
+   "kind": "gauge_rescore",
+   "env": {
+    "PLANS": "proto/turing/plans/open_base_v1.json,proto/turing/plans/open_a2_v1.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "06:00:00"
+   }
+  },
+  {
+   "id": "depth_collect_base",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_base_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "depth_rescore"
+   ]
+  },
+  {
+   "id": "depth_collect_a2",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_a2_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "depth_rescore"
+   ]
   }
  ],
  "cancel": [
