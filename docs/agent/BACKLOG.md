@@ -37,7 +37,7 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
   or in cut channel/notch cells, the same kind of fault as the 13 Dec forecast fix.
   GPU: 1 m boxes already run on one A100 (19-60 min solver time); 0.5 m takes 4-8 h (RESULT_P1). No extra GitHub accounts for compute.
 - Culvert drainage-area ratio: DONE as a report 13 Dec (docs/proto/live/RESULT_CULVERT_AREA.md, both checks pass). 129 of 502 live
-  culverts are on side streams. Next: Q_culvert = Q_reach x A / TOT in proto/live_feeds.py, after the 14-15 Dec storm test. Claimed by the MFW thread.
+  culverts are on side streams. Q_culvert = Q_reach x A / TOT went live in proto/live_feeds.py on 18 Dec (CHANGELOG).
 - RDI recompute with split v2 on Turing.
 - Weakness #2, crossings (thread plan 12 Dec): Leominster sep2023 lost 26 of 33 missed sites to crossing washouts. The stream-power damage
   layer (docs/proto/damage/DAMAGE.md) catches 11 of 35 vs 8 but is not adopted. Two blockers, both read-only research first:

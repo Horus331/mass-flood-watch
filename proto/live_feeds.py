@@ -501,7 +501,7 @@ def suspect_culverts(cap, mapped):
         why = []
         if x.get('q_base') is not None and x['q_base'] >= BASE_FRAC_MAX * x['q_crest']:
             why.append('low_flow: reach low flow %.2f m3/s is %.0f %% of the crest capacity' % (x['q_base'], 100 * x['q_base'] / max(x['q_crest'], 1e-6)))
-        sib = [y for y in by.get(x['comid'], []) if y['id'] != x['id'] and x['snap_m'] >= SIDE_SNAP_M and 2 * y['snap_m'] <= x['snap_m']
+        sib = [y for y in by.get(x['comid'], []) if x.get('area_frac') is None and y['id'] != x['id'] and x['snap_m'] >= SIDE_SNAP_M and 2 * y['snap_m'] <= x['snap_m']
                and y['q_crest'] >= SIDE_CAP_X * x['q_crest']] if x.get('snap_m') is not None else []
         if sib:
             y = min(sib, key=lambda y: y['snap_m'])
@@ -512,6 +512,15 @@ def suspect_culverts(cap, mapped):
 
 
 AREA_FILE = os.path.join(ROOT, 'docs', 'proto', 'live', 'culvert_area.json')
+
+
+def area_fractions():
+    """culvert id -> min(1, A / TOT) for culverts whose lidar drainage area class is on_reach or side_stream (proto/culvert_area.py)."""
+    if not os.path.exists(AREA_FILE): return {}
+    out = {}
+    for i, a in (json.load(open(AREA_FILE)).get('rows') or {}).items():
+        if a.get('cls') in ('on_reach', 'side_stream') and a.get('A_km2') and a.get('TOT_km2'): out[i] = min(1.0, a['A_km2'] / a['TOT_km2'])
+    return out
 
 
 def area_shadow(cap):
@@ -555,6 +564,16 @@ def feed_nwm(now=None):
         if r.get('pk10'): rec['pk10'] = r['pk10']; rec['over_pk10'] = qp > r['pk10']
         rows.append(rec)
     cap = [x for x in rows if x.get('q_crest')]
+    # Drainage-area scaling (live from 18 Dec 2026; docs/proto/live/RESULT_CULVERT_AREA.md): the NWM flow is the reach-outlet flow, so for a
+    # culvert whose lidar drainage area A is known (class on_reach or side_stream) the flow at the culvert is Q_reach x min(1, A / TOT).
+    # q_reach_peak keeps the unscaled value. Culverts on a bigger stream or without an area keep the reach flow (an upper bound).
+    AF = area_fractions() if os.environ.get('MFW_CULVERT_AREA', '1') == '1' else {}
+    for x in cap:
+        f = AF.get(x['id'])
+        if f is None: continue
+        x['area_frac'] = r1(f, 4); x['q_reach_peak'] = x['q_peak']; x['q_reach_now'] = x['q_now']
+        x['q_peak'] = r1(x['q_reach_peak'] * f, 3); x['q_now'] = r1(x['q_reach_now'] * f, 3); qp, qc = x['q_peak'], x['q_crest']
+        x['ratio'] = r1(qp / max(qc, 1e-6), 2); x['p_overtop'] = r1(0.5 * (1 + math.erf(math.log(max(qp, 1e-6) / max(qc, 1e-6)) / Q_SIGMA_LN / math.sqrt(2))), 3)
     # Low-flow baseline per reach = the lowest NWM flow seen in any run (docs/proto/live/nwm_baseline.json, first filled on a dry 31 Oct 2026).
     # A culvert whose HDS-5 capacity is at or below that would be overtopped even at low flow: the reach (NHDPlus snap) or the barrel record
     # is wrong for it.  Those go to `suspect`, never to `exceed`.
@@ -563,7 +582,9 @@ def feed_nwm(now=None):
         v = Q[:, ci[int(c)]]
         if np.isfinite(v).any(): B[str(int(c))] = round(min(float(np.nanmin(v)), B.get(str(int(c)), 1e9)), 3)
     json.dump(B, open(bp, 'w'), separators=(',', ':'), sort_keys=True)
-    for x in cap: x['q_base'] = B.get(str(x['comid']))
+    for x in cap:
+        x['q_base'] = B.get(str(x['comid']))
+        if x['q_base'] is not None and x.get('area_frac') is not None: x['q_base'] = r1(x['q_base'] * x['area_frac'], 3)
     sus = suspect_culverts(cap, X); sid = {x['id'] for x in sus}
     exc = sorted([x for x in cap if x['ratio'] > 1.0 and x['id'] not in sid], key=lambda x: -x['ratio'])
     out = dict(made=iso(now), made_by='proto/live_feeds.py nwm', cycle=iso(cyc), valid=[iso(T[0]), iso(T[-1])], n_culverts=len(rows), n_with_capacity=len(cap),
@@ -572,8 +593,8 @@ def feed_nwm(now=None):
                over_pk10=[x for x in rows if x.get('over_pk10')],
                method=('NWM v3 short_range channel_rt (18 hourly steps) at the NHDPlus v2 reach nearest each culvert (NLDI, <= %.0f m); peak flow vs '
                        'the HDS-5 flow at which headwater reaches the road crest (sim/infra/culvert.py, NAACC barrel + blockage). The NWM flow is '
-                       'the reach-outlet flow (whole reach drainage), usually larger than at the culvert: an upper bound, not a prediction of '
-                       'overtopping. `suspect` (excluded, reason in suspect_why) = the reach is probably not the culvert\'s own stream: its dry-weather '
+                       'the reach-outlet flow (whole reach drainage); where the culvert\'s own lidar drainage area is known it is scaled by A / TOT '
+                       '(area_scaling), otherwise it stays an upper bound. Not a prediction of overtopping. `suspect` (excluded, reason in suspect_why) = the reach is probably not the culvert\'s own stream: its dry-weather '
                        'low flow is >= %.0f %% of the crest capacity, or it is >= %.0f m from the flowline while a culvert at most half as far on the '
                        'same reach has >= %.0fx the capacity (along one reach the flow barely changes, so the far, small barrel is most likely on a '
                        'side stream NHDPlus does not map).' % (SNAP_MAX_M, 100 * BASE_FRAC_MAX, SIDE_SNAP_M, SIDE_CAP_X)),
@@ -584,9 +605,13 @@ def feed_nwm(now=None):
             ref, pts, units, keys = nwps_series(x['comid']); pk = max((p[1] for p in pts), default=None)
             out['nwps_check'].append(dict(comid=x['comid'], reference=ref, n=len(pts), peak_m3s=r1(pk, 2), s3_peak_m3s=x['q_peak'], units=units))
         except Exception as e: out['nwps_check'].append(dict(comid=x['comid'], error=repr(e)[:200]))
-    # Drainage-area shadow (docs/proto/live/RESULT_CULVERT_AREA.md): the same culverts with the reach flow scaled by the culvert's own
-    # lidar drainage area, Q_culvert = Q_reach x min(1, A / TOT). Written beside the live lists only; nothing shown on the map changes.
-    out['area_shadow'] = area_shadow(cap)
+    # Drainage-area scaling record (the shadow of 13-18 Dec went live on 18 Dec): how many culverts were scaled, and what the unscaled
+    # reach-flow list would have been, so the change stays visible.
+    sc = [x for x in cap if x.get('area_frac') is not None]
+    out['area_scaling'] = dict(on=bool(AF), n_scaled=len(sc), unscaled_exceed=sorted(x['id'] for x in sc if x['q_reach_peak'] > x['q_crest']),
+                               note='Q_culvert = Q_reach x min(1, A / TOT) for culverts with a lidar drainage area (on_reach, side_stream); '
+                                    'others keep the reach flow. The low_flow suspect rule uses the scaled low flow (barrel errors); the '
+                                    'side_stream rule applies only to culverts without an area. MFW_CULVERT_AREA=0 turns it off.')
     material = dict(exceed=sorted(x['id'] for x in exc), top=round(out['top'][0]['ratio'], 1) if out['top'] else None)
     return out, material, dict(nwm_exceed=sorted(x['id'] for x in exc))
 

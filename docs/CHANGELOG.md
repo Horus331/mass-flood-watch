@@ -8,6 +8,11 @@ Newest first. Model changes, live-system changes and evaluation results that cha
   per-segment closure chance from the 25 GA1 runs, sets the closure cut-off on the two development storms only (target: the deployed
   model's 120 development flags), and re-scores the Green-Ampt runs with it; proto/runoff/ga2_eval.py then runs checks 1-4 locally.
   `score_v2.py` gained `SCORE_RULE_P` (default 0.5, so every existing score is unchanged). No model or published figure changed.
+- Live culvert check: the NWM reach flow is now scaled to each culvert by its own lidar drainage area, Q = Q_reach x min(1, A / TOT)
+  (docs/proto/live/RESULT_CULVERT_AREA.md; the shadow ran through the 14-16 Dec storm). At the storm's NWM peak (16 Dec 01Z) the live
+  "may overtop" list would have dropped from 11 culverts to 2 (Bacon St; Route 56, Leicester St); no report of an overtopped culvert came
+  in. The low-flow rule stays (it now uses the scaled low flow, for barrel-record errors); the side-stream guess rule now applies only
+  to culverts without an area. `nwm.json` keeps the unscaled list in `area_scaling`. The 3 % measure is not affected (live feed only).
 - Radar nowcast: pysteps 2 (released 8 Dec) expects xarray input, so the Lucas-Kanade nowcast failed (`copy() got an unexpected keyword
   argument 'deep'`) and every nowcast since fell back to one uniform motion vector. The nowcast workflows now install `pysteps<2`.
 - Dec 14-15 test, check 6: the first top 3 % list took 3 % of the 924 segments the run wrote (those that got water) instead of 3 % of the

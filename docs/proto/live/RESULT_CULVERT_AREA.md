@@ -26,3 +26,7 @@ Today's live suspects (2026-12-13T12:54Z): 27. Area says side stream: 14; on the
   their own area. The map is unchanged. This gives a side-by-side record through the 14–15 Dec storm. Early sign: one culvert the
   `low_flow` rule hides is on its reach by area and still over capacity in dry weather, so its barrel record is likely wrong; the
   `low_flow` rule should stay for barrel errors when the scaling goes live.
+
+## Live (18 Dec 2026)
+
+The scaling is live in `proto/live_feeds.py` (CHANGELOG 2026-12-18). The low-flow rule stays for barrel errors; the side-stream rule now covers only culverts without an area.
