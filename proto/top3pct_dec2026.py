@@ -25,9 +25,13 @@ def rank(pdir, share=SHARE):
         rows.append(dict(segment=int(q['segment']), score_cm=round(float(score), 2), road=q.get('road') or '', town=q.get('town') or '',
                          p_close=round(float(q.get('p_close') or 0), 3)))
     rows.sort(key=lambda r: (-r['score_cm'], r['segment']))
-    n = math.ceil(share * len(rows))
-    return dict(onset_frame=i0, frame_hours=fh, segments_total=len(rows), listed=n, positive_scores=sum(r['score_cm'] > 0 for r in rows),
-                min_listed_score_cm=rows[n - 1]['score_cm'] if n else None, top=rows[:n])
+    # the share is of the District's road segments (summary segments_in_box), not of the segments the run wrote: segments.geojson holds
+    # only segments that got water (924 of 45,099 on 13 Dec 06Z; the first list of 18 Dec took 3 % of 924 by mistake).  Segments with no
+    # rise all tie at 0 and are not listed, so when fewer than the budget rose, the list is every segment that rose.
+    N = int(S.get('segments_in_box') or 0) or len(rows); budget = math.ceil(share * N)
+    pos = sum(r['score_cm'] > 0 for r in rows); n = min(budget, pos)
+    return dict(onset_frame=i0, frame_hours=fh, segments_total=N, segments_with_water=len(rows), budget=budget, listed=n, positive_scores=pos,
+                listed_share=n / N if N else None, min_listed_score_cm=rows[n - 1]['score_cm'] if n else None, top=rows[:n])
 
 
 def turing(names):
