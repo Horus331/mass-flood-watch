@@ -1,0 +1,99 @@
+01:42:23 w9 LISFLOOD-FP benchmark: ev20260514_proto_open1_ev20260514_base box (156000.0, 911000.0, 176000.0, 931000.0) res 20.0 m, 46 h from 2026-05-13T23:00Z; GPU False, nvcc /cm/shared/spack/opt/spack/linux-x86_64/cuda-12.9.0-b3yzg3fcxtgvi3u437clhn4uigc3r2k3/bin/nvcc
+01:42:23 built /home/mgeldokla/scratch/lisflood/build_cpu/lisflood (CUDA False) in 0s
+01:42:25 probe: {'quadrants': {'NW': 0.05369, 'NE': 0.00894, 'SW': 0.00894, 'SE': 0.00031}, 'flip_y': False, 'flip_x': False, 'scale': 1.0, 'probe_B_ratio': 1.0, 'convention': 'forward'}
+01:42:25 elevation: 4 tiles of 10 m
+01:42:25 edges (raw DEM at RES): N: nan 0, z 215.7..365.1, median 322.2, >1 m below inner 137 | S: nan 0, z 135.2..349.2, median 276.7, >1 m below inner 178 | W: nan 0, z 257.1..378.0, median 315.6, >1 m below inner 213 | E: nan 0, z 126.7..309.4, median 203.5, >1 m below inner 460
+01:42:25 row 0 (north edge) every 20th cell: 321.5 325.8 331.2 335.7 320.4 357.7 352.0 340.3 336.9 344.2 357.1 356.5 349.9 356.5 347.5 330.3 328.8 328.7 345.9 348.5 351.5 334.7 319.4 331.8 332.0 306.4 315.0 316.1 287.7 283.2 278.6 277.5 280.4 311.3 315.2 312.1 299.8 307.7 349.3 321.3 317.1 298.3 274.2 254.9 257.9 277.8 262.7 240.0 221.9 227.0
+01:42:25 row 1 every 20th cell: 319.7 326.5 330.5 334.9 319.5 357.3 352.1 339.3 336.8 343.9 355.8 356.0 350.2 356.2 347.2 330.5 328.3 328.7 347.0 349.3 351.9 332.9 319.4 331.4 330.1 305.5 315.2 315.7 291.5 286.1 279.3 277.3 279.1 311.1 313.5 311.7 299.2 309.8 350.8 324.4 316.4 298.5 274.8 251.5 255.7 277.4 260.4 238.6 216.8 225.7
+01:42:25 grid 1000 x 1000 = 1.00 M cells at 20 m; sea 0.0%
+01:42:26 NLCD impervious: 4/4 tiles, mean 8.5% paved
+01:42:27 channels: 40,933 cells burnt, mean 0.11 m (volume-equivalent)
+01:42:27 crossings: 506 road fills opened to the lowest ground within 40 m; LF_NOTCH_FIX=1: levels from the un-notched DEM, 118 notches joined to their outlet (234 cells)
+01:42:28 LF_CHAN_ENFORCE=1: 6,197 of 42,524 channel cells lowered (mean 0.52 m, max 9.39 m, cap 10.0 m), 17 corner steps closed
+01:42:30 depressions (4-connected): 17,241 cells carved (mean 0.27 m, max 3.93 m), 31 basins deeper than the cap kept, 1s
+01:42:30 LF_LOSS=cn: AMC II, mean CN 64.5 (HSG A-D + NLCD impervious)
+01:46:05 LF_PHASE: 0.0% of the precipitation frozen (max 0.0 mm water as snow), min 2 m temperature 9.4 C; 0 of 21 wet hours without a temperature (kept as rain)
+01:46:05 rain: max 51 mm, mean 36 mm over 46 h; missing []
+01:46:06 effective rain (CN) mean 3 mm of 36 mm (9%)
+01:46:06 MRMS products (hours): {'AWS MultiSensor_QPE_01H_Pass2': 46}
+01:46:06 edges (model DEM): N: nan 0, z 215.6..365.1, median 322.2, >1 m below inner 137 | S: nan 0, z 135.2..349.2, median 276.7, >1 m below inner 178 | W: nan 0, z 256.9..378.0, median 315.6, >1 m below inner 215 | E: nan 0, z 125.7..309.4, median 203.5, >1 m below inner 459
+01:46:06 model row 0 every 20th cell: 321.5 325.8 331.2 335.7 320.4 357.7 352.0 340.3 336.9 344.2 357.1 356.5 349.9 356.5 347.5 330.3 328.8 328.7 345.9 348.5 351.5 334.7 319.4 331.8 332.0 306.4 315.0 316.1 287.7 283.2 278.4 277.5 280.4 311.3 315.2 312.1 299.8 307.7 349.3 321.3 317.1 298.3 274.2 254.9 257.9 277.8 262.7 240.0 221.9 227.0
+01:46:06 edge flags: sea N/S/W/E 0/0/0/0, chan 48/35/50/43, water 30/15/32/9, rain total row 0 mean 3 mm vs box 3 mm
+01:46:06 Manning n: channel/water 0.035, land mean 0.082
+01:46:06 LF_INFIL_MODE=rain: 2 mm/h out of the hourly rain excess: mean 3.14 -> 0.76 mm (24% kept); solver infiltration off
+01:46:07 par: DEMfile dem.asc | resroot res | dirroot results | sim_time 165600 | initial_tstep 1 | massint 300 | saveint 1800 | fpfric 0.08 | acceleration | manningfile n.asc | dynamicrainfile rain.nc | bcifile run.bci | startfile start.wd | qoutput | hazard
+02:02:37 LISFLOOD-FP run 990s
+02:02:37 sion 8.1.0 (double)
+CUDA supported
+Rectangular channels only.
+_CALCULATE_Q_MODE 1.
+***************************
+
+Loading parameters... 'run.par'
+DEMfile = dem.asc
+resroot = res
+dirroot = results
+sim_time = 165600.000
+initial_tstep = 1.000
+massint = 300.000
+saveint = 1800.000
+fpfric = 0.080
+acceleration
+
+Using acceleration formulation for floodplain flow
+manningfile = n.asc
+dynamicrainfile = rain.nc
+bcifile = run.bci
+startfile = start.wd
+qoutput
+hazard
+
+Hazard mode on
+Reading parameters done.
+
+Reading command line.
+Reading command line done.
+
+
+Start Date: 15/12/2026 
+Start Time: 1:46:7 
+
+Loading DEM1000x1000
+BL corner	(156000.000000,911000.000000)
+NODATA_value	-9999.000000
+Done.
+
+Loading startfile Done.
+
+Loading boundary condition IDs
+FREE on N side start 156000.000000 end 176000.000000
+FREE on S side start 156000.000000 end 176000.000000
+FREE on W side start 911000.000000 end 931000.000000
+FREE on E side start 911000.000000 end 931000.000000
+Done.
+
+No bdyfile used
+Done.
+
+Loading floodplain Manning's n dataDone.
+
+Porosity off
+
+Starting time steps: acceleration mode
+
+loop time 987.000000
+Finished.
+
+
+Finish Date: 15/12/2026 
+Finish Time: 2:2:37 
+
+
+  Total computation time: 16.50 mins
+
+
+02:02:59 snapshots: 93 depth and 93 flux snapshots read in 22s (1 worker(s))
+02:02:59 peak wet (hmax >= 10 cm, land) 0.1 km2; largest snapshot wet area 0.1 km2; 93 snapshots
+02:02:59 fluxes: 93 snapshots; gauge peak flow 
+02:03:22 velocity ({'snapshots': 93, 'vmax_source': 'maxVc (every time step)', 'dv_source': 'max(snapshot h x speed, maxVc x maxVcd)'}): peak speed on wet land p50/p95/max 0.32/1.25/8.49 m/s, peak dv max 1.82 m2/s, 23s
+02:03:24 no upload: outputs left in /home/mgeldokla/scratch/lisflood/open_base_v1/work_open1_ev20260514_base/run_ev20260514_proto_open1_ev20260514_base/out
