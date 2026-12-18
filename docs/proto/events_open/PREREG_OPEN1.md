@@ -42,3 +42,17 @@ The smoke run (`open1_ev20140707_base`) found no rain: the MRMS hourly archive t
 start of 2014. The 4 storms before October 2014 (ev20140707, ev20140727, ev20140728, ev20140801; plan indices 0–3) are left out for the
 same reason as the 20 Stage IV storms. No score was seen. The smoke test moves to `open1_ev20150531_base` (index 4); the rest run as
 indices 5–72. The plan file is unchanged; the 4 show as `missing` in the collected manifest. 69 storms remain.
+
+## Amendment 2 (18 Dec 2026, before any score of the 7 storms named here)
+
+Seven runs of job 2782517 (tasks 20, 25, 35, 40, 50, 62, 70: ev20200607, ev20210731, ev20230920, ev20240111, ev20241219, ev20260224,
+ev20260809) stopped with "no rain data at all". Cause: the window rule of `proto/events_import.py` (`t0` = first report − 12 h, 24–48 h)
+put the window after the rain. In all seven the reports came 0–2 days after their linked gauge rain event (`rain_event` in storms.csv)
+ended; a check of MRMS for ev20230920 found 0.0 mm in every hour of its window. No score of these seven exists.
+
+Rule, fixed now and applied only to storms whose run finds no rain: the window becomes the 48 h block, on whole UTC hours, with the
+largest District 3 mean radar rain (the same MRMS hourly archive the model reads) that starts no earlier than 00:00 local on the linked
+rain event's first day and ends no later than the storm's last report; `t0` moves 12 h earlier for spin-up and the length stays 48 h.
+If that block holds less than 10 mm District-maximum rain, the storm is dropped and listed as dropped, not rerun. Labels, boxes, the
+model and the decision rules in sections 1–2 do not change. The seven are rerun under new task names and reported apart as "window
+re-set by Amendment 2".
