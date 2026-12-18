@@ -74431,10 +74431,10 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 46,
-    "done": 35,
+    "tasks": 57,
+    "done": 46,
     "failed": 1,
-    "elapsed": "00:48:03"
+    "elapsed": "01:17:55"
    }
   },
   "open3_collect": {
@@ -74459,7 +74459,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "01:18:33"
+    "elapsed": "01:48:25"
    }
   },
   "open2_collect2": {
@@ -74513,11 +74513,24 @@
    "finished": "2026-12-18T16:23:03Z"
   },
   "design_runs": {
-   "status": "deferred",
+   "status": "submitted",
+   "slurm_id": "2799166",
    "kind": "design_storm",
-   "at": "2026-12-18T18:24:05Z",
-   "tries": 9,
-   "error": "long: 48 tasks queued, 51 more would pass 90: waiting"
+   "env": {
+    "PLAN": "proto/turing/plans/design_v1.json",
+    "PIN": "54205386a2ab95b60541194ee872ce97b9d9cb3f"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "1-51%10"
+   },
+   "after": [
+    "design_smoke"
+   ],
+   "at": "2026-12-18T18:53:56Z",
+   "error": null
   },
   "design_collect": {
    "status": "running",
@@ -74541,7 +74554,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "01:55:10"
+    "elapsed": "02:25:01"
    }
   },
   "depth_rescore": {
@@ -74741,10 +74754,10 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 13,
-    "done": 6,
+    "tasks": 16,
+    "done": 9,
     "failed": 0,
-    "elapsed": "01:05:36"
+    "elapsed": "01:06:13"
    }
   },
   "hwm2010_collect": {
@@ -74769,15 +74782,15 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "01:18:34"
+    "elapsed": "01:48:25"
    }
   },
   "drain1_runs": {
    "status": "deferred",
    "kind": "run_inlets",
-   "at": "2026-12-18T18:24:05Z",
-   "tries": 6,
-   "error": "long: 48 tasks queued, 76 more would pass 90: waiting"
+   "at": "2026-12-18T18:53:56Z",
+   "tries": 7,
+   "error": "long: 85 tasks queued, 76 more would pass 90: waiting"
   },
   "drain1_collect": {
    "status": "running",
@@ -74801,7 +74814,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "01:55:10"
+    "elapsed": "02:25:01"
    }
   },
   "ladder_smoke": {
@@ -74854,10 +74867,17 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "01:55:10"
+    "elapsed": "02:25:01"
    }
+  },
+  "ladder_runs_a": {
+   "status": "deferred",
+   "kind": "design_storm",
+   "at": "2026-12-18T18:53:56Z",
+   "tries": 1,
+   "error": "long: 85 tasks queued, 64 more would pass 90: waiting"
   }
  },
- "updated": "2026-12-18T18:24:05Z",
+ "updated": "2026-12-18T18:53:56Z",
  "paused": false
 }
