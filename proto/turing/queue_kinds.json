@@ -491,6 +491,24 @@
     "partition",
     "time"
    ]
+  },
+  "hist_storm": {
+   "script": "proto/turing/hist_storm.slurm",
+   "env": [
+    "PLAN",
+    "PIN",
+    "IDX"
+   ],
+   "required": [
+    "PLAN",
+    "PIN"
+   ],
+   "sbatch": [
+    "array",
+    "partition",
+    "time",
+    "mem"
+   ]
   }
  },
  "retired": {
