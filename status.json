@@ -74411,7 +74411,7 @@
    "finished": "2026-12-18T16:53:24Z"
   },
   "open3_runs": {
-   "status": "running",
+   "status": "failed",
    "slurm_id": "2798252",
    "kind": "run_inlets",
    "env": {
@@ -74430,12 +74430,17 @@
    "at": "2026-12-18T13:50:52Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "FAILED",
     "tasks": 68,
-    "done": 65,
+    "done": 66,
     "failed": 2,
-    "elapsed": "05:19:32"
-   }
+    "elapsed": "05:48:00"
+   },
+   "finished": "2026-12-18T23:25:50Z",
+   "log_checked": true,
+   "why": [
+    "log: logs/open3_runs.txt"
+   ]
   },
   "open3_collect": {
    "status": "running",
@@ -74459,7 +74464,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "05:50:02"
+    "elapsed": "06:20:19"
    }
   },
   "open2_collect2": {
@@ -74799,9 +74804,9 @@
   "drain1_runs": {
    "status": "deferred",
    "kind": "run_inlets",
-   "at": "2026-12-18T22:55:33Z",
-   "tries": 15,
-   "error": "long: 37 tasks queued, 76 more would pass 90: waiting"
+   "at": "2026-12-18T23:25:51Z",
+   "tries": 16,
+   "error": "long: 23 tasks queued, 76 more would pass 90: waiting"
   },
   "drain1_collect": {
    "status": "running",
@@ -74825,7 +74830,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "06:26:38"
+    "elapsed": "06:56:55"
    }
   },
   "ladder_smoke": {
@@ -74878,7 +74883,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "06:26:38"
+    "elapsed": "06:56:55"
    }
   },
   "ladder_runs_a": {
@@ -74903,10 +74908,10 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 42,
-    "done": 31,
+    "tasks": 51,
+    "done": 44,
     "failed": 0,
-    "elapsed": "01:21:42"
+    "elapsed": "01:51:59"
    }
   },
   "fcd3_forecast_d3_2026121818": {
@@ -75016,13 +75021,26 @@
    "finished": "2026-12-18T20:24:23Z"
   },
   "ladder_runs_b": {
-   "status": "deferred",
+   "status": "submitted",
+   "slurm_id": "2800097",
    "kind": "design_storm",
-   "at": "2026-12-18T22:55:33Z",
-   "tries": 5,
-   "error": "long: 37 tasks queued, 65 more would pass 90: waiting"
+   "env": {
+    "PLAN": "proto/turing/plans/design_v2.json",
+    "PIN": "271ae2ef6d8517f7fd946d7fda0a1ea90900b686"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "65-129%10"
+   },
+   "after": [
+    "ladder_runs_a"
+   ],
+   "at": "2026-12-18T23:25:51Z",
+   "error": null
   }
  },
- "updated": "2026-12-18T22:55:33Z",
+ "updated": "2026-12-18T23:25:51Z",
  "paused": false
 }
