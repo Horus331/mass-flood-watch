@@ -57,6 +57,37 @@ def selftest():
     print('lit_eval selftest ok')
 
 
+_NBI = None
+
+
+def nbi_flags(r):
+    """PREREG_LIT2.md test D: number of NBI condition flags (0-4) for one structure row."""
+    def num(v):
+        try: return int(v)
+        except (TypeError, ValueError): return None
+    w, sc, ch, yr = num(r['waterway_71']), num(r['scour_113']), num(r['channel_61']), num(r['year'])
+    return int(w is not None and w <= 5) + int(sc is not None and sc <= 3) + int(ch is not None and ch <= 4) + int(yr is not None and 1700 < yr < 1950)
+
+
+def nbi_mult(px, py, pidx, n, maxd=60.0):
+    global _NBI
+    from scipy.spatial import cKDTree
+    if _NBI is None:
+        NB = json.load(open(os.path.join(ROOT, 'docs/network/nbi_ma.json'))); C = NB['columns']
+        rows = [dict(zip(C, r)) for r in NB['rows'] if str(dict(zip(C, r))['waterway_71']).strip() not in ('', 'N')]
+        from pyproj import Transformer
+        tr = Transformer.from_crs(4326, 26986, always_xy=True)
+        x, y = tr.transform(np.array([r['lon'] for r in rows]), np.array([r['lat'] for r in rows]))
+        _NBI = (cKDTree(np.column_stack([x, y])), np.array([nbi_flags(r) for r in rows]))
+    T, K = _NBI; d, j = T.query(np.column_stack([px, py]))
+    best = np.full(n, np.inf); kk = np.zeros(n, int)
+    for i in np.argsort(-d):            # nearest last wins
+        best[pidx[i]] = min(best[pidx[i]], d[i])
+        if d[i] <= best[pidx[i]]: kk[pidx[i]] = K[j[i]]
+    has = best <= maxd; kk = np.where(has, kk, 0)
+    return 1.0 + 0.5 * kk, has
+
+
 def load(audit, dry):
     os.environ['SCORE_AUDIT'] = str(audit)
     import importlib, score_v2 as S, bench_v3 as B
@@ -81,9 +112,11 @@ def load(audit, dry):
         b6 = (sf / 100.0 + (fx['hand'] <= H)) * fx['vuln'] * np.log10(1 + fx['aadt'])
         y = np.zeros(n, bool)
         for g in sites: y[g] = True
+        nb_m, nb_has = nbi_mult(R['px'], R['py'], R['pidx'], n)
         dj = None if dry else json.load(open(os.path.join(DEP, f'inf1_{d}_base', 'score_v2.json' if audit == 0 else f'score_v2_audit{audit}.json')))['domains']['box']
         out[s] = dict(n=n, nd=nd, p=p, depth=dep, sites=sites, xy=xy, b6=b6, y=y, tree=cKDTree(np.column_stack([R['px'], R['py']])),
-                      pidx=R['pidx'], px=R['px'], py=R['py'], dep=dj, S=S)
+                      pidx=R['pidx'], px=R['px'], py=R['py'], dep=dj, S=S,
+                      hsf=(sf / 100.0 + (fx['hand'] <= H)), vx=fx['vuln'] * np.log10(1 + fx['aadt']), nbm=nb_m, nbhas=nb_has)
     return out
 
 
@@ -125,6 +158,10 @@ def score(D):
         keyc = cc * 1e6 + S.rank_key(r['p'], r['depth']) / 1e5
         row['C3'] = hits(masks(keyc, k3, n), r['sites'])
         b6 = r['b6']; row['static3'] = hits(masks(b6, k3, n), r['sites'])
+        row['Ds3'] = hits(masks(r['hsf'] * r['nbm'] * r['vx'], k3, n), r['sites'])          # test D (PREREG_LIT2.md)
+        row['Dm3'] = hits(masks(S.rank_key(r['p'], r['depth'] * r['nbm']), k3, n), r['sites'])
+        row['D_struct'] = int(r['nbhas'].sum()); row['D_flag'] = int((r['nbm'] > 1).sum())
+        row['D_sites_struct'] = sum(1 for g in r['sites'] if r['nbhas'][g].any()); row['D_sites_flag'] = sum(1 for g in r['sites'] if (r['nbm'][g] > 1).any())
         per[s] = row
     return per
 
@@ -147,6 +184,9 @@ def summary(per):
               for r in RADII}
     o['B']['partial'] = dict(rate3=T('Bpartial') / S_, credit=T('Bpartial'))
     o['C'] = dict(rate3=T('C3') / S_, hits3=T('C3'), diff_vs_model_ci95=boot(per, 'C3', 'model3'), static3=T('static3') / S_)
+    o['D'] = dict(static3=T('static3') / S_, Dstatic3=T('Ds3') / S_, Dstatic_ci95=boot(per, 'Ds3', 'static3'),
+                  model3=T('model3') / S_, Dmodel3=T('Dm3') / S_, Dmodel_ci95=boot(per, 'Dm3', 'model3'),
+                  roads_with_structure=T('D_struct'), roads_flagged=T('D_flag'), sites_with_structure=T('D_sites_struct'), sites_flagged=T('D_sites_flag'))
     return o
 
 
@@ -168,7 +208,7 @@ def main(dry):
     if dry:
         for k, v in res.items(): print(k, json.dumps(v['summary'])[:900])
         return
-    json.dump(dict(prereg='docs/proto/lit/PREREG_LIT1.md', made_by='proto/lit/lit_eval.py', results=res), open(os.path.join(OUT, 'LIT1.json'), 'w'), indent=1)
+    json.dump(dict(prereg=['docs/proto/lit/PREREG_LIT1.md', 'docs/proto/lit/PREREG_LIT2.md'], made_by='proto/lit/lit_eval.py', results=res), open(os.path.join(OUT, 'LIT1.json'), 'w'), indent=1)
     L = ['# LIT1 results: closure depth, match distance, depth inside H x V x C classes', '',
          'Pre-registration: `PREREG_LIT1.md`. Deployed held-out runs, read only. No model change.', '']
     for name, v in res.items():
@@ -184,6 +224,14 @@ def main(dry):
               f'(model {fmt(s["model3"] / s["sites"])}, static {fmt(s["C"]["static3"])}); difference from the model, 95 % interval '
               f'{100 * s["C"]["diff_vs_model_ci95"][0]:+.1f} to {100 * s["C"]["diff_vs_model_ci95"][1]:+.1f} points.', '']
     open(os.path.join(OUT, 'LIT1.md'), 'w').write('\n'.join(L) + '\n'); print('\n'.join(L))
+    L = ['# LIT2 test D results: bridge and culvert condition (NBI) as a multiplier', '', 'Pre-registration: `PREREG_LIT2.md`. Deployed held-out runs, read only. No model change.', '']
+    for name, v in res.items():
+        d = v['summary']['D']; S_ = v['summary']['sites']
+        L += [f'## {name} ({S_} sites)', '', f"- Roads with an NBI structure over water within 60 m: {d['roads_with_structure']} (storm-summed); with one or more flags: {d['roads_flagged']}; "
+              f"flood sites touching them: {d['sites_with_structure']} and {d['sites_flagged']}.",
+              f"- Static H×V×C: {fmt(d['static3'])} -> {fmt(d['Dstatic3'])} with the NBI multiplier (95 % interval of the difference {100 * d['Dstatic_ci95'][0]:+.1f} to {100 * d['Dstatic_ci95'][1]:+.1f} points).",
+              f"- Model: {fmt(d['model3'])} -> {fmt(d['Dmodel3'])} (95 % interval {100 * d['Dmodel_ci95'][0]:+.1f} to {100 * d['Dmodel_ci95'][1]:+.1f} points).", '']
+    open(os.path.join(OUT, 'LIT2.md'), 'w').write('\n'.join(L) + '\n'); print('\n'.join(L))
 
 
 if __name__ == '__main__':
