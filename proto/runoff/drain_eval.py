@@ -1,4 +1,4 @@
-"""Drain-off test DRAIN1 (docs/proto/runoff/PREREG_DRAIN1.md): parity check and checks D1-D4 per arm on the held-out 23.
+"""Drain-off test DRAIN1 (docs/proto/runoff/PREREG_DRAIN1.md): parity check and checks D1-D5 per arm on the held-out 23.
 Frozen with the pre-registration, before any drain_v1 run existed.
 
     python proto/runoff/drain_eval.py            -> docs/proto/runoff/drain_eval.json and drain_eval.md
@@ -52,23 +52,24 @@ def evaluate(M):
         R['D2'] = all(v <= 1 for v in lose.values())
         R['D3'] = R['flags'] <= 1.10 * R['dep_flags'] and R['lift'] >= R['dep_lift']
         R['D4'] = R['h3_pub'] >= R['dep_h3_pub']
-        R['pass'] = R['D1'] and R['D2'] and R['D3'] and R['D4']; E['arms'][a] = R
+        R['D5'] = R['red_hits_aud'] >= R['dep_red_hits_aud'] - 1e-9          # amendment 18 Dec 2026, before any run: red-line floor
+        R['pass'] = R['D1'] and R['D2'] and R['D3'] and R['D4'] and R['D5']; E['arms'][a] = R
     ok = [a for a, R in E['arms'].items() if R.get('pass')]
     best = sorted(ok, key=lambda a: (-E['arms'][a]['h3_aud'], float(a)))[0] if ok else None
     E['verdict'] = ('parity failed: rerun the deployed arm at the DRAIN1 pin before any verdict' if not parity_ok else
-                    f'arm {best} mm/h passes D1-D4: open storms and a shadow run next' if best else 'not adopted')
+                    f'arm {best} mm/h passes D1-D5: open storms and a shadow run next' if best else 'not adopted')
     return E
 
 
 def report(E):
     L = ['# DRAIN1 result: drain-off in built-up cells', '', f'**{E["verdict"]}**', '', f'Parity: {"ok" if E["parity_ok"] else "FAILED"}.', '',
-         '| rate | 3 % with written records | published | red-line rate | roads at red line | lift | D1 | D2 | D3 | D4 |', '|---|---|---|---|---|---|---|---|---|---|']
+         '| rate | 3 % with written records | published | red-line rate | roads at red line | lift | D1 | D2 | D3 | D4 | D5 |', '|---|---|---|---|---|---|---|---|---|---|---|']
     pc = lambda x, n: f'{x:.1f}/{n} = {100 * x / n:.1f} %'
     for a, R in E['arms'].items():
         if 'missing' in R: L.append(f'| {a} mm/h | missing runs: {", ".join(R["missing"])} | | | | | | | | |'); continue
         L.append(f'| {a} mm/h | {pc(R["h3_aud"], R["sites_aud"])} | {pc(R["h3_pub"], R["sites_pub"])} | {100 * R["red_hits_aud"] / R["sites_aud"]:.1f} % | '
                  f'{100 * R["flags"] / R["segs"]:.2f} % | {R["lift"]:.1f} | {"pass" if R["D1"] else "fail"} | {"pass" if R["D2"] else "fail"} | '
-                 f'{"pass" if R["D3"] else "fail"} | {"pass" if R["D4"] else "fail"} |')
+                 f'{"pass" if R["D3"] else "fail"} | {"pass" if R["D4"] else "fail"} | {"pass" if R["D5"] else "fail"} |')
     R0 = next((R for R in E['arms'].values() if 'missing' not in R), None)
     if R0: L += ['', f'Deployed: {pc(R0["dep_h3_aud"], R0["sites_aud"])} with written records, {pc(R0["dep_h3_pub"], R0["sites_pub"])} published, '
                  f'red-line rate {100 * R0["dep_red_hits_aud"] / R0["sites_aud"]:.1f} %, {100 * R0["dep_flags"] / R0["segs"]:.2f} % of roads, lift {R0["dep_lift"]:.1f}.']

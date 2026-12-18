@@ -25,7 +25,13 @@ deployed arm is rerun at this pin first.
 - D4: the 3 % rate on published labels does not fall (at least 23 of 98).
 Reported beside: red-line rate, share of roads flagged, gauge rise error where a box has gauges.
 
-**Decision.** An arm passing D1-D4 is a candidate; if more than one passes, the one with the most 3 % hits with written records, ties to
+**Amendment, 18 Dec 2026 (written before any DRAIN1 run started).** Every depth check says the model is already too shallow (DEPTH1
+tier A rise bias -0.33 m, tier B -0.13 m; the road-depth statements show it low on 22 of 24), and DRAIN1 takes water out. So:
+- D5: red-line hits with written records do not fall below deployed, pooled over the 23 held-out storms (a floor to go with D3's cap).
+- Reported beside the checks, not a gate: per-road depth for the passing arm (dumped with `segpd_dump`) against the 24 road-depth
+  statements (proto/depth_obs.py rules, unchanged), median model minus reported depth, deployed and arm.
+
+**Decision.** An arm passing D1-D5 is a candidate; if more than one passes, the one with the most 3 % hits with written records, ties to
 the lower rate. A candidate then goes to the open storms (as GA3's G5) and a shadow run before anything goes live. If none passes, nothing
 changes and the result is recorded. The Atlas 14 2-yr and 10-yr 1-hour rates (about 30 mm/h and more) named in the review are run only if
 the 18 mm/h arm does not lower the 3 % rate, since higher rates remove most of the rain from built-up cells.

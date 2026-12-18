@@ -42,3 +42,22 @@ Places are found from road names in the MFW road graph and from the stream cross
 5. Route 2 and Route 12: the centre of the ramps named "Rt 12 ... Rt 2".
 6. Route 2 just south of the airport: Route 2 segments within 1.5 km of Fitchburg Municipal Airport, 42.55417, -71.75889 (Wikipedia).
 Top 3 % = the run's own top 3 % of all its road segments, as in the headline.
+
+## Result, part (a): September 2023 storm, deployed run (`proto/lit/woodwell_cmp.py` -> `WOODWELL_CMP.json`)
+
+Top 3 % = 136 of the run's 4,542 road segments.
+
+| Woodwell place | MFW roads within 150 m | in MFW top 3 % | best MFW rank | deepest MFW depth |
+|---|---|---|---|---|
+| Monoosnoc Brook below Rockwell Pond | 54 | 11 | 2 | 1.29 m |
+| Commercial Road / Whitney Field Mall | 54 | 2 | 4 (Commercial Road) | 1.29 m |
+| Central St (Rt 12), Mechanic St to Connector | 74 | 10 | 2 | 1.29 m |
+| Route 2 and Route 12 | 16 | 5 | 33 | 0.55 m |
+| Route 2 south of the airport | 54 | 5 | 33 | 0.55 m |
+
+Every place Woodwell names has MFW roads in the top 3 % for this storm. Woodwell says Commercial Road "was flooded during the
+September 2023 heavy rainfall event"; MFW puts Commercial Road 4th of 4,542 roads in that storm. Places 5 and 6 overlap (the Route 2 /
+Route 12 interchange is within 1.5 km of the airport). Of MFW's ten top Leominster roads, five are near none of Woodwell's places:
+Litchfield Street (1st), Kingman Drive, Route 117 (two segments) and Sack Boulevard. Woodwell's map is a 100-year design storm and
+MFW's here is one observed storm, so this shows the two models see the same downtown places, not that either is right.
+Part (b), the 100-year design storm, follows when design_v1 is collected.
