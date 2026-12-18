@@ -1,0 +1,100 @@
+{
+ "id": "open_a2_v1",
+ "about": "Open storms rerun with the window re-set by docs/proto/events_open/PREREG_OPEN1.md Amendment 2 (deployed settings)",
+ "results_root": "open_a2_v1",
+ "dest": "docs/proto/events_open/a2_v1",
+ "common": {
+  "RES": "20",
+  "LF_PARITY": "1",
+  "LF_LOSS": "cn",
+  "LF_CN_SCALE": "0.88",
+  "LF_INFIL_MMH": "2",
+  "LF_CN_AMC": "II",
+  "LF_QOUT": "1",
+  "LF_VOUT": "1",
+  "LF_NOTCH_FIX": "1",
+  "LF_CHAN_ENFORCE": "1",
+  "LF_PHASE": "1",
+  "PROTO_RES_CONSISTENT": "1",
+  "PROTO_RC_START_H": "rain"
+ },
+ "tasks": [
+  {
+   "name": "open2_ev20200607w2_base",
+   "storm": "ev20200607w2",
+   "arm": "base",
+   "role": "open set, window re-set by Amendment 2 (B+, warm)",
+   "env": {
+    "BOX": "156000,905000,176000,925000",
+    "HOURS": "48",
+    "STORM": "ev20200607w2"
+   }
+  },
+  {
+   "name": "open2_ev20210731w2_base",
+   "storm": "ev20210731w2",
+   "arm": "base",
+   "role": "open set, window re-set by Amendment 2 (B+, warm)",
+   "env": {
+    "BOX": "157000,905000,177000,925000",
+    "HOURS": "48",
+    "STORM": "ev20210731w2"
+   }
+  },
+  {
+   "name": "open2_ev20230920w2_base",
+   "storm": "ev20230920w2",
+   "arm": "base",
+   "role": "open set, window re-set by Amendment 2 (B+, warm)",
+   "env": {
+    "BOX": "158000,907000,178000,927000",
+    "HOURS": "48",
+    "STORM": "ev20230920w2"
+   }
+  },
+  {
+   "name": "open2_ev20240111w2_base",
+   "storm": "ev20240111w2",
+   "arm": "base",
+   "role": "open set, window re-set by Amendment 2 (B+, cold)",
+   "env": {
+    "BOX": "157000,867000,177000,887000",
+    "HOURS": "48",
+    "STORM": "ev20240111w2"
+   }
+  },
+  {
+   "name": "open2_ev20241219w2_base",
+   "storm": "ev20241219w2",
+   "arm": "base",
+   "role": "open set, window re-set by Amendment 2 (B+, cold)",
+   "env": {
+    "BOX": "157000,908000,177000,928000",
+    "HOURS": "48",
+    "STORM": "ev20241219w2"
+   }
+  },
+  {
+   "name": "open2_ev20260224w2_base",
+   "storm": "ev20260224w2",
+   "arm": "base",
+   "role": "open set, window re-set by Amendment 2 (B+, cold)",
+   "env": {
+    "BOX": "159000,876000,179000,896000",
+    "HOURS": "48",
+    "STORM": "ev20260224w2"
+   }
+  },
+  {
+   "name": "open2_ev20260809w2_base",
+   "storm": "ev20260809w2",
+   "arm": "base",
+   "role": "open set, window re-set by Amendment 2 (B+, warm)",
+   "env": {
+    "BOX": "157000,871000,177000,891000",
+    "HOURS": "48",
+    "STORM": "ev20260809w2"
+   }
+  }
+ ]
+}

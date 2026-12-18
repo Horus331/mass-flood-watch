@@ -3,6 +3,7 @@
 Newest first. Model changes, live-system changes and evaluation results that change what the site says.
 
 ## 2026-12-18
+- Open storms, Amendment 2 (docs/proto/events_open/PREREG_OPEN1.md): new 48 h rain windows found for the 7 storms whose first run had no rain (proto/events_open_a2.py; docs/proto/events_open/a2_windows*.json). All 7 have at least 10 mm District-max rain in the block, so none is dropped. They rerun on Turing as storms <id>w2 (plan proto/turing/plans/open_a2_v1.json, same labels and boxes, deployed settings) and are reported apart. No model change; the 3% headline is not touched.
 
 - Green-Ampt soak-in, step GA2 started (docs/proto/runoff/PREREG_GA2.md). New Turing job `ga2_cutoff` (proto/runoff/ga2_cutoff.py) reads
   per-segment closure chance from the 25 GA1 runs, sets the closure cut-off on the two development storms only (target: the deployed
