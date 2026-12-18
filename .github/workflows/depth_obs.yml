@@ -36,6 +36,6 @@ jobs:
         run: python proto/depth_gauges_fetch.py gauges --only "$ONLY"
       - run: |
           git config user.name "flood-bot"; git config user.email "bot@users.noreply.github.com"
-          git add docs/proto/obs/gauges_ev*.json docs/proto/depth/ data/validation/ofr2010_1315/ data/rain/ || true
+          git add docs/proto/obs/gauges_*.json docs/proto/depth/ data/validation/ofr2010_1315/ data/rain/ || true
           git commit -qm "data: DEPTH1 measured water levels (open-storm USGS gauges, District 3 high-water-mark check)" || exit 0
           for i in $(seq 1 10); do git pull -q --rebase && git push -q && break; sleep 10; done
