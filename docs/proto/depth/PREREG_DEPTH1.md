@@ -36,3 +36,6 @@ road observations and above none, on sep2023, aug2021 and aug2023b). `proto/dept
 hold in District 3: 24 rows with a depth bound over 8 storms (`road_depths_d3.csv`). USGS STN holds no high-water marks inside District 3
 towns in the repo's copy (the 2010 marks are in southeast MA); `proto/depth_gauges_fetch.py stn` re-checks the live service. Tier B gauge
 records: `proto/depth_gauges_fetch.py gauges` (workflow depth_obs.yml), then Turing kind gauge_rescore. Rules above unchanged.
+
+### Note added 2026-12-18 14:45Z (before any model comparison with these marks)
+The USGS STN service has no high-water marks inside District 3, but USGS Open-File Report 2010-1315 (Zarriello and Bent, doi 10.3133/ofr20101315) does: 67 of its 433 marks for the March-April 2010 flood sit in 19 District 3 towns (Sudbury River 33, Nashua River 16, Assabet River 13, Charles 3, Otter River 2), elevations in NAVD 88. They are kept as published (data/validation/ofr2010_1315/MA-HWMs.zip) and listed in docs/proto/depth/ofr2010_d3.csv. The model has no run for 2010 yet: its radar rain (MRMS) starts after 2010, so a 2010 replay needs another rain source. That replay is set out in its own plan before any number is looked at.
