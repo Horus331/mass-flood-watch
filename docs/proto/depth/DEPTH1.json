@@ -1,0 +1,707 @@
+{
+ "pairs": 42,
+ "pooled_pairs": 40,
+ "storms": 23,
+ "rise": {
+  "n": 40,
+  "bias_m": -0.33,
+  "mae_m": 0.36,
+  "rmse_m": 0.48,
+  "r2": 0.64,
+  "nse": 0.34,
+  "kge": 0.46,
+  "obs_mean_m": 0.7,
+  "model_mean_m": 0.38
+ },
+ "wse": {
+  "n": 40,
+  "bias_m": 0.49,
+  "mae_m": 2.68,
+  "rmse_m": 4.95,
+  "r2": 0.99,
+  "nse": 0.99,
+  "kge": 0.96,
+  "obs_mean_m": 121.69,
+  "model_mean_m": 122.18
+ },
+ "zero_rise": 7,
+ "gap_pairs": [
+  {
+   "storm": "sep2023",
+   "site": "01094500",
+   "name": "NORTH NASHUA RIVER NEAR LEOMINSTER, MA",
+   "drain_km2": 284.9,
+   "gap": true,
+   "obs_rise": 2.92,
+   "model_rise": 2.78,
+   "obs_wse": 84.59,
+   "model_wse": 82.64
+  }
+ ],
+ "tuning_pairs": [
+  {
+   "storm": "sep2023",
+   "site": "01094400",
+   "name": "NORTH NASHUA RIVER AT FITCHBURG, MA",
+   "drain_km2": 166.3,
+   "gap": false,
+   "obs_rise": 1.0,
+   "model_rise": 1.06,
+   "obs_wse": 122.02,
+   "model_wse": 120.55
+  }
+ ],
+ "tuning": {
+  "n": 1
+ },
+ "per_storm": {
+  "aug2018b": {
+   "n": 4,
+   "bias_m": -0.29,
+   "mae_m": 0.33,
+   "rmse_m": 0.45,
+   "r2": 0.99,
+   "nse": -1.8,
+   "kge": -1.23,
+   "obs_mean_m": 0.41,
+   "model_mean_m": 0.12,
+   "gauges": 4
+  },
+  "aug2019": {
+   "n": 1,
+   "gauges": 1
+  },
+  "aug2020b": {
+   "n": 2,
+   "bias_m": -0.27,
+   "mae_m": 0.27,
+   "rmse_m": 0.34,
+   "r2": 1.0,
+   "nse": -0.29,
+   "kge": -0.04,
+   "obs_mean_m": 0.35,
+   "model_mean_m": 0.09,
+   "gauges": 2
+  },
+  "aug2021": {
+   "n": 3,
+   "bias_m": -0.24,
+   "mae_m": 0.42,
+   "rmse_m": 0.45,
+   "r2": 0.69,
+   "nse": 0.36,
+   "kge": 0.65,
+   "obs_mean_m": 1.14,
+   "model_mean_m": 0.9,
+   "gauges": 3
+  },
+  "aug2023": {
+   "n": 2,
+   "bias_m": -0.16,
+   "mae_m": 0.16,
+   "rmse_m": 0.16,
+   "r2": 1.0,
+   "nse": 0.85,
+   "kge": 0.76,
+   "obs_mean_m": 0.69,
+   "model_mean_m": 0.53,
+   "gauges": 2
+  },
+  "aug2023b": {
+   "n": 2,
+   "bias_m": -0.43,
+   "mae_m": 0.43,
+   "rmse_m": 0.48,
+   "r2": 1.0,
+   "nse": -0.75,
+   "kge": 0.04,
+   "obs_mean_m": 0.57,
+   "model_mean_m": 0.14,
+   "gauges": 2
+  },
+  "aug2026": {
+   "n": 2,
+   "bias_m": -0.21,
+   "mae_m": 0.21,
+   "rmse_m": 0.25,
+   "r2": 1.0,
+   "nse": 0.81,
+   "kge": 0.73,
+   "obs_mean_m": 1.62,
+   "model_mean_m": 1.41,
+   "gauges": 2
+  },
+  "jul2019": {
+   "n": 1,
+   "gauges": 1
+  },
+  "jul2021": {
+   "n": 1,
+   "gauges": 1
+  },
+  "jul2021b": {
+   "n": 2,
+   "bias_m": -0.44,
+   "mae_m": 0.45,
+   "rmse_m": 0.53,
+   "r2": 1.0,
+   "nse": -0.1,
+   "kge": 0.11,
+   "obs_mean_m": 0.66,
+   "model_mean_m": 0.21,
+   "gauges": 2
+  },
+  "jul2023": {
+   "n": 1,
+   "gauges": 1
+  },
+  "jul2023b": {
+   "n": 2,
+   "bias_m": -0.53,
+   "mae_m": 0.53,
+   "rmse_m": 0.55,
+   "r2": 1.0,
+   "nse": -246.67,
+   "kge": -2.15,
+   "obs_mean_m": 0.65,
+   "model_mean_m": 0.12,
+   "gauges": 2
+  },
+  "jul2023c": {
+   "n": 2,
+   "bias_m": -0.35,
+   "mae_m": 0.35,
+   "rmse_m": 0.37,
+   "r2": 1.0,
+   "nse": 0.65,
+   "kge": 0.71,
+   "obs_mean_m": 1.5,
+   "model_mean_m": 1.15,
+   "gauges": 2
+  },
+  "jul2023d": {
+   "n": 2,
+   "bias_m": 0.08,
+   "mae_m": 0.08,
+   "rmse_m": 0.12,
+   "r2": 1.0,
+   "nse": -0.0,
+   "kge": -0.0,
+   "obs_mean_m": 0.12,
+   "model_mean_m": 0.2,
+   "gauges": 2
+  },
+  "jun2020": {
+   "n": 2,
+   "bias_m": -0.16,
+   "mae_m": 0.17,
+   "rmse_m": 0.2,
+   "r2": 1.0,
+   "nse": -0.49,
+   "kge": 0.29,
+   "obs_mean_m": 0.61,
+   "model_mean_m": 0.45,
+   "gauges": 2
+  },
+  "jun2020b": {
+   "n": 1,
+   "gauges": 1
+  },
+  "may2018": {
+   "n": 2,
+   "bias_m": -0.27,
+   "mae_m": 0.27,
+   "rmse_m": 0.33,
+   "r2": 1.0,
+   "nse": -0.57,
+   "kge": -0.02,
+   "obs_mean_m": 0.36,
+   "model_mean_m": 0.09,
+   "gauges": 2
+  },
+  "sep2018b": {
+   "n": 1,
+   "gauges": 1
+  },
+  "sep2018m": {
+   "n": 1,
+   "gauges": 1
+  },
+  "sep2018w": {
+   "n": 1,
+   "gauges": 1
+  },
+  "sep2019": {
+   "n": 2,
+   "bias_m": 0.05,
+   "mae_m": 0.14,
+   "rmse_m": 0.15,
+   "r2": 1.0,
+   "nse": -3.51,
+   "kge": -1.0,
+   "obs_mean_m": 0.38,
+   "model_mean_m": 0.43,
+   "gauges": 2
+  },
+  "sep2021": {
+   "n": 2,
+   "bias_m": -1.08,
+   "mae_m": 1.08,
+   "rmse_m": 1.13,
+   "r2": 1.0,
+   "nse": -1.72,
+   "kge": 0.12,
+   "obs_mean_m": 1.46,
+   "model_mean_m": 0.37,
+   "gauges": 2
+  },
+  "sep2022": {
+   "n": 1,
+   "gauges": 1
+  }
+ },
+ "pairs_list": [
+  {
+   "storm": "aug2018b",
+   "site": "01095220",
+   "name": "STILLWATER RIVER NEAR STERLING, MA",
+   "drain_km2": 75.4,
+   "gap": false,
+   "obs_rise": 0.3,
+   "model_rise": 0.17,
+   "obs_wse": 123.33,
+   "model_wse": 122.29
+  },
+  {
+   "storm": "aug2018b",
+   "site": "01095375",
+   "name": "QUINAPOXET RIVER AT CANADA MILLS NEAR HOLDEN, MA",
+   "drain_km2": 119.9,
+   "gap": false,
+   "obs_rise": 0.38,
+   "model_rise": 0.12,
+   "obs_wse": 168.51,
+   "model_wse": 166.59
+  },
+  {
+   "storm": "aug2018b",
+   "site": "01095434",
+   "name": "GATES BROOK NEAR WEST BOYLSTON, MA",
+   "drain_km2": 8.1,
+   "gap": false,
+   "obs_rise": 0.85,
+   "model_rise": 0.0,
+   "obs_wse": 121.47,
+   "model_wse": 129.47
+  },
+  {
+   "storm": "aug2018b",
+   "site": "01095503",
+   "name": "NASHUA RIVER, WATER STREET BRIDGE, AT CLINTON, MA",
+   "drain_km2": 284.9,
+   "gap": false,
+   "obs_rise": 0.12,
+   "model_rise": 0.21,
+   "obs_wse": 76.84,
+   "model_wse": 74.6
+  },
+  {
+   "storm": "aug2019",
+   "site": "01109730",
+   "name": "BLACKSTONE RIVER, W. MAIN ST., AT MILLBURY, MA",
+   "drain_km2": 184.9,
+   "gap": false,
+   "obs_rise": 1.11,
+   "model_rise": 0.37,
+   "obs_wse": 117.25,
+   "model_wse": 116.61
+  },
+  {
+   "storm": "aug2020b",
+   "site": "01109730",
+   "name": "BLACKSTONE RIVER, W. MAIN ST., AT MILLBURY, MA",
+   "drain_km2": 184.9,
+   "gap": false,
+   "obs_rise": 0.65,
+   "model_rise": 0.17,
+   "obs_wse": 116.79,
+   "model_wse": 116.41
+  },
+  {
+   "storm": "aug2020b",
+   "site": "01110000",
+   "name": "QUINSIGAMOND RIVER AT NORTH GRAFTON, MA",
+   "drain_km2": 66.3,
+   "gap": false,
+   "obs_rise": 0.05,
+   "model_rise": 0.0,
+   "obs_wse": 102.26,
+   "model_wse": 102.71
+  },
+  {
+   "storm": "aug2021",
+   "site": "01109730",
+   "name": "BLACKSTONE RIVER, W. MAIN ST., AT MILLBURY, MA",
+   "drain_km2": 184.9,
+   "gap": false,
+   "obs_rise": 1.64,
+   "model_rise": 1.0,
+   "obs_wse": 117.83,
+   "model_wse": 117.24
+  },
+  {
+   "storm": "aug2021",
+   "site": "01110000",
+   "name": "QUINSIGAMOND RIVER AT NORTH GRAFTON, MA",
+   "drain_km2": 66.3,
+   "gap": false,
+   "obs_rise": 0.36,
+   "model_rise": 0.02,
+   "obs_wse": 102.61,
+   "model_wse": 102.73
+  },
+  {
+   "storm": "aug2021",
+   "site": "01110500",
+   "name": "BLACKSTONE RIVER AT NORTHBRIDGE, MA",
+   "drain_km2": 365.2,
+   "gap": false,
+   "obs_rise": 1.42,
+   "model_rise": 1.69,
+   "obs_wse": 79.91,
+   "model_wse": 79.65
+  },
+  {
+   "storm": "aug2023",
+   "site": "01098500",
+   "name": "COCHITUATE BK BL LAKE COCHITUATE AT FRAMINGHAM, MA",
+   "drain_km2": 45.3,
+   "gap": false,
+   "obs_rise": 0.27,
+   "model_rise": 0.08,
+   "obs_wse": 41.23,
+   "model_wse": 40.77
+  },
+  {
+   "storm": "aug2023",
+   "site": "01098530",
+   "name": "SUDBURY RIVER AT SAXONVILLE, MA",
+   "drain_km2": 274.5,
+   "gap": false,
+   "obs_rise": 1.1,
+   "model_rise": 0.98,
+   "obs_wse": 36.29,
+   "model_wse": 35.61
+  },
+  {
+   "storm": "aug2023b",
+   "site": "01109730",
+   "name": "BLACKSTONE RIVER, W. MAIN ST., AT MILLBURY, MA",
+   "drain_km2": 184.9,
+   "gap": false,
+   "obs_rise": 0.93,
+   "model_rise": 0.29,
+   "obs_wse": 117.26,
+   "model_wse": 116.53
+  },
+  {
+   "storm": "aug2023b",
+   "site": "01110000",
+   "name": "QUINSIGAMOND RIVER AT NORTH GRAFTON, MA",
+   "drain_km2": 66.3,
+   "gap": false,
+   "obs_rise": 0.21,
+   "model_rise": 0.0,
+   "obs_wse": 102.6,
+   "model_wse": 102.71
+  },
+  {
+   "storm": "aug2026",
+   "site": "01094400",
+   "name": "NORTH NASHUA RIVER AT FITCHBURG, MA",
+   "drain_km2": 166.3,
+   "gap": false,
+   "obs_rise": 1.03,
+   "model_rise": 0.96,
+   "obs_wse": 122.01,
+   "model_wse": 120.45
+  },
+  {
+   "storm": "aug2026",
+   "site": "01094500",
+   "name": "NORTH NASHUA RIVER NEAR LEOMINSTER, MA",
+   "drain_km2": 284.9,
+   "gap": false,
+   "obs_rise": 2.2,
+   "model_rise": 1.85,
+   "obs_wse": 83.77,
+   "model_wse": 81.71
+  },
+  {
+   "storm": "jul2019",
+   "site": "01175670",
+   "name": "SEVENMILE RIVER NEAR SPENCER, MA",
+   "drain_km2": 22.8,
+   "gap": false,
+   "obs_rise": 0.3,
+   "model_rise": 0.03,
+   "obs_wse": 194.97,
+   "model_wse": 196.44
+  },
+  {
+   "storm": "jul2021",
+   "site": "01109730",
+   "name": "BLACKSTONE RIVER, W. MAIN ST., AT MILLBURY, MA",
+   "drain_km2": 184.9,
+   "gap": false,
+   "obs_rise": 1.68,
+   "model_rise": 0.41,
+   "obs_wse": 118.07,
+   "model_wse": 116.65
+  },
+  {
+   "storm": "jul2021b",
+   "site": "01109730",
+   "name": "BLACKSTONE RIVER, W. MAIN ST., AT MILLBURY, MA",
+   "drain_km2": 184.9,
+   "gap": false,
+   "obs_rise": 1.17,
+   "model_rise": 0.43,
+   "obs_wse": 117.62,
+   "model_wse": 116.67
+  },
+  {
+   "storm": "jul2021b",
+   "site": "01110000",
+   "name": "QUINSIGAMOND RIVER AT NORTH GRAFTON, MA",
+   "drain_km2": 66.3,
+   "gap": false,
+   "obs_rise": 0.15,
+   "model_rise": 0.0,
+   "obs_wse": 102.64,
+   "model_wse": 102.71
+  },
+  {
+   "storm": "jul2023",
+   "site": "01175670",
+   "name": "SEVENMILE RIVER NEAR SPENCER, MA",
+   "drain_km2": 22.8,
+   "gap": false,
+   "obs_rise": 0.24,
+   "model_rise": 0.0,
+   "obs_wse": 195.06,
+   "model_wse": 196.41
+  },
+  {
+   "storm": "jul2023b",
+   "site": "01095375",
+   "name": "QUINAPOXET RIVER AT CANADA MILLS NEAR HOLDEN, MA",
+   "drain_km2": 119.9,
+   "gap": false,
+   "obs_rise": 0.61,
+   "model_rise": 0.23,
+   "obs_wse": 169.0,
+   "model_wse": 166.7
+  },
+  {
+   "storm": "jul2023b",
+   "site": "01095434",
+   "name": "GATES BROOK NEAR WEST BOYLSTON, MA",
+   "drain_km2": 8.1,
+   "gap": false,
+   "obs_rise": 0.68,
+   "model_rise": 0.0,
+   "obs_wse": 121.47,
+   "model_wse": 129.47
+  },
+  {
+   "storm": "jul2023c",
+   "site": "01094400",
+   "name": "NORTH NASHUA RIVER AT FITCHBURG, MA",
+   "drain_km2": 166.3,
+   "gap": false,
+   "obs_rise": 0.88,
+   "model_rise": 0.64,
+   "obs_wse": 122.04,
+   "model_wse": 120.13
+  },
+  {
+   "storm": "jul2023c",
+   "site": "01094500",
+   "name": "NORTH NASHUA RIVER NEAR LEOMINSTER, MA",
+   "drain_km2": 284.9,
+   "gap": false,
+   "obs_rise": 2.12,
+   "model_rise": 1.66,
+   "obs_wse": 83.95,
+   "model_wse": 81.52
+  },
+  {
+   "storm": "jul2023d",
+   "site": "01172500",
+   "name": "WARE RIVER NEAR BARRE, MA",
+   "drain_km2": 142.7,
+   "gap": false,
+   "obs_rise": 0.0,
+   "model_rise": 0.0,
+   "obs_wse": 228.15,
+   "model_wse": 243.94
+  },
+  {
+   "storm": "jul2023d",
+   "site": "01173000",
+   "name": "WARE RIVER AT INTAKE WORKS NEAR BARRE, MA",
+   "drain_km2": 249.4,
+   "gap": false,
+   "obs_rise": 0.24,
+   "model_rise": 0.41,
+   "obs_wse": 194.37,
+   "model_wse": 190.92
+  },
+  {
+   "storm": "jun2020",
+   "site": "01103280",
+   "name": "CHARLES RIVER AT MEDWAY, MA",
+   "drain_km2": 170.2,
+   "gap": false,
+   "obs_rise": 0.45,
+   "model_rise": 0.39,
+   "obs_wse": 53.8,
+   "model_wse": 39.46
+  },
+  {
+   "storm": "jun2020",
+   "site": "01111212",
+   "name": "BLACKSTONE RIVER, RT 122 BRIDGE NEAR UXBRIDGE, MA",
+   "drain_km2": 632.0,
+   "gap": false,
+   "obs_rise": 0.77,
+   "model_rise": 0.5,
+   "obs_wse": 63.29,
+   "model_wse": 62.5
+  },
+  {
+   "storm": "jun2020b",
+   "site": "01163200",
+   "name": "OTTER RIVER AT OTTER RIVER, MA",
+   "drain_km2": 88.3,
+   "gap": false,
+   "obs_rise": 0.31,
+   "model_rise": 0.0,
+   "obs_wse": 274.54,
+   "model_wse": 276.29
+  },
+  {
+   "storm": "may2018",
+   "site": "01109730",
+   "name": "BLACKSTONE RIVER, W. MAIN ST., AT MILLBURY, MA",
+   "drain_km2": 184.9,
+   "gap": false,
+   "obs_rise": 0.62,
+   "model_rise": 0.17,
+   "obs_wse": 116.89,
+   "model_wse": 116.41
+  },
+  {
+   "storm": "may2018",
+   "site": "01110000",
+   "name": "QUINSIGAMOND RIVER AT NORTH GRAFTON, MA",
+   "drain_km2": 66.3,
+   "gap": false,
+   "obs_rise": 0.1,
+   "model_rise": 0.0,
+   "obs_wse": 102.46,
+   "model_wse": 102.71
+  },
+  {
+   "storm": "sep2018b",
+   "site": "01163200",
+   "name": "OTTER RIVER AT OTTER RIVER, MA",
+   "drain_km2": 88.3,
+   "gap": false,
+   "obs_rise": 0.36,
+   "model_rise": 0.0,
+   "obs_wse": 275.08,
+   "model_wse": 276.29
+  },
+  {
+   "storm": "sep2018m",
+   "site": "01111212",
+   "name": "BLACKSTONE RIVER, RT 122 BRIDGE NEAR UXBRIDGE, MA",
+   "drain_km2": 632.0,
+   "gap": false,
+   "obs_rise": 0.74,
+   "model_rise": 0.63,
+   "obs_wse": 63.4,
+   "model_wse": 62.63
+  },
+  {
+   "storm": "sep2018w",
+   "site": "01110000",
+   "name": "QUINSIGAMOND RIVER AT NORTH GRAFTON, MA",
+   "drain_km2": 66.3,
+   "gap": false,
+   "obs_rise": 0.19,
+   "model_rise": 0.0,
+   "obs_wse": 102.5,
+   "model_wse": 102.71
+  },
+  {
+   "storm": "sep2019",
+   "site": "01110500",
+   "name": "BLACKSTONE RIVER AT NORTHBRIDGE, MA",
+   "drain_km2": 365.2,
+   "gap": false,
+   "obs_rise": 0.45,
+   "model_rise": 0.36,
+   "obs_wse": 78.97,
+   "model_wse": 78.32
+  },
+  {
+   "storm": "sep2019",
+   "site": "01111212",
+   "name": "BLACKSTONE RIVER, RT 122 BRIDGE NEAR UXBRIDGE, MA",
+   "drain_km2": 632.0,
+   "gap": false,
+   "obs_rise": 0.31,
+   "model_rise": 0.5,
+   "obs_wse": 62.9,
+   "model_wse": 62.5
+  },
+  {
+   "storm": "sep2021",
+   "site": "01095434",
+   "name": "GATES BROOK NEAR WEST BOYLSTON, MA",
+   "drain_km2": 8.1,
+   "gap": false,
+   "obs_rise": 0.77,
+   "model_rise": 0.0,
+   "obs_wse": 121.56,
+   "model_wse": 129.47
+  },
+  {
+   "storm": "sep2021",
+   "site": "01109730",
+   "name": "BLACKSTONE RIVER, W. MAIN ST., AT MILLBURY, MA",
+   "drain_km2": 184.9,
+   "gap": false,
+   "obs_rise": 2.14,
+   "model_rise": 0.74,
+   "obs_wse": 118.38,
+   "model_wse": 117.01
+  },
+  {
+   "storm": "sep2022",
+   "site": "01123600",
+   "name": "QUINEBAUG R BL WESTVILLE DAM NR SOUTHBRIDGE, MA",
+   "drain_km2": 244.5,
+   "gap": false,
+   "obs_rise": 0.14,
+   "model_rise": 0.0,
+   "obs_wse": 156.68,
+   "model_wse": 173.26
+  }
+ ],
+ "tier": "A: deployed model, catalogue storms (inflow_v1)",
+ "files": 25
+}
