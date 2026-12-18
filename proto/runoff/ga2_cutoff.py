@@ -19,6 +19,8 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 PLAN = os.path.join(ROOT, 'proto', 'turing', 'plans', 'ga_v1.json')
 DEP_DIR = os.path.join(ROOT, 'docs', 'proto', 'inflow', 'inflow_v1')
 DEV = ('sep2023', 'aug2021')
+STEP = os.environ.get('GA_STEP', 'ga2')                # ga2 (PREREG_GA2) | ga3 (PREREG_GA3: practice-storm target x GA_TARGET_FACTOR)
+FACTOR = {'ga2': 1.0, 'ga3': 0.90}[STEP]
 GRID = np.round(np.arange(1, 1001) / 1000.0, 3)      # p_close is stored to 3 decimals
 
 
@@ -45,8 +47,9 @@ def main():
     sys.path.insert(0, os.path.join(ROOT, 'proto')); import score_v2 as S
     P = json.load(open(PLAN)); root = os.path.join(os.environ['LF_WORK'], P['results_root'])
     ga = [t for t in P['tasks'] if t['arm'] == 'ga' and os.path.exists(os.path.join(root, t['name'], 'full', 'segments.geojson'))]
-    target = sum(int(json.load(open(os.path.join(DEP_DIR, f"inf1_{cat(t['name'])}_base", 'score_v2.json')))['domains']['box']['rule']['k'])
-                 for t in ga if t['storm'] in DEV)
+    dep = sum(int(json.load(open(os.path.join(DEP_DIR, f"inf1_{cat(t['name'])}_base", 'score_v2.json')))['domains']['box']['rule']['k'])
+              for t in ga if t['storm'] in DEV)
+    target = int(round(FACTOR * dep))
     pdev, segp = [], {}
     for t in ga:
         R = S.load_run(os.path.join(root, t['name'], 'full'), t['storm']); p = np.round(R['p'], 3)
@@ -55,10 +58,11 @@ def main():
     dev_storms = sorted({t['storm'] for t in ga if t['storm'] in DEV})
     assert dev_storms == sorted(DEV), f'development runs missing: {dev_storms}'
     cut, k = choose(pdev, target)
-    info = dict(prereg='docs/proto/runoff/PREREG_GA2.md', rule_p=cut, dev_flags_at_cut=k, dev_flags_deployed=target,
+    info = dict(prereg=f'docs/proto/runoff/PREREG_{STEP.upper()}.md', step=STEP, rule_p=cut, dev_flags_at_cut=k, dev_flags_deployed=dep, dev_target=target,
                 dev_flags_ga_at_0_5=int(sum(1 for v in pdev if v >= 0.5)), dev_storms=dev_storms, runs=len(ga))
     print(info)
-    for t in ga:
+    json.dump(info, open(os.path.join(root, f'{STEP}_cutoff.json'), 'w'), indent=1)
+    for t in ga if STEP == 'ga2' else []:          # segp.json is GA2's record; GA3 reads the same p and leaves it alone
         seg, p = segp[t['name']]; nz = p > 0
         json.dump(dict(info, run=t['name'], storm=t['storm'], segments_total=int(len(seg)),
                        segment=[int(s) for s in seg[nz]], p_close=[float(v) for v in p[nz]]),
@@ -66,7 +70,7 @@ def main():
     env0 = dict(os.environ, SCORE_RULE_P=f'{cut:.3f}')
     for t in ga:
         R = os.path.join(root, t['name'])
-        for out, extra in (('score_v2_ga2.json', {}), ('score_v2_ga2_audit1.json', {'SCORE_AUDIT': '1'})):
+        for out, extra in ((f'score_v2_{STEP}.json', {}), (f'score_v2_{STEP}_audit1.json', {'SCORE_AUDIT': '1'})):
             r = subprocess.run([sys.executable, os.path.join(ROOT, 'proto', 'score_v2.py'), '--run', os.path.join(R, 'full'), '--storm', t['storm'],
                                 '--out', os.path.join(R, out)], env=dict(env0, **extra), capture_output=True, text=True)
             print(t['name'], out, 'ok' if r.returncode == 0 else 'FAILED ' + (r.stderr or r.stdout)[-300:], flush=True)

@@ -6,6 +6,7 @@ Deployed arm: docs/proto/inflow/inflow_v1/inf1_<cat>_base/score_v2.json (publish
 written records).  GA2 arm: docs/proto/runoff/ga_v1/ga1_<cat>_ga/score_v2_ga2.json and score_v2_ga2_audit1.json (cut-off in their 'rule_p').
 """
 import json, os, sys
+STEP = os.environ.get('GA_STEP', 'ga2')     # ga2 | ga3 (docs/proto/runoff/PREREG_GA3.md)
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'proto', 'runoff')); import ga_eval as GE
 HELD = GE.HELD; GA_DIR = GE.GA_DIR; DEP_DIR = GE.DEP_DIR
@@ -22,7 +23,7 @@ def main():
     held = sorted(s for s in cats if s in HELD); D, G, G1, miss = {}, {}, {}, []
     for s in held:
         c = cats[s]; D[s] = m(os.path.join(DEP_DIR, f'inf1_{c}_base', 'score_v2.json'))
-        for X, f in ((G, 'score_v2_ga2.json'), (G1, 'score_v2_ga2_audit1.json')):
+        for X, f in ((G, f'score_v2_{STEP}.json'), (G1, f'score_v2_{STEP}_audit1.json')):
             p = os.path.join(GA_DIR, f'ga1_{c}_ga', f)
             if os.path.exists(p): X[s] = m(p)
             else: miss.append(p)
@@ -48,7 +49,7 @@ def main():
     E['verdict'] = ('checks 1-4 pass: shadow run on the live forecast, then the open-storm confirmation G5' if E['check2'] and E['check3'] and E['check4']
                     else 'not adopted')
     W = E['written']
-    L = ['# Green-Ampt soak-in GA2: checks 1-4 (proto/runoff/ga2_eval.py)', '', f"Verdict: **{E['verdict']}**", '',
+    L = [f'# Green-Ampt soak-in {STEP.upper()}: checks 1-4 on the held-out 23 (proto/runoff/ga2_eval.py, GA_STEP={STEP})', '', f"Verdict: **{E['verdict']}**", '',
          f"- Cut-off set on the development storms only: p_close >= {cut} (deployed 0.5).",
          f"- Check 1, 3 % rate (ranking unchanged): published labels {P['ga2_h3']:.0f}/{P['sites']} = {E['check1_rate_published']:.1%} "
          f"(deployed {P['dep_h3']:.0f}/{P['sites']}); published + written {W['ga2_h3']:.0f}/{W['sites']} = {E['check1_rate_written']:.1%} "
@@ -59,8 +60,8 @@ def main():
          f"{W['ga2_rule_hits']:.0f} of {W['sites']} (deployed {W['dep_rule_hits']:.0f}); roads flagged {P['ga2_mean_share']:.2%} vs {P['dep_mean_share']:.2%}: {E['check3']}",
          f"- Check 4, held-out storms losing more than one site at 3 %: {({k: v for k, v in losing.items() if v > 1}) or 'none'} "
          f"(all losses: {losing or 'none'}): {E['check4']}", '- Changes under 5 points are reported as possible noise.']
-    json.dump(E, open(os.path.join(ROOT, 'docs', 'proto', 'runoff', 'ga2_eval.json'), 'w'), indent=1)
-    open(os.path.join(ROOT, 'docs', 'proto', 'runoff', 'ga2_eval.md'), 'w').write('\n'.join(L) + '\n'); print('\n'.join(L))
+    json.dump(E, open(os.path.join(ROOT, 'docs', 'proto', 'runoff', f'{STEP}_eval.json'), 'w'), indent=1)
+    open(os.path.join(ROOT, 'docs', 'proto', 'runoff', f'{STEP}_eval.md'), 'w').write('\n'.join(L) + '\n'); print('\n'.join(L))
 
 
 if __name__ == '__main__':
