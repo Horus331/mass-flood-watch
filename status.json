@@ -74088,7 +74088,7 @@
    "finished": "2026-12-18T10:18:57Z"
   },
   "fcd3_forecast_d3_2026121806_post": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2797898",
    "kind": "forecast_d3",
    "env": {
@@ -74112,15 +74112,16 @@
    "at": "2026-12-18T07:46:41Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 8,
-    "done": 4,
+    "done": 8,
     "failed": 0,
     "elapsed": "00:31:00"
-   }
+   },
+   "finished": "2026-12-18T10:49:17Z"
   },
   "ga2_cutoff": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2798055",
    "kind": "ga2_cutoff",
    "env": {},
@@ -74130,10 +74131,18 @@
    },
    "after": [],
    "at": "2026-12-18T10:18:57Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:06:16"
+   },
+   "finished": "2026-12-18T10:49:17Z"
   },
   "ga2_collect": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2798056",
    "kind": "collect_scores",
    "env": {
@@ -74148,10 +74157,18 @@
     "ga2_cutoff"
    ],
    "at": "2026-12-18T10:18:57Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:10"
+   },
+   "finished": "2026-12-18T10:49:17Z"
   },
   "top3pct2_2026121306": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2798057",
    "kind": "site_readout",
    "env": {
@@ -74164,9 +74181,69 @@
    },
    "after": [],
    "at": "2026-12-18T10:18:57Z",
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:07"
+   },
+   "finished": "2026-12-18T10:49:17Z"
+  },
+  "open1e_collect": {
+   "status": "submitted",
+   "slurm_id": "2798094",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_base_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [],
+   "at": "2026-12-18T10:49:17Z",
+   "error": null
+  },
+  "open2_runs": {
+   "status": "submitted",
+   "slurm_id": "2798095",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/open_a2_v1.json",
+    "PIN": "a82b0dd13773b62a96a6002d635f147e1f6e8637"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-6%7"
+   },
+   "after": [],
+   "at": "2026-12-18T10:49:17Z",
+   "error": null
+  },
+  "open2_collect": {
+   "status": "submitted",
+   "slurm_id": "2798096",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_a2_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "open2_runs"
+   ],
+   "at": "2026-12-18T10:49:18Z",
    "error": null
   }
  },
- "updated": "2026-12-18T10:18:57Z",
+ "updated": "2026-12-18T10:49:18Z",
  "paused": false
 }
