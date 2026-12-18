@@ -50335,6 +50335,52 @@
    "after": [
     "depth_rescore"
    ]
+  },
+  {
+   "id": "hwm2010_smoke",
+   "kind": "hist_storm",
+   "env": {
+    "PLAN": "proto/turing/plans/hwm2010_v1.json",
+    "PIN": "64a616565cb51471471fcbfcbd5c9ba801123055"
+   },
+   "sbatch": {
+    "array": "0-0",
+    "partition": "long",
+    "time": "16:00:00",
+    "mem": "64G"
+   }
+  },
+  {
+   "id": "hwm2010_runs",
+   "kind": "hist_storm",
+   "env": {
+    "PLAN": "proto/turing/plans/hwm2010_v1.json",
+    "PIN": "64a616565cb51471471fcbfcbd5c9ba801123055"
+   },
+   "sbatch": {
+    "array": "1-17%9",
+    "partition": "long",
+    "time": "16:00:00",
+    "mem": "64G"
+   },
+   "after": [
+    "hwm2010_smoke"
+   ]
+  },
+  {
+   "id": "hwm2010_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/hwm2010_v1.json",
+    "WAIT_H": "30"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "32:00:00"
+   },
+   "after": [
+    "hwm2010_smoke"
+   ]
   }
  ],
  "cancel": [
