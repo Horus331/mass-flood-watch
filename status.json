@@ -74192,7 +74192,7 @@
    "finished": "2026-12-18T10:49:17Z"
   },
   "open1e_collect": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2798094",
    "kind": "collect_scores",
    "env": {
@@ -74205,10 +74205,18 @@
    },
    "after": [],
    "at": "2026-12-18T10:49:17Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:09"
+   },
+   "finished": "2026-12-18T11:19:45Z"
   },
   "open2_runs": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2798095",
    "kind": "run_inlets",
    "env": {
@@ -74223,10 +74231,17 @@
    },
    "after": [],
    "at": "2026-12-18T10:49:17Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   },
   "open2_collect": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2798096",
    "kind": "collect_scores",
    "env": {
@@ -74241,9 +74256,16 @@
     "open2_runs"
    ],
    "at": "2026-12-18T10:49:18Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   }
  },
- "updated": "2026-12-18T10:49:18Z",
+ "updated": "2026-12-18T11:19:45Z",
  "paused": false
 }
