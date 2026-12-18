@@ -1,0 +1,60 @@
+# 24 Dec 2026 storm: second cold-season forward test (written 18 Dec 2026, ~20:15Z, before any HRRR cycle covers the storm)
+
+From the autopilot hand-off of 18 Dec 19:44Z, checked and amended by the thread. At writing, the NBM 18Z outlook gives Thursday 24 Dec
+a District 3 mean of 42.9 mm, a town maximum of 51.1 mm and a 24 h maximum of 52.3 mm (day 6, uncertain). The newest HRRR cycle in the
+ledger reaches 20 Dec; none covers 24 Dec. If no rain over 2 mm falls anywhere in District 3 between 23 Dec 12Z and 26 Dec 12Z, this test
+lapses and is recorded as "no storm".
+
+Nothing in this file changes the live model, the map, or any setting. The model scored is the live model as it stands at the issue cycle.
+
+## Rules carried over from the 14-15 Dec test (docs/proto/prospective/dec2026/PREREG.md), with its amendments built in
+
+1. Issue cycle: the last HRRR cycle before radar (MRMS RadarOnly 1 h QPE, District 3 towns) first shows more than 2 mm in an hour anywhere
+   in District 3. Second reading: the last cycle before the first hour with a District-mean rate of 1 mm/h or more.
+2. Checks 1-5 and 7-12 of dec2026/PREREG.md (false alarms, report classes, gauges with a rise of at least 0.3 m against bands I and III,
+   live-map sanity, replay on a miss, rain by cycle, members, ground, windows, the East Park Terrace suspect), applied unchanged.
+3. Storm period (changed from dec2026 after 17 Dec showed the fixed cap cut off the storm): check 1's radar 24 h maximum and the report
+   window both run from the issue cycle to 12 h after the last hour with radar over 2 mm anywhere in District 3. There is no fixed clock cap.
+4. Ranking run: the issue cycle's whole-District shadow run if it finishes before radar first shows over 2 mm; otherwise the newest finished
+   District run before that moment. Score per segment as in dec2026 check 6 (peak depth from the rain-onset frame on, minus the depth at
+   that frame). List: the top 3 % of the District's road segments by that score, positive scores only; if fewer than 3 % score above
+   zero, the list is shorter and its share is stated. Written to the storm archive as `forecast/top3pct.csv` with run id and commit.
+5. CRITICAL.csv frozen in the storm archive before radar first shows over 2 mm, with lists:
+   (a) every segment classed likely or possible in any archived cycle;
+   (b) the MassDOT repeat-flood sites (`proto/data/massdot_repeat_flood_d3.csv`) whose town is in any archived cycle's gate list;
+   (c) the top 3 % list of rule 4;
+   (d) new: the static H x V x C top 3 % of the District's road segments, the score of `proto/static_compare.py`
+       ((FEMA SFHA share / 100 + [HAND <= H*]) x vulnerability x log10(1 + AADT), H* from benchmark_v3.json), computed once on the same
+       District segment set as (c) and committed before the storm. It does not depend on rain, so it can be built now.
+
+## Scoring
+
+6. Scorer: `proto/prospective_dec2026_score.py` (copied for this storm, logic unchanged), matching each located report to the segments of
+   the ranking run's own road geometry within 30 m. The held-out-storm scorer disagreement on one site (aug2026 written record X01,
+   catalogue vs deployed geometry, LIT1 note) is about the 23 held-out storms, not this test; it is worked separately and does not change
+   this rule. Lists (c) and (d) use the same geometry, so they are scored on one footing.
+7. Located reports come from the check 2 sources only (NWS LSR, NCEI Storm Events, MassDOT events log). SeeClickFix and other crowd reports
+   are descriptive, as before.
+8. For each located report: which of lists (a)-(d) it lies within 30 m of. Report the hit rates of (c), (d), (b), and the matched-random
+   rate for the same share and 30 m rule (0.066 at a full 3 %; recomputed for a shorter list). Fewer than 5 located reports: counts only,
+   no skill claimed for any list. One storm changes no setting.
+
+## Holiday reports
+
+9. Christmas Eve and Day may thin reporting. Labels are read twice, and the test is scored once on each, with no model or rule change between:
+   - read 1: storm end + 5 days (LSR, MassDOT events log, SeeClickFix);
+   - read 2: when NCEI Storm Events publishes December 2026.
+   Both are reported; read 2 is the final one.
+
+## Ground and snow (descriptive only)
+
+10. At the issue cycle: CFGI, the NWM top-soil percentile, and SNODAS snow water equivalent (District mean and max, from live/snow.json).
+    If the District-mean SWE exceeds 10 mm, the test is tagged "rain on snow" and the rain-only gate's missing melt is reported beside check 1
+    (town 24 h rain alone vs rain + SWE against the 40 mm gate). No setting changes from this.
+
+## Operations (not scoring rules)
+
+- From 22 Dec 12Z, District shadow runs go ahead of the storm-ladder jobs on Turing; the queue runner change of 18 Dec (small jobs pass a
+  deferred array) is checked on that day.
+- The ECMWF outlook fetch was fixed on 18 Dec (Google Cloud mirror first); the outlook's 25/50 mm probabilities for this storm are reported
+  as a descriptive line, unscored.
