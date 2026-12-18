@@ -1,0 +1,51 @@
+{
+ "run": "ev20210504_proto_open1_ev20210504_base",
+ "gauges": [
+  {
+   "site": "01094400",
+   "name": "NORTH NASHUA RIVER AT FITCHBURG, MA",
+   "drain_km2": 166.3,
+   "obs_rise_m": 0.4,
+   "model_rise_m": 0.24,
+   "rise_error_m": -0.16,
+   "obs_peak_utc": "2021-05-05T14:15Z",
+   "model_peak_utc": "2021-05-04T02:30Z",
+   "timing_error_h": -35.8,
+   "obs_peak_q_m3s": 17.9,
+   "obs_peak_wse_m": 121.57,
+   "model_peak_wse_m": 119.73,
+   "wse_error_m": -1.84,
+   "gap_flag": false,
+   "obs_gaps": [],
+   "obs_peak_interval_utc": [
+    "2021-05-05T14:15Z",
+    "2021-05-05T14:15Z"
+   ],
+   "peak_timing_error_interval_h": -35.75,
+   "peak_timing_error_range_h": [
+    -35.75,
+    -35.75
+   ],
+   "obs_rise50_utc": "2021-05-05T06:27Z",
+   "model_rise50_utc": "2021-05-04T00:24Z",
+   "rise50_error_h": -30.06,
+   "rise50_in_gap": false,
+   "obs_centroid_utc": "2021-05-05T14:12Z",
+   "model_centroid_utc": "2021-05-04T10:37Z",
+   "centroid_error_h": -27.58,
+   "centroid_gap_h": 0.0,
+   "timing_error_robust_h": -30.06,
+   "timing_metric": "rise50"
+  }
+ ],
+ "mean_abs_rise_error_m": 0.16,
+ "mean_rise_bias_m": -0.16,
+ "mean_abs_timing_error_h": 30.1,
+ "mean_abs_peak_timing_error_h": 35.8,
+ "mean_abs_peak_timing_error_interval_h": 35.8,
+ "mean_abs_rise50_error_h": 30.1,
+ "mean_abs_centroid_error_h": 27.6,
+ "gauges_gap_flagged": 0,
+ "timing_note": "mean_abs_timing_error_h = mean |timing_error_robust_h| (rising-limb 50 % time; peak interval when no crossing); raw peak-time mean in mean_abs_peak_timing_error_h (until 22 Oct 2026 mean_abs_timing_error_h held that)",
+ "mean_abs_wse_error_m": 1.84
+}

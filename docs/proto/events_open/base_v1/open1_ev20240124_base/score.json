@@ -1,0 +1,87 @@
+{
+ "run": "ev20240124_proto_open1_ev20240124_base",
+ "gauges": [
+  {
+   "site": "01109730",
+   "name": "BLACKSTONE RIVER, W. MAIN ST., AT MILLBURY, MA",
+   "drain_km2": 184.9,
+   "obs_rise_m": 0.39,
+   "model_rise_m": 0.17,
+   "rise_error_m": -0.22,
+   "obs_peak_utc": "2024-01-25T11:00Z",
+   "model_peak_utc": "2024-01-24T01:30Z",
+   "timing_error_h": -33.5,
+   "obs_peak_q_m3s": 25.8,
+   "obs_peak_wse_m": 117.3,
+   "model_peak_wse_m": 116.41,
+   "wse_error_m": -0.89,
+   "gap_flag": false,
+   "obs_gaps": [],
+   "obs_peak_interval_utc": [
+    "2024-01-25T11:00Z",
+    "2024-01-25T11:00Z"
+   ],
+   "peak_timing_error_interval_h": -33.5,
+   "peak_timing_error_range_h": [
+    -33.5,
+    -33.5
+   ],
+   "obs_rise50_utc": "2024-01-25T06:03Z",
+   "model_rise50_utc": "2024-01-24T01:15Z",
+   "rise50_error_h": -28.81,
+   "rise50_in_gap": false,
+   "obs_centroid_utc": "2024-01-25T14:33Z",
+   "model_centroid_utc": "2024-01-24T09:31Z",
+   "centroid_error_h": -29.05,
+   "centroid_gap_h": 0.0,
+   "timing_error_robust_h": -28.81,
+   "timing_metric": "rise50"
+  },
+  {
+   "site": "01110000",
+   "name": "QUINSIGAMOND RIVER AT NORTH GRAFTON, MA",
+   "drain_km2": 66.3,
+   "obs_rise_m": 0.03,
+   "model_rise_m": 0.0,
+   "rise_error_m": -0.03,
+   "obs_peak_utc": "2024-01-25T22:30Z",
+   "model_peak_utc": "2024-01-24T01:00Z",
+   "timing_error_h": -45.5,
+   "obs_peak_q_m3s": 4.0,
+   "obs_peak_wse_m": 102.73,
+   "model_peak_wse_m": 102.71,
+   "wse_error_m": -0.02,
+   "gap_flag": false,
+   "obs_gaps": [],
+   "obs_peak_interval_utc": [
+    "2024-01-25T22:30Z",
+    "2024-01-25T22:30Z"
+   ],
+   "peak_timing_error_interval_h": -45.5,
+   "peak_timing_error_range_h": [
+    -45.5,
+    -45.5
+   ],
+   "obs_rise50_utc": "2024-01-25T12:45Z",
+   "model_rise50_utc": null,
+   "rise50_error_h": null,
+   "rise50_in_gap": false,
+   "obs_centroid_utc": "2024-01-25T17:58Z",
+   "model_centroid_utc": null,
+   "centroid_error_h": null,
+   "centroid_gap_h": 0.0,
+   "timing_error_robust_h": -45.5,
+   "timing_metric": "peak_interval"
+  }
+ ],
+ "mean_abs_rise_error_m": 0.12,
+ "mean_rise_bias_m": -0.12,
+ "mean_abs_timing_error_h": 37.2,
+ "mean_abs_peak_timing_error_h": 39.5,
+ "mean_abs_peak_timing_error_interval_h": 39.5,
+ "mean_abs_rise50_error_h": 28.8,
+ "mean_abs_centroid_error_h": 29.1,
+ "gauges_gap_flagged": 0,
+ "timing_note": "mean_abs_timing_error_h = mean |timing_error_robust_h| (rising-limb 50 % time; peak interval when no crossing); raw peak-time mean in mean_abs_peak_timing_error_h (until 22 Oct 2026 mean_abs_timing_error_h held that)",
+ "mean_abs_wse_error_m": 0.46
+}
