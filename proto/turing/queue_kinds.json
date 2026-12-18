@@ -478,6 +478,19 @@
     "time",
     "mem"
    ]
+  },
+  "gauge_rescore": {
+   "script": "proto/turing/gauge_rescore.slurm",
+   "env": [
+    "PLANS"
+   ],
+   "required": [
+    "PLANS"
+   ],
+   "sbatch": [
+    "partition",
+    "time"
+   ]
   }
  },
  "retired": {

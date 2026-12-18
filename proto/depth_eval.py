@@ -69,6 +69,11 @@ def main():
     L += [f"| {s} | {v['gauges']} | {v.get('bias_m')} | {v.get('mae_m')} |" for s, v in S['per_storm'].items()]
     L += ['', '| storm | gauge | observed rise (m) | modelled rise (m) |', '|---|---|---|---|']
     L += [f"| {p['storm']} | {p['site']} {p['name']} | {p['obs_rise']} | {p['model_rise']} |" for p in S['pairs_list']]
+    FB = sorted(glob.glob(os.path.join(ROOT, 'docs', 'proto', 'events_open', 'base_v1', 'open1_*', 'score.json')) +
+                glob.glob(os.path.join(ROOT, 'docs', 'proto', 'events_open', 'a2_v1', 'open2_*', 'score.json')))
+    if FB:      # tier B: the open storms, once proto/depth_gauges_fetch.py and the gauge_rescore job have run
+        B = summarize(pairs(FB)); rb = B['rise']; S['tier_b'] = {k: v for k, v in B.items() if k != 'pairs_list'}
+        L[5:5] = [f"| open storms, peak stage rise (tier B, {B['storms']} storms) | {rb.get('n')} | {rb.get('bias_m')} | {rb.get('mae_m')} | {rb.get('rmse_m')} | {rb.get('r2')} | {rb.get('nse')} | {rb.get('kge')} |"]
     json.dump(S, open(os.path.join(ROOT, 'docs', 'proto', 'depth', 'DEPTH1.json'), 'w'), indent=1)
     open(os.path.join(ROOT, 'docs', 'proto', 'depth', 'DEPTH1.md'), 'w').write('\n'.join(L) + '\n'); print('\n'.join(L[:16]))
 

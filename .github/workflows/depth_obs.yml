@@ -1,0 +1,35 @@
+name: DEPTH1 measured water levels (open-storm gauges, District 3 high-water marks; run by hand)
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "gauges, stn or both"
+        default: "both"
+      only:
+        description: "comma-separated storm ids (gauges only; empty = all open storms)"
+        default: ""
+permissions:
+  contents: write
+jobs:
+  depth_obs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      API_USGS_PAT: ${{ secrets.API_USGS_PAT || secrets.USGS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q requests numpy pandas pyproj matplotlib
+      - if: inputs.what == 'stn' || inputs.what == 'both'
+        run: python proto/depth_gauges_fetch.py stn || echo "stn step failed"
+      - if: inputs.what == 'gauges' || inputs.what == 'both'
+        env:
+          ONLY: ${{ inputs.only }}
+        run: python proto/depth_gauges_fetch.py gauges --only "$ONLY"
+      - run: |
+          git config user.name "flood-bot"; git config user.email "bot@users.noreply.github.com"
+          git add docs/proto/obs/gauges_ev*.json docs/proto/depth/ || true
+          git commit -qm "data: DEPTH1 measured water levels (open-storm USGS gauges, District 3 high-water-mark check)" || exit 0
+          for i in $(seq 1 10); do git pull -q --rebase && git push -q && break; sleep 10; done

@@ -27,3 +27,12 @@ the frozen final-test storms are never used.
 - Nothing here changes the model. Changes under about 5 points on the 3 % rate stay noise; DEPTH1 has no threshold of its own.
 
 Script: `proto/depth_eval.py` → `docs/proto/depth/DEPTH1.json` and `DEPTH1.md`.
+
+## Note added 18 Dec 2026 (after tier A, before tier B data)
+
+Measured water depths already in the repo, found after tier A was written: the P3 road-depth table (`docs/proto/obs/DEPTH_OBS.md`,
+rules fixed 3 Dec 2026) and its readout against the deployed 20 m runs (`DEPTH_OBS_RESULT_20m.md`: the model is below 22 of 24 bounded
+road observations and above none, on sep2023, aug2021 and aug2023b). `proto/depth_table.py` applies the same fixed rules to every label we
+hold in District 3: 24 rows with a depth bound over 8 storms (`road_depths_d3.csv`). USGS STN holds no high-water marks inside District 3
+towns in the repo's copy (the 2010 marks are in southeast MA); `proto/depth_gauges_fetch.py stn` re-checks the live service. Tier B gauge
+records: `proto/depth_gauges_fetch.py gauges` (workflow depth_obs.yml), then Turing kind gauge_rescore. Rules above unchanged.
