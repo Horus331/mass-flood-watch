@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-18T18:53:56Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-18T19:24:07Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -1989,11 +1989,11 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | ga3_cutoff | ga3_cutoff | completed | 2798249 | 1 / 0 | 2026-12-18T13:50:52Z | 2026-12-18T14:21:22Z |  |
 | ga3_collect | collect_scores | completed | 2798250 | 1 / 0 | 2026-12-18T13:50:52Z | 2026-12-18T14:21:22Z |  |
 | open3_smoke | run_inlets | completed | 2798251 | 1 / 0 | 2026-12-18T13:50:52Z | 2026-12-18T16:53:24Z |  |
-| open3_runs | run_inlets | running | 2798252 | 46 / 1 | 2026-12-18T13:50:52Z |  |  |
+| open3_runs | run_inlets | running | 2798252 | 56 / 2 | 2026-12-18T13:50:52Z |  |  |
 | open3_collect | collect_scores | running | 2798253 | 0 / 0 | 2026-12-18T13:50:52Z |  |  |
 | open2_collect2 | collect_scores | completed | 2798254 | 1 / 0 | 2026-12-18T13:50:52Z | 2026-12-18T16:53:24Z |  |
 | design_smoke | design_storm | completed | 2798311 | 1 / 0 | 2026-12-18T14:21:22Z | 2026-12-18T16:23:03Z |  |
-| design_runs | design_storm | submitted | 2799166 |  /  | 2026-12-18T18:53:56Z |  |  |
+| design_runs | design_storm | pending | 2799166 | 0 / 0 | 2026-12-18T18:53:56Z |  |  |
 | design_collect | collect_scores | running | 2798548 | 0 / 0 | 2026-12-18T15:52:32Z |  |  |
 | depth_rescore | gauge_rescore | completed | 2798312 | 1 / 0 | 2026-12-18T14:21:22Z | 2026-12-18T14:51:33Z |  |
 | depth_collect_base | collect_scores | completed | 2798313 | 1 / 0 | 2026-12-18T14:21:22Z | 2026-12-18T14:51:33Z |  |
@@ -2002,10 +2002,10 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | lit1_segpd | segpd_dump | completed | 2798399 | 1 / 0 | 2026-12-18T15:22:04Z | 2026-12-18T15:52:32Z |  |
 | lit1_collect | collect_scores | completed | 2798400 | 1 / 0 | 2026-12-18T15:22:04Z | 2026-12-18T15:52:32Z |  |
 | drain1_smoke | run_inlets | completed | 2798551 | 2 / 0 | 2026-12-18T15:52:32Z | 2026-12-18T16:23:03Z |  |
-| hwm2010_runs | hist_storm | running | 2798704 | 9 / 0 | 2026-12-18T16:53:24Z |  |  |
+| hwm2010_runs | hist_storm | running | 2798704 | 13 / 0 | 2026-12-18T16:53:24Z |  |  |
 | hwm2010_collect | collect_scores | running | 2798550 | 0 / 0 | 2026-12-18T15:52:32Z |  |  |
-| drain1_runs | run_inlets | deferred |  |  /  | 2026-12-18T18:53:56Z |  | long: 85 tasks queued, 76 more would pass 90: waiting |
+| drain1_runs | run_inlets | deferred |  |  /  | 2026-12-18T19:24:07Z |  | long: 71 tasks queued, 76 more would pass 90: waiting |
 | drain1_collect | collect_scores | running | 2798552 | 0 / 0 | 2026-12-18T15:52:32Z |  |  |
 | ladder_smoke | design_storm | completed | 2798553 | 1 / 0 | 2026-12-18T15:52:32Z | 2026-12-18T16:23:03Z |  |
 | ladder_collect | collect_scores | running | 2798554 | 0 / 0 | 2026-12-18T15:52:32Z |  |  |
-| ladder_runs_a | design_storm | deferred |  |  /  | 2026-12-18T18:53:56Z |  | long: 85 tasks queued, 64 more would pass 90: waiting |
+| ladder_runs_a | design_storm | deferred |  |  /  | 2026-12-18T19:24:07Z |  | long: 71 tasks queued, 64 more would pass 90: waiting |
