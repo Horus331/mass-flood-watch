@@ -74803,7 +74803,7 @@
    "finished": "2026-12-18T20:54:27Z"
   },
   "drain1_runs": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2800649",
    "kind": "run_inlets",
    "env": {
@@ -74822,12 +74822,13 @@
    "at": "2026-12-19T03:28:24Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
-    "tasks": 65,
-    "done": 57,
+    "state": "COMPLETED",
+    "tasks": 76,
+    "done": 76,
     "failed": 0,
-    "elapsed": "00:25:31"
-   }
+    "elapsed": "00:33:35"
+   },
+   "finished": "2026-12-19T05:29:16Z"
   },
   "drain1_collect": {
    "status": "running",
@@ -74851,7 +74852,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "12:30:25"
+    "elapsed": "13:00:21"
    }
   },
   "ladder_smoke": {
@@ -75136,6 +75137,6 @@
    }
   }
  },
- "updated": "2026-12-19T04:59:20Z",
+ "updated": "2026-12-19T05:29:17Z",
  "paused": false
 }
