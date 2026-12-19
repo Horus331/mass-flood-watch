@@ -74803,11 +74803,24 @@
    "finished": "2026-12-18T20:54:27Z"
   },
   "drain1_runs": {
-   "status": "deferred",
+   "status": "submitted",
+   "slurm_id": "2800649",
    "kind": "run_inlets",
-   "at": "2026-12-19T02:58:02Z",
-   "tries": 23,
-   "error": "long: 16 tasks queued, 76 more would pass 90: waiting"
+   "env": {
+    "PLAN": "proto/turing/plans/drain_v1.json",
+    "PIN": "b0cae190aa9bef0343e70c11cde89429148d3091"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "1-2,4-77%8"
+   },
+   "after": [
+    "drain1_smoke"
+   ],
+   "at": "2026-12-19T03:28:24Z",
+   "error": null
   },
   "drain1_collect": {
    "status": "running",
@@ -74831,7 +74844,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "10:29:07"
+    "elapsed": "10:59:29"
    }
   },
   "ladder_smoke": {
@@ -74884,7 +74897,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "10:29:07"
+    "elapsed": "10:59:29"
    }
   },
   "ladder_runs_a": {
@@ -75043,8 +75056,8 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 62,
-    "done": 51,
+    "tasks": 65,
+    "done": 63,
     "failed": 0,
     "elapsed": "01:11:19"
    }
@@ -75074,10 +75087,10 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 6,
-    "done": 2,
+    "tasks": 8,
+    "done": 4,
     "failed": 0,
-    "elapsed": "00:38:20"
+    "elapsed": "00:40:07"
    }
   },
   "fcd3_forecast_d3_2026121900_post": {
@@ -75113,6 +75126,6 @@
    }
   }
  },
- "updated": "2026-12-19T02:58:02Z",
+ "updated": "2026-12-19T03:28:24Z",
  "paused": false
 }

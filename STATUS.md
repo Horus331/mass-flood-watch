@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-19T02:58:02Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-19T03:28:24Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2004,7 +2004,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | drain1_smoke | run_inlets | completed | 2798551 | 2 / 0 | 2026-12-18T15:52:32Z | 2026-12-18T16:23:03Z |  |
 | hwm2010_runs | hist_storm | completed | 2798704 | 17 / 0 | 2026-12-18T16:53:24Z | 2026-12-18T20:54:27Z |  |
 | hwm2010_collect | collect_scores | completed | 2798550 | 1 / 0 | 2026-12-18T15:52:32Z | 2026-12-18T20:54:27Z |  |
-| drain1_runs | run_inlets | deferred |  |  /  | 2026-12-19T02:58:02Z |  | long: 16 tasks queued, 76 more would pass 90: waiting |
+| drain1_runs | run_inlets | submitted | 2800649 |  /  | 2026-12-19T03:28:24Z |  |  |
 | drain1_collect | collect_scores | running | 2798552 | 0 / 0 | 2026-12-18T15:52:32Z |  |  |
 | ladder_smoke | design_storm | completed | 2798553 | 1 / 0 | 2026-12-18T15:52:32Z | 2026-12-18T16:23:03Z |  |
 | ladder_collect | collect_scores | running | 2798554 | 0 / 0 | 2026-12-18T15:52:32Z |  |  |
@@ -2014,6 +2014,6 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | lit1_geom |  | rejected |  |  /  | 2026-12-18T19:54:24Z |  | env key 'SCORE_AUDIT' not listed for kind |
 | lit1_geom_collect |  | rejected |  |  /  | 2026-12-18T19:54:24Z |  | a dependency failed or was rejected |
 | diag_open2_feb24 | diag | completed | 2799389 | 1 / 0 | 2026-12-18T19:54:24Z | 2026-12-18T20:24:23Z |  |
-| ladder_runs_b | design_storm | running | 2800097 | 51 / 0 | 2026-12-18T23:25:51Z |  |  |
-| fcd3_forecast_d3_2026121900 | forecast_d3 | running | 2800407 | 2 / 0 | 2026-12-19T01:57:10Z |  |  |
+| ladder_runs_b | design_storm | running | 2800097 | 63 / 0 | 2026-12-18T23:25:51Z |  |  |
+| fcd3_forecast_d3_2026121900 | forecast_d3 | running | 2800407 | 4 / 0 | 2026-12-19T01:57:10Z |  |  |
 | fcd3_forecast_d3_2026121900_post | forecast_d3 | pending | 2800408 | 0 / 0 | 2026-12-19T01:57:10Z |  |  |
