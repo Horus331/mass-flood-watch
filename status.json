@@ -74831,7 +74831,7 @@
    "finished": "2026-12-19T05:29:16Z"
   },
   "drain1_collect": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2798552",
    "kind": "collect_scores",
    "env": {
@@ -74848,12 +74848,13 @@
    "at": "2026-12-18T15:52:32Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "13:00:21"
-   }
+    "elapsed": "13:01:41"
+   },
+   "finished": "2026-12-19T05:59:33Z"
   },
   "ladder_smoke": {
    "status": "completed",
@@ -75137,6 +75138,6 @@
    }
   }
  },
- "updated": "2026-12-19T05:29:17Z",
+ "updated": "2026-12-19T05:59:34Z",
  "paused": false
 }
