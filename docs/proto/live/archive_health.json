@@ -1,5 +1,5 @@
 {
- "made": "2026-12-19T00:54Z",
+ "made": "2026-12-19T09:54Z",
  "made_by": "proto/archive_daily.py health",
  "dataset": "mohabeldokla/mass-flood-watch-tiles",
  "plan": "docs/proto/live/ARCHIVE_HEALTH.md",
@@ -256,27 +256,24 @@
   },
   {
    "day": "2026-12-18",
-   "ecmwf": 6,
+   "ecmwf": 8,
    "nwm": 4
   }
  ],
  "missing_last_14_days": [],
- "pending": [
-  "ifs_2026121818_tp_NE.nc",
-  "aifs-single_2026121818_tp_NE.nc"
- ],
+ "pending": [],
  "pending_rule": "cycles issued less than 10 h ago",
  "failed_this_run": [],
- "full_days": 49,
+ "full_days": 50,
  "n_days": 50,
  "yesterday": {
   "day": "2026-12-18",
-  "ecmwf": 6,
+  "ecmwf": 8,
   "nwm": 4
  },
- "yesterday_complete": false,
+ "yesterday_complete": true,
  "files": {
-  "ecmwf": 398,
-  "nwm": 200
+  "ecmwf": 402,
+  "nwm": 202
  }
 }
