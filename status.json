@@ -74803,7 +74803,7 @@
    "finished": "2026-12-18T20:54:27Z"
   },
   "drain1_runs": {
-   "status": "submitted",
+   "status": "running",
    "slurm_id": "2800649",
    "kind": "run_inlets",
    "env": {
@@ -74820,7 +74820,14 @@
     "drain1_smoke"
    ],
    "at": "2026-12-19T03:28:24Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 26,
+    "done": 17,
+    "failed": 0,
+    "elapsed": "00:15:38"
+   }
   },
   "drain1_collect": {
    "status": "running",
@@ -74844,7 +74851,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "10:59:29"
+    "elapsed": "11:29:38"
    }
   },
   "ladder_smoke": {
@@ -74876,7 +74883,7 @@
    "finished": "2026-12-18T16:23:03Z"
   },
   "ladder_collect": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2798554",
    "kind": "collect_scores",
    "env": {
@@ -74893,12 +74900,13 @@
    "at": "2026-12-18T15:52:32Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "10:59:29"
-   }
+    "elapsed": "11:11:24"
+   },
+   "finished": "2026-12-19T03:58:33Z"
   },
   "ladder_runs_a": {
    "status": "completed",
@@ -75036,7 +75044,7 @@
    "finished": "2026-12-18T20:24:23Z"
   },
   "ladder_runs_b": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2800097",
    "kind": "design_storm",
    "env": {
@@ -75055,15 +75063,16 @@
    "at": "2026-12-18T23:25:51Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 65,
-    "done": 63,
+    "done": 65,
     "failed": 0,
     "elapsed": "01:11:19"
-   }
+   },
+   "finished": "2026-12-19T03:58:33Z"
   },
   "fcd3_forecast_d3_2026121900": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2800407",
    "kind": "forecast_d3",
    "env": {
@@ -75086,12 +75095,13 @@
    "at": "2026-12-19T01:57:10Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 8,
-    "done": 4,
+    "done": 8,
     "failed": 0,
     "elapsed": "00:40:07"
-   }
+   },
+   "finished": "2026-12-19T03:58:33Z"
   },
   "fcd3_forecast_d3_2026121900_post": {
    "status": "pending",
@@ -75126,6 +75136,6 @@
    }
   }
  },
- "updated": "2026-12-19T03:28:24Z",
+ "updated": "2026-12-19T03:58:33Z",
  "paused": false
 }
