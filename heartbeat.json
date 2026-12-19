@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-19T08:59:35Z",
- "job": "2801324",
+ "updated": "2026-12-19T09:29:39Z",
+ "job": "2801336",
  "host": "compute-2-01.int.turing.wpi.edu",
  "chained": true,
- "next_tick": "2801336",
+ "next_tick": "2801362",
  "cluster_tz": "+0000",
  "reservations": [
   {
@@ -59,7 +59,7 @@
    "state": "PENDING",
    "reason": "Priority",
    "partition": "short",
-   "start": "2026-12-19T08:59:35"
+   "start": "2026-12-19T09:29:39"
   },
   {
    "id": "2800408_1",
@@ -67,7 +67,7 @@
    "state": "PENDING",
    "reason": "Priority",
    "partition": "short",
-   "start": "2026-12-19T08:59:35"
+   "start": "2026-12-19T09:29:39"
   },
   {
    "id": "2800408_2",
@@ -75,7 +75,7 @@
    "state": "PENDING",
    "reason": "Priority",
    "partition": "short",
-   "start": "2026-12-19T08:59:35"
+   "start": "2026-12-19T09:29:39"
   },
   {
    "id": "2800408_3",
@@ -83,7 +83,7 @@
    "state": "PENDING",
    "reason": "Priority",
    "partition": "short",
-   "start": "2026-12-19T08:59:35"
+   "start": "2026-12-19T09:29:39"
   },
   {
    "id": "2800408_4",
@@ -91,7 +91,7 @@
    "state": "PENDING",
    "reason": "Priority",
    "partition": "short",
-   "start": "2026-12-19T08:59:35"
+   "start": "2026-12-19T09:29:39"
   },
   {
    "id": "2800408_5",
@@ -99,7 +99,7 @@
    "state": "PENDING",
    "reason": "Priority",
    "partition": "short",
-   "start": "2026-12-19T08:59:35"
+   "start": "2026-12-19T09:29:39"
   },
   {
    "id": "2800408_6",
@@ -107,7 +107,7 @@
    "state": "PENDING",
    "reason": "Priority",
    "partition": "short",
-   "start": "2026-12-19T08:59:35"
+   "start": "2026-12-19T09:29:39"
   },
   {
    "id": "2800408_7",
@@ -115,18 +115,10 @@
    "state": "PENDING",
    "reason": "Priority",
    "partition": "short",
-   "start": "2026-12-19T08:59:35"
+   "start": "2026-12-19T09:29:39"
   },
   {
-   "id": "2801208",
-   "name": "mfw_guard",
-   "state": "PENDING",
-   "reason": "BeginTime",
-   "partition": "short",
-   "start": "2026-12-19T09:14:33"
-  },
-  {
-   "id": "2801297_[0-7]",
+   "id": "2801297_[1-7]",
    "name": "q_fcd3_forecast_d3_2026121906",
    "state": "PENDING",
    "reason": "Priority",
@@ -198,22 +190,38 @@
    "start": "N/A"
   },
   {
-   "id": "2801336",
+   "id": "2801355",
+   "name": "mfw_guard",
+   "state": "PENDING",
+   "reason": "BeginTime",
+   "partition": "short",
+   "start": "2026-12-19T12:14:47"
+  },
+  {
+   "id": "2801362",
    "name": "flood_queue",
    "state": "PENDING",
    "reason": "Dependency",
    "partition": "short",
-   "start": "2026-12-19T09:29:30"
+   "start": "2026-12-19T09:59:31"
   },
   {
-   "id": "2801324",
+   "id": "2801297_0",
+   "name": "q_fcd3_forecast_d3_2026121906",
+   "state": "RUNNING",
+   "reason": "None",
+   "partition": "short",
+   "start": "2026-12-19T09:00:30"
+  },
+  {
+   "id": "2801336",
    "name": "flood_queue",
    "state": "RUNNING",
    "reason": "None",
    "partition": "short",
-   "start": "2026-12-19T08:59:29"
+   "start": "2026-12-19T09:29:30"
   }
  ],
- "short_pending": 313,
+ "short_pending": 317,
  "short_running": 250
 }
