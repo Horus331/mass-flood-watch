@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-19T03:58:33Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-19T04:28:54Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2004,7 +2004,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | drain1_smoke | run_inlets | completed | 2798551 | 2 / 0 | 2026-12-18T15:52:32Z | 2026-12-18T16:23:03Z |  |
 | hwm2010_runs | hist_storm | completed | 2798704 | 17 / 0 | 2026-12-18T16:53:24Z | 2026-12-18T20:54:27Z |  |
 | hwm2010_collect | collect_scores | completed | 2798550 | 1 / 0 | 2026-12-18T15:52:32Z | 2026-12-18T20:54:27Z |  |
-| drain1_runs | run_inlets | running | 2800649 | 17 / 0 | 2026-12-19T03:28:24Z |  |  |
+| drain1_runs | run_inlets | running | 2800649 | 39 / 0 | 2026-12-19T03:28:24Z |  |  |
 | drain1_collect | collect_scores | running | 2798552 | 0 / 0 | 2026-12-18T15:52:32Z |  |  |
 | ladder_smoke | design_storm | completed | 2798553 | 1 / 0 | 2026-12-18T15:52:32Z | 2026-12-18T16:23:03Z |  |
 | ladder_collect | collect_scores | completed | 2798554 | 1 / 0 | 2026-12-18T15:52:32Z | 2026-12-19T03:58:33Z |  |
