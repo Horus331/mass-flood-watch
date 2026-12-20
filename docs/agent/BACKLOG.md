@@ -20,6 +20,10 @@ C. Learned ranking from the physics outputs plus the static H x V x C features. 
    LEARNED_v2, EXPANDED and HYBRID_v3 (11 Nov). The static score is near chance outside District 3 (9.6 % vs 8.6 % in Districts 4-6),
    so part of its 31.6 % here may be where reports come from. Retry only after A and B, with Districts 4-6 as the second test.]
 D. Then the smaller parts one at a time: drain-off, culvert undersizing ratio, road low spots, Worcester catch-basins (data).
+E. HEC-RAS 2D at the 10-20 worst culverts and bridges, as a check on LISFLOOD-FP there and to answer the advisors' "why LISFLOOD-FP
+   and not HEC-RAS" question. First a feasibility check: HEC-RAS 6.x ships Linux compute engines for 2D unsteady runs, but the model
+   geometry is built in the Windows program; verify that a geometry can be built and run on Turing without Windows before planning more.
+F. SWMM for storm pipes once pipe data arrives (blocked on data; same as the pipes line below).
 Aim: a 3 % rate at or above 30 % on held-out storms by mid-January. [30 % is only 3.2 points above 26.8 %, inside the 5-point noise
 band, so it cannot be told apart from noise on the 23 held-out storms alone. A clear win is about 32 % or more with an interval that
 excludes 0, confirmed once at the end on the 38 locked storms.]
