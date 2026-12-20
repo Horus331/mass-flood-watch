@@ -75462,8 +75462,162 @@
     "elapsed": "00:25:58"
    },
    "finished": "2026-12-20T09:52:30Z"
+  },
+  "spin1_solve": {
+   "status": "submitted",
+   "slurm_id": "2803744",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-15T00Z",
+    "MEMBERS": "2026-12-15T00Z,2026-12-14T18Z,2026-12-14T12Z,2026-12-14T06Z,2026-12-14T23Z,2026-12-14T22Z,2026-12-14T21Z,2026-12-14T20Z",
+    "HOURS": "48",
+    "PFX": "spinup_test",
+    "SPINUP": "12",
+    "PHASE": "1",
+    "PUBLISH": "0",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-7",
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00"
+   },
+   "after": [],
+   "at": "2026-12-20T11:23:17Z",
+   "error": null
+  },
+  "spin1_post": {
+   "status": "submitted",
+   "slurm_id": "2803745",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-15T00Z",
+    "MEMBERS": "2026-12-15T00Z,2026-12-14T18Z,2026-12-14T12Z,2026-12-14T06Z,2026-12-14T23Z,2026-12-14T22Z,2026-12-14T21Z,2026-12-14T20Z",
+    "HOURS": "48",
+    "PFX": "spinup_test",
+    "SPINUP": "12",
+    "PHASE": "1",
+    "PUBLISH": "0",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "array": "0-7",
+    "partition": "short",
+    "mem": "160G",
+    "time": "08:00:00"
+   },
+   "after": [
+    "spin1_solve"
+   ],
+   "at": "2026-12-20T11:23:17Z",
+   "error": null
+  },
+  "lit1_geom2": {
+   "status": "submitted",
+   "slurm_id": "2803746",
+   "kind": "segpd_dump",
+   "env": {
+    "PLAN": "proto/turing/plans/lit_v1.json",
+    "SCORE_AUDIT": "1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "03:00:00"
+   },
+   "after": [],
+   "at": "2026-12-20T11:23:17Z",
+   "error": null
+  },
+  "lit1_geom2_collect": {
+   "status": "submitted",
+   "slurm_id": "2803747",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/lit_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "lit1_geom2"
+   ],
+   "at": "2026-12-20T11:23:17Z",
+   "error": null
+  },
+  "drain1_relabel": {
+   "status": "submitted",
+   "slurm_id": "2803748",
+   "kind": "relabel_plan",
+   "env": {
+    "PLAN": "proto/turing/plans/drain_v1.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00"
+   },
+   "after": [],
+   "at": "2026-12-20T11:23:17Z",
+   "error": null
+  },
+  "drain1_collect2": {
+   "status": "submitted",
+   "slurm_id": "2803749",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/drain_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "drain1_relabel"
+   ],
+   "at": "2026-12-20T11:23:17Z",
+   "error": null
+  },
+  "design_v1b_runs": {
+   "status": "submitted",
+   "slurm_id": "2803750",
+   "kind": "design_storm",
+   "env": {
+    "PLAN": "proto/turing/plans/design_v1b.json",
+    "PIN": "271ae2ef6d8517f7fd946d7fda0a1ea90900b686"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-51%10"
+   },
+   "after": [],
+   "at": "2026-12-20T11:23:17Z",
+   "error": null
+  },
+  "design_v1b_collect": {
+   "status": "submitted",
+   "slurm_id": "2803751",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/design_v1b.json",
+    "WAIT_H": "44"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "2-00:00:00"
+   },
+   "after": [
+    "design_v1b_runs"
+   ],
+   "at": "2026-12-20T11:23:17Z",
+   "error": null
   }
  },
- "updated": "2026-12-20T09:52:30Z",
+ "updated": "2026-12-20T11:23:17Z",
  "paused": false
 }

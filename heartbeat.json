@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-20T10:52:55Z",
- "job": "2803694",
+ "updated": "2026-12-20T11:23:17Z",
+ "job": "2803723",
  "host": "compute-2-08.int.turing.wpi.edu",
  "chained": true,
- "next_tick": "2803723",
+ "next_tick": "2803743",
  "cluster_tz": "+0000",
  "reservations": [
   {
@@ -54,6 +54,22 @@
  ],
  "my_jobs": [
   {
+   "id": "2803750_[0-51%10]",
+   "name": "q_design_v1b_runs",
+   "state": "PENDING",
+   "reason": "None",
+   "partition": "long",
+   "start": "N/A"
+  },
+  {
+   "id": "2803751",
+   "name": "q_design_v1b_collect",
+   "state": "PENDING",
+   "reason": "Dependency",
+   "partition": "long",
+   "start": "N/A"
+  },
+  {
    "id": "2803603",
    "name": "mfw_guard",
    "state": "PENDING",
@@ -62,22 +78,70 @@
    "start": "2026-12-20T12:22:01"
   },
   {
-   "id": "2803723",
+   "id": "2803743",
    "name": "flood_queue",
    "state": "PENDING",
    "reason": "Dependency",
    "partition": "short",
-   "start": "2026-12-20T11:22:50"
+   "start": "2026-12-20T11:53:05"
   },
   {
-   "id": "2803694",
+   "id": "2803749",
+   "name": "q_drain1_collect2",
+   "state": "PENDING",
+   "reason": "Dependency",
+   "partition": "short",
+   "start": "N/A"
+  },
+  {
+   "id": "2803748",
+   "name": "q_drain1_relabel",
+   "state": "PENDING",
+   "reason": "Priority",
+   "partition": "short",
+   "start": "N/A"
+  },
+  {
+   "id": "2803747",
+   "name": "q_lit1_geom2_collect",
+   "state": "PENDING",
+   "reason": "Dependency",
+   "partition": "short",
+   "start": "N/A"
+  },
+  {
+   "id": "2803746",
+   "name": "q_lit1_geom2",
+   "state": "PENDING",
+   "reason": "Priority",
+   "partition": "short",
+   "start": "N/A"
+  },
+  {
+   "id": "2803745_[0-7]",
+   "name": "q_spin1_post",
+   "state": "PENDING",
+   "reason": "None",
+   "partition": "short",
+   "start": "N/A"
+  },
+  {
+   "id": "2803744_[0-7]",
+   "name": "q_spin1_solve",
+   "state": "PENDING",
+   "reason": "None",
+   "partition": "short",
+   "start": "N/A"
+  },
+  {
+   "id": "2803723",
    "name": "flood_queue",
    "state": "RUNNING",
    "reason": "None",
    "partition": "short",
-   "start": "2026-12-20T10:52:49"
+   "start": "2026-12-20T11:23:04"
   }
  ],
- "short_pending": 248,
- "short_running": 293
+ "short_pending": 249,
+ "short_running": 294
 }
