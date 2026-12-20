@@ -9,9 +9,10 @@ In progress (3):
 1. 24 Dec forward test: run it as pre-registered (shadow runs ahead of other Turing work from 22 Dec 12Z), then score.
 2. Model short of water (HWM2010 1.2 m low; small streams barely rise): find the cause (HAND / stream mask, channel conveyance at
    20 m, rain input), then re-tune soak-in together with the other settings under the new rule (MEASURE.md) and test once.
-3. Drain-off DRAIN1: written-record relabel queued on Turing; write RESULT_DRAIN1.md.
+3. Design-storm road list for Prof. Tao (10- and 100-year): drop trails and unnamed non-roads, then a short page for Mo to send.
 
-Done: District shadow runs start dry (SPINUP_D3), fixed and live 20 Dec (docs/proto/forecast/spinup/RESULT.md).
+Done 20 Dec: District shadow runs start dry (SPINUP_D3, live); DRAIN1 not adopted (drain_eval.md); scorer gap traced (LIT1_GEOM.md);
+ladder breaks explained (LADDER1.md).
 
 Winter plan after the three above (20 Dec, from Mo's call; thread notes on order in brackets):
 A. Fix the model being short of water: rain input, roughness, small-channel shape and inflow, and the HAND stream-mask flaw (HAND
@@ -30,8 +31,6 @@ Aim (Mo agreed 20 Dec): a 3 % rate of 32 % or more on held-out storms counts as 
 that excludes 0, confirmed once at the end on the 38 locked storms.
 
 Waiting, in order:
-5. Design-storm ladder: one-commit rerun (design_v1b) queued; then LADDER1 and the 10/100-year road list for Prof. Tao (drop trails
-   and unnamed non-roads first).
 6. Scorer gap on one aug2026 site: traced (docs/proto/lit/LIT1_GEOM.md: same geometry, different match lists); name one match
    rule and point set for every label and restate the baseline once.
 7. SeeClickFix "flood" tag leaks non-drainage categories (53 of 137): tag by category, relabel archive by id.

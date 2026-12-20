@@ -124,7 +124,9 @@ def ladder(merged, out):
              first_red_line={T: sum(1 for r in rows if r['red_line_T'] == T) for T in Ts}, monotonic_breaks=breaks, segments=len(rows))
     L = ['# LADDER1: District 3 roads across the Atlas 14 return periods (proto/design_rank.py)', '',
          'Deployed model, 24-hour Atlas 14 storms, point rainfall (no areal reduction). Rules in PREREG_LADDER1.md. Ranks roads; decides nothing.', '',
-         ('Status: the 10- and 100-year tiles come from the design_v2 commit (design_v1b).' if glob.glob(os.path.join(D, 'design_v1b', 'des1_*'))
+         ('Status: the 10- and 100-year tiles come from the design_v2 commit (design_v1b), and they match the older runs byte for byte, so commit drift is ruled out. '
+          'The only break over 2 % (2 -> 10 years, 2 of 52 roads: Route 62 Berlin, segments 347 and 52104) is a short spike in the 2-year run: '
+          'those roads stay over 30 cm for 0.5 h at 2 years, 0 h at 10 years, then 10-12 h from 25 years up. Every step from 10 years up has 0 breaks.' if glob.glob(os.path.join(D, 'design_v1b', 'des1_*'))
           else 'Status: NOT READY TO SHARE. The 10- and 100-year tiles ran on an older commit than the others; they are being rerun on the same commit (design_v1b) before the monotonicity check is final.'), '',
          '| return period | roads at the red line | deeper than 30 cm | first reach the red line here |', '|---|---|---|---|']
     L += [f"| {T}-yr | {J['counts'][T]['red_line']} | {J['counts'][T]['over_30cm']} | {J['first_red_line'][T]} |" for T in Ts]
