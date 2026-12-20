@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-20T12:54:23Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-20T13:24:32Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2027,11 +2027,11 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fcd3_forecast_d3_2026122000_post | forecast_d3 | completed | 2803034 | 8 / 0 | 2026-12-20T01:47:37Z | 2026-12-20T04:19:12Z |  |
 | fcd3_forecast_d3_2026122006 | forecast_d3 | completed | 2803521 | 8 / 0 | 2026-12-20T07:51:06Z | 2026-12-20T09:22:07Z |  |
 | fcd3_forecast_d3_2026122006_post | forecast_d3 | completed | 2803522 | 8 / 0 | 2026-12-20T07:51:06Z | 2026-12-20T09:52:30Z |  |
-| spin1_solve | forecast_d3 | running | 2803744 | 3 / 0 | 2026-12-20T11:23:17Z |  |  |
-| spin1_post | forecast_d3 | running | 2803745 | 0 / 0 | 2026-12-20T11:23:17Z |  |  |
+| spin1_solve | forecast_d3 | running | 2803744 | 6 / 0 | 2026-12-20T11:23:17Z |  |  |
+| spin1_post | forecast_d3 | running | 2803745 | 3 / 0 | 2026-12-20T11:23:17Z |  |  |
 | lit1_geom2 | segpd_dump | completed | 2803746 | 1 / 0 | 2026-12-20T11:23:17Z | 2026-12-20T11:53:33Z |  |
 | lit1_geom2_collect | collect_scores | completed | 2803747 | 1 / 0 | 2026-12-20T11:23:17Z | 2026-12-20T11:53:33Z |  |
 | drain1_relabel | relabel_plan | completed | 2803748 | 1 / 0 | 2026-12-20T11:23:17Z | 2026-12-20T11:53:33Z |  |
 | drain1_collect2 | collect_scores | completed | 2803749 | 1 / 0 | 2026-12-20T11:23:17Z | 2026-12-20T11:53:33Z |  |
-| design_v1b_runs | design_storm | running | 2803750 | 36 / 0 | 2026-12-20T11:23:17Z |  |  |
+| design_v1b_runs | design_storm | running | 2803750 | 50 / 0 | 2026-12-20T11:23:17Z |  |  |
 | design_v1b_collect | collect_scores | pending | 2803751 | 0 / 0 | 2026-12-20T11:23:17Z |  |  |
