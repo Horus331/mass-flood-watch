@@ -11,6 +11,18 @@ In progress (3):
 3. Model short of water (HWM2010 1.2 m low; small streams barely rise): find the cause (HAND / stream mask, channel conveyance at
    20 m, rain input), then re-tune soak-in together with the other settings under the new rule (MEASURE.md) and test once.
 
+Winter plan after the three above (20 Dec, from Mo's call; thread notes on order in brackets):
+A. Fix the model being short of water: rain input, roughness, small-channel shape and inflow, and the HAND stream-mask flaw (HAND
+   also feeds the static score and the learned model, so it goes first).
+B. Tune the settings together on the tuning storms (soak-in included), judged once by the 3 % rate on storms not used for tuning.
+C. Learned ranking from the physics outputs plus the static H x V x C features. [Tried before and not adopted: closure_ml LOSO,
+   LEARNED_v2, EXPANDED and HYBRID_v3 (11 Nov). The static score is near chance outside District 3 (9.6 % vs 8.6 % in Districts 4-6),
+   so part of its 31.6 % here may be where reports come from. Retry only after A and B, with Districts 4-6 as the second test.]
+D. Then the smaller parts one at a time: drain-off, culvert undersizing ratio, road low spots, Worcester catch-basins (data).
+Aim: a 3 % rate at or above 30 % on held-out storms by mid-January. [30 % is only 3.2 points above 26.8 %, inside the 5-point noise
+band, so it cannot be told apart from noise on the 23 held-out storms alone. A clear win is about 32 % or more with an interval that
+excludes 0, confirmed once at the end on the 38 locked storms.]
+
 Waiting, in order:
 4. Drain-off DRAIN1: written-record relabel queued; write RESULT_DRAIN1.md (published labels already fail D4).
 5. Design-storm ladder: one-commit rerun (design_v1b) queued; then LADDER1 and the 10/100-year road list for Prof. Tao (drop trails
