@@ -43,14 +43,17 @@ def main():
     for f in sorted(glob.glob(os.path.join(DEST, '*', 'hwm_score.json'))):
         S = json.load(open(f)); st = S.get('storm') or os.path.basename(os.path.dirname(f)).split('_')[1]; sc.append((st, S))
     rows = combine(sc)
-    out = dict(prereg='docs/proto/depth/PREREG_HWM2010.md', tasks_scored=len(sc), all=summary(rows),
+    nodata = sorted(r['hwm_id'] or '(no id)' for r in rows if r['obs_wse_m'] < -100)   # 20 Dec: USGS writes -999 ft where a site has no surveyed mark
+    rows = [r for r in rows if r['obs_wse_m'] >= -100]
+    out = dict(no_elevation=nodata, prereg='docs/proto/depth/PREREG_HWM2010.md', tasks_scored=len(sc), all=summary(rows),
                by_river={r: summary([x for x in rows if x['river'] == r]) for r in sorted({x['river'] for x in rows})},
                good_marks=summary([x for x in rows if x['quality'] in GOOD]), other_marks=summary([x for x in rows if x['quality'] not in GOOD]),
                marks=sorted(rows, key=lambda r: (r['river'], r['town'])))
     json.dump(out, open(os.path.join(ROOT, 'docs', 'proto', 'depth', 'HWM2010.json'), 'w'), indent=1)
     A = out['all']
     L = ['# HWM2010: model vs the USGS 2010 high-water marks in District 3', '',
-         f"Plan: docs/proto/depth/PREREG_HWM2010.md. Tasks scored: {len(sc)} of 18. Marks scored: {A.get('n', 0)} of 67.", '']
+         f"Plan: docs/proto/depth/PREREG_HWM2010.md. Tasks scored: {len(sc)} of 18. Marks scored: {A.get('n', 0)} of 67 "
+         f"({len(nodata)} rows carry no surveyed elevation in the USGS file, -999 ft: {', '.join(nodata)}).", '']
     if A.get('n'):
         L += [f"- Water-surface error (model - mark): bias {A['bias_m']} m, MAE {A['mae_m']} m, RMSE {A['rmse_m']} m; within 0.5 m: {A['within_0_5m']:.0%}; model low at {A['model_low']} of {A['n']}; dry within 60 m: {A['dry']}.",
               f"- Rise above the lidar surface: {A['rise']}", '', '| river | n | bias m | MAE m | within 0.5 m | dry |', '|---|---|---|---|---|---|']

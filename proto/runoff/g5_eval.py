@@ -42,11 +42,15 @@ def pool(rows):
 
 def evaluate(tasks, load):
     rows, flags, miss, cuts = [], {'base': 0, 'ga': 0}, [], set()
+    evaluate.max_gain = 0   # 20 Dec: official red-line sites the base missed in storms whose GA arm is missing (the most GA could still gain)
     for t in tasks:
         try:
             B, fb, _ = load('base', t); G, fg, rp = load('ga', t)
         except FileNotFoundError as e:
-            miss.append(t['storm']); continue
+            miss.append(t['storm'])
+            try: evaluate.max_gain += sum(1 for b in load('base', t)[0] if b[0] == 'official' and not b[1])
+            except FileNotFoundError: pass   # no base either: the storm is left out of both arms whatever happens
+            continue
         if len(B) != len(G): miss.append(t['storm'] + ' (site lists differ)'); continue
         cuts.add(rp); flags['base'] += fb; flags['ga'] += fg
         rows += [dict(storm=t['storm'], cls=b[0], b_rh=b[1], g_rh=g[1], b_h3=b[2], g_h3=g[2]) for b, g in zip(B, G)]
@@ -69,8 +73,10 @@ def main():
     held_ok = bool(H) and all(H.get(k) for k in ('check2', 'check3', 'check4'))
     E = dict(step=STEP, rule_p=cuts, storms=len(storms), missing=miss, flags=flags, pooled=A, amendment2=W,
              g5_hits=g5_hits, g5_flags=g5_flags, held_checks_2_4=held_ok if H else None)
+    can_flip = O['gained'] + evaluate.max_gain - O['lost'] >= 0
+    E['max_gain_missing'] = evaluate.max_gain
     E['verdict'] = ('adopted for a shadow run on the live forecast' if g5_hits and g5_flags and held_ok
-                    else 'incomplete' if miss or not H else 'not adopted')
+                    else 'incomplete' if (miss and can_flip) or not H else 'not adopted')
     r3 = lambda X, k: X[k] / max(X['sites'], 1)
     C = A['crowd']
     L = [f'# {STEP.upper()} open-storm confirmation G5 (proto/runoff/g5_eval.py)', '', f"Verdict: **{E['verdict']}**", '',
