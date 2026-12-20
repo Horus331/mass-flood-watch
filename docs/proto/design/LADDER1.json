@@ -1,0 +1,83 @@
+{
+ "return_periods": [
+  2,
+  10,
+  25,
+  50,
+  100,
+  200,
+  500
+ ],
+ "counts": {
+  "2": {
+   "red_line": 52,
+   "over_30cm": 52
+  },
+  "10": {
+   "red_line": 692,
+   "over_30cm": 692
+  },
+  "25": {
+   "red_line": 1342,
+   "over_30cm": 1342
+  },
+  "50": {
+   "red_line": 1857,
+   "over_30cm": 1857
+  },
+  "100": {
+   "red_line": 2364,
+   "over_30cm": 2364
+  },
+  "200": {
+   "red_line": 2907,
+   "over_30cm": 2907
+  },
+  "500": {
+   "red_line": 3551,
+   "over_30cm": 3551
+  }
+ },
+ "first_red_line": {
+  "2": 52,
+  "10": 642,
+  "25": 648,
+  "50": 515,
+  "100": 507,
+  "200": 543,
+  "500": 644
+ },
+ "monotonic_breaks": {
+  "2->10": {
+   "red_at_lower": 52,
+   "not_red_at_higher": 2,
+   "share": 0.0385
+  },
+  "10->25": {
+   "red_at_lower": 692,
+   "not_red_at_higher": 0,
+   "share": 0.0
+  },
+  "25->50": {
+   "red_at_lower": 1342,
+   "not_red_at_higher": 0,
+   "share": 0.0
+  },
+  "50->100": {
+   "red_at_lower": 1857,
+   "not_red_at_higher": 0,
+   "share": 0.0
+  },
+  "100->200": {
+   "red_at_lower": 2364,
+   "not_red_at_higher": 0,
+   "share": 0.0
+  },
+  "200->500": {
+   "red_at_lower": 2907,
+   "not_red_at_higher": 0,
+   "share": 0.0
+  }
+ },
+ "segments": 13099
+}
