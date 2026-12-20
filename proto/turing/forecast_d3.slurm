@@ -46,6 +46,13 @@ NAME=fcd3_${PFX}_${TAG}_m$J
 export LF_NO_UPLOAD=1 OMP_NUM_THREADS=${SLURM_NTASKS:-8} GIT_SHA=$(git rev-parse --short HEAD)
 export BOX=128000,856000,206000,946000 RES=20 STORM=forecast LF_RAIN=hrrr LF_HRRR_INIT=$MEM LF_HRRR_HOURS=$HOURS LF_ALLOW_DRY=1 LF_HRRR_NBHD=20,90
 export LF_LOSS=cn LF_CN_AMC=II LF_CN_SCALE=0.88 LF_PARITY=1 LF_INFIL_MMH=2 LF_QOUT=1 LF_NOTCH_FIX=1 LF_CHAN_ENFORCE=1 PROTO_RES_CONSISTENT=1 PROTO_RC_START_H=rain          # = forecast.yml flood job (same settings)
+# 20 Dec 2026 (docs/proto/forecast/SPINUP_D3.md): forecast.yml also sets LF_SPINUP_H=12 (12 h of observed MRMS before the cycle) and
+# LF_PHASE=1 (frozen precipitation kept out of the water); these runs started dry. SPINUP / PHASE switch them on here (default off
+# until the SPINUP_D3 checks pass); PUBLISH=0 writes only the k-of-n result to docs/proto/forecast/spinup/ (no site files)
+SPINUP=${SPINUP:-0}; [[ "$SPINUP" =~ ^[0-9]{1,2}$ ]] || exit 2; PHASE=${PHASE:-0}; [[ "$PHASE" =~ ^[01]$ ]] || exit 2
+PUBLISH=${PUBLISH:-1}; [[ "$PUBLISH" =~ ^[01]$ ]] || exit 2
+[ "$SPINUP" != 0 ] && export LF_SPINUP_H=$SPINUP
+[ "$PHASE" = 1 ] && export LF_PHASE=1
 # depth frames every 5 min (8 Nov 2026: every run of the model at 5 min); LF_COMPACT gzips the solver's snapshot files during the run
 # (5-min ASCII snapshots of the whole district would be ~400 GB), PROTO_FRAME_PNG=0 skips prototype.py's per-frame PNGs (unused here).
 # No velocity output (the shadow map has no flow layer)
@@ -85,6 +92,13 @@ PY
 MA=""; for j in $(seq 0 $((N - 1))); do MA="$MA --member ${M[$j]}:b1=$FC/m$j/proto"; done
 python proto/forecast_kofn.py ensemble --gate $P/gate.json $MA --out $P/kofn.json --viewers $P/viewers.txt --prefix $PFX
 read KEY DIR BID MM < $P/viewers.txt || { echo "no member finished"; exit 1; }
+if [ "$PUBLISH" = 0 ]; then   # test run (SPINUP_D3.md): only the k-of-n readout and the solve times go to main
+  O=docs/proto/forecast/spinup; mkdir -p $REPO/$O; cp $P/kofn.json $REPO/$O/${PFX}_${TAG}_kofn.json
+  for d in $FC/m*; do [ -f $d/times ] && { echo "[$(basename $d)]"; cat $d/times; grep -m20 -iE 'spin|mrms' $d/w9_solve.txt 2>/dev/null; }; done > $REPO/$O/${PFX}_${TAG}_times.txt
+  cd $REPO; exec 8>"$HOME/.mfw_repo_git.lock"; flock -w 1800 8 || true
+  bash tools/commit_paths.sh "Forecast test $PFX $CYCLE: k-of-n readout (no site files)" $O/${PFX}_${TAG}_kofn.json $O/${PFX}_${TAG}_times.txt || true
+  exit 0
+fi
 JD=$(basename $(dirname $DIR)); RD=$(cat $FC/$JD/OUTDIR)
 cd $REPO
 write_status() {   # $1 = 1 while the map frames are still being built (fix 3, LATENCY_D3.md: closures before frames)

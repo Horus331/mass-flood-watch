@@ -2,6 +2,9 @@
 
 Newest first. Model changes, live-system changes and evaluation results that change what the site says.
 
+## 2026-12-20
+- District shadow runs on Turing start dry, unlike the live forecast (no 12 h radar spin-up, no snow filter). Test written first (docs/proto/forecast/SPINUP_D3.md) and queued on the 15 Dec 00Z cycle with no site output; forecast_d3.slurm gains SPINUP, PHASE and PUBLISH switches, off by default. The queue now also lets segpd_dump take SCORE_AUDIT, which the scorer check needed.
+
 ## 2026-12-18
 - DEPTH1 split by drainage area (descriptive): at gauges draining under 100 km² the model's peak rise is 0.02 m against 0.34 m observed (13 of 15 pairs barely rise); at 300-1000 km² it matches (0.74 m both). The low-depth bias sits in small streams. No change made.
 - Open storms, Amendment 2 reruns reported (docs/proto/events_open/RESULT_BASE.md): 6 of the 7 re-windowed storms scored, with 0 official sites and 16 crowd sites (red-line 0/16, 3 % rate 0/16; 4 red-line flags in 21,337 segments). The Feb 2026 rerun failed in the solver step; a diagnostic is queued. Headline unchanged at 26.8%.

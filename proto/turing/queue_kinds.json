@@ -237,7 +237,10 @@
     "PFX",
     "FORCE",
     "REQ_AT",
-    "STAGE"
+    "STAGE",
+    "SPINUP",
+    "PHASE",
+    "PUBLISH"
    ],
    "required": [
     "CYCLE",
@@ -513,7 +516,8 @@
   "segpd_dump": {
    "script": "proto/turing/segpd_dump.slurm",
    "env": [
-    "PLAN"
+    "PLAN",
+    "SCORE_AUDIT"
    ],
    "required": [
     "PLAN"
