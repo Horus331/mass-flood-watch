@@ -24,9 +24,8 @@ E. HEC-RAS 2D at the 10-20 worst culverts and bridges, as a check on LISFLOOD-FP
    and not HEC-RAS" question. First a feasibility check: HEC-RAS 6.x ships Linux compute engines for 2D unsteady runs, but the model
    geometry is built in the Windows program; verify that a geometry can be built and run on Turing without Windows before planning more.
 F. SWMM for storm pipes once pipe data arrives (blocked on data; same as the pipes line below).
-Aim: a 3 % rate at or above 30 % on held-out storms by mid-January. [30 % is only 3.2 points above 26.8 %, inside the 5-point noise
-band, so it cannot be told apart from noise on the 23 held-out storms alone. A clear win is about 32 % or more with an interval that
-excludes 0, confirmed once at the end on the 38 locked storms.]
+Aim (Mo agreed 20 Dec): a 3 % rate of 32 % or more on held-out storms counts as a real gain (30 % could be noise), with an interval
+that excludes 0, confirmed once at the end on the 38 locked storms.
 
 Waiting, in order:
 4. Drain-off DRAIN1: written-record relabel queued; write RESULT_DRAIN1.md (published labels already fail D4).

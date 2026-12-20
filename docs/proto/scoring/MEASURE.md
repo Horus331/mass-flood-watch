@@ -50,3 +50,5 @@ From now on:
    red-line cut-off) on the tuning storms only (the 2 practice storms plus leave-one-storm-out over the held-out set), then is scored
    once on storms it was not tuned on. The 38 locked final-test storms stay untouched.
 4. A part that passes goes first to a shadow run beside the live forecast, then live with a changelog entry.
+
+5. Target (Mo agreed 20 Dec 2026): a 3 % rate of 32 % or more on held-out storms is the first real gain over 26.8 %; 30 % could be noise.
