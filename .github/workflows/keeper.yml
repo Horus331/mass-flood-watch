@@ -2,7 +2,8 @@ name: Keeper (re-runs the live feeds and the forecast when GitHub's schedule ski
 # GitHub delays or drops scheduled runs (on 3 Nov the hourly live feeds ran 4 times in 13 hours). This job stays up ~5 h 45 min, checks
 # every 5 minutes, and starts by hand (workflow_dispatch, which GitHub always honours) whatever is overdue:
 #   live_feeds.yml   no run started in the last 55 min
-#   forecast.yml     no run started in the last 60 min (its 'due' job skips the run when the newest HRRR cycle is already published)
+#   forecast.yml     no run started in the last 60 min AND the newest HRRR cycle is not yet published (20 Dec 2026: the 'due' job only skips
+#                    scheduled runs, so this check lives here; without it every quiet cycle was rerun 4-5 times)
 #   sentinel.yml     no run started in the last 14 min (storm state, every ~10 min on its own schedule)
 #   events_log.yml   no run started in the last 20 min
 #   refresh.yml      no run started in the last 6 h 10 min
@@ -50,10 +51,20 @@ jobs:
           other = [r for r in runs('keeper.yml') if r['status'] == 'in_progress' and r['databaseId'] != me]
           if other: print('another keeper is running; exit'); raise SystemExit
           RULES = [('sentinel.yml', 14, []), ('storm_watch.yml', 62, []), ('live_feeds.yml', 55, []), ('forecast.yml', 60, ['-f', 'turing=0']), ('events_log.yml', 20, []), ('refresh.yml', 370, []), ('archive_followup.yml', 780, []), ('turing_watch.yml', 125, [])]
+          def cycle_published():
+              # same rule as forecast.yml 'due': the 48 h HRRR cycle is on AWS ~1 h 45 min after issue
+              now = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=1, minutes=45)
+              cyc = now.replace(hour=now.hour // 6 * 6, minute=0, second=0, microsecond=0).strftime('%Y-%m-%dT%H:00Z')
+              raw = gh('api', '-H', 'Accept: application/vnd.github.raw', f'repos/{R}/contents/docs/site/data/forecast_status.json')
+              try: issued = json.loads(raw).get('issued')
+              except Exception: return False     # unreadable: fall back to the age rule
+              return issued == cyc
           end = time.time() + 5 * 3600 + 45 * 60
           while time.time() < end:
               for wf, lim, extra in RULES:
                   a, busy = age_min(wf)
+                  if a > lim and not busy and wf == 'forecast.yml' and cycle_published():
+                      continue
                   if a > lim and not busy:
                       print(dt.datetime.utcnow().strftime('%H:%MZ'), f'{wf}: last run {a:.0f} min ago -> start', flush=True)
                       subprocess.run(['gh', 'workflow', 'run', wf, '-R', R, '--ref', 'main', *extra])
