@@ -14,7 +14,8 @@ In progress (3):
 Winter plan after the three above (20 Dec, from Mo's call; thread notes on order in brackets):
 A. Fix the model being short of water: rain input, roughness, small-channel shape and inflow, and the HAND stream-mask flaw (HAND
    also feeds the static score and the learned model, so it goes first).
-B. Tune the settings together on the tuning storms (soak-in included), judged once by the 3 % rate on storms not used for tuning.
+B. Tune the settings together (CAL1, docs/proto/calib/PREREG_CAL1.md: Ax on the open storms, soak-in + roughness + red-line cut-off),
+   judged once by the 3 % rate on the 23 held-out storms. Runs start after the Thursday items; pairs with A.
 C. Learned ranking from the physics outputs plus the static H x V x C features. [Tried before and not adopted: closure_ml LOSO,
    LEARNED_v2, EXPANDED and HYBRID_v3 (11 Nov). The static score is near chance outside District 3 (9.6 % vs 8.6 % in Districts 4-6),
    so part of its 31.6 % here may be where reports come from. Retry only after A and B, with Districts 4-6 as the second test.]

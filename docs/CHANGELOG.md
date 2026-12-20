@@ -3,6 +3,7 @@
 Newest first. Model changes, live-system changes and evaluation results that change what the site says.
 
 ## 2026-12-20
+- CAL1 written before any run (docs/proto/calib/PREREG_CAL1.md): soak-in and water settings tuned together with Ax on 30 open storms, then tested once on the 23 held-out storms under the new adoption rule; the 38 locked storms stay untouched.
 - Week outlook: NBM is now read only from its 01/07/13/19Z cycles (proto/outlook.py). The other cycles repeat the last long-range forecast byte for byte past about day 3 (checked: the 24 Dec 12-18Z rain message is identical in the 01Z-06Z cycles of 20 Dec), so the outlook labelled old numbers as a new run. Days 0-1 may now come from a cycle up to 6 h older; the live flood forecast uses HRRR and is unchanged.
 - Forecast scheduling: the keeper no longer restarts forecast.yml when the newest HRRR cycle is already published (keeper.yml). The forecast's own skip only covered scheduled runs, and the keeper's manual starts bypassed it, so each quiet cycle ran 4-5 times and a cycle's published numbers could change hours later. A failed cycle is still restarted after 60 minutes. Scheduling only; no model change.
 - 24 Dec forward test, Amendment 1 (dec2026_24/PREREG.md), before any forecast covers the storm: the plain-score road list (d) is frozen (STATIC_TOP3.csv, proto/prospective_static_list.py, 1,353 of 45,099 segments); the storm is tagged by type and never pooled into the headline; gauges are the main physical read; the expectation that a low-water model may stay quiet is written down.
