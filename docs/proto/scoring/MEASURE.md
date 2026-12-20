@@ -33,3 +33,20 @@ Reading a change:
 - Pre-registered pass rules (PROTOCOL v2 §5a and each PREREG) still decide adoption; this file fixes how results are stated, not those rules.
 
 Reference: Chung, C.-J. F. and Fabbri, A. G. (2003). Validation of spatial prediction models for landslide hazard mapping. Natural Hazards 30, 451-472.
+
+## Adoption rule for new model parts (changed 20 Dec 2026, Mo's call)
+
+Why it changed: GA3 soak-in raised the 3 % rate on the 23 held-out storms (34.1 % vs 26.8 %) and on the official labels of the open
+storms (33.3 % vs 28.2 %), but was rejected because it lost 2 of 2 official red-line hits on the open storms. A count of 2 is too small to
+decide on alone. Also, every new part so far was tried with hand-set values on top of a model tuned mostly on Sep 2023. This change was
+written after GA3's results were seen, so GA3 judged under it is recorded as such.
+
+From now on:
+1. Decider: the 3 % prediction rate on storms not used for tuning (held-out, then open storms), with a paired bootstrap interval over
+   storms. A gain under 5 points, or an interval that includes 0, is noise.
+2. Red-line rate and the share of roads flagged are always reported beside it. They veto only when the loss is clearly large: red-line
+   hits drop by at least 3 sites and by at least a third, or the share of roads flagged at the red line more than doubles.
+3. Calibrate, then test: a new part gets its free settings tuned together with the existing ones (curve number scale, infiltration,
+   red-line cut-off) on the tuning storms only (the 2 practice storms plus leave-one-storm-out over the held-out set), then is scored
+   once on storms it was not tuned on. The 38 locked final-test storms stay untouched.
+4. A part that passes goes first to a shadow run beside the live forecast, then live with a changelog entry.
