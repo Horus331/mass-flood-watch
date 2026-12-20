@@ -50701,6 +50701,35 @@
    "after": [
     "drain1_relabel"
    ]
+  },
+  {
+   "id": "design_v1b_runs",
+   "kind": "design_storm",
+   "env": {
+    "PLAN": "proto/turing/plans/design_v1b.json",
+    "PIN": "271ae2ef6d8517f7fd946d7fda0a1ea90900b686"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-51%10"
+   }
+  },
+  {
+   "id": "design_v1b_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/design_v1b.json",
+    "WAIT_H": "44"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "2-00:00:00"
+   },
+   "after": [
+    "design_v1b_runs"
+   ]
   }
  ],
  "cancel": [
