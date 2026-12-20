@@ -32,7 +32,8 @@ that excludes 0, confirmed once at the end on the 38 locked storms.
 Waiting, in order:
 5. Design-storm ladder: one-commit rerun (design_v1b) queued; then LADDER1 and the 10/100-year road list for Prof. Tao (drop trails
    and unnamed non-roads first).
-6. Scorer gap on one aug2026 site (lit1_geom2 queued); name one scoring geometry.
+6. Scorer gap on one aug2026 site: traced (docs/proto/lit/LIT1_GEOM.md: same geometry, different match lists); name one match
+   rule and point set for every label and restate the baseline once.
 7. SeeClickFix "flood" tag leaks non-drainage categories (53 of 137): tag by category, relabel archive by id.
 8. Site ground line: use NWM soil wetness in the dormant season, not only 5-day rain.
 9. Culvert undersizing ratio (NAACC opening vs required at 25-yr) as a ranking factor.
