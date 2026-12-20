@@ -75497,7 +75497,7 @@
    "finished": "2026-12-20T13:54:53Z"
   },
   "spin1_post": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2803745",
    "kind": "forecast_d3",
    "env": {
@@ -75522,12 +75522,13 @@
    "at": "2026-12-20T11:23:17Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 8,
-    "done": 6,
+    "done": 8,
     "failed": 0,
     "elapsed": "00:36:04"
-   }
+   },
+   "finished": "2026-12-20T14:25:12Z"
   },
   "lit1_geom2": {
    "status": "completed",
@@ -75681,7 +75682,7 @@
    "finished": "2026-12-20T13:54:53Z"
   },
   "fcd3_forecast_d3_2026122012": {
-   "status": "submitted",
+   "status": "running",
    "slurm_id": "2804009",
    "kind": "forecast_d3",
    "env": {
@@ -75702,10 +75703,17 @@
    },
    "after": [],
    "at": "2026-12-20T13:54:53Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 8,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:29:59"
+   }
   },
   "fcd3_forecast_d3_2026122012_post": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2804010",
    "kind": "forecast_d3",
    "env": {
@@ -75727,9 +75735,16 @@
     "fcd3_forecast_d3_2026122012"
    ],
    "at": "2026-12-20T13:54:53Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   }
  },
- "updated": "2026-12-20T13:54:53Z",
+ "updated": "2026-12-20T14:25:12Z",
  "paused": false
 }

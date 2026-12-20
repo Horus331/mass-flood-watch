@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-20T13:54:53Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-20T14:25:12Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2028,12 +2028,12 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fcd3_forecast_d3_2026122006 | forecast_d3 | completed | 2803521 | 8 / 0 | 2026-12-20T07:51:06Z | 2026-12-20T09:22:07Z |  |
 | fcd3_forecast_d3_2026122006_post | forecast_d3 | completed | 2803522 | 8 / 0 | 2026-12-20T07:51:06Z | 2026-12-20T09:52:30Z |  |
 | spin1_solve | forecast_d3 | completed | 2803744 | 8 / 0 | 2026-12-20T11:23:17Z | 2026-12-20T13:54:53Z |  |
-| spin1_post | forecast_d3 | running | 2803745 | 6 / 0 | 2026-12-20T11:23:17Z |  |  |
+| spin1_post | forecast_d3 | completed | 2803745 | 8 / 0 | 2026-12-20T11:23:17Z | 2026-12-20T14:25:12Z |  |
 | lit1_geom2 | segpd_dump | completed | 2803746 | 1 / 0 | 2026-12-20T11:23:17Z | 2026-12-20T11:53:33Z |  |
 | lit1_geom2_collect | collect_scores | completed | 2803747 | 1 / 0 | 2026-12-20T11:23:17Z | 2026-12-20T11:53:33Z |  |
 | drain1_relabel | relabel_plan | completed | 2803748 | 1 / 0 | 2026-12-20T11:23:17Z | 2026-12-20T11:53:33Z |  |
 | drain1_collect2 | collect_scores | completed | 2803749 | 1 / 0 | 2026-12-20T11:23:17Z | 2026-12-20T11:53:33Z |  |
 | design_v1b_runs | design_storm | completed | 2803750 | 52 / 0 | 2026-12-20T11:23:17Z | 2026-12-20T13:54:53Z |  |
 | design_v1b_collect | collect_scores | completed | 2803751 | 1 / 0 | 2026-12-20T11:23:17Z | 2026-12-20T13:54:53Z |  |
-| fcd3_forecast_d3_2026122012 | forecast_d3 | submitted | 2804009 |  /  | 2026-12-20T13:54:53Z |  |  |
-| fcd3_forecast_d3_2026122012_post | forecast_d3 | submitted | 2804010 |  /  | 2026-12-20T13:54:53Z |  |  |
+| fcd3_forecast_d3_2026122012 | forecast_d3 | running | 2804009 | 0 / 0 | 2026-12-20T13:54:53Z |  |  |
+| fcd3_forecast_d3_2026122012_post | forecast_d3 | pending | 2804010 | 0 / 0 | 2026-12-20T13:54:53Z |  |  |
