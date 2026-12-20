@@ -50675,6 +50675,32 @@
    "after": [
     "lit1_geom2"
    ]
+  },
+  {
+   "id": "drain1_relabel",
+   "kind": "relabel_plan",
+   "env": {
+    "PLAN": "proto/turing/plans/drain_v1.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00"
+   }
+  },
+  {
+   "id": "drain1_collect2",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/drain_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "drain1_relabel"
+   ]
   }
  ],
  "cancel": [
