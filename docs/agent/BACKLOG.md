@@ -6,10 +6,12 @@ Work the top of the list. An item moves into "in progress" only when one of the 
 the list so it is never forgotten. Updated by the thread at least daily, with AUTOPILOT_LOG.md.
 
 In progress (3):
-1. District shadow runs start dry (SPINUP_D3.md): test on Turing, decide by Mon 21 Dec 18Z. Thursday-critical.
-2. 24 Dec forward test: run it as pre-registered (shadow runs ahead of other Turing work from 22 Dec 12Z), then score.
-3. Model short of water (HWM2010 1.2 m low; small streams barely rise): find the cause (HAND / stream mask, channel conveyance at
+1. 24 Dec forward test: run it as pre-registered (shadow runs ahead of other Turing work from 22 Dec 12Z), then score.
+2. Model short of water (HWM2010 1.2 m low; small streams barely rise): find the cause (HAND / stream mask, channel conveyance at
    20 m, rain input), then re-tune soak-in together with the other settings under the new rule (MEASURE.md) and test once.
+3. Drain-off DRAIN1: written-record relabel queued on Turing; write RESULT_DRAIN1.md.
+
+Done: District shadow runs start dry (SPINUP_D3), fixed and live 20 Dec (docs/proto/forecast/spinup/RESULT.md).
 
 Winter plan after the three above (20 Dec, from Mo's call; thread notes on order in brackets):
 A. Fix the model being short of water: rain input, roughness, small-channel shape and inflow, and the HAND stream-mask flaw (HAND
@@ -28,7 +30,6 @@ Aim (Mo agreed 20 Dec): a 3 % rate of 32 % or more on held-out storms counts as 
 that excludes 0, confirmed once at the end on the 38 locked storms.
 
 Waiting, in order:
-4. Drain-off DRAIN1: written-record relabel queued; write RESULT_DRAIN1.md (published labels already fail D4).
 5. Design-storm ladder: one-commit rerun (design_v1b) queued; then LADDER1 and the 10/100-year road list for Prof. Tao (drop trails
    and unnamed non-roads first).
 6. Scorer gap on one aug2026 site (lit1_geom2 queued); name one scoring geometry.
@@ -39,6 +40,7 @@ Waiting, in order:
 11. Rain shapes and lengths (Huff quartiles; front vs back loaded).
 12. Rain-weighted static score (after the HAND fix).
 13. Curbs at 1 m (after the fine-grid start-up water fix).
+- Ash Street Clinton: deep water with little rain (a hollow with no outlet, not start-up water); check before the next storm.
 14. Outlook: show "of which snow" from NBM (the flood model already drops snow, LF_PHASE).
 15. A stall alarm: flag when no thread commit has landed in 24 h, so a stop is noticed.
 

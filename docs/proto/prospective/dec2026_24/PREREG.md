@@ -76,3 +76,8 @@ From the autopilot hand-offs of 19 Dec 04:45Z, 07:45Z and 09:45Z, checked by the
     forecast is likely even if rivers and low roads flood. Such a miss goes to the replay check and is not read as a model-wide failure.
 15. District shadow runs: whether they start 12 h early (SPINUP_D3.md) is settled before 22 Dec 00Z and written here; if not adopted,
     list (a) also reports each segment's onset frame.
+
+## Operations note (20 Dec 2026, ~15:00Z; no HRRR cycle covers 24 Dec yet)
+
+16. Item 15 settled: SPINUP_D3 passed all four checks (docs/proto/forecast/spinup/RESULT.md). From now on District shadow runs start 12 h
+    early on observed radar rain and keep snow out of the water, as the live forecast does. List (a) is built from these runs.

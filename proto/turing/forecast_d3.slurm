@@ -47,9 +47,9 @@ export LF_NO_UPLOAD=1 OMP_NUM_THREADS=${SLURM_NTASKS:-8} GIT_SHA=$(git rev-parse
 export BOX=128000,856000,206000,946000 RES=20 STORM=forecast LF_RAIN=hrrr LF_HRRR_INIT=$MEM LF_HRRR_HOURS=$HOURS LF_ALLOW_DRY=1 LF_HRRR_NBHD=20,90
 export LF_LOSS=cn LF_CN_AMC=II LF_CN_SCALE=0.88 LF_PARITY=1 LF_INFIL_MMH=2 LF_QOUT=1 LF_NOTCH_FIX=1 LF_CHAN_ENFORCE=1 PROTO_RES_CONSISTENT=1 PROTO_RC_START_H=rain          # = forecast.yml flood job (same settings)
 # 20 Dec 2026 (docs/proto/forecast/SPINUP_D3.md): forecast.yml also sets LF_SPINUP_H=12 (12 h of observed MRMS before the cycle) and
-# LF_PHASE=1 (frozen precipitation kept out of the water); these runs started dry. SPINUP / PHASE switch them on here (default off
-# until the SPINUP_D3 checks pass); PUBLISH=0 writes only the k-of-n result to docs/proto/forecast/spinup/ (no site files)
-SPINUP=${SPINUP:-0}; [[ "$SPINUP" =~ ^[0-9]{1,2}$ ]] || exit 2; PHASE=${PHASE:-0}; [[ "$PHASE" =~ ^[01]$ ]] || exit 2
+# LF_PHASE=1 (frozen precipitation kept out of the water); these runs started dry. SPINUP / PHASE switch them on here (on by default
+# since 20 Dec 2026, when the SPINUP_D3 checks passed, docs/proto/forecast/spinup/RESULT.md); PUBLISH=0 writes only the k-of-n result to docs/proto/forecast/spinup/ (no site files)
+SPINUP=${SPINUP:-12}; [[ "$SPINUP" =~ ^[0-9]{1,2}$ ]] || exit 2; PHASE=${PHASE:-1}; [[ "$PHASE" =~ ^[01]$ ]] || exit 2
 PUBLISH=${PUBLISH:-1}; [[ "$PUBLISH" =~ ^[01]$ ]] || exit 2
 [ "$SPINUP" != 0 ] && export LF_SPINUP_H=$SPINUP
 [ "$PHASE" = 1 ] && export LF_PHASE=1
