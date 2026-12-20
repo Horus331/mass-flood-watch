@@ -185,11 +185,15 @@ class Grib:
         return v
 
 
+NBM_LONG_HOURS = (1, 7, 13, 19)   # NBM refreshes its long range only in these cycles; e.g. the 24 Dec 12-18Z bucket is byte-identical in the 01-06Z cycles of 20 Dec
+
+
 def find_cycle(name, now, need_fh=168, back_h=30):
     """Newest cycle of the model whose f<need_fh> is posted (NBM: any hour; GFS: 00/06/12/18z)."""
     for h in range(0, back_h + 1):
         t = (now - dt.timedelta(hours=h)).replace(minute=0, second=0)
         if name == 'GFS' and t.hour % 6: continue
+        if name == 'NBM' and t.hour not in NBM_LONG_HOURS: continue   # 20 Dec 2026: other NBM cycles copy the last long-range run past ~day 3
         g = Grib(name, t)
         r = http(g.url(need_fh) + '.idx', timeout=30, tries=2, method='HEAD')
         if r is not None: return g
