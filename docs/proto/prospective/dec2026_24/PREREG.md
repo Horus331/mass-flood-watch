@@ -58,3 +58,21 @@ Nothing in this file changes the live model, the map, or any setting. The model 
   deferred array) is checked on that day.
 - The ECMWF outlook fetch was fixed on 18 Dec (Google Cloud mirror first); the outlook's 25/50 mm probabilities for this storm are reported
   as a descriptive line, unscored.
+
+## Amendment 1 (20 Dec 2026, ~11:30Z; the newest HRRR cycle reaches 22 Dec, none covers 24 Dec)
+
+From the autopilot hand-offs of 19 Dec 04:45Z, 07:45Z and 09:45Z, checked by the thread. No pass/fail rule changes.
+
+11. List (d) is frozen now: `STATIC_TOP3.csv` in this folder, built by `proto/prospective_static_list.py` from the whole-District
+    features file (45,099 segments; top 1,353; 25,420 score above 0; 1 segment at the cut score, ties broken by segment id).
+    Known weakness, written before the storm: HAND is 0 m for about half of all District segments (the stream mask includes the water
+    mask), so the static score leans on the flood-zone share and traffic. A fixed HAND would be scored later beside it, descriptive only.
+12. Storm type: tag the storm "24 h only" if no town crosses the 6 h gate at the issue cycle, "mixed" if radar later shows over 25 mm in
+    6 h in any town. All 23 held-out storms with road labels are short summer storms; this one is long, moderate and on wet ground, so
+    its list (c) and (d) rates are reported on their own and never pooled into the headline or used to change a setting.
+13. Gauges (check 3) are the main physical read: for each District 3 gauge with an observed rise of 0.3 m or more, give the model to
+    observed ratio beside the winter median already measured (0.13-0.38, coldseason/RESULT.md).
+14. Expectation written now: the model runs low on water (DEPTH1, HWM2010: 1.2 m low at 62 marks), so a quiet or near-quiet District
+    forecast is likely even if rivers and low roads flood. Such a miss goes to the replay check and is not read as a model-wide failure.
+15. District shadow runs: whether they start 12 h early (SPINUP_D3.md) is settled before 22 Dec 00Z and written here; if not adopted,
+    list (a) also reports each segment's onset frame.
