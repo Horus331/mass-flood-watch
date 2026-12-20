@@ -1,5 +1,37 @@
 # Backlog
 
+## The queue (one ranked list; at most 3 in progress; set 20 Dec 2026, Mo agreed on a call)
+
+Work the top of the list. An item moves into "in progress" only when one of the three finishes or is blocked. Missing data stays on
+the list so it is never forgotten. Updated by the thread at least daily, with AUTOPILOT_LOG.md.
+
+In progress (3):
+1. District shadow runs start dry (SPINUP_D3.md): test on Turing, decide by Mon 21 Dec 18Z. Thursday-critical.
+2. 24 Dec forward test: run it as pre-registered (shadow runs ahead of other Turing work from 22 Dec 12Z), then score.
+3. Model short of water (HWM2010 1.2 m low; small streams barely rise): find the cause (HAND / stream mask, channel conveyance at
+   20 m, rain input), then re-tune soak-in together with the other settings under the new rule (MEASURE.md) and test once.
+
+Waiting, in order:
+4. Drain-off DRAIN1: written-record relabel queued; write RESULT_DRAIN1.md (published labels already fail D4).
+5. Design-storm ladder: one-commit rerun (design_v1b) queued; then LADDER1 and the 10/100-year road list for Prof. Tao (drop trails
+   and unnamed non-roads first).
+6. Scorer gap on one aug2026 site (lit1_geom2 queued); name one scoring geometry.
+7. SeeClickFix "flood" tag leaks non-drainage categories (53 of 137): tag by category, relabel archive by id.
+8. Site ground line: use NWM soil wetness in the dormant season, not only 5-day rain.
+9. Culvert undersizing ratio (NAACC opening vs required at 25-yr) as a ranking factor.
+10. Road low spots from 1 m lidar (fill-spill), prep job on Turing.
+11. Rain shapes and lengths (Huff quartiles; front vs back loaded).
+12. Rain-weighted static score (after the HAND fix).
+13. Curbs at 1 m (after the fine-grid start-up water fix).
+14. Outlook: show "of which snow" from NBM (the flood model already drops snow, LF_PHASE).
+15. A stall alarm: flag when no thread commit has landed in 24 h, so a stop is noticed.
+
+Blocked on data (needs someone outside; Mo's call to contact):
+- Storm pipes (sizes, inverts, outfalls) for District 3 towns: status in the Doc "PhD data requests: what's asked and what's missing".
+- Worcester catch-basin work orders over several years (only Aug-Sep 2021 in hand, PRR W099082).
+- MassDOT MOVIT and Woodwell's Leominster GIS (asks drafted in the literature Doc, Part 2; nothing sent).
+
+
 Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before starting.
 
 ## Watch every run

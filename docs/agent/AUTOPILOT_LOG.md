@@ -337,3 +337,26 @@ Hand-offs are plans to check, not orders. Entries are in the thread's words, new
 - Turing queue STATUS.md has not changed since 16 Dec 16:51Z, so the runner looks stopped; the 16 Dec 18Z District forecast request
   (queued 19:54Z) has not run. A restart needs Mo's sign-in.
 - 17 Dec 00:45Z to 07:45Z hand-offs other than 07:45Z are not in the thread; the 07:45Z one is the source of this block's list.
+
+## 17-20 Dec 2026 (condensed by the thread, 20 Dec ~12:00Z)
+
+Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lines (dry, sentinel QUIET, needs_mo false) are not copied.
+- **Pause:** 19 Dec 14:39Z Mo said "stop everything"; on 20 Dec ~10:52Z he said on a call that this was for the meeting minutes and
+  OneDrive only, and that model development never stops. Nothing ran from the thread between those times.
+- **GA3 soak-in:** held-out 23 storms 34.1 % vs 26.8 % (written records); open storms G5 failed under the old rule (0 vs 2 official
+  red-line hits, cut-off 0.997), 3 % rate 33.3 % vs 28.2 % (13 vs 11 of 39). Not adopted. Next: re-tune with the other settings.
+- **New adoption rule (20 Dec, Mo's call):** docs/proto/scoring/MEASURE.md. 3 % on untuned storms decides; red-line count vetoes only on
+  a clear loss; calibrate, then test once on unseen storms; 38 locked final-test storms untouched.
+- **Depth:** DEPTH1 small streams (< 100 km²) barely rise (0.02 m vs 0.34 m), big rivers match. HWM2010: model water 1.23 m low at 62
+  USGS 2010 marks (56 low). The model is short of water; parts that remove water (drain-off, soak-in) lose skill because of it.
+- **DRAIN1:** all 78 runs in; published labels fail D4 for every arm (autopilot read 19 Dec 05:45Z); written-record relabel queued.
+- **LADDER1 / DESIGN1:** all tiles in; merge fixed to one home tile per road; 2 roads at 2->10 yr remain; 10/100-yr tiles rerun on
+  the ladder commit (design_v1b) before sharing.
+- **Forecast fixes:** ECMWF from the Google mirror (18 Dec); keeper no longer reruns published cycles (20 Dec); outlook reads NBM only
+  from its 01/07/13/19Z long-range cycles (20 Dec); District shadow runs start dry, test SPINUP_D3 queued (decide by 21 Dec 18Z).
+- **24 Dec forward test:** PREREG (18 Dec) and Amendment 1 (20 Dec) with list (d) frozen, before any forecast covered the storm.
+- **Open storms:** Feb 2026 rerun was all snow under the snow filter, not a crash. Dec 19 ECMWF archive is complete (8/8).
+- **Findings logged, not yet acted on:** HAND is 0 m for about half of District segments (stream mask includes the water mask);
+  SeeClickFix "flood" tag leaks non-drainage categories (53 of 137); site ground line uses only 5-day rain; scorer gap on one aug2026
+  site (check queued); ARIPS (MoDOT/FHWA 2026) noted as the closest DOT analogue.
+- **Work rules agreed 20 Dec:** this log is saved at least daily; BACKLOG.md keeps one ranked queue with at most 3 items in progress.
