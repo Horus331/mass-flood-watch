@@ -50786,7 +50786,7 @@
    ]
   },
   {
-   "id": "open3_runs",
+   "id": "a3w_runs",
    "kind": "run_inlets",
    "env": {
     "PLAN": "proto/turing/plans/open_a3_v1.json",
@@ -50800,7 +50800,7 @@
    }
   },
   {
-   "id": "open3_collect",
+   "id": "a3w_collect",
    "kind": "collect_scores",
    "env": {
     "PLAN": "proto/turing/plans/open_a3_v1.json",
@@ -50811,7 +50811,7 @@
     "time": "01:00:00"
    },
    "after": [
-    "open3_runs"
+    "a3w_runs"
    ]
   },
   {
@@ -50826,7 +50826,7 @@
     "time": "03:00:00"
    },
    "after": [
-    "open3_runs"
+    "a3w_runs"
    ]
   },
   {
