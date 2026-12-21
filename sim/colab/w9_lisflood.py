@@ -4,7 +4,7 @@
     python w9_lisflood.py --selftest            (offline: checks the input writers on a tiny synthetic grid)
 
 env: HF_TOKEN, RUN_DIR, GIT_SHA, BOX 'x0,y0,x1,y1' (EPSG:26986), RES (m, multiple of 10), STORM (default sep2023), T0, HOURS,
-     LF_LOSS none|fc|cn|cn_dcia|ga (default none; ga: Green-Ampt on the unpaved share from SSURGO, LF_INFIL_MMH=0, lf_greenampt.py; LF_CN_AMC I|II|III|auto|nwm (nwm: NWM SOILSAT_TOP -> continuous CN, lf_nwm_soil.py), LF_CN_FROZEN 1 (what-if: frozen ground = paved CN everywhere), LF_XINGS_BLOCKED 1 (what-if: culverts pass no water; LF_XING_BLOCK_M) (default II; auto = class from 5-day MRMS rain, lf_antecedent.py); cn_dcia: LF_DCIA sutherland|sutherland_high|<fraction of TIA>, LF_DCIA_IA mm, see cn_dcia_excess), LF_CHAN vol|none (default vol), LF_BASEFLOW 1|0, LF_ZENODO (record id override),
+     LF_LOSS none|fc|cn|cn_dcia|ga (default none; ga: Green-Ampt on the unpaved share from SSURGO, LF_INFIL_MMH=0, lf_greenampt.py; LF_CN_AMC I|II|III|auto|nwm (nwm: NWM SOILSAT_TOP -> continuous CN, lf_nwm_soil.py), LF_CN_FROZEN 1 (what-if: frozen ground = paved CN everywhere), LF_XINGS_BLOCKED 1 (what-if: culverts pass no water; LF_XING_BLOCK_M) (default II; auto = class from 5-day MRMS rain, lf_antecedent.py); cn_dcia: LF_DCIA sutherland|sutherland_high|<fraction of TIA>, LF_DCIA_IA mm, see cn_dcia_excess; LF_CN_IA 0.2|0.05 initial abstraction ratio for cn and cn_dcia, default 0.2, VOL1), LF_CHAN vol|none (default vol), LF_BASEFLOW 1|0, LF_ZENODO (record id override),
      LF_INFIL_MMH (constant infiltration mm/h, default 4) + LF_INFIL_MODE solver|rain (default solver = the solver's keyword, CPU only;
      rain = out of the hourly rain excess, identical on CPU and GPU; docs/proto/parity/PARITY.md),
      LF_URBAN_DRAIN_MMH (opt-in, default 0: drain-off mm/h out of the hourly rain excess in built-up cells, impervious >= LF_URBAN_IMP_MIN
@@ -360,9 +360,20 @@ NLCD_N = {31: 0.03, 52: 0.07, 71: 0.035, 81: 0.035, 82: 0.04, 95: 0.08}
 NLCD_FOREST = (41, 42, 43, 90)
 
 
-def cn_excess(P, CN):
-    """TR-55 cumulative runoff Q(P) (mm) for cumulative rain P (mm) and curve number CN (Ia = 0.2 S)."""
-    S_ = 25400.0 / np.maximum(CN, 1.0) - 254.0; Ia = 0.2 * S_
+def cn_S_ia(CN, ia=None):
+    """Retention S and initial abstraction Ia (mm) for curve number CN.  LF_CN_IA 0.2 (default, TR-55) or 0.05 (opt-in, VOL1:
+    Hawkins et al. 2002, S0.05 = 1.33 S0.2^1.15 in inches, Ia = 0.05 S0.05; docs/proto/vol/PREREG_VOL1.md)."""
+    ia = os.environ.get('LF_CN_IA', '0.2') if ia is None else ia
+    S_ = 25400.0 / np.maximum(CN, 1.0) - 254.0
+    if str(ia) in ('0.2', '0.20'): return S_, 0.2 * S_
+    if str(ia) != '0.05': raise SystemExit(f'LF_CN_IA must be 0.2 or 0.05, not {ia!r}')
+    S5 = 1.33 * (S_ / 25.4) ** 1.15 * 25.4
+    return S5, 0.05 * S5
+
+
+def cn_excess(P, CN, ia=None):
+    """TR-55 cumulative runoff Q(P) (mm) for cumulative rain P (mm) and curve number CN (Ia = 0.2 S unless LF_CN_IA=0.05)."""
+    S_, Ia = cn_S_ia(CN, ia)
     return np.where(P > Ia, (P - Ia) ** 2 / np.maximum(P - Ia + S_, 1e-6), 0.0)
 
 
@@ -1639,7 +1650,7 @@ def build_inputs(BOX, RES, S, TOK):
     RAIN_OBS = RAIN.copy()
     if loss is not None: RAIN = np.maximum(RAIN - loss[None], 0).astype(np.float32); log(f'effective rain mean {RAIN.sum(0).mean():.0f} mm')
     if CNG is not None:
-        Sx = 25400.0 / np.maximum(CNG, 1.0) - 254.0; Ia = 0.2 * Sx; P = np.cumsum(RAIN, axis=0)
+        Sx, Ia = cn_S_ia(CNG); P = np.cumsum(RAIN, axis=0)     # Ia = 0.2 S unless LF_CN_IA=0.05 (VOL1, opt-in)
         Q = np.where(P > Ia, (P - Ia) ** 2 / np.maximum(P - Ia + Sx, 1e-6), 0.0)
         RAIN = np.diff(np.concatenate([np.zeros_like(Q[:1]), Q]), axis=0).astype(np.float32)
         log(f'effective rain (CN) mean {RAIN.sum(0).mean():.0f} mm of {RAIN_OBS.sum(0).mean():.0f} mm ({100 * RAIN.sum() / max(RAIN_OBS.sum(), 1):.0f}%)')
@@ -2317,6 +2328,8 @@ def selftest():
         ex, _ = cn_dcia_excess(rp, np.full(5, f_), np.full(5, 73.0), None, 0.91, 'II', 2.0, '1')
         perv = (1 - f_) * cn_excess(Pt, 73 * 0.91)
         assert np.allclose(ex[0] - perv, q_, atol=0.06), (f_, ex[0] - perv)
+    # LF_CN_IA (VOL1): HSG C, CN 73, 25 mm in one hour -> 0.4 mm with Ia = 0.2 S, 1.8 mm with Hawkins Ia = 0.05 S0.05
+    assert abs(float(cn_excess(25.0, 73.0, '0.2')) - 0.38) < 0.01 and abs(float(cn_excess(25.0, 73.0, '0.05')) - 1.78) < 0.02
     r3 = np.array([[2.0], [20.0], [3.0]])                            # cumulative per event: hourly split sums to the event total
     e3, _ = cn_dcia_excess(r3, np.array([0.5]), np.array([73.0]), None, 0.91, 'II', 2.0, 'sutherland')
     e1, _ = cn_dcia_excess(r3.sum(0, keepdims=True), np.array([0.5]), np.array([73.0]), None, 0.91, 'II', 2.0, 'sutherland')

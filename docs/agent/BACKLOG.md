@@ -15,6 +15,9 @@ In progress (3):
 3. Design-storm road list for Prof. Tao (10- and 100-year): drop trails and unnamed non-roads; hold Ash Street Clinton until the
    Wachusett dike check (DEM_CREST1) says whether its water is a reservoir leak in the 20 m terrain.
 
+Note (21 Dec): the DCIA "no" (docs/proto/urban/DCIA.md) and the ROADMAP section 4 line on loss variants were tested with the 2 mm/h
+soak-in still on every cell and only on flash storms, so they are retested inside VOL1 (docs/proto/vol/PREREG_VOL1.md), not cited as settled.
+B0 (INFIL 0 alone, 1 Nov) gave 22.4 % on the held-out storms and is not retested.
 Done 21 Dec (later): MISS1 provisional verdict "model short of water" (Amendment 2; 18 reruns pending, decision 23 Dec). VOL1 step 0:
 median 3 % of rain left for the solver in dry storms (curve number then 2 mm/h); next: pre-register VOL1 (test beds sep2023, ev20170712,
 ev20221222, ev20230702, ev20231218; budget closure vs MRMS within 10 %; does dropping the double loss move the wet threshold from about

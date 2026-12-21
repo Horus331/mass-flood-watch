@@ -1,0 +1,49 @@
+# VOL1: is the model short of water because its loss steps remove too much rain? (written 21 Dec 2026, before any VOL1 run)
+
+Feature freeze holds: VOL1 is the test of the miss cause that MISS1 points to (provisional verdict "model short of water", 23 Dec).
+
+## What is already known (read before writing this)
+
+- VOL1 step 0 (VOL1_STEP0.md, no new runs): in 37 rain-OK dev + open storms the model left almost dry, a median 3 % of the rain is left
+  for the solver after the curve number (CN, AMC II, x 0.88, Ia = 0.2 S) and the extra 2 mm/h (LF_INFIL_MMH=2, rain mode); 11 % in the
+  8 storms where it made floods.
+- B0 (docs/proto/runoff/B0_V2.md, 1 Nov 2026) already tested removing the 2 mm/h alone, on the held-out storms: 3 % site rate 19.4 % ->
+  22.4 %, gauges better, about 50 % more flagged roads; not adopted. Its reading: "the double loss is real but is not the main reason
+  light storms are missed". So INFIL 0 alone is not retested here, and the held-out storms have already seen it once.
+- DCIA (docs/proto/urban/DCIA.md): connected pavement did not fix urban flash misses, but those runs kept 2 mm/h on every cell, and only
+  short intense storms were run, where step 0 says the second loss matters least. That "no" is not settled for steady storms.
+
+## Arms (all LF_INFIL_MMH=0 except the control; everything else as deployed)
+
+- A control: cn, AMC II, x 0.88, Ia 0.2 S, INFIL 2 (rain mode).
+- B connected pavement: LF_LOSS=cn_dcia (Sutherland DCIA, 2 mm depression storage), INFIL 0.
+- C smaller initial abstraction: cn with LF_CN_IA=0.05 (Hawkins et al. 2002: S0.05 = 1.33 S0.2^1.15 in inches, Ia = 0.05 S0.05), INFIL 0.
+- D both: cn_dcia with LF_CN_IA=0.05 on the pervious part, INFIL 0.
+No change to CN scale or AMC here (CAL1 tunes those later). No soak-in above 0 on pavement is tested again.
+
+## Step 1: five test beds (dev + open, rain-OK, not held-out, not locked)
+
+sep2023, ev20170712, ev20221222, ev20230702, ev20231218 (the last four: 88-102 mm of rain, no road water in the control).
+Reported for every arm: rain into the box vs MRMS box total (must agree within 10 %; a failure is an input fault, not a model result);
+where the water goes (kept after losses, out through the boundary, left on the surface at the end); share of roads with 0.10 m or more.
+An arm passes step 1 only if all hold:
+1. Over-wetting guard: flagged roads (p >= 0.5) on the five beds together are no more than 3 x the control's; the red-line count is shown.
+2. sep2023 keeps 33 of 86 sites or more at 3 %.
+3. At least two of the four dry beds put 0.10 m or more on 1 % of roads or more.
+
+## Step 2: open storms (MISS1 view c: rain-OK open runs + Amendment 3 reruns that pass the rain check)
+
+Arms that pass step 1 run on all of them. Reported: the rain amount at which a box turns wet (logistic fit of box-wet on area rain;
+control about 70 mm), aim 50 mm or less; 3 % site rate (pooled, bootstrap over storms); the DEPTH1 small-stream gauges (peaks must move
+toward the observed rise, not past it). Pick at most one arm: the highest open-storm 3 % rate, only if it beats the control and
+passes the gauge guard. If none does, VOL1 says the loss chain is not the fix, and that is reported.
+
+## Step 3: one test on the 23 held-out storms
+
+The picked arm is judged once by the 3 % site rate on the 23 held-out storms (MEASURE.md: 32 % or more is a real gain; red line beside,
+veto only on a clear loss). The picked arm always differs from B0 (it adds DCIA or the smaller Ia), so this is not a repeat of the 1 Nov test.
+
+## Code
+
+sim/colab/w9_lisflood.py: LF_CN_IA (default 0.2, unchanged live; 0.05 opt-in) in cn_S_ia(), used by cn_excess, cn_dcia and the CN block;
+selftest: HSG C CN 73, 25 mm in one hour -> 0.4 mm (0.2) vs 1.8 mm (0.05).
