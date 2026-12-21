@@ -2,6 +2,9 @@
 
 Newest first. Model changes, live-system changes and evaluation results that change what the site says.
 
+## 2026-12-21
+- 24 Dec forward test, Amendment 2 (dec2026_24/PREREG.md), before any HRRR cycle covers the storm: crowd reports split into tiers A/B/C (most SeeClickFix "flood" rows are drain upkeep), a descriptive upper-case run with rain scaled up to the ECMWF 75th percentile, and the "wet ground" wording corrected (NWM soil normal on 20 Dec). forecast_d3.slurm gains a RAIN_SCALE switch for that run. No rule or setting changes.
+
 ## 2026-12-20
 - DRAIN1 drain-off result (docs/proto/runoff/drain_eval.md, PREREG_DRAIN1.md): not adopted. Every rate lowers the 3 % rate with written records: 23.9 % (6 mm/h), 23.6 % (12), 23.7 % (18) against 26.8 % deployed, and red-line hits fall. Same under the new adoption rule. Fits the depth finding: the model is already short of water.
 - Design-storm ladder (LADDER1): the 10- and 100-year tiles rerun on the ladder's commit match the older runs exactly. The one remaining break (2 of 52 roads, Route 62 Berlin, 2 -> 10 years) is a 30-minute spike in the 2-year run; every step from 10 years up has none. The ladder and the 10/100-year road lists are final under PREREG_LADDER1.

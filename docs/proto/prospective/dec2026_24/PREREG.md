@@ -81,3 +81,24 @@ From the autopilot hand-offs of 19 Dec 04:45Z, 07:45Z and 09:45Z, checked by the
 
 16. Item 15 settled: SPINUP_D3 passed all four checks (docs/proto/forecast/spinup/RESULT.md). From now on District shadow runs start 12 h
     early on observed radar rain and keep snow out of the water, as the live forecast does. List (a) is built from these runs.
+
+## Amendment 2 (21 Dec 2026, ~02:45Z; the newest HRRR cycle reaches 22 Dec, none covers 24 Dec)
+
+From the autopilot hand-offs of 20 Dec 19:45Z and 22:45Z and 21 Dec 01:45Z, checked by the thread. Descriptive lines only; no pass/fail
+rule changes, no setting changes, lists (a)-(d) unchanged.
+
+17. Crowd reports in tiers. SeeClickFix stays descriptive (rule 7), but its reports are now split before anything is read, because the
+    "flood" tag also catches drain upkeep (in docs/proto/obs/round3/scf_flood_d3.csv only 935 of 3,549 rows have a flood or washout type):
+    - A: the request type says flood, flooding, washout or standing water;
+    - B: a drain, catch-basin or storm-drain type AND the text says flood, flooding, standing water, ponding, puddle, "not taking water",
+      "water in the road", backed up or overflow;
+    - C: everything else; kept in the file, never used as a label.
+    Crowd counts are given for A and for A+B, never for C. Tiers are assigned by issue id; no row is deleted.
+18. Upper-case arm, descriptive only. One extra District member on the issue cycle: member m0's HRRR rain multiplied by
+    s = (ECMWF ensemble 75th-percentile town maximum for 24 Dec, from the outlook at the issue cycle) / (m0's District 24 h maximum),
+    rounded to 0.05 and held between 1.0 and 2.0 (the multiplier also scales the 12 h radar spin-up). It runs after the 8 main members,
+    never ahead of them, with no site output. It records: roads at P >= 0.5, culverts overtopped, and every road that is red-line in the
+    upper case but not in the main run. It is not scored, changes no list, and is not pooled with anything. If the outlook has no ECMWF
+    run at the issue cycle, the arm is not run.
+19. Correction to item 12: "on wet ground" was a guess. On 20 Dec the NWM top-soil percentile was 68 (normal) and 5-day rain 24 mm
+    (AMC II). Check 9's ground reading at the issue cycle decides how the storm is described.
