@@ -8,8 +8,11 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import case_sep2023 as C
 ROOT = C.ROOT
 RUN_DIRS = ['docs/proto/lit/segpd/inf1_sep2023_leominster_20m_base', 'docs/proto/lit/segpd/inf1_aug2021_worcester_20m_base'] + \
-           sorted(glob.glob(os.path.join(ROOT, 'docs/proto/events_open/base_v1/open1_*_base')))
+           sorted(glob.glob(os.path.join(ROOT, 'docs/proto/events_open/base_v1/open1_*_base'))) + \
+           sorted(glob.glob(os.path.join(ROOT, 'docs/proto/events_open/a2_v1/open2_*_base')))
+RERUN_DIRS = sorted(glob.glob(os.path.join(ROOT, 'docs/proto/events_open/a3_v1/open3_*_base')))     # Amendment 3 reruns (view c)
 sys.path.insert(0, os.path.join(ROOT, 'proto')); import score_v2 as S
+STORMS = {r['id']: r for r in csv.DictReader(open(os.path.join(ROOT, 'docs/proto/events/storms.csv')))}
 FINAL = {r['id'] for r in csv.DictReader(open(os.path.join(ROOT, 'docs/proto/events/storms.csv'))) if r.get('final_test') == 'True'}
 
 
@@ -28,9 +31,11 @@ def static_top(box, k):
 
 
 def analyse(rd, SP, SA, CT):
-    seg = json.load(open(os.path.join(rd, 'segpd.json'))); sc = json.load(open(os.path.join(rd, 'score_v2_audit1.json')))
+    seg = json.load(open(os.path.join(rd, 'segpd.json')))
+    a1 = os.path.join(rd, 'score_v2_audit1.json'); sc = json.load(open(a1 if os.path.exists(a1) else os.path.join(rd, 'score_v2.json')))  # Amendment 1 item 5
     meta = json.load(open(os.path.join(rd, 'flood_meta.json'))); box = meta['box']; storm = seg['storm']
-    if storm in S.HELDOUT or storm in S.NEW16 or storm in S.LOCKED or storm in FINAL: raise SystemExit(f'{storm} is held-out or locked (PREREG_MISS1)')
+    base = storm[:-2] if storm[-2:] in ('w2', 'w3') else storm
+    if base in S.HELDOUT or base in S.NEW16 or base in S.LOCKED or base in FINAL: raise SystemExit(f'{storm} is held-out or locked (PREREG_MISS1)')
     B = sc['domains']['box']; n = B['n_segments']; k = int(round(C.SHARE * n)); hits = B['shares'][f'{C.SHARE:g}']['_hits']
     sid = np.array(seg['segment']); key = C.rank_key(seg['p'], seg['depth']); order = np.argsort(-key, kind='mergesort')
     rank = {int(sid[i]): r + 1 for r, i in enumerate(order)}; depth = dict(zip(map(int, sid), seg['depth']))
@@ -52,7 +57,12 @@ def analyse(rd, SP, SA, CT):
                  culvert_m=round(float(np.min(dc)), 0) if len(dc) else None, static_caught=bool(set(segs) & top_static))
         r['why'] = C.why(r)
         out.append(r)
-    return dict(storm=storm, run=seg['run'], n_segments=n, k=k, sites=out)
+    p50 = float(STORMS.get(base, {}).get('rain_total_p50_in') or 0) * 25.4 if base.startswith('ev') else None
+    rain = meta.get('rain_total_max_mm'); fault = bool(p50 and rain is not None and rain < 0.5 * p50)
+    wet = float(np.sum(np.asarray(seg['depth']) >= C.WET)) / max(1, n)
+    for r in out: r.update(rain_fault=fault, box_dry=wet < 0.01, base_storm=base)
+    return dict(storm=storm, base_storm=base, run=seg['run'], n_segments=n, k=k, rain_mm=rain, p50_mm=round(p50, 1) if p50 else None,
+                rain_fault=fault, wet_share=round(wet, 4), box_dry=wet < 0.01, sites=out)
 
 
 def main():
@@ -65,8 +75,23 @@ def main():
         rd = rd if os.path.isabs(rd) else os.path.join(ROOT, rd)
         if not os.path.exists(os.path.join(rd, 'segpd.json')): print('no segpd yet:', os.path.basename(rd)); continue
         runs.append(analyse(rd, SP, SA, CT)); print(runs[-1]['storm'], sum(s['hit'] for s in runs[-1]['sites']), '/', len(runs[-1]['sites']))
+    reruns = []
+    for rd in RERUN_DIRS:
+        if os.path.exists(os.path.join(rd, 'segpd.json')): reruns.append(analyse(rd, SP, SA, CT))
+    causes = [w for w in C.WHY if w != 'caught']
+    rr = {r['base_storm']: r for r in reruns}
+    views = dict(all=runs, rain_ok=[r for r in runs if not r['rain_fault']],
+                 rain_ok_plus_reruns=[r for r in runs if not r['rain_fault']] + [rr[r['base_storm']] for r in runs if r['rain_fault'] and r['base_storm'] in rr])
+    def tally(R):
+        M = [s for r in R for s in r['sites'] if not s['hit']]; W = [s for s in M if not s['box_dry']]
+        return dict(runs=len(R), sites=sum(len(r['sites']) for r in R), missed=len(M), counts={w: sum(s['why'] == w for s in M) for w in causes},
+                    box_dry_misses=sum(s['box_dry'] for s in M), outside_box_dry={w: sum(s['why'] == w for s in W) for w in causes})
+    V = {k: tally(R) for k, R in views.items()}
+    vc = V['rain_ok_plus_reruns']; top_c = max(vc['counts'], key=vc['counts'].get); top_w = max(vc['outside_box_dry'], key=vc['outside_box_dry'].get)
+    verdict = 'street' if (top_c == 'street' and top_w == 'street') else 'short_of_water'
+    pending = sum(1 for r in runs if r['rain_fault'] and r['base_storm'] not in rr)
     sites = [s for r in runs for s in r['sites']]; miss = [s for s in sites if not s['hit']]
-    causes = [w for w in C.WHY if w != 'caught']; cnt = {w: sum(s['why'] == w for s in miss) for w in causes}
+    cnt = {w: sum(s['why'] == w for s in miss) for w in causes}
     rng = np.random.default_rng(0); st = sorted({s['storm'] for s in miss}); boot = {w: [] for w in causes}
     for _ in range(2000):
         pick = rng.choice(st, len(st)); M = [s for t in pick for s in miss if s['storm'] == t]
@@ -75,7 +100,9 @@ def main():
     res = dict(made_by='proto/case/miss1.py', prereg='docs/proto/case/PREREG_MISS1.md', n_runs=len(runs), n_sites=len(sites),
                caught=len(sites) - len(miss), missed=len(miss), counts=cnt,
                share_ci={w: [round(float(np.percentile(boot[w], q)), 3) for q in (2.5, 50, 97.5)] for w in causes},
-               biggest=top, static_catches_model_miss=sum(s['static_caught'] for s in miss),
+               biggest=top, views=V, verdict_amendment1=verdict, verdict_final=pending == 0, reruns_pending=pending,
+               runs=[{k: r[k] for k in ('storm', 'run', 'rain_mm', 'p50_mm', 'rain_fault', 'wet_share', 'box_dry')} for r in runs + reruns],
+               static_catches_model_miss=sum(s['static_caught'] for s in miss),
                static_catches_by_cause={w: sum(s['static_caught'] and s['why'] == w for s in miss) for w in causes},
                per_storm=[dict(storm=r['storm'], sites=len(r['sites']), caught=sum(s['hit'] for s in r['sites']),
                                **{w: sum((not s['hit']) and s['why'] == w for s in r['sites']) for w in causes}) for r in runs], sites=sites)
@@ -85,11 +112,35 @@ def main():
          f"**Biggest cause: {top}** ({cnt[top]} of {len(miss)} misses; share across storms {res['share_ci'][top][0]:.0%}-{res['share_ci'][top][2]:.0%}).", '',
          '| cause | misses | share (95 % over storms) | static H x V x C catches |', '|---|---|---|---|']
     L += [f"| {C.WHY[w]} | {cnt[w]} | {res['share_ci'][w][1]:.0%} ({res['share_ci'][w][0]:.0%}-{res['share_ci'][w][2]:.0%}) | {res['static_catches_by_cause'][w]} |" for w in causes]
+    L += ['', f"## Amendment 1 views (decision rule): verdict **{verdict}**" + ('' if pending == 0 else f" (provisional: {pending} Amendment 3 reruns not in yet)"), '',
+          '| view | runs | sites | missed | ' + ' | '.join(causes) + ' | misses in box-dry runs | street outside box-dry |', '|---' * (6 + len(causes)) + '|']
+    L += [f"| {k} | {v['runs']} | {v['sites']} | {v['missed']} | " + ' | '.join(str(v['counts'][w]) for w in causes) +
+          f" | {v['box_dry_misses']} | {v['outside_box_dry']['street']} |" for k, v in V.items()]
     L += ['', '| storm | sites | caught | ' + ' | '.join(causes) + ' |', '|---' * (3 + len(causes)) + '|']
     L += [f"| {p['storm']} | {p['sites']} | {p['caught']} | " + ' | '.join(str(p[w]) for w in causes) + ' |' for p in res['per_storm']]
     open(os.path.join(C.OUT, 'MISS1.md'), 'w').write('\n'.join(L) + '\n')
     chart(res, causes)
-    print(json.dumps({k: res[k] for k in ('n_runs', 'n_sites', 'caught', 'missed', 'counts', 'biggest', 'static_catches_model_miss')}, indent=1))
+    print(json.dumps({k: res[k] for k in ('n_runs', 'n_sites', 'caught', 'missed', 'counts', 'biggest', 'verdict_amendment1', 'reruns_pending', 'views')}, indent=1))
+
+
+def rain_panel(res):
+    import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+    R = [r for r in res['runs'] if r.get('p50_mm')]; R.sort(key=lambda r: r['rain_mm'] / r['p50_mm'])
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(16, 6.5), gridspec_kw=dict(width_ratios=[1.4, 1]))
+    x = np.arange(len(R)); a1.bar(x, [r['p50_mm'] for r in R], color='#cfd8dc', label='Rain the storm really had (middle station, mm)')
+    a1.bar(x, [r['rain_mm'] for r in R], width=0.5, color=['#d62728' if r['rain_fault'] else '#1f77b4' for r in R],
+           label='Rain the model got in its window (box max, mm)')
+    a1.set_xticks(x); a1.set_xticklabels([r['storm'][2:] for r in R], rotation=90, fontsize=7); a1.set_ylabel('mm')
+    a1.set_title(f"{sum(r['rain_fault'] for r in R)} of {len(R)} open storms: the model's time window missed most of the rain (red)", fontsize=11)
+    a1.legend(fontsize=9, frameon=False); a1.spines[['top', 'right']].set_visible(False)
+    V = res['views']['rain_ok']; causes = list(V['counts'])
+    dry = [V['counts'][w] - V['outside_box_dry'][w] for w in causes]; wet = [V['outside_box_dry'][w] for w in causes]
+    y = np.arange(len(causes)); a2.barh(y, dry, color='#bdbdbd', label='in storms where the model put 10 cm of water on under 1 % of roads')
+    a2.barh(y, wet, left=dry, color='#d62728', label='in storms where the model did make floods')
+    a2.set_yticks(y); a2.set_yticklabels([LABEL[w] for w in causes], fontsize=9); a2.legend(fontsize=8.5, frameon=False, loc='lower right')
+    a2.set_title(f"Misses in storms with enough rain ({V['missed']})\ngrey = the model left the whole area almost dry", fontsize=11)
+    a2.spines[['top', 'right']].set_visible(False)
+    fig.tight_layout(); fig.savefig(os.path.join(C.OUT, 'MISS1_rain.png'), dpi=105); plt.close(fig)
 
 
 LABEL = dict(ranked='Water on the road,\nranked just below the cut', beside='Water next to the road,\nnot on it',
@@ -100,6 +151,7 @@ LABEL = dict(ranked='Water on the road,\nranked just below the cut', beside='Wat
 def chart(res, causes):
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
     o = sorted(causes, key=lambda w: res['counts'][w]); v = [res['counts'][w] for w in o]; ci = [res['share_ci'][w] for w in o]
+    rain_panel(res)
     fig, ax = plt.subplots(figsize=(10, 5.5))
     ax.barh(range(len(o)), v, color=['#d62728' if w == res['biggest'] else '#9e9e9e' for w in o])
     st = [res['static_catches_by_cause'][w] for w in o]

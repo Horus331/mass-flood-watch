@@ -4,6 +4,12 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 
 ## 2026-12-21
 
+- Open storms: 19 of 62 first runs opened their time window after most of the rain (their box got under half the storm's middle
+  station total). PREREG_OPEN1 Amendment 3 reruns them with the Amendment 2 window rule (proto/events_open_a2.py --set a3). Earlier
+  open-storm results (GA3 G5, DRAIN1 open arms, the open 3 % rates) used those windows.
+- MISS1 Amendment 1 (input check, dry-box split, decision rule) written before the thread read the open-storm sites; MISS1 now reports
+  three views and a rain chart (docs/proto/case/MISS1_rain.png). Verdict is provisional until the 19 reruns are in.
+
 - Case study of the 11 Sep 2023 storm (Leominster): docs/proto/case/SEP2023_LEOMINSTER.md with a map of every reported site caught or
   missed at the 3 % budget and the likely reason for each miss (proto/case/case_sep2023.py; no model change).
 - SGC2 step 0: channel width does not explain the dry small-stream gauges (check 2 failed), so SGC2 stops and VOL1 is next.

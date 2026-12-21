@@ -23,6 +23,15 @@ OUT = os.path.join(ROOT, 'docs', 'proto', 'events_open', 'a2_windows.json')
 CAT = os.path.join(ROOT, 'docs', 'proto', 'obs', 'catalog_open.json')
 PLAN = os.path.join(ROOT, 'proto', 'turing', 'plans', 'open_a2_v1.json')
 STORMS = ['ev20200607', 'ev20210731', 'ev20230920', 'ev20240111', 'ev20241219', 'ev20260224', 'ev20260809']
+# Amendment 3 (21 Dec 2026): the same window rule for the open runs whose box got less than half the District median station total of
+# their linked rain event (flood_meta rain_total_max_mm < 0.5 x storms.csv rain_total_p50_in x 25.4); see PREREG_OPEN1.md Amendment 3.
+STORMS_A3 = ['ev20151112', 'ev20151215', 'ev20161027', 'ev20170905', 'ev20180123', 'ev20180814', 'ev20201201', 'ev20210527', 'ev20230125',
+             'ev20230314', 'ev20230706', 'ev20240124', 'ev20250216', 'ev20250428', 'ev20250510', 'ev20250517', 'ev20251023', 'ev20260303',
+             'ev20260806']
+SETS = dict(a2=dict(storms=STORMS, suffix='w2', out=OUT, plan=PLAN, plan_id='open_a2_v1', prefix='open2', dest='docs/proto/events_open/a2_v1',
+                    rule='PREREG_OPEN1 Amendment 2'),
+            a3=dict(storms=STORMS_A3, suffix='w3', out=OUT.replace('a2_windows', 'a3_windows'), plan=PLAN.replace('open_a2_v1', 'open_a3_v1'),
+                    plan_id='open_a3_v1', prefix='open3', dest='docs/proto/events_open/a3_v1', rule='PREREG_OPEN1 Amendment 3'))
 BLOCK_H, SPINUP_H, MIN_MAX_MM = 48, 12, 10.0
 Z = lambda s: dt.datetime.strptime(s, '%Y-%m-%dT%H:%MZ')
 ISO = lambda t: t.strftime('%Y-%m-%dT%H:%MZ')
@@ -76,12 +85,12 @@ def fetch_hour(ts, cache):
     return None, None, None, None
 
 
-def windows(only=None, cache='/tmp/a2mrms', out_path=None):
-    OUTP = out_path or OUT
+def windows(only=None, cache='/tmp/a2mrms', out_path=None, set_='a2'):
+    Z_ = SETS[set_]; OUTP = out_path or Z_['out']
     import live_feeds as LF
     os.makedirs(cache, exist_ok=True)
     out = json.load(open(OUTP)) if os.path.exists(OUTP) else dict(storms={})
-    for sid in (only or STORMS):
+    for sid in (only or Z_['storms']):
         info, lo, hi = search_range(sid)
         hours, grids, means, prods, U = [], [], [], {}, None
         t = lo + dt.timedelta(hours=1)                       # first hour-ending stamp inside the range
@@ -104,34 +113,34 @@ def windows(only=None, cache='/tmp/a2mrms', out_path=None):
                         reason=f'block District-max rain {mx:.1f} mm < {MIN_MAX_MM:.0f} mm' if mx < MIN_MAX_MM else None)
         print(sid, {k_: info.get(k_) for k_ in ('block_start', 'block_end', 'block_d3_mean_mm', 'block_d3_max_mm', 't0', 'status', 'products')}, flush=True)
         out['storms'][sid] = info
-    out.update(about='Amendment 2 windows (docs/proto/events_open/PREREG_OPEN1.md), made by proto/events_open_a2.py windows',
+    out.update(about=f"{Z_['rule']} windows (docs/proto/events_open/PREREG_OPEN1.md), made by proto/events_open_a2.py windows --set {set_}",
                rule=dict(block_h=BLOCK_H, spinup_h=SPINUP_H, min_district_max_mm=MIN_MAX_MM),
                made=ISO(dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)))
     json.dump(out, open(OUTP, 'w'), indent=1)
 
 
-def make():
-    A = json.load(open(OUT))['storms']
-    for extra in sorted(__import__('glob').glob(OUT.replace('.json', '_*.json'))): A.update(json.load(open(extra))['storms'])
+def make(set_='a2'):
+    Z_ = SETS[set_]; A = json.load(open(Z_['out']))['storms'] if os.path.exists(Z_['out']) else {}
+    for extra in sorted(__import__('glob').glob(Z_['out'].replace('.json', '_*.json'))): A.update(json.load(open(extra))['storms'])
     C = json.load(open(CAT)); ev = {e['id']: e for e in C['events']}
     sys.path.insert(0, os.path.join(ROOT, 'proto', 'turing')); import inlets_plan as IP
     B = json.load(open(os.path.join(ROOT, 'proto', 'turing', 'plans', 'open_base_v1.json')))
     tasks = []
-    for sid in STORMS:
+    for sid in Z_['storms']:
         a = A.get(sid)
         if not a or a.get('status') != 'rerun': continue
-        nid = sid + 'w2'; e = dict(ev[sid]); src = os.path.join(ROOT, e['labels'])
+        nid = sid + Z_['suffix']; e = dict(ev[sid]); src = os.path.join(ROOT, e['labels'])
         lab = f'proto/data/labels_{nid}_events.csv'; shutil.copyfile(src, os.path.join(ROOT, lab))
-        e.update(id=nid, t0=a['t0'], hours=a['hours'], labels=lab, window_rule='PREREG_OPEN1 Amendment 2', base_storm=sid)
+        e.update(id=nid, t0=a['t0'], hours=a['hours'], labels=lab, window_rule=Z_['rule'], base_storm=sid)
         C['events'] = [x for x in C['events'] if x['id'] != nid] + [e]
         box = ','.join(str(v) for v in e['box_26986'])
-        tasks.append(dict(name=f'open2_{nid}_base', storm=nid, arm='base', role=f"open set, window re-set by Amendment 2 ({e['tier']}, {e['season']})",
+        tasks.append(dict(name=f"{Z_['prefix']}_{nid}_base", storm=nid, arm='base', role=f"open set, window re-set by {Z_['rule']} ({e['tier']}, {e['season']})",
                           env=dict(BOX=box, HOURS=str(a['hours']), STORM=nid)))
     json.dump(C, open(CAT, 'w'), indent=1)
-    plan = dict(id='open_a2_v1', about='Open storms rerun with the window re-set by docs/proto/events_open/PREREG_OPEN1.md Amendment 2 (deployed settings)',
-                results_root='open_a2_v1', dest='docs/proto/events_open/a2_v1', common=dict(B['common']), tasks=tasks)
-    IP.check(plan); json.dump(plan, open(PLAN, 'w'), indent=1)
-    print(len(tasks), 'tasks ->', os.path.relpath(PLAN, ROOT))
+    plan = dict(id=Z_['plan_id'], about=f"Open storms rerun with the window re-set by docs/proto/events_open/PREREG_OPEN1.md {Z_['rule'].split(' ', 1)[1]} (deployed settings)",
+                results_root=Z_['plan_id'], dest=Z_['dest'], common=dict(B['common']), tasks=tasks)
+    IP.check(plan); json.dump(plan, open(Z_['plan'], 'w'), indent=1)
+    print(len(tasks), 'tasks ->', os.path.relpath(Z_['plan'], ROOT))
 
 
 def selftest():
@@ -150,7 +159,7 @@ def selftest():
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['windows', 'make', 'selftest'])
     ap.add_argument('--only', nargs='*'); ap.add_argument('--cache', default=os.environ.get('A2_CACHE', '/tmp/a2mrms')); ap.add_argument('--out')
-    a = ap.parse_args()
-    if a.cmd == 'windows': windows(a.only, a.cache, a.out)
-    elif a.cmd == 'make': make()
+    ap.add_argument('--set', default='a2', choices=sorted(SETS)); a = ap.parse_args()
+    if a.cmd == 'windows': windows(a.only, a.cache, a.out, a.set)
+    elif a.cmd == 'make': make(a.set)
     else: selftest()

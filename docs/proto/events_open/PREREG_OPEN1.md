@@ -56,3 +56,17 @@ rain event's first day and ends no later than the storm's last report; `t0` move
 If that block holds less than 10 mm District-maximum rain, the storm is dropped and listed as dropped, not rerun. Labels, boxes, the
 model and the decision rules in sections 1–2 do not change. The seven are rerun under new task names and reported apart as "window
 re-set by Amendment 2".
+
+## Amendment 3 (21 Dec 2026, before any score of the reruns)
+
+The window rule (t0 = first report - 12 h) also opened after most of the rain in runs that did find some rain. Check: 19 of the 62
+finished base runs got less than half the District 3 median station total of their linked rain event in their box
+(flood_meta rain_total_max_mm < 0.5 x storms.csv rain_total_p50_in x 25.4): ev20151112, ev20151215, ev20161027, ev20170905, ev20180123,
+ev20180814, ev20201201, ev20210527, ev20230125, ev20230314, ev20230706, ev20240124, ev20250216, ev20250428, ev20250510, ev20250517,
+ev20251023, ev20260303, ev20260806. Some cold-season ones may be low because rain fell as snow; the rerun shows which.
+
+Rule: the Amendment 2 window rule, unchanged, applied to these 19 (proto/events_open_a2.py --set a3; ids <id>w3; tasks open3_<id>w3_base;
+plan proto/turing/plans/open_a3_v1.json). A block under 10 mm District-maximum rain drops the storm. Labels, boxes, model and decision
+rules do not change. Reported apart as "window re-set by Amendment 3", beside the first runs, not in place of them in any earlier result.
+The open-storm 3 % rates so far (and any earlier open-storm comparison: GA3 G5, DRAIN1 open arms) used these windows; that is noted
+wherever those results are cited from now on.

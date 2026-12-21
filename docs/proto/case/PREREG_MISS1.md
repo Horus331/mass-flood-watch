@@ -37,3 +37,21 @@ share of the top cause. The biggest cause is the one with the most misses. If it
 The fix for the biggest cause is then pre-registered on its own and judged once by the 3 % rate on the 23 held-out storms (32 % aim).
 
 The Sep 2023 Leominster case (SEP2023_LEOMINSTER.md, made earlier the same night with these same rules) is the worked example.
+
+## Amendment 1 (21 Dec 2026, ~04:00Z): rain-window check, dry-box split, decision rule
+
+Disclosure: the per-site files of 62 open storms landed at 03:34Z, and the read-only autopilot ran this script on them at 03:45Z
+(preview: "street" 218 of 306 misses). It also found the input fault below. The thread had not read the open-storm sites. The cause
+rules above do not change; this amendment adds an input check and fixes the decision rule before the 23 Dec decision.
+
+1. Input check. An open run is a rain-window fault when its box got less than half the District 3 median station total of its linked
+   rain event (flood_meta rain_total_max_mm < 0.5 x storms.csv rain_total_p50_in x 25.4). 19 of the 62 runs fail it (the window rule
+   t0 = first report - 12 h opened after the rain). Their storms are rerun under PREREG_OPEN1 Amendment 3 (same rule as Amendment 2).
+2. Three views, all reported: (a) all runs; (b) rain-OK runs only; (c) rain-OK runs plus the Amendment 3 reruns in place of the faulty ones.
+   The 7 Amendment 2 reruns (open_a2_v1) count as open runs.
+3. Dry-box split (descriptive, not a cause): a run is "box dry" when under 1 % of its segments have 0.10 m or more of water.
+   Misses in box-dry runs are counted apart: there, the top 3 % is ordered by near-zero depth, so the location rules say little.
+4. Decision rule. "street" is named the biggest cause only if it is the top cause in view (c) AND among misses outside box-dry runs.
+   Otherwise the biggest cause is "model short of water" (box-dry runs, plus "stream_low" and "small_stream" outside them), and the
+   fix to pre-register is the water-volume line (VOL1, then HAND v2). Cold-season storms whose rain fell as snow (LF_PHASE) stay as run.
+5. Open runs have no written-record file, so their score_v2.json is their audit score; the script reads it when score_v2_audit1.json is absent.
