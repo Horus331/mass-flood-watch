@@ -50784,6 +50784,65 @@
    "after": [
     "miss1_segpd_a2"
    ]
+  },
+  {
+   "id": "open3_runs",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/open_a3_v1.json",
+    "PIN": "8f9f3d2f04db187fb053a3e1dd48f3173cd1e89d"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-17%12"
+   }
+  },
+  {
+   "id": "open3_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_a3_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "open3_runs"
+   ]
+  },
+  {
+   "id": "miss1_segpd_a3",
+   "kind": "segpd_dump",
+   "env": {
+    "PLAN": "proto/turing/plans/open_a3_v1.json",
+    "SCORE_AUDIT": "1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "03:00:00"
+   },
+   "after": [
+    "open3_runs"
+   ]
+  },
+  {
+   "id": "miss1_collect_a3",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_a3_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "miss1_segpd_a3"
+   ]
   }
  ],
  "cancel": [
