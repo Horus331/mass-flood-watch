@@ -76105,10 +76105,10 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 3,
+    "tasks": 4,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:15:17"
+    "elapsed": "00:45:39"
    }
   },
   "fcd3_forecast_d3_2026122106_post": {
@@ -76164,10 +76164,10 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 17,
-    "done": 9,
+    "tasks": 20,
+    "done": 16,
     "failed": 0,
-    "elapsed": "00:29:56"
+    "elapsed": "00:37:35"
    }
   },
   "vol1s1_collect": {
@@ -76194,8 +76194,46 @@
     "failed": 0,
     "elapsed": "00:00:00"
    }
+  },
+  "vol1chk_runs": {
+   "status": "submitted",
+   "slurm_id": "2806497",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/vol1_check_v1.json",
+    "PIN": "3f572c1fc5be158c62705fa5005260b759959e82"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-11%6"
+   },
+   "after": [
+    "vol1s1_runs"
+   ],
+   "at": "2026-12-21T09:07:39Z",
+   "error": null
+  },
+  "vol1chk_collect": {
+   "status": "submitted",
+   "slurm_id": "2806498",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/vol1_check_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "vol1chk_runs"
+   ],
+   "at": "2026-12-21T09:07:39Z",
+   "error": null
   }
  },
- "updated": "2026-12-21T08:37:16Z",
+ "updated": "2026-12-21T09:07:39Z",
  "paused": false
 }
