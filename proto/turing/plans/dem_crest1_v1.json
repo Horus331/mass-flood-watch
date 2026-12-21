@@ -1,0 +1,79 @@
+{
+ "id": "dem_crest1_v1",
+ "about": "DEM_CREST1 (docs/proto/depth/PREREG_DEM_CREST1.md): Clinton box, no rain, start-water and dam arms",
+ "results_root": "dem_crest1_v1",
+ "dest": "docs/proto/depth/dem_crest1_v1",
+ "common": {
+  "RES": "20",
+  "LF_PARITY": "1",
+  "LF_LOSS": "cn",
+  "LF_CN_SCALE": "0.88",
+  "LF_INFIL_MMH": "2",
+  "LF_CN_AMC": "II",
+  "LF_QOUT": "1",
+  "LF_VOUT": "1",
+  "LF_NOTCH_FIX": "1",
+  "LF_CHAN_ENFORCE": "1",
+  "LF_PHASE": "1",
+  "PROTO_RES_CONSISTENT": "1",
+  "PROTO_RC_START_H": "rain"
+ },
+ "tasks": [
+  {
+   "name": "dc1_clinton_a",
+   "storm": "sep2023",
+   "arm": "a",
+   "role": "DEM_CREST1",
+   "env": {
+    "BOX": "175000,898000,195000,918000",
+    "HOURS": "48",
+    "STORM": "sep2023",
+    "LF_RAIN_SCALE": "0",
+    "LF_ALLOW_DRY": "1"
+   }
+  },
+  {
+   "name": "dc1_clinton_b",
+   "storm": "sep2023",
+   "arm": "b",
+   "role": "DEM_CREST1",
+   "env": {
+    "BOX": "175000,898000,195000,918000",
+    "HOURS": "48",
+    "STORM": "sep2023",
+    "LF_RAIN_SCALE": "0",
+    "LF_ALLOW_DRY": "1",
+    "LF_BASEFLOW": "0"
+   }
+  },
+  {
+   "name": "dc1_clinton_d",
+   "storm": "sep2023",
+   "arm": "d",
+   "role": "DEM_CREST1",
+   "env": {
+    "BOX": "175000,898000,195000,918000",
+    "HOURS": "48",
+    "STORM": "sep2023",
+    "LF_RAIN_SCALE": "0",
+    "LF_ALLOW_DRY": "1",
+    "LF_DAMS": "1"
+   }
+  },
+  {
+   "name": "dc1_clinton_e",
+   "storm": "sep2023",
+   "arm": "e",
+   "role": "DEM_CREST1",
+   "env": {
+    "BOX": "175000,898000,195000,918000",
+    "HOURS": "48",
+    "STORM": "sep2023",
+    "LF_RAIN_SCALE": "0",
+    "LF_ALLOW_DRY": "1",
+    "LF_BASEFLOW": "0",
+    "LF_DAMS": "1"
+   }
+  }
+ ]
+}
