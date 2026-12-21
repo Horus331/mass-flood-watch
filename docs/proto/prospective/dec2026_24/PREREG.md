@@ -106,3 +106,8 @@ rule changes, no setting changes, lists (a)-(d) unchanged.
 Operations note 20 (21 Dec ~19:00Z, before the upper-case arm runs): the arm's RAIN_SCALE now scales only the HRRR forecast hours on the
 District path; the 12 observed spin-up hours are kept as observed (w9_lisflood.py fix, PREREG_DEM_CREST2 Amendment 1). This matches the
 arm as written in Amendment 2 (m0's forecast rain x s); before the fix the spin-up rain would have been scaled too. No other change.
+
+Operations note 21 (21 Dec ~22:10Z, before the 22 Dec 12Z shadow runs): LF_BASEFLOW_WATER=0 (no channel start water on lake and
+reservoir cells) is live in the forecast and the District shadow runs (docs/proto/depth/DEM_CREST3_RESULT.md: all checks passed;
+on the 21 Dec 12Z member it removes the Ash Street, Clinton false closure and changes nothing else). So the shadow runs of the 24 Dec
+test run with it; the known-artifact fallback for Ash Street is no longer needed. Scoring rules and the frozen lists do not change.
