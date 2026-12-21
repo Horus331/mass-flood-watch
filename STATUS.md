@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-21T18:49:28Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-21T19:19:35Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2063,27 +2063,27 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fcd3_forecast_d3_2026122112_post | forecast_d3 | completed | 2807026 | 8 / 0 | 2026-12-21T14:17:47Z | 2026-12-21T16:48:21Z |  |
 | vol1chk_segpd | segpd_dump | completed | 2807027 | 1 / 0 | 2026-12-21T14:17:47Z | 2026-12-21T14:48:02Z |  |
 | vol1chk_collect2 | collect_scores | completed | 2807028 | 1 / 0 | 2026-12-21T14:17:47Z | 2026-12-21T14:48:02Z |  |
-| vol1s2_runs2 | run_inlets | deferred |  |  /  | 2026-12-21T18:49:28Z |  | long: 58 tasks queued, 58 more would pass 90: waiting |
+| vol1s2_runs2 | run_inlets | deferred |  |  /  | 2026-12-21T19:19:35Z |  | long: 58 tasks queued, 58 more would pass 90: waiting |
 | dc1_runs | run_inlets | completed | 2807189 | 4 / 0 | 2026-12-21T15:48:08Z | 2026-12-21T17:48:50Z |  |
 | dc1_segpd | segpd_dump | completed | 2807190 | 1 / 0 | 2026-12-21T15:48:08Z | 2026-12-21T17:48:50Z |  |
 | dc1_collect | collect_scores | completed | 2807191 | 1 / 0 | 2026-12-21T15:48:08Z | 2026-12-21T17:48:50Z |  |
 | dc2a_solve | forecast_d3 | completed | 2807487 | 1 / 0 | 2026-12-21T17:48:51Z | 2026-12-21T18:49:28Z |  |
 | dc2a_post | forecast_d3 | completed | 2807488 | 1 / 0 | 2026-12-21T17:48:51Z | 2026-12-21T18:49:28Z |  |
 | dc2a2_solve | forecast_d3 | completed | 2807489 | 1 / 0 | 2026-12-21T17:48:51Z | 2026-12-21T18:49:28Z |  |
-| dc2a2_post | forecast_d3 | running | 2807490 | 0 / 0 | 2026-12-21T17:48:51Z |  |  |
+| dc2a2_post | forecast_d3 | completed | 2807490 | 1 / 0 | 2026-12-21T17:48:51Z | 2026-12-21T19:19:34Z |  |
 | dc2b_solve | forecast_d3 | completed | 2807491 | 1 / 0 | 2026-12-21T17:48:51Z | 2026-12-21T18:49:28Z |  |
 | dc2b_post | forecast_d3 | completed | 2807492 | 1 / 0 | 2026-12-21T17:48:51Z | 2026-12-21T18:49:28Z |  |
 | dc2c_solve | forecast_d3 | completed | 2807493 | 1 / 0 | 2026-12-21T17:48:51Z | 2026-12-21T18:49:28Z |  |
-| dc2c_post | forecast_d3 | running | 2807494 | 0 / 0 | 2026-12-21T17:48:51Z |  |  |
+| dc2c_post | forecast_d3 | completed | 2807494 | 1 / 0 | 2026-12-21T17:48:51Z | 2026-12-21T19:19:34Z |  |
 | dc2d_solve | forecast_d3 | completed | 2807495 | 1 / 0 | 2026-12-21T17:48:51Z | 2026-12-21T18:49:28Z |  |
 | dc2d_post | forecast_d3 | completed | 2807496 | 1 / 0 | 2026-12-21T17:48:51Z | 2026-12-21T18:49:28Z |  |
-| dc2a3_solve | forecast_d3 | submitted | 2807622 |  /  | 2026-12-21T18:49:28Z |  |  |
-| dc2a3_post | forecast_d3 | submitted | 2807623 |  /  | 2026-12-21T18:49:28Z |  |  |
-| dc2b3_solve | forecast_d3 | submitted | 2807624 |  /  | 2026-12-21T18:49:28Z |  |  |
-| dc2b3_post | forecast_d3 | submitted | 2807625 |  /  | 2026-12-21T18:49:28Z |  |  |
-| dc2c3_solve | forecast_d3 | submitted | 2807626 |  /  | 2026-12-21T18:49:28Z |  |  |
-| dc2c3_post | forecast_d3 | submitted | 2807627 |  /  | 2026-12-21T18:49:28Z |  |  |
-| dc2d3_solve | forecast_d3 | submitted | 2807628 |  /  | 2026-12-21T18:49:28Z |  |  |
-| dc2d3_post | forecast_d3 | submitted | 2807629 |  /  | 2026-12-21T18:49:28Z |  |  |
-| dc2a4_solve | forecast_d3 | submitted | 2807630 |  /  | 2026-12-21T18:49:28Z |  |  |
-| dc2a4_post | forecast_d3 | submitted | 2807631 |  /  | 2026-12-21T18:49:28Z |  |  |
+| dc2a3_solve | forecast_d3 | running | 2807622 | 0 / 0 | 2026-12-21T18:49:28Z |  |  |
+| dc2a3_post | forecast_d3 | pending | 2807623 | 0 / 0 | 2026-12-21T18:49:28Z |  |  |
+| dc2b3_solve | forecast_d3 | running | 2807624 | 0 / 0 | 2026-12-21T18:49:28Z |  |  |
+| dc2b3_post | forecast_d3 | pending | 2807625 | 0 / 0 | 2026-12-21T18:49:28Z |  |  |
+| dc2c3_solve | forecast_d3 | running | 2807626 | 0 / 0 | 2026-12-21T18:49:28Z |  |  |
+| dc2c3_post | forecast_d3 | pending | 2807627 | 0 / 0 | 2026-12-21T18:49:28Z |  |  |
+| dc2d3_solve | forecast_d3 | running | 2807628 | 0 / 0 | 2026-12-21T18:49:28Z |  |  |
+| dc2d3_post | forecast_d3 | pending | 2807629 | 0 / 0 | 2026-12-21T18:49:28Z |  |  |
+| dc2a4_solve | forecast_d3 | running | 2807630 | 0 / 0 | 2026-12-21T18:49:28Z |  |  |
+| dc2a4_post | forecast_d3 | pending | 2807631 | 0 / 0 | 2026-12-21T18:49:28Z |  |  |
