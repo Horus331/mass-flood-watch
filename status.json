@@ -76349,7 +76349,7 @@
     "tasks": 11,
     "done": 0,
     "failed": 0,
-    "elapsed": "06:02:12"
+    "elapsed": "06:32:20"
    }
   },
   "fcd3_forecast_d3_2026122112": {
@@ -76470,8 +76470,8 @@
   "vol1s2_runs2": {
    "status": "deferred",
    "kind": "run_inlets",
-   "at": "2026-12-21T21:50:39Z",
-   "tries": 13,
+   "at": "2026-12-21T22:20:47Z",
+   "tries": 14,
    "error": "long: 58 tasks queued, 58 more would pass 90: waiting"
   },
   "dc1_runs": {
@@ -77256,7 +77256,7 @@
    "finished": "2026-12-21T20:19:52Z"
   },
   "fcd3_forecast_d3_2026122118": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2807776",
    "kind": "forecast_d3",
    "env": {
@@ -77279,12 +77279,13 @@
    "at": "2026-12-21T19:49:56Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 8,
-    "done": 5,
+    "done": 8,
     "failed": 0,
     "elapsed": "00:56:13"
-   }
+   },
+   "finished": "2026-12-21T22:20:47Z"
   },
   "fcd3_forecast_d3_2026122118_post": {
    "status": "running",
@@ -77312,10 +77313,10 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 5,
-    "done": 0,
+    "tasks": 8,
+    "done": 5,
     "failed": 0,
-    "elapsed": "00:14:01"
+    "elapsed": "00:34:49"
    }
   },
   "dc3e3_solve": {
@@ -77353,7 +77354,7 @@
    "finished": "2026-12-21T21:50:39Z"
   },
   "dc3e3_post": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2808266",
    "kind": "forecast_d3",
    "env": {
@@ -77380,12 +77381,13 @@
    "at": "2026-12-21T20:50:04Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:14:01"
-   }
+    "elapsed": "00:22:33"
+   },
+   "finished": "2026-12-21T22:20:47Z"
   },
   "dc3s_runs": {
    "status": "completed",
@@ -77492,6 +77494,6 @@
    "finished": "2026-12-21T21:50:39Z"
   }
  },
- "updated": "2026-12-21T21:50:39Z",
+ "updated": "2026-12-21T22:20:47Z",
  "paused": false
 }
