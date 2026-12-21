@@ -51032,6 +51032,49 @@
    "after": [
     "vol1chk_segpd"
    ]
+  },
+  {
+   "id": "dc1_runs",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/dem_crest1_v1.json",
+    "PIN": "f7cdb750073a5c8f91285f48b61e70733ef0fcd2"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "06:00:00",
+    "mem": "64G",
+    "array": "0-3%4"
+   }
+  },
+  {
+   "id": "dc1_segpd",
+   "kind": "segpd_dump",
+   "env": {
+    "PLAN": "proto/turing/plans/dem_crest1_v1.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "dc1_runs"
+   ]
+  },
+  {
+   "id": "dc1_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/dem_crest1_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "dc1_segpd"
+   ]
   }
  ],
  "cancel": [
