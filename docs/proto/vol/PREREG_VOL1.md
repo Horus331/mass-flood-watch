@@ -77,3 +77,14 @@ rain check, Amendment 3 reruns that pass it), same commit, plan proto/turing/pla
 New site hits per extra flagged road for C vs A on the open storms (sum of extra 3 % site hits / sum of extra flagged roads). On the four
 dry beds C added 45 flagged roads and no new 3 % hit, so if the extra water mostly lands away from report sites, the fault is where the
 water goes (HAND v2, routing) more than how much; HAND v2 would then move ahead of CAL1. Descriptive only, not a pass/fail.
+
+## Amendment 3 (21 Dec ~13:00Z, before any step 2 result): gauges reported, and the step 2 interval
+
+Disclosure: the step 1 gauge rises (score.json, already collected) were read while writing this. Descriptive only; no rule changes.
+- VOL1_GAUGES.md / .png: USGS rise at every gauge in the five beds, arms A-D. Mean absolute rise error: A 0.62 m, B 0.40, C 0.40, D 0.37
+  (bias A -0.60, C -0.31). C is worse than A on sep2023 (0.21 vs 0.10 m; Fitchburg 1.33 vs observed 1.00, Leominster 2.84 vs 2.92) and
+  better on ev20170712, ev20221222 and ev20231218 (1.07 observed: A 0.47, C 1.01).
+- The step 2 report states the bootstrap interval (over storms) of C minus A on the 3 % site rate next to the pick, so a pick inside
+  the noise is plain to see. The pick rule itself is unchanged.
+- LF_CN_SCALE 0.88 was fitted on one storm (sep2023, two Nashua gauges) with Ia 0.2 and 2 mm/h on (docs/proto/parity/BASELINE.md
+  section 1). C keeps x 0.88, so the scale is a third loss tuned to offset the old chain; CAL1 Amendment 1 handles this.

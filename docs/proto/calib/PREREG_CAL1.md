@@ -43,3 +43,12 @@ Everything else as deployed, with LF_LOSS=ga. Roughness is included because the 
 ## Order
 
 After the two Thursday-critical items (SPINUP_D3, the 24 Dec test). Shadow runs keep priority over CAL1 jobs from 22 Dec 12Z.
+
+## Amendment 1 (21 Dec 2026, before any CAL1 run): the loss family follows VOL1; corrected storm windows
+
+1. If VOL1 adopts arm C (CN, Ia 0.05, no 2 mm/h), CAL1 tunes the CN family instead of Green-Ampt: LF_CN_SCALE 0.85 - 1.00 (fitted
+   at 0.88 on one storm under the old loss chain, docs/proto/parity/BASELINE.md), LF_N_CHAN, LF_N_FP and RULE_P as above; LF_LOSS=cn,
+   LF_CN_IA=0.05, LF_INFIL_MMH=0. If VOL1 adopts nothing, CAL1 runs as written (Green-Ampt).
+2. Tuning storms use the corrected windows: the open runs of MISS1 view (c) (rain-OK first runs, PREREG_OPEN1 Amendment 2 and 3 reruns
+   that pass the rain check). Storms whose rain fell as snow, or whose rerun is still rain-short, are left out of tuning.
+3. The rest stands: ranges for roughness and RULE_P, the 2x red-line constraint, one test on the 23 held-out storms under MEASURE.md.

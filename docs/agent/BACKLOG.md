@@ -18,6 +18,9 @@ In progress (3):
 Note (21 Dec): the DCIA "no" (docs/proto/urban/DCIA.md) and the ROADMAP section 4 line on loss variants were tested with the 2 mm/h
 soak-in still on every cell and only on flash storms, so they are retested inside VOL1 (docs/proto/vol/PREREG_VOL1.md), not cited as settled.
 B0 (INFIL 0 alone, 1 Nov) gave 22.4 % on the held-out storms and is not retested.
+21 Dec ~13:00Z: MISS1 decided (short of water, 65 vs 204). VOL1 step 1: only arm C (Ia 0.05, no 2 mm/h) passes (B, D 32 of 86 on
+sep2023 vs 33 needed); gauges improve on 3 of 4 gauged beds (mean miss 0.62 -> 0.40 m). Step 2 (A and C on 58 open runs) on Turing.
+CAL1 Amendment 1: loss family follows VOL1 (CN scale 0.85-1.00 tuned if C is adopted); tuning on corrected windows only.
 Done 21 Dec (later): MISS1 provisional verdict "model short of water" (Amendment 2; 18 reruns pending, decision 23 Dec). VOL1 step 0:
 median 3 % of rain left for the solver in dry storms (curve number then 2 mm/h); next: pre-register VOL1 (test beds sep2023, ev20170712,
 ev20221222, ev20230702, ev20231218; budget closure vs MRMS within 10 %; does dropping the double loss move the wet threshold from about

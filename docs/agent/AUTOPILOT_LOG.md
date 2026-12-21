@@ -360,3 +360,18 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
   SeeClickFix "flood" tag leaks non-drainage categories (53 of 137); site ground line uses only 5-day rain; scorer gap on one aug2026
   site (check queued); ARIPS (MoDOT/FHWA 2026) noted as the closest DOT analogue.
 - **Work rules agreed 20 Dec:** this log is saved at least daily; BACKLOG.md keeps one ranked queue with at most 3 items in progress.
+
+## 21 Dec 2026, 00:45Z to 12:45Z (condensed by the thread, ~13:00Z; one block)
+
+- 00:45Z-02:45Z: forecast and feed checks quiet; Ash Street, Clinton (segments 25330-25331) again "likely closed" in the shadow run at
+  0.78 m with 8 mm of rain: likely a Wachusett dike leak in the 20 m terrain (DEM_CREST1 before 22 Dec 12Z; reported as a known artifact
+  in the 24 Dec score). SeeClickFix "flood" tag: 935 of 3,549 rows are real flood or washout types (tiers A/B/C in Amendment 2 of the
+  24 Dec PREREG). HWM2010's 1.2 m low result came from runs with no river inflow (corrected in BACKLOG and CHANGELOG).
+- 03:45Z: found that 25 of 62 open runs got under half the catalogue rain (window opened after the rain) -> thread: OPEN1 Amendment 3.
+- 04:45Z: 6 Amendment 3 storms dropped by an unstated 48 h rule -> thread: OPEN1 Amendment 4 (short blocks).
+- 05:45Z, 06:45Z: MISS1 rule gap (street never weighed against "short of water"); street misses rest on 2 dev storms and other_damage
+  reports -> thread: MISS1 Amendment 2.
+- 07:45Z: the DCIA "no" was tested with 2 mm/h still on -> retested inside VOL1; VOL1 arms B-D.
+- 08:45Z: all 18 reruns in; MISS1 short of water 65 vs 204; all reruns box-dry; 6 snow storms rain-short (LF_PHASE, correct).
+- 09:45Z, 11:45Z: VOL1 step 1 landed; only C passes (check 2 by one site for B and D); post-hoc check beds queued.
+- 12:45Z: LF_CN_SCALE 0.88 was fitted under the old loss chain -> CAL1 Amendment 1; step 2 report gets the C - A interval.
