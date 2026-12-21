@@ -43,9 +43,14 @@ def main():
         meta = json.load(open(os.path.join(os.path.dirname(runs['a']), 'flood_meta.json'))); x0, y0, x1, y1 = meta['box']
         inbox = [s for s in box_segs if x0 <= F[s][2] < x1 and y0 <= F[s][3] < y1]
         H = [F[s][0] for s in inbox]; H_nz = [h for h in H if h > 0]; A_ = [F[s][1] for s in inbox]
-        sites = {}
-        for k, v in m0['matches'].items():
-            if v: sites[k] = v
+        # one site = the score_v2 site cluster (PREREG); its segments = all matched segments of its labels; hit flag from the control's 3 % mask
+        a1 = os.path.join(os.path.dirname(runs['a']), 'score_v2_audit1.json'); sc = json.load(open(a1 if os.path.exists(a1) else os.path.join(os.path.dirname(runs['a']), 'score_v2.json')))
+        bx = sc['domains']['box']; hits = bx['shares']['0.03']['_hits']; ids = {}
+        for k in m0['matches']: ids.setdefault(k.split(':', 1)[1], []).append(k)
+        sites, hitA = {}, {}
+        for j, st in enumerate(bx['sites']):
+            segs = sorted({g for comp in st['id'].split('+') for k in ids.get(comp, []) for g in m0['matches'][k]})
+            if segs: sites[st['id']] = segs; hitA[st['id']] = bool(hits[j] >= 0.5)
         need = sorted({g for v in sites.values() for g in v} | {g for a in ARMS for g, d in zip(SG[a]['segment'], SG[a]['depth']) if d >= 0.10})
         P = seg_points(need)
         for a in ARMS:
@@ -55,7 +60,7 @@ def main():
                 xy = np.vstack([P[g] for g in segs])
                 dist = float(WT.query(xy)[0].min()) if WT is not None else None
                 h = min(F.get(g, (np.nan,) * 4)[0] for g in segs); ar = max(F.get(g, (np.nan,) * 4)[1] for g in segs)
-                out.append(dict(bed=bed, arm=a, label=k, dist_to_wet_m=None if dist is None else round(dist), hand_m=h, area_km2=ar,
+                out.append(dict(bed=bed, arm=a, site=k, caught_by_control=hitA[k], dist_to_wet_m=None if dist is None else round(dist), hand_m=h, area_km2=ar,
                                 hand_pct_all=pct(h, H), hand_pct_nonzero=pct(h, H_nz) if h > 0 else None, area_pct=pct(ar, A_),
                                 on_stream=bool(ST.query(xy)[0].min() <= 30), hand0=bool(h == 0)))
     S = {}
@@ -63,21 +68,32 @@ def main():
         R_ = [r for r in out if r['arm'] == a and r['dist_to_wet_m'] is not None]
         S[a] = dict(n=len(R_), median_dist_m=float(np.median([r['dist_to_wet_m'] for r in R_])) if R_ else None,
                     within_100m=sum(r['dist_to_wet_m'] <= 100 for r in R_), over_200m=sum(r['dist_to_wet_m'] > 200 for r in R_))
+    # added after a first look at label-level numbers (21 Dec ~14:10Z): per bed, and sites the control missed; descriptive, reading unchanged
+    PB = {}
+    for b in sorted({r['bed'] for r in out}):
+        for a in ARMS:
+            R_ = [r for r in out if r['bed'] == b and r['arm'] == a and not r['caught_by_control'] and r['dist_to_wet_m'] is not None]
+            PB[f'{b}:{a}'] = dict(missed_sites=len(R_), median_dist_m=float(np.median([r['dist_to_wet_m'] for r in R_])) if R_ else None,
+                                  within_100m=sum(r['dist_to_wet_m'] <= 100 for r in R_))
     A0 = [r for r in out if r['arm'] == 'a']
     hp = [r['hand_pct_nonzero'] for r in A0 if r['hand_pct_nonzero'] is not None]
     res = dict(made_by='proto/vol/sitedist1.py', prereg='docs/proto/vol/PREREG_SITEDIST1.md', beds_missing=missing, by_arm=S,
                site_hand_pct_nonzero_median=float(np.median(hp)) if hp else None, sites_hand0=sum(r['hand0'] for r in A0),
-               sites_on_stream=sum(r['on_stream'] for r in A0), n_sites=len(A0), rows=out)
+               sites_on_stream=sum(r['on_stream'] for r in A0), n_sites=len(A0), per_bed_missed=PB, rows=out)
     far = all(S[a]['median_dist_m'] is not None and S[a]['median_dist_m'] > 200 for a in ARMS) and (res['site_hand_pct_nonzero_median'] or 0) > 50
     near = S['c']['n'] and S['c']['within_100m'] > S['c']['n'] / 2
     res['reading'] = 'where the water goes' if far else 'threshold or ranking' if near else 'mixed'
     json.dump(res, open(os.path.join(OUT, 'SITEDIST1.json'), 'w'), indent=1)
     L = ['# SITEDIST1: distance from report sites to wet roads (descriptive; PREREG_SITEDIST1.md)', '',
          f"Reading (rule written first): **{res['reading']}**. Beds not in yet: {missing or 'none'}.", '',
-         '| arm | label points | median distance to a road with 0.10 m+ (m) | within 100 m | over 200 m |', '|---|---|---|---|---|']
+         '| arm | sites | median distance to a road with 0.10 m+ (m) | within 100 m | over 200 m |', '|---|---|---|---|---|']
     L += [f"| {a.upper()} | {S[a]['n']} | {S[a]['median_dist_m']} | {S[a]['within_100m']} | {S[a]['over_200m']} |" for a in ARMS]
     L += ['', f"Site HAND as a percentile of the box's roads, leaving out HAND 0: median {res['site_hand_pct_nonzero_median']}. "
-          f"Label points with HAND 0 (stream-mask flaw or truly on a stream): {res['sites_hand0']} of {res['n_sites']}; within 30 m of a mapped stream: {res['sites_on_stream']}."]
+          f"Sites with HAND 0 (stream-mask flaw or truly on a stream): {res['sites_hand0']} of {res['n_sites']}; within 30 m of a mapped stream: {res['sites_on_stream']}."]
+    L += ['', '## Per bed, sites the control missed at 3 % (added after a first look; descriptive)', '',
+          '| bed | missed sites | ' + ' | '.join(f'{a.upper()} median m / within 100 m' for a in ARMS) + ' |', '|---' * 6 + '|']
+    for b in sorted({r['bed'] for r in out}):
+        L.append(f"| {b} | {PB[b + ':a']['missed_sites']} | " + ' | '.join(f"{PB[b + ':' + a]['median_dist_m']} / {PB[b + ':' + a]['within_100m']}" for a in ARMS) + ' |')
     open(os.path.join(OUT, 'SITEDIST1.md'), 'w').write('\n'.join(L) + '\n')
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
     fig, ax = plt.subplots(figsize=(10, 5)); col = dict(a='#9e9e9e', b='#1f77b4', c='#2ca02c', d='#d62728')
