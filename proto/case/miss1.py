@@ -83,7 +83,7 @@ def main():
     views = dict(all=runs, rain_ok=[r for r in runs if not r['rain_fault']],
                  rain_ok_plus_reruns=[r for r in runs if not r['rain_fault']] + [rr[r['base_storm']] for r in runs if r['rain_fault'] and r['base_storm'] in rr
                                                                                   and not rr[r['base_storm']]['rain_fault']],
-                 reruns_rain_still_short=[x for x in reruns if x['rain_fault']])      # OPEN1 Amendment 4 input check: counted apart
+                 reruns_rain_still_short=[x for x in reruns if x['rain_fault']] + [r for r in runs if r['rain_fault'] and r['storm'].endswith('w2')])      # OPEN1 Amendment 4 input check: counted apart
     def tally(R):
         M = [s for r in R for s in r['sites'] if not s['hit']]; W = [s for s in M if not s['box_dry']]
         return dict(runs=len(R), sites=sum(len(r['sites']) for r in R), missed=len(M), counts={w: sum(s['why'] == w for s in M) for w in causes},
@@ -91,7 +91,9 @@ def main():
     V = {k: tally(R) for k, R in views.items()}
     vc = V['rain_ok_plus_reruns']; top_c = max(vc['counts'], key=vc['counts'].get); top_w = max(vc['outside_box_dry'], key=vc['outside_box_dry'].get)
     verdict = 'street' if (top_c == 'street' and top_w == 'street') else 'short_of_water'
-    pending = sum(1 for r in runs if r['rain_fault'] and r['base_storm'] not in rr)
+    A3W = os.path.join(ROOT, 'docs/proto/events_open/a3_windows_actions.json')
+    dropped = {k for k, v in (json.load(open(A3W))['storms'].items() if os.path.exists(A3W) else []) if v.get('status') == 'dropped'}
+    pending = sum(1 for r in runs if r['rain_fault'] and r['base_storm'] not in rr and not r['storm'].endswith('w2') and r['base_storm'] not in dropped)
     sites = [s for r in runs for s in r['sites']]; miss = [s for s in sites if not s['hit']]
     cnt = {w: sum(s['why'] == w for s in miss) for w in causes}
     rng = np.random.default_rng(0); st = sorted({s['storm'] for s in miss}); boot = {w: [] for w in causes}

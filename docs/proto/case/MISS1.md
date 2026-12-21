@@ -12,14 +12,14 @@ Pre-registration: PREREG_MISS1.md. 70 storm runs, 392 sites, 70 caught at 3 %, 3
 | dry in the model; a larger stream is next to the site, but the model kept it in its banks | 30 | 9% (6%-14%) | 11 |
 | dry in the model; no stream or culvert nearby, so street drainage (pipes, catch basins) is the likely cause, and the model has no pipes | 232 | 73% (60%-85%) | 19 |
 
-## Amendment 1 views (decision rule): verdict **street** (provisional: 21 Amendment 3 reruns not in yet)
+## Amendment 1 views (decision rule): verdict **street** (provisional: 18 Amendment 3 reruns not in yet)
 
 | view | runs | sites | missed | ranked | beside | small_stream | stream_low | street | misses in box-dry runs | street outside box-dry |
 |---|---|---|---|---|---|---|---|---|---|---|
 | all | 70 | 392 | 322 | 20 | 3 | 37 | 30 | 232 | 201 | 65 |
 | rain_ok | 49 | 331 | 264 | 20 | 3 | 34 | 22 | 185 | 143 | 65 |
 | rain_ok_plus_reruns | 49 | 331 | 264 | 20 | 3 | 34 | 22 | 185 | 143 | 65 |
-| reruns_rain_still_short | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reruns_rain_still_short | 2 | 4 | 4 | 0 | 0 | 0 | 1 | 3 | 4 | 0 |
 
 | storm | sites | caught | ranked | beside | small_stream | stream_low | street |
 |---|---|---|---|---|---|---|---|
