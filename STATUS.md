@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-21T13:08:37Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-21T13:47:38Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2053,9 +2053,9 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fcd3_forecast_d3_2026122106_post | forecast_d3 | completed | 2806289 | 8 / 0 | 2026-12-21T08:07:04Z | 2026-12-21T10:38:00Z |  |
 | vol1s1_runs | run_inlets | completed | 2806290 | 20 / 0 | 2026-12-21T08:07:04Z | 2026-12-21T09:37:45Z |  |
 | vol1s1_collect | collect_scores | completed | 2806291 | 1 / 0 | 2026-12-21T08:07:04Z | 2026-12-21T09:37:45Z |  |
-| vol1chk_runs | run_inlets | running | 2806497 | 10 / 0 | 2026-12-21T09:07:39Z |  |  |
-| vol1chk_collect | collect_scores | pending | 2806498 | 0 / 0 | 2026-12-21T09:07:39Z |  |  |
+| vol1chk_runs | run_inlets | completed | 2806497 | 12 / 0 | 2026-12-21T09:07:39Z | 2026-12-21T13:47:38Z |  |
+| vol1chk_collect | collect_scores | completed | 2806498 | 1 / 0 | 2026-12-21T09:07:39Z | 2026-12-21T13:47:38Z |  |
 | vol1s1_relabel | relabel_plan | completed | 2806572 | 1 / 0 | 2026-12-21T10:07:44Z | 2026-12-21T10:38:00Z |  |
 | vol1s1_segpd | segpd_dump | completed | 2806573 | 1 / 0 | 2026-12-21T10:07:44Z | 2026-12-21T10:38:00Z |  |
 | vol1s1_collect2 | collect_scores | completed | 2806574 | 1 / 0 | 2026-12-21T10:07:44Z | 2026-12-21T10:38:00Z |  |
-| vol1s2_runs | run_inlets | deferred |  |  /  | 2026-12-21T13:08:37Z |  | long: 2 tasks queued, 116 more would pass 90: waiting |
+| vol1s2_runs | run_inlets | deferred |  |  /  | 2026-12-21T13:47:38Z |  | long: 0 tasks queued, 116 more would pass 90: waiting |

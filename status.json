@@ -76200,7 +76200,7 @@
    "finished": "2026-12-21T09:37:45Z"
   },
   "vol1chk_runs": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2806497",
    "kind": "run_inlets",
    "env": {
@@ -76219,15 +76219,16 @@
    "at": "2026-12-21T09:07:39Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 12,
-    "done": 10,
+    "done": 12,
     "failed": 0,
     "elapsed": "00:51:50"
-   }
+   },
+   "finished": "2026-12-21T13:47:38Z"
   },
   "vol1chk_collect": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2806498",
    "kind": "collect_scores",
    "env": {
@@ -76244,12 +76245,13 @@
    "at": "2026-12-21T09:07:39Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:00:14"
+   },
+   "finished": "2026-12-21T13:47:38Z"
   },
   "vol1s1_relabel": {
    "status": "completed",
@@ -76328,11 +76330,11 @@
   "vol1s2_runs": {
    "status": "deferred",
    "kind": "run_inlets",
-   "at": "2026-12-21T13:08:37Z",
-   "tries": 3,
-   "error": "long: 2 tasks queued, 116 more would pass 90: waiting"
+   "at": "2026-12-21T13:47:38Z",
+   "tries": 4,
+   "error": "long: 0 tasks queued, 116 more would pass 90: waiting"
   }
  },
- "updated": "2026-12-21T13:08:37Z",
+ "updated": "2026-12-21T13:47:38Z",
  "paused": false
 }
