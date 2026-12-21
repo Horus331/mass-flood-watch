@@ -76081,7 +76081,7 @@
    "finished": "2026-12-21T08:07:04Z"
   },
   "fcd3_forecast_d3_2026122106": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2806288",
    "kind": "forecast_d3",
    "env": {
@@ -76104,12 +76104,13 @@
    "at": "2026-12-21T08:07:04Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 8,
-    "done": 3,
+    "done": 8,
     "failed": 0,
-    "elapsed": "00:48:11"
-   }
+    "elapsed": "00:49:22"
+   },
+   "finished": "2026-12-21T10:07:44Z"
   },
   "fcd3_forecast_d3_2026122106_post": {
    "status": "running",
@@ -76137,10 +76138,10 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 4,
-    "done": 0,
+    "tasks": 8,
+    "done": 3,
     "failed": 0,
-    "elapsed": "00:22:49"
+    "elapsed": "00:33:08"
    }
   },
   "vol1s1_runs": {
@@ -76218,10 +76219,10 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 7,
-    "done": 0,
+    "tasks": 11,
+    "done": 5,
     "failed": 0,
-    "elapsed": "00:16:47"
+    "elapsed": "00:46:46"
    }
   },
   "vol1chk_collect": {
@@ -76248,8 +76249,58 @@
     "failed": 0,
     "elapsed": "00:00:00"
    }
+  },
+  "vol1s1_relabel": {
+   "status": "submitted",
+   "slurm_id": "2806572",
+   "kind": "relabel_plan",
+   "env": {
+    "PLAN": "proto/turing/plans/vol1_v1.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00"
+   },
+   "after": [],
+   "at": "2026-12-21T10:07:44Z",
+   "error": null
+  },
+  "vol1s1_segpd": {
+   "status": "submitted",
+   "slurm_id": "2806573",
+   "kind": "segpd_dump",
+   "env": {
+    "PLAN": "proto/turing/plans/vol1_v1.json",
+    "SCORE_AUDIT": "1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "03:00:00"
+   },
+   "after": [],
+   "at": "2026-12-21T10:07:44Z",
+   "error": null
+  },
+  "vol1s1_collect2": {
+   "status": "submitted",
+   "slurm_id": "2806574",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/vol1_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "vol1s1_relabel",
+    "vol1s1_segpd"
+   ],
+   "at": "2026-12-21T10:07:44Z",
+   "error": null
   }
  },
- "updated": "2026-12-21T09:37:45Z",
+ "updated": "2026-12-21T10:07:44Z",
  "paused": false
 }

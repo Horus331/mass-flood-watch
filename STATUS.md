@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-21T09:37:45Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-21T10:07:44Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2049,9 +2049,12 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | a3w_collect | collect_scores | completed | 2806018 | 1 / 0 | 2026-12-21T05:05:16Z | 2026-12-21T08:07:04Z |  |
 | miss1_segpd_a3 | segpd_dump | completed | 2806019 | 1 / 0 | 2026-12-21T05:05:16Z | 2026-12-21T08:07:04Z |  |
 | miss1_collect_a3 | collect_scores | completed | 2806020 | 1 / 0 | 2026-12-21T05:05:16Z | 2026-12-21T08:07:04Z |  |
-| fcd3_forecast_d3_2026122106 | forecast_d3 | running | 2806288 | 3 / 0 | 2026-12-21T08:07:04Z |  |  |
-| fcd3_forecast_d3_2026122106_post | forecast_d3 | running | 2806289 | 0 / 0 | 2026-12-21T08:07:04Z |  |  |
+| fcd3_forecast_d3_2026122106 | forecast_d3 | completed | 2806288 | 8 / 0 | 2026-12-21T08:07:04Z | 2026-12-21T10:07:44Z |  |
+| fcd3_forecast_d3_2026122106_post | forecast_d3 | running | 2806289 | 3 / 0 | 2026-12-21T08:07:04Z |  |  |
 | vol1s1_runs | run_inlets | completed | 2806290 | 20 / 0 | 2026-12-21T08:07:04Z | 2026-12-21T09:37:45Z |  |
 | vol1s1_collect | collect_scores | completed | 2806291 | 1 / 0 | 2026-12-21T08:07:04Z | 2026-12-21T09:37:45Z |  |
-| vol1chk_runs | run_inlets | running | 2806497 | 0 / 0 | 2026-12-21T09:07:39Z |  |  |
+| vol1chk_runs | run_inlets | running | 2806497 | 5 / 0 | 2026-12-21T09:07:39Z |  |  |
 | vol1chk_collect | collect_scores | pending | 2806498 | 0 / 0 | 2026-12-21T09:07:39Z |  |  |
+| vol1s1_relabel | relabel_plan | submitted | 2806572 |  /  | 2026-12-21T10:07:44Z |  |  |
+| vol1s1_segpd | segpd_dump | submitted | 2806573 |  /  | 2026-12-21T10:07:44Z |  |  |
+| vol1s1_collect2 | collect_scores | submitted | 2806574 |  /  | 2026-12-21T10:07:44Z |  |  |
