@@ -76330,12 +76330,12 @@
   "vol1s2_runs": {
    "status": "deferred",
    "kind": "run_inlets",
-   "at": "2026-12-21T14:17:47Z",
-   "tries": 5,
+   "at": "2026-12-21T14:48:02Z",
+   "tries": 6,
    "error": "long: 0 tasks queued, 116 more would pass 90: waiting"
   },
   "fcd3_forecast_d3_2026122112": {
-   "status": "submitted",
+   "status": "running",
    "slurm_id": "2807025",
    "kind": "forecast_d3",
    "env": {
@@ -76356,10 +76356,17 @@
    },
    "after": [],
    "at": "2026-12-21T14:17:47Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 6,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:29:56"
+   }
   },
   "fcd3_forecast_d3_2026122112_post": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2807026",
    "kind": "forecast_d3",
    "env": {
@@ -76381,10 +76388,17 @@
     "fcd3_forecast_d3_2026122112"
    ],
    "at": "2026-12-21T14:17:47Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   },
   "vol1chk_segpd": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2807027",
    "kind": "segpd_dump",
    "env": {
@@ -76397,10 +76411,18 @@
    },
    "after": [],
    "at": "2026-12-21T14:17:47Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:39"
+   },
+   "finished": "2026-12-21T14:48:02Z"
   },
   "vol1chk_collect2": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2807028",
    "kind": "collect_scores",
    "env": {
@@ -76415,9 +76437,17 @@
     "vol1chk_segpd"
    ],
    "at": "2026-12-21T14:17:47Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:08"
+   },
+   "finished": "2026-12-21T14:48:02Z"
   }
  },
- "updated": "2026-12-21T14:17:47Z",
+ "updated": "2026-12-21T14:48:02Z",
  "paused": false
 }
