@@ -16,6 +16,7 @@ SHARE = 0.03
 NEAR_WET = 0.30          # water this deep within 60 m of the report but not on the matched road
 WET = 0.10               # water on the matched road counted as "the model had water there"
 STREAM_M, CULV_M = 150.0, 100.0
+V = dict(arterial=0.7, highway=0.4)   # static H x V x C vulnerability (proto/bench_v3.features)
 SMALL_KM2 = 10.0         # DEPTH1: under ~10-100 km2 the model barely rises at the gauges
 
 
@@ -23,10 +24,10 @@ def rank_key(p, d):
     return np.round(np.asarray(p, float), 3) * 1e4 + np.clip(np.asarray(d, float), 0, 9.99) / 10.0
 
 
-def load_labels(box):
+def load_labels(box, storm='sep2023'):
     from pyproj import Transformer
     tr = Transformer.from_crs(4326, 26986, always_xy=True); x0, y0, x1, y1 = box; L = {}
-    files = sorted(glob.glob(os.path.join(ROOT, 'proto/data/labels_sep2023_*.csv'))) + [os.path.join(ROOT, 'proto/data/audit_sep2023.csv')]
+    files = sorted(glob.glob(os.path.join(ROOT, f'proto/data/labels_{storm}_*.csv'))) + sorted(glob.glob(os.path.join(ROOT, f'proto/data/audit_{storm}.csv')))
     for f in files:
         for r in csv.DictReader(open(f)):
             try: lon, lat = float(r['lon']), float(r['lat'])
@@ -80,7 +81,7 @@ def why(s):
     if s['best_depth_m'] >= WET: return 'ranked'
     if s['near_depth_m'] >= NEAR_WET: return 'beside'
     small = s['stream_m'] is not None and s['stream_m'] <= STREAM_M and (s['stream_km2'] or 0) < SMALL_KM2
-    if small or (s['culvert_m'] is not None and s['culvert_m'] <= CULV_M) or set(s['types']) & {'culvert_failure', 'washout'}: return 'small_stream'
+    if small or (s['culvert_m'] is not None and s['culvert_m'] <= CULV_M) or set(s['types']) & {'culvert_failure', 'washout', 'bridge_damage'}: return 'small_stream'
     if s['stream_m'] is not None and s['stream_m'] <= STREAM_M: return 'stream_low'
     return 'street'
 

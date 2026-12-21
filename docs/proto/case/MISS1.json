@@ -1,0 +1,2780 @@
+{
+ "made_by": "proto/case/miss1.py",
+ "prereg": "docs/proto/case/PREREG_MISS1.md",
+ "n_runs": 2,
+ "n_sites": 141,
+ "caught": 44,
+ "missed": 97,
+ "counts": {
+  "ranked": 20,
+  "beside": 3,
+  "small_stream": 18,
+  "stream_low": 9,
+  "street": 47
+ },
+ "share_ci": {
+  "ranked": [
+   0.136,
+   0.206,
+   0.264
+  ],
+  "beside": [
+   0.0,
+   0.031,
+   0.057
+  ],
+  "small_stream": [
+   0.0,
+   0.186,
+   0.34
+  ],
+  "stream_low": [
+   0.019,
+   0.093,
+   0.182
+  ],
+  "street": [
+   0.321,
+   0.485,
+   0.682
+  ]
+ },
+ "biggest": "street",
+ "static_catches_model_miss": 17,
+ "static_catches_by_cause": {
+  "ranked": 4,
+  "beside": 1,
+  "small_stream": 0,
+  "stream_low": 4,
+  "street": 8
+ },
+ "per_storm": [
+  {
+   "storm": "sep2023",
+   "sites": 86,
+   "caught": 33,
+   "ranked": 14,
+   "beside": 3,
+   "small_stream": 18,
+   "stream_low": 1,
+   "street": 17
+  },
+  {
+   "storm": "aug2021",
+   "sites": 55,
+   "caught": 11,
+   "ranked": 6,
+   "beside": 0,
+   "small_stream": 0,
+   "stream_low": 8,
+   "street": 30
+  }
+ ],
+ "sites": [
+  {
+   "storm": "sep2023",
+   "site": "D008+L001+L053",
+   "hit": true,
+   "types": [
+    "culvert_failure",
+    "flooded",
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 7,
+   "best_depth_m": 1.13,
+   "near_depth_m": 1.13,
+   "stream_m": 28.0,
+   "stream_km2": 6.6,
+   "culvert_m": 18.0,
+   "static_caught": false,
+   "why": "caught"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L003",
+   "hit": false,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 183,
+   "best_depth_m": 0.16,
+   "near_depth_m": 0.16,
+   "stream_m": 348.0,
+   "stream_km2": 28.3,
+   "culvert_m": 518.0,
+   "static_caught": true,
+   "why": "ranked"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L004",
+   "hit": true,
+   "types": [
+    "impassable"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 32,
+   "best_depth_m": 0.56,
+   "near_depth_m": 0.56,
+   "stream_m": 403.0,
+   "stream_km2": 4.4,
+   "culvert_m": 29.0,
+   "static_caught": false,
+   "why": "caught"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L005",
+   "hit": false,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Fitchburg"
+   ],
+   "best_rank": 2642,
+   "best_depth_m": 0.01,
+   "near_depth_m": 0.01,
+   "stream_m": 682.0,
+   "stream_km2": 20.0,
+   "culvert_m": 158.0,
+   "static_caught": false,
+   "why": "street"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L006",
+   "hit": false,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Fitchburg"
+   ],
+   "best_rank": 1402,
+   "best_depth_m": 0.02,
+   "near_depth_m": 0.02,
+   "stream_m": 13.0,
+   "stream_km2": 165.7,
+   "culvert_m": 49.0,
+   "static_caught": false,
+   "why": "small_stream"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L007",
+   "hit": false,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 161,
+   "best_depth_m": 0.18,
+   "near_depth_m": 0.18,
+   "stream_m": 159.0,
+   "stream_km2": 34.5,
+   "culvert_m": 606.0,
+   "static_caught": false,
+   "why": "ranked"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L008",
+   "hit": false,
+   "types": [
+    "impassable"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 164,
+   "best_depth_m": 0.17,
+   "near_depth_m": 0.17,
+   "stream_m": 184.0,
+   "stream_km2": 28.3,
+   "culvert_m": 355.0,
+   "static_caught": true,
+   "why": "ranked"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L009+L018",
+   "hit": true,
+   "types": [
+    "closed",
+    "impassable"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 40,
+   "best_depth_m": 0.46,
+   "near_depth_m": 0.55,
+   "stream_m": 454.0,
+   "stream_km2": 223.0,
+   "culvert_m": 1052.0,
+   "static_caught": false,
+   "why": "caught"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L010",
+   "hit": false,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Fitchburg"
+   ],
+   "best_rank": 889,
+   "best_depth_m": 0.03,
+   "near_depth_m": 0.03,
+   "stream_m": 36.0,
+   "stream_km2": 165.7,
+   "culvert_m": 184.0,
+   "static_caught": false,
+   "why": "stream_low"
+  },
+  {
+   "storm": "sep2023",
+   "site": "D012+L011+L023",
+   "hit": true,
+   "types": [
+    "impassable",
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 6,
+   "best_depth_m": 1.21,
+   "near_depth_m": 1.21,
+   "stream_m": 11.0,
+   "stream_km2": 34.5,
+   "culvert_m": 33.0,
+   "static_caught": true,
+   "why": "caught"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L013",
+   "hit": true,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 4,
+   "best_depth_m": 1.29,
+   "near_depth_m": 1.29,
+   "stream_m": 35.0,
+   "stream_km2": 223.0,
+   "culvert_m": 423.0,
+   "static_caught": true,
+   "why": "caught"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L014",
+   "hit": false,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 404,
+   "best_depth_m": 0.07,
+   "near_depth_m": 1.29,
+   "stream_m": 144.0,
+   "stream_km2": 34.5,
+   "culvert_m": 51.0,
+   "static_caught": true,
+   "why": "beside"
+  },
+  {
+   "storm": "sep2023",
+   "site": "D007+L015+L019+L040",
+   "hit": true,
+   "types": [
+    "closed",
+    "culvert_failure",
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 28,
+   "best_depth_m": 0.63,
+   "near_depth_m": 0.63,
+   "stream_m": 322.0,
+   "stream_km2": 4.4,
+   "culvert_m": 42.0,
+   "static_caught": false,
+   "why": "caught"
+  },
+  {
+   "storm": "sep2023",
+   "site": "D072+L016+L027+L028+L038+L044+L045",
+   "hit": true,
+   "types": [
+    "bridge_damage",
+    "closed",
+    "flooded",
+    "sinkhole",
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 3,
+   "best_depth_m": 1.29,
+   "near_depth_m": 1.29,
+   "stream_m": 1.0,
+   "stream_km2": 34.5,
+   "culvert_m": 11.0,
+   "static_caught": true,
+   "why": "caught"
+  },
+  {
+   "storm": "sep2023",
+   "site": "D022+L017+L030+L031+L032+L033",
+   "hit": false,
+   "types": [
+    "closed",
+    "impassable",
+    "sinkhole",
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 228,
+   "best_depth_m": 0.13,
+   "near_depth_m": 0.18,
+   "stream_m": 9.0,
+   "stream_km2": 223.0,
+   "culvert_m": 37.0,
+   "static_caught": false,
+   "why": "ranked"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L020",
+   "hit": false,
+   "types": [
+    "other_damage"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 441,
+   "best_depth_m": 0.07,
+   "near_depth_m": 0.07,
+   "stream_m": 955.0,
+   "stream_km2": 14.6,
+   "culvert_m": 206.0,
+   "static_caught": false,
+   "why": "street"
+  },
+  {
+   "storm": "sep2023",
+   "site": "D037+L021+L029",
+   "hit": true,
+   "types": [
+    "flooded",
+    "other_damage",
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 8,
+   "best_depth_m": 1.02,
+   "near_depth_m": 1.02,
+   "stream_m": 19.0,
+   "stream_km2": 14.6,
+   "culvert_m": 18.0,
+   "static_caught": false,
+   "why": "caught"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L022+L024",
+   "hit": false,
+   "types": [
+    "washout"
+   ],
+   "towns": [
+    "Princeton"
+   ],
+   "best_rank": 2223,
+   "best_depth_m": 0.01,
+   "near_depth_m": 0.01,
+   "stream_m": 1378.0,
+   "stream_km2": 13.0,
+   "culvert_m": 3903.0,
+   "static_caught": false,
+   "why": "small_stream"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L025",
+   "hit": false,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Sterling"
+   ],
+   "best_rank": 1442,
+   "best_depth_m": 0.01,
+   "near_depth_m": 0.01,
+   "stream_m": 1200.0,
+   "stream_km2": 13.1,
+   "culvert_m": 719.0,
+   "static_caught": false,
+   "why": "street"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L026",
+   "hit": false,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Princeton"
+   ],
+   "best_rank": 399,
+   "best_depth_m": 0.07,
+   "near_depth_m": 0.07,
+   "stream_m": 1190.0,
+   "stream_km2": 12.5,
+   "culvert_m": 2649.0,
+   "static_caught": false,
+   "why": "street"
+  },
+  {
+   "storm": "sep2023",
+   "site": "AUDIT-sep2023-013+D048+L034",
+   "hit": true,
+   "types": [
+    "road washout",
+    "sinkhole",
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 56,
+   "best_depth_m": 0.34,
+   "near_depth_m": 0.34,
+   "stream_m": 1053.0,
+   "stream_km2": 34.5,
+   "culvert_m": 277.0,
+   "static_caught": false,
+   "why": "caught"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L035",
+   "hit": false,
+   "types": [
+    "other_damage"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 350,
+   "best_depth_m": 0.08,
+   "near_depth_m": 0.08,
+   "stream_m": 1096.0,
+   "stream_km2": 20.0,
+   "culvert_m": 106.0,
+   "static_caught": false,
+   "why": "street"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L036+L046+L062",
+   "hit": true,
+   "types": [
+    "bridge_damage",
+    "closed",
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 11,
+   "best_depth_m": 0.96,
+   "near_depth_m": 0.96,
+   "stream_m": 19.0,
+   "stream_km2": 6.6,
+   "culvert_m": 24.0,
+   "static_caught": false,
+   "why": "caught"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L039",
+   "hit": false,
+   "types": [
+    "closed"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 403,
+   "best_depth_m": 0.07,
+   "near_depth_m": 0.07,
+   "stream_m": 920.0,
+   "stream_km2": 34.5,
+   "culvert_m": 380.0,
+   "static_caught": false,
+   "why": "street"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L041",
+   "hit": true,
+   "types": [
+    "closed"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 124,
+   "best_depth_m": 0.22,
+   "near_depth_m": 0.22,
+   "stream_m": 475.0,
+   "stream_km2": 5.2,
+   "culvert_m": 468.0,
+   "static_caught": false,
+   "why": "caught"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L042",
+   "hit": false,
+   "types": [
+    "closed"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 561,
+   "best_depth_m": 0.05,
+   "near_depth_m": 0.53,
+   "stream_m": 710.0,
+   "stream_km2": 14.6,
+   "culvert_m": 78.0,
+   "static_caught": false,
+   "why": "beside"
+  },
+  {
+   "storm": "sep2023",
+   "site": "D038+L043",
+   "hit": true,
+   "types": [
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 9,
+   "best_depth_m": 1.02,
+   "near_depth_m": 1.02,
+   "stream_m": 63.0,
+   "stream_km2": 14.6,
+   "culvert_m": 234.0,
+   "static_caught": false,
+   "why": "caught"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L047",
+   "hit": false,
+   "types": [
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 198,
+   "best_depth_m": 0.15,
+   "near_depth_m": 0.15,
+   "stream_m": 836.0,
+   "stream_km2": 4.4,
+   "culvert_m": 501.0,
+   "static_caught": false,
+   "why": "ranked"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L048",
+   "hit": false,
+   "types": [
+    "other_damage"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 1058,
+   "best_depth_m": 0.02,
+   "near_depth_m": 0.02,
+   "stream_m": 1494.0,
+   "stream_km2": 46.0,
+   "culvert_m": 473.0,
+   "static_caught": false,
+   "why": "street"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L049",
+   "hit": false,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 532,
+   "best_depth_m": 0.05,
+   "near_depth_m": 0.05,
+   "stream_m": 715.0,
+   "stream_km2": 14.6,
+   "culvert_m": 394.0,
+   "static_caught": false,
+   "why": "small_stream"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L050",
+   "hit": false,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 350,
+   "best_depth_m": 0.08,
+   "near_depth_m": 0.08,
+   "stream_m": 902.0,
+   "stream_km2": 28.3,
+   "culvert_m": 230.0,
+   "static_caught": false,
+   "why": "small_stream"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L051",
+   "hit": false,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 389,
+   "best_depth_m": 0.07,
+   "near_depth_m": 0.07,
+   "stream_m": 139.0,
+   "stream_km2": 14.6,
+   "culvert_m": 184.0,
+   "static_caught": false,
+   "why": "small_stream"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L052+L055",
+   "hit": false,
+   "types": [
+    "other_damage"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 363,
+   "best_depth_m": 0.08,
+   "near_depth_m": 0.08,
+   "stream_m": 413.0,
+   "stream_km2": 4.4,
+   "culvert_m": 233.0,
+   "static_caught": false,
+   "why": "street"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L054",
+   "hit": false,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 598,
+   "best_depth_m": 0.05,
+   "near_depth_m": 0.05,
+   "stream_m": 647.0,
+   "stream_km2": 14.6,
+   "culvert_m": 384.0,
+   "static_caught": false,
+   "why": "small_stream"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L056",
+   "hit": true,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 20,
+   "best_depth_m": 0.79,
+   "near_depth_m": 0.79,
+   "stream_m": 8.0,
+   "stream_km2": 14.6,
+   "culvert_m": 22.0,
+   "static_caught": false,
+   "why": "caught"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L058+L060+L061",
+   "hit": true,
+   "types": [
+    "other_damage",
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 61,
+   "best_depth_m": 0.33,
+   "near_depth_m": 0.33,
+   "stream_m": 1578.0,
+   "stream_km2": 6.6,
+   "culvert_m": 250.0,
+   "static_caught": false,
+   "why": "caught"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L059",
+   "hit": true,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 124,
+   "best_depth_m": 0.22,
+   "near_depth_m": 0.22,
+   "stream_m": 125.0,
+   "stream_km2": 5.2,
+   "culvert_m": 38.0,
+   "static_caught": false,
+   "why": "caught"
+  },
+  {
+   "storm": "sep2023",
+   "site": "D009+L063+L064+L065",
+   "hit": false,
+   "types": [
+    "culvert_failure",
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 1215,
+   "best_depth_m": 0.02,
+   "near_depth_m": 0.02,
+   "stream_m": 9.0,
+   "stream_km2": 20.0,
+   "culvert_m": 3.0,
+   "static_caught": false,
+   "why": "small_stream"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L066",
+   "hit": true,
+   "types": [
+    "other_damage"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 37,
+   "best_depth_m": 0.51,
+   "near_depth_m": 0.51,
+   "stream_m": 422.0,
+   "stream_km2": 6.6,
+   "culvert_m": 123.0,
+   "static_caught": false,
+   "why": "caught"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L067",
+   "hit": false,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 1445,
+   "best_depth_m": 0.01,
+   "near_depth_m": 0.01,
+   "stream_m": 25.0,
+   "stream_km2": 14.6,
+   "culvert_m": 5.0,
+   "static_caught": false,
+   "why": "small_stream"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L068",
+   "hit": false,
+   "types": [
+    "other_damage"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 221,
+   "best_depth_m": 0.13,
+   "near_depth_m": 0.13,
+   "stream_m": 153.0,
+   "stream_km2": 223.0,
+   "culvert_m": 175.0,
+   "static_caught": true,
+   "why": "ranked"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L069",
+   "hit": true,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 46,
+   "best_depth_m": 0.41,
+   "near_depth_m": 0.41,
+   "stream_m": 83.0,
+   "stream_km2": 14.6,
+   "culvert_m": 14.0,
+   "static_caught": false,
+   "why": "caught"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L070",
+   "hit": false,
+   "types": [
+    "other_damage"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 1165,
+   "best_depth_m": 0.02,
+   "near_depth_m": 0.02,
+   "stream_m": 155.0,
+   "stream_km2": 14.6,
+   "culvert_m": 304.0,
+   "static_caught": false,
+   "why": "street"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L071",
+   "hit": false,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 338,
+   "best_depth_m": 0.09,
+   "near_depth_m": 0.09,
+   "stream_m": 956.0,
+   "stream_km2": 6.3,
+   "culvert_m": 192.0,
+   "static_caught": false,
+   "why": "small_stream"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L072",
+   "hit": false,
+   "types": [
+    "bridge_damage"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 1014,
+   "best_depth_m": 0.03,
+   "near_depth_m": 0.03,
+   "stream_m": 675.0,
+   "stream_km2": 223.0,
+   "culvert_m": 560.0,
+   "static_caught": false,
+   "why": "small_stream"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L073",
+   "hit": false,
+   "types": [
+    "other_damage"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 4194,
+   "best_depth_m": 0.0,
+   "near_depth_m": 0.0,
+   "stream_m": 456.0,
+   "stream_km2": 223.0,
+   "culvert_m": 781.0,
+   "static_caught": false,
+   "why": "street"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L074+L075",
+   "hit": true,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 1,
+   "best_depth_m": 1.49,
+   "near_depth_m": 1.49,
+   "stream_m": 359.0,
+   "stream_km2": 14.6,
+   "culvert_m": 256.0,
+   "static_caught": true,
+   "why": "caught"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L076",
+   "hit": true,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 35,
+   "best_depth_m": 0.53,
+   "near_depth_m": 0.53,
+   "stream_m": 609.0,
+   "stream_km2": 14.6,
+   "culvert_m": 230.0,
+   "static_caught": false,
+   "why": "caught"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L077",
+   "hit": false,
+   "types": [
+    "other_damage"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 1384,
+   "best_depth_m": 0.02,
+   "near_depth_m": 0.02,
+   "stream_m": 938.0,
+   "stream_km2": 223.0,
+   "culvert_m": 601.0,
+   "static_caught": false,
+   "why": "street"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L078",
+   "hit": false,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 212,
+   "best_depth_m": 0.14,
+   "near_depth_m": 0.14,
+   "stream_m": 1291.0,
+   "stream_km2": 46.0,
+   "culvert_m": 336.0,
+   "static_caught": false,
+   "why": "ranked"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L079",
+   "hit": false,
+   "types": [
+    "other_damage"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 1983,
+   "best_depth_m": 0.01,
+   "near_depth_m": 0.01,
+   "stream_m": 403.0,
+   "stream_km2": 20.0,
+   "culvert_m": 368.0,
+   "static_caught": false,
+   "why": "street"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L080",
+   "hit": false,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 583,
+   "best_depth_m": 0.05,
+   "near_depth_m": 0.21,
+   "stream_m": 900.0,
+   "stream_km2": 14.6,
+   "culvert_m": 530.0,
+   "static_caught": false,
+   "why": "small_stream"
+  },
+  {
+   "storm": "sep2023",
+   "site": "D078+L081",
+   "hit": true,
+   "types": [
+    "culvert_failure",
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 50,
+   "best_depth_m": 0.38,
+   "near_depth_m": 0.38,
+   "stream_m": 458.0,
+   "stream_km2": 14.6,
+   "culvert_m": 3.0,
+   "static_caught": false,
+   "why": "caught"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L082",
+   "hit": false,
+   "types": [
+    "other_damage"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 552,
+   "best_depth_m": 0.05,
+   "near_depth_m": 0.05,
+   "stream_m": 1052.0,
+   "stream_km2": 223.0,
+   "culvert_m": 704.0,
+   "static_caught": false,
+   "why": "street"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L083",
+   "hit": false,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 352,
+   "best_depth_m": 0.08,
+   "near_depth_m": 0.08,
+   "stream_m": 1008.0,
+   "stream_km2": 223.0,
+   "culvert_m": 458.0,
+   "static_caught": false,
+   "why": "small_stream"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L084",
+   "hit": false,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 311,
+   "best_depth_m": 0.09,
+   "near_depth_m": 0.09,
+   "stream_m": 628.0,
+   "stream_km2": 6.6,
+   "culvert_m": 167.0,
+   "static_caught": false,
+   "why": "small_stream"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L085",
+   "hit": false,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 429,
+   "best_depth_m": 0.07,
+   "near_depth_m": 0.07,
+   "stream_m": 769.0,
+   "stream_km2": 4.4,
+   "culvert_m": 118.0,
+   "static_caught": false,
+   "why": "small_stream"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L086",
+   "hit": false,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 153,
+   "best_depth_m": 0.18,
+   "near_depth_m": 0.18,
+   "stream_m": 635.0,
+   "stream_km2": 4.4,
+   "culvert_m": 133.0,
+   "static_caught": false,
+   "why": "ranked"
+  },
+  {
+   "storm": "sep2023",
+   "site": "D131+D132+D133+L087",
+   "hit": true,
+   "types": [
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 48,
+   "best_depth_m": 0.4,
+   "near_depth_m": 0.4,
+   "stream_m": 1635.0,
+   "stream_km2": 5.2,
+   "culvert_m": 449.0,
+   "static_caught": false,
+   "why": "caught"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L088",
+   "hit": true,
+   "types": [
+    "other_damage"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 3,
+   "best_depth_m": 1.29,
+   "near_depth_m": 1.29,
+   "stream_m": 22.0,
+   "stream_km2": 34.5,
+   "culvert_m": 5.0,
+   "static_caught": false,
+   "why": "caught"
+  },
+  {
+   "storm": "sep2023",
+   "site": "D137+D138+D139+D140+L089",
+   "hit": true,
+   "types": [
+    "culvert_failure",
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 48,
+   "best_depth_m": 0.4,
+   "near_depth_m": 0.4,
+   "stream_m": 1752.0,
+   "stream_km2": 14.6,
+   "culvert_m": 8.0,
+   "static_caught": false,
+   "why": "caught"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L090+L091",
+   "hit": true,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 122,
+   "best_depth_m": 0.22,
+   "near_depth_m": 0.22,
+   "stream_m": 968.0,
+   "stream_km2": 14.6,
+   "culvert_m": 57.0,
+   "static_caught": false,
+   "why": "caught"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L092",
+   "hit": false,
+   "types": [
+    "other_damage"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 373,
+   "best_depth_m": 0.08,
+   "near_depth_m": 0.08,
+   "stream_m": 205.0,
+   "stream_km2": 34.5,
+   "culvert_m": 270.0,
+   "static_caught": true,
+   "why": "street"
+  },
+  {
+   "storm": "sep2023",
+   "site": "L093",
+   "hit": false,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 1696,
+   "best_depth_m": 0.01,
+   "near_depth_m": 0.01,
+   "stream_m": 449.0,
+   "stream_km2": 14.6,
+   "culvert_m": 391.0,
+   "static_caught": false,
+   "why": "small_stream"
+  },
+  {
+   "storm": "sep2023",
+   "site": "D013",
+   "hit": false,
+   "types": [
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 1057,
+   "best_depth_m": 0.02,
+   "near_depth_m": 0.02,
+   "stream_m": 407.0,
+   "stream_km2": 5.2,
+   "culvert_m": 357.0,
+   "static_caught": false,
+   "why": "small_stream"
+  },
+  {
+   "storm": "sep2023",
+   "site": "D025",
+   "hit": false,
+   "types": [
+    "other_damage"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 657,
+   "best_depth_m": 0.04,
+   "near_depth_m": 0.13,
+   "stream_m": 350.0,
+   "stream_km2": 223.0,
+   "culvert_m": 407.0,
+   "static_caught": false,
+   "why": "street"
+  },
+  {
+   "storm": "sep2023",
+   "site": "D026",
+   "hit": true,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 1,
+   "best_depth_m": 1.49,
+   "near_depth_m": 1.49,
+   "stream_m": 79.0,
+   "stream_km2": 14.6,
+   "culvert_m": 10.0,
+   "static_caught": true,
+   "why": "caught"
+  },
+  {
+   "storm": "sep2023",
+   "site": "D027+D028+D146",
+   "hit": true,
+   "types": [
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 15,
+   "best_depth_m": 0.88,
+   "near_depth_m": 0.88,
+   "stream_m": 6.0,
+   "stream_km2": 14.6,
+   "culvert_m": 6.0,
+   "static_caught": false,
+   "why": "caught"
+  },
+  {
+   "storm": "sep2023",
+   "site": "D029",
+   "hit": true,
+   "types": [
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 15,
+   "best_depth_m": 0.88,
+   "near_depth_m": 0.88,
+   "stream_m": 503.0,
+   "stream_km2": 14.6,
+   "culvert_m": 31.0,
+   "static_caught": false,
+   "why": "caught"
+  },
+  {
+   "storm": "sep2023",
+   "site": "D032",
+   "hit": true,
+   "types": [
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 75,
+   "best_depth_m": 0.29,
+   "near_depth_m": 0.29,
+   "stream_m": 1098.0,
+   "stream_km2": 14.6,
+   "culvert_m": 43.0,
+   "static_caught": false,
+   "why": "caught"
+  },
+  {
+   "storm": "sep2023",
+   "site": "D035",
+   "hit": false,
+   "types": [
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 162,
+   "best_depth_m": 0.18,
+   "near_depth_m": 0.18,
+   "stream_m": 1358.0,
+   "stream_km2": 283.2,
+   "culvert_m": 15.0,
+   "static_caught": false,
+   "why": "ranked"
+  },
+  {
+   "storm": "sep2023",
+   "site": "D045",
+   "hit": true,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 30,
+   "best_depth_m": 0.56,
+   "near_depth_m": 0.56,
+   "stream_m": 344.0,
+   "stream_km2": 4.4,
+   "culvert_m": 9.0,
+   "static_caught": false,
+   "why": "caught"
+  },
+  {
+   "storm": "sep2023",
+   "site": "D046",
+   "hit": true,
+   "types": [
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 8,
+   "best_depth_m": 1.02,
+   "near_depth_m": 1.02,
+   "stream_m": 200.0,
+   "stream_km2": 14.6,
+   "culvert_m": 46.0,
+   "static_caught": false,
+   "why": "caught"
+  },
+  {
+   "storm": "sep2023",
+   "site": "D071",
+   "hit": false,
+   "types": [
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 212,
+   "best_depth_m": 0.14,
+   "near_depth_m": 0.14,
+   "stream_m": 1630.0,
+   "stream_km2": 46.0,
+   "culvert_m": 8.0,
+   "static_caught": false,
+   "why": "ranked"
+  },
+  {
+   "storm": "sep2023",
+   "site": "D077",
+   "hit": false,
+   "types": [
+    "other_damage"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 583,
+   "best_depth_m": 0.05,
+   "near_depth_m": 0.38,
+   "stream_m": 526.0,
+   "stream_km2": 14.6,
+   "culvert_m": 50.0,
+   "static_caught": false,
+   "why": "beside"
+  },
+  {
+   "storm": "sep2023",
+   "site": "D112+D113+D114+D115",
+   "hit": false,
+   "types": [
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 1057,
+   "best_depth_m": 0.02,
+   "near_depth_m": 0.02,
+   "stream_m": 437.0,
+   "stream_km2": 5.2,
+   "culvert_m": 324.0,
+   "static_caught": false,
+   "why": "small_stream"
+  },
+  {
+   "storm": "sep2023",
+   "site": "D116+D117+D118+D119+D121+D122+D123+D124+D125+D126+D127+D128+D129+D130",
+   "hit": false,
+   "types": [
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 595,
+   "best_depth_m": 0.05,
+   "near_depth_m": 0.05,
+   "stream_m": 668.0,
+   "stream_km2": 5.2,
+   "culvert_m": 545.0,
+   "static_caught": false,
+   "why": "small_stream"
+  },
+  {
+   "storm": "sep2023",
+   "site": "D134+D135+D136",
+   "hit": true,
+   "types": [
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 48,
+   "best_depth_m": 0.4,
+   "near_depth_m": 0.4,
+   "stream_m": 1989.0,
+   "stream_km2": 14.6,
+   "culvert_m": 251.0,
+   "static_caught": false,
+   "why": "caught"
+  },
+  {
+   "storm": "sep2023",
+   "site": "D141+D142+D143",
+   "hit": false,
+   "types": [
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 201,
+   "best_depth_m": 0.15,
+   "near_depth_m": 0.15,
+   "stream_m": 1047.0,
+   "stream_km2": 14.6,
+   "culvert_m": 413.0,
+   "static_caught": false,
+   "why": "ranked"
+  },
+  {
+   "storm": "sep2023",
+   "site": "AUDIT-sep2023-009",
+   "hit": true,
+   "types": [
+    "culvert overtopping + road washout"
+   ],
+   "towns": [
+    "Sterling"
+   ],
+   "best_rank": 36,
+   "best_depth_m": 0.52,
+   "near_depth_m": 0.52,
+   "stream_m": 671.0,
+   "stream_km2": 10.4,
+   "culvert_m": 11.0,
+   "static_caught": false,
+   "why": "caught"
+  },
+  {
+   "storm": "sep2023",
+   "site": "AUDIT-sep2023-010",
+   "hit": false,
+   "types": [
+    "edge washout"
+   ],
+   "towns": [
+    "Sterling"
+   ],
+   "best_rank": 1254,
+   "best_depth_m": 0.02,
+   "near_depth_m": 0.02,
+   "stream_m": 233.0,
+   "stream_km2": 13.1,
+   "culvert_m": 292.0,
+   "static_caught": false,
+   "why": "street"
+  },
+  {
+   "storm": "sep2023",
+   "site": "AUDIT-sep2023-012",
+   "hit": false,
+   "types": [
+    "road closure"
+   ],
+   "towns": [
+    "Sterling"
+   ],
+   "best_rank": 247,
+   "best_depth_m": 0.12,
+   "near_depth_m": 0.12,
+   "stream_m": 182.0,
+   "stream_km2": 21.7,
+   "culvert_m": 268.0,
+   "static_caught": false,
+   "why": "ranked"
+  },
+  {
+   "storm": "sep2023",
+   "site": "AUDIT-sep2023-014",
+   "hit": true,
+   "types": [
+    "overtopping damage"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 7,
+   "best_depth_m": 1.13,
+   "near_depth_m": 1.13,
+   "stream_m": 78.0,
+   "stream_km2": 20.0,
+   "culvert_m": 335.0,
+   "static_caught": false,
+   "why": "caught"
+  },
+  {
+   "storm": "sep2023",
+   "site": "AUDIT-sep2023-015",
+   "hit": false,
+   "types": [
+    "road damage"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 228,
+   "best_depth_m": 0.13,
+   "near_depth_m": 0.13,
+   "stream_m": 155.0,
+   "stream_km2": 223.0,
+   "culvert_m": 207.0,
+   "static_caught": false,
+   "why": "ranked"
+  },
+  {
+   "storm": "sep2023",
+   "site": "AUDIT-sep2023-016",
+   "hit": false,
+   "types": [
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 165,
+   "best_depth_m": 0.17,
+   "near_depth_m": 0.3,
+   "stream_m": 505.0,
+   "stream_km2": 263.5,
+   "culvert_m": 506.0,
+   "static_caught": false,
+   "why": "ranked"
+  },
+  {
+   "storm": "sep2023",
+   "site": "AUDIT-sep2023-018",
+   "hit": false,
+   "types": [
+    "flooding (closure)"
+   ],
+   "towns": [
+    "Lunenburg"
+   ],
+   "best_rank": 888,
+   "best_depth_m": 0.03,
+   "near_depth_m": 0.03,
+   "stream_m": 424.0,
+   "stream_km2": 10.7,
+   "culvert_m": 1796.0,
+   "static_caught": true,
+   "why": "street"
+  },
+  {
+   "storm": "aug2021",
+   "site": "W001+W002",
+   "hit": true,
+   "types": [
+    "closed",
+    "impassable"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 35,
+   "best_depth_m": 0.39,
+   "near_depth_m": 0.39,
+   "stream_m": 1469.0,
+   "stream_km2": 70.3,
+   "culvert_m": 435.0,
+   "static_caught": false,
+   "why": "caught"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-019+W003",
+   "hit": true,
+   "types": [
+    "city_311_street_flood",
+    "impassable"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 1,
+   "best_depth_m": 0.96,
+   "near_depth_m": 0.96,
+   "stream_m": 77.0,
+   "stream_km2": 31.9,
+   "culvert_m": 2169.0,
+   "static_caught": true,
+   "why": "caught"
+  },
+  {
+   "storm": "aug2021",
+   "site": "W004",
+   "hit": true,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 249,
+   "best_depth_m": 0.14,
+   "near_depth_m": 0.25,
+   "stream_m": 269.0,
+   "stream_km2": 31.9,
+   "culvert_m": 1907.0,
+   "static_caught": true,
+   "why": "caught"
+  },
+  {
+   "storm": "aug2021",
+   "site": "W005",
+   "hit": true,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 13,
+   "best_depth_m": 0.54,
+   "near_depth_m": 0.54,
+   "stream_m": 446.0,
+   "stream_km2": 112.8,
+   "culvert_m": 1745.0,
+   "static_caught": true,
+   "why": "caught"
+  },
+  {
+   "storm": "aug2021",
+   "site": "W006",
+   "hit": false,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 2850,
+   "best_depth_m": 0.01,
+   "near_depth_m": 0.01,
+   "stream_m": 80.0,
+   "stream_km2": 152.6,
+   "culvert_m": 1653.0,
+   "static_caught": true,
+   "why": "stream_low"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-001+W007",
+   "hit": true,
+   "types": [
+    "flooded",
+    "nws_flood"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 197,
+   "best_depth_m": 0.16,
+   "near_depth_m": 0.16,
+   "stream_m": 864.0,
+   "stream_km2": 12.4,
+   "culvert_m": 1795.0,
+   "static_caught": false,
+   "why": "caught"
+  },
+  {
+   "storm": "aug2021",
+   "site": "W008",
+   "hit": false,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 2844,
+   "best_depth_m": 0.01,
+   "near_depth_m": 0.01,
+   "stream_m": 388.0,
+   "stream_km2": 31.9,
+   "culvert_m": 3075.0,
+   "static_caught": true,
+   "why": "street"
+  },
+  {
+   "storm": "aug2021",
+   "site": "W009",
+   "hit": true,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 56,
+   "best_depth_m": 0.29,
+   "near_depth_m": 0.29,
+   "stream_m": 46.0,
+   "stream_km2": 31.9,
+   "culvert_m": 1941.0,
+   "static_caught": false,
+   "why": "caught"
+  },
+  {
+   "storm": "aug2021",
+   "site": "W010",
+   "hit": false,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 507,
+   "best_depth_m": 0.08,
+   "near_depth_m": 0.08,
+   "stream_m": 411.0,
+   "stream_km2": 31.9,
+   "culvert_m": 2538.0,
+   "static_caught": true,
+   "why": "street"
+  },
+  {
+   "storm": "aug2021",
+   "site": "W011",
+   "hit": false,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 353,
+   "best_depth_m": 0.11,
+   "near_depth_m": 0.11,
+   "stream_m": 1155.0,
+   "stream_km2": 4.4,
+   "culvert_m": 926.0,
+   "static_caught": false,
+   "why": "ranked"
+  },
+  {
+   "storm": "aug2021",
+   "site": "W012",
+   "hit": false,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Auburn"
+   ],
+   "best_rank": 1330,
+   "best_depth_m": 0.03,
+   "near_depth_m": 0.03,
+   "stream_m": 461.0,
+   "stream_km2": 8.1,
+   "culvert_m": 520.0,
+   "static_caught": true,
+   "why": "street"
+  },
+  {
+   "storm": "aug2021",
+   "site": "W101",
+   "hit": false,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 368,
+   "best_depth_m": 0.11,
+   "near_depth_m": 0.16,
+   "stream_m": 983.0,
+   "stream_km2": 12.4,
+   "culvert_m": 1857.0,
+   "static_caught": false,
+   "why": "ranked"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-002",
+   "hit": false,
+   "types": [
+    "nws_flood"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 2501,
+   "best_depth_m": 0.01,
+   "near_depth_m": 0.01,
+   "stream_m": 5.0,
+   "stream_km2": 112.8,
+   "culvert_m": 1815.0,
+   "static_caught": false,
+   "why": "stream_low"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-003",
+   "hit": false,
+   "types": [
+    "nws_flood"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 703,
+   "best_depth_m": 0.06,
+   "near_depth_m": 0.06,
+   "stream_m": 32.0,
+   "stream_km2": 112.8,
+   "culvert_m": 1993.0,
+   "static_caught": true,
+   "why": "stream_low"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-004",
+   "hit": false,
+   "types": [
+    "nws_flood"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 1608,
+   "best_depth_m": 0.02,
+   "near_depth_m": 0.14,
+   "stream_m": 151.0,
+   "stream_km2": 31.9,
+   "culvert_m": 2540.0,
+   "static_caught": false,
+   "why": "street"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-005",
+   "hit": true,
+   "types": [
+    "nws_flood"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 56,
+   "best_depth_m": 0.29,
+   "near_depth_m": 0.29,
+   "stream_m": 40.0,
+   "stream_km2": 31.9,
+   "culvert_m": 2048.0,
+   "static_caught": false,
+   "why": "caught"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-006",
+   "hit": false,
+   "types": [
+    "city_311_street_flood"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 1678,
+   "best_depth_m": 0.02,
+   "near_depth_m": 0.02,
+   "stream_m": 732.0,
+   "stream_km2": 12.4,
+   "culvert_m": 1560.0,
+   "static_caught": false,
+   "why": "street"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-007",
+   "hit": false,
+   "types": [
+    "city_311_street_flood"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 3717,
+   "best_depth_m": 0.01,
+   "near_depth_m": 0.02,
+   "stream_m": 189.0,
+   "stream_km2": 31.0,
+   "culvert_m": 408.0,
+   "static_caught": false,
+   "why": "street"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-008",
+   "hit": true,
+   "types": [
+    "city_311_street_flood"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 60,
+   "best_depth_m": 0.29,
+   "near_depth_m": 0.29,
+   "stream_m": 683.0,
+   "stream_km2": 31.9,
+   "culvert_m": 2306.0,
+   "static_caught": false,
+   "why": "caught"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-009",
+   "hit": false,
+   "types": [
+    "city_311_street_flood"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 2768,
+   "best_depth_m": 0.01,
+   "near_depth_m": 0.01,
+   "stream_m": 832.0,
+   "stream_km2": 12.4,
+   "culvert_m": 869.0,
+   "static_caught": false,
+   "why": "street"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-010",
+   "hit": false,
+   "types": [
+    "city_311_street_flood"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 1121,
+   "best_depth_m": 0.03,
+   "near_depth_m": 0.03,
+   "stream_m": 692.0,
+   "stream_km2": 8.3,
+   "culvert_m": 1231.0,
+   "static_caught": false,
+   "why": "street"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-011",
+   "hit": false,
+   "types": [
+    "city_311_street_flood"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 1728,
+   "best_depth_m": 0.02,
+   "near_depth_m": 0.02,
+   "stream_m": 929.0,
+   "stream_km2": 12.4,
+   "culvert_m": 936.0,
+   "static_caught": false,
+   "why": "street"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-012",
+   "hit": false,
+   "types": [
+    "city_311_street_flood"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 601,
+   "best_depth_m": 0.07,
+   "near_depth_m": 0.07,
+   "stream_m": 113.0,
+   "stream_km2": 12.4,
+   "culvert_m": 537.0,
+   "static_caught": false,
+   "why": "stream_low"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-013",
+   "hit": false,
+   "types": [
+    "city_311_street_flood"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 1045,
+   "best_depth_m": 0.04,
+   "near_depth_m": 0.04,
+   "stream_m": 144.0,
+   "stream_km2": 49.6,
+   "culvert_m": 299.0,
+   "static_caught": true,
+   "why": "stream_low"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-014",
+   "hit": true,
+   "types": [
+    "city_311_street_flood"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 105,
+   "best_depth_m": 0.23,
+   "near_depth_m": 0.23,
+   "stream_m": 174.0,
+   "stream_km2": 26.0,
+   "culvert_m": 125.0,
+   "static_caught": true,
+   "why": "caught"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-015",
+   "hit": false,
+   "types": [
+    "city_311_street_flood"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 462,
+   "best_depth_m": 0.09,
+   "near_depth_m": 0.09,
+   "stream_m": 116.0,
+   "stream_km2": 12.4,
+   "culvert_m": 417.0,
+   "static_caught": true,
+   "why": "stream_low"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-016",
+   "hit": false,
+   "types": [
+    "city_311_street_flood"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 779,
+   "best_depth_m": 0.06,
+   "near_depth_m": 0.06,
+   "stream_m": 417.0,
+   "stream_km2": 12.4,
+   "culvert_m": 111.0,
+   "static_caught": false,
+   "why": "street"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-017",
+   "hit": false,
+   "types": [
+    "city_311_street_flood"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 1324,
+   "best_depth_m": 0.03,
+   "near_depth_m": 0.03,
+   "stream_m": 210.0,
+   "stream_km2": 18.2,
+   "culvert_m": 205.0,
+   "static_caught": false,
+   "why": "street"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-018",
+   "hit": false,
+   "types": [
+    "city_311_street_flood"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 547,
+   "best_depth_m": 0.08,
+   "near_depth_m": 0.08,
+   "stream_m": 656.0,
+   "stream_km2": 152.6,
+   "culvert_m": 767.0,
+   "static_caught": true,
+   "why": "street"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-020",
+   "hit": false,
+   "types": [
+    "city_311_street_flood"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 457,
+   "best_depth_m": 0.09,
+   "near_depth_m": 0.09,
+   "stream_m": 1067.0,
+   "stream_km2": 26.0,
+   "culvert_m": 520.0,
+   "static_caught": false,
+   "why": "street"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-021",
+   "hit": false,
+   "types": [
+    "city_311_street_flood"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 2021,
+   "best_depth_m": 0.02,
+   "near_depth_m": 0.07,
+   "stream_m": 182.0,
+   "stream_km2": 18.2,
+   "culvert_m": 106.0,
+   "static_caught": false,
+   "why": "street"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-022+AUDIT-aug2021-032",
+   "hit": false,
+   "types": [
+    "city_311_street_flood"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 1741,
+   "best_depth_m": 0.02,
+   "near_depth_m": 0.02,
+   "stream_m": 627.0,
+   "stream_km2": 18.2,
+   "culvert_m": 645.0,
+   "static_caught": false,
+   "why": "street"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-023",
+   "hit": false,
+   "types": [
+    "city_311_street_flood"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 315,
+   "best_depth_m": 0.12,
+   "near_depth_m": 0.29,
+   "stream_m": 10.0,
+   "stream_km2": 31.9,
+   "culvert_m": 2307.0,
+   "static_caught": false,
+   "why": "ranked"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-024",
+   "hit": false,
+   "types": [
+    "city_311_street_flood"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 575,
+   "best_depth_m": 0.07,
+   "near_depth_m": 0.12,
+   "stream_m": 373.0,
+   "stream_km2": 26.0,
+   "culvert_m": 441.0,
+   "static_caught": false,
+   "why": "street"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-025",
+   "hit": false,
+   "types": [
+    "city_311_street_flood"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 353,
+   "best_depth_m": 0.11,
+   "near_depth_m": 0.11,
+   "stream_m": 1352.0,
+   "stream_km2": 4.4,
+   "culvert_m": 1032.0,
+   "static_caught": false,
+   "why": "ranked"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-026",
+   "hit": true,
+   "types": [
+    "city_311_street_flood"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 15,
+   "best_depth_m": 0.54,
+   "near_depth_m": 0.54,
+   "stream_m": 862.0,
+   "stream_km2": 31.9,
+   "culvert_m": 1695.0,
+   "static_caught": false,
+   "why": "caught"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-027",
+   "hit": true,
+   "types": [
+    "city_311_street_flood"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 90,
+   "best_depth_m": 0.25,
+   "near_depth_m": 0.25,
+   "stream_m": 37.0,
+   "stream_km2": 31.9,
+   "culvert_m": 2175.0,
+   "static_caught": true,
+   "why": "caught"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-028",
+   "hit": false,
+   "types": [
+    "city_311_street_flood"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 1998,
+   "best_depth_m": 0.02,
+   "near_depth_m": 0.05,
+   "stream_m": 213.0,
+   "stream_km2": 31.9,
+   "culvert_m": 2461.0,
+   "static_caught": false,
+   "why": "street"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-029",
+   "hit": false,
+   "types": [
+    "city_311_street_flood"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 4244,
+   "best_depth_m": 0.01,
+   "near_depth_m": 0.01,
+   "stream_m": 926.0,
+   "stream_km2": 26.0,
+   "culvert_m": 549.0,
+   "static_caught": false,
+   "why": "street"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-030",
+   "hit": false,
+   "types": [
+    "city_311_washout"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 3422,
+   "best_depth_m": 0.01,
+   "near_depth_m": 0.01,
+   "stream_m": 1008.0,
+   "stream_km2": 18.2,
+   "culvert_m": 666.0,
+   "static_caught": false,
+   "why": "street"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-031",
+   "hit": false,
+   "types": [
+    "city_311_washout"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 1926,
+   "best_depth_m": 0.02,
+   "near_depth_m": 0.02,
+   "stream_m": 72.0,
+   "stream_km2": 31.9,
+   "culvert_m": 2814.0,
+   "static_caught": false,
+   "why": "stream_low"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-033",
+   "hit": false,
+   "types": [
+    "city_311_washout"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 361,
+   "best_depth_m": 0.11,
+   "near_depth_m": 0.11,
+   "stream_m": 208.0,
+   "stream_km2": 18.2,
+   "culvert_m": 158.0,
+   "static_caught": true,
+   "why": "ranked"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-034",
+   "hit": false,
+   "types": [
+    "city_311_street_flood"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 643,
+   "best_depth_m": 0.07,
+   "near_depth_m": 0.16,
+   "stream_m": 123.0,
+   "stream_km2": 31.9,
+   "culvert_m": 2895.0,
+   "static_caught": false,
+   "why": "stream_low"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-036",
+   "hit": false,
+   "types": [
+    "city_311_washout"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 6310,
+   "best_depth_m": 0.0,
+   "near_depth_m": 0.0,
+   "stream_m": 993.0,
+   "stream_km2": 49.6,
+   "culvert_m": 1182.0,
+   "static_caught": false,
+   "why": "street"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-037",
+   "hit": false,
+   "types": [
+    "city_311_washout"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 1759,
+   "best_depth_m": 0.02,
+   "near_depth_m": 0.02,
+   "stream_m": 1012.0,
+   "stream_km2": 12.4,
+   "culvert_m": 2024.0,
+   "static_caught": false,
+   "why": "street"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-038",
+   "hit": false,
+   "types": [
+    "city_311_street_flood"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 598,
+   "best_depth_m": 0.07,
+   "near_depth_m": 0.07,
+   "stream_m": 778.0,
+   "stream_km2": 12.4,
+   "culvert_m": 1509.0,
+   "static_caught": true,
+   "why": "street"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-039",
+   "hit": false,
+   "types": [
+    "city_311_washout"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 3912,
+   "best_depth_m": 0.01,
+   "near_depth_m": 0.01,
+   "stream_m": 533.0,
+   "stream_km2": 18.2,
+   "culvert_m": 883.0,
+   "static_caught": false,
+   "why": "street"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-040",
+   "hit": false,
+   "types": [
+    "city_311_street_flood"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 641,
+   "best_depth_m": 0.07,
+   "near_depth_m": 0.07,
+   "stream_m": 278.0,
+   "stream_km2": 12.4,
+   "culvert_m": 1662.0,
+   "static_caught": true,
+   "why": "street"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-042",
+   "hit": false,
+   "types": [
+    "city_311_street_flood"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 1918,
+   "best_depth_m": 0.02,
+   "near_depth_m": 0.02,
+   "stream_m": 1583.0,
+   "stream_km2": 31.9,
+   "culvert_m": 2108.0,
+   "static_caught": false,
+   "why": "street"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-044",
+   "hit": false,
+   "types": [
+    "city_311_street_flood"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 274,
+   "best_depth_m": 0.13,
+   "near_depth_m": 0.13,
+   "stream_m": 212.0,
+   "stream_km2": 31.9,
+   "culvert_m": 2103.0,
+   "static_caught": false,
+   "why": "ranked"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-045",
+   "hit": false,
+   "types": [
+    "city_311_street_flood"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 1795,
+   "best_depth_m": 0.02,
+   "near_depth_m": 0.02,
+   "stream_m": 394.0,
+   "stream_km2": 49.6,
+   "culvert_m": 382.0,
+   "static_caught": false,
+   "why": "street"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-047",
+   "hit": false,
+   "types": [
+    "city_311_street_flood"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 955,
+   "best_depth_m": 0.04,
+   "near_depth_m": 0.04,
+   "stream_m": 630.0,
+   "stream_km2": 12.4,
+   "culvert_m": 783.0,
+   "static_caught": false,
+   "why": "street"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-048",
+   "hit": false,
+   "types": [
+    "city_311_street_flood"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 1074,
+   "best_depth_m": 0.04,
+   "near_depth_m": 0.07,
+   "stream_m": 418.0,
+   "stream_km2": 31.9,
+   "culvert_m": 2578.0,
+   "static_caught": false,
+   "why": "street"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-049",
+   "hit": false,
+   "types": [
+    "city_311_washout"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 2959,
+   "best_depth_m": 0.01,
+   "near_depth_m": 0.01,
+   "stream_m": 476.0,
+   "stream_km2": 18.2,
+   "culvert_m": 440.0,
+   "static_caught": false,
+   "why": "street"
+  },
+  {
+   "storm": "aug2021",
+   "site": "AUDIT-aug2021-050",
+   "hit": false,
+   "types": [
+    "city_311_street_flood"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 520,
+   "best_depth_m": 0.08,
+   "near_depth_m": 0.08,
+   "stream_m": 737.0,
+   "stream_km2": 18.2,
+   "culvert_m": 791.0,
+   "static_caught": false,
+   "why": "street"
+  }
+ ]
+}

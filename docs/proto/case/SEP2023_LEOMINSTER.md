@@ -15,9 +15,9 @@ Rain in the run: up to 198 mm, 101 mm on average over the box. The run started d
 | caught in the top 3 % | 33 | 32 |
 | the model had water on the road, but other roads ranked higher (just outside the 3 % budget) | 14 | 13 |
 | the model had water within 60 m but not on the road itself | 3 | 3 |
-| dry in the model; a small stream or culvert is next to the site (the 20 m grid barely raises small streams, see DEPTH1) | 17 | 15 |
+| dry in the model; a small stream or culvert is next to the site (the 20 m grid barely raises small streams, see DEPTH1) | 18 | 16 |
 | dry in the model; a larger stream is next to the site, but the model kept it in its banks | 1 | 0 |
-| dry in the model; no stream or culvert nearby, so street drainage (pipes, catch basins) is the likely cause, and the model has no pipes | 18 | 13 |
+| dry in the model; no stream or culvert nearby, so street drainage (pipes, catch basins) is the likely cause, and the model has no pipes | 17 | 12 |
 
 Rules (fixed before reading the result): on-road water >= 0.10 m = "ranked"; water >= 0.30 m within 60 m = "beside"; otherwise a stream line within 150 m draining < 10 km2, a NAACC culvert within 100 m, or a washout/culvert-failure report = "small stream"; a larger stream within 150 m = "stream stayed in banks"; anything else = "street drainage". These are likely reasons from location, not proof.
 
@@ -58,6 +58,7 @@ Not checked here: rain at each site (MRMS hour by hour), and whether a wet start
 | L080 | Leominster | Pleasant Street | culvert_failure | 583 | 0.05 | 0.21 | 900 (14.6) | 530.0 | small_stream |
 | D116+D117+D118+D119+D121+D122+D123+D124+D125+D126+D127+D128+D129+D130 | Leominster | wa | washout | 595 | 0.05 | 0.05 | 668 (5.2) | 545.0 | small_stream |
 | L054 | Leominster | Birchcroft Road | culvert_failure | 598 | 0.05 | 0.05 | 647 (14.6) | 384.0 | small_stream |
+| L072 | Leominster | Lawrence Street | bridge_damage | 1014 | 0.03 | 0.03 | 675 (223.0) | 560.0 | small_stream |
 | D013 | Leominster | wa | washout | 1057 | 0.02 | 0.02 | 407 (5.2) | 357.0 | small_stream |
 | D112+D113+D114+D115 | Leominster | wa | washout | 1057 | 0.02 | 0.02 | 437 (5.2) | 324.0 | small_stream |
 | D009+L063+L064+L065 | Leominster | Granite Street, grani | culvert_failure, washout | 1215 | 0.02 | 0.02 | 9 (20.0) | 3.0 | small_stream |
@@ -75,7 +76,6 @@ Not checked here: rain at each site (MRMS hour by hour), and whether a wet start
 | L082 | Leominster | Prospect Street | other_damage | 552 | 0.05 | 0.05 | 1052 (223.0) | 704.0 | street |
 | D025 | Leominster | mai | other_damage | 657 | 0.04 | 0.13 | 350 (223.0) | 407.0 | street |
 | AUDIT-sep2023-018 | Lunenburg | Electric Ave | flooding (closure) | 888 | 0.03 | 0.03 | 424 (10.7) | 1796.0 | street |
-| L072 | Leominster | Lawrence Street | bridge_damage | 1014 | 0.03 | 0.03 | 675 (223.0) | 560.0 | street |
 | L048 | Leominster | Main Street | other_damage | 1058 | 0.02 | 0.02 | 1494 (46.0) | 473.0 | street |
 | L070 | Leominster | Imperial Drive | other_damage | 1165 | 0.02 | 0.02 | 155 (14.6) | 304.0 | street |
 | AUDIT-sep2023-010 | Sterling | Justice Hill Rd between Hastings Rd and  | edge washout | 1254 | 0.02 | 0.02 | 233 (13.1) | 292.0 | street |
