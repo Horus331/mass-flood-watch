@@ -53,3 +53,14 @@ selftest: HSG C CN 73, 25 mm in one hour -> 0.4 mm (0.2) vs 1.8 mm (0.05).
 MISS1 closed with all 18 Amendment 3 reruns box-dry, including three with ample rain: ev20230706w3 (102 mm box max), ev20250510w3
 (121 mm), ev20180814w3 (67 mm). These were seen before this was written, so they are reported beside step 1 as a check
 (proto/turing/plans/vol1_check_v1.json, same four arms) and are not used for step 1's pass/fail or the step 2 pick.
+
+## Amendment 1 (21 Dec ~09:55Z, after the step 1 runs landed and before checks 2-3 are scored)
+
+Seen before writing: peak wet area and flagged-road counts per bed (flood_meta, score_v2). Not seen: written-record sep2023 scores,
+per-road depths (both on Turing). Fixed now:
+1. Check 3 is read from per-road depths (segpd.json, share of the box's segments with 0.10 m or more), as MISS1 defines "box dry".
+2. Check 1 stays pooled over the five beds; flagged roads and red-line counts are also shown per bed.
+3. Rain closure: the box rain must be the same in every arm (same MRMS input), and the catalogue check of MISS1 Amendment 1 applies
+   (box rain_total_max_mm >= 0.5 x District median station total).
+4. Step 2 pick among arms that pass step 1: the highest open-storm 3 % site rate; an arm with two changes (D) is picked over a one-change
+   arm (B or C) only if it beats it by 2 points or more; otherwise the one-change arm with the higher rate.
