@@ -1,0 +1,176 @@
+{
+ "id": "vol1_check_v1",
+ "about": "VOL1 post-hoc check beds (docs/proto/vol/PREREG_VOL1.md): 3 dry Amendment 3 reruns x arms A-D",
+ "results_root": "vol1_check_v1",
+ "dest": "docs/proto/vol/vol1_check_v1",
+ "common": {
+  "RES": "20",
+  "LF_PARITY": "1",
+  "LF_LOSS": "cn",
+  "LF_CN_SCALE": "0.88",
+  "LF_INFIL_MMH": "2",
+  "LF_CN_AMC": "II",
+  "LF_QOUT": "1",
+  "LF_VOUT": "1",
+  "LF_NOTCH_FIX": "1",
+  "LF_CHAN_ENFORCE": "1",
+  "LF_PHASE": "1",
+  "PROTO_RES_CONSISTENT": "1",
+  "PROTO_RC_START_H": "rain"
+ },
+ "tasks": [
+  {
+   "name": "vol1c_ev20180814w3_a",
+   "storm": "ev20180814w3",
+   "arm": "A",
+   "role": "VOL1 post-hoc check bed",
+   "env": {
+    "BOX": "160000,902000,180000,922000",
+    "HOURS": "48",
+    "STORM": "ev20180814w3"
+   }
+  },
+  {
+   "name": "vol1c_ev20180814w3_b",
+   "storm": "ev20180814w3",
+   "arm": "B",
+   "role": "VOL1 post-hoc check bed",
+   "env": {
+    "BOX": "160000,902000,180000,922000",
+    "HOURS": "48",
+    "STORM": "ev20180814w3",
+    "LF_LOSS": "cn_dcia",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol1c_ev20180814w3_c",
+   "storm": "ev20180814w3",
+   "arm": "C",
+   "role": "VOL1 post-hoc check bed",
+   "env": {
+    "BOX": "160000,902000,180000,922000",
+    "HOURS": "48",
+    "STORM": "ev20180814w3",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol1c_ev20180814w3_d",
+   "storm": "ev20180814w3",
+   "arm": "D",
+   "role": "VOL1 post-hoc check bed",
+   "env": {
+    "BOX": "160000,902000,180000,922000",
+    "HOURS": "48",
+    "STORM": "ev20180814w3",
+    "LF_LOSS": "cn_dcia",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol1c_ev20230706w3_a",
+   "storm": "ev20230706w3",
+   "arm": "A",
+   "role": "VOL1 post-hoc check bed",
+   "env": {
+    "BOX": "157000,908000,177000,928000",
+    "HOURS": "48",
+    "STORM": "ev20230706w3"
+   }
+  },
+  {
+   "name": "vol1c_ev20230706w3_b",
+   "storm": "ev20230706w3",
+   "arm": "B",
+   "role": "VOL1 post-hoc check bed",
+   "env": {
+    "BOX": "157000,908000,177000,928000",
+    "HOURS": "48",
+    "STORM": "ev20230706w3",
+    "LF_LOSS": "cn_dcia",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol1c_ev20230706w3_c",
+   "storm": "ev20230706w3",
+   "arm": "C",
+   "role": "VOL1 post-hoc check bed",
+   "env": {
+    "BOX": "157000,908000,177000,928000",
+    "HOURS": "48",
+    "STORM": "ev20230706w3",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol1c_ev20230706w3_d",
+   "storm": "ev20230706w3",
+   "arm": "D",
+   "role": "VOL1 post-hoc check bed",
+   "env": {
+    "BOX": "157000,908000,177000,928000",
+    "HOURS": "48",
+    "STORM": "ev20230706w3",
+    "LF_LOSS": "cn_dcia",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol1c_ev20250510w3_a",
+   "storm": "ev20250510w3",
+   "arm": "A",
+   "role": "VOL1 post-hoc check bed",
+   "env": {
+    "BOX": "157000,908000,177000,928000",
+    "HOURS": "48",
+    "STORM": "ev20250510w3"
+   }
+  },
+  {
+   "name": "vol1c_ev20250510w3_b",
+   "storm": "ev20250510w3",
+   "arm": "B",
+   "role": "VOL1 post-hoc check bed",
+   "env": {
+    "BOX": "157000,908000,177000,928000",
+    "HOURS": "48",
+    "STORM": "ev20250510w3",
+    "LF_LOSS": "cn_dcia",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol1c_ev20250510w3_c",
+   "storm": "ev20250510w3",
+   "arm": "C",
+   "role": "VOL1 post-hoc check bed",
+   "env": {
+    "BOX": "157000,908000,177000,928000",
+    "HOURS": "48",
+    "STORM": "ev20250510w3",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol1c_ev20250510w3_d",
+   "storm": "ev20250510w3",
+   "arm": "D",
+   "role": "VOL1 post-hoc check bed",
+   "env": {
+    "BOX": "157000,908000,177000,928000",
+    "HOURS": "48",
+    "STORM": "ev20250510w3",
+    "LF_LOSS": "cn_dcia",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  }
+ ]
+}

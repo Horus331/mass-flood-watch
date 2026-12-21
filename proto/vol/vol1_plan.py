@@ -16,3 +16,15 @@ P = dict(id='vol1_v1', about='VOL1 step 1 (docs/proto/vol/PREREG_VOL1.md): 5 tes
          common=dict(OPEN['common']), tasks=tasks)
 assert INF['common'] == OPEN['common']
 IP.check(P); json.dump(P, open(os.path.join(ROOT, 'proto/turing/plans/vol1_v1.json'), 'w'), indent=1); print(len(tasks), 'tasks')
+
+
+# Post-hoc check beds (written 21 Dec ~08:55Z, after MISS1 closed and before any VOL1 result): three Amendment 3 reruns with plenty of
+# rain that stayed dry.  Reported beside step 1, not used for its pass/fail (PREREG_VOL1.md, "Post-hoc check beds").
+A3 = json.load(open(os.path.join(ROOT, 'proto/turing/plans/open_a3_v1.json')))
+CHK = [t for t in A3['tasks'] if t['storm'] in ('ev20230706w3', 'ev20250510w3', 'ev20180814w3')]
+assert len(CHK) == 3 and A3['common'] == OPEN['common']
+tasks2 = [dict(name=f"vol1c_{t['storm']}_{a.lower()}", storm=t['storm'], arm=a, role='VOL1 post-hoc check bed', env=dict(t['env'], **e))
+          for t in CHK for a, e in ARMS.items()]
+P2 = dict(id='vol1_check_v1', about='VOL1 post-hoc check beds (docs/proto/vol/PREREG_VOL1.md): 3 dry Amendment 3 reruns x arms A-D',
+          results_root='vol1_check_v1', dest='docs/proto/vol/vol1_check_v1', common=dict(OPEN['common']), tasks=tasks2)
+IP.check(P2); json.dump(P2, open(os.path.join(ROOT, 'proto/turing/plans/vol1_check_v1.json'), 'w'), indent=1); print(len(tasks2), 'check tasks')

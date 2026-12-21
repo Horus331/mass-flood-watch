@@ -47,3 +47,9 @@ veto only on a clear loss). The picked arm always differs from B0 (it adds DCIA 
 
 sim/colab/w9_lisflood.py: LF_CN_IA (default 0.2, unchanged live; 0.05 opt-in) in cn_S_ia(), used by cn_excess, cn_dcia and the CN block;
 selftest: HSG C CN 73, 25 mm in one hour -> 0.4 mm (0.2) vs 1.8 mm (0.05).
+
+## Post-hoc check beds (added 21 Dec ~08:55Z, before any VOL1 result)
+
+MISS1 closed with all 18 Amendment 3 reruns box-dry, including three with ample rain: ev20230706w3 (102 mm box max), ev20250510w3
+(121 mm), ev20180814w3 (67 mm). These were seen before this was written, so they are reported beside step 1 as a check
+(proto/turing/plans/vol1_check_v1.json, same four arms) and are not used for step 1's pass/fail or the step 2 pick.
