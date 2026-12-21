@@ -76349,7 +76349,7 @@
     "tasks": 11,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:29:49"
+    "elapsed": "00:59:53"
    }
   },
   "fcd3_forecast_d3_2026122112": {
@@ -76385,7 +76385,7 @@
    "finished": "2026-12-21T16:18:16Z"
   },
   "fcd3_forecast_d3_2026122112_post": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2807026",
    "kind": "forecast_d3",
    "env": {
@@ -76409,12 +76409,13 @@
    "at": "2026-12-21T14:17:47Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 8,
-    "done": 7,
+    "done": 8,
     "failed": 0,
-    "elapsed": "00:31:30"
-   }
+    "elapsed": "00:32:37"
+   },
+   "finished": "2026-12-21T16:48:21Z"
   },
   "vol1chk_segpd": {
    "status": "completed",
@@ -76469,9 +76470,9 @@
   "vol1s2_runs2": {
    "status": "deferred",
    "kind": "run_inlets",
-   "at": "2026-12-21T16:18:16Z",
-   "tries": 2,
-   "error": "long: 61 tasks queued, 58 more would pass 90: waiting"
+   "at": "2026-12-21T16:48:21Z",
+   "tries": 3,
+   "error": "long: 59 tasks queued, 58 more would pass 90: waiting"
   },
   "dc1_runs": {
    "status": "running",
@@ -76493,9 +76494,9 @@
    "slurm": {
     "state": "RUNNING",
     "tasks": 4,
-    "done": 1,
+    "done": 3,
     "failed": 0,
-    "elapsed": "00:28:48"
+    "elapsed": "00:51:01"
    }
   },
   "dc1_segpd": {
@@ -76548,6 +76549,6 @@
    }
   }
  },
- "updated": "2026-12-21T16:18:16Z",
+ "updated": "2026-12-21T16:48:21Z",
  "paused": false
 }
