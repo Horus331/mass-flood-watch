@@ -76349,7 +76349,7 @@
     "tasks": 11,
     "done": 0,
     "failed": 0,
-    "elapsed": "04:31:25"
+    "elapsed": "05:01:36"
    }
   },
   "fcd3_forecast_d3_2026122112": {
@@ -76470,8 +76470,8 @@
   "vol1s2_runs2": {
    "status": "deferred",
    "kind": "run_inlets",
-   "at": "2026-12-21T20:19:52Z",
-   "tries": 10,
+   "at": "2026-12-21T20:50:04Z",
+   "tries": 11,
    "error": "long: 58 tasks queued, 58 more would pass 90: waiting"
   },
   "dc1_runs": {
@@ -77080,7 +77080,7 @@
    "finished": "2026-12-21T19:49:56Z"
   },
   "dc2c3_post": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2807627",
    "kind": "forecast_d3",
    "env": {
@@ -77107,12 +77107,13 @@
    "at": "2026-12-21T18:49:28Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:33:14"
-   }
+    "elapsed": "00:46:58"
+   },
+   "finished": "2026-12-21T20:50:03Z"
   },
   "dc2d3_solve": {
    "status": "completed",
@@ -77279,10 +77280,10 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 4,
-    "done": 0,
+    "tasks": 5,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:26:11"
+    "elapsed": "00:52:42"
    }
   },
   "fcd3_forecast_d3_2026122118_post": {
@@ -77316,8 +77317,134 @@
     "failed": 0,
     "elapsed": "00:00:00"
    }
+  },
+  "dc3e3_solve": {
+   "status": "submitted",
+   "slurm_id": "2808265",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-21T12Z",
+    "MEMBERS": "2026-12-21T12Z",
+    "HOURS": "48",
+    "PFX": "dc3e3",
+    "FORCE": "1",
+    "SPINUP": "12",
+    "PHASE": "1",
+    "PUBLISH": "0",
+    "BASEFLOW_WATER": "0",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-0",
+    "partition": "short",
+    "gres": "gpu:1",
+    "time": "03:00:00"
+   },
+   "after": [],
+   "at": "2026-12-21T20:50:04Z",
+   "error": null
+  },
+  "dc3e3_post": {
+   "status": "submitted",
+   "slurm_id": "2808266",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-21T12Z",
+    "MEMBERS": "2026-12-21T12Z",
+    "HOURS": "48",
+    "PFX": "dc3e3",
+    "FORCE": "1",
+    "SPINUP": "12",
+    "PHASE": "1",
+    "PUBLISH": "0",
+    "BASEFLOW_WATER": "0",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "array": "0-0",
+    "partition": "short",
+    "mem": "160G",
+    "time": "08:00:00"
+   },
+   "after": [
+    "dc3e3_solve"
+   ],
+   "at": "2026-12-21T20:50:04Z",
+   "error": null
+  },
+  "dc3s_runs": {
+   "status": "submitted",
+   "slurm_id": "2808267",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/dem_crest3_v1.json",
+    "PIN": "01c56e7fed7b3f48df1dddcf4db9390e999afa1a"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "64G",
+    "array": "0-1"
+   },
+   "after": [],
+   "at": "2026-12-21T20:50:04Z",
+   "error": null
+  },
+  "dc3s_relabel": {
+   "status": "submitted",
+   "slurm_id": "2808268",
+   "kind": "relabel_plan",
+   "env": {
+    "PLAN": "proto/turing/plans/dem_crest3_v1.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "dc3s_runs"
+   ],
+   "at": "2026-12-21T20:50:04Z",
+   "error": null
+  },
+  "dc3s_segpd": {
+   "status": "submitted",
+   "slurm_id": "2808269",
+   "kind": "segpd_dump",
+   "env": {
+    "PLAN": "proto/turing/plans/dem_crest3_v1.json",
+    "SCORE_AUDIT": "1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "dc3s_runs"
+   ],
+   "at": "2026-12-21T20:50:04Z",
+   "error": null
+  },
+  "dc3s_collect": {
+   "status": "submitted",
+   "slurm_id": "2808270",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/dem_crest3_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "dc3s_relabel",
+    "dc3s_segpd"
+   ],
+   "at": "2026-12-21T20:50:04Z",
+   "error": null
   }
  },
- "updated": "2026-12-21T20:19:52Z",
+ "updated": "2026-12-21T20:50:04Z",
  "paused": false
 }
