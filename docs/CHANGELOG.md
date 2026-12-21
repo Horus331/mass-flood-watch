@@ -3,6 +3,10 @@
 Newest first. Model changes, live-system changes and evaluation results that change what the site says.
 
 ## 2026-12-21
+
+- Case study of the 11 Sep 2023 storm (Leominster): docs/proto/case/SEP2023_LEOMINSTER.md with a map of every reported site caught or
+  missed at the 3 % budget and the likely reason for each miss (proto/case/case_sep2023.py; no model change).
+- SGC2 step 0: channel width does not explain the dry small-stream gauges (check 2 failed), so SGC2 stops and VOL1 is next.
 - 28-29 Dec forward test written before any HRRR cycle covers it (docs/proto/prospective/dec2026_28/PREREG.md): same rules as 24 Dec, plus the live wet-ground band scored beside normal ground on the same reports. Decides nothing alone.
 - Correction: the HWM2010 result (model water 1.23 m below the 2010 marks) came from runs with no river inflow from outside each tile, as its plan said, so it does not on its own show the model is short of water. An inflow arm is written first (PREREG_HWM2010.md, amendment 1) and its inputs are prepared on GitHub Actions (lf_inflow --prep now keeps one file per task for multi-tile plans).
 - 24 Dec forward test, Amendment 2 (dec2026_24/PREREG.md), before any HRRR cycle covers the storm: crowd reports split into tiers A/B/C (most SeeClickFix "flood" rows are drain upkeep), a descriptive upper-case run with rain scaled up to the ECMWF 75th percentile, and the "wet ground" wording corrected (NWM soil normal on 20 Dec). forecast_d3.slurm gains a RAIN_SCALE switch for that run. No rule or setting changes.

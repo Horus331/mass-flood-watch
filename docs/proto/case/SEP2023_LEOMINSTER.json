@@ -1,0 +1,2860 @@
+{
+ "made_by": "proto/case/case_sep2023.py",
+ "run": "inf1_sep2023_leominster_20m_base",
+ "storm": "sep2023 (ev20230909), development storm",
+ "share": 0.03,
+ "k": 136,
+ "n_segments": 4542,
+ "n_sites": 86,
+ "hits": 33,
+ "rain_total_max_mm": 198,
+ "rain_total_mean_mm": 101,
+ "model_start": "2023-09-11T16:00Z",
+ "reasons": {
+  "caught": "caught in the top 3 %",
+  "ranked": "the model had water on the road, but other roads ranked higher (just outside the 3 % budget)",
+  "beside": "the model had water within 60 m but not on the road itself",
+  "small_stream": "dry in the model; a small stream or culvert is next to the site (the 20 m grid barely raises small streams, see DEPTH1)",
+  "stream_low": "dry in the model; a larger stream is next to the site, but the model kept it in its banks",
+  "street": "dry in the model; no stream or culvert nearby, so street drainage (pipes, catch basins) is the likely cause, and the model has no pipes"
+ },
+ "counts": {
+  "caught": 33,
+  "ranked": 14,
+  "beside": 3,
+  "small_stream": 17,
+  "stream_low": 1,
+  "street": 18
+ },
+ "leominster": {
+  "n": 76,
+  "hits": 32,
+  "counts": {
+   "caught": 32,
+   "ranked": 13,
+   "beside": 3,
+   "small_stream": 15,
+   "stream_low": 0,
+   "street": 13
+  }
+ },
+ "sites": [
+  {
+   "site": "D008+L001+L053",
+   "hit": true,
+   "types": [
+    "culvert_failure",
+    "flooded",
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Birch Street",
+    "Exchange Street",
+    "kin"
+   ],
+   "names": [
+    "kin Road half washed out",
+    "Exchange St (66-72 Exchange St) flooding",
+    "Birch Street Culvert"
+   ],
+   "lon": -71.77585133333334,
+   "lat": 42.52747633333333,
+   "x": 177335.69810650786,
+   "y": 919695.3277357197,
+   "segments": [
+    14002,
+    23539,
+    48765,
+    48767
+   ],
+   "best_rank": 7,
+   "best_p": 1.0,
+   "best_depth_m": 1.13,
+   "near_depth_m": 1.13,
+   "stream_m": 28.0,
+   "stream_km2": 6.6,
+   "culvert_m": 18.0,
+   "why": "caught"
+  },
+  {
+   "site": "L003",
+   "hit": false,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Merriam Avenue"
+   ],
+   "names": [
+    "Merriam Ave after Blossom St"
+   ],
+   "lon": -71.76803,
+   "lat": 42.53053,
+   "x": 177979.3726817697,
+   "y": 920032.4829760056,
+   "segments": [
+    48267,
+    48760
+   ],
+   "best_rank": 183,
+   "best_p": 0.085,
+   "best_depth_m": 0.16,
+   "near_depth_m": 0.16,
+   "stream_m": 348.0,
+   "stream_km2": 28.3,
+   "culvert_m": 518.0,
+   "why": "ranked"
+  },
+  {
+   "site": "L004",
+   "hit": true,
+   "types": [
+    "impassable"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Graham Street"
+   ],
+   "names": [
+    "Graham St flooded and impassable"
+   ],
+   "lon": -71.75819,
+   "lat": 42.51923,
+   "x": 178783.99869851297,
+   "y": 918774.7760383715,
+   "segments": [
+    18025,
+    50491
+   ],
+   "best_rank": 32,
+   "best_p": 0.995,
+   "best_depth_m": 0.56,
+   "near_depth_m": 0.56,
+   "stream_m": 403.0,
+   "stream_km2": 4.4,
+   "culvert_m": 29.0,
+   "why": "caught"
+  },
+  {
+   "site": "L005",
+   "hit": false,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Fitchburg"
+   ],
+   "roads": [
+    "Route 2"
+   ],
+   "names": [
+    "Route 2 eastbound in Fitchburg flooded headlight deep"
+   ],
+   "lon": -71.82444,
+   "lat": 42.54752,
+   "x": 173352.07710776565,
+   "y": 921935.8440784565,
+   "segments": [
+    51446
+   ],
+   "best_rank": 2642,
+   "best_p": 0.002,
+   "best_depth_m": 0.01,
+   "near_depth_m": 0.01,
+   "stream_m": 682.0,
+   "stream_km2": 20.0,
+   "culvert_m": 158.0,
+   "why": "street"
+  },
+  {
+   "site": "L006",
+   "hit": false,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Fitchburg"
+   ],
+   "roads": [
+    "River Street"
+   ],
+   "names": [
+    "River St bridge (Rte 2A/31) over North Nashua River, car stuck"
+   ],
+   "lon": -71.818335,
+   "lat": 42.583559,
+   "x": 173868.450533979,
+   "y": 925937.232292253,
+   "segments": [
+    51843
+   ],
+   "best_rank": 1402,
+   "best_p": 0.002,
+   "best_depth_m": 0.02,
+   "near_depth_m": 0.02,
+   "stream_m": 13.0,
+   "stream_km2": 165.7,
+   "culvert_m": 49.0,
+   "why": "small_stream"
+  },
+  {
+   "site": "L007",
+   "hit": false,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Sack Boulevard"
+   ],
+   "names": [
+    "JC Penney parking lot off Sack Blvd"
+   ],
+   "lon": -71.74263,
+   "lat": 42.5292,
+   "x": 180065.74251545582,
+   "y": 919878.4984754327,
+   "segments": [
+    32987
+   ],
+   "best_rank": 161,
+   "best_p": 0.107,
+   "best_depth_m": 0.18,
+   "near_depth_m": 0.18,
+   "stream_m": 159.0,
+   "stream_km2": 34.5,
+   "culvert_m": 606.0,
+   "why": "ranked"
+  },
+  {
+   "site": "L008",
+   "hit": false,
+   "types": [
+    "impassable"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "West Street"
+   ],
+   "names": [
+    "West St between Washington St and Blossom St"
+   ],
+   "lon": -71.76783,
+   "lat": 42.52905,
+   "x": 177995.28787441418,
+   "y": 919868.0315922551,
+   "segments": [
+    48366
+   ],
+   "best_rank": 164,
+   "best_p": 0.104,
+   "best_depth_m": 0.17,
+   "near_depth_m": 0.17,
+   "stream_m": 184.0,
+   "stream_km2": 28.3,
+   "culvert_m": 355.0,
+   "why": "ranked"
+  },
+  {
+   "site": "L009+L018",
+   "hit": true,
+   "types": [
+    "closed",
+    "impassable"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Route 2"
+   ],
+   "names": [
+    "Route 2 eastbound at Exit 99 (Route 12 interchange)",
+    "Route 2 near Route 12 and rail trail closed"
+   ],
+   "lon": -71.76122,
+   "lat": 42.54639,
+   "x": 178544.25767050596,
+   "y": 921792.4953237762,
+   "segments": [
+    50428,
+    50536,
+    51323,
+    51439
+   ],
+   "best_rank": 40,
+   "best_p": 0.939,
+   "best_depth_m": 0.46,
+   "near_depth_m": 0.55,
+   "stream_m": 454.0,
+   "stream_km2": 223.0,
+   "culvert_m": 1052.0,
+   "why": "caught"
+  },
+  {
+   "site": "L010",
+   "hit": false,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Fitchburg"
+   ],
+   "roads": [
+    "River Street"
+   ],
+   "names": [
+    "722 River St area, car stuck"
+   ],
+   "lon": -71.82423,
+   "lat": 42.58074,
+   "x": 173383.35253384273,
+   "y": 925625.9139692828,
+   "segments": [
+    51680
+   ],
+   "best_rank": 889,
+   "best_p": 0.003,
+   "best_depth_m": 0.03,
+   "near_depth_m": 0.03,
+   "stream_m": 36.0,
+   "stream_km2": 165.7,
+   "culvert_m": 184.0,
+   "why": "stream_low"
+  },
+  {
+   "site": "D012+L011+L023",
+   "hit": true,
+   "types": [
+    "impassable",
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Adams Street",
+    "Boyle Place",
+    "ad"
+   ],
+   "names": [
+    "ad Storm Drain wash out",
+    "Adams St flooded and impassable",
+    "Boyle Place boat rescues"
+   ],
+   "lon": -71.760294,
+   "lat": 42.52350033333334,
+   "x": 178612.55734595135,
+   "y": 919249.6536932439,
+   "segments": [
+    16290,
+    19971,
+    24417,
+    48355,
+    48750,
+    50491
+   ],
+   "best_rank": 6,
+   "best_p": 1.0,
+   "best_depth_m": 1.21,
+   "near_depth_m": 1.21,
+   "stream_m": 11.0,
+   "stream_km2": 34.5,
+   "culvert_m": 33.0,
+   "why": "caught"
+  },
+  {
+   "site": "L013",
+   "hit": true,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Commercial Road"
+   ],
+   "names": [
+    "Mall at Whitney Field parking lot (Commercial Rd)"
+   ],
+   "lon": -71.73905,
+   "lat": 42.52871,
+   "x": 180359.71869991918,
+   "y": 919823.2382821488,
+   "segments": [
+    33687
+   ],
+   "best_rank": 4,
+   "best_p": 1.0,
+   "best_depth_m": 1.29,
+   "near_depth_m": 1.29,
+   "stream_m": 35.0,
+   "stream_km2": 223.0,
+   "culvert_m": 423.0,
+   "why": "caught"
+  },
+  {
+   "site": "L014",
+   "hit": false,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Spruce Street"
+   ],
+   "names": [
+    "Spruce St (40 Spruce St) flooding, evacuations"
+   ],
+   "lon": -71.75652,
+   "lat": 42.5256,
+   "x": 178923.35360700777,
+   "y": 919481.9463490151,
+   "segments": [
+    48362
+   ],
+   "best_rank": 404,
+   "best_p": 0.011,
+   "best_depth_m": 0.07,
+   "near_depth_m": 1.29,
+   "stream_m": 144.0,
+   "stream_km2": 34.5,
+   "culvert_m": 51.0,
+   "why": "beside"
+  },
+  {
+   "site": "D007+L015+L019+L040",
+   "hit": true,
+   "types": [
+    "closed",
+    "culvert_failure",
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Pleasant Street",
+    "plS"
+   ],
+   "names": [
+    "plS Road washed out",
+    "Pleasant St culvert at Colburn St washout",
+    "Pleasant St at Pond St sinkhole/road washout"
+   ],
+   "lon": -71.767182,
+   "lat": 42.5206745,
+   "x": 178045.6126157234,
+   "y": 918937.5075822208,
+   "segments": [
+    25080,
+    48716,
+    48754
+   ],
+   "best_rank": 28,
+   "best_p": 1.0,
+   "best_depth_m": 0.63,
+   "near_depth_m": 0.63,
+   "stream_m": 322.0,
+   "stream_km2": 4.4,
+   "culvert_m": 42.0,
+   "why": "caught"
+  },
+  {
+   "site": "D072+L016+L027+L028+L038+L044+L045",
+   "hit": true,
+   "types": [
+    "bridge_damage",
+    "closed",
+    "flooded",
+    "sinkhole",
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Mechanic Street",
+    "Route 12 (Central St)",
+    "Route 12 (Main St)",
+    "Route 12 (Main St/Central St)",
+    "mec"
+   ],
+   "names": [
+    "mec wash out",
+    "Downtown Leominster access shut down",
+    "Main St and Pleasant St flooding with rescues"
+   ],
+   "lon": -71.759114,
+   "lat": 42.52605585714286,
+   "x": 178710.37517262358,
+   "y": 919533.2277418297,
+   "segments": [
+    21488,
+    48346,
+    48347,
+    48362,
+    48366,
+    48750,
+    50426,
+    50496,
+    50497,
+    50544
+   ],
+   "best_rank": 3,
+   "best_p": 1.0,
+   "best_depth_m": 1.29,
+   "near_depth_m": 1.29,
+   "stream_m": 1.0,
+   "stream_km2": 34.5,
+   "culvert_m": 11.0,
+   "why": "caught"
+  },
+  {
+   "site": "D022+L017+L030+L031+L032+L033",
+   "hit": false,
+   "types": [
+    "closed",
+    "impassable",
+    "sinkhole",
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Hamilton Street",
+    "Nashua Street",
+    "Route 13 (Main Street)",
+    "mai"
+   ],
+   "names": [
+    "mai Wash out",
+    "Nashua St at Main St (Route 13)",
+    "Route 13 (Main St) at North Nashua River: sinkhole at Durand dealership"
+   ],
+   "lon": -71.74147166666665,
+   "lat": 42.54002066666666,
+   "x": 180164.31212401527,
+   "y": 921080.2013005061,
+   "segments": [
+    39955,
+    50792
+   ],
+   "best_rank": 228,
+   "best_p": 0.044,
+   "best_depth_m": 0.13,
+   "near_depth_m": 0.18,
+   "stream_m": 9.0,
+   "stream_km2": 223.0,
+   "culvert_m": 37.0,
+   "why": "ranked"
+  },
+  {
+   "site": "L020",
+   "hit": false,
+   "types": [
+    "other_damage"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Brooks Pond Road"
+   ],
+   "names": [
+    "Brooks Pond Dam collapse (west of Route 12)"
+   ],
+   "lon": -71.74113,
+   "lat": 42.50078,
+   "x": 180180.05626481635,
+   "y": 916721.2388758585,
+   "segments": [
+    1435,
+    6765,
+    39234
+   ],
+   "best_rank": 441,
+   "best_p": 0.009,
+   "best_depth_m": 0.07,
+   "near_depth_m": 0.07,
+   "stream_m": 955.0,
+   "stream_km2": 14.6,
+   "culvert_m": 206.0,
+   "why": "street"
+  },
+  {
+   "site": "D037+L021+L029",
+   "hit": true,
+   "types": [
+    "flooded",
+    "other_damage",
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Lancaster Street (Route 117)",
+    "Route 117",
+    "lan"
+   ],
+   "names": [
+    "lan Gutter line wash out",
+    "Route 117 (Lancaster St) road buckled near Fall Brook",
+    "Lancaster St (Route 117) flooded during storm"
+   ],
+   "lon": -71.73818666666666,
+   "lat": 42.510857666666666,
+   "x": 180425.11217096515,
+   "y": 917839.9895405985,
+   "segments": [
+    32676,
+    35009,
+    50313,
+    50322
+   ],
+   "best_rank": 8,
+   "best_p": 1.0,
+   "best_depth_m": 1.02,
+   "near_depth_m": 1.02,
+   "stream_m": 19.0,
+   "stream_km2": 14.6,
+   "culvert_m": 18.0,
+   "why": "caught"
+  },
+  {
+   "site": "L022+L024",
+   "hit": false,
+   "types": [
+    "washout"
+   ],
+   "towns": [
+    "Princeton"
+   ],
+   "roads": [
+    "East Princeton Road",
+    "Route 31"
+   ],
+   "names": [
+    "East Princeton Road washout",
+    "Route 31 in East Princeton washed out"
+   ],
+   "lon": -71.87197,
+   "lat": 42.451840000000004,
+   "x": 169401.86871202744,
+   "y": 911323.6920789785,
+   "segments": [
+    49301,
+    49302,
+    51917,
+    51958,
+    52121,
+    52166
+   ],
+   "best_rank": 2223,
+   "best_p": 0.002,
+   "best_depth_m": 0.01,
+   "near_depth_m": 0.01,
+   "stream_m": 1378.0,
+   "stream_km2": 13.0,
+   "culvert_m": 3903.0,
+   "why": "small_stream"
+  },
+  {
+   "site": "L025",
+   "hit": false,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Sterling"
+   ],
+   "roads": [
+    "Elliott Road"
+   ],
+   "names": [
+    "Elliott Road flooded at culvert"
+   ],
+   "lon": -71.81331,
+   "lat": 42.47322,
+   "x": 174235.92090848694,
+   "y": 913679.171825467,
+   "segments": [
+    32367
+   ],
+   "best_rank": 1442,
+   "best_p": 0.002,
+   "best_depth_m": 0.01,
+   "near_depth_m": 0.01,
+   "stream_m": 1200.0,
+   "stream_km2": 13.1,
+   "culvert_m": 719.0,
+   "why": "street"
+  },
+  {
+   "site": "L026",
+   "hit": false,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Princeton"
+   ],
+   "roads": [
+    "Beaman Road"
+   ],
+   "names": [
+    "Beaman Road (72 Beaman Rd) car stuck in flood"
+   ],
+   "lon": -71.86018,
+   "lat": 42.48129,
+   "x": 170385.51808441663,
+   "y": 914590.7949818864,
+   "segments": [
+    21148
+   ],
+   "best_rank": 399,
+   "best_p": 0.011,
+   "best_depth_m": 0.07,
+   "near_depth_m": 0.07,
+   "stream_m": 1190.0,
+   "stream_km2": 12.5,
+   "culvert_m": 2649.0,
+   "why": "street"
+  },
+  {
+   "site": "AUDIT-sep2023-013+D048+L034",
+   "hit": true,
+   "types": [
+    "road washout",
+    "sinkhole",
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "McKay Street",
+    "Route 12 (N Main St) at Washington St",
+    "nort"
+   ],
+   "names": [
+    "Route 12 (N Main St) at Washington St",
+    "nort Wash Out",
+    "McKay St & Washington St sinkhole"
+   ],
+   "lon": -71.75996199999999,
+   "lat": 42.53945433333334,
+   "x": 178645.2371313808,
+   "y": 921021.7564251847,
+   "segments": [
+    22657,
+    48334,
+    48335,
+    48752,
+    50499,
+    50500
+   ],
+   "best_rank": 56,
+   "best_p": 0.652,
+   "best_depth_m": 0.34,
+   "near_depth_m": 0.34,
+   "stream_m": 1053.0,
+   "stream_km2": 34.5,
+   "culvert_m": 277.0,
+   "why": "caught"
+  },
+  {
+   "site": "L035",
+   "hit": false,
+   "types": [
+    "other_damage"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Arlington Street"
+   ],
+   "names": [
+    "Arlington St & Notre Dame St down to one lane"
+   ],
+   "lon": -71.76311,
+   "lat": 42.53794,
+   "x": 178386.12445020615,
+   "y": 920854.3352607976,
+   "segments": [
+    16129
+   ],
+   "best_rank": 350,
+   "best_p": 0.015,
+   "best_depth_m": 0.08,
+   "near_depth_m": 0.08,
+   "stream_m": 1096.0,
+   "stream_km2": 20.0,
+   "culvert_m": 106.0,
+   "why": "street"
+  },
+  {
+   "site": "L036+L046+L062",
+   "hit": true,
+   "types": [
+    "bridge_damage",
+    "closed",
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Exchange Street"
+   ],
+   "names": [
+    "Exchange St & Colonial Dr closed",
+    "Exchange St bridge to three homes washed away (183 Exchange St)",
+    "Exchange St Culvert at Colonial Drive"
+   ],
+   "lon": -71.78195,
+   "lat": 42.52889,
+   "x": 176835.14462397745,
+   "y": 919853.9973637657,
+   "segments": [
+    14002
+   ],
+   "best_rank": 11,
+   "best_p": 1.0,
+   "best_depth_m": 0.96,
+   "near_depth_m": 0.96,
+   "stream_m": 19.0,
+   "stream_km2": 6.6,
+   "culvert_m": 24.0,
+   "why": "caught"
+  },
+  {
+   "site": "L039",
+   "hit": false,
+   "types": [
+    "closed"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Route 12 (North Main Street)"
+   ],
+   "names": [
+    "North Main St (Route 12) & Priest St closed"
+   ],
+   "lon": -71.75848,
+   "lat": 42.53809,
+   "x": 178766.51751752608,
+   "y": 920869.834531257,
+   "segments": [
+    48336,
+    50499
+   ],
+   "best_rank": 403,
+   "best_p": 0.011,
+   "best_depth_m": 0.07,
+   "near_depth_m": 0.07,
+   "stream_m": 920.0,
+   "stream_km2": 34.5,
+   "culvert_m": 380.0,
+   "why": "street"
+  },
+  {
+   "site": "L041",
+   "hit": true,
+   "types": [
+    "closed"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Wachusett Street"
+   ],
+   "names": [
+    "Wachusett St & Elm St closed"
+   ],
+   "lon": -71.81902,
+   "lat": 42.49379,
+   "x": 173774.92480102167,
+   "y": 915965.813837503,
+   "segments": [
+    27276,
+    48699,
+    48703
+   ],
+   "best_rank": 124,
+   "best_p": 0.2,
+   "best_depth_m": 0.22,
+   "near_depth_m": 0.22,
+   "stream_m": 475.0,
+   "stream_km2": 5.2,
+   "culvert_m": 468.0,
+   "why": "caught"
+  },
+  {
+   "site": "L042",
+   "hit": false,
+   "types": [
+    "closed"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Marguerite Avenue"
+   ],
+   "names": [
+    "Marguerite Ave & Central St (Route 12) closed"
+   ],
+   "lon": -71.75609,
+   "lat": 42.51438,
+   "x": 178954.94197770924,
+   "y": 918235.5150176557,
+   "segments": [
+    50492
+   ],
+   "best_rank": 561,
+   "best_p": 0.006,
+   "best_depth_m": 0.05,
+   "near_depth_m": 0.53,
+   "stream_m": 710.0,
+   "stream_km2": 14.6,
+   "culvert_m": 78.0,
+   "why": "beside"
+  },
+  {
+   "site": "D038+L043",
+   "hit": true,
+   "types": [
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Lancaster Street (Route 117)",
+    "lan"
+   ],
+   "names": [
+    "lan Storm Drain wash out",
+    "Lancaster St (Route 117) washout, Malburn St to Sage Ave (CDBG-DR: Lancaster St., Malburn St. to Sage Ave)"
+   ],
+   "lon": -71.73747850000001,
+   "lat": 42.508937,
+   "x": 180482.7172092141,
+   "y": 917626.4787455173,
+   "segments": [
+    50322
+   ],
+   "best_rank": 9,
+   "best_p": 1.0,
+   "best_depth_m": 1.02,
+   "near_depth_m": 1.02,
+   "stream_m": 63.0,
+   "stream_km2": 14.6,
+   "culvert_m": 234.0,
+   "why": "caught"
+  },
+  {
+   "site": "L047",
+   "hit": false,
+   "types": [
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Chestnut Street"
+   ],
+   "names": [
+    "Chestnut St section swept away / sinkhole"
+   ],
+   "lon": -71.77308,
+   "lat": 42.51924,
+   "x": 177560.4645133933,
+   "y": 918779.6972859398,
+   "segments": [
+    15307
+   ],
+   "best_rank": 198,
+   "best_p": 0.067,
+   "best_depth_m": 0.15,
+   "near_depth_m": 0.15,
+   "stream_m": 836.0,
+   "stream_km2": 4.4,
+   "culvert_m": 501.0,
+   "why": "ranked"
+  },
+  {
+   "site": "L048",
+   "hit": false,
+   "types": [
+    "other_damage"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Main Street"
+   ],
+   "names": [
+    "509-525 Main Street Drainage"
+   ],
+   "lon": -71.74564,
+   "lat": 42.56953,
+   "x": 179831.34591771144,
+   "y": 924359.1280236343,
+   "segments": [
+    48778,
+    50800,
+    50814
+   ],
+   "best_rank": 1058,
+   "best_p": 0.003,
+   "best_depth_m": 0.02,
+   "near_depth_m": 0.02,
+   "stream_m": 1494.0,
+   "stream_km2": 46.0,
+   "culvert_m": 473.0,
+   "why": "street"
+  },
+  {
+   "site": "L049",
+   "hit": false,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Anthony Road"
+   ],
+   "names": [
+    "Anthony Road Culvert"
+   ],
+   "lon": -71.77107,
+   "lat": 42.50524,
+   "x": 177720.68752595357,
+   "y": 917224.0451124194,
+   "segments": [
+    24148,
+    29096
+   ],
+   "best_rank": 532,
+   "best_p": 0.007,
+   "best_depth_m": 0.05,
+   "near_depth_m": 0.05,
+   "stream_m": 715.0,
+   "stream_km2": 14.6,
+   "culvert_m": 394.0,
+   "why": "small_stream"
+  },
+  {
+   "site": "L050",
+   "hit": false,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Arlington Street"
+   ],
+   "names": [
+    "Arlington Street Culvert"
+   ],
+   "lon": -71.76409,
+   "lat": 42.53514,
+   "x": 178304.6569898797,
+   "y": 920543.5568399082,
+   "segments": [
+    16129
+   ],
+   "best_rank": 350,
+   "best_p": 0.015,
+   "best_depth_m": 0.08,
+   "near_depth_m": 0.08,
+   "stream_m": 902.0,
+   "stream_km2": 28.3,
+   "culvert_m": 230.0,
+   "why": "small_stream"
+  },
+  {
+   "site": "L051",
+   "hit": false,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Ash Street"
+   ],
+   "names": [
+    "Ash Street Culvert"
+   ],
+   "lon": -71.73939,
+   "lat": 42.5125,
+   "x": 180326.73087530202,
+   "y": 918022.6975646074,
+   "segments": [
+    16805
+   ],
+   "best_rank": 389,
+   "best_p": 0.012,
+   "best_depth_m": 0.07,
+   "near_depth_m": 0.07,
+   "stream_m": 139.0,
+   "stream_km2": 14.6,
+   "culvert_m": 184.0,
+   "why": "small_stream"
+  },
+  {
+   "site": "L052+L055",
+   "hit": false,
+   "types": [
+    "other_damage"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Colburn Street"
+   ],
+   "names": [
+    "Barrett Park Dam",
+    "Colburn St Drain"
+   ],
+   "lon": -71.76649,
+   "lat": 42.51795,
+   "x": 178101.52865364775,
+   "y": 918634.6905563665,
+   "segments": [
+    25080
+   ],
+   "best_rank": 363,
+   "best_p": 0.015,
+   "best_depth_m": 0.08,
+   "near_depth_m": 0.08,
+   "stream_m": 413.0,
+   "stream_km2": 4.4,
+   "culvert_m": 233.0,
+   "why": "street"
+  },
+  {
+   "site": "L054",
+   "hit": false,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Birchcroft Road"
+   ],
+   "names": [
+    "Birchcroft St Culvert"
+   ],
+   "lon": -71.76697,
+   "lat": 42.5038,
+   "x": 178057.16581345795,
+   "y": 917063.0268512698,
+   "segments": [
+    32869
+   ],
+   "best_rank": 598,
+   "best_p": 0.006,
+   "best_depth_m": 0.05,
+   "near_depth_m": 0.05,
+   "stream_m": 647.0,
+   "stream_km2": 14.6,
+   "culvert_m": 384.0,
+   "why": "small_stream"
+  },
+  {
+   "site": "L056",
+   "hit": true,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Decicco Drive"
+   ],
+   "names": [
+    "Decicco Drive Culvert"
+   ],
+   "lon": -71.767568,
+   "lat": 42.496802,
+   "x": 178005.5766113575,
+   "y": 916285.842745856,
+   "segments": [
+    25568
+   ],
+   "best_rank": 20,
+   "best_p": 1.0,
+   "best_depth_m": 0.79,
+   "near_depth_m": 0.79,
+   "stream_m": 8.0,
+   "stream_km2": 14.6,
+   "culvert_m": 22.0,
+   "why": "caught"
+  },
+  {
+   "site": "L058+L060+L061",
+   "hit": true,
+   "types": [
+    "other_damage",
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Elm Street"
+   ],
+   "names": [
+    "Elm St Haynes Brook",
+    "Elm St Diversion Basin",
+    "Elm St Shoulder Washout"
+   ],
+   "lon": -71.80237,
+   "lat": 42.51712,
+   "x": 175152.82080753657,
+   "y": 918552.3255956793,
+   "segments": [
+    27279
+   ],
+   "best_rank": 61,
+   "best_p": 0.603,
+   "best_depth_m": 0.33,
+   "near_depth_m": 0.33,
+   "stream_m": 1578.0,
+   "stream_km2": 6.6,
+   "culvert_m": 250.0,
+   "why": "caught"
+  },
+  {
+   "site": "L059",
+   "hit": true,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Elm Street"
+   ],
+   "names": [
+    "Elm St Bartlett Pond Tributary"
+   ],
+   "lon": -71.819113,
+   "lat": 42.497657,
+   "x": 173768.88680063572,
+   "y": 916395.3875329325,
+   "segments": [
+    27276
+   ],
+   "best_rank": 124,
+   "best_p": 0.2,
+   "best_depth_m": 0.22,
+   "near_depth_m": 0.22,
+   "stream_m": 125.0,
+   "stream_km2": 5.2,
+   "culvert_m": 38.0,
+   "why": "caught"
+  },
+  {
+   "site": "D009+L063+L064+L065",
+   "hit": false,
+   "types": [
+    "culvert_failure",
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Granite Street",
+    "grani"
+   ],
+   "names": [
+    "grani sidewalk washed out",
+    "Granite Street Culvert (249 Granite)",
+    "Granite Street Culvert 2 (270 Granite)"
+   ],
+   "lon": -71.775724,
+   "lat": 42.53495675,
+   "x": 177348.845951861,
+   "y": 920526.2255660389,
+   "segments": [
+    48766
+   ],
+   "best_rank": 1215,
+   "best_p": 0.002,
+   "best_depth_m": 0.02,
+   "near_depth_m": 0.02,
+   "stream_m": 9.0,
+   "stream_km2": 20.0,
+   "culvert_m": 3.0,
+   "why": "small_stream"
+  },
+  {
+   "site": "L066",
+   "hit": true,
+   "types": [
+    "other_damage"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Granite Street"
+   ],
+   "names": [
+    "43 Granite Street"
+   ],
+   "lon": -71.78534,
+   "lat": 42.53292,
+   "x": 176558.12268503528,
+   "y": 920302.5795301307,
+   "segments": [
+    6957,
+    20391
+   ],
+   "best_rank": 37,
+   "best_p": 0.981,
+   "best_depth_m": 0.51,
+   "near_depth_m": 0.51,
+   "stream_m": 422.0,
+   "stream_km2": 6.6,
+   "culvert_m": 123.0,
+   "why": "caught"
+  },
+  {
+   "site": "L067",
+   "hit": false,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Grant Street"
+   ],
+   "names": [
+    "Grant Street Culvert"
+   ],
+   "lon": -71.757995,
+   "lat": 42.495954,
+   "x": 178792.20179420555,
+   "y": 916189.2226035912,
+   "segments": [
+    33558
+   ],
+   "best_rank": 1445,
+   "best_p": 0.002,
+   "best_depth_m": 0.01,
+   "near_depth_m": 0.01,
+   "stream_m": 25.0,
+   "stream_km2": 14.6,
+   "culvert_m": 5.0,
+   "why": "small_stream"
+  },
+  {
+   "site": "L068",
+   "hit": false,
+   "types": [
+    "other_damage"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Hamilton Street"
+   ],
+   "names": [
+    "Hamilton St Catch basin"
+   ],
+   "lon": -71.74826,
+   "lat": 42.54248,
+   "x": 179607.48175148878,
+   "y": 921354.9876919356,
+   "segments": [
+    48377,
+    48378
+   ],
+   "best_rank": 221,
+   "best_p": 0.046,
+   "best_depth_m": 0.13,
+   "near_depth_m": 0.13,
+   "stream_m": 153.0,
+   "stream_km2": 223.0,
+   "culvert_m": 175.0,
+   "why": "ranked"
+  },
+  {
+   "site": "L069",
+   "hit": true,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Hardy Drive"
+   ],
+   "names": [
+    "Hardy Drive Culvert"
+   ],
+   "lon": -71.772007,
+   "lat": 42.498878,
+   "x": 177641.42188737678,
+   "y": 916517.5988538268,
+   "segments": [
+    29707
+   ],
+   "best_rank": 46,
+   "best_p": 0.864,
+   "best_depth_m": 0.41,
+   "near_depth_m": 0.41,
+   "stream_m": 83.0,
+   "stream_km2": 14.6,
+   "culvert_m": 14.0,
+   "why": "caught"
+  },
+  {
+   "site": "L070",
+   "hit": false,
+   "types": [
+    "other_damage"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Imperial Drive"
+   ],
+   "names": [
+    "Imperial Drive Drainage System"
+   ],
+   "lon": -71.76431,
+   "lat": 42.49573,
+   "x": 178273.01842147505,
+   "y": 916165.9300641816,
+   "segments": [
+    30903
+   ],
+   "best_rank": 1165,
+   "best_p": 0.003,
+   "best_depth_m": 0.02,
+   "near_depth_m": 0.02,
+   "stream_m": 155.0,
+   "stream_km2": 14.6,
+   "culvert_m": 304.0,
+   "why": "street"
+  },
+  {
+   "site": "L071",
+   "hit": false,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Judy Drive"
+   ],
+   "names": [
+    "Judy Drive Culvert"
+   ],
+   "lon": -71.73053,
+   "lat": 42.55683,
+   "x": 181068.160007239,
+   "y": 922944.92231209,
+   "segments": [
+    13237
+   ],
+   "best_rank": 338,
+   "best_p": 0.016,
+   "best_depth_m": 0.09,
+   "near_depth_m": 0.09,
+   "stream_m": 956.0,
+   "stream_km2": 6.3,
+   "culvert_m": 192.0,
+   "why": "small_stream"
+  },
+  {
+   "site": "L072",
+   "hit": false,
+   "types": [
+    "bridge_damage"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Lawrence Street"
+   ],
+   "names": [
+    "Lawrence St at Railroad Bridge"
+   ],
+   "lon": -71.73194,
+   "lat": 42.53291,
+   "x": 180945.14149133943,
+   "y": 920288.1660713666,
+   "segments": [
+    29748
+   ],
+   "best_rank": 1014,
+   "best_p": 0.003,
+   "best_depth_m": 0.03,
+   "near_depth_m": 0.03,
+   "stream_m": 675.0,
+   "stream_km2": 223.0,
+   "culvert_m": 560.0,
+   "why": "street"
+  },
+  {
+   "site": "L073",
+   "hit": false,
+   "types": [
+    "other_damage"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Liberty Street"
+   ],
+   "names": [
+    "Liberty Street Drainage System"
+   ],
+   "lon": -71.75466,
+   "lat": 42.54525,
+   "x": 179082.69456250517,
+   "y": 921664.2330330502,
+   "segments": [
+    6931,
+    14584,
+    17589
+   ],
+   "best_rank": 4194,
+   "best_p": 0.001,
+   "best_depth_m": 0.0,
+   "near_depth_m": 0.0,
+   "stream_m": 456.0,
+   "stream_km2": 223.0,
+   "culvert_m": 781.0,
+   "why": "street"
+  },
+  {
+   "site": "L074+L075",
+   "hit": true,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Litchfield Street"
+   ],
+   "names": [
+    "Litchfield St Culvert at Railroad",
+    "Litchfield St at Wilder Brook"
+   ],
+   "lon": -71.7466,
+   "lat": 42.50649,
+   "x": 179732.27862138377,
+   "y": 917356.7923971959,
+   "segments": [
+    6738,
+    48352
+   ],
+   "best_rank": 1,
+   "best_p": 1.0,
+   "best_depth_m": 1.49,
+   "near_depth_m": 1.49,
+   "stream_m": 359.0,
+   "stream_km2": 14.6,
+   "culvert_m": 256.0,
+   "why": "caught"
+  },
+  {
+   "site": "L076",
+   "hit": true,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Marguerite Avenue"
+   ],
+   "names": [
+    "Marguerite Ave Culvert"
+   ],
+   "lon": -71.75284,
+   "lat": 42.515,
+   "x": 179222.22503270095,
+   "y": 918303.588161198,
+   "segments": [
+    13964,
+    16084
+   ],
+   "best_rank": 35,
+   "best_p": 0.988,
+   "best_depth_m": 0.53,
+   "near_depth_m": 0.53,
+   "stream_m": 609.0,
+   "stream_km2": 14.6,
+   "culvert_m": 230.0,
+   "why": "caught"
+  },
+  {
+   "site": "L077",
+   "hit": false,
+   "types": [
+    "other_damage"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Nelson Street"
+   ],
+   "names": [
+    "Nelson Street Drainage System"
+   ],
+   "lon": -71.76356,
+   "lat": 42.54239,
+   "x": 178350.68551325117,
+   "y": 921348.7610028572,
+   "segments": [
+    24103,
+    32631
+   ],
+   "best_rank": 1384,
+   "best_p": 0.002,
+   "best_depth_m": 0.02,
+   "near_depth_m": 0.02,
+   "stream_m": 938.0,
+   "stream_km2": 223.0,
+   "culvert_m": 601.0,
+   "why": "street"
+  },
+  {
+   "site": "L078",
+   "hit": false,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "North Street"
+   ],
+   "names": [
+    "North Street Culvert by 135 North Street"
+   ],
+   "lon": -71.74652,
+   "lat": 42.56589,
+   "x": 179757.92373814885,
+   "y": 923954.9972934726,
+   "segments": [
+    48775
+   ],
+   "best_rank": 212,
+   "best_p": 0.051,
+   "best_depth_m": 0.14,
+   "near_depth_m": 0.14,
+   "stream_m": 1291.0,
+   "stream_km2": 46.0,
+   "culvert_m": 336.0,
+   "why": "ranked"
+  },
+  {
+   "site": "L079",
+   "hit": false,
+   "types": [
+    "other_damage"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Old Farm Road"
+   ],
+   "names": [
+    "Old Farm Road"
+   ],
+   "lon": -71.7856,
+   "lat": 42.53619,
+   "x": 176537.97891284022,
+   "y": 920665.88587676,
+   "segments": [
+    24276
+   ],
+   "best_rank": 1983,
+   "best_p": 0.002,
+   "best_depth_m": 0.01,
+   "near_depth_m": 0.01,
+   "stream_m": 403.0,
+   "stream_km2": 20.0,
+   "culvert_m": 368.0,
+   "why": "street"
+  },
+  {
+   "site": "L080",
+   "hit": false,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Pleasant Street"
+   ],
+   "names": [
+    "Pleasant St Culvert (at Wilder Brook)"
+   ],
+   "lon": -71.773,
+   "lat": 42.50677,
+   "x": 177562.6048287353,
+   "y": 917394.5037078909,
+   "segments": [
+    48714
+   ],
+   "best_rank": 583,
+   "best_p": 0.006,
+   "best_depth_m": 0.05,
+   "near_depth_m": 0.21,
+   "stream_m": 900.0,
+   "stream_km2": 14.6,
+   "culvert_m": 530.0,
+   "why": "small_stream"
+  },
+  {
+   "site": "D078+L081",
+   "hit": true,
+   "types": [
+    "culvert_failure",
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Pleasant Street",
+    "plS"
+   ],
+   "names": [
+    "plS wash out",
+    "Pleasant St Culvert 2 (at Fall Brook)"
+   ],
+   "lon": -71.7765835,
+   "lat": 42.499057,
+   "x": 177265.30605452455,
+   "y": 916538.691893562,
+   "segments": [
+    48713
+   ],
+   "best_rank": 50,
+   "best_p": 0.791,
+   "best_depth_m": 0.38,
+   "near_depth_m": 0.38,
+   "stream_m": 458.0,
+   "stream_km2": 14.6,
+   "culvert_m": 3.0,
+   "why": "caught"
+  },
+  {
+   "site": "L082",
+   "hit": false,
+   "types": [
+    "other_damage"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Prospect Street"
+   ],
+   "names": [
+    "Prospect Street - Road Damage"
+   ],
+   "lon": -71.72688,
+   "lat": 42.53378,
+   "x": 181361.09809981,
+   "y": 920383.6886481133,
+   "segments": [
+    48398
+   ],
+   "best_rank": 552,
+   "best_p": 0.007,
+   "best_depth_m": 0.05,
+   "near_depth_m": 0.05,
+   "stream_m": 1052.0,
+   "stream_km2": 223.0,
+   "culvert_m": 704.0,
+   "why": "street"
+  },
+  {
+   "site": "L083",
+   "hit": false,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Scenic Drive"
+   ],
+   "names": [
+    "Scenic Drive Culvert"
+   ],
+   "lon": -71.72661,
+   "lat": 42.53104,
+   "x": 181382.4707764291,
+   "y": 920079.267300992,
+   "segments": [
+    22010
+   ],
+   "best_rank": 352,
+   "best_p": 0.015,
+   "best_depth_m": 0.08,
+   "near_depth_m": 0.08,
+   "stream_m": 1008.0,
+   "stream_km2": 223.0,
+   "culvert_m": 458.0,
+   "why": "small_stream"
+  },
+  {
+   "site": "L084",
+   "hit": false,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Slack Brook Road"
+   ],
+   "names": [
+    "Slack Brook Road Culvert"
+   ],
+   "lon": -71.78835,
+   "lat": 42.534,
+   "x": 176311.24506344693,
+   "y": 920423.3785574519,
+   "segments": [
+    6959
+   ],
+   "best_rank": 311,
+   "best_p": 0.02,
+   "best_depth_m": 0.09,
+   "near_depth_m": 0.09,
+   "stream_m": 628.0,
+   "stream_km2": 6.6,
+   "culvert_m": 167.0,
+   "why": "small_stream"
+  },
+  {
+   "site": "L085",
+   "hit": false,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Sylvan Avenue"
+   ],
+   "names": [
+    "Sylvan Avenue Culvert"
+   ],
+   "lon": -71.76693,
+   "lat": 42.51438,
+   "x": 178064.13132770857,
+   "y": 918238.2461724585,
+   "segments": [
+    30975
+   ],
+   "best_rank": 429,
+   "best_p": 0.01,
+   "best_depth_m": 0.07,
+   "near_depth_m": 0.07,
+   "stream_m": 769.0,
+   "stream_km2": 4.4,
+   "culvert_m": 118.0,
+   "why": "small_stream"
+  },
+  {
+   "site": "L086",
+   "hit": false,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Tisdale Street"
+   ],
+   "names": [
+    "Tisdale Street Culvert"
+   ],
+   "lon": -71.76231,
+   "lat": 42.51501,
+   "x": 178444.00933849422,
+   "y": 918307.049021994,
+   "segments": [
+    16372
+   ],
+   "best_rank": 153,
+   "best_p": 0.115,
+   "best_depth_m": 0.18,
+   "near_depth_m": 0.18,
+   "stream_m": 635.0,
+   "stream_km2": 4.4,
+   "culvert_m": 133.0,
+   "why": "ranked"
+  },
+  {
+   "site": "D131+D132+D133+L087",
+   "hit": true,
+   "types": [
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Wachusett Street",
+    "wa"
+   ],
+   "names": [
+    "wa edge wash out",
+    "wa edge wash out",
+    "wa edge wash out"
+   ],
+   "lon": -71.79970900000001,
+   "lat": 42.499483749999996,
+   "x": 175364.60351214602,
+   "y": 916592.5171782249,
+   "segments": [
+    48704,
+    48705
+   ],
+   "best_rank": 48,
+   "best_p": 0.848,
+   "best_depth_m": 0.4,
+   "near_depth_m": 0.4,
+   "stream_m": 1635.0,
+   "stream_km2": 5.2,
+   "culvert_m": 449.0,
+   "why": "caught"
+  },
+  {
+   "site": "L088",
+   "hit": true,
+   "types": [
+    "other_damage"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Water Street"
+   ],
+   "names": [
+    "Water Street Retaining Wall"
+   ],
+   "lon": -71.755001,
+   "lat": 42.527953,
+   "x": 179048.9413817881,
+   "y": 919742.9454368787,
+   "segments": [
+    48346
+   ],
+   "best_rank": 3,
+   "best_p": 1.0,
+   "best_depth_m": 1.29,
+   "near_depth_m": 1.29,
+   "stream_m": 22.0,
+   "stream_km2": 34.5,
+   "culvert_m": 5.0,
+   "why": "caught"
+  },
+  {
+   "site": "D137+D138+D139+D140+L089",
+   "hit": true,
+   "types": [
+    "culvert_failure",
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Wachusett Street",
+    "wa"
+   ],
+   "names": [
+    "wa edge wash out",
+    "wa edge wash out",
+    "wa edge wash out"
+   ],
+   "lon": -71.79298079999998,
+   "lat": 42.5009686,
+   "x": 175918.21020168165,
+   "y": 916755.5325378226,
+   "segments": [
+    48705
+   ],
+   "best_rank": 48,
+   "best_p": 0.848,
+   "best_depth_m": 0.4,
+   "near_depth_m": 0.4,
+   "stream_m": 1752.0,
+   "stream_km2": 14.6,
+   "culvert_m": 8.0,
+   "why": "caught"
+  },
+  {
+   "site": "L090+L091",
+   "hit": true,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Willard Street"
+   ],
+   "names": [
+    "Willard Street Culvert by Jamestown Road",
+    "Willard Street Culvert by 334 Willard Street"
+   ],
+   "lon": -71.74761,
+   "lat": 42.49158,
+   "x": 179644.4604186287,
+   "y": 915700.8288804976,
+   "segments": [
+    13803
+   ],
+   "best_rank": 122,
+   "best_p": 0.203,
+   "best_depth_m": 0.22,
+   "near_depth_m": 0.22,
+   "stream_m": 968.0,
+   "stream_km2": 14.6,
+   "culvert_m": 57.0,
+   "why": "caught"
+  },
+  {
+   "site": "L092",
+   "hit": false,
+   "types": [
+    "other_damage"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Whitney Street"
+   ],
+   "names": [
+    "Whitney St. @ intersection of Mill St. and Bishop St."
+   ],
+   "lon": -71.75108,
+   "lat": 42.53212,
+   "x": 179372.45505309253,
+   "y": 920204.8642595818,
+   "segments": [
+    18684,
+    48341,
+    48345
+   ],
+   "best_rank": 373,
+   "best_p": 0.014,
+   "best_depth_m": 0.08,
+   "near_depth_m": 0.08,
+   "stream_m": 205.0,
+   "stream_km2": 34.5,
+   "culvert_m": 270.0,
+   "why": "street"
+  },
+  {
+   "site": "L093",
+   "hit": false,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Union Street"
+   ],
+   "names": [
+    "Union St Culvert (at 135 Union St)"
+   ],
+   "lon": -71.76056,
+   "lat": 42.50781,
+   "x": 178585.3764348082,
+   "y": 917506.8293688876,
+   "segments": [
+    48354
+   ],
+   "best_rank": 1696,
+   "best_p": 0.002,
+   "best_depth_m": 0.01,
+   "near_depth_m": 0.01,
+   "stream_m": 449.0,
+   "stream_km2": 14.6,
+   "culvert_m": 391.0,
+   "why": "small_stream"
+  },
+  {
+   "site": "D013",
+   "hit": false,
+   "types": [
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "wa"
+   ],
+   "names": [
+    "wa Storm Drain wash out"
+   ],
+   "lon": -71.817642,
+   "lat": 42.494967,
+   "x": 173888.68980235932,
+   "y": 916096.1318108551,
+   "segments": [
+    48703
+   ],
+   "best_rank": 1057,
+   "best_p": 0.003,
+   "best_depth_m": 0.02,
+   "near_depth_m": 0.02,
+   "stream_m": 407.0,
+   "stream_km2": 5.2,
+   "culvert_m": 357.0,
+   "why": "small_stream"
+  },
+  {
+   "site": "D025",
+   "hit": false,
+   "types": [
+    "other_damage"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "mai"
+   ],
+   "names": [
+    "mai Sidewalk/Road undermined"
+   ],
+   "lon": -71.745044,
+   "lat": 42.536877,
+   "x": 179869.86093986043,
+   "y": 920731.8351639599,
+   "segments": [
+    50812
+   ],
+   "best_rank": 657,
+   "best_p": 0.005,
+   "best_depth_m": 0.04,
+   "near_depth_m": 0.13,
+   "stream_m": 350.0,
+   "stream_km2": 223.0,
+   "culvert_m": 407.0,
+   "why": "street"
+  },
+  {
+   "site": "D026",
+   "hit": true,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "lit"
+   ],
+   "names": [
+    "lit headwall damage"
+   ],
+   "lon": -71.74597,
+   "lat": 42.509086,
+   "x": 179784.88889350696,
+   "y": 917645.0074696991,
+   "segments": [
+    48352
+   ],
+   "best_rank": 1,
+   "best_p": 1.0,
+   "best_depth_m": 1.49,
+   "near_depth_m": 1.49,
+   "stream_m": 79.0,
+   "stream_km2": 14.6,
+   "culvert_m": 10.0,
+   "why": "caught"
+  },
+  {
+   "site": "D027+D028+D146",
+   "hit": true,
+   "types": [
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "lit",
+    "un"
+   ],
+   "names": [
+    "lit edge washout",
+    "un edge washout",
+    "lit Wilder Brook wash out"
+   ],
+   "lon": -71.75921733333332,
+   "lat": 42.503679999999996,
+   "x": 178694.33184004007,
+   "y": 917047.7322338633,
+   "segments": [
+    48353,
+    48702
+   ],
+   "best_rank": 15,
+   "best_p": 1.0,
+   "best_depth_m": 0.88,
+   "near_depth_m": 0.88,
+   "stream_m": 6.0,
+   "stream_km2": 14.6,
+   "culvert_m": 6.0,
+   "why": "caught"
+  },
+  {
+   "site": "D029",
+   "hit": true,
+   "types": [
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "lit"
+   ],
+   "names": [
+    "lit edge washout"
+   ],
+   "lon": -71.74958,
+   "lat": 42.503272,
+   "x": 179486.3111996214,
+   "y": 917000.048539624,
+   "segments": [
+    48353
+   ],
+   "best_rank": 15,
+   "best_p": 1.0,
+   "best_depth_m": 0.88,
+   "near_depth_m": 0.88,
+   "stream_m": 503.0,
+   "stream_km2": 14.6,
+   "culvert_m": 31.0,
+   "why": "caught"
+  },
+  {
+   "site": "D032",
+   "hit": true,
+   "types": [
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "cenS"
+   ],
+   "names": [
+    "cenS Wash out"
+   ],
+   "lon": -71.74494,
+   "lat": 42.496615,
+   "x": 179865.561440632,
+   "y": 916259.4826512026,
+   "segments": [
+    50416
+   ],
+   "best_rank": 75,
+   "best_p": 0.46,
+   "best_depth_m": 0.29,
+   "near_depth_m": 0.29,
+   "stream_m": 1098.0,
+   "stream_km2": 14.6,
+   "culvert_m": 43.0,
+   "why": "caught"
+  },
+  {
+   "site": "D035",
+   "hit": false,
+   "types": [
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "will"
+   ],
+   "names": [
+    "will edge washout"
+   ],
+   "lon": -71.741473,
+   "lat": 42.494121,
+   "x": 180149.76903498964,
+   "y": 915981.6365367593,
+   "segments": [
+    48749
+   ],
+   "best_rank": 162,
+   "best_p": 0.107,
+   "best_depth_m": 0.18,
+   "near_depth_m": 0.18,
+   "stream_m": 1358.0,
+   "stream_km2": 283.2,
+   "culvert_m": 15.0,
+   "why": "ranked"
+  },
+  {
+   "site": "D045",
+   "hit": true,
+   "types": [
+    "culvert_failure"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "un"
+   ],
+   "names": [
+    "un Headwall damage"
+   ],
+   "lon": -71.76089,
+   "lat": 42.518065,
+   "x": 178561.73903799616,
+   "y": 918646.042214901,
+   "segments": [
+    48355
+   ],
+   "best_rank": 30,
+   "best_p": 0.996,
+   "best_depth_m": 0.56,
+   "near_depth_m": 0.56,
+   "stream_m": 344.0,
+   "stream_km2": 4.4,
+   "culvert_m": 9.0,
+   "why": "caught"
+  },
+  {
+   "site": "D046",
+   "hit": true,
+   "types": [
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "lan"
+   ],
+   "names": [
+    "lan washout"
+   ],
+   "lon": -71.734321,
+   "lat": 42.505352,
+   "x": 180741.1231972592,
+   "y": 917227.5379277312,
+   "segments": [
+    50313,
+    50322
+   ],
+   "best_rank": 8,
+   "best_p": 1.0,
+   "best_depth_m": 1.02,
+   "near_depth_m": 1.02,
+   "stream_m": 200.0,
+   "stream_km2": 14.6,
+   "culvert_m": 46.0,
+   "why": "caught"
+  },
+  {
+   "site": "D071",
+   "hit": false,
+   "types": [
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "northS"
+   ],
+   "names": [
+    "northS wash out"
+   ],
+   "lon": -71.742336,
+   "lat": 42.565973,
+   "x": 180101.50265564435,
+   "y": 923963.2326096689,
+   "segments": [
+    48775
+   ],
+   "best_rank": 212,
+   "best_p": 0.051,
+   "best_depth_m": 0.14,
+   "near_depth_m": 0.14,
+   "stream_m": 1630.0,
+   "stream_km2": 46.0,
+   "culvert_m": 8.0,
+   "why": "ranked"
+  },
+  {
+   "site": "D077",
+   "hit": false,
+   "types": [
+    "other_damage"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "plS"
+   ],
+   "names": [
+    "plS debris"
+   ],
+   "lon": -71.777009,
+   "lat": 42.500434,
+   "x": 177230.82754761534,
+   "y": 916691.7625304305,
+   "segments": [
+    48714
+   ],
+   "best_rank": 583,
+   "best_p": 0.006,
+   "best_depth_m": 0.05,
+   "near_depth_m": 0.38,
+   "stream_m": 526.0,
+   "stream_km2": 14.6,
+   "culvert_m": 50.0,
+   "why": "beside"
+  },
+  {
+   "site": "D112+D113+D114+D115",
+   "hit": false,
+   "types": [
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "wa"
+   ],
+   "names": [
+    "wa edge wash out",
+    "wa edge wash out",
+    "wa edge wash out"
+   ],
+   "lon": -71.81463375,
+   "lat": 42.49750075,
+   "x": 174137.0154754828,
+   "y": 916376.6636351892,
+   "segments": [
+    48703
+   ],
+   "best_rank": 1057,
+   "best_p": 0.003,
+   "best_depth_m": 0.02,
+   "near_depth_m": 0.02,
+   "stream_m": 437.0,
+   "stream_km2": 5.2,
+   "culvert_m": 324.0,
+   "why": "small_stream"
+  },
+  {
+   "site": "D116+D117+D118+D119+D121+D122+D123+D124+D125+D126+D127+D128+D129+D130",
+   "hit": false,
+   "types": [
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "wa"
+   ],
+   "names": [
+    "wa edge wash out",
+    "wa edge wash out",
+    "wa edge wash out"
+   ],
+   "lon": -71.80944221428571,
+   "lat": 42.499796714285715,
+   "x": 174564.6839628004,
+   "y": 916630.1396099606,
+   "segments": [
+    6917,
+    6918,
+    48703,
+    48704
+   ],
+   "best_rank": 595,
+   "best_p": 0.006,
+   "best_depth_m": 0.05,
+   "near_depth_m": 0.05,
+   "stream_m": 668.0,
+   "stream_km2": 5.2,
+   "culvert_m": 545.0,
+   "why": "small_stream"
+  },
+  {
+   "site": "D134+D135+D136",
+   "hit": true,
+   "types": [
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "wa"
+   ],
+   "names": [
+    "wa edge wash out",
+    "wa edge wash out",
+    "wa edge wash out"
+   ],
+   "lon": -71.795574,
+   "lat": 42.49895866666667,
+   "x": 175704.28731831047,
+   "y": 916533.0045819102,
+   "segments": [
+    48705
+   ],
+   "best_rank": 48,
+   "best_p": 0.848,
+   "best_depth_m": 0.4,
+   "near_depth_m": 0.4,
+   "stream_m": 1989.0,
+   "stream_km2": 14.6,
+   "culvert_m": 251.0,
+   "why": "caught"
+  },
+  {
+   "site": "D141+D142+D143",
+   "hit": false,
+   "types": [
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "wa"
+   ],
+   "names": [
+    "wa edge wash out",
+    "wa edge wash out",
+    "wa edge wash out"
+   ],
+   "lon": -71.784087,
+   "lat": 42.499743,
+   "x": 176648.78715081632,
+   "y": 916616.919899702,
+   "segments": [
+    48706
+   ],
+   "best_rank": 201,
+   "best_p": 0.064,
+   "best_depth_m": 0.15,
+   "near_depth_m": 0.15,
+   "stream_m": 1047.0,
+   "stream_km2": 14.6,
+   "culvert_m": 413.0,
+   "why": "ranked"
+  },
+  {
+   "site": "AUDIT-sep2023-009",
+   "hit": true,
+   "types": [
+    "culvert overtopping + road washout"
+   ],
+   "towns": [
+    "Sterling"
+   ],
+   "roads": [
+    "197 Upper North Row Rd"
+   ],
+   "names": [
+    "197 Upper North Row Rd"
+   ],
+   "lon": -71.7788,
+   "lat": 42.47698,
+   "x": 177075.0984902382,
+   "y": 914086.9799972855,
+   "segments": [
+    30817
+   ],
+   "best_rank": 36,
+   "best_p": 0.986,
+   "best_depth_m": 0.52,
+   "near_depth_m": 0.52,
+   "stream_m": 671.0,
+   "stream_km2": 10.4,
+   "culvert_m": 11.0,
+   "why": "caught"
+  },
+  {
+   "site": "AUDIT-sep2023-010",
+   "hit": false,
+   "types": [
+    "edge washout"
+   ],
+   "towns": [
+    "Sterling"
+   ],
+   "roads": [
+    "Justice Hill Rd between Hastings Rd and Lucas Rd"
+   ],
+   "names": [
+    "Justice Hill Rd between Hastings Rd and Lucas Rd"
+   ],
+   "lon": -71.82437,
+   "lat": 42.4867,
+   "x": 173332.13456684633,
+   "y": 915179.9189754868,
+   "segments": [
+    48696
+   ],
+   "best_rank": 1254,
+   "best_p": 0.002,
+   "best_depth_m": 0.02,
+   "near_depth_m": 0.02,
+   "stream_m": 233.0,
+   "stream_km2": 13.1,
+   "culvert_m": 292.0,
+   "why": "street"
+  },
+  {
+   "site": "AUDIT-sep2023-012",
+   "hit": false,
+   "types": [
+    "road closure"
+   ],
+   "towns": [
+    "Sterling"
+   ],
+   "roads": [
+    "Redemption Rock Trail near Burpee Rd"
+   ],
+   "names": [
+    "Redemption Rock Trail near Burpee Rd"
+   ],
+   "lon": -71.81789,
+   "lat": 42.43841,
+   "x": 173844.88982706278,
+   "y": 909813.9215837322,
+   "segments": [
+    24603
+   ],
+   "best_rank": 247,
+   "best_p": 0.037,
+   "best_depth_m": 0.12,
+   "near_depth_m": 0.12,
+   "stream_m": 182.0,
+   "stream_km2": 21.7,
+   "culvert_m": 268.0,
+   "why": "ranked"
+  },
+  {
+   "site": "AUDIT-sep2023-014",
+   "hit": true,
+   "types": [
+    "overtopping damage"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Kingman Dr bridge over Fall Brook (L-08-036)"
+   ],
+   "names": [
+    "Kingman Dr bridge over Fall Brook (L-08-036)"
+   ],
+   "lon": -71.77734,
+   "lat": 42.53087,
+   "x": 177214.6134552131,
+   "y": 920072.6957657711,
+   "segments": [
+    48767
+   ],
+   "best_rank": 7,
+   "best_p": 1.0,
+   "best_depth_m": 1.13,
+   "near_depth_m": 1.13,
+   "stream_m": 78.0,
+   "stream_km2": 20.0,
+   "culvert_m": 335.0,
+   "why": "caught"
+  },
+  {
+   "site": "AUDIT-sep2023-015",
+   "hit": false,
+   "types": [
+    "road damage"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Route 13 (Main St) Mead St to Hamilton St"
+   ],
+   "names": [
+    "Route 13 (Main St) Mead St to Hamilton St"
+   ],
+   "lon": -71.743545,
+   "lat": 42.53832,
+   "x": 179993.45975117464,
+   "y": 920891.7727353252,
+   "segments": [
+    15561,
+    50792
+   ],
+   "best_rank": 228,
+   "best_p": 0.044,
+   "best_depth_m": 0.13,
+   "near_depth_m": 0.13,
+   "stream_m": 155.0,
+   "stream_km2": 223.0,
+   "culvert_m": 207.0,
+   "why": "ranked"
+  },
+  {
+   "site": "AUDIT-sep2023-016",
+   "hit": false,
+   "types": [
+    "washout"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "roads": [
+    "Rte 2 WB MM 106 / Exit 101 off-ramp / Leominster Connector"
+   ],
+   "names": [
+    "Rte 2 WB MM 106 / Exit 101 off-ramp / Leominster Connector"
+   ],
+   "lon": -71.722425,
+   "lat": 42.52287,
+   "x": 181723.9292078117,
+   "y": 919170.8304350327,
+   "segments": [
+    49762,
+    51394
+   ],
+   "best_rank": 165,
+   "best_p": 0.104,
+   "best_depth_m": 0.17,
+   "near_depth_m": 0.3,
+   "stream_m": 505.0,
+   "stream_km2": 263.5,
+   "culvert_m": 506.0,
+   "why": "ranked"
+  },
+  {
+   "site": "AUDIT-sep2023-018",
+   "hit": false,
+   "types": [
+    "flooding (closure)"
+   ],
+   "towns": [
+    "Lunenburg"
+   ],
+   "roads": [
+    "Electric Ave"
+   ],
+   "names": [
+    "Electric Ave"
+   ],
+   "lon": -71.75794,
+   "lat": 42.5927,
+   "x": 178829.221591711,
+   "y": 926935.8926173121,
+   "segments": [
+    49273,
+    51627
+   ],
+   "best_rank": 888,
+   "best_p": 0.003,
+   "best_depth_m": 0.03,
+   "near_depth_m": 0.03,
+   "stream_m": 424.0,
+   "stream_km2": 10.7,
+   "culvert_m": 1796.0,
+   "why": "street"
+  }
+ ]
+}

@@ -9,11 +9,17 @@ In progress (3):
 1. 24 Dec forward test: run it as pre-registered (shadow runs ahead of other Turing work from 22 Dec 12Z), then score.
 2. Is the model short of water? Evidence so far: small streams barely rise at gauges (DEPTH1, inflow ruled out there); HWM2010's
    1.2 m low bias came from runs with no river inflow, so it is not yet evidence (inflow arm, PREREG_HWM2010 amendment 1). Next:
-   SGC2 step 0 (channel width at the zero-rise gauges), the HWM2010 inflow arm, VOL1 (rain volume vs routing), HAND v2. Only then
-   re-tune soak-in with the other settings (CAL1).
+   the HWM2010 inflow arm (running), VOL1 (rain volume vs routing), HAND v2. Only then re-tune soak-in with the other settings (CAL1).
+   SGC2 step 0 (21 Dec): channel drawing is not the main cause (check 2 failed: Otter, Quinebaug and Quinsigamond stay dry with a
+   full-width channel), so SGC2 stops (docs/proto/depth/SGC2_STEP0.md). The Sep 2023 case study (below) is the test bed for VOL1.
 3. Design-storm road list for Prof. Tao (10- and 100-year): drop trails and unnamed non-roads; hold Ash Street Clinton until the
    Wachusett dike check (DEM_CREST1) says whether its water is a reservoir leak in the 20 m terrain.
 
+Done 21 Dec: CASE1, the Sep 2023 Leominster case study Mo asked for (docs/proto/case/SEP2023_LEOMINSTER.md and .png): 33 of 86
+sites caught at 3 %; of the 53 misses, 14 had water on the road but ranked 153-247 (cut 136), 3 had water beside the road, 17 sit on a
+small stream or culvert, 1 by a larger stream, 18 have no mapped stream nearby (street drainage, upper bound). Follow-ups, on item 2:
+MRMS rain hour by hour at each missed site; a wet-start rerun of this storm. Mo's end goal (20 Dec): a finished product he could sell;
+weigh priorities toward that.
 Done 20 Dec: District shadow runs start dry (SPINUP_D3, live); DRAIN1 not adopted (drain_eval.md); scorer gap traced (LIT1_GEOM.md);
 ladder breaks explained (LADDER1.md).
 
