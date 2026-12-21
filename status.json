@@ -75977,7 +75977,7 @@
    "finished": "2026-12-21T04:34:43Z"
   },
   "a3w_runs": {
-   "status": "submitted",
+   "status": "running",
    "slurm_id": "2806017",
    "kind": "run_inlets",
    "env": {
@@ -75992,10 +75992,17 @@
    },
    "after": [],
    "at": "2026-12-21T05:05:16Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 16,
+    "done": 6,
+    "failed": 0,
+    "elapsed": "00:26:23"
+   }
   },
   "a3w_collect": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2806018",
    "kind": "collect_scores",
    "env": {
@@ -76010,10 +76017,17 @@
     "a3w_runs"
    ],
    "at": "2026-12-21T05:05:16Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   },
   "miss1_segpd_a3": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2806019",
    "kind": "segpd_dump",
    "env": {
@@ -76028,10 +76042,17 @@
     "a3w_runs"
    ],
    "at": "2026-12-21T05:05:16Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   },
   "miss1_collect_a3": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2806020",
    "kind": "collect_scores",
    "env": {
@@ -76046,9 +76067,16 @@
     "miss1_segpd_a3"
    ],
    "at": "2026-12-21T05:05:16Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   }
  },
- "updated": "2026-12-21T05:05:16Z",
+ "updated": "2026-12-21T05:35:34Z",
  "paused": false
 }
