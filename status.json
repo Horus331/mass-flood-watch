@@ -76330,11 +76330,94 @@
   "vol1s2_runs": {
    "status": "deferred",
    "kind": "run_inlets",
-   "at": "2026-12-21T13:47:38Z",
-   "tries": 4,
+   "at": "2026-12-21T14:17:47Z",
+   "tries": 5,
    "error": "long: 0 tasks queued, 116 more would pass 90: waiting"
+  },
+  "fcd3_forecast_d3_2026122112": {
+   "status": "submitted",
+   "slurm_id": "2807025",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-21T12Z",
+    "MEMBERS": "2026-12-21T12Z,2026-12-21T06Z,2026-12-21T00Z,2026-12-20T18Z,2026-12-21T11Z,2026-12-21T10Z,2026-12-21T09Z,2026-12-21T08Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-21T14:17:47Z",
+    "FORCE": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-7",
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00"
+   },
+   "after": [],
+   "at": "2026-12-21T14:17:47Z",
+   "error": null
+  },
+  "fcd3_forecast_d3_2026122112_post": {
+   "status": "submitted",
+   "slurm_id": "2807026",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-21T12Z",
+    "MEMBERS": "2026-12-21T12Z,2026-12-21T06Z,2026-12-21T00Z,2026-12-20T18Z,2026-12-21T11Z,2026-12-21T10Z,2026-12-21T09Z,2026-12-21T08Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-21T14:17:47Z",
+    "FORCE": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "array": "0-7",
+    "partition": "short",
+    "mem": "160G",
+    "time": "08:00:00"
+   },
+   "after": [
+    "fcd3_forecast_d3_2026122112"
+   ],
+   "at": "2026-12-21T14:17:47Z",
+   "error": null
+  },
+  "vol1chk_segpd": {
+   "status": "submitted",
+   "slurm_id": "2807027",
+   "kind": "segpd_dump",
+   "env": {
+    "PLAN": "proto/turing/plans/vol1_check_v1.json",
+    "SCORE_AUDIT": "1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "02:00:00"
+   },
+   "after": [],
+   "at": "2026-12-21T14:17:47Z",
+   "error": null
+  },
+  "vol1chk_collect2": {
+   "status": "submitted",
+   "slurm_id": "2807028",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/vol1_check_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "vol1chk_segpd"
+   ],
+   "at": "2026-12-21T14:17:47Z",
+   "error": null
   }
  },
- "updated": "2026-12-21T13:47:38Z",
+ "updated": "2026-12-21T14:17:47Z",
  "paused": false
 }
