@@ -389,3 +389,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
   (fixed: forecast hours only); a3 reproduces Ash Street with rain, b3 (no channel start water) clears it cleanly, c3 (dams) clears it but
   adds 3 Nashua-valley closures, d3 does not. DEM_CREST3 (no start water on lake cells) pre-registered and queued.
 - 21:45Z: DEM_CREST3 check 3 on sep2023 passes (33 of 86 both arms; closures +1, Oakmont Avenue Westminster); the larger gauge rise is a lower pre-storm level, peak levels unchanged; e3 forecast arm running.
+- ~22:05Z: DEM_CREST3 e3 on the 21 Dec 12Z member closes 0 segments; all checks pass; LF_BASEFLOW_WATER=0 live (forecast.yml, forecast_d3.slurm).

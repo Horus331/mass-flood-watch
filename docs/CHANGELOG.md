@@ -4,6 +4,10 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 
 ## 2026-12-21
 
+- Live forecast and District shadow runs: no channel start water on lake and reservoir cells (LF_BASEFLOW_WATER=0). It removes the
+  Ash Street, Clinton false closure (water from the Wachusett Reservoir cells' start water) and changes nothing else on the 21 Dec 12Z
+  cycle; on Sep 2023 the 3 % count stays 33 of 86 with one closure added (docs/proto/depth/DEM_CREST3_RESULT.md).
+
 - Live feeds: a bucket outage (HTTP 404 with NoSuchBucket, AWS 21 Dec ~16:00Z) is now retried as a transient error instead of being
   read as a missing file (proto/live_feeds.py http_get). No forecast number changes.
 

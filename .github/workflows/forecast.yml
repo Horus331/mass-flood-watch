@@ -208,6 +208,7 @@ jobs:
           LF_PARITY: '1'            # infiltration in the rain + steps <= 1 s; ~2x LISFLOOD time, well inside the 330 min job limit
           LF_NOTCH_FIX: '1'         # terrain fix T2 (docs/proto/terrain/TERRAIN.md), live from 5 Nov 2026 (docs/proto/prospective/CHANGE_2026-11-05.md)
           LF_CHAN_ENFORCE: '1'
+          LF_BASEFLOW_WATER: '0'    # no channel start water on lake / reservoir cells (Ash Street Clinton artifact; docs/proto/depth/DEM_CREST3_RESULT.md, live 21 Dec 2026)
           LF_INFIL_MMH: '2'
           LF_QOUT: '1'
           LF_PHASE: '1'             # snow kept out of the water: liquid share from HRRR 2 m temperature (artifact fix, docs/proto/prospective/PHASE_LIVE.md, 13 Nov 2026)
