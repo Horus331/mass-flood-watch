@@ -88,7 +88,27 @@ def main():
     L += ['', '| storm | sites | caught | ' + ' | '.join(causes) + ' |', '|---' * (3 + len(causes)) + '|']
     L += [f"| {p['storm']} | {p['sites']} | {p['caught']} | " + ' | '.join(str(p[w]) for w in causes) + ' |' for p in res['per_storm']]
     open(os.path.join(C.OUT, 'MISS1.md'), 'w').write('\n'.join(L) + '\n')
+    chart(res, causes)
     print(json.dumps({k: res[k] for k in ('n_runs', 'n_sites', 'caught', 'missed', 'counts', 'biggest', 'static_catches_model_miss')}, indent=1))
+
+
+LABEL = dict(ranked='Water on the road,\nranked just below the cut', beside='Water next to the road,\nnot on it',
+             small_stream='Small stream or culvert\nthe 20 m grid misses', stream_low='Bigger stream stayed\nin its banks',
+             street='No stream nearby:\nstreet pipes / ponding')
+
+
+def chart(res, causes):
+    import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+    o = sorted(causes, key=lambda w: res['counts'][w]); v = [res['counts'][w] for w in o]; ci = [res['share_ci'][w] for w in o]
+    fig, ax = plt.subplots(figsize=(10, 5.5))
+    ax.barh(range(len(o)), v, color=['#d62728' if w == res['biggest'] else '#9e9e9e' for w in o])
+    st = [res['static_catches_by_cause'][w] for w in o]
+    for i, (x, c, s_) in enumerate(zip(v, ci, st)):
+        ax.text(x + 0.5, i, f"{x} sites ({c[1]:.0%} of misses; range {c[0]:.0%}-{c[2]:.0%})   simple map score caught {s_}", va='center', fontsize=10)
+    ax.set_yticks(range(len(o))); ax.set_yticklabels([LABEL[w] for w in o], fontsize=11); ax.set_xlabel('Reported flood sites the model missed at the 3 % road budget')
+    ax.set_xlim(0, max(v) * 2.9); ax.spines[['top', 'right']].set_visible(False)
+    ax.set_title(f"Why the model misses: {res['missed']} missed of {res['n_sites']} sites in {res['n_runs']} storms (held-out storms left out)", fontsize=12)
+    fig.tight_layout(); fig.savefig(os.path.join(C.OUT, 'MISS1.png'), dpi=110); plt.close(fig)
 
 
 if __name__ == '__main__':
