@@ -4,6 +4,8 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 
 ## 2026-12-21
 
+- District shadow runs: each member now records the code version and model settings it ran with, and a cycle whose members ran on
+  different settings (a change went live mid-cycle) says so on the site. The 21 Dec 18Z cycle, which still shows Ash Street, ran before the fix.
 - Live forecast and District shadow runs: no channel start water on lake and reservoir cells (LF_BASEFLOW_WATER=0). It removes the
   Ash Street, Clinton false closure (water from the Wachusett Reservoir cells' start water) and changes nothing else on the 21 Dec 12Z
   cycle; on Sep 2023 the 3 % count stays 33 of 86 with one closure added (docs/proto/depth/DEM_CREST3_RESULT.md).

@@ -390,3 +390,7 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
   adds 3 Nashua-valley closures, d3 does not. DEM_CREST3 (no start water on lake cells) pre-registered and queued.
 - 21:45Z: DEM_CREST3 check 3 on sep2023 passes (33 of 86 both arms; closures +1, Oakmont Avenue Westminster); the larger gauge rise is a lower pre-storm level, peak levels unchanged; e3 forecast arm running.
 - ~22:05Z: DEM_CREST3 e3 on the 21 Dec 12Z member closes 0 segments; all checks pass; LF_BASEFLOW_WATER=0 live (forecast.yml, forecast_d3.slurm).
+- 22:45Z: the 18Z shadow run still lists Ash Street (2 of 8 members). That cycle was submitted at 19:49Z, before the fix went live (~21:59Z), so its
+  members ran the old settings. Shadow-run members now carry the git commit and LF settings they ran with, and a cycle whose members differ is marked
+  "mixed settings" on the site. Check, written before it runs: on the 22 Dec 00Z cycle every member shows LF_BASEFLOW_WATER=0 and Ash Street
+  (segments 25330-25331) is closed in 0 of 8; if not, DEM_CREST3 reopens.
