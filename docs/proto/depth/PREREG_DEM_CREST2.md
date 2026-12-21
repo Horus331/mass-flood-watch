@@ -32,3 +32,14 @@ runs, Ash Street is reported as a known artifact in the 24 Dec score (24 Dec PRE
    - b3: a3 + BASEFLOW=0; c3: a3 + DAMS=1; d3: a3 + CHAN_ENFORCE=0. Check 2 unchanged: the arm where neither segment closes names the cause.
    - a4: SPINUP=12, RAIN_SCALE=0 under the new code = observed spin-up rain only, HRRR zeroed (descriptive).
 4. Check 3 unchanged. If not done before the 22 Dec 12Z shadow runs, the known-artifact fallback (24 Dec PREREG Amendment 1) stands.
+
+## Amendment 2 (21 Dec ~19:55Z, before any a3-d3 readout)
+
+1. Member check (autopilot 19:45Z): in the live 21 Dec 12Z run Ash Street closed in 5 of 8 members; the closing members include
+   2026-12-21T12Z (forecast_d3_status.json), the member used in a3-d3, so check 1' is a fair test.
+2. Live depth curve (roads.json, read by the autopilot): water appears about 11.75 h into the forecast with almost no rain, rises about
+   7-8 cm an hour for about 17 h, then flattens (1.27 m; 0.94 m on 25331), "1.06 m above its crest". This fits a slowly filling store
+   spilling over a crest that is too low in the 20 m terrain. Expectation written now: c3 (DAMS=1) keeps both segments open; a3, b3 and
+   d3 close them. If c3 does, the fix is a terrain one (dike or berm crest from the 1 m lidar or the dam line), gated by check 3.
+3. The store-level-versus-crest readout needs the runs' depth frames, which PUBLISH=0 does not keep; it is done afterwards on the
+   arm that names the cause, not as part of this check.
