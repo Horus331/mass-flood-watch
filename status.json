@@ -76349,7 +76349,7 @@
     "tasks": 11,
     "done": 0,
     "failed": 0,
-    "elapsed": "02:30:24"
+    "elapsed": "03:01:00"
    }
   },
   "fcd3_forecast_d3_2026122112": {
@@ -76470,8 +76470,8 @@
   "vol1s2_runs2": {
    "status": "deferred",
    "kind": "run_inlets",
-   "at": "2026-12-21T18:18:51Z",
-   "tries": 6,
+   "at": "2026-12-21T18:49:28Z",
+   "tries": 7,
    "error": "long: 58 tasks queued, 58 more would pass 90: waiting"
   },
   "dc1_runs": {
@@ -76552,7 +76552,7 @@
    "finished": "2026-12-21T17:48:50Z"
   },
   "dc2a_solve": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2807487",
    "kind": "forecast_d3",
    "env": {
@@ -76577,15 +76577,16 @@
    "at": "2026-12-21T17:48:51Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:29:59"
-   }
+    "elapsed": "00:37:15"
+   },
+   "finished": "2026-12-21T18:49:28Z"
   },
   "dc2a_post": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2807488",
    "kind": "forecast_d3",
    "env": {
@@ -76612,15 +76613,16 @@
    "at": "2026-12-21T17:48:51Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:17:34"
+   },
+   "finished": "2026-12-21T18:49:28Z"
   },
   "dc2a2_solve": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2807489",
    "kind": "forecast_d3",
    "env": {
@@ -76645,15 +76647,16 @@
    "at": "2026-12-21T17:48:51Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:29:07"
-   }
+    "elapsed": "00:49:33"
+   },
+   "finished": "2026-12-21T18:49:28Z"
   },
   "dc2a2_post": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2807490",
    "kind": "forecast_d3",
    "env": {
@@ -76680,15 +76683,15 @@
    "at": "2026-12-21T17:48:51Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "RUNNING",
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:09:48"
    }
   },
   "dc2b_solve": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2807491",
    "kind": "forecast_d3",
    "env": {
@@ -76714,15 +76717,16 @@
    "at": "2026-12-21T17:48:51Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:28:36"
-   }
+    "elapsed": "00:28:43"
+   },
+   "finished": "2026-12-21T18:49:28Z"
   },
   "dc2b_post": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2807492",
    "kind": "forecast_d3",
    "env": {
@@ -76750,15 +76754,16 @@
    "at": "2026-12-21T17:48:51Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:19:12"
+   },
+   "finished": "2026-12-21T18:49:28Z"
   },
   "dc2c_solve": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2807493",
    "kind": "forecast_d3",
    "env": {
@@ -76784,15 +76789,16 @@
    "at": "2026-12-21T17:48:51Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:27:36"
-   }
+    "elapsed": "00:40:41"
+   },
+   "finished": "2026-12-21T18:49:28Z"
   },
   "dc2c_post": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2807494",
    "kind": "forecast_d3",
    "env": {
@@ -76820,15 +76826,15 @@
    "at": "2026-12-21T17:48:51Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "RUNNING",
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:16:44"
    }
   },
   "dc2d_solve": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2807495",
    "kind": "forecast_d3",
    "env": {
@@ -76854,15 +76860,16 @@
    "at": "2026-12-21T17:48:51Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:27:06"
-   }
+    "elapsed": "00:28:46"
+   },
+   "finished": "2026-12-21T18:49:28Z"
   },
   "dc2d_post": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2807496",
    "kind": "forecast_d3",
    "env": {
@@ -76890,14 +76897,283 @@
    "at": "2026-12-21T17:48:51Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:18:25"
+   },
+   "finished": "2026-12-21T18:49:28Z"
+  },
+  "dc2a3_solve": {
+   "status": "submitted",
+   "slurm_id": "2807622",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-21T12Z",
+    "MEMBERS": "2026-12-21T12Z",
+    "HOURS": "48",
+    "PFX": "dc2a3",
+    "FORCE": "1",
+    "SPINUP": "12",
+    "PHASE": "1",
+    "PUBLISH": "0",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-0",
+    "partition": "short",
+    "gres": "gpu:1",
+    "time": "03:00:00"
+   },
+   "after": [],
+   "at": "2026-12-21T18:49:28Z",
+   "error": null
+  },
+  "dc2a3_post": {
+   "status": "submitted",
+   "slurm_id": "2807623",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-21T12Z",
+    "MEMBERS": "2026-12-21T12Z",
+    "HOURS": "48",
+    "PFX": "dc2a3",
+    "FORCE": "1",
+    "SPINUP": "12",
+    "PHASE": "1",
+    "PUBLISH": "0",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "array": "0-0",
+    "partition": "short",
+    "mem": "160G",
+    "time": "08:00:00"
+   },
+   "after": [
+    "dc2a3_solve"
+   ],
+   "at": "2026-12-21T18:49:28Z",
+   "error": null
+  },
+  "dc2b3_solve": {
+   "status": "submitted",
+   "slurm_id": "2807624",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-21T12Z",
+    "MEMBERS": "2026-12-21T12Z",
+    "HOURS": "48",
+    "PFX": "dc2b3",
+    "FORCE": "1",
+    "SPINUP": "12",
+    "PHASE": "1",
+    "PUBLISH": "0",
+    "BASEFLOW": "0",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-0",
+    "partition": "short",
+    "gres": "gpu:1",
+    "time": "03:00:00"
+   },
+   "after": [],
+   "at": "2026-12-21T18:49:28Z",
+   "error": null
+  },
+  "dc2b3_post": {
+   "status": "submitted",
+   "slurm_id": "2807625",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-21T12Z",
+    "MEMBERS": "2026-12-21T12Z",
+    "HOURS": "48",
+    "PFX": "dc2b3",
+    "FORCE": "1",
+    "SPINUP": "12",
+    "PHASE": "1",
+    "PUBLISH": "0",
+    "BASEFLOW": "0",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "array": "0-0",
+    "partition": "short",
+    "mem": "160G",
+    "time": "08:00:00"
+   },
+   "after": [
+    "dc2b3_solve"
+   ],
+   "at": "2026-12-21T18:49:28Z",
+   "error": null
+  },
+  "dc2c3_solve": {
+   "status": "submitted",
+   "slurm_id": "2807626",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-21T12Z",
+    "MEMBERS": "2026-12-21T12Z",
+    "HOURS": "48",
+    "PFX": "dc2c3",
+    "FORCE": "1",
+    "SPINUP": "12",
+    "PHASE": "1",
+    "PUBLISH": "0",
+    "DAMS": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-0",
+    "partition": "short",
+    "gres": "gpu:1",
+    "time": "03:00:00"
+   },
+   "after": [],
+   "at": "2026-12-21T18:49:28Z",
+   "error": null
+  },
+  "dc2c3_post": {
+   "status": "submitted",
+   "slurm_id": "2807627",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-21T12Z",
+    "MEMBERS": "2026-12-21T12Z",
+    "HOURS": "48",
+    "PFX": "dc2c3",
+    "FORCE": "1",
+    "SPINUP": "12",
+    "PHASE": "1",
+    "PUBLISH": "0",
+    "DAMS": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "array": "0-0",
+    "partition": "short",
+    "mem": "160G",
+    "time": "08:00:00"
+   },
+   "after": [
+    "dc2c3_solve"
+   ],
+   "at": "2026-12-21T18:49:28Z",
+   "error": null
+  },
+  "dc2d3_solve": {
+   "status": "submitted",
+   "slurm_id": "2807628",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-21T12Z",
+    "MEMBERS": "2026-12-21T12Z",
+    "HOURS": "48",
+    "PFX": "dc2d3",
+    "FORCE": "1",
+    "SPINUP": "12",
+    "PHASE": "1",
+    "PUBLISH": "0",
+    "CHAN_ENFORCE": "0",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-0",
+    "partition": "short",
+    "gres": "gpu:1",
+    "time": "03:00:00"
+   },
+   "after": [],
+   "at": "2026-12-21T18:49:28Z",
+   "error": null
+  },
+  "dc2d3_post": {
+   "status": "submitted",
+   "slurm_id": "2807629",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-21T12Z",
+    "MEMBERS": "2026-12-21T12Z",
+    "HOURS": "48",
+    "PFX": "dc2d3",
+    "FORCE": "1",
+    "SPINUP": "12",
+    "PHASE": "1",
+    "PUBLISH": "0",
+    "CHAN_ENFORCE": "0",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "array": "0-0",
+    "partition": "short",
+    "mem": "160G",
+    "time": "08:00:00"
+   },
+   "after": [
+    "dc2d3_solve"
+   ],
+   "at": "2026-12-21T18:49:28Z",
+   "error": null
+  },
+  "dc2a4_solve": {
+   "status": "submitted",
+   "slurm_id": "2807630",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-21T12Z",
+    "MEMBERS": "2026-12-21T12Z",
+    "HOURS": "48",
+    "PFX": "dc2a4",
+    "FORCE": "1",
+    "SPINUP": "12",
+    "PHASE": "1",
+    "PUBLISH": "0",
+    "RAIN_SCALE": "0",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-0",
+    "partition": "short",
+    "gres": "gpu:1",
+    "time": "03:00:00"
+   },
+   "after": [],
+   "at": "2026-12-21T18:49:28Z",
+   "error": null
+  },
+  "dc2a4_post": {
+   "status": "submitted",
+   "slurm_id": "2807631",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-21T12Z",
+    "MEMBERS": "2026-12-21T12Z",
+    "HOURS": "48",
+    "PFX": "dc2a4",
+    "FORCE": "1",
+    "SPINUP": "12",
+    "PHASE": "1",
+    "PUBLISH": "0",
+    "RAIN_SCALE": "0",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "array": "0-0",
+    "partition": "short",
+    "mem": "160G",
+    "time": "08:00:00"
+   },
+   "after": [
+    "dc2a4_solve"
+   ],
+   "at": "2026-12-21T18:49:28Z",
+   "error": null
   }
  },
- "updated": "2026-12-21T18:18:51Z",
+ "updated": "2026-12-21T18:49:28Z",
  "paused": false
 }
