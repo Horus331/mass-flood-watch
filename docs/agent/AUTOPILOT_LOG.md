@@ -378,3 +378,6 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 13:45Z: VOL1 check beds in (more water, report sites still dry) -> VOL1_CHECK; SITEDIST1 proposed -> pre-registered and run.
 - 14:45Z: SITEDIST1 overstated ("46 of 53 wet on own road"; true 14, 18 more touch a wet road at a junction); pooled reading driven by
   sep2023 -> reconciliation and storm-weighted reading added to SITEDIST1.md; BACKLOG corrected; RANK1 queued after VOL1 step 2.
+- 15:45Z: Ash Street Clinton floods with almost no rain in the shadow runs (1.27 m at 12Z, depth grows with run time) -> DEM_CREST1
+  pre-registered and queued (no-rain runs: default, no channel start water, dams on, both). Thread also found VOL1 step 2 waiting since
+  ~11:50Z: one 116-task array is over the 90-per-partition cap; split in two (58 + 58).

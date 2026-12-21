@@ -94,7 +94,8 @@ def main():
           '| bed | missed sites | ' + ' | '.join(f'{a.upper()} median m / within 100 m' for a in ARMS) + ' |', '|---' * 6 + '|']
     for b in sorted({r['bed'] for r in out}):
         L.append(f"| {b} | {PB[b + ':a']['missed_sites']} | " + ' | '.join(f"{PB[b + ':' + a]['median_dist_m']} / {PB[b + ':' + a]['within_100m']}" for a in ARMS) + ' |')
-    open(os.path.join(OUT, 'SITEDIST1.md'), 'w').write('\n'.join(L) + '\n')
+    keep = open(os.path.join(OUT, 'SITEDIST1.md')).read().split('\n## Reconciliation', 1) if os.path.exists(os.path.join(OUT, 'SITEDIST1.md')) else ['']
+    open(os.path.join(OUT, 'SITEDIST1.md'), 'w').write('\n'.join(L) + '\n' + ('\n## Reconciliation' + keep[1] if len(keep) > 1 else ''))   # keep the hand-written notes
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
     fig, ax = plt.subplots(figsize=(10, 5)); col = dict(a='#9e9e9e', b='#1f77b4', c='#2ca02c', d='#d62728')
     bins = [0, 50, 100, 200, 500, 1000, 2000, 5000, 1e9]; lab = ['<50', '50-100', '100-200', '200-500', '0.5-1 km', '1-2 km', '2-5 km', '>5 km']
