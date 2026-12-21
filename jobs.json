@@ -51094,6 +51094,252 @@
    "after": [
     "dc1_segpd"
    ]
+  },
+  {
+   "id": "dc2a_solve",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-21T12Z",
+    "MEMBERS": "2026-12-21T12Z",
+    "HOURS": "48",
+    "PFX": "dc2a",
+    "FORCE": "1",
+    "PHASE": "1",
+    "PUBLISH": "0",
+    "RAIN_SCALE": "0",
+    "SPINUP": "0",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-0",
+    "partition": "short",
+    "gres": "gpu:1",
+    "time": "03:00:00"
+   }
+  },
+  {
+   "id": "dc2a_post",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-21T12Z",
+    "MEMBERS": "2026-12-21T12Z",
+    "HOURS": "48",
+    "PFX": "dc2a",
+    "FORCE": "1",
+    "PHASE": "1",
+    "PUBLISH": "0",
+    "RAIN_SCALE": "0",
+    "SPINUP": "0",
+    "STAGE": "post"
+   },
+   "after": [
+    "dc2a_solve"
+   ],
+   "after_each": true,
+   "sbatch": {
+    "array": "0-0",
+    "partition": "short",
+    "mem": "160G",
+    "time": "08:00:00"
+   }
+  },
+  {
+   "id": "dc2a2_solve",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-21T12Z",
+    "MEMBERS": "2026-12-21T12Z",
+    "HOURS": "48",
+    "PFX": "dc2a2",
+    "FORCE": "1",
+    "PHASE": "1",
+    "PUBLISH": "0",
+    "RAIN_SCALE": "0",
+    "SPINUP": "12",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-0",
+    "partition": "short",
+    "gres": "gpu:1",
+    "time": "03:00:00"
+   }
+  },
+  {
+   "id": "dc2a2_post",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-21T12Z",
+    "MEMBERS": "2026-12-21T12Z",
+    "HOURS": "48",
+    "PFX": "dc2a2",
+    "FORCE": "1",
+    "PHASE": "1",
+    "PUBLISH": "0",
+    "RAIN_SCALE": "0",
+    "SPINUP": "12",
+    "STAGE": "post"
+   },
+   "after": [
+    "dc2a2_solve"
+   ],
+   "after_each": true,
+   "sbatch": {
+    "array": "0-0",
+    "partition": "short",
+    "mem": "160G",
+    "time": "08:00:00"
+   }
+  },
+  {
+   "id": "dc2b_solve",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-21T12Z",
+    "MEMBERS": "2026-12-21T12Z",
+    "HOURS": "48",
+    "PFX": "dc2b",
+    "FORCE": "1",
+    "PHASE": "1",
+    "PUBLISH": "0",
+    "RAIN_SCALE": "0",
+    "SPINUP": "0",
+    "BASEFLOW": "0",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-0",
+    "partition": "short",
+    "gres": "gpu:1",
+    "time": "03:00:00"
+   }
+  },
+  {
+   "id": "dc2b_post",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-21T12Z",
+    "MEMBERS": "2026-12-21T12Z",
+    "HOURS": "48",
+    "PFX": "dc2b",
+    "FORCE": "1",
+    "PHASE": "1",
+    "PUBLISH": "0",
+    "RAIN_SCALE": "0",
+    "SPINUP": "0",
+    "BASEFLOW": "0",
+    "STAGE": "post"
+   },
+   "after": [
+    "dc2b_solve"
+   ],
+   "after_each": true,
+   "sbatch": {
+    "array": "0-0",
+    "partition": "short",
+    "mem": "160G",
+    "time": "08:00:00"
+   }
+  },
+  {
+   "id": "dc2c_solve",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-21T12Z",
+    "MEMBERS": "2026-12-21T12Z",
+    "HOURS": "48",
+    "PFX": "dc2c",
+    "FORCE": "1",
+    "PHASE": "1",
+    "PUBLISH": "0",
+    "RAIN_SCALE": "0",
+    "SPINUP": "0",
+    "DAMS": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-0",
+    "partition": "short",
+    "gres": "gpu:1",
+    "time": "03:00:00"
+   }
+  },
+  {
+   "id": "dc2c_post",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-21T12Z",
+    "MEMBERS": "2026-12-21T12Z",
+    "HOURS": "48",
+    "PFX": "dc2c",
+    "FORCE": "1",
+    "PHASE": "1",
+    "PUBLISH": "0",
+    "RAIN_SCALE": "0",
+    "SPINUP": "0",
+    "DAMS": "1",
+    "STAGE": "post"
+   },
+   "after": [
+    "dc2c_solve"
+   ],
+   "after_each": true,
+   "sbatch": {
+    "array": "0-0",
+    "partition": "short",
+    "mem": "160G",
+    "time": "08:00:00"
+   }
+  },
+  {
+   "id": "dc2d_solve",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-21T12Z",
+    "MEMBERS": "2026-12-21T12Z",
+    "HOURS": "48",
+    "PFX": "dc2d",
+    "FORCE": "1",
+    "PHASE": "1",
+    "PUBLISH": "0",
+    "RAIN_SCALE": "0",
+    "SPINUP": "0",
+    "CHAN_ENFORCE": "0",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-0",
+    "partition": "short",
+    "gres": "gpu:1",
+    "time": "03:00:00"
+   }
+  },
+  {
+   "id": "dc2d_post",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-21T12Z",
+    "MEMBERS": "2026-12-21T12Z",
+    "HOURS": "48",
+    "PFX": "dc2d",
+    "FORCE": "1",
+    "PHASE": "1",
+    "PUBLISH": "0",
+    "RAIN_SCALE": "0",
+    "SPINUP": "0",
+    "CHAN_ENFORCE": "0",
+    "STAGE": "post"
+   },
+   "after": [
+    "dc2d_solve"
+   ],
+   "after_each": true,
+   "sbatch": {
+    "array": "0-0",
+    "partition": "short",
+    "mem": "160G",
+    "time": "08:00:00"
+   }
   }
  ],
  "cancel": [
