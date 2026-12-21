@@ -4,7 +4,7 @@
     python w9_lisflood.py --selftest            (offline: checks the input writers on a tiny synthetic grid)
 
 env: HF_TOKEN, RUN_DIR, GIT_SHA, BOX 'x0,y0,x1,y1' (EPSG:26986), RES (m, multiple of 10), STORM (default sep2023), T0, HOURS,
-     LF_LOSS none|fc|cn|cn_dcia|ga (default none; ga: Green-Ampt on the unpaved share from SSURGO, LF_INFIL_MMH=0, lf_greenampt.py; LF_CN_AMC I|II|III|auto|nwm (nwm: NWM SOILSAT_TOP -> continuous CN, lf_nwm_soil.py), LF_CN_FROZEN 1 (what-if: frozen ground = paved CN everywhere), LF_XINGS_BLOCKED 1 (what-if: culverts pass no water; LF_XING_BLOCK_M) (default II; auto = class from 5-day MRMS rain, lf_antecedent.py); cn_dcia: LF_DCIA sutherland|sutherland_high|<fraction of TIA>, LF_DCIA_IA mm, see cn_dcia_excess; LF_CN_IA 0.2|0.05 initial abstraction ratio for cn and cn_dcia, default 0.2, VOL1), LF_CHAN vol|none (default vol), LF_BASEFLOW 1|0, LF_ZENODO (record id override),
+     LF_LOSS none|fc|cn|cn_dcia|ga (default none; ga: Green-Ampt on the unpaved share from SSURGO, LF_INFIL_MMH=0, lf_greenampt.py; LF_CN_AMC I|II|III|auto|nwm (nwm: NWM SOILSAT_TOP -> continuous CN, lf_nwm_soil.py), LF_CN_FROZEN 1 (what-if: frozen ground = paved CN everywhere), LF_XINGS_BLOCKED 1 (what-if: culverts pass no water; LF_XING_BLOCK_M) (default II; auto = class from 5-day MRMS rain, lf_antecedent.py); cn_dcia: LF_DCIA sutherland|sutherland_high|<fraction of TIA>, LF_DCIA_IA mm, see cn_dcia_excess; LF_CN_IA 0.2|0.05 initial abstraction ratio for cn and cn_dcia, default 0.2, VOL1), LF_CHAN vol|none (default vol), LF_BASEFLOW 1|0, LF_BASEFLOW_WATER 1|0 (0: no channel start water on lake cells, DEM_CREST3), LF_ZENODO (record id override),
      LF_INFIL_MMH (constant infiltration mm/h, default 4) + LF_INFIL_MODE solver|rain (default solver = the solver's keyword, CPU only;
      rain = out of the hourly rain excess, identical on CPU and GPU; docs/proto/parity/PARITY.md),
      LF_URBAN_DRAIN_MMH (opt-in, default 0: drain-off mm/h out of the hourly rain excess in built-up cells, impervious >= LF_URBAN_IMP_MIN
@@ -1881,7 +1881,10 @@ def main():
             extra.append('evaporation drain.evap'); infil_mmh = 0
         log(f'sub-grid channels: {int(I["chan"].sum()):,} cells, width mean {float(W_[I["chan"]].mean()):.1f} m, bankfull depth mean {float((I["Z"] - bed)[I["chan"]].mean()):.2f} m')
     elif os.environ.get('LF_BASEFLOW', '1') == '1' and I['chan'].any():
-        write_asc(f'{wd}/start.wd', np.where(I['chan'], 0.3 * I['burn'], 0.0), x0, y0, RES); start = 'start.wd'     # w4: channels start a third full
+        st_ = np.where(I['chan'], 0.3 * I['burn'], 0.0)     # w4: channels start a third full
+        if os.environ.get('LF_BASEFLOW_WATER', '1') == '0':     # opt-in (DEM_CREST3): no start water on lake / reservoir cells (water mask)
+            log(f"LF_BASEFLOW_WATER=0: channel start water removed from {int((I['chan'] & I['water']).sum())} lake/reservoir cells"); st_ = np.where(I['water'], 0.0, st_)
+        write_asc(f'{wd}/start.wd', st_, x0, y0, RES); start = 'start.wd'
     if I.get('DAMS'):        # LF_DAMS: lakes start full at their pool level (overrides the channel start depth there); native weirs at the outlets
         D_ = I['DAMS']; st0 = read_asc(f'{wd}/start.wd')[0] if start else np.zeros((ny, nx), np.float32)
         write_asc(f'{wd}/start.wd', np.where(D_['start'] > 0, D_['start'], np.nan_to_num(st0)), x0, y0, RES); start = 'start.wd'

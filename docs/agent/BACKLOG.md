@@ -59,6 +59,10 @@ that excludes 0, confirmed once at the end on the 38 locked storms.
 Waiting, in order:
 - DEM_CREST1: not reproduced (benchmark path, small box). DEM_CREST2 (forecast_d3 path, 21 Dec 12Z cycle, no rain; arms start water,
   dams, channel burn) pre-registered and queued 21 Dec ~18:00Z; behind VOL1 step 2 in priority.
+- Artifact candidates (21 Dec, DEM_CREST2): Nashua valley pool spill with DAMS=1 (Pepperell 762, Groton 777, Ayer 24495); MLK Jr
+  Boulevard, Worcester (45260, 45256) closes when channel burn enforcement is off.
+- Forecast: the 12Z cycle runs 48 h, so 23 Dec 13Z-20Z show as missing HRRR hours; check the site does not read missing hours as zero
+  rain if 24 Dec coverage starts from a 12Z cycle.
 - FEED_RESIL1 (ops, not a model feature; 21 Dec): (1) done 21 Dec: proto/live_feeds.py http_get retries a 404 whose body says NoSuchBucket
   (the 16:02Z AWS bucket outage) instead of reading it as a missing file. (2) NWM fallback to the Google mirror (national-water-model)
   when AWS fails, like ECMWF. (3) Sentinel: radar failed + alerts empty must not lower the state ("radar blind"; hold or WATCH if the
@@ -74,7 +78,8 @@ Waiting, in order:
 11. Rain shapes and lengths (Huff quartiles; front vs back loaded).
 12. Rain-weighted static score (after the HAND fix).
 13. Curbs at 1 m (after the fine-grid start-up water fix).
-- Ash Street Clinton: deep water with little rain (a hollow with no outlet, not start-up water); check before the next storm.
+- Ash Street Clinton: deep water with little rain. Corrected 21 Dec: it IS start water: channel start water on the Wachusett Reservoir
+  cells plus a little HRRR rain (DEM_CREST2_RESULT.md). DEM_CREST3 (no start water on lake cells) is the fix under test.
 14. Outlook: show "of which snow" from NBM (the flood model already drops snow, LF_PHASE).
 15. A stall alarm: flag when no thread commit has landed in 24 h, so a stop is noticed.
 

@@ -385,3 +385,6 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
   mirror and sentinel "radar blind" on BACKLOG. SeeClickFix Auburn "Stormwater or flooding issues" 21 Dec 10:23 ET on a light-rain day:
   tier check before any scoring (likely drainage upkeep). SPINUP_D3: adopted 20 Dec (spinup/RESULT.md); defaults already SPINUP=12
   PHASE=1 in forecast_d3.slurm, so the 21 Dec 18Z deadline is met. VOL1 step 2 first half running; DEM_CREST1 running (1 of 4 done).
+- 17:45Z-20:45Z: DEM_CREST1 not reproduced (benchmark path) -> DEM_CREST2 on the District path; RAIN_SCALE also scaled the spin-up
+  (fixed: forecast hours only); a3 reproduces Ash Street with rain, b3 (no channel start water) clears it cleanly, c3 (dams) clears it but
+  adds 3 Nashua-valley closures, d3 does not. DEM_CREST3 (no start water on lake cells) pre-registered and queued.
