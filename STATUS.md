@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-21T23:25:25Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-21T23:58:32Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2058,12 +2058,12 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | vol1s1_relabel | relabel_plan | completed | 2806572 | 1 / 0 | 2026-12-21T10:07:44Z | 2026-12-21T10:38:00Z |  |
 | vol1s1_segpd | segpd_dump | completed | 2806573 | 1 / 0 | 2026-12-21T10:07:44Z | 2026-12-21T10:38:00Z |  |
 | vol1s1_collect2 | collect_scores | completed | 2806574 | 1 / 0 | 2026-12-21T10:07:44Z | 2026-12-21T10:38:00Z |  |
-| vol1s2_runs | run_inlets | running | 2807188 | 0 / 0 | 2026-12-21T15:48:08Z |  |  |
+| vol1s2_runs | run_inlets | running | 2807188 | 0 / 10 | 2026-12-21T15:48:08Z |  |  |
 | fcd3_forecast_d3_2026122112 | forecast_d3 | completed | 2807025 | 8 / 0 | 2026-12-21T14:17:47Z | 2026-12-21T16:18:16Z |  |
 | fcd3_forecast_d3_2026122112_post | forecast_d3 | completed | 2807026 | 8 / 0 | 2026-12-21T14:17:47Z | 2026-12-21T16:48:21Z |  |
 | vol1chk_segpd | segpd_dump | completed | 2807027 | 1 / 0 | 2026-12-21T14:17:47Z | 2026-12-21T14:48:02Z |  |
 | vol1chk_collect2 | collect_scores | completed | 2807028 | 1 / 0 | 2026-12-21T14:17:47Z | 2026-12-21T14:48:02Z |  |
-| vol1s2_runs2 | run_inlets | deferred |  |  /  | 2026-12-21T23:25:25Z |  | long: 58 tasks queued, 58 more would pass 90: waiting |
+| vol1s2_runs2 | run_inlets | deferred |  |  /  | 2026-12-21T23:58:32Z |  | long: 48 tasks queued, 58 more would pass 90: waiting |
 | dc1_runs | run_inlets | completed | 2807189 | 4 / 0 | 2026-12-21T15:48:08Z | 2026-12-21T17:48:50Z |  |
 | dc1_segpd | segpd_dump | completed | 2807190 | 1 / 0 | 2026-12-21T15:48:08Z | 2026-12-21T17:48:50Z |  |
 | dc1_collect | collect_scores | completed | 2807191 | 1 / 0 | 2026-12-21T15:48:08Z | 2026-12-21T17:48:50Z |  |
