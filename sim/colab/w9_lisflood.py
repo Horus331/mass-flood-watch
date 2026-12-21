@@ -1629,7 +1629,11 @@ def build_inputs(BOX, RES, S, TOK):
     try: os.remove(gp)
     except OSError: pass
     if os.environ.get('LF_RAIN_SCALE'):     # ensemble hook (proto/ensemble.py): storm-wide multiplicative radar-rain error; unset = MRMS as is
-        RAIN = (RAIN * float(os.environ['LF_RAIN_SCALE'])).astype(np.float32); log(f"LF_RAIN_SCALE {os.environ['LF_RAIN_SCALE']}: MRMS rain multiplied")
+        sc_ = float(os.environ['LF_RAIN_SCALE']); sp_ = int(S.get('spinup_h') or 0) if S.get('rain_src') == 'hrrr' else 0
+        if sp_:     # 21 Dec (PREREG_DEM_CREST2 Amendment 1): on the HRRR path only the forecast hours are scaled; the observed spin-up stays
+            RAIN = np.concatenate([RAIN[:sp_], RAIN[sp_:] * sc_]).astype(np.float32); log(f"LF_RAIN_SCALE {sc_:g}: HRRR forecast hours multiplied ({sp_} observed spin-up hours kept)")
+        else:
+            RAIN = (RAIN * sc_).astype(np.float32); log(f"LF_RAIN_SCALE {sc_:g}: all rain multiplied" + (' (HRRR, no spin-up)' if S.get('rain_src') == 'hrrr' else ' (MRMS)'))
     GAUGE = None
     if os.environ.get('LF_RAIN_GAUGE') and S.get('rain_src') != 'hrrr':     # opt-in: gauge-adjusted Pass2 (sim/colab/lf_raingauge.py, docs/proto/rain/RAIN.md)
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import lf_raingauge

@@ -102,3 +102,7 @@ rule changes, no setting changes, lists (a)-(d) unchanged.
     run at the issue cycle, the arm is not run.
 19. Correction to item 12: "on wet ground" was a guess. On 20 Dec the NWM top-soil percentile was 68 (normal) and 5-day rain 24 mm
     (AMC II). Check 9's ground reading at the issue cycle decides how the storm is described.
+
+Operations note 20 (21 Dec ~19:00Z, before the upper-case arm runs): the arm's RAIN_SCALE now scales only the HRRR forecast hours on the
+District path; the 12 observed spin-up hours are kept as observed (w9_lisflood.py fix, PREREG_DEM_CREST2 Amendment 1). This matches the
+arm as written in Amendment 2 (m0's forecast rain x s); before the fix the spin-up rain would have been scaled too. No other change.

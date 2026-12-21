@@ -19,3 +19,16 @@ Checks (fixed now):
    Wachusett area change by 1 segment or fewer.
 Readout: the k-of-n file of each arm (docs/proto/forecast/spinup/dc2<arm>_2026122112_kofn.json). If not done before the 22 Dec 12Z shadow
 runs, Ash Street is reported as a known artifact in the 24 Dec score (24 Dec PREREG Amendment 1).
+
+## Amendment 1 (21 Dec ~19:00Z, after a, b and d read 0 likely / 0 possible; before the a2 and c readouts)
+
+1. Code fact (autopilot hand-off 18:45Z, checked): LF_RAIN_SCALE multiplied the whole rain stack, the 12 observed MRMS spin-up hours
+   included. So a2 (SPINUP=12, RAIN_SCALE=0, running with the old code) is arm a with 12 more dry hours: a run-length check only.
+   Fixed now in w9_lisflood.py: on the HRRR path LF_RAIN_SCALE scales only the forecast hours and keeps the observed spin-up; the log says
+   which. MRMS (historical) runs are unchanged.
+2. Arm a fails check 1: with no rain on the District path Ash Street stays dry, so the live 1.27 m needs rain.
+3. New arms, all SPINUP=12 with rain on (new code):
+   - a3: the live settings exactly. Check 1': a3 lists 25330 or 25331 closed (reproduces the artifact with rain).
+   - b3: a3 + BASEFLOW=0; c3: a3 + DAMS=1; d3: a3 + CHAN_ENFORCE=0. Check 2 unchanged: the arm where neither segment closes names the cause.
+   - a4: SPINUP=12, RAIN_SCALE=0 under the new code = observed spin-up rain only, HRRR zeroed (descriptive).
+4. Check 3 unchanged. If not done before the 22 Dec 12Z shadow runs, the known-artifact fallback (24 Dec PREREG Amendment 1) stands.
