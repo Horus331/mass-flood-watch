@@ -57,6 +57,8 @@ RAIN_SCALE=${RAIN_SCALE:-}; [[ "$RAIN_SCALE" =~ ^([0-2](\.[0-9]{1,3})?)?$ ]] || 
 [ -n "$RAIN_SCALE" ] && export LF_RAIN_SCALE=$RAIN_SCALE
 # 21 Dec (docs/proto/depth/PREREG_DEM_CREST2.md, test runs only): BASEFLOW / DAMS / CHAN_ENFORCE override the start water, dams and channel burn
 for v_ in BASEFLOW BASEFLOW_WATER DAMS CHAN_ENFORCE; do x_=${!v_:-}; [[ "$x_" =~ ^[01]?$ ]] || { echo "$v_ must be 0 or 1"; exit 2; }; [ -n "$x_" ] && export LF_$v_=$x_; done
+# 21 Dec: stamp each member with the code and settings it ran with (the k-of-n status lists them; a cycle that straddles a change is marked)
+if [ "$STAGE" != post ]; then echo "git=$GIT_SHA" >> $R/times; echo "settings=$(env | grep -E '^(LF_BASEFLOW_WATER|LF_LOSS|LF_SPINUP_H|LF_PHASE|LF_CN_SCALE|LF_INFIL_MMH|LF_RAIN_SCALE)=' | sort | tr '\n' ' ' | sed 's/ $//')" >> $R/times; fi
 # depth frames every 5 min (8 Nov 2026: every run of the model at 5 min); LF_COMPACT gzips the solver's snapshot files during the run
 # (5-min ASCII snapshots of the whole district would be ~400 GB), PROTO_FRAME_PNG=0 skips prototype.py's per-frame PNGs (unused here).
 # No velocity output (the shadow map has no flow layer)
@@ -115,11 +117,13 @@ for d in sorted(glob.glob(os.path.join(fc, 'm*'))):
     T[os.path.basename(d)]['ok'] = os.path.exists(os.path.join(d, 'DONE'))
 import datetime as dt
 K = json.load(open(os.path.join(p, 'kofn.json'))); fin = len(K['finished'].get('b1', []))
+SETS = sorted({v.get('settings', '(not stamped)') for v in T.values()})     # 21 Dec: members run on different settings -> marked
 x = dict(display='turing', shadow_run=True, dir='data/%s/' % pfx, coverage='Shadow run, not the forecast: whole District 3 at 20 m (Turing GPU)',
          title='Shadow run \u00b7 District 3', kind='Not the forecast. A test of the whole-district model on WPI\u2019s Turing GPU cluster, one run per forecast member (%d of %s finished; the map shows the %s run). '
          'It flags about 3 times as many roads as the radar run of the same storm (forecast/DISTRICT.md), so the forecast stays the box runs until a fix passes.' % (fin, n, mm),
          turing=dict(requested=req or None, members=T, published=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), finished_members=fin, n_members=int(n)))
 if pend == '1': x['map_pending'] = True; x['turing']['closures_first'] = True
+if len(SETS) > 1: x['mixed_settings'] = SETS; x['kind'] += ' Note: the members of this cycle ran on different model settings (a change went live while it ran), so its counts mix the two.'
 json.dump(x, open(os.path.join(p, 'extra.json'), 'w'))
 PY
 python proto/forecast.py status --gate $P/gate.json --run "$PFX=$DIR" --kofn $P/kofn.json --extra $P/extra.json --out docs/site/data/${PFX}_status.json
