@@ -50730,6 +50730,33 @@
    "after": [
     "design_v1b_runs"
    ]
+  },
+  {
+   "id": "miss1_segpd",
+   "kind": "segpd_dump",
+   "env": {
+    "PLAN": "proto/turing/plans/open_base_v1.json",
+    "SCORE_AUDIT": "1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "12:00:00"
+   }
+  },
+  {
+   "id": "miss1_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_base_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "miss1_segpd"
+   ]
   }
  ],
  "cancel": [
