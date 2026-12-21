@@ -57,6 +57,8 @@ Aim (Mo agreed 20 Dec): a 3 % rate of 32 % or more on held-out storms counts as 
 that excludes 0, confirmed once at the end on the 38 locked storms.
 
 Waiting, in order:
+- DEM_CREST1: not reproduced (benchmark path, small box). DEM_CREST2 (forecast_d3 path, 21 Dec 12Z cycle, no rain; arms start water,
+  dams, channel burn) pre-registered and queued 21 Dec ~18:00Z; behind VOL1 step 2 in priority.
 - FEED_RESIL1 (ops, not a model feature; 21 Dec): (1) done 21 Dec: proto/live_feeds.py http_get retries a 404 whose body says NoSuchBucket
   (the 16:02Z AWS bucket outage) instead of reading it as a missing file. (2) NWM fallback to the Google mirror (national-water-model)
   when AWS fails, like ECMWF. (3) Sentinel: radar failed + alerts empty must not lower the state ("radar blind"; hold or WATCH if the

@@ -1,0 +1,21 @@
+# DEM_CREST2: Ash Street, Clinton on the District shadow-run path (written 21 Dec 2026 ~18:00Z, before any run)
+
+DEM_CREST1 did not reproduce the artifact on the benchmark path (DEM_CREST1_RESULT.md). These runs use forecast_d3.slurm itself on the
+21 Dec 12Z cycle (the one with 1.27 m), one member (2026-12-21T12Z), 48 h, PUBLISH=0, RAIN_SCALE=0 (no rain in the forecast hours).
+New test-only switches in forecast_d3.slurm: BASEFLOW, DAMS, CHAN_ENFORCE (0 or 1), each passed on as LF_<name>.
+
+Arms:
+- a:  SPINUP=0 (no observed spin-up rain), defaults otherwise.
+- a2: SPINUP=12 (the live setting), RAIN_SCALE=0.
+- b:  as a, BASEFLOW=0 (no channel start water).
+- c:  as a, DAMS=1 (dam and lake pools held; breaching cannot cut them).
+- d:  as a, CHAN_ENFORCE=0 (no channel burn enforcement).
+
+Checks (fixed now):
+1. a or a2 lists Ash Street (25330 or 25331) as closed (P >= 0.5, i.e. about 0.30 m or more): the artifact is reproduced without rain.
+   If only a2 does, it needs the spin-up rain, and the cause arms (b-d) are read against a2 in a second round.
+2. The arm (b, c or d) in which neither segment is closed names the cause.
+3. Any fix is rerun on sep2023 before it goes live: 3 % hits stay at 33 of 86 or better (written records) and closures outside the
+   Wachusett area change by 1 segment or fewer.
+Readout: the k-of-n file of each arm (docs/proto/forecast/spinup/dc2<arm>_2026122112_kofn.json). If not done before the 22 Dec 12Z shadow
+runs, Ash Street is reported as a known artifact in the 24 Dec score (24 Dec PREREG Amendment 1).

@@ -55,6 +55,8 @@ PUBLISH=${PUBLISH:-1}; [[ "$PUBLISH" =~ ^[01]$ ]] || exit 2
 [ "$PHASE" = 1 ] && export LF_PHASE=1
 RAIN_SCALE=${RAIN_SCALE:-}; [[ "$RAIN_SCALE" =~ ^([0-2](\.[0-9]{1,3})?)?$ ]] || exit 2   # 21 Dec: upper-case arm of the 24 Dec test (descriptive only)
 [ -n "$RAIN_SCALE" ] && export LF_RAIN_SCALE=$RAIN_SCALE
+# 21 Dec (docs/proto/depth/PREREG_DEM_CREST2.md, test runs only): BASEFLOW / DAMS / CHAN_ENFORCE override the start water, dams and channel burn
+for v_ in BASEFLOW DAMS CHAN_ENFORCE; do x_=${!v_:-}; [[ "$x_" =~ ^[01]?$ ]] || { echo "$v_ must be 0 or 1"; exit 2; }; [ -n "$x_" ] && export LF_$v_=$x_; done
 # depth frames every 5 min (8 Nov 2026: every run of the model at 5 min); LF_COMPACT gzips the solver's snapshot files during the run
 # (5-min ASCII snapshots of the whole district would be ~400 GB), PROTO_FRAME_PNG=0 skips prototype.py's per-frame PNGs (unused here).
 # No velocity output (the shadow map has no flow layer)
