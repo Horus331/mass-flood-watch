@@ -51578,6 +51578,54 @@
     "mem": "160G",
     "time": "08:00:00"
    }
+  },
+  {
+   "id": "dc3e3_solve",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-21T12Z",
+    "MEMBERS": "2026-12-21T12Z",
+    "HOURS": "48",
+    "PFX": "dc3e3",
+    "FORCE": "1",
+    "SPINUP": "12",
+    "PHASE": "1",
+    "PUBLISH": "0",
+    "BASEFLOW_WATER": "0",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-0",
+    "partition": "short",
+    "gres": "gpu:1",
+    "time": "03:00:00"
+   }
+  },
+  {
+   "id": "dc3e3_post",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-21T12Z",
+    "MEMBERS": "2026-12-21T12Z",
+    "HOURS": "48",
+    "PFX": "dc3e3",
+    "FORCE": "1",
+    "SPINUP": "12",
+    "PHASE": "1",
+    "PUBLISH": "0",
+    "BASEFLOW_WATER": "0",
+    "STAGE": "post"
+   },
+   "after": [
+    "dc3e3_solve"
+   ],
+   "after_each": true,
+   "sbatch": {
+    "array": "0-0",
+    "partition": "short",
+    "mem": "160G",
+    "time": "08:00:00"
+   }
   }
  ],
  "cancel": [
