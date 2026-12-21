@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-21T03:34:09Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-21T04:04:26Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2040,6 +2040,8 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fcd3_forecast_d3_2026122018 | forecast_d3 | completed | 2804793 | 8 / 0 | 2026-12-20T19:59:04Z | 2026-12-20T21:30:18Z |  |
 | fcd3_forecast_d3_2026122018_post | forecast_d3 | completed | 2804794 | 8 / 0 | 2026-12-20T19:59:04Z | 2026-12-20T22:00:37Z |  |
 | fcd3_forecast_d3_2026122100 | forecast_d3 | running | 2805718 | 6 / 0 | 2026-12-21T02:02:53Z |  |  |
-| fcd3_forecast_d3_2026122100_post | forecast_d3 | running | 2805719 | 0 / 0 | 2026-12-21T02:02:53Z |  |  |
+| fcd3_forecast_d3_2026122100_post | forecast_d3 | pending | 2805719 | 6 / 0 | 2026-12-21T02:02:53Z |  |  |
 | miss1_segpd | segpd_dump | completed | 2805803 | 1 / 0 | 2026-12-21T03:03:49Z | 2026-12-21T03:34:09Z |  |
 | miss1_collect | collect_scores | completed | 2805804 | 1 / 0 | 2026-12-21T03:03:49Z | 2026-12-21T03:34:09Z |  |
+| miss1_segpd_a2 | segpd_dump | submitted | 2805912 |  /  | 2026-12-21T04:04:26Z |  |  |
+| miss1_collect_a2 | collect_scores | submitted | 2805913 |  /  | 2026-12-21T04:04:26Z |  |  |

@@ -75843,7 +75843,7 @@
    }
   },
   "fcd3_forecast_d3_2026122100_post": {
-   "status": "running",
+   "status": "pending",
    "slurm_id": "2805719",
    "kind": "forecast_d3",
    "env": {
@@ -75867,11 +75867,11 @@
    "at": "2026-12-21T02:02:53Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "PENDING",
     "tasks": 7,
-    "done": 0,
+    "done": 6,
     "failed": 0,
-    "elapsed": "00:20:27"
+    "elapsed": "00:33:13"
    }
   },
   "miss1_segpd": {
@@ -75923,8 +75923,42 @@
     "elapsed": "00:00:11"
    },
    "finished": "2026-12-21T03:34:09Z"
+  },
+  "miss1_segpd_a2": {
+   "status": "submitted",
+   "slurm_id": "2805912",
+   "kind": "segpd_dump",
+   "env": {
+    "PLAN": "proto/turing/plans/open_a2_v1.json",
+    "SCORE_AUDIT": "1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "03:00:00"
+   },
+   "after": [],
+   "at": "2026-12-21T04:04:26Z",
+   "error": null
+  },
+  "miss1_collect_a2": {
+   "status": "submitted",
+   "slurm_id": "2805913",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_a2_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "miss1_segpd_a2"
+   ],
+   "at": "2026-12-21T04:04:26Z",
+   "error": null
   }
  },
- "updated": "2026-12-21T03:34:09Z",
+ "updated": "2026-12-21T04:04:26Z",
  "paused": false
 }
