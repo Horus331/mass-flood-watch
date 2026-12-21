@@ -34,7 +34,7 @@ Aim (Mo agreed 20 Dec): a 3 % rate of 32 % or more on held-out storms counts as 
 that excludes 0, confirmed once at the end on the 38 locked storms.
 
 Waiting, in order:
-- DEC28 forward test PREREG (second storm 28-29 Dec in ECMWF): write before 26 Dec 00Z.
+- DEC28 forward test: written 21 Dec (dec2026_28/PREREG.md); run if the gate fires for 28-29 Dec.
 - GND1: site ground line from NWM soil in the dormant season (display only), before 23 Dec 12Z if possible.
 6. Scorer gap on one aug2026 site: traced (docs/proto/lit/LIT1_GEOM.md: same geometry, different match lists); name one match
    rule and point set for every label and restate the baseline once.
