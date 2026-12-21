@@ -50843,6 +50843,38 @@
    "after": [
     "miss1_segpd_a3"
    ]
+  },
+  {
+   "id": "vol1s1_runs",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/vol1_v1.json",
+    "PIN": "9c6348bc857c8a7108124684dd302ddcb4dc13b5"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-19%10"
+   },
+   "after": [
+    "a3w_runs"
+   ]
+  },
+  {
+   "id": "vol1s1_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/vol1_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "vol1s1_runs"
+   ]
   }
  ],
  "cancel": [
