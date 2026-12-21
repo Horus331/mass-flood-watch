@@ -51626,6 +51626,65 @@
     "mem": "160G",
     "time": "08:00:00"
    }
+  },
+  {
+   "id": "dc3s_runs",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/dem_crest3_v1.json",
+    "PIN": "01c56e7fed7b3f48df1dddcf4db9390e999afa1a"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "64G",
+    "array": "0-1"
+   }
+  },
+  {
+   "id": "dc3s_relabel",
+   "kind": "relabel_plan",
+   "env": {
+    "PLAN": "proto/turing/plans/dem_crest3_v1.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "dc3s_runs"
+   ]
+  },
+  {
+   "id": "dc3s_segpd",
+   "kind": "segpd_dump",
+   "env": {
+    "PLAN": "proto/turing/plans/dem_crest3_v1.json",
+    "SCORE_AUDIT": "1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "dc3s_runs"
+   ]
+  },
+  {
+   "id": "dc3s_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/dem_crest3_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "dc3s_relabel",
+    "dc3s_segpd"
+   ]
   }
  ],
  "cancel": [
