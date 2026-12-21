@@ -9,3 +9,11 @@ P = dict(id='dem_crest1_v1', about='DEM_CREST1 (docs/proto/depth/PREREG_DEM_CRES
          results_root='dem_crest1_v1', dest='docs/proto/depth/dem_crest1_v1', common=dict(OPEN['common']),
          tasks=[dict(name=f'dc1_clinton_{a}', storm='sep2023', arm=a, role='DEM_CREST1', env=dict(base, **e)) for a, e in ARMS.items()])
 IP.check(P); json.dump(P, open(os.path.join(ROOT, 'proto/turing/plans/dem_crest1_v1.json'), 'w'), indent=1); print(len(P['tasks']))
+
+# DEM_CREST3 check 3 (docs/proto/depth/PREREG_DEM_CREST3.md): sep2023 control and LF_BASEFLOW_WATER=0 -> proto/turing/plans/dem_crest3_v1.json
+INF = json.load(open(os.path.join(ROOT, 'proto/turing/plans/inflow_v1.json'))); t0 = [t for t in INF['tasks'] if t['name'] == 'inf1_sep2023_leominster_20m_base'][0]
+P3 = dict(id='dem_crest3_v1', about='DEM_CREST3 check 3 (docs/proto/depth/PREREG_DEM_CREST3.md): sep2023 with and without lake start water',
+          results_root='dem_crest3_v1', dest='docs/proto/depth/dem_crest3_v1', common=dict(INF['common']),
+          tasks=[dict(name='dc3_sep2023_a', storm='sep2023', arm='a', role='DEM_CREST3 check 3', env=dict(t0['env'])),
+                 dict(name='dc3_sep2023_e', storm='sep2023', arm='e', role='DEM_CREST3 check 3', env=dict(t0['env'], LF_BASEFLOW_WATER='0'))])
+IP.check(P3); json.dump(P3, open(os.path.join(ROOT, 'proto/turing/plans/dem_crest3_v1.json'), 'w'), indent=1); print(len(P3['tasks']))

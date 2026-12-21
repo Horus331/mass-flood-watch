@@ -1,0 +1,46 @@
+{
+ "id": "dem_crest3_v1",
+ "about": "DEM_CREST3 check 3 (docs/proto/depth/PREREG_DEM_CREST3.md): sep2023 with and without lake start water",
+ "results_root": "dem_crest3_v1",
+ "dest": "docs/proto/depth/dem_crest3_v1",
+ "common": {
+  "RES": "20",
+  "LF_PARITY": "1",
+  "LF_LOSS": "cn",
+  "LF_CN_SCALE": "0.88",
+  "LF_INFIL_MMH": "2",
+  "LF_CN_AMC": "II",
+  "LF_QOUT": "1",
+  "LF_VOUT": "1",
+  "LF_NOTCH_FIX": "1",
+  "LF_CHAN_ENFORCE": "1",
+  "LF_PHASE": "1",
+  "PROTO_RES_CONSISTENT": "1",
+  "PROTO_RC_START_H": "rain"
+ },
+ "tasks": [
+  {
+   "name": "dc3_sep2023_a",
+   "storm": "sep2023",
+   "arm": "a",
+   "role": "DEM_CREST3 check 3",
+   "env": {
+    "BOX": "162000,908000,182000,928000",
+    "HOURS": "36",
+    "STORM": "sep2023"
+   }
+  },
+  {
+   "name": "dc3_sep2023_e",
+   "storm": "sep2023",
+   "arm": "e",
+   "role": "DEM_CREST3 check 3",
+   "env": {
+    "BOX": "162000,908000,182000,928000",
+    "HOURS": "36",
+    "STORM": "sep2023",
+    "LF_BASEFLOW_WATER": "0"
+   }
+  }
+ ]
+}
