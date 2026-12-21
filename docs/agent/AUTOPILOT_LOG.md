@@ -375,3 +375,6 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 08:45Z: all 18 reruns in; MISS1 short of water 65 vs 204; all reruns box-dry; 6 snow storms rain-short (LF_PHASE, correct).
 - 09:45Z, 11:45Z: VOL1 step 1 landed; only C passes (check 2 by one site for B and D); post-hoc check beds queued.
 - 12:45Z: LF_CN_SCALE 0.88 was fitted under the old loss chain -> CAL1 Amendment 1; step 2 report gets the C - A interval.
+- 13:45Z: VOL1 check beds in (more water, report sites still dry) -> VOL1_CHECK; SITEDIST1 proposed -> pre-registered and run.
+- 14:45Z: SITEDIST1 overstated ("46 of 53 wet on own road"; true 14, 18 more touch a wet road at a junction); pooled reading driven by
+  sep2023 -> reconciliation and storm-weighted reading added to SITEDIST1.md; BACKLOG corrected; RANK1 queued after VOL1 step 2.
