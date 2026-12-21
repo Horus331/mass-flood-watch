@@ -1,0 +1,197 @@
+== mar2010a box (194000.0, 886000.0, 214000.0, 906000.0) t0 2010-03-12T12:00Z 132 h: 1 gauges in the box, 10 grid entries
+  NLDI basin 01098530 split=true: RuntimeError('HTTP 502')
+inflow: basin 01098530 SUDBURY RIVER AT SAXONVILLE, MA: NLDI 274.7 km2 (USGS 274.5), 213.7 km2 in the box = 78%, basin bbox [189039, 883016, 214112, 901822]
+inflow: 9 flowline crossings of the box edge
+inflow: grid entry E (214000, 900765) 377.08 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry E (214000, 897675) 377.08 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry W (194000, 895815) 329.2 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry W (194000, 890745) 55.73 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry S (201825, 886000) 12.76 km2: no matching NHDPlus V2 catchment, skipped
+inflow: 14 entries after the grid scan (LF_INFLOW_SCOPE=edge)
+  site service: ConnectionError, retry
+inflow: drainage areas for 85 of 184 candidate gauges from the site service
+02:30:15   err ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))) https://waterservices.usgs.gov/nwis/iv/
+02:30:59   err ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))) https://waterservices.usgs.gov/nwis/iv/
+  discharge for 84 candidate gauges in batches: 7 with data
+inflow: IN00 E edge at (214000, 890865) comid 5868257: 403.72 km2 upstream; donor 01103280 (upstream, 170.2 km2) x 2.373: Q 9.81 -> peak 110.18 m3/s at 2010-03-16T06:30Z
+inflow: IN01 N edge at (197805, 906000) comid 6772881: 200.55 km2 upstream; donor 01100000 (downstream, 12004.6 km2) x 0.017: Q 6.91 -> peak 26.68 m3/s at 2010-03-16T18:30Z
+inflow: IN02 W edge at (194000, 890712) comid 6773015: 61.09 km2 upstream; donor 01100000 (downstream, 12004.6 km2) x 0.005: Q 2.1 -> peak 8.13 m3/s at 2010-03-16T18:30Z
+   mar2010a: 3 sources written
+== mar2010a box (180000.0, 884000.0, 200000.0, 904000.0) t0 2010-03-12T12:00Z 132 h: 1 gauges in the box, 10 grid entries
+  NLDI basin 01110000 split=true: RuntimeError('HTTP 502')
+inflow: basin 01110000 QUINSIGAMOND RIVER AT NORTH GRAFTON, MA: NLDI 66.3 km2 (USGS 66.3), 29.2 km2 in the box = 44%, basin bbox [175568, 884971, 183044, 900049]
+inflow: 3 flowline crossings of the box edge
+inflow: grid entry E (200000, 896265) 377.08 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry N (186525, 904000) 318.36 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry E (200000, 895335) 318.36 km2: no matching NHDPlus V2 catchment, skipped
+inflow: 10 entries after the grid scan (LF_INFLOW_SCOPE=edge)
+  site service: ConnectionError, retry
+  site service: ConnectionError, retry
+inflow: drainage areas for 55 of 104 candidate gauges from the site service
+  discharge for 54 candidate gauges in batches: 10 with data
+inflow: IN00 N edge at (181785, 904000) comid 6078827: 296.45 km2 upstream; donor 01095375 (upstream, 119.9 km2) x 2.472: Q 12.81 -> peak 153.31 m3/s at 2010-03-14T17:30Z
+inflow: IN01 W edge at (180000, 888345) comid 6116834: 61.18 km2 upstream; donor 01111212 (downstream, 632.0 km2) x 0.097: Q 1.83 -> peak 14.12 m3/s at 2010-03-15T13:15Z
+inflow: IN02 N edge at (186915, 904000) comid 6772275: 21.12 km2 upstream; donor 01100000 (downstream, 12004.6 km2) x 0.002: Q 0.73 -> peak 2.81 m3/s at 2010-03-16T18:30Z
+   mar2010a: 3 sources written
+== mar2010a box (174000.0, 904000.0, 194000.0, 924000.0) t0 2010-03-12T12:00Z 132 h: 3 gauges in the box, 12 grid entries
+  NLDI basin 01094500 split=true: RuntimeError('HTTP 502')
+inflow: basin 01094500 NORTH NASHUA RIVER NEAR LEOMINSTER, MA: NLDI 282.7 km2 (USGS 284.9), 64.6 km2 in the box = 23%, basin bbox [160468, 914407, 182967, 936832]
+  NLDI basin 01095220 split=true: RuntimeError('HTTP 502')
+inflow: basin 01095220 STILLWATER RIVER NEAR STERLING, MA: NLDI 79.6 km2 (USGS 75.4), 27.0 km2 in the box = 34%, basin bbox [167289, 905425, 177167, 919478]
+  NLDI basin 01095505 split=true: RuntimeError('HTTP 502')
+inflow: basin 01095505 NASHUA RIVER 0.4 MI UPSTREAM RT 110 AT C: NLDI 326.7 km2 (USGS 323.7), 82.3 km2 in the box = 25%, basin bbox [162677, 894304, 187364, 919478]
+inflow: 16 flowline crossings of the box edge
+inflow: grid entry S (186195, 904000) 318.36 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry S (181725, 904000) 293.72 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry N (177555, 924000) 169.53 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry S (175965, 904000) 98.7 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry N (178125, 924000) 44.78 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry W (174000, 911925) 31.36 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry W (174000, 910065) 18.06 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry W (174000, 921975) 11.35 km2: no matching NHDPlus V2 catchment, skipped
+inflow: 20 entries after the grid scan (LF_INFLOW_SCOPE=edge)
+  site service: ConnectionError, retry
+inflow: drainage areas for 49 of 102 candidate gauges from the site service
+  discharge for 46 candidate gauges in batches: 4 with data
+inflow: IN00 N edge at (191205, 924000) comid 6076059: 842.45 km2 upstream; donor 01094400 (upstream, 166.3 km2) x 5.067: Q 44.33 -> peak 467.71 m3/s at 2010-03-15T15:30Z
+   mar2010a: 1 sources written
+== mar2010a box (176000.0, 914000.0, 196000.0, 934000.0) t0 2010-03-12T12:00Z 132 h: 3 gauges in the box, 7 grid entries
+  NLDI basin 01094400 split=true: RuntimeError('HTTP 502')
+inflow: basin 01094400 NORTH NASHUA RIVER AT FITCHBURG, MA: NLDI 171.7 km2 (USGS 166.3), 4.6 km2 in the box = 3%, basin bbox [160468, 915376, 178123, 936832]
+  NLDI basin 01094500 split=true: RuntimeError('HTTP 502')
+inflow: basin 01094500 NORTH NASHUA RIVER NEAR LEOMINSTER, MA: NLDI 282.7 km2 (USGS 284.9), 72.0 km2 in the box = 26%, basin bbox [160468, 914407, 182967, 936832]
+  NLDI basin 01096000 split=true: RuntimeError('HTTP 502')
+inflow: basin 01096000 SQUANNACOOK RIVER NEAR WEST GROTON, MA: NLDI 171.9 km2 (USGS 170.7), 34.2 km2 in the box = 20%, basin bbox [169561, 928867, 188226, 946958]
+inflow: 12 flowline crossings of the box edge
+inflow: grid entry W (176000, 925425) 169.53 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry N (183795, 934000) 137.39 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry W (176000, 927675) 25.48 km2: no matching NHDPlus V2 catchment, skipped
+inflow: 16 entries after the grid scan (LF_INFLOW_SCOPE=edge)
+  site service: ConnectionError, retry
+inflow: drainage areas for 50 of 101 candidate gauges from the site service
+  discharge for 47 candidate gauges in batches: 4 with data
+inflow: IN00 S edge at (188715, 914000) comid 6078681: 688.4 km2 upstream; donor 01095505 (upstream, 323.7 km2) x 2.126: Q 9.51 -> peak 185.45 m3/s at 2010-03-16T13:45Z
+inflow: IN01 N edge at (183837, 934000) comid 6076029: 142.38 km2 upstream; donor 01096500 (downstream, 1126.6 km2) x 0.126: Q 4.26 -> peak 29.63 m3/s at 2010-03-16T03:45Z
+   mar2010a: 2 sources written
+== mar2010a box (188000.0, 894000.0, 208000.0, 914000.0) t0 2010-03-12T12:00Z 132 h: 1 gauges in the box, 11 grid entries
+  NLDI basin 01097000 split=true: RuntimeError('HTTP 502')
+inflow: basin 01097000 ASSABET RIVER AT MAYNARD, MA: NLDI 301.5 km2 (USGS 300.4), 191.8 km2 in the box = 64%, basin bbox [181709, 886384, 206465, 917839]
+inflow: 12 flowline crossings of the box edge
+inflow: grid entry S (205995, 894000) 519.91 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry S (198555, 894000) 347.12 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry W (188000, 903825) 318.36 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry S (188000, 894000) 44.14 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry W (188000, 896685) 17.71 km2: no matching NHDPlus V2 catchment, skipped
+inflow: 18 entries after the grid scan (LF_INFLOW_SCOPE=edge)
+inflow: drainage areas for 96 of 199 candidate gauges from the site service
+02:44:59   http 429 https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items retry in 600 s
+02:54:59   http 429 https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items retry in 301 s
+03:00:00   http 429 https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items retry in 184 s
+03:03:18   err ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))) https://waterservices.usgs.gov/nwis/iv/
+03:03:37   err ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))) https://waterservices.usgs.gov/nwis/iv/
+  discharge for 95 candidate gauges in batches: 10 with data
+inflow: IN00 W edge at (188000, 912915) comid 6078681: 688.4 km2 upstream; donor 01095505 (upstream, 323.7 km2) x 2.126: Q 9.51 -> peak 185.45 m3/s at 2010-03-16T13:45Z
+inflow: IN01 E edge at (208000, 898335) comid 6773013: 282.54 km2 upstream; donor 01098530 (upstream, 274.5 km2) x 1.029: Q 11.16 -> peak 57.99 m3/s at 2010-03-16T03:45Z
+inflow: IN02 E edge at (208000, 912315) comid 6773051: 120.79 km2 upstream; donor 01097300 (upstream, 33.2 km2) x 3.644: Q 3.77 -> peak 48.49 m3/s at 2010-03-16T04:00Z
+inflow: IN03 S edge at (188790, 894000) comid 6772967: 47.33 km2 upstream; donor 01100000 (downstream, 12004.6 km2) x 0.004: Q 1.63 -> peak 6.3 m3/s at 2010-03-16T18:30Z
+inflow: IN04 W edge at (188000, 902902) comid 6772285: 27.43 km2 upstream; donor 01100000 (downstream, 12004.6 km2) x 0.002: Q 0.94 -> peak 3.65 m3/s at 2010-03-16T18:30Z
+inflow: IN05 W edge at (188000, 896686) comid 6772943: 18.27 km2 upstream; donor 01100000 (downstream, 12004.6 km2) x 0.002: Q 0.63 -> peak 2.43 m3/s at 2010-03-16T18:30Z
+   mar2010a: 6 sources written
+== mar2010a box (142000.0, 908000.0, 162000.0, 928000.0) t0 2010-03-12T12:00Z 132 h: 2 gauges in the box, 7 grid entries
+  NLDI basin 01163200 split=true: RuntimeError('HTTP 502')
+inflow: basin 01163200 OTTER RIVER AT OTTER RIVER, MA: NLDI 88.0 km2 (USGS 88.3), 67.6 km2 in the box = 77%, basin bbox [153273, 917653, 163899, 932294]
+  NLDI basin 01172500 split=true: RuntimeError('HTTP 502')
+inflow: basin 01172500 WARE RIVER NEAR BARRE, MA: NLDI 144.8 km2 (USGS 142.7), 51.2 km2 in the box = 35%, basin bbox [154907, 898884, 168180, 920082]
+inflow: 13 flowline crossings of the box edge
+inflow: grid entry S (157575, 908000) 88.46 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry S (160305, 908000) 47.36 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry E (162000, 910725) 41.77 km2: no matching NHDPlus V2 catchment, skipped
+inflow: 17 entries after the grid scan (LF_INFLOW_SCOPE=edge)
+inflow: drainage areas for 12 of 22 candidate gauges from the site service
+  discharge for 11 candidate gauges in batches: 2 with data
+inflow: IN00 S edge at (154951, 908000) comid 7691387: 144.78 km2 upstream; donor 01173500 (downstream, 510.2 km2) x 0.284: Q 3.53 -> peak 18.16 m3/s at 2010-03-15T05:00Z
+   mar2010a: 1 sources written
+== mar2010a box (194000.0, 860000.0, 214000.0, 880000.0) t0 2010-03-12T12:00Z 132 h: 3 gauges in the box, 6 grid entries
+  NLDI basin 01103280 split=true: RuntimeError('HTTP 502')
+inflow: basin 01103280 CHARLES RIVER AT MEDWAY, MA: NLDI 169.2 km2 (USGS 170.2), 128.0 km2 in the box = 76%, basin bbox [195911, 864412, 209830, 886624]
+  NLDI basin 01111500 split=true: RuntimeError('HTTP 502')
+inflow: basin 01111500 BRANCH RIVER AT FORESTDALE, RI: NLDI 240.8 km2 (USGS 236.2), 4.1 km2 in the box = 2%, basin bbox [176734, 844964, 196635, 866366]
+  NLDI basin 01112500 split=true: RuntimeError('HTTP 502')
+inflow: basin 01112500 BLACKSTONE RIVER AT WOONSOCKET, RI: NLDI 1046.5 km2 (USGS 1077.4), 104.4 km2 in the box = 10%, basin bbox [164300, 844964, 201694, 900049]
+inflow: 17 flowline crossings of the box edge
+inflow: grid entry W (194000, 864135) 666.53 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry W (194000, 860925) 232.75 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry N (194925, 880000) 12.64 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry N (204975, 880000) 10.9 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry N (202485, 880000) 10.06 km2: no matching NHDPlus V2 catchment, skipped
+inflow: 18 entries after the grid scan (LF_INFLOW_SCOPE=edge)
+  site service: ConnectionError, retry
+inflow: drainage areas for 149 of 190 candidate gauges from the site service
+03:11:40   http 429 https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items retry in 600 s
+03:21:41   http 429 https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items retry in 134 s
+03:23:57   http 429 https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items retry in 600 s
+03:33:57   http 429 https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items retry in 600 s
+03:43:58   http 429 https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items retry in 313 s
+03:49:38   err ConnectionError(ProtocolError('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))) https://waterservices.usgs.gov/nwis/iv/
+  discharge for 146 candidate gauges in batches: 7 with data
+inflow: IN00 S edge at (200685, 860000) comid 6118820: 1062.91 km2 upstream; donor 01111212 (upstream, 632.0 km2) x 1.682: Q 31.86 -> peak 245.28 m3/s at 2010-03-15T13:15Z
+inflow: IN01 N edge at (204989, 880000) comid 5866795: 14.84 km2 upstream; donor 01104200 (downstream, 546.5 km2) x 0.027: Q 0.46 -> peak 1.65 m3/s at 2010-03-16T15:30Z
+   mar2010a: 2 sources written
+== mar2010a box (196000.0, 890000.0, 216000.0, 910000.0) t0 2010-03-12T12:00Z 132 h: 2 gauges in the box, 13 grid entries
+  NLDI basin 01097000 split=true: RuntimeError('HTTP 502')
+inflow: basin 01097000 ASSABET RIVER AT MAYNARD, MA: NLDI 301.5 km2 (USGS 300.4), 59.7 km2 in the box = 20%, basin bbox [181709, 886384, 206465, 917839]
+  NLDI basin 01098530 split=true: RuntimeError('HTTP 502')
+inflow: basin 01098530 SUDBURY RIVER AT SAXONVILLE, MA: NLDI 274.7 km2 (USGS 274.5), 143.5 km2 in the box = 52%, basin bbox [189039, 883016, 214112, 901822]
+inflow: 13 flowline crossings of the box edge
+inflow: grid entry S (210975, 890000) 507.28 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry E (216000, 891945) 401.18 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry E (216000, 898725) 377.08 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry W (196000, 895245) 337.58 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry W (196000, 905415) 174.28 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry S (203955, 890000) 110.74 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry W (196000, 890895) 60.59 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry N (196245, 910000) 38.7 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry S (200025, 890000) 16.78 km2: no matching NHDPlus V2 catchment, skipped
+inflow: 17 entries after the grid scan (LF_INFLOW_SCOPE=edge)
+  site service: ConnectionError, retry
+  site service: ConnectionError, retry
+  site service: ConnectionError, retry
+inflow: drainage areas for 93 of 204 candidate gauges from the site service
+03:54:36   http 429 https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items retry in 600 s
+04:04:36   http 429 https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items retry in 600 s
+04:14:37   http 429 https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items retry in 600 s
+04:24:37   http 429 https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items retry in 600 s
+04:34:37   http 429 https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items retry in 600 s
+04:44:37   http 429 https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items retry in 324 s
+  discharge for 91 candidate gauges in batches: 6 with data
+inflow: IN00 E edge at (216000, 892395) comid 5866505: 406.7 km2 upstream; donor 01103280 (upstream, 170.2 km2) x 2.390: Q 9.88 -> peak 110.99 m3/s at 2010-03-16T06:30Z
+inflow: IN01 N edge at (205095, 910000) comid 6772205: 305.32 km2 upstream; donor 01100000 (downstream, 12004.6 km2) x 0.025: Q 10.51 -> peak 40.62 m3/s at 2010-03-16T18:30Z
+inflow: IN02 S edge at (203945, 890000) comid 6773229: 113.61 km2 upstream; donor 01100000 (downstream, 12004.6 km2) x 0.009: Q 3.91 -> peak 15.11 m3/s at 2010-03-16T18:30Z
+inflow: IN03 W edge at (196000, 894885) comid 6773209: 19.5 km2 upstream; donor 01100000 (downstream, 12004.6 km2) x 0.002: Q 0.67 -> peak 2.59 m3/s at 2010-03-16T18:30Z
+   mar2010a: 4 sources written
+== mar2010a box (200000.0, 876000.0, 220000.0, 896000.0) t0 2010-03-12T12:00Z 132 h: 2 gauges in the box, 13 grid entries
+  NLDI basin 01103280 split=true: RuntimeError('HTTP 502')
+inflow: basin 01103280 CHARLES RIVER AT MEDWAY, MA: NLDI 169.2 km2 (USGS 170.2), 56.1 km2 in the box = 33%, basin bbox [195911, 864412, 209830, 886624]
+  NLDI basin 01103500 split=true: RuntimeError('HTTP 502')
+inflow: basin 01103500 CHARLES RIVER AT DOVER, MA: NLDI 476.8 km2 (USGS 474.0), 270.9 km2 in the box = 57%, basin bbox [195911, 863933, 221479, 900467]
+inflow: 18 flowline crossings of the box edge
+inflow: grid entry N (206865, 896000) 527.36 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry E (220000, 894645) 507.28 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry E (220000, 889455) 467.01 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry N (200145, 896000) 377.08 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry N (202995, 896000) 377.08 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry W (200000, 895335) 318.36 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry S (209685, 876000) 215.36 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry S (207075, 876000) 166.29 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry S (204735, 876000) 94.35 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry S (206055, 876000) 40.65 km2: no matching NHDPlus V2 catchment, skipped
+inflow: grid entry S (216345, 876000) 26.83 km2: no matching NHDPlus V2 catchment, skipped
+inflow: 20 entries after the grid scan (LF_INFLOW_SCOPE=edge)
+inflow: drainage areas for 58 of 114 candidate gauges from the site service
+  discharge for 56 candidate gauges in batches: 5 with data
+inflow: IN00 S edge at (211516, 876000) comid 5867585: 221.13 km2 upstream; donor 01104500 (downstream, 650.1 km2) x 0.340: Q 6.82 -> peak 41.13 m3/s at 2010-03-16T00:30Z
+inflow: IN01 W edge at (200000, 890685) comid 6773015: 61.09 km2 upstream; donor 01100000 (downstream, 12004.6 km2) x 0.005: Q 2.1 -> peak 8.13 m3/s at 2010-03-16T18:30Z
+inflow: IN02 S edge at (216370, 876000) comid 5867595: 32.56 km2 upstream; donor 01104500 (downstream, 650.1 km2) x 0.050: Q 1.0 -> peak 6.06 m3/s at 2010-03-16T00:30Z
+inflow: IN03 W edge at (200000, 889935) comid 6772979: 20.27 km2 upstream; donor 01100000 (downstream, 12004.6 km2) x 0.002: Q 0.7 -> peak 2.7 m3/s at 2010-03-16T18:30Z
+inflow: IN04 N edge at (214880, 896000) comid 5866493: 18.07 km2 upstream; donor 01104500 (downstream, 650.1 km2) x 0.028: Q 0.56 -> peak 3.36 m3/s at 2010-03-16T00:30Z
+   mar2010a: 5 sources written
