@@ -1,0 +1,312 @@
+{
+ "id": "hwm2010_inflow_v1",
+ "about": "HWM2010 inflow arm (docs/proto/depth/PREREG_HWM2010.md, amendment 1)",
+ "results_root": "hwm2010_inflow_v1",
+ "dest": "docs/proto/depth/hwm2010_inflow_v1",
+ "common": {
+  "RES": "20",
+  "LF_PARITY": "1",
+  "LF_LOSS": "cn",
+  "LF_CN_SCALE": "0.88",
+  "LF_INFIL_MMH": "2",
+  "LF_CN_AMC": "II",
+  "LF_QOUT": "1",
+  "LF_VOUT": "1",
+  "LF_NOTCH_FIX": "1",
+  "LF_CHAN_ENFORCE": "1",
+  "LF_PHASE": "0",
+  "PROTO_RES_CONSISTENT": "1",
+  "PROTO_RC_START_H": "rain"
+ },
+ "tasks": [
+  {
+   "name": "hwm2_mar2010a_194_886",
+   "storm": "mar2010a",
+   "arm": "inflow",
+   "role": "HWM2010 inflow arm (gauged inflow at the tile edge)",
+   "env": {
+    "BOX": "194000,886000,214000,906000",
+    "HOURS": "132",
+    "STORM": "mar2010a",
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10",
+    "LF_INFLOW_PREP": "docs/proto/depth/inflow_prep/hwm2_mar2010a_194_886.json"
+   }
+  },
+  {
+   "name": "hwm2_mar2010a_180_884",
+   "storm": "mar2010a",
+   "arm": "inflow",
+   "role": "HWM2010 inflow arm (gauged inflow at the tile edge)",
+   "env": {
+    "BOX": "180000,884000,200000,904000",
+    "HOURS": "132",
+    "STORM": "mar2010a",
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10",
+    "LF_INFLOW_PREP": "docs/proto/depth/inflow_prep/hwm2_mar2010a_180_884.json"
+   }
+  },
+  {
+   "name": "hwm2_mar2010a_174_904",
+   "storm": "mar2010a",
+   "arm": "inflow",
+   "role": "HWM2010 inflow arm (gauged inflow at the tile edge)",
+   "env": {
+    "BOX": "174000,904000,194000,924000",
+    "HOURS": "132",
+    "STORM": "mar2010a",
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10",
+    "LF_INFLOW_PREP": "docs/proto/depth/inflow_prep/hwm2_mar2010a_174_904.json"
+   }
+  },
+  {
+   "name": "hwm2_mar2010a_176_914",
+   "storm": "mar2010a",
+   "arm": "inflow",
+   "role": "HWM2010 inflow arm (gauged inflow at the tile edge)",
+   "env": {
+    "BOX": "176000,914000,196000,934000",
+    "HOURS": "132",
+    "STORM": "mar2010a",
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10",
+    "LF_INFLOW_PREP": "docs/proto/depth/inflow_prep/hwm2_mar2010a_176_914.json"
+   }
+  },
+  {
+   "name": "hwm2_mar2010a_188_894",
+   "storm": "mar2010a",
+   "arm": "inflow",
+   "role": "HWM2010 inflow arm (gauged inflow at the tile edge)",
+   "env": {
+    "BOX": "188000,894000,208000,914000",
+    "HOURS": "132",
+    "STORM": "mar2010a",
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10",
+    "LF_INFLOW_PREP": "docs/proto/depth/inflow_prep/hwm2_mar2010a_188_894.json"
+   }
+  },
+  {
+   "name": "hwm2_mar2010a_142_908",
+   "storm": "mar2010a",
+   "arm": "inflow",
+   "role": "HWM2010 inflow arm (gauged inflow at the tile edge)",
+   "env": {
+    "BOX": "142000,908000,162000,928000",
+    "HOURS": "132",
+    "STORM": "mar2010a",
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10",
+    "LF_INFLOW_PREP": "docs/proto/depth/inflow_prep/hwm2_mar2010a_142_908.json"
+   }
+  },
+  {
+   "name": "hwm2_mar2010a_194_860",
+   "storm": "mar2010a",
+   "arm": "inflow",
+   "role": "HWM2010 inflow arm (gauged inflow at the tile edge)",
+   "env": {
+    "BOX": "194000,860000,214000,880000",
+    "HOURS": "132",
+    "STORM": "mar2010a",
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10",
+    "LF_INFLOW_PREP": "docs/proto/depth/inflow_prep/hwm2_mar2010a_194_860.json"
+   }
+  },
+  {
+   "name": "hwm2_mar2010a_196_890",
+   "storm": "mar2010a",
+   "arm": "inflow",
+   "role": "HWM2010 inflow arm (gauged inflow at the tile edge)",
+   "env": {
+    "BOX": "196000,890000,216000,910000",
+    "HOURS": "132",
+    "STORM": "mar2010a",
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10",
+    "LF_INFLOW_PREP": "docs/proto/depth/inflow_prep/hwm2_mar2010a_196_890.json"
+   }
+  },
+  {
+   "name": "hwm2_mar2010a_200_876",
+   "storm": "mar2010a",
+   "arm": "inflow",
+   "role": "HWM2010 inflow arm (gauged inflow at the tile edge)",
+   "env": {
+    "BOX": "200000,876000,220000,896000",
+    "HOURS": "132",
+    "STORM": "mar2010a",
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10",
+    "LF_INFLOW_PREP": "docs/proto/depth/inflow_prep/hwm2_mar2010a_200_876.json"
+   }
+  },
+  {
+   "name": "hwm2_mar2010b_194_886",
+   "storm": "mar2010b",
+   "arm": "inflow",
+   "role": "HWM2010 inflow arm (gauged inflow at the tile edge)",
+   "env": {
+    "BOX": "194000,886000,214000,906000",
+    "HOURS": "132",
+    "STORM": "mar2010b",
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10",
+    "LF_INFLOW_PREP": "docs/proto/depth/inflow_prep/hwm2_mar2010b_194_886.json"
+   }
+  },
+  {
+   "name": "hwm2_mar2010b_180_884",
+   "storm": "mar2010b",
+   "arm": "inflow",
+   "role": "HWM2010 inflow arm (gauged inflow at the tile edge)",
+   "env": {
+    "BOX": "180000,884000,200000,904000",
+    "HOURS": "132",
+    "STORM": "mar2010b",
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10",
+    "LF_INFLOW_PREP": "docs/proto/depth/inflow_prep/hwm2_mar2010b_180_884.json"
+   }
+  },
+  {
+   "name": "hwm2_mar2010b_174_904",
+   "storm": "mar2010b",
+   "arm": "inflow",
+   "role": "HWM2010 inflow arm (gauged inflow at the tile edge)",
+   "env": {
+    "BOX": "174000,904000,194000,924000",
+    "HOURS": "132",
+    "STORM": "mar2010b",
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10",
+    "LF_INFLOW_PREP": "docs/proto/depth/inflow_prep/hwm2_mar2010b_174_904.json"
+   }
+  },
+  {
+   "name": "hwm2_mar2010b_176_914",
+   "storm": "mar2010b",
+   "arm": "inflow",
+   "role": "HWM2010 inflow arm (gauged inflow at the tile edge)",
+   "env": {
+    "BOX": "176000,914000,196000,934000",
+    "HOURS": "132",
+    "STORM": "mar2010b",
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10",
+    "LF_INFLOW_PREP": "docs/proto/depth/inflow_prep/hwm2_mar2010b_176_914.json"
+   }
+  },
+  {
+   "name": "hwm2_mar2010b_188_894",
+   "storm": "mar2010b",
+   "arm": "inflow",
+   "role": "HWM2010 inflow arm (gauged inflow at the tile edge)",
+   "env": {
+    "BOX": "188000,894000,208000,914000",
+    "HOURS": "132",
+    "STORM": "mar2010b",
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10",
+    "LF_INFLOW_PREP": "docs/proto/depth/inflow_prep/hwm2_mar2010b_188_894.json"
+   }
+  },
+  {
+   "name": "hwm2_mar2010b_142_908",
+   "storm": "mar2010b",
+   "arm": "inflow",
+   "role": "HWM2010 inflow arm (gauged inflow at the tile edge)",
+   "env": {
+    "BOX": "142000,908000,162000,928000",
+    "HOURS": "132",
+    "STORM": "mar2010b",
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10",
+    "LF_INFLOW_PREP": "docs/proto/depth/inflow_prep/hwm2_mar2010b_142_908.json"
+   }
+  },
+  {
+   "name": "hwm2_mar2010b_194_860",
+   "storm": "mar2010b",
+   "arm": "inflow",
+   "role": "HWM2010 inflow arm (gauged inflow at the tile edge)",
+   "env": {
+    "BOX": "194000,860000,214000,880000",
+    "HOURS": "132",
+    "STORM": "mar2010b",
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10",
+    "LF_INFLOW_PREP": "docs/proto/depth/inflow_prep/hwm2_mar2010b_194_860.json"
+   }
+  },
+  {
+   "name": "hwm2_mar2010b_196_890",
+   "storm": "mar2010b",
+   "arm": "inflow",
+   "role": "HWM2010 inflow arm (gauged inflow at the tile edge)",
+   "env": {
+    "BOX": "196000,890000,216000,910000",
+    "HOURS": "132",
+    "STORM": "mar2010b",
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10",
+    "LF_INFLOW_PREP": "docs/proto/depth/inflow_prep/hwm2_mar2010b_196_890.json"
+   }
+  },
+  {
+   "name": "hwm2_mar2010b_200_876",
+   "storm": "mar2010b",
+   "arm": "inflow",
+   "role": "HWM2010 inflow arm (gauged inflow at the tile edge)",
+   "env": {
+    "BOX": "200000,876000,220000,896000",
+    "HOURS": "132",
+    "STORM": "mar2010b",
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10",
+    "LF_INFLOW_PREP": "docs/proto/depth/inflow_prep/hwm2_mar2010b_200_876.json"
+   }
+  }
+ ],
+ "prep_key": "task"
+}

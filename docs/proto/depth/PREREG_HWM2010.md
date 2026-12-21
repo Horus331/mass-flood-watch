@@ -32,3 +32,20 @@ of proto/score.py), taken as the higher of mar2010a and mar2010b, because a mark
 ## What it can and can't say
 It checks flood height on the big rivers of District 3 for one season. It doesn't touch the 3% headline and changes no setting.
 Without upstream inflow the model is expected to be low on the large rivers; that is reported as it comes.
+
+## Amendment 1 (21 Dec 2026, after the primary result; inflow arm written before it runs)
+
+The primary arm ran with no river inflow from outside each 20 km tile, as this plan said, so its 1.23 m low bias (HWM2010.md) mixes two
+things: water that never entered the tile, and any shortfall of the model itself. The inflow arm separates them.
+
+- Runs: the same 18 tasks (9 tiles x mar2010a/b), deployed settings, plus gauged inflow at the tile edge with the 13 Dec inflow code
+  (LF_INFLOW=usgs, SCOPE edge, DONOR external, MIN_KM2 10). Inflow inputs are prepared on GitHub Actions (inflow_prep.yml, one file per
+  task in docs/proto/depth/inflow_prep); a task whose upstream gauges have no March-April 2010 record runs without them and is listed.
+  Plan: proto/turing/plans/hwm2010_inflow_v1.json. Scored with proto/hwm_eval.py unchanged, against the same 62 marks.
+- Checks (fixed now):
+  1. Nashua plus Charles: the mean water-surface error moves toward zero by more than 1.0 m.
+  2. Sudbury plus Assabet: the mean error changes by less than 0.3 m.
+  3. Reported beside: the bias using only marks whose model cell lies within 0.5 m of the lidar ground at the mark.
+- Reading: if 1 and 2 both hold, HWM2010 is mainly an inflow effect and stops counting as evidence that the model is short of water;
+  that question then rests on DEPTH1 (small streams), where box-edge inflow was already ruled out. If 1 fails, the shortfall is real on
+  the big rivers too.

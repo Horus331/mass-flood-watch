@@ -7,9 +7,12 @@ the list so it is never forgotten. Updated by the thread at least daily, with AU
 
 In progress (3):
 1. 24 Dec forward test: run it as pre-registered (shadow runs ahead of other Turing work from 22 Dec 12Z), then score.
-2. Model short of water (HWM2010 1.2 m low; small streams barely rise): find the cause (HAND / stream mask, channel conveyance at
-   20 m, rain input), then re-tune soak-in together with the other settings under the new rule (MEASURE.md) and test once.
-3. Design-storm road list for Prof. Tao (10- and 100-year): drop trails and unnamed non-roads, then a short page for Mo to send.
+2. Is the model short of water? Evidence so far: small streams barely rise at gauges (DEPTH1, inflow ruled out there); HWM2010's
+   1.2 m low bias came from runs with no river inflow, so it is not yet evidence (inflow arm, PREREG_HWM2010 amendment 1). Next:
+   SGC2 step 0 (channel width at the zero-rise gauges), the HWM2010 inflow arm, VOL1 (rain volume vs routing), HAND v2. Only then
+   re-tune soak-in with the other settings (CAL1).
+3. Design-storm road list for Prof. Tao (10- and 100-year): drop trails and unnamed non-roads; hold Ash Street Clinton until the
+   Wachusett dike check (DEM_CREST1) says whether its water is a reservoir leak in the 20 m terrain.
 
 Done 20 Dec: District shadow runs start dry (SPINUP_D3, live); DRAIN1 not adopted (drain_eval.md); scorer gap traced (LIT1_GEOM.md);
 ladder breaks explained (LADDER1.md).
@@ -31,6 +34,8 @@ Aim (Mo agreed 20 Dec): a 3 % rate of 32 % or more on held-out storms counts as 
 that excludes 0, confirmed once at the end on the 38 locked storms.
 
 Waiting, in order:
+- DEC28 forward test PREREG (second storm 28-29 Dec in ECMWF): write before 26 Dec 00Z.
+- GND1: site ground line from NWM soil in the dormant season (display only), before 23 Dec 12Z if possible.
 6. Scorer gap on one aug2026 site: traced (docs/proto/lit/LIT1_GEOM.md: same geometry, different match lists); name one match
    rule and point set for every label and restate the baseline once.
 7. SeeClickFix "flood" tag leaks non-drainage categories (53 of 137): tag by category, relabel archive by id.

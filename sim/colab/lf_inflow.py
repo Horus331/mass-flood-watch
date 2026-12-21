@@ -521,7 +521,8 @@ def prep(plan, outdir, log=print, only=None):
         if E.get('LF_INFLOW') != 'usgs': continue
         storm = E['STORM']; BOX = tuple(float(v) for v in E['BOX'].split(',')); S = W.storm_cfg(storm); hours = int(E.get('HOURS') or S['hours'])
         if only and storm not in only: continue
-        if os.path.exists(os.path.join(outdir, f'{storm}.json')): log(f'== {storm}: already prepared, kept'); continue   # resume after a stop
+        key = t['name'] if P.get('prep_key') == 'task' else storm    # 21 Dec 2026: plans with several tiles per storm keep one file per task
+        if os.path.exists(os.path.join(outdir, f'{key}.json')): log(f'== {key}: already prepared, kept'); continue   # resume after a stop
         gp = os.path.join(root, 'docs', 'proto', 'obs', f'gauges_{storm}.json')
         gl = [g for g in (json.load(open(gp))['gauges'] if os.path.exists(gp) else [])
               if BOX[0] <= tg.transform(g['lon'], g['lat'])[0] < BOX[2] and BOX[1] <= tg.transform(g['lon'], g['lat'])[1] < BOX[3]]
@@ -530,7 +531,7 @@ def prep(plan, outdir, log=print, only=None):
         ny, nx = int((BOX[3] - BOX[1]) // 20), int((BOX[2] - BOX[0]) // 20)
         R = build_inflows(BOX, 20.0, np.zeros((ny, nx), np.float32), np.zeros((ny, nx), bool), S['t0'], hours, gl, log=log, env=E, extra=ge)
         bad = R['report'].get('incomplete')     # a gauge ranked ahead of a chosen donor never answered: kept aside, the next dispatch redoes it
-        fn = f'{storm}.incomplete.json' if bad else f'{storm}.json'
+        fn = f'{key}.incomplete.json' if bad else f'{key}.json'
         json.dump(dict(storm=storm, box=list(BOX), t0=S['t0'], hours=hours, env={k: v for k, v in E.items() if k.startswith('LF_INFLOW')},
                        report=R['report'], raw=R['raw']), open(os.path.join(outdir, fn), 'w'), indent=0)
         log(f"   {storm}: {R['n']} sources written" + (f" as {fn}: no answer for {R['report']['fetch_failed']}, to be redone" if bad else ''))

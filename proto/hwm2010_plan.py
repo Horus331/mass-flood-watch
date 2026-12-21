@@ -40,6 +40,14 @@ def main():
                 results_root='hwm2010_v1', dest='docs/proto/depth/hwm2010_v1', common=common, tasks=tasks)
     json.dump(plan, open(os.path.join(ROOT, 'proto', 'turing', 'plans', 'hwm2010_v1.json'), 'w'), indent=1)
     print(len(T), 'tiles', T, len(tasks), 'tasks; catalogue box', bb)
+    # 21 Dec 2026: inflow arm (PREREG_HWM2010.md, amendment 1): the same tiles with gauged river inflow at the tile edge (13 Dec inflow code),
+    # inputs prepared on GitHub Actions (inflow_prep.yml, one file per task in docs/proto/depth/inflow_prep), so the runs need no web calls
+    IE = dict(LF_INFLOW='usgs', LF_INFLOW_SCOPE='edge', LF_INFLOW_DONOR='external', LF_INFLOW_MIN_KM2='10')
+    tasks2 = [dict(t, name=t['name'].replace('hwm1_', 'hwm2_'), arm='inflow', role='HWM2010 inflow arm (gauged inflow at the tile edge)',
+                   env=dict(t['env'], **IE, LF_INFLOW_PREP=f"docs/proto/depth/inflow_prep/{t['name'].replace('hwm1_', 'hwm2_')}.json")) for t in tasks]
+    plan2 = dict(plan, id='hwm2010_inflow_v1', about='HWM2010 inflow arm (docs/proto/depth/PREREG_HWM2010.md, amendment 1)', results_root='hwm2010_inflow_v1',
+                 dest='docs/proto/depth/hwm2010_inflow_v1', prep_key='task', tasks=tasks2)
+    json.dump(plan2, open(os.path.join(ROOT, 'proto', 'turing', 'plans', 'hwm2010_inflow_v1.json'), 'w'), indent=1)
 
 
 if __name__ == '__main__':
