@@ -76328,7 +76328,7 @@
    "finished": "2026-12-21T10:38:00Z"
   },
   "vol1s2_runs": {
-   "status": "submitted",
+   "status": "running",
    "slurm_id": "2807188",
    "kind": "run_inlets",
    "env": {
@@ -76343,10 +76343,17 @@
    },
    "after": [],
    "at": "2026-12-21T15:48:08Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 11,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:29:49"
+   }
   },
   "fcd3_forecast_d3_2026122112": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2807025",
    "kind": "forecast_d3",
    "env": {
@@ -76369,12 +76376,13 @@
    "at": "2026-12-21T14:17:47Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 8,
-    "done": 7,
+    "done": 8,
     "failed": 0,
     "elapsed": "00:55:08"
-   }
+   },
+   "finished": "2026-12-21T16:18:16Z"
   },
   "fcd3_forecast_d3_2026122112_post": {
    "status": "running",
@@ -76403,9 +76411,9 @@
    "slurm": {
     "state": "RUNNING",
     "tasks": 8,
-    "done": 4,
+    "done": 7,
     "failed": 0,
-    "elapsed": "00:28:29"
+    "elapsed": "00:31:30"
    }
   },
   "vol1chk_segpd": {
@@ -76461,12 +76469,12 @@
   "vol1s2_runs2": {
    "status": "deferred",
    "kind": "run_inlets",
-   "at": "2026-12-21T15:48:08Z",
-   "tries": 1,
-   "error": "long: 58 tasks queued, 58 more would pass 90: waiting"
+   "at": "2026-12-21T16:18:16Z",
+   "tries": 2,
+   "error": "long: 61 tasks queued, 58 more would pass 90: waiting"
   },
   "dc1_runs": {
-   "status": "submitted",
+   "status": "running",
    "slurm_id": "2807189",
    "kind": "run_inlets",
    "env": {
@@ -76481,10 +76489,17 @@
    },
    "after": [],
    "at": "2026-12-21T15:48:08Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 4,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:28:48"
+   }
   },
   "dc1_segpd": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2807190",
    "kind": "segpd_dump",
    "env": {
@@ -76498,10 +76513,17 @@
     "dc1_runs"
    ],
    "at": "2026-12-21T15:48:08Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   },
   "dc1_collect": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2807191",
    "kind": "collect_scores",
    "env": {
@@ -76516,9 +76538,16 @@
     "dc1_segpd"
    ],
    "at": "2026-12-21T15:48:08Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   }
  },
- "updated": "2026-12-21T15:48:08Z",
+ "updated": "2026-12-21T16:18:16Z",
  "paused": false
 }
