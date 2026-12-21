@@ -75844,7 +75844,7 @@
    "finished": "2026-12-21T04:34:43Z"
   },
   "fcd3_forecast_d3_2026122100_post": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2805719",
    "kind": "forecast_d3",
    "env": {
@@ -75868,12 +75868,13 @@
    "at": "2026-12-21T02:02:53Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 8,
-    "done": 7,
+    "done": 8,
     "failed": 0,
     "elapsed": "00:33:13"
-   }
+   },
+   "finished": "2026-12-21T05:05:16Z"
   },
   "miss1_segpd": {
    "status": "completed",
@@ -75974,8 +75975,80 @@
     "elapsed": "00:00:07"
    },
    "finished": "2026-12-21T04:34:43Z"
+  },
+  "a3w_runs": {
+   "status": "submitted",
+   "slurm_id": "2806017",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/open_a3_v1.json",
+    "PIN": "8f9f3d2f04db187fb053a3e1dd48f3173cd1e89d"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-17%12"
+   },
+   "after": [],
+   "at": "2026-12-21T05:05:16Z",
+   "error": null
+  },
+  "a3w_collect": {
+   "status": "submitted",
+   "slurm_id": "2806018",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_a3_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "a3w_runs"
+   ],
+   "at": "2026-12-21T05:05:16Z",
+   "error": null
+  },
+  "miss1_segpd_a3": {
+   "status": "submitted",
+   "slurm_id": "2806019",
+   "kind": "segpd_dump",
+   "env": {
+    "PLAN": "proto/turing/plans/open_a3_v1.json",
+    "SCORE_AUDIT": "1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "03:00:00"
+   },
+   "after": [
+    "a3w_runs"
+   ],
+   "at": "2026-12-21T05:05:16Z",
+   "error": null
+  },
+  "miss1_collect_a3": {
+   "status": "submitted",
+   "slurm_id": "2806020",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_a3_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "miss1_segpd_a3"
+   ],
+   "at": "2026-12-21T05:05:16Z",
+   "error": null
   }
  },
- "updated": "2026-12-21T04:34:43Z",
+ "updated": "2026-12-21T05:05:16Z",
  "paused": false
 }
