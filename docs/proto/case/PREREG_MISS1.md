@@ -55,3 +55,25 @@ rules above do not change; this amendment adds an input check and fixes the deci
    Otherwise the biggest cause is "model short of water" (box-dry runs, plus "stream_low" and "small_stream" outside them), and the
    fix to pre-register is the water-volume line (VOL1, then HAND v2). Cold-season storms whose rain fell as snow (LF_PHASE) stay as run.
 5. Open runs have no written-record file, so their score_v2.json is their audit score; the script reads it when score_v2_audit1.json is absent.
+
+## Amendment 2 (21 Dec 2026, ~06:55Z, before the 18 Amendment 3 reruns land): the verdict compares both branches
+
+Disclosure: the provisional counts of 70 runs (including the 6 Amendment 2 reruns) were read by the thread at 05:05Z and by the
+autopilot at 05:45Z and 06:45Z. Rule gap found in Amendment 1 point 4: it checks that "street" leads the location causes, but never
+weighs it against its own other branch, "model short of water", although point 3 already says the location rules say little in
+box-dry runs. This amendment replaces point 4; points 1-3 and 5 stand.
+
+Counted in view (c) (rain-OK runs plus Amendment 3 reruns that pass the rain check; still-short reruns apart):
+- STREET = "street" misses outside box-dry runs.
+- WATER = all misses in box-dry runs + "small_stream" and "stream_low" misses outside box-dry runs.
+- "ranked" and "beside" count for neither.
+
+Verdict "street" only if all three hold; otherwise "model short of water":
+1. STREET > WATER.
+2. STREET > WATER with each storm left out in turn.
+3. STREET > WATER without reports whose only type is other_damage (non-flood damage).
+Also reported: a storm-clustered bootstrap interval (2,000 draws) for STREET - WATER.
+
+If the verdict is "model short of water", the next step is VOL1 (rain volume reaching the box vs MRMS, and where the water goes),
+pre-registered on its own before any routing or soak-in change. If "street", the fix must add a ranking signal (road low spots or
+311 call history), since sinks cannot add water to a dry model (DRAINS, INLETS); it is tested first on aug2021 (development).

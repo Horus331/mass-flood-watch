@@ -15,6 +15,10 @@ In progress (3):
 3. Design-storm road list for Prof. Tao (10- and 100-year): drop trails and unnamed non-roads; hold Ash Street Clinton until the
    Wachusett dike check (DEM_CREST1) says whether its water is a reservoir leak in the 20 m terrain.
 
+Done 21 Dec (later): MISS1 provisional verdict "model short of water" (Amendment 2; 18 reruns pending, decision 23 Dec). VOL1 step 0:
+median 3 % of rain left for the solver in dry storms (curve number then 2 mm/h); next: pre-register VOL1 (test beds sep2023, ev20170712,
+ev20221222, ev20230702, ev20231218; budget closure vs MRMS within 10 %; does dropping the double loss move the wet threshold from about
+70 mm to 50 mm or less, sep2023 hits held at 33 of 86 or better), tune on open storms, judge once on the 23 held-out storms vs 32 %.
 Done 21 Dec: CASE1, the Sep 2023 Leominster case study Mo asked for (docs/proto/case/SEP2023_LEOMINSTER.md and .png): 33 of 86
 sites caught at 3 %; of the 53 misses, 14 had water on the road but ranked 153-247 (cut 136), 3 had water beside the road, 17 sit on a
 small stream or culvert, 1 by a larger stream, 18 have no mapped stream nearby (street drainage, upper bound). Follow-ups, on item 2:

@@ -90,7 +90,22 @@ def main():
                     box_dry_misses=sum(s['box_dry'] for s in M), outside_box_dry={w: sum(s['why'] == w for s in W) for w in causes})
     V = {k: tally(R) for k, R in views.items()}
     vc = V['rain_ok_plus_reruns']; top_c = max(vc['counts'], key=vc['counts'].get); top_w = max(vc['outside_box_dry'], key=vc['outside_box_dry'].get)
-    verdict = 'street' if (top_c == 'street' and top_w == 'street') else 'short_of_water'
+    verdict = 'street' if (top_c == 'street' and top_w == 'street') else 'short_of_water'      # Amendment 1 point 4 (superseded)
+    # Amendment 2: STREET (street outside box-dry) vs WATER (box-dry misses + small_stream + stream_low outside box-dry), view (c)
+    Rc = views['rain_ok_plus_reruns']
+    def sw(R, drop_other=False):
+        M = [x for r in R for x in r['sites'] if not x['hit'] and not (drop_other and set(x['types']) <= {'other_damage'})]
+        st = sum(x['why'] == 'street' and not x['box_dry'] for x in M)
+        wa = sum(x['box_dry'] or x['why'] in ('small_stream', 'stream_low') for x in M)
+        return st, wa
+    ST, WA = sw(Rc); loso = {r['storm']: sw([q for q in Rc if q is not r]) for r in Rc}; ST_o, WA_o = sw(Rc, True)
+    rngb = np.random.default_rng(0); dif = []
+    for _ in range(2000):
+        pick = [Rc[i] for i in rngb.integers(0, len(Rc), len(Rc))]; a, b = sw(pick); dif.append(a - b)
+    ok = ST > WA and all(a > b for a, b in loso.values()) and ST_o > WA_o
+    verdict2 = dict(street=ST, water=WA, street_minus_water_ci=[int(np.percentile(dif, 2.5)), int(np.percentile(dif, 97.5))],
+                    loso_fails=[k for k, (a, b) in loso.items() if not a > b], without_other_damage=[ST_o, WA_o],
+                    verdict='street' if ok else 'short_of_water')
     A3W = os.path.join(ROOT, 'docs/proto/events_open/a3_windows_actions.json')
     dropped = {k for k, v in (json.load(open(A3W))['storms'].items() if os.path.exists(A3W) else []) if v.get('status') == 'dropped'}
     pending = sum(1 for r in runs if r['rain_fault'] and r['base_storm'] not in rr and not r['storm'].endswith('w2') and r['base_storm'] not in dropped)
@@ -104,7 +119,7 @@ def main():
     res = dict(made_by='proto/case/miss1.py', prereg='docs/proto/case/PREREG_MISS1.md', n_runs=len(runs), n_sites=len(sites),
                caught=len(sites) - len(miss), missed=len(miss), counts=cnt,
                share_ci={w: [round(float(np.percentile(boot[w], q)), 3) for q in (2.5, 50, 97.5)] for w in causes},
-               biggest=top, views=V, verdict_amendment1=verdict, verdict_final=pending == 0, reruns_pending=pending,
+               biggest=top, views=V, verdict_amendment1=verdict, verdict_amendment2=verdict2, verdict_final=pending == 0, reruns_pending=pending,
                runs=[{k: r[k] for k in ('storm', 'run', 'rain_mm', 'p50_mm', 'rain_fault', 'wet_share', 'box_dry')} for r in runs + reruns],
                static_catches_model_miss=sum(s['static_caught'] for s in miss),
                static_catches_by_cause={w: sum(s['static_caught'] and s['why'] == w for s in miss) for w in causes},
@@ -113,10 +128,14 @@ def main():
     json.dump(res, open(os.path.join(C.OUT, 'MISS1.json'), 'w'), indent=1)
     L = ['# MISS1: why the model misses reported sites (dev + open storms; held-out and locked storms excluded)', '',
          f"Pre-registration: PREREG_MISS1.md. {len(runs)} storm runs, {len(sites)} sites, {res['caught']} caught at 3 %, {len(miss)} missed.", '',
-         f"**Biggest cause: {top}** ({cnt[top]} of {len(miss)} misses; share across storms {res['share_ci'][top][0]:.0%}-{res['share_ci'][top][2]:.0%}).", '',
+         f"Largest location label (not the verdict; see below): {top} ({cnt[top]} of {len(miss)} misses; share across storms {res['share_ci'][top][0]:.0%}-{res['share_ci'][top][2]:.0%}).", '',
          '| cause | misses | share (95 % over storms) | static H x V x C catches |', '|---|---|---|---|']
     L += [f"| {C.WHY[w]} | {cnt[w]} | {res['share_ci'][w][1]:.0%} ({res['share_ci'][w][0]:.0%}-{res['share_ci'][w][2]:.0%}) | {res['static_catches_by_cause'][w]} |" for w in causes]
-    L += ['', f"## Amendment 1 views (decision rule): verdict **{verdict}**" + ('' if pending == 0 else f" (provisional: {pending} Amendment 3 reruns not in yet)"), '',
+    L += ['', f"## Verdict (Amendment 2): **{verdict2['verdict']}**" + ('' if pending == 0 else f" (provisional: {pending} Amendment 3 reruns not in yet)"),
+          '', f"STREET (street misses outside box-dry runs) {verdict2['street']} vs WATER (misses in box-dry runs + small/large stream misses outside) "
+          f"{verdict2['water']}; STREET - WATER 95 % over storms {verdict2['street_minus_water_ci']}; without other_damage-only reports "
+          f"{verdict2['without_other_damage'][0]} vs {verdict2['without_other_damage'][1]}."]
+    L += ['', f"## Amendment 1 views: point-4 verdict (superseded) {verdict}" + ('' if pending == 0 else f" (provisional: {pending} Amendment 3 reruns not in yet)"), '',
           '| view | runs | sites | missed | ' + ' | '.join(causes) + ' | misses in box-dry runs | street outside box-dry |', '|---' * (6 + len(causes)) + '|']
     L += [f"| {k} | {v['runs']} | {v['sites']} | {v['missed']} | " + ' | '.join(str(v['counts'][w]) for w in causes) +
           f" | {v['box_dry_misses']} | {v['outside_box_dry']['street']} |" for k, v in V.items()]
@@ -124,7 +143,7 @@ def main():
     L += [f"| {p['storm']} | {p['sites']} | {p['caught']} | " + ' | '.join(str(p[w]) for w in causes) + ' |' for p in res['per_storm']]
     open(os.path.join(C.OUT, 'MISS1.md'), 'w').write('\n'.join(L) + '\n')
     chart(res, causes)
-    print(json.dumps({k: res[k] for k in ('n_runs', 'n_sites', 'caught', 'missed', 'counts', 'biggest', 'verdict_amendment1', 'reruns_pending', 'views')}, indent=1))
+    print(json.dumps({k: res[k] for k in ('n_runs', 'n_sites', 'caught', 'missed', 'counts', 'biggest', 'verdict_amendment1', 'verdict_amendment2', 'reruns_pending')}, indent=1))
 
 
 def rain_panel(res):

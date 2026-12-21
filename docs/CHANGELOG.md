@@ -4,6 +4,12 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 
 ## 2026-12-21
 
+- MISS1 Amendment 2: the verdict weighs "street" against "model short of water" (misses in runs the model left dry, plus stream misses).
+  Provisional verdict on 70 runs: short of water (65 vs 176). OPEN1 Amendment 4: short windows for 6 of the Amendment 3 storms.
+- VOL1 step 0 (docs/proto/vol/VOL1_STEP0.md, no new runs): in the 37 rain-OK storms the model left dry, a median 3 % of the rain is
+  left for the flood solver after the curve number and the extra 2 mm/h soak-in (11 % where it made floods). The two loss steps may
+  count the same loss twice; VOL1 proper is pre-registered before any loss setting changes.
+
 - Open storms: 19 of 62 first runs opened their time window after most of the rain (their box got under half the storm's middle
   station total). PREREG_OPEN1 Amendment 3 reruns them with the Amendment 2 window rule (proto/events_open_a2.py --set a3). Earlier
   open-storm results (GA3 G5, DRAIN1 open arms, the open 3 % rates) used those windows.

@@ -2,7 +2,7 @@
 
 Pre-registration: PREREG_MISS1.md. 70 storm runs, 392 sites, 70 caught at 3 %, 322 missed.
 
-**Biggest cause: street** (232 of 322 misses; share across storms 60%-85%).
+Largest location label (not the verdict; see below): street (232 of 322 misses; share across storms 60%-85%).
 
 | cause | misses | share (95 % over storms) | static H x V x C catches |
 |---|---|---|---|
@@ -12,7 +12,11 @@ Pre-registration: PREREG_MISS1.md. 70 storm runs, 392 sites, 70 caught at 3 %, 3
 | dry in the model; a larger stream is next to the site, but the model kept it in its banks | 30 | 9% (6%-14%) | 11 |
 | dry in the model; no stream or culvert nearby, so street drainage (pipes, catch basins) is the likely cause, and the model has no pipes | 232 | 73% (60%-85%) | 19 |
 
-## Amendment 1 views (decision rule): verdict **street** (provisional: 18 Amendment 3 reruns not in yet)
+## Verdict (Amendment 2): **short_of_water** (provisional: 18 Amendment 3 reruns not in yet)
+
+STREET (street misses outside box-dry runs) 65 vs WATER (misses in box-dry runs + small/large stream misses outside) 176; STREET - WATER 95 % over storms [-167, -42]; without other_damage-only reports 54 vs 176.
+
+## Amendment 1 views: point-4 verdict (superseded) street (provisional: 18 Amendment 3 reruns not in yet)
 
 | view | runs | sites | missed | ranked | beside | small_stream | stream_low | street | misses in box-dry runs | street outside box-dry |
 |---|---|---|---|---|---|---|---|---|---|---|
