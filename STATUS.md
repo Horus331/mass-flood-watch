@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-21T16:48:21Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-21T17:18:34Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2063,7 +2063,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fcd3_forecast_d3_2026122112_post | forecast_d3 | completed | 2807026 | 8 / 0 | 2026-12-21T14:17:47Z | 2026-12-21T16:48:21Z |  |
 | vol1chk_segpd | segpd_dump | completed | 2807027 | 1 / 0 | 2026-12-21T14:17:47Z | 2026-12-21T14:48:02Z |  |
 | vol1chk_collect2 | collect_scores | completed | 2807028 | 1 / 0 | 2026-12-21T14:17:47Z | 2026-12-21T14:48:02Z |  |
-| vol1s2_runs2 | run_inlets | deferred |  |  /  | 2026-12-21T16:48:21Z |  | long: 59 tasks queued, 58 more would pass 90: waiting |
+| vol1s2_runs2 | run_inlets | deferred |  |  /  | 2026-12-21T17:18:34Z |  | long: 59 tasks queued, 58 more would pass 90: waiting |
 | dc1_runs | run_inlets | running | 2807189 | 3 / 0 | 2026-12-21T15:48:08Z |  |  |
 | dc1_segpd | segpd_dump | pending | 2807190 | 0 / 0 | 2026-12-21T15:48:08Z |  |  |
 | dc1_collect | collect_scores | pending | 2807191 | 0 / 0 | 2026-12-21T15:48:08Z |  |  |
