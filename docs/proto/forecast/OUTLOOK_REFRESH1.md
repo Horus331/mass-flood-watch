@@ -27,4 +27,8 @@ Flood Watch week (NWS Boston, 24 Dec 06Z to 25 Dec 12Z, southern District 3) tha
 First test: workflow_dispatch with `outlook_only` true and prefix `test_outlook1` (writes `test_outlook1_outlook.json`).
 
 ## Result
-(to be filled)
+21 Dec 23:5xZ, first two runs (code 2ad2e1dda):
+- Manual test (prefix test_outlook1): the commit holds only `test_outlook1_outlook.json`; gate, rain, flood and publish skipped.
+- Scheduled 23:50Z slot (cycle 18Z already published): `due` said run false, outlook true (NBM 19Z posted, outlook on 13Z). The commit
+  (2bebf4587) holds only `outlook.json`; gate, flood, Turing request and publish skipped. `health.rain_run` moved 13Z to 19Z, issued 23:52Z.
+- Checks 1 to 3 pass on this slot. Check 4 (age never past 7 h) is watched to 24 Dec 00Z.

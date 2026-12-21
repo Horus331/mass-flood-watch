@@ -397,3 +397,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 23:55Z: OUTLOOK_REFRESH1: the outlook was stuck at 19:55Z (NBM 13Z) because skipped slots skipped the outlook too. forecast.yml now refreshes
   only outlook.json on those slots when a newer long-range NBM run is posted or it is 3 h old. Checks written first; manual test with a test prefix next.
   24 Dec forward test: any pre-HRRR storm total quoted names its NBM cycle.
+- 23:55Z: OUTLOOK_REFRESH1 live and working: the 23:50Z slot rebuilt only outlook.json on NBM 19Z (was 13Z), no model jobs; test-prefix run clean. 48 h age watch running.
