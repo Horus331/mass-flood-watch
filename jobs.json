@@ -50958,8 +50958,25 @@
     "partition": "long",
     "time": "08:00:00",
     "mem": "64G",
-    "array": "0-115%10"
+    "array": "0-57%10"
    }
+  },
+  {
+   "id": "vol1s2_runs2",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/vol1s2_v1.json",
+    "PIN": "980c009ffaee76caf5a77f7fe63d708c75654bd6"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "58-115%10"
+   },
+   "after": [
+    "vol1s2_runs"
+   ]
   },
   {
    "id": "vol1s2_relabel",
@@ -50972,7 +50989,8 @@
     "time": "04:00:00"
    },
    "after": [
-    "vol1s2_runs"
+    "vol1s2_runs",
+    "vol1s2_runs2"
    ]
   },
   {
@@ -50987,7 +51005,8 @@
     "time": "06:00:00"
    },
    "after": [
-    "vol1s2_runs"
+    "vol1s2_runs",
+    "vol1s2_runs2"
    ]
   },
   {
