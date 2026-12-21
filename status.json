@@ -76328,11 +76328,22 @@
    "finished": "2026-12-21T10:38:00Z"
   },
   "vol1s2_runs": {
-   "status": "deferred",
+   "status": "submitted",
+   "slurm_id": "2807188",
    "kind": "run_inlets",
-   "at": "2026-12-21T15:18:00Z",
-   "tries": 7,
-   "error": "long: 0 tasks queued, 116 more would pass 90: waiting"
+   "env": {
+    "PLAN": "proto/turing/plans/vol1s2_v1.json",
+    "PIN": "980c009ffaee76caf5a77f7fe63d708c75654bd6"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-57%10"
+   },
+   "after": [],
+   "at": "2026-12-21T15:48:08Z",
+   "error": null
   },
   "fcd3_forecast_d3_2026122112": {
    "status": "running",
@@ -76360,7 +76371,7 @@
    "slurm": {
     "state": "RUNNING",
     "tasks": 8,
-    "done": 4,
+    "done": 7,
     "failed": 0,
     "elapsed": "00:55:08"
    }
@@ -76391,10 +76402,10 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 4,
-    "done": 0,
+    "tasks": 8,
+    "done": 4,
     "failed": 0,
-    "elapsed": "00:14:41"
+    "elapsed": "00:28:29"
    }
   },
   "vol1chk_segpd": {
@@ -76446,8 +76457,68 @@
     "elapsed": "00:00:08"
    },
    "finished": "2026-12-21T14:48:02Z"
+  },
+  "vol1s2_runs2": {
+   "status": "deferred",
+   "kind": "run_inlets",
+   "at": "2026-12-21T15:48:08Z",
+   "tries": 1,
+   "error": "long: 58 tasks queued, 58 more would pass 90: waiting"
+  },
+  "dc1_runs": {
+   "status": "submitted",
+   "slurm_id": "2807189",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/dem_crest1_v1.json",
+    "PIN": "f7cdb750073a5c8f91285f48b61e70733ef0fcd2"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "06:00:00",
+    "mem": "64G",
+    "array": "0-3%4"
+   },
+   "after": [],
+   "at": "2026-12-21T15:48:08Z",
+   "error": null
+  },
+  "dc1_segpd": {
+   "status": "submitted",
+   "slurm_id": "2807190",
+   "kind": "segpd_dump",
+   "env": {
+    "PLAN": "proto/turing/plans/dem_crest1_v1.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "dc1_runs"
+   ],
+   "at": "2026-12-21T15:48:08Z",
+   "error": null
+  },
+  "dc1_collect": {
+   "status": "submitted",
+   "slurm_id": "2807191",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/dem_crest1_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "dc1_segpd"
+   ],
+   "at": "2026-12-21T15:48:08Z",
+   "error": null
   }
  },
- "updated": "2026-12-21T15:18:00Z",
+ "updated": "2026-12-21T15:48:08Z",
  "paused": false
 }

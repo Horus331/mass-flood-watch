@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-21T15:18:00Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-21T15:48:08Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2058,8 +2058,12 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | vol1s1_relabel | relabel_plan | completed | 2806572 | 1 / 0 | 2026-12-21T10:07:44Z | 2026-12-21T10:38:00Z |  |
 | vol1s1_segpd | segpd_dump | completed | 2806573 | 1 / 0 | 2026-12-21T10:07:44Z | 2026-12-21T10:38:00Z |  |
 | vol1s1_collect2 | collect_scores | completed | 2806574 | 1 / 0 | 2026-12-21T10:07:44Z | 2026-12-21T10:38:00Z |  |
-| vol1s2_runs | run_inlets | deferred |  |  /  | 2026-12-21T15:18:00Z |  | long: 0 tasks queued, 116 more would pass 90: waiting |
-| fcd3_forecast_d3_2026122112 | forecast_d3 | running | 2807025 | 4 / 0 | 2026-12-21T14:17:47Z |  |  |
-| fcd3_forecast_d3_2026122112_post | forecast_d3 | running | 2807026 | 0 / 0 | 2026-12-21T14:17:47Z |  |  |
+| vol1s2_runs | run_inlets | submitted | 2807188 |  /  | 2026-12-21T15:48:08Z |  |  |
+| fcd3_forecast_d3_2026122112 | forecast_d3 | running | 2807025 | 7 / 0 | 2026-12-21T14:17:47Z |  |  |
+| fcd3_forecast_d3_2026122112_post | forecast_d3 | running | 2807026 | 4 / 0 | 2026-12-21T14:17:47Z |  |  |
 | vol1chk_segpd | segpd_dump | completed | 2807027 | 1 / 0 | 2026-12-21T14:17:47Z | 2026-12-21T14:48:02Z |  |
 | vol1chk_collect2 | collect_scores | completed | 2807028 | 1 / 0 | 2026-12-21T14:17:47Z | 2026-12-21T14:48:02Z |  |
+| vol1s2_runs2 | run_inlets | deferred |  |  /  | 2026-12-21T15:48:08Z |  | long: 58 tasks queued, 58 more would pass 90: waiting |
+| dc1_runs | run_inlets | submitted | 2807189 |  /  | 2026-12-21T15:48:08Z |  |  |
+| dc1_segpd | segpd_dump | submitted | 2807190 |  /  | 2026-12-21T15:48:08Z |  |  |
+| dc1_collect | collect_scores | submitted | 2807191 |  /  | 2026-12-21T15:48:08Z |  |  |
