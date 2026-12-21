@@ -64,3 +64,16 @@ per-road depths (both on Turing). Fixed now:
    (box rain_total_max_mm >= 0.5 x District median station total).
 4. Step 2 pick among arms that pass step 1: the highest open-storm 3 % site rate; an arm with two changes (D) is picked over a one-change
    arm (B or C) only if it beats it by 2 points or more; otherwise the one-change arm with the higher rate.
+
+## Step 1 result (21 Dec 2026, ~11:55Z): only arm C passes
+
+VOL1_STEP1.md: check 1 passes for B, C, D (flagged roads 2.23x, 1.65x, 2.26x control); check 3 passes for all; check 2 (sep2023 written
+records at 3 % >= 33 of 86): control 33, B 32, C 33, D 32. B and D miss by one site; the rule stands as written, so B and D are out.
+Step 2 runs arm C and the control A on the open storms of MISS1 view (c) (58 runs: rain-OK first runs, Amendment 2 reruns that pass the
+rain check, Amendment 3 reruns that pass it), same commit, plan proto/turing/plans/vol1s2_v1.json.
+
+## Amendment 2 (written before any step 2 run): one descriptive measure for the step 2 report
+
+New site hits per extra flagged road for C vs A on the open storms (sum of extra 3 % site hits / sum of extra flagged roads). On the four
+dry beds C added 45 flagged roads and no new 3 % hit, so if the extra water mostly lands away from report sites, the fault is where the
+water goes (HAND v2, routing) more than how much; HAND v2 would then move ahead of CAL1. Descriptive only, not a pass/fail.

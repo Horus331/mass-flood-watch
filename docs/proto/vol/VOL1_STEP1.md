@@ -1,13 +1,13 @@
 # VOL1 step 1: five test beds, arms A-D (checks as pre-registered)
 
-Complete: False. Rain the same in every arm: True. Rain check per bed (box max >= half the District median): {'ev20170712': True, 'ev20221222': True, 'ev20230702': True, 'ev20231218': True}.
+Complete: True. Rain the same in every arm: True. Rain check per bed (box max >= half the District median): {'ev20170712': True, 'ev20221222': True, 'ev20230702': True, 'ev20231218': True}.
 
 | arm | flagged roads (5 beds) | x control | check 1 | sep2023 3 % (written records) | check 2 | dry beds: share of roads with 0.10 m+ | check 3 | passes |
 |---|---|---|---|---|---|---|---|---|
-| A control (CN + 2 mm/h) | 69 | 1 | - | None | - | [None, None, None, None] | - | - |
-| B connected pavement | 154 | 2.23 | True | None | None | [None, None, None, None] | None | None |
-| C smaller first soak-in (Ia 0.05) | 114 | 1.65 | True | None | None | [None, None, None, None] | None | None |
-| D both | 156 | 2.26 | True | None | None | [None, None, None, None] | None | None |
+| A control (CN + 2 mm/h) | 69 | 1 | - | 33.0 | - | [0.0036, 0.0031, 0.0032, 0.01] | - | - |
+| B connected pavement | 154 | 2.23 | True | 32.0 | False | [0.0239, 0.0308, 0.0275, 0.0404] | True | False |
+| C smaller first soak-in (Ia 0.05) | 114 | 1.65 | True | 33.0 | True | [0.0161, 0.0268, 0.024, 0.0376] | True | True |
+| D both | 156 | 2.26 | True | 32.0 | False | [0.0267, 0.0317, 0.0294, 0.0407] | True | False |
 
 | bed | A flagged / 3 % hits / wet km2 | B flagged / 3 % hits / wet km2 | C flagged / 3 % hits / wet km2 | D flagged / 3 % hits / wet km2 |
 |---|---|---|---|---|

@@ -1,0 +1,1415 @@
+{
+ "id": "vol1s2_v1",
+ "about": "VOL1 step 2 (docs/proto/vol/PREREG_VOL1.md): control A and arm C on the MISS1 view (c) open runs",
+ "results_root": "vol1s2_v1",
+ "dest": "docs/proto/vol/vol1s2_v1",
+ "common": {
+  "RES": "20",
+  "LF_PARITY": "1",
+  "LF_LOSS": "cn",
+  "LF_CN_SCALE": "0.88",
+  "LF_INFIL_MMH": "2",
+  "LF_CN_AMC": "II",
+  "LF_QOUT": "1",
+  "LF_VOUT": "1",
+  "LF_NOTCH_FIX": "1",
+  "LF_CHAN_ENFORCE": "1",
+  "LF_PHASE": "1",
+  "PROTO_RES_CONSISTENT": "1",
+  "PROTO_RC_START_H": "rain"
+ },
+ "tasks": [
+  {
+   "name": "vol2_ev20150531_a",
+   "storm": "ev20150531",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "192000,892000,212000,912000",
+    "HOURS": "33",
+    "STORM": "ev20150531"
+   }
+  },
+  {
+   "name": "vol2_ev20150531_c",
+   "storm": "ev20150531",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "192000,892000,212000,912000",
+    "HOURS": "33",
+    "STORM": "ev20150531",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20150929_a",
+   "storm": "ev20150929",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "189000,878000,209000,898000",
+    "HOURS": "48",
+    "STORM": "ev20150929"
+   }
+  },
+  {
+   "name": "vol2_ev20150929_c",
+   "storm": "ev20150929",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "189000,878000,209000,898000",
+    "HOURS": "48",
+    "STORM": "ev20150929",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20160729_a",
+   "storm": "ev20160729",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "162000,872000,182000,892000",
+    "HOURS": "24",
+    "STORM": "ev20160729"
+   }
+  },
+  {
+   "name": "vol2_ev20160729_c",
+   "storm": "ev20160729",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "162000,872000,182000,892000",
+    "HOURS": "24",
+    "STORM": "ev20160729",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20170627_a",
+   "storm": "ev20170627",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "162000,883000,182000,903000",
+    "HOURS": "48",
+    "STORM": "ev20170627"
+   }
+  },
+  {
+   "name": "vol2_ev20170627_c",
+   "storm": "ev20170627",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "162000,883000,182000,903000",
+    "HOURS": "48",
+    "STORM": "ev20170627",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20170712_a",
+   "storm": "ev20170712",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "197000,909000,217000,929000",
+    "HOURS": "48",
+    "STORM": "ev20170712"
+   }
+  },
+  {
+   "name": "vol2_ev20170712_c",
+   "storm": "ev20170712",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "197000,909000,217000,929000",
+    "HOURS": "48",
+    "STORM": "ev20170712",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20170821_a",
+   "storm": "ev20170821",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "162000,905000,182000,925000",
+    "HOURS": "48",
+    "STORM": "ev20170821"
+   }
+  },
+  {
+   "name": "vol2_ev20170821_c",
+   "storm": "ev20170821",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "162000,905000,182000,925000",
+    "HOURS": "48",
+    "STORM": "ev20170821",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20180302_a",
+   "storm": "ev20180302",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "190000,887000,210000,907000",
+    "HOURS": "24",
+    "STORM": "ev20180302"
+   }
+  },
+  {
+   "name": "vol2_ev20180302_c",
+   "storm": "ev20180302",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "190000,887000,210000,907000",
+    "HOURS": "24",
+    "STORM": "ev20180302",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20190606_a",
+   "storm": "ev20190606",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "158000,907000,178000,927000",
+    "HOURS": "44",
+    "STORM": "ev20190606"
+   }
+  },
+  {
+   "name": "vol2_ev20190606_c",
+   "storm": "ev20190606",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "158000,907000,178000,927000",
+    "HOURS": "44",
+    "STORM": "ev20190606",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20200412_a",
+   "storm": "ev20200412",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "157000,910000,177000,930000",
+    "HOURS": "48",
+    "STORM": "ev20200412"
+   }
+  },
+  {
+   "name": "vol2_ev20200412_c",
+   "storm": "ev20200412",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "157000,910000,177000,930000",
+    "HOURS": "48",
+    "STORM": "ev20200412",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20200430_a",
+   "storm": "ev20200430",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "156000,909000,176000,929000",
+    "HOURS": "43",
+    "STORM": "ev20200430"
+   }
+  },
+  {
+   "name": "vol2_ev20200430_c",
+   "storm": "ev20200430",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "156000,909000,176000,929000",
+    "HOURS": "43",
+    "STORM": "ev20200430",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20210429_a",
+   "storm": "ev20210429",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "158000,907000,178000,927000",
+    "HOURS": "24",
+    "STORM": "ev20210429"
+   }
+  },
+  {
+   "name": "vol2_ev20210429_c",
+   "storm": "ev20210429",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "158000,907000,178000,927000",
+    "HOURS": "24",
+    "STORM": "ev20210429",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20210504_a",
+   "storm": "ev20210504",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "157000,909000,177000,929000",
+    "HOURS": "48",
+    "STORM": "ev20210504"
+   }
+  },
+  {
+   "name": "vol2_ev20210504_c",
+   "storm": "ev20210504",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "157000,909000,177000,929000",
+    "HOURS": "48",
+    "STORM": "ev20210504",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20220805_a",
+   "storm": "ev20220805",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "192000,876000,212000,896000",
+    "HOURS": "29",
+    "STORM": "ev20220805"
+   }
+  },
+  {
+   "name": "vol2_ev20220805_c",
+   "storm": "ev20220805",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "192000,876000,212000,896000",
+    "HOURS": "29",
+    "STORM": "ev20220805",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20221017_a",
+   "storm": "ev20221017",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "172000,878000,192000,898000",
+    "HOURS": "44",
+    "STORM": "ev20221017"
+   }
+  },
+  {
+   "name": "vol2_ev20221017_c",
+   "storm": "ev20221017",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "172000,878000,192000,898000",
+    "HOURS": "44",
+    "STORM": "ev20221017",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20221222_a",
+   "storm": "ev20221222",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "162000,907000,182000,927000",
+    "HOURS": "41",
+    "STORM": "ev20221222"
+   }
+  },
+  {
+   "name": "vol2_ev20221222_c",
+   "storm": "ev20221222",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "162000,907000,182000,927000",
+    "HOURS": "41",
+    "STORM": "ev20221222",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20230501_a",
+   "storm": "ev20230501",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "159000,908000,179000,928000",
+    "HOURS": "48",
+    "STORM": "ev20230501"
+   }
+  },
+  {
+   "name": "vol2_ev20230501_c",
+   "storm": "ev20230501",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "159000,908000,179000,928000",
+    "HOURS": "48",
+    "STORM": "ev20230501",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20230520_a",
+   "storm": "ev20230520",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "157000,912000,177000,932000",
+    "HOURS": "44",
+    "STORM": "ev20230520"
+   }
+  },
+  {
+   "name": "vol2_ev20230520_c",
+   "storm": "ev20230520",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "157000,912000,177000,932000",
+    "HOURS": "44",
+    "STORM": "ev20230520",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20230702_a",
+   "storm": "ev20230702",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "156000,908000,176000,928000",
+    "HOURS": "40",
+    "STORM": "ev20230702"
+   }
+  },
+  {
+   "name": "vol2_ev20230702_c",
+   "storm": "ev20230702",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "156000,908000,176000,928000",
+    "HOURS": "40",
+    "STORM": "ev20230702",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20231007_a",
+   "storm": "ev20231007",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "156000,909000,176000,929000",
+    "HOURS": "39",
+    "STORM": "ev20231007"
+   }
+  },
+  {
+   "name": "vol2_ev20231007_c",
+   "storm": "ev20231007",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "156000,909000,176000,929000",
+    "HOURS": "39",
+    "STORM": "ev20231007",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20231021_a",
+   "storm": "ev20231021",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "157000,906000,177000,926000",
+    "HOURS": "47",
+    "STORM": "ev20231021"
+   }
+  },
+  {
+   "name": "vol2_ev20231021_c",
+   "storm": "ev20231021",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "157000,906000,177000,926000",
+    "HOURS": "47",
+    "STORM": "ev20231021",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20231218_a",
+   "storm": "ev20231218",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "160000,911000,180000,931000",
+    "HOURS": "48",
+    "STORM": "ev20231218"
+   }
+  },
+  {
+   "name": "vol2_ev20231218_c",
+   "storm": "ev20231218",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "160000,911000,180000,931000",
+    "HOURS": "48",
+    "STORM": "ev20231218",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20240109_a",
+   "storm": "ev20240109",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "160000,870000,180000,890000",
+    "HOURS": "47",
+    "STORM": "ev20240109"
+   }
+  },
+  {
+   "name": "vol2_ev20240109_c",
+   "storm": "ev20240109",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "160000,870000,180000,890000",
+    "HOURS": "47",
+    "STORM": "ev20240109",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20240306_a",
+   "storm": "ev20240306",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "157000,908000,177000,928000",
+    "HOURS": "48",
+    "STORM": "ev20240306"
+   }
+  },
+  {
+   "name": "vol2_ev20240306_c",
+   "storm": "ev20240306",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "157000,908000,177000,928000",
+    "HOURS": "48",
+    "STORM": "ev20240306",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20240327_a",
+   "storm": "ev20240327",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "158000,908000,178000,928000",
+    "HOURS": "48",
+    "STORM": "ev20240327"
+   }
+  },
+  {
+   "name": "vol2_ev20240327_c",
+   "storm": "ev20240327",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "158000,908000,178000,928000",
+    "HOURS": "48",
+    "STORM": "ev20240327",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20240411_a",
+   "storm": "ev20240411",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "156000,909000,176000,929000",
+    "HOURS": "38",
+    "STORM": "ev20240411"
+   }
+  },
+  {
+   "name": "vol2_ev20240411_c",
+   "storm": "ev20240411",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "156000,909000,176000,929000",
+    "HOURS": "38",
+    "STORM": "ev20240411",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20240501_a",
+   "storm": "ev20240501",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "158000,905000,178000,925000",
+    "HOURS": "40",
+    "STORM": "ev20240501"
+   }
+  },
+  {
+   "name": "vol2_ev20240501_c",
+   "storm": "ev20240501",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "158000,905000,178000,925000",
+    "HOURS": "40",
+    "STORM": "ev20240501",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20240523_a",
+   "storm": "ev20240523",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "155000,874000,175000,894000",
+    "HOURS": "48",
+    "STORM": "ev20240523"
+   }
+  },
+  {
+   "name": "vol2_ev20240523_c",
+   "storm": "ev20240523",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "155000,874000,175000,894000",
+    "HOURS": "48",
+    "STORM": "ev20240523",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20240622_a",
+   "storm": "ev20240622",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "159000,875000,179000,895000",
+    "HOURS": "43",
+    "STORM": "ev20240622"
+   }
+  },
+  {
+   "name": "vol2_ev20240622_c",
+   "storm": "ev20240622",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "159000,875000,179000,895000",
+    "HOURS": "43",
+    "STORM": "ev20240622",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20240625_a",
+   "storm": "ev20240625",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "159000,871000,179000,891000",
+    "HOURS": "48",
+    "STORM": "ev20240625"
+   }
+  },
+  {
+   "name": "vol2_ev20240625_c",
+   "storm": "ev20240625",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "159000,871000,179000,891000",
+    "HOURS": "48",
+    "STORM": "ev20240625",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20240716_a",
+   "storm": "ev20240716",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "158000,912000,178000,932000",
+    "HOURS": "48",
+    "STORM": "ev20240716"
+   }
+  },
+  {
+   "name": "vol2_ev20240716_c",
+   "storm": "ev20240716",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "158000,912000,178000,932000",
+    "HOURS": "48",
+    "STORM": "ev20240716",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20250306_a",
+   "storm": "ev20250306",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "156000,905000,176000,925000",
+    "HOURS": "30",
+    "STORM": "ev20250306"
+   }
+  },
+  {
+   "name": "vol2_ev20250306_c",
+   "storm": "ev20250306",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "156000,905000,176000,925000",
+    "HOURS": "30",
+    "STORM": "ev20250306",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20250314_a",
+   "storm": "ev20250314",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "169000,908000,189000,928000",
+    "HOURS": "48",
+    "STORM": "ev20250314"
+   }
+  },
+  {
+   "name": "vol2_ev20250314_c",
+   "storm": "ev20250314",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "169000,908000,189000,928000",
+    "HOURS": "48",
+    "STORM": "ev20250314",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20250504_a",
+   "storm": "ev20250504",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "155000,874000,175000,894000",
+    "HOURS": "36",
+    "STORM": "ev20250504"
+   }
+  },
+  {
+   "name": "vol2_ev20250504_c",
+   "storm": "ev20250504",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "155000,874000,175000,894000",
+    "HOURS": "36",
+    "STORM": "ev20250504",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20250515_a",
+   "storm": "ev20250515",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "158000,870000,178000,890000",
+    "HOURS": "38",
+    "STORM": "ev20250515"
+   }
+  },
+  {
+   "name": "vol2_ev20250515_c",
+   "storm": "ev20250515",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "158000,870000,178000,890000",
+    "HOURS": "38",
+    "STORM": "ev20250515",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20251020_a",
+   "storm": "ev20251020",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "172000,878000,192000,898000",
+    "HOURS": "27",
+    "STORM": "ev20251020"
+   }
+  },
+  {
+   "name": "vol2_ev20251020_c",
+   "storm": "ev20251020",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "172000,878000,192000,898000",
+    "HOURS": "27",
+    "STORM": "ev20251020",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20251219_a",
+   "storm": "ev20251219",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "159000,877000,179000,897000",
+    "HOURS": "40",
+    "STORM": "ev20251219"
+   }
+  },
+  {
+   "name": "vol2_ev20251219_c",
+   "storm": "ev20251219",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "159000,877000,179000,897000",
+    "HOURS": "40",
+    "STORM": "ev20251219",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20260415_a",
+   "storm": "ev20260415",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "156000,911000,176000,931000",
+    "HOURS": "48",
+    "STORM": "ev20260415"
+   }
+  },
+  {
+   "name": "vol2_ev20260415_c",
+   "storm": "ev20260415",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "156000,911000,176000,931000",
+    "HOURS": "48",
+    "STORM": "ev20260415",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20260514_a",
+   "storm": "ev20260514",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "156000,911000,176000,931000",
+    "HOURS": "46",
+    "STORM": "ev20260514"
+   }
+  },
+  {
+   "name": "vol2_ev20260514_c",
+   "storm": "ev20260514",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "156000,911000,176000,931000",
+    "HOURS": "46",
+    "STORM": "ev20260514",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20260618_a",
+   "storm": "ev20260618",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "157000,874000,177000,894000",
+    "HOURS": "45",
+    "STORM": "ev20260618"
+   }
+  },
+  {
+   "name": "vol2_ev20260618_c",
+   "storm": "ev20260618",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "157000,874000,177000,894000",
+    "HOURS": "45",
+    "STORM": "ev20260618",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20260707_a",
+   "storm": "ev20260707",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "159000,868000,179000,888000",
+    "HOURS": "48",
+    "STORM": "ev20260707"
+   }
+  },
+  {
+   "name": "vol2_ev20260707_c",
+   "storm": "ev20260707",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "159000,868000,179000,888000",
+    "HOURS": "48",
+    "STORM": "ev20260707",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20260729_a",
+   "storm": "ev20260729",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "159000,873000,179000,893000",
+    "HOURS": "48",
+    "STORM": "ev20260729"
+   }
+  },
+  {
+   "name": "vol2_ev20260729_c",
+   "storm": "ev20260729",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "159000,873000,179000,893000",
+    "HOURS": "48",
+    "STORM": "ev20260729",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20261130_a",
+   "storm": "ev20261130",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "159000,871000,179000,891000",
+    "HOURS": "47",
+    "STORM": "ev20261130"
+   }
+  },
+  {
+   "name": "vol2_ev20261130_c",
+   "storm": "ev20261130",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "159000,871000,179000,891000",
+    "HOURS": "47",
+    "STORM": "ev20261130",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20261207_a",
+   "storm": "ev20261207",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "161000,870000,181000,890000",
+    "HOURS": "24",
+    "STORM": "ev20261207"
+   }
+  },
+  {
+   "name": "vol2_ev20261207_c",
+   "storm": "ev20261207",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "161000,870000,181000,890000",
+    "HOURS": "24",
+    "STORM": "ev20261207",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20210731w2_a",
+   "storm": "ev20210731w2",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "157000,905000,177000,925000",
+    "HOURS": "48",
+    "STORM": "ev20210731w2"
+   }
+  },
+  {
+   "name": "vol2_ev20210731w2_c",
+   "storm": "ev20210731w2",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "157000,905000,177000,925000",
+    "HOURS": "48",
+    "STORM": "ev20210731w2",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20230920w2_a",
+   "storm": "ev20230920w2",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "158000,907000,178000,927000",
+    "HOURS": "48",
+    "STORM": "ev20230920w2"
+   }
+  },
+  {
+   "name": "vol2_ev20230920w2_c",
+   "storm": "ev20230920w2",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "158000,907000,178000,927000",
+    "HOURS": "48",
+    "STORM": "ev20230920w2",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20240111w2_a",
+   "storm": "ev20240111w2",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "157000,867000,177000,887000",
+    "HOURS": "48",
+    "STORM": "ev20240111w2"
+   }
+  },
+  {
+   "name": "vol2_ev20240111w2_c",
+   "storm": "ev20240111w2",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "157000,867000,177000,887000",
+    "HOURS": "48",
+    "STORM": "ev20240111w2",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20260809w2_a",
+   "storm": "ev20260809w2",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "157000,871000,177000,891000",
+    "HOURS": "48",
+    "STORM": "ev20260809w2"
+   }
+  },
+  {
+   "name": "vol2_ev20260809w2_c",
+   "storm": "ev20260809w2",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "157000,871000,177000,891000",
+    "HOURS": "48",
+    "STORM": "ev20260809w2",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20151112w3_a",
+   "storm": "ev20151112w3",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "156000,907000,176000,927000",
+    "HOURS": "48",
+    "STORM": "ev20151112w3"
+   }
+  },
+  {
+   "name": "vol2_ev20151112w3_c",
+   "storm": "ev20151112w3",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "156000,907000,176000,927000",
+    "HOURS": "48",
+    "STORM": "ev20151112w3",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20151215w3_a",
+   "storm": "ev20151215w3",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "157000,906000,177000,926000",
+    "HOURS": "50",
+    "STORM": "ev20151215w3"
+   }
+  },
+  {
+   "name": "vol2_ev20151215w3_c",
+   "storm": "ev20151215w3",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "157000,906000,177000,926000",
+    "HOURS": "50",
+    "STORM": "ev20151215w3",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20170905w3_a",
+   "storm": "ev20170905w3",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "155000,907000,175000,927000",
+    "HOURS": "48",
+    "STORM": "ev20170905w3"
+   }
+  },
+  {
+   "name": "vol2_ev20170905w3_c",
+   "storm": "ev20170905w3",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "155000,907000,175000,927000",
+    "HOURS": "48",
+    "STORM": "ev20170905w3",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20180814w3_a",
+   "storm": "ev20180814w3",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "160000,902000,180000,922000",
+    "HOURS": "48",
+    "STORM": "ev20180814w3"
+   }
+  },
+  {
+   "name": "vol2_ev20180814w3_c",
+   "storm": "ev20180814w3",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "160000,902000,180000,922000",
+    "HOURS": "48",
+    "STORM": "ev20180814w3",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20201201w3_a",
+   "storm": "ev20201201w3",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "155000,906000,175000,926000",
+    "HOURS": "48",
+    "STORM": "ev20201201w3"
+   }
+  },
+  {
+   "name": "vol2_ev20201201w3_c",
+   "storm": "ev20201201w3",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "155000,906000,175000,926000",
+    "HOURS": "48",
+    "STORM": "ev20201201w3",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20230706w3_a",
+   "storm": "ev20230706w3",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "157000,908000,177000,928000",
+    "HOURS": "48",
+    "STORM": "ev20230706w3"
+   }
+  },
+  {
+   "name": "vol2_ev20230706w3_c",
+   "storm": "ev20230706w3",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "157000,908000,177000,928000",
+    "HOURS": "48",
+    "STORM": "ev20230706w3",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20250428w3_a",
+   "storm": "ev20250428w3",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "157000,876000,177000,896000",
+    "HOURS": "48",
+    "STORM": "ev20250428w3"
+   }
+  },
+  {
+   "name": "vol2_ev20250428w3_c",
+   "storm": "ev20250428w3",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "157000,876000,177000,896000",
+    "HOURS": "48",
+    "STORM": "ev20250428w3",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20250510w3_a",
+   "storm": "ev20250510w3",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "157000,908000,177000,928000",
+    "HOURS": "48",
+    "STORM": "ev20250510w3"
+   }
+  },
+  {
+   "name": "vol2_ev20250510w3_c",
+   "storm": "ev20250510w3",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "157000,908000,177000,928000",
+    "HOURS": "48",
+    "STORM": "ev20250510w3",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20250517w3_a",
+   "storm": "ev20250517w3",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "158000,870000,178000,890000",
+    "HOURS": "48",
+    "STORM": "ev20250517w3"
+   }
+  },
+  {
+   "name": "vol2_ev20250517w3_c",
+   "storm": "ev20250517w3",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "158000,870000,178000,890000",
+    "HOURS": "48",
+    "STORM": "ev20250517w3",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20251023w3_a",
+   "storm": "ev20251023w3",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "157000,905000,177000,925000",
+    "HOURS": "48",
+    "STORM": "ev20251023w3"
+   }
+  },
+  {
+   "name": "vol2_ev20251023w3_c",
+   "storm": "ev20251023w3",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "157000,905000,177000,925000",
+    "HOURS": "48",
+    "STORM": "ev20251023w3",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol2_ev20260806w3_a",
+   "storm": "ev20260806w3",
+   "arm": "A",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "158000,873000,178000,893000",
+    "HOURS": "52",
+    "STORM": "ev20260806w3"
+   }
+  },
+  {
+   "name": "vol2_ev20260806w3_c",
+   "storm": "ev20260806w3",
+   "arm": "C",
+   "role": "VOL1 step 2 (open storm)",
+   "env": {
+    "BOX": "158000,873000,178000,893000",
+    "HOURS": "52",
+    "STORM": "ev20260806w3",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  }
+ ]
+}
