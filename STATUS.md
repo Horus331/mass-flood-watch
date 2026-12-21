@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-21T07:36:41Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-21T08:07:04Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2045,7 +2045,11 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | miss1_collect | collect_scores | completed | 2805804 | 1 / 0 | 2026-12-21T03:03:49Z | 2026-12-21T03:34:09Z |  |
 | miss1_segpd_a2 | segpd_dump | completed | 2805912 | 1 / 0 | 2026-12-21T04:04:26Z | 2026-12-21T04:34:43Z |  |
 | miss1_collect_a2 | collect_scores | completed | 2805913 | 1 / 0 | 2026-12-21T04:04:26Z | 2026-12-21T04:34:43Z |  |
-| a3w_runs | run_inlets | running | 2806017 | 15 / 0 | 2026-12-21T05:05:16Z |  |  |
-| a3w_collect | collect_scores | pending | 2806018 | 0 / 0 | 2026-12-21T05:05:16Z |  |  |
-| miss1_segpd_a3 | segpd_dump | pending | 2806019 | 0 / 0 | 2026-12-21T05:05:16Z |  |  |
-| miss1_collect_a3 | collect_scores | pending | 2806020 | 0 / 0 | 2026-12-21T05:05:16Z |  |  |
+| a3w_runs | run_inlets | completed | 2806017 | 18 / 0 | 2026-12-21T05:05:16Z | 2026-12-21T08:07:04Z |  |
+| a3w_collect | collect_scores | completed | 2806018 | 1 / 0 | 2026-12-21T05:05:16Z | 2026-12-21T08:07:04Z |  |
+| miss1_segpd_a3 | segpd_dump | completed | 2806019 | 1 / 0 | 2026-12-21T05:05:16Z | 2026-12-21T08:07:04Z |  |
+| miss1_collect_a3 | collect_scores | completed | 2806020 | 1 / 0 | 2026-12-21T05:05:16Z | 2026-12-21T08:07:04Z |  |
+| fcd3_forecast_d3_2026122106 | forecast_d3 | submitted | 2806288 |  /  | 2026-12-21T08:07:04Z |  |  |
+| fcd3_forecast_d3_2026122106_post | forecast_d3 | submitted | 2806289 |  /  | 2026-12-21T08:07:04Z |  |  |
+| vol1s1_runs | run_inlets | submitted | 2806290 |  /  | 2026-12-21T08:07:04Z |  |  |
+| vol1s1_collect | collect_scores | submitted | 2806291 |  /  | 2026-12-21T08:07:04Z |  |  |
