@@ -1,0 +1,278 @@
+{
+ "id": "vol1_v1",
+ "about": "VOL1 step 1 (docs/proto/vol/PREREG_VOL1.md): 5 test beds x arms A-D",
+ "results_root": "vol1_v1",
+ "dest": "docs/proto/vol/vol1_v1",
+ "common": {
+  "RES": "20",
+  "LF_PARITY": "1",
+  "LF_LOSS": "cn",
+  "LF_CN_SCALE": "0.88",
+  "LF_INFIL_MMH": "2",
+  "LF_CN_AMC": "II",
+  "LF_QOUT": "1",
+  "LF_VOUT": "1",
+  "LF_NOTCH_FIX": "1",
+  "LF_CHAN_ENFORCE": "1",
+  "LF_PHASE": "1",
+  "PROTO_RES_CONSISTENT": "1",
+  "PROTO_RC_START_H": "rain"
+ },
+ "tasks": [
+  {
+   "name": "vol1_sep2023_a",
+   "storm": "sep2023",
+   "arm": "A",
+   "role": "VOL1 step 1 test bed",
+   "env": {
+    "BOX": "162000,908000,182000,928000",
+    "HOURS": "36",
+    "STORM": "sep2023"
+   }
+  },
+  {
+   "name": "vol1_sep2023_b",
+   "storm": "sep2023",
+   "arm": "B",
+   "role": "VOL1 step 1 test bed",
+   "env": {
+    "BOX": "162000,908000,182000,928000",
+    "HOURS": "36",
+    "STORM": "sep2023",
+    "LF_LOSS": "cn_dcia",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol1_sep2023_c",
+   "storm": "sep2023",
+   "arm": "C",
+   "role": "VOL1 step 1 test bed",
+   "env": {
+    "BOX": "162000,908000,182000,928000",
+    "HOURS": "36",
+    "STORM": "sep2023",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol1_sep2023_d",
+   "storm": "sep2023",
+   "arm": "D",
+   "role": "VOL1 step 1 test bed",
+   "env": {
+    "BOX": "162000,908000,182000,928000",
+    "HOURS": "36",
+    "STORM": "sep2023",
+    "LF_LOSS": "cn_dcia",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol1_ev20170712_a",
+   "storm": "ev20170712",
+   "arm": "A",
+   "role": "VOL1 step 1 test bed",
+   "env": {
+    "BOX": "197000,909000,217000,929000",
+    "HOURS": "48",
+    "STORM": "ev20170712"
+   }
+  },
+  {
+   "name": "vol1_ev20170712_b",
+   "storm": "ev20170712",
+   "arm": "B",
+   "role": "VOL1 step 1 test bed",
+   "env": {
+    "BOX": "197000,909000,217000,929000",
+    "HOURS": "48",
+    "STORM": "ev20170712",
+    "LF_LOSS": "cn_dcia",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol1_ev20170712_c",
+   "storm": "ev20170712",
+   "arm": "C",
+   "role": "VOL1 step 1 test bed",
+   "env": {
+    "BOX": "197000,909000,217000,929000",
+    "HOURS": "48",
+    "STORM": "ev20170712",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol1_ev20170712_d",
+   "storm": "ev20170712",
+   "arm": "D",
+   "role": "VOL1 step 1 test bed",
+   "env": {
+    "BOX": "197000,909000,217000,929000",
+    "HOURS": "48",
+    "STORM": "ev20170712",
+    "LF_LOSS": "cn_dcia",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol1_ev20221222_a",
+   "storm": "ev20221222",
+   "arm": "A",
+   "role": "VOL1 step 1 test bed",
+   "env": {
+    "BOX": "162000,907000,182000,927000",
+    "HOURS": "41",
+    "STORM": "ev20221222"
+   }
+  },
+  {
+   "name": "vol1_ev20221222_b",
+   "storm": "ev20221222",
+   "arm": "B",
+   "role": "VOL1 step 1 test bed",
+   "env": {
+    "BOX": "162000,907000,182000,927000",
+    "HOURS": "41",
+    "STORM": "ev20221222",
+    "LF_LOSS": "cn_dcia",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol1_ev20221222_c",
+   "storm": "ev20221222",
+   "arm": "C",
+   "role": "VOL1 step 1 test bed",
+   "env": {
+    "BOX": "162000,907000,182000,927000",
+    "HOURS": "41",
+    "STORM": "ev20221222",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol1_ev20221222_d",
+   "storm": "ev20221222",
+   "arm": "D",
+   "role": "VOL1 step 1 test bed",
+   "env": {
+    "BOX": "162000,907000,182000,927000",
+    "HOURS": "41",
+    "STORM": "ev20221222",
+    "LF_LOSS": "cn_dcia",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol1_ev20230702_a",
+   "storm": "ev20230702",
+   "arm": "A",
+   "role": "VOL1 step 1 test bed",
+   "env": {
+    "BOX": "156000,908000,176000,928000",
+    "HOURS": "40",
+    "STORM": "ev20230702"
+   }
+  },
+  {
+   "name": "vol1_ev20230702_b",
+   "storm": "ev20230702",
+   "arm": "B",
+   "role": "VOL1 step 1 test bed",
+   "env": {
+    "BOX": "156000,908000,176000,928000",
+    "HOURS": "40",
+    "STORM": "ev20230702",
+    "LF_LOSS": "cn_dcia",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol1_ev20230702_c",
+   "storm": "ev20230702",
+   "arm": "C",
+   "role": "VOL1 step 1 test bed",
+   "env": {
+    "BOX": "156000,908000,176000,928000",
+    "HOURS": "40",
+    "STORM": "ev20230702",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol1_ev20230702_d",
+   "storm": "ev20230702",
+   "arm": "D",
+   "role": "VOL1 step 1 test bed",
+   "env": {
+    "BOX": "156000,908000,176000,928000",
+    "HOURS": "40",
+    "STORM": "ev20230702",
+    "LF_LOSS": "cn_dcia",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol1_ev20231218_a",
+   "storm": "ev20231218",
+   "arm": "A",
+   "role": "VOL1 step 1 test bed",
+   "env": {
+    "BOX": "160000,911000,180000,931000",
+    "HOURS": "48",
+    "STORM": "ev20231218"
+   }
+  },
+  {
+   "name": "vol1_ev20231218_b",
+   "storm": "ev20231218",
+   "arm": "B",
+   "role": "VOL1 step 1 test bed",
+   "env": {
+    "BOX": "160000,911000,180000,931000",
+    "HOURS": "48",
+    "STORM": "ev20231218",
+    "LF_LOSS": "cn_dcia",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol1_ev20231218_c",
+   "storm": "ev20231218",
+   "arm": "C",
+   "role": "VOL1 step 1 test bed",
+   "env": {
+    "BOX": "160000,911000,180000,931000",
+    "HOURS": "48",
+    "STORM": "ev20231218",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  },
+  {
+   "name": "vol1_ev20231218_d",
+   "storm": "ev20231218",
+   "arm": "D",
+   "role": "VOL1 step 1 test bed",
+   "env": {
+    "BOX": "160000,911000,180000,931000",
+    "HOURS": "48",
+    "STORM": "ev20231218",
+    "LF_LOSS": "cn_dcia",
+    "LF_CN_IA": "0.05",
+    "LF_INFIL_MMH": "0"
+   }
+  }
+ ]
+}
