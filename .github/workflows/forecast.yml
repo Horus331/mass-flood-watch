@@ -35,6 +35,7 @@ on:
       turing: {description: '1 = also queue the whole-District-3 GPU shadow run on Turing (test only; the boxes stay the forecast), 0 = boxes only (empty = repository variable FORECAST_TURING, default 1)', default: ''}
       archive_root: {description: 'storm archive folder (empty = docs/proto/archive for the live prefix, no archive for test prefixes)', default: ''}
       alerts_window: {description: 'NWS alert period START/END (UTC ISO) from the IEM archive instead of the live API (tests)', default: ''}
+      outlook_only: {description: 'test the outlook-only refresh (OUTLOOK_REFRESH1): no gate, no flood model, only <prefix>_outlook.json is written', type: boolean, default: false}
 permissions:
   contents: write
 concurrency:
@@ -46,23 +47,43 @@ jobs:
     timeout-minutes: 5
     outputs:
       run: ${{ steps.d.outputs.run }}
+      outlook: ${{ steps.d.outputs.outlook }}
     steps:
       - uses: actions/checkout@v4
-        with: {sparse-checkout: docs/site/data/forecast_status.json, sparse-checkout-cone-mode: false}
+        with: {sparse-checkout: "docs/site/data/forecast_status.json\ndocs/site/data/outlook.json", sparse-checkout-cone-mode: false}
       - id: d
         name: is this cycle already published? (scheduled runs only; a manual run always runs)
         env:
           EVENT: ${{ github.event_name }}
+          OUTLOOK_ONLY: ${{ inputs.outlook_only && '1' || '0' }}
         run: |
           python3 - <<'PY' >> $GITHUB_OUTPUT
-          import json, os, datetime as dt
+          import json, os, datetime as dt, urllib.request
           if os.environ['EVENT'] != 'schedule':
-              print('run=true'); raise SystemExit
-          now = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=1, minutes=45)   # the 48 h HRRR cycle is on AWS ~1 h 45 min after issue
+              print('run=' + ('false' if os.environ['OUTLOOK_ONLY'] == '1' else 'true')); print('outlook=' + ('true' if os.environ['OUTLOOK_ONLY'] == '1' else 'false')); raise SystemExit
+          utc = dt.datetime.now(dt.timezone.utc)
+          now = utc - dt.timedelta(hours=1, minutes=45)   # the 48 h HRRR cycle is on AWS ~1 h 45 min after issue
           cyc = now.replace(hour=now.hour // 6 * 6, minute=0, second=0, microsecond=0).strftime('%Y-%m-%dT%H:00Z')
           try: issued = json.load(open('docs/site/data/forecast_status.json')).get('issued')
           except Exception: issued = None
-          print('run=' + ('false' if issued == cyc else 'true'))
+          run = issued != cyc
+          print('run=' + ('true' if run else 'false'))
+          # OUTLOOK_REFRESH1 (21 Dec 2026, docs/proto/forecast/OUTLOOK_REFRESH1.md): when the flood model is skipped (cycle already published),
+          # still refresh the 7-day outlook if a newer long-range NBM cycle (01/07/13/19Z) is posted or the outlook (and its NWS alerts) is 3 h old
+          why = ''
+          if not run:
+              try: H = json.load(open('docs/site/data/outlook.json'))['health']; oi = dt.datetime.strptime(H['issued'], '%Y-%m-%dT%H:%MZ').replace(tzinfo=dt.timezone.utc); rr = H.get('rain_run') or ''
+              except Exception: oi, rr = None, ''
+              if oi is None or utc - oi >= dt.timedelta(hours=3): why = 'outlook older than 3 h'
+              else:
+                  for h in range(0, 13):
+                      t = (utc - dt.timedelta(hours=h)).replace(minute=0, second=0, microsecond=0)
+                      if t.hour not in (1, 7, 13, 19) or t.strftime('%Y-%m-%dT%HZ') <= rr: continue
+                      u = f'https://noaa-nbm-grib2-pds.s3.amazonaws.com/blend.{t:%Y%m%d}/{t:%H}/core/blend.t{t:%H}z.core.f168.co.grib2.idx'
+                      try:
+                          urllib.request.urlopen(urllib.request.Request(u, method='HEAD'), timeout=20); why = f'NBM {t:%Y-%m-%dT%HZ} posted (outlook on {rr})'; break
+                      except Exception: pass
+          print('outlook=' + ('true' if why else 'false')); print('outlook_why=' + (why or '-'))
           PY
           cat $GITHUB_OUTPUT
   gate:
@@ -109,7 +130,7 @@ jobs:
         with: {name: gate, path: gate}
   outlook:
     needs: due
-    if: needs.due.outputs.run == 'true'
+    if: needs.due.outputs.run == 'true' || needs.due.outputs.outlook == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     continue-on-error: true
@@ -276,6 +297,34 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: 'proto_${{ matrix.b.m }}_${{ matrix.b.id }}', path: art, if-no-files-found: ignore}
+  outlook_only:   # OUTLOOK_REFRESH1: the cycle is already published, so only the 7-day outlook is rebuilt and committed (no gate, no flood model, no Turing)
+    needs: [due, outlook]
+    if: always() && needs.due.outputs.run != 'true' && needs.due.outputs.outlook == 'true' && needs.outlook.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy requests pygrib pyproj matplotlib shapely
+      - uses: actions/download-artifact@v4
+        with: {name: outlook, path: arts/outlook}
+      - name: rebuild outlook.json against the published cycle (the status file is only read)
+        env:
+          PFX: ${{ inputs.prefix || 'forecast_latest' }}
+        run: |
+          ST=docs/site/data/forecast_status.json; OL=docs/site/data/outlook.json
+          if [ "$PFX" != "forecast_latest" ]; then OL=docs/site/data/${PFX}_outlook.json; [ -f docs/site/data/${PFX}_status.json ] && ST=docs/site/data/${PFX}_status.json; fi
+          P=$OL; [ -f $P ] || P=docs/site/data/outlook.json
+          python proto/outlook.py build --raw arts/outlook/raw.json --status $ST --prev $P --out $OL 2>&1 | tee outlook.log
+          echo "::notice title=outlook only::$(cut -c1-200 outlook.log | sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g')"
+          echo "OL=$OL" >> $GITHUB_ENV
+      - name: commit (the outlook file only)
+        if: github.event_name == 'schedule' || inputs.publish
+        run: |
+          git config user.name 'flood-watch-bot'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$OL"; git diff --cached --quiet && { echo "no change"; exit 0; }
+          git diff --cached --name-only | grep -qvx "$OL" && { echo "unexpected paths staged"; exit 1; }
+          git commit -qm "Outlook refresh $(python -c "import json;h=json.load(open('$OL'))['health'];print(h['issued'], 'rain', h.get('rain_run'), h['status'])")"
+          for i in 1 2 3 4 5; do { git pull --rebase -X theirs -q || { git rebase --abort; false; }; } && git push -q && break; sleep $((RANDOM % 20 + 5)); done
   publish:
     needs: [gate, flood, outlook, rain]
     if: always() && needs.gate.result == 'success'

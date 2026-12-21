@@ -394,3 +394,6 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
   members ran the old settings. Shadow-run members now carry the git commit and LF settings they ran with, and a cycle whose members differ is marked
   "mixed settings" on the site. Check, written before it runs: on the 22 Dec 00Z cycle every member shows LF_BASEFLOW_WATER=0 and Ash Street
   (segments 25330-25331) is closed in 0 of 8; if not, DEM_CREST3 reopens.
+- 23:55Z: OUTLOOK_REFRESH1: the outlook was stuck at 19:55Z (NBM 13Z) because skipped slots skipped the outlook too. forecast.yml now refreshes
+  only outlook.json on those slots when a newer long-range NBM run is posted or it is 3 h old. Checks written first; manual test with a test prefix next.
+  24 Dec forward test: any pre-HRRR storm total quoted names its NBM cycle.

@@ -4,6 +4,8 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 
 ## 2026-12-21
 
+- Forecast workflow: when a cycle is already published, the scheduled slots still refresh the 7-day outlook (and its NWS alerts) if a newer
+  long-range NBM run is posted or the outlook is 3 h old. Only outlook.json is committed; the flood model does not run (OUTLOOK_REFRESH1).
 - District shadow runs: each member now records the code version and model settings it ran with, and a cycle whose members ran on
   different settings (a change went live mid-cycle) says so on the site. The 21 Dec 18Z cycle, which still shows Ash Street, ran before the fix.
 - Live forecast and District shadow runs: no channel start water on lake and reservoir cells (LF_BASEFLOW_WATER=0). It removes the

@@ -1,0 +1,30 @@
+# OUTLOOK_REFRESH1: refresh the 7-day outlook when the flood model is skipped
+
+Written 21 Dec 2026 ~23:55Z, before any test run.
+
+## Problem
+The `due` job in `.github/workflows/forecast.yml` skipped every job (gate, outlook, rain) once the HRRR cycle was published. On 21 Dec the
+18Z cycle published at 19:58Z (a late backup slot), so the 22:10Z and 23:50Z slots did nothing: `outlook.json` stayed issued 19:55Z on the
+NBM 13Z run, the 19Z long-range NBM was never read, and the NWS alerts on the outlook would not refresh until the 02:40Z run. During a
+Flood Watch week (NWS Boston, 24 Dec 06Z to 25 Dec 12Z, southern District 3) that is an ~8 h old picture of Thursday's storm.
+
+## Change
+- `due` gets a second output, `outlook`. On a scheduled slot where the model is skipped it is true when the outlook is 3 h old or more
+  (this also refreshes its NWS alerts), or when a newer long-range NBM cycle (01/07/13/19Z, f168 index posted on AWS) exists than the
+  outlook's `health.rain_run`.
+- The `outlook` fetch job runs on `run` or `outlook`. A new `outlook_only` job rebuilds `outlook.json` against the published cycle's
+  status (read only) and commits that one file. No gate, flood model, Turing request or status file is touched.
+- The rain atlas is not part of this: `live_feeds.yml` already refreshes `forecast_rain/` between cycles.
+- `proto/outlook.py` is unchanged. A manual run with `outlook_only` true and a test prefix writes only `<prefix>_outlook.json`.
+
+## Checks (written before running)
+1. On a slot whose HRRR cycle is already published, the commit touches only `outlook.json` (the job fails if anything else is staged),
+   never `forecast_status.json`, `forecast_latest*` or `forecast_rain/`.
+2. `health.rain_run` moves to each new long-range NBM cycle within one slot of it posting.
+3. No extra gate, flood-model or Turing job is submitted by an outlook-only slot.
+4. Over 48 h the outlook's age on the site never passes 7 h (STALE_H).
+
+First test: workflow_dispatch with `outlook_only` true and prefix `test_outlook1` (writes `test_outlook1_outlook.json`).
+
+## Result
+(to be filled)
