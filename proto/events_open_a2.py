@@ -113,6 +113,7 @@ def windows(only=None, cache='/tmp/a2mrms', out_path=None, set_='a2'):
                         reason=f'block District-max rain {mx:.1f} mm < {MIN_MAX_MM:.0f} mm' if mx < MIN_MAX_MM else None)
         print(sid, {k_: info.get(k_) for k_ in ('block_start', 'block_end', 'block_d3_mean_mm', 'block_d3_max_mm', 't0', 'status', 'products')}, flush=True)
         out['storms'][sid] = info
+        json.dump(out, open(OUTP, 'w'), indent=1)          # saved per storm, so a long run that times out keeps what it found
     out.update(about=f"{Z_['rule']} windows (docs/proto/events_open/PREREG_OPEN1.md), made by proto/events_open_a2.py windows --set {set_}",
                rule=dict(block_h=BLOCK_H, spinup_h=SPINUP_H, min_district_max_mm=MIN_MAX_MM),
                made=ISO(dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)))
