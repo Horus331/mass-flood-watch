@@ -1,110 +1,130 @@
 {
  "made_by": "proto/case/miss1.py",
  "prereg": "docs/proto/case/PREREG_MISS1.md",
- "n_runs": 64,
- "n_sites": 376,
+ "n_runs": 70,
+ "n_sites": 392,
  "caught": 70,
- "missed": 306,
+ "missed": 322,
  "counts": {
   "ranked": 20,
   "beside": 3,
   "small_stream": 37,
-  "stream_low": 28,
-  "street": 218
+  "stream_low": 30,
+  "street": 232
  },
  "share_ci": {
   "ranked": [
    0.0,
-   0.062,
-   0.126
+   0.057,
+   0.12
   ],
   "beside": [
    0.0,
-   0.01,
-   0.025
+   0.009,
+   0.023
   ],
   "small_stream": [
-   0.047,
-   0.117,
-   0.198
+   0.048,
+   0.112,
+   0.189
   ],
   "stream_low": [
-   0.052,
-   0.091,
-   0.135
+   0.057,
+   0.092,
+   0.136
   ],
   "street": [
-   0.585,
-   0.72,
-   0.845
+   0.6,
+   0.727,
+   0.848
   ]
  },
  "biggest": "street",
  "views": {
   "all": {
-   "runs": 64,
-   "sites": 376,
-   "missed": 306,
+   "runs": 70,
+   "sites": 392,
+   "missed": 322,
    "counts": {
     "ranked": 20,
     "beside": 3,
     "small_stream": 37,
-    "stream_low": 28,
-    "street": 218
+    "stream_low": 30,
+    "street": 232
    },
-   "box_dry_misses": 186,
+   "box_dry_misses": 201,
    "outside_box_dry": {
     "ranked": 20,
     "beside": 3,
     "small_stream": 20,
     "stream_low": 13,
-    "street": 64
+    "street": 65
    }
   },
   "rain_ok": {
-   "runs": 45,
-   "sites": 319,
-   "missed": 252,
+   "runs": 49,
+   "sites": 331,
+   "missed": 264,
    "counts": {
     "ranked": 20,
     "beside": 3,
     "small_stream": 34,
-    "stream_low": 21,
-    "street": 174
+    "stream_low": 22,
+    "street": 185
    },
-   "box_dry_misses": 132,
+   "box_dry_misses": 143,
    "outside_box_dry": {
     "ranked": 20,
     "beside": 3,
     "small_stream": 20,
     "stream_low": 13,
-    "street": 64
+    "street": 65
    }
   },
   "rain_ok_plus_reruns": {
-   "runs": 45,
-   "sites": 319,
-   "missed": 252,
+   "runs": 49,
+   "sites": 331,
+   "missed": 264,
    "counts": {
     "ranked": 20,
     "beside": 3,
     "small_stream": 34,
-    "stream_low": 21,
-    "street": 174
+    "stream_low": 22,
+    "street": 185
    },
-   "box_dry_misses": 132,
+   "box_dry_misses": 143,
    "outside_box_dry": {
     "ranked": 20,
     "beside": 3,
     "small_stream": 20,
     "stream_low": 13,
-    "street": 64
+    "street": 65
+   }
+  },
+  "reruns_rain_still_short": {
+   "runs": 0,
+   "sites": 0,
+   "missed": 0,
+   "counts": {
+    "ranked": 0,
+    "beside": 0,
+    "small_stream": 0,
+    "stream_low": 0,
+    "street": 0
+   },
+   "box_dry_misses": 0,
+   "outside_box_dry": {
+    "ranked": 0,
+    "beside": 0,
+    "small_stream": 0,
+    "stream_low": 0,
+    "street": 0
    }
   }
  },
  "verdict_amendment1": "street",
  "verdict_final": false,
- "reruns_pending": 19,
+ "reruns_pending": 21,
  "runs": [
   {
    "storm": "sep2023",
@@ -680,6 +700,60 @@
    "p50_mm": 16.3,
    "rain_fault": false,
    "wet_share": 0.0012,
+   "box_dry": true
+  },
+  {
+   "storm": "ev20200607w2",
+   "run": "open2_ev20200607w2_base",
+   "rain_mm": 3,
+   "p50_mm": 9.7,
+   "rain_fault": true,
+   "wet_share": 0.0012,
+   "box_dry": true
+  },
+  {
+   "storm": "ev20210731w2",
+   "run": "open2_ev20210731w2_base",
+   "rain_mm": 45,
+   "p50_mm": 23.6,
+   "rain_fault": false,
+   "wet_share": 0.0012,
+   "box_dry": true
+  },
+  {
+   "storm": "ev20230920w2",
+   "run": "open2_ev20230920w2_base",
+   "rain_mm": 61,
+   "p50_mm": 47.8,
+   "rain_fault": false,
+   "wet_share": 0.0025,
+   "box_dry": true
+  },
+  {
+   "storm": "ev20240111w2",
+   "run": "open2_ev20240111w2_base",
+   "rain_mm": 79,
+   "p50_mm": 88.6,
+   "rain_fault": false,
+   "wet_share": 0.0197,
+   "box_dry": false
+  },
+  {
+   "storm": "ev20241219w2",
+   "run": "open2_ev20241219w2_base",
+   "rain_mm": 9,
+   "p50_mm": 19.8,
+   "rain_fault": true,
+   "wet_share": 0.0024,
+   "box_dry": true
+  },
+  {
+   "storm": "ev20260809w2",
+   "run": "open2_ev20260809w2_base",
+   "rain_mm": 44,
+   "p50_mm": 10.4,
+   "rain_fault": false,
+   "wet_share": 0.0032,
    "box_dry": true
   }
  ],
@@ -1331,6 +1405,66 @@
    "small_stream": 0,
    "stream_low": 0,
    "street": 4
+  },
+  {
+   "storm": "ev20200607w2",
+   "sites": 3,
+   "caught": 0,
+   "ranked": 0,
+   "beside": 0,
+   "small_stream": 0,
+   "stream_low": 0,
+   "street": 3
+  },
+  {
+   "storm": "ev20210731w2",
+   "sites": 2,
+   "caught": 0,
+   "ranked": 0,
+   "beside": 0,
+   "small_stream": 0,
+   "stream_low": 0,
+   "street": 2
+  },
+  {
+   "storm": "ev20230920w2",
+   "sites": 6,
+   "caught": 0,
+   "ranked": 0,
+   "beside": 0,
+   "small_stream": 0,
+   "stream_low": 1,
+   "street": 5
+  },
+  {
+   "storm": "ev20240111w2",
+   "sites": 1,
+   "caught": 0,
+   "ranked": 0,
+   "beside": 0,
+   "small_stream": 0,
+   "stream_low": 0,
+   "street": 1
+  },
+  {
+   "storm": "ev20241219w2",
+   "sites": 1,
+   "caught": 0,
+   "ranked": 0,
+   "beside": 0,
+   "small_stream": 0,
+   "stream_low": 1,
+   "street": 0
+  },
+  {
+   "storm": "ev20260809w2",
+   "sites": 3,
+   "caught": 0,
+   "ranked": 0,
+   "beside": 0,
+   "small_stream": 0,
+   "stream_low": 0,
+   "street": 3
   }
  ],
  "sites": [
@@ -9629,6 +9763,358 @@
    "rain_fault": false,
    "box_dry": true,
    "base_storm": "ev20261207"
+  },
+  {
+   "storm": "ev20200607w2",
+   "site": "EV20200607-001",
+   "hit": false,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Fitchburg"
+   ],
+   "best_rank": 1249,
+   "best_depth_m": 0.0,
+   "near_depth_m": 0.0,
+   "stream_m": 1356.0,
+   "stream_km2": 165.7,
+   "culvert_m": 253.0,
+   "static_caught": false,
+   "why": "street",
+   "rain_fault": true,
+   "box_dry": true,
+   "base_storm": "ev20200607"
+  },
+  {
+   "storm": "ev20200607w2",
+   "site": "EV20200607-002",
+   "hit": false,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Fitchburg"
+   ],
+   "best_rank": 950,
+   "best_depth_m": 0.0,
+   "near_depth_m": 0.0,
+   "stream_m": 285.0,
+   "stream_km2": 165.7,
+   "culvert_m": 307.0,
+   "static_caught": false,
+   "why": "street",
+   "rain_fault": true,
+   "box_dry": true,
+   "base_storm": "ev20200607"
+  },
+  {
+   "storm": "ev20200607w2",
+   "site": "EV20200607-003+EV20200607-004",
+   "hit": false,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Fitchburg"
+   ],
+   "best_rank": 2129,
+   "best_depth_m": 0.0,
+   "near_depth_m": 0.0,
+   "stream_m": 563.0,
+   "stream_km2": 165.7,
+   "culvert_m": 534.0,
+   "static_caught": false,
+   "why": "street",
+   "rain_fault": true,
+   "box_dry": true,
+   "base_storm": "ev20200607"
+  },
+  {
+   "storm": "ev20210731w2",
+   "site": "EV20210731-001",
+   "hit": false,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Fitchburg"
+   ],
+   "best_rank": 1159,
+   "best_depth_m": 0.0,
+   "near_depth_m": 0.0,
+   "stream_m": 626.0,
+   "stream_km2": 20.0,
+   "culvert_m": 104.0,
+   "static_caught": false,
+   "why": "street",
+   "rain_fault": false,
+   "box_dry": true,
+   "base_storm": "ev20210731"
+  },
+  {
+   "storm": "ev20210731w2",
+   "site": "EV20210731-002+EV20210731-003",
+   "hit": false,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Fitchburg"
+   ],
+   "best_rank": 1000,
+   "best_depth_m": 0.0,
+   "near_depth_m": 0.0,
+   "stream_m": 1249.0,
+   "stream_km2": 165.7,
+   "culvert_m": 196.0,
+   "static_caught": false,
+   "why": "street",
+   "rain_fault": false,
+   "box_dry": true,
+   "base_storm": "ev20210731"
+  },
+  {
+   "storm": "ev20230920w2",
+   "site": "EV20230920-001",
+   "hit": false,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Fitchburg"
+   ],
+   "best_rank": 697,
+   "best_depth_m": 0.0,
+   "near_depth_m": 0.0,
+   "stream_m": 1191.0,
+   "stream_km2": 165.7,
+   "culvert_m": 503.0,
+   "static_caught": false,
+   "why": "street",
+   "rain_fault": false,
+   "box_dry": true,
+   "base_storm": "ev20230920"
+  },
+  {
+   "storm": "ev20230920w2",
+   "site": "EV20230920-002",
+   "hit": false,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Fitchburg"
+   ],
+   "best_rank": 2204,
+   "best_depth_m": 0.0,
+   "near_depth_m": 0.0,
+   "stream_m": 761.0,
+   "stream_km2": 165.7,
+   "culvert_m": 470.0,
+   "static_caught": false,
+   "why": "street",
+   "rain_fault": false,
+   "box_dry": true,
+   "base_storm": "ev20230920"
+  },
+  {
+   "storm": "ev20230920w2",
+   "site": "EV20230920-003",
+   "hit": false,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Leominster"
+   ],
+   "best_rank": 455,
+   "best_depth_m": 0.0,
+   "near_depth_m": 0.0,
+   "stream_m": 1261.0,
+   "stream_km2": 4.4,
+   "culvert_m": 911.0,
+   "static_caught": false,
+   "why": "street",
+   "rain_fault": false,
+   "box_dry": true,
+   "base_storm": "ev20230920"
+  },
+  {
+   "storm": "ev20230920w2",
+   "site": "EV20230920-004",
+   "hit": false,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Fitchburg"
+   ],
+   "best_rank": 1698,
+   "best_depth_m": 0.0,
+   "near_depth_m": 0.0,
+   "stream_m": 262.0,
+   "stream_km2": 165.7,
+   "culvert_m": 305.0,
+   "static_caught": false,
+   "why": "street",
+   "rain_fault": false,
+   "box_dry": true,
+   "base_storm": "ev20230920"
+  },
+  {
+   "storm": "ev20230920w2",
+   "site": "EV20230920-005",
+   "hit": false,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Fitchburg"
+   ],
+   "best_rank": 264,
+   "best_depth_m": 0.01,
+   "near_depth_m": 0.01,
+   "stream_m": 148.0,
+   "stream_km2": 165.7,
+   "culvert_m": 205.0,
+   "static_caught": false,
+   "why": "stream_low",
+   "rain_fault": false,
+   "box_dry": true,
+   "base_storm": "ev20230920"
+  },
+  {
+   "storm": "ev20230920w2",
+   "site": "EV20230920-006",
+   "hit": false,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Fitchburg"
+   ],
+   "best_rank": 2153,
+   "best_depth_m": 0.0,
+   "near_depth_m": 0.0,
+   "stream_m": 1719.0,
+   "stream_km2": 20.0,
+   "culvert_m": 944.0,
+   "static_caught": false,
+   "why": "street",
+   "rain_fault": false,
+   "box_dry": true,
+   "base_storm": "ev20230920"
+  },
+  {
+   "storm": "ev20240111w2",
+   "site": "EV20240111-003",
+   "hit": false,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Oxford"
+   ],
+   "best_rank": 3205,
+   "best_depth_m": 0.0,
+   "near_depth_m": 0.02,
+   "stream_m": 1138.0,
+   "stream_km2": 11.5,
+   "culvert_m": 108.0,
+   "static_caught": false,
+   "why": "street",
+   "rain_fault": false,
+   "box_dry": false,
+   "base_storm": "ev20240111"
+  },
+  {
+   "storm": "ev20241219w2",
+   "site": "EV20241219-001+EV20241219-002+EV20241219-003",
+   "hit": false,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Fitchburg"
+   ],
+   "best_rank": 982,
+   "best_depth_m": 0.0,
+   "near_depth_m": 0.0,
+   "stream_m": 78.0,
+   "stream_km2": 30.9,
+   "culvert_m": 167.0,
+   "static_caught": false,
+   "why": "stream_low",
+   "rain_fault": true,
+   "box_dry": true,
+   "base_storm": "ev20241219"
+  },
+  {
+   "storm": "ev20260809w2",
+   "site": "EV20260809-001",
+   "hit": false,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 2523,
+   "best_depth_m": 0.0,
+   "near_depth_m": 0.0,
+   "stream_m": 748.0,
+   "stream_km2": 31.9,
+   "culvert_m": 1946.0,
+   "static_caught": false,
+   "why": "street",
+   "rain_fault": false,
+   "box_dry": true,
+   "base_storm": "ev20260809"
+  },
+  {
+   "storm": "ev20260809w2",
+   "site": "EV20260809-002",
+   "hit": false,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 2083,
+   "best_depth_m": 0.0,
+   "near_depth_m": 0.0,
+   "stream_m": 1076.0,
+   "stream_km2": 31.9,
+   "culvert_m": 2747.0,
+   "static_caught": false,
+   "why": "street",
+   "rain_fault": false,
+   "box_dry": true,
+   "base_storm": "ev20260809"
+  },
+  {
+   "storm": "ev20260809w2",
+   "site": "EV20260809-003",
+   "hit": false,
+   "types": [
+    "flooded"
+   ],
+   "towns": [
+    "Worcester"
+   ],
+   "best_rank": 1774,
+   "best_depth_m": 0.0,
+   "near_depth_m": 0.0,
+   "stream_m": 616.0,
+   "stream_km2": 12.4,
+   "culvert_m": 910.0,
+   "static_caught": false,
+   "why": "street",
+   "rain_fault": false,
+   "box_dry": true,
+   "base_storm": "ev20260809"
   }
  ]
 }

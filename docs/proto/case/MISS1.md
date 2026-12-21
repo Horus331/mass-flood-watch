@@ -1,24 +1,25 @@
 # MISS1: why the model misses reported sites (dev + open storms; held-out and locked storms excluded)
 
-Pre-registration: PREREG_MISS1.md. 64 storm runs, 376 sites, 70 caught at 3 %, 306 missed.
+Pre-registration: PREREG_MISS1.md. 70 storm runs, 392 sites, 70 caught at 3 %, 322 missed.
 
-**Biggest cause: street** (218 of 306 misses; share across storms 58%-84%).
+**Biggest cause: street** (232 of 322 misses; share across storms 60%-85%).
 
 | cause | misses | share (95 % over storms) | static H x V x C catches |
 |---|---|---|---|
-| the model had water on the road, but other roads ranked higher (just outside the 3 % budget) | 20 | 6% (0%-13%) | 4 |
+| the model had water on the road, but other roads ranked higher (just outside the 3 % budget) | 20 | 6% (0%-12%) | 4 |
 | the model had water within 60 m but not on the road itself | 3 | 1% (0%-2%) | 1 |
-| dry in the model; a small stream or culvert is next to the site (the 20 m grid barely raises small streams, see DEPTH1) | 37 | 12% (5%-20%) | 1 |
-| dry in the model; a larger stream is next to the site, but the model kept it in its banks | 28 | 9% (5%-14%) | 11 |
-| dry in the model; no stream or culvert nearby, so street drainage (pipes, catch basins) is the likely cause, and the model has no pipes | 218 | 72% (58%-84%) | 19 |
+| dry in the model; a small stream or culvert is next to the site (the 20 m grid barely raises small streams, see DEPTH1) | 37 | 11% (5%-19%) | 1 |
+| dry in the model; a larger stream is next to the site, but the model kept it in its banks | 30 | 9% (6%-14%) | 11 |
+| dry in the model; no stream or culvert nearby, so street drainage (pipes, catch basins) is the likely cause, and the model has no pipes | 232 | 73% (60%-85%) | 19 |
 
-## Amendment 1 views (decision rule): verdict **street** (provisional: 19 Amendment 3 reruns not in yet)
+## Amendment 1 views (decision rule): verdict **street** (provisional: 21 Amendment 3 reruns not in yet)
 
 | view | runs | sites | missed | ranked | beside | small_stream | stream_low | street | misses in box-dry runs | street outside box-dry |
 |---|---|---|---|---|---|---|---|---|---|---|
-| all | 64 | 376 | 306 | 20 | 3 | 37 | 28 | 218 | 186 | 64 |
-| rain_ok | 45 | 319 | 252 | 20 | 3 | 34 | 21 | 174 | 132 | 64 |
-| rain_ok_plus_reruns | 45 | 319 | 252 | 20 | 3 | 34 | 21 | 174 | 132 | 64 |
+| all | 70 | 392 | 322 | 20 | 3 | 37 | 30 | 232 | 201 | 65 |
+| rain_ok | 49 | 331 | 264 | 20 | 3 | 34 | 22 | 185 | 143 | 65 |
+| rain_ok_plus_reruns | 49 | 331 | 264 | 20 | 3 | 34 | 22 | 185 | 143 | 65 |
+| reruns_rain_still_short | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 | storm | sites | caught | ranked | beside | small_stream | stream_low | street |
 |---|---|---|---|---|---|---|---|
@@ -86,3 +87,9 @@ Pre-registration: PREREG_MISS1.md. 64 storm runs, 376 sites, 70 caught at 3 %, 3
 | ev20260806 | 3 | 0 | 0 | 0 | 1 | 0 | 2 |
 | ev20261130 | 4 | 2 | 0 | 0 | 0 | 0 | 2 |
 | ev20261207 | 4 | 0 | 0 | 0 | 0 | 0 | 4 |
+| ev20200607w2 | 3 | 0 | 0 | 0 | 0 | 0 | 3 |
+| ev20210731w2 | 2 | 0 | 0 | 0 | 0 | 0 | 2 |
+| ev20230920w2 | 6 | 0 | 0 | 0 | 0 | 1 | 5 |
+| ev20240111w2 | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+| ev20241219w2 | 1 | 0 | 0 | 0 | 0 | 1 | 0 |
+| ev20260809w2 | 3 | 0 | 0 | 0 | 0 | 0 | 3 |

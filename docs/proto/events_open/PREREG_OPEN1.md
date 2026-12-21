@@ -70,3 +70,16 @@ plan proto/turing/plans/open_a3_v1.json). A block under 10 mm District-maximum r
 rules do not change. Reported apart as "window re-set by Amendment 3", beside the first runs, not in place of them in any earlier result.
 The open-storm 3 % rates so far (and any earlier open-storm comparison: GA3 G5, DRAIN1 open arms) used these windows; that is noted
 wherever those results are cited from now on.
+
+## Amendment 4 (21 Dec 2026, before the Amendment 3 plan is built and before any score)
+
+The window code drops a storm when fewer than 48 hours lie between the earliest start and the last report. Amendment 3 did not state
+that rule, and it dropped 6 of the 19 (ev20151215, ev20161027, ev20180123, ev20210527, ev20230314, ev20260806), some with real rain.
+Rule for the Amendment 3 set only: when fewer than 48 h are available, the block is the whole available span; t0 = span start - 12 h;
+the run length is 12 h + the span. The 10 mm District-maximum rule still applies; a storm with no radar hour stays dropped. These runs
+are reported apart as "short block". Cold-season storms (e.g. ev20230314) may still get little water because the precipitation fell
+as snow under LF_PHASE; that is reported, not changed.
+
+Input check on every rerun (written now): after the run, the MISS1 Amendment 1 rain check is applied again (box rain_total_max_mm vs
+0.5 x storms.csv rain_total_p50_in x 25.4). A rerun that still fails is listed as "rain still short"; it stays in MISS1 view (c) but its
+misses are counted apart, so a second window fault cannot hide inside view (c).

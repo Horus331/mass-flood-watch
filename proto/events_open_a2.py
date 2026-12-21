@@ -102,7 +102,18 @@ def windows(only=None, cache='/tmp/a2mrms', out_path=None, set_='a2'):
             t += dt.timedelta(hours=1)
         info.update(n_hours=len(hours), products=prods, missing=[ISO(h) for h, g in zip(hours, grids) if g is None],
                     hourly=[dict(end=ISO(h), d3_mean=None if not np.isfinite(m) else round(m, 3)) for h, m in zip(hours, means)])
-        if len(hours) < BLOCK_H or U is None:
+        if U is None:
+            info.update(status='dropped', reason='no radar hour')
+        elif len(hours) < BLOCK_H and set_ == 'a3':
+            # PREREG_OPEN1 Amendment 4: under 48 h available -> the block is the whole span (earliest start to last report), same 12 h
+            # spin-up, run length = spin-up + span; the 10 mm District-max rule still applies.  Reported apart as "short block".
+            G = [np.nan_to_num(g) for g in grids if g is not None]; mx = float((np.sum(G, 0).ravel()[U]).max()) if G else 0.0
+            tot = float(np.nansum(np.asarray(means, float))); s = hours[0] - dt.timedelta(hours=1)
+            info.update(block_start=ISO(s), block_end=ISO(hours[-1]), block_d3_mean_mm=round(tot, 2), block_d3_max_mm=round(mx, 1),
+                        t0=ISO(s - dt.timedelta(hours=SPINUP_H)), hours=SPINUP_H + len(hours), short_block=True,
+                        status='dropped' if mx < MIN_MAX_MM else 'rerun',
+                        reason=f'block District-max rain {mx:.1f} mm < {MIN_MAX_MM:.0f} mm' if mx < MIN_MAX_MM else None)
+        elif len(hours) < BLOCK_H:
             info.update(status='dropped', reason=f'fewer than {BLOCK_H} hours between the earliest start and the last report, or no radar hour')
         else:
             k, tot, mx = best_block(hours, means, grids, U)

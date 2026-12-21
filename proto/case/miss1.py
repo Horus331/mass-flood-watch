@@ -81,7 +81,9 @@ def main():
     causes = [w for w in C.WHY if w != 'caught']
     rr = {r['base_storm']: r for r in reruns}
     views = dict(all=runs, rain_ok=[r for r in runs if not r['rain_fault']],
-                 rain_ok_plus_reruns=[r for r in runs if not r['rain_fault']] + [rr[r['base_storm']] for r in runs if r['rain_fault'] and r['base_storm'] in rr])
+                 rain_ok_plus_reruns=[r for r in runs if not r['rain_fault']] + [rr[r['base_storm']] for r in runs if r['rain_fault'] and r['base_storm'] in rr
+                                                                                  and not rr[r['base_storm']]['rain_fault']],
+                 reruns_rain_still_short=[x for x in reruns if x['rain_fault']])      # OPEN1 Amendment 4 input check: counted apart
     def tally(R):
         M = [s for r in R for s in r['sites'] if not s['hit']]; W = [s for s in M if not s['box_dry']]
         return dict(runs=len(R), sites=sum(len(r['sites']) for r in R), missed=len(M), counts={w: sum(s['why'] == w for s in M) for w in causes},
