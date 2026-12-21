@@ -51340,6 +51340,244 @@
     "mem": "160G",
     "time": "08:00:00"
    }
+  },
+  {
+   "id": "dc2a3_solve",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-21T12Z",
+    "MEMBERS": "2026-12-21T12Z",
+    "HOURS": "48",
+    "PFX": "dc2a3",
+    "FORCE": "1",
+    "SPINUP": "12",
+    "PHASE": "1",
+    "PUBLISH": "0",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-0",
+    "partition": "short",
+    "gres": "gpu:1",
+    "time": "03:00:00"
+   }
+  },
+  {
+   "id": "dc2a3_post",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-21T12Z",
+    "MEMBERS": "2026-12-21T12Z",
+    "HOURS": "48",
+    "PFX": "dc2a3",
+    "FORCE": "1",
+    "SPINUP": "12",
+    "PHASE": "1",
+    "PUBLISH": "0",
+    "STAGE": "post"
+   },
+   "after": [
+    "dc2a3_solve"
+   ],
+   "after_each": true,
+   "sbatch": {
+    "array": "0-0",
+    "partition": "short",
+    "mem": "160G",
+    "time": "08:00:00"
+   }
+  },
+  {
+   "id": "dc2b3_solve",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-21T12Z",
+    "MEMBERS": "2026-12-21T12Z",
+    "HOURS": "48",
+    "PFX": "dc2b3",
+    "FORCE": "1",
+    "SPINUP": "12",
+    "PHASE": "1",
+    "PUBLISH": "0",
+    "BASEFLOW": "0",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-0",
+    "partition": "short",
+    "gres": "gpu:1",
+    "time": "03:00:00"
+   }
+  },
+  {
+   "id": "dc2b3_post",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-21T12Z",
+    "MEMBERS": "2026-12-21T12Z",
+    "HOURS": "48",
+    "PFX": "dc2b3",
+    "FORCE": "1",
+    "SPINUP": "12",
+    "PHASE": "1",
+    "PUBLISH": "0",
+    "BASEFLOW": "0",
+    "STAGE": "post"
+   },
+   "after": [
+    "dc2b3_solve"
+   ],
+   "after_each": true,
+   "sbatch": {
+    "array": "0-0",
+    "partition": "short",
+    "mem": "160G",
+    "time": "08:00:00"
+   }
+  },
+  {
+   "id": "dc2c3_solve",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-21T12Z",
+    "MEMBERS": "2026-12-21T12Z",
+    "HOURS": "48",
+    "PFX": "dc2c3",
+    "FORCE": "1",
+    "SPINUP": "12",
+    "PHASE": "1",
+    "PUBLISH": "0",
+    "DAMS": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-0",
+    "partition": "short",
+    "gres": "gpu:1",
+    "time": "03:00:00"
+   }
+  },
+  {
+   "id": "dc2c3_post",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-21T12Z",
+    "MEMBERS": "2026-12-21T12Z",
+    "HOURS": "48",
+    "PFX": "dc2c3",
+    "FORCE": "1",
+    "SPINUP": "12",
+    "PHASE": "1",
+    "PUBLISH": "0",
+    "DAMS": "1",
+    "STAGE": "post"
+   },
+   "after": [
+    "dc2c3_solve"
+   ],
+   "after_each": true,
+   "sbatch": {
+    "array": "0-0",
+    "partition": "short",
+    "mem": "160G",
+    "time": "08:00:00"
+   }
+  },
+  {
+   "id": "dc2d3_solve",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-21T12Z",
+    "MEMBERS": "2026-12-21T12Z",
+    "HOURS": "48",
+    "PFX": "dc2d3",
+    "FORCE": "1",
+    "SPINUP": "12",
+    "PHASE": "1",
+    "PUBLISH": "0",
+    "CHAN_ENFORCE": "0",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-0",
+    "partition": "short",
+    "gres": "gpu:1",
+    "time": "03:00:00"
+   }
+  },
+  {
+   "id": "dc2d3_post",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-21T12Z",
+    "MEMBERS": "2026-12-21T12Z",
+    "HOURS": "48",
+    "PFX": "dc2d3",
+    "FORCE": "1",
+    "SPINUP": "12",
+    "PHASE": "1",
+    "PUBLISH": "0",
+    "CHAN_ENFORCE": "0",
+    "STAGE": "post"
+   },
+   "after": [
+    "dc2d3_solve"
+   ],
+   "after_each": true,
+   "sbatch": {
+    "array": "0-0",
+    "partition": "short",
+    "mem": "160G",
+    "time": "08:00:00"
+   }
+  },
+  {
+   "id": "dc2a4_solve",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-21T12Z",
+    "MEMBERS": "2026-12-21T12Z",
+    "HOURS": "48",
+    "PFX": "dc2a4",
+    "FORCE": "1",
+    "SPINUP": "12",
+    "PHASE": "1",
+    "PUBLISH": "0",
+    "RAIN_SCALE": "0",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-0",
+    "partition": "short",
+    "gres": "gpu:1",
+    "time": "03:00:00"
+   }
+  },
+  {
+   "id": "dc2a4_post",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-21T12Z",
+    "MEMBERS": "2026-12-21T12Z",
+    "HOURS": "48",
+    "PFX": "dc2a4",
+    "FORCE": "1",
+    "SPINUP": "12",
+    "PHASE": "1",
+    "PUBLISH": "0",
+    "RAIN_SCALE": "0",
+    "STAGE": "post"
+   },
+   "after": [
+    "dc2a4_solve"
+   ],
+   "after_each": true,
+   "sbatch": {
+    "array": "0-0",
+    "partition": "short",
+    "mem": "160G",
+    "time": "08:00:00"
+   }
   }
  ],
  "cancel": [
