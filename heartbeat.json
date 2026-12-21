@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-21T17:48:51Z",
- "job": "2807416",
+ "updated": "2026-12-21T18:18:51Z",
+ "job": "2807486",
  "host": "compute-2-08.int.turing.wpi.edu",
  "chained": true,
- "next_tick": "2807486",
+ "next_tick": "2807564",
  "cluster_tz": "+0000",
  "reservations": [
   {
@@ -150,102 +150,102 @@
    "start": "2026-12-21T18:24:54"
   },
   {
-   "id": "2807486",
+   "id": "2807496_0",
+   "name": "q_dc2d_post",
+   "state": "PENDING",
+   "reason": "Dependency",
+   "partition": "short",
+   "start": "N/A"
+  },
+  {
+   "id": "2807494_0",
+   "name": "q_dc2c_post",
+   "state": "PENDING",
+   "reason": "Dependency",
+   "partition": "short",
+   "start": "N/A"
+  },
+  {
+   "id": "2807492_0",
+   "name": "q_dc2b_post",
+   "state": "PENDING",
+   "reason": "Dependency",
+   "partition": "short",
+   "start": "N/A"
+  },
+  {
+   "id": "2807490_0",
+   "name": "q_dc2a2_post",
+   "state": "PENDING",
+   "reason": "Dependency",
+   "partition": "short",
+   "start": "N/A"
+  },
+  {
+   "id": "2807488_0",
+   "name": "q_dc2a_post",
+   "state": "PENDING",
+   "reason": "Dependency",
+   "partition": "short",
+   "start": "N/A"
+  },
+  {
+   "id": "2807564",
    "name": "flood_queue",
    "state": "PENDING",
    "reason": "Dependency",
    "partition": "short",
-   "start": "2026-12-21T18:18:45"
+   "start": "2026-12-21T18:48:46"
   },
   {
-   "id": "2807496_[0]",
-   "name": "q_dc2d_post",
-   "state": "PENDING",
-   "reason": "None",
-   "partition": "short",
-   "start": "N/A"
-  },
-  {
-   "id": "2807495_[0]",
-   "name": "q_dc2d_solve",
-   "state": "PENDING",
-   "reason": "None",
-   "partition": "short",
-   "start": "N/A"
-  },
-  {
-   "id": "2807494_[0]",
-   "name": "q_dc2c_post",
-   "state": "PENDING",
-   "reason": "None",
-   "partition": "short",
-   "start": "N/A"
-  },
-  {
-   "id": "2807493_[0]",
-   "name": "q_dc2c_solve",
-   "state": "PENDING",
-   "reason": "None",
-   "partition": "short",
-   "start": "N/A"
-  },
-  {
-   "id": "2807492_[0]",
-   "name": "q_dc2b_post",
-   "state": "PENDING",
-   "reason": "None",
-   "partition": "short",
-   "start": "N/A"
-  },
-  {
-   "id": "2807491_[0]",
-   "name": "q_dc2b_solve",
-   "state": "PENDING",
-   "reason": "None",
-   "partition": "short",
-   "start": "N/A"
-  },
-  {
-   "id": "2807490_[0]",
-   "name": "q_dc2a2_post",
-   "state": "PENDING",
-   "reason": "None",
-   "partition": "short",
-   "start": "N/A"
-  },
-  {
-   "id": "2807489_[0]",
-   "name": "q_dc2a2_solve",
-   "state": "PENDING",
-   "reason": "None",
-   "partition": "short",
-   "start": "N/A"
-  },
-  {
-   "id": "2807488_[0]",
-   "name": "q_dc2a_post",
-   "state": "PENDING",
-   "reason": "None",
-   "partition": "short",
-   "start": "N/A"
-  },
-  {
-   "id": "2807487_[0]",
-   "name": "q_dc2a_solve",
-   "state": "PENDING",
-   "reason": "None",
-   "partition": "short",
-   "start": "N/A"
-  },
-  {
-   "id": "2807416",
+   "id": "2807486",
    "name": "flood_queue",
    "state": "RUNNING",
    "reason": "None",
    "partition": "short",
-   "start": "2026-12-21T17:48:44"
+   "start": "2026-12-21T18:18:45"
+  },
+  {
+   "id": "2807495_0",
+   "name": "q_dc2d_solve",
+   "state": "RUNNING",
+   "reason": "None",
+   "partition": "short",
+   "start": "2026-12-21T17:51:45"
+  },
+  {
+   "id": "2807493_0",
+   "name": "q_dc2c_solve",
+   "state": "RUNNING",
+   "reason": "None",
+   "partition": "short",
+   "start": "2026-12-21T17:51:15"
+  },
+  {
+   "id": "2807491_0",
+   "name": "q_dc2b_solve",
+   "state": "RUNNING",
+   "reason": "None",
+   "partition": "short",
+   "start": "2026-12-21T17:50:15"
+  },
+  {
+   "id": "2807489_0",
+   "name": "q_dc2a2_solve",
+   "state": "RUNNING",
+   "reason": "None",
+   "partition": "short",
+   "start": "2026-12-21T17:49:44"
+  },
+  {
+   "id": "2807487_0",
+   "name": "q_dc2a_solve",
+   "state": "RUNNING",
+   "reason": "None",
+   "partition": "short",
+   "start": "2026-12-21T17:48:52"
   }
  ],
- "short_pending": 218,
- "short_running": 243
+ "short_pending": 209,
+ "short_running": 227
 }
