@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-21T21:20:21Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-21T21:50:39Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2063,7 +2063,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fcd3_forecast_d3_2026122112_post | forecast_d3 | completed | 2807026 | 8 / 0 | 2026-12-21T14:17:47Z | 2026-12-21T16:48:21Z |  |
 | vol1chk_segpd | segpd_dump | completed | 2807027 | 1 / 0 | 2026-12-21T14:17:47Z | 2026-12-21T14:48:02Z |  |
 | vol1chk_collect2 | collect_scores | completed | 2807028 | 1 / 0 | 2026-12-21T14:17:47Z | 2026-12-21T14:48:02Z |  |
-| vol1s2_runs2 | run_inlets | deferred |  |  /  | 2026-12-21T21:20:21Z |  | long: 58 tasks queued, 58 more would pass 90: waiting |
+| vol1s2_runs2 | run_inlets | deferred |  |  /  | 2026-12-21T21:50:39Z |  | long: 58 tasks queued, 58 more would pass 90: waiting |
 | dc1_runs | run_inlets | completed | 2807189 | 4 / 0 | 2026-12-21T15:48:08Z | 2026-12-21T17:48:50Z |  |
 | dc1_segpd | segpd_dump | completed | 2807190 | 1 / 0 | 2026-12-21T15:48:08Z | 2026-12-21T17:48:50Z |  |
 | dc1_collect | collect_scores | completed | 2807191 | 1 / 0 | 2026-12-21T15:48:08Z | 2026-12-21T17:48:50Z |  |
@@ -2087,11 +2087,11 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | dc2d3_post | forecast_d3 | completed | 2807629 | 1 / 0 | 2026-12-21T18:49:28Z | 2026-12-21T20:19:52Z |  |
 | dc2a4_solve | forecast_d3 | completed | 2807630 | 1 / 0 | 2026-12-21T18:49:28Z | 2026-12-21T19:49:56Z |  |
 | dc2a4_post | forecast_d3 | completed | 2807631 | 1 / 0 | 2026-12-21T18:49:28Z | 2026-12-21T20:19:52Z |  |
-| fcd3_forecast_d3_2026122118 | forecast_d3 | running | 2807776 | 3 / 0 | 2026-12-21T19:49:56Z |  |  |
-| fcd3_forecast_d3_2026122118_post | forecast_d3 | pending | 2807777 | 0 / 0 | 2026-12-21T19:49:56Z |  |  |
-| dc3e3_solve | forecast_d3 | running | 2808265 | 0 / 0 | 2026-12-21T20:50:04Z |  |  |
-| dc3e3_post | forecast_d3 | pending | 2808266 | 0 / 0 | 2026-12-21T20:50:04Z |  |  |
-| dc3s_runs | run_inlets | running | 2808267 | 0 / 0 | 2026-12-21T20:50:04Z |  |  |
-| dc3s_relabel | relabel_plan | pending | 2808268 | 0 / 0 | 2026-12-21T20:50:04Z |  |  |
-| dc3s_segpd | segpd_dump | pending | 2808269 | 0 / 0 | 2026-12-21T20:50:04Z |  |  |
-| dc3s_collect | collect_scores | pending | 2808270 | 0 / 0 | 2026-12-21T20:50:04Z |  |  |
+| fcd3_forecast_d3_2026122118 | forecast_d3 | running | 2807776 | 5 / 0 | 2026-12-21T19:49:56Z |  |  |
+| fcd3_forecast_d3_2026122118_post | forecast_d3 | running | 2807777 | 0 / 0 | 2026-12-21T19:49:56Z |  |  |
+| dc3e3_solve | forecast_d3 | completed | 2808265 | 1 / 0 | 2026-12-21T20:50:04Z | 2026-12-21T21:50:39Z |  |
+| dc3e3_post | forecast_d3 | running | 2808266 | 0 / 0 | 2026-12-21T20:50:04Z |  |  |
+| dc3s_runs | run_inlets | completed | 2808267 | 2 / 0 | 2026-12-21T20:50:04Z | 2026-12-21T21:50:39Z |  |
+| dc3s_relabel | relabel_plan | completed | 2808268 | 1 / 0 | 2026-12-21T20:50:04Z | 2026-12-21T21:50:39Z |  |
+| dc3s_segpd | segpd_dump | completed | 2808269 | 1 / 0 | 2026-12-21T20:50:04Z | 2026-12-21T21:50:39Z |  |
+| dc3s_collect | collect_scores | completed | 2808270 | 1 / 0 | 2026-12-21T20:50:04Z | 2026-12-21T21:50:39Z |  |
