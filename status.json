@@ -75836,10 +75836,10 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 4,
+    "tasks": 7,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:09:48"
+    "elapsed": "00:40:20"
    }
   },
   "fcd3_forecast_d3_2026122100_post": {
@@ -75873,8 +75873,42 @@
     "failed": 0,
     "elapsed": "00:00:00"
    }
+  },
+  "miss1_segpd": {
+   "status": "submitted",
+   "slurm_id": "2805803",
+   "kind": "segpd_dump",
+   "env": {
+    "PLAN": "proto/turing/plans/open_base_v1.json",
+    "SCORE_AUDIT": "1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "12:00:00"
+   },
+   "after": [],
+   "at": "2026-12-21T03:03:49Z",
+   "error": null
+  },
+  "miss1_collect": {
+   "status": "submitted",
+   "slurm_id": "2805804",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_base_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "miss1_segpd"
+   ],
+   "at": "2026-12-21T03:03:49Z",
+   "error": null
   }
  },
- "updated": "2026-12-21T02:33:17Z",
+ "updated": "2026-12-21T03:03:49Z",
  "paused": false
 }
