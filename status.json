@@ -76113,7 +76113,7 @@
    "finished": "2026-12-21T10:07:44Z"
   },
   "fcd3_forecast_d3_2026122106_post": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2806289",
    "kind": "forecast_d3",
    "env": {
@@ -76137,12 +76137,13 @@
    "at": "2026-12-21T08:07:04Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 8,
-    "done": 3,
+    "done": 8,
     "failed": 0,
-    "elapsed": "00:33:08"
-   }
+    "elapsed": "00:35:35"
+   },
+   "finished": "2026-12-21T10:38:00Z"
   },
   "vol1s1_runs": {
    "status": "completed",
@@ -76199,7 +76200,7 @@
    "finished": "2026-12-21T09:37:45Z"
   },
   "vol1chk_runs": {
-   "status": "running",
+   "status": "pending",
    "slurm_id": "2806497",
    "kind": "run_inlets",
    "env": {
@@ -76218,11 +76219,11 @@
    "at": "2026-12-21T09:07:39Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "PENDING",
     "tasks": 11,
-    "done": 5,
+    "done": 10,
     "failed": 0,
-    "elapsed": "00:46:46"
+    "elapsed": "00:51:50"
    }
   },
   "vol1chk_collect": {
@@ -76251,7 +76252,7 @@
    }
   },
   "vol1s1_relabel": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2806572",
    "kind": "relabel_plan",
    "env": {
@@ -76263,10 +76264,18 @@
    },
    "after": [],
    "at": "2026-12-21T10:07:44Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:04:54"
+   },
+   "finished": "2026-12-21T10:38:00Z"
   },
   "vol1s1_segpd": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2806573",
    "kind": "segpd_dump",
    "env": {
@@ -76279,10 +76288,18 @@
    },
    "after": [],
    "at": "2026-12-21T10:07:44Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:47"
+   },
+   "finished": "2026-12-21T10:38:00Z"
   },
   "vol1s1_collect2": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2806574",
    "kind": "collect_scores",
    "env": {
@@ -76298,9 +76315,17 @@
     "vol1s1_segpd"
    ],
    "at": "2026-12-21T10:07:44Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:09"
+   },
+   "finished": "2026-12-21T10:38:00Z"
   }
  },
- "updated": "2026-12-21T10:07:44Z",
+ "updated": "2026-12-21T10:38:00Z",
  "paused": false
 }
