@@ -4,6 +4,9 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 
 ## 2026-12-21
 
+- Live feeds: a bucket outage (HTTP 404 with NoSuchBucket, AWS 21 Dec ~16:00Z) is now retried as a transient error instead of being
+  read as a missing file (proto/live_feeds.py http_get). No forecast number changes.
+
 - MISS1 Amendment 2: the verdict weighs "street" against "model short of water" (misses in runs the model left dry, plus stream misses).
   Provisional verdict on 70 runs: short of water (65 vs 176). OPEN1 Amendment 4: short windows for 6 of the Amendment 3 storms.
 - VOL1 step 0 (docs/proto/vol/VOL1_STEP0.md, no new runs): in the 37 rain-OK storms the model left dry, a median 3 % of the rain is

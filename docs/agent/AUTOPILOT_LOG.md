@@ -381,3 +381,7 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 15:45Z: Ash Street Clinton floods with almost no rain in the shadow runs (1.27 m at 12Z, depth grows with run time) -> DEM_CREST1
   pre-registered and queued (no-rain runs: default, no channel start water, dams on, both). Thread also found VOL1 step 2 waiting since
   ~11:50Z: one 116-task array is over the 90-per-partition cap; split in two (58 + 58).
+- 16:45Z: AWS bucket outage 16:02Z (NoSuchBucket on MRMS and NWM; recovered 16:44Z) -> http_get retries it (FEED_RESIL1 part 1); NWM
+  mirror and sentinel "radar blind" on BACKLOG. SeeClickFix Auburn "Stormwater or flooding issues" 21 Dec 10:23 ET on a light-rain day:
+  tier check before any scoring (likely drainage upkeep). SPINUP_D3: adopted 20 Dec (spinup/RESULT.md); defaults already SPINUP=12
+  PHASE=1 in forecast_d3.slurm, so the 21 Dec 18Z deadline is met. VOL1 step 2 first half running; DEM_CREST1 running (1 of 4 done).

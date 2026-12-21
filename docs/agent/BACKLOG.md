@@ -57,6 +57,10 @@ Aim (Mo agreed 20 Dec): a 3 % rate of 32 % or more on held-out storms counts as 
 that excludes 0, confirmed once at the end on the 38 locked storms.
 
 Waiting, in order:
+- FEED_RESIL1 (ops, not a model feature; 21 Dec): (1) done 21 Dec: proto/live_feeds.py http_get retries a 404 whose body says NoSuchBucket
+  (the 16:02Z AWS bucket outage) instead of reading it as a missing file. (2) NWM fallback to the Google mirror (national-water-model)
+  when AWS fails, like ECMWF. (3) Sentinel: radar failed + alerts empty must not lower the state ("radar blind"; hold or WATCH if the
+  HRRR gate is on). Checks: unit tests for (2)-(3); no forecast number changes on a replay of a 12Z cycle.
 - DEC28 forward test: written 21 Dec (dec2026_28/PREREG.md); run if the gate fires for 28-29 Dec.
 - GND1: site ground line from NWM soil in the dormant season (display only), before 23 Dec 12Z if possible.
 6. Scorer gap on one aug2026 site: traced (docs/proto/lit/LIT1_GEOM.md: same geometry, different match lists); name one match

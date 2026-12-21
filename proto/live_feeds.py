@@ -63,9 +63,10 @@ def http_get(url, params=None, timeout=90, tries=3, headers=None, ok404=False):
         try:
             r = requests.get(url, params=params, timeout=timeout, headers=dict(UA, **(headers or {})))
             if r.status_code == 200: return r
-            if r.status_code == 404 and ok404: return None
+            nobucket = r.status_code == 404 and 'NoSuchBucket' in (r.text or '')[:2000]   # 21 Dec: a whole-bucket outage is transient, not a missing file
+            if r.status_code == 404 and ok404 and not nobucket: return None
             last = HTTPErr(f'HTTP {r.status_code} {r.reason} for {r.url[:200]}: {r.text[:160]!r}')
-            if r.status_code < 500 and r.status_code != 429: break
+            if r.status_code < 500 and r.status_code != 429 and not nobucket: break
         except Exception as e: last = e
         time.sleep(3 * (k + 1))
     raise last
