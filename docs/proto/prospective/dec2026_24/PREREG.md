@@ -147,6 +147,20 @@ Dry pull result (`upper_dry/`): ECMWF 21 Dec 12Z, 50 members at steps 60/72/84/9
 100%), so (b) passes. First version: 97.6 mm. Against a stand-in denominator (the outlook's NBM 22 Dec 01Z 24 h maximum, 84.1 mm; not
 m0, used only to exercise the code) s = 1.25 (raw 1.252); against 30 mm, 2.0 (held); against 110 mm, 1.0 -> "not run". Checks (a)-(c) pass.
 
-Operations note 22 (22 Dec ~06:00Z): DEM_CREST3's live check passed on the 22 Dec 00Z shadow cycle (8 of 8 members with
+Operations note 22 (22 Dec 05:49Z): DEM_CREST3's live check passed on the 22 Dec 00Z shadow cycle (8 of 8 members with
 LF_BASEFLOW_WATER=0; Ash Street closed in 0 of 8). In the 24 Dec score text, Ash Street, Clinton is called a known artifact only for
 shadow cycles up to 21 Dec 18Z; from 22 Dec 00Z on it is scored like any other road. No rule or list changes.
+
+## Amendment 4 (22 Dec 2026 ~07:05Z; descriptive only; written before 23 Dec 12Z and before any gauge reading of the storm)
+
+From the autopilot hand-off of 22 Dec 06:45Z (drainage-area extent on the live path), checked by the thread. No rule, list or setting changes.
+
+21. The District shadow runs (forecast_d3.slurm, the whole-District box) set no inflow, so a river entering the box brings none of its
+    upstream water. `proto/edge_inflow.py` (GitHub Actions, `edge_inflow.yml`) lists every river entering the box with at least 10 km2
+    upstream (`EDGE_INFLOW.csv`) and, for each District 3 USGS gauge in the box, its NLDI basin and the share outside the box
+    (`EDGE_GAUGES.csv`). A gauge is "edge-starved" when more than 20 % of its basin lies outside the box (that water reaches it only
+    through entries that get no inflow).
+22. In check 3, edge-starved gauges are reported apart from the others, so a low modelled rise there is not read as a soak-in or
+    rain-volume error (VOL1).
+23. Expectation, written now: edge-starved gauges show a smaller modelled-to-observed rise ratio than the other gauges. If no entry
+    reaches 10 km2, or no gauge is edge-starved, that is recorded and the item closes.

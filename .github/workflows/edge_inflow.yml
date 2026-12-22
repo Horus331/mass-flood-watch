@@ -1,0 +1,21 @@
+name: District box edge inflow list (24 Dec forward test, PREREG Amendment 4; run by hand)
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  edge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy scipy pandas requests pyproj huggingface_hub
+      - name: entries and gauges
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python -u proto/edge_inflow.py --out docs/proto/prospective/dec2026_24
+      - name: commit
+        run: |
+          git config user.name 'github-actions'; git config user.email 'actions@github.com'
+          D=docs/proto/prospective/dec2026_24; git add $D/EDGE_INFLOW.csv $D/EDGE_GAUGES.csv $D/EDGE_INFLOW.json
+          git commit -qm "24 Dec test: District box edge inflow list (Amendment 4)" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep $((RANDOM % 20 + 5)); done

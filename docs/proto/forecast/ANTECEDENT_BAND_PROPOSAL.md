@@ -1,8 +1,7 @@
 # Proposal (draft, nothing run, nothing live): show each forecast as a dry / normal / wet band (2 Dec 2026)
 
-T5 of `claude/model_colab/2026-12-02_Prompt_Next_Steps_Mo_Delegated.md` (Mo-delegated). Prof. Tao (1 Dec): use lower and upper ballpark
-values instead of exact real-time soil values. Prof. Albano (?) (1 Dec): conditions before the storm (recent rain, frozen ground) should
-enter; with wet weeks "a big storm becomes relative".
+T5 of `claude/model_colab/2026-12-02_Prompt_Next_Steps_Mo_Delegated.md` (Mo-delegated). Guidance: use lower and upper ballpark
+values instead of exact real-time soil values; conditions before the storm (recent rain, frozen ground) should enter.
 
 ## What we already know (do not repeat)
 - **Ground condition matters most.** Sensitivity study (development storm): frozen ground +174 % closed road length, wet soil +67 %,

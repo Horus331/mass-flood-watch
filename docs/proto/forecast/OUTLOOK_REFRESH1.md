@@ -32,3 +32,8 @@ First test: workflow_dispatch with `outlook_only` true and prefix `test_outlook1
 - Scheduled 23:50Z slot (cycle 18Z already published): `due` said run false, outlook true (NBM 19Z posted, outlook on 13Z). The commit
   (2bebf4587) holds only `outlook.json`; gate, flood, Turing request and publish skipped. `health.rain_run` moved 13Z to 19Z, issued 23:52Z.
 - Checks 1 to 3 pass on this slot. Check 4 (age never past 7 h) is watched to 24 Dec 00Z.
+
+## Amendment 1 (22 Dec 2026 ~06:55Z)
+The 05:50Z skipped slot ran a little under 3 h after the 02:52Z outlook, so it did not refresh and the outlook stayed on NBM 01Z until
+the 08:40Z run (about 6 h; check 4 still held). The age cut-off is now 2 h 45 min. Check: on the next skipped slot more than
+2 h 45 min after the outlook was issued, only outlook.json is rebuilt.

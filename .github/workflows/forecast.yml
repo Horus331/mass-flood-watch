@@ -69,12 +69,12 @@ jobs:
           run = issued != cyc
           print('run=' + ('true' if run else 'false'))
           # OUTLOOK_REFRESH1 (21 Dec 2026, docs/proto/forecast/OUTLOOK_REFRESH1.md): when the flood model is skipped (cycle already published),
-          # still refresh the 7-day outlook if a newer long-range NBM cycle (01/07/13/19Z) is posted or the outlook (and its NWS alerts) is 3 h old
+          # still refresh the 7-day outlook if a newer long-range NBM cycle (01/07/13/19Z) is posted or the outlook (and its NWS alerts) is 2 h 45 min old (22 Dec: 3 h missed the 05:50Z slot by minutes)
           why = ''
           if not run:
               try: H = json.load(open('docs/site/data/outlook.json'))['health']; oi = dt.datetime.strptime(H['issued'], '%Y-%m-%dT%H:%MZ').replace(tzinfo=dt.timezone.utc); rr = H.get('rain_run') or ''
               except Exception: oi, rr = None, ''
-              if oi is None or utc - oi >= dt.timedelta(hours=3): why = 'outlook older than 3 h'
+              if oi is None or utc - oi >= dt.timedelta(hours=2, minutes=45): why = 'outlook older than 2 h 45 min'
               else:
                   for h in range(0, 13):
                       t = (utc - dt.timedelta(hours=h)).replace(minute=0, second=0, microsecond=0)

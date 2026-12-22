@@ -411,11 +411,14 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 03:5xZ: GND_RESIL1 checks 2-3 pass (02:52Z slot: frost thawed, fresh). VOL1 step 2: vol1s2_runs ended FAILED (38 of 58 done, 20 failed: MRMS
   "no hourly QPE" from 00:54Z and 2 tasks at the 8 h limit, in the same window the IEM fetch failed on Actions), so runs2/relabel/segpd/collect never
   started. run_inlets got SKIP_DONE=1 (keeps finished tasks); re-run queued as vol1s2r_* (runs 0-57 and 58-115, relabel, segpd, collect).
-- 05:45Z hand-off -> ~06:00Z: DEM_CREST3 live check passes on the 22 Dec 00Z shadow cycle (8 of 8 with LF_BASEFLOW_WATER=0, Ash Street 0 of 8); closed.
+- 05:45Z hand-off -> 05:49Z: DEM_CREST3 live check passes on the 22 Dec 00Z shadow cycle (8 of 8 with LF_BASEFLOW_WATER=0, Ash Street 0 of 8); closed.
   SETTINGS_PARITY1 written (research runs still put start water on lake cells; VOL1 step 2 stays like for like; baseline restated before any
   held-out judgement). DESIGN3 pre-registered, design_v3 plan (78 tasks) queued after the VOL1 re-run.
-- ~07:40Z: VOL1 step 2 re-run failed again on the same 20 tasks: Iowa State's mtarchive no longer serves MRMS before 2026 (403; IEM had
+- 06:16-06:31Z: VOL1 step 2 re-run failed again on the same 20 tasks: Iowa State's mtarchive no longer serves MRMS before 2026 (403; IEM had
   announced the scale-back). All 14 step 2 storms before Oct 2020 (28 tasks) lost their rain. MRMS_SRC1: the dynamical.org public copy of the
   same MRMS products (matches AWS Pass2 to 0.003-0.011 mm mean) is staged by mrms_stage.yml onto the mrms-cache branch and read first by w9;
   vol1s2p_runs (28 tasks) queued; old relabel/segpd/collect cancelled, to be queued again when vol1s2r_runs2 and vol1s2p_runs end.
   DESIGN3 requeued as design_v3b_* (the first queueing was rejected behind the failed VOL1 job).
+- 06:45Z hand-off -> ~07:05Z: times corrected in the log and docs (MRMS_SRC1 06:16-06:31Z; SETTINGS_PARITY1 / DESIGN3 05:49Z). OUTLOOK_REFRESH1
+  cut-off 3 h -> 2 h 45 min. 24 Dec PREREG Amendment 4 (edge inflow, descriptive); edge_inflow.yml. BACKLOG: skill thresholds, minutes /
+  newspaper label tier, 30 cm rubric. Names and meeting content removed from DESIGN3, BACKLOG and ANTECEDENT_BAND_PROPOSAL (repo is public).

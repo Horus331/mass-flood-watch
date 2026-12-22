@@ -1,7 +1,7 @@
 # DESIGN1: which District 3 roads flood in a 10-year and a 100-year storm? (written 18 Dec 2026, before any run)
 
 **Why.** Mo asked (18 Dec 2026) to do what the Texas State group did with a design storm: put a NOAA Atlas 14 storm over the roads and
-rank them by risk, which is what Prof. Tao asked for (prioritisation). Mass Flood Watch's storm runs answer "what flooded in this storm";
+rank them by risk (prioritisation). Mass Flood Watch's storm runs answer "what flooded in this storm";
 DESIGN1 answers "where would a storm of a given rarity flood roads". It ranks roads and decides nothing; the 3 % headline is unchanged.
 
 **Rain.** NOAA Atlas 14 Volume 10 partial-duration depths already in the repo (`data/atlas14/na14_d3_pds.npz`, 1 to 24 h), cell by cell.

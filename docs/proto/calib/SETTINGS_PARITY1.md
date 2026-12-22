@@ -1,4 +1,4 @@
-# SETTINGS_PARITY1: research runs vs the live settings (written 22 Dec 2026 ~06:00Z, before any run)
+# SETTINGS_PARITY1: research runs vs the live settings (written 22 Dec 2026, committed 05:49Z, before any run)
 
 ## Finding (from the 22 Dec 05:45Z autopilot hand-off, checked by the thread)
 LF_BASEFLOW_WATER=0 (no channel start water on lake and reservoir cells, DEM_CREST3) is live only on the forecast path
