@@ -1,0 +1,19 @@
+name: MRMS_FALLBACK1 check (a) - AWS vs NCEP realtime MRMS (reads only; run by hand)
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy scipy pandas requests pygrib pyproj pillow netCDF4 matplotlib
+      - run: pip install -q 'pysteps<2' opencv-python-headless > pysteps.log 2>&1 || true
+      - run: python -u proto/mrms_fallback_check.py
+      - name: commit
+        run: |
+          git config user.name 'github-actions'; git config user.email 'actions@github.com'
+          git add docs/proto/live/mrms_fallback_check.json
+          git commit -qm "MRMS_FALLBACK1 check (a): AWS vs NCEP realtime MRMS" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep $((RANDOM % 20 + 5)); done

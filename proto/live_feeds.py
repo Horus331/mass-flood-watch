@@ -146,9 +146,12 @@ def s3_list(base, prefix, start_after=None):
         tok = t.text
 
 
-def mrms_recent(product, since, now=None):
-    """[(valid time, url)] of `product` files valid after `since` (naive UTC), oldest first."""
-    now = now or utcnow(); out = []; d = since.date()
+MRMS_NCEP = 'https://mrms.ncep.noaa.gov/2D'
+MRMS_SRC = {}          # product -> 'aws' | 'ncep' (MRMS_FALLBACK1: which source served each product in this process)
+
+
+def mrms_recent_aws(product, since, now):
+    out = []; d = since.date()
     while d <= now.date():
         pre = f'CONUS/{product}/{d:%Y%m%d}/'
         sa = f'{pre}MRMS_{product}_{since:%Y%m%d-%H%M%S}' if d == since.date() else None
@@ -161,9 +164,37 @@ def mrms_recent(product, since, now=None):
     return sorted(out)
 
 
+def mrms_recent_ncep(product, since, now):
+    """NCEP's realtime MRMS directory (same GRIB2 files and names, about the last day): 2D/<product without _00.00>/ or 2D/<product>/."""
+    out = []
+    for sub in dict.fromkeys([re.sub(r'_00\.\d\d$', '', product), product]):
+        try: html = http_get(f'{MRMS_NCEP}/{sub}/', timeout=60, tries=2).text
+        except Exception: continue
+        for f in sorted(set(re.findall(r'href="(MRMS_[A-Za-z0-9_.]+_(\d{8}-\d{6})\.grib2\.gz)"', html))):
+            t = dt.datetime.strptime(f[1], '%Y%m%d-%H%M%S')
+            if since < t <= now: out.append((t, f'{MRMS_NCEP}/{sub}/{f[0]}'))
+        if out: break
+    return sorted(out)
+
+
+def mrms_recent(product, since, now=None):
+    """[(valid time, url)] of `product` files valid after `since` (naive UTC), oldest first.  MRMS_FALLBACK1 (22 Dec 2026): AWS first; if its
+    listing fails (21 Dec / 22 Dec 21:47Z: 404 NoSuchBucket) or returns nothing, NCEP's realtime directory, which serves the same files."""
+    now = now or utcnow(); err = None
+    if not os.environ.get('MRMS_FORCE_FALLBACK'):
+        try:
+            L = mrms_recent_aws(product, since, now)
+            if L: MRMS_SRC[product] = 'aws'; return L
+        except Exception as e: err = e; log(f'   MRMS {product}: AWS listing failed ({repr(e)[:120]}); trying NCEP')
+    L = mrms_recent_ncep(product, since, now)
+    if L: MRMS_SRC[product] = 'ncep'; return L
+    if err: raise err
+    return []
+
+
 def mrms_latest(product, max_age_min, now=None):
     now = now or utcnow(); L = mrms_recent(product, now - dt.timedelta(minutes=max_age_min), now)
-    if not L: raise RuntimeError(f'no {product} file on AWS in the last {max_age_min} min (s3://noaa-mrms-pds/CONUS/{product}/)')
+    if not L: raise RuntimeError(f'no {product} file on AWS or NCEP in the last {max_age_min} min (s3://noaa-mrms-pds/CONUS/{product}/)')
     return L[-1]
 
 
@@ -883,13 +914,13 @@ def child(name, now):
     if p.returncode != 0 or not os.path.exists(res):
         tail = [l for l in (p.stderr or p.stdout).strip().splitlines() if l.strip()][-6:]
         raise RuntimeError(f'exit {p.returncode}' + (' (segfault)' if p.returncode in (-11, 139) else '') + ': ' + ' <- '.join(reversed(tail)))
-    R = json.load(open(res)); return R['material'], R['alerts']
+    R = json.load(open(res)); return R['material'], R['alerts'], R.get('mrms_source')
 
 
 def run_child(name, now, res):
     out, mat, al = FN[name](now)
     json.dump(out, open(os.path.join(OUT, f'{name}.json'), 'w'), indent=None, separators=(',', ':'))
-    json.dump(dict(material=mat, alerts=al), open(res, 'w'), default=str)
+    json.dump(dict(material=mat, alerts=al, mrms_source=dict(MRMS_SRC) or None), open(res, 'w'), default=str)
 
 
 def run(feeds, force=False, gh_out=None):
@@ -903,8 +934,9 @@ def run(feeds, force=False, gh_out=None):
             continue
         t0 = time.time(); log(f'== {name}')
         try:
-            mat, al = child(name, now)
+            mat, al, src = child(name, now)
             st['feeds'][name] = dict(state='ok', last_success=iso(now), last_attempt=iso(now), seconds=round(time.time() - t0, 1), error=None, file=f'{name}.json')
+            if src: st['feeds'][name]['source'] = src      # MRMS_FALLBACK1: {product: 'aws' | 'ncep'}
             st['material'][name] = mat; st['alerts'].update(al); log(f'   ok {time.time() - t0:.0f}s', json.dumps(mat)[:300], al)
         except Exception as e:
             log(f'   FAILED {name}: {e}'[:600])
