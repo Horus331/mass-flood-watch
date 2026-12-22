@@ -51823,6 +51823,35 @@
     "mem": "64G",
     "array": "0-19,94-101%10"
    }
+  },
+  {
+   "id": "design_v3b_runs",
+   "kind": "design_storm",
+   "env": {
+    "PLAN": "proto/turing/plans/design_v3.json",
+    "PIN": "9d1c9d0aea29c83cc9d3de9e5614d7c73b649116"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-77%10"
+   }
+  },
+  {
+   "id": "design_v3b_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/design_v3.json",
+    "WAIT_H": "20"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "22:00:00"
+   },
+   "after": [
+    "design_v3b_runs"
+   ]
   }
  ],
  "cancel": [
