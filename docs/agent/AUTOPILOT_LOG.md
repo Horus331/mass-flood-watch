@@ -489,3 +489,5 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 20:04Z: USGS 30 stream-crossing models (current release 10.5066/P14HJGZI): 6 in District 3 (Leominster, Holliston, Milford x2,
   Brookfield, Pepperell), all within 11 m of a crossing in our list; 4 have NAACC sizes. Lead for the culvert work only
   (docs/proto/culverts/USGS_XING30.md).
+- 20:23Z: 22 Dec 18Z District run requested 19:49:50Z by the queue runner (auto_d3; 1 h 50 min after the cycle, 28 min sooner than 12Z),
+  submitted 19:51:38Z; post array carries the new ask (112 GB / 2 h 30). Solve running at the 20:22Z tick. Finish times logged when done.
