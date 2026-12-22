@@ -30,5 +30,5 @@ none of them had finished on IEM.
   copy matches the AWS Pass2 grib with a mean absolute difference of 0.003-0.011 mm (max 0.22 mm on 102 mm cells); the -1 h and +1 h
   labels differ by 1.9-6.4 mm on average, so the time label is the same as AWS's (hour ending at the label).
 - Check 3 passes (`mrms_src1/stage_vol1s2_v1.json`): all hours of the 14 VOL1 step 2 storms before Oct 2020 are in the copy, none missing.
-- Check 2: waits on the reruns (vol1s2p_runs, 28 tasks at code 78297e39f+).
+- Check 2 passes (22 Dec, VOL1_STEP2.json): for all 14 storms, arm A's rain cell sum agrees with the earlier IEM run within 0.04 % (max 0.037 %).
 - Other plans with storms before Oct 2020 (held-out restatement, CAL1, dev storms) are staged the same way before they run.

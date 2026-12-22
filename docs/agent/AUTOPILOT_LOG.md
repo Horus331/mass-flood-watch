@@ -441,3 +441,6 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 10:01Z: SENTINEL_WATCH1 live: the sentinel reads WATCH ("Flood Watch from 24 Dec 06Z until 25 Dec 15Z"), check 2 passes (the first try
   still read QUIET because the NWS query only fetched alerts sent in the last 15 min; now 48 h). Updated versions of one watch are merged.
   VOL1 step 2: all runs done (vol1s2r_runs2 50/50, vol1s2p 28/28); relabel / segpd / collect pending on Turing. DESIGN3 38 of 49 runs.
+- 10:45Z hand-off -> 10:50-11:00Z: VOL1 step 2 scored (VOL1_STEP2.md): no pick. C 11.9 % vs A 11.3 % pooled (+0.55 [-2.36, +3.41]);
+  gauge guard fails on one lake-outlet gauge (Cochituate Brook); wet threshold 71 -> 38 mm; 161 extra flagged roads for 1.2 extra sites.
+  HAND v2 / routing moves ahead of CAL1. MRMS_SRC1 check 2 passes (14 storms within 0.04 %). Ops note 24 (12Z shadow member timing) written.

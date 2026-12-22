@@ -98,7 +98,7 @@ baseline is restated with the live setting (LF_BASEFLOW_WATER=0) as docs/proto/c
 Note (22 Dec 2026, MRMS_SRC1): the 14 step 2 storms before Oct 2020 lost their rain source (IEM mtarchive gone). Their 28 tasks (both
 arms) rerun on the dynamical.org copy of the same MRMS GaugeCorr product (docs/proto/obs/MRMS_SRC1.md); every A-C pair reads the same rain.
 
-## Amendment 4 (22 Dec 2026 ~11:05Z, after the step 2 runs landed and before the step 2 computation)
+## Amendment 4 (22 Dec 2026, committed 10:48Z, after the step 2 runs landed and before the step 2 computation)
 Seen before writing: the autopilot's rough pooled read of step 2 (box domain, A about 11.3 %, C about 11.9 %, C - A about +0.5 points,
 interval about [-2.4, +3.3]); not computed by the thread. Fixed now, for `proto/vol/vol1_step2.py`:
 1. Site rate: box domain, 3 % share, written-record score (score_v2_audit1.json where present, else score_v2.json, as MISS1), pooled
