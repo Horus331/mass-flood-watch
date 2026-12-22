@@ -64,7 +64,16 @@ def in_force(alerts, now):
         started = (pt(a.get('start')) or now) <= now + dt.timedelta(minutes=5)
         sent_ok = a.get('event') in AHEAD and (pt(a.get('sent')) or pt(a.get('start')) or now) <= now + dt.timedelta(minutes=5)
         if started or sent_ok: out.append(a)
-    return out
+    # an updated watch comes as a new alert beside the old one: per event and onset keep the newest (its end), with all towns
+    best = {}
+    for a in out:
+        k = (a.get('event'), a.get('start'))
+        if k not in best: best[k] = dict(a, towns=list(a.get('towns') or []))
+        else:
+            b = best[k]; tw = b['towns'] + [t for t in (a.get('towns') or []) if t not in b['towns']]
+            if (a.get('sent') or '') > (b.get('sent') or ''): b.update(a)
+            b['towns'] = tw
+    return list(best.values())
 
 
 def src_radar(now):
@@ -178,6 +187,8 @@ def selftest():
     S = dict(nws=dict(alerts=L), radar=dict(max_1h_mm=0), forecast=dict(gate=False)); st, rs = decide(S, now)
     assert st == 'WATCH' and 'from 2026-11-13T06:00Z' in rs[0], rs
     assert in_force([dict(W, sent='2026-11-12T05:00Z')], now) == []                       # not yet sent
+    U = in_force([W, dict(W, sent='2026-11-11T09:00Z', end='2026-11-14T18:00Z', towns=['Ashby'])], now)
+    assert len(U) == 1 and U[0]['end'] == '2026-11-14T18:00Z' and set(U[0]['towns']) == {'Worcester', 'Milford', 'Ashby'}, U
     assert in_force([dict(W, end='2026-11-11T11:00Z')], now) == []                        # over
     print('sentinel selftest ok')
 

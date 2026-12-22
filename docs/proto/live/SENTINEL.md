@@ -46,3 +46,6 @@ WATCH with the onset in the reason; (3) nothing the forecast or scoring reads ch
 Result (1): selftest passes.
 Result (2), first try (09:52Z run): still QUIET. The NWS query itself only asked for alerts sent in the last 15 min (alerts_live(0.25)),
 so the watch sent at 04:51Z was never fetched. The query now looks back 48 h; in_force still decides what counts.
+Result (2), 10:00Z (dispatched run): WATCH, "Flood Watch from 2026-12-24T06:00Z until 2026-12-25T15:00Z (...)". Check 2 passes. The
+updated watch came beside its earlier version (until 25 Dec 12Z); updates of one watch (same event and onset) are now merged, newest end kept.
+Check 3: only status.json changed. Check 4 waits for 25 Dec.
