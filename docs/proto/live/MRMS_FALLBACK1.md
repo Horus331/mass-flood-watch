@@ -19,3 +19,11 @@ these feeds.
   is logged. A bucket outage blocks access, not the data, so AWS normally has the hours once it is back; if not, the dynamical.org copy
   (MRMS_SRC1) and Iowa State's archive are tried, in that order.
 - (d) With AWS up, a normal run's rain.json differs from before only in timestamps (the code path is the same).
+
+## Check (a): passes (22 Dec 23:04Z; Actions run 51192381742, mrms_fallback_check.json)
+
+All 9 products: the newest file time on both sources gives the same grid over all of CONUS (the District was dry, so the comparison was
+widened): max abs diff 0.0, no no-data mismatch, same shape; CONUS maxima in the compared files 60 mm (RadarOnly 1 h), 217 mm (RadarOnly
+3 h), 150 mm/h (PrecipRate), 31 m3/s/km2 (CREST unit flow). With AWS forced off, the rain, nowcast and flash feeds all ran, every product
+served by NCEP. NCEP keeps the FLASH products under 2D/FLASH/ (found by the second run; fixed before the third). Two earlier runs:
+the first compared the dry District only and missed FLASH; the second found the FLASH folder. (b) and (d) are read on the next live runs.

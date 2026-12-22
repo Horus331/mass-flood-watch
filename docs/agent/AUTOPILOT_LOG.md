@@ -496,3 +496,5 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
   read once it publishes.
 - 21:49Z: HEADLINE_WATCH1 check (c) not tested on 18Z (run started 19:47Z, before the change) -> 23 Dec 00Z. 18Z f46 missing at read time
   but on AWS later: hrrr_rain now retries gap hours before the last posted hour (3 x 60 s); Op note 28 written with the check.
+- 23:04Z: MRMS_FALLBACK1 live: when AWS's MRMS bucket fails, the live feeds read NCEP's realtime directory. Check (a) passed (9 products,
+  zero difference over CONUS; rain, nowcast and flash all ran from NCEP alone). (b)/(d) on the next live runs, (c) after 25 Dec.

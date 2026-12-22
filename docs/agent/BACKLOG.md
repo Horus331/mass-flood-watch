@@ -80,6 +80,7 @@ Waiting, in order:
 - Data scouting done 22 Dec (leads only). Lead: USGS hydraulic-model releases for 30 Massachusetts stream-crossing sites (+ Deerfield, Westfield, Housatonic): find District 3 sites, use as a check of crossing capacity (not an input; NAACC sizes made the 3 % rate worse). Ruled out: data.gov conveyance / drainage layers are Connecticut DOT's.
 - Culverts check (lead, 22 Dec): USGS surveyed HEC-RAS models at 6 District 3 crossings (docs/proto/culverts/USGS_XING30.md): compare surveyed opening and 10 % AEP level with the model's notch and depth when culvert work resumes.
 - ISSUE_LATENCY1 checks (b)/(c) on 23 Dec 06Z or 12Z: log m0 request-to-map time beside 22 Dec 12Z (2 h 10 min).
+- MRMS_FALLBACK1 live (22 Dec): NCEP realtime MRMS behind AWS in the live feeds; check (a) passed. Left: (b)/(d) next live runs; (c) 24-25 Dec archived hourly QPE complete after 25 Dec. The other 9 scripts that read the bucket (forecast, mrms_stage, rain_timeline, ...) still have one source; add only if (c) shows a gap.
 - FEED_RESIL1 (ops, not a model feature; 21 Dec): (1) done 21 Dec: proto/live_feeds.py http_get retries a 404 whose body says NoSuchBucket
   (the 16:02Z AWS bucket outage) instead of reading it as a missing file. (2) NWM fallback to the Google mirror (national-water-model)
   when AWS fails, like ECMWF. (3) Sentinel: radar failed + alerts empty must not lower the state ("radar blind"; hold or WATCH if the

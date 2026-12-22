@@ -4,6 +4,8 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 
 ## 2026-12-22
 
+- Live radar rain, nowcast and flash-flood layers: if the AWS copy of NOAA's radar rain (MRMS) is down, as it was for about half an hour on 22 Dec and on 21 Dec, they now read the same files from NOAA's own server. Tested: identical values for all 9 products. Each feed's status says which source served it. (MRMS_FALLBACK1)
+
 - HRRR rain: a forecast hour that is not yet on AWS while later hours are (22 Dec 18Z, hour 46) is now fetched again after a short wait instead of counting as zero rain. Affects only cycles read with a gap.
 
 - Forecast headline: when it says no road closures in the next 48 h but an NWS Flood Watch for District 3 runs past the end of that window, it now says so ("an NWS Flood Watch runs Thu 1 AM to Fri 10 AM, past the end of this forecast"). Display only; no number changes. (HEADLINE_WATCH1)
