@@ -49,7 +49,7 @@ def jload(p):
 def src_nws(now):
     os.environ['ARCHIVE_ALERT_EVENTS'] = ','.join(WARN + WATCHEV)
     import storm_archive as SA
-    A = SA.alerts_live(0.25, now)
+    A = SA.alerts_live(48.0, now)     # SENTINEL_WATCH1: look back 48 h so a watch sent ahead of its onset is fetched (in_force decides what counts)
     if A.get('query') is None and not A.get('alerts'): raise RuntimeError('api.weather.gov unreachable')
     return dict(last=iso(now), next='real time (checked every run)', alerts=[dict(event=a['event'], sent=a.get('sent'), start=a['start'], end=a['end'], towns=a['towns'][:12])
                                                                              for a in in_force(A['alerts'], now)])

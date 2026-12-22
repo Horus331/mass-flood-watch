@@ -435,6 +435,6 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
   check 2 fails as written (north-edge Merrimack is 'through', NE corner). Audit: 9 of 35 water-getting grid points of past inflow
   inputs were exits, in 7 storms (aug2018b 685 km2, aug2023 404, sep2018b 483, jul2023b 296, ...). 13 Dec inflow verdict marked
   "to rerun with EDGE1"; no rerun before the 24 Dec shadow runs. Amendment 4 table regenerated.
-- 09:45Z hand-off -> 09:55Z: SENTINEL_WATCH1: the sentinel read QUIET while NWS had a Flood Watch out for 24 Dec (it counted a watch only
+- 09:45Z hand-off -> 09:49Z: SENTINEL_WATCH1: the sentinel read QUIET while NWS had a Flood Watch out for 24 Dec (it counted a watch only
   from onset). A watch now counts from its sent time, reason names the onset; selftest passes; live check on the next sentinel run.
   Outlook 08:54Z on NBM 07Z (OUTLOOK_REFRESH1 moved it). Storm s1 24-25 Dec: District mean 81 mm, max 95.5 mm; NWS Flood Watch on 72 towns.

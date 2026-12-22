@@ -44,3 +44,5 @@ Checks: (1) selftest: a watch with sent < now < onset gives WATCH, a warning wit
 WATCH with the onset in the reason; (3) nothing the forecast or scoring reads changes (only status.json; no workflow acts on WATCH);
 (4) after the watch ends (25 Dec 15Z) the state falls back through the normal hysteresis.
 Result (1): selftest passes.
+Result (2), first try (09:52Z run): still QUIET. The NWS query itself only asked for alerts sent in the last 15 min (alerts_live(0.25)),
+so the watch sent at 04:51Z was never fetched. The query now looks back 48 h; in_force still decides what counts.
