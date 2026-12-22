@@ -80,7 +80,7 @@ def q75_from(fields, wins, P):
 
 
 def ec75_from(fields, wins, P):
-    """First version (committed 22 Dec 03:50Z, replaced 03:55Z): per-point 75th percentile across members, max over points, towns, windows."""
+    """First version (committed 22 Dec 03:50Z, replaced 03:54Z): per-point 75th percentile across members, max over points, towns, windows."""
     T = np.full(len(P.town_pts), -1.0); W = [None] * len(P.town_pts)
     for a, b in wins:
         mem = sorted(set(fields[b]) & (set(fields[a]) if a else set(fields[b])))
@@ -102,7 +102,7 @@ def cmd_ec75(a):
     out = dict(run=run.strftime('%Y-%m-%dT%HZ'), day=a.day, member_count=Q['members'], windows=[[OL.iso(run + dt.timedelta(hours=x)), OL.iso(run + dt.timedelta(hours=y))] for x, y in wins],
                town_max_mm=round(Q['q75'], 1), town=Q['top_town'], town_window=[OL.iso(run + dt.timedelta(hours=h)) for h in Q['window']],
                member_median_mm=round(Q['median'], 1), share_members_ge50=round(Q['share_ge50'], 3), member_district_max_mm=Q['member_dmax'],
-               first_version=dict(town_max_mm=round(float(T[j]), 1), town=P.names[j], note='per-point 75th percentile, max over towns (replaced 03:55Z, Amendment 3 rev.)'),
+               first_version=dict(town_max_mm=round(float(T[j]), 1), town=P.names[j], note='per-point 75th percentile, max over towns (replaced 03:54Z, Amendment 3 rev.)'),
                method='ECMWF IFS ensemble open data (ef, tp): per member and 24 h window, the District maximum of town values (max over each '
                       'town\'s points); 75th percentile across members per window; the larger of the windows overlapping the local day by >= 12 h '
                       '(proto/prospective_upper.py, PREREG Amendment 3 rev.)')

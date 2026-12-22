@@ -112,7 +112,7 @@ reservoir cells) is live in the forecast and the District shadow runs (docs/prot
 on the 21 Dec 12Z member it removes the Ash Street, Clinton false closure and changes nothing else). So the shadow runs of the 24 Dec
 test run with it; the known-artifact fallback for Ash Street is no longer needed. Scoring rules and the frozen lists do not change.
 
-## Amendment 3 (22 Dec 2026, committed 03:50Z, revised 03:55Z; the newest HRRR cycle read is 22 Dec 00Z, which reaches 24 Dec 00Z; none covers the storm)
+## Amendment 3 (22 Dec 2026, committed 03:50Z, revised 03:54Z; the newest HRRR cycle read is 22 Dec 00Z, which reaches 24 Dec 00Z; none covers the storm)
 
 From the autopilot hand-offs of 22 Dec 02:45Z and 03:45Z, checked by the thread. It fixes how item 18's numerator is computed; no
 scoring rule, list, setting or threshold changes. Written before the 22 Dec 06Z HRRR cycle (the first to reach the Flood Watch onset) is read.
@@ -133,7 +133,7 @@ scoring rule, list, setting or threshold changes. Written before the 22 Dec 06Z 
       stands: s scales the HRRR forecast hours only, not the 12 observed spin-up hours.
     The arm stays descriptive only, after the 8 main members, unscored, never pooled.
     Revision note: the first version committed at 03:50Z took a per-grid-point 75th percentile, then the largest town. It was replaced
-    at 03:55Z, before any HRRR cycle covering the storm was read, by the per-member District maximum above, which matches the
+    at 03:54Z, before any HRRR cycle covering the storm was read, by the per-member District maximum above, which matches the
     denominator (one District maximum per forecast). Both values of the dry pull are kept in `upper_dry/`.
 
 Checks (written in this amendment; the dry pulls ran on an ECMWF run that is not the issue-cycle run and read no HRRR):

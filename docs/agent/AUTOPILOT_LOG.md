@@ -402,3 +402,12 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 ## 22 Dec 2026
 - 00:55Z: GND_RESIL1: frost went "unknown" at 19:55Z after one failed station fetch. ground_state.py now retries 3 times and carries the last
   good reading (under 48 h) with its time. Selftest passes; 02:40Z slot is check 3. Thursday storm NBM trend steady (District mean ~55-60 mm on 24 Dec).
+- 01:45Z hand-off: dry; 00Z shadow cycle not posted yet; GND_RESIL1 check 3 due on the 02:40Z slot. SeeClickFix Fitchburg "Storm Drains" (21 Dec, ~1 mm rain)
+  is tier C. Literature: Li, Ma, Brody, Mostafavi, arXiv 2512.17785v2 (rain / Atlas 14 100-yr depth by HAND class), noted for backlog 12 after HAND v2.
+- 02:45Z hand-off: item 18 of the 24 Dec PREREG (upper-case arm) cannot run as written: the outlook stores only ECMWF exceedance probabilities.
+- 03:45Z hand-off: Amendment 3 before the 06Z HRRR cycle; outlook 02:52Z on NBM 01Z: 24 Dec District mean 63 mm, town max 77 mm, 24 h max 84 mm.
+- 03:50Z / 03:54Z: Amendment 3 committed (proto/prospective_upper.py): q75 of the ECMWF members' District 24 h maximum for 24 Dec, s = q75 / m0's
+  District 24 h max, 0.05 steps, 1.0-2.0, s = 1.0 -> not run. Dry pull ECMWF 21 Dec 12Z: 50 members, q75 105.3 mm, median 85.6, all members >= 50 mm.
+- 03:5xZ: GND_RESIL1 checks 2-3 pass (02:52Z slot: frost thawed, fresh). VOL1 step 2: vol1s2_runs ended FAILED (38 of 58 done, 20 failed: MRMS
+  "no hourly QPE" from 00:54Z and 2 tasks at the 8 h limit, in the same window the IEM fetch failed on Actions), so runs2/relabel/segpd/collect never
+  started. run_inlets got SKIP_DONE=1 (keeps finished tasks); re-run queued as vol1s2r_* (runs 0-57 and 58-115, relabel, segpd, collect).

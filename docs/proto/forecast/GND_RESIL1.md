@@ -21,4 +21,5 @@ ground is one of the pre-storm conditions the advisors asked to track, and Thurs
 
 ## Result
 - Check 1: selftest passes (22 Dec ~00:55Z).
-- Checks 2-3: (next slot)
+- Check 3: passes. ground.json made 22 Dec 02:52Z (forecast slot) reads frost thawed, CFGI 0.0, a fresh reading (read_at 02:52Z, not carried).
+- Check 2: passes. Wetness (normal, 5-day 18.1 mm) and soil (normal) blocks are present and written as before.
