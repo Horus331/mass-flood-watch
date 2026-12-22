@@ -167,7 +167,9 @@ def mrms_recent_aws(product, since, now):
 def mrms_recent_ncep(product, since, now):
     """NCEP's realtime MRMS directory (same GRIB2 files and names, about the last day): 2D/<product without _00.00>/ or 2D/<product>/."""
     out = []
-    for sub in dict.fromkeys([re.sub(r'_00\.\d\d$', '', product), product]):
+    base = re.sub(r'_00\.\d\d$', '', product); cand = [base, product]
+    if base.startswith('FLASH_'): cand = [f'FLASH/{base[6:]}', f'FLASH/{base}', f'FLASH/{product[6:]}'] + cand     # NCEP keeps FLASH under 2D/FLASH/
+    for sub in dict.fromkeys(cand):
         try: html = http_get(f'{MRMS_NCEP}/{sub}/', timeout=60, tries=2).text
         except Exception: continue
         for f in sorted(set(re.findall(r'href="(MRMS_[A-Za-z0-9_.]+_(\d{8}-\d{6})\.grib2\.gz)"', html))):
