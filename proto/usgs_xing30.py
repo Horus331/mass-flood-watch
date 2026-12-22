@@ -1,5 +1,5 @@
 """Lead check (22 Dec 2026, data scouting; reads only): how many of the 30 USGS stream-crossing sites with hydraulic models
-(data release doi 10.5066/P9BSB3C1, USGS with UMass Amherst and MassDEP) lie in District 3?  Resolves the DOI to its ScienceBase item,
+(data release doi 10.5066/P9BSB3C1, deprecated; superseded by 10.5066/P14HJGZI, the default here; USGS with UMass Amherst and MassDEP) lie in District 3?  Resolves the DOI to its ScienceBase item,
 lists the item and its children, reads any crossing-point table (csv) or point layer (shapefile / geojson in a zip) and counts points
 inside the District 3 towns.  Writes docs/proto/culverts/USGS_XING30.json.  No model input.
     python proto/usgs_xing30.py --out docs/proto/culverts/USGS_XING30.json
@@ -59,9 +59,9 @@ def points_from(f, log):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--out', default='docs/proto/culverts/USGS_XING30.json'); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument('--out', default='docs/proto/culverts/USGS_XING30.json'); ap.add_argument('--doi', default='10.5066/P14HJGZI'); a = ap.parse_args()
     L = []; log = lambda *x: (print(*x, flush=True), L.append(' '.join(map(str, x))))
-    r = requests.get('https://doi.org/10.5066/P9BSB3C1', headers=UA, timeout=60, allow_redirects=True)
+    r = requests.get('https://doi.org/' + a.doi, headers=UA, timeout=60, allow_redirects=True)
     m = re.search(r'/item/([0-9a-f]{24})', r.url) or re.search(r'catalog/item/([0-9a-f]{24})', r.text)
     if not m: log('DOI did not resolve to a ScienceBase item:', r.url); res = dict(error='no sciencebase item', url=r.url, log=L)
     else:
@@ -69,6 +69,7 @@ def main():
         items = [I] + [item(c['id']) for c in children(root)]
         files = []; pts = []; dd = os.path.join(os.path.dirname(a.out), 'usgs_xing30'); os.makedirs(dd, exist_ok=True)
         for it in items:
+            it['files'] = (it.get('files') or []) + [f for fc in (it.get('facets') or []) for f in (fc.get('files') or [])]
             for f in it.get('files', []) or []:
                 files.append(dict(item=it.get('title'), name=f.get('name'), size=f.get('size')))
                 n = f.get('name') or ''
@@ -78,7 +79,7 @@ def main():
                 for w in it.get(k, []) or []: files.append(dict(item=it.get('title'), link=w.get('uri'), title=w.get('title'), kind=k))
             for f in it.get('files', []) or []:
                 n = (f.get('name') or '').lower()
-                if n.endswith(('.csv', '.txt', '.zip', '.geojson')) and re.search(r'(?i)site|cross|point|location|struct', n + ' ' + (it.get('title') or '')):
+                if n.endswith(('.csv', '.txt', '.zip', '.geojson')) and re.search(r'(?i)site|cross|point|location|struct|spatial|layer', n + ' ' + (it.get('title') or '')):
                     pts += points_from(f, log)
         from forecast import d3_towns
         from shapely.geometry import Point, Polygon
@@ -90,7 +91,7 @@ def main():
             if k in seen or not (-74 < lo < -69 and 41 < la < 43.5): continue
             seen.add(k); town = next((n for n, P in T if P.contains(Point(lo, la))), None)
             rows.append(dict(lon=lo, lat=la, site=nm, d3_town=town))
-        res = dict(doi='10.5066/P9BSB3C1', sciencebase_item=root, title=I.get('title'), n_items=len(items), files=files[:200],
+        res = dict(doi=a.doi, sciencebase_item=root, title=I.get('title'), n_items=len(items), files=files[:200],
                    points=len(rows), in_district3=sum(r['d3_town'] is not None for r in rows), sites=rows, log=L)
     os.makedirs(os.path.dirname(a.out), exist_ok=True); json.dump(res, open(a.out, 'w'), indent=1)
     print(json.dumps({k: v for k, v in res.items() if k not in ('files', 'sites', 'log')}, indent=1))
