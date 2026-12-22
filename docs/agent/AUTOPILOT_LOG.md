@@ -475,3 +475,5 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
   0 possible, every member LF_BASEFLOW_WATER=0.
 - 17:47Z: Op note 24 timing, 22 Dec 12Z: requested 14:18:19Z; m0 solved 15:07:54Z, post w9 16:19:59Z, finished 16:28:53Z; members 1-7
   finished 17:03-17:27Z. ISSUE_LATENCY1 written (docs/proto/forecast/ISSUE_LATENCY1.md); diag lat1_diag_2212 queued for sacct and m0 logs.
+- 18:12Z: ISSUE_LATENCY1 step 1: m0's 72 min = 53 min Slurm wait for the post task (160 GB / 8 h ask) + 19 min w9 post; user caps not
+  reached. Step 2 live: post asks 112 GB / 2 h 30 min (peak use 60 GB, 36 min). Checks (b)/(c) on 23 Dec 06Z or 12Z.

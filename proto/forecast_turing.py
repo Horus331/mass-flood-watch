@@ -34,7 +34,7 @@ def make_request(G, prefix, force=False, hours=None, now=None):
 def make_post(req):
     """The CPU half of a district forecast (forecast_d3.slurm STAGE=post): after the GPU solve request, no GPU held while 5-min frames are post-processed."""
     return dict(id=req['id'] + '_post', kind='forecast_d3', env=dict(req['env'], STAGE='post'), after=[req['id']], after_each=True,   # each member's post right after its own solve (LATENCY_D3.md fix 2)
-                sbatch=dict(array=req['sbatch']['array'], partition='short', mem='160G', time='08:00:00'))
+                sbatch=dict(array=req['sbatch']['array'], partition='short', mem='112G', time='02:30:00'))   # ISSUE_LATENCY1 (22 Dec): was 160G / 8 h; peak use 60G, longest post 36 min; smaller asks start sooner (m0's post waited 53 min)
 
 
 def insert_front(J, req):
