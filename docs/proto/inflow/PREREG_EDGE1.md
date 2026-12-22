@@ -43,3 +43,21 @@ leaves again within 10 km) and 'exit' (never goes inside), with the starting flo
 still injected in a run (its water does pass through the box); only exits are skipped. Checks 1-5 stay as written. Under v3
 the north-edge Merrimack should read 'through', which still fails check 2 as written ("stays an entry"); that is reported as a fail
 with its cause, not reworded. v2's numbers are not used.
+
+## Result of v3 (22 Dec 2026 09:00Z)
+District box: 32 crossings of 10 km2 or more before the test; 11 exits, 10 entries, 11 'through' (in and out again within 10 km).
+- Check 1: mostly passes. Exits: Merrimack east edge (10,485 km2), Blackstone south edge (1,104), Quinebaug south edge (430), the
+  1,649 km2 west-edge crossing (Ware / Chicopee). The second west-edge crossing (477.5 km2 at 42.221 N, 72.372 W) reads 'through', not
+  exit: not confirmed either way, listed as a fail of check 1 for that crossing.
+- Check 2: fails as written. The north-edge Merrimack (10,355 km2) reads 'through': it crosses the box's north-east corner and leaves by
+  the east edge within 10 km. Cause known; the check is not reworded.
+- Check 3: passes (counts above; every crossing carries its direction and source in EDGE_INFLOW.csv).
+- Check 4 (audit of past edge-inflow inputs, `EDGE1_AUDIT.json`): of 35 grid points that got water in 25 prepared files, 9 were exits,
+  14 'through', 12 entries, 0 unknown. Exits got water in 7 storms: aug2018b (685 km2, peak 79.7 m3/s), aug2023 (404 km2, 45.6 m3/s),
+  sep2018b (483 and 20 km2, 28.1 and 0.8 m3/s), jul2023b (296 km2, 30.7 m3/s), jul2021 (45 km2, 1.8 m3/s), jun2020b (74 and 37 km2,
+  under 0.3 m3/s), aug2020b (18 km2, 0.04 m3/s). So the 13 Dec inflow test (docs/proto/inflow/RESULT.md, "not adopted") put water at
+  river exits in several storms; its conclusion is marked "to rerun with EDGE1". The HWM2010 inflow arm used the same function: its
+  inputs are checked with the fixed function before it is read. No rerun before the 24 Dec shadow runs.
+- Check 5: the Amendment 4 table (EDGE_INFLOW.csv) is regenerated with v3 (09:00Z), before the 24 Dec 12Z cycle. The edge-starved gauges
+  (basin share outside the box) are unchanged: 01096508, 01111500, 01162500.
+Live: the forecast and the shadow runs use no inflow, so nothing live changes.

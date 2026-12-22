@@ -7,6 +7,9 @@ Commands: `python proto/inflow_join.py`, then `python proto/inlets_eval.py --dir
 
 **Verdict: not adopted.** Nothing changes live.
 
+**22 Dec 2026: to rerun with EDGE1.** The edge-entry search counted some river exits as entries; in 7 storms water was put at an exit
+(docs/proto/inflow/PREREG_EDGE1.md, EDGE1_AUDIT.json). This verdict stands only until the test is rerun with the fixed function.
+
 | PROTOCOL v2 §5a condition (held-out 23, k = 1) | value | pass |
 |---|---|---|
 | 1. pooled site recall gain at 3 % >= +0.04 | 0.000 (98 sites; 0.235 both arms) | no |

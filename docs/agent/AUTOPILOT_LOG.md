@@ -431,3 +431,7 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 08:35Z: EDGE1 v2: check 1 passes (Merrimack east, Blackstone, Quinebaug, west-edge Ware / Chicopee are exits); check 2 fails (the
   north-edge Merrimack crosses the NE corner and leaves within 10 km). v3 adds 'through' (in and out within 10 km, still injected) and
   leaves the starting flowline out of the inside test; list and audit rerun.
+- 09:00Z: EDGE1 v3 result: District 11 exits / 10 entries / 11 through; check 1 passes except the 477 km2 west crossing ('through'),
+  check 2 fails as written (north-edge Merrimack is 'through', NE corner). Audit: 9 of 35 water-getting grid points of past inflow
+  inputs were exits, in 7 storms (aug2018b 685 km2, aug2023 404, sep2018b 483, jul2023b 296, ...). 13 Dec inflow verdict marked
+  "to rerun with EDGE1"; no rerun before the 24 Dec shadow runs. Amendment 4 table regenerated.

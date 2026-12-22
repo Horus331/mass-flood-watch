@@ -7,7 +7,7 @@ the list so it is never forgotten. Updated by the thread at least daily, with AU
 
 In progress (3):
 1. 24 Dec forward test: run it as pre-registered (shadow runs ahead of other Turing work from 22 Dec 12Z), then score.
-2. Is the model short of water? Evidence so far: small streams barely rise at gauges (DEPTH1, inflow ruled out there); HWM2010's
+2. Is the model short of water? Evidence so far: small streams barely rise at gauges (DEPTH1, inflow ruled out there; that inflow test is to rerun with EDGE1, it put water at river exits in 7 storms); HWM2010's
    1.2 m low bias came from runs with no river inflow, so it is not yet evidence (inflow arm, PREREG_HWM2010 amendment 1). Next:
    the HWM2010 inflow arm (running), VOL1 (rain volume vs routing), HAND v2. Only then re-tune soak-in with the other settings (CAL1).
    SGC2 step 0 (21 Dec): channel drawing is not the main cause (check 2 failed: Otter, Quinebaug and Quinsigamond stay dry with a
@@ -69,6 +69,7 @@ Waiting, in order:
 - MRMS_SRC1 (22 Dec, blocker for every storm before Oct 2020): IEM's MRMS archive is gone; the dynamical.org copy (same products, matches AWS to 0.01 mm) is staged per plan by mrms_stage.yml onto the mrms-cache branch and read by w9. Stage the held-out and CAL1 plans before they run; other run scripts (not run_inlets) still need the fetch step.
 - Added 22 Dec: (a) gauge skill thresholds: confirm Moriasi et al. (2015) and quote its exact NSE / PBIAS thresholds before any scorer uses them. (b) Validation with limited data: newspaper reports and town / DPW meeting minutes as a dated label tier below MassDOT / LSR, tier rules as SeeClickFix; nothing scored before a PREREG. (c) Impassable-road rubric: write down where the 30 cm closure depth comes from and compare with published depth-disruption curves (verified quotes only); no change to the live cut-off without a test.
 - Repo privacy (22 Dec): 12 older files under docs/ and proto/ still name advisors; scrub the names (keep the technical content) in one pass.
+- EDGE1 (22 Dec): box-edge entry search fixed (entry / through / exit from NLDI downstream). Rerun the 13 Dec inflow test and check the HWM2010 inflow inputs with it, after the 24 Dec shadow runs (docs/proto/inflow/PREREG_EDGE1.md).
 - FEED_RESIL1 (ops, not a model feature; 21 Dec): (1) done 21 Dec: proto/live_feeds.py http_get retries a 404 whose body says NoSuchBucket
   (the 16:02Z AWS bucket outage) instead of reading it as a missing file. (2) NWM fallback to the Google mirror (national-water-model)
   when AWS fails, like ECMWF. (3) Sentinel: radar failed + alerts empty must not lower the state ("radar blind"; hold or WATCH if the
@@ -105,7 +106,7 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
 ## Model
 - Frozen-ground backtest: done 12 Dec, not adopted (docs/proto/coldseason/RESULT.md). Frozen arm stays opt-in; needs 3 frozen storms
   with radar rain (2015 onward) and gauges to be judged.
-- River inflow at the box edge: done 13 Dec, not adopted (docs/proto/inflow/RESULT.md).
+- River inflow at the box edge: done 13 Dec, not adopted (docs/proto/inflow/RESULT.md); to rerun with EDGE1 (exits got water in 7 storms), after the 24 Dec shadow runs.
 - Model gaps, order set 13 Dec (Mo: "you decide what's priority"), all District 3, each with a held-out test written first:
   1. Culverts sized to the surveyed barrel (LF_BREACH_SIZED): docs/proto/culverts/PREREG_SIZED.md, runs cv1_* queued 13 Dec. Thread.
   2. Calibration across several storms (Mo asked 13 Dec why only Sept 2023): leave-one-storm-out or k-fold over the development storms,
