@@ -4,7 +4,7 @@ grid_entries (sim/colab/lf_inflow.py) used to count a crossing as an entry when 
 the largest outside (a_in >= a_out); NHDPlus area is flat along a reach, so exits tied and passed. build_inflows then kept a crossing
 when most of its NHDPlus basin lay outside the box, which drops most exits, but not an exit whose basin is mostly outside the box.
 For every prepared inflow file (docs/proto/inflow/prep*/ and docs/proto/*/prep*/ with grid entries) this asks NLDI where each injected
-point's river goes (downstream main stem, 5 km) and marks it entry / exit / unknown.
+point's river goes (downstream main stem, end of the first 10 km) and marks it entry / exit / unknown.
 
     python proto/edge_audit.py --out docs/proto/inflow/EDGE1_AUDIT.json
 """

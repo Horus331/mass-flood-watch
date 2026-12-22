@@ -425,3 +425,6 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 07:45Z: EDGE1, grid_entries ties (a_in == a_out) count river exits as entries (E1 Merrimack east edge is downstream of E2); direction fix
   (NLDI downstream main stem) and inflow-arm audit pre-registered (docs/proto/inflow/PREREG_EDGE1.md); edge_inflow.yml rerun with the audit.
   First EDGE_GAUGES: 3 edge-starved gauges (01096508, 01111500, 01162500).
+- 08:10Z: EDGE1 v1 failed its check 1 (only the Merrimack east crossing read as an exit; Blackstone, Quinebaug, west-edge Ware / Chicopee
+  read as entries): the start flowline can cross the edge. v2 tests the downstream end of the first 10 km; list and audit rerun.
+  VOL1: vol1s2p_runs 18 of 26 done on the dynamical rain, none failed; vol1s2r_runs2 39 done.

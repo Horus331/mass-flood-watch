@@ -326,20 +326,25 @@ def grid_entries(area, chan, gbox, gres, box, min_km2=10.0, band=10):
     return keep
 
 
-def flows_into_box(comid, box, tf, km=5, log=print):
-    """EDGE1: True if the river's downstream main stem from this NHDPlus comid (NLDI DM flowlines, first km) enters the box, False if
-    it stays outside (the crossing is an exit), None if NLDI does not answer.  The comid sits just outside the box edge."""
+def flows_into_box(comid, box, tf, km=10, log=print):
+    """EDGE1: True if the river, followed downstream from this NHDPlus comid (NLDI DM flowlines, km), ends up inside the box; False if
+    its downstream end stays outside (the crossing is an exit); None if NLDI does not answer.  The comid is the river just outside the
+    box edge.  The test looks at the downstream END of the path, not at any point of it, because the starting flowline itself can
+    cross the edge (22 Dec 2026, EDGE1 v2: testing any point classed the Blackstone and Quinebaug exits as entries)."""
     try: D = nldi(f'comid/{comid}/navigation/DM/flowlines', dict(distance=str(km)))
     except Exception as ex: log(f'  NLDI DM {comid}: {repr(ex)[:100]}'); return None
-    x0, y0, x1, y1 = box; pts = 0
+    lines = []
     for f in (D or {}).get('features', []):
         gm = f.get('geometry') or {}; parts = gm.get('coordinates') or []
         parts = parts if gm.get('type') == 'MultiLineString' else [parts]
-        for p in parts:
-            for xy in project(tf, p):
-                pts += 1
-                if x0 < xy[0] < x1 and y0 < xy[1] < y1: return True
-    return False if pts else None
+        xy = [pt for p in parts for pt in project(tf, p)]
+        if len(xy) >= 2: lines.append(xy)
+    if not lines: return None
+    starts = [l[0] for l in lines]
+    ends = [l[-1] for l in lines if not any(math.hypot(l[-1][0] - s_[0], l[-1][1] - s_[1]) < 5 for s_ in starts)]   # NHDPlus lines run downstream
+    end = ends[0] if ends else lines[-1][-1]
+    x0, y0, x1, y1 = box
+    return bool(x0 < end[0] < x1 and y0 < end[1] < y1)
 
 
 def comid_at(x, y, log=print):

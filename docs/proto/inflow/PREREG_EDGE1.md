@@ -25,3 +25,10 @@ outside (such as the Merrimack).
 4. The audit lists every past run that used LF_INFLOW_SCOPE=edge and whether any injected point was an exit. If yes, that inflow
    conclusion is marked "to rerun with EDGE1" in BACKLOG and in the short-of-water item. No rerun before the 24 Dec shadow runs.
 5. PREREG Amendment 4 (24 Dec test) stays descriptive; its table is regenerated with the fix before the 24 Dec 12Z cycle, with a note.
+
+## Result of the first version (22 Dec 08:10Z) and the fix (v2)
+v1 tested whether ANY point of the 5 km downstream path lay inside the box. Check 1 failed: only the Merrimack east-edge crossing came
+out an exit; the Blackstone (south edge), Quinebaug (south edge) and the west-edge Ware / Chicopee crossings came out entries. The
+starting NHDPlus flowline can itself cross the edge, so v1 read exits as entries. v2 tests the downstream END of the first 10 km
+(NHDPlus lines are digitised downstream). Checks 1-5 are unchanged and are run again on v2. v1's audit (3 exits among 35 injected
+points: aug2023, jul2021, jun2020b) is not used; the audit is rerun with v2.
