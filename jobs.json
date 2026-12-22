@@ -51852,6 +51852,53 @@
    "after": [
     "design_v3b_runs"
    ]
+  },
+  {
+   "id": "vol1s2f_relabel",
+   "kind": "relabel_plan",
+   "env": {
+    "PLAN": "proto/turing/plans/vol1s2_v1.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00"
+   },
+   "after": [
+    "vol1s2r_runs2",
+    "vol1s2p_runs"
+   ]
+  },
+  {
+   "id": "vol1s2f_segpd",
+   "kind": "segpd_dump",
+   "env": {
+    "PLAN": "proto/turing/plans/vol1s2_v1.json",
+    "SCORE_AUDIT": "1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "06:00:00"
+   },
+   "after": [
+    "vol1s2r_runs2",
+    "vol1s2p_runs"
+   ]
+  },
+  {
+   "id": "vol1s2f_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/vol1s2_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "vol1s2f_relabel",
+    "vol1s2f_segpd"
+   ]
   }
  ],
  "cancel": [
