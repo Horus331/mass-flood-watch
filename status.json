@@ -77670,7 +77670,7 @@
    "finished": "2026-12-22T05:13:23Z"
   },
   "vol1s2r_runs": {
-   "status": "running",
+   "status": "failed",
    "slurm_id": "2811397",
    "kind": "run_inlets",
    "env": {
@@ -77688,15 +77688,20 @@
    "at": "2026-12-22T04:12:38Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "FAILED",
     "tasks": 58,
     "done": 38,
-    "failed": 14,
+    "failed": 20,
     "elapsed": "00:38:03"
-   }
+   },
+   "finished": "2026-12-22T06:14:04Z",
+   "log_checked": true,
+   "why": [
+    "log: logs/vol1s2r_runs.txt"
+   ]
   },
   "vol1s2r_runs2": {
-   "status": "submitted",
+   "status": "running",
    "slurm_id": "2811952",
    "kind": "run_inlets",
    "env": {
@@ -77712,10 +77717,17 @@
    },
    "after": [],
    "at": "2026-12-22T05:43:42Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 15,
+    "done": 4,
+    "failed": 0,
+    "elapsed": "00:24:17"
+   }
   },
   "vol1s2r_relabel": {
-   "status": "submitted",
+   "status": "failed",
    "slurm_id": "2811953",
    "kind": "relabel_plan",
    "env": {
@@ -77730,10 +77742,19 @@
     "vol1s2r_runs2"
    ],
    "at": "2026-12-22T05:43:42Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "FAILED",
+    "tasks": 1,
+    "done": 0,
+    "failed": 1,
+    "elapsed": "00:00:00"
+   },
+   "finished": "2026-12-22T06:14:04Z",
+   "log_checked": true
   },
   "vol1s2r_segpd": {
-   "status": "submitted",
+   "status": "failed",
    "slurm_id": "2811954",
    "kind": "segpd_dump",
    "env": {
@@ -77749,10 +77770,19 @@
     "vol1s2r_runs2"
    ],
    "at": "2026-12-22T05:43:42Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "FAILED",
+    "tasks": 1,
+    "done": 0,
+    "failed": 1,
+    "elapsed": "00:00:00"
+   },
+   "finished": "2026-12-22T06:14:04Z",
+   "log_checked": true
   },
   "vol1s2r_collect": {
-   "status": "submitted",
+   "status": "failed",
    "slurm_id": "2811955",
    "kind": "collect_scores",
    "env": {
@@ -77768,9 +77798,39 @@
     "vol1s2r_segpd"
    ],
    "at": "2026-12-22T05:43:42Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "FAILED",
+    "tasks": 1,
+    "done": 0,
+    "failed": 1,
+    "elapsed": "00:00:00"
+   },
+   "finished": "2026-12-22T06:14:04Z",
+   "log_checked": true
+  },
+  "design_v3_runs": {
+   "status": "rejected",
+   "why": [
+    "a dependency failed or was rejected"
+   ],
+   "at": "2026-12-22T06:14:05Z"
+  },
+  "design_v3_collect": {
+   "status": "rejected",
+   "why": [
+    "a dependency failed or was rejected"
+   ],
+   "at": "2026-12-22T06:14:05Z"
+  },
+  "diag_vol1s2r_1": {
+   "status": "rejected",
+   "why": [
+    "env value of LOGS has characters outside [A-Za-z0-9_.,:=/@+%~-]"
+   ],
+   "at": "2026-12-22T06:14:05Z"
   }
  },
- "updated": "2026-12-22T05:43:42Z",
+ "updated": "2026-12-22T06:14:05Z",
  "paused": false
 }

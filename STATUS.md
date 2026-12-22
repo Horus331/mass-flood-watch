@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-22T05:43:42Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-22T06:14:05Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2100,8 +2100,11 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | vol1s2_collect | collect_scores | failed | 2810237 | 0 / 1 | 2026-12-22T01:41:17Z | 2026-12-22T03:42:17Z |  |
 | fcd3_forecast_d3_2026122200 | forecast_d3 | completed | 2810448 | 8 / 0 | 2026-12-22T02:11:25Z | 2026-12-22T04:43:02Z |  |
 | fcd3_forecast_d3_2026122200_post | forecast_d3 | completed | 2810449 | 8 / 0 | 2026-12-22T02:11:25Z | 2026-12-22T05:13:23Z |  |
-| vol1s2r_runs | run_inlets | running | 2811397 | 38 / 14 | 2026-12-22T04:12:38Z |  |  |
-| vol1s2r_runs2 | run_inlets | submitted | 2811952 |  /  | 2026-12-22T05:43:42Z |  |  |
-| vol1s2r_relabel | relabel_plan | submitted | 2811953 |  /  | 2026-12-22T05:43:42Z |  |  |
-| vol1s2r_segpd | segpd_dump | submitted | 2811954 |  /  | 2026-12-22T05:43:42Z |  |  |
-| vol1s2r_collect | collect_scores | submitted | 2811955 |  /  | 2026-12-22T05:43:42Z |  |  |
+| vol1s2r_runs | run_inlets | failed | 2811397 | 38 / 20 | 2026-12-22T04:12:38Z | 2026-12-22T06:14:04Z | log: logs/vol1s2r_runs.txt |
+| vol1s2r_runs2 | run_inlets | running | 2811952 | 4 / 0 | 2026-12-22T05:43:42Z |  |  |
+| vol1s2r_relabel | relabel_plan | failed | 2811953 | 0 / 1 | 2026-12-22T05:43:42Z | 2026-12-22T06:14:04Z |  |
+| vol1s2r_segpd | segpd_dump | failed | 2811954 | 0 / 1 | 2026-12-22T05:43:42Z | 2026-12-22T06:14:04Z |  |
+| vol1s2r_collect | collect_scores | failed | 2811955 | 0 / 1 | 2026-12-22T05:43:42Z | 2026-12-22T06:14:04Z |  |
+| design_v3_runs |  | rejected |  |  /  | 2026-12-22T06:14:05Z |  | a dependency failed or was rejected |
+| design_v3_collect |  | rejected |  |  /  | 2026-12-22T06:14:05Z |  | a dependency failed or was rejected |
+| diag_vol1s2r_1 |  | rejected |  |  /  | 2026-12-22T06:14:05Z |  | env value of LOGS has characters outside [A-Za-z0-9_.,:=/@+%~-] |
