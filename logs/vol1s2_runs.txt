@@ -1,0 +1,101 @@
+== inlets_2807188_0.out
+code 980c009ffaee76caf5a77f7fe63d708c75654bd6 in ~/scratch/lisflood/code_980c009ffaee76caf5a77f7fe63d708c75654bd6
+== task 0: vol2_ev20150531_a (ev20150531, A) box 192000,892000,212000,912000 hours 33
+BOX=192000,892000,212000,912000
+HOURS=33
+LF_CHAN_ENFORCE=1
+LF_CN_AMC=II
+LF_CN_SCALE=0.88
+LF_INFIL_MMH=2
+LF_LOSS=cn
+LF_NOTCH_FIX=1
+LF_PARITY=1
+LF_PHASE=1
+LF_QOUT=1
+LF_VOUT=1
+NAME=vol2_ev20150531_a
+RES=20
+RESULTS_ROOT=vol1s2_v1
+STORM=ev20150531
+CPU build ~/scratch/lisflood/build_cpu/lisflood
+15:49:29 sink probe: {'volume_ratio': 1.0, 'west_minus_east_m': 0.0505, 'expect_west_m': 0.06, 'mass_last': '600.000      5.0000     5.0000     120         640000.0000   44800.0000  0.000       0.000      0.000             0.0000       0.0000  -19200.0000'}
+{'volume_ratio': 1.0, 'west_minus_east_m': 0.0505, 'expect_west_m': 0.06, 'mass_last': '600.000      5.0000     5.0000     120         640000.0000   44800.0000  0.000       0.000      0.000             0.0000       0.0000  -19200.0000'}
+[2026-12-21T23:48:54.007] error: *** JOB 2807193 ON compute-3-01 CANCELLED AT 2026-12-21T23:48:54 DUE TO TIME LIMIT ***
+== inlets_2807188_1.out
+Updating files: 100% (54116/54116), done.
+HEAD is now at 980c009ffa VOL1 step 1 scored: only arm C (Ia 0.05, no 2 mm/h) passes; step 2 plan (A and C on 58 open runs) + descriptive measure written first
+code 980c009ffaee76caf5a77f7fe63d708c75654bd6 in ~/scratch/lisflood/code_980c009ffaee76caf5a77f7fe63d708c75654bd6
+== task 1: vol2_ev20150531_c (ev20150531, C) box 192000,892000,212000,912000 hours 33
+BOX=192000,892000,212000,912000
+HOURS=33
+LF_CHAN_ENFORCE=1
+LF_CN_AMC=II
+LF_CN_IA=0.05
+LF_CN_SCALE=0.88
+LF_INFIL_MMH=0
+LF_LOSS=cn
+LF_NOTCH_FIX=1
+LF_PARITY=1
+LF_PHASE=1
+LF_QOUT=1
+LF_VOUT=1
+NAME=vol2_ev20150531_c
+RES=20
+RESULTS_ROOT=vol1s2_v1
+STORM=ev20150531
+CPU build ~/scratch/lisflood/build_cpu/lisflood
+15:49:29 sink probe: {'volume_ratio': 1.0, 'west_minus_east_m': 0.0505, 'expect_west_m': 0.06, 'mass_last': '600.000      5.0000     5.0000     120         640000.0000   44800.0000  0.000       0.000      0.000             0.0000       0.0000  -19200.0000'}
+{'volume_ratio': 1.0, 'west_minus_east_m': 0.0505, 'expect_west_m': 0.06, 'mass_last': '600.000      5.0000     5.0000     120         640000.0000   44800.0000  0.000       0.000      0.000             0.0000       0.0000  -19200.0000'}
+[2026-12-21T23:48:54.009] error: *** JOB 2807194 ON compute-3-02 CANCELLED AT 2026-12-21T23:48:54 DUE TO TIME LIMIT ***
+== inlets_2807188_10.out
+00:55:14   no MRMS 2017-08-22 17:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-22 17:00:00+00:00: tried ['IEM Gaug
+00:56:01   no MRMS 2017-08-22 18:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-22 18:00:00+00:00: tried ['IEM Gaug
+00:56:47   no MRMS 2017-08-22 19:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-22 19:00:00+00:00: tried ['IEM Gaug
+00:57:34   no MRMS 2017-08-22 20:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-22 20:00:00+00:00: tried ['IEM Gaug
+00:58:20   no MRMS 2017-08-22 21:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-22 21:00:00+00:00: tried ['IEM Gaug
+00:59:06   no MRMS 2017-08-22 22:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-22 22:00:00+00:00: tried ['IEM Gaug
+00:59:53   no MRMS 2017-08-22 23:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-22 23:00:00+00:00: tried ['IEM Gaug
+01:00:39   no MRMS 2017-08-23 00:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-23 00:00:00+00:00: tried ['IEM Gaug
+01:01:26   no MRMS 2017-08-23 01:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-23 01:00:00+00:00: tried ['IEM Gaug
+01:02:12   no MRMS 2017-08-23 02:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-23 02:00:00+00:00: tried ['IEM Gaug
+01:02:59   no MRMS 2017-08-23 03:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-23 03:00:00+00:00: tried ['IEM Gaug
+01:03:45   no MRMS 2017-08-23 04:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-23 04:00:00+00:00: tried ['IEM Gaug
+01:04:32   no MRMS 2017-08-23 05:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-23 05:00:00+00:00: tried ['IEM Gaug
+01:05:18   no MRMS 2017-08-23 06:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-23 06:00:00+00:00: tried ['IEM Gaug
+01:06:04   no MRMS 2017-08-23 07:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-23 07:00:00+00:00: tried ['IEM Gaug
+01:06:51   no MRMS 2017-08-23 08:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-23 08:00:00+00:00: tried ['IEM Gaug
+01:07:37   no MRMS 2017-08-23 09:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-23 09:00:00+00:00: tried ['IEM Gaug
+01:08:24   no MRMS 2017-08-23 10:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-23 10:00:00+00:00: tried ['IEM Gaug
+01:09:10   no MRMS 2017-08-23 11:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-23 11:00:00+00:00: tried ['IEM Gaug
+01:09:57   no MRMS 2017-08-23 12:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-23 12:00:00+00:00: tried ['IEM Gaug
+01:10:43   no MRMS 2017-08-23 13:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-23 13:00:00+00:00: tried ['IEM Gaug
+01:10:43 LF_PHASE: 0.0% of the precipitation frozen (max 0.0 mm water as snow), min 2 m temperature None C; 0 of 0 wet hours without a temperature (kept as rain)
+01:10:43 rain: max 0 mm, mean 0 mm over 48 h; missing ['2017-08-21T14:00Z', '2017-08-21T15:00Z', '2017-08-21T16:00Z', '2017-08-21T17:00Z', '2017-08-21T18:00Z', '2017-08-21T19:00Z', '2017-08-21T20:00Z', '2017-08-21T21:00Z', '2017-08-21T22:00Z', '2017-08-21T23:00Z', '2017-08-22T00:00Z', '2017-08-22T01
+no rain data at all; refusing to run a dry storm
+FAILED: w9
+== inlets_2807188_11.out
+00:54:43   no MRMS 2017-08-22 17:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-22 17:00:00+00:00: tried ['IEM Gaug
+00:55:29   no MRMS 2017-08-22 18:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-22 18:00:00+00:00: tried ['IEM Gaug
+00:56:16   no MRMS 2017-08-22 19:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-22 19:00:00+00:00: tried ['IEM Gaug
+00:57:02   no MRMS 2017-08-22 20:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-22 20:00:00+00:00: tried ['IEM Gaug
+00:57:48   no MRMS 2017-08-22 21:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-22 21:00:00+00:00: tried ['IEM Gaug
+00:58:35   no MRMS 2017-08-22 22:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-22 22:00:00+00:00: tried ['IEM Gaug
+00:59:21   no MRMS 2017-08-22 23:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-22 23:00:00+00:00: tried ['IEM Gaug
+01:00:08   no MRMS 2017-08-23 00:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-23 00:00:00+00:00: tried ['IEM Gaug
+01:00:54   no MRMS 2017-08-23 01:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-23 01:00:00+00:00: tried ['IEM Gaug
+01:01:41   no MRMS 2017-08-23 02:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-23 02:00:00+00:00: tried ['IEM Gaug
+01:02:27   no MRMS 2017-08-23 03:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-23 03:00:00+00:00: tried ['IEM Gaug
+01:03:14   no MRMS 2017-08-23 04:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-23 04:00:00+00:00: tried ['IEM Gaug
+01:04:00   no MRMS 2017-08-23 05:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-23 05:00:00+00:00: tried ['IEM Gaug
+01:04:46   no MRMS 2017-08-23 06:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-23 06:00:00+00:00: tried ['IEM Gaug
+01:05:33   no MRMS 2017-08-23 07:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-23 07:00:00+00:00: tried ['IEM Gaug
+01:06:19   no MRMS 2017-08-23 08:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-23 08:00:00+00:00: tried ['IEM Gaug
+01:07:06   no MRMS 2017-08-23 09:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-23 09:00:00+00:00: tried ['IEM Gaug
+01:07:52   no MRMS 2017-08-23 10:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-23 10:00:00+00:00: tried ['IEM Gaug
+01:08:39   no MRMS 2017-08-23 11:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-23 11:00:00+00:00: tried ['IEM Gaug
+01:09:25   no MRMS 2017-08-23 12:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-23 12:00:00+00:00: tried ['IEM Gaug
+01:10:12   no MRMS 2017-08-23 13:00:00+00:00 RuntimeError("no MRMS hourly QPE for 2017-08-23 13:00:00+00:00: tried ['IEM Gaug
+01:10:12 LF_PHASE: 0.0% of the precipitation frozen (max 0.0 mm water as snow), min 2 m temperature None C; 0 of 0 wet hours without a temperature (kept as rain)
+01:10:12 rain: max 0 mm, mean 0 mm over 48 h; missing ['2017-08-21T14:00Z', '2017-08-21T15:00Z', '2017-08-21T16:00Z', '2017-08-21T17:00Z', '2017-08-21T18:00Z', '2017-08-21T19:00Z', '2017-08-21T20:00Z', '2017-08-21T21:00Z', '2017-08-21T22:00Z', '2017-08-21T23:00Z', '2017-08-22T00:00Z', '2017-08-22T01
+no rain data at all; refusing to run a dry storm
+FAILED: w9

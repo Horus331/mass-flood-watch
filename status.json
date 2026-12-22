@@ -76328,7 +76328,7 @@
    "finished": "2026-12-21T10:38:00Z"
   },
   "vol1s2_runs": {
-   "status": "running",
+   "status": "failed",
    "slurm_id": "2807188",
    "kind": "run_inlets",
    "env": {
@@ -76345,12 +76345,17 @@
    "at": "2026-12-21T15:48:08Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "FAILED",
     "tasks": 58,
-    "done": 35,
+    "done": 38,
     "failed": 20,
     "elapsed": "08:00:27"
-   }
+   },
+   "finished": "2026-12-22T03:42:17Z",
+   "log_checked": true,
+   "why": [
+    "log: logs/vol1s2_runs.txt"
+   ]
   },
   "fcd3_forecast_d3_2026122112": {
    "status": "completed",
@@ -76468,7 +76473,7 @@
    "finished": "2026-12-21T14:48:02Z"
   },
   "vol1s2_runs2": {
-   "status": "pending",
+   "status": "failed",
    "slurm_id": "2810234",
    "kind": "run_inlets",
    "env": {
@@ -76487,12 +76492,14 @@
    "at": "2026-12-22T01:41:17Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "FAILED",
     "tasks": 1,
     "done": 0,
-    "failed": 0,
+    "failed": 1,
     "elapsed": "00:00:00"
-   }
+   },
+   "finished": "2026-12-22T03:42:17Z",
+   "log_checked": true
   },
   "dc1_runs": {
    "status": "completed",
@@ -77515,7 +77522,7 @@
    "finished": "2026-12-21T21:50:39Z"
   },
   "vol1s2_relabel": {
-   "status": "pending",
+   "status": "failed",
    "slurm_id": "2810235",
    "kind": "relabel_plan",
    "env": {
@@ -77532,15 +77539,17 @@
    "at": "2026-12-22T01:41:17Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "FAILED",
     "tasks": 1,
     "done": 0,
-    "failed": 0,
+    "failed": 1,
     "elapsed": "00:00:00"
-   }
+   },
+   "finished": "2026-12-22T03:42:17Z",
+   "log_checked": true
   },
   "vol1s2_segpd": {
-   "status": "pending",
+   "status": "failed",
    "slurm_id": "2810236",
    "kind": "segpd_dump",
    "env": {
@@ -77558,15 +77567,17 @@
    "at": "2026-12-22T01:41:17Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "FAILED",
     "tasks": 1,
     "done": 0,
-    "failed": 0,
+    "failed": 1,
     "elapsed": "00:00:00"
-   }
+   },
+   "finished": "2026-12-22T03:42:17Z",
+   "log_checked": true
   },
   "vol1s2_collect": {
-   "status": "pending",
+   "status": "failed",
    "slurm_id": "2810237",
    "kind": "collect_scores",
    "env": {
@@ -77584,12 +77595,14 @@
    "at": "2026-12-22T01:41:17Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "FAILED",
     "tasks": 1,
     "done": 0,
-    "failed": 0,
+    "failed": 1,
     "elapsed": "00:00:00"
-   }
+   },
+   "finished": "2026-12-22T03:42:17Z",
+   "log_checked": true
   },
   "fcd3_forecast_d3_2026122200": {
    "status": "running",
@@ -77616,14 +77629,14 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 7,
-    "done": 3,
+    "tasks": 8,
+    "done": 4,
     "failed": 0,
-    "elapsed": "00:44:32"
+    "elapsed": "00:51:54"
    }
   },
   "fcd3_forecast_d3_2026122200_post": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2810449",
    "kind": "forecast_d3",
    "env": {
@@ -77647,14 +77660,14 @@
    "at": "2026-12-22T02:11:25Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
-    "tasks": 1,
-    "done": 0,
+    "state": "RUNNING",
+    "tasks": 5,
+    "done": 2,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:22:13"
    }
   }
  },
- "updated": "2026-12-22T03:11:59Z",
+ "updated": "2026-12-22T03:42:17Z",
  "paused": false
 }
