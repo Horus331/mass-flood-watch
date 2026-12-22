@@ -5,7 +5,7 @@ w9 reads hourly MRMS rain from AWS (noaa-mrms-pds, from 2020-10-14) and, before 
 (GaugeCorr_QPE_01H, then RadarOnly). Since about 21 Dec 2026 the mtarchive MRMS paths answer HTTP 403 and its index lists only 2026/
 (probe.yml run on GitHub Actions, 22 Dec ~06:30Z). IEM announced the scale-back of its raw MRMS archive (news of 24 Sep 2025 and 9 Aug
 2026; "a rolling 30 day cache" kept). So every storm before 2020-10-14 lost its rain: VOL1 step 2 failed on all 14 such storms
-(28 tasks; 20 failed, 8 finished before the files went), and the held-out and dev storms before Oct 2020 cannot be rerun as they are.
+(28 tasks: indices 0-19 failed in vol1s2_runs; 94-101 are in the second array and will fail the same way), and the held-out and dev storms before Oct 2020 cannot be rerun as they are.
 
 ## Replacement
 dynamical.org keeps the NOAA MRMS hourly analysis as a public Zarr store (CC BY 4.0, no account; also on the AWS Open Data registry as
@@ -18,8 +18,9 @@ before", on the 0.01 deg grid, stored as the mean rate over the previous hour. T
 ## Checks (written before the first staged run)
 1. Same data: on post-2020 hours the copy matches the AWS Pass2 grib it was made from (mean absolute difference under 0.05 mm per
    cell, same time label: the +-1 h labels match worse). Pre-2020 GaugeCorr cannot be compared with IEM any more; instead:
-2. Same storms: for the VOL1 step 2 storms whose arm-A run finished on IEM GaugeCorr before the files went, the rerun's rain totals
-   (flood_meta) agree with the IEM run within 2 % (box mean and max).
+2. Same storms: each rerun's arm-A rain (flood_meta `inputs.phase.precip_total_mm_cellsum`, `rain_total_max_mm`, `rain_total_mean_mm`)
+   agrees within 2 % with the earlier open-storm run of the same storm, window and box that read IEM GaugeCorr (base_v1 or a3_v1,
+   whichever the VOL1 step 2 task was built from).
 3. No hour that the IEM runs had is missing in the copy (stage report lists missing hours; any missing hour is named).
 VOL1 step 2: all 28 tasks of the 14 storms before Oct 2020 are rerun on the copy (both arms, so each A-C pair has the same rain);
-the 8 that finished on IEM are kept only for check 2.
+none of them had finished on IEM.
