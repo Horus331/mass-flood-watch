@@ -77883,8 +77883,8 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 62,
-    "done": 51,
+    "tasks": 77,
+    "done": 66,
     "failed": 0,
     "elapsed": "00:39:44"
    }
@@ -77979,7 +77979,7 @@
    }
   },
   "vol1s2f_relabel": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2812522",
    "kind": "relabel_plan",
    "env": {
@@ -77996,15 +77996,16 @@
    "at": "2026-12-22T08:45:15Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:16:31"
-   }
+    "elapsed": "00:35:56"
+   },
+   "finished": "2026-12-22T10:46:18Z"
   },
   "vol1s2f_segpd": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2812523",
    "kind": "segpd_dump",
    "env": {
@@ -78022,15 +78023,16 @@
    "at": "2026-12-22T08:45:15Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:05:44"
+   },
+   "finished": "2026-12-22T10:46:18Z"
   },
   "vol1s2f_collect": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2812524",
    "kind": "collect_scores",
    "env": {
@@ -78048,14 +78050,15 @@
    "at": "2026-12-22T08:45:15Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:00:16"
+   },
+   "finished": "2026-12-22T10:46:18Z"
   }
  },
- "updated": "2026-12-22T10:15:57Z",
+ "updated": "2026-12-22T10:46:19Z",
  "paused": false
 }
