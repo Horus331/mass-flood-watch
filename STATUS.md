@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-22T04:43:02Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-22T05:13:24Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2099,6 +2099,6 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | vol1s2_segpd | segpd_dump | failed | 2810236 | 0 / 1 | 2026-12-22T01:41:17Z | 2026-12-22T03:42:17Z |  |
 | vol1s2_collect | collect_scores | failed | 2810237 | 0 / 1 | 2026-12-22T01:41:17Z | 2026-12-22T03:42:17Z |  |
 | fcd3_forecast_d3_2026122200 | forecast_d3 | completed | 2810448 | 8 / 0 | 2026-12-22T02:11:25Z | 2026-12-22T04:43:02Z |  |
-| fcd3_forecast_d3_2026122200_post | forecast_d3 | running | 2810449 | 7 / 0 | 2026-12-22T02:11:25Z |  |  |
-| vol1s2r_runs | run_inlets | running | 2811397 | 0 / 2 | 2026-12-22T04:12:38Z |  |  |
-| vol1s2r_runs2 | run_inlets | deferred |  |  /  | 2026-12-22T04:43:02Z |  | long: 56 tasks queued, 58 more would pass 90: waiting |
+| fcd3_forecast_d3_2026122200_post | forecast_d3 | completed | 2810449 | 8 / 0 | 2026-12-22T02:11:25Z | 2026-12-22T05:13:23Z |  |
+| vol1s2r_runs | run_inlets | running | 2811397 | 0 / 4 | 2026-12-22T04:12:38Z |  |  |
+| vol1s2r_runs2 | run_inlets | deferred |  |  /  | 2026-12-22T05:13:24Z |  | long: 54 tasks queued, 58 more would pass 90: waiting |
