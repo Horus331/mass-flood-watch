@@ -40,8 +40,8 @@ jobs:
           cp mrms_npz/stage_report.json $D/stage_${N}.json; [ -f verify.json ] && cp verify.json $D/verify_aws.json
           git add $D; git commit -qm "MRMS_SRC1: stage report for $N" || true
           for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep $((RANDOM % 20 + 5)); done
-          W=$(mktemp -d)
-          if git ls-remote --exit-code origin mrms-cache >/dev/null; then git fetch -q origin mrms-cache && git worktree add -q $W FETCH_HEAD;
-          else git worktree add -q --detach $W && (cd $W && git checkout -q --orphan tmp && git rm -rq . ); fi
-          cp mrms_npz/*.npz $W/; cd $W; git add -A *.npz; git commit -qm "MRMS_SRC1: staged hours for $N" || { echo "no change"; exit 0; }
-          git push -q origin HEAD:mrms-cache
+          H=$(git config --get http.https://github.com/.extraheader); U=https://github.com/${{ github.repository }}
+          W=$(mktemp -d); cd $W; git init -q; git config user.name 'github-actions'; git config user.email 'actions@github.com'
+          if git -c http.https://github.com/.extraheader="$H" fetch -q $U mrms-cache 2>/dev/null; then git checkout -q -b mrms-cache FETCH_HEAD; else git checkout -q -b mrms-cache; fi
+          cp $GITHUB_WORKSPACE/mrms_npz/*.npz .; git add -A; git commit -qm "MRMS_SRC1: staged hours for $N" || { echo "no change"; exit 0; }
+          git -c http.https://github.com/.extraheader="$H" push -q $U HEAD:mrms-cache
