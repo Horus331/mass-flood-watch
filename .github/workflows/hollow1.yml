@@ -1,0 +1,22 @@
+name: HOLLOW1 - roads in deep closed hollows (reads only; run by hand)
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  hollow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy scipy pyproj scikit-image matplotlib huggingface_hub
+      - run: python -u proto/hollow1.py selftest
+      - name: run
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python -u proto/hollow1.py run --out docs/proto/hollow
+      - name: commit
+        run: |
+          git config user.name 'github-actions'; git config user.email 'actions@github.com'
+          git add docs/proto/hollow/HOLLOW1.json docs/proto/hollow/HOLLOW1.csv; [ -f docs/proto/hollow/HOLLOW1.png ] && git add docs/proto/hollow/HOLLOW1.png
+          git commit -qm "HOLLOW1: roads in deep closed hollows (read-only count)" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep $((RANDOM % 20 + 5)); done
