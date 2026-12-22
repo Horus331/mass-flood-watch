@@ -112,30 +112,37 @@ reservoir cells) is live in the forecast and the District shadow runs (docs/prot
 on the 21 Dec 12Z member it removes the Ash Street, Clinton false closure and changes nothing else). So the shadow runs of the 24 Dec
 test run with it; the known-artifact fallback for Ash Street is no longer needed. Scoring rules and the frozen lists do not change.
 
-## Amendment 3 (22 Dec 2026, ~04:15Z; the newest HRRR cycle read is 22 Dec 00Z, which reaches 24 Dec 00Z; none covers the storm)
+## Amendment 3 (22 Dec 2026, committed 03:50Z, revised 03:55Z; the newest HRRR cycle read is 22 Dec 00Z, which reaches 24 Dec 00Z; none covers the storm)
 
 From the autopilot hand-offs of 22 Dec 02:45Z and 03:45Z, checked by the thread. It fixes how item 18's numerator is computed; no
 scoring rule, list, setting or threshold changes. Written before the 22 Dec 06Z HRRR cycle (the first to reach the Flood Watch onset) is read.
 
 20. Item 18 could not run as written: the outlook holds only ECMWF exceedance probabilities (P(24 h >= 25 mm), P(24 h >= 50 mm), the
-    open-data 'ep' file), not a 75th percentile. From now on the numerator is computed by `proto/prospective_upper.py ec75` from the
-    ensemble members themselves (open-data 'ef' files, total precipitation, 50 perturbed members, plus the control if present):
+    open-data 'ep' file), not an amount. From now on the numerator is computed by `proto/prospective_upper.py ec75` from the ensemble
+    members (open-data 'ef' files, total precipitation; the control is not in those files, so 50 perturbed members):
     - windows: the 24 h windows, 12 h apart, that overlap the local day 24 Dec (America/New_York) by 12 h or more, the same rule the
       outlook uses (for a 12Z run: 24 Dec 00Z-25 Dec 00Z and 24 Dec 12Z-25 Dec 12Z);
-    - per grid point and window: the 75th percentile across members of the 24 h total; per town: the largest value over its points and
-      the windows; the numerator is the largest town value ("ECMWF ensemble 75th-percentile town maximum for 24 Dec");
+    - per member and window: each town's value is the largest 24 h total over its grid points; the member's District maximum is the
+      largest town value (like m0's District 24 h maximum); q75 = 75th percentile across members (numpy linear); the larger window wins;
     - ECMWF run: the newest 00Z or 12Z run whose 'ef' files for those steps are posted when the issue cycle is read (Google Cloud
-      mirror first, then AWS), recorded with the result. Fewer than 40 members readable: the arm is not run.
+      mirror first, then AWS), recorded with the result. Fewer than 40 members readable, or no such run: the arm is not run, and that is
+      recorded. No value is chosen after the fact.
     - denominator: m0's District 24 h maximum = the issue cycle gate's District `max24h_mm` (HRRR, running 24 h maximum over its horizon).
-    - s = numerator / denominator, rounded to 0.05, held between 1.0 and 2.0 (`proto/prospective_upper.py scale`). Operations note 20
+    - s = q75 / denominator, rounded to 0.05, held between 1.0 and 2.0 (`proto/prospective_upper.py scale`), the unrounded ratio recorded.
+      If s is 1.0 after rounding the arm is not run (it would repeat m0): recorded as "not run: s = 1.0 (raw x.xx)". Operations note 20
       stands: s scales the HRRR forecast hours only, not the 12 observed spin-up hours.
     The arm stays descriptive only, after the 8 main members, unscored, never pooled.
+    Revision note: the first version committed at 03:50Z took a per-grid-point 75th percentile, then the largest town. It was replaced
+    at 03:55Z, before any HRRR cycle covering the storm was read, by the per-member District maximum above, which matches the
+    denominator (one District maximum per forecast). Both values of the dry pull are kept in `upper_dry/`.
 
-Checks (written here; the dry pull below ran at ~04:05Z on an ECMWF run that is not the issue-cycle run, and read no HRRR):
-- (a) selftest passes: windows for 12Z and 00Z runs, the 75th percentile on a hand-made ensemble, rounding and the 1.0-2.0 hold;
-- (b) a dry pull reads at least 40 members at every step and gives a finite town maximum;
-- (c) s lands in [1.0, 2.0] on the dry pull, and a small denominator is held to 2.0.
+Checks (written in this amendment; the dry pulls ran on an ECMWF run that is not the issue-cycle run and read no HRRR):
+- (a) selftest passes: windows for 12Z and 00Z runs, q75 and the per-point version on a hand-made ensemble, rounding, the 1.0-2.0 hold;
+- (b) a pull reads at least 40 members at every step and gives a finite q75; cross-check against the 'ep' file: where the outlook says
+      P(50 mm+) is 100% in some town for 24 Dec, at least half the members' District maxima are 50 mm or more;
+- (c) s lands in [1.0, 2.0]; a small denominator is held to 2.0; s = 1.0 gives "not run".
 
-Dry pull result (`upper_dry/`): ECMWF 21 Dec 12Z, 50 members at steps 60/72/84/96 from the Google mirror; 75th-percentile town maximum
-97.6 mm (Dudley, 24 Dec 12Z-25 Dec 12Z window), median town 83.9 mm. Against a stand-in denominator (the outlook's NBM 22 Dec 01Z
-24 h maximum, 84.1 mm; not m0, used only to exercise the code) s = 1.15; against 30 mm, s = 2.0 (held). Checks (a)-(c) pass.
+Dry pull result (`upper_dry/`): ECMWF 21 Dec 12Z, 50 members at steps 60/72/84/96 from the Google mirror. q75 = 105.3 mm (window 24 Dec
+12Z-25 Dec 12Z; most common top town Dudley); member median 85.6 mm; all 50 members reach 50 mm (the outlook's 'ep' says P(50 mm+) =
+100%), so (b) passes. First version: 97.6 mm. Against a stand-in denominator (the outlook's NBM 22 Dec 01Z 24 h maximum, 84.1 mm; not
+m0, used only to exercise the code) s = 1.25 (raw 1.252); against 30 mm, 2.0 (held); against 110 mm, 1.0 -> "not run". Checks (a)-(c) pass.

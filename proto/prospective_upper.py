@@ -61,8 +61,26 @@ def tp_members(run, step, mirrors=None, log=OL.log):
     raise RuntimeError('; '.join(errs))
 
 
+def q75_from(fields, wins, P):
+    """Amendment 3 (rev.): per member and window the District maximum of the town values (town = max over its points) of the 24 h
+    total; q75 = 75th percentile across members, per window; the larger window wins. Also the member medians and the share of members
+    whose District maximum reaches 50 mm (cross-check against the 'ep' file)."""
+    best = None
+    for a, b in wins:
+        mem = sorted(set(fields[b]) & (set(fields[a]) if a else set(fields[b])))
+        dmax, town = [], []
+        for k in mem:
+            tot = np.clip(np.nan_to_num((fields[b][k] - (fields[a][k] if a else 0.0)) * 1000.0, nan=0.0), 0, None)
+            tv = P.town_max(tot); j = int(np.argmax(tv)); dmax.append(float(tv[j])); town.append(P.names[j])
+        dmax = np.array(dmax); q = float(np.percentile(dmax, 75))
+        rec = dict(window=(a, b), q75=q, median=float(np.median(dmax)), share_ge50=float(np.mean(dmax >= 50.0)), members=len(mem),
+                   top_town=max(set(town), key=town.count), member_dmax=[round(x, 1) for x in dmax])
+        if best is None or q > best['q75']: best = rec
+    return best
+
+
 def ec75_from(fields, wins, P):
-    """fields {step: {member: tp m}} -> per-town 75th percentile (mm), max over points and windows."""
+    """First version (committed 22 Dec 03:50Z, replaced 03:55Z): per-point 75th percentile across members, max over points, towns, windows."""
     T = np.full(len(P.town_pts), -1.0); W = [None] * len(P.town_pts)
     for a, b in wins:
         mem = sorted(set(fields[b]) & (set(fields[a]) if a else set(fields[b])))
@@ -80,15 +98,16 @@ def cmd_ec75(a):
     OL.log('run', run, 'windows', wins, 'steps', steps)
     F, P = {}, None
     for s in steps: F[s], P = tp_members(run, s)
-    T, W, n = ec75_from(F, wins, P); j = int(np.argmax(T))
-    out = dict(run=run.strftime('%Y-%m-%dT%HZ'), day=a.day, member_count=n, windows=[[OL.iso(run + dt.timedelta(hours=x)), OL.iso(run + dt.timedelta(hours=y))] for x, y in wins],
-               town_max_mm=round(float(T[j]), 1), town=P.names[j], town_window=[OL.iso(run + dt.timedelta(hours=h)) for h in W[j]],
-               district_median_town_mm=round(float(np.median(T)), 1),
-               towns={P.names[i]: round(float(T[i]), 1) for i in np.argsort(-T)},
-               method='ECMWF IFS ensemble open data (ef, tp); per point 75th percentile across members of each 24 h total; town = max over its '
-                      'points and the windows overlapping the local day by >= 12 h (proto/prospective_upper.py, PREREG Amendment 3)')
+    Q = q75_from(F, wins, P); T, W, n = ec75_from(F, wins, P); j = int(np.argmax(T))
+    out = dict(run=run.strftime('%Y-%m-%dT%HZ'), day=a.day, member_count=Q['members'], windows=[[OL.iso(run + dt.timedelta(hours=x)), OL.iso(run + dt.timedelta(hours=y))] for x, y in wins],
+               town_max_mm=round(Q['q75'], 1), town=Q['top_town'], town_window=[OL.iso(run + dt.timedelta(hours=h)) for h in Q['window']],
+               member_median_mm=round(Q['median'], 1), share_members_ge50=round(Q['share_ge50'], 3), member_district_max_mm=Q['member_dmax'],
+               first_version=dict(town_max_mm=round(float(T[j]), 1), town=P.names[j], note='per-point 75th percentile, max over towns (replaced 03:55Z, Amendment 3 rev.)'),
+               method='ECMWF IFS ensemble open data (ef, tp): per member and 24 h window, the District maximum of town values (max over each '
+                      'town\'s points); 75th percentile across members per window; the larger of the windows overlapping the local day by >= 12 h '
+                      '(proto/prospective_upper.py, PREREG Amendment 3 rev.)')
     json.dump(out, open(a.out, 'w'), indent=1)
-    print(json.dumps({k: out[k] for k in ('run', 'day', 'member_count', 'town_max_mm', 'town', 'town_window', 'district_median_town_mm')}))
+    print(json.dumps({k: out[k] for k in ('run', 'day', 'member_count', 'town_max_mm', 'town', 'town_window', 'member_median_mm', 'share_members_ge50', 'first_version')}))
 
 
 def scale(ec_mm, denom_mm):
@@ -105,7 +124,8 @@ def cmd_scale(a):
         den, lab = float(d['max24h_mm']), f"gate district max24h_mm, HRRR {G.get('issued') or G.get('init')}"
     else: den, lab = float(a.denom_mm), a.denom_label or 'given'
     s, raw = scale(E['town_max_mm'], den)
-    out = dict(s=s, raw_ratio=raw, numerator=dict(ec75_town_max_mm=E['town_max_mm'], town=E['town'], run=E['run'], day=E['day']),
+    run_arm = s > 1.0   # Amendment 3 rev.: s = 1.0 after rounding repeats m0, so the arm is not run (recorded with the raw ratio)
+    out = dict(s=s, raw_ratio=raw, run_arm=run_arm, note=None if run_arm else 'not run: s = 1.0 (raw %s)' % raw, numerator=dict(ec75_town_max_mm=E['town_max_mm'], town=E['town'], run=E['run'], day=E['day']),
                denominator=dict(mm=den, source=lab), held_to=[S_MIN, S_MAX], step=S_STEP)
     json.dump(out, open(a.out, 'w'), indent=1); print(json.dumps(out))
 
@@ -124,6 +144,9 @@ def selftest():
          48: {k: np.zeros(3) for k in mem}, 72: {k: np.array([0.01, 0.01, 0.01]) * (k + 1) for k in mem}}
     T, W, n = ec75_from(F, [(36, 60), (48, 72)], FakeP())
     # point 1 window (36,60): members 20,40,60,80 mm -> p75 65; point 2: 30..120 -> 97.5
+    Q = q75_from(F, [(36, 60), (48, 72)], FakeP())
+    # window (36,60): District max per member = point 2 = 30,60,90,120 -> q75 97.5; window (48,72): 10..40 -> 32.5
+    assert Q['window'] == (36, 60) and abs(Q['q75'] - 97.5) < 1e-6 and Q['members'] == 4 and abs(Q['share_ge50'] - 0.75) < 1e-9, Q
     assert n == 4 and abs(T[0] - 65.0) < 1e-6 and abs(T[1] - 97.5) < 1e-6 and W[1] == (36, 60), (T, W)
     print('selftest ok')
 
