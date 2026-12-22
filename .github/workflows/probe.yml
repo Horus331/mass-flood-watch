@@ -4,6 +4,13 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
+      - name: IEM mtarchive MRMS (pre-Oct-2020 storms; VOL1 step 2 re-run, 22 Dec 2026)
+        continue-on-error: true
+        run: |
+          for u in "https://mtarchive.geol.iastate.edu/2015/05/31/mrms/ncep/GaugeCorr_QPE_01H/GaugeCorr_QPE_01H_00.00_20150531-200000.grib2.gz" \
+                   "https://mtarchive.geol.iastate.edu/2017/08/22/mrms/ncep/GaugeCorr_QPE_01H/GaugeCorr_QPE_01H_00.00_20170822-170000.grib2.gz" \
+                   "https://mtarchive.geol.iastate.edu/2017/08/22/mrms/ncep/RadarOnly_QPE_01H/" "https://mtarchive.geol.iastate.edu/" "https://mesonet.agron.iastate.edu/"; do
+            echo "== $u"; curl -s -m 60 -o /dev/null -w "%{http_code} %{size_download} %{time_total}s\n" "$u" || echo "curl failed"; done
       - name: USGS STN new API candidates
         run: |
           curl -s -m 60 -L https://apps.usgs.gov/stnweb -o app.html; grep -o -i -E 'https?://[a-z0-9./_-]*(stn|STN)[a-z0-9./_-]*' app.html | sort -u | head -30
