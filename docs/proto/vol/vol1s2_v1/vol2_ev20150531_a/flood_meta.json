@@ -1,0 +1,141 @@
+{
+"run": "ev20150531_proto_vol2_ev20150531_a",
+"title": "2015-05-31 flash floods, Auburn, Framingham, Sudbury (catalogue ev20150531) \u00b7 LISFLOOD-FP benchmark",
+"box": [
+192000.0,
+892000.0,
+212000.0,
+912000.0
+],
+"res_m": 20.0,
+"shape": [
+1000,
+1000
+],
+"t0": "2015-05-31T07:00Z",
+"frame_min": 30,
+"crs": "EPSG:26986",
+"model": "LISFLOOD-FP 8.2",
+"model_source": "https://doi.org/10.5281/zenodo.13121102",
+"model_build": {
+"cuda": false,
+"exe": "lisflood",
+"build_s": 0
+},
+"solver": "acceleration (local inertial, Bates et al. 2010) on CPU (OpenMP)",
+"inputs": {
+"dem": "HF data/dem10 averaged to RES",
+"channels": "vol",
+"manning": "0.035 water/channel, 0.10 dense urban, 0.08 other",
+"rain": "MRMS dynamical GaugeCorr_QPE_01H -> TUFLOW NetCDF dynamicrainfile",
+"phase": {
+"precip_total_mm_cellsum": 44561268.0,
+"frozen_share": 0.0,
+"swe_max_mm": 0.0,
+"hours_wet": 29,
+"hours_without_temperature": 0,
+"t2m_min_c": 8.42291259765625
+},
+"loss": "cn",
+"boundary": "FREE on all edges",
+"baseflow": true,
+"inflows": "none",
+"env": {
+"LF_BASEFLOW_WATER": "1",
+"LF_CHAN_ENFORCE": "1",
+"LF_CN_AMC": "II",
+"LF_CN_SCALE": "0.88",
+"LF_EXE": "/home/mgeldokla/scratch/lisflood/build_cpu/lisflood",
+"LF_EXE_CUDA": "0",
+"LF_INFIL_MMH": "2",
+"LF_INFIL_MODE": "rain",
+"LF_INIT_TSTEP": "1",
+"LF_LOSS": "cn",
+"LF_MRMS_NPZ_DIR": "/home/mgeldokla/scratch/lisflood/mrms_npz",
+"LF_NOTCH_FIX": "1",
+"LF_NO_UPLOAD": "1",
+"LF_PARITY": "1",
+"LF_PHASE": "1",
+"LF_QOUT": "1",
+"LF_VOUT": "1"
+},
+"drains": "none",
+"infiltration": {
+"mode": "rain",
+"mmh": 2.0,
+"excess_in_mean_mm": 7.23,
+"excess_out_mean_mm": 2.36,
+"kept_share": 0.326,
+"applied_by": "rain excess, hourly, before the solver (both solvers)"
+},
+"initial_tstep_s": 1.0,
+"t0_snapshot": "solver",
+"rain_products": {
+"hours": {
+"dynamical GaugeCorr_QPE_01H": 33
+},
+"by_hour": {
+"2015-05-31T08:00Z": "dynamical GaugeCorr_QPE_01H",
+"2015-05-31T09:00Z": "dynamical GaugeCorr_QPE_01H",
+"2015-05-31T10:00Z": "dynamical GaugeCorr_QPE_01H",
+"2015-05-31T11:00Z": "dynamical GaugeCorr_QPE_01H",
+"2015-05-31T12:00Z": "dynamical GaugeCorr_QPE_01H",
+"2015-05-31T13:00Z": "dynamical GaugeCorr_QPE_01H",
+"2015-05-31T14:00Z": "dynamical GaugeCorr_QPE_01H",
+"2015-05-31T15:00Z": "dynamical GaugeCorr_QPE_01H",
+"2015-05-31T16:00Z": "dynamical GaugeCorr_QPE_01H",
+"2015-05-31T17:00Z": "dynamical GaugeCorr_QPE_01H",
+"2015-05-31T18:00Z": "dynamical GaugeCorr_QPE_01H",
+"2015-05-31T19:00Z": "dynamical GaugeCorr_QPE_01H",
+"2015-05-31T20:00Z": "dynamical GaugeCorr_QPE_01H",
+"2015-05-31T21:00Z": "dynamical GaugeCorr_QPE_01H",
+"2015-05-31T22:00Z": "dynamical GaugeCorr_QPE_01H",
+"2015-05-31T23:00Z": "dynamical GaugeCorr_QPE_01H",
+"2015-06-01T00:00Z": "dynamical GaugeCorr_QPE_01H",
+"2015-06-01T01:00Z": "dynamical GaugeCorr_QPE_01H",
+"2015-06-01T02:00Z": "dynamical GaugeCorr_QPE_01H",
+"2015-06-01T03:00Z": "dynamical GaugeCorr_QPE_01H",
+"2015-06-01T04:00Z": "dynamical GaugeCorr_QPE_01H",
+"2015-06-01T05:00Z": "dynamical GaugeCorr_QPE_01H",
+"2015-06-01T06:00Z": "dynamical GaugeCorr_QPE_01H",
+"2015-06-01T07:00Z": "dynamical GaugeCorr_QPE_01H",
+"2015-06-01T08:00Z": "dynamical GaugeCorr_QPE_01H",
+"2015-06-01T09:00Z": "dynamical GaugeCorr_QPE_01H",
+"2015-06-01T10:00Z": "dynamical GaugeCorr_QPE_01H",
+"2015-06-01T11:00Z": "dynamical GaugeCorr_QPE_01H",
+"2015-06-01T12:00Z": "dynamical GaugeCorr_QPE_01H",
+"2015-06-01T13:00Z": "dynamical GaugeCorr_QPE_01H",
+"2015-06-01T14:00Z": "dynamical GaugeCorr_QPE_01H",
+"2015-06-01T15:00Z": "dynamical GaugeCorr_QPE_01H",
+"2015-06-01T16:00Z": "dynamical GaugeCorr_QPE_01H"
+}
+}
+},
+"rain_probe": {
+"quadrants": {
+"NW": 0.05369,
+"NE": 0.00894,
+"SW": 0.00894,
+"SE": 0.00031
+},
+"flip_y": false,
+"flip_x": false,
+"scale": 1.0,
+"probe_B_ratio": 1.0,
+"convention": "forward"
+},
+"hmax_source": "max file",
+"rain_total_max_mm": 80,
+"rain_total_mean_mm": 45,
+"rain_missing_hours": [],
+"runtime_s": 1107,
+"total_s": 1156,
+"peak_wet_km2": 1.6,
+"peak_snapshot_wet_km2": 0.5,
+"mass_tail": [
+"118500.000   1.0000     1.0000     118500     12370800.0000 1981410.6792  0.000       0.000      7.390            -0.0000      -0.0000  944200.6238",
+"118800.000   1.0000     1.0000     118800     12348000.0000 1979191.1353  0.000       0.000      7.392            -0.0000      -0.0000  944200.6238"
+],
+"git_sha": "f2483bc2",
+"forecast": null
+}

@@ -1,0 +1,150 @@
+{
+"run": "ev20190606_proto_vol2_ev20190606_c",
+"title": "2019-06-06 flash floods, Fitchburg (catalogue ev20190606) \u00b7 LISFLOOD-FP benchmark",
+"box": [
+158000.0,
+907000.0,
+178000.0,
+927000.0
+],
+"res_m": 20.0,
+"shape": [
+1000,
+1000
+],
+"t0": "2019-06-06T01:00Z",
+"frame_min": 30,
+"crs": "EPSG:26986",
+"model": "LISFLOOD-FP 8.2",
+"model_source": "https://doi.org/10.5281/zenodo.13121102",
+"model_build": {
+"cuda": false,
+"exe": "lisflood",
+"build_s": 0
+},
+"solver": "acceleration (local inertial, Bates et al. 2010) on CPU (OpenMP)",
+"inputs": {
+"dem": "HF data/dem10 averaged to RES",
+"channels": "vol",
+"manning": "0.035 water/channel, 0.10 dense urban, 0.08 other",
+"rain": "MRMS dynamical GaugeCorr_QPE_01H -> TUFLOW NetCDF dynamicrainfile",
+"phase": {
+"precip_total_mm_cellsum": 15254084.0,
+"frozen_share": 0.0,
+"swe_max_mm": 0.0,
+"hours_wet": 13,
+"hours_without_temperature": 0,
+"t2m_min_c": 17.27386474609375
+},
+"loss": "cn",
+"boundary": "FREE on all edges",
+"baseflow": true,
+"inflows": "none",
+"env": {
+"LF_BASEFLOW_WATER": "1",
+"LF_CHAN_ENFORCE": "1",
+"LF_CN_AMC": "II",
+"LF_CN_IA": "0.05",
+"LF_CN_SCALE": "0.88",
+"LF_EXE": "/home/mgeldokla/scratch/lisflood/build_cpu/lisflood",
+"LF_EXE_CUDA": "0",
+"LF_INFIL_MMH": "0",
+"LF_INFIL_MODE": "rain",
+"LF_INIT_TSTEP": "1",
+"LF_LOSS": "cn",
+"LF_MRMS_NPZ_DIR": "/home/mgeldokla/scratch/lisflood/mrms_npz",
+"LF_NOTCH_FIX": "1",
+"LF_NO_UPLOAD": "1",
+"LF_PARITY": "1",
+"LF_PHASE": "1",
+"LF_QOUT": "1",
+"LF_VOUT": "1"
+},
+"drains": "none",
+"infiltration": {
+"mode": "rain",
+"mmh": 0.0,
+"applied_by": "none (LF_INFIL_MMH=0)"
+},
+"initial_tstep_s": 1.0,
+"t0_snapshot": "solver",
+"rain_products": {
+"hours": {
+"dynamical GaugeCorr_QPE_01H": 44
+},
+"by_hour": {
+"2019-06-06T02:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-06T03:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-06T04:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-06T05:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-06T06:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-06T07:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-06T08:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-06T09:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-06T10:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-06T11:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-06T12:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-06T13:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-06T14:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-06T15:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-06T16:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-06T17:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-06T18:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-06T19:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-06T20:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-06T21:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-06T22:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-06T23:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-07T00:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-07T01:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-07T02:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-07T03:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-07T04:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-07T05:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-07T06:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-07T07:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-07T08:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-07T09:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-07T10:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-07T11:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-07T12:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-07T13:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-07T14:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-07T15:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-07T16:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-07T17:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-07T18:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-07T19:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-07T20:00Z": "dynamical GaugeCorr_QPE_01H",
+"2019-06-07T21:00Z": "dynamical GaugeCorr_QPE_01H"
+}
+}
+},
+"rain_probe": {
+"quadrants": {
+"NW": 0.05369,
+"NE": 0.00894,
+"SW": 0.00894,
+"SE": 0.00031
+},
+"flip_y": false,
+"flip_x": false,
+"scale": 1.0,
+"probe_B_ratio": 1.0,
+"convention": "forward"
+},
+"hmax_source": "max file",
+"rain_total_max_mm": 24,
+"rain_total_mean_mm": 15,
+"rain_missing_hours": [],
+"runtime_s": 804,
+"total_s": 864,
+"peak_wet_km2": 0.2,
+"peak_snapshot_wet_km2": 0.1,
+"mass_tail": [
+"158100.000   1.0000     1.0000     158100     4573200.0000  337032.0654  0.000       0.000      1.204             0.0000       0.0000  399025.8573",
+"158400.000   1.0000     1.0000     158400     4570400.0000  336671.3130  0.000       0.000      1.199            -0.0000      -0.0000  399025.8573"
+],
+"git_sha": "f2483bc2",
+"forecast": null
+}

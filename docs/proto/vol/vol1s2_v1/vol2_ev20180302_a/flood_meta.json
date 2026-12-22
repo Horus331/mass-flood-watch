@@ -1,0 +1,132 @@
+{
+"run": "ev20180302_proto_vol2_ev20180302_a",
+"title": "2018-03-02 flash floods, Milford, Sudbury, Uxbridge (catalogue ev20180302) \u00b7 LISFLOOD-FP benchmark",
+"box": [
+190000.0,
+887000.0,
+210000.0,
+907000.0
+],
+"res_m": 20.0,
+"shape": [
+1000,
+1000
+],
+"t0": "2018-03-02T06:00Z",
+"frame_min": 30,
+"crs": "EPSG:26986",
+"model": "LISFLOOD-FP 8.2",
+"model_source": "https://doi.org/10.5281/zenodo.13121102",
+"model_build": {
+"cuda": false,
+"exe": "lisflood",
+"build_s": 0
+},
+"solver": "acceleration (local inertial, Bates et al. 2010) on CPU (OpenMP)",
+"inputs": {
+"dem": "HF data/dem10 averaged to RES",
+"channels": "vol",
+"manning": "0.035 water/channel, 0.10 dense urban, 0.08 other",
+"rain": "MRMS dynamical GaugeCorr_QPE_01H -> TUFLOW NetCDF dynamicrainfile",
+"phase": {
+"precip_total_mm_cellsum": 61095112.0,
+"frozen_share": 0.026552466675639153,
+"swe_max_mm": 6.625856876373291,
+"hours_wet": 24,
+"hours_without_temperature": 0,
+"t2m_min_c": 0.811614990234375
+},
+"loss": "cn",
+"boundary": "FREE on all edges",
+"baseflow": true,
+"inflows": "none",
+"env": {
+"LF_BASEFLOW_WATER": "1",
+"LF_CHAN_ENFORCE": "1",
+"LF_CN_AMC": "II",
+"LF_CN_SCALE": "0.88",
+"LF_EXE": "/home/mgeldokla/scratch/lisflood/build_cpu/lisflood",
+"LF_EXE_CUDA": "0",
+"LF_INFIL_MMH": "2",
+"LF_INFIL_MODE": "rain",
+"LF_INIT_TSTEP": "1",
+"LF_LOSS": "cn",
+"LF_MRMS_NPZ_DIR": "/home/mgeldokla/scratch/lisflood/mrms_npz",
+"LF_NOTCH_FIX": "1",
+"LF_NO_UPLOAD": "1",
+"LF_PARITY": "1",
+"LF_PHASE": "1",
+"LF_QOUT": "1",
+"LF_VOUT": "1"
+},
+"drains": "none",
+"infiltration": {
+"mode": "rain",
+"mmh": 2.0,
+"excess_in_mean_mm": 11.85,
+"excess_out_mean_mm": 2.33,
+"kept_share": 0.197,
+"applied_by": "rain excess, hourly, before the solver (both solvers)"
+},
+"initial_tstep_s": 1.0,
+"t0_snapshot": "solver",
+"rain_products": {
+"hours": {
+"dynamical GaugeCorr_QPE_01H": 24
+},
+"by_hour": {
+"2018-03-02T07:00Z": "dynamical GaugeCorr_QPE_01H",
+"2018-03-02T08:00Z": "dynamical GaugeCorr_QPE_01H",
+"2018-03-02T09:00Z": "dynamical GaugeCorr_QPE_01H",
+"2018-03-02T10:00Z": "dynamical GaugeCorr_QPE_01H",
+"2018-03-02T11:00Z": "dynamical GaugeCorr_QPE_01H",
+"2018-03-02T12:00Z": "dynamical GaugeCorr_QPE_01H",
+"2018-03-02T13:00Z": "dynamical GaugeCorr_QPE_01H",
+"2018-03-02T14:00Z": "dynamical GaugeCorr_QPE_01H",
+"2018-03-02T15:00Z": "dynamical GaugeCorr_QPE_01H",
+"2018-03-02T16:00Z": "dynamical GaugeCorr_QPE_01H",
+"2018-03-02T17:00Z": "dynamical GaugeCorr_QPE_01H",
+"2018-03-02T18:00Z": "dynamical GaugeCorr_QPE_01H",
+"2018-03-02T19:00Z": "dynamical GaugeCorr_QPE_01H",
+"2018-03-02T20:00Z": "dynamical GaugeCorr_QPE_01H",
+"2018-03-02T21:00Z": "dynamical GaugeCorr_QPE_01H",
+"2018-03-02T22:00Z": "dynamical GaugeCorr_QPE_01H",
+"2018-03-02T23:00Z": "dynamical GaugeCorr_QPE_01H",
+"2018-03-03T00:00Z": "dynamical GaugeCorr_QPE_01H",
+"2018-03-03T01:00Z": "dynamical GaugeCorr_QPE_01H",
+"2018-03-03T02:00Z": "dynamical GaugeCorr_QPE_01H",
+"2018-03-03T03:00Z": "dynamical GaugeCorr_QPE_01H",
+"2018-03-03T04:00Z": "dynamical GaugeCorr_QPE_01H",
+"2018-03-03T05:00Z": "dynamical GaugeCorr_QPE_01H",
+"2018-03-03T06:00Z": "dynamical GaugeCorr_QPE_01H"
+}
+}
+},
+"rain_probe": {
+"quadrants": {
+"NW": 0.05369,
+"NE": 0.00894,
+"SW": 0.00894,
+"SE": 0.00031
+},
+"flip_y": false,
+"flip_x": false,
+"scale": 1.0,
+"probe_B_ratio": 1.0,
+"convention": "forward"
+},
+"hmax_source": "max file",
+"rain_total_max_mm": 68,
+"rain_total_mean_mm": 59,
+"rain_missing_hours": [],
+"runtime_s": 675,
+"total_s": 712,
+"peak_wet_km2": 1.4,
+"peak_snapshot_wet_km2": 0.4,
+"mass_tail": [
+"86100.000    1.0000     1.0000     86100      13713200.0000 1713704.4074  0.000       0.000      7.733            -0.0000      -0.0000  931872.4572",
+"86400.000    1.0000     1.0000     86400      13665200.0000 1711385.7823  0.000       0.000      7.720             0.0000       0.0000  931872.4572"
+],
+"git_sha": "f2483bc2",
+"forecast": null
+}
