@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-22T02:11:25Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-22T02:41:49Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2058,7 +2058,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | vol1s1_relabel | relabel_plan | completed | 2806572 | 1 / 0 | 2026-12-21T10:07:44Z | 2026-12-21T10:38:00Z |  |
 | vol1s1_segpd | segpd_dump | completed | 2806573 | 1 / 0 | 2026-12-21T10:07:44Z | 2026-12-21T10:38:00Z |  |
 | vol1s1_collect2 | collect_scores | completed | 2806574 | 1 / 0 | 2026-12-21T10:07:44Z | 2026-12-21T10:38:00Z |  |
-| vol1s2_runs | run_inlets | running | 2807188 | 18 / 20 | 2026-12-21T15:48:08Z |  |  |
+| vol1s2_runs | run_inlets | running | 2807188 | 28 / 20 | 2026-12-21T15:48:08Z |  |  |
 | fcd3_forecast_d3_2026122112 | forecast_d3 | completed | 2807025 | 8 / 0 | 2026-12-21T14:17:47Z | 2026-12-21T16:18:16Z |  |
 | fcd3_forecast_d3_2026122112_post | forecast_d3 | completed | 2807026 | 8 / 0 | 2026-12-21T14:17:47Z | 2026-12-21T16:48:21Z |  |
 | vol1chk_segpd | segpd_dump | completed | 2807027 | 1 / 0 | 2026-12-21T14:17:47Z | 2026-12-21T14:48:02Z |  |
@@ -2098,5 +2098,5 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | vol1s2_relabel | relabel_plan | pending | 2810235 | 0 / 0 | 2026-12-22T01:41:17Z |  |  |
 | vol1s2_segpd | segpd_dump | pending | 2810236 | 0 / 0 | 2026-12-22T01:41:17Z |  |  |
 | vol1s2_collect | collect_scores | pending | 2810237 | 0 / 0 | 2026-12-22T01:41:17Z |  |  |
-| fcd3_forecast_d3_2026122200 | forecast_d3 | submitted | 2810448 |  /  | 2026-12-22T02:11:25Z |  |  |
-| fcd3_forecast_d3_2026122200_post | forecast_d3 | submitted | 2810449 |  /  | 2026-12-22T02:11:25Z |  |  |
+| fcd3_forecast_d3_2026122200 | forecast_d3 | running | 2810448 | 0 / 0 | 2026-12-22T02:11:25Z |  |  |
+| fcd3_forecast_d3_2026122200_post | forecast_d3 | pending | 2810449 | 0 / 0 | 2026-12-22T02:11:25Z |  |  |
