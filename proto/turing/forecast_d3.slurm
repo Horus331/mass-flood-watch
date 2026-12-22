@@ -73,6 +73,8 @@ if [ "$STAGE" = solve ]; then   # GPU: the solver only; never a non-zero exit (t
   else tail -30 $R/w9_solve.txt || true; rm -rf $LF_WORK/run_forecast_$NAME/results; echo "finish=$(now)" >> $R/times; touch $R/FAILED; fi
   exit 0
 fi
+# 22 Dec (ISSUE_LATENCY1, operations only): stamp when the post task starts, to split Slurm wait from w9 post work
+[ "$STAGE" = post ] && [ -f $R/SOLVED ] && echo "post_start=$(now)" >> $R/times
 if [ "$STAGE" = post ] && [ ! -f $R/SOLVED ]; then echo "member $J: no solve ($( [ -f $R/FAILED ] && echo failed || echo missing))"; [ -f $R/FAILED ] || { echo "finish=$(now)" >> $R/times; touch $R/FAILED; }
 elif python sim/colab/w9_lisflood.py > $R/w9.txt 2>&1 && [ -f $OUT/meta.json ] && echo "post_w9=$(now)" >> $R/times && \
      PROTO_PTFRAMES=1 python -m cProfile -o $R/proto.prof proto/prototype.py --run-dir $OUT --out $R/proto --storm forecast > $R/proto.txt 2>&1; then   # fix 4 (LATENCY_D3.md): profile the post
