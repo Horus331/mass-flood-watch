@@ -458,8 +458,11 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 15:04Z: 22 Dec 12Z HRRR cycle in the forecast (District 24 h max 8.7 mm; the 48 h window ends 24 Dec 12Z). ECMWF 22 Dec 00Z dry pull:
   75th-pct town max 116.9 mm (Dudley). Op note 26: item 20 is read at the item-1 issue cycle, not 22 Dec 12Z. DESIGN3 done, so no
   design tasks to cancel for Op note 24.
-- 15:20Z: the 14:40Z scheduled forecast never fired; the keeper reran it at 14:49Z with turing=0, so the 22 Dec 12Z District shadow run
-  was never requested. Queued by hand (fcd3_forecast_d3_2026122212, requested 15:20:15Z, 8 members). Keeper fixed to request it too.
+- 15:20Z: the 14:40Z scheduled forecast never fired; the keeper reran it at 14:49Z with turing=0. I took that to mean the 22 Dec 12Z
+  District shadow run was never requested and queued it by hand (15:20:15Z). Wrong: the queue runner's own auto_d3 had requested it at
+  14:18:19Z (running since ~14:30Z); my request has the same id and is skipped. Keeper now passes no turing=0 (a second path only).
 - 15:33Z: HOLLOW1 (prereg e734c6eda, then run): 216 of 52,698 segments in deep closed hollows; Ash Street on the list; 9.7 % with a written
   record -> flag "closed hollow, unverified" in the design list, no outlet rule. Only the Shrewsbury Street hollow in Worcester has records
   among the 21 roads that 2-yr runoff would cover by 30 cm.
+- 15:44Z Op note 24 log, 22 Dec 12Z shadow cycle: requested 14:18:19Z (queue runner auto_d3, FORCE=1); solve array started ~14:30Z
+  (49 min elapsed at the 15:18:56Z tick, 2 of 8 members solved); post array pending on the solves. No DESIGN3 tasks left to cancel.
