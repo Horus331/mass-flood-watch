@@ -13,6 +13,6 @@ jobs:
       - name: commit
         run: |
           git config user.name 'github-actions'; git config user.email 'actions@github.com'
-          git add docs/proto/culverts/USGS_XING30.json
+          git add docs/proto/culverts/USGS_XING30.json docs/proto/culverts/usgs_xing30
           git commit -qm "USGS 30 stream-crossing models: District 3 count (lead check)" || exit 0
           for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep $((RANDOM % 20 + 5)); done

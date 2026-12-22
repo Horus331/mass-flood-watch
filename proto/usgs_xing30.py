@@ -67,10 +67,15 @@ def main():
     else:
         root = m.group(1); I = item(root); log('item', root, I.get('title'))
         items = [I] + [item(c['id']) for c in children(root)]
-        files = []; pts = []
+        files = []; pts = []; dd = os.path.join(os.path.dirname(a.out), 'usgs_xing30'); os.makedirs(dd, exist_ok=True)
         for it in items:
             for f in it.get('files', []) or []:
                 files.append(dict(item=it.get('title'), name=f.get('name'), size=f.get('size')))
+                n = f.get('name') or ''
+                if n.lower().endswith(('.xml', '.jpg', '.png')) and (f.get('size') or 0) < 5e6 and f.get('url'):   # metadata + location map (public, small)
+                    open(os.path.join(dd, re.sub(r'[^A-Za-z0-9_.-]', '_', n)), 'wb').write(requests.get(f['url'], headers=UA, timeout=120).content)
+            for k in ('distributionLinks', 'webLinks'):
+                for w in it.get(k, []) or []: files.append(dict(item=it.get('title'), link=w.get('uri'), title=w.get('title'), kind=k))
             for f in it.get('files', []) or []:
                 n = (f.get('name') or '').lower()
                 if n.endswith(('.csv', '.txt', '.zip', '.geojson')) and re.search(r'(?i)site|cross|point|location|struct', n + ' ' + (it.get('title') or '')):
