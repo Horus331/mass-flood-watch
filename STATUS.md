@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-22T08:15:06Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-22T08:45:15Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2101,7 +2101,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fcd3_forecast_d3_2026122200 | forecast_d3 | completed | 2810448 | 8 / 0 | 2026-12-22T02:11:25Z | 2026-12-22T04:43:02Z |  |
 | fcd3_forecast_d3_2026122200_post | forecast_d3 | completed | 2810449 | 8 / 0 | 2026-12-22T02:11:25Z | 2026-12-22T05:13:23Z |  |
 | vol1s2r_runs | run_inlets | failed | 2811397 | 38 / 20 | 2026-12-22T04:12:38Z | 2026-12-22T06:14:04Z | log: logs/vol1s2r_runs.txt |
-| vol1s2r_runs2 | run_inlets | running | 2811952 | 48 / 0 | 2026-12-22T05:43:42Z |  | array tasks cancelled: vol1s2r_runs2@94-101 |
+| vol1s2r_runs2 | run_inlets | completed | 2811952 | 50 / 0 | 2026-12-22T05:43:42Z | 2026-12-22T08:45:15Z | array tasks cancelled: vol1s2r_runs2@94-101 |
 | vol1s2r_relabel | relabel_plan | failed | 2811953 | 0 / 1 | 2026-12-22T05:43:42Z | 2026-12-22T06:14:04Z |  |
 | vol1s2r_segpd | segpd_dump | failed | 2811954 | 0 / 1 | 2026-12-22T05:43:42Z | 2026-12-22T06:14:04Z |  |
 | vol1s2r_collect | collect_scores | failed | 2811955 | 0 / 1 | 2026-12-22T05:43:42Z | 2026-12-22T06:14:04Z |  |
@@ -2109,7 +2109,10 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | design_v3_collect |  | rejected |  |  /  | 2026-12-22T06:14:05Z |  | a dependency failed or was rejected |
 | diag_vol1s2r_1 |  | rejected |  |  /  | 2026-12-22T06:14:05Z |  | env value of LOGS has characters outside [A-Za-z0-9_.,:=/@+%~-] |
 | vol1s2p_runs | run_inlets | completed | 2812234 | 28 / 0 | 2026-12-22T06:44:24Z | 2026-12-22T08:15:06Z |  |
-| design_v3b_runs | design_storm | submitted | 2812466 |  /  | 2026-12-22T08:15:06Z |  |  |
-| fcd3_forecast_d3_2026122206 | forecast_d3 | submitted | 2812464 |  /  | 2026-12-22T08:15:06Z |  |  |
-| fcd3_forecast_d3_2026122206_post | forecast_d3 | submitted | 2812465 |  /  | 2026-12-22T08:15:06Z |  |  |
-| design_v3b_collect | collect_scores | submitted | 2812467 |  /  | 2026-12-22T08:15:06Z |  |  |
+| design_v3b_runs | design_storm | running | 2812466 | 10 / 0 | 2026-12-22T08:15:06Z |  |  |
+| fcd3_forecast_d3_2026122206 | forecast_d3 | running | 2812464 | 0 / 0 | 2026-12-22T08:15:06Z |  |  |
+| fcd3_forecast_d3_2026122206_post | forecast_d3 | pending | 2812465 | 0 / 0 | 2026-12-22T08:15:06Z |  |  |
+| design_v3b_collect | collect_scores | pending | 2812467 | 0 / 0 | 2026-12-22T08:15:06Z |  |  |
+| vol1s2f_relabel | relabel_plan | submitted | 2812522 |  /  | 2026-12-22T08:45:15Z |  |  |
+| vol1s2f_segpd | segpd_dump | submitted | 2812523 |  /  | 2026-12-22T08:45:15Z |  |  |
+| vol1s2f_collect | collect_scores | submitted | 2812524 |  /  | 2026-12-22T08:45:15Z |  |  |
