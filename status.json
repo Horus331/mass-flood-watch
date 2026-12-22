@@ -77689,20 +77689,88 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 14,
-    "done": 0,
-    "failed": 4,
-    "elapsed": "00:36:43"
+    "tasks": 58,
+    "done": 38,
+    "failed": 14,
+    "elapsed": "00:38:03"
    }
   },
   "vol1s2r_runs2": {
-   "status": "deferred",
+   "status": "submitted",
+   "slurm_id": "2811952",
    "kind": "run_inlets",
-   "at": "2026-12-22T05:13:24Z",
-   "tries": 3,
-   "error": "long: 54 tasks queued, 58 more would pass 90: waiting"
+   "env": {
+    "PLAN": "proto/turing/plans/vol1s2_v1.json",
+    "PIN": "980c009ffaee76caf5a77f7fe63d708c75654bd6",
+    "SKIP_DONE": "1"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "58-115%10"
+   },
+   "after": [],
+   "at": "2026-12-22T05:43:42Z",
+   "error": null
+  },
+  "vol1s2r_relabel": {
+   "status": "submitted",
+   "slurm_id": "2811953",
+   "kind": "relabel_plan",
+   "env": {
+    "PLAN": "proto/turing/plans/vol1s2_v1.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00"
+   },
+   "after": [
+    "vol1s2r_runs",
+    "vol1s2r_runs2"
+   ],
+   "at": "2026-12-22T05:43:42Z",
+   "error": null
+  },
+  "vol1s2r_segpd": {
+   "status": "submitted",
+   "slurm_id": "2811954",
+   "kind": "segpd_dump",
+   "env": {
+    "PLAN": "proto/turing/plans/vol1s2_v1.json",
+    "SCORE_AUDIT": "1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "06:00:00"
+   },
+   "after": [
+    "vol1s2r_runs",
+    "vol1s2r_runs2"
+   ],
+   "at": "2026-12-22T05:43:42Z",
+   "error": null
+  },
+  "vol1s2r_collect": {
+   "status": "submitted",
+   "slurm_id": "2811955",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/vol1s2_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "vol1s2r_relabel",
+    "vol1s2r_segpd"
+   ],
+   "at": "2026-12-22T05:43:42Z",
+   "error": null
   }
  },
- "updated": "2026-12-22T05:13:24Z",
+ "updated": "2026-12-22T05:43:42Z",
  "paused": false
 }
