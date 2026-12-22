@@ -428,3 +428,6 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 08:10Z: EDGE1 v1 failed its check 1 (only the Merrimack east crossing read as an exit; Blackstone, Quinebaug, west-edge Ware / Chicopee
   read as entries): the start flowline can cross the edge. v2 tests the downstream end of the first 10 km; list and audit rerun.
   VOL1: vol1s2p_runs 18 of 26 done on the dynamical rain, none failed; vol1s2r_runs2 39 done.
+- 08:35Z: EDGE1 v2: check 1 passes (Merrimack east, Blackstone, Quinebaug, west-edge Ware / Chicopee are exits); check 2 fails (the
+  north-edge Merrimack crosses the NE corner and leaves within 10 km). v3 adds 'through' (in and out within 10 km, still injected) and
+  leaves the starting flowline out of the inside test; list and audit rerun.

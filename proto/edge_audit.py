@@ -31,10 +31,10 @@ def main(a):
             fin = cache[key]
             out.append(dict(file=os.path.relpath(f, ROOT), storm=d.get('storm'), env=d.get('env'), comid=e['comid'], edge=e['edge'], x=e['x'], y=e['y'],
                             up_km2=e.get('up_km2'), q_peak_m3s=e.get('q_peak_m3s'), volume_m3=e.get('volume_m3'),
-                            direction='entry' if fin else ('exit' if fin is False else 'unknown')))
+                            direction=fin or 'unknown'))
             print(out[-1]['file'], e['comid'], out[-1]['direction'], e.get('up_km2'), file=sys.stderr)
     ex = [o for o in out if o['direction'] == 'exit']
-    res = dict(files=len(files), injected_grid_points=len(out), exits=len(ex), unknown=sum(o['direction'] == 'unknown' for o in out),
+    res = dict(files=len(files), injected_grid_points=len(out), exits=len(ex), unknown=sum(o['direction'] == 'unknown' for o in out), through=sum(o['direction'] == 'through' for o in out),
                exit_files=sorted({o['file'] for o in ex}), points=out)
     json.dump(res, open(a.out, 'w'), indent=1); print(json.dumps({k: v for k, v in res.items() if k != 'points'}))
 

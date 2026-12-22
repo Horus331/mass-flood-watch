@@ -32,3 +32,14 @@ out an exit; the Blackstone (south edge), Quinebaug (south edge) and the west-ed
 starting NHDPlus flowline can itself cross the edge, so v1 read exits as entries. v2 tests the downstream END of the first 10 km
 (NHDPlus lines are digitised downstream). Checks 1-5 are unchanged and are run again on v2. v1's audit (3 exits among 35 injected
 points: aug2023, jul2021, jun2020b) is not used; the audit is rerun with v2.
+
+## Result of v2 (22 Dec 08:35Z) and the fix (v3)
+v2 classed 21 of 32 District crossings as exits, 11 as entries. Check 1 passes (Merrimack east, Blackstone south, Quinebaug south and
+the two west-edge Ware / Chicopee crossings are exits). Check 2 fails: the Merrimack at the north edge also came out an exit, because it
+enters about 2-3 km from the box's north-east corner and leaves through the east edge within the 10 km tested, so the end of the path is
+outside. The v2 audit (23 of 35 injected points "exits") is therefore overstated in the 20 km storm boxes, where a river can cross a
+corner the same way. v3 separates the three cases: 'entry' (goes inside and is still inside after 10 km), 'through' (goes inside and
+leaves again within 10 km) and 'exit' (never goes inside), with the starting flowline left out of the inside test. A 'through' point is
+still injected in a run (its water does pass through the box); only exits are skipped. Checks 1-5 stay as written. Under v3
+the north-edge Merrimack should read 'through', which still fails check 2 as written ("stays an entry"); that is reported as a fail
+with its cause, not reworded. v2's numbers are not used.

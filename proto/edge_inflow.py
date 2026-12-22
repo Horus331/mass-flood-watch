@@ -44,8 +44,8 @@ def main(a):
             c = LI.comid_at(x, y, log=log)
             if c: break
         fin = LI.flows_into_box(c, DBOX, tf, log=log) if c else None
-        e.update(comid=c, direction='entry' if fin else ('exit' if fin is False else 'unknown'),
-                 direction_source='NLDI downstream main stem, end of the first 10 km' if fin is not None else 'none (NLDI no answer)')
+        e.update(comid=c, direction=fin or 'unknown',
+                 direction_source='NLDI downstream main stem, first 10 km (v3: inside test without the starting flowline)' if fin else 'none (NLDI no answer)')
         (E if e['direction'] != 'exit' else EX).append(e); log(e['edge'], e['up_km2_grid'], e['dir_grid'], e['direction'], c)
     G = json.load(open(os.path.join(ROOT, 'docs', 'site', 'data', 'live', 'gauges.json')))['gauges']
     rows = []
