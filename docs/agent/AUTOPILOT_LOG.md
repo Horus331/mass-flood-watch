@@ -419,6 +419,6 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
   same MRMS products (matches AWS Pass2 to 0.003-0.011 mm mean) is staged by mrms_stage.yml onto the mrms-cache branch and read first by w9;
   vol1s2p_runs (28 tasks) queued; old relabel/segpd/collect cancelled, to be queued again when vol1s2r_runs2 and vol1s2p_runs end.
   DESIGN3 requeued as design_v3b_* (the first queueing was rejected behind the failed VOL1 job).
-- 06:45Z hand-off -> ~07:05Z: times corrected in the log and docs (MRMS_SRC1 06:16-06:31Z; SETTINGS_PARITY1 / DESIGN3 05:49Z). OUTLOOK_REFRESH1
+- 06:45Z hand-off -> 06:50Z: times corrected in the log and docs (MRMS_SRC1 06:16-06:31Z; SETTINGS_PARITY1 / DESIGN3 05:49Z). OUTLOOK_REFRESH1
   cut-off 3 h -> 2 h 45 min. 24 Dec PREREG Amendment 4 (edge inflow, descriptive); edge_inflow.yml. BACKLOG: skill thresholds, minutes /
   newspaper label tier, 30 cm rubric. Names and meeting content removed from DESIGN3, BACKLOG and ANTECEDENT_BAND_PROPOSAL (repo is public).

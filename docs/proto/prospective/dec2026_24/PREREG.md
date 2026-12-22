@@ -151,7 +151,7 @@ Operations note 22 (22 Dec 05:49Z): DEM_CREST3's live check passed on the 22 Dec
 LF_BASEFLOW_WATER=0; Ash Street closed in 0 of 8). In the 24 Dec score text, Ash Street, Clinton is called a known artifact only for
 shadow cycles up to 21 Dec 18Z; from 22 Dec 00Z on it is scored like any other road. No rule or list changes.
 
-## Amendment 4 (22 Dec 2026 ~07:05Z; descriptive only; written before 23 Dec 12Z and before any gauge reading of the storm)
+## Amendment 4 (22 Dec 2026, committed 06:50Z; descriptive only; written before 23 Dec 12Z and before any gauge reading of the storm)
 
 From the autopilot hand-off of 22 Dec 06:45Z (drainage-area extent on the live path), checked by the thread. No rule, list or setting changes.
 
