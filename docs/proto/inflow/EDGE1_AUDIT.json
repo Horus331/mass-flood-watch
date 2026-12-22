@@ -1,0 +1,643 @@
+{
+ "files": 25,
+ "injected_grid_points": 35,
+ "exits": 3,
+ "unknown": 0,
+ "exit_files": [
+  "docs/proto/inflow/prep/aug2023.json",
+  "docs/proto/inflow/prep/jul2021.json",
+  "docs/proto/inflow/prep/jun2020b.json"
+ ],
+ "points": [
+  {
+   "file": "docs/proto/inflow/prep/aug2018b.json",
+   "storm": "aug2018b",
+   "env": {
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10"
+   },
+   "comid": "6078161",
+   "edge": "E",
+   "x": 187000,
+   "y": 911655,
+   "up_km2": 685.54,
+   "q_peak_m3s": 79.72,
+   "volume_m3": 1836468,
+   "direction": "entry"
+  },
+  {
+   "file": "docs/proto/inflow/prep/aug2019.json",
+   "storm": "aug2019",
+   "env": {
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10"
+   },
+   "comid": "166196338",
+   "edge": "N",
+   "x": 179835,
+   "y": 891000,
+   "up_km2": 40.52,
+   "q_peak_m3s": 1.92,
+   "volume_m3": 42958,
+   "direction": "entry"
+  },
+  {
+   "file": "docs/proto/inflow/prep/aug2020b.json",
+   "storm": "aug2020b",
+   "env": {
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10"
+   },
+   "comid": "6145117",
+   "edge": "W",
+   "x": 166000,
+   "y": 883365,
+   "up_km2": 42.61,
+   "q_peak_m3s": 0.33,
+   "volume_m3": 7457,
+   "direction": "entry"
+  },
+  {
+   "file": "docs/proto/inflow/prep/aug2020b.json",
+   "storm": "aug2020b",
+   "env": {
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10"
+   },
+   "comid": "6772943",
+   "edge": "N",
+   "x": 185715,
+   "y": 897000,
+   "up_km2": 18.27,
+   "q_peak_m3s": 0.04,
+   "volume_m3": 2764,
+   "direction": "entry"
+  },
+  {
+   "file": "docs/proto/inflow/prep/aug2021.json",
+   "storm": "aug2021",
+   "env": {
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10"
+   },
+   "comid": "6144293",
+   "edge": "W",
+   "x": 168000,
+   "y": 879765,
+   "up_km2": 62.3,
+   "q_peak_m3s": 5.88,
+   "volume_m3": 170924,
+   "direction": "entry"
+  },
+  {
+   "file": "docs/proto/inflow/prep/aug2023.json",
+   "storm": "aug2023",
+   "env": {
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10"
+   },
+   "comid": "5868257",
+   "edge": "E",
+   "x": 213000,
+   "y": 891705,
+   "up_km2": 403.72,
+   "q_peak_m3s": 45.62,
+   "volume_m3": 1602441,
+   "direction": "exit"
+  },
+  {
+   "file": "docs/proto/inflow/prep/aug2023b.json",
+   "storm": "aug2023b",
+   "env": {
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10"
+   },
+   "comid": "6144871",
+   "edge": "W",
+   "x": 165000,
+   "y": 884535,
+   "up_km2": 23.58,
+   "q_peak_m3s": 1.09,
+   "volume_m3": 44162,
+   "direction": "entry"
+  },
+  {
+   "file": "docs/proto/inflow/prep/aug2023b.json",
+   "storm": "aug2023b",
+   "env": {
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10"
+   },
+   "comid": "6144291",
+   "edge": "W",
+   "x": 165000,
+   "y": 879375,
+   "up_km2": 18.98,
+   "q_peak_m3s": 0.88,
+   "volume_m3": 35547,
+   "direction": "entry"
+  },
+  {
+   "file": "docs/proto/inflow/prep/jul2019.json",
+   "storm": "jul2019",
+   "env": {
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10"
+   },
+   "comid": "7688583",
+   "edge": "N",
+   "x": 160635,
+   "y": 894000,
+   "up_km2": 25.69,
+   "q_peak_m3s": 0.3,
+   "volume_m3": 12282,
+   "direction": "entry"
+  },
+  {
+   "file": "docs/proto/inflow/prep/jul2019.json",
+   "storm": "jul2019",
+   "env": {
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10"
+   },
+   "comid": "6115660",
+   "edge": "N",
+   "x": 169815,
+   "y": 894000,
+   "up_km2": 13.92,
+   "q_peak_m3s": 0.14,
+   "volume_m3": 6690,
+   "direction": "entry"
+  },
+  {
+   "file": "docs/proto/inflow/prep/jul2021.json",
+   "storm": "jul2021",
+   "env": {
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10"
+   },
+   "comid": "7690411",
+   "edge": "W",
+   "x": 159000,
+   "y": 890025,
+   "up_km2": 44.85,
+   "q_peak_m3s": 1.81,
+   "volume_m3": 92172,
+   "direction": "exit"
+  },
+  {
+   "file": "docs/proto/inflow/prep/jul2021b.json",
+   "storm": "jul2021b",
+   "env": {
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10"
+   },
+   "comid": "6115906",
+   "edge": "S",
+   "x": 181065,
+   "y": 880000,
+   "up_km2": 17.96,
+   "q_peak_m3s": 1.31,
+   "volume_m3": 71512,
+   "direction": "entry"
+  },
+  {
+   "file": "docs/proto/inflow/prep/jul2021b.json",
+   "storm": "jul2021b",
+   "env": {
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10"
+   },
+   "comid": "6115894",
+   "edge": "S",
+   "x": 176745,
+   "y": 880000,
+   "up_km2": 11.4,
+   "q_peak_m3s": 0.83,
+   "volume_m3": 45392,
+   "direction": "entry"
+  },
+  {
+   "file": "docs/proto/inflow/prep/jul2023.json",
+   "storm": "jul2023",
+   "env": {
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10"
+   },
+   "comid": "6078339",
+   "edge": "N",
+   "x": 171525,
+   "y": 902000,
+   "up_km2": 93.3,
+   "q_peak_m3s": 4.98,
+   "volume_m3": 283288,
+   "direction": "entry"
+  },
+  {
+   "file": "docs/proto/inflow/prep/jul2023.json",
+   "storm": "jul2023",
+   "env": {
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10"
+   },
+   "comid": "6116958",
+   "edge": "S",
+   "x": 174495,
+   "y": 882000,
+   "up_km2": 12.91,
+   "q_peak_m3s": 0.54,
+   "volume_m3": 28825,
+   "direction": "entry"
+  },
+  {
+   "file": "docs/proto/inflow/prep/jul2023b.json",
+   "storm": "jul2023b",
+   "env": {
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10"
+   },
+   "comid": "6078827",
+   "edge": "E",
+   "x": 181000,
+   "y": 903225,
+   "up_km2": 296.45,
+   "q_peak_m3s": 30.74,
+   "volume_m3": 891066,
+   "direction": "entry"
+  },
+  {
+   "file": "docs/proto/inflow/prep/jul2023b.json",
+   "storm": "jul2023b",
+   "env": {
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10"
+   },
+   "comid": "6116892",
+   "edge": "S",
+   "x": 173265,
+   "y": 886000,
+   "up_km2": 79.47,
+   "q_peak_m3s": 3.13,
+   "volume_m3": 103547,
+   "direction": "entry"
+  },
+  {
+   "file": "docs/proto/inflow/prep/jul2023c.json",
+   "storm": "jul2023c",
+   "env": {
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10"
+   },
+   "comid": "6075409",
+   "edge": "N",
+   "x": 182715,
+   "y": 935000,
+   "up_km2": 135.16,
+   "q_peak_m3s": 14.01,
+   "volume_m3": 414445,
+   "direction": "entry"
+  },
+  {
+   "file": "docs/proto/inflow/prep/jul2023c.json",
+   "storm": "jul2023c",
+   "env": {
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10"
+   },
+   "comid": "6078063",
+   "edge": "S",
+   "x": 181905,
+   "y": 915000,
+   "up_km2": 25.99,
+   "q_peak_m3s": 1.34,
+   "volume_m3": 76939,
+   "direction": "entry"
+  },
+  {
+   "file": "docs/proto/inflow/prep/jun2020.json",
+   "storm": "jun2020",
+   "env": {
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10"
+   },
+   "comid": "6119292",
+   "edge": "S",
+   "x": 191595,
+   "y": 859000,
+   "up_km2": 222.09,
+   "q_peak_m3s": 27.77,
+   "volume_m3": 629945,
+   "direction": "entry"
+  },
+  {
+   "file": "docs/proto/inflow/prep/jun2020.json",
+   "storm": "jun2020",
+   "env": {
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10"
+   },
+   "comid": "6116272",
+   "edge": "W",
+   "x": 190000,
+   "y": 866055,
+   "up_km2": 20.09,
+   "q_peak_m3s": 1.17,
+   "volume_m3": 37447,
+   "direction": "entry"
+  },
+  {
+   "file": "docs/proto/inflow/prep/jun2020.json",
+   "storm": "jun2020",
+   "env": {
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10"
+   },
+   "comid": "6116710",
+   "edge": "N",
+   "x": 194745,
+   "y": 879000,
+   "up_km2": 16.71,
+   "q_peak_m3s": 0.97,
+   "volume_m3": 31147,
+   "direction": "entry"
+  },
+  {
+   "file": "docs/proto/inflow/prep/jun2020b.json",
+   "storm": "jun2020b",
+   "env": {
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10"
+   },
+   "comid": "9343375",
+   "edge": "N",
+   "x": 160815,
+   "y": 934000,
+   "up_km2": 74.21,
+   "q_peak_m3s": 0.19,
+   "volume_m3": 11829,
+   "direction": "exit"
+  },
+  {
+   "file": "docs/proto/inflow/prep/jun2020b.json",
+   "storm": "jun2020b",
+   "env": {
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10"
+   },
+   "comid": "7691343",
+   "edge": "S",
+   "x": 152535,
+   "y": 914000,
+   "up_km2": 36.5,
+   "q_peak_m3s": 0.23,
+   "volume_m3": 8612,
+   "direction": "entry"
+  },
+  {
+   "file": "docs/proto/inflow/prep/may2018.json",
+   "storm": "may2018",
+   "env": {
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10"
+   },
+   "comid": "6115868",
+   "edge": "S",
+   "x": 177555,
+   "y": 881000,
+   "up_km2": 15.21,
+   "q_peak_m3s": 0.36,
+   "volume_m3": 21146,
+   "direction": "entry"
+  },
+  {
+   "file": "docs/proto/inflow/prep/sep2018b.json",
+   "storm": "sep2018b",
+   "env": {
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10"
+   },
+   "comid": "9343765",
+   "edge": "W",
+   "x": 149000,
+   "y": 931455,
+   "up_km2": 482.9,
+   "q_peak_m3s": 28.14,
+   "volume_m3": 1563112,
+   "direction": "entry"
+  },
+  {
+   "file": "docs/proto/inflow/prep/sep2018b.json",
+   "storm": "sep2018b",
+   "env": {
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10"
+   },
+   "comid": "9343797",
+   "edge": "W",
+   "x": 149000,
+   "y": 927795,
+   "up_km2": 19.67,
+   "q_peak_m3s": 0.78,
+   "volume_m3": 37949,
+   "direction": "entry"
+  },
+  {
+   "file": "docs/proto/inflow/prep/sep2018m.json",
+   "storm": "sep2018m",
+   "env": {
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10"
+   },
+   "comid": "6117158",
+   "edge": "W",
+   "x": 188000,
+   "y": 866325,
+   "up_km2": 14.77,
+   "q_peak_m3s": 0.94,
+   "volume_m3": 31955,
+   "direction": "entry"
+  },
+  {
+   "file": "docs/proto/inflow/prep/sep2018w.json",
+   "storm": "sep2018w",
+   "env": {
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10"
+   },
+   "comid": "6078851",
+   "edge": "W",
+   "x": 179000,
+   "y": 901395,
+   "up_km2": 267.93,
+   "q_peak_m3s": 4.74,
+   "volume_m3": 169059,
+   "direction": "entry"
+  },
+  {
+   "file": "docs/proto/inflow/prep/sep2021.json",
+   "storm": "sep2021",
+   "env": {
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10"
+   },
+   "comid": "6078841",
+   "edge": "N",
+   "x": 178125,
+   "y": 902000,
+   "up_km2": 254.94,
+   "q_peak_m3s": 71.64,
+   "volume_m3": 1971245,
+   "direction": "entry"
+  },
+  {
+   "file": "docs/proto/inflow/prep/sep2022.json",
+   "storm": "sep2022",
+   "env": {
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10"
+   },
+   "comid": "6144323",
+   "edge": "N",
+   "x": 168555,
+   "y": 875000,
+   "up_km2": 79.82,
+   "q_peak_m3s": 0.8,
+   "volume_m3": 12530,
+   "direction": "entry"
+  },
+  {
+   "file": "docs/proto/inflow/prep/sep2022.json",
+   "storm": "sep2022",
+   "env": {
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10"
+   },
+   "comid": "6144941",
+   "edge": "N",
+   "x": 165795,
+   "y": 875000,
+   "up_km2": 36.35,
+   "q_peak_m3s": 0.36,
+   "volume_m3": 5706,
+   "direction": "entry"
+  },
+  {
+   "file": "docs/proto/inflow/prep/sep2022.json",
+   "storm": "sep2022",
+   "env": {
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10"
+   },
+   "comid": "6145007",
+   "edge": "E",
+   "x": 171000,
+   "y": 867255,
+   "up_km2": 26.46,
+   "q_peak_m3s": 0.6,
+   "volume_m3": 8300,
+   "direction": "entry"
+  },
+  {
+   "file": "docs/proto/inflow/prep/sep2022.json",
+   "storm": "sep2022",
+   "env": {
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10"
+   },
+   "comid": "6146869",
+   "edge": "N",
+   "x": 158175,
+   "y": 875000,
+   "up_km2": 25.63,
+   "q_peak_m3s": 0.06,
+   "volume_m3": 2745,
+   "direction": "entry"
+  },
+  {
+   "file": "docs/proto/inflow/prep/sep2022.json",
+   "storm": "sep2022",
+   "env": {
+    "LF_INFLOW": "usgs",
+    "LF_INFLOW_SCOPE": "edge",
+    "LF_INFLOW_DONOR": "external",
+    "LF_INFLOW_MIN_KM2": "10"
+   },
+   "comid": "6144347",
+   "edge": "E",
+   "x": 171000,
+   "y": 873345,
+   "up_km2": 12.03,
+   "q_peak_m3s": 0.12,
+   "volume_m3": 1888,
+   "direction": "entry"
+  }
+ ]
+}
