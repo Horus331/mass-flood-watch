@@ -4,6 +4,8 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 
 ## 2026-12-22
 
+- Keeper: when GitHub skips the scheduled forecast and the keeper starts it by hand, that run now also requests the whole-District Turing shadow run (it passed turing=0 since 4 Nov). The 22 Dec 12Z cycle lost its shadow run this way; it was queued by hand at 15:20Z. Requests are deduplicated by cycle, so a cycle is never queued twice.
+
 - Outlook: a day that the 48 h HRRR forecast reaches only at its start now says so ("the 48 h forecast reaches only the start (to Thu 1 AM)") instead of "below the flood-model threshold"; "Flood Watch" is named once. Test run matched the live outlook on every other day. (OUTLOOK_WIN1)
 
 - Research (no live change): the water-volume test (VOL1) is done. The smaller first soak-in (C) makes water appear at much less rain
