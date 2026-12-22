@@ -411,3 +411,6 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 03:5xZ: GND_RESIL1 checks 2-3 pass (02:52Z slot: frost thawed, fresh). VOL1 step 2: vol1s2_runs ended FAILED (38 of 58 done, 20 failed: MRMS
   "no hourly QPE" from 00:54Z and 2 tasks at the 8 h limit, in the same window the IEM fetch failed on Actions), so runs2/relabel/segpd/collect never
   started. run_inlets got SKIP_DONE=1 (keeps finished tasks); re-run queued as vol1s2r_* (runs 0-57 and 58-115, relabel, segpd, collect).
+- 05:45Z hand-off -> ~06:00Z: DEM_CREST3 live check passes on the 22 Dec 00Z shadow cycle (8 of 8 with LF_BASEFLOW_WATER=0, Ash Street 0 of 8); closed.
+  SETTINGS_PARITY1 written (research runs still put start water on lake cells; VOL1 step 2 stays like for like; baseline restated before any
+  held-out judgement). DESIGN3 pre-registered, design_v3 plan (78 tasks) queued after the VOL1 re-run.

@@ -88,3 +88,9 @@ Disclosure: the step 1 gauge rises (score.json, already collected) were read whi
   the noise is plain to see. The pick rule itself is unchanged.
 - LF_CN_SCALE 0.88 was fitted on one storm (sep2023, two Nashua gauges) with Ia 0.2 and 2 mm/h on (docs/proto/parity/BASELINE.md
   section 1). C keeps x 0.88, so the scale is a third loss tuned to offset the old chain; CAL1 Amendment 1 handles this.
+
+
+## Note (22 Dec 2026, SETTINGS_PARITY1)
+Step 2 (and its re-run vol1s2r_*) runs both arms with channel start water on lake cells (the w9 default, LF_BASEFLOW_WATER=1), the setting of
+step 1 and of the 26.8 % baseline, so the A vs C comparison is like for like. Before arm C is judged on the held-out storms against 32 %, the
+baseline is restated with the live setting (LF_BASEFLOW_WATER=0) as docs/proto/calib/SETTINGS_PARITY1.md item 3 says, and C is judged with it.

@@ -55,6 +55,7 @@ def env(plan, idx):
     if not re.fullmatch(r'proto/turing/plans/[A-Za-z0-9_]+\.json', plan): raise SystemExit('PLAN must be proto/turing/plans/<name>.json')
     P = json.load(open(os.path.join(ROOT, plan))); check(P); t = P['tasks'][int(idx)]
     E = dict(P.get('common', {}), **t['env'], NAME=t['name'])
+    E.setdefault('LF_BASEFLOW_WATER', '1')   # SETTINGS_PARITY1 (22 Dec 2026): the w9 default, now printed in every task header; plans made from now set it in 'common'
     lines = [f'export {k}={v}' for k, v in E.items()] + [f"export TASK_STORM={t['storm']} TASK_ARM={t['arm']} RESULTS_ROOT={P['results_root']}"]
     print('\n'.join(lines))
 

@@ -146,3 +146,7 @@ Dry pull result (`upper_dry/`): ECMWF 21 Dec 12Z, 50 members at steps 60/72/84/9
 12Z-25 Dec 12Z; most common top town Dudley); member median 85.6 mm; all 50 members reach 50 mm (the outlook's 'ep' says P(50 mm+) =
 100%), so (b) passes. First version: 97.6 mm. Against a stand-in denominator (the outlook's NBM 22 Dec 01Z 24 h maximum, 84.1 mm; not
 m0, used only to exercise the code) s = 1.25 (raw 1.252); against 30 mm, 2.0 (held); against 110 mm, 1.0 -> "not run". Checks (a)-(c) pass.
+
+Operations note 22 (22 Dec ~06:00Z): DEM_CREST3's live check passed on the 22 Dec 00Z shadow cycle (8 of 8 members with
+LF_BASEFLOW_WATER=0; Ash Street closed in 0 of 8). In the 24 Dec score text, Ash Street, Clinton is called a known artifact only for
+shadow cycles up to 21 Dec 18Z; from 22 Dec 00Z on it is scored like any other road. No rule or list changes.
