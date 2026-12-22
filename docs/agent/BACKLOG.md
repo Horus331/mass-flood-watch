@@ -64,6 +64,7 @@ Waiting, in order:
 - Forecast: the 12Z cycle runs 48 h, so 23 Dec 13Z-20Z show as missing HRRR hours; check the site does not read missing hours as zero
   rain if 24 Dec coverage starts from a 12Z cycle.
 - OUTLOOK_REFRESH1 (ops; 21 Dec, ahead of FEED_RESIL1 2-3): outlook refreshes on skipped slots (newer NBM long-range run or 3 h old). Live 21 Dec ~23:59Z; checks 1-4 in docs/proto/forecast/OUTLOOK_REFRESH1.md, 48 h watch to 24 Dec 00Z.
+- GND_RESIL1 (ops; 22 Dec): frost fetch retries and carries the last good reading up to 48 h. Selftest passes; checks 2-3 on the 22 Dec 02:40Z slot (docs/proto/forecast/GND_RESIL1.md).
 - FEED_RESIL1 (ops, not a model feature; 21 Dec): (1) done 21 Dec: proto/live_feeds.py http_get retries a 404 whose body says NoSuchBucket
   (the 16:02Z AWS bucket outage) instead of reading it as a missing file. (2) NWM fallback to the Google mirror (national-water-model)
   when AWS fails, like ECMWF. (3) Sentinel: radar failed + alerts empty must not lower the state ("radar blind"; hold or WATCH if the

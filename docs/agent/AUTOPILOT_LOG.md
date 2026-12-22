@@ -398,3 +398,7 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
   only outlook.json on those slots when a newer long-range NBM run is posted or it is 3 h old. Checks written first; manual test with a test prefix next.
   24 Dec forward test: any pre-HRRR storm total quoted names its NBM cycle.
 - 23:55Z: OUTLOOK_REFRESH1 live and working: the 23:50Z slot rebuilt only outlook.json on NBM 19Z (was 13Z), no model jobs; test-prefix run clean. 48 h age watch running.
+
+## 22 Dec 2026
+- 00:55Z: GND_RESIL1: frost went "unknown" at 19:55Z after one failed station fetch. ground_state.py now retries 3 times and carries the last
+  good reading (under 48 h) with its time. Selftest passes; 02:40Z slot is check 3. Thursday storm NBM trend steady (District mean ~55-60 mm on 24 Dec).

@@ -52,7 +52,7 @@ def cli_days(station='KORH', now=None, days=120):
     now = now or dt.datetime.now(dt.timezone.utc)
     rows = {}
     for y in sorted({now.year, (now - dt.timedelta(days=days)).year}):
-        with urllib.request.urlopen(CLI.format(st=station, y=y), timeout=60) as r: J = json.load(r)
+        J = get_json(CLI.format(st=station, y=y))
         for x in J.get('results', []):
             d = x.get('valid'); hi, lo = num(x.get('high')), num(x.get('low'))
             sd = num(x.get('snowdepth', x.get('snowd', x.get('snow_depth'))))
@@ -60,6 +60,43 @@ def cli_days(station='KORH', now=None, days=120):
                 rows[d] = ((hi + lo) / 2 - 32) * 5 / 9, (sd or 0.0) * 2.54
     start = (now - dt.timedelta(days=days)).date().isoformat()
     return [(d,) + rows[d] for d in sorted(rows) if d >= start]
+
+
+def get_json(url, tries=3, wait=(10, 30), timeout=60):
+    """JSON from url, 3 tries with a growing wait (GND_RESIL1, 22 Dec 2026: one 'Network is unreachable' blanked the frost state)."""
+    import time
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(url, timeout=timeout) as r: return json.load(r)
+        except Exception:
+            if i == tries - 1: raise
+            time.sleep(wait[min(i, len(wait) - 1)])
+
+
+CARRY_H = 48.0   # a failed fetch keeps the last good frost state this long, marked with its age (GND_RESIL1)
+
+
+def frost_block(now, prev=None, fetch=None):
+    """The 'frost' block: CFGI from the KORH climate reports; if the fetch fails, the last good block (from the previous ground.json)
+    with its time, when that is under CARRY_H old; else state 'unknown'."""
+    try:
+        S = (fetch or cli_days)('KORH', now); c, fr, per = cfgi(S)
+        return dict(state='frozen' if fr else 'thawed', cfgi=round(c, 1), frozen_at=FROZEN, thawed_below=THAWED, snow_cm=per[-1][2] if per else None,
+                    t_mean_c=per[-1][1] if per else None, last_day=per[-1][0] if per else None, last_30=per[-30:],
+                    read_at=now.strftime('%Y-%m-%dT%H:%MZ'),
+                    source='NWS daily climate report, Worcester (KORH), via Iowa Environmental Mesonet; CFGI after Molnau & Bissell (1983)')
+    except Exception as e:
+        err = repr(e)[:200]
+        F = (prev or {}).get('frost') or {}
+        at = F.get('read_at') or (prev or {}).get('made')
+        if F.get('state') in ('frozen', 'thawed') and at:
+            try: age = (now - dt.datetime.strptime(at, '%Y-%m-%dT%H:%MZ').replace(tzinfo=dt.timezone.utc)).total_seconds() / 3600
+            except ValueError: age = None
+            if age is not None and 0 <= age < CARRY_H:
+                keep = {k: v for k, v in F.items() if k not in ('error', 'carried', 'age_h', 'snodas')}
+                return dict(keep, read_at=at, carried=True, age_h=round(age, 1), error=err,
+                            note='Fetch failed this cycle; this is the last good reading, %s.' % at)
+        return dict(state='unknown', error=err)
 
 
 def cfgi(series):
@@ -87,12 +124,9 @@ def cmd_run(a):
                               season='growing' if 5 <= now.month <= 10 else 'dormant',
                               source='NOAA MRMS MultiSensor QPE 24H Pass2, District 3 mean; NRCS NEH-4 table 4.2 classes')
     except Exception as e: out['wetness'] = dict(state='unknown', error=repr(e)[:200])
-    try:
-        S = cli_days('KORH', now); c, fr, per = cfgi(S)
-        out['frost'] = dict(state='frozen' if fr else 'thawed', cfgi=round(c, 1), frozen_at=FROZEN, thawed_below=THAWED, snow_cm=per[-1][2] if per else None,
-                            t_mean_c=per[-1][1] if per else None, last_day=per[-1][0] if per else None, last_30=per[-30:],
-                            source='NWS daily climate report, Worcester (KORH), via Iowa Environmental Mesonet; CFGI after Molnau & Bissell (1983)')
-    except Exception as e: out['frost'] = dict(state='unknown', error=repr(e)[:200])
+    try: prev = json.load(open(a.out))
+    except Exception: prev = None
+    out['frost'] = frost_block(now, prev)
     try:   # extra field only: SNODAS district snow (proto/live_feeds.py snow -> docs/site/data/live/snow.json); the CFGI above still uses KORH
         S = json.load(open(os.path.join(ROOT, 'docs', 'site', 'data', 'live', 'snow.json')))
         out['frost']['snodas'] = dict(date=S.get('date'), depth_cm_mean=S['depth_cm'].get('district_mean'), depth_cm_max=S['depth_cm'].get('district_max'),
@@ -119,6 +153,16 @@ def selftest():
     c2, fr2, _ = cfgi([(d, T, 40.0) for d, T, _ in cold]); assert not fr2 and c2 < 30, c2   # 40 cm of snow insulates
     c3, fr3, _ = cfgi(cold + [('w%02d' % i, 6.0, 0.0) for i in range(12)]); assert not fr3, c3   # a thaw week brings it back below 56
     assert num('T') == 0.0 and num('M') is None and num(3) == 3.0
+    # GND_RESIL1: a failed fetch keeps the last good state under 48 h old, with its time; older or none -> unknown
+    def bad(*a): raise OSError(101, 'Network is unreachable')
+    now = dt.datetime(2026, 12, 21, 19, 55, tzinfo=dt.timezone.utc)
+    prev = dict(made='2026-12-21T14:42Z', frost=dict(state='thawed', cfgi=2.5, last_day='2026-12-20'), wetness=dict(state='dry'))
+    F = frost_block(now, prev, bad); assert F['state'] == 'thawed' and F['carried'] and F['read_at'] == '2026-12-21T14:42Z' and F['age_h'] == 5.2, F
+    F2 = frost_block(now + dt.timedelta(hours=10), dict(made='2026-12-21T19:55Z', frost=F), bad)   # carried again: keeps the original time
+    assert F2['read_at'] == '2026-12-21T14:42Z' and F2['age_h'] == 15.2, F2
+    assert frost_block(now + dt.timedelta(hours=50), prev, bad)['state'] == 'unknown'
+    assert frost_block(now, None, bad)['state'] == 'unknown' and frost_block(now, dict(frost=dict(state='unknown')), bad)['state'] == 'unknown'
+    assert frost_block(now, prev, lambda st, n: cold)['state'] == 'frozen'
     print('selftest ok', round(c, 1), round(c2, 1), round(c3, 1))
 
 

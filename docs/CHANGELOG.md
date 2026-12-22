@@ -2,6 +2,11 @@
 
 Newest first. Model changes, live-system changes and evaluation results that change what the site says.
 
+## 2026-12-22
+
+- Ground state: the frozen-ground reading now retries its weather-station fetch and, if that still fails, shows the last good reading
+  with its time (up to 48 h old) instead of "unknown" (GND_RESIL1).
+
 ## 2026-12-21
 
 - Forecast workflow: when a cycle is already published, the scheduled slots still refresh the 7-day outlook (and its NWS alerts) if a newer
