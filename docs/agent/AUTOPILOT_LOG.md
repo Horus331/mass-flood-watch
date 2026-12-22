@@ -483,3 +483,6 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
   (2) data.gov "Open Conveyances" / "Other Drainage" / "Closed Conveyances" are CTDOT's (Connecticut) drainage network, not MassDOT: out of
   scope. MassDOT's own Assets/Stormwater layers are already known (docs/proto/stormwater/SNAPSHOT.md, PUBLIC_DATA_AUDIT.md). Order unchanged:
   24 Dec runs and score, HAND2, EDGE1 rerun, CAL1; feature freeze holds.
+- 19:50Z: 19:45Z hand-off: HEADLINE_WATCH1 live (display only: headline names the Flood Watch past its 48 h window; selftest; checked on
+  the 12Z files). Op note 27: expected ranking run 24 Dec 06Z (onset 12-15Z per NBM 13Z), with the clock table. USGS 30-site crossing
+  models: site list fetch next (Actions; ScienceBase blocked locally).

@@ -187,3 +187,20 @@ last HRRR cycle before radar first shows over 2 mm in an hour in District 3), so
 22 Dec 12Z HRRR cycle reaches only 24 Dec 12Z: District 24 h maximum 8.7 mm, 6 h maximum 7.8 mm (window ending 24 Dec 06Z), no town over
 the gate. A second dry pull of item 20 at this cycle, on ECMWF 22 Dec 00Z (50 members): 75th-percentile town maximum 116.9 mm (Dudley, window
 24 Dec 12Z to 25 Dec 12Z; member median 97.7 mm; every member at 50 mm or more). File: upper_12z/ec75_run2026122200.json. Recorded only.
+
+Operations note 27 (22 Dec 19:50Z; written before any HRRR cycle covers the onset; operations only): which run is expected to rank.
+Items 1 and 4 read with a cycle's init time: the issue cycle is the newest 00/06/12/18Z cycle that starts before radar first shows more
+than 2 mm in an hour (onset T); the ranking run is that cycle's District run if its map is finished before T, else the newest District run
+finished before T. Clock on the 22 Dec 12Z pattern: request at cycle + 2 h 18 min (queue runner, auto_d3), issue-member map at cycle
++ 4 h 28 min. If ISSUE_LATENCY1 removes the 53 min queue wait, about cycle + 3 h 40 min (not yet shown; checks on 23 Dec 06Z or 12Z).
+
+| onset T (24 Dec, UTC) | issue cycle | its map done (old / if faster) | ranking run if T is earlier than that |
+|---|---|---|---|
+| 00:00-06:00 | 24 Dec 00Z | 04:28 / ~03:40 | 23 Dec 18Z (map ~22:28 / ~21:40 on 23 Dec) |
+| 06:00-12:00 | 24 Dec 06Z | 10:28 / ~09:40 | 24 Dec 00Z |
+| 12:00-18:00 | 24 Dec 12Z | 16:28 / ~15:40 | 24 Dec 06Z |
+
+Expected from the NBM 13Z outlook (6 h District mean 0.47 mm, max 1.8 mm for 06-12Z; mean 14.9 mm, max 26.2 mm for 12-18Z): onset
+between 12Z and 15Z, so the issue cycle is 24 Dec 12Z and the ranking run is the 24 Dec 06Z District run, unless onset comes after its
+map. If radar passes 2 mm before 12Z, the table above decides. The thread logs request and finish times of the 23 Dec 18Z, 24 Dec 00Z
+and 24 Dec 06Z District runs here as they happen.
