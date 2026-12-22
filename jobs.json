@@ -51940,6 +51940,19 @@
     "vol1s2f_relabel",
     "vol1s2f_segpd"
    ]
+  },
+  {
+   "id": "lat1_diag_2212",
+   "kind": "diag",
+   "env": {
+    "JOBS": "2812986,2812987",
+    "WLOGS": "fcd3_forecast_d3_2026122212/m0/times,fcd3_forecast_d3_2026122212/m0/w9.txt,fcd3_forecast_d3_2026122212/m1/times",
+    "TAIL": "200"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   }
   }
  ],
  "cancel": [
