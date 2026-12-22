@@ -24,3 +24,11 @@ before", on the 0.01 deg grid, stored as the mean rate over the previous hour. T
 3. No hour that the IEM runs had is missing in the copy (stage report lists missing hours; any missing hour is named).
 VOL1 step 2: all 28 tasks of the 14 storms before Oct 2020 are rerun on the copy (both arms, so each A-C pair has the same rain);
 none of them had finished on IEM.
+
+## Results so far (22 Dec 2026 ~07:40Z)
+- Check 1 passes (`mrms_src1/verify_aws.json`): on 2023-09-11 22Z and 23Z and 2021-07-09 12Z (8,800 cells each over District 3) the
+  copy matches the AWS Pass2 grib with a mean absolute difference of 0.003-0.011 mm (max 0.22 mm on 102 mm cells); the -1 h and +1 h
+  labels differ by 1.9-6.4 mm on average, so the time label is the same as AWS's (hour ending at the label).
+- Check 3 passes (`mrms_src1/stage_vol1s2_v1.json`): all hours of the 14 VOL1 step 2 storms before Oct 2020 are in the copy, none missing.
+- Check 2: waits on the reruns (vol1s2p_runs, 28 tasks at code 78297e39f+).
+- Other plans with storms before Oct 2020 (held-out restatement, CAL1, dev storms) are staged the same way before they run.

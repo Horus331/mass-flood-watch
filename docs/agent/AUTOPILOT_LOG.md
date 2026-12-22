@@ -414,3 +414,8 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 05:45Z hand-off -> ~06:00Z: DEM_CREST3 live check passes on the 22 Dec 00Z shadow cycle (8 of 8 with LF_BASEFLOW_WATER=0, Ash Street 0 of 8); closed.
   SETTINGS_PARITY1 written (research runs still put start water on lake cells; VOL1 step 2 stays like for like; baseline restated before any
   held-out judgement). DESIGN3 pre-registered, design_v3 plan (78 tasks) queued after the VOL1 re-run.
+- ~07:40Z: VOL1 step 2 re-run failed again on the same 20 tasks: Iowa State's mtarchive no longer serves MRMS before 2026 (403; IEM had
+  announced the scale-back). All 14 step 2 storms before Oct 2020 (28 tasks) lost their rain. MRMS_SRC1: the dynamical.org public copy of the
+  same MRMS products (matches AWS Pass2 to 0.003-0.011 mm mean) is staged by mrms_stage.yml onto the mrms-cache branch and read first by w9;
+  vol1s2p_runs (28 tasks) queued; old relabel/segpd/collect cancelled, to be queued again when vol1s2r_runs2 and vol1s2p_runs end.
+  DESIGN3 requeued as design_v3b_* (the first queueing was rejected behind the failed VOL1 job).

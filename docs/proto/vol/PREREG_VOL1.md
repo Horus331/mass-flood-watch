@@ -94,3 +94,6 @@ Disclosure: the step 1 gauge rises (score.json, already collected) were read whi
 Step 2 (and its re-run vol1s2r_*) runs both arms with channel start water on lake cells (the w9 default, LF_BASEFLOW_WATER=1), the setting of
 step 1 and of the 26.8 % baseline, so the A vs C comparison is like for like. Before arm C is judged on the held-out storms against 32 %, the
 baseline is restated with the live setting (LF_BASEFLOW_WATER=0) as docs/proto/calib/SETTINGS_PARITY1.md item 3 says, and C is judged with it.
+
+Note (22 Dec 2026, MRMS_SRC1): the 14 step 2 storms before Oct 2020 lost their rain source (IEM mtarchive gone). Their 28 tasks (both
+arms) rerun on the dynamical.org copy of the same MRMS GaugeCorr product (docs/proto/obs/MRMS_SRC1.md); every A-C pair reads the same rain.

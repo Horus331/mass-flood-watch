@@ -66,6 +66,7 @@ Waiting, in order:
 - OUTLOOK_REFRESH1 (ops; 21 Dec, ahead of FEED_RESIL1 2-3): outlook refreshes on skipped slots (newer NBM long-range run or 3 h old). Live 21 Dec ~23:59Z; checks 1-4 in docs/proto/forecast/OUTLOOK_REFRESH1.md, 48 h watch to 24 Dec 00Z.
 - GND_RESIL1 (ops; 22 Dec): frost fetch retries and carries the last good reading up to 48 h. All checks pass (02:52Z slot reads thawed, fresh). Done.
 - SETTINGS_PARITY1 (22 Dec): research runs still use start water on lake cells; plans now print it; held-out baseline restated with the live setting before any judgement vs 32 % (docs/proto/calib/SETTINGS_PARITY1.md). DESIGN3 (design_v3, 78 tasks) reruns the design-storm list for Tao after the VOL1 re-run.
+- MRMS_SRC1 (22 Dec, blocker for every storm before Oct 2020): IEM's MRMS archive is gone; the dynamical.org copy (same products, matches AWS to 0.01 mm) is staged per plan by mrms_stage.yml onto the mrms-cache branch and read by w9. Stage the held-out and CAL1 plans before they run; other run scripts (not run_inlets) still need the fetch step.
 - FEED_RESIL1 (ops, not a model feature; 21 Dec): (1) done 21 Dec: proto/live_feeds.py http_get retries a 404 whose body says NoSuchBucket
   (the 16:02Z AWS bucket outage) instead of reading it as a missing file. (2) NWM fallback to the Google mirror (national-water-model)
   when AWS fails, like ECMWF. (3) Sentinel: radar failed + alerts empty must not lower the state ("radar blind"; hold or WATCH if the
