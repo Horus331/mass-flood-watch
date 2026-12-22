@@ -1,0 +1,451 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<metadata>
+  <idinfo>
+    <citation>
+      <citeinfo>
+        <origin>Nelson, B.J.</origin>
+        <origin>White, R.E.</origin>
+        <origin>McCallister, M.A.</origin>
+        <origin>Ian P. Armstrong</origin>
+        <pubdate>20260629</pubdate>
+        <title>Field-Based Hydraulic Model Survey Data</title>
+        <geoform>vector digital data</geoform>
+        <pubinfo>
+          <pubplace>ScienceBase</pubplace>
+          <publish>U.S. Geological Survey</publish>
+        </pubinfo>
+        <othercit>Armstrong, I.P., McCarthy, B.A., McCallister, M.A., Sturtevant, L.P., Poe, M.W., Graziano, A.P., Tudor, A.L., Carlson, C.S., and Bent, G.C., 2026, Hydraulic models and supplementary data for 30 stream crossing sites in Massachusetts: U.S. Geological Survey data release, https://doi.org/10.5066/P9BSB3C1.</othercit>
+        <onlink>https://doi.org/10.5066/P9BSB3C1</onlink>
+      </citeinfo>
+    </citation>
+    <descript>
+      <abstract>Note: this data release has been deprecated. Please see new data release here: https://doi.org/10.5066/P14HJGZI
+This component contains U.S. Geological Survey (USGS) field survey data files for 30 selected stream crossing locations in Massachusetts. The Field-Based Hydraulic Model Survey Data.zip file contains surveyed land-surface and river-bottom elevation points along various cross sections (approach, upstream face, downstream face, and exit), surveyed points that describe the structure opening, as well as supplemental information that documented each location in photographs and sketches for each of the 30 stream crossing locations. The file name for each stream crossing is identified by the survey identification number followed by the name of the stream (for example: 7_Galloway_Brook). Within each stream crossing file are five categorical folders titled: “Control”, “Data”, "Notes”, “Photos”, and “Sketches” for each crossing location. These folders contain one or more files with data in Comma-separated values files (CSV), images in .jpg format, pdf files, or files in other formats. One stream (30_Churchill_Brook) had several different crossings surveyed with associated files for each, where the numbers indicate the cross-section number (e.g., 0100), which increase in the upstream direction.
+Folder “Control” contains survey data and supplemental information in .csv and/or .jpg formats for points used for survey control at each location.
+Folder “Data” contains original survey data in .csv file format.
+Folder “Notes” contains scanned images in .jpg or .pdf format of the corresponding page or pages of hand-written survey notes from the original field notebook.
+Folder “Photos” contains digital photographs in .jpg format of each crossing location.
+Folder “Sketches” contains scanned images in .jpg format that show a hand-drawn sketch of the cross section from the original field notebook. For some cross sections the sketch and notes appear on the same page in the field notebook, therefore the same file from the “Notes” folder is repeated here. However, certain crossings have a separate hand-drawn sketch.
+In each of the above folders, other file types may also exist for certain locations.</abstract>
+      <purpose>The survey data provided in this component were used to develop field-based hydraulic models at 30 stream crossing locations across Massachusetts. Field surveyed cross-section and structure elevation data were used to calibrate an automated GIS model developed to digitally generate stream cross-sections and hydraulic models for preliminary culvert designs.</purpose>
+    </descript>
+    <timeperd>
+      <timeinfo>
+        <rngdates>
+          <begdate>20130801</begdate>
+          <enddate>20220801</enddate>
+        </rngdates>
+      </timeinfo>
+      <current>ground condition</current>
+    </timeperd>
+    <status>
+      <progress>Complete</progress>
+      <update>None planned</update>
+    </status>
+    <spdom>
+      <bounding>
+        <westbc>-73.6000</westbc>
+        <eastbc>-69.8000</eastbc>
+        <northbc>42.9000</northbc>
+        <southbc>41.2000</southbc>
+      </bounding>
+    </spdom>
+    <keywords>
+      <theme>
+        <themekt>ISO 19115 Topic Category</themekt>
+        <themekey>inlandWaters</themekey>
+      </theme>
+      <theme>
+        <themekt>USGS Thesaurus</themekt>
+        <themekey>GPS measurement</themekey>
+        <themekey>land surveying</themekey>
+        <themekey>geographic information systems</themekey>
+        <themekey>datasets</themekey>
+      </theme>
+      <theme>
+        <themekt>USGS Metadata Identifier</themekt>
+        <themekey>USGS:682cc7b2d4be021a0d6b762b</themekey>
+      </theme>
+      <place>
+        <placekt>Common geographic areas</placekt>
+        <placekey>Massachusetts</placekey>
+      </place>
+    </keywords>
+    <accconst>None.  Please see 'Distribution Info' for details.</accconst>
+    <useconst>Although these data have been processed successfully on a computer system at the U.S. Geological Survey (USGS), no warranty expressed or implied is made regarding the display or utility of the data for other purposes, nor on all computer systems, nor shall the act of distribution constitute any such warranty. The USGS or the U.S. Government shall not be held liable for improper or incorrect use of the data described and/or contained herein.
+These data are marked with a Creative Common CC0 1.0 Universal License. These data are in the public domain and do not have any use constraints. Users are advised to read the dataset's metadata thoroughly to understand appropriate use and data limitations.</useconst>
+    <ptcontac>
+      <cntinfo>
+        <cntperp>
+          <cntper>Ian P Armstrong</cntper>
+          <cntorg>USGS - Northeast Region</cntorg>
+        </cntperp>
+        <cntpos>HYDROLOGIST</cntpos>
+        <cntaddr>
+          <addrtype>mailing and physical</addrtype>
+          <address>87 State Street</address>
+          <city>Montpelier</city>
+          <state>VT</state>
+          <postal>05602</postal>
+        </cntaddr>
+        <cntvoice>603-226-7800</cntvoice>
+        <cntemail>iarmstrong@usgs.gov</cntemail>
+      </cntinfo>
+    </ptcontac>
+    <datacred>Massachusetts Department of Environmental Protection (MassDEP) and the University of Massachusetts at Amherst (UMass Amherst).</datacred>
+    <native>Windows 10 64-bit; MAGNET Field Software version 7.3.1</native>
+    <crossref>
+      <citeinfo>
+        <origin>Taylor, N.J.</origin>
+        <origin>Sturtevant, L.P.</origin>
+        <origin>McCarthy, B.A.</origin>
+        <pubdate>2024</pubdate>
+        <title>Hydraulic Models and Supplementary Data for Selected Stream Crossing Sites in the Squannacook River Basin, North-Central Massachusetts (ver. 1.1, July 2024)</title>
+        <geoform>dataset</geoform>
+        <pubinfo>
+          <pubplace>https://www.sciencebase.gov</pubplace>
+          <publish>U.S. Geological Survey</publish>
+        </pubinfo>
+        <othercit>Version 1.1, July 2024</othercit>
+        <onlink>https://doi.org/10.5066/p9iur97r</onlink>
+      </citeinfo>
+    </crossref>
+  </idinfo>
+  <dataqual>
+    <attracc>
+      <attraccr>No formal attribute accuracy tests were conducted.</attraccr>
+    </attracc>
+    <logic>No formal logical accuracy tests were conducted.</logic>
+    <complete>The data set is considered complete for the information presented, and as described in the abstract. Users are advised to read the metadata records carefully for additional details.</complete>
+    <posacc>
+      <horizpa>
+        <horizpar>Survey positional horizontal accuracy for Global Navigation Satellite System (GNSS) survey control points adhere to level II GNSS real-time positioning as described in the U.S. Geological Survey Techniques and Methods Book 11 Chapter D1, Table 11, RTN (Rydlund and Densmore, 2012, https://pubs.usgs.gov/tm/11d1/), unless otherwise stated.</horizpar>
+      </horizpa>
+      <vertacc>
+        <vertaccr>Survey positional vertical accuracy for Global Navigation Satellite System (GNSS) survey control points adhere to level II GNSS real-time positioning as described in the U.S. Geological Survey Techniques and Methods Book 11 Chapter D1, Table 11 (Rydlund and Densmore, 2012, https://pubs.usgs.gov/tm/11d1/), unless otherwise stated.</vertaccr>
+      </vertacc>
+    </posacc>
+    <lineage>
+      <srcinfo>
+        <srccite>
+          <citeinfo>
+            <origin>Noll, M.L.</origin>
+            <origin>Rydlund, P.H.</origin>
+            <pubdate>2020</pubdate>
+            <title>Procedures and best practices for trigonometric leveling in the U.S. Geological Survey</title>
+            <geoform>publication</geoform>
+            <pubinfo>
+              <pubplace>Reston, VA</pubplace>
+              <publish>US Geological Survey</publish>
+            </pubinfo>
+            <othercit>U.S. Geological Survey Techniques and Methods, book 11, chap. D3, 94 p.,</othercit>
+            <onlink>https://doi.org/10.3133/tm11D3</onlink>
+          </citeinfo>
+        </srccite>
+        <typesrc>Digital and/or Hardcopy</typesrc>
+        <srctime>
+          <timeinfo>
+            <sngdate>
+              <caldate>2020</caldate>
+            </sngdate>
+          </timeinfo>
+          <srccurr>publication date</srccurr>
+        </srctime>
+        <srccitea>Noll and Rydlund</srccitea>
+        <srccontr>Trigonometric leveling survey methods.</srccontr>
+      </srcinfo>
+      <srcinfo>
+        <srccite>
+          <citeinfo>
+            <origin>Rydlund, P.H.</origin>
+            <origin>Densmore, B.K.</origin>
+            <pubdate>2012</pubdate>
+            <title>Methods of practice and guidelines for using survey-grade global navigation satellite systems (GNSS) to establish vertical datum in the U.S. Geological Survey</title>
+            <geoform>publication</geoform>
+            <pubinfo>
+              <pubplace>Reston, VA</pubplace>
+              <publish>U.S. Geological Survey</publish>
+            </pubinfo>
+            <othercit>U.S. Geological Survey Techniques and Methods, book 11, chap. D1, 102 p. with appendixes,</othercit>
+            <onlink>https://pubs.usgs.gov/tm/11d1/</onlink>
+          </citeinfo>
+        </srccite>
+        <typesrc>Digital and/or Hardcopy</typesrc>
+        <srctime>
+          <timeinfo>
+            <sngdate>
+              <caldate>2012</caldate>
+            </sngdate>
+          </timeinfo>
+          <srccurr>publication date</srccurr>
+        </srctime>
+        <srccitea>Rydlund and Densmore</srccitea>
+        <srccontr>Global navigation satellite systems (GNSS) survey methods.</srccontr>
+      </srcinfo>
+      <srcinfo>
+        <srccite>
+          <citeinfo>
+            <origin>Taylor, N.J.</origin>
+            <origin>Simeone, C.E.</origin>
+            <pubdate>2021</pubdate>
+            <title>Practical field survey operations for flood insurance rate maps</title>
+            <geoform>publication</geoform>
+            <pubinfo>
+              <pubplace>Reston, VA</pubplace>
+              <publish>U.S. Geological Survey</publish>
+            </pubinfo>
+            <othercit>U.S. Geological Survey Open-File Report 2020–1146, 8 p.,</othercit>
+            <onlink>https://doi.org/10.3133/ofr20201146</onlink>
+          </citeinfo>
+        </srccite>
+        <typesrc>Digital and/or Hardcopy</typesrc>
+        <srctime>
+          <timeinfo>
+            <sngdate>
+              <caldate>2021</caldate>
+            </sngdate>
+          </timeinfo>
+          <srccurr>publication date</srccurr>
+        </srctime>
+        <srccitea>Taylor and Simeone</srccitea>
+        <srccontr>Global navigation satellite systems (GNSS) survey methods.</srccontr>
+      </srcinfo>
+      <procstep>
+        <procdesc>At 30 stream crossing sites, survey control, known as reference marks (RMs) were established adhering to quality level II GNSS standards as described in Rydlund and Densmore. Where published control was not available, quality level II single-base OPUS-Static surveys were conducted to establish RMs as described in Noll and Rydlund. RMs were processed through the Flood Response and GNSS Suite software, then used to survey the geometry and positioning of stream channels and culverts at study sites using Total Station instruments as described in Taylor and Simeone. Survey procedures are detailed in the survey notes.</procdesc>
+        <srcused>Rydlund and Densmore</srcused>
+        <srcused>Taylor and Simeone</srcused>
+        <srcused>Noll and Rydlund</srcused>
+        <procdate>20220801</procdate>
+        <proccont>
+          <cntinfo>
+            <cntperp>
+              <cntper>Brian J Nelson</cntper>
+              <cntorg>USGS - Northeast Region</cntorg>
+            </cntperp>
+            <cntpos>Hydrologic Technician</cntpos>
+            <cntaddr>
+              <addrtype>mailing and physical</addrtype>
+              <address>New England WSC MA Office,10 Bearfoot Road</address>
+              <city>Northborough</city>
+              <state>MA</state>
+              <postal>01532</postal>
+            </cntaddr>
+            <cntvoice>508-490-5024</cntvoice>
+            <cntemail>bjnelson@usgs.gov</cntemail>
+          </cntinfo>
+        </proccont>
+      </procstep>
+    </lineage>
+  </dataqual>
+  <spref>
+    <horizsys>
+      <planar>
+        <gridsys>
+          <gridsysn>State Plane Coordinate System 1983</gridsysn>
+          <spcs>
+            <spcszone>6942</spcszone>
+            <transmer>
+              <sfctrmer>1</sfctrmer>
+              <longcm>-71.5</longcm>
+              <latprjo>41</latprjo>
+              <feast>656166.6666666665</feast>
+              <fnorth>2460625</fnorth>
+            </transmer>
+          </spcs>
+        </gridsys>
+        <planci>
+          <plance>coordinate pair</plance>
+          <coordrep>
+            <absres>0.30480060960121924</absres>
+            <ordres>0.30480060960121924</ordres>
+          </coordrep>
+          <plandu>survey feet</plandu>
+        </planci>
+      </planar>
+      <geodetic>
+        <horizdn>North American Datum of 1983 (NAD 83)</horizdn>
+        <ellips>Geodetic Reference System 1980</ellips>
+        <semiaxis>6378137.000000</semiaxis>
+        <denflat>298.257222</denflat>
+      </geodetic>
+    </horizsys>
+    <vertdef>
+      <altsys>
+        <altdatum>North American Vertical Datum of 1988</altdatum>
+        <altres>0.001</altres>
+        <altunits>U.S. Survey Feet</altunits>
+        <altenc>Explicit elevation coordinate included with horizontal coordinates</altenc>
+      </altsys>
+    </vertdef>
+  </spref>
+  <eainfo>
+    <detailed>
+      <enttyp>
+        <enttypl>Data</enttypl>
+        <enttypd>Each stream crossing folder on the landing page contains a subfolder named "Data". This folder contains survey data (in .csv format) from surveys of selected river channels in Massachusetts with the following naming convention:
+
+StreamName_RoadName_TownName.csv
+
+Cross section files contain five data columns: "Survey Point", "Northing", "Easting", "Elev_feet", and "Location".</enttypd>
+        <enttypds>Producer Defined</enttypds>
+      </enttyp>
+      <attr>
+        <attrlabl>Survey Point</attrlabl>
+        <attrdef>Survey point number.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <udom>See "Data_Dictionary.txt"</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>Northing</attrlabl>
+        <attrdef>Northing in U.S. Survey Feet</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <udom>Numeric value</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>Easting</attrlabl>
+        <attrdef>Easting in U.S. Survey Feet</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <udom>Numeric value</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>Elev_feet</attrlabl>
+        <attrdef>Elevation in feet, NAVD88</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <udom>Numeric value</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>Location</attrlabl>
+        <attrdef>Survey point location</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <udom>
+          </udom>
+        </attrdomv>
+      </attr>
+    </detailed>
+    <detailed>
+      <enttyp>
+        <enttypl>Notes</enttypl>
+        <enttypd>Each stream crossing folder on the landing page contains a subfolder named "Notes". This folder contains detailed notes (in .pdf format) from surveys of selected river channels and structure geometries in Massachusetts with the following naming convention: 
+StreamName_RoadName_TownName_NOTES.pdf</enttypd>
+        <enttypds>Producer Defined</enttypds>
+      </enttyp>
+    </detailed>
+    <detailed>
+      <enttyp>
+        <enttypl>Photos</enttypl>
+        <enttypd>Each stream crossing folder on the landing page contains a subfolder named "Photos". Each subfolder contains at least 5 JPEG image files with the following naming convention:
+StreamName_RoadName_TownName_DSCH.jpeg (DSCH is downstream channel)
+
+StreamName_RoadName_TownName_DSFACE.jpeg (DSFACE is downstream channel)
+
+StreamName_RoadName_TownName__OTXS.jpeg (OTXS is overtop cross section or road deck)
+StreamName_RoadName_TownName_USCH.jpeg (USCH is upstream channel)
+StreamName_RoadName_TownName_USFACE.jpeg (USFACE is upstream channel)</enttypd>
+        <enttypds>Producer Defined</enttypds>
+      </enttyp>
+    </detailed>
+    <detailed>
+      <enttyp>
+        <enttypl>Sketches</enttypl>
+        <enttypd>Each stream crossing folder on the landing page contains a subfolder named "Sketches". This folder contains sketches (in .pdf format) from surveys of selected river channels and structure geometries in Massachusetts with the following naming convention:  
+
+StreamName_RoadName_TownName_SKETCH.pdf</enttypd>
+        <enttypds>Producer Defined</enttypds>
+      </enttyp>
+    </detailed>
+    <detailed>
+      <enttyp>
+        <enttypl>Control</enttypl>
+        <enttypd>Each stream crossing folder on the landing page contains a subfolder named "Control". This folder contains supporting control data (in .pdf, .csv, .xslx, .txt, .tps, or .jpg formats) from surveys of selected river channels in Massachusetts. 
+
+Control PDF files with "FRGS” in the file name contain 4 adjustments with quality assurance and checks. The acronym "FRGS" stands for Flood Response and GNSS Suite.
+
+Control PDF files with “OPUS” in the file name contain coordinate system information and elevations from The National Oceanic and Atmospheric Administration (NOAA). The acronym "OPUS"  stand for Online Positioning User Service.
+
+Control files labeled ".tps" contain Clarion TopSpeed (TPS) files for selected geodetic control marks within the towns that were surveyed in. These data files were generated from OPUS. 
+
+Text (.txt) files are included in select sub-folders and provide additional information on the surveyed cross-sections. "OPUS-RS Solution.jpg" are included for sections where a static survey was conducted to set control points due to lack of internet connection. 
+
+Text (.txt) files labeled "Readme" contain information regarding the methods used to set control, or if no control was set for that site. 
+
+Microsoft Excel (.xlsx), Comma-separated values (CSV), and .PDF files with "GPS", "CONTROL", "CTL", "Control_Points", or "Survey" in the file name contain details on GPS points used to set control for each site.</enttypd>
+        <enttypds>Producer Defined</enttypds>
+      </enttyp>
+    </detailed>
+    <overview>
+      <eaover>There are five categorical folders within each of the 30 stream crossing sites titled: “Control”, “Data”, "Notes”, “Photos”, and “Sketches”; these files contain .csv, .txt, and/or .jpg data respective to the categorical folder’s name.</eaover>
+      <eadetcit>Armstrong, I.P., McCarthy, B.A., McCallister, M.A., Sturtevant, L.P., Poe, M.W., Graziano, A.P., Tudor, A.L., Carlson, C.S., and Bent, G.C., 2026, Hydraulic models and supplementary data for 30 stream crossing sites in Massachusetts: U.S. Geological Survey data release, https://doi.org/10.5066/P9BSB3C1.</eadetcit>
+    </overview>
+  </eainfo>
+  <distinfo>
+    <distrib>
+      <cntinfo>
+        <cntorgp>
+          <cntorg>U.S. Geological Survey - ScienceBase</cntorg>
+        </cntorgp>
+        <cntaddr>
+          <addrtype>mailing address</addrtype>
+          <address>Denver Federal Center</address>
+          <address>Building 810</address>
+          <address>Mail Stop 302</address>
+          <city>Denver</city>
+          <state>CO</state>
+          <postal>80225</postal>
+          <country>United States</country>
+        </cntaddr>
+        <cntvoice>1-888-275-8747</cntvoice>
+        <cntemail>sciencebase@usgs.gov</cntemail>
+      </cntinfo>
+    </distrib>
+    <distliab>Unless otherwise stated, all data, metadata and related materials are considered to satisfy the quality standards relative to the purpose for which the data were collected. Although these data and associated metadata have been reviewed for accuracy and completeness and approved for release by the U.S. Geological Survey (USGS), no warranty expressed or implied is made regarding the display or utility of the data for other purposes, nor on all computer systems, nor shall the act of distribution constitute any such warranty. Any use of trade, firm, or product names is for descriptive purposes only and does not imply endorsement by the U.S. Government.</distliab>
+    <stdorder>
+      <digform>
+        <digtinfo>
+          <formname>Digital Data</formname>
+        </digtinfo>
+        <digtopt>
+          <onlinopt>
+            <computer>
+              <networka>
+                <networkr>https://doi.org/10.5066/P9BSB3C1</networkr>
+              </networka>
+            </computer>
+          </onlinopt>
+        </digtopt>
+      </digform>
+      <fees>None</fees>
+    </stdorder>
+  </distinfo>
+  <metainfo>
+    <metd>20260902</metd>
+    <metc>
+      <cntinfo>
+        <cntperp>
+          <cntper>Ian P Armstrong</cntper>
+          <cntorg>USGS - Northeast Region</cntorg>
+        </cntperp>
+        <cntpos>HYDROLOGIST</cntpos>
+        <cntaddr>
+          <addrtype>mailing and physical</addrtype>
+          <address>87 State Street</address>
+          <city>Montpelier</city>
+          <state>VT</state>
+          <postal>05602</postal>
+        </cntaddr>
+        <cntvoice>603-226-7800</cntvoice>
+        <cntemail>iarmstrong@usgs.gov</cntemail>
+      </cntinfo>
+    </metc>
+    <metstdn>FGDC Content Standard for Digital Geospatial Metadata</metstdn>
+    <metstdv>FGDC-STD-001-1998</metstdv>
+  </metainfo>
+</metadata>

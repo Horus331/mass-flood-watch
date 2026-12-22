@@ -1,0 +1,1074 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<metadata>
+  <idinfo>
+    <citation>
+      <citeinfo>
+        <origin>Sturtevant, L.P.</origin>
+        <origin>McCarthy, B.A.</origin>
+        <pubdate>20260629</pubdate>
+        <title>GIS-Based Hydraulic Model Spatial Data Layers</title>
+        <geoform>vector digital data</geoform>
+        <pubinfo>
+          <pubplace>ScienceBase</pubplace>
+          <publish>U.S. Geological Survey</publish>
+        </pubinfo>
+        <othercit>Armstrong, I.P., McCarthy, B.A., McCallister, M.A., Sturtevant, L.P., Poe, M.W., Graziano, A.P., Tudor, A.L., Carlson, C.S., and Bent, G.C., 2026, Hydraulic models and supplementary data for 30 stream crossing sites in Massachusetts: U.S. Geological Survey data release, https://doi.org/10.5066/P9BSB3C1.</othercit>
+        <onlink>https://doi.org/10.5066/P9BSB3C1</onlink>
+      </citeinfo>
+    </citation>
+    <descript>
+      <abstract>Spatial data layers of stream crossing point locations, watershed polygon, cross-section polyline, centerline polyline, and bank polyline shapefiles have been developed for 30 stream crossings in Massachusetts. The spatial data and calculated attribute values are model input data for U.S. Army Corps of Engineer’s Hydrologic Engineering Center’s River Analysis System (HEC-RAS) hydraulic models. The automated geographic information system (GIS) processes delineated a series of stream channel cross-sections along lidar-derived stream centerlines and have stream channel bathymetry and stream bank polylines estimated using Massachusetts bankfull channel geometry equations (Bent and Waite, 2013). The stream-crossing locations and associated watersheds with output model data will be hosted on U.S. Geological Survey StreamStats web application for Massachusetts https://streamstats.usgs.gov/
+This data release contains the following files:
+
+1. Spatial_Data_Layers.zip file containing multiple shapefiles:
+a. Stream_Crossing_Locations.shp - Esri point shapefile derived from the NAACC stream crossing database containing all model input and output data values.
+b. Model_Watersheds.shp - Esri polygon shapefile of lidar-derived watershed boundaries that estimate the upstream drainage area for each stream crossing location.
+c. Model_Cross_Sections.shp - Esri Z- and M-enabled polyline shapefile of the cross-section data used for hydraulic model input.
+d. Model_Flowpaths.shp - Esri Z- and M-enabled polyline shapefile of the stream centerline and stream bank line data used for hydraulic model input.
+
+2. Stream Crossing Model Data Dictionary.csv - Descriptions for all attribute columns in the Stream_Crossing_Locations.shp
+
+References:
+Bent, G.C., and Waite, A.M., 2013, Equations for estimating bankfull channel geometry and discharge for streams in Massachusetts: U.S. Geological Survey Scientific Investigations Report 2013–5155, 62 p., http://dx.doi.org/10.3133/sir20135155</abstract>
+      <purpose>These spatial data layers were used to derive hydrologic and hydraulic data needed to develop GIS-based HEC-RAS hydraulic models for 30 stream crossing sites in Massachusetts.</purpose>
+    </descript>
+    <timeperd>
+      <timeinfo>
+        <rngdates>
+          <begdate>20220801</begdate>
+          <enddate>20250528</enddate>
+        </rngdates>
+      </timeinfo>
+      <current>ground condition</current>
+    </timeperd>
+    <status>
+      <progress>Complete</progress>
+      <update>None planned</update>
+    </status>
+    <spdom>
+      <descgeog>Massachusetts</descgeog>
+      <bounding>
+        <westbc>-73.6000</westbc>
+        <eastbc>-69.8000</eastbc>
+        <northbc>42.9000</northbc>
+        <southbc>41.2000</southbc>
+      </bounding>
+    </spdom>
+    <keywords>
+      <theme>
+        <themekt>ISO 19115 Topic Category</themekt>
+        <themekey>inlandWaters</themekey>
+      </theme>
+      <theme>
+        <themekt>USGS Thesaurus</themekt>
+        <themekey>watershed management</themekey>
+        <themekey>mathematical modeling</themekey>
+        <themekey>streamflow</themekey>
+      </theme>
+      <theme>
+        <themekt>USGS Metadata Identifier</themekt>
+        <themekey>USGS:662aaaa3d34ea70bd5f0b4ec</themekey>
+      </theme>
+      <place>
+        <placekt>Common geographic areas</placekt>
+        <placekey>Massachusetts</placekey>
+      </place>
+    </keywords>
+    <accconst>No access constraints. Please see 'Distribution Information' for details.</accconst>
+    <useconst>These data are marked with a Creative Common CC0 1.0 Universal License. These data are in the public domain and do not have any use constraints. Users are advised to read the dataset's metadata thoroughly to understand appropriate use and data limitations. Although these data have been processed successfully on a computer system at the U.S. Geological Survey (USGS), no warranty expressed or implied is made regarding the display or utility of the data for other purposes, nor on all computer systems, nor shall the act of distribution constitute any such warranty. The USGS or the U.S. Government shall not be held liable for improper or incorrect use of the data described and/or contained herein.</useconst>
+    <ptcontac>
+      <cntinfo>
+        <cntperp>
+          <cntper>Luke P Sturtevant</cntper>
+          <cntorg>U.S. Geological Survey, Northeast Region</cntorg>
+        </cntperp>
+        <cntpos>Physical Scientist</cntpos>
+        <cntaddr>
+          <addrtype>mailing address</addrtype>
+          <address>196 Whitten Road</address>
+          <city>Augusta</city>
+          <state>ME</state>
+          <postal>04330</postal>
+          <country>US</country>
+        </cntaddr>
+        <cntvoice>207-626-6624</cntvoice>
+        <cntfax>207-622-8204</cntfax>
+        <cntemail>lsturtevant@usgs.gov</cntemail>
+      </cntinfo>
+    </ptcontac>
+    <datacred>Massachusetts Department of Environmental Protection (MassDEP) and the University of Massachusetts at Amherst (UMass Amherst).</datacred>
+    <native>Windows 11 64-bit system, ArcGIS Pro 3.3, Python 3.9</native>
+  </idinfo>
+  <dataqual>
+    <attracc>
+      <attraccr>No formal attribute accuracy tests were conducted, however, modeled channel geometry and streamflow values derived from digital GIS data sets were compared with detailed field survey data models.</attraccr>
+    </attracc>
+    <logic>No formal logical testing was completed.</logic>
+    <complete>The data set is considered complete for the information presented, and as described in the abstract. Users are advised to read the metadata records carefully for additional details.</complete>
+    <posacc>
+      <horizpa>
+        <horizpar>No formal horizontal accuracy assessments were completed however, stream crossing latitude and longitude coordinates were confirmed by field survey data.</horizpar>
+      </horizpa>
+      <vertacc>
+        <vertaccr>No formal vertical accuracy assessments were completed.</vertaccr>
+      </vertacc>
+    </posacc>
+    <lineage>
+      <srcinfo>
+        <srccite>
+          <citeinfo>
+            <origin>North Atlantic Aquatic Connectivity Collaborative</origin>
+            <pubdate>2022</pubdate>
+            <title>Stream crossing point locations</title>
+            <geoform>tabular digital data</geoform>
+            <othercit>https://streamcontinuity.org/</othercit>
+            <onlink>https://naacc.org/naacc_search_crossing.cfm</onlink>
+          </citeinfo>
+        </srccite>
+        <typesrc>Digital and/or Hardcopy</typesrc>
+        <srctime>
+          <timeinfo>
+            <sngdate>
+              <caldate>2022</caldate>
+            </sngdate>
+          </timeinfo>
+          <srccurr>publication date</srccurr>
+        </srctime>
+        <srccitea>NAACC</srccitea>
+        <srccontr>North Atlantic Aquatic Connectivity Collaborative were used to select stream crossing locations.</srccontr>
+      </srcinfo>
+      <srcinfo>
+        <srccite>
+          <citeinfo>
+            <origin>NOAA Office for Coastal Management (OCM)</origin>
+            <pubdate>2015</pubdate>
+            <title>Maine and Massachusetts 2015 QL1 and QL2 Lidar</title>
+            <geoform>raster digital data</geoform>
+            <pubinfo>
+              <pubplace>NOAA Office for Coastal Management (NOAA/OCM)</pubplace>
+              <publish>NOAA Office for Coastal Management (NOAA/OCM)</publish>
+            </pubinfo>
+            <othercit>OCM Partners, 2025: Maine and Massachusetts 2015 QL1 and QL2 Lidar from 2010-06-15 to 2010-08-15. NOAA National Centers for Environmental Information, https://www.fisheries.noaa.gov/inport/item/49614.</othercit>
+            <onlink>https://www.fisheries.noaa.gov/inport/item/49614</onlink>
+          </citeinfo>
+        </srccite>
+        <typesrc>Digital and/or Hardcopy</typesrc>
+        <srctime>
+          <timeinfo>
+            <sngdate>
+              <caldate>2015</caldate>
+            </sngdate>
+          </timeinfo>
+          <srccurr>publication date</srccurr>
+        </srctime>
+        <srccitea>Lidar DEM</srccitea>
+        <srccontr>MassGIS (Bureau of Geographic Information) lidar DEM data were used to develop channel centerlines and banks, cross sections, and watershed areas.</srccontr>
+      </srcinfo>
+      <srcinfo>
+        <srccite>
+          <citeinfo>
+            <origin>U.S. Geological Survey</origin>
+            <pubdate>2017</pubdate>
+            <title>Massachusetts 10-meter elevation slope raster</title>
+            <geoform>raster digital data</geoform>
+            <othercit>10-meter terrain slope grid was acquired from the USGS StreamStats team, however this slope grid can be derived from 10-meter (1/3 arc-second) DEM raster data accessed from U.S. Geological Survey web application The National Map: https://apps.nationalmap.gov/downloader/. Methods for deriving this slope grid are described in the USGS scientific investigation report Equations for estimating bankfull channel geometry and discharge for streams in Massachusetts on page 23 in section titled "Development of Equations for Estimating Bankfull Geometry and Discharge".
+
+Bent, G.C., and Waite, A.M., 2013, Equations for estimating bankfull channel geometry and discharge for streams in Massachusetts: U.S. Geological Survey Scientific Investigations Report 2013–5155, 62 p. online link https://pubs.usgs.gov/sir/2013/5155/pdf/sir2013-5155.pdf</othercit>
+            <onlink>https://www.usgs.gov/streamstats/massachusetts-streamstats</onlink>
+          </citeinfo>
+        </srccite>
+        <typesrc>Digital and/or Hardcopy</typesrc>
+        <srctime>
+          <timeinfo>
+            <sngdate>
+              <caldate>2017</caldate>
+            </sngdate>
+          </timeinfo>
+          <srccurr>publication date</srccurr>
+        </srctime>
+        <srccitea>StreamStats slope raster</srccitea>
+        <srccontr>U.S. Geological Survey StreamStats slope raster was used to compute bankfull equations.</srccontr>
+      </srcinfo>
+      <srcinfo>
+        <srccite>
+          <citeinfo>
+            <origin>Massachusetts Department of Transportation</origin>
+            <pubdate>2021</pubdate>
+            <title>Massachusetts Department of Transportation Road Inventory 2021</title>
+            <geoform>vector digital data</geoform>
+            <pubinfo>
+              <pubplace>MassDOT Open Data Hub</pubplace>
+              <publish>Massachusetts Department of Transportation</publish>
+            </pubinfo>
+            <othercit>Highway classification codes are described in the metadata document for this source layer here: 
+https://geodot-massdot.hub.arcgis.com/datasets/MassDOT::road-inventory-2021/about
+
+Hydraulic design flood codes are assigned according to table 2.6.3-1 of Massachusetts DOT Bridge Manual - Part I, Hundredth Anniversary Edition – Revised January 2025 located here: https://massdot.docs.mass.gov/hwy-bridge-manual/part-1/ch2-prelim-engineering-guidelines-w-appendix_0125.pdf</othercit>
+            <onlink>https://geodot-massdot.hub.arcgis.com/datasets/MassDOT::road-inventory-2021/about</onlink>
+          </citeinfo>
+        </srccite>
+        <typesrc>Digital and/or Hardcopy</typesrc>
+        <srctime>
+          <timeinfo>
+            <sngdate>
+              <caldate>2021</caldate>
+            </sngdate>
+          </timeinfo>
+          <srccurr>publication date</srccurr>
+        </srctime>
+        <srccitea>MassDOT Road Inventory</srccitea>
+        <srccontr>Massachusetts Department Of Transportation road inventory layer was used to establish road classification hydraulic design flows and road centerlines.</srccontr>
+      </srcinfo>
+      <srcinfo>
+        <srccite>
+          <citeinfo>
+            <origin>U.S. Geological Survey</origin>
+            <pubdate>2017</pubdate>
+            <title>StreamStats 10-meter Digital Elevation Model</title>
+            <geoform>raster digital data</geoform>
+            <othercit>10-meter terrain slope grid was acquired from the USGS StreamStats team, however, the 10-meter digital elevation models (DEM) can be assembled from 10-meter (1/3 arc-second) DEM raster data accessed from U.S. Geological Survey web application The National Map: https://apps.nationalmap.gov/downloader/. Details pertaining to this DEM are described on page 13 section titled "Basin and Climate Characteristics of the USGS scientific investigation report Magnitude of flood flows at selected annual exceedance probabilities for streams in Massachusetts.
+
+Zarriello, P.J., 2017, Magnitude of flood flows at selected annual exceedance probabilities for streams in Massachusetts: U.S. Geological Survey Scientific Investigations Report 2016–5156, 54 p., https://doi.org/10.3133/sir20165156.</othercit>
+            <onlink>https://www.usgs.gov/streamstats/massachusetts-streamstats</onlink>
+          </citeinfo>
+        </srccite>
+        <typesrc>Digital and/or Hardcopy</typesrc>
+        <srctime>
+          <timeinfo>
+            <sngdate>
+              <caldate>2017</caldate>
+            </sngdate>
+          </timeinfo>
+          <srccurr>publication date</srccurr>
+        </srctime>
+        <srccitea>StreamStats DEM</srccitea>
+        <srccontr>U.S. Geological Survey StreamStats 10-meter resolution DEM was used to compute mean basin elevation for estimated peakflow regression equations since this was the original source DEM used for the equation.</srccontr>
+      </srcinfo>
+      <srcinfo>
+        <srccite>
+          <citeinfo>
+            <origin>University of Massachusetts Amherst</origin>
+            <pubdate>2022</pubdate>
+            <title>University of Massachusetts Amherst Conservation Assessment and Prioritization System (CAPS)</title>
+            <geoform>raster digital data</geoform>
+            <onlink>http://www.umasscaps.org/data_maps/dsl.html</onlink>
+          </citeinfo>
+        </srccite>
+        <typesrc>Digital and/or Hardcopy</typesrc>
+        <srctime>
+          <timeinfo>
+            <sngdate>
+              <caldate>2022</caldate>
+            </sngdate>
+          </timeinfo>
+          <srccurr>publication date</srccurr>
+        </srctime>
+        <srccitea>CAPS</srccitea>
+        <srccontr>University of Massachusetts Amherst CAPS program was used to estimate stream connectivity restoration potential.</srccontr>
+      </srcinfo>
+      <srcinfo>
+        <srccite>
+          <citeinfo>
+            <origin>U.S. Geological Survey</origin>
+            <pubdate>20210604</pubdate>
+            <title>National Land Cover Database (NLCD) 2006 Land Cover Conterminous United States</title>
+            <geoform>raster digital data</geoform>
+            <onlink>https://www.mrlc.gov/data</onlink>
+          </citeinfo>
+        </srccite>
+        <typesrc>Digital and/or Hardcopy</typesrc>
+        <srctime>
+          <timeinfo>
+            <sngdate>
+              <caldate>2021</caldate>
+            </sngdate>
+          </timeinfo>
+          <srccurr>publication date</srccurr>
+        </srctime>
+        <srccitea>NLCD 2006</srccitea>
+        <srccontr>U.S. Geological Survey NLCD data were used to compute mean percent storage within the watershed basins for an input variable for the peakflow regression equations.</srccontr>
+      </srcinfo>
+      <srcinfo>
+        <srccite>
+          <citeinfo>
+            <origin>Massachusetts Department of Environmental Protection</origin>
+            <pubdate>2023</pubdate>
+            <title>MassDEP culvert and bridge assessment tool</title>
+            <geoform>tabular digital data</geoform>
+            <othercit>Data and tables for the habitat quality scoring are often sent via email from the UMass Amherst team, but can be accessed through https://landeco.umass.edu/web/Jun/DEP-MEP.zip.</othercit>
+            <onlink>https://landeco.umass.edu/web/Jun/DEP-MEP.zip</onlink>
+          </citeinfo>
+        </srccite>
+        <typesrc>Digital and/or Hardcopy</typesrc>
+        <srctime>
+          <timeinfo>
+            <sngdate>
+              <caldate>2023</caldate>
+            </sngdate>
+          </timeinfo>
+          <srccurr>publication date</srccurr>
+        </srctime>
+        <srccitea>MassDEP culvert and bridge assessment tool</srccitea>
+        <srccontr>Information from five aquatic habitat criteria is used to provide a habitat quality score for each of the stream crossing.</srccontr>
+      </srcinfo>
+      <srcinfo>
+        <srccite>
+          <citeinfo>
+            <origin>Gardner C. Bent</origin>
+            <origin>Andrew M. Waite</origin>
+            <pubdate>2013</pubdate>
+            <title>Equations for Estimating Bankfull Channel Geometry and Discharge for Streams in Massachusetts</title>
+            <geoform>publication</geoform>
+            <othercit>Bent, G.C., and Waite, A.M., 2013, Equations for estimating bankfull channel geometry and discharge for streams in Massachusetts: U.S. Geological Survey Scientific Investigations Report 2013–5155, 62 p., http://dx.doi.org/10.3133/sir20135155.</othercit>
+            <onlink>https://pubs.usgs.gov/sir/2013/5155/</onlink>
+          </citeinfo>
+        </srccite>
+        <typesrc>Digital and/or Hardcopy</typesrc>
+        <srctime>
+          <timeinfo>
+            <sngdate>
+              <caldate>2013</caldate>
+            </sngdate>
+          </timeinfo>
+          <srccurr>publication date</srccurr>
+        </srctime>
+        <srccitea>Massachusetts Bankfull Channel Geometry Equations</srccitea>
+        <srccontr>Width, Mean depth, and Cross-sectional area were solved using the Massachusetts bankfull channel geometry regression equations in Bent and Waite (2013).</srccontr>
+      </srcinfo>
+      <srcinfo>
+        <srccite>
+          <citeinfo>
+            <origin>Phillip J. Zarriello</origin>
+            <pubdate>2017</pubdate>
+            <title>Magnitude of flood flows for selected annual exceedance probabilities for streams in Massachusetts</title>
+            <geoform>tabular digital data</geoform>
+            <othercit>Zarriello, P.J., 2017, Magnitude of flood flows at selected annual exceedance probabilities for streams in Massachusetts: U.S. Geological Survey Scientific Investigations Report 2016–5156, 54 p., https://doi.org/10.3133/sir20165156.</othercit>
+            <onlink>https://doi.org/10.3133/sir20165156</onlink>
+          </citeinfo>
+        </srccite>
+        <typesrc>Digital and/or Hardcopy</typesrc>
+        <srctime>
+          <timeinfo>
+            <sngdate>
+              <caldate>2017</caldate>
+            </sngdate>
+          </timeinfo>
+          <srccurr>publication date</srccurr>
+        </srctime>
+        <srccitea>Massachusetts Regional Regression Equations</srccitea>
+        <srccontr>Flood flows for the 10-percent annual exceedance probability (AEP) (PK10AEP), 4-percent AEP (PK4AEP), 2-percent AEP (PK2AEP), 1-percent AEP (PK1AEP), and the 0.2-percent AEP (PK02AEP) were solved using the Massachusetts peakflow (flood flow) regression equations in Zarriello (2017).</srccontr>
+      </srcinfo>
+      <procstep>
+        <procdesc>The 30 road stream crossing sites were selected from the North Atlantic Aquatic Connectivity Collaborative (NAACC) database for this project. The NAACC sites were exported from the database as a CSV file with latitude and longitude coordinates. The CSV file was converted to a shapefile using ArcGIS Pro "XY Table To Point" data management tool using GPSx and GPSy fields for longitude and latitude coordinates, respectively. The unique CrosCode field has been maintained from the original NAACC data table to link to the original source data. These stream crossing vector points serve as the base layer for the proceeding processing steps. The points were manually moved to the crown of the road as seen on the lidar DEM.</procdesc>
+        <srcused>NAACC</srcused>
+        <procdate>20231001</procdate>
+      </procstep>
+      <procstep>
+        <procdesc>Lidar-derived hydrography features:
+
+Lidar digital elevation model (DEM) derived stream centerlines were delineated for selected stream crossing locations by breaching digital flow dams in the DEM to produce flow direction and flow accumulation raster datasets. Polylines were delineated along road crossings and digital dams in the study area to use as breach lines to enforce hydrologically correct drainage in the DEM. The breach lines were converted to a raster using the "Zonal Statistics (Spatial Analyst)" tool using the "minimum" statistic option. The breach line raster was combined with the DEM using the "Mosaic to New Raster" tool with a minimum value operator option to lower cell values along breach lines in the DEM. The enforced DEM was passed through the "Derive Continuous Flow (Spatial Analyst)" to derive a flow direction and flow accumulation raster.
+
+Stream centerline Z- and M- enabled polyline shapefiles were delineated at selected site locations from the flow accumulation raster using the "Con",  "Stream Order",  "Stream Link", and "Stream to Feature" tools from the spatial analyst toolset. The Z-values along stream centerlines vertices were calculated using the “Interpolate Shape (3D Analyst)" tool with the lidar DEM using nearest neighbor interpolation and are in units of feet. The M-values were calculated using Python arcpy UpdateCursor functionality and are in units of feet increasing in value in an upstream direction. The stream centerlines were used for automated network navigation, profile stationing, cutting cross sections, and deriving left and right bank lines for the analysis.
+
+Watershed polygons were delineated to calculate drainage area (DRNAREA) in square miles by using the "Watershed (Spatial Analyst)" tool at stream crossing locations with the flow direction raster. The watershed raster datasets were converted to polygons using the "Raster to Polygon (Conversion)" tool. The watershed boundary polygons were used for computing basin characteristics, bankfull channel geometry, and peak flood flow values.</procdesc>
+        <srcused>Lidar DEM</srcused>
+        <srcused>NAACC</srcused>
+        <procdate>20231001</procdate>
+      </procstep>
+      <procstep>
+        <procdesc>Basin Characteristics:
+
+The basin characteristic values described below are stored in the Stream_Crossing_Locations.shp point shapefile attribute table. 
+
+The same datasets used in the original USGS Scientific Investigation Report (SIR) regression analysis to compute peak-flow statistics (Zarriello, P.J., 2017) and bankfull statistics (Bent and Waite, 2013) were used to compute basin characteristics. These datasets were obtained from the USGS StreamStats web application for Massachusetts. The lidar-derived Model_Watersheds.shp polygon shapefile was used to compute the basin characteristics described below.
+
+Lidar-derived watershed drainage area was calculated using the "Calculate Geometry" tool on the Model_Watersheds.shp polygon shapefile. The DRNAREA attribute field are drainage area values in units of square miles.
+
+Percentage of water storage (open water bodies and forested and non-forested wetlands) from the NLCD 2006 are calculated from the Massachusetts StreamStats 10-meter storage raster. The “Tabulate Area (Spatial Analyst)” tool was used to compute total storage area within lidar-derived watershed polygon boundaries and divided by drainage area and multiplied by 100 to compute percent area. Values are in percent and are stored in the LC06STOR attribute field.
+
+Mean basin elevations were calculated from the Massachusetts StreamStats 10-meter DEM. The “Zonal Statistics As Table (Spatial Analyst)” tool was used to compute mean elevation values within lidar-derived watershed polygons. Values are in feet and are stored in the ELEV attribute field.
+
+Mean basin slopes were calculated from the Massachusetts StreamStats 10-meter slope raster. The “Zonal Statistics As Table (Spatial Analyst)” tool was used to compute mean slope values within lidar-derived watershed polygons. Values are in percent rise and are stored in the BSLDEM10M attribute field.
+
+The DRNAREA field and the BSLDEM10M field were used to calculate bankfull geometry values using the Massachusetts Bankfull Channel Geometry Equations. Bankfull width values are in the BFWDTH attribute field and have units in feet. Bankfull depth values are in the BFDPTH attribute field and have units in feet. BFWDTH values are used to estimate left and right bank lines and BFDPTH values estimate channel depth along cross section profiles.
+
+The DRNAREA, ELEV, and LC06STOR fields were used to calculate peak-flow values for 10-year (PK10AEP), 25-year (PK4AEP), 50-year (PK2AEP), 100-year, (PK100AEP), and 500-year (PK0_2AEP) flood recurrence intervals using the Massachusetts Regional Regression Equations.</procdesc>
+        <srcused>StreamStats slope raster</srcused>
+        <srcused>StreamStats DEM</srcused>
+        <srcused>NLCD 2006</srcused>
+        <srcused>Massachusetts Bankfull Channel Geometry Equations</srcused>
+        <srcused>Massachusetts Regional Regression Equations</srcused>
+        <procdate>20231001</procdate>
+      </procstep>
+      <procstep>
+        <procdesc>Automated streamflow path and channel cross section delineation:
+
+The Model_Flowpaths.shp polyline shapefile contains the stream reach centerline and left and right bank lines for each stream crossing location. The “PATH” attribute field designates the type of line. “left” is left bank, “right” is right bank, and “center” is the stream centerline. The “DSSLOPE” attribute field is calculated only on “center” type lines and is the downstream slope in units of feet per mile. This value is computed along a 1000-foot reach section downstream of the exit cross section. The stream centerline flow path is a stream reach segment derived from the lidar-derived stream centerlines. The left and right bank lines are derived from a buffered stream centerline at half the bankfull width. The extent of these flow paths is between the most upstream and downstream cross sections for their respective stream location. The polyline vertices have lidar DEM values for the Z-coordinate value and profile station values for the M-coordinate value that increase in value in an upstream direction.  Both the Z- and M-values are in units of feet.
+
+The Model_Cross_Sections.shp polyline shapefile contain cross sections delineated along lidar-derived stream centerlines. Each stream crossing location has 5 cross sections and the cross section types are recorded in the "XS_TYPE" field of the shapefile attribute table. A Python program calculates the optimal placement for the upstream approach (XS_TYPE=APP), upstream face (XS_TYPE=USFACE), deck (XS_TYPE=DECK), downstream face (XS_TYPE=DSFACE), and downstream exit (XS_TYPE=EXIT) profile stations. The scipy module relative extrema algorithm (signal.argrelextrema) is used to find peaks and valleys along a smoothed stream profile line to determine the DECK, USFACE, and DSFACE locations. The APP and EXIT cross sections are then placed two bankfull widths upstream and downstream of their respective FACE stations. An automated Python routine then extends the left and right bank of the cross sections perpendicular to the stream centerline and DEM contour lines. The left and right bank of the cross sections are extended along contour lines until an elevation more than 3 feet above the road deck elevation is achieved. A final automated routine is run to resolve intersections between cross section lines while maintaining the maximum elevation at the right and left bank extensions. Elevations from the lidar DEM are assigned to Z-values on polyline vertices and the lines are oriented perpendicular to the stream centerline from left bank to right bank in a downstream direction. Bankfull channel geometry is inserted into each cross section, except for the DECK, by locating the minimum DEM value within the left and right bank and subtracting the calculated bankfull depth from the minimum DEM elevation. A trapezoid shape is inserted between left and right banks on cross section vertices to estimate bottom channel geometry at the calculate depth. The channel station (CH_STA), left bank station (LB_STA), right bank station (RB_STA) values are in feet and are computed by getting the profile M value along the channel and right and left bank polylines and subtracting the M value from the full length of the respective polyline. This stationing method computes values that increase along the polylines from downstream to upstream which is required for HEC-RAS software input. The cross section left bank (XS_LB_STA) and right bank (XS_RB_STA) stations are in units of feet and are computed from the polyline M value at the intersection of the cross section with the left and right bank polylines. The cross section station values increase from left to right bank along the cross section polyline. The deck width (DECK_WIDTH) and deck distance (DECK_DIST) attribute values are calculated at the DECK cross section. The DECK_WIDTH is calculated with an inflection point algorithm in Python using the numpy module to find the first inflection points downstream and upstream of the road crossing location along the profile centerline with smoothed elevation values. These locations are assumed to be the width of the road deck. The DECK_DIST is calculated by measuring the distance between the upstream face cross section location and the estimated upstream structure inlet along the stream profile centerline. These values are in units of feet.</procdesc>
+        <srcused>Lidar DEM</srcused>
+        <procdate>20250321</procdate>
+      </procstep>
+      <procstep>
+        <procdesc>Habitat quality scoring:
+
+Habitat quality scoring was developed by Massachusetts Department of Environmental Protection and the University of Massachusetts at Amherst. These scores were evaluated using GIS layers that provide a general assessment of the stream’s habitat quality. Information from five aquatic habitat criteria is used to provide a habitat quality score for each of the stream crossing. The data are available through the MassDEP culvert and bridge assessment tool.
+
+The following habitat quality scoring columns are stored in the Stream_Crossing_Locations.shp point shapefile attribute table.
+
+1. HQCOWFISH: A stream, river, or tributary in which reproducing coldwater fish are found.	
+
+2. HQACEC: Areas of Critical Environmental Concern (ACECs) are places in Massachusetts that receive special recognition because of the quality, uniqueness and significance of their natural and cultural resources.
+
+3. HQBIOMAP: Areas that are most critical for ensuring the long-term persistence of rare and other native species and their habitats, exemplary natural communities, and a diversity of ecosystems.
+
+4. HQWSRIVER: The National Wild and Scenic Rivers System was created by Congress in 1968 (Public Law 90-542; 16 U.S.C. 1271 et seq.) to preserve certain rivers with outstanding natural, cultural, and recreational values in a free-flowing condition for the enjoyment of present and future generations.
+
+5. HQFISHRUN: A stream, river, or tributary in which reproducing Diadromous fish are found.
+
+6. HQSCORE: "highest" quality if there are two or more of these habitat qualities. "high" quality if there is one of these qualities. "general" quality if there are none of these qualities</procdesc>
+        <srcused>MassDEP culvert and bridge assessment tool</srcused>
+        <procdate>20230610</procdate>
+      </procstep>
+      <procstep>
+        <procdesc>Stream restoration potential scoring:
+
+Stream connectivity restoration potential based on critical linkages and coldwater critical linkages using the UMass Amherst CAPS GIS layers.
+
+The following stream restoration potential data columns are stored in the Stream_Crossing_Locations.shp point shapefile attribute table.
+
+1. RCPLINK: Statewide Critical Linkages Percentile (other = 25%, medium restoration potential = top 20-25%, high restoration potential = top 10-20%, higher restoration potential = top 5-10%, and highest restoration potential = top 0-5%) and projected mean summer temperature = 16 degrees Celsius
+
+2. RCPCWLINK: Coldwater Critical Linkages Percentile (other = 40%, medium restoration potential = top 30-40%, high restoration potential = top 20-30%, higher restoration potential = top 10-20%, and highest restoration potential = top 0-10%) and projected mean summer temperature = 16 degrees Celsius
+
+3. RCPSCORE: Connectivity Restoration Potential Score. Derived from the lower category of the RPCLINK or RCPWLINK classifications.</procdesc>
+        <srcused>CAPS</srcused>
+        <procdate>20260610</procdate>
+      </procstep>
+      <procstep>
+        <procdesc>Highway classification:
+
+The Massachusetts Department of Transportation (MassDOT) Road Inventory vector polyline layer was used to populate the road classification and hydraulic design flood code fields “HWYCLASS” and “HWYHDF”, respectively, in the Stream_Crossing_Locations.shp point shapefile attribute table.  The classification was assigned according to the “F_Class” data column from the road inventory layer. Please see table 2.6.3-1 of Massachusetts DOT Bridge Manual - Part I, Hundredth Anniversary Edition – Revised January 2025, pg. 2-42, for more information on these hydraulic flow design values.
+
+References:
+Hydraulic design flood codes are assigned according to table 2.6.3-1 of Massachusetts DOT Bridge Manual - Part I, Hundredth Anniversary Edition – Revised January 2025 located here: https://massdot.docs.mass.gov/hwy-bridge-manual/part-1/ch2-prelim-engineering-guidelines-w-appendix_0125.pdf</procdesc>
+        <srcused>MassDOT Road Inventory</srcused>
+        <procdate>20250510</procdate>
+      </procstep>
+      <procstep>
+        <procdesc>Hydraulic model output data:
+
+The remaining data columns in the Stream_Crossing_Locations.shp point shapefile attribute table contain output data from the HEC-RAS hydraulic model files for the following recurrence intervals or annual exceedance probability (AEP) flood flows:
+
+1. 10-year recurrence interval (10% AEP)
+2. 25-year recurrence interval (4% AEP)
+3. 50-year recurrence interval (2% AEP)
+4. 100-year recurrence interval (1% AEP) 
+
+These recurrence intervals were modeled for the following culvert designs. 
+
+1. Box culvert design (BC)
+2. Arch culvert design (AC)
+3. Pipe culvert design (PC)
+
+Please see the attribute field information in this metadata for more information.</procdesc>
+        <procdate>20251120</procdate>
+      </procstep>
+    </lineage>
+  </dataqual>
+  <spdoinfo>
+    <direct>Vector</direct>
+    <ptvctinf>
+      <sdtsterm>
+        <sdtstype>Entity point</sdtstype>
+        <ptvctcnt>30</ptvctcnt>
+      </sdtsterm>
+    </ptvctinf>
+  </spdoinfo>
+  <spref>
+    <horizsys>
+      <local>
+        <localdes>North American Datum 1983 (2011) StatePlane Massachusetts FIPS 2001 (US Feet)</localdes>
+        <localgeo>Lambert Conformal Conic</localgeo>
+      </local>
+      <geodetic>
+        <horizdn>North American Datum of 1983 (NAD 83)</horizdn>
+        <ellips>Geodetic Reference System 1980</ellips>
+        <semiaxis>6378137.000000</semiaxis>
+        <denflat>298.257222</denflat>
+      </geodetic>
+    </horizsys>
+    <vertdef>
+      <altsys>
+        <altdatum>North American Vertical Datum 1988</altdatum>
+        <altres>.1</altres>
+        <altunits>feet</altunits>
+        <altenc>Attribute values</altenc>
+      </altsys>
+    </vertdef>
+  </spref>
+  <eainfo>
+    <detailed>
+      <enttyp>
+        <enttypl>Model_Cross_Sections.shp</enttypl>
+        <enttypd>Table containing attribute information associated with the data set. See processing step 4 for details on how this dataset was generated.</enttypd>
+        <enttypds>Producer Defined</enttypds>
+      </enttyp>
+      <attr>
+        <attrlabl>FID</attrlabl>
+        <attrdef>Internal feature number.</attrdef>
+        <attrdefs>ESRI</attrdefs>
+        <attrdomv>
+          <udom>Sequential unique whole numbers that are automatically generated.</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>Shape</attrlabl>
+        <attrdef>Feature geometry.</attrdef>
+        <attrdefs>ESRI</attrdefs>
+        <attrdomv>
+          <udom>Shape type.</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>CrosCode</attrlabl>
+        <attrdef>North Atlantic Aquatic Connectivity Collaborative (NAACC) unique crossing identification value.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <udom>Code string value based on decimal degrees latitude and longitude coordinate in the format of "xyXXXXXXXXYYYYYYYY" where "X" is 8-digit longitude and "Y" is 8-digit latitude in decimal degrees.</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>SURVEY_ID</attrlabl>
+        <attrdef>Unique value associated with HEC-RAS model identification number</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <udom>Model identification number assigned</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>DRNAREA</attrlabl>
+        <attrdef>Drainage area in square miles calculated from lidar-derived watershed polygons.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>0.08</rdommin>
+            <rdommax>7.58</rdommax>
+            <attrunit>square miles</attrunit>
+            <attrmres>0.01</attrmres>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>BF_WIDTH</attrlabl>
+        <attrdef>Bankfull channel geometry width values in units of feet calculated using Massachusetts bankfull regression equations (Bent, G.C., and Waite, A.M., 2013) from pre-computed drainage area and mean basin slope values.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>5.9</rdommin>
+            <rdommax>31.2</rdommax>
+            <attrunit>feet</attrunit>
+            <attrmres>0.1</attrmres>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>BF_DEPTH</attrlabl>
+        <attrdef>Bankfull channel geometry depth values in units of feet calculated using Massachusetts bankfull regression equations (Bent, G.C., and Waite, A.M., 2013) from pre-computed drainage area and mean basin slope values.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>0.5</rdommin>
+            <rdommax>1.6</rdommax>
+            <attrunit>feet</attrunit>
+            <attrmres>0.1</attrmres>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>CH_STA</attrlabl>
+        <attrdef>Profile station value in feet above the downstream end of the model centerline.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>16.46401294</rdommin>
+            <rdommax>273.29703603</rdommax>
+            <attrunit>feet</attrunit>
+            <attrmres>0.00000001</attrmres>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>LB_STA</attrlabl>
+        <attrdef>Profile station value in feet above the downstream end of the left bank polyline.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>13.0696385132</rdommin>
+            <rdommax>275.838391507</rdommax>
+            <attrunit>feet</attrunit>
+            <attrmres>0.000000001</attrmres>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>RB_STA</attrlabl>
+        <attrdef>Profile station value in feet above the downstream end of the right bank polyline.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>12.2861863719</rdommin>
+            <rdommax>270.872939131</rdommax>
+            <attrunit>feet</attrunit>
+            <attrmres>0.000000001</attrmres>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>XS_LB_STA</attrlabl>
+        <attrdef>Profile station value in feet measured from the left bank start of the cross section polyline to the intersection of the left bank polyline.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>28.8754494803</rdommin>
+            <rdommax>840.501759263</rdommax>
+            <attrunit>feet</attrunit>
+            <attrmres>0.000000001</attrmres>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>XS_RB_STA</attrlabl>
+        <attrdef>Profile station value in feet measured from the left bank start of the cross section polyline to the intersection of the right bank polyline.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>38.2004494803</rdommin>
+            <rdommax>847.765759263</rdommax>
+            <attrunit>feet</attrunit>
+            <attrmres>0.00000001</attrmres>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>DECK_WIDTH</attrlabl>
+        <attrdef>Calculated width of the road deck in units of feet.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>81.1</rdommax>
+            <attrunit>feet</attrunit>
+            <attrmres>0.1</attrmres>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>DECK_DIST</attrlabl>
+        <attrdef>Calculated distance between culvert inlet and upstream face cross-section measured along the stream profile</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>40.9</rdommax>
+            <attrunit>feet</attrunit>
+            <attrmres>0.1</attrmres>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>XS_TYPE</attrlabl>
+        <attrdef>Cross section type designation.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+            <edomv>APP</edomv>
+            <edomvd>Upstream approach cross section.</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <edom>
+            <edomv>USFACE</edomv>
+            <edomvd>Upstream face cross section.</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <edom>
+            <edomv>DECK</edomv>
+            <edomvd>Road deck cross section.</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <edom>
+            <edomv>DSFACE</edomv>
+            <edomvd>Downstream face cross section.</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <edom>
+            <edomv>EXIT</edomv>
+            <edomvd>Downstream exit cross section.</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+      </attr>
+    </detailed>
+    <detailed>
+      <enttyp>
+        <enttypl>Model_Flowpaths.shp</enttypl>
+        <enttypd>Table containing attribute information associated with the data set. See processing step 4 for details on how this dataset was generated.</enttypd>
+        <enttypds>Producer Defined</enttypds>
+      </enttyp>
+      <attr>
+        <attrlabl>FID</attrlabl>
+        <attrdef>Internal feature number.</attrdef>
+        <attrdefs>ESRI</attrdefs>
+        <attrdomv>
+          <udom>Sequential unique whole numbers that are automatically generated.</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>Shape</attrlabl>
+        <attrdef>Feature geometry.</attrdef>
+        <attrdefs>ESRI</attrdefs>
+        <attrdomv>
+          <udom>Shape type.</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>CrosCode</attrlabl>
+        <attrdef>North Atlantic Aquatic Connectivity Collaborative (NAACC) unique crossing identification value.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <udom>Code string value based on decimal degrees latitude and longitude coordinate in the format of "xyXXXXXXXXYYYYYYYY" where "X" is 8-digit longitude and "Y" is 8-digit latitude in decimal degrees.</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>SURVEY_ID</attrlabl>
+        <attrdef>Unique value associated with HEC-RAS model identification number</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <udom>Model identification number assigned</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>DSSLOPE</attrlabl>
+        <attrdef>Downstream slope calculated along the lidar-derived stream line between the downstream face cross section 1000 feet downstream.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>0.168243</rdommax>
+            <attrunit>feet per mile</attrunit>
+            <attrmres>0.000001</attrmres>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>PATH</attrlabl>
+        <attrdef>Model path type designation.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+            <edomv>left</edomv>
+            <edomvd>Left bank polyline.</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <edom>
+            <edomv>right</edomv>
+            <edomvd>Right bank polyline.</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <edom>
+            <edomv>center</edomv>
+            <edomvd>Stream centerline polyline.</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+      </attr>
+    </detailed>
+    <detailed>
+      <enttyp>
+        <enttypl>Model_Watersheds.shp</enttypl>
+        <enttypd>Table containing attribute information associated with the data set. See processing steps 2 and 3 for details on how this dataset was generated.</enttypd>
+        <enttypds>Producer Defined</enttypds>
+      </enttyp>
+      <attr>
+        <attrlabl>FID</attrlabl>
+        <attrdef>Internal feature number.</attrdef>
+        <attrdefs>ESRI</attrdefs>
+        <attrdomv>
+          <udom>Sequential unique whole numbers that are automatically generated.</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>Shape</attrlabl>
+        <attrdef>Feature geometry.</attrdef>
+        <attrdefs>ESRI</attrdefs>
+        <attrdomv>
+          <udom>Shape type.</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>CrosCode</attrlabl>
+        <attrdef>North Atlantic Aquatic Connectivity Collaborative (NAACC) unique crossing identification value.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <udom>Code string value based on decimal degrees latitude and longitude coordinate in the format of "xyXXXXXXXXYYYYYYYY" where "X" is 8-digit longitude and "Y" is 8-digit latitude in decimal degrees.</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>SURVEY_ID</attrlabl>
+        <attrdef>Unique value associated with HEC-RAS model identification number</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <udom>Model identification number assigned</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>DRNAREA</attrlabl>
+        <attrdef>Are that drains to a point on a stream. Watershed drainage area in units of square miles.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>0.08</rdommin>
+            <rdommax>7.58</rdommax>
+            <attrunit>square miles</attrunit>
+            <attrmres>0.01</attrmres>
+          </rdom>
+        </attrdomv>
+      </attr>
+    </detailed>
+    <detailed>
+      <enttyp>
+        <enttypl>Stream_Crossing_Locations.shp</enttypl>
+        <enttypd>Table containing stream crossing locations and attribute information associated with the data set. See processing steps 1-8 for details on how this dataset was generated. The attribute table for this data layer has 378 columns which are described in the associated "Stream Crossing Model Data Dictionary.csv"</enttypd>
+        <enttypds>Producer Defined</enttypds>
+      </enttyp>
+    </detailed>
+    <detailed>
+      <enttyp>
+        <enttypl>Stream Crossing Model Data Dictionary.csv</enttypl>
+        <enttypd>Comma-separated values (CSV) file containing information for all columns in the Stream_Crossing_Locations.shp attribute table.</enttypd>
+        <enttypds>Producer Defined</enttypds>
+      </enttyp>
+      <attr>
+        <attrlabl>Code</attrlabl>
+        <attrdef>Attribute field name in the Stream_Crossing_Locations.shp data layer table.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <udom>Unique column name with 10-character limit.</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>Description</attrlabl>
+        <attrdef>Attribute field description.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <udom>Description of the 'Code' column.</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>Units</attrlabl>
+        <attrdef>Attribute value unit designation</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+            <edomv>empty cell</edomv>
+            <edomvd>Unitless values</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <edom>
+            <edomv>Decimal Degrees</edomv>
+            <edomvd>Geospatial coordinate notation in decimal degrees.</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <edom>
+            <edomv>Square Miles</edomv>
+            <edomvd>Area values in square miles.</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <edom>
+            <edomv>Feet</edomv>
+            <edomvd>Linear unit measurements in feet</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <edom>
+            <edomv>Percent</edomv>
+            <edomvd>Ratio value expressed as a fraction of 100</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <edom>
+            <edomv>Cubic Feet per Second</edomv>
+            <edomvd>Volumetric measurement in cubic feet per second</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <edom>
+            <edomv>Year</edomv>
+            <edomvd>The theoretical return period between flood occurrences in years</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <edom>
+            <edomv>Square Feet</edomv>
+            <edomvd>Area measurement in square feet</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <edom>
+            <edomv>Feet - NAVD88</edomv>
+            <edomvd>Elevation values measured in North American Vertical Datum of 1988.</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <edom>
+            <edomv>Feet per Second</edomv>
+            <edomvd>Velocity measurement in feet per second</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>Accuracy</attrlabl>
+        <attrdef>Decimal point accuracy of the values.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+            <edomv>empty cell</edomv>
+            <edomvd>No Data</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <rdom>
+            <rdommin>1e-05</rdommin>
+            <rdommax>1.1</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>Field_Type</attrlabl>
+        <attrdef>Attribute field type.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+            <edomv>Text</edomv>
+            <edomvd>Alphanumeric string type.</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <edom>
+            <edomv>Double</edomv>
+            <edomvd>Double precision (64-bit) floating point values</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <edom>
+            <edomv>Short Integer</edomv>
+            <edomvd>32-bit integer values</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <edom>
+            <edomv>Long Integer</edomv>
+            <edomvd>64-bit integer values</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+      </attr>
+    </detailed>
+    <overview>
+      <eaover>There are four entities represented as spatial shapefiles with associated attribute tables that were automatically generated in a Geographic Information System (GIS) environment and used as HEC-RAS input data for hydraulic modeling. All shapefiles were derived from high-resolution Light Detection and Ranging (lidar) Digital Elevation Models (DEM). The "Stream_Crossing_Locations.shp" shapefile contains point geometry data of all surveyed stream crossing locations. The "Model_Cross_Sections.shp" is a shapefile that contains polyline geometry data of stream channel cross-sections for each stream crossing location. The "Model_Flowpaths.shp" contains polyline geometry data of stream channel centerlines and left and right bank lines. The "Stream_Crossing_Watersheds.shp" shapefile contains polygon geometry data of lidar-derived watershed boundaries upstream of each stream crossing location.</eaover>
+      <eadetcit>Armstrong, I.P., McCarthy, B.A., McCallister, M.A., Sturtevant, L.P., Poe, M.W., Graziano, A.P., Tudor, A.L., Carlson, C.S., and Bent, G.C., 2026, Hydraulic models and supplementary data for 30 stream crossing sites in Massachusetts: U.S. Geological Survey data release, https://doi.org/10.5066/P9BSB3C1.</eadetcit>
+    </overview>
+  </eainfo>
+  <distinfo>
+    <distrib>
+      <cntinfo>
+        <cntorgp>
+          <cntorg>U.S. Geological Survey</cntorg>
+          <cntper>GS ScienceBase</cntper>
+        </cntorgp>
+        <cntaddr>
+          <addrtype>mailing address</addrtype>
+          <address>Denver Federal Center, Building 810, Mail Stop 302</address>
+          <city>Denver</city>
+          <state>CO</state>
+          <postal>80225</postal>
+          <country>United States</country>
+        </cntaddr>
+        <cntvoice>1-888-275-8747</cntvoice>
+        <cntemail>sciencebase@usgs.gov</cntemail>
+      </cntinfo>
+    </distrib>
+    <distliab>Unless otherwise stated, all data, metadata and related materials are considered to satisfy the quality standards relative to the purpose for which the data were collected. Although these data and associated metadata have been reviewed for accuracy and completeness and approved for release by the U.S. Geological Survey (USGS), no warranty expressed or implied is made regarding the display or utility of the data for other purposes, nor on all computer systems, nor shall the act of distribution constitute any such warranty. Any use of trade, firm, or product names is for descriptive purposes only and does not imply endorsement by the U.S. Government.</distliab>
+    <stdorder>
+      <digform>
+        <digtinfo>
+          <formname>Digital Data</formname>
+        </digtinfo>
+        <digtopt>
+          <onlinopt>
+            <computer>
+              <networka>
+                <networkr>https://doi.org/10.5066/P9BSB3C1</networkr>
+              </networka>
+            </computer>
+          </onlinopt>
+        </digtopt>
+      </digform>
+      <fees>None</fees>
+    </stdorder>
+  </distinfo>
+  <metainfo>
+    <metd>20260716</metd>
+    <metc>
+      <cntinfo>
+        <cntperp>
+          <cntper>Luke P Sturtevant</cntper>
+          <cntorg>U.S. Geological Survey, Northeast Region</cntorg>
+        </cntperp>
+        <cntpos>Physical Scientist</cntpos>
+        <cntaddr>
+          <addrtype>mailing address</addrtype>
+          <address>196 Whitten Road</address>
+          <city>Augusta</city>
+          <state>ME</state>
+          <postal>04330</postal>
+          <country>US</country>
+        </cntaddr>
+        <cntvoice>207-626-6624</cntvoice>
+        <cntfax>207-622-8204</cntfax>
+        <cntemail>lsturtevant@usgs.gov</cntemail>
+      </cntinfo>
+    </metc>
+    <metstdn>FGDC Biological Data Profile of the Content Standard for Digital Geospatial Metadata</metstdn>
+    <metstdv>FGDC-STD-001.1-1999</metstdv>
+  </metainfo>
+</metadata>

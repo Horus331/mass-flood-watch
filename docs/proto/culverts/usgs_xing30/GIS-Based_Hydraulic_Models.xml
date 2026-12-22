@@ -1,0 +1,1489 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<metadata>
+  <idinfo>
+    <citation>
+      <citeinfo>
+        <origin>Armstrong, I.P.</origin>
+        <origin>McCallister, M.A.</origin>
+        <origin>Tudor, A.L.</origin>
+        <origin>McCarthy, B.A.</origin>
+        <origin>Sturtevant, L.P.</origin>
+        <origin>Graziano, A.P.</origin>
+        <origin>Poe, M.W.</origin>
+        <origin>Carlson, C.S.</origin>
+        <origin>Bent, G.C.</origin>
+        <pubdate>20260629</pubdate>
+        <title>GIS-Based Hydraulic Models</title>
+        <geoform>vector digital data</geoform>
+        <pubinfo>
+          <pubplace>ScienceBase</pubplace>
+          <publish>U.S. Geological Survey</publish>
+        </pubinfo>
+        <othercit>Armstrong, I.P., McCarthy, B.A., McCallister, M.A., Sturtevant, L.P., Poe, M.W., Graziano, A.P., Tudor, A.L., Carlson, C.S., and Bent, G.C., 2026, Hydraulic models and supplementary data for 30 stream crossing sites in Massachusetts: U.S. Geological Survey data release, https://doi.org/10.5066/P9BSB3C1.</othercit>
+        <onlink>https://doi.org/10.5066/P9BSB3C1</onlink>
+      </citeinfo>
+    </citation>
+    <descript>
+      <abstract>Note: this data release has been deprecated. Please see new data release here: https://doi.org/10.5066/P14HJGZI
+
+This data release component includes one-dimensional U.S. Army Corps of Engineers (USACE) Hydrologic Engineering Center’s River Analysis System (HEC-RAS) Geographic Information System (GIS) based hydraulic model files for 30 stream crossing sites in Massachusetts.
+
+This data release contains the following files:
+1. "GIS-Based Hydraulic Models.zip" file containing:
+a. Hydraulic model files for 30 stream crossing sites. The hydraulic models have been developed using GIS-derived spatial data layers.
+b. A Comma-separated values (CSV) table named "README.csv" for each site. The CSV files contain information about the stream crossing site, as well as a summary of automated checks conducted on each model.
+c. A Comma-separated values (CSV) table named "GIS_Model_Output.csv" containing model output data from each of the 30 GIS-based hydraulic models.
+
+The file name for each stream crossing is identified by the survey identification number followed by the name of the stream (for example: 7_Galloway_Brook).</abstract>
+      <purpose>Thirty GIS-based hydraulic models and the resulting culvert designs included here were developed from a GIS-based Hydraulic modeling tool that was calibrated using field-based models at these same sites. The calibration process was used to refine the hydraulic modeling tool.</purpose>
+    </descript>
+    <timeperd>
+      <timeinfo>
+        <rngdates>
+          <begdate>20220801</begdate>
+          <enddate>20250528</enddate>
+        </rngdates>
+      </timeinfo>
+      <current>ground condition</current>
+    </timeperd>
+    <status>
+      <progress>Complete</progress>
+      <update>None planned</update>
+    </status>
+    <spdom>
+      <bounding>
+        <westbc>-73.6000</westbc>
+        <eastbc>-69.8000</eastbc>
+        <northbc>42.9000</northbc>
+        <southbc>41.2000</southbc>
+      </bounding>
+    </spdom>
+    <keywords>
+      <theme>
+        <themekt>ISO 19115 Topic Category</themekt>
+        <themekey>inlandWaters</themekey>
+      </theme>
+      <theme>
+        <themekt>USGS Thesaurus</themekt>
+        <themekey>water resources</themekey>
+        <themekey>hydrology</themekey>
+        <themekey>hydraulic engineering</themekey>
+        <themekey>surface water (non-marine)</themekey>
+      </theme>
+      <theme>
+        <themekt>USGS Metadata Identifier</themekt>
+        <themekey>USGS:662aa7bbd34ea70bd5f0b3d5</themekey>
+      </theme>
+      <place>
+        <placekt>Common geographic areas</placekt>
+        <placekey>Massachusetts</placekey>
+      </place>
+    </keywords>
+    <accconst>None.  Please see 'Distribution Info' for details.</accconst>
+    <useconst>Although these data have been processed successfully on a computer system at the U.S. Geological Survey (USGS), no warranty expressed or implied is made regarding the display or utility of the data for other purposes, nor on all computer systems, nor shall the act of distribution constitute any such warranty. The USGS or the U.S. Government shall not be held liable for improper or incorrect use of the data described and/or contained herein.
+
+These data are marked with a Creative Common CC0 1.0 Universal License. These data are in the public domain and do not have any use constraints. Users are advised to read the dataset's metadata thoroughly to understand appropriate use and data limitations.</useconst>
+    <ptcontac>
+      <cntinfo>
+        <cntperp>
+          <cntper>Ian P Armstrong</cntper>
+          <cntorg>USGS - Northeast Region</cntorg>
+        </cntperp>
+        <cntpos>HYDROLOGIST</cntpos>
+        <cntaddr>
+          <addrtype>mailing and physical</addrtype>
+          <address>87 State Street</address>
+          <city>Montpelier</city>
+          <state>VT</state>
+          <postal>05602</postal>
+        </cntaddr>
+        <cntvoice>603-226-7800</cntvoice>
+        <cntemail>iarmstrong@usgs.gov</cntemail>
+      </cntinfo>
+    </ptcontac>
+    <datacred>Massachusetts Department of Environmental Protection (MassDEP) and the University of Massachusetts at Amherst (UMass Amherst).</datacred>
+    <native>Windows 10 64-bit; MAGNET Field Software version 7.3.1</native>
+    <crossref>
+      <citeinfo>
+        <origin>Taylor, N.J.</origin>
+        <origin>Sturtevant, L.P.</origin>
+        <origin>McCarthy, B.A.</origin>
+        <pubdate>2024</pubdate>
+        <title>Hydraulic Models and Supplementary Data for Selected Stream Crossing Sites in the Squannacook River Basin, North-Central Massachusetts (ver. 1.1, July 2024)</title>
+        <geoform>dataset</geoform>
+        <pubinfo>
+          <pubplace>https://www.sciencebase.gov</pubplace>
+          <publish>U.S. Geological Survey</publish>
+        </pubinfo>
+        <othercit>Version 1.1, July 2024</othercit>
+        <onlink>https://doi.org/10.5066/p9iur97r</onlink>
+      </citeinfo>
+    </crossref>
+  </idinfo>
+  <dataqual>
+    <attracc>
+      <attraccr>No formal attribute accuracy tests were conducted.</attraccr>
+    </attracc>
+    <logic>No formal logical accuracy tests were conducted.</logic>
+    <complete>The data set is considered complete for the information presented, and as described in the abstract. Users are advised to read the metadata records carefully for additional details.</complete>
+    <lineage>
+      <srcinfo>
+        <srccite>
+          <citeinfo>
+            <origin>McCarthy, B.A.</origin>
+            <origin>Sturtevant, L.P.</origin>
+            <pubdate>2026</pubdate>
+            <title>GIS-Based Hydraulic Model Spatial Data Layers component from Hydraulic models and supplementary data for 30 stream crossing sites in Massachusetts</title>
+            <geoform>vector digital data</geoform>
+            <othercit>Armstrong, I.P., McCarthy, B.A., McCallister, M.A., Sturtevant, L.P., Poe, M.W., Graziano, A.P., Tudor, A.L., Carlson, C.S., and Bent, G.C., 2026, Hydraulic models and supplementary data for 30 stream crossing sites in Massachusetts: U.S. Geological Survey data release, https://doi.org/10.5066/P9BSB3C1.</othercit>
+            <onlink>https://doi.org/10.5066/P9BSB3C1</onlink>
+          </citeinfo>
+        </srccite>
+        <typesrc>Digital and/or Hardcopy</typesrc>
+        <srctime>
+          <timeinfo>
+            <sngdate>
+              <caldate>2026</caldate>
+            </sngdate>
+          </timeinfo>
+          <srccurr>publication date</srccurr>
+        </srctime>
+        <srccitea>GIS-Based Hydraulic Model Spatial Data Layers</srccitea>
+        <srccontr>The GIS-derived river cross sections in this component were used to create the GIS-based HEC-RAS hydraulic models.</srccontr>
+      </srcinfo>
+      <srcinfo>
+        <srccite>
+          <citeinfo>
+            <origin>Meghan McCallister</origin>
+            <origin>Luke Sturtevant</origin>
+            <origin>Brendan McCarthy</origin>
+            <origin>Ian Armstrong</origin>
+            <pubdate>20260625</pubdate>
+            <title>An automatable method for developing preliminary stream crossing designs using lidar and hydraulic modeling in Massachusetts</title>
+            <geoform>tabular digital data</geoform>
+            <othercit>-Add citation here when available-</othercit>
+            <onlink>-Add URL when available-</onlink>
+          </citeinfo>
+        </srccite>
+        <typesrc>Digital and/or Hardcopy</typesrc>
+        <srctime>
+          <timeinfo>
+            <sngdate>
+              <caldate>20260625</caldate>
+            </sngdate>
+          </timeinfo>
+          <srccurr>publication date</srccurr>
+        </srctime>
+        <srccitea>journal article</srccitea>
+        <srccontr>Journal article describes the methodology used to develop the preliminary culvert designs in this data release.</srccontr>
+      </srcinfo>
+      <procstep>
+        <procdesc>At 30 stream crossing sites, GIS-based HEC-RAS hydraulic models were created using culvert parameters and GIS-derived river cross sections from the GIS-Based Hydraulic Model Spatial Data Layers component. Preliminary culvert designs were developed for a 3-sided box, 3-sided arch, and pipe culverts. Each culvert type was designed for 5 scenarios to convey the Massachusetts Department of Transportation (MassDOT) hydraulic design flows (10-, 25-, 50-, and 100-year recurrence interval or 10-, 4-, 2-, and 1-percent annual exceedance probability, respectively, flood flows) and to meet the Massachusetts Stream Crossing Standards (SCS), as described in the journal article.</procdesc>
+        <srcused>GIS-Based Hydraulic Model Spatial Data Layers</srcused>
+        <srcused>journal article</srcused>
+        <procdate>20250510</procdate>
+        <proccont>
+          <cntinfo>
+            <cntperp>
+              <cntper>Ian P Armstrong</cntper>
+              <cntorg>USGS - Northeast Region</cntorg>
+            </cntperp>
+            <cntpos>HYDROLOGIST</cntpos>
+            <cntaddr>
+              <addrtype>mailing and physical</addrtype>
+              <address>87 State Street</address>
+              <city>Montpelier</city>
+              <state>VT</state>
+              <postal>05602</postal>
+            </cntaddr>
+            <cntvoice>603-226-7800</cntvoice>
+            <cntemail>iarmstrong@usgs.gov</cntemail>
+          </cntinfo>
+        </proccont>
+      </procstep>
+    </lineage>
+  </dataqual>
+  <spref>
+    <horizsys>
+      <planar>
+        <gridsys>
+          <gridsysn>State Plane Coordinate System 1983</gridsysn>
+          <spcs>
+            <spcszone>6492</spcszone>
+            <transmer>
+              <sfctrmer>1</sfctrmer>
+              <longcm>-71.5</longcm>
+              <latprjo>41</latprjo>
+              <feast>656166.6666666665</feast>
+              <fnorth>2460625</fnorth>
+            </transmer>
+          </spcs>
+        </gridsys>
+        <planci>
+          <plance>coordinate pair</plance>
+          <coordrep>
+            <absres>0.30480060960121924</absres>
+            <ordres>0.30480060960121924</ordres>
+          </coordrep>
+          <plandu>survey feet</plandu>
+        </planci>
+      </planar>
+      <geodetic>
+        <horizdn>North American Datum of 1983 (NAD 83)</horizdn>
+        <ellips>Geodetic Reference System 1980</ellips>
+        <semiaxis>6378137.000000</semiaxis>
+        <denflat>298.257222</denflat>
+      </geodetic>
+    </horizsys>
+    <vertdef>
+      <altsys>
+        <altdatum>North American Vertical Datum of 1988</altdatum>
+        <altres>0.001</altres>
+        <altunits>U.S. Survey Feet</altunits>
+        <altenc>Explicit elevation coordinate included with horizontal coordinates</altenc>
+      </altsys>
+    </vertdef>
+  </spref>
+  <eainfo>
+    <detailed>
+      <enttyp>
+        <enttypl>README.csv</enttypl>
+        <enttypd>The hydraulic models have been developed using GIS-derived spatial data layers. Each model folder contains a Comma-separated values (CSV) table named "README.csv" for each site. The CSV contains information about the stream crossing site, as well as a summary of automated checks conducted on each model.</enttypd>
+        <enttypds>Producer Defined</enttypds>
+      </enttyp>
+    </detailed>
+    <detailed>
+      <enttyp>
+        <enttypl>GIS_Model_Output.csv</enttypl>
+        <enttypd>Comma-separated values (CSV) file containing model output data.</enttypd>
+        <enttypds>Producer Defined</enttypds>
+      </enttyp>
+      <attr>
+        <attrlabl>Model Run Number</attrlabl>
+        <attrdef>Model Run Number</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>0</rdommin>
+            <rdommax>14</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>model_name</attrlabl>
+        <attrdef>Name of each model</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <udom>Model Name</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>model_geo</attrlabl>
+        <attrdef>Model geometry file name</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <udom>Model Name</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>design_type</attrlabl>
+        <attrdef>Culvert design type for each flood flow</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+            <edomv>SC</edomv>
+            <edomvd>Stream Crossing Standards Design</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <edom>
+            <edomv>10</edomv>
+            <edomvd>10-year Flood Flow Design</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <edom>
+            <edomv>4</edomv>
+            <edomvd>25-year Flood Flow Design</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <edom>
+            <edomv>2</edomv>
+            <edomvd>50-year Flood Flow Design</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <edom>
+            <edomv>1</edomv>
+            <edomvd>100-year Flood Flow Design</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>DOTprofile</attrlabl>
+        <attrdef>Flood flow profile number</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+            <edomv>3</edomv>
+            <edomvd>100-year flood flow</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <edom>
+            <edomv>0</edomv>
+            <edomvd>10-year flood flow</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <edom>
+            <edomv>1</edomv>
+            <edomvd>25-year flood flow</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <edom>
+            <edomv>2</edomv>
+            <edomvd>50-year flood flow</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>Survey_ID</attrlabl>
+        <attrdef>Unique value associated with HEC-RAS model identification number</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>1</rdommin>
+            <rdommax>30</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>cultype</attrlabl>
+        <attrdef>Culvert Type</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+            <edomv>2</edomv>
+            <edomvd>Box culvert</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <edom>
+            <edomv>1</edomv>
+            <edomvd>Pipe culvert</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <edom>
+            <edomv>9</edomv>
+            <edomvd>Arch culvert</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>culvert_span</attrlabl>
+        <attrdef>Culvert Span</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>5.0</rdommin>
+            <rdommax>42.0</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>culvert_rise</attrlabl>
+        <attrdef>Culvert Rise</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>3.0</rdommin>
+            <rdommax>37.5</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>freeboard</attrlabl>
+        <attrdef>Distance between water surface elevation at culvert inlet and culvert crown</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>0</rdommin>
+            <rdommax>22.5</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>freeboard_calculated</attrlabl>
+        <attrdef>Distance between water surface elevation at culvert inlet and culvert crown</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>0</rdommin>
+            <rdommax>22.5</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>raise_road_deck</attrlabl>
+        <attrdef>Flag if the road deck was raised to be 1.5 feet above the culvert crown</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+            <edomv>YES</edomv>
+            <edomvd>Road deck was raised from the original elevation</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <edom>
+            <edomv>NO</edomv>
+            <edomvd>Road deck was not raised from the original elevation</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>crossed_profile</attrlabl>
+        <attrdef>Flag if any of the water surface profiles cross</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+            <edomv>NO</edomv>
+            <edomvd>Water surface profiles do not cross</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>negativeWSE</attrlabl>
+        <attrdef>Flag if any of the water surface profiles have a negative slope</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+            <edomv>NO</edomv>
+            <edomvd>Water surface profiles do not have a negative slope</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <edom>
+            <edomv>YES</edomv>
+            <edomvd>Water surface profiles do have a negative slope</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>Min_Ch_El</attrlabl>
+        <attrdef>Minimum channel elevation</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>36.23</rdommin>
+            <rdommax>1639.97</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>Cul_Vel_US</attrlabl>
+        <attrdef>Water surface velocity at the culvert inlet</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>1.03</rdommin>
+            <rdommax>9.58</rdommax>
+            <attrunit>Feet per second</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>Cul_Vel_DS</attrlabl>
+        <attrdef>Water surface velocity at the culvert outlet</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>1.03</rdommin>
+            <rdommax>12.63</rdommax>
+            <attrunit>Feet per second</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>BankfullWidth</attrlabl>
+        <attrdef>Bankfull width of cross sections</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>5.9</rdommin>
+            <rdommax>31.2</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>cul_span_minimum</attrlabl>
+        <attrdef>Minimum culvert span for culvert design</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+            <edomv>120% BFW</edomv>
+            <edomvd>Minimum culvert span at 120% bankfull width</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <edom>
+            <edomv>80% BFW</edomv>
+            <edomvd>Minimum culvert span at 80% bankfull width</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <edom>
+            <edomv>90% BFW</edomv>
+            <edomvd>Minimum culvert span at 90% bankfull width</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <edom>
+            <edomv>100% BFW</edomv>
+            <edomvd>Minimum culvert span at 100% bankfull width</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>cul_area_us</attrlabl>
+        <attrdef>Opening area of culvert at upstream end</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>2.51</rdommin>
+            <rdommax>230.44</rdommax>
+            <attrunit>Square feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>cul_area_ds</attrlabl>
+        <attrdef>Opening area of culvert at upstream end</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>1.58</rdommin>
+            <rdommax>232.03</rdommax>
+            <attrunit>Square feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>cul_inv_elev_us</attrlabl>
+        <attrdef>Culvert invert elevation at the inlet</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>32.79</rdommin>
+            <rdommax>1637.81</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>cul_inv_elev_ds</attrlabl>
+        <attrdef>Culvert invert elevation at the outlet</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>32.79</rdommin>
+            <rdommax>1621.78</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>cul_depth_blocked</attrlabl>
+        <attrdef>Burial depth of culvert</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>9.4</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>cul_ws_elev_inlet</attrlabl>
+        <attrdef>Water surface elevation at the culvert inlet</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>38.06</rdommin>
+            <rdommax>1638.81</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>cul_ws_elev_outlet</attrlabl>
+        <attrdef>Water surface elevation at the culvert inlet</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>37.8</rdommin>
+            <rdommax>1622.31</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>app_ch_vel</attrlabl>
+        <attrdef>Water surface velocity in channel at approach cross section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>1.28</rdommin>
+            <rdommax>10.11</rdommax>
+            <attrunit>Feet per second</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>us_ch_vel</attrlabl>
+        <attrdef>Water surface velocity in channel at upstream cross section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>1.54</rdommin>
+            <rdommax>10.73</rdommax>
+            <attrunit>Feet per second</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>ds_ch_vel</attrlabl>
+        <attrdef>Water surface velocity in channel at downstream cross section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>1.72</rdommin>
+            <rdommax>10.72</rdommax>
+            <attrunit>Feet per second</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>exit_ch_vel</attrlabl>
+        <attrdef>Water surface velocity in channel at exit cross section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>1.73</rdommin>
+            <rdommax>9.34</rdommax>
+            <attrunit>Feet per second</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>app_total_flow_area</attrlabl>
+        <attrdef>Total flow area along approach cross section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>2.6</rdommin>
+            <rdommax>445.23</rdommax>
+            <attrunit>Square feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>us_total_flow_area</attrlabl>
+        <attrdef>Total flow area along upstream cross section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>2.6</rdommin>
+            <rdommax>364.06</rdommax>
+            <attrunit>Square feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>ds_total_flow_area</attrlabl>
+        <attrdef>Total flow area along downstream cross section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>2.44</rdommin>
+            <rdommax>520.93</rdommax>
+            <attrunit>Square feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>exit_total_flow_area</attrlabl>
+        <attrdef>Total flow area along approach exit section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>2.56</rdommin>
+            <rdommax>573.41</rdommax>
+            <attrunit>Square feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>app_min_ch_elev</attrlabl>
+        <attrdef>Minimum channel elevation at approach cross section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>36.54</rdommin>
+            <rdommax>1640.76</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>us_min_ch_elev</attrlabl>
+        <attrdef>Minimum channel elevation at upstream cross section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>36.23</rdommin>
+            <rdommax>1639.97</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>ds_min_ch_elev</attrlabl>
+        <attrdef>Minimum channel elevation at downstream cross section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>36.39</rdommin>
+            <rdommax>1620.84</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>exit_min_ch_elev</attrlabl>
+        <attrdef>Minimum channel elevation at square cross section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>36.02</rdommin>
+            <rdommax>1614.69</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>app_alpha</attrlabl>
+        <attrdef>Alpha energy weighting coefficient at approach cross section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>1.0</rdommin>
+            <rdommax>3.84</rdommax>
+            <attrunit>Unitless</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>us_alpha</attrlabl>
+        <attrdef>Alpha energy weighting coefficient at upstream cross section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>1.0</rdommin>
+            <rdommax>3.4</rdommax>
+            <attrunit>Unitless</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>ds_alpha</attrlabl>
+        <attrdef>Alpha energy weighting coefficient at downstream cross section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>1.0</rdommin>
+            <rdommax>2.42</rdommax>
+            <attrunit>Unitless</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>exit_alpha</attrlabl>
+        <attrdef>Alpha energy weighting coefficient at exit cross section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>1.0</rdommin>
+            <rdommax>3.13</rdommax>
+            <attrunit>Unitless</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>app_ws_elev</attrlabl>
+        <attrdef>Water surface elevation at approach cross section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>38.12</rdommin>
+            <rdommax>1641.99</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>us_ws_elev</attrlabl>
+        <attrdef>Water surface elevation at upstream cross section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>38.03</rdommin>
+            <rdommax>1641.21</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>ds_ws_elev</attrlabl>
+        <attrdef>Water surface elevation at downstream cross section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>37.64</rdommin>
+            <rdommax>1622.04</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>exit_ws_elev</attrlabl>
+        <attrdef>Water surface elevation at exit cross section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>37.35</rdommin>
+            <rdommax>1615.95</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>DeckElev_starting</attrlabl>
+        <attrdef>Original road deck elevation</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>40.68611719716776</rdommin>
+            <rdommax>1643.7572991828754</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>Potential_Road_Deck_Elevation</attrlabl>
+        <attrdef>If culvert height exceeds current road deck elevation, this is the elevation of the new modeled road deck, calculated as 1.5 feet above the culvert crown. If field is empty, the existing road deck is adequate.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>44.49</rdommin>
+            <rdommax>1646.41</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>app_stn_ws_l</attrlabl>
+        <attrdef>Stationing of water surface at left end of approach cross section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>17.5</rdommin>
+            <rdommax>574.53</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>us_stn_ws_l</attrlabl>
+        <attrdef>Stationing of water surface at left end of upstream cross section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>25.67</rdommin>
+            <rdommax>637.97</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>ds_stn_ws_l</attrlabl>
+        <attrdef>Stationing of water surface at left end of downstream cross section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>38.52</rdommin>
+            <rdommax>267.34</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>exit_stn_ws_l</attrlabl>
+        <attrdef>Stationing of water surface at left end of exit cross section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>18.47</rdommin>
+            <rdommax>283.97</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>app_stn_ws_r</attrlabl>
+        <attrdef>Stationing of water surface at right end of approach cross section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>48.82</rdommin>
+            <rdommax>885.06</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>us_stn_ws_r</attrlabl>
+        <attrdef>Stationing of water surface at right end of upstream cross section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>39.82</rdommin>
+            <rdommax>872.16</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>ds_stn_ws_r</attrlabl>
+        <attrdef>Stationing of water surface at right end of downstream cross section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>72.73</rdommin>
+            <rdommax>324.76</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>exit_stn_ws_r</attrlabl>
+        <attrdef>Stationing of water surface at right end of exit cross section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>82.65</rdommin>
+            <rdommax>341.21</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>app_right_stn</attrlabl>
+        <attrdef>Stationing of right end of approach cross section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>97.43</rdommin>
+            <rdommax>1027.14</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>us_right_stn</attrlabl>
+        <attrdef>Stationing of right end of upstream cross section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>106.6</rdommin>
+            <rdommax>912.05</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>ds_right_stn</attrlabl>
+        <attrdef>Stationing of right end of downstream cross section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>174.32</rdommin>
+            <rdommax>492.03</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>exit_right_stn</attrlabl>
+        <attrdef>Stationing of right end of exit cross section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>169.22</rdommin>
+            <rdommax>758.08</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>app_left_stn</attrlabl>
+        <attrdef>Stationing of left end of approach cross section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>0</rdommin>
+            <rdommax>0</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>us_left_stn</attrlabl>
+        <attrdef>Stationing of left end of upstream cross section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>0</rdommin>
+            <rdommax>0</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>ds_left_stn</attrlabl>
+        <attrdef>Stationing of left end of downstream cross section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>0</rdommin>
+            <rdommax>0</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>exit_left_stn</attrlabl>
+        <attrdef>Stationing of left end of exit cross section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>0</rdommin>
+            <rdommax>0</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>app_l_stn_eff</attrlabl>
+        <attrdef>Stationing of left end of approach cross section ineffective flow area. A value of "0" indicates that no ineffective flow area exists.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>17.5</rdommin>
+            <rdommax>783.01</rdommax>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>us_l_stn_eff</attrlabl>
+        <attrdef>Stationing of left end of upstream cross section ineffective flow area. A value of "0" indicates that no ineffective flow area exists.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>25.67</rdommin>
+            <rdommax>800.23</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>ds_l_stn_eff</attrlabl>
+        <attrdef>Stationing of left end of downstream cross section ineffective flow area. A value of "0" indicates that no ineffective flow area exists.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>53.74</rdommin>
+            <rdommax>289.49</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>exit_l_stn_eff</attrlabl>
+        <attrdef>Stationing of left end of exit cross section ineffective flow area. A value of "0" indicates that no ineffective flow area exists.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>33.54</rdommin>
+            <rdommax>283.97</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>app_r_stn_eff</attrlabl>
+        <attrdef>Stationing of right end of approach cross section ineffective flow area. A value of "0" indicates that no ineffective flow area exists.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>48.82</rdommin>
+            <rdommax>885.06</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>us_r_stn_eff</attrlabl>
+        <attrdef>Stationing of right end of upstream cross section ineffective flow area. A value of "0" indicates that no ineffective flow area exists.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>39.82</rdommin>
+            <rdommax>872.16</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>ds_r_stn_eff</attrlabl>
+        <attrdef>Stationing of right end of downstream cross section ineffective flow area. A value of "0" indicates that no ineffective flow area exists.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>72.73</rdommin>
+            <rdommax>324.76</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>exit_r_stn_eff</attrlabl>
+        <attrdef>Stationing of right end of exit cross section ineffective flow area. A value of "0" indicates that no ineffective flow area exists.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>82.65</rdommin>
+            <rdommax>341.21</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>app_ineff_el_l</attrlabl>
+        <attrdef>Elevation of left approach cross section ineffective flow area. A value of "0" indicates that no ineffective flow area exists.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>39.68</rdommin>
+            <rdommax>1642.84</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>us_ineff_el_l</attrlabl>
+        <attrdef>Elevation of left upstream cross section ineffective flow area. A value of "0" indicates that no ineffective flow area exists.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>40.69</rdommin>
+            <rdommax>1646.41</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>ds_ineff_el_l</attrlabl>
+        <attrdef>Elevation of left downstream cross section ineffective flow area. A value of "0" indicates that no ineffective flow area exists.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>38.94</rdommin>
+            <rdommax>1622.88</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>exit_ineff_el_l</attrlabl>
+        <attrdef>Elevation of exit approach cross section ineffective flow area. A value of "0" indicates that no ineffective flow area exists.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>38.67</rdommin>
+            <rdommax>1616.82</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>app_ineff_el_r</attrlabl>
+        <attrdef>Elevation of right approach cross section ineffective flow area. A value of "0" indicates that no ineffective flow area exists.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>39.68</rdommin>
+            <rdommax>1642.84</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>us_ineff_el_r</attrlabl>
+        <attrdef>Elevation of right upstream cross section ineffective flow area. A value of "0" indicates that no ineffective flow area exists.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>40.69</rdommin>
+            <rdommax>1646.41</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>ds_ineff_el_r</attrlabl>
+        <attrdef>Elevation of right downstream cross section ineffective flow area. A value of "0" indicates that no ineffective flow area exists.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>38.94</rdommin>
+            <rdommax>1622.88</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>exit_ineff_el_r</attrlabl>
+        <attrdef>Elevation of right exit cross section ineffective flow area. A value of "0" indicates that no ineffective flow area exists.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>38.67</rdommin>
+            <rdommax>1616.82</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>app_froude_xs</attrlabl>
+        <attrdef>Approach cross section Froude number</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>0.18</rdommin>
+            <rdommax>1.31</rdommax>
+            <attrunit>Unitless</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>us_froude_xs</attrlabl>
+        <attrdef>Upstream cross section Froude number</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>0.18</rdommin>
+            <rdommax>1.24</rdommax>
+            <attrunit>Unitless</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>ds_froude_xs</attrlabl>
+        <attrdef>Downstream cross section Froude number</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>0.17</rdommin>
+            <rdommax>1.16</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>exit_froude_xs</attrlabl>
+        <attrdef>Exit cross section Froude number</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>0.17</rdommin>
+            <rdommax>1.29</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>clv_length</attrlabl>
+        <attrdef>Culvert Length</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>38.8</rdommin>
+            <rdommax>81.1</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>App_Centerline</attrlabl>
+        <attrdef>Centerline stationing of river along approach cross section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>40.53</rdommin>
+            <rdommax>843.91</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>US_Centerline</attrlabl>
+        <attrdef>Centerline stationing of river along upstream cross section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>33.54</rdommin>
+            <rdommax>844.14</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>DS_Centerline</attrlabl>
+        <attrdef>Centerline stationing of river along downstream cross section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>67.44</rdommin>
+            <rdommax>307.34</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>Exit_Centerline</attrlabl>
+        <attrdef>Centerline stationing of river along exit cross section</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>70.38</rdommin>
+            <rdommax>320.08</rdommax>
+            <attrunit>Feet</attrunit>
+          </rdom>
+        </attrdomv>
+      </attr>
+    </detailed>
+    <detailed>
+      <enttyp>
+        <enttypl>Model Folders</enttypl>
+        <enttypd>Each stream crossing folder is named with the model survey identification number, followed by the stream name. Each folder includes the hydraulic model files necessary to run the model.</enttypd>
+        <enttypds>Producer Defined</enttypds>
+      </enttyp>
+    </detailed>
+    <overview>
+      <eaover>This data release includes one-dimensional U.S. Army Corps of Engineers (USACE) Hydrologic Engineering Center’s River Analysis System (HEC-RAS) hydraulic model files for 30 selected stream crossing sites in Massachusetts. The folder "GIS-Based Hydraulic Models.zip" contains hydraulic model files for each of the 30 sites. The hydraulic models have been developed using GIS-derived spatial data layers. Each model folder contains a Comma-separated values (CSV) table named "README.csv" for each site. The CSV contains information about the stream crossing site, as well as a summary of automated checks conducted on each model. The file named "GIS_Model_Output.csv" is a Comma-separated values (CSV) file containing model output data.</eaover>
+      <eadetcit>Armstrong, I.P., McCarthy, B.A., McCallister, M.A., Sturtevant, L.P., Poe, M.W., Graziano, A.P., Tudor, A.L., Carlson, C.S., and Bent, G.C., 2026, Hydraulic models and supplementary data for 30 stream crossing sites in Massachusetts: U.S. Geological Survey data release, https://doi.org/10.5066/P9BSB3C1.</eadetcit>
+    </overview>
+  </eainfo>
+  <distinfo>
+    <distrib>
+      <cntinfo>
+        <cntorgp>
+          <cntorg>U.S. Geological Survey - ScienceBase</cntorg>
+        </cntorgp>
+        <cntaddr>
+          <addrtype>mailing address</addrtype>
+          <address>Denver Federal Center</address>
+          <address>Building 810</address>
+          <address>Mail Stop 302</address>
+          <city>Denver</city>
+          <state>CO</state>
+          <postal>80225</postal>
+          <country>United States</country>
+        </cntaddr>
+        <cntvoice>1-888-275-8747</cntvoice>
+        <cntemail>sciencebase@usgs.gov</cntemail>
+      </cntinfo>
+    </distrib>
+    <distliab>Unless otherwise stated, all data, metadata and related materials are considered to satisfy the quality standards relative to the purpose for which the data were collected. Although these data and associated metadata have been reviewed for accuracy and completeness and approved for release by the U.S. Geological Survey (USGS), no warranty expressed or implied is made regarding the display or utility of the data for other purposes, nor on all computer systems, nor shall the act of distribution constitute any such warranty. Any use of trade, firm, or product names is for descriptive purposes only and does not imply endorsement by the U.S. Government.</distliab>
+    <stdorder>
+      <digform>
+        <digtinfo>
+          <formname>Digital Data</formname>
+        </digtinfo>
+        <digtopt>
+          <onlinopt>
+            <computer>
+              <networka>
+                <networkr>https://doi.org/10.5066/P9BSB3C1</networkr>
+              </networka>
+            </computer>
+          </onlinopt>
+        </digtopt>
+      </digform>
+      <fees>None</fees>
+    </stdorder>
+  </distinfo>
+  <metainfo>
+    <metd>20260902</metd>
+    <metc>
+      <cntinfo>
+        <cntperp>
+          <cntper>Ian P Armstrong</cntper>
+          <cntorg>USGS - Northeast Region</cntorg>
+        </cntperp>
+        <cntpos>HYDROLOGIST</cntpos>
+        <cntaddr>
+          <addrtype>mailing and physical</addrtype>
+          <address>87 State Street</address>
+          <city>Montpelier</city>
+          <state>VT</state>
+          <postal>05602</postal>
+        </cntaddr>
+        <cntvoice>603-226-7800</cntvoice>
+        <cntemail>iarmstrong@usgs.gov</cntemail>
+      </cntinfo>
+    </metc>
+    <metstdn>FGDC Content Standard for Digital Geospatial Metadata</metstdn>
+    <metstdv>FGDC-STD-001-1998</metstdv>
+  </metainfo>
+</metadata>

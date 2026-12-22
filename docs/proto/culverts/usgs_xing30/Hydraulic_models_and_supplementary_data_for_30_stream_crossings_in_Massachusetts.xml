@@ -1,0 +1,1376 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<metadata>
+  <idinfo>
+    <citation>
+      <citeinfo>
+        <origin>Brendan A Mccarthy</origin>
+        <origin>Ian P Armstrong</origin>
+        <origin>Meghan A Mccallister</origin>
+        <origin>Luke P Sturtevant</origin>
+        <origin>Mark W Poe</origin>
+        <origin>Alexander P Graziano</origin>
+        <origin>Amanda L Tudor</origin>
+        <origin>Carl Carlson</origin>
+        <origin>Gardner C Bent</origin>
+        <pubdate>20260629</pubdate>
+        <title>Hydraulic models and supplementary data for 30 stream crossings in Massachusetts</title>
+        <geoform>publication</geoform>
+        <pubinfo>
+          <pubplace>ScienceBase</pubplace>
+          <publish>U.S. Geological Survey</publish>
+        </pubinfo>
+        <othercit>Armstrong, I.P., McCarthy, B.A., McCallister, M.A., Sturtevant, L.P., Poe, M.W., Graziano, A.P., Tudor, A.L., Carlson, C.S., and Bent, G.C., 2026, Hydraulic models and supplementary data for 30 stream crossing sites in Massachusetts: U.S. Geological Survey data release, https://doi.org/10.5066/P9BSB3C1.</othercit>
+        <onlink>https://doi.org/10.5066/P9BSB3C1</onlink>
+      </citeinfo>
+    </citation>
+    <descript>
+      <abstract>Note: this data release has been deprecated. Please see new data release here: https://doi.org/10.5066/P14HJGZI
+
+The  data in this Data Release are used to calibrate a Geographic Information System (GIS) based hydraulic modeling tool developed by the U.S. Geological Survey (USGS) for Massachusetts in cooperation with the Massachusetts Department of Environmental Protection (MassDEP). USGS developed one-dimensional U.S. Army Corps of Engineers (USACE) Hydrologic Engineering Center’s River Analysis System (HEC-RAS) hydraulic models for 30 stream crossing sites in Massachusetts through the development and use of an automated GIS hydraulic modeling tool. These models are referred to as “GIS-based” hydraulic models. The USGS also field surveyed these same 30 sites and developed field-based HEC-RAS hydraulic models in order to calibrate the GIS-based models. These models are referred to as “Field-based” hydraulic models.  The hydraulic models generated preliminary designs for a 3-sided box, 3-sided arch, and a pipe culvert to convey the 10-, 4-, 2-, and 1-percent annual exceedance probability (AEP) flood flows and to meet the Massachusetts Stream Crossing Standards (SCS) at the 30 sites. These preliminary culvert designs, associated selected data, and the GIS-based HEC-RAS hydraulic model files are hosted on the U.S. Geological Survey StreamStats web application (https://streamstats.usgs.gov/ss/) for Massachusetts.
+
+This data release contains site information and a location map for the 30 stream crossing sites. In addition, there are four components that contain preliminary culvert designs, hydrology and hydraulic data, and associated input survey or input geospatial data for the field- and GIS-based hydraulic models.
+
+The component named “Field-Based Hydraulic Model Survey Data” contains stream crossing field survey data used as input for the field-based hydraulic models.
+
+The component named “Field-Based Hydraulic Models” contains HEC-RAS hydraulic model files developed from the field survey data.
+
+The component named “GIS-Based Hydraulic Model Spatial Data Layers” contains the GIS generated geospatial data files for cross sections, stream centerlines, stream bank line, stream crossing location point data, and bankfull channel geometry data. In addition, this component contains flood flows used as input for the GIS-based and Field-based hydraulic models.
+
+The component named “GIS-Based Hydraulic Models” contains HEC-RAS hydraulic model files developed from the geospatial data and README CSV files containing summarized information for each stream crossing site.</abstract>
+      <purpose>The purpose of this work is to develop and calibrate a GIS-based automated hydraulic modeling tool that creates preliminary culvert designs across Massachusetts.</purpose>
+    </descript>
+    <timeperd>
+      <timeinfo>
+        <rngdates>
+          <begdate>20220801</begdate>
+          <enddate>20250609</enddate>
+        </rngdates>
+      </timeinfo>
+      <current>publication date</current>
+    </timeperd>
+    <status>
+      <progress>Complete</progress>
+      <update>None planned</update>
+    </status>
+    <spdom>
+      <bounding>
+        <westbc>-73.6000</westbc>
+        <eastbc>-69.8000</eastbc>
+        <northbc>42.9000</northbc>
+        <southbc>41.2000</southbc>
+      </bounding>
+    </spdom>
+    <keywords>
+      <theme>
+        <themekt>ISO 19115 Topic Category</themekt>
+        <themekey>inlandWaters</themekey>
+      </theme>
+      <theme>
+        <themekt>USGS Thesaurus</themekt>
+        <themekey>hydrology</themekey>
+        <themekey>water resources</themekey>
+        <themekey>hydraulic engineering</themekey>
+        <themekey>surface water (non-marine)</themekey>
+      </theme>
+      <theme>
+        <themekt>USGS Metadata Identifier</themekt>
+        <themekey>USGS:64f883b0d34ed30c20546493</themekey>
+      </theme>
+      <place>
+        <placekt>Common geographic areas</placekt>
+        <placekey>Massachusetts</placekey>
+      </place>
+    </keywords>
+    <accconst>No access constraints. Please see 'Distribution Information' for details.</accconst>
+    <useconst>These data are marked with a Creative Common CC0 1.0 Universal License. These data are in the public domain and do not have any use constraints. Users are advised to read the dataset's metadata thoroughly to understand appropriate use and data limitations. Although these data have been processed successfully on a computer system at the U.S. Geological Survey (USGS), no warranty expressed or implied is made regarding the display or utility of the data for other purposes, nor on all computer systems, nor shall the act of distribution constitute any such warranty. The USGS or the U.S. Government shall not be held liable for improper or incorrect use of the data described and/or contained herein.</useconst>
+    <ptcontac>
+      <cntinfo>
+        <cntperp>
+          <cntper>Ian P Armstrong</cntper>
+          <cntorg>USGS - Northeast Region</cntorg>
+        </cntperp>
+        <cntpos>HYDROLOGIST</cntpos>
+        <cntaddr>
+          <addrtype>mailing and physical</addrtype>
+          <address>87 State Street</address>
+          <city>Montpelier</city>
+          <state>VT</state>
+          <postal>05602</postal>
+        </cntaddr>
+        <cntvoice>603-226-7800</cntvoice>
+        <cntemail>iarmstrong@usgs.gov</cntemail>
+      </cntinfo>
+    </ptcontac>
+    <datacred>Massachusetts Department of Environmental Protection (MassDEP) and the University of Massachusetts at Amherst (UMass Amherst).</datacred>
+    <native>Windows 11 64-bit; MAGNET Field Software version 7.3.1, ArcGIS Pro 3.3, Python 3.9, USACE HEC-RAS 6.6</native>
+    <crossref>
+      <citeinfo>
+        <origin>Taylor, N.J.</origin>
+        <origin>Sturtevant, L.P.</origin>
+        <origin>McCarthy, B.A.</origin>
+        <pubdate>2024</pubdate>
+        <title>Hydraulic Models and Supplementary Data for Selected Stream Crossing Sites in the Squannacook River Basin, North-Central Massachusetts (ver. 1.1, July 2024)</title>
+        <geoform>dataset</geoform>
+        <pubinfo>
+          <pubplace>https://www.sciencebase.gov</pubplace>
+          <publish>U.S. Geological Survey</publish>
+        </pubinfo>
+        <othercit>Version 1.1, July 2024</othercit>
+        <onlink>https://doi.org/10.5066/p9iur97r</onlink>
+      </citeinfo>
+    </crossref>
+  </idinfo>
+  <dataqual>
+    <attracc>
+      <attraccr>No formal attribute accuracy tests were conducted.</attraccr>
+    </attracc>
+    <logic>No formal logical accuracy tests were conducted.</logic>
+    <complete>The data set is considered complete for the information presented, and as described in the abstract. Users are advised to read the metadata records carefully for additional details.</complete>
+    <posacc>
+      <horizpa>
+        <horizpar>Survey positional horizontal accuracy for Global Navigation Satellite System (GNSS) survey control points adhere to level II GNSS real-time positioning as described in the U.S. Geological Survey Techniques and Methods Book 11 Chapter D1, Table 11, RTN (Rydlund and Densmore, 2012, https://pubs.usgs.gov/tm/11d1/), unless otherwise stated.</horizpar>
+      </horizpa>
+      <vertacc>
+        <vertaccr>Survey positional vertical accuracy for Global Navigation Satellite System (GNSS) survey control points adhere to level II GNSS real-time positioning as described in the U.S. Geological Survey Techniques and Methods Book 11 Chapter D1, Table 11 (Rydlund and Densmore, 2012, https://pubs.usgs.gov/tm/11d1/), unless otherwise stated.</vertaccr>
+      </vertacc>
+    </posacc>
+    <lineage>
+      <srcinfo>
+        <srccite>
+          <citeinfo>
+            <origin>North Atlantic Aquatic Connectivity Collaborative</origin>
+            <pubdate>2015</pubdate>
+            <title>North Atlantic Aquatic Connectivity Collaborative (NAACC) data for road-stream crossing assessments</title>
+            <edition>2025</edition>
+            <geoform>application/service</geoform>
+            <onlink>https://naacc.org/naacc_search_crossing.cfm</onlink>
+          </citeinfo>
+        </srccite>
+        <typesrc>Digital and/or Hardcopy</typesrc>
+        <srctime>
+          <timeinfo>
+            <sngdate>
+              <caldate>2015</caldate>
+            </sngdate>
+          </timeinfo>
+          <srccurr>publication date</srccurr>
+        </srctime>
+        <srccitea>NAACC Data Center</srccitea>
+        <srccontr>Provided data (culvert type; culvert span, height, and length; aquatic passability score; evaluation barrier; and openness ratio values) for road-stream crossing assessments of existing structures.</srccontr>
+      </srcinfo>
+      <srcinfo>
+        <srccite>
+          <citeinfo>
+            <origin>U.S. Geological Survey</origin>
+            <pubdate>2022</pubdate>
+            <title>USGS 3D Elevation Program (3DEP) Explorer</title>
+            <geoform>application/service</geoform>
+            <onlink>https://apps.nationalmap.gov/lidar-explorer/#/</onlink>
+          </citeinfo>
+        </srccite>
+        <typesrc>Digital and/or Hardcopy</typesrc>
+        <srctime>
+          <timeinfo>
+            <sngdate>
+              <caldate>2022</caldate>
+            </sngdate>
+          </timeinfo>
+          <srccurr>publication date</srccurr>
+        </srctime>
+        <srccitea>Digital Elevation Model (DEM)</srccitea>
+        <srccontr>Provided lidar derived digital elevation model (DEM) used for determining the drainage area for the road-stream crossing sites.</srccontr>
+      </srcinfo>
+      <srcinfo>
+        <srccite>
+          <citeinfo>
+            <origin>Massachusetts Department of Transportation</origin>
+            <pubdate>20250203</pubdate>
+            <title>MassDOT Road Inventory 2024</title>
+            <edition>2024</edition>
+            <geoform>tabular digital data</geoform>
+            <onlink>https://geo-massdot.opendata.arcgis.com/datasets/MassDOT::road-inventory-2024/explore</onlink>
+          </citeinfo>
+        </srccite>
+        <typesrc>Digital and/or Hardcopy</typesrc>
+        <srctime>
+          <timeinfo>
+            <sngdate>
+              <caldate>20250203</caldate>
+            </sngdate>
+          </timeinfo>
+          <srccurr>publication date</srccurr>
+        </srctime>
+        <srccitea>Highway functional classification</srccitea>
+        <srccontr>Provided data on the highway (roadway) functional classification, which is used to assign a hydraulic design flood flow for road stream crossings.</srccontr>
+      </srcinfo>
+      <srcinfo>
+        <srccite>
+          <citeinfo>
+            <origin>Massachusetts Department of Transportation</origin>
+            <pubdate>202501</pubdate>
+            <title>MassDOT Bridge Manual - Part I, Chapter 2, Hundredth Anniversary Edition</title>
+            <edition>2025</edition>
+            <geoform>publication</geoform>
+            <othercit>Table 2.6.3-1: Hydraulic Design, Scour Design and Scour Check Flood Selection Guidelines</othercit>
+            <onlink>https://massdot.docs.mass.gov/hwy-bridge-manual/part-1/ch2-prelim-engineering-guidelines-w-appendix_0125.pdf</onlink>
+          </citeinfo>
+        </srccite>
+        <typesrc>Digital and/or Hardcopy</typesrc>
+        <srctime>
+          <timeinfo>
+            <sngdate>
+              <caldate>202501</caldate>
+            </sngdate>
+          </timeinfo>
+          <srccurr>publication date</srccurr>
+        </srctime>
+        <srccitea>Hydraulic Design Flood Flow</srccitea>
+        <srccontr>Provided data on the hydraulic design flood flow associated with the highway (roadway) functional classification at the road stream crossings.</srccontr>
+      </srcinfo>
+      <srcinfo>
+        <srccite>
+          <citeinfo>
+            <origin>Massachusetts Division of Fisheries and Wildlife</origin>
+            <pubdate>202209</pubdate>
+            <title>MassGIS Data: MA Wildlife Coldwater Fisheries Resources</title>
+            <geoform>vector digital data</geoform>
+            <onlink>https://www.mass.gov/info-details/massgis-data-ma-wildlife-coldwater-fisheries-resources</onlink>
+          </citeinfo>
+        </srccite>
+        <typesrc>Digital and/or Hardcopy</typesrc>
+        <srctime>
+          <timeinfo>
+            <sngdate>
+              <caldate>202209</caldate>
+            </sngdate>
+          </timeinfo>
+          <srccurr>publication date</srccurr>
+        </srctime>
+        <srccitea>Cold-Water Fisheries</srccitea>
+        <srccontr>Provided data on whether cold-water fisheries are present at road-stream crossing sites.</srccontr>
+      </srcinfo>
+      <srcinfo>
+        <srccite>
+          <citeinfo>
+            <origin>Massachusetts Department of Conservation and Recreation - ACEC Program Overview</origin>
+            <pubdate>200904</pubdate>
+            <title>MassGIS Data: Areas of Critical Environmental Concern (ACEC)</title>
+            <geoform>vector digital data</geoform>
+            <onlink>https://www.mass.gov/info-details/massgis-data-areas-of-critical-environmental-concern</onlink>
+          </citeinfo>
+        </srccite>
+        <typesrc>Digital and/or Hardcopy</typesrc>
+        <srctime>
+          <timeinfo>
+            <sngdate>
+              <caldate>200904</caldate>
+            </sngdate>
+          </timeinfo>
+          <srccurr>publication date</srccurr>
+        </srctime>
+        <srccitea>Areas of Critical Environmental Concern</srccitea>
+        <srccontr>Provided data on whether Massachusetts Areas of Critical Environmental Concerns are present at road-stream crossing sites.</srccontr>
+      </srcinfo>
+      <srcinfo>
+        <srccite>
+          <citeinfo>
+            <origin>Massachusetts Bureau of Geographic Information (MassGIS)</origin>
+            <pubdate>202211</pubdate>
+            <title>MassGIS Data: BioMap: The Future of Conservation</title>
+            <geoform>vector digital data</geoform>
+            <onlink>https://www.mass.gov/info-details/massgis-data-biomap-the-future-of-conservation</onlink>
+          </citeinfo>
+        </srccite>
+        <typesrc>Digital and/or Hardcopy</typesrc>
+        <srctime>
+          <timeinfo>
+            <sngdate>
+              <caldate>202211</caldate>
+            </sngdate>
+          </timeinfo>
+          <srccurr>publication date</srccurr>
+        </srctime>
+        <srccitea>BioMap</srccitea>
+        <srccontr>Provided data on whether a Massachusetts BioMap (Future of Conservation) are present at road-stream crossing sites.</srccontr>
+      </srcinfo>
+      <srcinfo>
+        <srccite>
+          <citeinfo>
+            <origin>National Wild Scenic Rivers System</origin>
+            <pubdate>20220825</pubdate>
+            <title>Massachusetts - National Wild and Scenic Rivers System</title>
+            <edition>2022</edition>
+            <geoform>vector digital data</geoform>
+            <onlink>https://data-usfs.hub.arcgis.com/datasets/71c40a05063f4e6ebec08af558a9145c_0/explore?location=40.258417%2C-71.109816%2C6.99</onlink>
+          </citeinfo>
+        </srccite>
+        <typesrc>Digital and/or Hardcopy</typesrc>
+        <srctime>
+          <timeinfo>
+            <sngdate>
+              <caldate>20220825</caldate>
+            </sngdate>
+          </timeinfo>
+          <srccurr>publication date</srccurr>
+        </srctime>
+        <srccitea>Wild and Scenic Rivers</srccitea>
+        <srccontr>Provided data on whether a National Wild and Scenic River are present at road-stream crossing sites.</srccontr>
+      </srcinfo>
+      <srcinfo>
+        <srccite>
+          <citeinfo>
+            <origin>Massachusetts Bureau of Geographic Information (MassGIS)</origin>
+            <pubdate>202301</pubdate>
+            <title>MassGIS Data: Diadromous Fish</title>
+            <geoform>vector digital data</geoform>
+            <onlink>https://www.mass.gov/info-details/massgis-data-diadromous-fish</onlink>
+          </citeinfo>
+        </srccite>
+        <typesrc>Digital and/or Hardcopy</typesrc>
+        <srctime>
+          <timeinfo>
+            <sngdate>
+              <caldate>202301</caldate>
+            </sngdate>
+          </timeinfo>
+          <srccurr>publication date</srccurr>
+        </srctime>
+        <srccitea>Diadromous Fish</srccitea>
+        <srccontr>Provided data on whether diadromous fish are present at road-stream crossing sites.</srccontr>
+      </srcinfo>
+      <srcinfo>
+        <srccite>
+          <citeinfo>
+            <origin>University of Massachusetts at Amherst</origin>
+            <pubdate>20231207</pubdate>
+            <title>Conservation Assessment and Prioritization System (CAPS)</title>
+            <geoform>tabular digital data</geoform>
+            <onlink>http://www.umasscaps.org/applications/critical-linkages.html</onlink>
+          </citeinfo>
+        </srccite>
+        <typesrc>Digital and/or Hardcopy</typesrc>
+        <srctime>
+          <timeinfo>
+            <sngdate>
+              <caldate>20231207</caldate>
+            </sngdate>
+          </timeinfo>
+          <srccurr>publication date</srccurr>
+        </srctime>
+        <srccitea>Critical Linkages and Coldwater Critical Linkages</srccitea>
+        <srccontr>Provided data on critical linkages and cold-water critical linkages are present at road-stream crossing sites.</srccontr>
+      </srcinfo>
+      <srcinfo>
+        <srccite>
+          <citeinfo>
+            <origin>U.S. Geological Survey</origin>
+            <pubdate>20250214</pubdate>
+            <title>1/3rd arc-second Digital Elevation Models (DEMs) - USGS National Map 3DEP Downloadable Data Collection</title>
+            <geoform>raster digital data</geoform>
+            <onlink>https://data.usgs.gov/datacatalog/data/USGS:3a81321b-c153-416f-98b7-cc8e5f0e17c3</onlink>
+          </citeinfo>
+        </srccite>
+        <typesrc>Digital and/or Hardcopy</typesrc>
+        <srctime>
+          <timeinfo>
+            <sngdate>
+              <caldate>20250214</caldate>
+            </sngdate>
+          </timeinfo>
+          <srccurr>publication date</srccurr>
+        </srctime>
+        <srccitea>10-meter Digital Elevation Model (DEM)</srccitea>
+        <srccontr>Provided 10-meter digital elevation model (DEM) used for determining the mean basin slope of the drainage areas for the road-stream crossing sites.</srccontr>
+      </srcinfo>
+      <srcinfo>
+        <srccite>
+          <citeinfo>
+            <origin>U.S. Geological Survey</origin>
+            <pubdate>2006</pubdate>
+            <title>National Land Cover Database (NLCD) 2006 (Land Cover (CONUS) 2006)</title>
+            <geoform>raster digital data</geoform>
+            <onlink>https://www.mrlc.gov/data?f%5B0%5D=project_tax_term_term_parents_tax_term_name%3AAnnual%20NLCD</onlink>
+          </citeinfo>
+        </srccite>
+        <typesrc>Digital and/or Hardcopy</typesrc>
+        <srctime>
+          <timeinfo>
+            <sngdate>
+              <caldate>2006</caldate>
+            </sngdate>
+          </timeinfo>
+          <srccurr>publication date</srccurr>
+        </srctime>
+        <srccitea>National Land Cover Database (NLCD)</srccitea>
+        <srccontr>National Land Cover Database (NLCD) 2006 (Land Cover (CONUS) 2006)</srccontr>
+      </srcinfo>
+      <srcinfo>
+        <srccite>
+          <citeinfo>
+            <origin>Massachusetts Bureau of Geographic Information (MassGIS)</origin>
+            <pubdate>200511</pubdate>
+            <title>MassGIS Data: NRCS HUC Basins (8,10,12)</title>
+            <geoform>vector digital data</geoform>
+            <onlink>https://www.mass.gov/info-details/massgis-data-nrcs-huc-basins-81012</onlink>
+          </citeinfo>
+        </srccite>
+        <typesrc>Digital and/or Hardcopy</typesrc>
+        <srctime>
+          <timeinfo>
+            <sngdate>
+              <caldate>200511</caldate>
+            </sngdate>
+          </timeinfo>
+          <srccurr>publication date</srccurr>
+        </srctime>
+        <srccitea>Hydrologic Unit Code (HUC)</srccitea>
+        <srccontr>Hydrologic unit code 8-digit (HUC8) and 12-digit (HUC12) came from the Massachusetts Bureau of Geographic Information (MassGIS) database.</srccontr>
+      </srcinfo>
+      <srcinfo>
+        <srccite>
+          <citeinfo>
+            <origin>U.S. Army Corps of Engineers</origin>
+            <pubdate>2024</pubdate>
+            <title>Hydrologic Engineering Center's River Analysis System (HEC-RAS) software</title>
+            <edition>2024</edition>
+            <geoform>application/service</geoform>
+            <onlink>https://www.hec.usace.army.mil/software/hec-ras/download.aspx</onlink>
+          </citeinfo>
+        </srccite>
+        <typesrc>Digital and/or Hardcopy</typesrc>
+        <srctime>
+          <timeinfo>
+            <sngdate>
+              <caldate>2024</caldate>
+            </sngdate>
+          </timeinfo>
+          <srccurr>publication date</srccurr>
+        </srctime>
+        <srccitea>HEC-RAS</srccitea>
+        <srccontr>Hydrologic Engineering Center's River Analysis System (HEC-RAS) software</srccontr>
+      </srcinfo>
+      <srcinfo>
+        <srccite>
+          <citeinfo>
+            <origin>Gardner C. Bent</origin>
+            <origin>Andrew M. Waite</origin>
+            <pubdate>2013</pubdate>
+            <title>Equations for Estimating Bankfull Channel Geometry and Discharge for Streams in Massachusetts</title>
+            <geoform>publication</geoform>
+            <othercit>Bent, G.C., and Waite, A.M., 2013, Equations for estimating bankfull channel geometry and discharge for streams in Massachusetts: U.S. Geological Survey Scientific Investigations Report 2013–5155, 62 p., http://dx.doi.org/10.3133/sir20135155.</othercit>
+            <onlink>https://pubs.usgs.gov/sir/2013/5155/</onlink>
+          </citeinfo>
+        </srccite>
+        <typesrc>Digital and/or Hardcopy</typesrc>
+        <srctime>
+          <timeinfo>
+            <sngdate>
+              <caldate>2013</caldate>
+            </sngdate>
+          </timeinfo>
+          <srccurr>publication date</srccurr>
+        </srctime>
+        <srccitea>Massachusetts Bankfull Channel Geometry Equations</srccitea>
+        <srccontr>Width, Mean depth, and Cross-sectional area were solved using the Massachusetts bankfull channel geometry regression equations in Bent and Waite (2013).</srccontr>
+      </srcinfo>
+      <srcinfo>
+        <srccite>
+          <citeinfo>
+            <origin>Phillip J. Zarriello</origin>
+            <pubdate>2017</pubdate>
+            <title>Magnitude of flood flows for selected annual exceedance probabilities for streams in Massachusetts</title>
+            <geoform>publication</geoform>
+            <othercit>Zarriello, P.J., 2017, Magnitude of flood flows at selected annual exceedance probabilities for streams in Massachusetts: U.S. Geological Survey Scientific Investigations Report 2016–5156, 54 p., https://doi.org/10.3133/sir20165156.</othercit>
+            <onlink>https://doi.org/10.3133/sir20165156</onlink>
+          </citeinfo>
+        </srccite>
+        <typesrc>Digital and/or Hardcopy</typesrc>
+        <srctime>
+          <timeinfo>
+            <sngdate>
+              <caldate>2017</caldate>
+            </sngdate>
+          </timeinfo>
+          <srccurr>publication date</srccurr>
+        </srctime>
+        <srccitea>Massachusetts Regional Regression Equations</srccitea>
+        <srccontr>Flood flows for the 10-percent annual exceedance probability (AEP) (PK10AEP), 4-percent AEP (PK4AEP), 2-percent AEP (PK2AEP), 1-percent AEP (PK1AEP), and the 0.2-percent AEP (PK02AEP) were solved using the Massachusetts peakflow (flood flow) regression equations in Zarriello (2017).</srccontr>
+      </srcinfo>
+      <srcinfo>
+        <srccite>
+          <citeinfo>
+            <origin>Meghan McCallister</origin>
+            <origin>Luke Sturtevant</origin>
+            <origin>Brendan McCarthy</origin>
+            <origin>Ian Armstrong</origin>
+            <pubdate>20260625</pubdate>
+            <title>An automatable method for developing preliminary stream crossing designs using lidar and hydraulic modeling in Massachusetts</title>
+            <geoform>tabular digital data</geoform>
+            <othercit>-Add citation here when available-</othercit>
+            <onlink>-Add URL when available-</onlink>
+          </citeinfo>
+        </srccite>
+        <typesrc>Digital and/or Hardcopy</typesrc>
+        <srctime>
+          <timeinfo>
+            <sngdate>
+              <caldate>20260625</caldate>
+            </sngdate>
+          </timeinfo>
+          <srccurr>publication date</srccurr>
+        </srctime>
+        <srccitea>journal article</srccitea>
+        <srccontr>Journal article describes the methodology used to develop the preliminary culvert designs in this data release.</srccontr>
+      </srcinfo>
+      <procstep>
+        <procdesc>At 30 stream cross sites, field-based HEC-RAS hydraulic models were created using field surveyed river cross sections and culvert parameters. Preliminary culvert designs were developed for a 3-sided box, 3-sided arch, and pipe culverts. Each culvert type was designed for 5 scenarios to convey the Massachusetts Department of Transportation (MassDOT) hydraulic design flows (10-, 25-, 50-, and 100-year recurrence interval or 10-, 4-, 2-, and 1-percent annual exceedance probability, respectively, flood flows) and to meet the Massachusetts Stream Crossing Standards (SCS), as described in the journal article.</procdesc>
+        <srcused>HEC-RAS</srcused>
+        <srcused>journal article</srcused>
+        <procdate>20250528</procdate>
+        <proccont>
+          <cntinfo>
+            <cntperp>
+              <cntper>Ian P Armstrong</cntper>
+              <cntorg>USGS - Northeast Region</cntorg>
+            </cntperp>
+            <cntpos>HYDROLOGIST</cntpos>
+            <cntaddr>
+              <addrtype>mailing and physical</addrtype>
+              <address>87 State Street</address>
+              <city>Montpelier</city>
+              <state>VT</state>
+              <postal>05602</postal>
+            </cntaddr>
+            <cntvoice>603-226-7800</cntvoice>
+            <cntemail>iarmstrong@usgs.gov</cntemail>
+          </cntinfo>
+        </proccont>
+      </procstep>
+      <procstep>
+        <procdesc>Existing culverts data:
+
+culvert crossing code (CrosCode)
+culvert type (EXIST_STRUCTURE)
+culvert span (INLET_SPAN)
+culvert height (INLET_HEIGHT)
+culvert length (CULVERT_LENGTH)
+aquatic passability score (AQ_PASSABILITY_SCORE)
+evaluation barrier (EVAL_BARRIER)
+openness ratio (INLET_OPENNESS_RATIO)
+
+Values are from road-stream crossing assessments for the 30 stream crossings were compiled from the North Atlantic Aquatic Connectivity Collaborative (NAACC) Data Center.</procdesc>
+        <srcused>NAACC Data Center</srcused>
+        <procdate>20250528</procdate>
+      </procstep>
+      <procstep>
+        <procdesc>Data on the hydraulic design flood flows (HWYHDF) were determined using the Massachusetts Department of Transportation (MassDOT) highway (roadway) functional classification (HWYCLASS) and the MassDOT Bridge Manual - Part I - Chapter 2 (Table 2.6.3-1) for the 30 stream crossings. Table 1.6.3-1 list associated highway (roadway) functional classifications and associated hydraulic design flow flows in annual exceedance probabilities and recurrence intervals in years.
+
+These characteristics for each of the road-stream crossings were tabulated and summarized using spatial analyst tool within ArcGIS Pro (version 3.0).</procdesc>
+        <srcused>Highway functional classification</srcused>
+        <srcused>Hydraulic Design Flood Flow</srcused>
+        <procdate>20250528</procdate>
+      </procstep>
+      <procstep>
+        <procdesc>Aquatic Habitat Quality Score
+
+Habitat quality scoring was developed by Massachusetts Department of Environmental Protection and the University of Massachusetts Amherst. These scores were evaluated using GIS layers that provide a general assessment of the stream’s habitat quality. The data are available through the MassDEP culvert and bridge assessment tool. 
+
+Information is used from five aquatic habitat criteria data sources: HQCOWFISH (Cold-Water Fisheries), HQACEC (Areas of Critical Environmental Concern), HQBIOMAP (BioMap), HQWSRIVER (Wild and Scenic Rivers), HQFISHRUN (Diadromous Fish Run), and HQSCORE, as described in the journal article.
+
+These characteristics for each of the road-stream crossings were tabulated and summarized using spatial analyst tool within ArcGIS Pro (version 3.0).</procdesc>
+        <srcused>Cold-Water Fisheries</srcused>
+        <srcused>Areas of Critical Environmental Concern</srcused>
+        <srcused>BioMap</srcused>
+        <srcused>Wild and Scenic Rivers</srcused>
+        <srcused>Diadromous Fish</srcused>
+        <srcused>journal article</srcused>
+        <procdate>20250528</procdate>
+      </procstep>
+      <procstep>
+        <procdesc>Stream Connectivity Restoration Potential Score
+
+Stream connectivity Restoration Potential Score is derived from the higher category (lower number) of the critical linkages (RPCLINK) or cold-water critical linkages (RCPWLINK) classifications. This is based on the Critical Linkages Project GIS coverage from University of Massachusetts at Amherst Conservation Assessment and Prioritization System (CAPS), as described in the journal article.
+
+These characteristics for each of the road-stream crossings were tabulated and summarized using spatial analyst tool within ArcGIS Pro (version 3.0).</procdesc>
+        <srcused>Critical Linkages and Coldwater Critical Linkages</srcused>
+        <srcused>journal article</srcused>
+        <procdate>20250528</procdate>
+      </procstep>
+      <procstep>
+        <procdesc>Bankfull hydraulic channel geometry characteristics:
+
+Width (BFWDTH)
+Mean depth (BFDPTH)
+Cross-sectional area (BFAREA)
+
+were solved using the Massachusetts bankfull channel geometry regression equations in Bent and Waite (2013).
+
+The basin characteristics needed to solve the regression equations are:
+Drainage area (DRNAREA)
+Mean basin slope (BSLDEM10M)
+
+Drainage area and mean basin slope was computed using the 10-meter Digital Elevation Model (DEM) for Massachusetts.
+
+These basin characteristics for each of the road-stream crossing’s drainage basin were tabulated and summarized using spatial analyst tool within ArcGIS Pro (version 3.0).</procdesc>
+        <srcused>Digital Elevation Model (DEM)</srcused>
+        <srcused>10-meter Digital Elevation Model (DEM)</srcused>
+        <srcused>Massachusetts Bankfull Channel Geometry Equations</srcused>
+        <procdate>20250528</procdate>
+      </procstep>
+      <procstep>
+        <procdesc>Flood flows for the
+
+10-percent annual exceedance probability (AEP) (PK10AEP)
+4-percent AEP (PK4AEP)
+2-percent AEP (PK2AEP)
+1-percent AEP (PK1AEP)
+0.2-percent AEP (PK02AEP)
+
+were solved using the Massachusetts peakflow (flood flow) regression equations in Zarriello (2017).
+
+The basin characteristics needed to solve the regression equations are:
+Drainage area (DRNAREA)
+Mean  basin elevation (ELEV)
+Storage (open water, forested wetlands, and non-forested wetlands) (LC06STOR)
+
+Drainage area and mean basin elevation was also computed using the lidar derived Digital Elevation Model (DEM). Percent area of storage (open water, forested wetlands, and non-forested wetlands) was computed from the National Land Cover Database (NLCD).
+
+These basin characteristics for each of the road-stream crossing’s drainage basin were tabulated and summarized using spatial analyst tool within ArcGIS Pro (version 3.0).</procdesc>
+        <srcused>Digital Elevation Model (DEM)</srcused>
+        <srcused>National Land Cover Database (NLCD)</srcused>
+        <srcused>Massachusetts Regional Regression Equations</srcused>
+        <procdate>20250528</procdate>
+      </procstep>
+      <procstep>
+        <procdesc>Culvert Span Ratio (CULVERT_SPAN_RATIO) was computed by dividing the inlet culvert span (INLET_SPAN) of the existing structure from the North Atlantic Aquatic Connectivity Collaborative (NAACC) data center of stream crossing assessments by the bankfull channel width estimated using the Massachusetts bankfull channel geometry regression equations (Bent and Waite, 2013). The bankfull channel width is computed using drainage area and mean basin slope.</procdesc>
+        <srcused>NAACC Data Center</srcused>
+        <srcused>Digital Elevation Model (DEM)</srcused>
+        <srcused>10-meter Digital Elevation Model (DEM)</srcused>
+        <procdate>20250528</procdate>
+      </procstep>
+      <procstep>
+        <procdesc>Hydrologic Unit Code (HUC) came from the Massachusetts Bureau of Geographic Information (MassGIS) database.
+
+These characteristics for each of the road-stream crossings were tabulated and summarized using spatial analyst tool within ArcGIS Pro (version 3.0).</procdesc>
+        <srcused>Hydrologic Unit Code (HUC)</srcused>
+        <procdate>20250528</procdate>
+      </procstep>
+    </lineage>
+  </dataqual>
+  <spref>
+    <horizsys>
+      <planar>
+        <gridsys>
+          <gridsysn>State Plane Coordinate System 1983</gridsysn>
+          <spcs>
+            <spcszone>6492</spcszone>
+            <transmer>
+              <sfctrmer>1</sfctrmer>
+              <longcm>-71.5</longcm>
+              <latprjo>41</latprjo>
+              <feast>656166.6666666665</feast>
+              <fnorth>2460625</fnorth>
+            </transmer>
+          </spcs>
+        </gridsys>
+        <planci>
+          <plance>coordinate pair</plance>
+          <coordrep>
+            <absres>0.30480060960121924</absres>
+            <ordres>0.30480060960121924</ordres>
+          </coordrep>
+          <plandu>survey feet</plandu>
+        </planci>
+      </planar>
+      <geodetic>
+        <horizdn>North American Datum of 1983 (NAD 83)</horizdn>
+        <ellips>Geodetic Reference System 1980</ellips>
+        <semiaxis>6378137.000000</semiaxis>
+        <denflat>298.257222</denflat>
+      </geodetic>
+    </horizsys>
+    <vertdef>
+      <altsys>
+        <altdatum>North American Vertical Datum of 1988</altdatum>
+        <altres>0.001</altres>
+        <altunits>feet</altunits>
+        <altenc>Explicit elevation coordinate included with horizontal coordinates</altenc>
+      </altsys>
+    </vertdef>
+  </spref>
+  <eainfo>
+    <detailed>
+      <enttyp>
+        <enttypl>Stream_Crossing_Model_Site_Information.csv</enttypl>
+        <enttypd>Comma-separated values (CSV) file containing data.</enttypd>
+        <enttypds>Producer Defined</enttypds>
+      </enttyp>
+      <attr>
+        <attrlabl>CrosCode</attrlabl>
+        <attrdef>North Atlantic Aquatic Connectivity Collaborative (NAACC) Crossing Code (xy and decimal latitude and longitude)</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <udom>North Atlantic Aquatic Connectivity Collaborative (NAACC) Crossing Code (xy and decimal latitude and longitude). Values may or may not equal the LAT and LONG columns, since they were determined with different methods.</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>MODEL_ID</attrlabl>
+        <attrdef>Unique value associated with HEC-RAS model identification number and is the same identification number used for SURVEY_ID in other files</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>1</rdommin>
+            <rdommax>30</rdommax>
+            <attrunit>Unitless</attrunit>
+            <attrmres>1</attrmres>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>STREAM</attrlabl>
+        <attrdef>Stream name</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <udom>Stream name</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>ROAD</attrlabl>
+        <attrdef>Road name</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <udom>Road name</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>TOWN</attrlabl>
+        <attrdef>Town name</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <udom>Town name</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>HUC8</attrlabl>
+        <attrdef>Hydrologic Unit Code 8-digit name</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <udom>Hydrologic Unit Code 8-digit name</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>HUC12</attrlabl>
+        <attrdef>Hydrologic Unit Code 12-digit name</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <udom>Hydrologic Unit Code 12-digit name</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>LAT</attrlabl>
+        <attrdef>Latitude in decimal degrees</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>41.73901871</rdommin>
+            <rdommax>42.72205615</rdommax>
+            <attrunit>decimal degrees</attrunit>
+            <attrmres>0.000000001</attrmres>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>LONG</attrlabl>
+        <attrdef>Longitude in decimal degrees</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>-73.47855916</rdommin>
+            <rdommax>-70.92300078</rdommax>
+            <attrunit>decimal degrees</attrunit>
+            <attrmres>0.000000001</attrmres>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>SURVEY_DATE</attrlabl>
+        <attrdef>Date of field survey</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <udom>Date of field survey for cross-section and structure data needed for the HEC-RAS models</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>HQCOWFISH</attrlabl>
+        <attrdef>Cold-water fisheries</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+            <edomv>-9999</edomv>
+            <edomvd>No Data</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <udom>A component of the aquatic habitat quality score (Scott Jackson, written commun., University of Massachusetts at Amherst, 2022), based on MA Wildlife Coldwater Fisheries Resources GIS coverage from Massachusetts Division of Fisheries and Wildlife (https://www.mass.gov/info-details/massgis-data-ma-wildlife-coldwater-fisheries-resources). 
+
+Values are either "Yes" (stream crossing site is a cold-water fisheries), "No" (stream crossing site is not a cold-water fisheries), or "-9999" (no data).</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>HQACEC</attrlabl>
+        <attrdef>Area of Critical Environmental Concern</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+            <edomv>-9999</edomv>
+            <edomvd>No Data</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <udom>A component of the aquatic habitat quality score (Scott Jackson, written commun., University of Massachusetts at Amherst, 2022), based on MA ACEC Program Overview GIS coverage from Massachusetts Department of Conversation and Recreation (https://www.mass.gov/info-details/acec-program-overview). 
+
+Values are either "Yes" (stream crossing site is in an Area of Critical Environmental Concern), "No" (stream crossing site is not in an Area of Critical Environmental Concern), or "-9999" (no data).</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>HQBIOMAP</attrlabl>
+        <attrdef>BioMap - the future of conservation in Massachusetts</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+            <edomv>-9999</edomv>
+            <edomvd>No Data</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <udom>A component of the aquatic habitat quality score (Scott Jackson, written commun., University of Massachusetts at Amherst, 2022), based on the BioMap - the future of conservation in Massachusetts GIS coverage from Massachusetts Division of Fisheries and Wildlife (https://biomap-mass-eoeea.hub.arcgis.com/). 
+
+Values are either "Yes" (stream crossing site is in core habitat or critical natural landscape area), "No" (stream crossing site is not in core habitat or critical natural landscape area), or "-9999" (no data).</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>HQWSRIVER</attrlabl>
+        <attrdef>Wild and Scenic River</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+            <edomv>-9999</edomv>
+            <edomvd>No Data</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <udom>A component of the aquatic habitat quality score (Scott Jackson, written commun., University of Massachusetts at Amherst, 2022), based on the National Wild and Scenic System GIS coverage from National Wild and Scenic System (https://www.rivers.gov/massachusetts). 
+
+Values are either "Yes" (stream crossing site is on a National Wild and Scenic River), "No" (stream crossing site is not on a National Wild and Scenic River), or "-9999" (no data).</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>HQFISHRUN</attrlabl>
+        <attrdef>Diadromous fish</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+            <edomv>-9999</edomv>
+            <edomvd>No Data</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <udom>A component of the aquatic habitat quality score (Scott Jackson, written commun., University of Massachusetts at Amherst, 2022), based on the Diadromous fish GIS coverage from Massachusetts Division of Fisheries (https://www.mass.gov/info-details/massgis-data-diadromous-fish). 
+
+Values are either "Yes" (stream crossing site is on a diadromous fish run), "No" (stream crossing site is not on a diadromous fish run), or "-9999" (no data).</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>HQSCORE</attrlabl>
+        <attrdef>Aquatic Habitat score</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+            <edomv>-9999</edomv>
+            <edomvd>No Data</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <udom>Aquatic habitat quality score: Sum of yes values for each of the categories: Coldwater Fisheries, Area of Critical Environmental Concern, BioMap, Wild and Scenic River, and Diadromous Fish Run. A score of general quality = 0 categories, high quality = 1 category, and highest quality = 2 or more of the categories. The score was developed by Scott Jackson (written commun., University of Massachusetts at Amherst, 2022)</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>RCPLINK</attrlabl>
+        <attrdef>Critical linkages</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+            <edomv>-9999</edomv>
+            <edomvd>No Data</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <udom>A component of the stream connectivity restoration potential score (Scott Jackson, written commun., University of Massachusetts at Amherst, 2022), based on the Critical Linkages Project GIS coverage from University of Massachusetts at Amherst Conservation Assessment and Prioritization System (CAPS) (http://www.umasscaps.org/applications/critical-linkages.html). 
+
+Values are either:
+5: Highest restoration potential: top 5 percent of statewide critical linkages effect scores for road crossings on streams with a projected mean summer temperature less than or equal to 16 degrees Celsius.
+
+10: Very high restoration potential: top 5 to 10 percent of statewide critical linkages effect scores for road crossings on streams with a projected mean summer temperature less than or equal to 16 degrees Celsius.
+
+20: High restoration potential: top 10 to 20 percent of statewide critical linkages effect scores for road crossings on streams with a projected mean summer temperature less than or equal to 16 degrees Celsius.
+
+25: Medium restoration potential: top 20 to 25 percent of statewide critical linkages effect scores on streams with a projected mean summer temperature less than or equal to 16 degrees Celsius.
+
+-9999: no data</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>RCPCWLINK</attrlabl>
+        <attrdef>Cold-water Critical Linkages</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+            <edomv>-9999</edomv>
+            <edomvd>No Data</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <udom>A component of the stream connectivity restoration potential score (Scott Jackson, written commun., University of Massachusetts at Amherst, 2022), based on the Critical Linkages Project GIS coverage from University of Massachusetts at Amherst Conservation Assessment and Prioritization System (CAPS) (http://www.umasscaps.org/applications/critical-linkages.html). 
+
+Values are either:
+10: Highest restoration potential: top 10 percent of cold-water critical linkages effect scores for road crossings on streams with a projected mean summer temperature less than or equal to 16 degrees Celsius.
+
+20: Very high restoration potential: top 10 to 20 percent of cold-water critical linkages effect scores for road crossings on streams with a projected mean summer temperature less than or equal to 16 degrees Celsius.
+
+30: High restoration potential: top 20 to 30 percent of cold-water critical linkages effect scores for road crossings on streams with a projected mean summer temperature less than or equal to 16 degrees Celsius.
+
+40: Medium restoration potential: top 30 to 40 percent of cold-water critical linkages effect scores on streams with a projected mean summer temperature less than or equal to 16 degrees Celsius.
+
+-9999: no data</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>RCPSCORE</attrlabl>
+        <attrdef>Restoration connectivity potential score</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+            <edomv>-9999</edomv>
+            <edomvd>No Data</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <udom>Stream connectivity Restoration Potential Score: Derived from the higher category (lower number) of the critical linkages (RPCLINK) or cold-water critical linkages (RCPWLINK) classifications. This is based on the Critical Linkages Project GIS coverage from University of Massachusetts at Amherst Conservation Assessment and Prioritization System (CAPS) (http://www.umasscaps.org/applications/critical-linkages.html).  
+
+Values are either:
+Highest restoration potential: top 5 percent of statewide critical linkages or top 10 percent of cold-water critical linkages effect scores for road crossings on streams with a projected mean summer temperature less than or equal to 16 degrees Celsius.
+
+Very high restoration potential: top 5 to 10 percent of statewide critical linkages or top 10 to 20 percent of cold-water critical linkages effect scores for road crossings on streams with a projected mean summer temperature less than or equal to 16 degrees Celsius.
+
+High restoration potential: top 10 to 20 percent of statewide critical linkages or top 20 to 30 percent of cold-water critical linkages effect scores for road crossings on streams with a projected mean summer temperature less than or equal to 16 degrees Celsius.
+
+Medium restoration potential: top 20 to 25 percent of statewide critical linkages or top 30 to 40 percent of cold-water critical linkages effect scores on streams with a projected mean summer temperature less than or equal to 16 degrees Celsius.
+
+Other: all other stream crossings.
+
+-9999: no data
+
+The score was developed by Scott Jackson (written commun., University of Massachusetts at Amherst, 2022)</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>HWYCLASS</attrlabl>
+        <attrdef>Highway (roadway) functional classification</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <udom>The highway (roadway) functional classification is based on Massachusetts Department of Transportation Highway Road Inventory 2024 GIS coverage from Massachusetts Department of Transportation (https://geo-massdot.opendata.arcgis.com/datasets/MassDOT::road-inventory-2024/about).</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>HWYHDF</attrlabl>
+        <attrdef>Highway hydraulic design flow (annual exceedance probability, in percent)</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <udom>The highway hydraulic design flow is based on the associated highway (roadway) functional classification determined from the Massachusetts Department of Transportation Highway Road Inventory 2024 GIS coverage from Massachusetts Department of Transportation (https://geo-massdot.opendata.arcgis.com/datasets/MassDOT::road-inventory-2024/about). 
+
+The Massachusetts Department of Transportation Highway Bridge Manual Part I (Hundredth Anniversary Edition - Revised January 2025) table 2.6.3-1 "Hydraulic Design, Scour Design and Scour Check Flood Selection Guidelines" on page 2-42 shows the hydraulic design flood to the associated highway functional classification (https://massdot.docs.mass.gov/hwy-bridge-manual/part-1/ch2-prelim-engineering-guidelines-w-appendix_0125.pdf). 
+
+10 is the 10-percent annual exceedance probability flood (equivalent to the 10-year recurrence interval flood)
+
+4 is the 4-percent annual exceedance probability flood (equivalent to the 25-year recurrence interval flood)
+
+2 is the 2-percent annual exceedance probability flood (equivalent to the 50-year recurrence interval flood)
+
+1 is the 1-percent annual exceedance probability flood (equivalent to the 100-year recurrence interval flood)</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>DRNAREA</attrlabl>
+        <attrdef>Drainage area, in square miles</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>0.08</rdommin>
+            <rdommax>7.58</rdommax>
+            <attrunit>square miles</attrunit>
+            <attrmres>0.01</attrmres>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>ELEV</attrlabl>
+        <attrdef>Mean basin elevation, in feet</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>90</rdommin>
+            <rdommax>1900</rdommax>
+            <attrunit>feet</attrunit>
+            <attrmres>1</attrmres>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>LC06STOR</attrlabl>
+        <attrdef>Storage (open water, forested wetlands, and non-forested wetlands) from the National Land Cover Database 2006, in percent</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>26.168</rdommax>
+            <attrunit>percent</attrunit>
+            <attrmres>0.001</attrmres>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>BSLDEM10M</attrlabl>
+        <attrdef>Mean basin slope from 10-meter digital elevation model (DEM), in percent</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>2.203</rdommin>
+            <rdommax>20.838</rdommax>
+            <attrunit>percent</attrunit>
+            <attrmres>0.001</attrmres>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>PK10AEP</attrlabl>
+        <attrdef>Estimated 10-percent annual exceedance flood flow</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>10.1</rdommin>
+            <rdommax>474.0</rdommax>
+            <attrunit>cubic feet per second</attrunit>
+            <attrmres>0.1</attrmres>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>PK4AEP</attrlabl>
+        <attrdef>Estimated 4-percent annual exceedance flood flow</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>14.6</rdommin>
+            <rdommax>651.0</rdommax>
+            <attrunit>cubic feet per second</attrunit>
+            <attrmres>0.1</attrmres>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>PK2AEP</attrlabl>
+        <attrdef>Estimated 2-percent annual exceedance flood flow</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>18.8</rdommin>
+            <rdommax>802.0</rdommax>
+            <attrunit>cubic feet per second</attrunit>
+            <attrmres>0.1</attrmres>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>PK1AEP</attrlabl>
+        <attrdef>Estimated 1-percent annual exceedance flood flow</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>23.2</rdommin>
+            <rdommax>965.0</rdommax>
+            <attrunit>cubic feet per second</attrunit>
+            <attrmres>0.1</attrmres>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>PK02AEP</attrlabl>
+        <attrdef>Estimated 0.2-percent annual exceedance flood flow</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <edom>
+            <edomv>empty cell</edomv>
+            <edomvd>No Data</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <rdom>
+            <rdommin>36.9</rdommin>
+            <rdommax>1409</rdommax>
+            <attrunit>cubic feet per second</attrunit>
+            <attrmres>0.1</attrmres>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>BFWDTH</attrlabl>
+        <attrdef>Estimated bankfull channel width, in feet</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>5.9</rdommin>
+            <rdommax>31.2</rdommax>
+            <attrunit>feet</attrunit>
+            <attrmres>0.1</attrmres>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>BFDPTH</attrlabl>
+        <attrdef>Estimated bankfull channel mean depth, in feet</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>0.48</rdommin>
+            <rdommax>1.62</rdommax>
+            <attrunit>feet</attrunit>
+            <attrmres>0.01</attrmres>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>BFAREA</attrlabl>
+        <attrdef>Estimated bankfull channel cross-sectional area, in square feet</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>2.8</rdommin>
+            <rdommax>50.0</rdommax>
+            <attrunit>square feet</attrunit>
+            <attrmres>0.1</attrmres>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>SURVEY_ID</attrlabl>
+        <attrdef>North Atlantic Aquatic Connectivity Collaborative (NAACC), stream crossing assessment identification</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <udom>North Atlantic Aquatic Connectivity Collaborative (NAACC), stream crossing assessment identification. 
+
+See https://naacc.org/naacc_search_crossing.cfm.</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>NAACC_DATE</attrlabl>
+        <attrdef>North Atlantic Aquatic Connectivity Collaborative (NAACC), stream crossing assessment date</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <udom>North Atlantic Aquatic Connectivity Collaborative (NAACC), stream crossing assessment date</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>AQ_PASSABILITY_SCORE</attrlabl>
+        <attrdef>North Atlantic Aquatic Connectivity Collaborative (NAACC), aquatic passability score</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <udom>North Atlantic Aquatic Connectivity Collaborative (NAACC), stream crossing aquatic  passability score.
+
+See https://streamcontinuity.org/resources/aquatic-connectivity-scoring-systems-non-tidal-crossings.</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>EVAL_BARRIER</attrlabl>
+        <attrdef>North Atlantic Aquatic Connectivity Collaborative (NAACC), evaluation barrier score</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <udom>North Atlantic Aquatic Connectivity Collaborative (NAACC), evaluation barrier score.
+
+Based on the NAACC aquatic passability score:
+No barrier = 1.0
+Insignificant barrier = 0.80-0.99
+Minor barrier = 0.60-0.79
+Moderate barrier = 0.40-0.59
+Significant barrier = 0.20-0.39
+Severe barrier = 0.00-0.19
+
+See https://streamcontinuity.org/resources/aquatic-connectivity-scoring-systems-non-tidal-crossings.</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>EXIST_STRUCTURE</attrlabl>
+        <attrdef>Existing culvert type on date of North Atlantic Aquatic Connectivity Collaborative (NAACC) stream assessment</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <udom>Existing culvert type on date of North Atlantic Aquatic Connectivity Collaborative (NAACC) stream assessment</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>INLET_SPAN</attrlabl>
+        <attrdef>Span of existing culvert inlet on date of North Atlantic Aquatic Connectivity Collaborative (NAACC) stream assessment</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>1.8</rdommin>
+            <rdommax>18.8</rdommax>
+            <attrunit>feet</attrunit>
+            <attrmres>0.1</attrmres>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>INLET_HEIGHT</attrlabl>
+        <attrdef>Height of existing culvert inlet on date of North Atlantic Aquatic Connectivity Collaborative (NAACC) stream assessment</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>1.0</rdommin>
+            <rdommax>10.5</rdommax>
+            <attrunit>feet</attrunit>
+            <attrmres>0.1</attrmres>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>CULVERT_LENGTH</attrlabl>
+        <attrdef>Length of existing culvert on date of North Atlantic Aquatic Connectivity Collaborative (NAACC) stream assessment</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>23.0</rdommin>
+            <rdommax>102.0</rdommax>
+            <attrunit>feet</attrunit>
+            <attrmres>0.1</attrmres>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>CULVERT_SPAN_RATIO</attrlabl>
+        <attrdef>Span of culvert inlet divided by the estimated bankfull channel width</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>0.14</rdommin>
+            <rdommax>0.82</rdommax>
+            <attrunit>unitless</attrunit>
+            <attrmres>0.01</attrmres>
+          </rdom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>INLET_OPENNESS_RATIO</attrlabl>
+        <attrdef>Cross-sectional area of culvert inlet divided by the culvert length</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <rdom>
+            <rdommin>0.0</rdommin>
+            <rdommax>2.983</rdommax>
+            <attrunit>feet</attrunit>
+            <attrmres>0.001</attrmres>
+          </rdom>
+        </attrdomv>
+      </attr>
+    </detailed>
+    <detailed>
+      <enttyp>
+        <enttypl>Stream Crossing Locations Map.jpg</enttypl>
+        <enttypd>Map displaying the location of the 30 stream crossing sites in Massachusetts.</enttypd>
+        <enttypds>Producer Defined</enttypds>
+      </enttyp>
+      <attr>
+        <attrlabl>Stream Crossing Model ID</attrlabl>
+        <attrdef>Unique numeric values.</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <udom>Stream Crossing Model ID ranges from 1 to 30 and represents the model ID for each stream crossing site.</udom>
+        </attrdomv>
+      </attr>
+    </detailed>
+    <overview>
+      <eaover>This data release contains a comma-separated values (CSV) Stream_Crossing_Model_Site_Information.csv with information about each stream crossing site that has been modeled. This data release also contains four components or "child items" for Field-Based Hydraulic Model Survey Data, Field-Based Hydraulic Models, GIS-Based Hydraulic Model Spatial Data Layers, and GIS-Based Hydraulic Models. Please see these components and associated metadata documents for more detailed information.</eaover>
+      <eadetcit>Armstrong, I.P., McCarthy, B.A., McCallister, M.A., Sturtevant, L.P., Poe, M.W., Graziano, A.P., Tudor, A.L., Carlson, C.S., and Bent, G.C., 2026, Hydraulic models and supplementary data for 30 stream crossing sites in Massachusetts: U.S. Geological Survey data release, https://doi.org/10.5066/P9BSB3C1.</eadetcit>
+    </overview>
+  </eainfo>
+  <distinfo>
+    <distrib>
+      <cntinfo>
+        <cntorgp>
+          <cntorg>U.S. Geological Survey - ScienceBase</cntorg>
+        </cntorgp>
+        <cntaddr>
+          <addrtype>mailing address</addrtype>
+          <address>Denver Federal Center</address>
+          <address>Building 810</address>
+          <address>Mail Stop 302</address>
+          <city>Denver</city>
+          <state>CO</state>
+          <postal>80225</postal>
+          <country>United States</country>
+        </cntaddr>
+        <cntvoice>1-888-275-8747</cntvoice>
+        <cntemail>sciencebase@usgs.gov</cntemail>
+      </cntinfo>
+    </distrib>
+    <distliab>Unless otherwise stated, all data, metadata and related materials are considered to satisfy the quality standards relative to the purpose for which the data were collected. Although these data and associated metadata have been reviewed for accuracy and completeness and approved for release by the U.S. Geological Survey (USGS), no warranty expressed or implied is made regarding the display or utility of the data for other purposes, nor on all computer systems, nor shall the act of distribution constitute any such warranty. Any use of trade, firm, or product names is for descriptive purposes only and does not imply endorsement by the U.S. Government.</distliab>
+    <stdorder>
+      <digform>
+        <digtinfo>
+          <formname>Digital Data</formname>
+        </digtinfo>
+        <digtopt>
+          <onlinopt>
+            <computer>
+              <networka>
+                <networkr>https://doi.org/10.5066/P9BSB3C1</networkr>
+              </networka>
+            </computer>
+          </onlinopt>
+        </digtopt>
+      </digform>
+      <fees>None</fees>
+    </stdorder>
+  </distinfo>
+  <metainfo>
+    <metd>20260902</metd>
+    <metc>
+      <cntinfo>
+        <cntperp>
+          <cntper>Ian P Armstrong</cntper>
+          <cntorg>USGS - Northeast Region</cntorg>
+        </cntperp>
+        <cntpos>HYDROLOGIST</cntpos>
+        <cntaddr>
+          <addrtype>mailing and physical</addrtype>
+          <address>87 State Street</address>
+          <city>Montpelier</city>
+          <state>VT</state>
+          <postal>05602</postal>
+        </cntaddr>
+        <cntvoice>603-226-7800</cntvoice>
+        <cntemail>iarmstrong@usgs.gov</cntemail>
+      </cntinfo>
+    </metc>
+    <metstdn>FGDC Content Standard for Digital Geospatial Metadata</metstdn>
+    <metstdv>FGDC-STD-001-1998</metstdv>
+  </metainfo>
+</metadata>
