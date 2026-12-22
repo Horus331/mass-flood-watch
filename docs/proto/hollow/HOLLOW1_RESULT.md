@@ -1,4 +1,4 @@
-# HOLLOW1 result (22 Dec 2026 15:35Z): 216 roads in deep closed hollows; 9.7 % have a written record, so they get a flag, not an outlet rule
+# HOLLOW1 result (22 Dec 2026 15:33Z): 216 roads in deep closed hollows; 9.7 % have a written record, so they get a flag, not an outlet rule
 
 Run: GitHub Actions hollow1.yml (proto/hollow1.py), reads only. Files: HOLLOW1.json, HOLLOW1.csv, HOLLOW1.png.
 District elevation at 20 m, 31,292 crossings notched as the model does; 367,336 closed hollows, 2,954 deeper than the 4 m breaching cap.

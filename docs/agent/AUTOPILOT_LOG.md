@@ -460,6 +460,6 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
   design tasks to cancel for Op note 24.
 - 15:20Z: the 14:40Z scheduled forecast never fired; the keeper reran it at 14:49Z with turing=0, so the 22 Dec 12Z District shadow run
   was never requested. Queued by hand (fcd3_forecast_d3_2026122212, requested 15:20:15Z, 8 members). Keeper fixed to request it too.
-- 15:35Z: HOLLOW1 (prereg e734c6eda, then run): 216 of 52,698 segments in deep closed hollows; Ash Street on the list; 9.7 % with a written
+- 15:33Z: HOLLOW1 (prereg e734c6eda, then run): 216 of 52,698 segments in deep closed hollows; Ash Street on the list; 9.7 % with a written
   record -> flag "closed hollow, unverified" in the design list, no outlet rule. Only the Shrewsbury Street hollow in Worcester has records
   among the 21 roads that 2-yr runoff would cover by 30 cm.
