@@ -455,6 +455,6 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 14:01Z: ASH1 probe (read-only, Actions): Ash Street sits in a 5 m closed hollow behind a ~10 m embankment with no culvert in the
   crossing list; the 4 m breach cap leaves it closed; 2-yr runoff from its 53 ha gives 1.18 m (model 1.23 m). Not reservoir water.
   HOLLOW1 queued; design list stays held.
-- 15:08Z: 22 Dec 12Z HRRR cycle in the forecast (District 24 h max 8.7 mm; the 48 h window ends 24 Dec 12Z). ECMWF 22 Dec 00Z dry pull:
+- 15:04Z: 22 Dec 12Z HRRR cycle in the forecast (District 24 h max 8.7 mm; the 48 h window ends 24 Dec 12Z). ECMWF 22 Dec 00Z dry pull:
   75th-pct town max 116.9 mm (Dudley). Op note 26: item 20 is read at the item-1 issue cycle, not 22 Dec 12Z. DESIGN3 done, so no
   design tasks to cancel for Op note 24.
