@@ -51808,6 +51808,21 @@
     "partition": "short",
     "time": "00:30:00"
    }
+  },
+  {
+   "id": "vol1s2p_runs",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/vol1s2_v1.json",
+    "PIN": "f2483bc2d1114a86e032fdaf7989f0014b07155c",
+    "SKIP_DONE": "1"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-19,94-101%10"
+   }
   }
  ],
  "cancel": [
@@ -52069,7 +52084,11 @@
   "inf1_smoke",
   "inf1_smoke_collect",
   "sw1_solve",
-  "sw1_post"
+  "sw1_post",
+  "vol1s2r_runs2@94-101",
+  "vol1s2r_relabel",
+  "vol1s2r_segpd",
+  "vol1s2r_collect"
  ],
  "auto_d3": true
 }
