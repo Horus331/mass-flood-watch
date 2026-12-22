@@ -77865,7 +77865,7 @@
    "finished": "2026-12-22T08:15:06Z"
   },
   "design_v3b_runs": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2812466",
    "kind": "design_storm",
    "env": {
@@ -77882,12 +77882,13 @@
    "at": "2026-12-22T08:15:06Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
-    "tasks": 77,
-    "done": 66,
+    "state": "COMPLETED",
+    "tasks": 78,
+    "done": 78,
     "failed": 0,
     "elapsed": "00:39:44"
-   }
+   },
+   "finished": "2026-12-22T11:16:44Z"
   },
   "fcd3_forecast_d3_2026122206": {
    "status": "completed",
@@ -77954,7 +77955,7 @@
    }
   },
   "design_v3b_collect": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2812467",
    "kind": "collect_scores",
    "env": {
@@ -77971,12 +77972,13 @@
    "at": "2026-12-22T08:15:06Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:00:10"
+   },
+   "finished": "2026-12-22T11:16:44Z"
   },
   "vol1s2f_relabel": {
    "status": "completed",
@@ -78059,6 +78061,6 @@
    "finished": "2026-12-22T10:46:18Z"
   }
  },
- "updated": "2026-12-22T10:46:19Z",
+ "updated": "2026-12-22T11:16:45Z",
  "paused": false
 }

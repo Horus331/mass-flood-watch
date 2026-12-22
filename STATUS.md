@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-22T10:46:19Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-22T11:16:45Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2109,10 +2109,10 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | design_v3_collect |  | rejected |  |  /  | 2026-12-22T06:14:05Z |  | a dependency failed or was rejected |
 | diag_vol1s2r_1 |  | rejected |  |  /  | 2026-12-22T06:14:05Z |  | env value of LOGS has characters outside [A-Za-z0-9_.,:=/@+%~-] |
 | vol1s2p_runs | run_inlets | completed | 2812234 | 28 / 0 | 2026-12-22T06:44:24Z | 2026-12-22T08:15:06Z |  |
-| design_v3b_runs | design_storm | running | 2812466 | 66 / 0 | 2026-12-22T08:15:06Z |  |  |
+| design_v3b_runs | design_storm | completed | 2812466 | 78 / 0 | 2026-12-22T08:15:06Z | 2026-12-22T11:16:44Z |  |
 | fcd3_forecast_d3_2026122206 | forecast_d3 | completed | 2812464 | 8 / 0 | 2026-12-22T08:15:06Z | 2026-12-22T10:15:56Z |  |
 | fcd3_forecast_d3_2026122206_post | forecast_d3 | pending | 2812465 | 0 / 0 | 2026-12-22T08:15:06Z |  |  |
-| design_v3b_collect | collect_scores | pending | 2812467 | 0 / 0 | 2026-12-22T08:15:06Z |  |  |
+| design_v3b_collect | collect_scores | completed | 2812467 | 1 / 0 | 2026-12-22T08:15:06Z | 2026-12-22T11:16:44Z |  |
 | vol1s2f_relabel | relabel_plan | completed | 2812522 | 1 / 0 | 2026-12-22T08:45:15Z | 2026-12-22T10:46:18Z |  |
 | vol1s2f_segpd | segpd_dump | completed | 2812523 | 1 / 0 | 2026-12-22T08:45:15Z | 2026-12-22T10:46:18Z |  |
 | vol1s2f_collect | collect_scores | completed | 2812524 | 1 / 0 | 2026-12-22T08:45:15Z | 2026-12-22T10:46:18Z |  |
