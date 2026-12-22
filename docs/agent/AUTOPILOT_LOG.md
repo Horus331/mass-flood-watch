@@ -444,3 +444,5 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 10:45Z hand-off -> 10:50-11:00Z: VOL1 step 2 scored (VOL1_STEP2.md): no pick. C 11.9 % vs A 11.3 % pooled (+0.55 [-2.36, +3.41]);
   gauge guard fails on one lake-outlet gauge (Cochituate Brook); wet threshold 71 -> 38 mm; 161 extra flagged roads for 1.2 extra sites.
   HAND v2 / routing moves ahead of CAL1. MRMS_SRC1 check 2 passes (14 storms within 0.04 %). Ops note 24 (12Z shadow member timing) written.
+- 11:45Z hand-off -> 11:50Z: dry; sentinel WATCH since 10:00Z; outlook on NBM 07Z (13Z NBM posts ~14:30Z). HAND2 pre-registered
+  (docs/proto/hand/PREREG_HAND2.md), next after the 24 Dec shadow runs, ahead of CAL1. VOL1 verdict unchanged (no rescue of arm C).
