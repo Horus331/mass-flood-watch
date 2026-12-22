@@ -6,12 +6,18 @@ import os, sys, json, tempfile, datetime as dt
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import live_feeds as L
+L.OUT = tempfile.mkdtemp()     # feeds write their files here, not into the site
 PRODS = ['RadarOnly_QPE_01H_00.00', 'RadarOnly_QPE_03H_00.00', 'MultiSensor_QPE_01H_Pass1_00.00', 'MultiSensor_QPE_03H_Pass1_00.00', 'PrecipRate_00.00',
          'FLASH_CREST_MAXUNITSTREAMFLOW_00.00', 'FLASH_QPE_FFG01H_00.00', 'FLASH_QPE_FFG03H_00.00', 'FLASH_QPE_FFG06H_00.00']
 
 
 def main():
     now = L.utcnow(); since = now - dt.timedelta(hours=3); R = dict(made=L.iso(now), products={})
+    try:
+        import re
+        idx = L.http_get(L.MRMS_NCEP + '/', timeout=60).text; R['ncep_dirs_flash'] = sorted(set(re.findall(r'href="([^"]*(?:FLASH|CREST|FFG)[^"]*)"', idx, re.I)))[:60]
+        print('NCEP FLASH-like dirs:', R['ncep_dirs_flash'], flush=True)
+    except Exception as e: R['ncep_dirs_flash'] = repr(e)[:200]
     for p in PRODS:
         r = {}
         try: A = dict(L.mrms_recent_aws(p, since, now)); r['aws_files'] = len(A)
@@ -20,7 +26,8 @@ def main():
         except Exception as e: N = {}; r['ncep_error'] = repr(e)[:200]
         common = sorted(set(A) & set(N))
         if common:
-            t = common[-1]; Va = L.mrms_box(A[t])[0]; Vn = L.mrms_box(N[t])[0]
+            t = common[-1]; BIG = ((25.0, 50.0), (-125.0, -66.0))     # all of CONUS, so the comparison sees rain somewhere
+            Va = L.mrms_box(A[t], *BIG)[0]; Vn = L.mrms_box(N[t], *BIG)[0]
             both = np.isfinite(Va) & np.isfinite(Vn)
             r.update(time=L.iso(t), ncep_url=N[t][:200], max_abs_diff=float(np.max(np.abs(Va[both] - Vn[both]))) if both.any() else None,
                      nan_mismatch=int(np.sum(np.isfinite(Va) != np.isfinite(Vn))), shape_equal=Va.shape == Vn.shape, max_value=float(np.nanmax(Va)) if np.isfinite(Va).any() else None)
