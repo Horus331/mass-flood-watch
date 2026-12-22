@@ -449,3 +449,5 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 13:45Z hand-off: dry; WATCH; outlook day 3 wording bug (OUTLOOK_WIN1) found and fixed (partial HRRR window verdict, Flood Watch named
   once; selftest passes; test-prefix check on today's data next); advisor read of 1 Dec minutes done for today; 12Z HRRR cycle is the
   first at onset (Ops note 24 applies when its shadow runs are requested). DESIGN3 runs done (78 of 78), collect done.
+- 14:00Z: DESIGN3 scored: check (a) fails (Ash Street, Clinton stays at the red line in design storms without lake start water,
+  1.23 m at 2-yr); red-line counts change under 3 %; the design-storm list stays held. Turing watch workflow alive (runs every ~2 h).
