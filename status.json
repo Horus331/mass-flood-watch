@@ -77630,7 +77630,7 @@
    "slurm": {
     "state": "RUNNING",
     "tasks": 8,
-    "done": 4,
+    "done": 7,
     "failed": 0,
     "elapsed": "00:51:54"
    }
@@ -77661,13 +77661,39 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 5,
-    "done": 2,
+    "tasks": 8,
+    "done": 4,
     "failed": 0,
-    "elapsed": "00:22:13"
+    "elapsed": "00:32:03"
    }
+  },
+  "vol1s2r_runs": {
+   "status": "submitted",
+   "slurm_id": "2811397",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/vol1s2_v1.json",
+    "PIN": "980c009ffaee76caf5a77f7fe63d708c75654bd6",
+    "SKIP_DONE": "1"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-57%10"
+   },
+   "after": [],
+   "at": "2026-12-22T04:12:38Z",
+   "error": null
+  },
+  "vol1s2r_runs2": {
+   "status": "deferred",
+   "kind": "run_inlets",
+   "at": "2026-12-22T04:12:38Z",
+   "tries": 1,
+   "error": "long: 58 tasks queued, 58 more would pass 90: waiting"
   }
  },
- "updated": "2026-12-22T03:42:17Z",
+ "updated": "2026-12-22T04:12:38Z",
  "paused": false
 }
