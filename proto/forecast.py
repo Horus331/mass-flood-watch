@@ -244,6 +244,28 @@ def run_summary(key, pdir, fdir=None, box=None):
     return out
 
 
+
+def watch_clause(out, sentinel):
+    """HEADLINE_WATCH1 (22 Dec 2026, display only; docs/proto/forecast/HEADLINE_WATCH1.md): when the headline says no closures but an NWS
+    Flood Watch / Warning for District 3 (from the sentinel, docs/site/data/status.json) overlaps or follows this forecast window, say so,
+    and say when it runs past the window's end.  Returns the clause ('' when none applies).  Never changes state or counts."""
+    import pandas as pd
+    if not sentinel or out.get('likely_closed') or out.get('possible'): return ''
+    if not str(out.get('headline', '')).startswith('No road closures expected'): return ''
+    try:
+        v0, v1 = (pd.Timestamp(t) for t in out['valid'])
+        al = [a for a in ((sentinel.get('sources') or {}).get('nws') or {}).get('alerts') or []
+              if a.get('event') in ('Flood Watch', 'Flash Flood Watch', 'Flood Warning', 'Flash Flood Warning') and a.get('start') and a.get('end')]
+        al = [a for a in al if pd.Timestamp(a['end']) > v0]
+        if not al: return ''
+        a = min(al, key=lambda a: pd.Timestamp(a['start'])); t0, t1 = pd.Timestamp(a['start']), pd.Timestamp(a['end'])
+        loc = lambda t: t.tz_convert('America/New_York').strftime('%a %-I %p').replace(' 0', ' ')
+        if t0 >= v1: return f"; an NWS {a['event']} starts {loc(t0)}, after the end of this forecast ({loc(v1)})"
+        if t1 > v1: return f"; an NWS {a['event']} runs {loc(t0)} to {loc(t1)}, past the end of this forecast ({loc(v1)})"
+        return f"; an NWS {a['event']} is in force {loc(t0)} to {loc(t1)}"
+    except Exception as e:
+        log('watch clause skipped:', repr(e)[:150]); return ''
+
 def cmd_status(a):
     import pandas as pd
     G = json.load(open(a.gate)); runs = []
@@ -290,6 +312,10 @@ def cmd_status(a):
         out['method'] += (f' Ensemble: the flood model is run on {N} time-lagged HRRR cycles (this one, the 3 previous 6-hourly cycles and the 4 hourly '
                           f'cycles before it); likely closed = closed in >= 2 of {N} (validated out of sample on 7 storms, docs/proto/forecast/ENSEMBLE.md).')
     if a.extra: out.update(json.load(open(a.extra)))
+    SN = getattr(a, 'sentinel', None) or os.path.join(ROOT, 'docs', 'site', 'data', 'status.json')
+    try: wc = watch_clause(out, json.load(open(SN))) if os.path.exists(SN) else ''
+    except Exception as e: wc = ''; log('sentinel unreadable:', repr(e)[:150])
+    if wc: out['headline'] += wc; out['nws_beyond_window'] = wc[2:]; head = out['headline']
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True); json.dump(out, open(a.out, 'w'), separators=(',', ':'))
     log(f"status {state}: {head}; {len(runs)} run(s)")
 
@@ -451,6 +477,15 @@ def cmd_report(a):
 
 def selftest():
     """Synthetic HRRR-like grid: town masks, running maxima, gate decision and boxes."""
+    # HEADLINE_WATCH1: clause only when no closures and a Flood Watch overlaps / follows the window
+    SNT = dict(sources=dict(nws=dict(alerts=[dict(event='Flood Watch', start='2026-12-24T06:00Z', end='2026-12-25T15:00Z')])))
+    O = dict(headline='No road closures expected in District 3 in the next 48 h; the map shows where the rain collects', valid=['2026-12-22T12:00Z', '2026-12-24T12:00Z'], likely_closed=0, possible=0)
+    c = watch_clause(O, SNT); assert c == '; an NWS Flood Watch runs Thu 1 AM to Fri 10 AM, past the end of this forecast (Thu 7 AM)', c
+    assert watch_clause(dict(O, valid=['2026-12-21T12:00Z', '2026-12-23T12:00Z']), SNT) == '; an NWS Flood Watch starts Thu 1 AM, after the end of this forecast (Wed 7 AM)'
+    assert watch_clause(dict(O, valid=['2026-12-24T00:00Z', '2026-12-26T00:00Z']), SNT) == '; an NWS Flood Watch is in force Thu 1 AM to Fri 10 AM'
+    assert watch_clause(dict(O, possible=2), SNT) == '' and watch_clause(dict(O, headline='3 road segments likely closed'), SNT) == ''
+    assert watch_clause(dict(O, valid=['2026-12-25T18:00Z', '2026-12-27T18:00Z']), SNT) == '' and watch_clause(O, {}) == ''
+    assert watch_clause(O, dict(sources=dict(nws=dict(alerts=[dict(event='Winter Storm Watch', start='2026-12-24T06:00Z', end='2026-12-25T15:00Z')])))) == ''
     class FakeG:
         pass
     towns = [('WORCESTER', [-71.81, 42.27], [np.array([[-71.9, 42.2], [-71.7, 42.2], [-71.7, 42.35], [-71.9, 42.35]])]),
@@ -487,7 +522,7 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0]); sp = ap.add_subparsers(dest='cmd')
     p = sp.add_parser('gate'); p.add_argument('--init'); p.add_argument('--hours', type=int); p.add_argument('--force', action='store_true')
     p.add_argument('--out', default='gate.json'); p.add_argument('--github-output')
-    p = sp.add_parser('status'); p.add_argument('--gate', required=True); p.add_argument('--run', action='append'); p.add_argument('--extra'); p.add_argument('--kofn'); p.add_argument('--out', required=True)
+    p = sp.add_parser('status'); p.add_argument('--gate', required=True); p.add_argument('--run', action='append'); p.add_argument('--extra'); p.add_argument('--kofn'); p.add_argument('--sentinel'); p.add_argument('--out', required=True)
     p = sp.add_parser('calib'); p.add_argument('--out', required=True); p.add_argument('--only'); p.add_argument('--cycles', type=int, default=3); p.add_argument('--no-mrms', action='store_true')
     p = sp.add_parser('background'); p.add_argument('--start', required=True); p.add_argument('--end', required=True); p.add_argument('--hour', type=int, default=12); p.add_argument('--out', required=True)
     sp.add_parser('selftest'); p = sp.add_parser('report'); p.add_argument('--md', help='rewrite the tables between <!-- tables --> markers')

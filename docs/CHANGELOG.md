@@ -4,6 +4,8 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 
 ## 2026-12-22
 
+- Forecast headline: when it says no road closures in the next 48 h but an NWS Flood Watch for District 3 runs past the end of that window, it now says so ("an NWS Flood Watch runs Thu 1 AM to Fri 10 AM, past the end of this forecast"). Display only; no number changes. (HEADLINE_WATCH1)
+
 - District shadow runs on Turing: the map step after each member's solve now asks the cluster for 112 GB and 2 h 30 min instead of 160 GB and 8 h (it uses at most 60 GB and 36 min). On 22 Dec 12Z the issue member's map step waited 53 min in the queue for its large request; smaller requests should start sooner. Same code and results; each member now also records when its map step starts. (ISSUE_LATENCY1)
 
 - Keeper: when GitHub skips the scheduled forecast and the keeper starts it by hand, that run now also asks for the whole-District Turing shadow run (it passed turing=0 since 4 Nov). This is a second path only: the Turing queue already requests each cycle by itself as soon as it is posted (auto_d3), and did so for 22 Dec 12Z at 14:18Z. Requests share one id per cycle, so a cycle never runs twice.
