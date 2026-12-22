@@ -18,7 +18,7 @@ the DESIGN1 home-tile rule. Numbers: DESIGN3_PARTIAL.json. Checks from PREREG_DE
 Decision, as pre-registered: the list is not shared while (a) fails. Next: look at where Ash Street's water comes from in the 2-yr run
 (reservoir surface vs the road's own catchment), before anything else on the design list.
 
-## Why Ash Street floods in the design storms (ASH1 probe, 22 Dec 14:05Z; proto/ash_probe.py, ASH1.json, ASH1.png)
+## Why Ash Street floods in the design storms (ASH1 probe, 22 Dec 14:01Z; proto/ash_probe.py, ASH1.json, ASH1.png)
 
 Read-only look at the same 10 m elevation the model uses, in a 4 km window:
 

@@ -452,6 +452,6 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 14:00Z: DESIGN3 scored: check (a) fails (Ash Street, Clinton stays at the red line in design storms without lake start water,
   1.23 m at 2-yr); red-line counts change under 3 %; the design-storm list stays held. Turing watch workflow alive (runs every ~2 h).
 - 13:55Z: OUTLOOK_WIN1 test run passed (24 Dec partial wording; Flood Watch once; other days unchanged). CHANGELOG entry added.
-- 14:05Z: ASH1 probe (read-only, Actions): Ash Street sits in a 5 m closed hollow behind a ~10 m embankment with no culvert in the
+- 14:01Z: ASH1 probe (read-only, Actions): Ash Street sits in a 5 m closed hollow behind a ~10 m embankment with no culvert in the
   crossing list; the 4 m breach cap leaves it closed; 2-yr runoff from its 53 ha gives 1.18 m (model 1.23 m). Not reservoir water.
   HOLLOW1 queued; design list stays held.
