@@ -109,12 +109,12 @@ def cmd_verify(a):
         la1, lo1 = la[:, 0], lo[0, :]
         i = (la1 > 42.0) & (la1 < 42.8); j = (lo1 > -72.3) & (lo1 < -71.2)
         G = v[np.ix_(i, j)]; GL, GO = la1[i], lo1[j]
-        D = ds['precipitation_surface'].sel(time=np.datetime64(ts), latitude=xr_sel(GL), longitude=xr_sel(GO), method='nearest').values * 3600.0
+        D = ds['precipitation_surface'].sel(time=np.datetime64(ts), latitude=GL, longitude=GO, method='nearest').values * 3600.0
         ok = (G >= 0) & np.isfinite(D)
         d = np.abs(G[ok] - D[ok])
         # the hour before / after, to show which time label matches
-        Dm = ds['precipitation_surface'].sel(time=np.datetime64(ts) - np.timedelta64(1, 'h'), latitude=xr_sel(GL), longitude=xr_sel(GO), method='nearest').values * 3600.0
-        Dp = ds['precipitation_surface'].sel(time=np.datetime64(ts) + np.timedelta64(1, 'h'), latitude=xr_sel(GL), longitude=xr_sel(GO), method='nearest').values * 3600.0
+        Dm = ds['precipitation_surface'].sel(time=np.datetime64(ts) - np.timedelta64(1, 'h'), latitude=GL, longitude=GO, method='nearest').values * 3600.0
+        Dp = ds['precipitation_surface'].sel(time=np.datetime64(ts) + np.timedelta64(1, 'h'), latitude=GL, longitude=GO, method='nearest').values * 3600.0
         out.append(dict(hour=ts, cells=int(ok.sum()), aws_mean=round(float(G[ok].mean()), 3), aws_max=round(float(G[ok].max()), 2), dyn_mean=round(float(D[ok].mean()), 3),
                         dyn_max=round(float(D[ok].max()), 2), max_abs_diff=round(float(d.max()), 3), mean_abs_diff=round(float(d.mean()), 4),
                         mean_abs_diff_label_minus_1h=round(float(np.abs(G[ok] - Dm[ok]).mean()), 4), mean_abs_diff_label_plus_1h=round(float(np.abs(G[ok] - Dp[ok]).mean()), 4)))

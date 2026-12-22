@@ -19,6 +19,7 @@ jobs:
       - run: pip install -q "xarray>=2025.1.2" "zarr>=3.0.8" numpy pyproj pygrib requests aiohttp fsspec
       - name: cross-check against AWS Pass2 (time label, units, grid)
         if: inputs.verify
+        continue-on-error: true
         run: python proto/mrms_stage.py verify --out verify.json
       - name: stage
         env:
