@@ -1,0 +1,109 @@
+{
+ "made": "2026-12-22T22:55Z",
+ "products": {
+  "RadarOnly_QPE_01H_00.00": {
+   "aws_files": 89,
+   "ncep_files": 89,
+   "time": "2026-12-22T22:52Z",
+   "ncep_url": "https://mrms.ncep.noaa.gov/2D/RadarOnly_QPE_01H/MRMS_RadarOnly_QPE_01H_00.00_20261222-225200.grib2.gz",
+   "max_abs_diff": 0.0,
+   "nan_mismatch": 0,
+   "shape_equal": true,
+   "max_value": 60.099998474121094,
+   "pass": true
+  },
+  "RadarOnly_QPE_03H_00.00": {
+   "aws_files": 3,
+   "ncep_files": 3,
+   "time": "2026-12-22T22:00Z",
+   "ncep_url": "https://mrms.ncep.noaa.gov/2D/RadarOnly_QPE_03H/MRMS_RadarOnly_QPE_03H_00.00_20261222-220000.grib2.gz",
+   "max_abs_diff": 0.0,
+   "nan_mismatch": 0,
+   "shape_equal": true,
+   "max_value": 216.6999969482422,
+   "pass": true
+  },
+  "MultiSensor_QPE_01H_Pass1_00.00": {
+   "aws_files": 3,
+   "ncep_files": 3,
+   "time": "2026-12-22T22:00Z",
+   "ncep_url": "https://mrms.ncep.noaa.gov/2D/MultiSensor_QPE_01H_Pass1/MRMS_MultiSensor_QPE_01H_Pass1_00.00_20261222-220000.grib2.gz",
+   "max_abs_diff": 0.0,
+   "nan_mismatch": 0,
+   "shape_equal": true,
+   "max_value": 48.900001525878906,
+   "pass": true
+  },
+  "MultiSensor_QPE_03H_Pass1_00.00": {
+   "aws_files": 3,
+   "ncep_files": 3,
+   "time": "2026-12-22T22:00Z",
+   "ncep_url": "https://mrms.ncep.noaa.gov/2D/MultiSensor_QPE_03H_Pass1/MRMS_MultiSensor_QPE_03H_Pass1_00.00_20261222-220000.grib2.gz",
+   "max_abs_diff": 0.0,
+   "nan_mismatch": 0,
+   "shape_equal": true,
+   "max_value": 179.8000030517578,
+   "pass": true
+  },
+  "PrecipRate_00.00": {
+   "aws_files": 89,
+   "ncep_files": 89,
+   "time": "2026-12-22T22:52Z",
+   "ncep_url": "https://mrms.ncep.noaa.gov/2D/PrecipRate/MRMS_PrecipRate_00.00_20261222-225200.grib2.gz",
+   "max_abs_diff": 0.0,
+   "nan_mismatch": 0,
+   "shape_equal": true,
+   "max_value": 150.0,
+   "pass": true
+  },
+  "FLASH_CREST_MAXUNITSTREAMFLOW_00.00": {
+   "aws_files": 18,
+   "ncep_files": 0,
+   "pass": false,
+   "note": "no common file time"
+  },
+  "FLASH_QPE_FFG01H_00.00": {
+   "aws_files": 88,
+   "ncep_files": 0,
+   "pass": false,
+   "note": "no common file time"
+  },
+  "FLASH_QPE_FFG03H_00.00": {
+   "aws_files": 88,
+   "ncep_files": 0,
+   "pass": false,
+   "note": "no common file time"
+  },
+  "FLASH_QPE_FFG06H_00.00": {
+   "aws_files": 88,
+   "ncep_files": 0,
+   "pass": false,
+   "note": "no common file time"
+  }
+ },
+ "ncep_dirs_flash": [
+  "FLASH/"
+ ],
+ "forced_fallback_feeds": {
+  "rain": {
+   "ok": true,
+   "errors": {}
+  },
+  "nowcast": {
+   "ok": true,
+   "errors": null
+  },
+  "flash": {
+   "ok": false,
+   "error": "RuntimeError('no FLASH product: {\"unitq\": \"RuntimeError(\\'no FLASH_CREST_MAXUNITSTREAMFLOW_00.00 file on AWS or NCEP in the last 40 min (s3://noaa-mrms-pds/CONUS/FLASH_CREST_MAXUNITSTREAMFLOW_00.00/)\\')\", \"ffg01h\": \"RuntimeError(\\'no FLASH_QPE_FFG01H_00.00 file on AWS or NCEP in the last 40 min (s3:"
+  }
+ },
+ "forced_fallback_sources": {
+  "RadarOnly_QPE_01H_00.00": "ncep",
+  "RadarOnly_QPE_03H_00.00": "ncep",
+  "MultiSensor_QPE_01H_Pass1_00.00": "ncep",
+  "MultiSensor_QPE_03H_Pass1_00.00": "ncep",
+  "PrecipRate_00.00": "ncep"
+ },
+ "check_a_pass": false
+}
