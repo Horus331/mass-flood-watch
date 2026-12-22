@@ -111,3 +111,31 @@ Operations note 21 (21 Dec ~22:10Z, before the 22 Dec 12Z shadow runs): LF_BASEF
 reservoir cells) is live in the forecast and the District shadow runs (docs/proto/depth/DEM_CREST3_RESULT.md: all checks passed;
 on the 21 Dec 12Z member it removes the Ash Street, Clinton false closure and changes nothing else). So the shadow runs of the 24 Dec
 test run with it; the known-artifact fallback for Ash Street is no longer needed. Scoring rules and the frozen lists do not change.
+
+## Amendment 3 (22 Dec 2026, ~04:15Z; the newest HRRR cycle read is 22 Dec 00Z, which reaches 24 Dec 00Z; none covers the storm)
+
+From the autopilot hand-offs of 22 Dec 02:45Z and 03:45Z, checked by the thread. It fixes how item 18's numerator is computed; no
+scoring rule, list, setting or threshold changes. Written before the 22 Dec 06Z HRRR cycle (the first to reach the Flood Watch onset) is read.
+
+20. Item 18 could not run as written: the outlook holds only ECMWF exceedance probabilities (P(24 h >= 25 mm), P(24 h >= 50 mm), the
+    open-data 'ep' file), not a 75th percentile. From now on the numerator is computed by `proto/prospective_upper.py ec75` from the
+    ensemble members themselves (open-data 'ef' files, total precipitation, 50 perturbed members, plus the control if present):
+    - windows: the 24 h windows, 12 h apart, that overlap the local day 24 Dec (America/New_York) by 12 h or more, the same rule the
+      outlook uses (for a 12Z run: 24 Dec 00Z-25 Dec 00Z and 24 Dec 12Z-25 Dec 12Z);
+    - per grid point and window: the 75th percentile across members of the 24 h total; per town: the largest value over its points and
+      the windows; the numerator is the largest town value ("ECMWF ensemble 75th-percentile town maximum for 24 Dec");
+    - ECMWF run: the newest 00Z or 12Z run whose 'ef' files for those steps are posted when the issue cycle is read (Google Cloud
+      mirror first, then AWS), recorded with the result. Fewer than 40 members readable: the arm is not run.
+    - denominator: m0's District 24 h maximum = the issue cycle gate's District `max24h_mm` (HRRR, running 24 h maximum over its horizon).
+    - s = numerator / denominator, rounded to 0.05, held between 1.0 and 2.0 (`proto/prospective_upper.py scale`). Operations note 20
+      stands: s scales the HRRR forecast hours only, not the 12 observed spin-up hours.
+    The arm stays descriptive only, after the 8 main members, unscored, never pooled.
+
+Checks (written here; the dry pull below ran at ~04:05Z on an ECMWF run that is not the issue-cycle run, and read no HRRR):
+- (a) selftest passes: windows for 12Z and 00Z runs, the 75th percentile on a hand-made ensemble, rounding and the 1.0-2.0 hold;
+- (b) a dry pull reads at least 40 members at every step and gives a finite town maximum;
+- (c) s lands in [1.0, 2.0] on the dry pull, and a small denominator is held to 2.0.
+
+Dry pull result (`upper_dry/`): ECMWF 21 Dec 12Z, 50 members at steps 60/72/84/96 from the Google mirror; 75th-percentile town maximum
+97.6 mm (Dudley, 24 Dec 12Z-25 Dec 12Z window), median town 83.9 mm. Against a stand-in denominator (the outlook's NBM 22 Dec 01Z
+24 h maximum, 84.1 mm; not m0, used only to exercise the code) s = 1.15; against 30 mm, s = 2.0 (held). Checks (a)-(c) pass.
