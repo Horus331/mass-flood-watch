@@ -72,6 +72,7 @@ Waiting, in order:
 - EDGE1 (22 Dec): box-edge entry search fixed (entry / through / exit from NLDI downstream). Rerun the 13 Dec inflow test and check the HWM2010 inflow inputs with it, after the 24 Dec shadow runs (docs/proto/inflow/PREREG_EDGE1.md).
 - VOL1 done 22 Dec (VOL1_STEP2.md): no pick. C +0.55 pts on 58 open storms [-2.4, +3.4], gauge guard fails (one lake-outlet gauge); C makes boxes wet at 38 mm vs 71 mm but adds 161 flagged roads for 1.2 report sites. Next per the pre-registration: HAND v2 / routing ahead of CAL1.
 - HAND2 (22 Dec, next after the 24 Dec shadow runs; ahead of CAL1): pre-registered in docs/proto/hand/PREREG_HAND2.md (D8 HAND, flowline-only streams, checks a-c).
+- Gate in wet spells (22 Dec, from the advisor-notes read): after the 24 Dec score, report how many 2026 cycles the 40 mm / 25 mm gate fired on vs how many had a located report; fits the skill-thresholds item.
 - FEED_RESIL1 (ops, not a model feature; 21 Dec): (1) done 21 Dec: proto/live_feeds.py http_get retries a 404 whose body says NoSuchBucket
   (the 16:02Z AWS bucket outage) instead of reading it as a missing file. (2) NWM fallback to the Google mirror (national-water-model)
   when AWS fails, like ECMWF. (3) Sentinel: radar failed + alerts empty must not lower the state ("radar blind"; hold or WATCH if the

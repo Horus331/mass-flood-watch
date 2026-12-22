@@ -446,3 +446,6 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
   HAND v2 / routing moves ahead of CAL1. MRMS_SRC1 check 2 passes (14 storms within 0.04 %). Ops note 24 (12Z shadow member timing) written.
 - 11:45Z hand-off -> 11:50Z: dry; sentinel WATCH since 10:00Z; outlook on NBM 07Z (13Z NBM posts ~14:30Z). HAND2 pre-registered
   (docs/proto/hand/PREREG_HAND2.md), next after the 24 Dec shadow runs, ahead of CAL1. VOL1 verdict unchanged (no rescue of arm C).
+- 13:45Z hand-off: dry; WATCH; outlook day 3 wording bug (OUTLOOK_WIN1) found and fixed (partial HRRR window verdict, Flood Watch named
+  once; selftest passes; test-prefix check on today's data next); advisor read of 1 Dec minutes done for today; 12Z HRRR cycle is the
+  first at onset (Ops note 24 applies when its shadow runs are requested). DESIGN3 runs done (78 of 78), collect done.

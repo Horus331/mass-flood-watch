@@ -173,3 +173,9 @@ Operations note 24 (22 Dec, before the 12Z cycle; operations only, not scoring):
 shadow member is requested, started and built. If a member is still pending 30 min after it was requested while DESIGN3 (design_v3b) tasks
 are running, the DESIGN3 array tasks that have not started are cancelled through the queue ("<id>@<tasks>", nothing that ran is lost)
 and queued again after the storm. The 12Z issue cycle also runs `proto/prospective_upper.py ec75` on the newest posted ECMWF run (item 20).
+
+Operations note 25 (22 Dec ~13:55Z; site wording only): OUTLOOK_WIN1. The outlook called a day "below the flood-model threshold in the 48 h
+forecast" when the HRRR window touched it by one hour (06Z cycle: window ends 24 Dec 06Z, the local day starts 05Z), and it named
+"Flood Watch" twice. A day now counts as inside the window only if the window covers its end or holds 80 % or more of the day's NBM rain;
+otherwise it reads "Heavy rain possible: the 48 h forecast reaches only the start (to <local time>)", level 3. No gate, threshold, scoring
+rule or frozen list changes.

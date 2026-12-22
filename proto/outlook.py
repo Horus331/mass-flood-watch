@@ -661,8 +661,17 @@ def build(raw, status=None, workflow=None, prev=None, now=None):
         day['alerts'] = sorted({x['event'] for x in acts})
         floodal = [x for x in acts if x['flood']]
         # HRRR flood-model window
-        inwin = bool(v0 and v1 and s < v1 and e > v0)
-        day['flood_model'] = dict(in_window=inwin, state=S.get('state') if inwin else None, trigger=bool(gate.get('trigger')) if inwin else None)
+        touch = bool(v0 and v1 and s < v1 and e > v0)
+        # OUTLOOK_WIN1 (22 Dec 2026): the day counts as inside the HRRR window only if the window covers its end, or holds 80 % or more of
+        # the day's NBM rain; a window that only reaches the start of the day (e.g. one hour) is a partial window with its own verdict
+        inwin, frac = touch, None
+        if touch and v1 < e:
+            rr_ = day.get('rain') or {}; st6, m6 = rr_.get('six_hourly_start') or [], rr_.get('six_hourly_mean_mm') or []
+            tot6 = sum(m6); frac = (sum(m for a6, m in zip(st6, m6) if v0 <= parse_utc(a6) < v1) / tot6) if tot6 > 0 else (1.0 if (v1 - max(s, v0)) >= 0.8 * (e - s) else 0.0)
+            inwin = frac >= 0.8
+        partial = touch and not inwin
+        day['flood_model'] = dict(in_window=inwin, partial_window=partial, window_end=iso(v1) if partial else None, rain_share_in_window=None if frac is None else round(frac, 2),
+                                  state=S.get('state') if inwin else None, trigger=bool(gate.get('trigger')) if inwin else None)
         r_ = day.get('rain') or {}; tmx = r_.get('town_max_mm') or 0; el = (er or {}).get('level', 0)
         heavy = bool(day['towns_over']) or el >= 2 or any(('watch' in x['event'].lower() or 'warning' in x['event'].lower()) for x in floodal)
         if inwin and S.get('state') == 'run' and not (S.get('gate') or {}).get('forced'):   # a below-trigger water-map run is not a storm
@@ -671,8 +680,10 @@ def build(raw, status=None, workflow=None, prev=None, now=None):
             lev, verdict, det = 4, 'Flood model run failed', S.get('headline') or ''
         elif heavy:
             why = ([f"{len(day['towns_over'])} town{'s' if len(day['towns_over']) != 1 else ''} over the flood-model threshold"] if day['towns_over'] else []) + \
-                  ([f"WPC {er['category']} risk of excessive rain"] if el >= 2 else []) + [x['event'] for x in floodal if 'watch' in x['event'].lower() or 'warning' in x['event'].lower()][:2]
-            if inwin: lev, verdict, det = 3, 'Heavy rain possible, below the flood-model threshold in the 48 h forecast', '; '.join(why) + '. The 48 h HRRR forecast stays under the gate.'
+                  ([f"WPC {er['category']} risk of excessive rain"] if el >= 2 else []) + list(dict.fromkeys(x['event'] for x in floodal if 'watch' in x['event'].lower() or 'warning' in x['event'].lower()))[:2]
+            if partial:
+                lev, verdict, det = 3, f"Heavy rain possible: the 48 h forecast reaches only the start (to {to_local(v1):%a %-I %p})", '; '.join(why) + '. The flood model runs as the storm comes into range.'
+            elif inwin: lev, verdict, det = 3, 'Heavy rain possible, below the flood-model threshold in the 48 h forecast', '; '.join(why) + '. The 48 h HRRR forecast stays under the gate.'
             else: lev, verdict, det = 3, 'Heavy rain possible: flood model runs when within 48 h', '; '.join(why) + '.'
         elif tmx >= RAIN_MM or el == 1:
             lev, verdict, det = 2, 'Rain, below flood threshold', f"up to {tmx:.0f} mm in a town" + (', WPC marginal risk of excessive rain' if el == 1 else '')
@@ -804,7 +815,11 @@ def selftest():
     assert o31['towns_over_6h'] == ['Worcester'] and o31['level'] == 3, o31
     assert o30['rain']['town_max_mm'] == 12.0 and o30['level'] >= 2, o30          # ERO day 3 (30-31 Oct 12z) -> local 30 Oct slight
     assert o30['ero']['category'] == 'slight', o30['ero']
-    assert o30['flood_model']['in_window'] and o30['verdict'].startswith('Heavy rain possible, below'), o30['verdict']
+    # OUTLOOK_WIN1: the 48 h window ends 31 Oct 00Z (30 Oct 8 PM local); the day's rain (Leominster, 31 Oct 00-06Z) falls after it -> partial
+    assert o30['flood_model']['partial_window'] and o30['verdict'].startswith('Heavy rain possible: the 48 h forecast reaches only the start'), o30['verdict']
+    O2 = build(raw, dict(S, valid=['2026-10-29T00:00Z', '2026-11-01T00:00Z']), now=now); o30b = {d['date']: d for d in O2['days']}['2026-10-30']
+    assert o30b['flood_model']['in_window'] and o30b['verdict'].startswith('Heavy rain possible, below'), o30b['verdict']   # day fully inside: old wording
+    assert o30b['detail'].count('Flood Watch') <= 1, o30b['detail']
     assert D['2026-11-02']['level'] == 1 and D['2026-11-03']['level'] == 0
     R2 = np.zeros_like(R); R2[9:11, 0] = 25.0                     # 50 mm on Oct 31 (06-18Z), 0 after: only Oct 31 is over 24 h
     O2 = build(dict(raw, rain_mm=R2.tolist(), ero=dict(ok=True, days=[]), alerts=dict(ok=True, alerts=[])), dict(S, valid=None), now=now)
