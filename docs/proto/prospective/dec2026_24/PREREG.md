@@ -179,3 +179,5 @@ forecast" when the HRRR window touched it by one hour (06Z cycle: window ends 24
 "Flood Watch" twice. A day now counts as inside the window only if the window covers its end or holds 80 % or more of the day's NBM rain;
 otherwise it reads "Heavy rain possible: the 48 h forecast reaches only the start (to <local time>)", level 3. No gate, threshold, scoring
 rule or frozen list changes.
+Check (13:52Z test run, test_win1_outlook.json): 24 Dec reads the partial wording, level 3 as before; "Flood Watch" once per day; no other day's level
+or wording changed against the live 13:03Z outlook. Passed; live from the next outlook build.

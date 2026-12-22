@@ -4,6 +4,8 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 
 ## 2026-12-22
 
+- Outlook: a day that the 48 h HRRR forecast reaches only at its start now says so ("the 48 h forecast reaches only the start (to Thu 1 AM)") instead of "below the flood-model threshold"; "Flood Watch" is named once. Test run matched the live outlook on every other day. (OUTLOOK_WIN1)
+
 - Research (no live change): the water-volume test (VOL1) is done. The smaller first soak-in (C) makes water appear at much less rain
   (38 mm vs 71 mm) but catches only 0.6 points more reported floods on 58 open storms (inside the noise) and fails the small-stream gauge
   check, so nothing is adopted. Next: where the water goes (HAND v2, routing). Also live: the site status shows a Flood Watch from when NWS
