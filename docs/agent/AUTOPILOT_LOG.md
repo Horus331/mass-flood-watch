@@ -491,3 +491,6 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
   (docs/proto/culverts/USGS_XING30.md).
 - 20:23Z: 22 Dec 18Z District run requested 19:49:50Z by the queue runner (auto_d3; 1 h 50 min after the cycle, 28 min sooner than 12Z),
   submitted 19:51:38Z; post array carries the new ask (112 GB / 2 h 30). Solve running at the 20:22Z tick. Finish times logged when done.
+- 21:09Z: 22 Dec 18Z HRRR gate: District 24 h max 18.3 mm, 6 h max 14.4 mm (window to 24 Dec 12Z), no town over the 40 mm gate; forecast
+  hour 46 missing. The public 18Z forecast (keeper run 19:47Z) was still running its last flood members at 21:09Z; HEADLINE_WATCH1 check (c)
+  read once it publishes.
