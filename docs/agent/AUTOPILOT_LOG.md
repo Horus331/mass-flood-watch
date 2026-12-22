@@ -470,3 +470,8 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 15:47Z: HOLLOW2 (prereg 15:47Z, then counted locally): 2 of 322 misses (0 of 70 caught) within 100 m of a deep-hollow road, both on the
   Shrewsbury Street hollow in Worcester; Sep 2023 Leominster 0. Check (a): not a miss cause; flag stays a design-list note. Hollow roads in
   the 24 Dec rain footprint are listed at the issue cycle.
+- 17:45Z autopilot: dry; WATCH; outlook 16:42Z (NBM 13Z): 24 Dec District mean 67.1 mm, town max 85.4 mm (Sturbridge), 24 h max 97.6 mm;
+  25 Dec 17 mm (down from 81 / 95.5 at 08:54Z). NWS Flood Watch 24 Dec 06Z to 25 Dec 15Z. 22 Dec 12Z shadow cycle: 8 of 8 ok, 0 likely,
+  0 possible, every member LF_BASEFLOW_WATER=0.
+- 17:48Z: Op note 24 timing, 22 Dec 12Z: requested 14:18:19Z; m0 solved 15:07:54Z, post w9 16:19:59Z, finished 16:28:53Z; members 1-7
+  finished 17:03-17:27Z. ISSUE_LATENCY1 written (docs/proto/forecast/ISSUE_LATENCY1.md); diag lat1_diag_2212 queued for sacct and m0 logs.
