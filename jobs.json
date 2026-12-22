@@ -51762,6 +51762,39 @@
     "vol1s2r_relabel",
     "vol1s2r_segpd"
    ]
+  },
+  {
+   "id": "design_v3_runs",
+   "kind": "design_storm",
+   "env": {
+    "PLAN": "proto/turing/plans/design_v3.json",
+    "PIN": "9d1c9d0aea29c83cc9d3de9e5614d7c73b649116"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-77%10"
+   },
+   "after": [
+    "vol1s2r_runs",
+    "vol1s2r_runs2"
+   ]
+  },
+  {
+   "id": "design_v3_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/design_v3.json",
+    "WAIT_H": "20"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "22:00:00"
+   },
+   "after": [
+    "design_v3_runs"
+   ]
   }
  ],
  "cancel": [
