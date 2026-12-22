@@ -466,3 +466,7 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
   among the 21 roads that 2-yr runoff would cover by 30 cm.
 - 15:44Z Op note 24 log, 22 Dec 12Z shadow cycle: requested 14:18:19Z (queue runner auto_d3, FORCE=1); solve array started ~14:30Z
   (49 min elapsed at the 15:18:56Z tick, 2 of 8 members solved); post array pending on the solves. No DESIGN3 tasks left to cancel.
+- 15:45Z autopilot: dry; WATCH; thread active; HOLLOW2 queued (below).
+- 15:47Z: HOLLOW2 (prereg 15:47Z, then counted locally): 2 of 322 misses (0 of 70 caught) within 100 m of a deep-hollow road, both on the
+  Shrewsbury Street hollow in Worcester; Sep 2023 Leominster 0. Check (a): not a miss cause; flag stays a design-list note. Hollow roads in
+  the 24 Dec rain footprint are listed at the issue cycle.

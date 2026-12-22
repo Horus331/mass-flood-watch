@@ -75,6 +75,7 @@ Waiting, in order:
 - Gate in wet spells (22 Dec, from the advisor-notes read): after the 24 Dec score, report how many 2026 cycles the 40 mm / 25 mm gate fired on vs how many had a located report; fits the skill-thresholds item.
 - DESIGN3 (22 Dec): check (a) fails: Ash Street, Clinton stays at the red line in design storms even with no lake start water (1.23 m at 2-yr); the list stays held. Next: where Ash Street's water comes from in the 2-yr run (reservoir surface vs own catchment) (docs/proto/design/DESIGN3_RESULT.md).
 - HOLLOW1 done (22 Dec 15:33Z): 216 segments (0.41 %) in closed hollows deeper than 4 m with no crossing; 9.7 % have a written record, so they get a "closed hollow, unverified" flag in the design list, not an outlet rule (docs/proto/hollow/HOLLOW1_RESULT.md). Next: add the flag when the DESIGN3 list is written, after the 24 Dec score.
+- HOLLOW2 done (22 Dec): deep hollows are not a miss cause (2 of 322 misses within 100 m, both Shrewsbury Street, Worcester); nothing queued (docs/proto/hollow/HOLLOW2_RESULT.md). At the 24 Dec issue cycle: list hollow roads in the rain footprint as a scoring note.
 - FEED_RESIL1 (ops, not a model feature; 21 Dec): (1) done 21 Dec: proto/live_feeds.py http_get retries a 404 whose body says NoSuchBucket
   (the 16:02Z AWS bucket outage) instead of reading it as a missing file. (2) NWM fallback to the Google mirror (national-water-model)
   when AWS fails, like ECMWF. (3) Sentinel: radar failed + alerts empty must not lower the state ("radar blind"; hold or WATCH if the
