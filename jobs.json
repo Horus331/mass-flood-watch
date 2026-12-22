@@ -51685,6 +51685,83 @@
     "dc3s_relabel",
     "dc3s_segpd"
    ]
+  },
+  {
+   "id": "vol1s2r_runs",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/vol1s2_v1.json",
+    "PIN": "980c009ffaee76caf5a77f7fe63d708c75654bd6",
+    "SKIP_DONE": "1"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-57%10"
+   }
+  },
+  {
+   "id": "vol1s2r_runs2",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/vol1s2_v1.json",
+    "PIN": "980c009ffaee76caf5a77f7fe63d708c75654bd6",
+    "SKIP_DONE": "1"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "58-115%10"
+   }
+  },
+  {
+   "id": "vol1s2r_relabel",
+   "kind": "relabel_plan",
+   "env": {
+    "PLAN": "proto/turing/plans/vol1s2_v1.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00"
+   },
+   "after": [
+    "vol1s2r_runs",
+    "vol1s2r_runs2"
+   ]
+  },
+  {
+   "id": "vol1s2r_segpd",
+   "kind": "segpd_dump",
+   "env": {
+    "PLAN": "proto/turing/plans/vol1s2_v1.json",
+    "SCORE_AUDIT": "1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "06:00:00"
+   },
+   "after": [
+    "vol1s2r_runs",
+    "vol1s2r_runs2"
+   ]
+  },
+  {
+   "id": "vol1s2r_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/vol1s2_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "vol1s2r_relabel",
+    "vol1s2r_segpd"
+   ]
   }
  ],
  "cancel": [
