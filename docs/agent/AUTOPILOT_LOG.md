@@ -458,5 +458,5 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 15:04Z: 22 Dec 12Z HRRR cycle in the forecast (District 24 h max 8.7 mm; the 48 h window ends 24 Dec 12Z). ECMWF 22 Dec 00Z dry pull:
   75th-pct town max 116.9 mm (Dudley). Op note 26: item 20 is read at the item-1 issue cycle, not 22 Dec 12Z. DESIGN3 done, so no
   design tasks to cancel for Op note 24.
-- 15:23Z: the 14:40Z scheduled forecast never fired; the keeper reran it at 14:49Z with turing=0, so the 22 Dec 12Z District shadow run
+- 15:20Z: the 14:40Z scheduled forecast never fired; the keeper reran it at 14:49Z with turing=0, so the 22 Dec 12Z District shadow run
   was never requested. Queued by hand (fcd3_forecast_d3_2026122212, requested 15:20:15Z, 8 members). Keeper fixed to request it too.
