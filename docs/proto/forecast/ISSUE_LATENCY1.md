@@ -1,4 +1,4 @@
-# ISSUE_LATENCY1: the issue member's map comes too late (written 22 Dec 2026 17:48Z, before any change; operations only)
+# ISSUE_LATENCY1: the issue member's map comes too late (written 22 Dec 2026 17:47Z, before any change; operations only)
 
 No model number changes: same code, settings, inputs and outputs; only when the steps start.
 
