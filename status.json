@@ -77720,11 +77720,17 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 15,
-    "done": 4,
+    "tasks": 28,
+    "done": 17,
     "failed": 0,
-    "elapsed": "00:24:17"
-   }
+    "elapsed": "00:35:37"
+   },
+   "tasks_cancelled": [
+    "vol1s2r_runs2@94-101"
+   ],
+   "why": [
+    "array tasks cancelled: vol1s2r_runs2@94-101"
+   ]
   },
   "vol1s2r_relabel": {
    "status": "failed",
@@ -77829,8 +77835,34 @@
     "env value of LOGS has characters outside [A-Za-z0-9_.,:=/@+%~-]"
    ],
    "at": "2026-12-22T06:14:05Z"
+  },
+  "vol1s2p_runs": {
+   "status": "submitted",
+   "slurm_id": "2812234",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/vol1s2_v1.json",
+    "PIN": "f2483bc2d1114a86e032fdaf7989f0014b07155c",
+    "SKIP_DONE": "1"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-19,94-101%10"
+   },
+   "after": [],
+   "at": "2026-12-22T06:44:24Z",
+   "error": null
+  },
+  "design_v3b_runs": {
+   "status": "deferred",
+   "kind": "design_storm",
+   "at": "2026-12-22T06:44:24Z",
+   "tries": 1,
+   "error": "long: 61 tasks queued, 78 more would pass 90: waiting"
   }
  },
- "updated": "2026-12-22T06:14:05Z",
+ "updated": "2026-12-22T06:44:24Z",
  "paused": false
 }
