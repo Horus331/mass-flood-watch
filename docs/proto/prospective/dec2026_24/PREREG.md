@@ -181,3 +181,9 @@ otherwise it reads "Heavy rain possible: the 48 h forecast reaches only the star
 rule or frozen list changes.
 Check (13:52Z test run, test_win1_outlook.json): 24 Dec reads the partial wording, level 3 as before; "Flood Watch" once per day; no other day's level
 or wording changed against the live 13:03Z outlook. Passed; live from the next outlook build.
+
+Operations note 26 (22 Dec 15:08Z; operations only): "the 12Z issue cycle" in note 24 is loose wording. The issue cycle is item 1's (the
+last HRRR cycle before radar first shows over 2 mm in an hour in District 3), so item 20's reading is taken then, not at 22 Dec 12Z. The
+22 Dec 12Z HRRR cycle reaches only 24 Dec 12Z: District 24 h maximum 8.7 mm, 6 h maximum 7.8 mm (window ending 24 Dec 06Z), no town over
+the gate. A second dry pull of item 20 at this cycle, on ECMWF 22 Dec 00Z (50 members): 75th-percentile town maximum 116.9 mm (Dudley, window
+24 Dec 12Z to 25 Dec 12Z; member median 97.7 mm; every member at 50 mm or more). File: upper_12z/ec75_run2026122200.json. Recorded only.
