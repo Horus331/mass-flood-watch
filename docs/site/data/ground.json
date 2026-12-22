@@ -1,5 +1,5 @@
 {
- "made": "2026-12-21T19:55Z",
+ "made": "2026-12-22T01:51Z",
  "made_by": "proto/ground_state.py",
  "area": "MassDOT District 3",
  "wetness": {
@@ -15,8 +15,227 @@
   "source": "NOAA MRMS MultiSensor QPE 24H Pass2, District 3 mean; NRCS NEH-4 table 4.2 classes"
  },
  "frost": {
-  "state": "unknown",
-  "error": "URLError(OSError(101, 'Network is unreachable'))",
+  "state": "thawed",
+  "cfgi": 0.0,
+  "frozen_at": 83.0,
+  "thawed_below": 56.0,
+  "snow_cm": 0.0,
+  "t_mean_c": 2.8,
+  "last_day": "2026-12-21",
+  "last_30": [
+   [
+    "2026-11-22",
+    10.0,
+    0.0,
+    0.0,
+    false
+   ],
+   [
+    "2026-11-23",
+    11.1,
+    0.0,
+    0.0,
+    false
+   ],
+   [
+    "2026-11-24",
+    2.2,
+    0.0,
+    0.0,
+    false
+   ],
+   [
+    "2026-11-25",
+    0.0,
+    0.0,
+    0.0,
+    false
+   ],
+   [
+    "2026-11-26",
+    2.8,
+    0.0,
+    0.0,
+    false
+   ],
+   [
+    "2026-11-27",
+    7.2,
+    0.0,
+    0.0,
+    false
+   ],
+   [
+    "2026-11-28",
+    6.1,
+    0.0,
+    0.0,
+    false
+   ],
+   [
+    "2026-11-29",
+    9.2,
+    0.0,
+    0.0,
+    false
+   ],
+   [
+    "2026-11-30",
+    7.5,
+    0.0,
+    0.0,
+    false
+   ],
+   [
+    "2026-12-01",
+    1.9,
+    0.0,
+    0.0,
+    false
+   ],
+   [
+    "2026-12-02",
+    1.7,
+    0.0,
+    0.0,
+    false
+   ],
+   [
+    "2026-12-03",
+    5.8,
+    0.0,
+    0.0,
+    false
+   ],
+   [
+    "2026-12-04",
+    8.1,
+    0.0,
+    0.0,
+    false
+   ],
+   [
+    "2026-12-05",
+    8.9,
+    0.0,
+    0.0,
+    false
+   ],
+   [
+    "2026-12-06",
+    1.1,
+    0.0,
+    0.0,
+    false
+   ],
+   [
+    "2026-12-07",
+    10.0,
+    0.0,
+    0.0,
+    false
+   ],
+   [
+    "2026-12-08",
+    2.5,
+    0.0,
+    0.0,
+    false
+   ],
+   [
+    "2026-12-09",
+    2.5,
+    0.0,
+    0.0,
+    false
+   ],
+   [
+    "2026-12-10",
+    2.5,
+    0.0,
+    0.0,
+    false
+   ],
+   [
+    "2026-12-11",
+    3.3,
+    0.0,
+    0.0,
+    false
+   ],
+   [
+    "2026-12-12",
+    2.2,
+    0.0,
+    0.0,
+    false
+   ],
+   [
+    "2026-12-13",
+    3.6,
+    0.0,
+    0.0,
+    false
+   ],
+   [
+    "2026-12-14",
+    10.0,
+    0.0,
+    0.0,
+    false
+   ],
+   [
+    "2026-12-15",
+    14.4,
+    0.0,
+    0.0,
+    false
+   ],
+   [
+    "2026-12-16",
+    5.6,
+    0.0,
+    0.0,
+    false
+   ],
+   [
+    "2026-12-17",
+    -0.6,
+    0.0,
+    0.6,
+    false
+   ],
+   [
+    "2026-12-18",
+    0.6,
+    0.0,
+    0.0,
+    false
+   ],
+   [
+    "2026-12-19",
+    -0.3,
+    0.0,
+    0.3,
+    false
+   ],
+   [
+    "2026-12-20",
+    -2.2,
+    0.0,
+    2.5,
+    false
+   ],
+   [
+    "2026-12-21",
+    2.8,
+    0.0,
+    0.0,
+    false
+   ]
+  ],
+  "read_at": "2026-12-22T01:51Z",
+  "source": "NWS daily climate report, Worcester (KORH), via Iowa Environmental Mesonet; CFGI after Molnau & Bissell (1983)",
   "snodas": {
    "date": "2026-12-21",
    "depth_cm_mean": 0.52,
@@ -27,32 +246,32 @@
  },
  "soil": {
   "state": "normal",
-  "soilsat_top": 0.6783,
+  "soilsat_top": 0.6705,
   "stats": {
-   "source": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20261221/analysis_assim/nwm.t18z.analysis_assim.land.tm00.conus.nc",
-   "valid": "2026-12-21T18:00Z",
-   "mb": 134.4,
-   "mean": 0.6783,
+   "source": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20261222/analysis_assim/nwm.t00z.analysis_assim.land.tm00.conus.nc",
+   "valid": "2026-12-22T00:00Z",
+   "mb": 133.1,
+   "mean": 0.6705,
    "n_cells": 6534,
-   "p5": 0.538,
-   "p10": 0.548,
-   "p25": 0.629,
-   "p50": 0.679,
-   "p75": 0.73,
-   "p90": 0.793,
-   "p95": 0.825
+   "p5": 0.532,
+   "p10": 0.538,
+   "p25": 0.622,
+   "p50": 0.671,
+   "p75": 0.725,
+   "p90": 0.786,
+   "p95": 0.8144
   },
-  "valid_utc": "2026-12-21T18:00Z",
+  "valid_utc": "2026-12-22T00:00Z",
   "source": "NOAA National Water Model v3 operational analysis (analysis_assim, land, tm00): SOILSAT_TOP, fraction of saturation of the top 40 cm of soil, 1 km, District 3 mean",
-  "percentile": 72.0,
+  "percentile": 61.7,
   "clim_n": 1375,
   "clim_pcts": {
-   "p5": 0.6263,
-   "p10": 0.6335,
-   "p25": 0.6461,
-   "p50": 0.6619,
-   "p75": 0.6809,
-   "p90": 0.7019,
+   "p5": 0.6261,
+   "p10": 0.6334,
+   "p25": 0.6459,
+   "p50": 0.6618,
+   "p75": 0.6813,
+   "p90": 0.7016,
    "p95": 0.7139
   },
   "clim_source": "NWM v3.0 retrospective (AWS noaa-nwm-retrospective-3-0-pds, CONUS/zarr/ldasout.zarr), SOIL_M layers 1-2 (0.1 / 0.3 m) / operational porosity per cell (= SOILSAT_TOP scale), daily mean of the 3-hourly District 3 box mean (lat (41.98, 42.75), lon (-72.25, -71.25)), 1979-02-01..2023-02-01, +-15 days of the date",
