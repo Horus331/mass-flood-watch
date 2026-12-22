@@ -21,6 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 DATA = os.path.join(ROOT, 'docs', 'site', 'data'); OUT = os.path.join(DATA, 'status.json')
 WARN = ('Flash Flood Warning', 'Flood Warning'); WATCHEV = ('Flood Watch', 'Flash Flood Watch', 'Flood Advisory')
+AHEAD = ('Flood Watch', 'Flash Flood Watch')   # SENTINEL_WATCH1 (22 Dec 2026): a watch counts from the time NWS sends it, not from its onset
 RAIN_ACTIVE, RAIN_WATCH = 25.0, 10.0; HOLD_MIN = 60; ORDER = ('QUIET', 'WATCH', 'ACTIVE')
 HRRR = 'https://noaa-hrrr-bdp-pds.s3.amazonaws.com'
 
@@ -50,8 +51,20 @@ def src_nws(now):
     import storm_archive as SA
     A = SA.alerts_live(0.25, now)
     if A.get('query') is None and not A.get('alerts'): raise RuntimeError('api.weather.gov unreachable')
-    live = [a for a in A['alerts'] if (pt(a.get('end')) or now) >= now and (pt(a.get('start')) or now) <= now + dt.timedelta(minutes=5)]
-    return dict(last=iso(now), next='real time (checked every run)', alerts=[dict(event=a['event'], start=a['start'], end=a['end'], towns=a['towns'][:12]) for a in live])
+    return dict(last=iso(now), next='real time (checked every run)', alerts=[dict(event=a['event'], sent=a.get('sent'), start=a['start'], end=a['end'], towns=a['towns'][:12])
+                                                                             for a in in_force(A['alerts'], now)])
+
+
+def in_force(alerts, now):
+    """Alerts that count now: not ended, and started (warnings, advisories) or, for a watch, sent (SENTINEL_WATCH1: a watch is issued ahead
+    of its onset so the ensemble can be pre-staged; counting it only from onset hid it until the rain began)."""
+    out = []
+    for a in alerts:
+        if (pt(a.get('end')) or now) < now: continue
+        started = (pt(a.get('start')) or now) <= now + dt.timedelta(minutes=5)
+        sent_ok = a.get('event') in AHEAD and (pt(a.get('sent')) or pt(a.get('start')) or now) <= now + dt.timedelta(minutes=5)
+        if started or sent_ok: out.append(a)
+    return out
 
 
 def src_radar(now):
@@ -93,7 +106,8 @@ def decide(S, now):
     """-> (raw state, [reasons])"""
     R = {'ACTIVE': [], 'WATCH': []}
     for a in (S.get('nws') or {}).get('alerts', []):
-        (R['ACTIVE'] if a['event'] in WARN else R['WATCH']).append(f"{a['event']} until {a['end']} ({', '.join(a['towns'][:4])})")
+        ahead = a['event'] in AHEAD and (pt(a.get('start')) or now) > now
+        (R['ACTIVE'] if a['event'] in WARN else R['WATCH']).append(f"{a['event']} {'from ' + str(a['start']) + ' ' if ahead else ''}until {a['end']} ({', '.join(a['towns'][:4])}{', ...' if len(a['towns']) > 4 else ''})")
     m = (S.get('radar') or {}).get('max_1h_mm')
     if m is not None:
         if m >= RAIN_ACTIVE: R['ACTIVE'].append(f'radar 1 h rain {m:g} mm >= {RAIN_ACTIVE:g}')
@@ -156,6 +170,15 @@ def selftest():
     assert hysteresis('QUIET', p, now)[0] == 'ACTIVE'
     assert hysteresis('QUIET', p, now + dt.timedelta(minutes=31))[0] == 'QUIET'
     assert hysteresis('WATCH', p, now + dt.timedelta(minutes=31))[0] == 'WATCH'
+    # SENTINEL_WATCH1: a Flood Watch sent before its onset counts (WATCH, onset named); a warning with a future onset does not
+    W = dict(event='Flood Watch', sent='2026-11-11T05:00Z', start='2026-11-13T06:00Z', end='2026-11-14T15:00Z', towns=['Worcester', 'Milford'])
+    F = dict(event='Flood Warning', sent='2026-11-11T05:00Z', start='2026-11-13T06:00Z', end='2026-11-14T15:00Z', towns=['Worcester'])
+    A = dict(event='Flood Advisory', sent='2026-11-11T05:00Z', start='2026-11-13T06:00Z', end='2026-11-14T15:00Z', towns=['Worcester'])
+    L = in_force([W, F, A], now); assert [a['event'] for a in L] == ['Flood Watch'], L
+    S = dict(nws=dict(alerts=L), radar=dict(max_1h_mm=0), forecast=dict(gate=False)); st, rs = decide(S, now)
+    assert st == 'WATCH' and 'from 2026-11-13T06:00Z' in rs[0], rs
+    assert in_force([dict(W, sent='2026-11-12T05:00Z')], now) == []                       # not yet sent
+    assert in_force([dict(W, end='2026-11-11T11:00Z')], now) == []                        # over
     print('sentinel selftest ok')
 
 

@@ -35,3 +35,12 @@ work (Phase 3) and for ARC's answer on recurring Turing jobs.
 
 `tools/health_issues.py` (a step of the sentinel, every ~15 min) opens one GitHub Issue per failing live workflow ("Failing: <name>"), comments on repeat failures and
 closes it on the next success.
+
+## SENTINEL_WATCH1 (22 Dec 2026, written before the change ran live)
+A Flood Watch or Flash Flood Watch now counts from the time NWS sends it, not from its onset, so the state is WATCH while a watch is out
+ahead of the rain (the reason names the onset: "Flood Watch from <onset> until <end> (towns)"). Warnings and Flood Advisories still count
+only once in force. Found 22 Dec 09:45Z: status.json read QUIET while outlook.json listed the 24 Dec Flood Watch.
+Checks: (1) selftest: a watch with sent < now < onset gives WATCH, a warning with a future onset stays out; (2) the next live run reads
+WATCH with the onset in the reason; (3) nothing the forecast or scoring reads changes (only status.json; no workflow acts on WATCH);
+(4) after the watch ends (25 Dec 15Z) the state falls back through the normal hysteresis.
+Result (1): selftest passes.
