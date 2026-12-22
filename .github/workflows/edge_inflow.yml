@@ -13,9 +13,12 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: python -u proto/edge_inflow.py --out docs/proto/prospective/dec2026_24
+      - name: EDGE1 audit of past edge-inflow runs (exits injected as entries?)
+        continue-on-error: true
+        run: python -u proto/edge_audit.py --out docs/proto/inflow/EDGE1_AUDIT.json
       - name: commit
         run: |
           git config user.name 'github-actions'; git config user.email 'actions@github.com'
-          D=docs/proto/prospective/dec2026_24; git add $D/EDGE_INFLOW.csv $D/EDGE_GAUGES.csv $D/EDGE_INFLOW.json
-          git commit -qm "24 Dec test: District box edge inflow list (Amendment 4)" || exit 0
+          D=docs/proto/prospective/dec2026_24; git add $D/EDGE_INFLOW.csv $D/EDGE_GAUGES.csv $D/EDGE_INFLOW.json; [ -f docs/proto/inflow/EDGE1_AUDIT.json ] && git add docs/proto/inflow/EDGE1_AUDIT.json
+          git commit -qm "24 Dec test: District box edge inflow list (Amendment 4, EDGE1 direction test) + audit" || exit 0
           for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep $((RANDOM % 20 + 5)); done

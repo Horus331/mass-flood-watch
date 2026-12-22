@@ -164,3 +164,7 @@ From the autopilot hand-off of 22 Dec 06:45Z (drainage-area extent on the live p
     rain-volume error (VOL1).
 23. Expectation, written now: edge-starved gauges show a smaller modelled-to-observed rise ratio than the other gauges. If no entry
     reaches 10 km2, or no gauge is edge-starved, that is recorded and the item closes.
+
+Operations note 23 (22 Dec, before the table is regenerated): the first EDGE_INFLOW.csv (07:14Z) counted river exits as entries
+(EDGE1, docs/proto/inflow/PREREG_EDGE1.md). The table is regenerated with the direction test before the 24 Dec 12Z cycle; the gauge
+shares (edge-starved, item 21) do not depend on it. Amendment 4 stays descriptive.

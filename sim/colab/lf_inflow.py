@@ -314,12 +314,42 @@ def grid_entries(area, chan, gbox, gres, box, min_km2=10.0, band=10):
         xe, ye = (x0 if edge == 'W' else x1 if edge == 'E' else min(max(xo, x0), x1), y0 if edge == 'S' else y1 if edge == 'N' else min(max(yo, y0), y1))
         big = np.argsort(-A[ro, co])[:3]       # the river itself (largest area) just outside the edge, not a side ditch
         cand = [(float(X[ro[i], co[i]]), float(Y[ro[i], co[i]])) for i in big]
-        out.append(dict(x=int(round(float(xe))), y=int(round(float(ye))), edge=edge, up_km2_grid=round(a_out, 2), a_in_km2_grid=round(a_in, 2), cand=cand))
+        # EDGE1 (22 Dec 2026): NHDPlus upstream area is flat along a reach, so a river that LEAVES the box with no tributary in the band
+        # ties (a_in == a_out) and used to pass as an entry. dir_grid says what the grid alone shows; ties are settled downstream of the
+        # river's comid (flows_into_box, NLDI) by build_inflows and proto/edge_inflow.py.
+        dir_grid = 'entry' if a_in > 1.01 * a_out else 'tie'
+        out.append(dict(x=int(round(float(xe))), y=int(round(float(ye))), edge=edge, up_km2_grid=round(a_out, 2), a_in_km2_grid=round(a_in, 2), cand=cand, dir_grid=dir_grid))
     out.sort(key=lambda e: -e['up_km2_grid']); keep = []
     for e in out:
         if any(abs(e['up_km2_grid'] - k['up_km2_grid']) <= 0.1 * k['up_km2_grid'] and math.hypot(e['x'] - k['x'], e['y'] - k['y']) <= 1500 for k in keep): continue
         keep.append(e)
     return keep
+
+
+def flows_into_box(comid, box, tf, km=5, log=print):
+    """EDGE1: True if the river's downstream main stem from this NHDPlus comid (NLDI DM flowlines, first km) enters the box, False if
+    it stays outside (the crossing is an exit), None if NLDI does not answer.  The comid sits just outside the box edge."""
+    try: D = nldi(f'comid/{comid}/navigation/DM/flowlines', dict(distance=str(km)))
+    except Exception as ex: log(f'  NLDI DM {comid}: {repr(ex)[:100]}'); return None
+    x0, y0, x1, y1 = box; pts = 0
+    for f in (D or {}).get('features', []):
+        gm = f.get('geometry') or {}; parts = gm.get('coordinates') or []
+        parts = parts if gm.get('type') == 'MultiLineString' else [parts]
+        for p in parts:
+            for xy in project(tf, p):
+                pts += 1
+                if x0 < xy[0] < x1 and y0 < xy[1] < y1: return True
+    return False if pts else None
+
+
+def comid_at(x, y, log=print):
+    """NHDPlus V2 comid at a point (EPSG:26986), by NLDI position."""
+    from pyproj import Transformer
+    lon, lat = Transformer.from_crs(26986, 4326, always_xy=True).transform(x, y)
+    try:
+        P = nldi('comid/position', dict(coords=f'POINT({lon:.6f} {lat:.6f})'))
+        return str(P['features'][0]['properties'].get('comid') or P['features'][0]['properties'].get('identifier'))
+    except Exception as ex: log(f'  NLDI position ({x:.0f}, {y:.0f}): {repr(ex)[:100]}'); return None
 
 
 def build_inflows(BOX, RES, Z, chan, t0, hours, gauges, log=print, env=os.environ, extra=None):
@@ -397,8 +427,13 @@ def build_inflows(BOX, RES, Z, chan, t0, hours, gauges, log=print, env=os.enviro
             if best is not None and best[0] <= math.log(1.25): break
         if best is None or best[0] > math.log(2.0):
             log(f"inflow: grid entry {g['edge']} ({g['x']}, {g['y']}) {g['up_km2_grid']} km2: no matching NHDPlus V2 catchment, skipped"); continue
-        _, c, tot, ins, R = best; seen.add(c)
-        E.append(dict(comid=c, x=g['x'], y=g['y'], edge=g['edge'], src='grid', up_km2_grid=g['up_km2_grid'], up_km2=round(tot, 2), up_in_box_km2=round(ins, 2), _R=R))
+        _, c, tot, ins, R = best
+        fin = flows_into_box(c, BOX, tf, log=log)      # EDGE1: an exit (downstream stays outside) gets no inflow
+        if fin is False:
+            log(f"inflow: grid crossing {g['edge']} ({g['x']}, {g['y']}) {g['up_km2_grid']} km2 is an EXIT (downstream of comid {c} stays outside), skipped")
+            rep.setdefault('exits_skipped', []).append(dict(comid=c, x=g['x'], y=g['y'], edge=g['edge'], up_km2_grid=g['up_km2_grid'])); continue
+        seen.add(c)
+        E.append(dict(comid=c, x=g['x'], y=g['y'], edge=g['edge'], src='grid', direction=('NLDI downstream' if fin else 'unknown (NLDI no answer)'), dir_grid=g.get('dir_grid'), up_km2_grid=g['up_km2_grid'], up_km2=round(tot, 2), up_in_box_km2=round(ins, 2), _R=R))
     log(f'inflow: {len(E)} entries after the grid scan (LF_INFLOW_SCOPE={env.get("LF_INFLOW_SCOPE", "gauges")})')
     for e in E:
         if '_R' in e: continue           # grid entry: basin already fetched

@@ -422,3 +422,6 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 06:45Z hand-off -> 06:50Z: times corrected in the log and docs (MRMS_SRC1 06:16-06:31Z; SETTINGS_PARITY1 / DESIGN3 05:49Z). OUTLOOK_REFRESH1
   cut-off 3 h -> 2 h 45 min. 24 Dec PREREG Amendment 4 (edge inflow, descriptive); edge_inflow.yml. BACKLOG: skill thresholds, minutes /
   newspaper label tier, 30 cm rubric. Names and meeting content removed from DESIGN3, BACKLOG and ANTECEDENT_BAND_PROPOSAL (repo is public).
+- 07:45Z: EDGE1, grid_entries ties (a_in == a_out) count river exits as entries (E1 Merrimack east edge is downstream of E2); direction fix
+  (NLDI downstream main stem) and inflow-arm audit pre-registered (docs/proto/inflow/PREREG_EDGE1.md); edge_inflow.yml rerun with the audit.
+  First EDGE_GAUGES: 3 edge-starved gauges (01096508, 01111500, 01162500).

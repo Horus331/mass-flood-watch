@@ -33,9 +33,20 @@ def main(a):
     except Exception as e: log('w9 import (repo name):', repr(e)[:120])
     D = np.load(hf_hub_download(REPO, 'data/channels30/channels30.npz', repo_type='dataset', token=tok))
     M = json.load(open(hf_hub_download(REPO, 'data/channels30/channels30_meta.json', repo_type='dataset', token=tok)))
-    E = LI.grid_entries(D['area'], D['chan'], M['box'], M['res_m'], DBOX, MIN_KM2)
-    log(len(E), 'entries >=', MIN_KM2, 'km2')
+    E0 = LI.grid_entries(D['area'], D['chan'], M['box'], M['res_m'], DBOX, MIN_KM2)
+    log(len(E0), 'crossings >=', MIN_KM2, 'km2 before the direction test')
     tf = Transformer.from_crs(4326, 26986, always_xy=True); back = Transformer.from_crs(26986, 4326, always_xy=True)
+    # EDGE1 (22 Dec 2026): every crossing's direction from the river's downstream main stem (NLDI), the grid's own reading beside it
+    E, EX = [], []
+    for e in E0:
+        c = None
+        for (x, y) in e['cand'][:1] + e['cand'][1:]:
+            c = LI.comid_at(x, y, log=log)
+            if c: break
+        fin = LI.flows_into_box(c, DBOX, tf, log=log) if c else None
+        e.update(comid=c, direction='entry' if fin else ('exit' if fin is False else 'unknown'),
+                 direction_source='NLDI downstream main stem (5 km)' if fin is not None else 'none (NLDI no answer)')
+        (E if e['direction'] != 'exit' else EX).append(e); log(e['edge'], e['up_km2_grid'], e['dir_grid'], e['direction'], c)
     G = json.load(open(os.path.join(ROOT, 'docs', 'site', 'data', 'live', 'gauges.json')))['gauges']
     rows = []
     for g in G:
@@ -59,6 +70,8 @@ def main(a):
             r['error'] = repr(e)[:200]
         rows.append(r); log(r)
     # per entry: the gauges whose basin contains it; the nearest downstream gauge inside the box = the smallest such basin
+    for i, e in enumerate(EX):
+        lo, la = back.transform(e['x'], e['y']); e.update(id=f'X{i + 1}', lon=round(lo, 5), lat=round(la, 5))
     for i, e in enumerate(E):
         lo, la = back.transform(e['x'], e['y'])
         hit = [r for r in rows if f'E{i + 1}' in (r.get('entries') or '').split(';')]
@@ -67,14 +80,16 @@ def main(a):
                  nearest_gauge=hit[0]['site'] if hit else '', nearest_gauge_name=(hit[0].get('name') or '') if hit else '')
     os.makedirs(a.out, exist_ok=True)
     with open(os.path.join(a.out, 'EDGE_INFLOW.csv'), 'w', newline='') as f:
-        w = csv.writer(f); w.writerow(['entry', 'edge', 'x', 'y', 'lon', 'lat', 'up_km2', 'nearest_gauge', 'nearest_gauge_name', 'gauges_downstream'])
-        for e in E: w.writerow([e['id'], e['edge'], e['x'], e['y'], e['lon'], e['lat'], e['up_km2_grid'], e['nearest_gauge'], e['nearest_gauge_name'], e['gauges_downstream']])
+        w = csv.writer(f); w.writerow(['entry', 'edge', 'x', 'y', 'lon', 'lat', 'up_km2', 'direction', 'direction_source', 'grid_reading', 'comid', 'nearest_gauge', 'nearest_gauge_name', 'gauges_downstream'])
+        for e in E: w.writerow([e['id'], e['edge'], e['x'], e['y'], e['lon'], e['lat'], e['up_km2_grid'], e['direction'], e['direction_source'], e['dir_grid'], e['comid'], e['nearest_gauge'], e['nearest_gauge_name'], e['gauges_downstream']])
+        for e in EX: w.writerow([e['id'], e['edge'], e['x'], e['y'], e['lon'], e['lat'], e['up_km2_grid'], 'exit (not an entry)', e['direction_source'], e['dir_grid'], e['comid'], '', '', ''])
     with open(os.path.join(a.out, 'EDGE_GAUGES.csv'), 'w', newline='') as f:
         k = ['site', 'name', 'drain_km2_usgs', 'basin_km2', 'in_box_km2', 'outside_km2', 'share_in_box', 'edge_starved', 'entries', 'entries_up_km2', 'error']
         w = csv.DictWriter(f, fieldnames=k, extrasaction='ignore'); w.writeheader(); [w.writerow(r) for r in rows]
-    json.dump(dict(box=DBOX, min_km2=MIN_KM2, starved_if_outside_share_over=STARVED, entries=[{k: v for k, v in e.items() if k != 'cand'} for e in E], gauges=rows),
+    json.dump(dict(box=DBOX, min_km2=MIN_KM2, crossings_before=len(E0), entries_after=len(E), exits=[{k: v for k, v in e.items() if k != 'cand'} for e in EX],
+                   method='EDGE1: direction from the NLDI downstream main stem of each crossing (5 km); exits listed apart', starved_if_outside_share_over=STARVED, entries=[{k: v for k, v in e.items() if k != 'cand'} for e in E], gauges=rows),
               open(os.path.join(a.out, 'EDGE_INFLOW.json'), 'w'), indent=1)
-    print(json.dumps(dict(entries=len(E), gauges=len(rows), edge_starved=[r['site'] for r in rows if r.get('edge_starved')])))
+    print(json.dumps(dict(crossings=len(E0), entries=len(E), exits=len(EX), gauges=len(rows), edge_starved=[r['site'] for r in rows if r.get('edge_starved')])))
 
 
 if __name__ == '__main__':
