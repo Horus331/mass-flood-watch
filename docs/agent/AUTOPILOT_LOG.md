@@ -477,3 +477,9 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
   finished 17:03-17:27Z. ISSUE_LATENCY1 written (docs/proto/forecast/ISSUE_LATENCY1.md); diag lat1_diag_2212 queued for sacct and m0 logs.
 - 18:12Z: ISSUE_LATENCY1 step 1: m0's 72 min = 53 min Slurm wait for the post task (160 GB / 8 h ask) + 19 min w9 post; user caps not
   reached. Step 2 live: post asks 112 GB / 2 h 30 min (peak use 60 GB, 36 min). Checks (b)/(c) on 23 Dec 06Z or 12Z.
+- 18:47Z: 18:45Z autopilot hand-off logged. ISSUE_LATENCY1 step 2 live; checks (b)/(c) due on 23 Dec 06Z or 12Z (m0 request-to-map
+  time to log beside 22 Dec 12Z: 2 h 10 min). Data scouting (leads only): (1) USGS "30 stream crossing sites, Massachusetts" hydraulic-model
+  releases (+ Deerfield, Westfield, Housatonic): check for District 3 sites as an independent check of crossing capacity, not an input.
+  (2) data.gov "Open Conveyances" / "Other Drainage" / "Closed Conveyances" are CTDOT's (Connecticut) drainage network, not MassDOT: out of
+  scope. MassDOT's own Assets/Stormwater layers are already known (docs/proto/stormwater/SNAPSHOT.md, PUBLIC_DATA_AUDIT.md). Order unchanged:
+  24 Dec runs and score, HAND2, EDGE1 rerun, CAL1; feature freeze holds.
