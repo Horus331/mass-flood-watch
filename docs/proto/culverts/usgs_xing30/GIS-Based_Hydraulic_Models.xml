@@ -12,21 +12,21 @@
         <origin>Poe, M.W.</origin>
         <origin>Carlson, C.S.</origin>
         <origin>Bent, G.C.</origin>
-        <pubdate>20260629</pubdate>
+        <pubdate>20260902</pubdate>
         <title>GIS-Based Hydraulic Models</title>
         <geoform>vector digital data</geoform>
         <pubinfo>
           <pubplace>ScienceBase</pubplace>
           <publish>U.S. Geological Survey</publish>
         </pubinfo>
-        <othercit>Armstrong, I.P., McCarthy, B.A., McCallister, M.A., Sturtevant, L.P., Poe, M.W., Graziano, A.P., Tudor, A.L., Carlson, C.S., and Bent, G.C., 2026, Hydraulic models and supplementary data for 30 stream crossing sites in Massachusetts: U.S. Geological Survey data release, https://doi.org/10.5066/P9BSB3C1.</othercit>
-        <onlink>https://doi.org/10.5066/P9BSB3C1</onlink>
+        <othercit>Armstrong, I.P., McCarthy, B.A., McCallister, M.A., Sturtevant, L.P., Poe, M.W., Graziano, A.P., Tudor, A.L., Carlson, C.S., and Bent, G.C., 2026, Hydraulic models and supplementary data for 30 stream crossing sites in Massachusetts: U.S. Geological Survey data release, https://doi.org/10.5066/P14HJGZI.</othercit>
+        <onlink>https://doi.org/10.5066/P14HJGZI</onlink>
       </citeinfo>
     </citation>
     <descript>
-      <abstract>Note: this data release has been deprecated. Please see new data release here: https://doi.org/10.5066/P14HJGZI
+      <abstract>This data release component includes one-dimensional U.S. Army Corps of Engineers (USACE) Hydrologic Engineering Center’s River Analysis System (HEC-RAS) Geographic Information System (GIS) based hydraulic model files for 30 stream crossing sites in Massachusetts.
 
-This data release component includes one-dimensional U.S. Army Corps of Engineers (USACE) Hydrologic Engineering Center’s River Analysis System (HEC-RAS) Geographic Information System (GIS) based hydraulic model files for 30 stream crossing sites in Massachusetts.
+A HEC-RAS project file (.prj) was generated for each stream crossing site. Geometry files (.g0x) were created by the automated python script using the cross-section and river-profile GIS outputs. Z and M values of these layers from the previous processing steps were used for station and elevation values for the model cross sections and profile lines. Flow files (.f0x) were populated with boundary conditions and the calculated peak flows. Plan files (.p0x), output files (.O0x), and run files (.r0x) were also generated.
 
 This data release contains the following files:
 1. "GIS-Based Hydraulic Models.zip" file containing:
@@ -41,7 +41,7 @@ The file name for each stream crossing is identified by the survey identificatio
       <timeinfo>
         <rngdates>
           <begdate>20220801</begdate>
-          <enddate>20250528</enddate>
+          <enddate>20260803</enddate>
         </rngdates>
       </timeinfo>
       <current>ground condition</current>
@@ -72,7 +72,7 @@ The file name for each stream crossing is identified by the survey identificatio
       </theme>
       <theme>
         <themekt>USGS Metadata Identifier</themekt>
-        <themekey>USGS:662aa7bbd34ea70bd5f0b3d5</themekey>
+        <themekey>USGS:6a67785a1ba49b572f318a27</themekey>
       </theme>
       <place>
         <placekt>Common geographic areas</placekt>
@@ -92,17 +92,17 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
         <cntpos>HYDROLOGIST</cntpos>
         <cntaddr>
           <addrtype>mailing and physical</addrtype>
-          <address>87 State Street</address>
-          <city>Montpelier</city>
+          <address>5 Pilgrim Park Road</address>
+          <city>Waterbury</city>
           <state>VT</state>
-          <postal>05602</postal>
+          <postal>05676</postal>
         </cntaddr>
         <cntvoice>603-226-7800</cntvoice>
         <cntemail>iarmstrong@usgs.gov</cntemail>
       </cntinfo>
     </ptcontac>
     <datacred>Massachusetts Department of Environmental Protection (MassDEP) and the University of Massachusetts at Amherst (UMass Amherst).</datacred>
-    <native>Windows 10 64-bit; MAGNET Field Software version 7.3.1</native>
+    <native>Windows 11 64-bit, ArcGIS Pro 3.3, Python 3.9, USACE HEC-RAS 6.6</native>
     <crossref>
       <citeinfo>
         <origin>Taylor, N.J.</origin>
@@ -135,8 +135,8 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
             <pubdate>2026</pubdate>
             <title>GIS-Based Hydraulic Model Spatial Data Layers component from Hydraulic models and supplementary data for 30 stream crossing sites in Massachusetts</title>
             <geoform>vector digital data</geoform>
-            <othercit>Armstrong, I.P., McCarthy, B.A., McCallister, M.A., Sturtevant, L.P., Poe, M.W., Graziano, A.P., Tudor, A.L., Carlson, C.S., and Bent, G.C., 2026, Hydraulic models and supplementary data for 30 stream crossing sites in Massachusetts: U.S. Geological Survey data release, https://doi.org/10.5066/P9BSB3C1.</othercit>
-            <onlink>https://doi.org/10.5066/P9BSB3C1</onlink>
+            <othercit>Armstrong, I.P., McCarthy, B.A., McCallister, M.A., Sturtevant, L.P., Poe, M.W., Graziano, A.P., Tudor, A.L., Carlson, C.S., and Bent, G.C., 2026, Hydraulic models and supplementary data for 30 stream crossing sites in Massachusetts: U.S. Geological Survey data release, https://doi.org/10.5066/P14HJGZI.</othercit>
+            <onlink>https://doi.org/10.5066/P14HJGZI</onlink>
           </citeinfo>
         </srccite>
         <typesrc>Digital and/or Hardcopy</typesrc>
@@ -161,8 +161,8 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
             <pubdate>20260625</pubdate>
             <title>An automatable method for developing preliminary stream crossing designs using lidar and hydraulic modeling in Massachusetts</title>
             <geoform>tabular digital data</geoform>
-            <othercit>-Add citation here when available-</othercit>
-            <onlink>-Add URL when available-</onlink>
+            <othercit>McCallister, M., Sturtevant, L., McCarthy, B., and Armstrong, I., 2026, An automatable approach for developing preliminary stream crossing designs using lidar and hydraulic modeling in Massachusetts: EarthArXiv, preprint posted July 16, 2026, https://doi.org/10.31223/X56F7D.</othercit>
+            <onlink>https://doi.org/10.31223/X56F7D</onlink>
           </citeinfo>
         </srccite>
         <typesrc>Digital and/or Hardcopy</typesrc>
@@ -177,11 +177,45 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
         <srccitea>journal article</srccitea>
         <srccontr>Journal article describes the methodology used to develop the preliminary culvert designs in this data release.</srccontr>
       </srcinfo>
+      <srcinfo>
+        <srccite>
+          <citeinfo>
+            <origin>U.S. Army Corps of Engineers</origin>
+            <pubdate>2024</pubdate>
+            <title>Hydrologic Engineering Center's River Analysis System (HEC-RAS) software</title>
+            <edition>2024</edition>
+            <geoform>application/service</geoform>
+            <onlink>https://www.hec.usace.army.mil/software/hec-ras/download.aspx</onlink>
+          </citeinfo>
+        </srccite>
+        <typesrc>Digital and/or Hardcopy</typesrc>
+        <srctime>
+          <timeinfo>
+            <sngdate>
+              <caldate>2024</caldate>
+            </sngdate>
+          </timeinfo>
+          <srccurr>publication date</srccurr>
+        </srctime>
+        <srccitea>HEC-RAS</srccitea>
+        <srccontr>Software used to run hydraulic models. Software version 6.6 was used. Version 6.6 can be downloaded under the "HEC-RAS Archived Versions" window in the US Army Corps of Engineers website.</srccontr>
+      </srcinfo>
       <procstep>
-        <procdesc>At 30 stream crossing sites, GIS-based HEC-RAS hydraulic models were created using culvert parameters and GIS-derived river cross sections from the GIS-Based Hydraulic Model Spatial Data Layers component. Preliminary culvert designs were developed for a 3-sided box, 3-sided arch, and pipe culverts. Each culvert type was designed for 5 scenarios to convey the Massachusetts Department of Transportation (MassDOT) hydraulic design flows (10-, 25-, 50-, and 100-year recurrence interval or 10-, 4-, 2-, and 1-percent annual exceedance probability, respectively, flood flows) and to meet the Massachusetts Stream Crossing Standards (SCS), as described in the journal article.</procdesc>
+        <procdesc>1. HEC-RAS Processing:
+
+At 30 stream crossing sites, GIS-based HEC-RAS hydraulic models were created using culvert parameters and GIS-derived river cross sections from the GIS-Based Hydraulic Model Spatial Data Layers component. Preliminary culvert designs were developed for a 3-sided box, 3-sided arch, and pipe culverts. Each culvert type was designed for 4 scenarios to convey the hydraulic design flows (10-, 25-, 50-, and 100-year recurrence interval or 10-, 4-, 2-, and 1-percent annual exceedance probability [AEP], respectively) based on the highway functional classification and to meet the Massachusetts Stream Crossing Standards (SCS), as described in the journal article.  
+
+A HEC-RAS project file (.prj) was generated for each stream crossing site. Geometry files (.g0x) were created by the automated python script using the cross-section and river-profile GIS outputs. Z and M values of these layers from the previous processing steps were used for station and elevation values for the model cross sections and profile lines. Flow files (.f0x) were populated with boundary conditions and the calculated peak flows. Plan files (.p0x), output files (.O0x), and run files (.r0x) were also generated.
+
+The SCS designs require an openness ratio (the culvert cross-sectional area divided by the culvert length) of at least 0.82 ft. At minimum, culvert spans are set to 1.2 times bankfull width. The MA SCS design dimensions are set to the minimum size that would meet the openness ratio and span requirements, as described in the journal article. 
+
+The dimensions of culverts designed for the 10-percent annual exceedance probability flood flows were increased until there was at least 1 foot of freeboard at the culvert inlet. The dimensions of culverts designed for the 4-, 2-, and 1-percent annual exceedance probability flood flows with a span of less than 10 feet were increased until there was at least 1 feet of freeboard at the inlet for the associated flood flow. The dimensions of culverts designed for the 4-, 2-, and 1-percent annual exceedance probability flood flows with a span equal to or greater than 10 feet were increased until there was at least 2 feet of freeboard at the inlet for the associated flood flow. A minimum of 1.5 feet of road fill above the culvert was included, raising the road deck design when necessary. The 3-sided box designs excluded any sizes that exceed a 4:1 culvert span to rise ratio, as described in the journal article. The arch culvert design sizes are predefined in HEC-RAS.
+
+A separate Geometry file (.g0x) was created for each separate culvert design and is embedded within each HEC-RAS project.</procdesc>
         <srcused>GIS-Based Hydraulic Model Spatial Data Layers</srcused>
         <srcused>journal article</srcused>
-        <procdate>20250510</procdate>
+        <srcused>HEC-RAS</srcused>
+        <procdate>20260803</procdate>
         <proccont>
           <cntinfo>
             <cntperp>
@@ -200,6 +234,15 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
             <cntemail>iarmstrong@usgs.gov</cntemail>
           </cntinfo>
         </proccont>
+      </procstep>
+      <procstep>
+        <procdesc>2. Model results: 
+
+Output data from the HEC-RAS files such as dimensions, water surface elevations, and velocities were included in a comma-separated value file named "GIS_Based_Model_Output.csv" for all of the stream crossing sites. 
+
+A series of automated flags and checks were conducted to provide users with summarized assessments of each model output design in the "README.csv" file for each site.</procdesc>
+        <srcused>HEC-RAS</srcused>
+        <procdate>20260803</procdate>
       </procstep>
     </lineage>
   </dataqual>
@@ -259,19 +302,29 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
         <enttypds>Producer Defined</enttypds>
       </enttyp>
       <attr>
-        <attrlabl>Model Run Number</attrlabl>
-        <attrdef>Model Run Number</attrdef>
+        <attrlabl>CrosCode</attrlabl>
+        <attrdef>North Atlantic Aquatic Connectivity Collaborative (NAACC) Crossing Code (xy and decimal latitude and longitude)</attrdef>
+        <attrdefs>Producer Defined</attrdefs>
+        <attrdomv>
+          <udom>Code string value based on decimal degrees latitude and longitude coordinate in the format of "xyXXXXXXXXYYYYYYYY" where "X" is 8-digit longitude and "Y" is 8-digit latitude in decimal degrees.</udom>
+        </attrdomv>
+      </attr>
+      <attr>
+        <attrlabl>Survey_ID</attrlabl>
+        <attrdef>Unique value associated with Field-Based HEC-RAS model identification number</attrdef>
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>0</rdommin>
-            <rdommax>14</rdommax>
+            <rdommin>1</rdommin>
+            <rdommax>30</rdommax>
+            <attrunit>unitless</attrunit>
+            <attrmres>1</attrmres>
           </rdom>
         </attrdomv>
       </attr>
       <attr>
         <attrlabl>model_name</attrlabl>
-        <attrdef>Name of each model</attrdef>
+        <attrdef>Field-based hydraulic model name</attrdef>
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <udom>Model Name</udom>
@@ -282,7 +335,7 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
         <attrdef>Model geometry file name</attrdef>
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
-          <udom>Model Name</udom>
+          <udom>Field-based hydraulic model geometry file name</udom>
         </attrdomv>
       </attr>
       <attr>
@@ -326,7 +379,7 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
         </attrdomv>
       </attr>
       <attr>
-        <attrlabl>DOTprofile</attrlabl>
+        <attrlabl>Modeled_Flood_Flow</attrlabl>
         <attrdef>Flood flow profile number</attrdef>
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
@@ -356,17 +409,6 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
             <edomvd>50-year flood flow</edomvd>
             <edomvds>Producer defined</edomvds>
           </edom>
-        </attrdomv>
-      </attr>
-      <attr>
-        <attrlabl>Survey_ID</attrlabl>
-        <attrdef>Unique value associated with HEC-RAS model identification number</attrdef>
-        <attrdefs>Producer Defined</attrdefs>
-        <attrdomv>
-          <rdom>
-            <rdommin>1</rdommin>
-            <rdommax>30</rdommax>
-          </rdom>
         </attrdomv>
       </attr>
       <attr>
@@ -404,6 +446,7 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
             <rdommin>5.0</rdommin>
             <rdommax>42.0</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -416,6 +459,7 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
             <rdommin>3.0</rdommin>
             <rdommax>37.5</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -426,8 +470,9 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
         <attrdomv>
           <rdom>
             <rdommin>0</rdommin>
-            <rdommax>22.5</rdommax>
+            <rdommax>24.15</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -438,8 +483,9 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
         <attrdomv>
           <rdom>
             <rdommin>0</rdommin>
-            <rdommax>22.5</rdommax>
+            <rdommax>24.15</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -502,6 +548,7 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
             <rdommin>36.23</rdommin>
             <rdommax>1639.97</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -511,9 +558,10 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>1.03</rdommin>
-            <rdommax>9.58</rdommax>
+            <rdommin>1.08</rdommin>
+            <rdommax>9.64</rdommax>
             <attrunit>Feet per second</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -523,9 +571,10 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>1.03</rdommin>
-            <rdommax>12.63</rdommax>
+            <rdommin>1.12</rdommin>
+            <rdommax>15.43</rdommax>
             <attrunit>Feet per second</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -538,6 +587,7 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
             <rdommin>5.9</rdommin>
             <rdommax>31.2</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.1</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -580,21 +630,23 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>2.51</rdommin>
-            <rdommax>230.44</rdommax>
+            <rdommin>3.27</rdommin>
+            <rdommax>220.93</rdommax>
             <attrunit>Square feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
       <attr>
         <attrlabl>cul_area_ds</attrlabl>
-        <attrdef>Opening area of culvert at upstream end</attrdef>
+        <attrdef>Opening area of culvert at downstream end</attrdef>
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>1.58</rdommin>
-            <rdommax>232.03</rdommax>
+            <rdommin>2.01</rdommin>
+            <rdommax>230.5</rdommax>
             <attrunit>Square feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -607,6 +659,7 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
             <rdommin>32.79</rdommin>
             <rdommax>1637.81</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -619,6 +672,7 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
             <rdommin>32.79</rdommin>
             <rdommax>1621.78</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -627,10 +681,18 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
         <attrdef>Burial depth of culvert</attrdef>
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
+          <edom>
+            <edomv>-9999</edomv>
+            <edomvd>No Data. No burial depth for culvert.</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
           <rdom>
             <rdommin>0.0</rdommin>
             <rdommax>9.4</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.1</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -640,21 +702,23 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>38.06</rdommin>
-            <rdommax>1638.81</rdommax>
+            <rdommin>38.05</rdommin>
+            <rdommax>1639.63</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
       <attr>
         <attrlabl>cul_ws_elev_outlet</attrlabl>
-        <attrdef>Water surface elevation at the culvert inlet</attrdef>
+        <attrdef>Water surface elevation at the culvert outlet</attrdef>
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>37.8</rdommin>
-            <rdommax>1622.31</rdommax>
+            <rdommin>37.79</rdommin>
+            <rdommax>1623.44</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -665,8 +729,9 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
         <attrdomv>
           <rdom>
             <rdommin>1.28</rdommin>
-            <rdommax>10.11</rdommax>
+            <rdommax>10.17</rdommax>
             <attrunit>Feet per second</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -676,9 +741,10 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>1.54</rdommin>
-            <rdommax>10.73</rdommax>
+            <rdommin>1.53</rdommin>
+            <rdommax>10.75</rdommax>
             <attrunit>Feet per second</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -688,9 +754,10 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>1.72</rdommin>
-            <rdommax>10.72</rdommax>
+            <rdommin>1.83</rdommin>
+            <rdommax>10.78</rdommax>
             <attrunit>Feet per second</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -700,57 +767,62 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>1.73</rdommin>
-            <rdommax>9.34</rdommax>
+            <rdommin>1.85</rdommin>
+            <rdommax>9.32</rdommax>
             <attrunit>Feet per second</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
       <attr>
-        <attrlabl>app_total_flow_area</attrlabl>
+        <attrlabl>app_flow_area</attrlabl>
         <attrdef>Total flow area along approach cross section</attrdef>
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>2.6</rdommin>
-            <rdommax>445.23</rdommax>
+            <rdommin>3.56</rdommin>
+            <rdommax>433.7</rdommax>
             <attrunit>Square feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
       <attr>
-        <attrlabl>us_total_flow_area</attrlabl>
+        <attrlabl>us_flow_area</attrlabl>
         <attrdef>Total flow area along upstream cross section</attrdef>
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>2.6</rdommin>
-            <rdommax>364.06</rdommax>
+            <rdommin>3.64</rdommin>
+            <rdommax>282.1</rdommax>
             <attrunit>Square feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
       <attr>
-        <attrlabl>ds_total_flow_area</attrlabl>
+        <attrlabl>ds_flow_area</attrlabl>
         <attrdef>Total flow area along downstream cross section</attrdef>
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>2.44</rdommin>
-            <rdommax>520.93</rdommax>
+            <rdommin>3.34</rdommin>
+            <rdommax>450.22</rdommax>
             <attrunit>Square feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
       <attr>
-        <attrlabl>exit_total_flow_area</attrlabl>
+        <attrlabl>exit_flow_area</attrlabl>
         <attrdef>Total flow area along approach exit section</attrdef>
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>2.56</rdommin>
-            <rdommax>573.41</rdommax>
+            <rdommin>3.32</rdommin>
+            <rdommax>484.97</rdommax>
             <attrunit>Square feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -763,6 +835,7 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
             <rdommin>36.54</rdommin>
             <rdommax>1640.76</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -775,6 +848,7 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
             <rdommin>36.23</rdommin>
             <rdommax>1639.97</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -786,17 +860,21 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
           <rdom>
             <rdommin>36.39</rdommin>
             <rdommax>1620.84</rdommax>
+            <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
       <attr>
         <attrlabl>exit_min_ch_elev</attrlabl>
-        <attrdef>Minimum channel elevation at square cross section</attrdef>
+        <attrdef>Minimum channel elevation at exit cross section</attrdef>
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
             <rdommin>36.02</rdommin>
             <rdommax>1614.69</rdommax>
+            <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -807,8 +885,9 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
         <attrdomv>
           <rdom>
             <rdommin>1.0</rdommin>
-            <rdommax>3.84</rdommax>
+            <rdommax>3.83</rdommax>
             <attrunit>Unitless</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -821,6 +900,7 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
             <rdommin>1.0</rdommin>
             <rdommax>3.4</rdommax>
             <attrunit>Unitless</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -833,6 +913,7 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
             <rdommin>1.0</rdommin>
             <rdommax>2.42</rdommax>
             <attrunit>Unitless</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -843,8 +924,9 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
         <attrdomv>
           <rdom>
             <rdommin>1.0</rdommin>
-            <rdommax>3.13</rdommax>
+            <rdommax>3.07</rdommax>
             <attrunit>Unitless</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -854,9 +936,10 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>38.12</rdommin>
-            <rdommax>1641.99</rdommax>
+            <rdommin>38.11</rdommin>
+            <rdommax>1642.92</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -866,9 +949,10 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>38.03</rdommin>
-            <rdommax>1641.21</rdommax>
+            <rdommin>38.02</rdommin>
+            <rdommax>1642.09</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -878,9 +962,10 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>37.64</rdommin>
-            <rdommax>1622.04</rdommax>
+            <rdommin>37.63</rdommin>
+            <rdommax>1622.86</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -890,9 +975,10 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>37.35</rdommin>
-            <rdommax>1615.95</rdommax>
+            <rdommin>37.25</rdommin>
+            <rdommax>1616.8</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -902,21 +988,30 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>40.68611719716776</rdommin>
-            <rdommax>1643.7572991828754</rdommax>
+            <rdommin>40.69</rdommin>
+            <rdommax>1643.76</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
       <attr>
         <attrlabl>Potential_Road_Deck_Elevation</attrlabl>
-        <attrdef>If culvert height exceeds current road deck elevation, this is the elevation of the new modeled road deck, calculated as 1.5 feet above the culvert crown. If field is empty, the existing road deck is adequate.</attrdef>
+        <attrdef>If culvert height exceeds current road deck elevation, this is the elevation of the new modeled road deck, calculated as 1.5 feet above the culvert crown.</attrdef>
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
+          <edom>
+            <edomv>-9999</edomv>
+            <edomvd>No Data. No increase in road deck elevation.</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
           <rdom>
-            <rdommin>44.49</rdommin>
+            <rdommin>40.69</rdommin>
             <rdommax>1646.41</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -927,8 +1022,9 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
         <attrdomv>
           <rdom>
             <rdommin>17.5</rdommin>
-            <rdommax>574.53</rdommax>
+            <rdommax>575.09</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -938,9 +1034,10 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>25.67</rdommin>
-            <rdommax>637.97</rdommax>
+            <rdommin>25.6</rdommin>
+            <rdommax>639.17</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -950,9 +1047,10 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>38.52</rdommin>
-            <rdommax>267.34</rdommax>
+            <rdommin>38.49</rdommin>
+            <rdommax>267.44</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -962,9 +1060,10 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>18.47</rdommin>
-            <rdommax>283.97</rdommax>
+            <rdommin>17.6</rdommin>
+            <rdommax>284.18</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -974,9 +1073,10 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>48.82</rdommin>
-            <rdommax>885.06</rdommax>
+            <rdommin>49.78</rdommin>
+            <rdommax>884.86</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -986,9 +1086,10 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>39.82</rdommin>
-            <rdommax>872.16</rdommax>
+            <rdommin>39.81</rdommin>
+            <rdommax>871.79</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -998,9 +1099,10 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>72.73</rdommin>
-            <rdommax>324.76</rdommax>
+            <rdommin>72.91</rdommin>
+            <rdommax>323.66</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -1010,9 +1112,10 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>82.65</rdommin>
-            <rdommax>341.21</rdommax>
+            <rdommin>82.19</rdommin>
+            <rdommax>340.28</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -1025,6 +1128,7 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
             <rdommin>97.43</rdommin>
             <rdommax>1027.14</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -1037,6 +1141,7 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
             <rdommin>106.6</rdommin>
             <rdommax>912.05</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -1049,6 +1154,7 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
             <rdommin>174.32</rdommin>
             <rdommax>492.03</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -1061,6 +1167,7 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
             <rdommin>169.22</rdommin>
             <rdommax>758.08</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -1073,6 +1180,7 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
             <rdommin>0</rdommin>
             <rdommax>0</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -1085,6 +1193,7 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
             <rdommin>0</rdommin>
             <rdommax>0</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -1097,6 +1206,7 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
             <rdommin>0</rdommin>
             <rdommax>0</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -1109,149 +1219,163 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
             <rdommin>0</rdommin>
             <rdommax>0</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
       <attr>
         <attrlabl>app_l_stn_eff</attrlabl>
-        <attrdef>Stationing of left end of approach cross section ineffective flow area. A value of "0" indicates that no ineffective flow area exists.</attrdef>
+        <attrdef>Stationing of left end of approach cross section effective flow area.</attrdef>
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>17.5</rdommin>
+            <rdommin>17.46</rdommin>
             <rdommax>783.01</rdommax>
+            <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
       <attr>
         <attrlabl>us_l_stn_eff</attrlabl>
-        <attrdef>Stationing of left end of upstream cross section ineffective flow area. A value of "0" indicates that no ineffective flow area exists.</attrdef>
+        <attrdef>Stationing of left end of upstream cross section effective flow area.</attrdef>
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>25.67</rdommin>
+            <rdommin>25.6</rdommin>
             <rdommax>800.23</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
       <attr>
         <attrlabl>ds_l_stn_eff</attrlabl>
-        <attrdef>Stationing of left end of downstream cross section ineffective flow area. A value of "0" indicates that no ineffective flow area exists.</attrdef>
+        <attrdef>Stationing of left end of downstream cross section effective flow area.</attrdef>
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
             <rdommin>53.74</rdommin>
             <rdommax>289.49</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
       <attr>
         <attrlabl>exit_l_stn_eff</attrlabl>
-        <attrdef>Stationing of left end of exit cross section ineffective flow area. A value of "0" indicates that no ineffective flow area exists.</attrdef>
+        <attrdef>Stationing of left end of exit cross section effective flow area.</attrdef>
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
             <rdommin>33.54</rdommin>
-            <rdommax>283.97</rdommax>
+            <rdommax>284.18</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
       <attr>
         <attrlabl>app_r_stn_eff</attrlabl>
-        <attrdef>Stationing of right end of approach cross section ineffective flow area. A value of "0" indicates that no ineffective flow area exists.</attrdef>
+        <attrdef>Stationing of right end of approach cross section effective flow area.</attrdef>
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>48.82</rdommin>
-            <rdommax>885.06</rdommax>
+            <rdommin>49.78</rdommin>
+            <rdommax>884.86</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
       <attr>
         <attrlabl>us_r_stn_eff</attrlabl>
-        <attrdef>Stationing of right end of upstream cross section ineffective flow area. A value of "0" indicates that no ineffective flow area exists.</attrdef>
+        <attrdef>Stationing of right end of upstream cross section effective flow area.</attrdef>
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>39.82</rdommin>
-            <rdommax>872.16</rdommax>
+            <rdommin>39.81</rdommin>
+            <rdommax>871.79</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
       <attr>
         <attrlabl>ds_r_stn_eff</attrlabl>
-        <attrdef>Stationing of right end of downstream cross section ineffective flow area. A value of "0" indicates that no ineffective flow area exists.</attrdef>
+        <attrdef>Stationing of right end of downstream cross section effective flow area.</attrdef>
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>72.73</rdommin>
-            <rdommax>324.76</rdommax>
+            <rdommin>72.91</rdommin>
+            <rdommax>323.66</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
       <attr>
         <attrlabl>exit_r_stn_eff</attrlabl>
-        <attrdef>Stationing of right end of exit cross section ineffective flow area. A value of "0" indicates that no ineffective flow area exists.</attrdef>
+        <attrdef>Stationing of right end of exit cross section effective flow area.</attrdef>
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>82.65</rdommin>
-            <rdommax>341.21</rdommax>
+            <rdommin>82.19</rdommin>
+            <rdommax>340.28</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
       <attr>
         <attrlabl>app_ineff_el_l</attrlabl>
-        <attrdef>Elevation of left approach cross section ineffective flow area. A value of "0" indicates that no ineffective flow area exists.</attrdef>
+        <attrdef>Elevation of left approach cross section ineffective flow area.</attrdef>
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>39.68</rdommin>
-            <rdommax>1642.84</rdommax>
+            <rdommin>39.65</rdommin>
+            <rdommax>1643.91</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
       <attr>
         <attrlabl>us_ineff_el_l</attrlabl>
-        <attrdef>Elevation of left upstream cross section ineffective flow area. A value of "0" indicates that no ineffective flow area exists.</attrdef>
+        <attrdef>Elevation of left upstream cross section ineffective flow area.</attrdef>
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
             <rdommin>40.69</rdommin>
             <rdommax>1646.41</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
       <attr>
         <attrlabl>ds_ineff_el_l</attrlabl>
-        <attrdef>Elevation of left downstream cross section ineffective flow area. A value of "0" indicates that no ineffective flow area exists.</attrdef>
+        <attrdef>Elevation of left downstream cross section ineffective flow area.</attrdef>
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>38.94</rdommin>
-            <rdommax>1622.88</rdommax>
+            <rdommin>38.93</rdommin>
+            <rdommax>1623.9</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
       <attr>
         <attrlabl>exit_ineff_el_l</attrlabl>
-        <attrdef>Elevation of exit approach cross section ineffective flow area. A value of "0" indicates that no ineffective flow area exists.</attrdef>
+        <attrdef>Elevation of exit approach cross section ineffective flow area.</attrdef>
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>38.67</rdommin>
-            <rdommax>1616.82</rdommax>
+            <rdommin>38.55</rdommin>
+            <rdommax>1617.88</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -1261,45 +1385,49 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>39.68</rdommin>
-            <rdommax>1642.84</rdommax>
+            <rdommin>39.65</rdommin>
+            <rdommax>1643.91</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
       <attr>
         <attrlabl>us_ineff_el_r</attrlabl>
-        <attrdef>Elevation of right upstream cross section ineffective flow area. A value of "0" indicates that no ineffective flow area exists.</attrdef>
+        <attrdef>Elevation of right upstream cross section ineffective flow area.</attrdef>
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
             <rdommin>40.69</rdommin>
             <rdommax>1646.41</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
       <attr>
         <attrlabl>ds_ineff_el_r</attrlabl>
-        <attrdef>Elevation of right downstream cross section ineffective flow area. A value of "0" indicates that no ineffective flow area exists.</attrdef>
+        <attrdef>Elevation of right downstream cross section ineffective flow area.</attrdef>
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>38.94</rdommin>
-            <rdommax>1622.88</rdommax>
+            <rdommin>38.93</rdommin>
+            <rdommax>1623.9</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
       <attr>
         <attrlabl>exit_ineff_el_r</attrlabl>
-        <attrdef>Elevation of right exit cross section ineffective flow area. A value of "0" indicates that no ineffective flow area exists.</attrdef>
+        <attrdef>Elevation of right exit cross section ineffective flow area.</attrdef>
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>38.67</rdommin>
-            <rdommax>1616.82</rdommax>
+            <rdommin>38.55</rdommin>
+            <rdommax>1617.88</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -1309,9 +1437,10 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>0.18</rdommin>
-            <rdommax>1.31</rdommax>
+            <rdommin>0.2</rdommin>
+            <rdommax>1.32</rdommax>
             <attrunit>Unitless</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -1321,9 +1450,10 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>0.18</rdommin>
+            <rdommin>0.2</rdommin>
             <rdommax>1.24</rdommax>
             <attrunit>Unitless</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -1333,9 +1463,10 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>0.17</rdommin>
-            <rdommax>1.16</rdommax>
+            <rdommin>0.19</rdommin>
+            <rdommax>1.17</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -1345,9 +1476,10 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
           <rdom>
-            <rdommin>0.17</rdommin>
-            <rdommax>1.29</rdommax>
+            <rdommin>0.19</rdommin>
+            <rdommax>1.27</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -1360,6 +1492,7 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
             <rdommin>38.8</rdommin>
             <rdommax>81.1</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.1</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -1372,6 +1505,7 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
             <rdommin>40.53</rdommin>
             <rdommax>843.91</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -1384,6 +1518,7 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
             <rdommin>33.54</rdommin>
             <rdommax>844.14</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -1396,6 +1531,7 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
             <rdommin>67.44</rdommin>
             <rdommax>307.34</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -1408,6 +1544,7 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
             <rdommin>70.38</rdommin>
             <rdommax>320.08</rdommax>
             <attrunit>Feet</attrunit>
+            <attrmres>0.01</attrmres>
           </rdom>
         </attrdomv>
       </attr>
@@ -1421,7 +1558,7 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
     </detailed>
     <overview>
       <eaover>This data release includes one-dimensional U.S. Army Corps of Engineers (USACE) Hydrologic Engineering Center’s River Analysis System (HEC-RAS) hydraulic model files for 30 selected stream crossing sites in Massachusetts. The folder "GIS-Based Hydraulic Models.zip" contains hydraulic model files for each of the 30 sites. The hydraulic models have been developed using GIS-derived spatial data layers. Each model folder contains a Comma-separated values (CSV) table named "README.csv" for each site. The CSV contains information about the stream crossing site, as well as a summary of automated checks conducted on each model. The file named "GIS_Model_Output.csv" is a Comma-separated values (CSV) file containing model output data.</eaover>
-      <eadetcit>Armstrong, I.P., McCarthy, B.A., McCallister, M.A., Sturtevant, L.P., Poe, M.W., Graziano, A.P., Tudor, A.L., Carlson, C.S., and Bent, G.C., 2026, Hydraulic models and supplementary data for 30 stream crossing sites in Massachusetts: U.S. Geological Survey data release, https://doi.org/10.5066/P9BSB3C1.</eadetcit>
+      <eadetcit>Armstrong, I.P., McCarthy, B.A., McCallister, M.A., Sturtevant, L.P., Poe, M.W., Graziano, A.P., Tudor, A.L., Carlson, C.S., and Bent, G.C., 2026, Hydraulic models and supplementary data for 30 stream crossing sites in Massachusetts: U.S. Geological Survey data release, https://doi.org/10.5066/P14HJGZI.</eadetcit>
     </overview>
   </eainfo>
   <distinfo>
@@ -1454,7 +1591,7 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
           <onlinopt>
             <computer>
               <networka>
-                <networkr>https://doi.org/10.5066/P9BSB3C1</networkr>
+                <networkr>https://doi.org/10.5066/P14HJGZI</networkr>
               </networka>
             </computer>
           </onlinopt>
@@ -1474,10 +1611,10 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
         <cntpos>HYDROLOGIST</cntpos>
         <cntaddr>
           <addrtype>mailing and physical</addrtype>
-          <address>87 State Street</address>
-          <city>Montpelier</city>
+          <address>5 Pilgrim Park Road</address>
+          <city>Waterbury</city>
           <state>VT</state>
-          <postal>05602</postal>
+          <postal>05676</postal>
         </cntaddr>
         <cntvoice>603-226-7800</cntvoice>
         <cntemail>iarmstrong@usgs.gov</cntemail>

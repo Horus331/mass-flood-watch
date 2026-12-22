@@ -6,21 +6,20 @@
         <origin>Nelson, B.J.</origin>
         <origin>White, R.E.</origin>
         <origin>McCallister, M.A.</origin>
-        <origin>Ian P. Armstrong</origin>
-        <pubdate>20260629</pubdate>
+        <origin>Armstrong, I.P.</origin>
+        <pubdate>20260902</pubdate>
         <title>Field-Based Hydraulic Model Survey Data</title>
         <geoform>vector digital data</geoform>
         <pubinfo>
           <pubplace>ScienceBase</pubplace>
           <publish>U.S. Geological Survey</publish>
         </pubinfo>
-        <othercit>Armstrong, I.P., McCarthy, B.A., McCallister, M.A., Sturtevant, L.P., Poe, M.W., Graziano, A.P., Tudor, A.L., Carlson, C.S., and Bent, G.C., 2026, Hydraulic models and supplementary data for 30 stream crossing sites in Massachusetts: U.S. Geological Survey data release, https://doi.org/10.5066/P9BSB3C1.</othercit>
-        <onlink>https://doi.org/10.5066/P9BSB3C1</onlink>
+        <othercit>Armstrong, I.P., McCarthy, B.A., McCallister, M.A., Sturtevant, L.P., Poe, M.W., Graziano, A.P., Tudor, A.L., Carlson, C.S., and Bent, G.C., 2026, Hydraulic models and supplementary data for 30 stream crossing sites in Massachusetts: U.S. Geological Survey data release, https://doi.org/10.5066/P14HJGZI.</othercit>
+        <onlink>https://doi.org/10.5066/P14HJGZI</onlink>
       </citeinfo>
     </citation>
     <descript>
-      <abstract>Note: this data release has been deprecated. Please see new data release here: https://doi.org/10.5066/P14HJGZI
-This component contains U.S. Geological Survey (USGS) field survey data files for 30 selected stream crossing locations in Massachusetts. The Field-Based Hydraulic Model Survey Data.zip file contains surveyed land-surface and river-bottom elevation points along various cross sections (approach, upstream face, downstream face, and exit), surveyed points that describe the structure opening, as well as supplemental information that documented each location in photographs and sketches for each of the 30 stream crossing locations. The file name for each stream crossing is identified by the survey identification number followed by the name of the stream (for example: 7_Galloway_Brook). Within each stream crossing file are five categorical folders titled: “Control”, “Data”, "Notes”, “Photos”, and “Sketches” for each crossing location. These folders contain one or more files with data in Comma-separated values files (CSV), images in .jpg format, pdf files, or files in other formats. One stream (30_Churchill_Brook) had several different crossings surveyed with associated files for each, where the numbers indicate the cross-section number (e.g., 0100), which increase in the upstream direction.
+      <abstract>This component contains U.S. Geological Survey (USGS) field survey data files for 30 selected stream crossing locations in Massachusetts. The Field-Based Hydraulic Model Survey Data.zip file contains surveyed land-surface and river-bottom elevation points along various cross sections (approach, upstream face, downstream face, and exit), surveyed points that describe the structure opening, as well as supplemental information that documented each location in photographs and sketches for each of the 30 stream crossing locations. The file name for each stream crossing is identified by the survey identification number followed by the name of the stream (for example: 7_Galloway_Brook). Within each stream crossing file are five categorical folders titled: “Control”, “Data”, "Notes”, “Photos”, and “Sketches” for each crossing location. These folders contain one or more files with data in Comma-separated values files (CSV), images in .jpg format, pdf files, or files in other formats. One stream (30_Churchill_Brook) had several different crossings surveyed with associated files for each, where the numbers indicate the cross-section number (e.g., 0100), which increase in the upstream direction.
 Folder “Control” contains survey data and supplemental information in .csv and/or .jpg formats for points used for survey control at each location.
 Folder “Data” contains original survey data in .csv file format.
 Folder “Notes” contains scanned images in .jpg or .pdf format of the corresponding page or pages of hand-written survey notes from the original field notebook.
@@ -64,7 +63,7 @@ In each of the above folders, other file types may also exist for certain locati
       </theme>
       <theme>
         <themekt>USGS Metadata Identifier</themekt>
-        <themekey>USGS:682cc7b2d4be021a0d6b762b</themekey>
+        <themekey>USGS:6a6266c11ba49bb7d9d0603a</themekey>
       </theme>
       <place>
         <placekt>Common geographic areas</placekt>
@@ -83,10 +82,10 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
         <cntpos>HYDROLOGIST</cntpos>
         <cntaddr>
           <addrtype>mailing and physical</addrtype>
-          <address>87 State Street</address>
-          <city>Montpelier</city>
+          <address>5 Pilgrim Park Road</address>
+          <city>Waterbury</city>
           <state>VT</state>
-          <postal>05602</postal>
+          <postal>05676</postal>
         </cntaddr>
         <cntvoice>603-226-7800</cntvoice>
         <cntemail>iarmstrong@usgs.gov</cntemail>
@@ -243,7 +242,7 @@ These data are marked with a Creative Common CC0 1.0 Universal License. These da
         <gridsys>
           <gridsysn>State Plane Coordinate System 1983</gridsysn>
           <spcs>
-            <spcszone>6942</spcszone>
+            <spcszone>6492</spcszone>
             <transmer>
               <sfctrmer>1</sfctrmer>
               <longcm>-71.5</longcm>
@@ -291,10 +290,10 @@ Cross section files contain five data columns: "Survey Point", "Northing", "East
       </enttyp>
       <attr>
         <attrlabl>Survey Point</attrlabl>
-        <attrdef>Survey point number.</attrdef>
+        <attrdef>Survey point number</attrdef>
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
-          <udom>See "Data_Dictionary.txt"</udom>
+          <udom>Survey point number</udom>
         </attrdomv>
       </attr>
       <attr>
@@ -302,7 +301,7 @@ Cross section files contain five data columns: "Survey Point", "Northing", "East
         <attrdef>Northing in U.S. Survey Feet</attrdef>
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
-          <udom>Numeric value</udom>
+          <udom>Northing of survey point in U.S. Survey Feet</udom>
         </attrdomv>
       </attr>
       <attr>
@@ -310,7 +309,7 @@ Cross section files contain five data columns: "Survey Point", "Northing", "East
         <attrdef>Easting in U.S. Survey Feet</attrdef>
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
-          <udom>Numeric value</udom>
+          <udom>Easting of survey point in U.S. Survey Feet</udom>
         </attrdomv>
       </attr>
       <attr>
@@ -318,7 +317,7 @@ Cross section files contain five data columns: "Survey Point", "Northing", "East
         <attrdef>Elevation in feet, NAVD88</attrdef>
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
-          <udom>Numeric value</udom>
+          <udom>Elevation of survey point in feet, in reference to NAVD88</udom>
         </attrdomv>
       </attr>
       <attr>
@@ -326,8 +325,53 @@ Cross section files contain five data columns: "Survey Point", "Northing", "East
         <attrdef>Survey point location</attrdef>
         <attrdefs>Producer Defined</attrdefs>
         <attrdomv>
-          <udom>
-          </udom>
+          <edom>
+            <edomv>TOBL</edomv>
+            <edomvd>Top of bank left</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <edom>
+            <edomv>TOBR</edomv>
+            <edomvd>Top of bank right</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <edom>
+            <edomv>TOSL</edomv>
+            <edomvd>Toe of slope left</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <edom>
+            <edomv>TOSR</edomv>
+            <edomvd>Toe of slope right</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <edom>
+            <edomv>CH</edomv>
+            <edomvd>Channel</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <edom>
+            <edomv>INV</edomv>
+            <edomvd>Culvert Invert</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
+        </attrdomv>
+        <attrdomv>
+          <edom>
+            <edomv>RM</edomv>
+            <edomvd>Reference Mark</edomvd>
+            <edomvds>Producer defined</edomvds>
+          </edom>
         </attrdomv>
       </attr>
     </detailed>
@@ -383,7 +427,7 @@ Microsoft Excel (.xlsx), Comma-separated values (CSV), and .PDF files with "GPS"
     </detailed>
     <overview>
       <eaover>There are five categorical folders within each of the 30 stream crossing sites titled: “Control”, “Data”, "Notes”, “Photos”, and “Sketches”; these files contain .csv, .txt, and/or .jpg data respective to the categorical folder’s name.</eaover>
-      <eadetcit>Armstrong, I.P., McCarthy, B.A., McCallister, M.A., Sturtevant, L.P., Poe, M.W., Graziano, A.P., Tudor, A.L., Carlson, C.S., and Bent, G.C., 2026, Hydraulic models and supplementary data for 30 stream crossing sites in Massachusetts: U.S. Geological Survey data release, https://doi.org/10.5066/P9BSB3C1.</eadetcit>
+      <eadetcit>Armstrong, I.P., McCarthy, B.A., McCallister, M.A., Sturtevant, L.P., Poe, M.W., Graziano, A.P., Tudor, A.L., Carlson, C.S., and Bent, G.C., 2026, Hydraulic models and supplementary data for 30 stream crossing sites in Massachusetts: U.S. Geological Survey data release, https://doi.org/10.5066/P14HJGZI.</eadetcit>
     </overview>
   </eainfo>
   <distinfo>
@@ -416,7 +460,7 @@ Microsoft Excel (.xlsx), Comma-separated values (CSV), and .PDF files with "GPS"
           <onlinopt>
             <computer>
               <networka>
-                <networkr>https://doi.org/10.5066/P9BSB3C1</networkr>
+                <networkr>https://doi.org/10.5066/P14HJGZI</networkr>
               </networka>
             </computer>
           </onlinopt>
@@ -436,10 +480,10 @@ Microsoft Excel (.xlsx), Comma-separated values (CSV), and .PDF files with "GPS"
         <cntpos>HYDROLOGIST</cntpos>
         <cntaddr>
           <addrtype>mailing and physical</addrtype>
-          <address>87 State Street</address>
-          <city>Montpelier</city>
+          <address>5 Pilgrim Park Road</address>
+          <city>Waterbury</city>
           <state>VT</state>
-          <postal>05602</postal>
+          <postal>05676</postal>
         </cntaddr>
         <cntvoice>603-226-7800</cntvoice>
         <cntemail>iarmstrong@usgs.gov</cntemail>
