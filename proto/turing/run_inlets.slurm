@@ -49,6 +49,10 @@ PY
 ) 9>$BASEWORK/build_cpu.lock
 export LF_EXE=$BASEWORK/build_cpu/lisflood LF_EXE_CUDA=0 LF_NO_UPLOAD=1 OMP_NUM_THREADS=${SLURM_NTASKS:-16} GIT_SHA=$(git rev-parse --short HEAD)
 export LF_WORK=$BASEWORK/$RESULTS_ROOT/work_$NAME RUN_DIR=runs/${STORM}_proto_${NAME}; rm -rf $LF_WORK
+# MRMS_SRC1 (22 Dec 2026): hours before Oct 2020 from the dynamical.org copy staged on the mrms-cache branch (IEM mtarchive is gone)
+NPZ=$BASEWORK/mrms_npz; mkdir -p $NPZ
+( flock 9; if [ ! -f $NPZ/$STORM.npz ]; then git -C $REPO fetch -q origin mrms-cache 2>/dev/null && git -C $REPO show FETCH_HEAD:$STORM.npz > $NPZ/$STORM.npz.tmp 2>/dev/null && mv $NPZ/$STORM.npz.tmp $NPZ/$STORM.npz || rm -f $NPZ/$STORM.npz.tmp; fi ) 9>$NPZ/.lock
+[ -f $NPZ/$STORM.npz ] && echo "MRMS_SRC1: staged $STORM.npz" ; export LF_MRMS_NPZ_DIR=$NPZ
 fail() { echo "$1" > $R/FAILED; echo "FAILED: $1"; exit 1; }
 time python sim/colab/w9_lisflood.py > $R/w9_stdout.txt 2>&1 || { tail -40 $R/w9_stdout.txt; fail w9; }
 tail -c 20000 $R/w9_stdout.txt > $R/w9_tail.txt; rm $R/w9_stdout.txt

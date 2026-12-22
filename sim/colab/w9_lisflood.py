@@ -122,6 +122,24 @@ def mrms_sample(raw_gz, lat_c, lon_c, gp):
     LA, LO = np.meshgrid(lat_c, lon_c, indexing='ij'); return fi((LA, LO)).astype(np.float32)
 
 
+def mrms_npz_hour(ts, lat_c, lon_c, storm=None, d=None):
+    """MRMS_SRC1 (22 Dec 2026): the hour ending at ts from LF_MRMS_NPZ_DIR/<STORM>.npz (proto/mrms_stage.py: dynamical.org copy of the NOAA
+    MRMS hourly analysis, GaugeCorr_QPE_01H before 2020-10-14), on the model's cell centres as mrms_sample does; None if not staged."""
+    d = d or os.environ.get('LF_MRMS_NPZ_DIR'); storm = storm or os.environ.get('STORM', '')
+    if not d or not storm: return None
+    p_ = os.path.join(d, f'{storm}.npz')
+    if not os.path.exists(p_): return None
+    from scipy.interpolate import RegularGridInterpolator
+    Z = np.load(p_); key = ts.strftime('%Y-%m-%dT%H:%MZ'); T = [str(t) for t in Z['times']]
+    if key not in T: return None
+    v = Z['mm'][T.index(key)].astype(np.float32)
+    if not (v >= 0).any(): return None                                     # hour missing in the copy too
+    v[v < 0] = 0; la, lo = Z['lat'], Z['lon']
+    if la[0] > la[-1]: la, v = la[::-1], v[::-1]
+    fi = RegularGridInterpolator((la, lo), v, bounds_error=False, fill_value=0)
+    LA, LO = np.meshgrid(lat_c, lon_c, indexing='ij'); return fi((LA, LO)).astype(np.float32)
+
+
 def rain_shift():
     """LF_RAIN_SHIFT_M 'dx,dy' (m, EPSG:26986; opt-in for the surrogate training runs, proto/surrogate/scenarios.py): the rain that fell at
     (x - dx, y - dy) is put at (x, y), i.e. the observed or forecast storm is moved by (dx, dy).  Unset or 0,0 (default) -> None: no change."""
@@ -1569,6 +1587,10 @@ def build_inputs(BOX, RES, S, TOK):
     # MRMS hourly (w4 mrms_hour): AWS Pass2 by default, IEM mtarchive (Pass2 / GaugeCorr_QPE_01H) before Oct 2020 or when AWS lacks the hour
     gp = f'{WORK}/q_{PRIV}.grib2'; PRODUCTS = {}
     def mrms_hour(ts):
+        if ts.strftime('%Y-%m-%d') < MRMS_AWS_FIRST:            # MRMS_SRC1: before AWS, the staged dynamical.org copy first (IEM mtarchive gone)
+            v_ = mrms_npz_hour(ts, lat_r, lon_r)
+            if v_ is not None:
+                PRODUCTS[ts.strftime('%Y-%m-%dT%H:%MZ')] = 'dynamical GaugeCorr_QPE_01H'; return v_
         raw_, lab, url = mrms_fetch_raw(ts, mrms_http_fetch, os.environ.get('LF_MRMS_DIR'))
         PRODUCTS[ts.strftime('%Y-%m-%dT%H:%MZ')] = lab
         return mrms_sample(raw_, lat_r, lon_r, gp)
@@ -2385,6 +2407,15 @@ def selftest():
     ok.append('LF_RAIN_SHIFT_M parsing (unset / 0,0 = no shift); LF_SURR_SAVE pack (block-mean rain, masks, meta)')
     c_ = storm_cfg('jul2019'); assert c_['t0'] == '2019-07-06T14:00Z' and c_['hours'] == 18 and c_['frame_min'] == 30
     assert storm_cfg('sep2023')['hours'] == 36 and storm_cfg('aug2018b')['hours'] == 22
+    import tempfile as tf_
+    td_ = tf_.mkdtemp(); la_ = np.array([42.6, 42.5, 42.4]); lo_ = np.array([-72.0, -71.9, -71.8]); mm_ = np.full((2, 3, 3), -1.0, np.float32); mm_[0] = [[0, 1, 2], [3, 4, 5], [6, 7, 8]]
+    np.savez_compressed(f'{td_}/evtest.npz', times=np.array(['2017-08-21T14:00Z', '2017-08-21T15:00Z']), lat=la_, lon=lo_, mm=mm_)
+    import pandas as pd; t_ = pd.Timestamp('2017-08-21T14:00Z')
+    v_ = mrms_npz_hour(t_, np.array([42.5]), np.array([-71.9]), 'evtest', td_); assert v_ is not None and abs(float(v_[0, 0]) - 4.0) < 1e-5, v_
+    assert mrms_npz_hour(t_ + pd.Timedelta(hours=1), np.array([42.5]), np.array([-71.9]), 'evtest', td_) is None   # all missing -> falls back
+    assert mrms_npz_hour(t_ + pd.Timedelta(hours=5), np.array([42.5]), np.array([-71.9]), 'evtest', td_) is None   # not staged
+    assert mrms_npz_hour(t_, np.array([42.5]), np.array([-71.9]), 'nostorm', td_) is None; shutil.rmtree(td_)
+    ok.append('MRMS_SRC1: staged dynamical.org hours read on the model grid; missing or unstaged hours fall back')
     ok.append('MRMS sources: AWS Pass2 first from 2020-10-14, IEM Pass2 when AWS lacks the hour, IEM GaugeCorr before; cache; catalogue storm config')
     shutil.rmtree(d)
     import lf_subhourly; ok += ['lf_subhourly: ' + o for o in lf_subhourly.selftest(sys.modules[__name__])]

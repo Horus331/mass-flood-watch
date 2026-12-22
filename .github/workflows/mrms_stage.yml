@@ -1,0 +1,46 @@
+name: MRMS before Oct 2020 from dynamical.org (MRMS_SRC1, run by hand)
+# proto/mrms_stage.py: the plan's storms before 2020-10-14 -> <storm>.npz on the mrms-cache branch (Turing reads it: LF_MRMS_NPZ_DIR);
+# the stage report and the AWS cross-check go to docs/proto/obs/mrms_src1/ on main. Never touches the site or the forecast.
+on:
+  workflow_dispatch:
+    inputs:
+      plan: {description: 'plan file (proto/turing/plans/<name>.json)', default: 'proto/turing/plans/vol1s2_v1.json'}
+      storms: {description: 'comma list to limit to (empty = every storm of the plan before 2020-10-14)', default: ''}
+      verify: {description: 'also compare with AWS Pass2 on post-2020 hours', type: boolean, default: true}
+permissions:
+  contents: write
+concurrency: {group: mrms-stage, cancel-in-progress: false}
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q "xarray>=2025.1.2" "zarr>=3.0.8" numpy pyproj pygrib requests aiohttp fsspec
+      - name: cross-check against AWS Pass2 (time label, units, grid)
+        if: inputs.verify
+        run: python proto/mrms_stage.py verify --out verify.json
+      - name: stage
+        env:
+          PLAN: ${{ inputs.plan }}
+          STORMS: ${{ inputs.storms }}
+        run: |
+          [[ "$PLAN" =~ ^proto/turing/plans/[A-Za-z0-9_]+\.json$ ]] || { echo "bad plan"; exit 2; }
+          [[ "$STORMS" =~ ^[A-Za-z0-9_,]*$ ]] || { echo "bad storms"; exit 2; }
+          python proto/mrms_stage.py hours --plan "$PLAN" ${STORMS:+--storms $STORMS}
+          python proto/mrms_stage.py stage --plan "$PLAN" ${STORMS:+--storms $STORMS} --out mrms_npz
+          ls -la mrms_npz
+      - name: commit npz to mrms-cache, reports to main
+        env:
+          PLAN: ${{ inputs.plan }}
+        run: |
+          git config user.name 'github-actions'; git config user.email 'actions@github.com'
+          N=$(basename "$PLAN" .json); D=docs/proto/obs/mrms_src1; mkdir -p $D
+          cp mrms_npz/stage_report.json $D/stage_${N}.json; [ -f verify.json ] && cp verify.json $D/verify_aws.json
+          git add $D; git commit -qm "MRMS_SRC1: stage report for $N" || true
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep $((RANDOM % 20 + 5)); done
+          W=$(mktemp -d)
+          if git ls-remote --exit-code origin mrms-cache >/dev/null; then git fetch -q origin mrms-cache && git worktree add -q $W FETCH_HEAD;
+          else git worktree add -q --detach $W && (cd $W && git checkout -q --orphan tmp && git rm -rq . ); fi
+          cp mrms_npz/*.npz $W/; cd $W; git add -A *.npz; git commit -qm "MRMS_SRC1: staged hours for $N" || { echo "no change"; exit 0; }
+          git push -q origin HEAD:mrms-cache
