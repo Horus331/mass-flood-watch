@@ -78,6 +78,7 @@ Waiting, in order:
 - HOLLOW2 done (22 Dec): deep hollows are not a miss cause (2 of 322 misses within 100 m, both Shrewsbury Street, Worcester); nothing queued (docs/proto/hollow/HOLLOW2_RESULT.md). At the 24 Dec issue cycle: list hollow roads in the rain footprint as a scoring note.
 - ISSUE_LATENCY1 (Faster forecast, 22 Dec): the issue member's map comes ~2 h 10 min after the request (72 min between its solve and its post); find whether it is Slurm wait or w9 post work, fix before 23 Dec 18Z if checks pass (docs/proto/forecast/ISSUE_LATENCY1.md).
 - Data scouting done 22 Dec (leads only). Lead: USGS hydraulic-model releases for 30 Massachusetts stream-crossing sites (+ Deerfield, Westfield, Housatonic): find District 3 sites, use as a check of crossing capacity (not an input; NAACC sizes made the 3 % rate worse). Ruled out: data.gov conveyance / drainage layers are Connecticut DOT's.
+- Culverts check (lead, 22 Dec): USGS surveyed HEC-RAS models at 6 District 3 crossings (docs/proto/culverts/USGS_XING30.md): compare surveyed opening and 10 % AEP level with the model's notch and depth when culvert work resumes.
 - ISSUE_LATENCY1 checks (b)/(c) on 23 Dec 06Z or 12Z: log m0 request-to-map time beside 22 Dec 12Z (2 h 10 min).
 - FEED_RESIL1 (ops, not a model feature; 21 Dec): (1) done 21 Dec: proto/live_feeds.py http_get retries a 404 whose body says NoSuchBucket
   (the 16:02Z AWS bucket outage) instead of reading it as a missing file. (2) NWM fallback to the Google mirror (national-water-model)

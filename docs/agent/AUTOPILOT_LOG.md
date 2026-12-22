@@ -486,3 +486,6 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 19:50Z: 19:45Z hand-off: HEADLINE_WATCH1 live (display only: headline names the Flood Watch past its 48 h window; selftest; checked on
   the 12Z files). Op note 27: expected ranking run 24 Dec 06Z (onset 12-15Z per NBM 13Z), with the clock table. USGS 30-site crossing
   models: site list fetch next (Actions; ScienceBase blocked locally).
+- 20:04Z: USGS 30 stream-crossing models (current release 10.5066/P14HJGZI): 6 in District 3 (Leominster, Holliston, Milford x2,
+  Brookfield, Pepperell), all within 11 m of a crossing in our list; 4 have NAACC sizes. Lead for the culvert work only
+  (docs/proto/culverts/USGS_XING30.md).
