@@ -1,4 +1,4 @@
-# HOLLOW1: roads in deep closed hollows (written 22 Dec 2026 15:27Z, before any run)
+# HOLLOW1: roads in deep closed hollows (written 22 Dec 2026 15:22Z, before any run)
 
 Why: DESIGN3 check (a) failed on Ash Street, Clinton. ASH1 showed the cause: the road sits in a 5 m closed hollow behind an embankment, with
 no crossing in the crossing list, deeper than the model's 4 m depression-breaching cap (LF_BREACH_MAX=4), so local 2-year runoff alone
@@ -34,6 +34,6 @@ changes from HOLLOW1 before the 24 Dec storm is scored.
 
 ## Limits
 
-The model burns river channels into the grid before breaching; this count does not, so hollows on rivers with no crossing in the list
-can appear here and not in the model. They are reported apart (hollows that contain a mapped stream line are not removed, only counted
-in a separate column if the streams layer is readable; otherwise this limit stands as written).
+The model burns river channels into the grid before breaching; this count does not, so a hollow on a river with no crossing in the list
+can appear here and not in the model. Each listed hollow therefore also reports how much ground drains into it: one with a large drainage
+area (over 5 km2) is most likely a river valley the channel burn opens, and is counted apart in check (b).
