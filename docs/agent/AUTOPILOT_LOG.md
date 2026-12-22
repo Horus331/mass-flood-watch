@@ -438,6 +438,6 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 09:45Z hand-off -> 09:49Z: SENTINEL_WATCH1: the sentinel read QUIET while NWS had a Flood Watch out for 24 Dec (it counted a watch only
   from onset). A watch now counts from its sent time, reason names the onset; selftest passes; live check on the next sentinel run.
   Outlook 08:54Z on NBM 07Z (OUTLOOK_REFRESH1 moved it). Storm s1 24-25 Dec: District mean 81 mm, max 95.5 mm; NWS Flood Watch on 72 towns.
-- 10:05Z: SENTINEL_WATCH1 live: the sentinel reads WATCH ("Flood Watch from 24 Dec 06Z until 25 Dec 15Z"), check 2 passes (the first try
+- 10:01Z: SENTINEL_WATCH1 live: the sentinel reads WATCH ("Flood Watch from 24 Dec 06Z until 25 Dec 15Z"), check 2 passes (the first try
   still read QUIET because the NWS query only fetched alerts sent in the last 15 min; now 48 h). Updated versions of one watch are merged.
   VOL1 step 2: all runs done (vol1s2r_runs2 50/50, vol1s2p 28/28); relabel / segpd / collect pending on Turing. DESIGN3 38 of 49 runs.
