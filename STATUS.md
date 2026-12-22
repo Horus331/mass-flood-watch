@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-22T01:11:10Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-22T01:41:17Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2058,12 +2058,12 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | vol1s1_relabel | relabel_plan | completed | 2806572 | 1 / 0 | 2026-12-21T10:07:44Z | 2026-12-21T10:38:00Z |  |
 | vol1s1_segpd | segpd_dump | completed | 2806573 | 1 / 0 | 2026-12-21T10:07:44Z | 2026-12-21T10:38:00Z |  |
 | vol1s1_collect2 | collect_scores | completed | 2806574 | 1 / 0 | 2026-12-21T10:07:44Z | 2026-12-21T10:38:00Z |  |
-| vol1s2_runs | run_inlets | running | 2807188 | 0 / 16 | 2026-12-21T15:48:08Z |  |  |
+| vol1s2_runs | run_inlets | running | 2807188 | 7 / 20 | 2026-12-21T15:48:08Z |  |  |
 | fcd3_forecast_d3_2026122112 | forecast_d3 | completed | 2807025 | 8 / 0 | 2026-12-21T14:17:47Z | 2026-12-21T16:18:16Z |  |
 | fcd3_forecast_d3_2026122112_post | forecast_d3 | completed | 2807026 | 8 / 0 | 2026-12-21T14:17:47Z | 2026-12-21T16:48:21Z |  |
 | vol1chk_segpd | segpd_dump | completed | 2807027 | 1 / 0 | 2026-12-21T14:17:47Z | 2026-12-21T14:48:02Z |  |
 | vol1chk_collect2 | collect_scores | completed | 2807028 | 1 / 0 | 2026-12-21T14:17:47Z | 2026-12-21T14:48:02Z |  |
-| vol1s2_runs2 | run_inlets | deferred |  |  /  | 2026-12-22T01:11:10Z |  | long: 42 tasks queued, 58 more would pass 90: waiting |
+| vol1s2_runs2 | run_inlets | submitted | 2810234 |  /  | 2026-12-22T01:41:17Z |  |  |
 | dc1_runs | run_inlets | completed | 2807189 | 4 / 0 | 2026-12-21T15:48:08Z | 2026-12-21T17:48:50Z |  |
 | dc1_segpd | segpd_dump | completed | 2807190 | 1 / 0 | 2026-12-21T15:48:08Z | 2026-12-21T17:48:50Z |  |
 | dc1_collect | collect_scores | completed | 2807191 | 1 / 0 | 2026-12-21T15:48:08Z | 2026-12-21T17:48:50Z |  |
@@ -2095,3 +2095,6 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | dc3s_relabel | relabel_plan | completed | 2808268 | 1 / 0 | 2026-12-21T20:50:04Z | 2026-12-21T21:50:39Z |  |
 | dc3s_segpd | segpd_dump | completed | 2808269 | 1 / 0 | 2026-12-21T20:50:04Z | 2026-12-21T21:50:39Z |  |
 | dc3s_collect | collect_scores | completed | 2808270 | 1 / 0 | 2026-12-21T20:50:04Z | 2026-12-21T21:50:39Z |  |
+| vol1s2_relabel | relabel_plan | submitted | 2810235 |  /  | 2026-12-22T01:41:17Z |  |  |
+| vol1s2_segpd | segpd_dump | submitted | 2810236 |  /  | 2026-12-22T01:41:17Z |  |  |
+| vol1s2_collect | collect_scores | submitted | 2810237 |  /  | 2026-12-22T01:41:17Z |  |  |

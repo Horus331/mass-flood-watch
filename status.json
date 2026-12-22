@@ -76346,9 +76346,9 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 25,
-    "done": 0,
-    "failed": 16,
+    "tasks": 38,
+    "done": 7,
+    "failed": 20,
     "elapsed": "08:00:27"
    }
   },
@@ -76468,11 +76468,24 @@
    "finished": "2026-12-21T14:48:02Z"
   },
   "vol1s2_runs2": {
-   "status": "deferred",
+   "status": "submitted",
+   "slurm_id": "2810234",
    "kind": "run_inlets",
-   "at": "2026-12-22T01:11:10Z",
-   "tries": 19,
-   "error": "long: 42 tasks queued, 58 more would pass 90: waiting"
+   "env": {
+    "PLAN": "proto/turing/plans/vol1s2_v1.json",
+    "PIN": "980c009ffaee76caf5a77f7fe63d708c75654bd6"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "58-115%10"
+   },
+   "after": [
+    "vol1s2_runs"
+   ],
+   "at": "2026-12-22T01:41:17Z",
+   "error": null
   },
   "dc1_runs": {
    "status": "completed",
@@ -77493,8 +77506,64 @@
     "elapsed": "00:00:09"
    },
    "finished": "2026-12-21T21:50:39Z"
+  },
+  "vol1s2_relabel": {
+   "status": "submitted",
+   "slurm_id": "2810235",
+   "kind": "relabel_plan",
+   "env": {
+    "PLAN": "proto/turing/plans/vol1s2_v1.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00"
+   },
+   "after": [
+    "vol1s2_runs",
+    "vol1s2_runs2"
+   ],
+   "at": "2026-12-22T01:41:17Z",
+   "error": null
+  },
+  "vol1s2_segpd": {
+   "status": "submitted",
+   "slurm_id": "2810236",
+   "kind": "segpd_dump",
+   "env": {
+    "PLAN": "proto/turing/plans/vol1s2_v1.json",
+    "SCORE_AUDIT": "1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "06:00:00"
+   },
+   "after": [
+    "vol1s2_runs",
+    "vol1s2_runs2"
+   ],
+   "at": "2026-12-22T01:41:17Z",
+   "error": null
+  },
+  "vol1s2_collect": {
+   "status": "submitted",
+   "slurm_id": "2810237",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/vol1s2_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "vol1s2_relabel",
+    "vol1s2_segpd"
+   ],
+   "at": "2026-12-22T01:41:17Z",
+   "error": null
   }
  },
- "updated": "2026-12-22T01:11:10Z",
+ "updated": "2026-12-22T01:41:17Z",
  "paused": false
 }
