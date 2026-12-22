@@ -17,3 +17,7 @@ Checks: (a) selftest (six cases) passes; (b) on today's 12Z status the clause re
 past the end of this forecast (Thu 7 AM)" (checked against the live files); (c) on the next live cycle (22 Dec 18Z), the headline carries
 the clause if the cycle still shows no closures, and nothing else in forecast_status.json changes beside it. Not part of the 24 Dec
 PREREG; no scoring rule uses the headline.
+
+Check (c), 22 Dec 18Z: not tested. The keeper's 18Z run started 19:47Z, before this change (19:50Z), and a workflow run uses the code of
+its start, so its headline (built 21:09Z) has no clause. Moved to the 23 Dec 00Z cycle; expected words there: "; an NWS Flood Watch runs
+Thu 1 AM to Fri 10 AM, past the end of this forecast (Thu 7 PM)". If 00Z lacks it, it counts as a fail, fixed before the 24 Dec 06Z run.

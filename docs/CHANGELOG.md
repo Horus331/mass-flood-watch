@@ -4,6 +4,8 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 
 ## 2026-12-22
 
+- HRRR rain: a forecast hour that is not yet on AWS while later hours are (22 Dec 18Z, hour 46) is now fetched again after a short wait instead of counting as zero rain. Affects only cycles read with a gap.
+
 - Forecast headline: when it says no road closures in the next 48 h but an NWS Flood Watch for District 3 runs past the end of that window, it now says so ("an NWS Flood Watch runs Thu 1 AM to Fri 10 AM, past the end of this forecast"). Display only; no number changes. (HEADLINE_WATCH1)
 
 - District shadow runs on Turing: the map step after each member's solve now asks the cluster for 112 GB and 2 h 30 min instead of 160 GB and 8 h (it uses at most 60 GB and 36 min). On 22 Dec 12Z the issue member's map step waited 53 min in the queue for its large request; smaller requests should start sooner. Same code and results; each member now also records when its map step starts. (ISSUE_LATENCY1)

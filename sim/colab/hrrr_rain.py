@@ -162,6 +162,9 @@ def neighbourhood(spec=None, dx_km=3.0):
     return f
 
 
+GAP_WAIT_S = 60
+
+
 def hourly(init, hours, sample=None, workers=12, log=print):
     """Forecast hours 1..hours: list of sampled fields (or raw messages' values when sample is None), missing hours None."""
     from concurrent.futures import ThreadPoolExecutor
@@ -180,6 +183,15 @@ def hourly(init, hours, sample=None, workers=12, log=print):
     out = [None] * hours
     with ThreadPoolExecutor(workers) as ex:
         for fh, v in ex.map(one, range(1, hours + 1)): out[fh - 1] = v
+    # 22 Dec 2026: a forecast hour can reach AWS after later hours (22 Dec 18Z: f46 missing at 19:49Z while f48 was up, posted later).
+    # A gap before the last posted hour is retried after a wait instead of being read as zero rain.
+    last = max([i + 1 for i, v in enumerate(out) if v is not None], default=0)
+    for rnd in range(int(os.environ.get('HRRR_GAP_ROUNDS', '3'))):
+        gaps = [i + 1 for i, v in enumerate(out) if v is None and i + 1 < last]
+        if not gaps: break
+        log(f'  HRRR gap hours {gaps}: retry {rnd + 1} in {GAP_WAIT_S} s'); time.sleep(GAP_WAIT_S)
+        for fh in gaps:
+            fh_, v = one(fh); out[fh - 1] = v
     return out
 
 

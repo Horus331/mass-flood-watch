@@ -494,3 +494,5 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 21:09Z: 22 Dec 18Z HRRR gate: District 24 h max 18.3 mm, 6 h max 14.4 mm (window to 24 Dec 12Z), no town over the 40 mm gate; forecast
   hour 46 missing. The public 18Z forecast (keeper run 19:47Z) was still running its last flood members at 21:09Z; HEADLINE_WATCH1 check (c)
   read once it publishes.
+- 21:49Z: HEADLINE_WATCH1 check (c) not tested on 18Z (run started 19:47Z, before the change) -> 23 Dec 00Z. 18Z f46 missing at read time
+  but on AWS later: hrrr_rain now retries gap hours before the last posted hour (3 x 60 s); Op note 28 written with the check.

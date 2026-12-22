@@ -204,3 +204,10 @@ Expected from the NBM 13Z outlook (6 h District mean 0.47 mm, max 1.8 mm for 06-
 between 12Z and 15Z, so the issue cycle is 24 Dec 12Z and the ranking run is the 24 Dec 06Z District run, unless onset comes after its
 map. If radar passes 2 mm before 12Z, the table above decides. The thread logs request and finish times of the 23 Dec 18Z, 24 Dec 00Z
 and 24 Dec 06Z District runs here as they happen.
+
+Operations note 28 (22 Dec 21:49Z; data completeness, operations only): the 22 Dec 18Z HRRR cycle was read with forecast hour 46 (24 Dec
+16Z) missing, counted as zero rain, inside the District 6 h maximum window. The hour was on AWS later (posted after f48). From now on
+sim/colab/hrrr_rain.py retries a missing hour that lies before the last posted hour, up to 3 times 60 s apart, in the gate and in every
+flood run (Actions and Turing). Check, written now: in the 23 Dec 00Z and 06Z cycles (and every cycle that feeds the 24 Dec runs) no hour
+from 24 Dec 06Z on is missing. If one still is in a member used for ranking, that member is flagged "rain low (hour missing)" in the
+scoring notes before it is used.
