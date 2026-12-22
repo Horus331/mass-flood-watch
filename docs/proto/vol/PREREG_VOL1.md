@@ -97,3 +97,19 @@ baseline is restated with the live setting (LF_BASEFLOW_WATER=0) as docs/proto/c
 
 Note (22 Dec 2026, MRMS_SRC1): the 14 step 2 storms before Oct 2020 lost their rain source (IEM mtarchive gone). Their 28 tasks (both
 arms) rerun on the dynamical.org copy of the same MRMS GaugeCorr product (docs/proto/obs/MRMS_SRC1.md); every A-C pair reads the same rain.
+
+## Amendment 4 (22 Dec 2026 ~11:05Z, after the step 2 runs landed and before the step 2 computation)
+Seen before writing: the autopilot's rough pooled read of step 2 (box domain, A about 11.3 %, C about 11.9 %, C - A about +0.5 points,
+interval about [-2.4, +3.3]); not computed by the thread. Fixed now, for `proto/vol/vol1_step2.py`:
+1. Site rate: box domain, 3 % share, written-record score (score_v2_audit1.json where present, else score_v2.json, as MISS1), pooled
+   over the 58 storms (sum of site hits / sum of sites). Bootstrap: 10,000 resamples of storms, 95 % percentile interval of C - A.
+2. Wet threshold: box "wet" = 1 % of segments or more at 0.10 m (segpd.json, as MISS1); logistic fit of wet on the box mean rain
+   (flood_meta rain_total_mean_mm); the threshold is the rain at 50 %. Box max rain is shown beside it.
+3. Gauge guard (DEPTH1 small streams = gauges under 100 km2, with an observed rise of 0.10 m or more): passes if C's mean absolute
+   rise error is lower than A's and C's mean bias is not above +0.05 m (it moves toward the observed rise, not past it).
+4. Pick: C is picked if its pooled rate is above A's and the gauge guard passes; the interval goes right beside the pick.
+5. Written now, before step 3: with an open-storm gain of the size seen, the held-out result is expected to sit near the baseline
+   (26.8 %); a small held-out move is not read as a win. Step 3 runs only after the step 2 pick is written, with the restated baseline
+   (SETTINGS_PARITY1) and the same start-water setting.
+6. MRMS_SRC1 check 2 is computed in the same script: the arm-A rain of the 14 storms before Oct 2020 against the earlier IEM run of the
+   same storm (precip_total_mm_cellsum within 2 %).

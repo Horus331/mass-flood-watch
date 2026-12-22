@@ -168,3 +168,8 @@ From the autopilot hand-off of 22 Dec 06:45Z (drainage-area extent on the live p
 Operations note 23 (22 Dec, before the table is regenerated): the first EDGE_INFLOW.csv (07:14Z) counted river exits as entries
 (EDGE1, docs/proto/inflow/PREREG_EDGE1.md). The table is regenerated with the direction test before the 24 Dec 12Z cycle; the gauge
 shares (edge-starved, item 21) do not depend on it. Amendment 4 stays descriptive.
+
+Operations note 24 (22 Dec, before the 12Z cycle; operations only, not scoring): from the 22 Dec 12Z cycle the thread logs when each
+shadow member is requested, started and built. If a member is still pending 30 min after it was requested while DESIGN3 (design_v3b) tasks
+are running, the DESIGN3 array tasks that have not started are cancelled through the queue ("<id>@<tasks>", nothing that ran is lost)
+and queued again after the storm. The 12Z issue cycle also runs `proto/prospective_upper.py ec75` on the newest posted ECMWF run (item 20).
