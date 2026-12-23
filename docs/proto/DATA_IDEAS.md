@@ -662,3 +662,9 @@ Each is 4–6 lines. Replace the bracketed items.
 - MassDEP sewage notification system: https://www.mass.gov/doc/sewage-notification-data-system-instructions-2/download
 - Mapillary detections: https://help.mapillary.com/hc/en-us/articles/115000967191
 - MassDOT research problem statements (Project Champion rule): https://www.umasstransportationcenter.org/umtc/Problem_Statement_Solicitation.asp
+
+## USGS Real-Time Flood Impacts (RTFI), checked 23 Dec 2026
+Source: USGS Water Data blog "api-flood-impact"; API https://api.waterdata.usgs.gov/rtfi-api (OpenAPI lists no key, account or terms).
+Impact locations near USGS gauges, each with the gauge height at which it floods. Checked with proto/rtfi_probe.py on Actions
+(rtfi_probe.yml): 8,142 locations nationwide, none in MassDOT District 3 (the state list returned has no Massachusetts count).
+So nothing to add to the 24 Dec label capture. Re-check yearly; the probe also pulls the "flooding" list for a date range if points appear.
