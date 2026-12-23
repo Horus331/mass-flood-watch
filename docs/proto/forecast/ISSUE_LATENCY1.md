@@ -81,3 +81,22 @@ Request timing: auto_d3 checks once per queue tick (~30 min), so a request lands
 Check (c) on 23 Dec 00Z (read 04:47Z): members 1-7's posts started 0.5-32 min after their own solves (12Z: 53-115 min) and all members
 finished by 04:17Z, 2 h 26 min after the request (12Z: 3 h 16 min). No member was delayed; (c) holds on 00Z. (b) and (c) are judged on
 06Z/12Z as written.
+
+## 23 Dec 06Z: judged as written (logged 23 Dec 09:55Z)
+
+| m0, 23 Dec 06Z | time | minutes |
+|---|---|---|
+| f48 on AWS -> request (queue tick) | ~07:50 -> 08:03:35 | ~13 |
+| request -> solve starts (GPU wait) | 08:03:35 -> 08:30:50 | 27 |
+| solve | 08:30:50 -> 09:17:44 | 47 |
+| solve done -> post starts | 09:17:44 -> 09:18:05 | 0.3 |
+| post (w9 09:36:09, prototype) | 09:18:05 -> 09:48:15 | 30 |
+| request -> issue map | | **1 h 45 min** |
+
+- **Check (b) fails** (75 min): 00Z 1 h 29 min, 06Z 1 h 45 min. Solve (47-48 min) plus post (23-30 min) is already 70-78 min before any
+  GPU wait (17.5 and 27 min). 75 min cannot be met by moving steps; it would need a faster solve or post, which is model work under the freeze.
+- **Check (c) passes**: the post waited 18-21 s after the solve on both cycles (18Z 2 h 32 min); on 00Z all members' posts waited 0.5-32 min
+  and every member was done at 04:17Z.
+- Verdict: step 3 stays (it removed the 2 h 32 min wait, its purpose). The 75 min target is dropped as unreachable without model changes,
+  not met by redefining it. For 24 Dec planning use request + 1 h 30-1 h 50 for the issue map (Op note 27 table holds).
+- Not done: the fallback (post inside the solve job) would save under 1 min now, so it is not used.
