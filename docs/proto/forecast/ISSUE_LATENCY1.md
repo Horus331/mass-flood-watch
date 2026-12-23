@@ -77,3 +77,7 @@ the solve's own GPU wait and run take 66 min, leaving no room. The post fix work
 delayed by more than 15 min) is read when they finish. Judged on 06Z or 12Z as written; not called done on one cycle.
 Request timing: auto_d3 checks once per queue tick (~30 min), so a request lands 0-30 min after f48 is posted (00Z 5 min, 18Z 5 min,
 12Z 33 min). Not changed now.
+
+Check (c) on 23 Dec 00Z (read 04:47Z): members 1-7's posts started 0.5-32 min after their own solves (12Z: 53-115 min) and all members
+finished by 04:17Z, 2 h 26 min after the request (12Z: 3 h 16 min). No member was delayed; (c) holds on 00Z. (b) and (c) are judged on
+06Z/12Z as written.

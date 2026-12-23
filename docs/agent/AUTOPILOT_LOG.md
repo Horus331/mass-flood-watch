@@ -521,3 +521,6 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
   stands. Lesson: a forecast run "queued" with completed jobs is waiting for runners, not stuck; never cancel one.
 - 03:58Z: MISS1 decision was taken 21 Dec (all 18 reruns in; verdict short of water); VOL1 then adopted nothing (22 Dec). HAND2 steps that
   need no Turing wait until ISSUE_LATENCY1 closes (in-progress cap 3: 24 Dec test, ISSUE_LATENCY1, MRMS_FALLBACK1 live checks).
+- 04:47Z: 04:45Z hand-off: dry; outlook 03:53Z Thu District mean 66.6 mm, town max 90.4 mm. Public 00Z: the 03:40Z scheduled run is working
+  through its box jobs (22 done, 14 running, 9 waiting for runners); the full 00Z cycle publishes when it ends; nothing cancelled.
+  ISSUE_LATENCY1 (c) holds on 00Z (members' posts waited 0.5-32 min, all done 2 h 26 min after the request). Op note 29: scoring readiness.

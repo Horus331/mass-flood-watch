@@ -211,3 +211,15 @@ sim/colab/hrrr_rain.py retries a missing hour that lies before the last posted h
 flood run (Actions and Turing). Check, written now: in the 23 Dec 00Z and 06Z cycles (and every cycle that feeds the 24 Dec runs) no hour
 from 24 Dec 06Z on is missing. If one still is in a member used for ranking, that member is flagged "rain low (hour missing)" in the
 scoring notes before it is used.
+
+Operations note 29 (23 Dec 04:47Z; readiness before onset, written before the 24 Dec 06Z cycle; nothing here changes a rule):
+- Report sources (rule 7): archive_followup.yml collects NWS LSR, NCEI Storm Events (re-checked weekly 45-200 days after the storm) and
+  the MassDOT roadway-events log for the storm window (last runs 22 Dec 11:47Z and 21:33Z, success); events_log.yml runs every ~20 min
+  (04:23Z and 04:43Z success). The storm archive folder docs/proto/archive/20261224_arc20261224 exists.
+- Storm window (rule 3): from the issue cycle to 12 h after the last hour with radar over 2 mm anywhere in District 3; the radar now has
+  a second source (MRMS_FALLBACK1), and the archived hourly QPE is checked for gaps after 25 Dec.
+- At the issue cycle, as notes only: the HOLLOW1 roads (docs/proto/hollow/HOLLOW1.csv) in towns over the gate are listed beside the
+  ranking list; the ECMWF upper-case reading (item 20) is taken; CRITICAL.csv is frozen before radar passes 2 mm (rule 5).
+- Checks before scoring, written now: (i) the ranking run's members carry LF_BASEFLOW_WATER=0 and no missing HRRR hour from 24 Dec 06Z on
+  (Op note 28); (ii) the public 00Z forecast of 23 Dec was published from 18 of 32 box runs first (cancelled by mistake, then redone; see
+  AUTOPILOT_LOG 23 Dec): the box runs are not scored (the shadow District run is), so this does not touch scoring.
