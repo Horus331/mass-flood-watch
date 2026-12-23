@@ -265,3 +265,12 @@ Operations note 32 (23 Dec 19:48Z; before any rain; storm-window capture, operat
   06Z to 26 Dec 06Z is checked present before check D1 and rule 3 are read; a missing hour is listed and counted as missing, never as zero.
 - archive_daily's health file counts forecast archives (ECMWF, NWM) per cycle, not observations; it is not changed now (freeze; the
   checks above cover the storm window).
+
+Descriptive check D2 (23 Dec 20:47Z; written before rain; descriptive only, no rule change; tests the "about 3 times as many roads"
+note of forecast/DISTRICT.md on a live storm):
+- Two lists from the rule-1 issue cycle, scored with rules 6-8 unchanged (30 m, located reports of rule 7, both label reads):
+  (e) the public box forecast: its likely and possible segments (k-of-8), and separately its likely ones;
+  (f) the whole-District shadow run: its likely and possible segments, and separately its likely ones.
+- For each: segments flagged, % of District road segments flagged, located reports caught, and the red-line rate (flagged segments with
+  no report within 30 m, as a share of flagged). The 3 % lists of rule 4 (c) and (d) stay the scored ones; D2 shows how the two live
+  products compare at their own size. For reference, the 23 Dec 12Z cycle (not the issue cycle): shadow 81 likely, 120 possible.
