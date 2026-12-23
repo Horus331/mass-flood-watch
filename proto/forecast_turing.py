@@ -32,9 +32,23 @@ def make_request(G, prefix, force=False, hours=None, now=None):
 
 
 def make_post(req):
-    """The CPU half of a district forecast (forecast_d3.slurm STAGE=post): after the GPU solve request, no GPU held while 5-min frames are post-processed."""
-    return dict(id=req['id'] + '_post', kind='forecast_d3', env=dict(req['env'], STAGE='post'), after=[req['id']], after_each=True,   # each member's post right after its own solve (LATENCY_D3.md fix 2)
-                sbatch=dict(array=req['sbatch']['array'], partition='short', mem='112G', time='02:30:00'))   # ISSUE_LATENCY1 (22 Dec): was 160G / 8 h; peak use 60G, longest post 36 min; smaller asks start sooner (m0's post waited 53 min)
+    """The CPU half of a district forecast (forecast_d3.slurm STAGE=post) for members 1..N-1: each member's post right after its own solve
+    (aftercorr, LATENCY_D3.md fix 2).  None when there is only the issue member.  The issue member's post is make_post0."""
+    n = int(req['sbatch']['array'].split('-')[-1]) + 1
+    if n <= 1: return None
+    return dict(id=req['id'] + '_post', kind='forecast_d3', env=dict(req['env'], STAGE='post'), after=[req['id']], after_each=True,
+                sbatch=dict(array=f'1-{n - 1}', partition='short', mem='112G', time='02:30:00'))   # ISSUE_LATENCY1 (22 Dec): was 160G / 8 h; peak use 60G, longest post 44 min
+
+
+def make_post0(req):
+    """ISSUE_LATENCY1 (23 Dec 2026): the issue member's post as its own job on solve task 0 only (afterok:<solve>_0).  As a task of the
+    aftercorr post array it waited 53 min (22 Dec 12Z) and 2 h 33 min (22 Dec 18Z) after its solve while other members' posts started."""
+    return dict(id=req['id'] + '_post0', kind='forecast_d3', env=dict(req['env'], STAGE='post'), after=[req['id'] + '@0'],
+                sbatch=dict(array='0', partition='short', mem='112G', time='02:30:00'))
+
+
+def make_posts(req):
+    return [p for p in (make_post0(req), make_post(req)) if p]
 
 
 def insert_front(J, req):
@@ -59,7 +73,8 @@ def cmd_request(a):
             git('fetch', '-q', 'origin', '+refs/heads/turing-queue:refs/remotes/origin/turing-queue', cwd=a.repo)
             wt = os.path.join(d, f'tq{i}'); git('worktree', 'add', '-q', '--detach', wt, 'origin/turing-queue', cwd=a.repo)
             p = os.path.join(wt, 'jobs.json'); J = json.load(open(p))
-            if not insert_front(J, make_post(req)) or not insert_front(J, req): print('already queued:', req['id']); return   # solve first, its post right after
+            if any(j.get('id') == req['id'] for j in J.get('jobs', [])): print('already queued:', req['id']); return
+            for q in reversed([req] + make_posts(req)): insert_front(J, q)     # solve first, the issue member's post, then the others' posts
             open(p, 'w').write(json.dumps(J, indent=1) + '\n')
             git('add', 'jobs.json', cwd=wt)
             git('-c', 'user.name=flood-watch-bot', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com', 'commit', '-qm',
@@ -113,6 +128,8 @@ def selftest():
     V = re.compile(r'^[A-Za-z0-9_.,:=/@+%~-]{0,300}$'); assert all(V.match(v) for v in r['env'].values()), r
     J = dict(jobs=[dict(id='research')]); assert insert_front(J, r) and J['jobs'][0]['id'] == r['id'] and not insert_front(J, r)
     q = make_post(r); assert q['after'] == [r['id']] and 'gres' not in q['sbatch'] and q['env']['STAGE'] == 'post' and r['env']['STAGE'] == 'solve' and r['sbatch']['gres'] == 'gpu:1'
+    assert q['sbatch']['array'] == f"1-{int(r['sbatch']['array'].split('-')[-1])}" or r['sbatch']['array'] == '0-0'
+    q0 = make_post0(r); assert q0['after'] == [r['id'] + '@0'] and q0['sbatch']['array'] == '0' and q0['env']['STAGE'] == 'post'
     assert all(V.match(v) for v in q['env'].values()) and len(q['id']) <= 60
     B = dict(state='run', issued='2026-11-01T12:00Z', runs=[1, 2])
     s, x = prefer(B, None); assert s['display'] == 'boxes' and '2 boxes' in s['coverage'] and 'shadow' not in s

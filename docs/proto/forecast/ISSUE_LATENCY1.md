@@ -53,3 +53,17 @@ auto_d3). Smaller, shorter requests fit into gaps in the schedule sooner. Margin
   No replay is spent on it.
 - Checks (b) and (c) need a live cycle, so the change is live from the next request (22 Dec 18Z, ~20:18Z). Judged on 23 Dec 06Z or 12Z
   as written; post_start is now stamped per member. If a post runs out of memory or time, the change goes back at once.
+
+## 22 Dec 18Z: step 2 did not shorten the issue map (logged 23 Dec 01:02Z; diag lat1_diag_2218)
+
+Requested 19:49:50Z; m0 solve 19:51:57-20:36:31Z; m0 post 23:08:54-23:38:06Z; issue map 23:30:47Z = 3 h 41 min after the request
+(12Z: 2 h 10 min). m0's post waited 2 h 32 min after its solve, while the posts of members 1 and 2 (solved 20:36Z and 20:45Z) started at
+21:12Z on other nodes; m0's post started only with members 3-7 at 23:09Z. It was not requeued (one start in Slurm's record). So the wait
+is not the size of the request: inside the aftercorr post array, task 0 is not released when its own solve ends. Check (b) fails on 18Z.
+
+## Step 3 change (23 Dec 01:02Z; operations only)
+
+The issue member's post is now its own one-task job that depends only on solve task 0 (afterok:<solve>_0, new "id@task" form in
+queue_runner); members 1-7 keep the aftercorr post array (now array 1-7). Same script, settings and outputs. Live from the next request
+(23 Dec 00Z, ~02:00Z). Checks (b)/(c) are judged on 23 Dec 06Z or 12Z as written; 00Z is read as a first look. If m0's post still waits
+an hour or more, the fallback for 24 Dec is to post m0 inside its own solve job (one GPU idle for about 25 min per cycle).

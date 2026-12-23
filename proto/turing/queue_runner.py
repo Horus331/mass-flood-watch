@@ -161,9 +161,9 @@ def auto_d3(J, St, nowt=None, head=None):
         if not exists(f"{HRRR_AWS}/hrrr.{T:%Y%m%d}/conus/hrrr.t{T:%H}z.wrfsfcf48.grib2"): continue
         mem = [T] + [T - dt.timedelta(hours=h) for h in (6, 12, 18)] + [T - dt.timedelta(hours=h) for h in (1, 2, 3, 4)]
         G = dict(trigger=True, issued=f'{T:%Y-%m-%dT%H:00Z}', horizon_h=48, ensemble=dict(members=[f'{m:%Y-%m-%dT%H}Z' for m in mem]))
-        req = FT.make_request(G, 'forecast_latest', force=True, now=nowt); post = FT.make_post(req)
+        req = FT.make_request(G, 'forecast_latest', force=True, now=nowt); posts = FT.make_posts(req)
         if req['id'] in St or any(j.get('id') == req['id'] for j in J.get('jobs', [])): return []
-        J.setdefault('jobs', [])[0:0] = [req, post]; log('auto_d3: queued', req['id']); return [req, post]
+        J.setdefault('jobs', [])[0:0] = [req] + posts; log('auto_d3: queued', req['id']); return [req] + posts
     return []
 
 
@@ -214,11 +214,13 @@ def tick(qdir, dry=False, kinds_path=None, jobs_path=None, state_path=None):
             if bad: St[rid] = dict(status='rejected', why=bad[:5], at=now()); log('rejected', rid, bad); continue
             deps = []
             for a in req.get('after') or []:
+                a, _, task = str(a).partition('@')          # 'id@0' = only array task 0 of that request (ISSUE_LATENCY1, 23 Dec 2026)
                 d = St.get(a)
                 if not d or d.get('status') in ('rejected', 'failed') or not d.get('slurm_id'): deps = None; break
-                if d.get('status') != 'completed': deps.append(str(d['slurm_id']))
+                if task and not task.isdigit(): deps = None; break
+                if d.get('status') != 'completed': deps.append(str(d['slurm_id']) + (f'_{task}' if task else ''))
             if deps is None:
-                waiting = [a for a in req.get('after') or [] if a not in St or St[a].get('status') == 'deferred']
+                waiting = [a for a in (str(x).partition('@')[0] for x in req.get('after') or []) if a not in St or St[a].get('status') == 'deferred']
                 if waiting: continue                                   # a dependency is not submitted yet: try next tick
                 St[rid] = dict(status='rejected', why=['a dependency failed or was rejected'], at=now()); continue
             argv = list(spec['argv'])
@@ -269,7 +271,8 @@ def selftest():
                       dict(id='evil4', kind='surrogate_gen', env=dict(PLAN='x'), sbatch=dict(wrap='rm')),
                       dict(id='t1', kind='surrogate_gen', env=dict(PLAN='y'), after=['g1']),
                       dict(id='t2', kind='surrogate_gen', env=dict(PLAN='y'), after=['later']),
-                      dict(id='t3', kind='surrogate_gen', env=dict(PLAN='y'), after=['g1'], after_each=True)])
+                      dict(id='t3', kind='surrogate_gen', env=dict(PLAN='y'), after=['g1'], after_each=True),
+                      dict(id='t4', kind='surrogate_gen', env=dict(PLAN='z'), after=['g1@0'])])
     json.dump(jobs, open(jp, 'w'))
     tick(d, dry=True, kinds_path=kp, jobs_path=jp, state_path=sp); S = json.load(open(sp))['jobs']
     assert S['g1']['status'] == 'submitted' and '--array=0-23%4' in S['g1']['argv'] and S['g1']['env']['PLAN'].startswith('/'), S['g1']
@@ -277,6 +280,7 @@ def selftest():
     assert S['t1']['status'] == 'submitted' and any(a.startswith('--dependency=afterok:DRY') for a in S['t1']['argv']), S['t1']
     assert 't2' not in S
     assert any(a.startswith('--dependency=aftercorr:DRY') for a in S['t3']['argv']), S['t3']
+    assert any(a == '--dependency=afterok:DRY_0' for a in S['t4']['argv']), S['t4']
     assert not tick(d, dry=True, kinds_path=kp, jobs_path=jp, state_path=sp)          # nothing new -> unchanged
     # a CPU-solver run through a GPU-header script clears the GPU; asking for one is refused
     K4 = dict(run_storm=dict(script='proto/turing/run_storm.slurm', env=None, sbatch=['partition', 'gres', 'ntasks']))
@@ -299,7 +303,7 @@ def selftest():
     finally: sh = real
     J3 = dict(auto_d3=True, jobs=[]); t3 = dt.datetime(2026, 11, 30, 2, 10, tzinfo=dt.timezone.utc)
     r3 = auto_d3(J3, {}, nowt=t3, head=lambda u: 't00z' in u and '20261130' in u)
-    assert [r['id'] for r in r3] == ['fcd3_forecast_d3_2026113000', 'fcd3_forecast_d3_2026113000_post'] and r3[1].get('after_each') is True, r3
+    assert [r['id'] for r in r3] == ['fcd3_forecast_d3_2026113000', 'fcd3_forecast_d3_2026113000_post0', 'fcd3_forecast_d3_2026113000_post'] and r3[2].get('after_each') is True and r3[1]['after'] == ['fcd3_forecast_d3_2026113000@0'], r3
     assert r3[0]['env']['MEMBERS'].split(',')[:2] == ['2026-11-30T00Z', '2026-11-29T18Z'] and len(r3[0]['env']['MEMBERS'].split(',')) == 8, r3[0]['env']
     assert auto_d3(J3, {}, nowt=t3, head=lambda u: True) == []                                  # already queued
     assert auto_d3(dict(jobs=[]), {}, nowt=t3, head=lambda u: True) == []                         # off unless auto_d3

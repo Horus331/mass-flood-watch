@@ -509,3 +509,5 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 00:48Z: Calibration lead (gauge skill words): Moriasi et al. 2007, Table 4 (monthly streamflow: NSE > 0.75 very good, 0.65-0.75 good,
   0.50-0.65 satisfactory; PBIAS +-10/15/25) read from a secondary copy, to check against the DOI; Moriasi et al. 2015 table not yet
   quoted. Both are monthly watershed criteria, not storm stage at road sites: DEPTH1 keeps no rating words until the 2015 table is quoted.
+- 01:02Z: ISSUE_LATENCY1 step 3 live: the issue member's post is its own job on solve task 0 (18Z showed the aftercorr array held task 0
+  for 2 h 32 min while tasks 1-2 started). First look on 23 Dec 00Z.
