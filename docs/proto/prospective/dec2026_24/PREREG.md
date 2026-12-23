@@ -254,3 +254,14 @@ Descriptive check D1 (23 Dec 16:47Z; written before rain; the first cold-season 
 - Observed side: MRMS hourly QPE (the archived radar of rule 3), same town rule and thresholds, over the same 48 h window from the issue time.
 - Per District 3 town: hit (both over), miss (MRMS over, gate not), false alarm (gate over, MRMS not), quiet. Counts and a town map.
 - Pass: the gate fires for the District (any town over) and no town with an MRMS 24 h maximum of 60 mm or more is a miss.
+
+Operations note 32 (23 Dec 19:48Z; before any rain; storm-window capture, operations only, no rule change):
+- Only one scored source is perishable: the MassDOT roadway-events log (polled about every 20 min; each poll commits
+  docs/proto/obs/massdot_events/last_poll.txt, so its git history is the poll record; 23 Dec 13:53-19:35Z: 18 polls, largest gap 23 min).
+  Check after the storm: every gap over 1 h between 24 Dec 06Z and 26 Dec 06Z is listed in the scoring notes with its times. A gap does not
+  change a rule; reports created during a gap are still read when the feed returns, because the log keeps events by id.
+- MRMS hourly QPE (AWS noaa-mrms-pds, kept long-term; NCEP fallback MRMS_FALLBACK1), the USGS gauge series and NWS LSR / NCEI Storm Events
+  are fetched after the storm by archive_followup, so they are not lost to a gap in a live poller. Each hour of MRMS 1 h QPE from 24 Dec
+  06Z to 26 Dec 06Z is checked present before check D1 and rule 3 are read; a missing hour is listed and counted as missing, never as zero.
+- archive_daily's health file counts forecast archives (ECMWF, NWM) per cycle, not observations; it is not changed now (freeze; the
+  checks above cover the storm window).
