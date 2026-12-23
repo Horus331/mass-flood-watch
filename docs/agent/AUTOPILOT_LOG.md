@@ -527,3 +527,6 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 04:49Z: HAND2 build started on Actions (no Turing): 20 m, District + 10 km, D8 HAND to NHDPlus HR flowlines (channels30), sensitivity
   streams at 0.25 / 1 km2; checks (a)-(c) read locally after. Report-site segment lists written (117 sites, 29 on a stream, 104 HAND 0 in
   v1, same as SITEDIST1). Use stays after the 24 Dec score (PREREG_HAND2).
+- 05:06Z: HAND2 built (Actions, 2 runs; first failed on a pysheds nodata type, fixed). Checks (a)-(c) pass: HAND 0 on 1.0 % of District
+  roads (v1 ~half), 3 of 117 report sites (v1 104), no lake-side zeros; Ash Street 17 m. But report sites sit at the 48th percentile of
+  road HAND: v2 barely separates flooded sites. Use (static list / SITEDIST1 rerun on open storms) after the 24 Dec score.

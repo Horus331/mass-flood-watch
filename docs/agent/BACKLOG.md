@@ -82,6 +82,7 @@ Waiting, in order:
 - ISSUE_LATENCY1 checks (b)/(c) on 23 Dec 06Z or 12Z: log m0 request-to-map time beside 22 Dec 12Z (2 h 10 min).
 - MRMS_FALLBACK1 live (22 Dec): NCEP realtime MRMS behind AWS in the live feeds; check (a) passed. Left: (b)/(d) next live runs; (c) 24-25 Dec archived hourly QPE complete after 25 Dec. The other 9 scripts that read the bucket (forecast, mrms_stage, rain_timeline, ...) still have one source; add only if (c) shows a gap.
 - Gauge skill words (Moriasi): 2007 Table 4 read from a secondary copy (monthly streamflow), check against the DOI; 2015 table (Trans. ASABE 58:1763) still to quote (try the PMC table via Actions). Monthly watershed criteria, not storm stage: no rating words in DEPTH1 until quoted; any scorer names paper and time step.
+- HAND2 built 23 Dec (checks pass; docs/proto/hand/HAND2_RESULT.md): report sites sit at the 48th percentile of road HAND v2, so expect little gain. After the 24 Dec score: static H x V x C and SITEDIST1 rerun with v2 on open storms, then decide whether it goes to RANK1 at all.
 - FEED_RESIL1 (ops, not a model feature; 21 Dec): (1) done 21 Dec: proto/live_feeds.py http_get retries a 404 whose body says NoSuchBucket
   (the 16:02Z AWS bucket outage) instead of reading it as a missing file. (2) NWM fallback to the Google mirror (national-water-model)
   when AWS fails, like ECMWF. (3) Sentinel: radar failed + alerts empty must not lower the state ("radar blind"; hold or WATCH if the
