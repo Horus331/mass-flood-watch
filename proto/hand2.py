@@ -78,7 +78,8 @@ def hand_grids(Z, box, chan):
     acc = np.asarray(g.accumulation(fd, nodata_out=0.0), float) * RES * RES / 1e6; log('acc', round(time.time() - t))
     out = {}
     for name, mask in (('chan', chan), ('a025', acc >= 0.25), ('a1', acc >= 1.0)):
-        m = Raster((mask & ~nd).astype(bool), viewfinder=vf)
+        vfb = ViewFinder(affine=vf.affine, shape=Z.shape, nodata=False)     # a boolean raster needs a boolean nodata
+        m = Raster((mask & ~nd).astype(bool), viewfinder=vfb)
         h = np.asarray(g.compute_hand(fd, raw, m, nodata_out=np.nan), float)     # height of the raw ground above the stream cell its D8 path reaches
         out[name] = np.where(np.isfinite(h), np.maximum(h, 0.0), np.nan); log('hand', name, round(time.time() - t), 'stream cells', int(m.sum()))
     return out, acc
