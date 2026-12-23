@@ -1,5 +1,52 @@
 {
- "issued": "2026-12-22T18:00Z",
- "storm": null,
- "cycles": []
+ "issued": "2026-12-23T00:00Z",
+ "storm": {
+  "id": "arc20261224",
+  "evidence": {
+   "start": "2026-12-24T16:00Z",
+   "end": "2026-12-25T00:00Z"
+  },
+  "window": {
+   "t0": "2026-12-24T10:00Z",
+   "hours": 26
+  }
+ },
+ "cycles": [
+  {
+   "cycle": "2026-12-23T00:00Z",
+   "state": "run",
+   "forced": false,
+   "headline": "0 road segments likely closed in the next 48 h, 1 more possible",
+   "model": "v2",
+   "likely": 0,
+   "possible": 1,
+   "max6h_mm": 33.9,
+   "max24h_mm": 63.1,
+   "max6h_window": [
+    "2026-12-24T18:00Z",
+    "2026-12-25T00:00Z"
+   ],
+   "towns_over": [
+    "Sturbridge",
+    "Spencer",
+    "Charlton",
+    "East Brookfield",
+    "Leicester",
+    "Dudley",
+    "Southbridge",
+    "Paxton"
+   ],
+   "alerts": 0,
+   "reports": 0,
+   "roads": [
+    {
+     "segment": 15147,
+     "road": "Charlton Street",
+     "town": "Southbridge",
+     "k": 1,
+     "cls": "possible"
+    }
+   ]
+  }
+ ]
 }
