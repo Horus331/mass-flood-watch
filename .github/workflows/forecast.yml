@@ -333,7 +333,7 @@ jobs:
     needs: [gate, flood, outlook, rain]
     if: always() && needs.gate.result == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45   # 23 Dec 2026: the 12Z run hit 20 min in its commit step (checkout 3.7 min, packs 12 min) and nothing was published
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q numpy pandas pillow shapely scipy requests pygrib pyproj matplotlib
