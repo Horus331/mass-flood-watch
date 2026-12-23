@@ -530,3 +530,6 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 05:06Z: HAND2 built (Actions, 2 runs; first failed on a pysheds nodata type, fixed). Checks (a)-(c) pass: HAND 0 on 1.0 % of District
   roads (v1 ~half), 3 of 117 report sites (v1 104), no lake-side zeros; Ash Street 17 m. But report sites sit at the 48th percentile of
   road HAND: v2 barely separates flooded sites. Use (static list / SITEDIST1 rerun on open storms) after the 24 Dec score.
+- 05:45Z autopilot: dry; thread active (HAND2 result 05:06Z); Turing running; no Mo action.
+- 05:48Z: public 00Z forecast: the 03:40Z run is still working through its box jobs on GitHub's runners; the 03:53Z partial (18 of 32)
+  stands until it ends. SITEDEP1 added to the backlog (after the 24 Dec score; prereg first).
