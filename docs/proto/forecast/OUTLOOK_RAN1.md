@@ -24,4 +24,4 @@ If no day holds 2 mm inside the window (the HRRR gate fired on rain the NBM does
 
 ## Results
 (a) passed. (b) passed (ERO and NWS alerts could not be fetched from this machine, so Fri read level 2 locally; on Actions they are fetched).
-(c) pending.
+(c) passed on the live 13:08Z build (06Z cycle, run 51293234743 on 330da78a8): Wed 23 Dec level 0 "Quiet", no model result; Thu 24 Dec level 4 "Flood model ran" (2 likely, 71 possible), result_here; storm s1 starts and peaks 24 Dec; headline "storm Thu–Fri". Fri 25 Dec reads the partial-window wording (window ends Fri 1 AM). The 06:58Z build seen at 09:47Z-13:08Z was the pre-change outlook put back by the restore (RESTORE_SITE1).
