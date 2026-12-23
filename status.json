@@ -78213,8 +78213,25 @@
     "elapsed": "00:44:01"
    },
    "finished": "2026-12-22T23:54:15Z"
+  },
+  "lat1_diag_2218": {
+   "status": "submitted",
+   "slurm_id": "2815196",
+   "kind": "diag",
+   "env": {
+    "JOBS": "2813817,2813818",
+    "WLOGS": "fcd3_forecast_d3_2026122218/m0/times,fcd3_forecast_d3_2026122218/m1/times",
+    "TAIL": "60"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [],
+   "at": "2026-12-23T00:59:31Z",
+   "error": null
   }
  },
- "updated": "2026-12-22T23:54:15Z",
+ "updated": "2026-12-23T00:59:31Z",
  "paused": false
 }
