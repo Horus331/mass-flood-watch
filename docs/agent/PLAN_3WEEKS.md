@@ -1,21 +1,33 @@
-# Mass Flood Watch: plan for 21 Dec 2026 - 10 Jan 2027 (figure: PLAN_3WEEKS.png)
+# Mass Flood Watch: plan for 21 Dec 2026 - 10 Jan 2027 (figure: PLAN_3WEEKS.png; revised 23 Dec 2026)
 
-Feature freeze: nothing new is built until MISS1 names the biggest cause of misses; then only that cause is fixed and tested once.
+Feature freeze holds: one fix at a time, rules written before runs, judged once on the 23 held-out storms at the 3 % budget against 32 %.
 
-Week 1 (21-27 Dec)
-1. MISS1 over the dev + 71 open storms (docs/proto/case/PREREG_MISS1.md) -> biggest cause + bar chart. Decision 23 Dec.
-2. HWM2010 with river inflow (PREREG_HWM2010 amendment 1) -> does inflow close the low bias? Feeds MISS1's "stream stayed in banks".
-3. Pre-register the fix for the biggest cause (rules before runs). If it is street pipes, the honest fix without pipe data is limited
-   (road low spots / ponding on flat ground in the ranking); if ranking, a ranking fix; if small streams, the small-channel fix (VOL1/HAND v2).
+## Revision of 23 Dec (Mo asked on a call why nothing is improving; the score is still 26.8 %)
+- Done so far: MISS1 named "model short of water" (21 Dec); the volume fix VOL1 then adopted nothing (22 Dec). No more volume tweaks.
+- The next fix is a **ranking / where-water-lands fix**, because of what the misses show. In the Sep 2023 Leominster case
+  (docs/proto/case/SEP2023_LEOMINSTER.md), of 53 missed sites: 14 had water on the road (0.12-0.18 m) but ranked 153-247 with the cut at
+  136 (a 5.5 % budget would catch them); 18 were dry in the model with a small stream or culvert next to the site; 17 point to street
+  drainage (no pipe data); 3 had water within 60 m but not on the road; 1 a larger stream kept in its banks.
+- **Decision point 7 Jan 2027.** If the ranking fix reaches 32 % on the held-out storms: live + changelog, then the joint settings tune
+  (CAL1). If not: change approach. Make the static H×V×C score the base (31.6 % in the 15 Dec District 3 check; still under 32 %) and
+  use the flood model only where it adds to it, tested the same way.
+
+## Week 1 (21-27 Dec)
+1. MISS1 (done 21 Dec): biggest cause "short of water". VOL1 (done 22 Dec): not adopted.
+2. HWM2010 with river inflow (PREREG_HWM2010 amendment 1).
+3. HAND v2 built 23 Dec (checks pass; report sites sit at the 48th percentile of road HAND, so little gain expected on its own).
 4. 24 Dec forward test: shadow runs from 22 Dec 12Z, score after the storm with two label reads (~26-27 Dec).
-Week 2 (28 Dec - 3 Jan)
-5. 28 Dec forward test if the gate fires; score ~30-31 Dec.
-6. Build and tune the fix on the open storms only.
-7. Prof. Tao's 10/100-year road list: drop trails and unnamed segments; Wachusett dike check for Ash Street.
-Week 3 (4-10 Jan)
-8. One test on the 23 held-out storms, 3 % rate, aim 32 %. Decision ~6 Jan: adopt (live + changelog) or not.
-9. CAL1 joint tuning on the resulting model (Ax, PREREG_CAL1.md).
-10. Figures for the January advisor meeting: miss chart, Leominster map, forward-test results, before/after 3 % rate.
+5. 26-27 Dec: pre-register RANK1, the ranking fix: rank road segments by the model's water together with the static H×V×C score and
+   low-ground measures (HAND v2, sink depth x upslope area from SITEDEP1), with weights tuned on the open storms only.
+## Week 2 (28 Dec - 3 Jan)
+6. 28 Dec forward test if the gate fires; score ~30-31 Dec.
+7. Build and tune RANK1 on the open storms only (no held-out storm touched).
+8. Prof. Tao's 10/100-year road list: drop trails and unnamed segments; Wachusett dike check for Ash Street; hollow-road flag (HOLLOW1).
+## Week 3 (4-10 Jan)
+9. 5-7 Jan: one test on the 23 held-out storms, 3 % rate (red-line rate and % roads flagged beside it). **Decision 7 Jan**: adopt, or
+   switch the base to static H×V×C as above.
+10. Then CAL1 (if adopted) or the H×V×C-base build (if not).
+11. Figures for the January advisor meeting: miss chart, Leominster map, forward-test results, before/after 3 % rate.
 
-What could slip: the Turing queue over the holidays (24-25 Dec, 31 Dec - 1 Jan); the 28 Dec storm may not come; data replies slow
-over the holidays; a pipes fix stays partial until pipe data arrives.
+What could slip: the Turing queue over the holidays (24-25 Dec, 31 Dec - 1 Jan); the 28 Dec storm may not come; data replies slow over
+the holidays; street drainage stays a known gap until pipe data arrives.
