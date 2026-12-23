@@ -223,3 +223,15 @@ Operations note 29 (23 Dec 04:47Z; readiness before onset, written before the 24
 - Checks before scoring, written now: (i) the ranking run's members carry LF_BASEFLOW_WATER=0 and no missing HRRR hour from 24 Dec 06Z on
   (Op note 28); (ii) the public 00Z forecast of 23 Dec was published from 18 of 32 box runs first (cancelled by mistake, then redone; see
   AUTOPILOT_LOG 23 Dec): the box runs are not scored (the shadow District run is), so this does not touch scoring.
+
+Operations note 30 (23 Dec 11:47Z; written before the 24 Dec 00Z cycle and before any rain; how this storm relates to the 7 Jan plan):
+- Rules 1-9 above are what counts for this storm: located reports from the check 2 sources (NWS LSR, NCEI Storm Events, MassDOT events
+  log) within 30 m of a list segment, the storm window of rule 3, two label reads (storm end + 5 days; NCEI December 2026). Nothing in
+  them changes for RANK1 or any later fix.
+- RANK1 (the ranking fix, plan revised 23 Dec; rules to be written 26-27 Dec) is tuned on the open storms only. This storm is not an open
+  storm for RANK1: its labels are not used to choose RANK1's inputs or weights, even if read 1 arrives before RANK1 is frozen.
+- Once RANK1 is frozen, it is scored on this storm too, from the same frozen ranking run and archive, with rules 6-8 unchanged, as a
+  descriptive line beside lists (c) and (d). It does not enter the 7 Jan decision, which is the 23 held-out storms only (rule 8: one storm
+  changes no setting).
+- The 23 Dec 00Z public forecast was overwritten at 09:06Z by an older re-run and put back at 09:47Z (AUTOPILOT_LOG 23 Dec; RERUN_GATE1).
+  Box runs are not scored, so scoring is not touched. RERUN_GATE1 check (c) is read on the 24 Dec 00Z, 06Z and 12Z cycles.
