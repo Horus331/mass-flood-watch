@@ -28,3 +28,14 @@
 
 ## Results
 (a) and (b) passed (python proto/publish_guard.py selftest). (c) pending.
+
+## 23 Dec 17:48Z: first live reading, and a second cause found
+- Run 51335214423 (scheduled 12:43Z) waited in the concurrency queue behind the 06Z run, started 13:10Z and ran the **06Z cycle again**
+  for 4 h (its due step read forecast_status.json from the commit the run was created on, which still said 00Z). At publish the guard
+  read main (06Z, 32 finished box runs, published before the stamp existed) and skipped: "already published (unstamped, 32 finished box
+  runs; this run 32)". Correct: nothing was overwritten. Check (c) is still read on the 24 Dec cycles.
+- Amendment (live now): the due step fetches forecast_status.json and outlook.json from main before deciding, so a queued scheduled run
+  no longer repeats a cycle that was published while it waited. Check, written now: the next scheduled run that waits behind a run of
+  the same cycle ends at due with run=false (or runs only the outlook refresh).
+- The 12Z cycle had no public run until the keeper's run 51392165049 (dispatched 17:16Z, runs the newest cycle); the shadow 12Z District
+  run (Turing) was not affected and is the scored run.

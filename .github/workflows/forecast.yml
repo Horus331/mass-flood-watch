@@ -51,6 +51,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: "docs/site/data/forecast_status.json\ndocs/site/data/outlook.json", sparse-checkout-cone-mode: false}
+      - name: read the status files from main now, not from the commit the run was created on (RERUN_GATE1 amendment, 23 Dec 2026)
+        # a scheduled run that waited in the concurrency queue checked out the old commit and saw the old cycle (23 Dec: the 12:43Z run
+        # waited for the 06Z run, then ran 06Z again for 4 h; the publish guard stopped it from publishing)
+        run: git fetch -q --depth 1 origin main && git checkout FETCH_HEAD -- docs/site/data/forecast_status.json docs/site/data/outlook.json || echo "::warning title=due::could not refresh the status from main"
       - id: d
         name: is this cycle already published? (scheduled runs only; a manual run always runs)
         env:
