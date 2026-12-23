@@ -3,8 +3,8 @@
  "folder": "20261224_arc20261224",
  "created": "2026-12-23T06:59Z",
  "evidence": {
-  "start": "2026-12-24T18:00Z",
-  "end": "2026-12-25T00:00Z"
+  "start": "2026-12-24T16:00Z",
+  "end": "2026-12-25T06:00Z"
  },
  "cycles": [
   {
@@ -66,6 +66,66 @@
    ],
    "n_members": 8,
    "dir": "forecast/2026122300"
+  },
+  {
+   "cycle": "2026-12-23T06:00Z",
+   "gate": true,
+   "forced": false,
+   "towns_over": [
+    "Gardner",
+    "Ashburnham",
+    "Ashby",
+    "Hubbardston",
+    "Franklin",
+    "Bellingham",
+    "Westminster",
+    "Sturbridge",
+    "Charlton",
+    "Dudley",
+    "Paxton",
+    "Leicester",
+    "Millis",
+    "Spencer",
+    "Oxford",
+    "Douglas",
+    "Fitchburg",
+    "Holden",
+    "Southbridge",
+    "Webster"
+   ],
+   "alerts": [],
+   "reports": [],
+   "state": "run",
+   "likely_closed": 2,
+   "possible": 71,
+   "forecast_boxes": [
+    [
+     155000,
+     926000,
+     175000,
+     946000
+    ],
+    [
+     156000,
+     887000,
+     176000,
+     907000
+    ],
+    [
+     137000,
+     856000,
+     157000,
+     876000
+    ],
+    [
+     160000,
+     911000,
+     180000,
+     931000
+    ]
+   ],
+   "n_members": 8,
+   "dir": "forecast/2026122306"
   }
  ],
  "boxes": [
@@ -146,6 +206,44 @@
     "Worcester"
    ],
    "id": "b4"
+  },
+  {
+   "box": [
+    155000,
+    926000,
+    175000,
+    946000
+   ],
+   "source": "gate 2026-12-23T06Z",
+   "towns": [
+    "Ashburnham",
+    "Ashby",
+    "Fitchburg",
+    "Gardner",
+    "Westminster"
+   ],
+   "id": "b5"
+  },
+  {
+   "box": [
+    160000,
+    911000,
+    180000,
+    931000
+   ],
+   "source": "gate 2026-12-23T06Z",
+   "towns": [
+    "Ashburnham",
+    "Fitchburg",
+    "Gardner",
+    "Hubbardston",
+    "Leominster",
+    "Lunenburg",
+    "Princeton",
+    "Sterling",
+    "Westminster"
+   ],
+   "id": "b6"
   }
  ],
  "radar": {
@@ -161,8 +259,8 @@
  },
  "verify": null,
  "window": {
-  "t0": "2026-12-24T12:00Z",
-  "hours": 24
+  "t0": "2026-12-24T10:00Z",
+  "hours": 32
  },
- "updated": "2026-12-23T06:59Z"
+ "updated": "2026-12-23T13:09Z"
 }
