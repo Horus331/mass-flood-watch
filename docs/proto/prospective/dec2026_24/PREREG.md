@@ -246,3 +246,11 @@ Operations note 31 (23 Dec 14:48Z; before any rain; data kept for the descriptiv
   (proto/turing/backup_hf.sh --only <run>) before 31 Dec, so RANK1 can be scored on this storm without a rerun.
 - Labels: the MassDOT events log runs every 15 min (last commit 14:35Z), archive_followup twice a day (last 11:38Z, success); the label
   window is rule 3 (issue cycle to 12 h after the last radar hour over 2 mm anywhere in District 3), unchanged.
+
+Descriptive check D1 (23 Dec 16:47Z; written before rain; the first cold-season check of the forecast gate, an advisor-notes item of
+15 Dec; descriptive only, no gate change before 7 Jan):
+- Forecast side: the gate's towns_over of the rule-1 issue cycle (6 h >= 25 mm or 24 h >= 40 mm, largest value over each town's grid
+  points, 48 h HRRR window from the issue time).
+- Observed side: MRMS hourly QPE (the archived radar of rule 3), same town rule and thresholds, over the same 48 h window from the issue time.
+- Per District 3 town: hit (both over), miss (MRMS over, gate not), false alarm (gate over, MRMS not), quiet. Counts and a town map.
+- Pass: the gate fires for the District (any town over) and no town with an MRMS 24 h maximum of 60 mm or more is a miss.
