@@ -2,6 +2,10 @@
 
 Newest first. Model changes, live-system changes and evaluation results that change what the site says.
 
+## 2026-12-23
+
+- Week outlook: the flood-model result now goes on the day that holds the storm. On 23 Dec it sat on dry Wednesday as level 4 "Flood model ran", while Thursday's storm read as if the model had not run. Now Wednesday reads Quiet and Thursday reads "Flood model ran on the start of the storm (to Thu 7 PM)". Display only; no number changes. (OUTLOOK_RAN1)
+
 ## 2026-12-22
 
 - Live radar rain, nowcast and flash-flood layers: if the AWS copy of NOAA's radar rain (MRMS) is down, as it was for about half an hour on 22 Dec and on 21 Dec, they now read the same files from NOAA's own server. Tested: identical values for all 9 products. Each feed's status says which source served it. (MRMS_FALLBACK1)

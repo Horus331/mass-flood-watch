@@ -534,3 +534,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 05:48Z: public 00Z forecast: the 03:40Z run is still working through its box jobs on GitHub's runners; the 03:53Z partial (18 of 32)
   stands until it ends. SITEDEP1 added to the backlog (after the 24 Dec score; prereg first).
 - 07:01Z: public 00Z forecast now complete: the 03:40Z scheduled run finished at 06:58Z with all 32 box runs (8 per box), 0 likely, 3 possible; it replaces the 03:53Z partial (18 of 32). No run was cancelled. The pending rerun of 51221379807 (attempt 2) will be skipped by the gate as already published. 23 Dec 06Z shadow request not yet made (HRRR f48 not posted); ISSUE_LATENCY1 (b) timing to be logged when it lands.
+- 07:52Z: OUTLOOK_RAN1 live (site only): flood-model result moved off dry Wed onto Thu's storm; selftest and local rebuild pass; check (c) on the next live outlook build.

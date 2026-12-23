@@ -674,11 +674,11 @@ def build(raw, status=None, workflow=None, prev=None, now=None):
                                   state=S.get('state') if inwin else None, trigger=bool(gate.get('trigger')) if inwin else None)
         r_ = day.get('rain') or {}; tmx = r_.get('town_max_mm') or 0; el = (er or {}).get('level', 0)
         heavy = bool(day['towns_over']) or el >= 2 or any(('watch' in x['event'].lower() or 'warning' in x['event'].lower()) for x in floodal)
-        if inwin and S.get('state') == 'run' and not (S.get('gate') or {}).get('forced'):   # a below-trigger water-map run is not a storm
-            lev, verdict, det = 4, 'Flood model ran', S.get('headline') or ''
-        elif inwin and S.get('state') == 'error' and not (S.get('gate') or {}).get('forced'):
-            lev, verdict, det = 4, 'Flood model run failed', S.get('headline') or ''
-        elif heavy:
+        # OUTLOOK_RAN1 (23 Dec 2026, docs/proto/forecast/OUTLOOK_RAN1.md): the flood-model result goes on the day(s) of the 48 h window that hold
+        # its rain, set after this loop; here every day first gets its rain verdict, so a dry day inside the window reads as dry
+        win_share = (frac if frac is not None else 1.0) if touch else 0.0
+        day['_win_mm'] = round(float(tmx) * win_share, 1); day['_why'] = None
+        if heavy:
             why = ([f"{len(day['towns_over'])} town{'s' if len(day['towns_over']) != 1 else ''} over the flood-model threshold"] if day['towns_over'] else []) + \
                   ([f"WPC {er['category']} risk of excessive rain"] if el >= 2 else []) + list(dict.fromkeys(x['event'] for x in floodal if 'watch' in x['event'].lower() or 'warning' in x['event'].lower()))[:2]
             if partial:
@@ -693,11 +693,27 @@ def build(raw, status=None, workflow=None, prev=None, now=None):
             lev, verdict, det = None, 'No data', 'rain forecast unavailable'
         else:
             lev, verdict, det = 0, 'Quiet', 'little or no rain'
+        if heavy: day['_why'] = '; '.join(why)
         day.update(level=lev, verdict=verdict, detail=det)
         # ECMWF ensemble: a second opinion beside the NBM verdict (it does not change the level; OUTLOOK.md 'ECMWF heads-up')
         er_ = ECD.get(d); day['ecmwf'] = er_
         if er_ and er_['flag'] and (lev or 0) < 3: day['ecmwf_note'] = ec_text(er_)
         days.append(day)
+    # OUTLOOK_RAN1: place the model result. Model days = days the window touches with 2 mm or more (town max) inside the window; if none
+    # (the HRRR gate fired on rain the NBM does not show), fall back to the days fully inside the window (the old rule)
+    ran_state = S.get('state') if (S and S.get('state') in ('run', 'error') and not (S.get('gate') or {}).get('forced')) else None
+    if ran_state:
+        md = [x for x in days if (x['flood_model']['in_window'] or x['flood_model']['partial_window']) and x['_win_mm'] >= LIGHT_MM] or \
+             [x for x in days if x['flood_model']['in_window']]
+        for x in md:
+            base = 'Flood model ran' if ran_state == 'run' else 'Flood model run failed'
+            if x['flood_model']['partial_window']:
+                end_ = to_local(parse_utc(x['flood_model']['window_end']))
+                x.update(level=4, verdict=f"{base} on the start of the storm (to {end_:%a %-I %p})",
+                         detail=(S.get('headline') or '') + f". Rain after {end_:%a %-I %p} is not in this run yet" + (f"; {x['_why']}" if x.get('_why') else '') + '.')
+            else: x.update(level=4, verdict=base, detail=S.get('headline') or '')
+            x['flood_model']['result_here'] = True; x['flood_model']['state'] = ran_state; x.pop('ecmwf_note', None)
+    for x in days: x.pop('_win_mm', None); x.pop('_why', None)
     # ---- storms: runs of consecutive days at level >= 2
     storms, cur = [], []
     for day in days + [None]:
@@ -831,7 +847,17 @@ def selftest():
     assert len(O['storms']) == 1 and O['storms'][0]['days'] == [3, 4] and O['storms'][0]['peak_date'] == '2026-10-31', O['storms']
     assert O['health']['status'] == 'ok' and O['health']['next_update'] == '2026-10-29T08:40Z', O['health']
     S2 = dict(S, state='run', gate=dict(trigger=True), headline='3 road segments likely closed')
-    assert build(raw, S2, now=now)['days'][1]['verdict'] == 'Flood model ran'
+    assert build(raw, S2, now=now)['days'][1]['verdict'] == 'Flood model ran'   # no rain inside the window: fallback, days fully inside
+    # OUTLOOK_RAN1: window 29 Oct 00Z to 31 Oct 00Z holds the dry 29 Oct (fully inside) and only the start of 30 Oct's rain (Worcester 6 mm
+    # 18-24Z inside; Leominster 12 mm 00-06Z after) -> the result goes on 30 Oct, marked partial; 29 Oct reads as dry; 31 Oct is outside
+    R4 = np.array(R); R4[7, 0] = 6.0
+    O4 = build(dict(raw, rain_mm=R4.tolist()), dict(S2, valid=['2026-10-29T00:00Z', '2026-10-31T00:00Z']), now=now); D4 = {d['date']: d for d in O4['days']}
+    assert D4['2026-10-29']['level'] == 0 and D4['2026-10-29']['verdict'] == 'Quiet', D4['2026-10-29']           # dry day inside the window reads as dry
+    assert D4['2026-10-30']['level'] == 4 and D4['2026-10-30']['verdict'].startswith('Flood model ran on the start of the storm (to '), D4['2026-10-30']
+    assert D4['2026-10-30']['detail'].startswith('3 road segments likely closed. Rain after'), D4['2026-10-30']['detail']
+    assert not D4['2026-10-31']['flood_model'].get('result_here') and D4['2026-10-31']['level'] == 3, D4['2026-10-31']
+    assert O4['storms'][0]['start_date'] == '2026-10-30', O4['storms']
+    assert not any(k.startswith('_') for d in O4['days'] for k in d), 'helper keys leaked'
     F = build(dict(fetched=iso(now), rain=dict(ok=False, error='x'), ero=raw['ero'], alerts=raw['alerts']), S, prev=O, now=now)
     assert F['health']['status'] == 'failed' and F['previous']['days'], F['health']
     P = build(dict(raw, alerts=dict(ok=False, error='down')), S, now=now); assert P['health']['status'] == 'partial'
