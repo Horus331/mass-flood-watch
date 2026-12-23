@@ -21,7 +21,13 @@ def in_d3(features):
     return out
 
 def cmd_points(a):
-    G = get('/referencepoints/geojson', bbox=BBOX); F = in_d3(G.get('features', []))
+    try: print('MA count:', get('/referencepoints/count/state/MA'))
+    except Exception as e: print('MA count failed:', repr(e)[:200])
+    try: print('totals by state:', json.dumps(get('/referencepoints/count/totals-by-state'))[:1500])
+    except Exception as e: print('totals failed:', repr(e)[:200])
+    G = get('/referencepoints/geojson', bbox=BBOX)
+    if not G.get('features'): G = get('/referencepoints/geojson'); print('bbox query empty; whole set', len(G.get('features', [])))
+    F = in_d3(G.get('features', []))
     os.makedirs(a.out, exist_ok=True)
     json.dump(dict(type='FeatureCollection', source=API + '/referencepoints/geojson', bbox=BBOX, features=F), open(os.path.join(a.out, 'rtfi_d3_points.geojson'), 'w'), indent=1)
     rows = [{k: f['properties'].get(k) for k in ('rp_id', 'site_name', 'rp_name', 'description', 'nwis_id', 'nws_id', 'rp_elevation', 'unit', 'active', 'days_flooded', 'range_max_value', 'range_max_date')} for f in F]
