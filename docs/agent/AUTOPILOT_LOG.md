@@ -511,3 +511,13 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
   quoted. Both are monthly watershed criteria, not storm stage at road sites: DEPTH1 keeps no rating words until the 2015 table is quoted.
 - 01:02Z: ISSUE_LATENCY1 step 3 live: the issue member's post is its own job on solve task 0 (18Z showed the aftercorr array held task 0
   for 2 h 32 min while tasks 1-2 started). First look on 23 Dec 00Z.
+- 03:58Z: ISSUE_LATENCY1 first look on 23 Dec 00Z: issue map 1 h 29 min after the request (post waited 18 s; the solve waited 17.5 min for
+  a GPU). Check (b) not met as written; judged on 06Z/12Z. 00Z HRRR: District 24 h max 68.1 mm, 35 towns over the gate. Shadow m0:
+  0 likely, 14 may close (below P 0.5), 31 culverts overtopped, rain max 106 mm. Every 24 Dec cycle's 48 h window (06Z: to 26 Dec 06Z)
+  covers the peak now forecast for 24 Dec 18Z to 25 Dec 00Z, so Op note 27 stands.
+- 03:58Z: public 00Z forecast: run 51221379807 (keeper, 01:45Z) looked stuck as queued; I cancelled it at 03:48Z, but it was working
+  through 44 box jobs on GitHub's runners (22 done). My mistake. It published at 03:53Z with 18 of 32 box-member runs (0 likely, 1 possible);
+  its 22 cancelled jobs are queued again, and the 03:40Z scheduled run is also redoing 00Z. Both write the same cycle; the newest full one
+  stands. Lesson: a forecast run "queued" with completed jobs is waiting for runners, not stuck; never cancel one.
+- 03:58Z: MISS1 decision was taken 21 Dec (all 18 reruns in; verdict short of water); VOL1 then adopted nothing (22 Dec). HAND2 steps that
+  need no Turing wait until ISSUE_LATENCY1 closes (in-progress cap 3: 24 Dec test, ISSUE_LATENCY1, MRMS_FALLBACK1 live checks).

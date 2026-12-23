@@ -67,3 +67,13 @@ The issue member's post is now its own one-task job that depends only on solve t
 queue_runner); members 1-7 keep the aftercorr post array (now array 1-7). Same script, settings and outputs. Live from the next request
 (23 Dec 00Z, ~02:00Z). Checks (b)/(c) are judged on 23 Dec 06Z or 12Z as written; 00Z is read as a first look. If m0's post still waits
 an hour or more, the fallback for 24 Dec is to post m0 inside its own solve job (one GPU idle for about 25 min per cycle).
+
+## 23 Dec 00Z, first look after step 3 (logged 03:58Z)
+
+Requested 01:50:44Z (00Z f48 on AWS ~01:45Z; the next queue tick). m0: solve waited 17.5 min for a GPU (start 02:08:15Z), solve
+02:08-02:56:24Z (48 min), post started 02:56:42Z (18 s after the solve; 18Z: 2 h 32 min), finished 03:20:02Z: 1 h 29 min after the
+request (12Z 2 h 10 min, 18Z 3 h 41 min); site map built 03:28Z. Check (b) as written (within 75 min of the request) is not met on 00Z:
+the solve's own GPU wait and run take 66 min, leaving no room. The post fix works; the rest is GPU queue time. Check (c) (members 1-7 not
+delayed by more than 15 min) is read when they finish. Judged on 06Z or 12Z as written; not called done on one cycle.
+Request timing: auto_d3 checks once per queue tick (~30 min), so a request lands 0-30 min after f48 is posted (00Z 5 min, 18Z 5 min,
+12Z 33 min). Not changed now.
