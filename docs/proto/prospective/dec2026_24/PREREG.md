@@ -274,3 +274,16 @@ note of forecast/DISTRICT.md on a live storm):
 - For each: segments flagged, % of District road segments flagged, located reports caught, and the red-line rate (flagged segments with
   no report within 30 m, as a share of flagged). The 3 % lists of rule 4 (c) and (d) stay the scored ones; D2 shows how the two live
   products compare at their own size. For reference, the 23 Dec 12Z cycle (not the issue cycle): shadow 81 likely, 120 possible.
+
+Descriptive check D3 (23 Dec 22:50Z; written before rain; descriptive only, no rule, list or threshold changes):
+- The 8 members are the issue cycle, the 6/12/18 h older 48 h cycles and the 1-4 h older hourly cycles (proto/forecast_kofn.py
+  member_inits); the hourly cycles run only 18 h (sim/colab/hrrr_rain.horizon). On a storm that peaks a day or more after the issue time,
+  the hourly members hold little of its rain, so "2 of 8" is in effect 2 of fewer members. Every segment still carries n = 8.
+- For each cycle 23 Dec 12Z to 25 Dec 00Z: n_cover = members whose window holds at least 80 % of the issue cycle's own District-mean
+  rain over its 48 h, with the largest k and the likely / possible counts beside it (shadow run and public boxes).
+- Written now from the 23 Dec 18Z cycle's District-mean hourly rain (107.1 mm in 48 h), verified in code: share in each member's window
+  at 23 Dec 18Z issue 100/97/77/40 % for the 48 h members, 0-1 % for the hourly ones (n_cover 2); at 24 Dec 00Z 100/100/97/77 % and 2-13 %
+  (n_cover 3); at 24 Dec 06Z 100/100/100/97 % and 26-36 % (n_cover 4); at 24 Dec 12Z 100/100/100/100 % and 48-70 % (n_cover 4).
+  Each cycle's own rain will move these a little.
+- Note, descriptive only: of the 185 likely segments of the 23 Dec 18Z shadow run, 41 (22 %) are in the frozen static top 3 % list
+  (STATIC_TOP3.csv, 1,353 segments). Not evidence of skill, and RANK1 is not tuned on this storm (Op note 30).
