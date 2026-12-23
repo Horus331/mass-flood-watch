@@ -3,12 +3,12 @@
  "storm": {
   "id": "arc20261224",
   "evidence": {
-   "start": "2026-12-24T16:00Z",
+   "start": "2026-12-24T18:00Z",
    "end": "2026-12-25T00:00Z"
   },
   "window": {
-   "t0": "2026-12-24T10:00Z",
-   "hours": 26
+   "t0": "2026-12-24T12:00Z",
+   "hours": 24
   }
  },
  "cycles": [
@@ -16,12 +16,12 @@
    "cycle": "2026-12-23T00:00Z",
    "state": "run",
    "forced": false,
-   "headline": "0 road segments likely closed in the next 48 h, 1 more possible",
+   "headline": "0 road segments likely closed in the next 48 h, 3 more possible",
    "model": "v2",
    "likely": 0,
-   "possible": 1,
-   "max6h_mm": 33.9,
-   "max24h_mm": 63.1,
+   "possible": 3,
+   "max6h_mm": 38.9,
+   "max24h_mm": 68.1,
    "max6h_window": [
     "2026-12-24T18:00Z",
     "2026-12-25T00:00Z"
@@ -32,13 +32,27 @@
     "Charlton",
     "East Brookfield",
     "Leicester",
+    "Paxton",
     "Dudley",
-    "Southbridge",
-    "Paxton"
+    "Brookfield"
    ],
    "alerts": 0,
    "reports": 0,
    "roads": [
+    {
+     "segment": 24147,
+     "road": "East Park Terrace",
+     "town": "Worcester",
+     "k": 1,
+     "cls": "possible"
+    },
+    {
+     "segment": 45262,
+     "road": "Shrewsbury Street",
+     "town": "Worcester",
+     "k": 1,
+     "cls": "possible"
+    },
     {
      "segment": 15147,
      "road": "Charlton Street",
