@@ -1,0 +1,30 @@
+# RERUN_GATE1: an older or less complete forecast run never overwrites a newer publish (23 Dec 2026)
+
+## What happened
+- 23 Dec 00Z cycle: run 51239889033 (started 03:40Z) published the full cycle at 06:58Z: 32 of 32 box runs, 0 likely, 3 possible.
+- At about 03:55Z I had re-run the failed jobs of the older run 51221379807 (started 01:45Z). That re-run finished at 09:06Z and published
+  over the full cycle (8184e41b0) with its original commit (before OUTLOOK_RAN1) and its 01:46Z data: 0 likely, 1 possible, max 6 h
+  rain 33.9 mm instead of 38.9 mm. It replaced the forward-test ledger row, the archive files of the cycle, the site packs and the outlook.
+- 09:47Z: the 06:58Z outputs were put back (45fa05560); the 09:04Z files stay in git history at 8184e41b0.
+- Cause: a re-run of failed jobs keeps its old commit and old gate output, and the publish step never asked whether the cycle on main
+  came from a newer or fuller run.
+
+## Change
+- New proto/publish_guard.py. A new first step of the publish job compares this run with the status file on main for the same prefix:
+  newer cycle on main -> skip; same cycle published by a run with a higher run id -> skip; same cycle with more finished box runs on main
+  -> skip; same cycle on main without a stamp (published before this change) -> skip unless this run has more finished box runs.
+  GitHub keeps the run id across re-runs, so the run id orders runs by when they started and fetched their data.
+- Every later publish step (packs, frames push, outlook, rain timeline, ground, archive, ledger, commit) runs only when the guard says yes.
+- The status file now carries `publish`: run id, attempt, commit and finished box runs.
+- Limit: a run that started before this change has no guard in its own commit. Rule from now on: never re-run an old forecast run once a
+  newer run has published the same cycle (written in the agent log).
+
+## Checks, written before the change went live
+(a) selftest: an older run's re-run of a cycle a newer run published (stamped or not) is refused; a newer cycle on main is refused.
+(b) selftest: a newer run with more finished box runs replaces a partial; a re-attempt of the same run that finishes more replaces its own
+    partial; a newer run with fewer finished box runs does not replace a full publish.
+(c) live: the 24 Dec 00Z, 06Z and 12Z cycles each publish once, with a `publish` stamp, and no run is skipped by the guard by mistake
+    (a skip shows as a "publish guard" warning in the run).
+
+## Results
+(a) and (b) passed (python proto/publish_guard.py selftest). (c) pending.

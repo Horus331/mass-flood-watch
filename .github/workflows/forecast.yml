@@ -335,7 +335,17 @@ jobs:
       - run: pip install -q numpy pandas pillow shapely scipy requests pygrib pyproj matplotlib
       - uses: actions/download-artifact@v4
         with: {path: arts}
+      - name: publish guard (RERUN_GATE1, docs/proto/forecast/RERUN_GATE1.md; an older or less complete run never overwrites a newer publish)
+        id: guard
+        env:
+          PFX: ${{ inputs.prefix || 'forecast_latest' }}
+        run: |
+          ST=docs/site/data/forecast_status.json; [ "$PFX" = "forecast_latest" ] || ST=docs/site/data/${PFX}_status.json
+          git fetch -q origin main && git show origin/main:$ST > main_status.json 2>/dev/null || echo '{}' > main_status.json
+          python proto/publish_guard.py check --gate arts/gate/gate.json --arts arts --main-status main_status.json --run-id ${{ github.run_id }} --github-output $GITHUB_OUTPUT
+          grep -q '^ok=true' $GITHUB_OUTPUT || echo "::warning title=publish guard::$(grep '^why=' $GITHUB_OUTPUT | cut -c5-)"
       - name: viewer packs + forecast_status.json
+        if: steps.guard.outputs.ok == 'true'
         env:
           PFX: ${{ inputs.prefix || 'forecast_latest' }}
         run: |
@@ -371,9 +381,11 @@ jobs:
           TP=forecast_d3; [ "$PFX" = "forecast_latest" ] || TP=${PFX}_d3
           git fetch -q origin main && git checkout origin/main -- docs/site/data/${TP}_status.json 2>/dev/null || true
           python proto/forecast_turing.py prefer --status $ST --turing docs/site/data/${TP}_status.json || true
+          python proto/publish_guard.py stamp --status $ST --gate arts/gate/gate.json --arts arts --run-id ${{ github.run_id }} --attempt ${{ github.run_attempt }} --sha ${{ github.sha }}
           head -c 1500 $ST; echo
           du -sh docs/site/data/${PFX}* || true
       - name: 7-day storm outlook (outlook.json beside the status, same commit; a missing fetch is written as status failed)
+        if: steps.guard.outputs.ok == 'true'
         continue-on-error: true
         env:
           PFX: ${{ inputs.prefix || 'forecast_latest' }}
@@ -383,6 +395,7 @@ jobs:
           python proto/outlook.py build --raw arts/outlook/raw.json --status $ST --prev $OL --out $OL 2>&1 | tee outlook.log
           echo "::notice title=outlook::$(cut -c1-200 outlook.log | sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g')"
       - name: rain timeline (docs/site/data/forecast_rain/, same commit; a cycle without it keeps the previous atlas)
+        if: steps.guard.outputs.ok == 'true'
         continue-on-error: true
         env:
           PFX: ${{ inputs.prefix || 'forecast_latest' }}
@@ -393,12 +406,13 @@ jobs:
             ls -la $RD; python -c "import json; d=json.load(open('$RD/rain.json')); print(d['now'], d['n'], d['past_peak_mmh'], d['future_peak_mmh'], len(d['missing']), 'missing')"
           else echo "no rain timeline this cycle; keeping the previous one"; fi
       - name: ground state (5-day rain wetness + frozen-ground index; context only, proto/ground_state.py)
-        if: (inputs.prefix || 'forecast_latest') == 'forecast_latest'
+        if: steps.guard.outputs.ok == 'true' && (inputs.prefix || 'forecast_latest') == 'forecast_latest'
         continue-on-error: true
         run: |
           pip install -q netCDF4 || true     # NWM soil saturation block ('soil', proto/runoff/nwm_soilsat.py live)
           python proto/ground_state.py run --out docs/site/data/ground.json 2>&1 | tail -3
       - name: storm archive (gate fired or NWS flood alert in District 3; quiet cycles write nothing)
+        if: steps.guard.outputs.ok == 'true'
         continue-on-error: true
         env:
           PFX: ${{ inputs.prefix || 'forecast_latest' }}
@@ -412,7 +426,7 @@ jobs:
           python proto/storm_archive.py archive --gate arts/gate/gate.json --alerts arts/gate/alerts.json $RP --status $ST $K --root $R --flag archived.txt
           if [ -f archived.txt ]; then echo "AROOT=$R" >> $GITHUB_ENV; fi     # ARCHIVE.md is rebuilt by archive_followup.yml (one writer, no rebase conflicts)
       - name: forward-test ledger (live cycles only; one row per cycle, quiet ones too; docs/proto/prospective/PROSPECTIVE.md)
-        if: (inputs.prefix || 'forecast_latest') == 'forecast_latest'
+        if: steps.guard.outputs.ok == 'true' && (inputs.prefix || 'forecast_latest') == 'forecast_latest'
         continue-on-error: true
         env:
           GIT_SHA: ${{ github.sha }}
@@ -423,7 +437,7 @@ jobs:
             --reports arts/gate/reports.json $K --flag archived.txt --settings "ensemble=$ENS nbhd=20,90 cn=0.88 parity=1 infil=2 res=20 terrain=T2 start=rain rise=30 spinup=12 water=8"
           python proto/storm_archive.py history --status docs/site/data/forecast_status.json --out docs/site/data/forecast_history.json || true   # cycle-by-cycle record of this storm for the Forecast tab (after the ledger: it reads each cycle's model version there)
       - name: commit
-        if: github.event_name == 'schedule' || inputs.publish
+        if: steps.guard.outputs.ok == 'true' && (github.event_name == 'schedule' || inputs.publish)
         run: |
           git config user.name 'flood-watch-bot'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A docs/site/data; [ -n "$AROOT" ] && git add -A "$AROOT"; [ -d docs/proto/prospective ] && git add -A docs/proto/prospective

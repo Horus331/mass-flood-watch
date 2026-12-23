@@ -4,6 +4,8 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 
 ## 2026-12-23
 
+- Forecast publish: an older run can no longer overwrite a newer or more complete forecast of the same cycle. On 23 Dec at 09:06Z an old re-run replaced the full 00Z forecast (0 likely, 3 possible) with an older, partial one (0 likely, 1 possible); the full one was put back at 09:47Z. (RERUN_GATE1)
+
 - Week outlook: the flood-model result now goes on the day that holds the storm. On 23 Dec it sat on dry Wednesday as level 4 "Flood model ran", while Thursday's storm read as if the model had not run. Now Wednesday reads Quiet and Thursday reads "Flood model ran on the start of the storm (to Thu 7 PM)". Display only; no number changes. (OUTLOOK_RAN1)
 
 ## 2026-12-22
