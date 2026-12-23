@@ -524,3 +524,6 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 04:47Z: 04:45Z hand-off: dry; outlook 03:53Z Thu District mean 66.6 mm, town max 90.4 mm. Public 00Z: the 03:40Z scheduled run is working
   through its box jobs (22 done, 14 running, 9 waiting for runners); the full 00Z cycle publishes when it ends; nothing cancelled.
   ISSUE_LATENCY1 (c) holds on 00Z (members' posts waited 0.5-32 min, all done 2 h 26 min after the request). Op note 29: scoring readiness.
+- 04:49Z: HAND2 build started on Actions (no Turing): 20 m, District + 10 km, D8 HAND to NHDPlus HR flowlines (channels30), sensitivity
+  streams at 0.25 / 1 km2; checks (a)-(c) read locally after. Report-site segment lists written (117 sites, 29 on a stream, 104 HAND 0 in
+  v1, same as SITEDIST1). Use stays after the 24 Dec score (PREREG_HAND2).
