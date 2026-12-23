@@ -13,7 +13,7 @@ rows = [  # label, start, end, colour, kind  (revised 23 Dec 2026: ranking fix a
  ('Build + tune the ranking fix on the open storms', D(12, 28), D(1, 4), '#d62728', 'core'),
  ('One test on the 23 held-out storms (aim 32 %)', D(1, 5), D(1, 7), '#2ca02c', 'core'),
  ('Pass: live + changelog; then joint settings tune', D(1, 7), D(1, 10), '#2ca02c', 'core'),
- ('Miss: switch base to the static H×V×C score (31.6 %)', D(1, 7), D(1, 10), '#9467bd', 'core'),
+ ('Miss: change approach (static H×V×C 29.3 % on same sites; test it)', D(1, 7), D(1, 10), '#9467bd', 'core'),
  ('10/100-year road list for Prof. Tao (dike check)', D(12, 28), D(1, 2), '#8c564b', 'side'),
  ('Figures for the January advisor meeting', D(1, 7), D(1, 10), '#7f7f7f', 'side'),
 ]
