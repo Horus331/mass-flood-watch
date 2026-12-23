@@ -235,3 +235,14 @@ Operations note 30 (23 Dec 11:47Z; written before the 24 Dec 00Z cycle and befor
   changes no setting).
 - The 23 Dec 00Z public forecast was overwritten at 09:06Z by an older re-run and put back at 09:47Z (AUTOPILOT_LOG 23 Dec; RERUN_GATE1).
   Box runs are not scored, so scoring is not touched. RERUN_GATE1 check (c) is read on the 24 Dec 00Z, 06Z and 12Z cycles.
+
+Operations note 31 (23 Dec 14:48Z; before any rain; data kept for the descriptive RANK1 line of Op note 30; no rule or code change):
+- Per-segment time series: prototype.py already writes, for every road segment in the District run (not only those on the site map),
+  the 5-minute storm-added depth series (d, cm above the start-up snapshot, capped at 255), peak depth, hours over 15 cm and 30 cm and the
+  arrival time, in each member's post output on Turing. Hours over 0.10 m = 5 min x the frames with d >= 10. The start-up (pre-storm)
+  water level per segment is read from the run's saved 5-minute depth frames at the start-up frame. So no post-step change is needed
+  before the 25 Dec 00Z cycle, and none is made during the storm (freeze).
+- Retention: once the ranking run of rule 4 is known, its members' post outputs and frames are backed up off Turing scratch
+  (proto/turing/backup_hf.sh --only <run>) before 31 Dec, so RANK1 can be scored on this storm without a rerun.
+- Labels: the MassDOT events log runs every 15 min (last commit 14:35Z), archive_followup twice a day (last 11:38Z, success); the label
+  window is rule 3 (issue cycle to 12 h after the last radar hour over 2 mm anywhere in District 3), unchanged.
