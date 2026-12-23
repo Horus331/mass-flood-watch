@@ -498,3 +498,14 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
   but on AWS later: hrrr_rain now retries gap hours before the last posted hour (3 x 60 s); Op note 28 written with the check.
 - 23:04Z: MRMS_FALLBACK1 live: when AWS's MRMS bucket fails, the live feeds read NCEP's realtime directory. Check (a) passed (9 products,
   zero difference over CONUS; rain, nowcast and flash all ran from NCEP alone). (b)/(d) on the next live runs, (c) after 25 Dec.
+
+## 23 Dec 2026
+- 00:48Z: 00:45Z autopilot: dry; outlook 22:52Z Thu 24 Dec District mean 66.6 mm, town max 90.4 mm (Sturbridge), 24 h max 103.9 mm; Fri 21.4 mm.
+  AMC I dry, frost thawed, SNODAS District mean 0.83 mm (rain-on-snow tag will not fire unless snow falls first). HEADLINE_WATCH1 (c) passed
+  on the 22:47Z 18Z build. Second 18Z read had no missing hours. Live feeds report source aws for every MRMS product (MRMS_FALLBACK1 (b)).
+- 00:48Z: 22 Dec 18Z District run (Op note 24 log): requested 19:49:50Z; m0 solved 20:36:31Z, post started 23:09:10Z, finished 23:30:47Z
+  = 3 h 41 min request-to-map, worse than 12Z (2 h 10 min) even with the smaller post ask: m0's post waited 2 h 33 min while m1 and m2's
+  posts started 21:12Z. Diag lat1_diag_2218 queued for the Slurm record. ISSUE_LATENCY1 (b) not met on this cycle.
+- 00:48Z: Calibration lead (gauge skill words): Moriasi et al. 2007, Table 4 (monthly streamflow: NSE > 0.75 very good, 0.65-0.75 good,
+  0.50-0.65 satisfactory; PBIAS +-10/15/25) read from a secondary copy, to check against the DOI; Moriasi et al. 2015 table not yet
+  quoted. Both are monthly watershed criteria, not storm stage at road sites: DEPTH1 keeps no rating words until the 2015 table is quoted.
