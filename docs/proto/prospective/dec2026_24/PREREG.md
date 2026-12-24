@@ -507,3 +507,15 @@ Operations note 46 (24 Dec 16:53Z; before any flood report or gauge comparison i
   (below Quabbin) and 01173000 Ware River at Intake Works (the Ware diversion). Possibly regulated, reported apart: 01165000 East Branch
   Tully near Athol (Tully Lake) and 01095503 Nashua River below Wachusett. The French River at Webster rose 79 to 158 cfs between the 14Z and
   15Z values with only a few mm of rain down (autopilot read): read as dam operation, not storm response, and not scored as model error.
+
+Operations note 47 (24 Dec 17:51Z; before any flood report is read and before the D10 solve; descriptive, no rule change):
+- One radar cell near 42.045, -71.395 (Franklin) reads far above its neighbours from about 16:30Z: RadarOnly 1 h 25.5 mm at 17:29Z and 29.1 at
+  17:42Z with neighbours 8-13 mm and box mean 6.2 (autopilot read); the repo's live rain file at 17:25Z gives max_1h 25.3 mm against max_3h
+  22.3 mm, which cannot both be rain at one cell (thread check). It put the live sentinel to ACTIVE at 17:29Z; the sentinel starts no model run.
+  The live sentinel is not changed during the storm (RADAR_SPIKE1 in the backlog, after the storm).
+- Treatment fixed now for D9 and D10: before the D10 solve, check that cell in MRMS hourly QPE (RadarOnly and MultiSensor Pass1) for the
+  hours ending 16-19Z. If it stays above 2.5 times its 5x5 median with no neighbour at half its value, the D10 solve uses the MultiSensor
+  hourly field where it exists for those hours, and the cell is logged; D9 reports the 99th percentile beside every maximum. The rule-1 onset
+  reading (Op note 38) is unaffected (the cell starts after 16Z).
+- HRRR 16Z (autopilot box read, common hours ending 18Z-06Z): 44 mm against 72 for 12Z, so it agrees with the drier 13Z-15Z cycles; 16Z
+  keeps rain going after 06Z, so the rule-3 storm end may come later than the evening peak suggests.
