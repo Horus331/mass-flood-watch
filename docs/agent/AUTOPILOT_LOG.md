@@ -590,3 +590,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 10:51Z: 10:45Z autopilot hand-off logged. Op note 40 (D7 times from a drier run, may run late). REPEAT1, PARTIAL_HEAD1 queued; D8 not written (repeat finding not reproduced yet).
 - 11:51Z: 11:45Z hand-off logged. Op note 41 (D8 00Z/06Z/shared split; overlaps verified 1240/1075/1035). REPEAT1 step 2 note added.
 - 12:49Z: public 06Z live (90/36); Worcester outside all 06Z boxes (verified). Op note 42; BOX_PLACE1 queued; FC_ALLBOXES1 extended. Autopilot posted Mo the Worcester correction.
+- 13:54Z: 13:45Z hand-off logged; Op note 43 (12Z HRRR core, D2 equal-area). Dispatched public 12Z (51598903663, turing=0) after the 12:50Z slot found f48 missing. ENS_COVER1, BOX_PLACE1 extended. Correction for next report: District-wide shadow vs public gap is mostly area (autopilot read, reproduce first).

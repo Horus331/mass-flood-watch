@@ -450,3 +450,16 @@ Operations note 42 (24 Dec 12:49Z; before any flood report is read; descriptive,
 - For D2 list (e) (the public 06Z box forecast), count located reports outside the 06Z boxes separately from misses inside them, so a road the
   06Z forecast never computed is not read as a 06Z miss.
 - list_a_upto_2026122406.csv was written after onset and is not the rule-5 list (Op note 38); kept as a late product.
+
+Operations note 43 (24 Dec 13:54Z; before any flood report is read; descriptive, no rule or list change):
+- Steady rain began about 13Z (autopilot radar read: 1 h max 3.4 mm, mean 1.3 at 13:38Z). The second onset reading is logged from the town
+  mask when the thread reads it.
+- HRRR 12Z (autopilot read with proto/forecast.py gate): District mean 103.8 mm, 6 h max 85.3, 24 h max 155.6, 1 h max 28.0; core 24 Dec 21Z
+  to 25 Dec 04Z over Webster, Douglas, Oxford, Dudley, Sutton. Its live-rule boxes take Worcester, Auburn, Shrewsbury and Leicester back in
+  and leave most of Uxbridge, Bellingham and Milford out, so the 12Z public count will again move partly from coverage. The 12Z HRRR 48 h
+  cycle was on AWS at 13:51Z; the 12:50Z scheduled run found it not yet posted, so the thread dispatched the 12Z public run at 13:53Z
+  (run 51598903663, boxes only; the 12Z District run was already queued). Its boxes and publish time are logged when it lands.
+- D2 addition, equal area: compare the shadow and public likely counts inside the public boxes only, as well as District-wide. Autopilot read
+  (to reproduce): inside the public boxes the shadow has 55 vs 37 likely (18Z), 148 vs 114 (00Z), 145 vs 90 (06Z), and holds 36 of 37, 109 of
+  114 and 88 of 90 of the public likely roads. So the District-wide gap (611 vs 90 on 06Z) is mostly area, not over-warning; the "about 3
+  times" in forecast/DISTRICT.md is a different comparison (spread HRRR rain vs radar).
