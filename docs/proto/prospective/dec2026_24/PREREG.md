@@ -552,3 +552,14 @@ Operations note 50 (24 Dec 20:50Z; before any flood report is read; descriptive,
   behind after. Rain still to come (hours ending 21Z to 25 Dec 13Z): 12Z 76.3, 18Z 43.7, 19Z 56.5 mm; wettest hour 12Z ending 01Z, 19Z ending
   07Z. Peak timing is uncertain.
 - Public 18Z run 51655535044: 7 of 45 jobs done at 20:50Z.
+
+Operations note 51 (24 Dec 21:51Z; before any flood report is read; descriptive, no rule or list change):
+- D9 extended with HRRR 19Z and 20Z. Autopilot read on the town mask: MultiSensor Pass1, hours ending 08-21Z, mean 24.2 mm, p99 35.5, max
+  45.9 (wettest Webster, Dudley, Blackstone, Southbridge about 33-35; Worcester 24.5). Still to come (hours ending 22Z to 25 Dec 13Z), mean /
+  max: 12Z 76.2 / 124.4, 18Z 41.1 / 58.5, 19Z 54.1 / 75.3, 20Z 56.9 / 81.0; wettest hour 12Z ending 01Z, 19Z and 20Z ending 07Z; the 20Z 6 h
+  core sits further east (near Natick).
+- 18Z District run: 1 of 8 members at 21:46Z; the 18Z member alone closes 66 segments (for the Op note 49 per-member line). Its run starts 24 Dec
+  06Z, before onset, so Op note 50 does not apply to it; the lower count follows less rain (56 mm vs 104 mm mean total on 12Z, autopilot read).
+- Culvert alarm State Rte 56 / Leicester St (u137299) is probably a wrong stream match: culvert_area.json gives it 46.4 km2 at 74.8 m from the
+  flowline (thread check), for one 0.914 m pipe (autopilot read). Its NWM overtop probability is not read as real; a report naming it is
+  logged descriptively, and no report would not prove the match wrong. CULV_FIT1 in the backlog.
