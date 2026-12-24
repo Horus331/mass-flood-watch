@@ -476,3 +476,19 @@ change; neither check enters the 7 Jan decision):
   only. Reading fixed now: clearly more hits on radar rain points to rain placement; similar hits point to ranking or where water goes (RANK1).
 - Public 12Z: dispatched 13:53Z (run 51598903663); its boxes are [159,856,179,876], [175,875,195,895], [144,856,164,876], [158,871,178,891]
   km, as the autopilot predicted from the live rule; at 14:50Z 14 of 40 flood jobs running. Publish time logged when it lands.
+
+Operations note 45 (24 Dec 15:54Z; before any flood report is read; descriptive only, no rule or list change):
+- HRRR cycles over the same valid hours (ending 24 Dec 15Z to 25 Dec 06Z), District 3 town mask, 476 points, thread read
+  (upper_issue/hrrr_cycles_12_14z.json): 12Z mean 79.9 mm, max 132.5, 6 h max 85.3 ending 25 Dec 03Z near Webster; 13Z mean 51.4, max 78.7,
+  6 h max 41.9 near Franklin; 14Z mean 59.1, max 88.5, 6 h max 47.3 near Southbridge (14Z lacked forecast hour 12, ending 02Z, so it is
+  low). 15Z was not posted yet. So the 12Z cycle, which the public 12Z map is being built from, is about a third wetter than 13Z one hour
+  later. Nothing in the live forecast is changed by hand.
+- D9 extended with the 12Z and 13Z cycles, so MRMS shows after the storm which was nearer.
+- D8 extended with one fixed split: segments in all four frozen top-3 % lists (18Z, 00Z, 06Z, 12Z; autopilot count 889) vs in the frozen 00Z
+  list but not in all four (464). Located hits, hits per 1,000 segments, red-line rate and % roads for each; under 5 located reports in a
+  group, counts only. Reading fixed now: the core clearly higher supports an across-cycle agreement input for RANK1; similar or lower drops
+  it. Not adoptable from this storm; REPEAT1 runs first, since the core may be the always-listed group.
+- D7 note: in the 12Z m0 District map closures rise from 4 at 25 Dec 00Z to about 490 at 03:20Z (autopilot read), 7 to 10:20 PM local, from
+  the wet cycle.
+- When public 12Z publishes, log likely and possible and the share of its likely roads also flagged by the public 06Z run inside the area
+  both cycles' boxes cover (BOX_PLACE1: coverage change vs rain change).
