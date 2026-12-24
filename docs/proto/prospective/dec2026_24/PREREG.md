@@ -563,3 +563,18 @@ Operations note 51 (24 Dec 21:51Z; before any flood report is read; descriptive,
 - Culvert alarm State Rte 56 / Leicester St (u137299) is probably a wrong stream match: culvert_area.json gives it 46.4 km2 at 74.8 m from the
   flowline (thread check), for one 0.914 m pipe (autopilot read). Its NWM overtop probability is not read as real; a report naming it is
   logged descriptively, and no report would not prove the match wrong. CULV_FIT1 in the backlog.
+
+Operations note 52 (24 Dec 22:50Z; before any flood report is read; descriptive, no rule or list change):
+- NWS Boston Flood Warning, issued 24 Dec 22:32Z until 25 Dec 03:30Z, touching District 3 (Auburn, Bellingham, Blackstone, Boylston and more;
+  autopilot read of its text: Worcester, Shrewsbury, Franklin named). The sentinel went ACTIVE at 22:41Z on this warning (thread check of
+  status.json), not on a radar spike. Logged for D2 (alert timing beside the frozen lists).
+- D9 extended with 21Z. Autopilot read on the town mask: MultiSensor 24 h Pass1 valid 22Z mean 26.5 mm, p99 41.6, max 52.9 (Webster 40.7,
+  Franklin 37.9, Worcester 26.8). Still to come (hours ending 23Z to 25 Dec 13Z), mean / max mm: 00Z 59.6/77.2, 12Z 72.9/119.3,
+  18Z 37.4/55.5, 19Z 52.7/72.9, 20Z 53.1/78.9, 21Z 60.7/90.9. 18Z is the driest of the six; a lower public or District 18Z count is not
+  read as lower risk without the 19Z-21Z cycles beside it.
+- Public 18Z run 51655535044: 33 of 45 jobs done at 22:50Z.
+- EARLY_RISE1 (fixed now, run after the storm from the D10 radar-rain solve, no extra solve): observed vs modelled storm runoff depth for
+  08Z-22Z at Blackstone River at Millbury and North Nashua River near Leominster, baseflow removed by the pre-storm flow. Autopilot read:
+  Millbury 310 to 932 cfs and Leominster 319 to 680 cfs in the 3 h to 21Z with about 25-27 mm down. Reading fixed now: modelled under half
+  of observed at both = early runoff missing; 0.5-2 times at both = early volume fine, stay on RANK1; mixed = no conclusion. First check that
+  modelled flow can be taken at these gauges and that upstream ponds or diversions do not explain the rise. Diagnostic only; adopts nothing.
