@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-24T02:43:17Z",
- "job": "2819808",
+ "updated": "2026-12-24T03:13:50Z",
+ "job": "2820006",
  "host": "compute-2-02.int.turing.wpi.edu",
  "chained": true,
- "next_tick": "2820006",
+ "next_tick": "2820204",
  "cluster_tz": "+0000",
  "reservations": [
   {
@@ -62,12 +62,12 @@
    "start": "2026-12-24T03:28:42"
   },
   {
-   "id": "2819810_[2-7]",
+   "id": "2819810_[6-7]",
    "name": "q_fcd3_forecast_d3_2026122400",
    "state": "PENDING",
    "reason": "Priority",
    "partition": "short",
-   "start": "2026-12-24T02:56:17"
+   "start": "2026-12-24T05:41:38"
   },
   {
    "id": "2819812_7",
@@ -150,20 +150,52 @@
    "start": "N/A"
   },
   {
-   "id": "2820006",
+   "id": "2820204",
    "name": "flood_queue",
    "state": "PENDING",
    "reason": "Dependency",
    "partition": "short",
-   "start": "2026-12-24T03:13:11"
+   "start": "2026-12-24T03:43:36"
   },
   {
-   "id": "2819808",
+   "id": "2819810_5",
+   "name": "q_fcd3_forecast_d3_2026122400",
+   "state": "RUNNING",
+   "reason": "None",
+   "partition": "short",
+   "start": "2026-12-24T03:06:28"
+  },
+  {
+   "id": "2819810_4",
+   "name": "q_fcd3_forecast_d3_2026122400",
+   "state": "RUNNING",
+   "reason": "None",
+   "partition": "short",
+   "start": "2026-12-24T03:01:54"
+  },
+  {
+   "id": "2819810_3",
+   "name": "q_fcd3_forecast_d3_2026122400",
+   "state": "RUNNING",
+   "reason": "None",
+   "partition": "short",
+   "start": "2026-12-24T02:51:47"
+  },
+  {
+   "id": "2819810_2",
+   "name": "q_fcd3_forecast_d3_2026122400",
+   "state": "RUNNING",
+   "reason": "None",
+   "partition": "short",
+   "start": "2026-12-24T02:47:13"
+  },
+  {
+   "id": "2820006",
    "name": "flood_queue",
    "state": "RUNNING",
    "reason": "None",
    "partition": "short",
-   "start": "2026-12-24T02:43:10"
+   "start": "2026-12-24T03:13:35"
   },
   {
    "id": "2819810_0",
@@ -182,6 +214,6 @@
    "start": "2026-12-24T02:41:38"
   }
  ],
- "short_pending": 327,
- "short_running": 221
+ "short_pending": 346,
+ "short_running": 242
 }
