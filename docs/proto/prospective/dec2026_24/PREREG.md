@@ -348,3 +348,17 @@ Operations note 35 (24 Dec 03:52Z; before any rain; no rule or list change, no f
   Quinsigamond Avenue is credited to list (d); the 14-15 Dec result is unchanged when the fixed scorer is rerun on it.
 - freeze24.yml backup schedule now runs all of 24 Dec and the morning of 25 Dec (was until 24 Dec 15Z), so a late readout or list (a)
   snapshot is still built.
+
+Operations note 36 (24 Dec 04:48Z; before any rain; record-keeping only, no rule or list change, no frozen file rewritten):
+- freeze/2026122400/shadow_kofn.csv (committed 04:28Z) was written from a partial ensemble: n = 3 on every row (the shadow status at
+  04:26Z had 3 of 8 members). Cause: critical24.py accepted the status as soon as the map was done, without a member count. Fixed
+  (KOFN_PARTIAL1): a full-ensemble source only (status finished_members = n_members, or the Turing copy's finished = n_members); a
+  folder whose shadow_kofn.csv has n < 8 keeps that file and gets shadow_kofn_full.csv beside it when the full ensemble is in. The
+  23 Dec 18Z file is full (n = 8; 185 likely, 510 possible) and stays the same.
+- Checks D2 (f), D3 and D4 read only an 8-member file (the Turing copy kofn_<cycle>/kofn.json where it is full, else shadow_kofn_full.csv,
+  else an n = 8 shadow_kofn.csv). If a cycle never reaches 8 members, the n used is stated. Each full file's commit time is recorded
+  against onset; if later than onset it is labelled late (its members' rain inputs still predate onset).
+- Checks of the fix, run now: selftest with 3 of 8 members writes nothing; rerunning extras changed no existing freeze file and wrote
+  nothing new while 00Z has 3 of 8 members.
+- Descriptive line beside D4: the frozen top 3 % list moved between the 23 Dec 18Z and 24 Dec 00Z runs (shared: 1,035 of 1,353; top 50
+  share 36; top 100 share 56; cut-off 20 cm then 13 cm), per the autopilot's read, to be recomputed from the freeze folders when scoring.

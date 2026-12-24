@@ -106,10 +106,15 @@ def shadow_rows(cyc):
     kp = os.path.join(TURING, f'kofn_{cyc}', 'kofn.json')
     if os.path.exists(kp):
         K = json.load(open(kp))
+        nf = sum((K.get('finished') or {}).values()); nm = K.get('n_members')
+        if not nm or nf < nm: return None, dict(waiting=f'Turing copy has {nf} of {nm} members')   # KOFN_PARTIAL1: full ensemble only
         return [[e['segment'], e.get('road') or '', e.get('town') or '', e['k'], e.get('n'), e.get('class')] for e in K['segments']], \
                dict(source=os.path.relpath(kp, ROOT), likely=K.get('likely'), possible=K.get('possible'))
     st = os.path.join(ROOT, 'docs', 'site', 'data', 'forecast_d3_status.json'); S = json.load(open(st))
     if ''.join(c for c in S.get('issued', '') if c.isdigit())[:10] != cyc or S.get('map_pending'): return None, None
+    tu = S.get('turing') or {}
+    if not tu.get('n_members') or (tu.get('finished_members') or 0) < tu['n_members']:          # KOFN_PARTIAL1 (24 Dec): full ensemble only
+        return None, dict(waiting=f"status has {tu.get('finished_members')} of {tu.get('n_members')} members")
     R = json.load(open(os.path.join(ROOT, 'docs', 'site', 'data', 'forecast_d3', 'roads.json')))
     rows = [[int(f.get('id')), f['properties'].get('n') or '', f['properties'].get('t') or '', f['properties']['k'], f['properties'].get('kn'),
              'likely' if f['properties']['k'] >= 2 else 'possible'] for f in R['features'] if (f['properties'].get('k') or 0) >= 1]
@@ -132,14 +137,19 @@ def cmd_extras(a):
     tr = _tr(); lista_snapshot(tr)
     for d in sorted(glob.glob(os.path.join(AR, 'freeze', '20*'))):
         cyc = os.path.basename(d); out = os.path.join(d, 'shadow_kofn.csv')
-        if os.path.exists(out): continue
+        if os.path.exists(out):
+            # KOFN_PARTIAL1: a file written from a partial ensemble (n < 8 on its rows) stays as it is; the full one goes beside it
+            ns = {r['n'] for r in csv.DictReader(open(out))}
+            if all(n.isdigit() and int(n) >= 8 for n in ns): continue
+            out = os.path.join(d, 'shadow_kofn_full.csv')
+            if os.path.exists(out): continue
         rows, meta = shadow_rows(cyc)
-        if rows is None: print(cyc, 'no full shadow k-of-n available yet'); continue
+        if rows is None: print(cyc, 'no full shadow k-of-n available yet', (meta or {}).get('waiting', '')); continue
         with open(out, 'w', newline='') as f:
             w = csv.writer(f); w.writerow(['segment', 'road', 'town', 'k', 'n', 'class']); [w.writerow(r) for r in rows]
         nl, npo = sum(r[3] >= 2 for r in rows), sum(r[3] == 1 for r in rows)
         meta.update(rows=len(rows), likely_rows=nl, possible_rows=npo, shortfall_likely=(meta['likely'] or 0) - nl, shortfall_possible=(meta['possible'] or 0) - npo)
-        json.dump(meta, open(os.path.join(d, 'shadow_kofn.json'), 'w'), indent=1); print(cyc, 'shadow_kofn', meta)
+        json.dump(meta, open(out[:-4] + '.json', 'w'), indent=1); print(cyc, os.path.basename(out), meta)
 
 
 def selftest():
@@ -147,6 +157,12 @@ def selftest():
     assert len(list_d(tr)) == sum(1 for _ in open(STATIC)) - 1
     A = list_a(tr); assert all(r[0].startswith('a_model_') for r in A)
     B = list_b({'Auburn'}); assert all(r[2] == 'Auburn' for r in B)
+    import tempfile
+    t = tempfile.mkdtemp(); os.makedirs(os.path.join(t, 'kofn_2099010100'))
+    json.dump(dict(n_members=8, finished=dict(b1=3), segments=[dict(segment=1, k=1, n=3, **{'class': 'possible'})]), open(os.path.join(t, 'kofn_2099010100', 'kofn.json'), 'w'))
+    global TURING; keep = TURING; TURING = t
+    r, m = shadow_rows('2099010100'); TURING = keep
+    assert r is None and 'waiting' in m, (r, m)                      # KOFN_PARTIAL1: 3 of 8 members writes nothing
     print('critical24 selftest ok:', len(A), 'a rows;', len(list_d(tr)), 'd rows;', len(gate_towns()), 'gate towns')
 
 
