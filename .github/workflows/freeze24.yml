@@ -3,6 +3,9 @@ on:
   push:
     branches: [main]
     paths: ['docs/proto/turing/top3pct_2026122*/**', 'docs/proto/turing/kofn_2026122*/**', 'docs/site/data/forecast_d3_status.json', 'docs/proto/archive/20261224_arc20261224/forecast/20*/kofn.csv']
+  workflow_run:                  # forecast.yml commits with the Actions token, which triggers no push workflow (24 Dec 06:54Z)
+    workflows: ['forecast (HRRR rain -> gate -> LISFLOOD-FP -> road closures, District 3)']
+    types: [completed]
   schedule:
     - cron: '*/20 * 24 12 *'     # backup while the readouts land (all of 24 Dec)
     - cron: '*/30 0-12 25 12 *'  # and the morning of 25 Dec
