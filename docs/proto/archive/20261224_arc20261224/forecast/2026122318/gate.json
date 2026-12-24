@@ -1,0 +1,1363 @@
+{
+ "issued": "2026-12-23T18:00Z",
+ "horizon_h": 48,
+ "valid": [
+  "2026-12-23T18:00Z",
+  "2026-12-25T18:00Z"
+ ],
+ "source": "NOAA HRRR (3 km), hourly APCP buckets",
+ "thresholds": {
+  "max6h_mm": 25.0,
+  "max24h_mm": 40.0,
+  "rule": "flood model runs when any District 3 town has a forecast 6 h maximum >= max6h_mm or a 24 h maximum >= max24h_mm (maximum over the HRRR 3 km points in the town)",
+  "basis": "docs/proto/forecast/GATE.md"
+ },
+ "trigger": true,
+ "forced": false,
+ "water_mode": false,
+ "towns_over": [
+  "Uxbridge",
+  "Douglas",
+  "Mendon",
+  "Milford",
+  "Hopkinton",
+  "Northbridge",
+  "Upton",
+  "Ashland",
+  "Framingham",
+  "Webster",
+  "Hopedale",
+  "Sudbury",
+  "Southborough",
+  "Oxford",
+  "Holliston",
+  "Sutton",
+  "Southbridge",
+  "Marlborough",
+  "Wayland",
+  "Charlton",
+  "Sturbridge",
+  "Westborough",
+  "Dudley",
+  "Blackstone",
+  "Spencer",
+  "Leicester",
+  "Franklin",
+  "Hudson",
+  "Maynard",
+  "Natick",
+  "Auburn",
+  "Grafton",
+  "Stow",
+  "Paxton",
+  "Millville",
+  "Holden",
+  "Worcester",
+  "Sherborn",
+  "Millis",
+  "East Brookfield",
+  "Bellingham",
+  "Shrewsbury",
+  "West Boylston",
+  "Littleton",
+  "Westford",
+  "Northborough",
+  "Boxborough",
+  "Brookfield",
+  "Hubbardston",
+  "Sterling",
+  "Bolton",
+  "Boylston",
+  "Gardner",
+  "Medway",
+  "Rutland",
+  "Berlin",
+  "Ashburnham",
+  "Leominster",
+  "Harvard",
+  "Groton",
+  "Oakham",
+  "Westminster",
+  "North Brookfield",
+  "Princeton",
+  "Lancaster",
+  "Clinton",
+  "Lunenburg",
+  "Shirley",
+  "Dunstable",
+  "Ashby",
+  "Pepperell",
+  "Townsend",
+  "Fitchburg"
+ ],
+ "district": {
+  "max1h_mm": 28.8,
+  "max6h_mm": 68.6,
+  "max24h_mm": 134.7,
+  "max_total_mm": 138.2,
+  "mean_total_mm": 107.1,
+  "max6h_window": [
+   "2026-12-25T01:00Z",
+   "2026-12-25T07:00Z"
+  ],
+  "max6h_lonlat": [
+   -71.653,
+   42.016
+  ]
+ },
+ "boxes": [
+  {
+   "id": "b1",
+   "box": [
+    177000,
+    856000,
+    197000,
+    876000
+   ],
+   "center_lonlat": [
+    -71.653,
+    42.016
+   ],
+   "max6h_mm": 68.6,
+   "max24h_mm": 134.7,
+   "max6h_window": [
+    "2026-12-25T01:00Z",
+    "2026-12-25T07:00Z"
+   ],
+   "towns": [
+    "Blackstone",
+    "Douglas",
+    "Mendon",
+    "Millville",
+    "Northbridge",
+    "Sutton",
+    "Uxbridge"
+   ],
+   "member": "2026-12-23T18Z"
+  },
+  {
+   "id": "b2",
+   "box": [
+    151000,
+    860000,
+    171000,
+    880000
+   ],
+   "center_lonlat": [
+    -71.966,
+    42.083
+   ],
+   "max6h_mm": 53.0,
+   "max24h_mm": 133.7,
+   "max6h_window": [
+    "2026-12-24T23:00Z",
+    "2026-12-25T05:00Z"
+   ],
+   "towns": [
+    "Charlton",
+    "Dudley",
+    "Oxford",
+    "Southbridge",
+    "Sturbridge",
+    "Webster"
+   ],
+   "member": "2026-12-23T18Z"
+  },
+  {
+   "id": "b3",
+   "box": [
+    186000,
+    856000,
+    206000,
+    876000
+   ],
+   "center_lonlat": [
+    -71.414,
+    42.049
+   ],
+   "max6h_mm": 68.6,
+   "max24h_mm": 134.7,
+   "max6h_window": [
+    "2026-12-25T04:00Z",
+    "2026-12-25T10:00Z"
+   ],
+   "towns": [
+    "Bellingham",
+    "Blackstone",
+    "Franklin",
+    "Hopedale",
+    "Mendon",
+    "Milford",
+    "Millville",
+    "Northbridge",
+    "Uxbridge"
+   ],
+   "member": "2026-12-23T18Z"
+  },
+  {
+   "id": "b4",
+   "box": [
+    186000,
+    872000,
+    206000,
+    892000
+   ],
+   "center_lonlat": [
+    -71.547,
+    42.19
+   ],
+   "max6h_mm": 63.4,
+   "max24h_mm": 129.7,
+   "max6h_window": [
+    "2026-12-25T01:00Z",
+    "2026-12-25T07:00Z"
+   ],
+   "towns": [
+    "Ashland",
+    "Bellingham",
+    "Framingham",
+    "Franklin",
+    "Grafton",
+    "Holliston",
+    "Hopedale",
+    "Hopkinton",
+    "Medway",
+    "Mendon",
+    "Milford",
+    "Northbridge",
+    "Shrewsbury",
+    "Upton",
+    "Westborough"
+   ],
+   "member": "2026-12-23T18Z"
+  }
+ ],
+ "towns": [
+  {
+   "town": "Uxbridge",
+   "max1h_mm": 28.8,
+   "max6h_mm": 68.6,
+   "max6h_window": [
+    "2026-12-25T01:00Z",
+    "2026-12-25T07:00Z"
+   ],
+   "max24h_mm": 134.7,
+   "total_mm": 137.1,
+   "mean_total_mm": 128.2
+  },
+  {
+   "town": "Douglas",
+   "max1h_mm": 26.4,
+   "max6h_mm": 66.7,
+   "max6h_window": [
+    "2026-12-25T01:00Z",
+    "2026-12-25T07:00Z"
+   ],
+   "max24h_mm": 131.8,
+   "total_mm": 134.6,
+   "mean_total_mm": 121.8
+  },
+  {
+   "town": "Mendon",
+   "max1h_mm": 23.6,
+   "max6h_mm": 63.4,
+   "max6h_window": [
+    "2026-12-25T01:00Z",
+    "2026-12-25T07:00Z"
+   ],
+   "max24h_mm": 129.7,
+   "total_mm": 131.3,
+   "mean_total_mm": 122.0
+  },
+  {
+   "town": "Milford",
+   "max1h_mm": 22.2,
+   "max6h_mm": 61.8,
+   "max6h_window": [
+    "2026-12-25T01:00Z",
+    "2026-12-25T07:00Z"
+   ],
+   "max24h_mm": 126.0,
+   "total_mm": 127.6,
+   "mean_total_mm": 119.5
+  },
+  {
+   "town": "Hopkinton",
+   "max1h_mm": 21.0,
+   "max6h_mm": 60.6,
+   "max6h_window": [
+    "2026-12-25T01:00Z",
+    "2026-12-25T07:00Z"
+   ],
+   "max24h_mm": 124.2,
+   "total_mm": 125.6,
+   "mean_total_mm": 120.8
+  },
+  {
+   "town": "Northbridge",
+   "max1h_mm": 23.1,
+   "max6h_mm": 60.4,
+   "max6h_window": [
+    "2026-12-25T01:00Z",
+    "2026-12-25T07:00Z"
+   ],
+   "max24h_mm": 120.7,
+   "total_mm": 122.5,
+   "mean_total_mm": 111.2
+  },
+  {
+   "town": "Upton",
+   "max1h_mm": 21.8,
+   "max6h_mm": 58.9,
+   "max6h_window": [
+    "2026-12-25T01:00Z",
+    "2026-12-25T07:00Z"
+   ],
+   "max24h_mm": 119.8,
+   "total_mm": 121.8,
+   "mean_total_mm": 115.5
+  },
+  {
+   "town": "Ashland",
+   "max1h_mm": 18.4,
+   "max6h_mm": 57.9,
+   "max6h_window": [
+    "2026-12-25T02:00Z",
+    "2026-12-25T08:00Z"
+   ],
+   "max24h_mm": 118.5,
+   "total_mm": 119.2,
+   "mean_total_mm": 116.4
+  },
+  {
+   "town": "Framingham",
+   "max1h_mm": 18.3,
+   "max6h_mm": 56.9,
+   "max6h_window": [
+    "2026-12-25T02:00Z",
+    "2026-12-25T08:00Z"
+   ],
+   "max24h_mm": 116.2,
+   "total_mm": 116.9,
+   "mean_total_mm": 110.7
+  },
+  {
+   "town": "Webster",
+   "max1h_mm": 16.7,
+   "max6h_mm": 55.4,
+   "max6h_window": [
+    "2026-12-25T01:00Z",
+    "2026-12-25T07:00Z"
+   ],
+   "max24h_mm": 132.4,
+   "total_mm": 135.1,
+   "mean_total_mm": 132.7
+  },
+  {
+   "town": "Hopedale",
+   "max1h_mm": 16.4,
+   "max6h_mm": 55.2,
+   "max6h_window": [
+    "2026-12-25T01:00Z",
+    "2026-12-25T07:00Z"
+   ],
+   "max24h_mm": 121.5,
+   "total_mm": 123.2,
+   "mean_total_mm": 123.2
+  },
+  {
+   "town": "Sudbury",
+   "max1h_mm": 16.6,
+   "max6h_mm": 53.7,
+   "max6h_window": [
+    "2026-12-25T02:00Z",
+    "2026-12-25T08:00Z"
+   ],
+   "max24h_mm": 109.0,
+   "total_mm": 109.6,
+   "mean_total_mm": 106.2
+  },
+  {
+   "town": "Southborough",
+   "max1h_mm": 15.9,
+   "max6h_mm": 53.2,
+   "max6h_window": [
+    "2026-12-25T02:00Z",
+    "2026-12-25T08:00Z"
+   ],
+   "max24h_mm": 113.7,
+   "total_mm": 114.5,
+   "mean_total_mm": 109.9
+  },
+  {
+   "town": "Oxford",
+   "max1h_mm": 15.8,
+   "max6h_mm": 52.6,
+   "max6h_window": [
+    "2026-12-25T01:00Z",
+    "2026-12-25T07:00Z"
+   ],
+   "max24h_mm": 131.3,
+   "total_mm": 134.2,
+   "mean_total_mm": 128.0
+  },
+  {
+   "town": "Holliston",
+   "max1h_mm": 18.0,
+   "max6h_mm": 51.8,
+   "max6h_window": [
+    "2026-12-25T02:00Z",
+    "2026-12-25T08:00Z"
+   ],
+   "max24h_mm": 112.6,
+   "total_mm": 113.4,
+   "mean_total_mm": 107.6
+  },
+  {
+   "town": "Sutton",
+   "max1h_mm": 16.8,
+   "max6h_mm": 51.6,
+   "max6h_window": [
+    "2026-12-25T01:00Z",
+    "2026-12-25T07:00Z"
+   ],
+   "max24h_mm": 124.3,
+   "total_mm": 127.2,
+   "mean_total_mm": 115.6
+  },
+  {
+   "town": "Southbridge",
+   "max1h_mm": 15.8,
+   "max6h_mm": 51.1,
+   "max6h_window": [
+    "2026-12-24T23:00Z",
+    "2026-12-25T05:00Z"
+   ],
+   "max24h_mm": 132.5,
+   "total_mm": 137.4,
+   "mean_total_mm": 133.1
+  },
+  {
+   "town": "Marlborough",
+   "max1h_mm": 15.2,
+   "max6h_mm": 50.7,
+   "max6h_window": [
+    "2026-12-25T02:00Z",
+    "2026-12-25T08:00Z"
+   ],
+   "max24h_mm": 109.9,
+   "total_mm": 110.6,
+   "mean_total_mm": 105.8
+  },
+  {
+   "town": "Wayland",
+   "max1h_mm": 16.6,
+   "max6h_mm": 50.7,
+   "max6h_window": [
+    "2026-12-25T02:00Z",
+    "2026-12-25T08:00Z"
+   ],
+   "max24h_mm": 106.4,
+   "total_mm": 106.9,
+   "mean_total_mm": 104.3
+  },
+  {
+   "town": "Charlton",
+   "max1h_mm": 15.4,
+   "max6h_mm": 50.3,
+   "max6h_window": [
+    "2026-12-24T23:00Z",
+    "2026-12-25T05:00Z"
+   ],
+   "max24h_mm": 133.7,
+   "total_mm": 138.2,
+   "mean_total_mm": 131.4
+  },
+  {
+   "town": "Sturbridge",
+   "max1h_mm": 12.3,
+   "max6h_mm": 49.7,
+   "max6h_window": [
+    "2026-12-25T00:00Z",
+    "2026-12-25T06:00Z"
+   ],
+   "max24h_mm": 129.7,
+   "total_mm": 135.5,
+   "mean_total_mm": 128.7
+  },
+  {
+   "town": "Westborough",
+   "max1h_mm": 17.2,
+   "max6h_mm": 49.6,
+   "max6h_window": [
+    "2026-12-25T02:00Z",
+    "2026-12-25T08:00Z"
+   ],
+   "max24h_mm": 109.9,
+   "total_mm": 110.9,
+   "mean_total_mm": 107.7
+  },
+  {
+   "town": "Dudley",
+   "max1h_mm": 15.7,
+   "max6h_mm": 49.3,
+   "max6h_window": [
+    "2026-12-24T23:00Z",
+    "2026-12-25T05:00Z"
+   ],
+   "max24h_mm": 132.0,
+   "total_mm": 135.7,
+   "mean_total_mm": 134.6
+  },
+  {
+   "town": "Blackstone",
+   "max1h_mm": 12.5,
+   "max6h_mm": 47.7,
+   "max6h_window": [
+    "2026-12-25T01:00Z",
+    "2026-12-25T07:00Z"
+   ],
+   "max24h_mm": 116.2,
+   "total_mm": 117.9,
+   "mean_total_mm": 113.7
+  },
+  {
+   "town": "Spencer",
+   "max1h_mm": 13.0,
+   "max6h_mm": 47.6,
+   "max6h_window": [
+    "2026-12-25T00:00Z",
+    "2026-12-25T06:00Z"
+   ],
+   "max24h_mm": 125.7,
+   "total_mm": 129.8,
+   "mean_total_mm": 118.0
+  },
+  {
+   "town": "Leicester",
+   "max1h_mm": 13.2,
+   "max6h_mm": 47.4,
+   "max6h_window": [
+    "2026-12-25T00:00Z",
+    "2026-12-25T06:00Z"
+   ],
+   "max24h_mm": 121.2,
+   "total_mm": 124.8,
+   "mean_total_mm": 121.0
+  },
+  {
+   "town": "Franklin",
+   "max1h_mm": 11.1,
+   "max6h_mm": 47.0,
+   "max6h_window": [
+    "2026-12-25T04:00Z",
+    "2026-12-25T10:00Z"
+   ],
+   "max24h_mm": 129.1,
+   "total_mm": 130.6,
+   "mean_total_mm": 121.1
+  },
+  {
+   "town": "Hudson",
+   "max1h_mm": 14.7,
+   "max6h_mm": 46.5,
+   "max6h_window": [
+    "2026-12-25T02:00Z",
+    "2026-12-25T08:00Z"
+   ],
+   "max24h_mm": 104.0,
+   "total_mm": 104.7,
+   "mean_total_mm": 102.1
+  },
+  {
+   "town": "Maynard",
+   "max1h_mm": 13.2,
+   "max6h_mm": 46.2,
+   "max6h_window": [
+    "2026-12-25T02:00Z",
+    "2026-12-25T08:00Z"
+   ],
+   "max24h_mm": 99.7,
+   "total_mm": 100.2,
+   "mean_total_mm": 100.2
+  },
+  {
+   "town": "Natick",
+   "max1h_mm": 14.8,
+   "max6h_mm": 45.9,
+   "max6h_window": [
+    "2026-12-25T04:00Z",
+    "2026-12-25T10:00Z"
+   ],
+   "max24h_mm": 103.0,
+   "total_mm": 103.6,
+   "mean_total_mm": 97.2
+  },
+  {
+   "town": "Auburn",
+   "max1h_mm": 12.9,
+   "max6h_mm": 45.6,
+   "max6h_window": [
+    "2026-12-25T00:00Z",
+    "2026-12-25T06:00Z"
+   ],
+   "max24h_mm": 117.0,
+   "total_mm": 120.1,
+   "mean_total_mm": 115.2
+  },
+  {
+   "town": "Grafton",
+   "max1h_mm": 15.9,
+   "max6h_mm": 45.3,
+   "max6h_window": [
+    "2026-12-25T01:00Z",
+    "2026-12-25T07:00Z"
+   ],
+   "max24h_mm": 105.7,
+   "total_mm": 107.0,
+   "mean_total_mm": 106.0
+  },
+  {
+   "town": "Stow",
+   "max1h_mm": 13.9,
+   "max6h_mm": 45.3,
+   "max6h_window": [
+    "2026-12-25T02:00Z",
+    "2026-12-25T08:00Z"
+   ],
+   "max24h_mm": 100.5,
+   "total_mm": 101.2,
+   "mean_total_mm": 98.5
+  },
+  {
+   "town": "Paxton",
+   "max1h_mm": 11.7,
+   "max6h_mm": 45.2,
+   "max6h_window": [
+    "2026-12-25T00:00Z",
+    "2026-12-25T06:00Z"
+   ],
+   "max24h_mm": 116.3,
+   "total_mm": 120.4,
+   "mean_total_mm": 116.9
+  },
+  {
+   "town": "Millville",
+   "max1h_mm": 11.1,
+   "max6h_mm": 44.6,
+   "max6h_window": [
+    "2026-12-25T01:00Z",
+    "2026-12-25T07:00Z"
+   ],
+   "max24h_mm": 112.9,
+   "total_mm": 114.8,
+   "mean_total_mm": 114.8
+  },
+  {
+   "town": "Holden",
+   "max1h_mm": 12.3,
+   "max6h_mm": 44.5,
+   "max6h_window": [
+    "2026-12-25T00:00Z",
+    "2026-12-25T06:00Z"
+   ],
+   "max24h_mm": 112.7,
+   "total_mm": 116.2,
+   "mean_total_mm": 108.7
+  },
+  {
+   "town": "Worcester",
+   "max1h_mm": 12.3,
+   "max6h_mm": 43.9,
+   "max6h_window": [
+    "2026-12-25T00:00Z",
+    "2026-12-25T06:00Z"
+   ],
+   "max24h_mm": 109.4,
+   "total_mm": 112.3,
+   "mean_total_mm": 106.5
+  },
+  {
+   "town": "Sherborn",
+   "max1h_mm": 12.5,
+   "max6h_mm": 43.6,
+   "max6h_window": [
+    "2026-12-25T04:00Z",
+    "2026-12-25T10:00Z"
+   ],
+   "max24h_mm": 103.6,
+   "total_mm": 104.4,
+   "mean_total_mm": 98.9
+  },
+  {
+   "town": "Millis",
+   "max1h_mm": 9.9,
+   "max6h_mm": 43.4,
+   "max6h_window": [
+    "2026-12-25T04:00Z",
+    "2026-12-25T10:00Z"
+   ],
+   "max24h_mm": 112.2,
+   "total_mm": 113.2,
+   "mean_total_mm": 106.9
+  },
+  {
+   "town": "East Brookfield",
+   "max1h_mm": 10.0,
+   "max6h_mm": 43.3,
+   "max6h_window": [
+    "2026-12-25T00:00Z",
+    "2026-12-25T06:00Z"
+   ],
+   "max24h_mm": 119.0,
+   "total_mm": 123.5,
+   "mean_total_mm": 119.6
+  },
+  {
+   "town": "Bellingham",
+   "max1h_mm": 10.8,
+   "max6h_mm": 42.8,
+   "max6h_window": [
+    "2026-12-25T04:00Z",
+    "2026-12-25T10:00Z"
+   ],
+   "max24h_mm": 124.3,
+   "total_mm": 126.0,
+   "mean_total_mm": 114.0
+  },
+  {
+   "town": "Shrewsbury",
+   "max1h_mm": 13.5,
+   "max6h_mm": 42.4,
+   "max6h_window": [
+    "2026-12-25T01:00Z",
+    "2026-12-25T07:00Z"
+   ],
+   "max24h_mm": 104.6,
+   "total_mm": 105.8,
+   "mean_total_mm": 103.3
+  },
+  {
+   "town": "West Boylston",
+   "max1h_mm": 11.9,
+   "max6h_mm": 41.6,
+   "max6h_window": [
+    "2026-12-25T00:00Z",
+    "2026-12-25T06:00Z"
+   ],
+   "max24h_mm": 104.9,
+   "total_mm": 107.7,
+   "mean_total_mm": 105.3
+  },
+  {
+   "town": "Littleton",
+   "max1h_mm": 11.2,
+   "max6h_mm": 41.5,
+   "max6h_window": [
+    "2026-12-25T02:00Z",
+    "2026-12-25T08:00Z"
+   ],
+   "max24h_mm": 95.3,
+   "total_mm": 95.8,
+   "mean_total_mm": 94.1
+  },
+  {
+   "town": "Westford",
+   "max1h_mm": 11.0,
+   "max6h_mm": 41.3,
+   "max6h_window": [
+    "2026-12-25T02:00Z",
+    "2026-12-25T08:00Z"
+   ],
+   "max24h_mm": 94.0,
+   "total_mm": 94.4,
+   "mean_total_mm": 92.2
+  },
+  {
+   "town": "Northborough",
+   "max1h_mm": 13.3,
+   "max6h_mm": 41.0,
+   "max6h_window": [
+    "2026-12-25T01:00Z",
+    "2026-12-25T07:00Z"
+   ],
+   "max24h_mm": 101.4,
+   "total_mm": 102.5,
+   "mean_total_mm": 100.1
+  },
+  {
+   "town": "Boxborough",
+   "max1h_mm": 11.9,
+   "max6h_mm": 40.0,
+   "max6h_window": [
+    "2026-12-25T01:00Z",
+    "2026-12-25T07:00Z"
+   ],
+   "max24h_mm": 94.6,
+   "total_mm": 95.3,
+   "mean_total_mm": 95.2
+  },
+  {
+   "town": "Brookfield",
+   "max1h_mm": 8.7,
+   "max6h_mm": 40.0,
+   "max6h_window": [
+    "2026-12-24T23:00Z",
+    "2026-12-25T05:00Z"
+   ],
+   "max24h_mm": 116.7,
+   "total_mm": 122.0,
+   "mean_total_mm": 118.2
+  },
+  {
+   "town": "Hubbardston",
+   "max1h_mm": 15.4,
+   "max6h_mm": 40.0,
+   "max6h_window": [
+    "2026-12-25T00:00Z",
+    "2026-12-25T06:00Z"
+   ],
+   "max24h_mm": 100.0,
+   "total_mm": 104.2,
+   "mean_total_mm": 97.3
+  },
+  {
+   "town": "Sterling",
+   "max1h_mm": 11.7,
+   "max6h_mm": 40.0,
+   "max6h_window": [
+    "2026-12-25T00:00Z",
+    "2026-12-25T06:00Z"
+   ],
+   "max24h_mm": 101.2,
+   "total_mm": 103.8,
+   "mean_total_mm": 99.8
+  },
+  {
+   "town": "Bolton",
+   "max1h_mm": 12.5,
+   "max6h_mm": 39.8,
+   "max6h_window": [
+    "2026-12-25T01:00Z",
+    "2026-12-25T07:00Z"
+   ],
+   "max24h_mm": 96.8,
+   "total_mm": 97.6,
+   "mean_total_mm": 96.1
+  },
+  {
+   "town": "Boylston",
+   "max1h_mm": 10.6,
+   "max6h_mm": 39.0,
+   "max6h_window": [
+    "2026-12-25T00:00Z",
+    "2026-12-25T06:00Z"
+   ],
+   "max24h_mm": 99.5,
+   "total_mm": 101.0,
+   "mean_total_mm": 99.4
+  },
+  {
+   "town": "Gardner",
+   "max1h_mm": 15.1,
+   "max6h_mm": 39.0,
+   "max6h_window": [
+    "2026-12-25T00:00Z",
+    "2026-12-25T06:00Z"
+   ],
+   "max24h_mm": 104.0,
+   "total_mm": 108.6,
+   "mean_total_mm": 102.1
+  },
+  {
+   "town": "Medway",
+   "max1h_mm": 9.3,
+   "max6h_mm": 39.0,
+   "max6h_window": [
+    "2026-12-25T04:00Z",
+    "2026-12-25T10:00Z"
+   ],
+   "max24h_mm": 102.9,
+   "total_mm": 103.9,
+   "mean_total_mm": 102.5
+  },
+  {
+   "town": "Rutland",
+   "max1h_mm": 8.3,
+   "max6h_mm": 38.5,
+   "max6h_window": [
+    "2026-12-25T00:00Z",
+    "2026-12-25T06:00Z"
+   ],
+   "max24h_mm": 102.1,
+   "total_mm": 106.1,
+   "mean_total_mm": 101.9
+  },
+  {
+   "town": "Berlin",
+   "max1h_mm": 12.4,
+   "max6h_mm": 38.2,
+   "max6h_window": [
+    "2026-12-25T01:00Z",
+    "2026-12-25T07:00Z"
+   ],
+   "max24h_mm": 96.2,
+   "total_mm": 97.3,
+   "mean_total_mm": 96.0
+  },
+  {
+   "town": "Ashburnham",
+   "max1h_mm": 13.4,
+   "max6h_mm": 38.1,
+   "max6h_window": [
+    "2026-12-25T00:00Z",
+    "2026-12-25T06:00Z"
+   ],
+   "max24h_mm": 101.7,
+   "total_mm": 107.0,
+   "mean_total_mm": 102.3
+  },
+  {
+   "town": "Leominster",
+   "max1h_mm": 11.1,
+   "max6h_mm": 37.9,
+   "max6h_window": [
+    "2026-12-25T00:00Z",
+    "2026-12-25T06:00Z"
+   ],
+   "max24h_mm": 98.1,
+   "total_mm": 100.2,
+   "mean_total_mm": 94.5
+  },
+  {
+   "town": "Harvard",
+   "max1h_mm": 11.3,
+   "max6h_mm": 37.6,
+   "max6h_window": [
+    "2026-12-25T01:00Z",
+    "2026-12-25T07:00Z"
+   ],
+   "max24h_mm": 95.9,
+   "total_mm": 96.8,
+   "mean_total_mm": 95.4
+  },
+  {
+   "town": "Groton",
+   "max1h_mm": 10.3,
+   "max6h_mm": 37.4,
+   "max6h_window": [
+    "2026-12-25T01:00Z",
+    "2026-12-25T07:00Z"
+   ],
+   "max24h_mm": 91.3,
+   "total_mm": 91.9,
+   "mean_total_mm": 88.3
+  },
+  {
+   "town": "Oakham",
+   "max1h_mm": 8.4,
+   "max6h_mm": 37.1,
+   "max6h_window": [
+    "2026-12-25T00:00Z",
+    "2026-12-25T06:00Z"
+   ],
+   "max24h_mm": 103.1,
+   "total_mm": 107.0,
+   "mean_total_mm": 103.0
+  },
+  {
+   "town": "Westminster",
+   "max1h_mm": 10.6,
+   "max6h_mm": 37.1,
+   "max6h_window": [
+    "2026-12-25T00:00Z",
+    "2026-12-25T06:00Z"
+   ],
+   "max24h_mm": 99.3,
+   "total_mm": 104.6,
+   "mean_total_mm": 96.9
+  },
+  {
+   "town": "North Brookfield",
+   "max1h_mm": 8.4,
+   "max6h_mm": 36.9,
+   "max6h_window": [
+    "2026-12-25T00:00Z",
+    "2026-12-25T06:00Z"
+   ],
+   "max24h_mm": 106.4,
+   "total_mm": 110.8,
+   "mean_total_mm": 107.6
+  },
+  {
+   "town": "Princeton",
+   "max1h_mm": 9.3,
+   "max6h_mm": 36.9,
+   "max6h_window": [
+    "2026-12-25T00:00Z",
+    "2026-12-25T06:00Z"
+   ],
+   "max24h_mm": 98.1,
+   "total_mm": 102.9,
+   "mean_total_mm": 97.4
+  },
+  {
+   "town": "Lancaster",
+   "max1h_mm": 10.2,
+   "max6h_mm": 36.8,
+   "max6h_window": [
+    "2026-12-25T00:00Z",
+    "2026-12-25T06:00Z"
+   ],
+   "max24h_mm": 93.7,
+   "total_mm": 95.2,
+   "mean_total_mm": 93.6
+  },
+  {
+   "town": "Clinton",
+   "max1h_mm": 8.7,
+   "max6h_mm": 36.2,
+   "max6h_window": [
+    "2026-12-25T00:00Z",
+    "2026-12-25T06:00Z"
+   ],
+   "max24h_mm": 93.1,
+   "total_mm": 94.5,
+   "mean_total_mm": 94.5
+  },
+  {
+   "town": "Lunenburg",
+   "max1h_mm": 10.4,
+   "max6h_mm": 35.3,
+   "max6h_window": [
+    "2026-12-25T00:00Z",
+    "2026-12-25T06:00Z"
+   ],
+   "max24h_mm": 92.0,
+   "total_mm": 93.4,
+   "mean_total_mm": 90.5
+  },
+  {
+   "town": "Shirley",
+   "max1h_mm": 9.6,
+   "max6h_mm": 35.0,
+   "max6h_window": [
+    "2026-12-25T00:00Z",
+    "2026-12-25T06:00Z"
+   ],
+   "max24h_mm": 92.1,
+   "total_mm": 93.4,
+   "mean_total_mm": 91.1
+  },
+  {
+   "town": "Dunstable",
+   "max1h_mm": 9.1,
+   "max6h_mm": 34.7,
+   "max6h_window": [
+    "2026-12-25T01:00Z",
+    "2026-12-25T07:00Z"
+   ],
+   "max24h_mm": 85.0,
+   "total_mm": 85.5,
+   "mean_total_mm": 83.5
+  },
+  {
+   "town": "Ashby",
+   "max1h_mm": 10.8,
+   "max6h_mm": 33.7,
+   "max6h_window": [
+    "2026-12-25T00:00Z",
+    "2026-12-25T06:00Z"
+   ],
+   "max24h_mm": 96.8,
+   "total_mm": 102.8,
+   "mean_total_mm": 98.1
+  },
+  {
+   "town": "Pepperell",
+   "max1h_mm": 8.9,
+   "max6h_mm": 33.4,
+   "max6h_window": [
+    "2026-12-25T01:00Z",
+    "2026-12-25T07:00Z"
+   ],
+   "max24h_mm": 86.7,
+   "total_mm": 87.7,
+   "mean_total_mm": 84.5
+  },
+  {
+   "town": "Townsend",
+   "max1h_mm": 9.6,
+   "max6h_mm": 32.6,
+   "max6h_window": [
+    "2026-12-25T00:00Z",
+    "2026-12-25T06:00Z"
+   ],
+   "max24h_mm": 90.1,
+   "total_mm": 92.1,
+   "mean_total_mm": 89.5
+  },
+  {
+   "town": "Fitchburg",
+   "max1h_mm": 9.8,
+   "max6h_mm": 31.9,
+   "max6h_window": [
+    "2026-12-24T21:00Z",
+    "2026-12-25T03:00Z"
+   ],
+   "max24h_mm": 91.4,
+   "total_mm": 94.7,
+   "mean_total_mm": 90.9
+  }
+ ],
+ "hourly": {
+  "t0": "2026-12-23T18:00Z",
+  "mean_mm": [
+   0.0,
+   0.02,
+   0.03,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.01,
+   0.01,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.02,
+   0.16,
+   0.4,
+   0.32,
+   0.37,
+   1.04,
+   1.92,
+   4.79,
+   4.89,
+   4.45,
+   4.37,
+   5.16,
+   3.81,
+   2.67,
+   4.31,
+   4.07,
+   3.09,
+   5.78,
+   8.2,
+   8.05,
+   7.8,
+   7.05,
+   3.92,
+   2.79,
+   3.46,
+   5.33,
+   3.35,
+   2.2,
+   1.86,
+   1.21,
+   0.1,
+   0.0,
+   0.01,
+   0.12
+  ],
+  "max_mm": [
+   0.0,
+   0.3,
+   0.1,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.1,
+   0.1,
+   0.0,
+   0.1,
+   0.0,
+   0.0,
+   0.3,
+   0.9,
+   1.6,
+   1.0,
+   1.4,
+   3.4,
+   4.6,
+   10.4,
+   11.1,
+   6.7,
+   6.9,
+   8.3,
+   8.5,
+   5.7,
+   8.6,
+   7.6,
+   6.0,
+   15.4,
+   16.7,
+   28.8,
+   18.8,
+   10.6,
+   10.0,
+   8.9,
+   8.0,
+   8.5,
+   5.6,
+   3.0,
+   2.6,
+   1.7,
+   0.3,
+   0.0,
+   0.2,
+   0.8
+  ]
+ },
+ "missing_hours": [],
+ "fetch_s": 3,
+ "boxes_issue": [
+  {
+   "id": "b1",
+   "box": [
+    177000,
+    856000,
+    197000,
+    876000
+   ],
+   "center_lonlat": [
+    -71.653,
+    42.016
+   ],
+   "max6h_mm": 68.6,
+   "max24h_mm": 134.7,
+   "max6h_window": [
+    "2026-12-25T01:00Z",
+    "2026-12-25T07:00Z"
+   ],
+   "towns": [
+    "Blackstone",
+    "Douglas",
+    "Mendon",
+    "Millville",
+    "Northbridge",
+    "Sutton",
+    "Uxbridge"
+   ]
+  },
+  {
+   "id": "b2",
+   "box": [
+    151000,
+    860000,
+    171000,
+    880000
+   ],
+   "center_lonlat": [
+    -71.966,
+    42.083
+   ],
+   "max6h_mm": 53.0,
+   "max24h_mm": 133.7,
+   "max6h_window": [
+    "2026-12-24T23:00Z",
+    "2026-12-25T05:00Z"
+   ],
+   "towns": [
+    "Charlton",
+    "Dudley",
+    "Oxford",
+    "Southbridge",
+    "Sturbridge",
+    "Webster"
+   ]
+  },
+  {
+   "id": "b3",
+   "box": [
+    186000,
+    856000,
+    206000,
+    876000
+   ],
+   "center_lonlat": [
+    -71.414,
+    42.049
+   ],
+   "max6h_mm": 68.6,
+   "max24h_mm": 134.7,
+   "max6h_window": [
+    "2026-12-25T04:00Z",
+    "2026-12-25T10:00Z"
+   ],
+   "towns": [
+    "Bellingham",
+    "Blackstone",
+    "Franklin",
+    "Hopedale",
+    "Mendon",
+    "Milford",
+    "Millville",
+    "Northbridge",
+    "Uxbridge"
+   ]
+  },
+  {
+   "id": "b4",
+   "box": [
+    186000,
+    872000,
+    206000,
+    892000
+   ],
+   "center_lonlat": [
+    -71.547,
+    42.19
+   ],
+   "max6h_mm": 63.4,
+   "max24h_mm": 129.7,
+   "max6h_window": [
+    "2026-12-25T01:00Z",
+    "2026-12-25T07:00Z"
+   ],
+   "towns": [
+    "Ashland",
+    "Bellingham",
+    "Framingham",
+    "Franklin",
+    "Grafton",
+    "Holliston",
+    "Hopedale",
+    "Hopkinton",
+    "Medway",
+    "Mendon",
+    "Milford",
+    "Northbridge",
+    "Shrewsbury",
+    "Upton",
+    "Westborough"
+   ]
+  }
+ ],
+ "ensemble": {
+  "members": [
+   "2026-12-23T18Z",
+   "2026-12-23T12Z",
+   "2026-12-23T06Z",
+   "2026-12-23T00Z",
+   "2026-12-23T17Z",
+   "2026-12-23T16Z",
+   "2026-12-23T15Z",
+   "2026-12-23T14Z"
+  ],
+  "rule": "likely closed: >= 2 of the 8 members; possible: 1 of 8",
+  "basis": "docs/proto/forecast/ENSEMBLE.md"
+ },
+ "band": {
+  "runs": [
+   "wet: ARC III",
+   "dry: ARC I"
+  ],
+  "member": "2026-12-23T18Z",
+  "basis": "docs/proto/forecast/BAND_RESULT.md"
+ }
+}

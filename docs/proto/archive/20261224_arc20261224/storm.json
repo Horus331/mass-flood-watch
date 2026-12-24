@@ -4,7 +4,7 @@
  "created": "2026-12-23T06:59Z",
  "evidence": {
   "start": "2026-12-24T16:00Z",
-  "end": "2026-12-25T06:00Z"
+  "end": "2026-12-25T10:00Z"
  },
  "cycles": [
   {
@@ -126,6 +126,66 @@
    ],
    "n_members": 8,
    "dir": "forecast/2026122306"
+  },
+  {
+   "cycle": "2026-12-23T18:00Z",
+   "gate": true,
+   "forced": false,
+   "towns_over": [
+    "Uxbridge",
+    "Douglas",
+    "Mendon",
+    "Milford",
+    "Hopkinton",
+    "Northbridge",
+    "Upton",
+    "Ashland",
+    "Framingham",
+    "Webster",
+    "Hopedale",
+    "Sudbury",
+    "Southborough",
+    "Oxford",
+    "Holliston",
+    "Sutton",
+    "Southbridge",
+    "Marlborough",
+    "Wayland",
+    "Charlton"
+   ],
+   "alerts": [],
+   "reports": [],
+   "state": "run",
+   "likely_closed": 37,
+   "possible": 154,
+   "forecast_boxes": [
+    [
+     177000,
+     856000,
+     197000,
+     876000
+    ],
+    [
+     151000,
+     860000,
+     171000,
+     880000
+    ],
+    [
+     186000,
+     856000,
+     206000,
+     876000
+    ],
+    [
+     186000,
+     872000,
+     206000,
+     892000
+    ]
+   ],
+   "n_members": 8,
+   "dir": "forecast/2026122318"
   }
  ],
  "boxes": [
@@ -244,6 +304,52 @@
     "Westminster"
    ],
    "id": "b6"
+  },
+  {
+   "box": [
+    177000,
+    856000,
+    197000,
+    876000
+   ],
+   "source": "gate 2026-12-23T18Z",
+   "towns": [
+    "Blackstone",
+    "Douglas",
+    "Mendon",
+    "Millville",
+    "Northbridge",
+    "Sutton",
+    "Uxbridge"
+   ],
+   "id": "b7"
+  },
+  {
+   "box": [
+    186000,
+    872000,
+    206000,
+    892000
+   ],
+   "source": "gate 2026-12-23T18Z",
+   "towns": [
+    "Ashland",
+    "Bellingham",
+    "Framingham",
+    "Franklin",
+    "Grafton",
+    "Holliston",
+    "Hopedale",
+    "Hopkinton",
+    "Medway",
+    "Mendon",
+    "Milford",
+    "Northbridge",
+    "Shrewsbury",
+    "Upton",
+    "Westborough"
+   ],
+   "id": "b8"
   }
  ],
  "radar": {
@@ -260,7 +366,7 @@
  "verify": null,
  "window": {
   "t0": "2026-12-24T10:00Z",
-  "hours": 32
+  "hours": 36
  },
- "updated": "2026-12-23T13:09Z"
+ "updated": "2026-12-24T02:08Z"
 }
