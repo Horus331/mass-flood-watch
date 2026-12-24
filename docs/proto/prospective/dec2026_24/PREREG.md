@@ -578,3 +578,22 @@ Operations note 52 (24 Dec 22:50Z; before any flood report is read; descriptive,
   Millbury 310 to 932 cfs and Leominster 319 to 680 cfs in the 3 h to 21Z with about 25-27 mm down. Reading fixed now: modelled under half
   of observed at both = early runoff missing; 0.5-2 times at both = early volume fine, stay on RANK1; mixed = no conclusion. First check that
   modelled flow can be taken at these gauges and that upstream ponds or diversions do not explain the rise. Diagnostic only; adopts nothing.
+
+Operations note 53 (24 Dec 23:51Z; before any flood report is read and before any D10 output exists; descriptive, no rule or list change):
+- D9, town mask, autopilot read: MultiSensor 24 h Pass1 valid 23Z mean 30.3 mm, p99 50.4, max 61.0 (the Franklin cell of Op note 47);
+  Webster 50, Douglas 48, Franklin 44, Worcester 32. Still to come (hours ending 25 Dec 00Z-13Z), mean / max: 12Z 66.8/106.2, 18Z 33.2/51.7,
+  21Z 56.8/86.8, 22Z 53.8/84.6; 22Z spreads rain to about 10Z, much of it after the Warning ends at 03:30Z.
+- 18Z District run complete (status headline 612 likely, 211 possible; thread check). The 18Z member alone closes 66 (autopilot read; 51 close in
+  all 8). Reported side by side, as Op note 49 says.
+- River forecasts frozen now for the timing and size comparison: rivers/gauges_20261224T2351Z.json (copy of the live gauges file read 23:51Z). Autopilot read of
+  its NWPS peaks: N Nashua at Fitchburg 6.5 ft (minor) 25 Dec 18Z; Nashua at E Pepperell 8.4 (minor) 27 Dec 00Z; Assabet at Maynard 5.3
+  (minor) 27 Dec 00Z; Blackstone at Woonsocket 8.8 (action) 26 Dec 00Z; Squannacook 6.6 (action).
+- EARLY_RISE1 paper estimate, written before the D10 solve (autopilot, by hand on town-mean rain): observed storm runoff depth 09Z-23Z
+  Millbury 2.3 mm of about 32 mm rain, N Nashua near Leominster 0.8 of about 21-23; the live loss code (cn, scale 0.88, Ia 0.2, then 2 mm/h)
+  leaves 0.0-0.7 mm at Worcester and 0.0 at Spencer, West Boylston, Leominster, Fitchburg at any paved share. Predicted reading: "early
+  runoff missing" at both gauges. Gates Brook near West Boylston and Sevenmile River near Spencer are added as extra descriptive gauges; the
+  two-gauge reading rule is unchanged. For Millbury, check treatment-plant or sewer inflow first. This does not reopen the loss settings
+  (B0 gave 22.4 % on held-out storms; VOL1 arm C +0.55 pts); RANK1 stays the only fix before 7 Jan.
+- Culverts: live NWM alarm counts follow the HRRR cycle (2 at 18Z, 11 at 19Z, 15 at 21Z; autopilot read), so a count is always quoted with its
+  cycle. u122392 Mendon Rd / Mumford River (ratio 6.37) reads 0.01 m3/s on its reach at about 45 mm rain with a 3.2 km2 catchment at 60 m snap:
+  low confidence, added to the CULV_FIT1 look-list, the 0.05 rule not tuned to catch it.
