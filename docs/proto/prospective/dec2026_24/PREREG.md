@@ -408,3 +408,19 @@ Operations note 38 (24 Dec 08:53Z; written before any flood report of this storm
   (proto/forecast.py gate run by the thread on the same code). s = 1.0 (raw 0.898): not run. Files: upper_issue/.
 - Rule 3 window, D1 and D3 start from the 24 Dec 06Z issue time. D2 lists (e) and (f) are the public 06Z box forecast and the 06Z
   8-member shadow run.
+
+Operations note 39 (24 Dec 09:50Z; written before the main rain and before any flood report of this storm is read; descriptive only, no rule, list or threshold change):
+- D7, timing. Source: the public 24 Dec 00Z box forecast as live at 09:50Z (forecast_status issued 2026-12-24T00Z), frozen to
+  archive/20261224_arc20261224/forecast/arrival_2026122400.csv: 112 flagged segments (k 1 or more) that close in the run shown for their box,
+  with the first time that run puts 30 cm on the road (iv start). Earliest 24 Dec 22Z (Charlton Street, Southbridge), 10 % by 25 Dec 02Z, half
+  by 04Z, 75 % by 06Z, last 12Z. These times come from the one run shown per box, not all 8 members; flagged segments with no closure in the
+  shown run have no time and are left out of D7.
+- For each located report matched to one of these segments (same match rule and distance as rules 6-8), give report time minus predicted
+  arrival; report the median and the share within 3 h either way. A report time is an upper bound on when flooding began, so a report well
+  before the predicted arrival is the informative case and a late report is weak evidence. With fewer than 5 matched reports, list them and give
+  no summary number.
+- Rule 9 note: half the predicted closures fall by about 11 PM local on Christmas Eve, so thin overnight holiday reporting is expected; a
+  flagged road with no report is not read as a false alarm on that ground alone (as rule 9 already says).
+- Onset readings, for the record: MRMS MultiSensor Pass1 reads about half of RadarOnly in these first showers (hour ending 08Z 1.7 mm vs 3.4;
+  ending 09Z 2.0 vs 4.1, autopilot read). Rule 1 names RadarOnly, so Op note 38 stands; the result will say that on MultiSensor the 2 mm line
+  was not passed by 09Z.
