@@ -305,3 +305,17 @@ Operations note 33 (24 Dec 00:53Z; FREEZE24; before any rain; operations only, n
   RadarOnly 1 h, not the live page), or it is marked late and not used as the ranking run's freeze; (ii) segments_total 45,099, budget
   1,353, listed share stated; (iii) list (d) is STATIC_TOP3.csv (1,353 rows); (iv) the ranking code is unchanged since the Dec 14-15 test
   (top3pct_dec2026.py last changed 18 Dec 09:56Z, before that test's list was made at 10:18Z).
+
+Operations note 34 (24 Dec 01:49Z; before any rain; record-keeping only, no rule, list or threshold change):
+- Full shadow k-of-n: the shadow status file keeps only 200 segments (proto/forecast.py), and roads.json is overwritten each cycle. So each
+  freeze folder gets shadow_kofn.csv (segment, road, town, k, n, class) and shadow_kofn.json (source, shortfall), written once, from the
+  site's roads.json when the shadow status is that cycle with its map done. 23 Dec 18Z: 695 rows (185 likely, 510 possible) against the
+  status file's 185 / 512, so 2 possible segments are missing (they are not in m0's map). A full copy of Turing's kofn.json is also
+  pulled as docs/proto/turing/kofn_<cycle>/kofn.json (site_readout SCRIPT=kofn_dump, chained to each run's last post job). Check D2 list (f)
+  reads the Turing copy where it exists, else shadow_kofn.csv, never the status file.
+- Rule 5 list (a): a freeze folder's CRITICAL.csv holds list (a) as it stood when the folder was built. Each time a newer public cycle is
+  archived, freeze/list_a_upto_<cycle>.csv is written once from every archived public cycle so far. The rule-5(a) list is the newest
+  list_a_upto_* file committed before the first radar hour over 2 mm; the existing CRITICAL.csv files are not touched. Checks: that
+  file's commit time is before onset; every archived kofn.csv cycle is in it; its rows equal those cycles' likely plus possible rows.
+- Descriptive line for list (c), not scored: hits with and without the Worcester Mill Brook known-artifact circle (Op note 22's circle;
+  by segment midpoint). The scored list stays as frozen.

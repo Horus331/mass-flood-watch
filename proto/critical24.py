@@ -12,6 +12,7 @@ freeze folder yet, write docs/proto/archive/20261224_arc20261224/forecast/freeze
   FREEZE.json   counts, the inputs used and their paths; the git commit time of the folder is the freeze time (PREREG check i)
 Rule 4 picks the ranking run after onset; this script never picks.
     python proto/critical24.py build [--cycles 2026122318,...]
+    python proto/critical24.py extras          # Op note 34: shadow_kofn.csv per freeze folder, and freeze/list_a_upto_<cycle>.csv (new files only)
     python proto/critical24.py selftest
 """
 import os, sys, csv, json, glob, argparse, subprocess
@@ -98,6 +99,49 @@ def cmd_build(a):
     print(len(done), 'freeze folder(s) written')
 
 
+# ---- Op note 34 (24 Dec 2026): files added beside the freeze folders; existing files are never rewritten
+def shadow_rows(cyc):
+    """Full shadow k-of-n for a cycle: the Turing dump (docs/proto/turing/kofn_<cycle>/kofn.json) if present, else the site's roads.json
+    when the shadow status on main is that cycle with its map done (roads.json holds k only for segments in the m0 map)."""
+    kp = os.path.join(TURING, f'kofn_{cyc}', 'kofn.json')
+    if os.path.exists(kp):
+        K = json.load(open(kp))
+        return [[e['segment'], e.get('road') or '', e.get('town') or '', e['k'], e.get('n'), e.get('class')] for e in K['segments']], \
+               dict(source=os.path.relpath(kp, ROOT), likely=K.get('likely'), possible=K.get('possible'))
+    st = os.path.join(ROOT, 'docs', 'site', 'data', 'forecast_d3_status.json'); S = json.load(open(st))
+    if ''.join(c for c in S.get('issued', '') if c.isdigit())[:10] != cyc or S.get('map_pending'): return None, None
+    R = json.load(open(os.path.join(ROOT, 'docs', 'site', 'data', 'forecast_d3', 'roads.json')))
+    rows = [[int(f.get('id')), f['properties'].get('n') or '', f['properties'].get('t') or '', f['properties']['k'], f['properties'].get('kn'),
+             'likely' if f['properties']['k'] >= 2 else 'possible'] for f in R['features'] if (f['properties'].get('k') or 0) >= 1]
+    return rows, dict(source='docs/site/data/forecast_d3/roads.json (map of the shadow status built %s)' % S.get('built'),
+                      likely=S.get('likely_closed'), possible=S.get('possible'))
+
+
+def lista_snapshot(tr):
+    cycles = sorted(os.path.basename(os.path.dirname(p)) for p in glob.glob(os.path.join(AR, '20*', 'kofn.csv')))
+    if not cycles: return None
+    out = os.path.join(AR, 'freeze', f'list_a_upto_{cycles[-1]}.csv')
+    if os.path.exists(out): return None
+    A = list_a(tr); os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out, 'w', newline='') as f:
+        w = csv.writer(f); w.writerow(COLS); [w.writerow(r) for r in A]
+    print('list (a) snapshot', os.path.basename(out), len(A), 'rows from', cycles); return out
+
+
+def cmd_extras(a):
+    tr = _tr(); lista_snapshot(tr)
+    for d in sorted(glob.glob(os.path.join(AR, 'freeze', '20*'))):
+        cyc = os.path.basename(d); out = os.path.join(d, 'shadow_kofn.csv')
+        if os.path.exists(out): continue
+        rows, meta = shadow_rows(cyc)
+        if rows is None: print(cyc, 'no full shadow k-of-n available yet'); continue
+        with open(out, 'w', newline='') as f:
+            w = csv.writer(f); w.writerow(['segment', 'road', 'town', 'k', 'n', 'class']); [w.writerow(r) for r in rows]
+        nl, npo = sum(r[3] >= 2 for r in rows), sum(r[3] == 1 for r in rows)
+        meta.update(rows=len(rows), likely_rows=nl, possible_rows=npo, shortfall_likely=(meta['likely'] or 0) - nl, shortfall_possible=(meta['possible'] or 0) - npo)
+        json.dump(meta, open(os.path.join(d, 'shadow_kofn.json'), 'w'), indent=1); print(cyc, 'shadow_kofn', meta)
+
+
 def selftest():
     tr = _tr()
     assert len(list_d(tr)) == sum(1 for _ in open(STATIC)) - 1
@@ -109,5 +153,5 @@ def selftest():
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest='cmd', required=True)
     p = sp.add_parser('build'); p.add_argument('--cycles', default='')
-    sp.add_parser('selftest')
-    a = ap.parse_args(); {'build': cmd_build, 'selftest': lambda a: selftest()}[a.cmd](a)
+    sp.add_parser('selftest'); sp.add_parser('extras')
+    a = ap.parse_args(); {'build': cmd_build, 'extras': cmd_extras, 'selftest': lambda a: selftest()}[a.cmd](a)

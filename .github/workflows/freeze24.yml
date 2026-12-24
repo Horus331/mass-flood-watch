@@ -2,7 +2,7 @@ name: FREEZE24 - dated freeze files for the 24 Dec storm test (top3pct.csv + CRI
 on:
   push:
     branches: [main]
-    paths: ['docs/proto/turing/top3pct_2026122*/**']
+    paths: ['docs/proto/turing/top3pct_2026122*/**', 'docs/proto/turing/kofn_2026122*/**', 'docs/site/data/forecast_d3_status.json', 'docs/proto/archive/20261224_arc20261224/forecast/20*/kofn.csv']
   schedule:
     - cron: '*/20 0-15 24 12 *'     # backup while the readouts land (24 Dec 00-15Z)
   workflow_dispatch:
@@ -23,6 +23,7 @@ jobs:
         run: |
           [[ -z "$CYC" || "$CYC" =~ ^20[0-9]{8}(,20[0-9]{8})*$ ]] || exit 2
           python proto/critical24.py build ${CYC:+--cycles $CYC}
+          python proto/critical24.py extras      # Op note 34: shadow_kofn.csv per folder, list (a) snapshot per newest archived cycle (new files only)
       - name: commit
         run: |
           git config user.name 'github-actions'; git config user.email 'actions@github.com'
