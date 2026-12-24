@@ -1,19 +1,19 @@
 {
- "made": "2026-12-24T13:46Z",
+ "made": "2026-12-24T14:01Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "WATCH",
  "blind": false,
  "since": "2026-12-22T10:00Z",
  "raw_state": "WATCH",
- "last_condition": "2026-12-24T13:46Z",
+ "last_condition": "2026-12-24T14:01Z",
  "reasons": [
   "Flood Watch until 2026-12-25T15:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
   "forecast rain over the flood-model trigger (issued 2026-12-24T06:00Z)"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-24T13:46Z",
+   "last": "2026-12-24T14:01Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -39,10 +39,10 @@
    ]
   },
   "radar": {
-   "last": "2026-12-24T13:42Z",
-   "next": "2026-12-24T13:44Z",
+   "last": "2026-12-24T13:58Z",
+   "next": "2026-12-24T14:00Z",
    "product": "MRMS RadarOnly QPE 1 h",
-   "max_1h_mm": 3.6
+   "max_1h_mm": 4.0
   },
   "hrrr": {
    "last": "2026-12-24T12:00Z",
@@ -63,8 +63,8 @@
    ]
   },
   "live_feeds": {
-   "last": "2026-12-24T12:45Z",
-   "next": "2026-12-24T13:45Z",
+   "last": "2026-12-24T13:41Z",
+   "next": "2026-12-24T14:41Z",
    "feeds": {
     "rain": "ok",
     "nowcast": "ok",
@@ -76,8 +76,8 @@
    }
   },
   "usgs_gauges": {
-   "last": "2026-12-24T12:46Z",
-   "next": "2026-12-24T13:46Z",
+   "last": "2026-12-24T13:42Z",
+   "next": "2026-12-24T14:42Z",
    "gauges": 37,
    "note": "USGS updates every ~15 min; this site reads them hourly (live feeds)"
   }
