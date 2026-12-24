@@ -362,3 +362,18 @@ Operations note 36 (24 Dec 04:48Z; before any rain; record-keeping only, no rule
   nothing new while 00Z has 3 of 8 members.
 - Descriptive line beside D4: the frozen top 3 % list moved between the 23 Dec 18Z and 24 Dec 00Z runs (shared: 1,035 of 1,353; top 50
   share 36; top 100 share 56; cut-off 20 cm then 13 cm), per the autopilot's read, to be recomputed from the freeze folders when scoring.
+
+Operations note 37 (24 Dec 05:49Z; before any rain; record-keeping only, no rule or list change, no frozen file rewritten):
+- freeze/2026122400/shadow_kofn_full.csv (05:17Z) is byte-identical to the partial shadow_kofn.csv (681 rows, n = 3): the status said
+  8 of 8 at 05:16Z while the site's roads.json was still the 3-member map (the 00Z final commit updated only the status; see MAP_RACE1
+  in the backlog). It is mislabelled and is not used.
+- Each freeze folder now gets shadow_kofn_turing.csv/.json, written once from the full Turing copy (docs/proto/turing/kofn_<cycle>/kofn.json,
+  finished = n_members). 23 Dec 18Z: 697 rows (185 likely, 512 possible). 24 Dec 00Z: 698 rows (299 likely, 399 possible). The roads.json
+  path is used only when its largest kn equals n_members (checked: the live 00Z roads.json, kn 3, is refused).
+- Read order for D2 (f), D3, D4 (replaces Op note 36's): shadow_kofn_turing.csv; else an n = 8 shadow_kofn.csv or shadow_kofn_full.csv
+  whose kn reached 8; else state the n used.
+- Two rows of the 00Z Turing copy have k = 1, n = 0 (12583 Nashua Acton & Boston Railroad Trail, Westford; 29143 Gregory Road,
+  Framingham), flagged only by the 23 Dec 18Z member near the east edge of the box. Kept as they are; traced later with DECK1.
+- Rerunning extras added only the four shadow_kofn_turing files; no existing freeze file changed.
+- MAP_RACE1 (site map, not scored): not changed during the storm. The 06Z shadow map is checked by hand: each shadow commit's roads.json
+  kn maximum and meta kofn.finished against the status finished_members.

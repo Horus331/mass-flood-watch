@@ -116,6 +116,9 @@ def shadow_rows(cyc):
     if not tu.get('n_members') or (tu.get('finished_members') or 0) < tu['n_members']:          # KOFN_PARTIAL1 (24 Dec): full ensemble only
         return None, dict(waiting=f"status has {tu.get('finished_members')} of {tu.get('n_members')} members")
     R = json.load(open(os.path.join(ROOT, 'docs', 'site', 'data', 'forecast_d3', 'roads.json')))
+    kn = max((f['properties'].get('kn') or 0 for f in R['features']), default=0)
+    if kn < tu['n_members']:        # 24 Dec 05:16Z: the status said 8 of 8 while roads.json was still the 3-member map (MAP_RACE1)
+        return None, dict(waiting=f"roads.json has kn {kn} of {tu['n_members']} members")
     rows = [[int(f.get('id')), f['properties'].get('n') or '', f['properties'].get('t') or '', f['properties']['k'], f['properties'].get('kn'),
              'likely' if f['properties']['k'] >= 2 else 'possible'] for f in R['features'] if (f['properties'].get('k') or 0) >= 1]
     return rows, dict(source='docs/site/data/forecast_d3/roads.json (map of the shadow status built %s)' % S.get('built'),
@@ -133,8 +136,26 @@ def lista_snapshot(tr):
     print('list (a) snapshot', os.path.basename(out), len(A), 'rows from', cycles); return out
 
 
+def turing_rows(cyc):
+    kp = os.path.join(TURING, f'kofn_{cyc}', 'kofn.json')
+    if not os.path.exists(kp): return None, None
+    K = json.load(open(kp)); nf = sum((K.get('finished') or {}).values()); nm = K.get('n_members')
+    if not nm or nf < nm: return None, None      # rows themselves may carry n < 8 (segments only one member's box covers): kept as they are
+    return [[e['segment'], e.get('road') or '', e.get('town') or '', e['k'], e.get('n'), e.get('class')] for e in K['segments']], \
+           dict(source=os.path.relpath(kp, ROOT), likely=K.get('likely'), possible=K.get('possible'), finished=nf, n_members=nm)
+
+
 def cmd_extras(a):
     tr = _tr(); lista_snapshot(tr)
+    for d in sorted(glob.glob(os.path.join(AR, 'freeze', '20*'))):      # Op note 37: the Turing copy, always beside, never rewritten
+        cyc = os.path.basename(d); out = os.path.join(d, 'shadow_kofn_turing.csv')
+        if os.path.exists(out): continue
+        rows, meta = turing_rows(cyc)
+        if rows is None: continue
+        with open(out, 'w', newline='') as f:
+            w = csv.writer(f); w.writerow(['segment', 'road', 'town', 'k', 'n', 'class']); [w.writerow(r) for r in rows]
+        meta.update(rows=len(rows), likely_rows=sum(r[3] >= 2 for r in rows), possible_rows=sum(r[3] == 1 for r in rows))
+        json.dump(meta, open(out[:-4] + '.json', 'w'), indent=1); print(cyc, 'shadow_kofn_turing', meta)
     for d in sorted(glob.glob(os.path.join(AR, 'freeze', '20*'))):
         cyc = os.path.basename(d); out = os.path.join(d, 'shadow_kofn.csv')
         if os.path.exists(out):
