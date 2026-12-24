@@ -330,3 +330,21 @@ Descriptive check D4 (24 Dec 02:50Z; written before rain; descriptive only, no r
   STATIC_TOP3.csv).
 - Also recorded (descriptive, for ENS_COVER1 after the score): only 3 segments are flagged in both the public 23 Dec 06Z map (73) and the
   public 23 Dec 18Z map (191); the rain moved south and strengthened between them, and member coverage (D3) changed too; not separated.
+
+Operations note 35 (24 Dec 03:52Z; before any rain; no rule or list change, no frozen file rewritten):
+- Deck-only segments: 761 of the 45,099 District segments (1.7 %) have no kept road points (bridge decks and similar; prototype.py reads
+  their P(close) from their approaches). Their depth series carries no rise, so they never enter the rule-4 list: 0 of the 761 are in
+  freeze/2026122318/top3pct.csv (about 23 by chance) and 0 in its shadow k-of-n, though 10 have m0 P >= 0.5 on the 23 Dec 18Z map
+  (e.g. Quinsigamond Avenue, Worcester, P 1.0). So the map can show a road red that the likely/possible count leaves out. Cause not
+  yet traced in code (backlog DECK1). Verified counts from the frozen files and features_sep2023.csv.
+- CRITICAL.csv list (d) has 4 rows without coordinates (deck-only: 47242 Hartford Avenue East, Bellingham; 46662 Quinsigamond Avenue,
+  Worcester; 51591 Fitchburg Road, Ayer; 51654 Laurel Street, Fitchburg). Rule 6 matches reports to the ranking run's own road
+  geometry within 30 m, so lists (a)-(d) are matched by segment id to that line geometry (docs/site/data/forecast_d3/network.json of the
+  ranking run), never by the lon/lat columns of CRITICAL.csv, which are labels only. The 14-15 Dec scorer's point-distance sort is not
+  used for this; when it is copied for this storm, non-finite distances are dropped before any sort.
+- Descriptive check D5 (not scored): for the ranking run, list its deck-only segments with m0 P >= 0.5 and count located reports within
+  30 m of them that lists (c) and (d) miss.
+- Checks after the storm: every segment of lists (a), (c), (d) resolves to a geometry or is named as missing; a synthetic report on
+  Quinsigamond Avenue is credited to list (d); the 14-15 Dec result is unchanged when the fixed scorer is rerun on it.
+- freeze24.yml backup schedule now runs all of 24 Dec and the morning of 25 Dec (was until 24 Dec 15Z), so a late readout or list (a)
+  snapshot is still built.

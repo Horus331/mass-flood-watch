@@ -4,7 +4,8 @@ on:
     branches: [main]
     paths: ['docs/proto/turing/top3pct_2026122*/**', 'docs/proto/turing/kofn_2026122*/**', 'docs/site/data/forecast_d3_status.json', 'docs/proto/archive/20261224_arc20261224/forecast/20*/kofn.csv']
   schedule:
-    - cron: '*/20 0-15 24 12 *'     # backup while the readouts land (24 Dec 00-15Z)
+    - cron: '*/20 * 24 12 *'     # backup while the readouts land (all of 24 Dec)
+    - cron: '*/30 0-12 25 12 *'  # and the morning of 25 Dec
   workflow_dispatch:
     inputs:
       cycles: {description: 'comma list of cycles YYYYMMDDHH to (re)build; empty = only new ones', default: ''}
