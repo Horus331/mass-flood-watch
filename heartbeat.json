@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-24T08:17:22Z",
- "job": "2821304",
- "host": "compute-2-02.int.turing.wpi.edu",
+ "updated": "2026-12-24T08:47:28Z",
+ "job": "2821459",
+ "host": "compute-2-01.int.turing.wpi.edu",
  "chained": true,
- "next_tick": "2821459",
+ "next_tick": "2821505",
  "cluster_tz": "+0000",
  "reservations": [
   {
@@ -62,6 +62,14 @@
    "start": "2026-12-24T09:29:01"
   },
   {
+   "id": "2821460_[1-7]",
+   "name": "q_fcd3_forecast_d3_2026122406",
+   "state": "PENDING",
+   "reason": "Priority",
+   "partition": "short",
+   "start": "2026-12-24T08:56:57"
+  },
+  {
    "id": "2821462_7",
    "name": "q_fcd3_forecast_d3_2026122406_post",
    "state": "PENDING",
@@ -110,38 +118,6 @@
    "start": "N/A"
   },
   {
-   "id": "2821462_1",
-   "name": "q_fcd3_forecast_d3_2026122406_post",
-   "state": "PENDING",
-   "reason": "Dependency",
-   "partition": "short",
-   "start": "N/A"
-  },
-  {
-   "id": "2821461_[0]",
-   "name": "q_fcd3_forecast_d3_2026122406_post0",
-   "state": "PENDING",
-   "reason": "Dependency",
-   "partition": "short",
-   "start": "N/A"
-  },
-  {
-   "id": "2821460_[0-7]",
-   "name": "q_fcd3_forecast_d3_2026122406",
-   "state": "PENDING",
-   "reason": "Priority",
-   "partition": "short",
-   "start": "N/A"
-  },
-  {
-   "id": "2821459",
-   "name": "flood_queue",
-   "state": "PENDING",
-   "reason": "Dependency",
-   "partition": "short",
-   "start": "2026-12-24T08:47:11"
-  },
-  {
    "id": "2821464",
    "name": "q_kofn_2026122406",
    "state": "PENDING",
@@ -158,14 +134,46 @@
    "start": "N/A"
   },
   {
-   "id": "2821304",
+   "id": "2821462_1",
+   "name": "q_fcd3_forecast_d3_2026122406_post",
+   "state": "PENDING",
+   "reason": "Dependency",
+   "partition": "short",
+   "start": "N/A"
+  },
+  {
+   "id": "2821461_[0]",
+   "name": "q_fcd3_forecast_d3_2026122406_post0",
+   "state": "PENDING",
+   "reason": "Dependency",
+   "partition": "short",
+   "start": "N/A"
+  },
+  {
+   "id": "2821505",
+   "name": "flood_queue",
+   "state": "PENDING",
+   "reason": "Dependency",
+   "partition": "short",
+   "start": "2026-12-24T09:17:12"
+  },
+  {
+   "id": "2821459",
    "name": "flood_queue",
    "state": "RUNNING",
    "reason": "None",
    "partition": "short",
-   "start": "2026-12-24T08:17:10"
+   "start": "2026-12-24T08:47:11"
+  },
+  {
+   "id": "2821460_0",
+   "name": "q_fcd3_forecast_d3_2026122406",
+   "state": "RUNNING",
+   "reason": "None",
+   "partition": "short",
+   "start": "2026-12-24T08:17:41"
   }
  ],
- "short_pending": 387,
- "short_running": 247
+ "short_pending": 382,
+ "short_running": 244
 }
