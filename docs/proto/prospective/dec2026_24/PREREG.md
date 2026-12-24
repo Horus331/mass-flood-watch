@@ -319,3 +319,14 @@ Operations note 34 (24 Dec 01:49Z; before any rain; record-keeping only, no rule
   file's commit time is before onset; every archived kofn.csv cycle is in it; its rows equal those cycles' likely plus possible rows.
 - Descriptive line for list (c), not scored: hits with and without the Worcester Mill Brook known-artifact circle (Op note 22's circle;
   by segment midpoint). The scored list stays as frozen.
+
+Descriptive check D4 (24 Dec 02:50Z; written before rain; descriptive only, no rule, list or threshold change):
+- From the frozen 23 Dec 18Z files: 693 of the 695 shadow-flagged segments, all 185 shadow likely, and 188 of the 191 public-flagged
+  segments are in list (c), so D2's lists (e) and (f) are nearly subsets of (c). Lists (c) and (d) share 198 of 1,353.
+- So compare at equal size. For the rule-4 ranking run, with N = its shadow-flagged count and again N = its shadow likely count: located
+  reports caught within 30 m by (1) the shadow list, (2) the first N of list (c) by rank, (3) the first N of STATIC_TOP3.csv by rank, each
+  with the red-line rate and % of District road segments flagged. Rules 6-8 unchanged; under 5 located reports, counts only.
+- Check: each list has exactly N segments, all taken from the frozen files (shadow_kofn.csv or the Turing kofn copy, top3pct.csv,
+  STATIC_TOP3.csv).
+- Also recorded (descriptive, for ENS_COVER1 after the score): only 3 segments are flagged in both the public 23 Dec 06Z map (73) and the
+  public 23 Dec 18Z map (191); the rain moved south and strengthened between them, and member coverage (D3) changed too; not separated.

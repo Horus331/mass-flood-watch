@@ -39,3 +39,7 @@
   the same cycle ends at due with run=false (or runs only the outlook refresh).
 - The 12Z cycle had no public run until the keeper's run 51392165049 (dispatched 17:16Z, runs the newest cycle); the shadow 12Z District
   run (Turing) was not affected and is the scored run.
+
+## Check (c), first live cycle (24 Dec 02:50Z)
+23 Dec 18Z: run 51439684602 published once at 02:08Z on 24 Dec (37 likely, 154 possible), guard "publish" and the status carries the stamp
+(run 51439684602, attempt 1, 32 finished box runs). The 18Z run's publish finished inside the old 20 min limit. 24 Dec 00Z, 06Z and 12Z still to read.
