@@ -1,20 +1,20 @@
 {
- "made": "2026-12-24T17:14Z",
+ "made": "2026-12-24T17:29Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
- "state": "WATCH",
+ "state": "ACTIVE",
  "blind": false,
- "since": "2026-12-22T10:00Z",
- "raw_state": "WATCH",
- "last_condition": "2026-12-24T17:14Z",
+ "since": "2026-12-24T17:29Z",
+ "raw_state": "ACTIVE",
+ "last_condition": "2026-12-24T17:29Z",
  "reasons": [
+  "radar 1 h rain 25.5 mm >= 25",
   "Flood Watch until 2026-12-25T15:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
-  "radar 1 h rain 19.9 mm >= 10",
   "forecast rain over the flood-model trigger (issued 2026-12-24T06:00Z)"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-24T17:14Z",
+   "last": "2026-12-24T17:29Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -40,15 +40,15 @@
    ]
   },
   "radar": {
-   "last": "2026-12-24T17:10Z",
-   "next": "2026-12-24T17:12Z",
+   "last": "2026-12-24T17:26Z",
+   "next": "2026-12-24T17:28Z",
    "product": "MRMS RadarOnly QPE 1 h",
-   "max_1h_mm": 19.9
+   "max_1h_mm": 25.5
   },
   "hrrr": {
-   "last": "2026-12-24T15:00Z",
-   "next": "2026-12-24T16:50Z",
-   "cycle": "2026-12-24 15Z",
+   "last": "2026-12-24T16:00Z",
+   "next": "2026-12-24T17:50Z",
+   "cycle": "2026-12-24 16Z",
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
