@@ -4,7 +4,7 @@
  "created": "2026-12-23T06:59Z",
  "evidence": {
   "start": "2026-12-24T16:00Z",
-  "end": "2026-12-25T10:00Z"
+  "end": "2026-12-25T08:00Z"
  },
  "cycles": [
   {
@@ -128,64 +128,64 @@
    "dir": "forecast/2026122306"
   },
   {
-   "cycle": "2026-12-23T18:00Z",
+   "cycle": "2026-12-24T00:00Z",
    "gate": true,
    "forced": false,
    "towns_over": [
-    "Uxbridge",
-    "Douglas",
-    "Mendon",
-    "Milford",
-    "Hopkinton",
-    "Northbridge",
-    "Upton",
-    "Ashland",
-    "Framingham",
-    "Webster",
-    "Hopedale",
-    "Sudbury",
-    "Southborough",
-    "Oxford",
-    "Holliston",
-    "Sutton",
+    "Sturbridge",
+    "Hubbardston",
     "Southbridge",
-    "Marlborough",
-    "Wayland",
-    "Charlton"
+    "Webster",
+    "Dudley",
+    "Charlton",
+    "Douglas",
+    "Gardner",
+    "Oxford",
+    "Spencer",
+    "Franklin",
+    "Leicester",
+    "Paxton",
+    "Sutton",
+    "Auburn",
+    "Bellingham",
+    "Uxbridge",
+    "Ashburnham",
+    "East Brookfield",
+    "Mendon"
    ],
    "alerts": [],
    "reports": [],
    "state": "run",
-   "likely_closed": 37,
-   "possible": 154,
+   "likely_closed": 114,
+   "possible": 63,
    "forecast_boxes": [
     [
-     177000,
+     137000,
      856000,
-     197000,
+     157000,
      876000
     ],
     [
-     151000,
-     860000,
-     171000,
-     880000
+     152000,
+     863000,
+     172000,
+     883000
+    ],
+    [
+     154000,
+     878000,
+     174000,
+     898000
     ],
     [
      186000,
      856000,
      206000,
      876000
-    ],
-    [
-     186000,
-     872000,
-     206000,
-     892000
     ]
    ],
    "n_members": 8,
-   "dir": "forecast/2026122318"
+   "dir": "forecast/2026122400"
   }
  ],
  "boxes": [
@@ -307,49 +307,24 @@
   },
   {
    "box": [
-    177000,
+    186000,
     856000,
-    197000,
+    206000,
     876000
    ],
-   "source": "gate 2026-12-23T18Z",
+   "source": "gate 2026-12-24T00Z",
    "towns": [
+    "Bellingham",
     "Blackstone",
-    "Douglas",
+    "Franklin",
+    "Hopedale",
     "Mendon",
+    "Milford",
     "Millville",
     "Northbridge",
-    "Sutton",
     "Uxbridge"
    ],
    "id": "b7"
-  },
-  {
-   "box": [
-    186000,
-    872000,
-    206000,
-    892000
-   ],
-   "source": "gate 2026-12-23T18Z",
-   "towns": [
-    "Ashland",
-    "Bellingham",
-    "Framingham",
-    "Franklin",
-    "Grafton",
-    "Holliston",
-    "Hopedale",
-    "Hopkinton",
-    "Medway",
-    "Mendon",
-    "Milford",
-    "Northbridge",
-    "Shrewsbury",
-    "Upton",
-    "Westborough"
-   ],
-   "id": "b8"
   }
  ],
  "radar": {
@@ -366,7 +341,7 @@
  "verify": null,
  "window": {
   "t0": "2026-12-24T10:00Z",
-  "hours": 36
+  "hours": 34
  },
- "updated": "2026-12-24T02:08Z"
+ "updated": "2026-12-24T06:52Z"
 }
