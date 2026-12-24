@@ -519,3 +519,14 @@ Operations note 47 (24 Dec 17:51Z; before any flood report is read and before th
   reading (Op note 38) is unaffected (the cell starts after 16Z).
 - HRRR 16Z (autopilot box read, common hours ending 18Z-06Z): 44 mm against 72 for 12Z, so it agrees with the drier 13Z-15Z cycles; 16Z
   keeps rain going after 06Z, so the rule-3 storm end may come later than the evening peak suggests.
+
+Operations note 48 (24 Dec 18:50Z; before any flood report is read; descriptive, no rule change):
+- D9 addition: per HRRR cycle, give forecast minus MRMS (District town mask) separately for its first 6 h and for the rest of the storm
+  window. Autopilot read to 18Z: HRRR 06Z 16.8 mm vs MultiSensor 17.4 (hours ending 08-18Z); the newer cycles ran low from their first hour
+  (12Z 8.9 vs 17.1, 14Z 8.3 vs 15.3, 15Z 8.0 vs 13.7, 16Z 8.1 vs 11.2). So the drier later cycles are also the ones short on the rain already
+  fallen; the cycles disagree and early error does not settle the later error. This replaces the "12Z is probably too high" reading in the
+  17:52Z thread report.
+- Op note 47 check, hour ending 18Z at the Franklin cell (autopilot read): RadarOnly 31.2 mm vs 5x5 median 10.4, best neighbour 15.0 (flagged);
+  MultiSensor 18.0 vs 11.1, best neighbour 13.9 (not flagged). D10 uses the MultiSensor hour there, as Op note 47 says.
+- The live sentinel stayed ACTIVE after the Franklin burst because proto/sentinel.py src_radar takes the maximum of the whole MRMS box, not
+  District 3 (thread check of the code); at 18:45Z the high cell is near 41.985, -71.355, outside the District. Not changed during the storm.
