@@ -385,3 +385,26 @@ Descriptive check D6 and tie note (24 Dec 06:49Z; before any rain; descriptive o
   1,353 shared (top 100: 99); this is reproduced from full-precision output when scoring (expected 1,325 +- 10).
 - Ties at the cut: rule-4 scores are whole cm and ties at the cut are broken by the lowest segment id (45 segments at 20 cm on 23 Dec 18Z,
   56 at 13 cm on 24 Dec 00Z). A report hit on a segment scoring exactly the cut value is named as a tie in the result. The frozen list stands.
+
+Operations note 38 (24 Dec 08:53Z; written before any flood report of this storm is read; applies rules 1, 4, 5 and item 20, no rule change):
+- Onset (rule 1, first reading): MRMS RadarOnly_QPE_01H over the District 3 towns, read by the thread from AWS: hours ending 05Z, 06Z,
+  07Z: District max 0.3 mm; hour ending 08Z: 3.4 mm (Ashland; Hopkinton 1.3, Framingham 1.2), District mean 0.07 mm. So radar first shows
+  more than 2 mm in the hour ending 24 Dec 08Z, earlier than Op note 27 expected. The autopilot read the 2-min files: first over 2 mm at
+  07:24Z, one Ashland pixel; MultiSensor Pass1 gives 1.7 mm there; more showers over 2 mm followed by 08:44Z (Westminster, Holden,
+  Spencer). The pixel is not dropped after the fact; the later showers give the same issue cycle.
+- Issue cycle: the last HRRR cycle before onset = 24 Dec 06Z (HRRR 06Z and 07Z both had 0.1 mm or less in the hours ending 08Z and 09Z,
+  so the forecast missed these first showers; a line for the score).
+- Ranking run (rule 4): the 06Z District run was not finished before onset (requested after 08Z), so it is the newest District run finished
+  before onset: 24 Dec 00Z (m0). Its freeze folder freeze/2026122400 was committed 04:28Z, before onset on either reading (1,353 listed,
+  3.0 %; checks ii-iii pass). Copied unchanged to forecast/top3pct.csv. The 06Z and 12Z freeze folders are still built and marked late.
+- Rule 5 list (a): per Op note 34 the newest list_a_upto_* committed before onset. Primary, under the clock-hour reading named by rule 1
+  (the 14-15 Dec precedent): freeze/list_a_upto_2026122400.csv (committed 07:48:50Z, 444 rows). Sensitivity, under the 2-min reading
+  (07:24Z): freeze/list_a_upto_2026122318.csv (02:15Z, 267 rows); both are reported. forecast/CRITICAL.csv = that list (a) plus lists
+  (b)-(d) of freeze/2026122400/CRITICAL.csv (a 444, b 38, c 1,353, d 1,353); sources in forecast/FREEZE_USED.json.
+- Second reading (District mean 1 mm/h or more): not reached at 08:50Z; reported beside the first when it comes (HRRR 06Z and 07Z put it
+  in the hour ending 15Z, which would make the issue cycle 12Z under that reading).
+- Item 20 (upper-case arm), read at the 06Z issue cycle: ECMWF 24 Dec 00Z, 50 members (Google mirror), q75 = 121.0 mm (Bellingham, window
+  24 Dec 12Z-25 Dec 12Z; member median 101.4 mm; all 50 at 50 mm or more). Denominator: the 06Z gate's District max24h_mm = 134.8 mm
+  (proto/forecast.py gate run by the thread on the same code). s = 1.0 (raw 0.898): not run. Files: upper_issue/.
+- Rule 3 window, D1 and D3 start from the 24 Dec 06Z issue time. D2 lists (e) and (f) are the public 06Z box forecast and the 06Z
+  8-member shadow run.
