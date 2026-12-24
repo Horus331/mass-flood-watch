@@ -588,3 +588,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 09:23Z: FC_ALLBOXES1 queued (Mo: after this storm, before 28 Dec). Nothing pushed for it.
 - 09:50Z: D7 timing check written (Op note 39) and 00Z arrivals frozen (112 segments). WHY_CLOCK1 queued; MAP_RACE1 extended (map_pending unread).
 - 10:51Z: 10:45Z autopilot hand-off logged. Op note 40 (D7 times from a drier run, may run late). REPEAT1, PARTIAL_HEAD1 queued; D8 not written (repeat finding not reproduced yet).
+- 11:51Z: 11:45Z hand-off logged. Op note 41 (D8 00Z/06Z/shared split; overlaps verified 1240/1075/1035). REPEAT1 step 2 note added.

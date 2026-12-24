@@ -430,3 +430,14 @@ which has less rain before 25 Dec 00Z than the later cycles (District mean over 
 at the CRITICAL points: 00Z 37.5 mm, 06Z 53.3, 07Z 49.6, 08Z 51.5, 09Z 56.8). So the D7 times may run late, and reports before the predicted
 arrival are read with that in mind. The same read puts the second onset reading (District mean 1 mm/h or more) in the hour ending 15Z on the
 06Z, 07Z and 09Z cycles and 16Z on 08Z; the radar reading will be logged when it comes.
+
+Operations note 41 (24 Dec 11:51Z; written after onset, before any flood report of this storm is read and before the main rain; descriptive
+only, no rule, list or threshold change; Op note 38 stands):
+- D8, rain-update split. The frozen top-3 % lists (1,353 each) share: 18Z with 06Z 1,240; 00Z with 06Z 1,075; 00Z with 18Z 1,035 (thread
+  count from freeze/*/top3pct.csv). The ranking run 00Z is the odd one out, and it was the drier cycle (Op note 40). For the score, split the
+  segments into 00Z only (278, in freeze/2026122400 but not 2026122406), 06Z only (278) and shared (1,075); give located hits, hits per 1,000
+  segments and chance for each, matched by segment geometry (Op note 35). Also give list (c) recomputed on freeze/2026122406 (marked late,
+  built after onset) as a sensitivity line, with red-line rate and % roads beside it. Read: 06Z only clearly above 00Z only suggests the later
+  rain helped the ranking; similar counts suggest the rain choice hardly matters. Counts will be small, so no verdict from one storm; under 5
+  located reports in a group, counts only.
+- Timing for ISSUE_LATENCY1, from the autopilot read: 06Z shadow requested 07:50Z, its first map committed 09:52Z (2 h 2 min).
