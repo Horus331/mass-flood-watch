@@ -1,20 +1,21 @@
 {
- "made": "2026-12-24T21:39Z",
+ "made": "2026-12-24T21:55Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "WATCH",
  "blind": false,
  "since": "2026-12-24T20:02Z",
  "raw_state": "WATCH",
- "last_condition": "2026-12-24T21:39Z",
+ "last_condition": "2026-12-24T21:55Z",
  "reasons": [
   "Flood Watch until 2026-12-25T15:00Z (Bellingham, Blackstone, Douglas, Franklin, ...)",
   "Flood Watch until 2026-12-25T15:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
+  "radar 1 h rain 12.4 mm >= 10",
   "forecast rain over the flood-model trigger (issued 2026-12-24T12:00Z)"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-24T21:39Z",
+   "last": "2026-12-24T21:55Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -60,10 +61,10 @@
    ]
   },
   "radar": {
-   "last": "2026-12-24T21:36Z",
-   "next": "2026-12-24T21:38Z",
+   "last": "2026-12-24T21:52Z",
+   "next": "2026-12-24T21:54Z",
    "product": "MRMS RadarOnly QPE 1 h",
-   "max_1h_mm": 9.4
+   "max_1h_mm": 12.4
   },
   "hrrr": {
    "last": "2026-12-24T20:00Z",
