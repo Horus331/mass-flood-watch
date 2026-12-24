@@ -377,3 +377,11 @@ Operations note 37 (24 Dec 05:49Z; before any rain; record-keeping only, no rule
 - Rerunning extras added only the four shadow_kofn_turing files; no existing freeze file changed.
 - MAP_RACE1 (site map, not scored): not changed during the storm. The 06Z shadow map is checked by hand: each shadow commit's roads.json
   kn maximum and meta kofn.finished against the status finished_members.
+
+Descriptive check D6 and tie note (24 Dec 06:49Z; before any rain; descriptive only, no rule or list change, no Turing job):
+- List (c) ranks by the rise since rain onset (rule 4); the headline 3 % measure ranks by p_close, then peak depth (score_v2.rank_key).
+  For the ranking run: overlap of list (c) with a score_v2-style top 1,353 from the same m0 output, and located-report hits for both.
+  Check: exactly 1,353 in each. The autopilot's read of the live 00Z m0 map (rounded p, depth to 1 cm, ties by segment id) gives 1,325 of
+  1,353 shared (top 100: 99); this is reproduced from full-precision output when scoring (expected 1,325 +- 10).
+- Ties at the cut: rule-4 scores are whole cm and ties at the cut are broken by the lowest segment id (45 segments at 20 cm on 23 Dec 18Z,
+  56 at 13 cm on 24 Dec 00Z). A report hit on a segment scoring exactly the cut value is named as a tie in the result. The frozen list stands.
