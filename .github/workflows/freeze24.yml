@@ -1,0 +1,32 @@
+name: FREEZE24 - dated freeze files for the 24 Dec storm test (top3pct.csv + CRITICAL.csv per District run; builds only what is new)
+on:
+  push:
+    branches: [main]
+    paths: ['docs/proto/turing/top3pct_2026122*/**']
+  schedule:
+    - cron: '*/20 0-15 24 12 *'     # backup while the readouts land (24 Dec 00-15Z)
+  workflow_dispatch:
+    inputs:
+      cycles: {description: 'comma list of cycles YYYYMMDDHH to (re)build; empty = only new ones', default: ''}
+permissions:
+  contents: write
+concurrency: {group: freeze24, cancel-in-progress: false}
+jobs:
+  freeze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pyproj
+      - name: build
+        env: {CYC: "${{ inputs.cycles }}"}
+        run: |
+          [[ -z "$CYC" || "$CYC" =~ ^20[0-9]{8}(,20[0-9]{8})*$ ]] || exit 2
+          python proto/critical24.py build ${CYC:+--cycles $CYC}
+      - name: commit
+        run: |
+          git config user.name 'github-actions'; git config user.email 'actions@github.com'
+          git add docs/proto/archive/20261224_arc20261224/forecast/freeze 2>/dev/null || true
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -qm "FREEZE24: freeze files $(ls docs/proto/archive/20261224_arc20261224/forecast/freeze | tr '\n' ' ')"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep $((RANDOM % 20 + 5)); done

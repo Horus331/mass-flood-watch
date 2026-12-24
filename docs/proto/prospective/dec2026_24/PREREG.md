@@ -287,3 +287,21 @@ Descriptive check D3 (23 Dec 22:50Z; written before rain; descriptive only, no r
   Each cycle's own rain will move these a little.
 - Note, descriptive only: of the 185 likely segments of the 23 Dec 18Z shadow run, 41 (22 %) are in the frozen static top 3 % list
   (STATIC_TOP3.csv, 1,353 segments). Not evidence of skill, and RANK1 is not tuned on this storm (Op note 30).
+
+Operations note 33 (24 Dec 00:53Z; FREEZE24; before any rain; operations only, no rule change):
+- Onset may come earlier than Op note 27 expected: the 23 Dec 18Z HRRR District hourly maximum reaches 1.6 mm by 24 Dec 11Z and 3.4 mm
+  by 14Z, and radar pixels are finer than HRRR's 3 km, so radar can pass 2 mm in an hour from about 10-11Z (inference). If it does, the
+  rule-1 issue cycle is 24 Dec 06Z (not 12Z), and the rule-4 ranking run is 06Z if its issue map is done before onset, else the newest
+  finished District run (00Z or 23 Dec 18Z). Rules 1 and 4 decide; nobody picks.
+- So the freeze is built for every candidate run, as each one finishes, not once:
+  - Turing: site_readout SCRIPT=top3pct_dec2026 (the Dec 14-15 code, unchanged since 18 Dec 09:56Z, 86a3c0607) for the District runs of
+    23 Dec 18Z (now), 24 Dec 00Z, 06Z and 12Z, each chained to that run's issue-member post job, so the readout runs as soon as m0's map
+    exists and Turing publishes docs/proto/turing/top3pct_<cycle>/top3pct.json.
+  - GitHub: freeze24.yml (proto/critical24.py) runs on that push (and every 20 min until 24 Dec 15Z as a backup) and writes
+    docs/proto/archive/20261224_arc20261224/forecast/freeze/<cycle>/top3pct.csv, CRITICAL.csv (lists a-d of rule 5) and FREEZE.json.
+    A freeze folder is never rewritten. The git commit time of each folder is its freeze time.
+- After onset, rule 4's ranking run is copied (not re-ranked) to forecast/top3pct.csv and forecast/CRITICAL.csv, with the folder it came from.
+- Checks, written now: (i) each folder's commit time is before the first radar hour over 2 mm anywhere in District 3 (from archived MRMS
+  RadarOnly 1 h, not the live page), or it is marked late and not used as the ranking run's freeze; (ii) segments_total 45,099, budget
+  1,353, listed share stated; (iii) list (d) is STATIC_TOP3.csv (1,353 rows); (iv) the ranking code is unchanged since the Dec 14-15 test
+  (top3pct_dec2026.py last changed 18 Dec 09:56Z, before that test's list was made at 10:18Z).
