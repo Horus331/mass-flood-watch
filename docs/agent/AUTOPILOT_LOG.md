@@ -587,3 +587,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 08:53Z: verified onset myself (hour ending 08Z, District max 3.4 mm Ashland; 05-07Z max 0.3). PREREG Op note 38: issue cycle 24 Dec 06Z; ranking run 24 Dec 00Z (freeze/2026122400, 04:28Z); list (a) primary list_a_upto_2026122400 (07:48:50Z), sensitivity list_a_upto_2026122318; forecast/top3pct.csv and CRITICAL.csv copied; item 20 not run (q75 121.0 / 134.8, raw 0.898).
 - 09:23Z: FC_ALLBOXES1 queued (Mo: after this storm, before 28 Dec). Nothing pushed for it.
 - 09:50Z: D7 timing check written (Op note 39) and 00Z arrivals frozen (112 segments). WHY_CLOCK1 queued; MAP_RACE1 extended (map_pending unread).
+- 10:51Z: 10:45Z autopilot hand-off logged. Op note 40 (D7 times from a drier run, may run late). REPEAT1, PARTIAL_HEAD1 queued; D8 not written (repeat finding not reproduced yet).

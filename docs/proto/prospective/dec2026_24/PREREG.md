@@ -424,3 +424,9 @@ Operations note 39 (24 Dec 09:50Z; written before the main rain and before any f
 - Onset readings, for the record: MRMS MultiSensor Pass1 reads about half of RadarOnly in these first showers (hour ending 08Z 1.7 mm vs 3.4;
   ending 09Z 2.0 vs 4.1, autopilot read). Rule 1 names RadarOnly, so Op note 38 stands; the result will say that on MultiSensor the 2 mm line
   was not passed by 09Z.
+
+Operations note 40 (24 Dec 10:51Z; before any flood report is read; descriptive, no rule change): the D7 arrival times come from the 00Z run,
+which has less rain before 25 Dec 00Z than the later cycles (District mean over the hours ending 24 Dec 10Z to 25 Dec 00Z, autopilot HRRR read
+at the CRITICAL points: 00Z 37.5 mm, 06Z 53.3, 07Z 49.6, 08Z 51.5, 09Z 56.8). So the D7 times may run late, and reports before the predicted
+arrival are read with that in mind. The same read puts the second onset reading (District mean 1 mm/h or more) in the hour ending 15Z on the
+06Z, 07Z and 09Z cycles and 16Z on 08Z; the radar reading will be logged when it comes.
