@@ -530,3 +530,14 @@ Operations note 48 (24 Dec 18:50Z; before any flood report is read; descriptive,
   MultiSensor 18.0 vs 11.1, best neighbour 13.9 (not flagged). D10 uses the MultiSensor hour there, as Op note 47 says.
 - The live sentinel stayed ACTIVE after the Franklin burst because proto/sentinel.py src_radar takes the maximum of the whole MRMS box, not
   District 3 (thread check of the code); at 18:45Z the high cell is near 41.985, -71.355, outside the District. Not changed during the storm.
+
+Operations note 49 (24 Dec 19:49Z; before any flood report is read; descriptive, no rule or list change):
+- Public 24 Dec 12Z published 19:34Z (guard stamp run 51598903663): 251 likely, 65 possible (06Z: 90 / 36); Worcester back in its boxes.
+  list_a_upto_2026122412.csv written after onset (late, not the rule-5 list). BOX_PLACE1 split (autopilot read, to reproduce): of the 251
+  likely, 70 lie inside the 06Z boxes and 56 of those were likely at 06Z; 181 lie outside the 06Z boxes. So most of 90 to 251 is coverage.
+- HRRR box mean over the same remaining hours (ending 24 Dec 20Z to 25 Dec 12Z; autopilot read, 650 points): 23 Dec 18Z 80.7 mm, 24 Dec 00Z
+  75.2, 06Z 76.8, 12Z 77.3, 18Z 44.7 (17Z 68.1 to 11Z). The 18Z cycle has two rounds (hours ending 20-24Z and 25 Dec 04-07Z). D9 extended
+  with 17Z and 18Z. Op note 48 still holds: later cycles ran low on the rain already fallen, so this does not show 12Z wrong.
+- Public 18Z: started 19:46Z by the keeper (run 51655535044), boxes moved east (x 156-206 km). Its 8 members keep the 12Z, 06Z and 00Z cycles,
+  so its k-of-n count can stay high even if the 18Z cycle is right; the 18Z member's own closed count is reported beside k-of-n for the 12Z
+  and 18Z maps.
