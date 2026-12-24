@@ -492,3 +492,18 @@ Operations note 45 (24 Dec 15:54Z; before any flood report is read; descriptive 
   the wet cycle.
 - When public 12Z publishes, log likely and possible and the share of its likely roads also flagged by the public 06Z run inside the area
   both cycles' boxes cover (BOX_PLACE1: coverage change vs rain change).
+
+Operations note 46 (24 Dec 16:53Z; before any flood report or gauge comparison is read; descriptive only, no rule, list or threshold change):
+- HRRR cycles on the District 3 town mask (476 points), thread read (upper_issue/hrrr_cycles_06_15z.json), no missing hours:
+  common window, hours ending 24 Dec 17Z to 25 Dec 07Z (the 13Z cycle's end): 06Z 83.7 mm mean (6 h max 55.4, Douglas); 12Z 81.0 (85.3,
+  Webster; wettest hour ending 25 Dec 01Z); 13Z 52.9 (41.9); 14Z 67.2 (50.3); 15Z 51.7 (44.6, Franklin). To each cycle's end, up to 25 Dec
+  12Z: 06Z 97.6, 12Z 94.5, 14Z 70.0 (to 08Z), 15Z 64.5 (to 09Z; its wettest hour ends 25 Dec 08Z). 16Z was not posted at the read. So three
+  later cycles are drier than 12Z, and the 15Z cycle moves part of the rain after midnight local. D9 extended with 14Z and 15Z.
+- Timing given before rests on the 12Z cycle (heaviest late evening local); the newer cycles spread it later, so it is uncertain.
+- Regulated gauges, for any gauge comparison in this test (decided before reading the storm's gauges): besides the names already tagged by
+  proto/prospective_dec2026_score.py (Westville, East Brimfield, West Hill, East Pepperell), these count as regulated: 01125000 French River
+  at Webster and 01125100 French River at North Grosvenordale (below the USACE Hodges Village and Buffumville flood-control dams, NID in
+  docs/network/dams_ma.json), 01124000 Quinebaug River at Quinebaug (below East Brimfield and Westville), 01175500 Swift River at West Ware
+  (below Quabbin) and 01173000 Ware River at Intake Works (the Ware diversion). Possibly regulated, reported apart: 01165000 East Branch
+  Tully near Athol (Tully Lake) and 01095503 Nashua River below Wachusett. The French River at Webster rose 79 to 158 cfs between the 14Z and
+  15Z values with only a few mm of rain down (autopilot read): read as dam operation, not storm response, and not scored as model error.
