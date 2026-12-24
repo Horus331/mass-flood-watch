@@ -591,3 +591,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 11:51Z: 11:45Z hand-off logged. Op note 41 (D8 00Z/06Z/shared split; overlaps verified 1240/1075/1035). REPEAT1 step 2 note added.
 - 12:49Z: public 06Z live (90/36); Worcester outside all 06Z boxes (verified). Op note 42; BOX_PLACE1 queued; FC_ALLBOXES1 extended. Autopilot posted Mo the Worcester correction.
 - 13:54Z: 13:45Z hand-off logged; Op note 43 (12Z HRRR core, D2 equal-area). Dispatched public 12Z (51598903663, turing=0) after the 12:50Z slot found f48 missing. ENS_COVER1, BOX_PLACE1 extended. Correction for next report: District-wide shadow vs public gap is mostly area (autopilot read, reproduce first).
+- 14:51Z: Op note 44 (D9 rain volume, D10 radar-rain solve after storm end). RAINVOL_D3 not added: DISTRICT.md candidate (b) volume-preserving was already scored 27 Nov (DISTRICT_MAP_VP.md, fail: site recall 2/29). Public 12Z running with the predicted boxes.

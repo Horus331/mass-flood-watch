@@ -463,3 +463,16 @@ Operations note 43 (24 Dec 13:54Z; before any flood report is read; descriptive,
   (to reproduce): inside the public boxes the shadow has 55 vs 37 likely (18Z), 148 vs 114 (00Z), 145 vs 90 (06Z), and holds 36 of 37, 109 of
   114 and 88 of 90 of the public likely roads. So the District-wide gap (611 vs 90 on 06Z) is mostly area, not over-warning; the "about 3
   times" in forecast/DISTRICT.md is a different comparison (spread HRRR rain vs radar).
+
+Operations note 44 (24 Dec 14:51Z; before any flood report is read and before the main rain; descriptive only, no pass line, no rule or list
+change; neither check enters the 7 Jan decision):
+- D9, rain volume. On one mask (the District 3 town polygons), from the 24 Dec 06Z issue time to the rule-3 storm end, give mean, max, area
+  with 50 mm or more and area with 100 mm or more for: raw HRRR, the LF_HRRR_NBHD=20,90 field the District run used, and MRMS hourly QPE,
+  for the 00Z (ranking) and 06Z (issue) cycles. Use only hours all three have; list missing hours, never fill them with zero. Reason (autopilot
+  read, to reproduce on that one mask): forecast_d3 meta rain_hourly_mean_mm sums to 147.7 mm on 06Z, raw HRRR District mean 115.1 mm.
+- D10, rain error against model error. Whatever the result (PREREG check 5 replays radar rain only on a miss), run one whole-District 20 m
+  solve on MRMS hourly QPE, same settings and scorer, 1 member, on Turing after the rule-3 storm end and behind the frozen storm outputs. Rank
+  its top 3 % and compare with frozen list (c): located hits, overlap of the two lists, % roads flagged; under 5 located reports, counts
+  only. Reading fixed now: clearly more hits on radar rain points to rain placement; similar hits point to ranking or where water goes (RANK1).
+- Public 12Z: dispatched 13:53Z (run 51598903663); its boxes are [159,856,179,876], [175,875,195,895], [144,856,164,876], [158,871,178,891]
+  km, as the autopilot predicted from the live rule; at 14:50Z 14 of 40 flood jobs running. Publish time logged when it lands.
