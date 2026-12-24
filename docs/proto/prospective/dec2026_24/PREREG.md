@@ -441,3 +441,12 @@ only, no rule, list or threshold change; Op note 38 stands):
   rain helped the ranking; similar counts suggest the rain choice hardly matters. Counts will be small, so no verdict from one storm; under 5
   located reports in a group, counts only.
 - Timing for ISSUE_LATENCY1, from the autopilot read: 06Z shadow requested 07:50Z, its first map committed 09:52Z (2 h 2 min).
+
+Operations note 42 (24 Dec 12:49Z; before any flood report is read; descriptive, no rule change):
+- The public 24 Dec 06Z box forecast published (guard stamp run 51539257127): 90 likely, 36 possible, against 114 / 63 on 00Z. Its four
+  boxes all lie in the southern strip (y 856000-876000); towns with likely roads: Douglas, Uxbridge, Sutton, Southbridge, Bellingham, Mendon,
+  Dudley, Webster and others. Worcester, Spencer, Charlton's north and Leicester, which held likely roads on 00Z (Worcester 11, Spencer 10,
+  Leicester 7), are outside every 06Z box (thread check from archive kofn.csv). The fall in the public count is mostly coverage, not risk.
+- For D2 list (e) (the public 06Z box forecast), count located reports outside the 06Z boxes separately from misses inside them, so a road the
+  06Z forecast never computed is not read as a 06Z miss.
+- list_a_upto_2026122406.csv was written after onset and is not the rule-5 list (Op note 38); kept as a late product.
