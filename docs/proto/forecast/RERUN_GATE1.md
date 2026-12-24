@@ -43,3 +43,4 @@
 ## Check (c), first live cycle (24 Dec 02:50Z)
 23 Dec 18Z: run 51439684602 published once at 02:08Z on 24 Dec (37 likely, 154 possible), guard "publish" and the status carries the stamp
 (run 51439684602, attempt 1, 32 finished box runs). The 18Z run's publish finished inside the old 20 min limit. 24 Dec 00Z, 06Z and 12Z still to read.
+24 Dec 00Z: run 51476080706 (45 min publish limit) published once at 06:51Z (114 likely, 63 possible), stamped (32 finished box runs).
