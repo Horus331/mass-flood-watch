@@ -1,0 +1,33 @@
+{
+ "cycle": "2026122412",
+ "readout": "docs/proto/turing/top3pct_2026122412/top3pct.json",
+ "run": "fcd3_forecast_d3_2026122412",
+ "member": "m0",
+ "commit": "5020432d6bcda81cdc6f978ce914ab11ac3b84aa",
+ "onset_frame": 144,
+ "segments_total": 45099,
+ "budget": 1353,
+ "listed": 1353,
+ "listed_share": 0.030000665203219583,
+ "counts": {
+  "a": 570,
+  "b": 38,
+  "c": 1353,
+  "d": 1353
+ },
+ "archived_cycles": [
+  "2026122300",
+  "2026122306",
+  "2026122318",
+  "2026122400",
+  "2026122406"
+ ],
+ "gate_towns": 73,
+ "static_list": "docs/proto/prospective/dec2026_24/STATIC_TOP3.csv",
+ "check_ii": {
+  "segments_total_ok": true,
+  "budget_ok": true
+ },
+ "check_iii_static_rows": 1353,
+ "rule": "PREREG rules 4-5; Op note 33 (FREEZE24); rule 4 picks the ranking run after onset"
+}
