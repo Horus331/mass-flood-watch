@@ -541,3 +541,14 @@ Operations note 49 (24 Dec 19:49Z; before any flood report is read; descriptive,
 - Public 18Z: started 19:46Z by the keeper (run 51655535044), boxes moved east (x 156-206 km). Its 8 members keep the 12Z, 06Z and 00Z cycles,
   so its k-of-n count can stay high even if the 18Z cycle is right; the 18Z member's own closed count is reported beside k-of-n for the 12Z
   and 18Z maps.
+
+Operations note 50 (24 Dec 20:50Z; before any flood report is read; descriptive, no rule or list change):
+- Soil memory limit: the public and District runs start LF_SPINUP_H = 12 h before their cycle (proto/turing/forecast_d3.slurm, forecast.yml),
+  and the curve-number loss uses rain summed from the run start (sim/colab/w9_lisflood.py cn_dcia_excess, P = cumsum(RAIN); thread check).
+  So cycles from 25 Dec 06Z on start after rain that already fell (the 06Z run starts 24 Dec 18Z) and treat the ground as drier than it is.
+  A fall in their counts may be partly lost memory, not lower risk. The frozen 00Z ranking run and 06Z issue run are barely affected (under
+  1 mm fell before their run start). SPINUP_LONG1 in the backlog.
+- D9 autopilot read (box, not the town mask): MultiSensor 21.6 mm vs HRRR 12Z 19.3 over hours ending 13-20Z; observed ran ahead to 18Z and
+  behind after. Rain still to come (hours ending 21Z to 25 Dec 13Z): 12Z 76.3, 18Z 43.7, 19Z 56.5 mm; wettest hour 12Z ending 01Z, 19Z ending
+  07Z. Peak timing is uncertain.
+- Public 18Z run 51655535044: 7 of 45 jobs done at 20:50Z.
