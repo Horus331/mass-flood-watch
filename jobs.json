@@ -52255,6 +52255,64 @@
     "partition": "short",
     "time": "00:30:00"
    }
+  },
+  {
+   "id": "top3pct_2026122318",
+   "kind": "site_readout",
+   "env": {
+    "NAMES": "top3pct_2026122318",
+    "SCRIPT": "top3pct_dec2026"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": []
+  },
+  {
+   "id": "top3pct_2026122400",
+   "kind": "site_readout",
+   "env": {
+    "NAMES": "top3pct_2026122400",
+    "SCRIPT": "top3pct_dec2026"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [
+    "fcd3_forecast_d3_2026122400_post0"
+   ]
+  },
+  {
+   "id": "top3pct_2026122406",
+   "kind": "site_readout",
+   "env": {
+    "NAMES": "top3pct_2026122406",
+    "SCRIPT": "top3pct_dec2026"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [
+    "fcd3_forecast_d3_2026122406_post0"
+   ]
+  },
+  {
+   "id": "top3pct_2026122412",
+   "kind": "site_readout",
+   "env": {
+    "NAMES": "top3pct_2026122412",
+    "SCRIPT": "top3pct_dec2026"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [
+    "fcd3_forecast_d3_2026122412_post0"
+   ]
   }
  ],
  "cancel": [
