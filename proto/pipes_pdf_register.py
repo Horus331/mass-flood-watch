@@ -75,7 +75,7 @@ def by_roads(L, A, lo, hi):
                   'left_out_roads_p90_error_m': round(float(np.quantile(e, .9)), 1)}
 GEO = json.load(open(os.path.join(D, 'GEO.json')))
 LOOK = json.load(open(os.path.join(D, 'LOOK.json')))
-for _f in ('INDEX4.json', 'INDEX3.json', 'INDEX5.json', 'INDEX2.json'):
+for _f in ('INDEX4.json', 'INDEX3.json', 'INDEX5.json', 'INDEX6.json', 'INDEX2.json'):
     if os.path.exists(os.path.join(D, _f)): GEO.update({k: v for k, v in json.load(open(os.path.join(D, _f))).items() if k not in GEO and 'maps' in v})
 FRAME = [None]
 def by_corners(f, page, H):
