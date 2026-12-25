@@ -36,7 +36,7 @@ def static_fields():
     for r in csv.DictReader(open(FEAT)):
         g = lambda k, d=0.0: float(r[k]) if r.get(k) not in (None, '') else d
         s = int(r['segment']); a = g('aadt'); sf = float(SF.get(str(s), 0.0))
-        out[s] = ((sf / 100.0 + (g('hand_m', 20.0) <= H)) * V.get(r.get('road_class', ''), 1.0) * math.log10(1 + a), math.log10(1 + a))
+        hz = sf / 100.0 + (g('hand_m', 20.0) <= H); out[s] = (hz * V.get(r.get('road_class', ''), 1.0) * math.log10(1 + a), math.log10(1 + a), hz)
     return out
 
 
@@ -54,9 +54,10 @@ def main():
         R = O.load(s); key_m = R['S'].rank_key(R['p'], R['depth']); all58 += O.hits(R, key_m)
         inf = np.array([int(x) in ST for x in R['seg']]); cover = float(inf.mean())
         if cover < COVER: rows[s] = dict(cover=round(cover, 3), sites=len(R['sites']), used=False); continue
-        stat = np.array([ST.get(int(x), (0.0, 0.0))[0] for x in R['seg']]); aadt = np.array([ST.get(int(x), (0.0, 0.0))[1] for x in R['seg']])
-        rm, rs, ra = rank(key_m), rank(stat), rank(aadt)
-        arms = dict(model=key_m, static=stat, equal=rm + rs, aadt=aadt, model_aadt=rm + ra, equal3=rm + rs + ra)
+        stat = np.array([ST.get(int(x), (0.0, 0.0, 0.0))[0] for x in R['seg']]); aadt = np.array([ST.get(int(x), (0.0, 0.0, 0.0))[1] for x in R['seg']]); haz = np.array([ST.get(int(x), (0.0, 0.0, 0.0))[2] for x in R['seg']])
+        rm, rs, ra, rh = rank(key_m), rank(stat), rank(aadt), rank(haz)
+        arms = dict(model=key_m, static=stat, equal=rm + rs, aadt=aadt, model_aadt=rm + ra, equal3=rm + rs + ra,
+                    static_aadt=rs + ra, mod_haz=rm + rh, mod_haz_aadt=rm + rh + ra, haz_aadt=rh + ra, haz=haz)
         FAM = dict(equal=(1, 1, 0), equal3=(1, 1, 1), model_aadt=(1, 0, 1), w11h=(1, 1, 0.5), w112=(1, 1, 2), w211=(2, 1, 1), w121=(1, 2, 1), w1h1=(1, 0.5, 1))
         n = R['n']; kr = int((R['p'] >= 0.5).sum()); k3 = max(1, int(round(0.03 * n)))
         # official / crowd split of the sites
@@ -69,8 +70,9 @@ def main():
             Rs = dict(R); Rs['sites'] = [g for g, o in zip(R['sites'], off) if sub is None or o == sub]
             return float(np.mean([sum(bool(m[g].any()) for g in Rs['sites']) for m in R['S'].topk_masks(np.asarray(key, float), k)])) if k else 0.0
         r = dict(cover=round(cover, 3), used=True, n=n, k3=k3, kr=kr, sites=len(R['sites']), official=int(sum(off)), crowd=int(len(off) - sum(off)))
+        dec_ = np.minimum(9, (rank(aadt) / max(1, n) * 10).astype(int))
         for a, key in arms.items():
-            r[a] = h(key, k3); r[a + '_off'] = h(key, k3, True); r[a + '_crowd'] = h(key, k3, False); r[a + '_red'] = h(key, kr)
+            k10 = max(1, int(round(0.10 * n))); r[a + '_10'] = h(key, k10); r[a + '_top_traffic'] = float(np.mean([np.mean(dec_[m] == 9) for m in R['S'].topk_masks(np.asarray(key, float), k3)])); r[a] = h(key, k3); r[a + '_off'] = h(key, k3, True); r[a + '_crowd'] = h(key, k3, False); r[a + '_red'] = h(key, kr)
         rng = np.random.default_rng(zlib.crc32(s.encode())); r['placebo'] = [h(rng.permutation(rm) + rs, k3) for _ in range(NPLACEBO)]
         # same-traffic placebo: model ranks shuffled only among roads in the same traffic tenth
         dec = np.minimum(9, (rank(aadt) / max(1, n) * 10).astype(int))
@@ -101,7 +103,7 @@ def main():
             i = rng.integers(0, len(U), len(U)); v.append(a[i].sum() / max(1, b[i].sum()))
         return [round(100 * float(np.percentile(v, q)), 1) for q in (2.5, 97.5)]
     P = np.array([sum(rows[s]['placebo'][j] for s in U) for j in range(NPLACEBO)])
-    arms = ['model', 'static', 'equal', 'aadt', 'model_aadt', 'equal3']
+    arms = ['model', 'static', 'equal', 'aadt', 'model_aadt', 'equal3', 'static_aadt', 'mod_haz', 'mod_haz_aadt', 'haz_aadt', 'haz']
     PT3 = np.array([sum(rows[s]['placebo_traffic_equal3'][j] for s in U) for j in range(NPLACEBO)]); PT2 = np.array([sum(rows[s]['placebo_traffic_equal'][j] for s in U) for j in range(NPLACEBO)])
     fam = list(rows[U[0]]['search_real']); real_best = max(sum(rows[s]['search_real'][f] for s in U) for f in fam)
     PB = np.array([max(sum(rows[s]['search_placebo'][j][f] for s in U) for f in fam) for j in range(NPLACEBO)])
@@ -112,7 +114,8 @@ def main():
                roads_flagged_pct_3=round(100 * tot('k3') / tot('n'), 2), roads_flagged_pct_red=round(100 * tot('kr') / tot('n'), 2),
                arms={a: dict(hits=round(tot(a), 2), rate_pct=round(100 * tot(a) / ns, 1), ci95=boot(a),
                              official_pct=round(100 * tot(a + '_off') / max(1, tot('official')), 1), crowd_pct=round(100 * tot(a + '_crowd') / max(1, tot('crowd')), 1),
-                             red_line_pct=round(100 * tot(a + '_red') / ns, 1)) for a in arms},
+                             red_line_pct=round(100 * tot(a + '_red') / ns, 1), rate10_pct=round(100 * tot(a + '_10') / ns, 1),
+                             listed_in_top_traffic_tenth_pct=round(100 * float(np.mean([rows[s][a + '_top_traffic'] for s in U])), 1)) for a in arms},
                equal_minus_model_pts=round(100 * (tot('equal') - tot('model')) / ns, 1), equal_minus_model_ci95=dboot('equal', 'model'),
                equal_minus_static_pts=round(100 * (tot('equal') - tot('static')) / ns, 1), equal_minus_static_ci95=dboot('equal', 'static'),
                placebo=dict(draws=NPLACEBO, mean_hits=round(float(P.mean()), 2), p95_hits=round(float(np.percentile(P, 95)), 2),
@@ -122,7 +125,7 @@ def main():
                search_placebo=dict(family=fam, real_hits_by_arm={f: round(sum(rows[s]['search_real'][f] for s in U), 2) for f in fam}, real_best=round(real_best, 2),
                                    placebo_best_mean=round(float(PB.mean()), 2), placebo_best_p95=round(float(np.percentile(PB, 95)), 2), placebo_best_max=round(float(PB.max()), 2),
                                    share_at_or_above_real=round(float((PB >= real_best).mean()), 3)),
-               equal3_minus_model_ci95=dboot('equal3', 'model'), equal3_minus_equal_ci95=dboot('equal3', 'equal'), equal3_minus_aadt_ci95=dboot('equal3', 'aadt'),
+               equal3_minus_model_ci95=dboot('equal3', 'model'), equal3_minus_equal_ci95=dboot('equal3', 'equal'), equal3_minus_aadt_ci95=dboot('equal3', 'aadt'), equal3_minus_static_aadt_ci95=dboot('equal3', 'static_aadt'), mod_haz_aadt_minus_model_ci95=dboot('mod_haz_aadt', 'model'),
                per_storm={s: {k: v for k, v in r.items() if not k.startswith(('placebo', 'search'))} for s, r in rows.items()})
     ok58 = abs(all58 - 24.8) < 0.05; exp = dict(model=20.8, static=19.0, equal=28.0, aadt=28.0)
     res['checks'] = dict(all58_model_24_8=ok58, subset_within_0_5={a: abs(res['check_subset'][a] - v) <= 0.5 for a, v in exp.items()})

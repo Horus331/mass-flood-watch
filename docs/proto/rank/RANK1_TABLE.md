@@ -48,3 +48,24 @@ Placebo seed fixed (zlib.crc32 of the storm name, so reruns give the same draws)
 - For the RANK1 prereg (26-27 Dec): equal3 is the candidate primary arm (no fitted weights), named before any other data is read; then the
   Districts 4-6 storms as a second test; then one held-out run 5-7 Jan against 32 % (33/123 now), with traffic alone on the same sites,
   red-line rate and % roads flagged beside it.
+
+## Update 04:58Z: two controls (autopilot lead, reproduced here; tried after seeing equal3, so exploratory)
+
+| Ranking (53 open storms, 200 sites) | 3 % rate | 95 % | 10 % budget | Listed roads in the busiest traffic tenth |
+|---|---|---|---|---|
+| Model alone | 10.4 % | 6.6-14.7 | 31.3 % | 21.8 % |
+| equal3 (model + static + traffic) | 18.5 % | 14.2-23.4 | 35.0 % | 60.2 % |
+| Static + traffic, no flood model | 13.0 % | 8.3-17.9 | 28.5 % | 99.4 % |
+| Model + hazard + traffic (traffic counted once) | 13.0 % | 9.0-17.4 | 36.5 % | 65.7 % |
+| Hazard + traffic, no model | 13.0 % | 8.6-17.7 | 29.5 % | 58.6 % |
+| Model + hazard | 7.7 % | 4.1-11.8 | 32.5 % | 26.0 % |
+| Hazard alone (FEMA share + low HAND) | 6.0 % | 3.2-9.2 | 19.9 % | 21.0 % |
+
+- equal3 minus static + traffic: +5.5 points (95 % +0.5 to +10.4). The cleanest sign so far that the flood model adds to the ranking.
+- But the once-counted version (model + hazard + traffic) minus the model alone: +2.6 points (-2.4 to +7.7), no shown gain at 3 %. So at the
+  3 % budget equal3's lead depends on traffic and road class being counted twice (static already holds traffic). At the 10 % budget the
+  once-counted version is level or slightly ahead (36.5 % vs 35.0 %).
+- For the RANK1 prereg, to be written before Districts 4-6 are read: equal3 primary (no fitted weights); once-counted model + hazard +
+  traffic as the fixed secondary; static + traffic and traffic alone as required controls, with fixed wording: if equal3 minus static +
+  traffic has an interval including 0 on Districts 4-6, the flood model is not claimed to add to the ranking. Report the busiest-traffic
+  share, official / crowd split and the 10 % budget for every arm. Held-out gate unchanged: 40/123 (32 %) vs 33/123 (26.8 %).
