@@ -3,9 +3,10 @@
 ground from the road lines on the same sheet and checked against them (proto/pipes_pdf_register.py). Scanned maps have no lines and are only listed.
 Public town documents, plain download; a refusal is written down and left. Runs in .github/workflows/pipes_public.yml. Needs pymupdf.
 Writes <out>/<town>_p<page>.json.gz (line groups by drawing style, text with positions) and <out>/INDEX.json."""
-import collections, gzip, json, os, re, sys, urllib.request
+import collections, gzip, json, os, re, sys, urllib.error, urllib.request
 import pymupdf
-GEO_ONLY = len(sys.argv) > 2            # second argument: only the index with the corner coordinates
+GEO_ONLY = sys.argv[2:] == ['geo']       # only the index with the corner coordinates
+MORE = sys.argv[2:] == ['more']           # 25 Dec, second round: other plans, and each town's 2018 permit notice on EPA's site
 OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
 D = '/DocumentCenter/View/'
 PDFS = {
@@ -35,11 +36,34 @@ PDFS = {
  'boxborough': 'https://boxborough-ma.gov' + D + '1996/Boxborough-IDDE-Plan-2021-update',
 }
 WANT = re.compile(r'catch\s*basin|outfall|drain\s*(line|pipe|feature|manhole)|storm\s*(drain|water)\s*(line|pipe|infra|system)', re.I)
+EPA = 'https://www.epa.gov/system/files/documents/2025-12/'
+if MORE:
+    PDFS = {'milford': 'https://milfordma.gov' + D + '1756', 'milford_swmp': 'https://milfordma.gov' + D + '1757', 'westminster': 'https://westminster-ma.gov' + D + '1078/Illicit-Discharge-Detection-and-Elimination-Plan-PDF',
+            'upton_v1': 'https://uptonma.gov' + D + '1982/Stormwater-Management-Program-V1---Appendices', 'natick_idde': 'https://www.natickma.gov' + D + '18247/Natick-Illicit-Discharge-Detection-and-Elimination-IDDE-Plan---Revised-2024',
+            'natick_swmp': 'https://www.natickma.gov' + D + '8615/Natick-Stormwater-Management-Plan---Revised-2024', 'natick_19846': 'https://www.natickma.gov' + D + '19846',
+            'franklin_noi': 'https://franklinma.gov' + D + '1326/Notice-of-Intent-Revised-2018-PDF', 'franklin_2026': 'https://franklinma.gov' + D + '10014/Stormwater-Management--Plan-Updates-2026-PDF',
+            'southbridge_swmp': 'https://www.ci.southbridge.ma.us' + D + '362', 'blackstone_844': 'https://www.townofblackstone.org' + D + '844/Storm-Water-Management-Program-PDF', 'spencer_swmp': 'https://www.spencerma.gov' + D + '500/Stormwater-Management-Plan-SWMP',
+            'sudbury_swmp': 'https://sudbury.ma.us/pcd/wp-content/uploads/sites/326/2022/04/Sudbury-PY6-SWMP-Update-240624.pdf', 'oxford_lpcp': 'https://oxfordma.us' + D + '2028/Lake-Phosphorus-Control-Plan-Year-6',
+            'sherborn_idde': 'https://www.sherbornma.org' + D + '837/Attachment-B---Illicit-Discharge-Detection-and-Elimination-IDDE-Plan-PDF', 'auburn_idde': 'https://auburnma.gov' + D + '4902/IDDE-Plan-PDF',
+            'wayland_pcp': 'https://www.wayland.ma.us/sites/g/files/vyhlif9231/f/uploads/wayland_pcp_phase1_report_compiled-06-26-23.pdf',
+            'boylston_swmp': 'https://cms3.revize.com/revize/boylstonma/Documents/Government/Stormwater%20Committee/Boylston_Stormwater_Management_Program_2025.pdf',
+            'medway_y6': 'https://storage.googleapis.com/juniper-media-library/117/2026/11/Medway_Attachment%20D_%20PY6%20CI%20Memo_Final.pdf',
+            'medway_y7': 'https://storage.googleapis.com/juniper-media-library/117/2026/11/Medway_Attachment%20D_Catchment%20Summary%20Memo_Year%207.pdf',
+            'medway_y8': 'https://storage.googleapis.com/juniper-media-library/117/2026/09/2026.04.06%20Medway%20PY8%20CI%20Summary%20Memo.pdf'}
+    for t in ('natick shrewsbury sudbury oxford franklin auburn uxbridge milford hopkinton charlton grafton westminster harvard wayland northbridge sutton groton spencer holliston lancaster leicester '
+              'ashburnham southbridge medway dudley hubbardston townsend rutland douglas upton north-brookfield bolton stow maynard blackstone shirley boxborough sterling ashby ayer oakham dunstable sherborn berlin '
+              'brookfield holden boylston paxton lunenburg millville east-brookfield bellingham princeton acton west-boylston clinton hopedale').split():
+        PDFS[t + '_epa'] = [f'{EPA}{t}-sms4gp-noi-{y}.pdf' for y in (2018, 2019)]
 index = {}
 have = {f.split('_p')[0] for f in os.listdir(OUT)}
 for town, u in PDFS.items():
     try:
-        with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'research-download'}), timeout=120) as r: b = r.read()
+        for u in (u if isinstance(u, list) else [u]):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'research-download'}), timeout=120) as r: b = r.read()
+                break
+            except urllib.error.HTTPError as e: b, err = None, e
+        if b is None: raise err
         doc = pymupdf.open(stream=b, filetype='pdf')
     except Exception as e:
         index[town] = {'url': u, 'error': repr(e)[:160]}; print(town, 'FAILED', repr(e)[:160], flush=True); continue
@@ -59,7 +83,9 @@ for town, u in PDFS.items():
             m['vp'] = ' || '.join(txts)[:12000]; m['mediabox'] = [round(v, 1) for v in p.mediabox]
         if not big and len(dr) < 1500 and not m['images']: continue
         rec['maps'].append(m)
-        if len(dr) < 1500 or not (m['matches'] or len(txt) < 400): continue
+        if MORE and len(dr) < 1500 and m['images'] and (big or m['matches'] or len(txt) < 1500) and sum('preview' in x for x in rec['maps']) < 8:   # a scanned map: a picture to look at
+            z = 1500 / max(p.rect.width, p.rect.height); m['preview'] = f'{town}_p{i + 1}.jpg'; p.get_pixmap(matrix=pymupdf.Matrix(z, z)).save(os.path.join(OUT, m['preview']))
+        if len(dr) < 1500 or not (m['matches'] or len(txt) < 400 or MORE): continue
         if GEO_ONLY and town in have: continue
         G = collections.defaultdict(list)
         for d in dr:
@@ -89,4 +115,4 @@ for town, u in PDFS.items():
         if os.path.getsize(os.path.join(OUT, fn)) > 25e6: os.remove(os.path.join(OUT, fn)); m['file'] = 'too large'
         p.get_pixmap(matrix=pymupdf.Matrix(1400 / max(p.rect.width, p.rect.height), 1400 / max(p.rect.width, p.rect.height))).save(os.path.join(OUT, f'{town}_p{i + 1}.jpg'))
     print(town, json.dumps(rec['maps'])[:600], flush=True)
-json.dump(index, open(os.path.join(OUT, 'GEO.json' if GEO_ONLY else 'INDEX.json'), 'w'), indent=1)
+json.dump(index, open(os.path.join(OUT, 'GEO.json' if GEO_ONLY else 'INDEX2.json' if MORE else 'INDEX.json'), 'w'), indent=1)
