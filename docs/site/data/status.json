@@ -1,23 +1,22 @@
 {
- "made": "2026-12-25T00:43Z",
+ "made": "2026-12-25T00:58Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-24T22:41Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-25T00:43Z",
+ "last_condition": "2026-12-25T00:58Z",
  "reasons": [
   "Flood Warning until 2026-12-25T14:00Z (Brookfield, Sturbridge)",
   "Flood Warning until 2026-12-25T03:30Z (Auburn, Bellingham, Blackstone, Boylston, ...)",
   "Flood Watch until 2026-12-25T15:00Z (Bellingham, Blackstone, Douglas, Franklin, ...)",
   "Flood Watch until 2026-12-25T15:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
-  "radar 1 h rain 11.8 mm >= 10",
-  "forecast rain over the flood-model trigger (issued 2026-12-24T12:00Z)"
+  "forecast rain over the flood-model trigger (issued 2026-12-24T18:00Z)"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-25T00:43Z",
+   "last": "2026-12-25T00:58Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -93,10 +92,10 @@
    ]
   },
   "radar": {
-   "last": "2026-12-25T00:40Z",
-   "next": "2026-12-25T00:42Z",
+   "last": "2026-12-25T00:54Z",
+   "next": "2026-12-25T00:56Z",
    "product": "MRMS RadarOnly QPE 1 h",
-   "max_1h_mm": 11.8
+   "max_1h_mm": 8.8
   },
   "hrrr": {
    "last": "2026-12-24T23:00Z",
@@ -105,20 +104,20 @@
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
-   "last": "2026-12-24T19:34Z",
-   "issued": "2026-12-24T12:00Z",
+   "last": "2026-12-25T00:40Z",
+   "issued": "2026-12-24T18:00Z",
    "next": "every 6 h (HRRR 00/06/12/18Z cycles, ~4 h later)",
    "state": "run",
-   "headline": "251 road segments likely closed in the next 48 h, 65 more possible",
+   "headline": "163 road segments likely closed in the next 48 h, 70 more possible",
    "gate": true,
    "valid": [
-    "2026-12-24T12:00Z",
-    "2026-12-26T12:00Z"
+    "2026-12-24T18:00Z",
+    "2026-12-26T18:00Z"
    ]
   },
   "live_feeds": {
-   "last": "2026-12-24T23:40Z",
-   "next": "2026-12-25T00:40Z",
+   "last": "2026-12-25T00:39Z",
+   "next": "2026-12-25T01:39Z",
    "feeds": {
     "rain": "ok",
     "nowcast": "ok",
@@ -130,8 +129,8 @@
    }
   },
   "usgs_gauges": {
-   "last": "2026-12-24T23:41Z",
-   "next": "2026-12-25T00:41Z",
+   "last": "2026-12-25T00:40Z",
+   "next": "2026-12-25T01:40Z",
    "gauges": 37,
    "note": "USGS updates every ~15 min; this site reads them hourly (live feeds)"
   }
