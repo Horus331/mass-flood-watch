@@ -52681,6 +52681,51 @@
    "after": [
     "fcd3_forecast_d3_2026122412_post"
    ]
+  },
+  {
+   "id": "kofn_2026122418",
+   "kind": "site_readout",
+   "env": {
+    "NAMES": "kofn_2026122418",
+    "SCRIPT": "kofn_dump"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [
+    "fcd3_forecast_d3_2026122418_post"
+   ]
+  },
+  {
+   "id": "kofn_2026122500",
+   "kind": "site_readout",
+   "env": {
+    "NAMES": "kofn_2026122500",
+    "SCRIPT": "kofn_dump"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [
+    "fcd3_forecast_d3_2026122500_post"
+   ]
+  },
+  {
+   "id": "kofn_2026122506",
+   "kind": "site_readout",
+   "env": {
+    "NAMES": "kofn_2026122506",
+    "SCRIPT": "kofn_dump"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [
+    "fcd3_forecast_d3_2026122506_post"
+   ]
   }
  ],
  "cancel": [
