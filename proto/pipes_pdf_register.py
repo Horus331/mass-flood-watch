@@ -36,6 +36,7 @@ C = {  # town: page, roads on the sheet, pipes, catch basin marks (font, charact
  'leicester': dict(p=111, roads=lay('eotroads_151'), cb=[(EM, '!', 16711680)], date='town stormwater plan', by='town plan'),
  'oxford': dict(f='oxford_2008', p=1, roads=lambda g: g['type'] == 's' and g['color'] == [.612, .612, .612], cb=[(EM, '"', 16776960), (EM, '"', 11711154), (EM, '"', 23782)], date='September 2008', by='Central Massachusetts Regional Planning Commission'),
 }
+GIS = ('littleton', 'southborough')  # the towns' own GIS layers are held since 25 Dec, so the PDF is only used to test this method
 def dens(xy, step):
     o = []
     for a, b in zip(xy[:-1], xy[1:]):
@@ -100,6 +101,7 @@ def main():
     for t, (c, d, M, tr, A, cor) in S.items():
         dd = os.path.join(R, 'data/drainage', t); os.makedirs(dd, exist_ok=True); q = chk[t]; layers = []; tree = cKDTree(A); H = d['page']['size_pt']
         def save(name, geoms, what):
+            if t in GIS: return
             fc = {'type': 'FeatureCollection', 'features': [{'type': 'Feature', 'properties': {'src': 'town pdf map'}, 'geometry': g} for g in geoms]}
             json.dump(fc, open(os.path.join(dd, name), 'w')); layers.append({'file': name, 'what': what, 'count_fetched': len(geoms)})
         rnd = lambda P: [[round(float(a), 6), round(float(b), 6)] for a, b in np.c_[BACK.transform(P[:, 0], P[:, 1])]]
@@ -118,7 +120,7 @@ def main():
         elif 'cbs' in c: K = np.array([np.array(l, float).reshape(-1, 2).min(0) / 2 + np.array(l, float).reshape(-1, 2).max(0) / 2 for g in d['groups'] if c['cbs'](g) for l in g['lines'] if len(l) >= 4]) * [1, -1] @ M.T + tr
         K = K[inmap(K)]; _, u = np.unique(np.round(K / 1.5), axis=0, return_index=True); K = K[np.sort(u)]
         q['catch_basins'] = len(K); q['basin_to_road_median_m'] = round(float(np.median(tree.query(K)[0])), 1); save('pdf_catch_basin.geojson', [{'type': 'Point', 'coordinates': p} for p in rnd(K)], 'catch basins, position only')
-        json.dump({'town': t, 'downloaded_utc': '2026-12-25', 'access': 'public PDF map on the town website, plain download, no sign-in', 'source': d['url'], 'page': c['p'], 'map_date': c['date'], 'map_by': c['by'],
+        if t not in GIS: json.dump({'town': t, 'downloaded_utc': '2026-12-25', 'access': 'public PDF map on the town website, plain download, no sign-in', 'source': d['url'], 'page': c['p'], 'map_date': c['date'], 'map_by': c['by'],
                    'how': 'vector lines read from the PDF and placed by proto/pipes_pdf_register.py; no sizes, materials or inverts; for planning use only', 'check': q, 'layers': layers}, open(os.path.join(dd, 'provenance_pdf.json'), 'w'), indent=1)
         out[t] = q; print(t, json.dumps(q), flush=True)
     json.dump(out, open(os.path.join(R, 'docs/proto/drains/PIPE_PDF_CHECK.json'), 'w'), indent=1)
