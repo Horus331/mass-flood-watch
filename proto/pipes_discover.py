@@ -69,7 +69,7 @@ def walk(root, folder=''):
     for f in (d.get('folders') or []) if not folder else []: s += walk(root, f)
     return s
 
-items = agol(); print('ArcGIS Online items', len(items), flush=True)
+items = {} if 'servers' in sys.argv else agol(); print('ArcGIS Online items', len(items), flush=True)
 svcs = {}
 for it in items.values():
     if it['type'] in ('Feature Service', 'Map Service') and it.get('url'): svcs[it['url'].rstrip('/')] = it['title']
@@ -78,11 +78,11 @@ for r in SERVERS:
     s = walk(r); lists[r] = s; print(r, len(s), flush=True)
     for u in s:
         if KEEP.search(u) or 'ViewPoint' in u or 'tighebond' not in r: svcs.setdefault(re.sub(r'/services/.*?/services/', '/services/', u), u.split('/')[-2])
-res = []
-for i, (u, t) in enumerate(sorted(svcs.items())):
-    u = re.sub(r'/\d+$', '', u); L = layers(u)
-    if L: res.append({'service': u, 'title': t, 'layers': L})
-    if i % 50 == 0: print(i, len(svcs), len(res), flush=True)
+from concurrent.futures import ThreadPoolExecutor
+def one(x):
+    u = re.sub(r'/\d+$', '', x[0]); L = layers(u); return {'service': u, 'title': x[1], 'layers': L} if L else None
+if 'servers' not in sys.argv: svcs = {u: t for u, t in svcs.items() if any(o in u for o in ('arcgis.com', '/arcgis/', '/server/'))}
+with ThreadPoolExecutor(8) as ex: res = [r for r in ex.map(one, sorted(svcs.items())) if r]
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 json.dump({'made_utc': time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime()), 'services': res, 'maps': [v for v in items.values() if v['type'].startswith('Web')],
            'server_lists': lists, 'closed': closed}, open(OUT, 'w'), indent=0)
