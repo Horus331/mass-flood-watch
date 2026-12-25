@@ -1,24 +1,24 @@
 {
- "made": "2026-12-25T08:53Z",
+ "made": "2026-12-25T09:08Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-24T22:41Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-25T08:53Z",
+ "last_condition": "2026-12-25T09:08Z",
  "reasons": [
   "Flood Warning until 2026-12-25T14:00Z (Auburn, Bellingham, Berlin, Blackstone, ...)",
   "Flash Flood Warning until 2026-12-25T10:00Z (Douglas)",
   "Flood Warning until 2026-12-25T14:00Z (Brookfield, Sturbridge)",
-  "Flood Watch until 2026-12-25T15:00Z (Bellingham, Blackstone, Douglas, Franklin, ...)",
+  "Flood Watch until 2026-12-25T15:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
   "Flood Watch until 2026-12-25T15:00Z (Bellingham, Blackstone, Douglas, Franklin, ...)",
   "Flood Watch until 2026-12-25T15:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
-  "forecast rain over the flood-model trigger (issued 2026-12-24T18:00Z)"
+  "forecast rain over the flood-model trigger (issued 2026-12-25T00:00Z)"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-25T08:53Z",
+   "last": "2026-12-25T09:08Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -27,18 +27,18 @@
      "start": "2026-12-25T05:50Z",
      "end": "2026-12-25T15:00Z",
      "towns": [
+      "Ashburnham",
+      "Ashby",
+      "Ashland",
+      "Auburn",
       "Bellingham",
+      "Berlin",
       "Blackstone",
-      "Douglas",
-      "Franklin",
-      "Holliston",
-      "Hopedale",
-      "Medway",
-      "Mendon",
-      "Milford",
-      "Millis",
-      "Millville",
-      "Natick"
+      "Bolton",
+      "Boxborough",
+      "Boylston",
+      "Brookfield",
+      "Charlton"
      ]
     },
     {
@@ -123,10 +123,10 @@
    ]
   },
   "radar": {
-   "last": "2026-12-25T08:50Z",
-   "next": "2026-12-25T08:52Z",
+   "last": "2026-12-25T09:04Z",
+   "next": "2026-12-25T09:06Z",
    "product": "MRMS RadarOnly QPE 1 h",
-   "max_1h_mm": 8.4
+   "max_1h_mm": 7.8
   },
   "hrrr": {
    "last": "2026-12-25T07:00Z",
@@ -135,15 +135,15 @@
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
-   "last": "2026-12-25T04:13Z",
-   "issued": "2026-12-24T18:00Z",
+   "last": "2026-12-25T08:58Z",
+   "issued": "2026-12-25T00:00Z",
    "next": "every 6 h (HRRR 00/06/12/18Z cycles, ~4 h later)",
    "state": "run",
-   "headline": "163 road segments likely closed in the next 48 h, 70 more possible",
+   "headline": "160 road segments likely closed in the next 48 h, 61 more possible",
    "gate": true,
    "valid": [
-    "2026-12-24T18:00Z",
-    "2026-12-26T18:00Z"
+    "2026-12-25T00:00Z",
+    "2026-12-27T00:00Z"
    ]
   },
   "live_feeds": {
