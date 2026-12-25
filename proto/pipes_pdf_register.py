@@ -159,5 +159,5 @@ def main():
         json.dump({'town': t, 'downloaded_utc': '2026-12-25', 'access': 'public PDF on the town website, plain download, no sign-in', 'source': [GEO[f]['url'] for f in ([c['f']] if isinstance(c['f'], str) else c['f'])], 'page': f"{c['ps'][0]}-{c['ps'][-1]}", 'map_date': c['date'], 'map_by': c['by'], 'how': 'vector lines read from the PDF and placed by proto/pipes_pdf_register.py; no sizes, materials or inverts; for planning use only', 'check': q,
                    'layers': [{'file': 'pdf_drain_pipe.geojson', 'what': 'drain pipes, geometry only', 'count_fetched': len(U)}, {'file': 'pdf_catch_basin.geojson', 'what': 'catch basins, position only', 'count_fetched': len(K)}]}, open(os.path.join(dd, 'provenance_pdf.json'), 'w'), indent=1)
         out[t] = q; print(t, json.dumps(q), flush=True)
-    F = os.path.join(R, 'docs/proto/drains/PIPE_PDF_CHECK.json'); json.dump({**(json.load(open(F)) if only else {}), **out}, open(F, 'w'), indent=1)
+    F = os.path.join(R, 'docs/proto/drains/PIPE_PDF_CHECK.json'); json.dump({**(json.load(open(F)) if os.path.exists(F) else {}), **out}, open(F, 'w'), indent=1)
 if __name__ == '__main__': main()

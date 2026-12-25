@@ -66,7 +66,7 @@ for town in sorted(os.listdir(os.path.join(R, 'data/drainage'))):
         for f in fc.get('features', []):
             g = f.get('geometry')
             pr = f.get('properties') or {}
-            if pr.get('Type') in ('Stream', 'Swale', 'Culvert') or pr.get('LINETYPE') in ('Swale/Ditch', 'Underdrain', 'Other') or pr.get('CULVERT') == 'Yes': continue      # Southborough and MassDOT keep these in the pipe layer
+            if pr.get('Type') in ('Stream', 'Swale', 'Culvert') or pr.get('LINETYPE') in ('Swale/Ditch', 'Underdrain', 'Other') or pr.get('CULVERT') == 'Yes' or str(pr.get('STATUS') or pr.get('status')).upper() in ('ABANDONED', 'REMOVED', 'PROPOSED') or pr.get('TYPE') == 'CULVERT': continue      # Southborough and MassDOT keep these in the pipe layer
             ls = lines_of(g)
             if ls and not any(s in low for s in SKIP):
                 for l in ls:
