@@ -1932,7 +1932,7 @@
       (R.max6h_mm || 0).toFixed(0) + ' mm in 6 h</b>, <b>' + (R.max24h_mm || 0).toFixed(0) + ' mm in 24 h</b>' +
       (towns.length ? ' (wettest: ' + towns.map(function (t) { return esc(t.town) + ' ' + t.max24h_mm.toFixed(0) + ' mm'; }).join(', ') + ')' : '') + '.</p>' +
       '<p class="muted">The flood model runs on the road network when a town is forecast ' + (g.max6h_mm || 25) + ' mm in 6 h or ' + (g.max24h_mm || 40) +
-      ' mm in 24 h. Below that, no closures are expected.</p><a href="?run=leominster_sep2023">See what the model shows for a real storm: Leominster 2023</a>';
+      ' mm in 24 h. ' + (s.storm_tail ? 'Little new rain is coming, but water from the storm may still be on roads near streams and low spots.' : 'Below that, no closures are expected.') + '</p><a href="?run=leominster_sep2023">See what the model shows for a real storm: Leominster 2023</a>';
   }
   // every street the model evaluates in District 3 (streets_d3.json, proto/build_streets_d3.py), drawn at every zoom on every tab: the
   // basemap tiles drop minor streets below street zoom, so a flooded side street would otherwise float on an empty map when zoomed out
