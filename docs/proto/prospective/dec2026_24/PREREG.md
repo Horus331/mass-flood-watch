@@ -809,3 +809,13 @@ Operations note 70 (25 Dec 16:52Z; before any flood report of this storm is read
   8.52 ft, Millbury 5.94, N Nashua near Leominster 8.47, Webster 7.76 (peak 7.84). Rising: Blackstone at Rt 122 Uxbridge 13.84, Woonsocket
   8.54 (minor 9.0), E Pepperell 4.08. The 12Z District shadow rose from 0 likely / 4 possible to 23 / 45 as members finished (older members
   carry earlier rain, Op note 63; not checked per member).
+
+Operations note 71 (25 Dec 17:49Z; before 25 Dec 22Z and before any flood report of this storm is read; descriptive, no rule or list change):
+- A dated claim still ahead, recorded now (autopilot read of the 12Z District run, newest member, to reproduce): Route 117 in Lancaster
+  (segment 50340) first reaches 30 cm at 25 Dec 22:00Z and peaks at 0.39 m at 26 Dec 02:24Z, closed in 8 of 8 members. Read with the
+  location rules (Op note 67) and the reading rule; descriptive only.
+- 12Z District run per member (autopilot): 23 likely with at most 5.3 mm of new rain; the newest member closes 4 (Ash St Clinton x2,
+  Route 117 Lancaster, Boundary St Marlborough); 19 come from older members only, 14 of them only from the 25 Dec 00Z and 24 Dec 18Z
+  members (Op note 63). 6 of the 23 likely are HOLLOW1 segments (closed hollows); the same 6 are in the 06Z list of 68.
+- State 16:53Z: sentinel QUIET, radar 1 h max 0.4 mm. Rivers 15:30-16:30Z: Woonsocket 8.55 ft rising (NWS peak 8.9 at 26 Dec 00Z,
+  minor 9.0); Northbridge 8.52 falling.
