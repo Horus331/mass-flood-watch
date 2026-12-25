@@ -86,3 +86,6 @@ Reason: the room comes from the water plants can use (AWS), which is SMALL in sa
    This is a change of measure made after a fail, so both are shown always: "strict" (model runoff as it is, as in the failed test) and "like for like". The choice and the pass are read on like for like; if strict fails, the sentence says so.
 4. Marks as before: middle ratio 0.8 to 1.25 in later years and at gauges never fitted; every group 0.67 to 1.5; Aug 2021 and Sep 2023 mean inside the range of the gauges.
 5. Choose the smallest error on fitted storms; within 2 % of each other the simpler or more physical one, R3 or R2 before R1.
+Added 15:28Z, still before running: in the soil map a depth of 0 mostly means "none found" (sand shows 0). It is read as 2 m, except that a water table of 0 in poorly or very poorly drained soil is a wetland and stays 0 (its room is set to at least 10 mm).
+Two tests must hold before the piece can be called passed: a sandy soil sheds less than a clay one under the same storm, and a river that does not move scores badly when the model is wet. The total ratio is shown beside the middle one for every group.
+A storm after which the river does not rise counts as a river of 0 mm, with the model's water counted over the same hours.
