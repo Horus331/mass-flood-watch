@@ -57,9 +57,8 @@ if MORE:
         PDFS[t + '_epa'] = [f'{EPA}{t}-sms4gp-noi-{y}.pdf' for y in (2018, 2019)]
 index = {}
 have = {f.split('_p')[0] for f in os.listdir(OUT)}
-W = 'https://ma-wayland.civicplus.com' + D
-if ATLAS: PDFS = {'wayland_idde': W + '3250/IDDE-Plan', 'wayland_pcp2': W + '3252/Phosphorous-Control-Plan-Report', 'wayland_appb': W + '3256/Appendix-B--Screenings', 'wayland_hop': W + '3259/Appendix-F--Hop-Brook', 'wayland_swmp': W + '3253/2025-SWMP',
-                  'wayland_appa': W + '3255/Appendix-A--2025-Addendum', 'wayland_scm': W + '3273/Appendix-C--Wayland-Stormwater-Control-Measures-SCMs'}   # earlier runs: INDEX3.json (uxbridge, leicester_phos), INDEX4.json (medway), INDEX5.json (sudbury)
+if ATLAS: PDFS = {'auburn_lpcp': 'https://www.auburnma.gov' + D + '14426/Lake-Phosphorus-Control-Plan-PDF', 'southbridge_idde': 'https://www.ci.southbridge.ma.us' + D + '445/Idde-Plan-2021-09-21-PDF',
+                  'groton_idde': 'https://portal.grotonma.gov/storage/Earth_Removal_Stormwater_Advisory_Committee/IDDE_plan.pdf'}   # earlier runs: INDEX3.json (uxbridge, leicester_phos), INDEX4.json (medway), INDEX5.json (sudbury), INDEX6.json (wayland)
 for town, u in PDFS.items():
     try:
         for u in (u if isinstance(u, list) else [u]):
@@ -119,4 +118,4 @@ for town, u in PDFS.items():
         if os.path.getsize(os.path.join(OUT, fn)) > 25e6: os.remove(os.path.join(OUT, fn)); m['file'] = 'too large'
         p.get_pixmap(matrix=pymupdf.Matrix(1400 / max(p.rect.width, p.rect.height), 1400 / max(p.rect.width, p.rect.height))).save(os.path.join(OUT, f'{town}_p{i + 1}.jpg'))
     print(town, json.dumps(rec['maps'])[:600], flush=True)
-json.dump(index, open(os.path.join(OUT, 'GEO.json' if GEO_ONLY else 'INDEX6.json' if ATLAS else 'INDEX2.json' if MORE else 'INDEX.json'), 'w'), indent=1)
+json.dump(index, open(os.path.join(OUT, 'GEO.json' if GEO_ONLY else 'INDEX7.json' if ATLAS else 'INDEX2.json' if MORE else 'INDEX.json'), 'w'), indent=1)
