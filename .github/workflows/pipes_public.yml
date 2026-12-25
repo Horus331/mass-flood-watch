@@ -19,7 +19,7 @@ jobs:
       - if: inputs.mode == 'servers'
         run: timeout 900 python -u proto/pipes_discover.py docs/proto/drains/PIPE_DISCOVERY_SERVERS.json servers
       - if: inputs.mode == 'meta'
-        run: python -u proto/pipes_meta.py docs/proto/drains/PIPE_SOURCES.json
+        run: python -u proto/pipes_meta.py docs/proto/drains/PIPE_SOURCES2.json
       - if: inputs.mode == 'deep'
         run: python -u proto/pipes_discover2.py docs/proto/drains/PIPE_DISCOVERY2.json
       - if: inputs.mode == 'pdf'
