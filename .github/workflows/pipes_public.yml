@@ -3,7 +3,7 @@ name: Public town storm-drain layers (District 3 pipe audit, 14 Dec 2026)
 on:
   workflow_dispatch:
     inputs:
-      mode: {description: 'fetch | discover', required: false, default: 'fetch'}
+      mode: {description: 'fetch | discover | pdf', required: false, default: 'fetch'}
 permissions:
   contents: write
 jobs:
@@ -12,10 +12,12 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-      - if: inputs.mode != 'discover'
+      - if: inputs.mode == 'fetch'
         run: python -u proto/pipes_public_fetch.py data/drainage || true
       - if: inputs.mode == 'discover'
         run: python -u proto/pipes_discover.py docs/proto/drains/PIPE_DISCOVERY.json
+      - if: inputs.mode == 'pdf'
+        run: pip install -q pymupdf && python -u proto/pipes_pdf_dump.py docs/proto/drains/pdf_maps
       - name: compress and list
         run: |
           find data/drainage -newer proto/pipes_public_fetch.py -name '*.geojson' -size +40M -exec gzip -9 {} \;
