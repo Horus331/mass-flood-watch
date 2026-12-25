@@ -42,3 +42,26 @@ This goes to the rebuild task with the shared key; one version.
 Exploratory re-read on cleaned open labels (autopilot 12:45Z, to reproduce): model 10.4 -> 16.7 %, traffic alone 14.0 -> 25.0 %,
 static + traffic 13.0 -> 18.5 %, equal3 18.5 -> 27.2 %, flooded before then traffic 31.3 -> 31.5 % (200 sites -> 92). The model did not get
 better; the count lost non-floods. Not comparable with 26.8 % or the 32 % line.
+
+## Amendment 2 (25 Dec 13:52Z, LABEL_PLACE1, from the autopilot's 13:45Z read; before any rescoring and before the LEARN1 rules)
+Checked at the source: proto/events_build.py place_roads() places a named-road report at the road's centre vertex ("road centre vertex",
+coord approx) when no named crossing lies within 80 m and the report has no point; the scorer then matches that point at 30 m. The autopilot
+counts 22 of 45 matched official labels in the 58 open storms as such midpoints (18 more than 1 km from the stored point) and 26 of 38 official
+sites in the rebuild's draft key. Example to reproduce: the Route 9 label of ev20150531/ev20150929 sits about 2.9 km from the Route 126
+crossing its own text names, because the two roads' vertices are 134 m apart in the network.
+
+Rule for the shared key (one version, with the rebuild task):
+1. Every official label placed by "road centre vertex", and every "exact" label whose two names turn out to be the same physical road, is
+   re-placed from its own text only, in this order: named crossing (limit 150 m, with route and street-name aliases taken from the road
+   network), house number, named landmark. Model output is not looked at while placing.
+2. Text with no usable point: the label becomes "road only", leaves the main point-scored key and is listed with its reason. Beside the main
+   result, a road-level score (any segment of that road in that town) against a chance baseline of same-town roads with a similar segment count.
+3. Two blind readers on every re-placed label; at least 90 % within 150 m of each other, else the disagreeing labels go to "road only".
+4. Checks: the old key still gives 219 sites / 24.8 hits; every moved or dropped row is listed with old and new coordinates; the Route 9 x
+   Route 126 label lands within 150 m of that crossing.
+5. Rows whose text says the road was a detour or open (for example ev20100318 Landham Rd and Powdermill Rd; ev20180302 Route 20 "open to
+   Westbound traffic") are out, with reason.
+6. Held-out labels: by script only, the count of midpoint and approx labels is printed now; the same frozen rule is applied inside the one
+   5-7 Jan run, beside 33/123 on the old key. No held-out score before the LEARN1 rules are committed.
+Not shown by this: that the model is better than thought (6 of 22 midpoint labels hit at the stored point, 11 of 22 anywhere on the road;
+too few to claim anything).

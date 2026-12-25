@@ -774,3 +774,10 @@ Operations note 66 (25 Dec 12:51Z; before any flood report of this storm is read
 - Storm state 12:14Z (autopilot): radar District 1 h mean 2.1 mm, max 4.5; nowcast next 2 h mean 1.0 mm. Rain is ending; the rule-3 end is
   not yet reached. Blackstone at Northbridge 8.79 ft and rising (minor 9.0). The 06Z counts (public 11 / 78, District 68 / 678) leave out
   water already on the ground (Op notes 50 and 63) and are not read as the risk ending.
+
+Operations note 67 (25 Dec 13:52Z; before any flood report of this storm is read; descriptive, no rule or list change):
+- Location check for this storm (LABEL_PLACE1): reports are scored only at points their source gives (NWS LSR latitude/longitude, NCEI
+  Storm Events begin point, MassDOT events log point), never at a road's centre vertex. Any report that would need placing from a road
+  name alone is listed as "road only" with its text and is not counted as a point hit; a road-level count beside it is descriptive.
+- Storm state 13:14Z (autopilot): radar District max 4.8 mm in 1 h; rain ending, rule-3 end not yet reached. Blackstone at Northbridge
+  8.88 ft, +0.39 in 3 h (minor 9.0); Woonsocket 7.99 (minor 9.0). Observed peaks are frozen when they turn (NWPS_CAT1).
