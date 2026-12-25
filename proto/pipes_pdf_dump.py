@@ -57,7 +57,8 @@ if MORE:
         PDFS[t + '_epa'] = [f'{EPA}{t}-sms4gp-noi-{y}.pdf' for y in (2018, 2019)]
 index = {}
 have = {f.split('_p')[0] for f in os.listdir(OUT)}
-if ATLAS: PDFS = {k: json.load(open(os.path.join(OUT, 'INDEX2.json')))[k]['url'] for k in ('medway_y6', 'medway_y7', 'medway_y8')}   # 1st run: uxbridge, leicester_phos (INDEX3.json)
+W = 'https://www.wayland.ma.us/sites/g/files/vyhlif9231/f/'; SU = 'https://cdn.sudbury.ma.us/wp-content/uploads/sites/326/'
+if ATLAS: PDFS = {'wayland_idde5': W + 'pages/wayland_idde_year5_compiled.pdf', 'wayland_iddeb': W + 'uploads/appendix_b_-_idde_plan.pdf', 'sudbury_2019': SU + '2019/06/Sudbury-MS4-101_SWMP-06-25-2019.pdf?version=c935a7563abb2cbdf27f231ebecb470a'}   # earlier runs: INDEX3.json (uxbridge, leicester_phos), INDEX4.json (medway)
 for town, u in PDFS.items():
     try:
         for u in (u if isinstance(u, list) else [u]):
@@ -115,7 +116,7 @@ for town, u in PDFS.items():
         with gzip.open(os.path.join(OUT, fn), 'wt') as f: json.dump({'town': town, 'url': u, 'page': m, 'groups': groups, 'text': T}, f)
         m['file'] = fn; m['groups'] = len(groups)
         if os.path.getsize(os.path.join(OUT, fn)) > 25e6: os.remove(os.path.join(OUT, fn)); m['file'] = 'too large'
-        if ATLAS and i % 12: continue
+        pass
         p.get_pixmap(matrix=pymupdf.Matrix(1400 / max(p.rect.width, p.rect.height), 1400 / max(p.rect.width, p.rect.height))).save(os.path.join(OUT, f'{town}_p{i + 1}.jpg'))
     print(town, json.dumps(rec['maps'])[:600], flush=True)
-json.dump(index, open(os.path.join(OUT, 'GEO.json' if GEO_ONLY else 'INDEX4.json' if ATLAS else 'INDEX2.json' if MORE else 'INDEX.json'), 'w'), indent=1)
+json.dump(index, open(os.path.join(OUT, 'GEO.json' if GEO_ONLY else 'INDEX5.json' if ATLAS else 'INDEX2.json' if MORE else 'INDEX.json'), 'w'), indent=1)
