@@ -44,3 +44,10 @@ Operations note 1 (25 Dec 17:50Z; before any rain of this storm; descriptive add
 - Labels: the reading and location rules of docs/proto/rank/LABELS_OPEN_AUDIT.md Amendments 1-2 apply (a seeclickfix.com link is crowd;
   NWS reports of flood types only; no main breaks; no road-centre placement). The 24 Dec reports end where that window ends (rule 2).
 - Closed hollows: likely counts are reported with and without HOLLOW1 segments beside each other; nothing is removed from scored lists.
+
+Operations note 2 (25 Dec 18:51Z; before any rain of this storm):
+- Freeze files (rule 1, Op note 1): .github/workflows/freeze28.yml writes, for every District readout top3pct_<cycle> of 26-28 Dec, a dated
+  folder docs/proto/archive/dec2026_28_freeze/<cycle>/ with top3pct.csv, CRITICAL.csv and FREEZE.json; list (a) and gate towns are read
+  from this storm's archive folder once storm_archive.py makes it (FREEZE.json names the source; before that, list (a) is empty and says
+  so). The 26 Dec cycles are a dry run. The git commit time of each folder is its freeze time.
+- Rule 4 ground line also records each gauge's flow at the issue cycle against its pre-24 Dec flow (rivers may still be high).

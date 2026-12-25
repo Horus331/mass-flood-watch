@@ -819,3 +819,14 @@ Operations note 71 (25 Dec 17:49Z; before 25 Dec 22Z and before any flood report
   members (Op note 63). 6 of the 23 likely are HOLLOW1 segments (closed hollows); the same 6 are in the 06Z list of 68.
 - State 16:53Z: sentinel QUIET, radar 1 h max 0.4 mm. Rivers 15:30-16:30Z: Woonsocket 8.55 ft rising (NWS peak 8.9 at 26 Dec 00Z,
   minor 9.0); Northbridge 8.52 falling.
+
+Operations note 72 (25 Dec 18:51Z; before D10 output exists and before any flood report is read; adds one descriptive check, D12):
+- D12, rain minus loss against gauge runoff (STORM_VOL24 lead, autopilot 18:45Z, to reproduce). For each unregulated gauge with a basin of
+  at most 350 km2: the District radar-rain solve's (D10) basin rain minus loss against the gauge's storm runoff (flow above a line rising at
+  0.000546 m3/s per km2 per hour from the pre-storm flow). Read when the river is back to 30 % of its rise, or at the first rain of the
+  28 Dec storm, whichever comes first; gauges cut off early are counted and named. Printed: the median model/gauge ratio. Reading fixed now:
+  0.8-1.25 "amount right", above 1.5 "too much water", below 0.67 "too little". No list, rule or setting changes; it says nothing about
+  the 3 % rate. If D10 closes hundreds of roads, D12 is read first, to tell too much water from water in the wrong place.
+- Autopilot lower limits so far (rivers mostly still at 75-100 % of peak, not to be quoted as ratios): Gates Brook 9 %, Sevenmile 13 %,
+  Stillwater 14 %, Quinapoxet 11 %, N Nashua at Fitchburg 13 %, Squannacook 4 %, Millbury 21 %, Nipmuc 18 % of basin rain.
+- gauges.json keeps about 24 h per file; the hourly live-feed commits keep the record through 28 Dec, else the USGS record is pulled after.
