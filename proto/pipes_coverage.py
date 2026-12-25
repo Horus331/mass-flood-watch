@@ -65,7 +65,8 @@ for town in sorted(os.listdir(os.path.join(R, 'data/drainage'))):
         except Exception as e: print('skip', town, fn, e); continue
         for f in fc.get('features', []):
             g = f.get('geometry')
-            if (f.get('properties') or {}).get('Type') in ('Stream', 'Swale', 'Culvert'): continue      # Southborough keeps these in its pipe layer
+            pr = f.get('properties') or {}
+            if pr.get('Type') in ('Stream', 'Swale', 'Culvert') or pr.get('LINETYPE') in ('Swale/Ditch', 'Underdrain', 'Other') or pr.get('CULVERT') == 'Yes': continue      # Southborough and MassDOT keep these in the pipe layer
             ls = lines_of(g)
             if ls and not any(s in low for s in SKIP):
                 for l in ls:
@@ -73,7 +74,7 @@ for town in sorted(os.listdir(os.path.join(R, 'data/drainage'))):
                     if len(xy) < 2: continue
                     held_towns[town]['pipe_km'] += sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(xy, xy[1:])) / 1000
                     for x, y in densify(xy): pipes.add(x, y)
-            if ('catch' in low or 'cb_inlet' in low or low.split('_', 1)[-1].startswith('cb') or 'catch' in str((f.get('properties') or {}).get('Type')).lower()) and points_of(g):
+            if ('catch' in low or 'cb_inlet' in low or low.split('_', 1)[-1].startswith('cb') or low == '2_inlet.geojson' or 'catch' in str((f.get('properties') or {}).get('Type')).lower()) and points_of(g):
                 for lon, lat in points_of(g):
                     x, y = T.transform(lon, lat); inlets.add(x, y); held_towns[town]['inlets'] += 1
 

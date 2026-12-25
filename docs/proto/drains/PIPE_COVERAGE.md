@@ -37,10 +37,10 @@ Web search and town pages only. No anonymous public pipe layer was found in any 
 
 ## Now
 
-Roads in the model: 18073 km in 101 towns (District 3 and the edges of its boxes). Towns with at least half their road length near a mapped pipe: 30.
+Roads in the model: 18073 km in 101 towns (District 3 and the edges of its boxes). Towns with at least half their road length near a mapped pipe: 31.
 
-- Road length within 30 m of a mapped pipe: **37.1%**
-- Road length within 30 m of a mapped catch basin: **35.7%**
+- Road length within 30 m of a mapped pipe: **39.4%**
+- Road length within 30 m of a mapped catch basin: **51.2%**
 
 Bar for wiring pipes into the model (set before any pipe test): 50 % of District 3 road length near a pipe, and 50 % in every held-out storm box. Met: **no**.
 
@@ -48,85 +48,127 @@ Bar for wiring pipes into the model (set before any pipe test): 50 % of District
 
 | box | road km | near pipe | near catch basin |
 | --- | --- | --- | --- |
-| aug2018b_holden | 1467 | 62% | 25% |
-| aug2019_oxford | 1861 | 40% | 64% |
-| aug2020b_worcester | 2491 | 48% | 58% |
-| aug2023_metrowest | 2145 | 44% | 23% |
-| aug2023b_millbury | 2271 | 44% | 61% |
-| aug2026_leominster | 1425 | 66% | 50% |
-| jul2019_spencer | 1854 | 42% | 59% |
-| jul2021_worcester | 1889 | 43% | 64% |
-| jul2021b_worcester | 2415 | 57% | 58% |
-| jul2023_worcester | 1949 | 56% | 52% |
-| jul2023b_worcester | 2068 | 70% | 55% |
-| jul2023c_fitchburg | 1414 | 59% | 55% |
-| jul2023d_hubbardston | 659 | 20% | 8% |
-| jun2020_northbridge | 1391 | 25% | 25% |
-| jun2020b_gardner | 923 | 29% | 25% |
-| may2018_shrewsbury | 2631 | 59% | 54% |
-| sep2018_fitchburg | 1106 | 44% | 38% |
-| sep2018b_gardner | 801 | 27% | 25% |
-| sep2018m_milford | 1679 | 21% | 20% |
-| sep2018w_shrewsbury | 2012 | 46% | 49% |
-| sep2019_northbridge | 1571 | 18% | 20% |
-| sep2021_worcester | 2179 | 63% | 59% |
-| sep2022_webster | 823 | 24% | 39% |
+| aug2018b_holden | 1467 | 66% | 49% |
+| aug2019_oxford | 1861 | 45% | 73% |
+| aug2020b_worcester | 2491 | 55% | 70% |
+| aug2023_metrowest | 2145 | 46% | 44% |
+| aug2023b_millbury | 2271 | 50% | 73% |
+| aug2026_leominster | 1425 | 66% | 63% |
+| jul2019_spencer | 1854 | 46% | 70% |
+| jul2021_worcester | 1889 | 47% | 73% |
+| jul2021b_worcester | 2415 | 63% | 71% |
+| jul2023_worcester | 1949 | 59% | 65% |
+| jul2023b_worcester | 2068 | 73% | 68% |
+| jul2023c_fitchburg | 1414 | 59% | 63% |
+| jul2023d_hubbardston | 659 | 21% | 31% |
+| jun2020_northbridge | 1391 | 25% | 41% |
+| jun2020b_gardner | 923 | 30% | 43% |
+| may2018_shrewsbury | 2631 | 66% | 68% |
+| sep2018_fitchburg | 1106 | 44% | 51% |
+| sep2018b_gardner | 801 | 29% | 42% |
+| sep2018m_milford | 1679 | 21% | 38% |
+| sep2018w_shrewsbury | 2012 | 54% | 63% |
+| sep2019_northbridge | 1571 | 18% | 37% |
+| sep2021_worcester | 2179 | 67% | 70% |
+| sep2022_webster | 823 | 24% | 52% |
 
 ## Towns with drain data
 
 | town | road km | near pipe | near catch basin |
 | --- | --- | --- | --- |
-| Acton | 287 | 87% | 82% |
-| Ashland | 181 | 85% | 87% |
-| Auburn | 264 | 3% | 3% |
-| Ayer | 119 | 1% | 8% |
-| Bellingham | 229 | 82% | 80% |
-| Berlin | 111 | 4% | 3% |
+| Acton | 287 | 87% | 86% |
+| Ashburnham | 217 | 1% | 12% |
+| Ashby | 114 | 0% | 30% |
+| Ashland | 181 | 86% | 88% |
+| Auburn | 264 | 18% | 41% |
+| Ayer | 119 | 1% | 30% |
+| Barre | 61 | 0% | 25% |
+| Bellingham | 229 | 82% | 84% |
+| Berlin | 111 | 4% | 27% |
+| Blackstone | 118 | 0% | 13% |
+| Bolton | 151 | 0% | 29% |
 | Boxborough | 98 | 2% | 85% |
-| Boylston | 126 | 38% | 1% |
-| Brimfield | 38 | 5% | 5% |
-| Charlton | 327 | 27% | 45% |
-| Clinton | 122 | 78% | 80% |
-| Douglas | 212 | 16% | 22% |
-| Dunstable | 90 | 0% | 24% |
-| Fitchburg | 395 | 80% | 79% |
-| Framingham | 545 | 96% | 1% |
-| Gardner | 252 | 79% | 78% |
-| Groton | 264 | 0% | 49% |
-| Harvard | 243 | 0% | 43% |
-| Holden | 284 | 77% | 2% |
-| Hopedale | 64 | 85% | 90% |
-| Hopkinton | 313 | 2% | 5% |
+| Boylston | 126 | 46% | 27% |
+| Brimfield | 38 | 38% | 53% |
+| Brookfield | 84 | 1% | 29% |
+| Carlisle | 24 | 0% | 12% |
+| Charlton | 327 | 36% | 55% |
+| Chelmsford | 141 | 6% | 46% |
+| Clinton | 122 | 78% | 81% |
+| Concord | 88 | 3% | 22% |
+| Douglas | 212 | 16% | 25% |
+| Dudley | 183 | 1% | 20% |
+| Dunstable | 90 | 0% | 29% |
+| East Brookfield | 62 | 2% | 34% |
+| Fitchburg | 395 | 80% | 81% |
+| Framingham | 545 | 96% | 31% |
+| Franklin | 365 | 0% | 17% |
+| Gardner | 252 | 79% | 84% |
+| Grafton | 248 | 10% | 33% |
+| Groton | 264 | 1% | 52% |
+| Harvard | 243 | 0% | 55% |
+| Holden | 284 | 77% | 28% |
+| Holliston | 193 | 1% | 18% |
+| Hopedale | 64 | 85% | 91% |
+| Hopkinton | 313 | 6% | 26% |
+| Hubbardston | 199 | 0% | 15% |
 | Hudson | 214 | 89% | 89% |
-| Lancaster | 219 | 4% | 3% |
-| Leicester | 185 | 2% | 73% |
+| Lancaster | 219 | 4% | 34% |
+| Leicester | 185 | 5% | 78% |
 | Leominster | 395 | 90% | 87% |
-| Littleton | 213 | 66% | 87% |
-| Lunenburg | 199 | 72% | 63% |
+| Lincoln | 23 | 0% | 44% |
+| Littleton | 213 | 66% | 88% |
+| Lunenburg | 199 | 72% | 66% |
 | Marlborough | 390 | 94% | 94% |
 | Maynard | 105 | 1% | 85% |
-| Medfield | 161 | 92% | 1% |
-| Mendon | 114 | 86% | 85% |
-| Millbury | 210 | 81% | 86% |
+| Medfield | 161 | 92% | 22% |
+| Medway | 163 | 1% | 22% |
+| Mendon | 114 | 86% | 87% |
+| Milford | 268 | 2% | 29% |
+| Millbury | 210 | 86% | 86% |
 | Millis | 117 | 78% | 80% |
-| Northborough | 223 | 81% | 81% |
-| Oxford | 255 | 0% | 72% |
-| Paxton | 89 | 15% | 2% |
-| Pepperell | 210 | 67% | 67% |
-| Princeton | 166 | 75% | 0% |
-| Rutland | 221 | 31% | 0% |
-| Sherborn | 114 | 3% | 2% |
-| Shirley | 128 | 0% | 7% |
-| Southborough | 203 | 61% | 66% |
-| Sterling | 248 | 56% | 0% |
-| Sturbridge | 316 | 59% | 57% |
-| Sutton | 242 | 0% | 72% |
-| Upton | 162 | 2% | 3% |
-| Walpole | 29 | 6% | 0% |
+| Millville | 52 | 2% | 13% |
+| Natick | 325 | 6% | 32% |
+| New Braintree | 41 | 0% | 27% |
+| Norfolk | 57 | 5% | 6% |
+| North Brookfield | 134 | 0% | 11% |
+| Northborough | 223 | 85% | 87% |
+| Northbridge | 188 | 0% | 14% |
+| Oakham | 103 | 0% | 11% |
+| Oxford | 255 | 3% | 81% |
+| Paxton | 89 | 24% | 42% |
+| Pepperell | 210 | 67% | 68% |
+| Princeton | 166 | 75% | 19% |
+| Rutland | 221 | 31% | 29% |
+| Sherborn | 114 | 3% | 24% |
+| Shirley | 128 | 0% | 20% |
+| Shrewsbury | 384 | 24% | 35% |
+| Southborough | 203 | 64% | 81% |
+| Southbridge | 173 | 0% | 25% |
+| Spencer | 235 | 1% | 23% |
+| Sterling | 248 | 56% | 38% |
+| Stow | 140 | 1% | 19% |
+| Sturbridge | 316 | 73% | 78% |
+| Sudbury | 293 | 0% | 15% |
+| Sutton | 242 | 0% | 80% |
+| Templeton | 80 | 19% | 52% |
+| Townsend | 188 | 2% | 23% |
+| Tyngsborough | 85 | 2% | 34% |
+| Upton | 162 | 3% | 17% |
+| Uxbridge | 304 | 0% | 34% |
+| Walpole | 29 | 6% | 20% |
+| Warren | 14 | 0% | 7% |
+| Wayland | 204 | 4% | 30% |
 | Webster | 193 | 75% | 85% |
-| West Boylston | 140 | 84% | 7% |
-| Westborough | 280 | 72% | 91% |
-| Westford | 392 | 72% | 79% |
+| Wellesley | 58 | 50% | 61% |
+| West Boylston | 140 | 84% | 42% |
+| West Brookfield | 27 | 0% | 28% |
+| Westborough | 280 | 74% | 91% |
+| Westford | 392 | 72% | 83% |
+| Westminster | 242 | 1% | 29% |
+| Weston | 67 | 32% | 41% |
+| Winchendon | 29 | 5% | 29% |
 | Worcester | 1091 | 93% | 94% |
+| Wrentham | 61 | 1% | 43% |
 
 Made by `proto/pipes_coverage.py` from `data/drainage/*` (public town layers, provenance.json in each folder).
