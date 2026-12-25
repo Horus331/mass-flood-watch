@@ -1,0 +1,11 @@
+# Every name pieces may share. A piece that gives a name not listed here, or a value outside its range, is stopped.
+rain_mmh:           {units: mm/h, on: [time, y, x], range: [0, 300]}
+wetness:            {units: share of soil storage filled at storm start, on: [y, x], range: [0, 1]}
+runoff_mmh:         {units: mm/h left on the ground after soil losses and before drains, on: [time, y, x], range: [0, 300]}
+ground_m:           {units: m above NAVD88, on: [y, x], range: [-10, 1100]}
+paved_share:        {units: share, on: [y, x], range: [0, 1]}
+drain_mmh:          {units: mm/h a street drain can take, on: [road], range: [0, 300]}
+drain_source:       {units: mapped or standard or none, on: [road]}
+depth_m:            {units: m, on: [y, x], range: [0, 50]}
+road_depth_m:       {units: m, on: [road], range: [0, 50]}
+road_score:         {units: higher is more likely to flood, on: [road]}
