@@ -597,3 +597,16 @@ Operations note 53 (24 Dec 23:51Z; before any flood report is read and before an
 - Culverts: live NWM alarm counts follow the HRRR cycle (2 at 18Z, 11 at 19Z, 15 at 21Z; autopilot read), so a count is always quoted with its
   cycle. u122392 Mendon Rd / Mumford River (ratio 6.37) reads 0.01 m3/s on its reach at about 45 mm rain with a 3.2 km2 catchment at 60 m snap:
   low confidence, added to the CULV_FIT1 look-list, the 0.05 rule not tuned to catch it.
+
+Operations note 54 (25 Dec 00:49Z; before any flood report is read; descriptive, no rule or list change):
+- Public 24 Dec 18Z published 00:43Z (guard stamp run 51655535044): 163 likely, 70 possible (12Z: 251 / 65). Its boxes moved east and left
+  Worcester out (thread check: 12Z archive kofn.csv has Worcester 72 likely, 18Z has none; 18Z leaders Hudson, Bellingham, Uxbridge,
+  Framingham, Milford). Autopilot split: 169 of the 250 unique 12Z likely lie outside the 18Z boxes; of the 81 inside, 37 stay likely and 18
+  possible, so part of the fall is drier cycles and most is coverage. Worcester has gone in, out, in, out over the 00Z-18Z cycles while the
+  22:32Z Flood Warning names it. For D2 list (e) style reads of these later maps, reports outside a cycle's boxes are counted apart.
+- D9, town mask, autopilot read: MultiSensor 24 h Pass1 valid 25 Dec 00Z mean 33.4 mm, p99 55.8, max 69.1 (Webster 55, Douglas 52, Blackstone
+  52, Franklin 49, Worcester 35, Leominster 23). Still to come (hours ending 02Z-13Z) mean / max: 12Z 47.8/69.3, 18Z 28.0/47.6, 21Z 47.5/75.6,
+  22Z 43.2/67.2, 23Z 37.2/49.2; wettest hour around 06-08Z (about 1-3 AM local).
+- Second Flood Warning in status.json to 25 Dec 14:00Z listing Brookfield and Sturbridge; the autopilot reads the NWS product as Hartford CT
+  and Franklin, Hampden, Hampshire MA, not Worcester County, so this may be polygon-edge overlap (ALERT_TOWNS1). For D2 alert timing the
+  22:32Z warning is the District 3 warning; the 23:59Z one is reported as edge or neighbour unless its polygon shows District 3 towns.
