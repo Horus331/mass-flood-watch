@@ -11,3 +11,12 @@ Known limits: flood-control dams and reservoirs are cut open where a brook line 
 Fix: along the border with a basin above, the edge is closed. Checked without any mark: 20 m3/s put in at the top of 010700050102 with no rain now runs 4.5 km down and leaves at the other end, all of it after about 30 hours (the reservoirs fill first).
 I had seen the first 25 rows of marks when I stopped (levels mostly within 1 m, more too high than too low). No setting was changed because of them. All ten jobs run again from the start.
 Marks without a surveyed height (three have none in the USGS table: USKNG, ARMDS1 and one with no name) do not count, as in the old test.
+
+## First full reading, 21:52Z (8 of 10 jobs; the last two, on the Nashua, were stopped because the rivers are being mended)
+60 of the 64 marks with a height. Highest level of the two storms, model minus mark:
+| | Marks | Middle | Mean absolute | Within 0.5 m |
+|---|---|---|---|---|
+| New model | 59 | +0.43 m | 0.91 m | 31 % |
+| Old model, same marks | 59 | -1.06 m | 1.44 m | 22 % |
+| Do nothing (lowest lidar ground) | 59 | -1.89 m | 1.95 m | 5 % |
+Inside the marks set before (under 1.0 m, under both others). Not called passed: rivers were then too rough and too shallow (rules/rivers.md), which also makes levels too high, as seen. It runs again, whole, with the mended rivers, and that reading counts.
