@@ -819,3 +819,28 @@ Operations note 71 (25 Dec 17:49Z; before 25 Dec 22Z and before any flood report
   members (Op note 63). 6 of the 23 likely are HOLLOW1 segments (closed hollows); the same 6 are in the 06Z list of 68.
 - State 16:53Z: sentinel QUIET, radar 1 h max 0.4 mm. Rivers 15:30-16:30Z: Woonsocket 8.55 ft rising (NWS peak 8.9 at 26 Dec 00Z,
   minor 9.0); Northbridge 8.52 falling.
+
+Operations note 72 (25 Dec 18:51Z; before D10 output exists and before any flood report is read; adds one descriptive check, D12):
+- D12, rain minus loss against gauge runoff (STORM_VOL24 lead, autopilot 18:45Z, to reproduce). For each unregulated gauge with a basin of
+  at most 350 km2: the District radar-rain solve's (D10) basin rain minus loss against the gauge's storm runoff (flow above a line rising at
+  0.000546 m3/s per km2 per hour from the pre-storm flow). Read when the river is back to 30 % of its rise, or at the first rain of the
+  28 Dec storm, whichever comes first; gauges cut off early are counted and named. Printed: the median model/gauge ratio. Reading fixed now:
+  0.8-1.25 "amount right", above 1.5 "too much water", below 0.67 "too little". No list, rule or setting changes; it says nothing about
+  the 3 % rate. If D10 closes hundreds of roads, D12 is read first, to tell too much water from water in the wrong place.
+- Autopilot lower limits so far (rivers mostly still at 75-100 % of peak, not to be quoted as ratios): Gates Brook 9 %, Sevenmile 13 %,
+  Stillwater 14 %, Quinapoxet 11 %, N Nashua at Fitchburg 13 %, Squannacook 4 %, Millbury 21 %, Nipmuc 18 % of basin rain.
+- gauges.json keeps about 24 h per file; the hourly live-feed commits keep the record through 28 Dec, else the USGS record is pulled after.
+
+Operations note 73 (25 Dec 20:48Z; before any flood report of this storm is read; descriptive line added to the score table, no rule change):
+- LEN_BUDGET1: the 3 % budget counts road segments, not length (autopilot: on Aug 2021 and Sep 2023 the old model's top 3 % of segments is
+  6.3 % of road length). Every list scored here also reports the share of District road length it flags, and its hit rate at 3 % of road
+  LENGTH (segments taken in rank order until their length reaches 3 % of the total). The rule-6 headline stays the 3 % of segments.
+
+Operations note 74 (25 Dec 22:00Z; before any flood report of this storm is read; descriptive, no rule or list change):
+- District 18Z shadow (2 of 8 members finished at reading, 0 mm forecast rain): 0 likely, 9 possible. Closed hollows (HOLLOW1): Ash St
+  Clinton (25330, 25331), East Park Terrace Worcester (24147). The other 6, read as water left from the storm in the older member: Boundary
+  St Marlborough (46146), Route 117 Lancaster (50340), Gilboa St Douglas (46789), Bridge St Southborough (32705), Rogerson Crossing Uxbridge
+  (32147), an unnamed Framingham segment (235). Final split after 8 of 8.
+- Live display changes merged at 21:56Z (CHANGELOG): headline and outlook wording, and river Flood Warnings sent ahead now set the sentinel
+  to WATCH (first such record 21:58Z: Bellingham/Blackstone from 26 Dec 00Z, Assabet towns from 26 Dec 11Z and 27 Dec 00Z). No probability,
+  count or list changed; the record gap of Op notes 69-70 for warnings sent ahead ends at 21:58Z.

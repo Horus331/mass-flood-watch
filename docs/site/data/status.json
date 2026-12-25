@@ -1,48 +1,97 @@
 {
- "made": "2026-12-25T16:53Z",
+ "made": "2026-12-25T21:58Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
- "state": "QUIET",
+ "state": "WATCH",
  "blind": false,
- "since": "2026-12-25T16:53Z",
- "raw_state": "QUIET",
- "last_condition": "2026-12-25T16:53Z",
+ "since": "2026-12-25T21:58Z",
+ "raw_state": "WATCH",
+ "last_condition": "2026-12-25T21:58Z",
  "reasons": [
-  "no warning, watch or heavy rain in District 3"
+  "Flood Warning (river) from 2026-12-26T00:00Z until 2026-12-26T06:00Z (Bellingham, Blackstone)",
+  "Flood Warning (river) from 2026-12-27T00:00Z until 2026-12-27T06:00Z (Berlin, Bolton, Hudson, Marlborough, ...)",
+  "Flood Warning (river) from 2026-12-26T11:00Z until 2026-12-27T05:00Z (Berlin, Bolton, Hudson, Marlborough, ...)"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-25T16:53Z",
+   "last": "2026-12-25T21:58Z",
    "next": "real time (checked every run)",
-   "alerts": []
+   "alerts": [],
+   "ahead": [
+    {
+     "event": "Flood Warning",
+     "sent": "2026-12-25T19:47Z",
+     "start": "2026-12-26T00:00Z",
+     "end": "2026-12-26T06:00Z",
+     "towns": [
+      "Bellingham",
+      "Blackstone"
+     ],
+     "vtec": "/O.NEW.KBOX.FL.W.0033.261226T0000Z-261226T0600Z/"
+    },
+    {
+     "event": "Flood Warning",
+     "sent": "2026-12-25T16:32Z",
+     "start": "2026-12-27T00:00Z",
+     "end": "2026-12-27T06:00Z",
+     "towns": [
+      "Berlin",
+      "Bolton",
+      "Hudson",
+      "Marlborough",
+      "Maynard",
+      "Stow",
+      "Sudbury",
+      "Wayland"
+     ],
+     "vtec": "/O.EXT.KBOX.FL.W.0032.261227T0000Z-261227T0600Z/"
+    },
+    {
+     "event": "Flood Warning",
+     "sent": "2026-12-25T06:47Z",
+     "start": "2026-12-26T11:00Z",
+     "end": "2026-12-27T05:00Z",
+     "towns": [
+      "Berlin",
+      "Bolton",
+      "Hudson",
+      "Marlborough",
+      "Maynard",
+      "Stow",
+      "Sudbury",
+      "Wayland"
+     ],
+     "vtec": "/O.NEW.KBOX.FL.W.0032.261226T1100Z-261227T0500Z/"
+    }
+   ]
   },
   "radar": {
-   "last": "2026-12-25T16:50Z",
-   "next": "2026-12-25T16:52Z",
+   "last": "2026-12-25T21:54Z",
+   "next": "2026-12-25T21:56Z",
    "product": "MRMS RadarOnly QPE 1 h",
-   "max_1h_mm": 0.4
+   "max_1h_mm": 0.0
   },
   "hrrr": {
-   "last": "2026-12-25T15:00Z",
-   "next": "2026-12-25T16:50Z",
-   "cycle": "2026-12-25 15Z",
+   "last": "2026-12-25T20:00Z",
+   "next": "2026-12-25T21:50Z",
+   "cycle": "2026-12-25 20Z",
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
-   "last": "2026-12-25T13:51Z",
-   "issued": "2026-12-25T12:00Z",
+   "last": "2026-12-25T19:55Z",
+   "issued": "2026-12-25T18:00Z",
    "next": "every 6 h (HRRR 00/06/12/18Z cycles, ~4 h later)",
    "state": "quiet",
-   "headline": "No road closures expected in District 3 in the next 48 h; an NWS Flood Watch is in force Thu 1 AM to Fri 10 AM",
+   "headline": "No road closures expected in District 3 in the next 48 h",
    "gate": false,
    "valid": [
-    "2026-12-25T12:00Z",
-    "2026-12-27T12:00Z"
+    "2026-12-25T18:00Z",
+    "2026-12-27T18:00Z"
    ]
   },
   "live_feeds": {
-   "last": "2026-12-25T14:59Z",
-   "next": "2026-12-25T15:59Z",
+   "last": "2026-12-25T21:44Z",
+   "next": "2026-12-25T22:44Z",
    "feeds": {
     "rain": "ok",
     "nowcast": "ok",
@@ -54,8 +103,8 @@
    }
   },
   "usgs_gauges": {
-   "last": "2026-12-25T15:00Z",
-   "next": "2026-12-25T16:00Z",
+   "last": "2026-12-25T21:45Z",
+   "next": "2026-12-25T22:45Z",
    "gauges": 37,
    "note": "USGS updates every ~15 min; this site reads them hourly (live feeds)"
   }

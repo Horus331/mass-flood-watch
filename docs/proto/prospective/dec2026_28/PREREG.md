@@ -44,3 +44,26 @@ Operations note 1 (25 Dec 17:50Z; before any rain of this storm; descriptive add
 - Labels: the reading and location rules of docs/proto/rank/LABELS_OPEN_AUDIT.md Amendments 1-2 apply (a seeclickfix.com link is crowd;
   NWS reports of flood types only; no main breaks; no road-centre placement). The 24 Dec reports end where that window ends (rule 2).
 - Closed hollows: likely counts are reported with and without HOLLOW1 segments beside each other; nothing is removed from scored lists.
+
+Operations note 2 (25 Dec 18:51Z; before any rain of this storm):
+- Freeze files (rule 1, Op note 1): .github/workflows/freeze28.yml writes, for every District readout top3pct_<cycle> of 26-28 Dec, a dated
+  folder docs/proto/archive/dec2026_28_freeze/<cycle>/ with top3pct.csv, CRITICAL.csv and FREEZE.json; list (a) and gate towns are read
+  from this storm's archive folder once storm_archive.py makes it (FREEZE.json names the source; before that, list (a) is empty and says
+  so). The 26 Dec cycles are a dry run. The git commit time of each folder is its freeze time.
+- Rule 4 ground line also records each gauge's flow at the issue cycle against its pre-24 Dec flow (rivers may still be high).
+
+Operations note 3 (25 Dec 19:50Z; before any rain of this storm; descriptive):
+- NWS Boston forecast discussion, 25 Dec 2:15 PM EST (autopilot read): rain from late Sunday night, steadiest Monday morning to afternoon.
+  NBM chances for 28 Dec 12Z to 29 Dec 12Z: over 90 % for 1 inch, 35-60 % for 2 inches, up to 30 % for 3 inches. WPC marginal risk for
+  most of southern New England. Soils will not dry out and some rivers may still be in flood when rain starts.
+- Our outlook (25 Dec 13:51Z): District mean 37.4 mm on 28 Dec, at most 48 mm in 24 h, 31 towns over the gate, so the gate should trip.
+- Rule 4 ground line: ground.json read "dry, P5 3.1 mm" on 25 Dec with a 5-day window ending 24 Dec 12Z (GROUND_LAG1). Its first reading
+  whose window holds the 24 Dec storm is checked to read wet before it is quoted at the issue cycle.
+
+Operations note 4 (25 Dec 20:48Z; before any rain): as Op note 73 of the 24 Dec test, every list also reports the share of road length it
+flags and its hit rate at 3 % of road length, beside the 3 %-of-segments headline (LEN_BUDGET1).
+
+Operations note 5 (25 Dec 22:00Z; before any rain; descriptive): the outlook issued 21:18Z has risen to a District mean of 48.6 mm, at most
+54.3 mm in 24 h and 73 towns over the gate (Op note 3: 37.4 mm, 48 mm, 31 towns); WPC marginal; ECMWF 12Z chance of 25 mm up to 98 %, of
+50 mm up to 56 % (autopilot read). HRRR reaches only Sunday 1 PM so far. Ground reads wet in ground.json (AMC III, 76.5 mm in 5 days,
+window to 25 Dec 12Z), so the Op note 3 ground check is met at this reading; rechecked at the issue cycle.

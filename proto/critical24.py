@@ -18,6 +18,16 @@ Rule 4 picks the ranking run after onset; this script never picks.
 import os, sys, csv, json, glob, argparse, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.normpath(os.path.join(HERE, '..'))
 AR = os.path.join(ROOT, 'docs', 'proto', 'archive', '20261224_arc20261224', 'forecast')
+# FREEZE28 (25 Dec 2026): the same freeze for the 28 Dec test.  FREEZE_AR=auto28 reads list (a) and gate towns from the 28 Dec storm's
+# archive folder once storm_archive.py has made one (newest docs/proto/archive/*_arc2026122[7-9]*/forecast or *_arc2026123*); until then
+# list (a) is empty and FREEZE.json says so.  FREEZE_OUT puts the freeze folders in a fixed place whatever the archive folder is called.
+# FREEZE_GLOB picks the readouts (default: the 24 Dec cycles).  With no FREEZE_* set, the 24 Dec behaviour is unchanged.
+if os.environ.get('FREEZE_AR') == 'auto28':
+    _c = sorted(glob.glob(os.path.join(ROOT, 'docs', 'proto', 'archive', '*_arc2026122[7-9]*', 'forecast')) +
+                glob.glob(os.path.join(ROOT, 'docs', 'proto', 'archive', '*_arc2026123*', 'forecast')))
+    AR = _c[-1] if _c else os.path.join(ROOT, 'docs', 'proto', 'archive', 'NO_28DEC_ARCHIVE_YET')
+OUT = os.environ.get('FREEZE_OUT') and os.path.join(ROOT, os.environ['FREEZE_OUT']) or os.path.join(AR, 'freeze')
+GLOB = os.environ.get('FREEZE_GLOB', 'top3pct_2026122[3-6]*')
 STATIC = os.path.join(ROOT, 'docs', 'proto', 'prospective', 'dec2026_24', 'STATIC_TOP3.csv')
 REPEAT = os.path.join(ROOT, 'proto', 'data', 'massdot_repeat_flood_d3.csv')
 TURING = os.path.join(ROOT, 'docs', 'proto', 'turing')
@@ -68,7 +78,7 @@ def list_d(tr):
 
 def build_one(cyc, tr):
     src = os.path.join(TURING, f'top3pct_{cyc}', 'top3pct.json')
-    od = os.path.join(AR, 'freeze', cyc); os.makedirs(od, exist_ok=True)
+    od = os.path.join(OUT, cyc); os.makedirs(od, exist_ok=True)
     tcsv = os.path.join(od, 'top3pct.csv')
     subprocess.run([sys.executable, os.path.join(HERE, 'top3pct_csv.py'), src, tcsv], check=True, cwd=ROOT)
     T = json.load(open(src)); towns = gate_towns()
@@ -79,7 +89,7 @@ def build_one(cyc, tr):
                 onset_frame=T.get('onset_frame'), segments_total=T.get('segments_total'), budget=T.get('budget'), listed=T.get('listed'),
                 listed_share=T.get('listed_share'), counts=dict(a=len(A), b=len(B), c=len(C), d=len(D)),
                 archived_cycles=sorted(os.path.basename(os.path.dirname(p)) for p in glob.glob(os.path.join(AR, '*', 'kofn.csv'))),
-                gate_towns=len(towns), static_list=os.path.relpath(STATIC, ROOT),
+                gate_towns=len(towns), static_list=os.path.relpath(STATIC, ROOT), list_a_source=os.path.relpath(AR, ROOT),
                 check_ii=dict(segments_total_ok=T.get('segments_total') == 45099, budget_ok=T.get('budget') == 1353),
                 check_iii_static_rows=len(D), rule='PREREG rules 4-5; Op note 33 (FREEZE24); rule 4 picks the ranking run after onset')
     json.dump(meta, open(os.path.join(od, 'FREEZE.json'), 'w'), indent=1)
@@ -89,12 +99,12 @@ def build_one(cyc, tr):
 
 def cmd_build(a):
     tr = _tr()
-    cycles = a.cycles.split(',') if a.cycles else sorted(os.path.basename(p)[8:] for p in glob.glob(os.path.join(TURING, 'top3pct_2026122[3-6]*')))
+    cycles = a.cycles.split(',') if a.cycles else sorted(os.path.basename(p)[8:] for p in glob.glob(os.path.join(TURING, GLOB)))
     done = []
     for c in cycles:
         if not (c.isdigit() and len(c) == 10): continue
         if not os.path.exists(os.path.join(TURING, f'top3pct_{c}', 'top3pct.json')): print(c, 'no readout yet'); continue
-        if os.path.exists(os.path.join(AR, 'freeze', c, 'FREEZE.json')) and not a.cycles: continue     # a freeze is never rewritten
+        if os.path.exists(os.path.join(OUT, c, 'FREEZE.json')) and not a.cycles: continue     # a freeze is never rewritten
         done.append(build_one(c, tr))
     print(len(done), 'freeze folder(s) written')
 
@@ -128,7 +138,7 @@ def shadow_rows(cyc):
 def lista_snapshot(tr):
     cycles = sorted(os.path.basename(os.path.dirname(p)) for p in glob.glob(os.path.join(AR, '20*', 'kofn.csv')))
     if not cycles: return None
-    out = os.path.join(AR, 'freeze', f'list_a_upto_{cycles[-1]}.csv')
+    out = os.path.join(OUT, f'list_a_upto_{cycles[-1]}.csv')
     if os.path.exists(out): return None
     A = list_a(tr); os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, 'w', newline='') as f:
@@ -147,7 +157,7 @@ def turing_rows(cyc):
 
 def cmd_extras(a):
     tr = _tr(); lista_snapshot(tr)
-    for d in sorted(glob.glob(os.path.join(AR, 'freeze', '20*'))):      # Op note 37: the Turing copy, always beside, never rewritten
+    for d in sorted(glob.glob(os.path.join(OUT, '20*'))):      # Op note 37: the Turing copy, always beside, never rewritten
         cyc = os.path.basename(d); out = os.path.join(d, 'shadow_kofn_turing.csv')
         if os.path.exists(out): continue
         rows, meta = turing_rows(cyc)
@@ -156,7 +166,7 @@ def cmd_extras(a):
             w = csv.writer(f); w.writerow(['segment', 'road', 'town', 'k', 'n', 'class']); [w.writerow(r) for r in rows]
         meta.update(rows=len(rows), likely_rows=sum(r[3] >= 2 for r in rows), possible_rows=sum(r[3] == 1 for r in rows))
         json.dump(meta, open(out[:-4] + '.json', 'w'), indent=1); print(cyc, 'shadow_kofn_turing', meta)
-    for d in sorted(glob.glob(os.path.join(AR, 'freeze', '20*'))):
+    for d in sorted(glob.glob(os.path.join(OUT, '20*'))):
         cyc = os.path.basename(d); out = os.path.join(d, 'shadow_kofn.csv')
         if os.path.exists(out):
             # KOFN_PARTIAL1: a file written from a partial ensemble (n < 8 on its rows) stays as it is; the full one goes beside it
