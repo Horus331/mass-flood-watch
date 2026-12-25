@@ -684,6 +684,7 @@ def build(raw, status=None, workflow=None, prev=None, now=None):
             if not day['towns_over'] and el < 2 and tmx < LIGHT_MM:   # ALERT_BADGE1 (25 Dec 2026): flagged by an NWS alert alone, no rain expected
                 ev = list(dict.fromkeys(x['event'] for x in floodal if 'watch' in x['event'].lower() or 'warning' in x['event'].lower()))
                 lev, verdict, det = 3, f"NWS {' and '.join(ev[:2])} in force, little or no rain expected", '; '.join(why) + '.'
+                day['alert_only'] = True   # ALERT_SPAN1: such a day does not join or extend a storm
             elif partial:
                 lev, verdict, det = 3, f"Heavy rain possible: the 48 h forecast reaches only the start (to {to_local(v1):%a %-I %p})", '; '.join(why) + '. The flood model runs as the storm comes into range.'
             elif inwin: lev, verdict, det = 3, 'Heavy rain possible, below the flood-model threshold in the 48 h forecast', '; '.join(why) + '. The 48 h HRRR forecast stays under the gate.'
@@ -720,7 +721,7 @@ def build(raw, status=None, workflow=None, prev=None, now=None):
     # ---- storms: runs of consecutive days at level >= 2
     storms, cur = [], []
     for day in days + [None]:
-        if day is not None and (day['level'] or 0) >= 2: cur.append(day); continue
+        if day is not None and (day['level'] or 0) >= 2 and not day.get('alert_only'): cur.append(day); continue
         if cur:
             pk = max(cur, key=lambda x: ((x['level'] or 0), (x.get('rain') or {}).get('town_max_mm') or 0))
             st = dict(id=f's{len(storms) + 1}', start_date=cur[0]['date'], end_date=cur[-1]['date'], days=[x['day'] for x in cur], peak_day=pk['day'], peak_date=pk['date'],
@@ -753,6 +754,12 @@ def build(raw, status=None, workflow=None, prev=None, now=None):
         if s0['level'] == 3 and not s0.get('towns_over') and ERO_LEVELS.index(s0.get('ero_max') or 'none') < 2 and fw:
             headline = f"NWS {fw[0]} {span(s0)}{amt}, below the flood-model threshold"   # level 3 only because of an NWS alert: do not call 12 mm heavy rain
         if len(storms) > 1: headline += f" ({len(storms)} rain spells this week)"
+    ao = [x for x in days if x.get('alert_only')]
+    if ao and R is not None:   # ALERT_SPAN1 (25 Dec 2026): alert-only days are named in the headline, never folded into a storm
+        ends = [parse_utc(x.get('ends')) for x in al.get('alerts') or [] if x.get('flood') and 'warning' in x['event'].lower() and x.get('ends')]
+        ends = [e for e in ends if e]; ev = sorted({e for x in ao for e in x['alerts']})
+        tail = f"; NWS {' and '.join(ev[:2])} in force" + (f" to {to_local(max(ends)):%a %-I %p}" if ends else '')
+        headline += tail
     if not storms and (R is not None or any(d['ero'] for d in days)):
         hu = [x for x in days if x.get('ecmwf_note')] + [x for x in extended if x['heads_up']]
         if hu: headline += f"; the ECMWF ensemble hints at heavy rain {hu[0]['label'].rsplit(' ', 1)[0]}"
