@@ -1,0 +1,49 @@
+# Switching the public forecast to the whole-District 3 run: checks fixed before the switch (25 Dec 2026, 09:23Z)
+
+Asked by Mo (25 Dec 09:21Z): drop the box system and run one area the size of the whole district. Plan: the whole-District 3 Turing run
+(forecast_d3, 20 m, now a shadow) becomes the public forecast; the four GitHub boxes stay only as a fallback when Turing stalls. Aim: live
+before the 28 Dec storm, only if every check below passes. Nothing switches while the 24 Dec storm is on, and the frozen 24 Dec test files
+are not touched. This changes coverage, not ranking: no gain on the 3 % headline (26.8 %, 33/123) is claimed from it.
+
+Written before any flood report of the 24 Dec storm is read. The coverage counts in the table were seen before writing (they are
+reproduced, not new), so check 1 is a consistency check, not a test.
+
+## What is known now (thread check, switch_d3_equal_area.json)
+
+| Cycle | Public likely | District likely, whole district | District likely inside the public boxes | Public likely also District likely |
+|---|---|---|---|---|
+| 23 Dec 18Z | 37 | 185 | 55 | 36 of 37 |
+| 24 Dec 00Z | 114 | 299 | 146 | 109 of 114 |
+| 24 Dec 06Z | 90 | 611 | 145 | 88 of 90 |
+| 24 Dec 12Z | 251 | 697 | 298 | 240 of 251 |
+
+So the District-wide gap is mostly area. Inside the same boxes the District run flags 1.2 to 1.6 times as many roads and holds 96 % of the
+public likely roads. Likely reasons for the extra (not yet measured): water entering the box area from upstream outside the box, which a
+20 km box run cannot see (same settings otherwise: forecast.yml and forecast_d3.slurm); and the 20 km / 90th-percentile rain spreading near
+box edges, if the box run spreads only within its own area. Check 2 measures both.
+The "about 3 times too many" line in DISTRICT.md compares the District run on spread HRRR rain with a run on radar rain (Sept 2023: 888 vs
+276); the boxes use the same 20,90 spreading, so it is not a comparison of District against boxes.
+
+## Checks (all must pass; any failure keeps the boxes as the forecast)
+
+1. Coverage (consistency): for every 24 Dec cycle, the District run holds at least 90 % of the public likely roads inside the public boxes.
+2. Cause of the extra inside the boxes: for the 24 Dec 06Z and 12Z cycles, split the District-only likely roads inside the public boxes into
+   (a) within 1 km of a box edge or on a stream entering the box, and (b) the rest. Reported; no pass line, but if (b) is more than half,
+   state that the difference is not mainly edge inflow.
+3. Reports caught (after the 24 Dec score, located reports only, matched by segment geometry, Op note 35): inside the public boxes, at equal
+   roads flagged (the District list cut to the public count by its own ranking), the District run catches no fewer located report sites
+   than the public forecast; District-wide, give located report sites caught and % of roads flagged side by side. Under 5 located reports
+   inside the boxes: counts only, and the check is "not failed" rather than passed.
+4. On time: for each of the last 4 cycles before the switch, the District map is complete (8 of 8 members, MAP_RACE1 check: map cycle =
+   meta cycle and kn max = finished members) within 4 h of the cycle's f48 posting on AWS. A cycle with a failed member counts as late unless
+   7 of 8 is labelled so on the map.
+5. Fallback: if Turing's health file says needs_mo, or no complete District map exists 5 h after f48, the box forecast publishes as today,
+   labelled as the fallback. Tested by a dry run with the District status forced missing; the site must show the box map and the label.
+6. Display: PARTIAL_HEAD1 fixed (no "0 likely" headline under 2 finished members); the whole-district map opens on an iPhone-size screen
+   and on desktop with the current cycle, and towns outside nothing (all of District 3 is computed) need no "not computed" label.
+7. Alert volume: the public headline would rise from 90-251 to 300-700 likely roads on these cycles. Before the switch, report it to Mo
+   with the 24 Dec reports-caught and flagged-with-no-report counts side by side, so the larger count is a known choice, not a surprise.
+
+## If the switch cannot be ready before 28 Dec
+FC_ALLBOXES1 ships as agreed with Mo (all boxes on the map, towns outside the boxes labelled not computed), so the map is fixed either way.
+BOX_PLACE1 then matters for the fallback.
