@@ -89,3 +89,18 @@ Reason: the room comes from the water plants can use (AWS), which is SMALL in sa
 Added 15:28Z, still before running: in the soil map a depth of 0 mostly means "none found" (sand shows 0). It is read as 2 m, except that a water table of 0 in poorly or very poorly drained soil is a wetland and stays 0 (its room is set to at least 10 mm).
 Two tests must hold before the piece can be called passed: a sandy soil sheds less than a clay one under the same storm, and a river that does not move scores badly when the model is wet. The total ratio is shown beside the middle one for every group.
 A storm after which the river does not rise counts as a river of 0 mm, with the model's water counted over the same hours.
+
+## Result of the second build, 15:31Z
+Way "group" has the smallest error on fitted storms (0.438; aws 0.447; depth 0.455; aws is within 2.1 % and is the wrong way round for sand). Settings: multiplier 1, shape 0.03, drain 0.1. Shape and drain sit on the low edge of the range tried.
+Like for like, middle ratio (total ratio in brackets), mark 0.8 to 1.25 for all and 0.67 to 1.5 for groups:
+  fitted        all 0.99 (0.91) | warm under 40: 1.02 (1.02) | warm 40+: 0.99 (1.21) | cold under 40: 0.80 (0.60) | cold 40+: 0.86 (0.81)   410 storms
+  later years   all 1.11 (1.05) | 1.19 (1.20) | 1.26 (1.24) | 1.01 (0.85) | 0.92 (1.07)   413 storms
+  never fitted  all 1.08 (0.79) | 1.15 (0.76) | 1.11 (1.11) | 1.00 (0.44) | 0.74 (0.80)   349 storms, 3 gauges
+  11 Sep 2023: rivers 13.8 mm, model 14.9 (range 0 to 30.5). Aug 2021: 2.3 against 1.8 (0 to 12.7). Sevenmile, Sep 2023: 10.0 against 16.9 (was 2.9).
+All marks met like for like. Strict (model water as it leaves the ground, no line taken off): 1.48, 1.82, 2.24 in the middle and 1.44, 1.73, 1.83 in total: fails. The gap between the two is the slow water that the line gives to the river's own flow.
+So the claim is limited: the amount that reaches rivers as storm water is right, measured the way river storm water is measured. It is not shown that the amount leaving the ground is right to better than about a factor of two in small storms.
+Weak: cold storms under 40 mm at gauges never fitted total 0.44. Gates Brook, Dec 2023: 26.3 against 9.8.
+Tests now in tests/test_river.py: a river that does not move scores badly when the model is wet; sand sheds less than half of what clay sheds.
+
+## Correction to "second fault" above
+The 9.2 and 37 mm at Gates Brook came from the stream script, which also used the store's default shape and drain, not the chosen ones. So sand's small room was only part of that excess.

@@ -33,7 +33,7 @@ def runoff(storm, x, y):
     from pyproj import Transformer; from scipy.ndimage import uniform_filter
     z = np.load(ROOT / f'flood/data/storms/{storm}.npz'); L = np.load(ROOT / 'flood/data/land20.npz'); lo, la = Transformer.from_crs(T.CRS, 4326, always_xy=True).transform(x, y); i = np.abs(z['lat'][:, None] - la).argmin(0); j = np.abs(z['lon'][:, None] - lo).argmin(0)
     X, Y = Transformer.from_crs(T.CRS, 26986, always_xy=True).transform(x, y); B = L['box']; c = np.clip(((X - B[0]) // 20).astype(int), 0, L['paved'].shape[1] - 1); r = np.clip(((Y - B[1]) // 20).astype(int), 0, L['paved'].shape[0] - 1)
-    paved = L['paved'] / 100.; near = uniform_filter(paved.astype('f4'), 25); joined = (paved[r, c] * np.minimum(1, .1 * np.sqrt(np.maximum(near[r, c] * 100, 0)))).astype('f4'); room = L['room'][r, c]; room = np.where(room > 7, 3, room)
+    paved = L['paved'] / 100.; near = uniform_filter(paved.astype('f4'), 25); joined = (paved[r, c] * np.minimum(1, .1 * np.sqrt(np.maximum(near[r, c] * 100, 0)))).astype('f4'); room = L['group'][r, c]
     return (z['paved'][:, i, j] * joined + z['soil'][:, room, i, j] * (1 - joined)) / 100., float(z['rain'].sum(0)[i, j].mean() / 100)
 
 

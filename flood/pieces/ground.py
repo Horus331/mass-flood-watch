@@ -87,3 +87,11 @@ def old_model(rain, cn_soil, paved):
     for h, p in enumerate(rain):
         new = (dry >= 6) & (p > 0); P[new] = 0; Q[new] = 0; P += p; e = np.maximum(P - .2 * s, 0); q = e ** 2 / (e + s); out[h] = np.maximum(np.maximum(q - Q, 0) - 2, 0); Q = q; dry = np.where(p > .2, 0, dry + 1)
     return out
+
+
+CURVE = np.array([70, 30, 55, 70, 77, 55, 66, 74.])   # woods and grass in fair to good shape: unknown or urban (taken as C), then soil groups A, B, C, D, A/D, B/D, C/D
+
+
+def room(group):
+    """How much water (mm) a soil group can hold: 25400 / CN - 254. Sand (A) most, clay (D) least."""
+    return 25400 / CURVE[group] - 254
