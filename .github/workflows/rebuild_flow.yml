@@ -1,0 +1,48 @@
+name: rebuild-flow
+# Moving water for the new model (flood/): 50 small river basins, all open storms. Runs only when flood/experiments/flow_go.txt changes on the rebuild branch. At most 10 machines at once, so the live forecast is never kept waiting.
+on:
+  push:
+    branches: [claude/mfw-rebuild-m4iag0]
+    paths: [flood/experiments/flow_go.txt]
+permissions: {contents: write}
+concurrency: {group: rebuild-flow, cancel-in-progress: true}
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs: {basins: "${{ steps.a.outputs.basins }}", arg: "${{ steps.a.outputs.arg }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: flood/experiments, fetch-depth: 1}
+      - id: a      # line 1 of flow_go.txt: the list file; line 2: the basins, as a list of numbers
+        run: |
+          echo "arg=$(sed -n 1p flood/experiments/flow_go.txt | tr -cd 'A-Za-z0-9_./')" >> "$GITHUB_OUTPUT"
+          echo "basins=$(sed -n 2p flood/experiments/flow_go.txt | tr -cd '0-9,[]')" >> "$GITHUB_OUTPUT"
+  part:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix: {i: "${{ fromJSON(needs.list.outputs.basins) }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "flood\ndocs/network\n", fetch-depth: 1}
+      - run: pip install -q numpy scipy numba shapely pyproj rasterio affine pyyaml
+      - run: python -c "from flood.jobs import flow_run as F; F.main('$ARG', ${{ matrix.i }}, 'out')"
+        env: {ARG: "${{ needs.list.outputs.arg }}", FLOOD_WORK: /tmp/work}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "basin-${{ matrix.i }}", path: out/send, if-no-files-found: ignore}
+  join:
+    needs: part
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: flood, fetch-depth: 1}
+      - uses: actions/download-artifact@v4
+        with: {path: flood/results/flow, merge-multiple: true}
+      - run: |
+          git config user.name mfw-bot && git config user.email mfw-bot@users.noreply.github.com
+          git add flood/results/flow && git commit -m "Moving water: results by basin" && for k in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
