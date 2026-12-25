@@ -74,3 +74,15 @@ What the free points hid: small storms after which the river does not move, wher
 ## Second fault, seen in the stream runs
 Used square by square, the piece gives more than it did as one number per basin, which is how it was fitted: Gates Brook, Sep 2023, 9.2 mm by squares, 3.7 as one basin, 1.6 measured; 18 Dec 2023, 37 by squares and 9.7 measured.
 Reason: the room comes from the water plants can use (AWS), which is SMALL in sand. So sand fills first and floods first, which is backwards. The storm files made from it (data/storms) carry this fault and must be made again. The stream runs were stopped for the same reason.
+
+## Second build: rules written 15:27Z, before any of it is run
+1. Square by square. A basin is split into its 20 m squares: connected paved share c = paved x min(1, 0.1 x root of the paved per cent within 250 m), as the storm runs use it, and the rest as soil classes. The basin's runoff is the sum. So what is fitted is what is used.
+2. Three ways to say how much a soil can hold, same store, same three numbers (room multiplier, shape, drain), same split:
+   R1 aws     water plants can use, 8 classes (as now, wrong order for sand; kept to see the size of the fault)
+   R2 group   from the soil group: 25400 / CN - 254 with the woods-and-grass numbers already in run_fit.py (A 593 mm, B 208, C 109, D 76, wet pairs A/D 208, B/D 131, C/D 89). Urban and unknown soil: as C
+   R3 depth   a quarter of the depth to the water table or the hard layer, whichever is shallower, up to 2 m; 6 classes. A quarter is an assumption (air space in a drained soil); the multiplier can correct it
+   Multipliers 0.5, 1, 2, 4. Shapes 0.03, 0.1, 0.3. Drains 0.1, 0.3, 0.6, 1.2. 48 settings each.
+3. Like for like. The rising line takes up to about 0.6 mm from the river in a one-day storm (0.000546 m3/s per km2 per hour, squared off over 24 h), and the model has never paid that. So the model water is passed through one store with the river's own drain-down time (the middle hourly drain-down of its open storms, taken from the river alone) and then cut by the SAME line over the SAME hours: from the hour before the rain to 24 h after it, or to the end of the river's window if later.
+   This is a change of measure made after a fail, so both are shown always: "strict" (model runoff as it is, as in the failed test) and "like for like". The choice and the pass are read on like for like; if strict fails, the sentence says so.
+4. Marks as before: middle ratio 0.8 to 1.25 in later years and at gauges never fitted; every group 0.67 to 1.5; Aug 2021 and Sep 2023 mean inside the range of the gauges.
+5. Choose the smallest error on fitted storms; within 2 % of each other the simpler or more physical one, R3 or R2 before R1.
