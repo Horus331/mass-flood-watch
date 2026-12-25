@@ -33,3 +33,12 @@ D3 and D4 are still scored as written. The right form is a small bucket for each
 ## Second look result, 13:46Z
 Headline / traffic-fair: D3 7.8 / 9.1 %, D4 17.6 / 12.9 % (old model 17.3 / 12.7 %). With the drain's share taken away the dips alone equal the old model; without it they do not. D4 has many ties (drained dips all score 0), so part of it is "road has a sag at all".
 72 % of dips that hold 15 cm are street sags; 18 % of roads have one.
+
+## D5 in full, written 14:05Z, before the ground piece was chosen and before any D5 score
+One bucket per street sag (low road square within 0.5 m of the bottom, can hold 10 cm or more). Quarter-hour steps; an hour of rain is split 0.5, 0.25, 0.15, 0.10 (an assumption: half of the hour in its worst 15 minutes. The design-rain tables held here start at 60 minutes, so this is not checked against data).
+in     catchment x (paved share x paved runoff + (1 - paved share) x soil runoff), both from the ground piece, run for the 30 days before the storm so that the soil starts wet or dry
+out    the smaller of: catch basins x 30 l/s x 0.5, and pipe rate (mm/h, from the drains piece) x paved catchment (at least a tenth of it)
+       catch basins: those mapped within 10 m of the low point, at least 1; where no basin is mapped within 300 m, 2
+depth  from the volumes needed for 5, 15 and 30 cm, straight lines between; never above the spill level
+road   its deepest sag. A road whose sag stays dry is ranked by how close inflow came to the outlet's limit; a road with no sag comes last, ranked by its shallow dips.
+Scored once on the clean open storms with the chosen ground method, against the old model. Then the plain average of ranks of D5 and the old model, once.
