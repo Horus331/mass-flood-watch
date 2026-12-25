@@ -1,5 +1,5 @@
 {
- "made": "2026-12-25T00:40Z",
+ "made": "2026-12-25T04:13Z",
  "made_by": "proto/ground_state.py",
  "area": "MassDOT District 3",
  "wetness": {
@@ -234,7 +234,7 @@
     false
    ]
   ],
-  "read_at": "2026-12-25T00:40Z",
+  "read_at": "2026-12-25T04:13Z",
   "source": "NWS daily climate report, Worcester (KORH), via Iowa Environmental Mesonet; CFGI after Molnau & Bissell (1983)",
   "snodas": {
    "date": "2026-12-24",
@@ -246,32 +246,32 @@
  },
  "soil": {
   "state": "wet",
-  "soilsat_top": 0.802,
+  "soilsat_top": 0.827,
   "stats": {
-   "source": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20261224/analysis_assim/nwm.t23z.analysis_assim.land.tm00.conus.nc",
-   "valid": "2026-12-24T23:00Z",
-   "mb": 138.3,
-   "mean": 0.802,
+   "source": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20261225/analysis_assim/nwm.t03z.analysis_assim.land.tm00.conus.nc",
+   "valid": "2026-12-25T03:00Z",
+   "mb": 136.2,
+   "mean": 0.827,
    "n_cells": 6534,
-   "p5": 0.66,
-   "p10": 0.695,
-   "p25": 0.758,
-   "p50": 0.806,
-   "p75": 0.854,
-   "p90": 0.897,
-   "p95": 0.918
+   "p5": 0.712,
+   "p10": 0.745,
+   "p25": 0.787,
+   "p50": 0.83,
+   "p75": 0.866,
+   "p90": 0.908,
+   "p95": 0.932
   },
-  "valid_utc": "2026-12-24T23:00Z",
+  "valid_utc": "2026-12-25T03:00Z",
   "source": "NOAA National Water Model v3 operational analysis (analysis_assim, land, tm00): SOILSAT_TOP, fraction of saturation of the top 40 cm of soil, 1 km, District 3 mean",
   "percentile": 100.0,
   "clim_n": 1375,
   "clim_pcts": {
-   "p5": 0.6257,
-   "p10": 0.6324,
-   "p25": 0.6452,
-   "p50": 0.6614,
-   "p75": 0.6799,
-   "p90": 0.7001,
+   "p5": 0.6251,
+   "p10": 0.632,
+   "p25": 0.6449,
+   "p50": 0.6613,
+   "p75": 0.6797,
+   "p90": 0.7002,
    "p95": 0.7132
   },
   "clim_source": "NWM v3.0 retrospective (AWS noaa-nwm-retrospective-3-0-pds, CONUS/zarr/ldasout.zarr), SOIL_M layers 1-2 (0.1 / 0.3 m) / operational porosity per cell (= SOILSAT_TOP scale), daily mean of the 3-hourly District 3 box mean (lat (41.98, 42.75), lon (-72.25, -71.25)), 1979-02-01..2023-02-01, +-15 days of the date",
