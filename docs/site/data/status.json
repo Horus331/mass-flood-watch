@@ -1,31 +1,80 @@
 {
- "made": "2026-12-25T20:58Z",
+ "made": "2026-12-25T21:58Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
- "state": "QUIET",
+ "state": "WATCH",
  "blind": false,
- "since": "2026-12-25T16:53Z",
- "raw_state": "QUIET",
- "last_condition": "2026-12-25T20:58Z",
+ "since": "2026-12-25T21:58Z",
+ "raw_state": "WATCH",
+ "last_condition": "2026-12-25T21:58Z",
  "reasons": [
-  "no warning, watch or heavy rain in District 3"
+  "Flood Warning (river) from 2026-12-26T00:00Z until 2026-12-26T06:00Z (Bellingham, Blackstone)",
+  "Flood Warning (river) from 2026-12-27T00:00Z until 2026-12-27T06:00Z (Berlin, Bolton, Hudson, Marlborough, ...)",
+  "Flood Warning (river) from 2026-12-26T11:00Z until 2026-12-27T05:00Z (Berlin, Bolton, Hudson, Marlborough, ...)"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-25T20:58Z",
+   "last": "2026-12-25T21:58Z",
    "next": "real time (checked every run)",
-   "alerts": []
+   "alerts": [],
+   "ahead": [
+    {
+     "event": "Flood Warning",
+     "sent": "2026-12-25T19:47Z",
+     "start": "2026-12-26T00:00Z",
+     "end": "2026-12-26T06:00Z",
+     "towns": [
+      "Bellingham",
+      "Blackstone"
+     ],
+     "vtec": "/O.NEW.KBOX.FL.W.0033.261226T0000Z-261226T0600Z/"
+    },
+    {
+     "event": "Flood Warning",
+     "sent": "2026-12-25T16:32Z",
+     "start": "2026-12-27T00:00Z",
+     "end": "2026-12-27T06:00Z",
+     "towns": [
+      "Berlin",
+      "Bolton",
+      "Hudson",
+      "Marlborough",
+      "Maynard",
+      "Stow",
+      "Sudbury",
+      "Wayland"
+     ],
+     "vtec": "/O.EXT.KBOX.FL.W.0032.261227T0000Z-261227T0600Z/"
+    },
+    {
+     "event": "Flood Warning",
+     "sent": "2026-12-25T06:47Z",
+     "start": "2026-12-26T11:00Z",
+     "end": "2026-12-27T05:00Z",
+     "towns": [
+      "Berlin",
+      "Bolton",
+      "Hudson",
+      "Marlborough",
+      "Maynard",
+      "Stow",
+      "Sudbury",
+      "Wayland"
+     ],
+     "vtec": "/O.NEW.KBOX.FL.W.0032.261226T1100Z-261227T0500Z/"
+    }
+   ]
   },
   "radar": {
-   "last": "2026-12-25T20:56Z",
-   "next": "2026-12-25T20:58Z",
+   "last": "2026-12-25T21:54Z",
+   "next": "2026-12-25T21:56Z",
    "product": "MRMS RadarOnly QPE 1 h",
    "max_1h_mm": 0.0
   },
   "hrrr": {
-   "last": "2026-12-25T19:00Z",
-   "next": "2026-12-25T20:50Z",
-   "cycle": "2026-12-25 19Z",
+   "last": "2026-12-25T20:00Z",
+   "next": "2026-12-25T21:50Z",
+   "cycle": "2026-12-25 20Z",
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
@@ -41,8 +90,8 @@
    ]
   },
   "live_feeds": {
-   "last": "2026-12-25T20:46Z",
-   "next": "2026-12-25T21:46Z",
+   "last": "2026-12-25T21:44Z",
+   "next": "2026-12-25T22:44Z",
    "feeds": {
     "rain": "ok",
     "nowcast": "ok",
@@ -54,8 +103,8 @@
    }
   },
   "usgs_gauges": {
-   "last": "2026-12-25T20:47Z",
-   "next": "2026-12-25T21:47Z",
+   "last": "2026-12-25T21:45Z",
+   "next": "2026-12-25T22:45Z",
    "gauges": 37,
    "note": "USGS updates every ~15 min; this site reads them hourly (live feeds)"
   }
