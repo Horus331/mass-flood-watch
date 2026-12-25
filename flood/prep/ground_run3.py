@@ -1,0 +1,4 @@
+import run_fit as F,pickle,itertools,numpy as np,sys
+F.W_,F.E_,F.B_,F.g_=pickle.load(open('fitdata.pkl','rb')); E=F.E_; f=E.fit.to_numpy(); m0=sys.argv[1]; pv=F.G.paved_runoff(F.W_[3]); F.G.paved_runoff=lambda w:pv
+g=dict(B=itertools.product((1,2,3,4),(.1,.2,.3),(.5,1,1.5,2.5)),C=itertools.product((.03,.06,.1,.3),(.1,.3),(48,96,240)),D=itertools.product((1,1.5,2.5,4,6),(.03,.06,.1,.2,.35),(.1,.3,.6,1.2,2.5)))[m0]
+R=[F.job((m0,p)) for p in g]; pickle.dump(R,open(f'grid3{m0}.pkl','wb')); q=sorted([(np.abs(np.log((m[f]+1)/(E.quick[f]+1))).mean(),p,m) for k,p,m in R],key=lambda x:x[0]); err,p,m=q[0]; print(m0,'best',p,'next',[(round(float(x[0]),3),x[1]) for x in q[1:6]]); F.say(E[f],m[f],'fitted storms'); k=(E.year>=2022).to_numpy(); F.say(E[k],m[k],'later years, all gauges'); k=E.new_gauge.to_numpy(); F.say(E[k],m[k],'gauges never fitted')

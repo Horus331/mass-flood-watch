@@ -25,3 +25,16 @@ on its line; it counts with 20 mm or more, under 10 % frozen, no snowmelt (last 
 Every hour within 3 days of a sealed (23) or locked (38) storm is blanked before anything is computed.
 Gauges are split once: a third of the gauges is never used for fitting (every third gauge in order of number). Years are split too: fit on 2014-2021, check on 2022-2025.
 Pass marks stay as in the design, read on the checking years and the unfitted gauges.
+
+## Added 14:35Z, after the river flow arrived and before any storm or method was computed
+33 gauges arrived with flow; 46 were asked for (the rest had under 5,000 readings). Also left out by name: gauges below flood-control dams (names with DAM; French River at Webster and at North Grosvenordale, below Hodges Village and Buffumville dams).
+Basins also need 90 % of their land on the soil and paved maps. The set of settings tried per method is in run_fit.py (at most 3 numbers each).
+
+## First fit, 14:40Z. Best settings sat on the edge of the range tried for methods B, C and D, so the ranges are widened once (same data split, same loss, same marks). The checking years and gauges were printed in the first fit, so they are no longer untouched: this is noted, and the final choice is made on the fitted storms only.
+
+## Result, 14:59Z
+Chosen: D, the soil store, room = 1.0 x the soil map's water room (0 to 100 cm), shape 0.03 (almost a plain bucket: it sheds when full), drain 0.1 a day when full. Smallest error on the fitted storms (0.388; curve number 0.399; Green-Ampt 0.485).
+Model water over river water, middle storm: fitted 1.05; years 2022-2025 1.07; gauges never fitted 1.00. Groups (warm under 40 mm, warm 40+, cold under 40, cold 40+): later years 1.19, 1.26, 1.00, 1.00; unfitted gauges 1.00, 1.40, 1.00, 0.74. All inside the marks: passed.
+11-12 Sep 2023: rivers 0 to 30 mm, mean 10.8; model mean 11.5. 18-24 Aug 2021: rivers 0 to 12.6, mean 1.7; model 1.8. Curve number fails cold 40+ at unfitted gauges (0.66, mark 0.67) and is short in the cold in total (0.4 to 0.6). Green-Ampt fails more.
+Weak spots: the middle ratio uses (mm + 1), which is gentle on small storms; in total the model gives 1.0 to 1.3 times the rivers, and 1.3 to 1.8 times in warm storms. Many warm storms put almost nothing in the river (middle 0.05 mm). Three settings sit on the edge of the range tried. Sevenmile River in Sep 2023 is far too low (2.9 against 16.7 mm).
+14 gauges, 1,399 storms, 2014 to 2025; 620 used to fit.

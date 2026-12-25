@@ -3,23 +3,38 @@
 Each cell (or basin) is split into a paved part that sheds straight to the street or stream, and a soil part. Only one loss is ever taken from the rain.
 Shapes: rain and temp are [hour, place]; everything else is [place]. All in mm and hours.
 """
-import numpy as np
+import numpy as np, numba as nb
+
+
+@nb.njit(parallel=True, cache=True)
+def _paved(rain, first, dry, out):
+    H, N = rain.shape
+    for i in nb.prange(N):
+        film = 0.
+        for h in range(H):
+            p = rain[h, i]; film = (max(film - dry, 0.) if p == 0 else film) + p; out[h, i] = max(film - first, 0.); film = min(film, first)
 
 
 def paved_runoff(rain, first_mm=1.5, dry_mm_h=.05):
     """Pavement holds a thin film (first_mm) that dries slowly; everything else runs off."""
-    film = np.zeros(rain.shape[1]); out = np.empty_like(rain)
-    for h, p in enumerate(rain):
-        film = np.maximum(film - (p == 0) * dry_mm_h, 0) + p; out[h] = np.maximum(film - first_mm, 0); film = np.minimum(film, first_mm)
-    return out
+    out = np.empty_like(rain); _paved(rain, first_mm, dry_mm_h, out); return out
+
+
+@nb.njit(parallel=True, cache=True)
+def _snow(rain, temp, melt, w, s):
+    H, N = rain.shape
+    for i in nb.prange(N):
+        pack = 0.
+        for h in range(H):
+            p, t = rain[h, i], temp[h, i]
+            if t < .5: pack += p; w[h, i] = 0.
+            else: m = min(pack, melt * (t - .5)); pack -= m; w[h, i] = p + m
+            s[h, i] = pack
 
 
 def snow(rain, temp, melt=.12):
     """Falls as snow below 0.5 C and melts melt mm per hour and degree above it. -> water reaching the ground, snow store"""
-    store = np.zeros(rain.shape[1]); w = np.empty_like(rain); s = np.empty_like(rain)
-    for h, (p, t) in enumerate(zip(rain, temp)):
-        cold = t < .5; store = store + p * cold; m = np.minimum(store, melt * np.maximum(t - .5, 0)); store = store - m; w[h] = p * ~cold + m; s[h] = store
-    return w, s
+    w = np.empty_like(rain); s = np.empty_like(rain); _snow(rain, np.asarray(temp, rain.dtype), melt, w, s); return w, s
 
 
 def dry_out(temp, sun):
@@ -27,15 +42,25 @@ def dry_out(temp, sun):
     return np.maximum(temp + 5, 0) / 70 * sun * 3600 / 2.45e6
 
 
+@nb.njit(parallel=True, cache=True)
+def _store(rain, et, room, b, drain, start, out, wet):
+    H, N = rain.shape
+    for i in nb.prange(N):
+        R = room[i]; w = start * R; top = R * (1 + b)
+        for h in range(H):
+            p = rain[h, i]; r = 0.
+            if p > 0:
+                i0 = top * (1 - max(1 - w / R, 0.) ** (1 / (1 + b))); r = p - (R - w)
+                if i0 + p < top: r += R * (1 - (i0 + p) / top) ** (1 + b)
+                r = min(max(r, 0.), p)
+            w += p - r; f = w / R; w = min(max(w - et[h, i] * min(1., f / .6) - drain * R / 24 * f ** 4, 0.), R); out[h, i] = r; wet[h, i] = w / R
+
+
 def store(rain, temp, sun, room, *, shape=.3, drain=.2, start=.5):
     """Soil as a store that remembers. room: how much it can hold (mm, from the soil map). It fills with rain, loses water to plants by season, and drains.
     Low wet corners fill first (Xinanjiang / VIC curve, `shape`), so a wet winter soil sheds a third of the rain and a dry August soil almost none."""
-    room = np.broadcast_to(np.asarray(room, float), rain.shape[1:]); w = start * room; b = shape; top = room * (1 + b); et = dry_out(temp, sun); out = np.empty_like(rain); wet = np.empty_like(rain)
-    for h, p in enumerate(rain):
-        i0 = top * (1 - np.maximum(1 - w / room, 0) ** (1 / (1 + b)))
-        full = i0 + p >= top; r = np.where(full, p - (room - w), p - (room - w) + room * np.maximum(1 - (i0 + p) / top, 0) ** (1 + b)); r = np.clip(r, 0, p)
-        w = w + p - r; f = w / room; w = np.clip(w - et[h] * np.minimum(1, f / .6) - drain * room / 24 * f ** 4, 0, room); out[h] = r; wet[h] = w / room
-    return out, wet
+    room = np.broadcast_to(np.asarray(room, float), rain.shape[1:]).copy(); out = np.empty_like(rain); wet = np.empty_like(rain)
+    _store(rain, np.asarray(dry_out(temp, sun), rain.dtype), room, shape, drain, start, out, wet); return out, wet
 
 
 def curve_number(rain, s_mm, *, first=.2, memory_h=120, dry_gain=1.0):

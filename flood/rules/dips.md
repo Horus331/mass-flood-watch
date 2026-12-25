@@ -42,3 +42,7 @@ out    the smaller of: catch basins x 30 l/s x 0.5, and pipe rate (mm/h, from th
 depth  from the volumes needed for 5, 15 and 30 cm, straight lines between; never above the spill level
 road   its deepest sag. A road whose sag stays dry is ranked by how close inflow came to the outlet's limit; a road with no sag comes last, ranked by its shallow dips.
 Scored once on the clean open storms with the chosen ground method, against the old model. Then the plain average of ranks of D5 and the old model, once.
+
+## D5 result, 15:03Z (scored once)
+Headline / traffic-fair on the clean open storms: D5 alone 14.9 / 12.2 % (old model 17.3 / 12.7): can't tell them apart. Average of the ranks of D5 and the old model: 24.4 / 18.9 %, +7.1 points (-3.2 to +17.3) and +6.2 (-1.9 to +15.1): better on both scores, not yet certain.
+D5 uses no flowing water, no rivers and no brooks. The old model has those but no dips. They catch different places.
