@@ -5,6 +5,7 @@ Public town documents, plain download; a refusal is written down and left. Runs 
 Writes <out>/<town>_p<page>.json.gz (line groups by drawing style, text with positions) and <out>/INDEX.json."""
 import collections, gzip, json, os, re, sys, urllib.request
 import pymupdf
+GEO_ONLY = len(sys.argv) > 2            # second argument: only the index with the corner coordinates
 OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
 D = '/DocumentCenter/View/'
 PDFS = {
@@ -22,10 +23,20 @@ PDFS = {
  'uxbridge': 'https://uxbridge-ma.gov' + D + '950/NPDES-MS4-Stormwater-Atlas',
  'groton': 'https://portal.grotonma.gov/storage/Earth_Removal_Stormwater_Advisory_Committee/Municipal_Storm_Drain_System_Map.pdf',
  'leicester': 'https://www.leicesterma.org' + D + '398/Leicester-Stormwater-Management-Program-plan-PDF',
+ 'paxton': 'https://paxtonma.gov' + D + '1025/Paxton-NPDES-Phase-II-Map',
+ 'charlton': 'https://www.townofcharlton.net' + D + '2415/Charlton-IDDE-Plan-PDF',
+ 'blackstone': 'https://www.townofblackstone.org' + D + '1966/Stormwater-Management-Plan---September-2024-6',
+ 'oxford': 'https://oxfordma.us' + D + '3036/Oxford-Stormwater-Management-Plan-September-10-2026',
+ 'oxford_2008': 'https://www.oxfordma.us' + D + '655/Stormwater-Inventory-Map-PDF',
+ 'sutton': 'https://suttonma.gov' + D + '342/Stormwater-Management-Plan',
+ 'franklin': 'https://www.franklinma.gov' + D + '1331/Stormwater-Management-Plan-Updates-2024-PDF',
+ 'southbridge': 'https://www.ci.southbridge.ma.us' + D + '445/Idde-Plan-2021-09-21-PDF',
+ 'sterling': 'https://www.sterling-ma.gov' + D + '871/View-the-SWMP-PDF',
  'boxborough': 'https://boxborough-ma.gov' + D + '1996/Boxborough-IDDE-Plan-2021-update',
 }
 WANT = re.compile(r'catch\s*basin|outfall|drain\s*(line|pipe|feature|manhole)|storm\s*(drain|water)\s*(line|pipe|infra|system)', re.I)
 index = {}
+have = {f.split('_p')[0] for f in os.listdir(OUT)}
 for town, u in PDFS.items():
     try:
         with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'research-download'}), timeout=120) as r: b = r.read()
@@ -39,9 +50,17 @@ for town, u in PDFS.items():
         dr = p.get_drawings()
         m = {'page': i + 1, 'size_pt': [round(p.rect.width), round(p.rect.height)], 'rotation': p.rotation, 'paths': len(dr), 'images': len(p.get_images()), 'text_chars': len(txt),
              'matches': bool(WANT.search(txt)), 'geo': 'Measure' in doc.xref_object(p.xref) or 'VP' in doc.xref_object(p.xref)}
+        if m['geo'] and big:                                                                   # GeoPDF: page box and the longitude/latitude of its corners
+            vp = doc.xref_get_key(p.xref, 'VP'); refs = [int(x) for x in re.findall(r'(\d+) 0 R', vp[1])]; seen, txts = set(), [vp[1]]
+            while refs:
+                x = refs.pop()
+                if x in seen or len(seen) > 60: continue
+                seen.add(x); o = doc.xref_object(x); txts.append(f'{x}: {o}'); refs += [int(y) for y in re.findall(r'(\d+) 0 R', o)] if len(o) < 3000 else []
+            m['vp'] = ' || '.join(txts)[:12000]; m['mediabox'] = [round(v, 1) for v in p.mediabox]
         if not big and len(dr) < 1500 and not m['images']: continue
         rec['maps'].append(m)
         if len(dr) < 1500 or not (m['matches'] or len(txt) < 400): continue
+        if GEO_ONLY and town in have: continue
         G = collections.defaultdict(list)
         for d in dr:
             key = json.dumps([d['type'], [round(c, 3) for c in d.get('color') or []], [round(c, 3) for c in d.get('fill') or []], round(d.get('width') or 0, 2), d.get('layer') or '', d.get('dashes') or ''])
@@ -70,4 +89,4 @@ for town, u in PDFS.items():
         if os.path.getsize(os.path.join(OUT, fn)) > 25e6: os.remove(os.path.join(OUT, fn)); m['file'] = 'too large'
         p.get_pixmap(matrix=pymupdf.Matrix(1400 / max(p.rect.width, p.rect.height), 1400 / max(p.rect.width, p.rect.height))).save(os.path.join(OUT, f'{town}_p{i + 1}.jpg'))
     print(town, json.dumps(rec['maps'])[:600], flush=True)
-json.dump(index, open(os.path.join(OUT, 'INDEX.json'), 'w'), indent=1)
+json.dump(index, open(os.path.join(OUT, 'GEO.json' if GEO_ONLY else 'INDEX.json'), 'w'), indent=1)
