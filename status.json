@@ -79610,8 +79610,82 @@
     "elapsed": "00:01:18"
    },
    "finished": "2026-12-25T16:01:18Z"
+  },
+  "fcd3_forecast_d3_2026122518": {
+   "status": "submitted",
+   "slurm_id": "2844639",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-25T18Z",
+    "MEMBERS": "2026-12-25T18Z,2026-12-25T12Z,2026-12-25T06Z,2026-12-25T00Z,2026-12-25T17Z,2026-12-25T16Z,2026-12-25T15Z,2026-12-25T14Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-25T20:02:42Z",
+    "FORCE": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-7",
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00"
+   },
+   "after": [],
+   "at": "2026-12-25T20:02:42Z",
+   "error": null
+  },
+  "fcd3_forecast_d3_2026122518_post0": {
+   "status": "submitted",
+   "slurm_id": "2844640",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-25T18Z",
+    "MEMBERS": "2026-12-25T18Z,2026-12-25T12Z,2026-12-25T06Z,2026-12-25T00Z,2026-12-25T17Z,2026-12-25T16Z,2026-12-25T15Z,2026-12-25T14Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-25T20:02:42Z",
+    "FORCE": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "array": "0",
+    "partition": "short",
+    "mem": "112G",
+    "time": "02:30:00"
+   },
+   "after": [
+    "fcd3_forecast_d3_2026122518@0"
+   ],
+   "at": "2026-12-25T20:02:42Z",
+   "error": null
+  },
+  "fcd3_forecast_d3_2026122518_post": {
+   "status": "submitted",
+   "slurm_id": "2844641",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-25T18Z",
+    "MEMBERS": "2026-12-25T18Z,2026-12-25T12Z,2026-12-25T06Z,2026-12-25T00Z,2026-12-25T17Z,2026-12-25T16Z,2026-12-25T15Z,2026-12-25T14Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-25T20:02:42Z",
+    "FORCE": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "array": "1-7",
+    "partition": "short",
+    "mem": "112G",
+    "time": "02:30:00"
+   },
+   "after": [
+    "fcd3_forecast_d3_2026122518"
+   ],
+   "at": "2026-12-25T20:02:42Z",
+   "error": null
   }
  },
- "updated": "2026-12-25T16:31:27Z",
+ "updated": "2026-12-25T20:02:42Z",
  "paused": false
 }
