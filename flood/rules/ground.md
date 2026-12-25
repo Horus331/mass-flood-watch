@@ -109,3 +109,9 @@ The 9.2 and 37 mm at Gates Brook came from the stream script, which also used th
 Same change and same three conditions as written at the top of "Soak-in limit", with two differences because the piece itself changed: water is measured like for like, and f comes from the soil group: the middle of the textbook lowest soak-in rates (NEH 630: A over 7.6 mm/h, B 3.8 to 7.6, C 1.3 to 3.8, D under 1.3), taken as A 11, B 5.7, C 2.5, D 0.6, wet pairs as B, B/C middle 4, C/D middle 1.5, unknown as C. One number a multiplies all: 1, 2, 4, 8, 16 or none.
 
 Result, 15:47Z: it stays out. Every limit made both all storms and cloudbursts worse (error on held back cloudbursts 0.50 without; 0.70 to 2.04 with). Woods and lawns here take in far more than the textbook lowest rates. With the new soil piece cloudbursts already come out at 1.14 times the rivers in total; Sevenmile, Sep 2023: 10.0 against 16.9.
+
+## Wetlands shed first: rule written 17:28Z, before any run
+Why: in Aug 2021 the two wooded streams rose within hours and the model gave almost nothing. In light rain on dry ground, stream water comes from ground that is always wet: wetlands and open water.
+Change: squares the soil map calls very poorly drained, and open water, become their own class with a small room, whatever their soil group. One new number, the room: 5, 15, 30, 60 mm. Everything else stays.
+Measured like for like, same 10 rivers, same split. It goes in only if (1) the error on the fitted storms gets smaller by 2 % or more, (2) the error in later years and at never fitted gauges together is not larger, (3) every group stays inside its mark.
+Aug 2021 at Sevenmile and Stillwater is shown, but it is known already, so it does not count.
