@@ -1,0 +1,18 @@
+name: rebuild-usgs-flow
+# Fetches river flow for the new model (flood/). Runs only when this file or its script changes on the rebuild branch.
+on:
+  push:
+    branches: [claude/mfw-rebuild-m4iag0]
+    paths: [.github/workflows/rebuild_usgs.yml, flood/jobs/usgs_flow.py]
+permissions: {contents: write}
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: flood, fetch-depth: 1}
+      - run: pip install -q numpy && python flood/jobs/usgs_flow.py
+      - run: |
+          git config user.name mfw-bot && git config user.email mfw-bot@users.noreply.github.com
+          git add flood/data && git commit -m "River flow for the new model" && git pull --rebase && git push
