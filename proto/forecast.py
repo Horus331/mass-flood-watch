@@ -276,7 +276,9 @@ def storm_tail_clause(out, prev):
     import pandas as pd
     try:
         if not prev or out.get('state') != 'quiet': return '', None
-        if prev.get('issued') == out.get('issued') and prev.get('storm_tail'):   # a re-run of the same quiet cycle keeps its clause
+        if prev.get('storm_tail') and not (prev.get('likely_closed') or prev.get('possible')):
+            # a quiet cycle that already carried the clause hands on the flood run it named (same-cycle re-run or the next quiet cycle);
+            # the 12 h limit below is then counted from that run, so 06Z run -> 12Z and 18Z show it, 26 Dec 00Z (18 h) does not
             i = prev['storm_tail']; prev = dict(issued=i['prev_issued'], likely_closed=i['prev_likely'], possible=i['prev_possible'])
         pl, pp = int(prev.get('likely_closed') or 0), int(prev.get('possible') or 0)
         if not (pl or pp): return '', None
@@ -555,6 +557,10 @@ def selftest():
     assert storm_tail_clause(dict(q, state='run'), dict(issued='2026-12-25T06:00Z', likely_closed=11))[0] == '', 'run cycles unchanged'
     assert storm_tail_clause(q, None)[0] == ''
     assert storm_tail_clause(q, dict(issued='2026-12-25T12:00Z', storm_tail=i))[0] == h, 'same-cycle re-run keeps it'
+    q18 = dict(q, issued='2026-12-25T18:00Z'); p12 = dict(issued='2026-12-25T12:00Z', likely_closed=0, possible=0, storm_tail=i)
+    assert storm_tail_clause(q18, p12)[0] == h, '18Z still names the 06Z run (12 h)'
+    assert storm_tail_clause(dict(q, issued='2026-12-26T00:00Z'), dict(issued='2026-12-25T18:00Z', likely_closed=0, possible=0, storm_tail=i))[0] == '', '18 h: gone'
+    assert storm_tail_clause(dict(q, state='run'), p12)[0] == '', 'a new run cycle clears it'
     print('forecast selftest ok:', E['district'], E['boxes'][0]['box'])
 
 
