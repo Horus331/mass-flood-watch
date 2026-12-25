@@ -691,3 +691,20 @@ Operations note 60 (25 Dec 06:54Z; before any D10 output exists and before any f
 - MassDOT events poller (D2 source): runs every 15 min and succeeds, but the feed has returned 1 item (a planned bridge lift, 2,601 bytes)
   at every poll since 23 Dec (last_poll.txt); during a storm with Flood Warnings this suggests the feed is degraded or changed. D2 does not
   read "no MassDOT event" as "no closure"; EVENTS_FEED1 in the backlog.
+
+Operations note 61 (25 Dec 07:59Z; descriptive, no rule or list change; corrects Op note 60's MassDOT line):
+- The MassDOT events log was short because of our parser, not the feed (EVENTS_FEED1): proto/events_logger.py took each child of the root
+  as one event, and the feed wraps its events in one element, so every poll logged one flattened row. Fixed and live from the poll of
+  25 Dec 07:56Z (commit 78d9c9bd7), which logged 2 items, 1 new. For D2 and any label built from this log (storm_archive.py builds
+  labels from it), before 25 Dec 07:56Z no MassDOT event is not evidence of no closure, and old rows may carry a field from another event.
+  Events the feed held and dropped before the fix cannot be recovered from our log.
+- D9 on Pass2 (autopilot, lat/lon box 41.9-42.8N, 72.35-71.3W, not the town mask): hours ending 24 Dec 08Z to 25 Dec 06Z mean 62.5 mm, max
+  110.4 near 42.015N 71.375W; wettest hour ended 24 Dec 18Z (6.8 mean). Still to come after 07Z (HRRR mean / max): 00Z 20.5/36.0, 03Z
+  16.4/26.9, 06Z 16.2/20.8; rain ends about 16-17Z.
+- EARLY_RISE1 rule added before D10: a gauge enters only if its basin polygon area and the USGS drainage area agree within 10 %. Autopilot
+  check: Priest Brook polygon 125.4 vs USGS 50.2 km2 (drops out unless fixed; its edge_starved flag rests on the wrong polygon), French at
+  Webster 155.9 vs 222.7 (regulated anyway), Clinton 326.7 vs 284.9, Merrimack at Nashua 1.15 times. Pass2 rough shares replace Op note 59's
+  Pass1 ones (to 06Z, hourly maxima, rivers still rising): Millbury 11.1 % (treatment-plant caveat), Fitchburg 5.4 %, Leominster 5.0 %,
+  Stillwater 3.6 %, Squannacook 0.9 %.
+- Rivers 07:38Z (autopilot): N Nashua at Fitchburg 5.36 ft, Blackstone at Northbridge 7.82 (action 8.0), French at Webster 7.01 (regulated),
+  Millbury 1,810 cfs near its 05:30Z peak.
