@@ -60,3 +60,7 @@ Change: within an hour, rain over a square is uneven, so its rate is taken as an
 f = one number x (how fast the soil map says water goes in, mm/h, kept between 0.5 and 200). One new number, tried at 0.05, 0.1, 0.2, 0.5, 1, 2 and none. The other three stay fixed.
 Data: the same 10 rivers, same split. Cloudburst = warm storm whose wettest basin hour is 12 mm or more.
 Chosen on the fitted storms by the same error. It goes in only if (1) the error over all fitted storms is not worse, (2) the error on cloudbursts in the later years and at never fitted gauges, together and without Sevenmile Sep 2023, is at least 5 % smaller, and (3) every group stays inside its mark. If not, it stays out and the weakness stays written.
+
+## Mistake found 15:23Z: a quarter of the storms were free points. The "passed" above is withdrawn until this is redone
+When the river never rose above its line, the storm window closed after 0 hours. River 0, and model 0 too, because no hour was counted. 328 of 1,399 storms got a perfect score that way, for every method. Found while preparing the soak-in test, which has not run.
+Fix, written before the new numbers: the window always reaches at least the last hour of rain, for the river and for the model alike. Nothing else changes: same rivers (the 10), same split, same grid of settings, same marks, same way of choosing. The settings are chosen again on the fitted storms.
