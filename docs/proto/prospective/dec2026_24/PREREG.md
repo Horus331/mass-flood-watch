@@ -633,3 +633,15 @@ Operations note 56 (25 Dec 02:51Z; before any flood report is read; descriptive,
   until it restarts). Its products are logged when they land.
 - Rivers still rising, below minor at last reading; the EARLY_RISE1 window stays open. Autopilot rows to about 02Z (hourly maxima): Millbury
   4.4 mm, Gates Brook 3.0, Nipmuc 2.4, N Nashua near Leominster 1.5, Sevenmile 1.4.
+
+Operations note 57 (25 Dec 03:53Z; before any flood report is read; descriptive, no rule or list change):
+- D9, town mask, autopilot read (its 02Z read matches Op note 56): MultiSensor 24 h Pass1 valid 03Z mean 40.7 mm, p99 66.6, max 80.0 (Webster
+  66.5, Worcester 42.4, Leominster 29.6). Still to come (hours ending 04Z-13Z) mean / max: 21Z 41.5/66.8, 00Z 23.2/34.6, 01Z 25.8/41.5,
+  02Z 20.5/32.6. The newest cycles give 0.3-1.2 mm District mean for the hour ending 04Z while RadarOnly valid 03:24Z read 5.6 (autopilot);
+  if MultiSensor for the hour ending 04Z confirms it, a low 00Z or later count is partly under-forecast rain (D9 first-6 h line).
+- Rivers rising, below minor at about 02-03Z (autopilot): Millbury 1,570 cfs, Blackstone at Northbridge 6.69 ft (action 8.0), N Nashua at
+  Fitchburg 4.84 (action 5.0). NWPS peaks have moved since the 23:51Z freeze (Fitchburg 6.0 ft, E Pepperell 7.5); the frozen file is the one
+  scored.
+- Public 25 Dec 00Z: still waiting at 03:52Z behind the keeper's 18Z re-run (43 of 45 jobs done); the 02:26Z scheduled run was replaced by the
+  03:27Z one, which is pending. The 18Z re-run may republish the same 18Z cycle (same inputs; the publish guard allows a same-cycle run with
+  as many finished box runs); not used in scoring.
