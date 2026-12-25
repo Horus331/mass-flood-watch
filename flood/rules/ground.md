@@ -32,7 +32,7 @@ Basins also need 90 % of their land on the soil and paved maps. The set of setti
 
 ## First fit, 14:40Z. Best settings sat on the edge of the range tried for methods B, C and D, so the ranges are widened once (same data split, same loss, same marks). The checking years and gauges were printed in the first fit, so they are no longer untouched: this is noted, and the final choice is made on the fitted storms only.
 
-## Result, 14:59Z
+## Result, 14:43Z
 Chosen: D, the soil store, room = 1.0 x the soil map's water room (0 to 100 cm), shape 0.03 (almost a plain bucket: it sheds when full), drain 0.1 a day when full. Smallest error on the fitted storms (0.388; curve number 0.399; Green-Ampt 0.485).
 Model water over river water, middle storm: fitted 1.05; years 2022-2025 1.07; gauges never fitted 1.00. Groups (warm under 40 mm, warm 40+, cold under 40, cold 40+): later years 1.19, 1.26, 1.00, 1.00; unfitted gauges 1.00, 1.40, 1.00, 0.74. All inside the marks: passed.
 11-12 Sep 2023: rivers 0 to 30 mm, mean 10.8; model mean 11.5. 18-24 Aug 2021: rivers 0 to 12.6, mean 1.7; model 1.8. Curve number fails cold 40+ at unfitted gauges (0.66, mark 0.67) and is short in the cold in total (0.4 to 0.6). Green-Ampt fails more.

@@ -30,11 +30,11 @@ D3 and D4 are still scored as written. The right form is a small bucket for each
   out   smaller of: 2 catch basins x 30 litres a second x 0.5 (half blocked), and the pipe's own rate
   score depth reached at the lowest road square, over 15 cm
 
-## Second look result, 13:46Z
+## Second look result, 13:42Z
 Headline / traffic-fair: D3 7.8 / 9.1 %, D4 17.6 / 12.9 % (old model 17.3 / 12.7 %). With the drain's share taken away the dips alone equal the old model; without it they do not. D4 has many ties (drained dips all score 0), so part of it is "road has a sag at all".
 72 % of dips that hold 15 cm are street sags; 18 % of roads have one.
 
-## D5 in full, written 14:05Z, before the ground piece was chosen and before any D5 score
+## D5 in full, written 14:02Z, before the ground piece was chosen and before any D5 score
 One bucket per street sag (low road square within 0.5 m of the bottom, can hold 10 cm or more). Quarter-hour steps; an hour of rain is split 0.5, 0.25, 0.15, 0.10 (an assumption: half of the hour in its worst 15 minutes. The design-rain tables held here start at 60 minutes, so this is not checked against data).
 in     catchment x (paved share x paved runoff + (1 - paved share) x soil runoff), both from the ground piece, run for the 30 days before the storm so that the soil starts wet or dry
 out    the smaller of: catch basins x 30 l/s x 0.5, and pipe rate (mm/h, from the drains piece) x paved catchment (at least a tenth of it)
@@ -43,6 +43,7 @@ depth  from the volumes needed for 5, 15 and 30 cm, straight lines between; neve
 road   its deepest sag. A road whose sag stays dry is ranked by how close inflow came to the outlet's limit; a road with no sag comes last, ranked by its shallow dips.
 Scored once on the clean open storms with the chosen ground method, against the old model. Then the plain average of ranks of D5 and the old model, once.
 
-## D5 result, 15:03Z (scored once)
+## D5 result, 14:44Z (scored once)
 Headline / traffic-fair on the clean open storms: D5 alone 14.9 / 12.2 % (old model 17.3 / 12.7): can't tell them apart. Average of the ranks of D5 and the old model: 24.4 / 18.9 %, +7.1 points (-3.2 to +17.3) and +6.2 (-1.9 to +15.1): better on both scores, not yet certain.
 D5 uses no flowing water, no rivers and no brooks. The old model has those but no dips. They catch different places.
+Control, run after the result: averaging the old model with a random list gives 10.0 / 11.1, with "road has a sag" 17.8 / 15.6, with the simple map 22.2 / 10.0. So the lift on both scores comes from the filled dips, not from averaging as such.
