@@ -11,3 +11,5 @@ Not in it: water that comes down a river from a basin above (big rivers will be 
 Road number handed to the scorer: the deepest water over the road's own 2 m points, ground as the lidar sees it (a bridge deck is not cut). One number, no second choice.
 Scored once on the open storms, as look 16: headline and fair score, beside the old model, simple map, busy roads and chance. Then averaged with the old model as D5 was (look 17). No change to any setting after seeing it without a new line here.
 What would make me drop it: the fair score not above chance (its range touching chance), because then moving water adds nothing at this detail.
+
+15:54Z, trial on basin 6 (2 storms, not scored): a storm with 0.06 mm of rain showed 2 % of roads over 15 cm, because road points outside the basin were read against ground inside it. Fixed: only points inside the basin count, and dry ground gives 0. The full run starts after this.
