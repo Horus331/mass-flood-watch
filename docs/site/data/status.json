@@ -1,27 +1,58 @@
 {
- "made": "2026-12-25T09:54Z",
+ "made": "2026-12-25T10:10Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-24T22:41Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-25T09:54Z",
+ "last_condition": "2026-12-25T10:10Z",
  "reasons": [
+  "Flood Warning until 2026-12-25T14:00Z (Brookfield, Sturbridge)",
+  "Flood Warning until 2026-12-25T14:00Z (Auburn, Bellingham, Berlin, Blackstone, ...)",
   "Flood Warning until 2026-12-25T14:00Z (Douglas)",
   "Flood Warning until 2026-12-25T14:00Z (Auburn, Bellingham, Berlin, Blackstone, ...)",
-  "Flash Flood Warning until 2026-12-25T10:00Z (Douglas)",
   "Flood Warning until 2026-12-25T14:00Z (Brookfield, Sturbridge)",
-  "Flood Watch until 2026-12-25T15:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
+  "Flood Watch until 2026-12-25T15:00Z (Bellingham, Blackstone, Douglas, Franklin, ...)",
   "Flood Watch until 2026-12-25T15:00Z (Bellingham, Blackstone, Douglas, Franklin, ...)",
   "Flood Watch until 2026-12-25T15:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
   "forecast rain over the flood-model trigger (issued 2026-12-25T00:00Z)"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-25T09:54Z",
+   "last": "2026-12-25T10:10Z",
    "next": "real time (checked every run)",
    "alerts": [
+    {
+     "event": "Flood Warning",
+     "sent": "2026-12-25T09:58Z",
+     "start": "2026-12-25T09:58Z",
+     "end": "2026-12-25T14:00Z",
+     "towns": [
+      "Brookfield",
+      "Sturbridge"
+     ]
+    },
+    {
+     "event": "Flood Warning",
+     "sent": "2026-12-25T09:54Z",
+     "start": "2026-12-25T09:54Z",
+     "end": "2026-12-25T14:00Z",
+     "towns": [
+      "Auburn",
+      "Bellingham",
+      "Berlin",
+      "Blackstone",
+      "Boylston",
+      "Brookfield",
+      "Charlton",
+      "Douglas",
+      "Dudley",
+      "East Brookfield",
+      "Franklin",
+      "Grafton"
+     ]
+    },
     {
      "event": "Flood Warning",
      "sent": "2026-12-25T09:49Z",
@@ -37,18 +68,18 @@
      "start": "2026-12-25T05:50Z",
      "end": "2026-12-25T15:00Z",
      "towns": [
-      "Ashburnham",
-      "Ashby",
-      "Ashland",
-      "Auburn",
       "Bellingham",
-      "Berlin",
       "Blackstone",
-      "Bolton",
-      "Boxborough",
-      "Boylston",
-      "Brookfield",
-      "Charlton"
+      "Douglas",
+      "Franklin",
+      "Holliston",
+      "Hopedale",
+      "Medway",
+      "Mendon",
+      "Milford",
+      "Millis",
+      "Millville",
+      "Natick"
      ]
     },
     {
@@ -69,15 +100,6 @@
       "East Brookfield",
       "Franklin",
       "Grafton"
-     ]
-    },
-    {
-     "event": "Flash Flood Warning",
-     "sent": "2026-12-25T02:06Z",
-     "start": "2026-12-25T02:06Z",
-     "end": "2026-12-25T10:00Z",
-     "towns": [
-      "Douglas"
      ]
     },
     {
@@ -133,10 +155,10 @@
    ]
   },
   "radar": {
-   "last": "2026-12-25T09:52Z",
-   "next": "2026-12-25T09:54Z",
+   "last": "2026-12-25T10:06Z",
+   "next": "2026-12-25T10:08Z",
    "product": "MRMS RadarOnly QPE 1 h",
-   "max_1h_mm": 5.9
+   "max_1h_mm": 5.0
   },
   "hrrr": {
    "last": "2026-12-25T08:00Z",
