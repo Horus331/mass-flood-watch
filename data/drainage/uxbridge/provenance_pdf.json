@@ -1,0 +1,46 @@
+{
+ "town": "uxbridge",
+ "downloaded_utc": "2026-12-25",
+ "access": "public PDF on the town website, plain download, no sign-in",
+ "source": "https://uxbridge-ma.gov/DocumentCenter/View/950/NPDES-MS4-Stormwater-Atlas",
+ "page": "2-103",
+ "map_date": "June 2018, draft",
+ "map_by": "BETA Group",
+ "terms": "the sheets say: intended for general planning and information purposes only",
+ "how": "proto/pipes_uxbridge.py",
+ "check": {
+  "method": "102 squares joined by structures printed twice, then one shift, scale and turn fitted to roads",
+  "map_scale": 3120,
+  "scale_change": 1.0092,
+  "turn_deg": -0.011,
+  "pipe_to_road_median_m": 4.8,
+  "pipes": 2705,
+  "pipe_km": 40.0,
+  "pipes_with_size": 275,
+  "size_labels": 275,
+  "size_labels_used": 273,
+  "catch_basins": 1591,
+  "basins_with_number": 1468,
+  "basin_to_road_median_m": 5.0,
+  "manholes": 272,
+  "massdot_inlets_matched": 209,
+  "distance_to_massdot_inlet_median_m": 2.2
+ },
+ "layers": [
+  {
+   "file": "pdf_drain_pipe.geojson",
+   "what": "drain pipes, with size (inches) and material where the map prints them",
+   "count_fetched": 2705
+  },
+  {
+   "file": "pdf_catch_basin.geojson",
+   "what": "catch basins, with the town number",
+   "count_fetched": 1591
+  },
+  {
+   "file": "pdf_manhole.geojson",
+   "what": "drain manholes",
+   "count_fetched": 272
+  }
+ ]
+}
