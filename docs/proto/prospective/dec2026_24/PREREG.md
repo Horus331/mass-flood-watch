@@ -645,3 +645,12 @@ Operations note 57 (25 Dec 03:53Z; before any flood report is read; descriptive,
 - Public 25 Dec 00Z: still waiting at 03:52Z behind the keeper's 18Z re-run (43 of 45 jobs done); the 02:26Z scheduled run was replaced by the
   03:27Z one, which is pending. The 18Z re-run may republish the same 18Z cycle (same inputs; the publish guard allows a same-cycle run with
   as many finished box runs); not used in scoring.
+
+Operations note 58 (25 Dec 04:52Z; before any flood report is read; descriptive, no rule or list change):
+- Op note 57's under-forecast check (autopilot, lat/lon box 42.00-42.74N, 72.20-71.35W, not the town mask): MultiSensor hour ending 04Z box
+  mean 4.4 mm, max 8.3; HRRR for that hour 00Z 1.1, 01Z 0.3, 02Z 0.9, 03Z 3.0. So the newest cycles under-forecast the rain then falling, and
+  a low 00Z count is partly under-forecast rain.
+- Rivers (autopilot): N Nashua at Fitchburg 5.04 ft at 03:30Z, past action stage (5.0; minor 6.5); Blackstone at Northbridge 6.96 (action
+  8.0), French at Webster 6.93 (action 7.0, regulated), Millbury 1,680 cfs, all rising.
+- The keeper's 18Z re-run republished the 24 Dec 18Z cycle at 04:13Z (163 / 70, same cycle and inputs); the public 25 Dec 00Z run (51716995545)
+  started its flood jobs by 04:51Z.
