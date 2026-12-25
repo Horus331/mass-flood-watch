@@ -764,7 +764,7 @@ Operations note 65 (25 Dec 11:49Z, commit 755d80e1f; time corrected from a misty
   reached. Blackstone at Northbridge 8.65 ft at 10:30Z, 0.85 ft over its frozen NWPS peak of 7.8 (minor 9.0); the observed peak is frozen
   when it passes (NWPS_CAT1).
 
-Operations note 66 (25 Dec 12:52Z; before any flood report of this storm is read; descriptive, no rule or list change):
+Operations note 66 (25 Dec 12:51Z; before any flood report of this storm is read; descriptive, no rule or list change):
 - Label leak check for this storm: rule 7 takes located reports from NWS LSR, NCEI Storm Events and the MassDOT events log only, so the
   SeeClickFix rows that storm_archive.py writes to labels_arc20261224_auto.csv are not scored, whatever their source column says (a row with a
   seeclickfix.com link is crowd, rule 17 tiers, descriptive). The LSR collector keeps only FLOOD and HEAVY RAIN types (storm_archive.py),
