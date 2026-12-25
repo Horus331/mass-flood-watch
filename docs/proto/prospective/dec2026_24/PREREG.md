@@ -670,3 +670,24 @@ Operations note 59 (25 Dec 05:49Z; before any D10 output exists and before any f
 - Rivers (autopilot, about 04:30Z): N Nashua at Fitchburg 5.16 ft (action 5.0, minor 6.5); Blackstone at Northbridge 7.28 (action 8.0).
   Flood Warnings to 14Z; the Douglas Flash Flood Warning is the edge-overlap one of Op note 56. Public 25 Dec 00Z run: 13 of 45 jobs done at
   05:49Z.
+
+Operations note 60 (25 Dec 06:54Z; before any D10 output exists and before any flood report is read; no rule or frozen-file change):
+- The D9 "observed so far" reads in Op notes 51-58 used MRMS MultiSensor Pass1, while the model, the replays and the held-out scoring use
+  Pass2, and in this storm Pass1 reads much lower. Thread check (lat/lon box): 24 h Pass1 valid 06Z mean 46.4 mm, max 102.2; 24 h Pass2 valid
+  05Z mean 59.3, max 109.3. Autopilot: Pass2/Pass1 cell ratio median 1.34 over the 22 hours ending 24 Dec 08Z to 25 Dec 05Z; RadarOnly is as
+  low as Pass1; the District run's 12 start-up hours match Pass2, not Pass1.
+  (a) D9 and D10 use Pass2, hour by hour. D9's observed-vs-HRRR table is redone on the town mask with Pass2; the Pass1 rows in Op notes 51-58
+  are kept and marked superseded. The statements there that a cycle over- or under-forecast the rain so far are re-read on Pass2 before
+  any use (the 04Z under-forecast of Op note 58 is larger, not smaller, on Pass2 if Pass2 is higher there; to check).
+  (b) Op note 47's Franklin cell is checked in Pass2 too; the D10 solve takes Pass2 there unless that cell fails the Op note 47 spike test in
+  Pass2, in which case its 5x5 median is used for those hours and the cell is logged.
+  (c) EARLY_RISE1 uses Pass2 basin rain; the rough shares in Op note 59 are not comparable until redone (with more rain they fall).
+  (d) Rule 3 (storm window) stays on RadarOnly as written.
+- 25 Dec 00Z District run: 589 likely, 221 possible from 7 of 8 members; member m1 (24 Dec 18Z) solved at 03:55Z but its post step ended
+  04:00:41Z with ok false (status turing block). The 7-member file stands as recorded and is not rerun during the storm (MAP_RACE1: a late
+  00Z post could overwrite the 06Z map). Agreement counts (status): k>=2 589, k>=3 257, k>=4 184, k>=7 25.
+- Alerts (autopilot read of NWS pages): new river Flood Warning for the Assabet at Maynard, issued 25 Dec 06:47Z, Saturday morning to late
+  Saturday night, crest about 0.4 ft over flood stage 5.0 ft; logged for D2 as a river warning.
+- MassDOT events poller (D2 source): runs every 15 min and succeeds, but the feed has returned 1 item (a planned bridge lift, 2,601 bytes)
+  at every poll since 23 Dec (last_poll.txt); during a storm with Flood Warnings this suggests the feed is degraded or changed. D2 does not
+  read "no MassDOT event" as "no closure"; EVENTS_FEED1 in the backlog.
