@@ -1,0 +1,31 @@
+{
+ "town": "milford",
+ "downloaded_utc": "2026-12-25",
+ "access": "public PDF map on the town website, plain download, no sign-in",
+ "source": "https://milfordma.gov/DocumentCenter/View/1756",
+ "page": 57,
+ "map_date": "September 2021",
+ "map_by": "Environmental Partners",
+ "how": "vector lines read from the PDF and placed by proto/pipes_pdf_register.py; no sizes, materials or inverts; for planning use only",
+ "check": {
+  "method": "corner coordinates stored in the PDF",
+  "map_scale": 43319,
+  "pipe_km": 137.8,
+  "pipes": 6026,
+  "pipe_to_road_median_m": 4.6,
+  "catch_basins": 3750,
+  "basin_to_road_median_m": 5.1
+ },
+ "layers": [
+  {
+   "file": "pdf_drain_pipe.geojson",
+   "what": "drain pipes, geometry only",
+   "count_fetched": 6026
+  },
+  {
+   "file": "pdf_catch_basin.geojson",
+   "what": "catch basins, position only",
+   "count_fetched": 3750
+  }
+ ]
+}

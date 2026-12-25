@@ -8,7 +8,7 @@ Symbols (catch basins) are font marks: their centre is found from pipe ends on s
 No pipe sizes or inverts exist in these maps: geometry only. Colours were read from each map's legend.
 
     python3 proto/pipes_pdf_register.py        # writes data/drainage/<town>/*.geojson, provenance.json and docs/proto/drains/PIPE_PDF_CHECK.json"""
-import gzip, json, os, re
+import gzip, json, os, re, sys
 import numpy as np
 from pyproj import Transformer
 from scipy.signal import fftconvolve
@@ -35,6 +35,12 @@ C = {  # town: page, roads on the sheet, pipes, catch basin marks (font, charact
  'groton': dict(p=1, roads=lambda g: g['type'] == 's' and g['color'] in ([.8, .8, .8], [.412, .412, .412], [.612, .612, .612]) and g['width'] > .6, cb=[(EM, '!', 14803425)], date='2013', by='Applied Geographics'),
  'leicester': dict(p=111, roads=lay('eotroads_151'), cb=[(EM, '!', 16711680)], date='town stormwater plan', by='town plan'),
  'oxford': dict(f='oxford_2008', p=1, roads=lambda g: g['type'] == 's' and g['color'] == [.612, .612, .612], cb=[(EM, '"', 16776960), (EM, '"', 11711154), (EM, '"', 23782)], date='September 2008', by='Central Massachusetts Regional Planning Commission'),
+ # second round, 25 Dec: other plans of the towns and their 2018 permit notice on EPA's site
+ 'natick': dict(f='natick_swmp', p=37, pipes=lambda g: g['type'] == 's' and g['layer'] == 'd_pipe' and g['color'] == [0.773, 0.0, 1.0], cbs=lambda g: g['type'] == 'f' and g['fill'] == [0.298, 0.902, 0.0] and g['layer'] == 'd_node', date='2024 plan', by='Environmental Partners'),
+ 'franklin': dict(f='franklin_2026', p=101, pipes=lay('Stormwater Drain Pipe'), cbs=lambda g: g['type'] == 'f' and g['layer'] == 'Stormwater Catch Basin', date='June 2026', by='EDR'),
+ 'milford': dict(f='milford', p=57, pipes=lay('Drain Pipes and Culverts'), cbs=lambda g: g['type'] == 'f' and g['layer'] == 'Catch Basins', date='September 2021', by='Environmental Partners'),
+ 'hopkinton': dict(f='hopkinton_epa', p=27, pipes=col([0.298, 0.902, 0.0], 1.8), cbs=lambda g: g['type'] == 'f' and g['fill'] == [0.298, 0.902, 0.0], date='September 2018', by='Weston & Sampson'),
+ 'westminster': dict(p=148, roads=col([0.408, 0.408, 0.408], 3.0), pipes=col([0.0, 0.302, 0.659], 1.43), cb=[(EM, '"', 23782)], date='2021 plan', by='Comprehensive Environmental Inc.'),
 }
 GIS = ('littleton', 'southborough')  # the towns' own GIS layers are held since 25 Dec, so the PDF is only used to test this method
 def dens(xy, step):
@@ -65,8 +71,9 @@ def by_roads(L, A, lo, hi):
     return M, t, {'method': 'fitted to road lines on the sheet', 'map_scale': round(float(np.sqrt(abs(np.linalg.det(M))) * 72 / .0254)), 'left_out_roads_median_error_m': round(float(np.median(e)), 1),
                   'left_out_roads_p90_error_m': round(float(np.quantile(e, .9)), 1)}
 GEO = json.load(open(os.path.join(D, 'GEO.json')))
+LOOK = json.load(open(os.path.join(D, 'LOOK.json')))
 def by_corners(f, page, H):
-    vp = next((m.get('vp') or '' for m in GEO[f]['maps'] if m['page'] == page), ''); best = None
+    vp = (LOOK.get(f'{f}_p{page}') or {}).get('vp') or next((m.get('vp') or '' for m in GEO.get(f, {}).get('maps', []) if m['page'] == page), ''); best = None
     for v in re.findall(r'BBox\s*\[([^\]]+)\](.*?)(?=/Type/Viewport|\|\||$)', vp, re.S):
         body = v[1]; r = re.search(r'/Measure (\d+) 0 R', body)
         if r: body = re.search(r'\b' + r[1] + r': (.*?)(?:\|\||$)', vp, re.S)[1]
@@ -80,7 +87,9 @@ def by_corners(f, page, H):
     return best and best[1:]
 def main():
     S, chk, off = {}, {}, {}
+    only = sys.argv[1:]
     for t, c in C.items():
+        if only and t not in only and t not in ('bellingham', 'clinton', 'southborough'): continue      # these three set the centre of the font marks
         f = c.get('f', t); d = json.load(gzip.open(os.path.join(D, f"{f}_p{c['p']}.json.gz"))); H = d['page']['size_pt'][1]; A, lo, hi = roads_near(t); cor = by_corners(f, c['p'], H); q = {}
         if 'roads' in c:
             L = lines(d, c['roads']); M, tr, q = by_roads(L, A, lo, hi)
@@ -123,5 +132,5 @@ def main():
         if t not in GIS: json.dump({'town': t, 'downloaded_utc': '2026-12-25', 'access': 'public PDF map on the town website, plain download, no sign-in', 'source': d['url'], 'page': c['p'], 'map_date': c['date'], 'map_by': c['by'],
                    'how': 'vector lines read from the PDF and placed by proto/pipes_pdf_register.py; no sizes, materials or inverts; for planning use only', 'check': q, 'layers': layers}, open(os.path.join(dd, 'provenance_pdf.json'), 'w'), indent=1)
         out[t] = q; print(t, json.dumps(q), flush=True)
-    json.dump(out, open(os.path.join(R, 'docs/proto/drains/PIPE_PDF_CHECK.json'), 'w'), indent=1)
+    F = os.path.join(R, 'docs/proto/drains/PIPE_PDF_CHECK.json'); json.dump({**(json.load(open(F)) if only else {}), **out}, open(F, 'w'), indent=1)
 if __name__ == '__main__': main()

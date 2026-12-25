@@ -27,7 +27,7 @@ jobs:
       - if: inputs.mode == 'pdfmore'
         run: pip install -q pymupdf && python -u proto/pipes_pdf_dump.py docs/proto/drains/pdf_maps more
       - if: inputs.mode == 'look'
-        run: pip install -q pymupdf pillow && python -u proto/pipes_pdf_look.py docs/proto/drains/pdf_maps
+        run: pip install -q pymupdf pillow && python -u proto/pipes_pdf_look.py docs/proto/drains/pdf_maps holliston_epa,rutland_epa,upton_v1
       - if: inputs.mode == 'massdot'
         run: python -u proto/pipes_massdot.py data/drainage/massdot_roads
       - if: inputs.mode == 'pdfgeo'

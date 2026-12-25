@@ -1,0 +1,31 @@
+{
+ "town": "natick",
+ "downloaded_utc": "2026-12-25",
+ "access": "public PDF map on the town website, plain download, no sign-in",
+ "source": "https://www.natickma.gov/DocumentCenter/View/8615/Natick-Stormwater-Management-Plan---Revised-2024",
+ "page": 37,
+ "map_date": "2024 plan",
+ "map_by": "Environmental Partners",
+ "how": "vector lines read from the PDF and placed by proto/pipes_pdf_register.py; no sizes, materials or inverts; for planning use only",
+ "check": {
+  "method": "corner coordinates stored in the PDF",
+  "map_scale": 47758,
+  "pipe_km": 170.3,
+  "pipes": 6846,
+  "pipe_to_road_median_m": 4.8,
+  "catch_basins": 4339,
+  "basin_to_road_median_m": 4.9
+ },
+ "layers": [
+  {
+   "file": "pdf_drain_pipe.geojson",
+   "what": "drain pipes, geometry only",
+   "count_fetched": 6846
+  },
+  {
+   "file": "pdf_catch_basin.geojson",
+   "what": "catch basins, position only",
+   "count_fetched": 4339
+  }
+ ]
+}
