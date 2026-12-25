@@ -57,8 +57,7 @@ if MORE:
         PDFS[t + '_epa'] = [f'{EPA}{t}-sms4gp-noi-{y}.pdf' for y in (2018, 2019)]
 index = {}
 have = {f.split('_p')[0] for f in os.listdir(OUT)}
-if ATLAS: PDFS = {'uxbridge': 'https://uxbridge-ma.gov' + D + '950/NPDES-MS4-Stormwater-Atlas', 'uxbridge_linwood': 'https://www.uxbridge-ma.gov' + D + '10184',
-                 'leicester_phos': 'https://www.leicesterma.org' + D + '384/Leicester-Phosphorus-Source-Identification-Report-September-28-2022-PDF'}
+if ATLAS: PDFS = {k: json.load(open(os.path.join(OUT, 'INDEX2.json')))[k]['url'] for k in ('medway_y6', 'medway_y7', 'medway_y8')}   # 1st run: uxbridge, leicester_phos (INDEX3.json)
 for town, u in PDFS.items():
     try:
         for u in (u if isinstance(u, list) else [u]):
@@ -116,7 +115,7 @@ for town, u in PDFS.items():
         with gzip.open(os.path.join(OUT, fn), 'wt') as f: json.dump({'town': town, 'url': u, 'page': m, 'groups': groups, 'text': T}, f)
         m['file'] = fn; m['groups'] = len(groups)
         if os.path.getsize(os.path.join(OUT, fn)) > 25e6: os.remove(os.path.join(OUT, fn)); m['file'] = 'too large'
-        if ATLAS and i % 12 and town == 'uxbridge': continue
+        if ATLAS and i % 12: continue
         p.get_pixmap(matrix=pymupdf.Matrix(1400 / max(p.rect.width, p.rect.height), 1400 / max(p.rect.width, p.rect.height))).save(os.path.join(OUT, f'{town}_p{i + 1}.jpg'))
     print(town, json.dumps(rec['maps'])[:600], flush=True)
-json.dump(index, open(os.path.join(OUT, 'GEO.json' if GEO_ONLY else 'INDEX3.json' if ATLAS else 'INDEX2.json' if MORE else 'INDEX.json'), 'w'), indent=1)
+json.dump(index, open(os.path.join(OUT, 'GEO.json' if GEO_ONLY else 'INDEX4.json' if ATLAS else 'INDEX2.json' if MORE else 'INDEX.json'), 'w'), indent=1)

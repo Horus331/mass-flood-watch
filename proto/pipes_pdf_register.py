@@ -33,7 +33,7 @@ C = {  # town: page, roads on the sheet, pipes, catch basin marks (font, charact
  'boxborough': dict(p=40, roads=col([.51, .51, .51], 3.25), cb=[(EM, '"', 23782)], date='2019 map, 2021 plan', by='Comprehensive Environmental Inc.'),
  'harvard': dict(p=1, roads=lay('Harvard_RoadInventory_2020_4m'), cb=[('ESRIEnviroHazardAnalysis', 'g', 11038720)], date='November 2023', by='Montachusett Regional Planning Commission'),
  'groton': dict(p=1, roads=lambda g: g['type'] == 's' and g['color'] in ([.8, .8, .8], [.412, .412, .412], [.612, .612, .612]) and g['width'] > .6, cb=[(EM, '!', 14803425)], date='2013', by='Applied Geographics'),
- 'leicester': dict(p=111, roads=lay('eotroads_151'), cb=[(EM, '!', 16711680)], date='town stormwater plan', by='town plan'),
+ 'leicester': dict(f='leicester_phos', p=17, roads=lay('eotroads_151'), cb=[(EM, '!', 16711680)], date='June 2022', by='Tata & Howard'),
  'oxford': dict(f='oxford_2008', p=1, roads=lambda g: g['type'] == 's' and g['color'] == [.612, .612, .612], cb=[(EM, '"', 16776960), (EM, '"', 11711154), (EM, '"', 23782)], date='September 2008', by='Central Massachusetts Regional Planning Commission'),
  # second round, 25 Dec: other plans of the towns and their 2018 permit notice on EPA's site
  'natick': dict(f='natick_swmp', p=37, pipes=lambda g: g['type'] == 's' and g['layer'] == 'd_pipe' and g['color'] == [0.773, 0.0, 1.0], cbs=lambda g: g['type'] == 'f' and g['fill'] == [0.298, 0.902, 0.0] and g['layer'] == 'd_node', date='2024 plan', by='Environmental Partners'),
