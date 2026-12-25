@@ -77,7 +77,7 @@ lists = {}
 for r in SERVERS:
     s = walk(r); lists[r] = s; print(r, len(s), flush=True)
     for u in s:
-        if KEEP.search(u) or 'ViewPoint' in u or 'tighebond' not in r: svcs.setdefault(re.sub(r'/services/.*?/services/', '/services/', u), u.split('/')[-2])
+        if KEEP.search(u) or 'MillburyMA' in u or 'ViewPoint' in u or 'tighebond' not in r: svcs.setdefault(re.sub(r'/services/.*?/services/', '/services/', u), u.split('/')[-2])
 from concurrent.futures import ThreadPoolExecutor
 def one(x):
     u = re.sub(r'/\d+$', '', x[0]); L = layers(u); return {'service': u, 'title': x[1], 'layers': L} if L else None
