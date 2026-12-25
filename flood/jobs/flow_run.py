@@ -63,7 +63,7 @@ def main(arg, index, out, only=None):
         if not len(want): continue
         q, piped, fell = left(s, x, y, joined, group, rate); H = len(q); rain = np.zeros((H, M * N)); rain[:, flat] = q
         for m in range(H): np.add.at(rain[m], fall, piped[m])
-        o = water.run(grid, rain.reshape(H, M, N).astype('f4'), H, sink=sink, pipes=sags, pipe_m3s=np.full(len(sags), J.get('drain_m3s', .03))); d = np.maximum(o['top'].ravel()[cell] - np.maximum(zr, dry), 0); deep = np.full(Rk.max() + 1, np.nan); np.fmax.at(deep, Rk, d); res[s + '_road'] = want.astype('i4'); res[s + '_deep'] = deep[want].astype('f4')
+        o = water.run(grid, rain.reshape(H, M, N).astype('f4'), H, sink=sink, pipes=sags, pipe_m3s=np.full(len(sags), J.get('drain_m3s', .03)), fast=J.get('fast', 99.)); d = np.maximum(o['top'].ravel()[cell] - np.maximum(zr, dry), 0); deep = np.full(Rk.max() + 1, np.nan); np.fmax.at(deep, Rk, d); res[s + '_road'] = want.astype('i4'); res[s + '_deep'] = deep[want].astype('f4')
         info[s] = dict(rain_mm=fell, ground_mm=float(q.sum(0).mean()), piped_mm=float(piped.sum(0).mean()), steps=int(o['steps']), balance=float(o['balance']), over_15cm=float(np.nanmean(deep[want] > .15)), unknown=float(np.isnan(deep[want]).mean())); say(s, info[s])
         Path(out, 'send').mkdir(parents=True, exist_ok=True); np.savez_compressed(Path(out, 'send', name + '.npz'), **res)
     Path(out, 'send', name + '.json').write_text(json.dumps(dict(basin=name, squares=int(on.sum()), seconds=round(time.time() - t), storms=info)))

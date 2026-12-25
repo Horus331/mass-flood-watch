@@ -12,3 +12,9 @@ Result, 15:57Z: passed. 219 crossings in the two basins, 97 % let water through 
 
 ## Speed cap tried, 16:17Z: not used
 A few edges in a thousand set the time step for all. Holding every signal under 4, 3 or 2 m/s makes a run 2 to 4 times faster, but on Gates Brook the level then differs by up to 12, 14 and 29 cm in 99 of 100 wet squares (middle 0.3 to 0.6 cm) and the outflow by up to 12 %. That is too much to take without its own check. It stays as an option (fast=), off.
+
+## Speed cap again, 16:22Z: against the reference instead of against ourselves
+Same 1.2 km of Leominster, 2 m LISFLOOD-FP as the reference, one rain. 10 m squares, found / false over 10 cm: no cap 0.84 / 0.09, cap 4 m/s 0.82 / 0.08, cap 3 0.82 / 0.08, cap 2 0.82 / 0.08; over 30 cm 0.91 / 0.16, 0.91 / 0.14, 0.91 / 0.14, 0.90 / 0.15. Typical depth error 2.8 to 3.1 cm for all. So the capped runs are different, not worse.
+20 m squares, for all caps: 0.70 / 0.15 and 0.82 / 0.25, typical error 7.4 to 7.6 cm. So 20 m is clearly coarser than 10 m, and the cap costs nothing there either.
+Rule before use in the full run: Gates Brook, Sep 2023 and Sep 2015, cap 3: peak within 10 % of the run without a cap, and the same hour or one beside it.
+Result, 16:24Z: Sep 2023 highest outflow 1.09 against 0.99 m3/s (+9.8 %), Sep 2015 1.77 against 1.61 (+9.4 %), same hours, same volume within 1.5 %. Just inside the mark. (With the river's line taken off, Sep 2015 is +10.3 %; the gauge says 1.50, between the two.) Cap 3 is used from now on in the full runs; the stream checks go on without it.

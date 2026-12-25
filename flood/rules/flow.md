@@ -13,3 +13,5 @@ Scored once on the open storms, as look 16: headline and fair score, beside the 
 What would make me drop it: the fair score not above chance (its range touching chance), because then moving water adds nothing at this detail.
 
 15:54Z, trial on basin 6 (2 storms, not scored): a storm with 0.06 mm of rain showed 2 % of roads over 15 cm, because road points outside the basin were read against ground inside it. Fixed: only points inside the basin count, and dry ground gives 0. The full run starts after this.
+
+16:24Z: the full run is started again with the speed cap of 3 m/s (rules/water.md), because without it 50 basins need about 6 hours. Nothing had been scored or looked at, except the trial basin.

@@ -78,11 +78,11 @@ def from_above(tray, folder='work/outflow', near=600):
 
 
 @piece('water.moving', needs=['grid', 'box', 'water_in_mm', 'sags', 'inflow'], gives=['level_m', 'outflow'])
-def moving(tray, sag_drain_m3s=.03, clear=300):
+def moving(tray, sag_drain_m3s=.03, clear=300, fast=3.):
     """Shallow water hour by hour (water.py). Water that reaches the rim of the basin leaves it, except within `clear` m of a river that comes in."""
     g = tray['grid']; _, on, _, _, _ = _squares(g); D = g['dx']; rim = on & binary_dilation(~np.pad(on, 1))[1:-1, 1:-1]; w = tray['water_in_mm'].astype('f4'); yy, xx = np.indices(on.shape)
     for y, x, q in tray['inflow']: n = min(len(q), len(w)); w[:n, y, x] += (np.asarray(q[:n]) * 3.6e6 / D ** 2).astype('f4'); rim &= np.hypot(yy - y, xx - x) * D > clear
-    o = water.run(g, w, len(w), sink=np.where(rim, 1e7, 0).astype('f4'), pipes=tray['sags'], pipe_m3s=np.full(len(tray['sags']), sag_drain_m3s)); y, x = np.unravel_index(o['taken'].argmax(), on.shape); return dict(level_m=o['top'], outflow=dict(x=tray['box'][0] + (x + .5) * D, y=tray['box'][1] + (y + .5) * D, m3s=o['out_m3s']))
+    o = water.run(g, w, len(w), sink=np.where(rim, 1e7, 0).astype('f4'), pipes=tray['sags'], pipe_m3s=np.full(len(tray['sags']), sag_drain_m3s), fast=fast); y, x = np.unravel_index(o['taken'].argmax(), on.shape); return dict(level_m=o['top'], outflow=dict(x=tray['box'][0] + (x + .5) * D, y=tray['box'][1] + (y + .5) * D, m3s=o['out_m3s']))
 
 
 @piece('roads.deepest', needs=['level_m', 'grid', 'street_m', 'ground_m', 'box', 'road_points'], gives=['road_depth_m'])
