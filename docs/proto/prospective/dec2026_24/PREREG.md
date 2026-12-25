@@ -830,3 +830,8 @@ Operations note 72 (25 Dec 18:51Z; before D10 output exists and before any flood
 - Autopilot lower limits so far (rivers mostly still at 75-100 % of peak, not to be quoted as ratios): Gates Brook 9 %, Sevenmile 13 %,
   Stillwater 14 %, Quinapoxet 11 %, N Nashua at Fitchburg 13 %, Squannacook 4 %, Millbury 21 %, Nipmuc 18 % of basin rain.
 - gauges.json keeps about 24 h per file; the hourly live-feed commits keep the record through 28 Dec, else the USGS record is pulled after.
+
+Operations note 73 (25 Dec 20:48Z; before any flood report of this storm is read; descriptive line added to the score table, no rule change):
+- LEN_BUDGET1: the 3 % budget counts road segments, not length (autopilot: on Aug 2021 and Sep 2023 the old model's top 3 % of segments is
+  6.3 % of road length). Every list scored here also reports the share of District road length it flags, and its hit rate at 3 % of road
+  LENGTH (segments taken in rank order until their length reaches 3 % of the total). The rule-6 headline stays the 3 % of segments.

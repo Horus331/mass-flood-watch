@@ -59,3 +59,6 @@ Operations note 3 (25 Dec 19:50Z; before any rain of this storm; descriptive):
 - Our outlook (25 Dec 13:51Z): District mean 37.4 mm on 28 Dec, at most 48 mm in 24 h, 31 towns over the gate, so the gate should trip.
 - Rule 4 ground line: ground.json read "dry, P5 3.1 mm" on 25 Dec with a 5-day window ending 24 Dec 12Z (GROUND_LAG1). Its first reading
   whose window holds the 24 Dec storm is checked to read wet before it is quoted at the issue cycle.
+
+Operations note 4 (25 Dec 20:48Z; before any rain): as Op note 73 of the 24 Dec test, every list also reports the share of road length it
+flags and its hit rate at 3 % of road length, beside the 3 %-of-segments headline (LEN_BUDGET1).
