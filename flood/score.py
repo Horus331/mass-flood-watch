@@ -77,8 +77,15 @@ def load_model(name, t):
     m = get('all'); return {s: {r: m.get(r, 0.0) for r in x['roads']} for s, x in t['storms'].items()}
 
 
+def look(name, t):
+    """Every scoring of an unsealed set is one more look at the same few sites. The count is written down and shown: with many looks, the best one is partly luck."""
+    f = HERE / 'truth' / 'looks.csv'; L = f.read_text().splitlines() if f.exists() else ['set,model,when']
+    if not any(x.startswith(f'{t["name"]},{name},') for x in L[1:]): L.append(f'{t["name"]},{name},{dt.datetime.now(dt.timezone.utc):%Y-%m-%dT%H:%MZ}'); f.write_text('\n'.join(L) + '\n')
+    return sum(x.startswith(t['name'] + ',') for x in L[1:])
+
+
 def report(name, t, model, base=None):
-    L = [f'{name} on {t["name"]}: {len(t["storms"])} storms']
+    L = [f'{name} on {t["name"]}: {len(t["storms"])} storms. Look number {look(name, t)} at this set']
     for title, groups in (('Headline: top 3 % of all roads', None), ('Traffic-fair: top 3 % among roads with similar traffic', traffic_groups())):
         L.append(title)
         for who in (None, 'official', 'crowd'):

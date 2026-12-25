@@ -12,7 +12,7 @@ def test_still_lake_stays_still():
 def test_rain_on_a_slope_reaches_the_textbook_depth(S, n):
     """Long plane, steady 50 mm/h: depth at distance x is (n q / sqrt(S)) ** 0.6 with q = rain x distance."""
     ny, nx = 6, 60; z = np.broadcast_to((nx * 5 - np.arange(nx * 5)) * 2 * S + 5, (ny * 5, nx * 5)).copy(); z[:5] = z[-5:] = np.nan; g = water.prepare(z, rough=n)
-    o = water.run(g, np.full((1, ny, nx), 50.), 3); x = 40; q = 50 / 3.6e6 * (x + 1) * 10; want = (n * q / S ** .5) ** .6; got = water.level(o['left'][3, x], g['s'][3, x], 25) - g['zx'][3, x, 0]   # steady depth where water passes from one square to the next
+    o = water.run(g, np.full((1, ny, nx), 50.), 3); x = 40; q = 50 / 3.6e6 * (x + 1) * 10; want = (n * q / S ** .5) ** .6; got = water.level(o['left'][3, x], g['s'][3, x], 25)[0] - g['zx'][3, x, 0]   # steady depth where water passes from one square to the next
     assert abs(got / want - 1) < .10, (got, want); assert abs(o['balance']) < .01
 
 
