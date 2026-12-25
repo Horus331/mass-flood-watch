@@ -4,6 +4,11 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 
 ## 2026-12-25
 
+- 15:49Z SENTINEL_PUSH2 (live fault, fixed; corrects the 13:07Z entry): my 13:07Z storm-watch change started each push try with a bare
+  `git rebase --abort`, which fails when no rebase is open, and GitHub runs the step with bash -e, so every Sentinel run from 13:58Z stopped
+  before pushing. docs/site/data/status.json (NWS alerts, storm state) stayed at its 12:58Z version until this fix. The loop now uses the
+  same pattern as the other workflows (abort only after a failed pull); tested under bash -e with and without a conflict. storm_watch.yml
+  had the same weakness after a failed pull and got the same fix.
 - 13:07Z Live-system fixes (no model change). PAGES_RETRY1: pages_deploy failed three times today (10:51, 11:01, 12:37Z) with "in progress
   deployment" while the build had passed; each time the next push deployed fine, so the site was at most about half an hour behind. The deploy
   step now retries once after 2 minutes. SENTINEL_PUSH1: the storm watch failed once (25 Dec 01:29Z) on a rebase conflict in status.json that
