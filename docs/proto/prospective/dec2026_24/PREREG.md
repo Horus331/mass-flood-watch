@@ -782,7 +782,7 @@ Operations note 67 (25 Dec 13:50Z; before any flood report of this storm is read
 - Storm state 13:14Z (autopilot): radar District max 4.8 mm in 1 h; rain ending, rule-3 end not yet reached. Blackstone at Northbridge
   8.88 ft, +0.39 in 3 h (minor 9.0); Woonsocket 7.99 (minor 9.0). Observed peaks are frozen when they turn (NWPS_CAT1).
 
-Operations note 68 (25 Dec 14:52Z; before any flood report of this storm is read; descriptive, no rule or list change):
+Operations note 68 (25 Dec 14:51Z; before any flood report of this storm is read; descriptive, no rule or list change):
 - The public 12Z cycle (built 13:51Z) is quiet by the gate rule, which counts only NEW forecast rain (HRRR 12Z max 5.3 mm in 48 h). It is
   not evidence that roads cleared: the 06Z run three hours earlier had 11 likely and 78 possible, and in the 06Z District run all 9 likely
   roads that carry times are still closed after 18Z. The headline fix (STORM_TAIL1, display only, branch storm-tail1) waits for this
