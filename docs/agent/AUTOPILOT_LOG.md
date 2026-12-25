@@ -605,3 +605,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 01:48Z: 01:45Z hand-off logged. Op note 55. 00Z f48 not posted yet (404 at 01:48Z). RANK1 local-runoff candidate noted. u122392 culvert swung 6.37 -> 1.70 with the cycle (CULV_FIT1).
 - 01:50Z: OPEN_RANK_CHECK passes: proto/rank/open_rank_check.py rescoring the 58 open storms from segpd.json reproduces VOL1 step 2 arm A exactly (219 sites, 24.8 hits, 0 storms differ). RANK1 item (0) done; no held-out or 24 Dec data read.
 - 02:51Z: 02:45Z hand-off logged. Keeper started forecast at 01:49Z before 00Z f48 -> re-ran 18Z, 00Z waits behind; KEEPER_F48 fixed in keeper.yml (wait for f48). Op note 56. ALERT_TOWNS1 FFW edge case added.
+- 02:54Z: RANK1_TABLE (open storms only): both fixed checks pass; equal average 28.0 hits vs placebo p95 22.0 (model ranks add information to static); +3.6 pts over model, not established; ties traffic alone (traffic leads on official sites).
