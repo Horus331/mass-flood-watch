@@ -654,3 +654,19 @@ Operations note 58 (25 Dec 04:52Z; before any flood report is read; descriptive,
   8.0), French at Webster 6.93 (action 7.0, regulated), Millbury 1,680 cfs, all rising.
 - The keeper's 18Z re-run republished the 24 Dec 18Z cycle at 04:13Z (163 / 70, same cycle and inputs); the public 25 Dec 00Z run (51716995545)
   started its flood jobs by 04:51Z.
+
+Operations note 59 (25 Dec 05:49Z; before any D10 output exists and before any flood report is read; descriptive, adopts nothing):
+- EARLY_RISE1 widened. Basins, each checked for regulation before use and dropped if regulated: Blackstone at Millbury (treatment-plant
+  caveat), Gates Brook near West Boylston, N Nashua at Fitchburg and near Leominster, Sevenmile River near Spencer, Nipmuc River near
+  Harrisville, Stillwater near Sterling, Branch River at Forestdale, Priest Brook near Winchendon, Squannacook near West Groton. Upstream
+  polygons from the gauge basins (EDGE_GAUGES basin areas), basin-mean MultiSensor hourly rain, baseflow = mean flow before 24 Dec 08Z, hourly
+  MEAN flow (Op note 55). Windows: (1) 24 Dec 08Z to the rule-3 storm end; (2) to the end of the recession (flow back within 10 % of the
+  pre-storm mean, or 27 Dec 12Z, whichever comes first). Observed storm runoff vs the D10 solve's net rain over the same polygon. Reading
+  fixed now: model below half of observed in most basins = loss step too dry; within 0.5-2 times in most while roads are still missed =
+  routing or ranking, supporting RANK1; otherwise no conclusion. Autopilot rough shares to about 05Z (hourly maxima, square rain): Millbury
+  12 %, Gates Brook 9 %, Fitchburg 7 %, Sevenmile 7 %, Leominster 6 %, Nipmuc 6 %, Stillwater 4 %, Branch 3 %, Priest 2 %, Squannacook 1 %.
+- Feed gap: Blackstone at Northbridge (01110500) has discharge in the live feed only from 25 Dec 00Z while stage covers the full day; its
+  baseflow comes from the USGS full series or the gauge is left out.
+- Rivers (autopilot, about 04:30Z): N Nashua at Fitchburg 5.16 ft (action 5.0, minor 6.5); Blackstone at Northbridge 7.28 (action 8.0).
+  Flood Warnings to 14Z; the Douglas Flash Flood Warning is the edge-overlap one of Op note 56. Public 25 Dec 00Z run: 13 of 45 jobs done at
+  05:49Z.
