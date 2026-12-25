@@ -1,13 +1,13 @@
 {
- "made": "2026-12-25T06:15Z",
+ "made": "2026-12-25T07:37Z",
  "made_by": "proto/live_feeds.py run",
  "doc": "docs/proto/live/LIVE_FEEDS.md",
  "feeds": {
   "rain": {
    "state": "ok",
-   "last_success": "2026-12-25T06:15Z",
-   "last_attempt": "2026-12-25T06:15Z",
-   "seconds": 6.7,
+   "last_success": "2026-12-25T07:37Z",
+   "last_attempt": "2026-12-25T07:37Z",
+   "seconds": 3.7,
    "error": null,
    "file": "rain.json",
    "source": {
@@ -20,9 +20,9 @@
   },
   "nowcast": {
    "state": "ok",
-   "last_success": "2026-12-25T06:15Z",
-   "last_attempt": "2026-12-25T06:15Z",
-   "seconds": 5.0,
+   "last_success": "2026-12-25T07:37Z",
+   "last_attempt": "2026-12-25T07:37Z",
+   "seconds": 4.4,
    "error": null,
    "file": "nowcast.json",
    "source": {
@@ -31,9 +31,9 @@
   },
   "flash": {
    "state": "ok",
-   "last_success": "2026-12-25T06:15Z",
-   "last_attempt": "2026-12-25T06:15Z",
-   "seconds": 4.7,
+   "last_success": "2026-12-25T07:37Z",
+   "last_attempt": "2026-12-25T07:37Z",
+   "seconds": 3.1,
    "error": null,
    "file": "flash.json",
    "source": {
@@ -45,33 +45,33 @@
   },
   "nwm": {
    "state": "ok",
-   "last_success": "2026-12-25T06:15Z",
-   "last_attempt": "2026-12-25T06:15Z",
-   "seconds": 28.7,
+   "last_success": "2026-12-25T07:37Z",
+   "last_attempt": "2026-12-25T07:37Z",
+   "seconds": 43.2,
    "error": null,
    "file": "nwm.json"
   },
   "snow": {
    "state": "ok",
-   "last_success": "2026-12-25T06:15Z",
-   "last_attempt": "2026-12-25T06:15Z",
-   "seconds": 1.4,
+   "last_success": "2026-12-25T07:37Z",
+   "last_attempt": "2026-12-25T07:37Z",
+   "seconds": 2.0,
    "error": null,
    "file": "snow.json"
   },
   "validation": {
    "state": "ok",
-   "last_success": "2026-12-25T06:15Z",
-   "last_attempt": "2026-12-25T06:15Z",
-   "seconds": 2.6,
+   "last_success": "2026-12-25T07:37Z",
+   "last_attempt": "2026-12-25T07:37Z",
+   "seconds": 2.1,
    "error": null,
    "file": "validation.json"
   },
   "workzones": {
    "state": "ok",
-   "last_success": "2026-12-25T06:15Z",
-   "last_attempt": "2026-12-25T06:15Z",
-   "seconds": 1.0,
+   "last_success": "2026-12-25T07:37Z",
+   "last_attempt": "2026-12-25T07:37Z",
+   "seconds": 0.8,
    "error": null,
    "file": "workzones.json"
   }
@@ -86,14 +86,14 @@
    "WEBSTER"
   ],
   "nwm_exceed": [
-   "u108028",
    "u122392",
    "u137299",
+   "u54926",
    "u55086",
    "u55252",
    "u56913",
+   "u57893",
    "u58565",
-   "u75589",
    "u81549",
    "u81567"
   ],
@@ -102,25 +102,63 @@
  "material": {
   "rain": {
    "m1": 4,
-   "m3": 20,
+   "m3": 12,
    "wet": [
+    "AUBURN",
     "BELLINGHAM",
-    "FRAMINGHAM",
+    "BERLIN",
+    "BOYLSTON",
+    "DOUGLAS",
+    "DUNSTABLE",
     "FRANKLIN",
-    "HUDSON",
-    "MAYNARD",
-    "MILLIS",
-    "NATICK",
+    "GROTON",
+    "HARVARD",
+    "HOPKINTON",
+    "LANCASTER",
+    "LEICESTER",
+    "LITTLETON",
+    "LUNENBURG",
+    "MENDON",
+    "NORTHBOROUGH",
+    "OAKHAM",
+    "OXFORD",
+    "PEPPERELL",
+    "PRINCETON",
+    "RUTLAND",
     "SHERBORN",
-    "STOW",
-    "SUDBURY",
-    "WAYLAND"
+    "SHIRLEY",
+    "SHREWSBURY",
+    "SUTTON",
+    "UXBRIDGE",
+    "WESTFORD",
+    "WESTMINSTER",
+    "WORCESTER"
    ]
   },
   "nowcast": {
-   "m1": 3,
-   "m2": 5,
-   "wet": []
+   "m1": 4,
+   "m2": 6,
+   "wet": [
+    "AUBURN",
+    "BOLTON",
+    "DUNSTABLE",
+    "FITCHBURG",
+    "GROTON",
+    "HARVARD",
+    "HUDSON",
+    "LANCASTER",
+    "LEOMINSTER",
+    "LITTLETON",
+    "LUNENBURG",
+    "MARLBOROUGH",
+    "NORTHBOROUGH",
+    "PRINCETON",
+    "SHIRLEY",
+    "SHREWSBURY",
+    "STERLING",
+    "TOWNSEND",
+    "WESTFORD"
+   ]
   },
   "flash": {
    "flagged": [
@@ -129,23 +167,23 @@
     "SUTTON",
     "WEBSTER"
    ],
-   "q": 1.6,
+   "q": 1.5,
    "r": 2.6
   },
   "nwm": {
    "exceed": [
-    "u108028",
     "u122392",
     "u137299",
+    "u54926",
     "u55086",
     "u55252",
     "u56913",
+    "u57893",
     "u58565",
-    "u75589",
     "u81549",
     "u81567"
    ],
-   "top": 3.7
+   "top": 3.5
   },
   "snow": {
    "date": "2026-12-24",
@@ -163,7 +201,6 @@
   "workzones": {
    "ids": [
     "056bb6ee-b755-d951-ae6b-6f4fc47be77d",
-    "13c3897f-7b1a-ea5f-b9d4-c7285c66c11d",
     "14a25fad-5753-e853-983e-eb75a7eda8ba",
     "168b197c-511f-9d5a-99fb-a640779002a1",
     "171ad9e3-b6d3-5c56-b53e-5f90dd3d7624",
@@ -222,7 +259,7 @@
   }
  },
  "committed": {
-  "utc": "2026-12-25T06:15Z",
+  "utc": "2026-12-25T07:37Z",
   "reason": "alert change"
  }
 }
