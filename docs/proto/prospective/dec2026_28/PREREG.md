@@ -51,3 +51,11 @@ Operations note 2 (25 Dec 18:51Z; before any rain of this storm):
   from this storm's archive folder once storm_archive.py makes it (FREEZE.json names the source; before that, list (a) is empty and says
   so). The 26 Dec cycles are a dry run. The git commit time of each folder is its freeze time.
 - Rule 4 ground line also records each gauge's flow at the issue cycle against its pre-24 Dec flow (rivers may still be high).
+
+Operations note 3 (25 Dec 19:50Z; before any rain of this storm; descriptive):
+- NWS Boston forecast discussion, 25 Dec 2:15 PM EST (autopilot read): rain from late Sunday night, steadiest Monday morning to afternoon.
+  NBM chances for 28 Dec 12Z to 29 Dec 12Z: over 90 % for 1 inch, 35-60 % for 2 inches, up to 30 % for 3 inches. WPC marginal risk for
+  most of southern New England. Soils will not dry out and some rivers may still be in flood when rain starts.
+- Our outlook (25 Dec 13:51Z): District mean 37.4 mm on 28 Dec, at most 48 mm in 24 h, 31 towns over the gate, so the gate should trip.
+- Rule 4 ground line: ground.json read "dry, P5 3.1 mm" on 25 Dec with a 5-day window ending 24 Dec 12Z (GROUND_LAG1). Its first reading
+  whose window holds the 24 Dec storm is checked to read wet before it is quoted at the issue cycle.
