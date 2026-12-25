@@ -1,5 +1,17 @@
 # How much of District 3 has mapped storm drains (14 Dec 2026)
 
+## 25 Dec 2026 update: search of the 38 towns not checked on 14 Dec
+Web search and town pages only; nothing downloaded, nobody contacted. No anonymous public pipe layer was found in any of them.
+- Behind a password (Central MA Regional Stormwater Coalition viewer): Charlton, Dudley, Hopedale, Oxford, Paxton, Rutland,
+  Southborough, Uxbridge, West Boylston. Getting these is a data request, Mo's to send.
+- Public web viewer, service address not readable from the sandbox: Medway, Maynard, Sudbury, Wayland (Wayland shows catch basins
+  and manholes only; pipes are staff-only). To read in a browser later (PIPES_VIEWERS1).
+- PDF map only: Harvard (made by the Montachusett regional planning commission, Nov 2023), Millis; Stow lists an outfall map.
+- Nothing found: the other 22 (Ashburnham, Ashby, Berlin, Blackstone, Bolton, Boxborough, Boylston, Brookfield, Douglas,
+  East Brookfield, Groton, Holliston, Hubbardston, Leicester, Millville, North Brookfield, Oakham, Sherborn, Shirley, Sutton,
+  Townsend, Upton).
+Coverage stays as below. A drainage estimate learned from the 13 mapped towns did not pass its test (`DRAIN_EST2.md`).
+
 Roads in the model: 18073 km in 101 towns (District 3 and the edges of its boxes). Towns with at least half their road length near a mapped pipe: 17.
 
 - Road length within 30 m of a mapped pipe: **22.0%**

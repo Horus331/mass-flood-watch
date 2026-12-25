@@ -9,6 +9,8 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import make_pipeline
 from sklearn.metrics import roc_auc_score
+MODE = os.environ.get('DRAIN_TARGET', 'any')  # 'any' = DRAIN_EST1, 'half' = DRAIN_EST2
+TAG = 'DRAIN_EST1' if MODE == 'any' else 'DRAIN_EST2'
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(R, 'docs/proto/drains')
 T = Transformer.from_crs(4326, 26986, always_xy=True)
@@ -83,6 +85,7 @@ def main():
     road = Grid(250.0)
     for s in segs:
         for q in geo[s][::5]: road.add(*q)
+    hit = (lambda v: int(any(v))) if MODE == 'any' else (lambda v: int(sum(v) >= 0.5 * len(v)))
     rows = []
     for s, (mx, my) in zip(segs, mids):
         r = F[s]; dense = geo[s]
@@ -93,8 +96,8 @@ def main():
         cls = {'local / collector': 0, 'arterial': 1, 'highway': 2}.get(r['road_class'], 0)
         X = [near_imp, boxmean(mx, my, 250), boxmean(mx, my, 1000), float(r['slope_pct']), float(r['hand_m']), math.log1p(float(r['stream_dist_m'])),
              float(cls == 1), float(cls == 2), math.log1p(float(r['aadt'] or 0)), math.log1p(float(r['length_m'])), rd]
-        rows.append(dict(seg=s, town=r['town'], L=float(r['length_m']), X=X, pipe=int(any(pipes.near(*q) for q in dense)),
-                         cb=int(any(cbs.near(*q) for q in dense))))
+        rows.append(dict(seg=s, town=r['town'], L=float(r['length_m']), X=X, pipe=hit([pipes.near(*q) for q in dense]),
+                         cb=hit([cbs.near(*q) for q in dense])))
     names = ['imp_30m', 'imp_250m', 'imp_1km', 'slope_pct', 'hand_m', 'log_stream_dist', 'arterial', 'highway', 'log_aadt', 'log_len', 'road_km_500m']
     X = np.nan_to_num(np.array([r['X'] for r in rows]), nan=0.0); y = np.array([r['pipe'] for r in rows]); town = np.array([r['town'] for r in rows])
     L = np.array([r['L'] for r in rows]); tr = np.isin(town, TRAIN)
@@ -115,16 +118,16 @@ def main():
     b = res[best]; passed = b['mean_auc'] >= 0.75 and b['min_auc'] >= 0.65 and b['share_within_15'] >= 10
     wo = town == 'Worcester'; cb_auc = round(float(roc_auc_score(np.array([r['cb'] for r in rows])[wo], p_all[wo])), 3)
     have = np.isin(town, TRAIN + ['Worcester', 'Dunstable'])
-    out = dict(rules='DRAIN_EST1_PREREG.md', inputs=names, models=res, chosen=best, passed=bool(passed),
+    out = dict(rules=TAG + '_PREREG.md', target=MODE, inputs=names, models=res, chosen=best, passed=bool(passed),
                worcester_catchbasin_auc=cb_auc, segments=len(rows), train_segments=int(tr.sum()),
                district_predicted_share=round(float((p_all * L).sum() / L.sum()), 3),
                predicted_share_towns_with_data=round(float((p_all[have] * L[have]).sum() / L[have].sum()), 3),
                predicted_share_towns_without=round(float((p_all[~have] * L[~have]).sum() / L[~have].sum()), 3))
-    json.dump(out, open(os.path.join(OUT, 'DRAIN_EST1.json'), 'w'), indent=1)
-    with open(os.path.join(OUT, 'drain_est_d3.csv'), 'w', newline='') as f:
+    json.dump(out, open(os.path.join(OUT, TAG + '.json'), 'w'), indent=1)
+    with open(os.path.join(OUT, ('drain_est_d3.csv' if MODE == 'any' else 'drain_est2_d3.csv')), 'w', newline='') as f:
         w = csv.writer(f); w.writerow(['segment', 'town', 'drain_est', 'mapped_piped', 'train_town'])
         for r, p in zip(rows, p_all): w.writerow([r['seg'], r['town'], round(float(p), 3), r['pipe'] if r['town'] in TRAIN else '', int(r['town'] in TRAIN)])
-    np.save('/tmp/drain_mids.npy', np.array(mids)); np.save('/tmp/drain_p.npy', p_all); np.save('/tmp/drain_tr.npy', tr); np.save('/tmp/drain_y.npy', y)
+    np.save('/tmp/drain_'+MODE+'_mids.npy', np.array(mids)); np.save('/tmp/drain_'+MODE+'_p.npy', p_all); np.save('/tmp/drain_'+MODE+'_tr.npy', tr); np.save('/tmp/drain_'+MODE+'_y.npy', y)
     print(json.dumps({k: v for k, v in out.items() if k != 'models'}, indent=1))
     for k, v in res.items(): print(k, v['mean_auc'], v['min_auc'], v['share_within_15'])
     for t, v in res[best]['towns'].items(): print(t, v)

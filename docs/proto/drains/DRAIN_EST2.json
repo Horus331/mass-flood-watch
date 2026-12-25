@@ -1,0 +1,197 @@
+{
+ "rules": "DRAIN_EST2_PREREG.md",
+ "target": "half",
+ "inputs": [
+  "imp_30m",
+  "imp_250m",
+  "imp_1km",
+  "slope_pct",
+  "hand_m",
+  "log_stream_dist",
+  "arterial",
+  "highway",
+  "log_aadt",
+  "log_len",
+  "road_km_500m"
+ ],
+ "models": {
+  "logistic": {
+   "towns": {
+    "Ashland": {
+     "auc": 0.578,
+     "mapped_share": 0.514,
+     "predicted_share": 0.479,
+     "segments": 599
+    },
+    "Fitchburg": {
+     "auc": 0.778,
+     "mapped_share": 0.563,
+     "predicted_share": 0.571,
+     "segments": 1503
+    },
+    "Framingham": {
+     "auc": 0.74,
+     "mapped_share": 0.722,
+     "predicted_share": 0.475,
+     "segments": 878
+    },
+    "Gardner": {
+     "auc": 0.836,
+     "mapped_share": 0.498,
+     "predicted_share": 0.535,
+     "segments": 829
+    },
+    "Leominster": {
+     "auc": 0.687,
+     "mapped_share": 0.645,
+     "predicted_share": 0.628,
+     "segments": 1544
+    },
+    "Marlborough": {
+     "auc": 0.689,
+     "mapped_share": 0.807,
+     "predicted_share": 0.548,
+     "segments": 1281
+    },
+    "Mendon": {
+     "auc": 0.64,
+     "mapped_share": 0.472,
+     "predicted_share": 0.387,
+     "segments": 249
+    },
+    "Northborough": {
+     "auc": 0.603,
+     "mapped_share": 0.344,
+     "predicted_share": 0.483,
+     "segments": 688
+    },
+    "Pepperell": {
+     "auc": 0.701,
+     "mapped_share": 0.2,
+     "predicted_share": 0.375,
+     "segments": 573
+    },
+    "Sturbridge": {
+     "auc": 0.556,
+     "mapped_share": 0.214,
+     "predicted_share": 0.354,
+     "segments": 715
+    },
+    "Webster": {
+     "auc": 0.685,
+     "mapped_share": 0.287,
+     "predicted_share": 0.455,
+     "segments": 889
+    },
+    "Westborough": {
+     "auc": 0.551,
+     "mapped_share": 0.392,
+     "predicted_share": 0.527,
+     "segments": 832
+    },
+    "Westford": {
+     "auc": 0.58,
+     "mapped_share": 0.348,
+     "predicted_share": 0.393,
+     "segments": 718
+    }
+   },
+   "mean_auc": 0.663,
+   "min_auc": 0.551,
+   "share_within_15": 9
+  },
+  "gbm": {
+   "towns": {
+    "Ashland": {
+     "auc": 0.778,
+     "mapped_share": 0.514,
+     "predicted_share": 0.583,
+     "segments": 599
+    },
+    "Fitchburg": {
+     "auc": 0.816,
+     "mapped_share": 0.563,
+     "predicted_share": 0.561,
+     "segments": 1503
+    },
+    "Framingham": {
+     "auc": 0.825,
+     "mapped_share": 0.722,
+     "predicted_share": 0.516,
+     "segments": 878
+    },
+    "Gardner": {
+     "auc": 0.822,
+     "mapped_share": 0.498,
+     "predicted_share": 0.496,
+     "segments": 829
+    },
+    "Leominster": {
+     "auc": 0.761,
+     "mapped_share": 0.645,
+     "predicted_share": 0.61,
+     "segments": 1544
+    },
+    "Marlborough": {
+     "auc": 0.782,
+     "mapped_share": 0.807,
+     "predicted_share": 0.557,
+     "segments": 1281
+    },
+    "Mendon": {
+     "auc": 0.704,
+     "mapped_share": 0.472,
+     "predicted_share": 0.289,
+     "segments": 249
+    },
+    "Northborough": {
+     "auc": 0.675,
+     "mapped_share": 0.344,
+     "predicted_share": 0.461,
+     "segments": 688
+    },
+    "Pepperell": {
+     "auc": 0.791,
+     "mapped_share": 0.2,
+     "predicted_share": 0.309,
+     "segments": 573
+    },
+    "Sturbridge": {
+     "auc": 0.59,
+     "mapped_share": 0.214,
+     "predicted_share": 0.238,
+     "segments": 715
+    },
+    "Webster": {
+     "auc": 0.726,
+     "mapped_share": 0.287,
+     "predicted_share": 0.492,
+     "segments": 889
+    },
+    "Westborough": {
+     "auc": 0.672,
+     "mapped_share": 0.392,
+     "predicted_share": 0.493,
+     "segments": 832
+    },
+    "Westford": {
+     "auc": 0.796,
+     "mapped_share": 0.348,
+     "predicted_share": 0.472,
+     "segments": 718
+    }
+   },
+   "mean_auc": 0.749,
+   "min_auc": 0.59,
+   "share_within_15": 9
+  }
+ },
+ "chosen": "gbm",
+ "passed": false,
+ "worcester_catchbasin_auc": 0.791,
+ "segments": 45099,
+ "train_segments": 11298,
+ "district_predicted_share": 0.406,
+ "predicted_share_towns_with_data": 0.522,
+ "predicted_share_towns_without": 0.355
+}

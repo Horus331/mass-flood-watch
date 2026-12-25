@@ -13,5 +13,7 @@ towns counts as piped, because segments are long (median 192 m, one in ten over 
 roads from town roads, which the impervious inputs already know. The estimate predicts 82 % piped in towns that hold data and
 72 % in towns without, a gap that follows how built-up the towns are, not the data flag (no town or data input is used).
 
-A second, stricter attempt is written as `DRAIN_EST2_PREREG.md` before it is run. It is the last one under this name: if it
+Update: DRAIN_EST2 was run and also fails (mean AUC 0.749, Sturbridge 0.590, 9 of 13 towns); see `DRAIN_EST2.md`.
+
+A second, stricter attempt was written as `DRAIN_EST2_PREREG.md` before it is run. It is the last one under this name: if it
 also fails its bar, the drainage layer stays out until more town maps arrive.

@@ -4,6 +4,9 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 
 ## 2026-12-25
 
+- 11:42Z DRAIN_EST1/2 (evaluation, no site change): a drainage-strength estimate for every District 3 road, learned from the 13 towns
+  with whole-town pipe maps and tested by hiding each town, fails the bar written before it, in both tries (docs/proto/drains/DRAIN_EST2.md).
+  It does not go into the learned ranking. Search of the 38 towns not checked on 14 Dec found no public pipe layer (PIPE_COVERAGE.md).
 - 08:56Z EVENTS_FEED1, part 2: the live validation feed (proto/live_feeds.py massdot_events) had the same one-event parser and now uses the
   shared proto/massdot_parse.py with the logger (selftest: wrapped, unwrapped, empty, namespaced feeds; no fields mixed). The logger also
   saves one raw copy of the feed when raw/ is empty. The loss before the fix is sized from the poll history: 77 % of 3,673 polls since
