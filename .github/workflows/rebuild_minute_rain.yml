@@ -1,0 +1,18 @@
+name: rebuild-minute-rain
+# One-minute airport rain for the new model (flood/). Runs only when its script changes on the rebuild branch.
+on:
+  push:
+    branches: [claude/mfw-rebuild-m4iag0]
+    paths: [flood/jobs/minute_rain.py]
+permissions: {contents: write}
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: flood, fetch-depth: 1}
+      - run: python flood/jobs/minute_rain.py
+      - run: |
+          git config user.name mfw-bot && git config user.email mfw-bot@users.noreply.github.com
+          git add flood/data/minute_rain.csv && git commit -m "One-minute airport rain for the new model" && git pull --rebase && git push
