@@ -1,12 +1,12 @@
 {
- "made": "2026-12-25T02:30Z",
+ "made": "2026-12-25T02:46Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-24T22:41Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-25T02:30Z",
+ "last_condition": "2026-12-25T02:46Z",
  "reasons": [
   "Flood Warning until 2026-12-25T14:00Z (Auburn, Bellingham, Berlin, Blackstone, ...)",
   "Flash Flood Warning until 2026-12-25T10:00Z (Douglas)",
@@ -14,12 +14,11 @@
   "Flood Warning until 2026-12-25T03:30Z (Auburn, Bellingham, Blackstone, Boylston, ...)",
   "Flood Watch until 2026-12-25T15:00Z (Bellingham, Blackstone, Douglas, Franklin, ...)",
   "Flood Watch until 2026-12-25T15:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
-  "radar 1 h rain 11.9 mm >= 10",
   "forecast rain over the flood-model trigger (issued 2026-12-24T18:00Z)"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-25T02:30Z",
+   "last": "2026-12-25T02:46Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -124,10 +123,10 @@
    ]
   },
   "radar": {
-   "last": "2026-12-25T02:26Z",
-   "next": "2026-12-25T02:28Z",
+   "last": "2026-12-25T02:42Z",
+   "next": "2026-12-25T02:44Z",
    "product": "MRMS RadarOnly QPE 1 h",
-   "max_1h_mm": 11.9
+   "max_1h_mm": 9.0
   },
   "hrrr": {
    "last": "2026-12-25T01:00Z",
@@ -148,8 +147,8 @@
    ]
   },
   "live_feeds": {
-   "last": "2026-12-25T01:35Z",
-   "next": "2026-12-25T02:35Z",
+   "last": "2026-12-25T02:31Z",
+   "next": "2026-12-25T03:31Z",
    "feeds": {
     "rain": "ok",
     "nowcast": "ok",
@@ -161,8 +160,8 @@
    }
   },
   "usgs_gauges": {
-   "last": "2026-12-25T01:36Z",
-   "next": "2026-12-25T02:36Z",
+   "last": "2026-12-25T02:32Z",
+   "next": "2026-12-25T03:32Z",
    "gauges": 37,
    "note": "USGS updates every ~15 min; this site reads them hourly (live feeds)"
   }
