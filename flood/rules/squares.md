@@ -1,0 +1,19 @@
+# How to read a road, and how big the squares are: rules written 20:45Z, 25 Dec 2026
+Only on the two building storms (August 2021 and September 2023, 141 spots). They may be looked at as often as needed. The 39 open storms are not touched here.
+
+## Reading a road (from the points already saved, no new run)
+| Number for a road | All roads | Similar traffic |
+|---|---|---|
+| deepest point (as scored in look 16) | 29.8 | 27.7 |
+| length under more than 10 cm | 36.2 | 31.9 |
+| length under more than 15 cm | 34.0 | 31.2 |
+| length under more than 30 cm | 34.0 | 31.9 |
+| mean depth | 22.0 | 22.7 |
+| road length alone, no water | 17.0 | 14.9 |
+| old model (it was set on these storms) | 31.2 | 32.6 |
+
+Taken: the length under more than 15 cm, not the best one, because 15 cm is the depth at which a car can be stopped and is what we show people. Length helps because one deep hole of 2 m is often a leftover of the laser map, while a real flood wets many metres.
+Of the reported spots, 55 % (August 2021) and 60 % (September 2023) are on roads with more than 15 cm; 9 and 16 % of all roads are.
+
+## 10 m squares instead of 20 m
+The same 20 basins and two storms, one change. 10 m takes the place of 20 m if the mean of the two scores rises by 3 points or more with the reading above. Otherwise 20 m stays, because 10 m costs eight times as much.
