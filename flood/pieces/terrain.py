@@ -3,18 +3,35 @@ import heapq, json, os
 from pathlib import Path
 import numpy as np, numba as nb
 
-ROOT = Path(__file__).resolve().parents[2]; TILES = Path(os.environ.get('FLOOD_TILES', ROOT / 'work/dips/t1')); SIDE, CRS = 1500, 6348
+ROOT = Path(__file__).resolve().parents[2]; TILES = Path(os.environ.get('FLOOD_TILES') or Path(os.environ.get('FLOOD_WORK', ROOT / 'work')) / 'tiles'); SIDE, CRS = 1500, 6348
 
 
-def mosaic(x0, y0, nx, ny, res=2, crs=CRS):
+def tile(i, j):
+    """One 1500 m lidar tile as 1 m heights (2 cm steps), fetched from MassGIS the first time. None outside the 2021 survey."""
+    global _LIST
+    if '_LIST' not in globals(): L = json.loads((ROOT / 'flood/data/lidar_tiles.json').read_text()); _LIST = {(x, y): (n, L['url'] + e) for x, y, n, e in L['tiles']}
+    if (i, j) not in _LIST: return None
+    n, url = _LIST[i, j]; f = TILES / f'{n}.npz'
+    if not f.exists():
+        import subprocess, tempfile, warnings, zipfile, rasterio
+        TILES.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=TILES) as d:
+            subprocess.run(['curl', '-sS', '--fail', '--retry', '4', '-m', '300', '-o', f'{d}/z.zip', url], check=True)
+            with zipfile.ZipFile(f'{d}/z.zip') as q, rasterio.MemoryFile(q.read(f'be_{n}.tif')) as m, m.open() as r: A = r.read(1).astype('f4'); nd = r.nodata
+            A[(A < -100) | (A > 650)] = np.nan
+            if nd is not None: A[A == nd] = np.nan
+            with warnings.catch_warnings(): warnings.simplefilter('ignore'); h, w = A.shape; A = np.nanmean(A[:h // 2 * 2, :w // 2 * 2].reshape(h // 2, 2, w // 2, 2), axis=(1, 3))
+            np.savez_compressed(f'{d}/t.npz', cm=np.where(np.isnan(A), -32768, np.round(A * 50)).astype('i2')); os.replace(f'{d}/t.npz', f)
+    return np.load(f)['cm']
+
+
+def mosaic(x0, y0, nx, ny, res=2):
     """[ny, nx] heights in m, row 0 = south, nan where the 2021 lidar has none. Corners in UTM 19N."""
-    Z = np.full((ny, nx), np.nan, 'f4'); idx = {tuple(k): f for k, f in json.loads((TILES.parent / 'idx.json').read_text())}
+    Z = np.full((ny, nx), np.nan, 'f4')
     for i in range(int(x0 // SIDE), int((x0 + nx * res) // SIDE) + 1):
         for j in range(int(y0 // SIDE), int((y0 + ny * res) // SIDE) + 1):
-            f = idx.get((crs, i, j))
-            if not f: continue
-            c = np.load(TILES / Path(f).name)['cm']
-            if c.ndim < 2: continue
+            c = tile(i, j)
+            if c is None or c.ndim < 2: continue
             a = np.where(c == -32768, np.nan, c / 50.).astype('f4'); h = a.shape[0] // res; a = a[:h * res, :h * res].reshape(h, res, h, res).mean((1, 3))[::-1]
             c0 = int((i * SIDE - x0) // res); r0 = int((j * SIDE - y0) // res); r1, r2, c1, c2 = max(r0, 0), min(r0 + h, ny), max(c0, 0), min(c0 + h, nx)
             if r2 > r1 and c2 > c1: Z[r1:r2, c1:c2] = a[r1 - r0:r2 - r0, c1 - c0:c2 - c0]
@@ -79,24 +96,52 @@ def fill(Z):
     return _fill(np.asarray(Z, 'f4'))
 
 
+@nb.njit(cache=True)
+def _cut(Z, rows, cols, far):
+    """From each bottom square, a straight cut to the nearest lower ground within far[i] squares. -> number cut"""
+    ny, nx = Z.shape; n = 0
+    for i in range(len(rows)):
+        r, c, w = rows[i], cols[i], far[i]; z0 = Z[r, c]; best = w * w + 1; rt = ct = -1
+        for ring in range(1, w + 1):                         # square rings outward; stop when no nearer square can follow
+            if ring * ring >= best: break
+            for a in range(-ring, ring + 1):
+                for b in range(-ring, ring + 1, 1 if abs(a) == ring else 2 * ring):
+                    y, x = r + a, c + b; d = a * a + b * b
+                    if d < best and 0 <= y < ny and 0 <= x < nx and Z[y, x] < z0 - .02: best = d; rt = y; ct = x
+        if rt < 0: continue
+        zt = Z[rt, ct]; m = 2 * max(abs(rt - r), abs(ct - c)) + 1
+        for j in range(m):
+            t = j / max(m - 1, 1); g = int(round(r + (rt - r) * t)); h = int(round(c + (ct - c) * t)); v = z0 + (zt - z0) * t
+            for y in range(g, min(g + 2, ny)):
+                for x in range(h, min(h + 2, nx)):
+                    if Z[y, x] > v: Z[y, x] = v
+        n += 1
+    return n
+
+
 def hidden_culverts(Z, road, res=2, reach=150, near=60, big_ha=.5, deep=.3, passes=4):
     """Lidar cannot see small culverts and pipes, so banks turn valleys into ponds. A hollow deeper than `deep` whose bottom is NOT on a road gets a straight cut to the
-    nearest lower ground within `near` m, or within `reach` m when it is bigger than `big_ha` (a valley that size has an outlet). A hollow with its bottom on a road is a street sag: it is real, and it stays. -> ground, number cut"""
-    Z = Z.copy(); w = int(reach / res); a, b = np.mgrid[-w:w + 1, -w:w + 1]; dist = np.hypot(a, b); dist[dist > w] = np.inf; total = 0; ny, nx = Z.shape
+    nearest lower ground within `near` m, or within `reach` m when it is bigger than `big_ha` (a valley that size has an outlet). A hollow with its bottom on a road is a
+    street sag: it is real, and it stays. -> ground, number cut"""
+    Z = np.array(Z, 'f4'); total = 0
     for _ in range(passes):
-        lab, bottom, dp, vol = _dips(Z, .02); n = 0; size = np.bincount(lab.ravel(), minlength=len(dp)) * res ** 2 / 1e4
-        for q in np.nonzero(dp > deep)[0]:
-            r, c = divmod(bottom[q], nx)
-            if road[r, c]: continue
-            r0, r1, c0, c1 = max(r - w, 0), min(r + w + 1, ny), max(c - w, 0), min(c + w + 1, nx); W = Z[r0:r1, c0:c1]; D = np.where(W < Z[r, c] - .02, dist[r0 - r + w:r1 - r + w, c0 - c + w:c1 - c + w], np.inf); p = np.unravel_index(D.argmin(), D.shape)
-            if not np.isfinite(D[p]) or (D[p] > near / res and size[q] < big_ha): continue
-            zt = W[p]; rt, ct = r0 + p[0], c0 + p[1]; m = 2 * max(abs(rt - r), abs(ct - c)) + 1; z0 = Z[r, c]
-            for t in np.linspace(0, 1, m):
-                g, h = int(round(r + (rt - r) * t)), int(round(c + (ct - c) * t)); Z[g:g + 2, h:h + 2] = np.fmin(Z[g:g + 2, h:h + 2], z0 + (zt - z0) * t)
-            n += 1
-        total += n
+        lab, bottom, dp, vol = _dips(Z, .02); size = np.bincount(lab.ravel(), minlength=len(dp)) * res ** 2 / 1e4; q = np.nonzero((dp > deep) & ~road.ravel()[bottom])[0]; q = q[q > 0]
+        r, c = np.divmod(bottom[q], Z.shape[1]); n = _cut(Z, r, c, np.where(size[q] >= big_ha, reach, near) // res); total += n
         if n == 0: break
     return Z, total
+
+
+@nb.njit(cache=True)
+def _lower(Z, lab, r, c, w):
+    """Nearest square at least 0.3 m lower that is not in a hollow."""
+    ny, nx = Z.shape; best = w * w + 1; o = (-1, -1)
+    for ring in range(1, w + 1):
+        if ring * ring >= best: break
+        for a in range(-ring, ring + 1):
+            for b in range(-ring, ring + 1, 1 if abs(a) == ring else 2 * ring):
+                y, x = r + a, c + b; d = a * a + b * b
+                if d < best and 0 <= y < ny and 0 <= x < nx and lab[y, x] == 0 and Z[y, x] < Z[r, c] - .3: best = d; o = (y, x)
+    return o
 
 
 def street_drains(Z, road, k, res=2, reach=400, deep=.1):
@@ -105,9 +150,9 @@ def street_drains(Z, road, k, res=2, reach=400, deep=.1):
     for q in np.nonzero(dp > deep)[0]:
         r, c = divmod(bottom[q], nx)
         if not road[r, c]: continue
-        r0, c0 = max(r - w, 0), max(c - w, 0); W = np.where(lab[r0:r + w + 1, c0:c + w + 1] == 0, Z[r0:r + w + 1, c0:c + w + 1], np.nan); y, x = np.nonzero(W < Z[r, c] - .3)
-        if not len(y): continue
-        i = np.argmin((y + r0 - r) ** 2 + (x + c0 - c) ** 2); f = (r // k, c // k, (y[i] + r0) // k, (x[i] + c0) // k)
+        y, x = _lower(Z, lab, r, c, w)
+        if y < 0: continue
+        f = (r // k, c // k, y // k, x // k)
         if f[:2] != f[2:]: out.append(f); at.append((r, c))
     return np.array(out, int).reshape(-1, 4), np.array(at, int).reshape(-1, 2)
 
