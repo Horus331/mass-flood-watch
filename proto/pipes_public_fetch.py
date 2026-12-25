@@ -58,6 +58,10 @@ NEW = [('worcester', WOR, 8, 'drain_line'), ('millbury', MIL, 46, 'stormwater_pi
        ('millis', MLS + 'Millis_MA_MS4_IDDE_ReferenceData_HS/FeatureServer', 11, 'stormwater_pipe'), ('millis', MLS + 'Millis_MA_Catchbasins_Investigation/FeatureServer', 0, 'catchbasins'),
        ('medfield', MED, 4, 'stormdrain_lines'), ('maynard', MAY, 36, 'catch_inlet'), ('maynard', MAY, 28, 'manhole'), ('maynard', MAY, 4, 'outfall'),
        ('shrewsbury', UMM, 5, 'gravity_pipe_umass_campus'), ('shrewsbury', UMM, 0, 'catch_inlet_umass_campus')]
+GRA, MAC, DEV = ('https://services6.arcgis.com/snP5nfEOtm8UyhQT/arcgis/rest/services/Grafton_MS4_Service_Public/FeatureServer', 'https://services1.arcgis.com/v0Zv3cE6MiKgtU24/arcgis/rest/services/03212025_stormwater/FeatureServer',
+                 'https://services8.arcgis.com/fmVOMrvu25KcUX35/arcgis/rest/services/Stormwater_Utilities_public_view/FeatureServer')          # found inside public web maps, 25 Dec, second search (PIPE_DISCOVERY2.json, PIPE_SOURCES2.json)
+NEW += [('grafton', GRA, 4, 'gravity_pipes'), ('grafton', GRA, 2, 'catch_inlet'), ('grafton', GRA, 1, 'manhole'), ('grafton', GRA, 0, 'outfall'), ('grafton', GRA, 22, 'culvert'), ('maynard', MAC, 2, 'conveyance_pipes'),
+        ('devens', DEV, 17, 'storm_pipe_lines'), ('devens', DEV, 7, 'catchbasin'), ('devens', DEV, 4, 'manhole'), ('devens', DEV, 2, 'outfall')]
 LAYERS += [x + ('1=1',) for x in NEW] + [('littleton', NMSC, lid, nm, "TownSource LIKE '%Littleton%'") for lid, nm in ((6, 'storm_gravity_main'), (2, 'cb_inlet'), (0, 'drain_manhole'), (1, 'outfall'), (7, 'culvert'))]
 # names of staff and free-text notes are not data about pipes and are not kept (layers fetched from 25 Dec on)
 DROP = re.compile(r'creat|edit|user|operator|inspector|_insp$|crew|mapped|map_by|comment|remark|note|truck|globalid|photo|lucity|^asset.*by|illegal', re.I)
