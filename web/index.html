@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Forecast · Mass Flood Watch</title><meta name="description" content="Which roads in MassDOT District 3 may flood in the next storm, town by town."><link rel="stylesheet" href="site.css"></head>
+<body><header><b>Mass Flood Watch</b><nav aria-label="Pages"><a href="index.html" aria-current=page>Forecast</a><a href="past.html">Past storms</a><a href="how.html">How it works</a><a href="results.html">Results</a></nav></header>
+<main>
+<h1 id="head">Loading the latest run</h1><p id="sub" class="soft">&nbsp;</p><p id="trial" class="trial" hidden></p>
+<div class="split"><section aria-label="Roads that may flood"><div class="pick"><label for="town" hidden>Town</label><select id="town" aria-label="Pick a town"></select></div><ol class="roads" id="list"></ol><p id="more" class="soft" style="margin-top:12px"></p><p id="cover" class="soft"></p></section>
+<div><div class="map" role="region" aria-label="Map of the flagged roads"><p class="soft">The map is loading. The list is complete without it.</p></div><div class="key"><span><i style="background:var(--flood)"></i>May flood</span><span><i style="background:var(--none);opacity:.5;height:12px"></i>Not worked out</span><span>All other roads: not flagged</span></div></div></div></main>
+<footer>A research project on MassDOT District 3 roads. It does not replace official warnings: follow the National Weather Service and local police.</footer><script src="site.js" defer></script></body></html>
