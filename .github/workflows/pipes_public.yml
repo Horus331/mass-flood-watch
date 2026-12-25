@@ -3,7 +3,7 @@ name: Public town storm-drain layers (District 3 pipe audit, 14 Dec 2026)
 on:
   workflow_dispatch:
     inputs:
-      mode: {description: 'fetch | discover | servers | pdf | pdfgeo', required: false, default: 'fetch'}
+      mode: {description: 'fetch | discover | servers | meta | pdf | pdfgeo', required: false, default: 'fetch'}
 permissions:
   contents: write
 jobs:
@@ -18,6 +18,8 @@ jobs:
         run: python -u proto/pipes_discover.py docs/proto/drains/PIPE_DISCOVERY.json
       - if: inputs.mode == 'servers'
         run: timeout 900 python -u proto/pipes_discover.py docs/proto/drains/PIPE_DISCOVERY_SERVERS.json servers
+      - if: inputs.mode == 'meta'
+        run: python -u proto/pipes_meta.py docs/proto/drains/PIPE_SOURCES.json
       - if: inputs.mode == 'pdf'
         run: pip install -q pymupdf && python -u proto/pipes_pdf_dump.py docs/proto/drains/pdf_maps
       - if: inputs.mode == 'pdfgeo'
