@@ -20,7 +20,29 @@ def _basins():
     i, b = STRtree([shape(f['geometry']).buffer(0) for f in F]).query(points(np.array(m)), predicate='within'); return {F[n]['properties']['huc']: (F[n]['geometry'], i[b == n]) for n in np.unique(b)}
 
 
-def place(name): return _basins()[name]
+def place(name):
+    """(outline, roads) of a basin; one with no road of ours has an empty list."""
+    if name in _basins(): return _basins()[name]
+    F = json.loads((ROOT / 'docs/network/basins/wbd_hu12_d3.geojson').read_text())['features']; return next(f['geometry'] for f in F if f['properties']['huc'] == name), np.array([], int)
+
+
+@functools.lru_cache(1)
+def _down(): return {f['properties']['huc']: f['properties']['tohuc'] for f in json.loads((ROOT / 'docs/network/basins/wbd_hu12_d3.geojson').read_text())['features']}
+
+
+def above(name): """The basins that drain straight into this one."""; return sorted(a for a, b in _down().items() if b == name)
+
+
+def order(wanted):
+    """These basins and every one above them, each after all that drain into it."""
+    out = []
+    def add(n):
+        for a in above(n): add(a)
+        if n not in out: out.append(n)
+    for n in sorted(wanted): add(n)
+    return out
+
+
 def names(): return sorted(_basins())
 
 

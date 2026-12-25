@@ -103,7 +103,7 @@ def _update(y, V, E, W, Qx, Qy, s, rain, sink, dx, dt, top, taken, edge_open):
 
 
 @nb.njit(parallel=True, fastmath=True, cache=True)
-def _run(V, Qx, Qy, s, zx, zy, rough, res, dx, rain, sink, hours, cfl, top, taken, share, edge_open, pipes, cap_m3s, carried):
+def _run(V, Qx, Qy, s, zx, zy, rough, res, dx, rain, sink, hours, cfl, top, taken, share, edge_open, pipes, cap_m3s, carried, by_hour):
     """V: water in m averaged over the square. rain [hour, y, x] mm/h. sink [y, x]: most a drain can take, mm/h. -> (in, out by the outer edge, taken by drains), m3"""
     ny, nx, n2 = s.shape; k = zx.shape[2]; E = np.empty((ny, nx)); W = np.empty((ny, nx)); hx = np.zeros(ny); hy = np.zeros(ny); area = dx * dx; t = 0.; T = hours * 3600.; gone = 0.; steps = 0; cap = np.empty(ny); Ox = np.empty_like(Qx); Oy = np.empty_like(Qy)
     for y in nb.prange(ny):
@@ -124,17 +124,18 @@ def _run(V, Qx, Qy, s, zx, zy, rough, res, dx, rain, sink, hours, cfl, top, take
         for i in range(len(pipes)):   # street drains and culverts: water goes in at one square and comes out at another
             a, b, c, d = pipes[i]; u = min(V[a, b], cap_m3s[i] * dt / area)
             if u > 0: V[a, b] -= u; V[c, d] += u; carried[i] += u * area; E[a, b], W[a, b] = level(V[a, b], s[a, b], n2); E[c, d], W[c, d] = level(V[c, d], s[c, d], n2)
-        gone += cap.sum(); t += dt
+        gone += cap.sum(); t += dt; h = min(int(t / 3600.), len(by_hour))
+        if h > hr: by_hour[hr] = taken.sum() * area
     return gone, steps
 
 
 def run(grid, rain, hours, *, sink=None, pipes=None, pipe_m3s=None, start=None, cfl=.45, open_edge=True):
     """pipes: [[from y, from x, to y, to x], ...] with the most each can carry, m3/s.
-    -> dict: top (highest water level in every square, m), left (m of water at the end), taken (m by sinks), carried (m3 by each pipe), balance (error as a share of the water)."""
+    -> dict: top (highest water level in every square, m), left (m of water at the end), taken (m by sinks), out_m3s (what all sinks took, hour by hour), carried (m3 by each pipe), balance (error as a share of the water)."""
     s = grid['s']; ny, nx = s.shape[:2]; V = np.zeros((ny, nx)) if start is None else np.array(start, float); V0 = V.sum(); land = s[..., 0] < 9000
     Qx = np.zeros((ny, nx - 1)); Qy = np.zeros((ny - 1, nx)); top = np.where(land, s[..., 0], -9999.).astype(float); taken = np.zeros((ny, nx)); rain = np.ascontiguousarray(rain, dtype='f4')
-    sink = np.zeros((ny, nx), 'f4') if sink is None else np.asarray(sink, 'f4'); a = grid['dx'] ** 2
+    sink = np.zeros((ny, nx), 'f4') if sink is None else np.asarray(sink, 'f4'); a = grid['dx'] ** 2; by_hour = np.zeros(max(int(np.ceil(hours)), 1))
     P = np.asarray(pipes if pipes is not None else [], np.int64).reshape(-1, 4); carried = np.zeros(len(P))
-    gone, steps = _run(V, Qx, Qy, s, grid['zx'], grid['zy'], grid['rough'], grid['res'], grid['dx'], rain, sink, float(hours), cfl, top, taken, np.ones((ny, nx)), open_edge, P, np.asarray(pipe_m3s if len(P) else [], float).reshape(-1), carried)
+    gone, steps = _run(V, Qx, Qy, s, grid['zx'], grid['zy'], grid['rough'], grid['res'], grid['dx'], rain, sink, float(hours), cfl, top, taken, np.ones((ny, nx)), open_edge, P, np.asarray(pipe_m3s if len(P) else [], float).reshape(-1), carried, by_hour); by_hour[-1] = taken.sum() * a
     h = np.minimum(np.maximum(hours - np.arange(rain.shape[0]), 0), 1.); h[-1] += max(hours - rain.shape[0], 0); fell = float((rain * h[:, None, None]).sum(0)[land].sum()) * a / 1e3 + V0 * a
-    return dict(top=top, left=V, taken=taken, carried=carried, Qx=Qx, Qy=Qy, gone=gone, steps=steps, fell=fell, balance=(fell - V.sum() * a - taken.sum() * a - gone) / max(fell, 1e-9))
+    return dict(top=top, left=V, taken=taken, out_m3s=np.diff(np.maximum.accumulate(by_hour), prepend=0) / 3600, carried=carried, Qx=Qx, Qy=Qy, gone=gone, steps=steps, fell=fell, balance=(fell - V.sum() * a - taken.sum() * a - gone) / max(fell, 1e-9))

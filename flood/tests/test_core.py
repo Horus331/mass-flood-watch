@@ -47,3 +47,8 @@ def test_every_experiment_names_pieces_that_exist():
         have = {'storm', 'place'}
         for slot, spec in core.settings(f)['pieces'].items(): p = core.PIECES[f"{slot}.{spec if isinstance(spec, str) else spec['use']}"]; assert set(p['needs']) <= have, (f.name, slot, set(p['needs']) - have); have |= set(p['gives'])
         assert 'road_score' in have
+
+
+def test_basins_run_after_the_ones_above_them():
+    from flood import places
+    o = places.order(['010700040103']); assert o == ['010700040101', '010700040102', '010700040103'] or o.index('010700040103') == len(o) - 1 and set(places.above('010700040103')) <= set(o)

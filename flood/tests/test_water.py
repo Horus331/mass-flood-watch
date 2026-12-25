@@ -48,3 +48,8 @@ def test_a_brook_never_ends_in_a_hole():
     from flood.pieces import terrain
     y, x = np.mgrid[:400, :400]; z = np.abs(x - 200) * .1 + y * .02; z[200:210] += 2      # a road bank across the valley, with no culvert on the map
     q, n = terrain.brook_beds(z, brook_m2=.02e6); assert n >= 1; f = terrain.fill(q); assert (f - q)[215:, 195:206].max() < .3 < (terrain.fill(z) - z).max()
+
+
+def test_water_that_leaves_is_told_hour_by_hour():
+    y, x = np.mgrid[:200, :200]; g = water.prepare(y * .04 + np.abs(x - 100) * .02, k=10); r = np.zeros((4, 20, 20), 'f4'); r[0] = 10; sink = np.zeros((20, 20), 'f4'); sink[0] = 1e7; o = water.run(g, r, 4, sink=sink, open_edge=False)
+    assert len(o['out_m3s']) == 4 and o['out_m3s'].argmax() <= 1; assert abs(o['out_m3s'].sum() * 3600 - o['taken'].sum() * 400) < 1e-3 * o['fell'] and o['taken'].sum() * 400 > .5 * o['fell']

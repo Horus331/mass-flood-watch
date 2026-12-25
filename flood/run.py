@@ -6,10 +6,11 @@ import numpy as np
 from . import core, places
 
 
-def run_place(conf, place, storms, out=None, say=print):
-    keep, res = {}, {}
+def run_place(conf, place, storms, out=None, say=print, sent='work/outflow'):
+    keep, res = {}, {}; Path(sent).mkdir(parents=True, exist_ok=True)
     for s in storms:
-        t = time.time(); tray = core.run(conf, s, keep, place); v = tray['road_score']; res[s] = v; say(s, f"{tray['rain_mm']:.0f} mm of rain, {len(v)} roads, {100 * np.mean([d > .15 for d in tray['road_depth_m'].values()]):.1f} % over 15 cm, {time.time() - t:.0f} s", flush=True)
+        t = time.time(); tray = core.run(conf, s, keep, place); v = tray['road_score']; res[s] = v; np.savez_compressed(Path(sent, f'{place}_{s}.npz'), **tray['outflow'])     # for the basin below
+        say(s, f"{tray['rain_mm']:.0f} mm of rain, {len(v)} roads, {100 * np.mean([d > .15 for d in tray['road_depth_m'].values()] or [0]):.1f} % over 15 cm, {time.time() - t:.0f} s", flush=True)
         if out: Path(out).mkdir(parents=True, exist_ok=True); np.savez_compressed(Path(out, f'{place}.npz'), **{f'{k}_{n}': a for k, r in res.items() for n, a in (('road', np.array(list(r), 'i4')), ('value', np.array(list(r.values()), 'f4')))})
     return res
 

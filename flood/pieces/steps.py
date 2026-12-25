@@ -64,17 +64,32 @@ def to_brook(tray, brook_ha=25):
     return dict(water_in_mm=w.reshape(len(p), *on.shape))
 
 
-@piece('water.moving', needs=['grid', 'water_in_mm', 'sags'], gives=['level_m'])
-def moving(tray, sag_drain_m3s=.03):
-    """Shallow water hour by hour (water.py). Water that reaches the rim of the basin leaves it."""
-    _, on, _, _, _ = _squares(tray['grid']); rim = on & binary_dilation(~np.pad(on, 1))[1:-1, 1:-1]; w = tray['water_in_mm'].astype('f4'); o = water.run(tray['grid'], w, len(w), sink=np.where(rim, 1e7, 0).astype('f4'), pipes=tray['sags'], pipe_m3s=np.full(len(tray['sags']), sag_drain_m3s)); return dict(level_m=o['top'])
+@piece('inflow.none', needs=['grid'], gives=['inflow'])
+def none(tray): return dict(inflow=[])
+
+
+@piece('inflow.from_above', needs=['storm', 'place', 'grid', 'box'], gives=['inflow'])
+def from_above(tray, folder='work/outflow', near=600):
+    """What the river basins just above this one sent down in the same storm. Each comes in at the lowest square near the place where it left (run places in the order of places.order)."""
+    low, on, _, _, _ = _squares(tray['grid']); D = tray['grid']['dx']; x0, y0 = tray['box'][:2]; got = []
+    for a in places.above(tray['place']):
+        z = np.load(Path(folder, f'{a}_{tray["storm"]}.npz')); r, c = (float(z['y']) - y0) / D, (float(z['x']) - x0) / D; y, x = np.nonzero(on); d = np.hypot(y + .5 - r, x + .5 - c) * D; q = np.nonzero(d <= max(near, d.min() + 3 * D))[0]; i = q[low[y[q], x[q]].argmin()]; got.append((int(y[i]), int(x[i]), z['m3s']))
+    return dict(inflow=got)
+
+
+@piece('water.moving', needs=['grid', 'box', 'water_in_mm', 'sags', 'inflow'], gives=['level_m', 'outflow'])
+def moving(tray, sag_drain_m3s=.03, clear=300):
+    """Shallow water hour by hour (water.py). Water that reaches the rim of the basin leaves it, except within `clear` m of a river that comes in."""
+    g = tray['grid']; _, on, _, _, _ = _squares(g); D = g['dx']; rim = on & binary_dilation(~np.pad(on, 1))[1:-1, 1:-1]; w = tray['water_in_mm'].astype('f4'); yy, xx = np.indices(on.shape)
+    for y, x, q in tray['inflow']: n = min(len(q), len(w)); w[:n, y, x] += (np.asarray(q[:n]) * 3.6e6 / D ** 2).astype('f4'); rim &= np.hypot(yy - y, xx - x) * D > clear
+    o = water.run(g, w, len(w), sink=np.where(rim, 1e7, 0).astype('f4'), pipes=tray['sags'], pipe_m3s=np.full(len(tray['sags']), sag_drain_m3s)); y, x = np.unravel_index(o['taken'].argmax(), on.shape); return dict(level_m=o['top'], outflow=dict(x=tray['box'][0] + (x + .5) * D, y=tray['box'][1] + (y + .5) * D, m3s=o['out_m3s']))
 
 
 @piece('roads.deepest', needs=['level_m', 'grid', 'street_m', 'ground_m', 'box', 'road_points'], gives=['road_depth_m'])
 def deepest(tray):
     """The deepest water over each road's own points. The road is where the lidar sees it; points outside the basin do not count."""
     Z, Zr = tray['ground_m'], tray['street_m']; low = tray['grid']['s'][..., 0]; k = tray['grid']['k']; x0, y0 = tray['box'][:2]; R, P = tray['road_points']; r, c = ((P[:, 1] - y0) // 2).astype(int), ((P[:, 0] - x0) // 2).astype(int); ok = (r >= 0) & (c >= 0) & (r < low.shape[0] * k) & (c < low.shape[1] * k); ok[ok] = np.isfinite(Z[r[ok], c[ok]]); r, c, R = r[ok], c[ok], R[ok]
-    d = np.maximum(tray['level_m'][r // k, c // k] - np.maximum(Zr[r, c], low[r // k, c // k]), 0); o = np.full(R.max() + 1, np.nan); np.fmax.at(o, R, d); u = np.unique(R); return dict(road_depth_m=dict(zip(u.tolist(), o[u].tolist())))
+    d = np.maximum(tray['level_m'][r // k, c // k] - np.maximum(Zr[r, c], low[r // k, c // k]), 0); o = np.full(R.max(initial=0) + 1, np.nan); np.fmax.at(o, R, d); u = np.unique(R); return dict(road_depth_m=dict(zip(u.tolist(), o[u].tolist())))
 
 
 @piece('rank.depth', needs=['road_depth_m'], gives=['road_score'])
