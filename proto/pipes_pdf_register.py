@@ -31,7 +31,7 @@ C = {  # town: page, roads on the sheet, pipes, catch basin marks (font, charact
  'acton': dict(p=32, pipes=lay('Drain Pipe'), cb=[(EM, '"', 14644223)], date='June 2022', by='Woodard & Curran'),
  'sutton': dict(p=103, roads=col([.51, .51, .51], 2.25), cbs=fillc([0.0, 0.361, 0.902]), date='town stormwater plan', by='Comprehensive Environmental Inc.'),
  'boxborough': dict(p=40, roads=col([.51, .51, .51], 3.25), cb=[(EM, '"', 23782)], date='2019 map, 2021 plan', by='Comprehensive Environmental Inc.'),
- 'harvard': dict(p=1, roads=lay('Harvard_RoadInventory_2020_4m'), cb=[('ESRIEnviroHazardAnalysis', 'g', 11038720)], date='November 2023', by='Montachusett Regional Planning Commission'),
+ 'harvard': dict(p=1, roads=lay('Harvard_RoadInventory_2020_4m'), cb=[('ESRIEnviroHazardAnalysis', 'g', 11038720)], shift=(-8.7, -14.5), date='November 2023', by='Montachusett Regional Planning Commission'),
  'groton': dict(p=1, roads=lambda g: g['type'] == 's' and g['color'] in ([.8, .8, .8], [.412, .412, .412], [.612, .612, .612]) and g['width'] > .6, cb=[(EM, '!', 14803425)], date='2013', by='Applied Geographics'),
  'leicester': dict(f='leicester_phos', p=17, roads=lay('eotroads_151'), cb=[(EM, '!', 16711680)], date='June 2022', by='Tata & Howard'),
  # second round, 25 Dec: other plans of the towns and their 2018 permit notice on EPA's site
@@ -133,6 +133,7 @@ def main():
                 K += [[x[3] + ax * x[5], -x[4] + ay * x[5]] for x in d['text'] if x[0] == m[0] and x[1].strip() == m[1] and x[2] == m[2]]
             K = np.array(K) @ M.T + tr
         elif 'cbs' in c: K = np.array([np.array(l, float).reshape(-1, 2).min(0) / 2 + np.array(l, float).reshape(-1, 2).max(0) / 2 for g in d['groups'] if c['cbs'](g) for l in g['lines'] if len(l) >= 4]) * [1, -1] @ M.T + tr
+        if 'shift' in c: K = K + c['shift']; q['marks_moved_m'] = c['shift']      # this mark's centre differs: the constant offset to MassDOT's own inlets is taken out (pipes_check_massdot.py)
         K = K[inmap(K)]; _, u = np.unique(np.round(K / 1.5), axis=0, return_index=True); K = K[np.sort(u)]
         q['catch_basins'] = len(K); q['basin_to_road_median_m'] = round(float(np.median(tree.query(K)[0])), 1); save('pdf_catch_basin.geojson', [{'type': 'Point', 'coordinates': p} for p in rnd(K)], 'catch basins, position only')
         if t not in GIS: json.dump({'town': t, 'downloaded_utc': '2026-12-25', 'access': 'public PDF map on the town website, plain download, no sign-in', 'source': d['url'], 'page': c['p'], 'map_date': c['date'], 'map_by': c['by'],

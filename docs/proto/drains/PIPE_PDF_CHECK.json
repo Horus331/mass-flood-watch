@@ -20,7 +20,7 @@
   "pipe_km": 66.4,
   "pipes": 2469,
   "pipe_to_road_median_m": 4.7,
-  "catch_basins": 2680,
+  "catch_basins": 2686,
   "basin_to_road_median_m": 5.7
  },
  "clinton": {
@@ -92,7 +92,7 @@
   "pipe_km": 135.9,
   "pipes": 5364,
   "pipe_to_road_median_m": 5.5,
-  "catch_basins": 3006,
+  "catch_basins": 3005,
   "basin_to_road_median_m": 5.2
  },
  "sutton": {
@@ -108,7 +108,7 @@
   "map_scale": 8562,
   "left_out_roads_median_error_m": 2.9,
   "left_out_roads_p90_error_m": 5.5,
-  "catch_basins": 1665,
+  "catch_basins": 1663,
   "basin_to_road_median_m": 5.2
  },
  "harvard": {
@@ -117,8 +117,12 @@
   "left_out_roads_median_error_m": 2.7,
   "left_out_roads_p90_error_m": 5.4,
   "corner_method_differs_by_m": 0.2,
+  "marks_moved_m": [
+   -8.7,
+   -14.5
+  ],
   "catch_basins": 665,
-  "basin_to_road_median_m": 9.3
+  "basin_to_road_median_m": 5.0
  },
  "groton": {
   "method": "fitted to road lines on the sheet",
@@ -134,16 +138,9 @@
   "map_scale": 14999,
   "left_out_roads_median_error_m": 6.1,
   "left_out_roads_p90_error_m": 9.4,
+  "corner_method_differs_by_m": 0.7,
   "catch_basins": 1384,
   "basin_to_road_median_m": 4.9
- },
- "oxford": {
-  "method": "12 sheets, each placed by the corner coordinates stored in the PDF",
-  "pipes": 2005,
-  "pipe_km": 48.7,
-  "pipe_to_road_median_m": 5.0,
-  "catch_basins": 1478,
-  "basin_to_road_median_m": 5.0
  },
  "natick": {
   "method": "corner coordinates stored in the PDF",
@@ -192,32 +189,13 @@
   "catch_basins": 497,
   "basin_to_road_median_m": 7.9
  },
- "holliston": {
-  "method": "read by colour from the picture, placed by corner coordinates stored in the PDF",
-  "metres_per_pixel": 2.0,
-  "catch_basins": 705,
-  "basin_to_road_median_m": 6.0,
-  "manholes": 0
- },
- "rutland": {
-  "method": "read by colour from the picture, placed by corner coordinates stored in the PDF",
-  "metres_per_pixel": 2.02,
-  "catch_basins": 362,
-  "basin_to_road_median_m": 5.0,
-  "manholes": 33,
-  "pipes": 197,
-  "pipe_km": 7.2,
-  "share_of_pipe_colour_drawn": 0.96
- },
- "upton": {
-  "method": "read by colour from the picture, placed by corner coordinates stored in the PDF",
-  "metres_per_pixel": 1.8,
-  "catch_basins": 430,
-  "basin_to_road_median_m": 5.0,
-  "manholes": 89,
-  "pipes": 520,
-  "pipe_km": 19.5,
-  "share_of_pipe_colour_drawn": 0.9
+ "oxford": {
+  "method": "12 sheets, each placed by the corner coordinates stored in the PDF",
+  "pipes": 2005,
+  "pipe_km": 48.7,
+  "pipe_to_road_median_m": 5.0,
+  "catch_basins": 1478,
+  "basin_to_road_median_m": 5.0
  },
  "medway": {
   "method": "35 sheets, each placed by the corner coordinates stored in the PDF",
@@ -226,23 +204,5 @@
   "pipe_to_road_median_m": 6.3,
   "catch_basins": 1401,
   "basin_to_road_median_m": 4.9
- },
- "uxbridge": {
-  "method": "102 squares joined by structures printed twice, then one shift, scale and turn fitted to roads",
-  "map_scale": 3120,
-  "scale_change": 1.0092,
-  "turn_deg": -0.012,
-  "pipe_to_road_median_m": 4.9,
-  "pipes": 2705,
-  "pipe_km": 40.0,
-  "pipes_with_size": 275,
-  "size_labels": 275,
-  "size_labels_used": 273,
-  "catch_basins": 1591,
-  "basins_with_number": 1468,
-  "basin_to_road_median_m": 4.9,
-  "manholes": 272,
-  "massdot_inlets_matched": 209,
-  "distance_to_massdot_inlet_median_m": 2.3
  }
 }
