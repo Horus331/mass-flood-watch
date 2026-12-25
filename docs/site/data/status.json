@@ -1,26 +1,47 @@
 {
- "made": "2026-12-25T05:49Z",
+ "made": "2026-12-25T06:04Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-24T22:41Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-25T05:49Z",
+ "last_condition": "2026-12-25T06:04Z",
  "reasons": [
   "Flood Warning until 2026-12-25T14:00Z (Auburn, Bellingham, Berlin, Blackstone, ...)",
   "Flash Flood Warning until 2026-12-25T10:00Z (Douglas)",
   "Flood Warning until 2026-12-25T14:00Z (Brookfield, Sturbridge)",
+  "Flood Watch until 2026-12-25T15:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
   "Flood Watch until 2026-12-25T15:00Z (Bellingham, Blackstone, Douglas, Franklin, ...)",
   "Flood Watch until 2026-12-25T15:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
-  "radar 1 h rain 13 mm >= 10",
+  "radar 1 h rain 10.8 mm >= 10",
   "forecast rain over the flood-model trigger (issued 2026-12-24T18:00Z)"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-25T05:49Z",
+   "last": "2026-12-25T06:04Z",
    "next": "real time (checked every run)",
    "alerts": [
+    {
+     "event": "Flood Watch",
+     "sent": "2026-12-25T05:50Z",
+     "start": "2026-12-25T05:50Z",
+     "end": "2026-12-25T15:00Z",
+     "towns": [
+      "Ashburnham",
+      "Ashby",
+      "Ashland",
+      "Auburn",
+      "Bellingham",
+      "Berlin",
+      "Blackstone",
+      "Bolton",
+      "Boxborough",
+      "Boylston",
+      "Brookfield",
+      "Charlton"
+     ]
+    },
     {
      "event": "Flood Warning",
      "sent": "2026-12-25T02:18Z",
@@ -103,10 +124,10 @@
    ]
   },
   "radar": {
-   "last": "2026-12-25T05:46Z",
-   "next": "2026-12-25T05:48Z",
+   "last": "2026-12-25T06:00Z",
+   "next": "2026-12-25T06:02Z",
    "product": "MRMS RadarOnly QPE 1 h",
-   "max_1h_mm": 13.0
+   "max_1h_mm": 10.8
   },
   "hrrr": {
    "last": "2026-12-25T04:00Z",
