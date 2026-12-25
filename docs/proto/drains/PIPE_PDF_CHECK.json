@@ -138,12 +138,12 @@
   "basin_to_road_median_m": 4.9
  },
  "oxford": {
-  "method": "fitted to road lines on the sheet",
-  "map_scale": 12503,
-  "left_out_roads_median_error_m": 2.6,
-  "left_out_roads_p90_error_m": 4.9,
-  "catch_basins": 1476,
-  "basin_to_road_median_m": 5.1
+  "method": "12 sheets, each placed by the corner coordinates stored in the PDF",
+  "pipes": 2005,
+  "pipe_km": 48.7,
+  "pipe_to_road_median_m": 5.0,
+  "catch_basins": 1478,
+  "basin_to_road_median_m": 5.0
  },
  "natick": {
   "method": "corner coordinates stored in the PDF",
@@ -218,5 +218,13 @@
   "pipes": 520,
   "pipe_km": 19.5,
   "share_of_pipe_colour_drawn": 0.9
+ },
+ "medway": {
+  "method": "35 sheets, each placed by the corner coordinates stored in the PDF",
+  "pipes": 1240,
+  "pipe_km": 59.2,
+  "pipe_to_road_median_m": 6.3,
+  "catch_basins": 1401,
+  "basin_to_road_median_m": 4.9
  }
 }

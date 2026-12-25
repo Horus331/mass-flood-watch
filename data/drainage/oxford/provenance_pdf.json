@@ -1,25 +1,32 @@
 {
  "town": "oxford",
  "downloaded_utc": "2026-12-25",
- "access": "public PDF map on the town website, plain download, no sign-in",
- "source": "https://www.oxfordma.us/DocumentCenter/View/655/Stormwater-Inventory-Map-PDF",
- "page": 1,
- "map_date": "September 2008",
- "map_by": "Central Massachusetts Regional Planning Commission",
+ "access": "public PDF on the town website, plain download, no sign-in",
+ "source": [
+  "https://oxfordma.us/DocumentCenter/View/2028/Lake-Phosphorus-Control-Plan-Year-6"
+ ],
+ "page": "193-204",
+ "map_date": "June 2023, changed June 2024",
+ "map_by": "Nitsch Engineering, in the town Lake Phosphorus Control Plan",
  "how": "vector lines read from the PDF and placed by proto/pipes_pdf_register.py; no sizes, materials or inverts; for planning use only",
  "check": {
-  "method": "fitted to road lines on the sheet",
-  "map_scale": 12503,
-  "left_out_roads_median_error_m": 2.6,
-  "left_out_roads_p90_error_m": 4.9,
-  "catch_basins": 1476,
-  "basin_to_road_median_m": 5.1
+  "method": "12 sheets, each placed by the corner coordinates stored in the PDF",
+  "pipes": 2005,
+  "pipe_km": 48.7,
+  "pipe_to_road_median_m": 5.0,
+  "catch_basins": 1478,
+  "basin_to_road_median_m": 5.0
  },
  "layers": [
   {
+   "file": "pdf_drain_pipe.geojson",
+   "what": "drain pipes, geometry only",
+   "count_fetched": 2005
+  },
+  {
    "file": "pdf_catch_basin.geojson",
    "what": "catch basins, position only",
-   "count_fetched": 1476
+   "count_fetched": 1478
   }
  ]
 }

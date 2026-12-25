@@ -1,0 +1,33 @@
+{
+ "town": "medway",
+ "downloaded_utc": "2026-12-25",
+ "access": "public PDF on the town website, plain download, no sign-in",
+ "source": [
+  "https://storage.googleapis.com/juniper-media-library/117/2026/11/Medway_Attachment%20D_%20PY6%20CI%20Memo_Final.pdf",
+  "https://storage.googleapis.com/juniper-media-library/117/2026/11/Medway_Attachment%20D_Catchment%20Summary%20Memo_Year%207.pdf"
+ ],
+ "page": "7-25",
+ "map_date": "2024 and February 2025",
+ "map_by": "Woodard & Curran, in the town catchment investigation memos",
+ "how": "vector lines read from the PDF and placed by proto/pipes_pdf_register.py; no sizes, materials or inverts; for planning use only",
+ "check": {
+  "method": "35 sheets, each placed by the corner coordinates stored in the PDF",
+  "pipes": 1240,
+  "pipe_km": 59.2,
+  "pipe_to_road_median_m": 6.3,
+  "catch_basins": 1401,
+  "basin_to_road_median_m": 4.9
+ },
+ "layers": [
+  {
+   "file": "pdf_drain_pipe.geojson",
+   "what": "drain pipes, geometry only",
+   "count_fetched": 1240
+  },
+  {
+   "file": "pdf_catch_basin.geojson",
+   "what": "catch basins, position only",
+   "count_fetched": 1401
+  }
+ ]
+}
