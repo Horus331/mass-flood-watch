@@ -4,6 +4,14 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 
 ## 2026-12-25
 
+- 21:56Z Live wording and alert display (no probability, count, gate or road class changes), merged from branch storm-tail1. The rain ended
+  about 17Z; I had held these for the formal storm end (26 Dec about 04:30Z), but the public text was wrong in four places, so they go live now.
+  STORM_TAIL1: a quiet cycle within 12 h of a flood run says water from the storm may still be on roads and names that run's counts,
+  instead of "No road closures expected". RIVER_AHEAD1: Flood Warnings sent ahead of their onset (the Assabet at Maynard warning) make the
+  sentinel WATCH, never ACTIVE before onset, and are named in the headline ("river" only for river-flood VTEC); they were dropped before.
+  ALERT_BADGE1: an outlook day flagged only by an NWS alert shows "NWS warning" and the alert's name, not "6 h limit", and "runs once within
+  48 h" only for days outside the window. ALERT_SPAN1: such days no longer join a storm, so the outlook headline reads Monday only, with the
+  warning named, instead of "Fri-Mon". Selftests of forecast, sentinel, outlook and forecast_turing pass.
 - 16:52Z Site text (display only). The District shadow line no longer says it "flags about 3 times too many roads": that was one
   past storm against a radar-rain run. It now says the run is not yet scored against reports, flags 20-60 % more than the box forecast
   inside the same boxes (24 Dec, preliminary), and about 3x a radar-rain run in the Sep 2023 hindcast. WEBGL_MSG1: with WebGL off, a
