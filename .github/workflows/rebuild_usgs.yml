@@ -6,13 +6,30 @@ on:
     paths: [.github/workflows/rebuild_usgs.yml, flood/jobs/usgs_flow.py]
 permissions: {contents: write}
 jobs:
-  fetch:
+  part:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix: {i: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17]}
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: flood, fetch-depth: 1}
-      - run: pip install -q numpy && python flood/jobs/usgs_flow.py
+      - run: pip install -q numpy && python flood/jobs/usgs_flow.py part ${{ matrix.i }} 18
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "part-${{ matrix.i }}", path: parts, if-no-files-found: ignore}
+  join:
+    needs: part
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: flood, fetch-depth: 1}
+      - uses: actions/download-artifact@v4
+        with: {path: parts}
+      - run: pip install -q numpy && python flood/jobs/usgs_flow.py join
       - run: |
           git config user.name mfw-bot && git config user.email mfw-bot@users.noreply.github.com
           git add flood/data && git commit -m "River flow for the new model" && git pull --rebase && git push
