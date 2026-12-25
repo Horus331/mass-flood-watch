@@ -15,3 +15,5 @@ What would make me drop it: the fair score not above chance (its range touching 
 15:54Z, trial on basin 6 (2 storms, not scored): a storm with 0.06 mm of rain showed 2 % of roads over 15 cm, because road points outside the basin were read against ground inside it. Fixed: only points inside the basin count, and dry ground gives 0. The full run starts after this.
 
 16:24Z: the full run is started again with the speed cap of 3 m/s (rules/water.md), because without it 50 basins need about 6 hours. Nothing had been scored or looked at, except the trial basin.
+
+16:29Z: the stopped run had left results for 6 basins without the cap; removed so the two are never mixed. The ten-piece version (flood/run.py) gives the same depths as the job script on the trial basin (within 0.2 mm).
