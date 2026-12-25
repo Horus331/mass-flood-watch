@@ -621,3 +621,15 @@ Operations note 55 (25 Dec 01:48Z; before any flood report is read; descriptive,
   baseflow removed by the mean flow before 24 Dec 08Z; Millbury reported with and without the treatment-plant caveat. The window is not
   closed on a peak while the unregulated gauges are still rising. Autopilot rows to about 01Z (from hourly maxima, slightly high): Millbury
   3.6 mm, Gates Brook 2.4, Sevenmile 1.4, N Nashua near Leominster 1.25, at Fitchburg 1.1, Quinapoxet 0.7, Sudbury at Ashland 0.5.
+
+Operations note 56 (25 Dec 02:51Z; before any flood report is read; descriptive, no rule or list change):
+- NWS Flood Warning for Worcester County sent 25 Dec 02:18Z until 14Z (autopilot read), extending the 22:32Z one; it is a District 3 warning.
+  A Flash Flood Warning sent 02:06Z until 10Z is listed for Douglas on the site, but its product names only Bristol and Plymouth MA and RI
+  counties and its polygon covers about 0.18 % of Douglas (autopilot read): edge overlap, not a District 3 flash flood warning, for D2.
+- D9, town mask, autopilot read: MultiSensor hours ending 24 Dec 06Z to 25 Dec 02Z mean 37.3 mm, p99 61.6, max 78.3 (Franklin cell); Webster
+  60, Douglas 58, Worcester 39. Still to come (hours ending 03Z-13Z) mean / max: 18Z 27.0/46.9, 21Z 45.0/73.5, 00Z 24.9/36.2, 01Z 27.0/44.0.
+- Public 25 Dec 00Z delayed: the keeper started a run at 01:49Z before the 00Z f48 was on AWS, so it re-ran the published 18Z cycle and the
+  00Z scheduled run (02:26Z) waits behind it (KEEPER_F48 fixed in the keeper for later cycles; the running keeper instance keeps its old code
+  until it restarts). Its products are logged when they land.
+- Rivers still rising, below minor at last reading; the EARLY_RISE1 window stays open. Autopilot rows to about 02Z (hourly maxima): Millbury
+  4.4 mm, Gates Brook 3.0, Nipmuc 2.4, N Nashua near Leominster 1.5, Sevenmile 1.4.

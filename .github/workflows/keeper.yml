@@ -59,7 +59,17 @@ jobs:
               raw = gh('api', '-H', 'Accept: application/vnd.github.raw', f'repos/{R}/contents/docs/site/data/forecast_status.json')
               try: issued = json.loads(raw).get('issued')
               except Exception: return False     # unreadable: fall back to the age rule
-              return issued == cyc
+              if issued == cyc: return True
+              # KEEPER_F48 (25 Dec 2026): a manual run with no init falls back to the newest COMPLETE 48 h cycle, so starting it before the new
+              # cycle's f48 is on AWS re-ran the already published 24 Dec 18Z for 2 h and held the 25 Dec 00Z run behind it. Wait for f48;
+              # if AWS cannot be asked, keep the old behaviour (start).
+              c = dt.datetime.strptime(cyc, '%Y-%m-%dT%H:00Z')
+              u = f'https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.{c:%Y%m%d}/conus/hrrr.t{c:%H}z.wrfsfcf48.grib2.idx'
+              try:
+                  import urllib.request
+                  urllib.request.urlopen(urllib.request.Request(u, method='HEAD'), timeout=20); return False
+              except urllib.error.HTTPError as e: return e.code in (403, 404)      # not posted yet: treat as nothing new to run
+              except Exception: return False
           end = time.time() + 5 * 3600 + 45 * 60
           while time.time() < end:
               for wf, lim, extra in RULES:

@@ -2,6 +2,14 @@
 
 Newest first. Model changes, live-system changes and evaluation results that change what the site says.
 
+## 2026-12-25
+
+- 02:51Z KEEPER_F48: the keeper no longer starts the forecast before the new HRRR cycle's 48 h file is on AWS. At 01:49Z it started a run
+  with no cycle named, which fell back to 24 Dec 18Z (already published at 00:43Z), ran for about 2 h and held the 25 Dec 00Z run behind it.
+  Now, when the due cycle is not yet published, the keeper asks AWS for that cycle's f48 index and waits while it answers 403 or 404; if AWS
+  cannot be asked it starts the run as before. Checked by running the keeper's function against today's cycles (00Z posted: start; 06Z at
+  07:49Z, not posted: wait). The forecast workflow, the model and the 24 Dec test files are unchanged.
+
 ## 2026-12-23
 
 - Forecast publish: an older run can no longer overwrite a newer or more complete forecast of the same cycle. On 23 Dec at 09:06Z an old re-run replaced the full 00Z forecast (0 likely, 3 possible) with an older, partial one (0 likely, 1 possible); the full one was put back at 09:47Z. (RERUN_GATE1)
