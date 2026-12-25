@@ -1,0 +1,34 @@
+{
+ "town": "littleton",
+ "downloaded_utc": "2026-12-25",
+ "access": "public PDF map on the town website, plain download, no sign-in",
+ "source": "https://www.littletonma.org/DocumentCenter/View/1288/Stormwater-Drainage-Infrastructure-Map-PDF",
+ "page": 1,
+ "map_date": "September 2018",
+ "map_by": "Tighe & Bond",
+ "how": "vector lines read from the PDF and placed by proto/pipes_pdf_register.py; no sizes, materials or inverts; for planning use only",
+ "check": {
+  "method": "fitted to road lines on the sheet",
+  "map_scale": 15600,
+  "left_out_roads_median_error_m": 2.7,
+  "left_out_roads_p90_error_m": 5.7,
+  "corner_method_differs_by_m": 3.4,
+  "pipe_km": 66.4,
+  "pipes": 2469,
+  "pipe_to_road_median_m": 4.7,
+  "catch_basins": 2680,
+  "basin_to_road_median_m": 5.7
+ },
+ "layers": [
+  {
+   "file": "pdf_drain_pipe.geojson",
+   "what": "drain pipes, geometry only",
+   "count_fetched": 2469
+  },
+  {
+   "file": "pdf_catch_basin.geojson",
+   "what": "catch basins, position only",
+   "count_fetched": 2680
+  }
+ ]
+}

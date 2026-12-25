@@ -1,0 +1,26 @@
+{
+ "town": "harvard",
+ "downloaded_utc": "2026-12-25",
+ "access": "public PDF map on the town website, plain download, no sign-in",
+ "source": "https://www.harvard-ma.gov/DocumentCenter/View/388/Stormwater-Catch-Basins-and-Culverts-Map-PDF",
+ "page": 1,
+ "map_date": "November 2023",
+ "map_by": "Montachusett Regional Planning Commission",
+ "how": "vector lines read from the PDF and placed by proto/pipes_pdf_register.py; no sizes, materials or inverts; for planning use only",
+ "check": {
+  "method": "fitted to road lines on the sheet",
+  "map_scale": 13001,
+  "left_out_roads_median_error_m": 2.7,
+  "left_out_roads_p90_error_m": 5.4,
+  "corner_method_differs_by_m": 0.2,
+  "catch_basins": 665,
+  "basin_to_road_median_m": 9.3
+ },
+ "layers": [
+  {
+   "file": "pdf_catch_basin.geojson",
+   "what": "catch basins, position only",
+   "count_fetched": 665
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "town": "sutton",
+ "downloaded_utc": "2026-12-25",
+ "access": "public PDF map on the town website, plain download, no sign-in",
+ "source": "https://suttonma.gov/DocumentCenter/View/342/Stormwater-Management-Plan",
+ "page": 103,
+ "map_date": "town stormwater plan",
+ "map_by": "Comprehensive Environmental Inc.",
+ "how": "vector lines read from the PDF and placed by proto/pipes_pdf_register.py; no sizes, materials or inverts; for planning use only",
+ "check": {
+  "method": "fitted to road lines on the sheet",
+  "map_scale": 14500,
+  "left_out_roads_median_error_m": 2.8,
+  "left_out_roads_p90_error_m": 7.2,
+  "catch_basins": 1455,
+  "basin_to_road_median_m": 5.0
+ },
+ "layers": [
+  {
+   "file": "pdf_catch_basin.geojson",
+   "what": "catch basins, position only",
+   "count_fetched": 1455
+  }
+ ]
+}

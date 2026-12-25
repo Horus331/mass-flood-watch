@@ -1,0 +1,31 @@
+{
+ "town": "southborough",
+ "downloaded_utc": "2026-12-25",
+ "access": "public PDF map on the town website, plain download, no sign-in",
+ "source": "https://www.southboroughma.gov/DocumentCenter/View/522/2019-06-20_om_plan-PDF",
+ "page": 8,
+ "map_date": "2019 plan",
+ "map_by": "Pare Corporation",
+ "how": "vector lines read from the PDF and placed by proto/pipes_pdf_register.py; no sizes, materials or inverts; for planning use only",
+ "check": {
+  "method": "corner coordinates stored in the PDF",
+  "map_scale": 32999,
+  "pipe_km": 41.4,
+  "pipes": 1770,
+  "pipe_to_road_median_m": 4.5,
+  "catch_basins": 1286,
+  "basin_to_road_median_m": 4.8
+ },
+ "layers": [
+  {
+   "file": "pdf_drain_pipe.geojson",
+   "what": "drain pipes, geometry only",
+   "count_fetched": 1770
+  },
+  {
+   "file": "pdf_catch_basin.geojson",
+   "what": "catch basins, position only",
+   "count_fetched": 1286
+  }
+ ]
+}

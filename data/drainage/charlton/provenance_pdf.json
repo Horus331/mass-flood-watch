@@ -1,0 +1,33 @@
+{
+ "town": "charlton",
+ "downloaded_utc": "2026-12-25",
+ "access": "public PDF map on the town website, plain download, no sign-in",
+ "source": "https://www.townofcharlton.net/DocumentCenter/View/2415/Charlton-IDDE-Plan-PDF",
+ "page": 43,
+ "map_date": "town IDDE plan",
+ "map_by": "Comprehensive Environmental Inc.",
+ "how": "vector lines read from the PDF and placed by proto/pipes_pdf_register.py; no sizes, materials or inverts; for planning use only",
+ "check": {
+  "method": "fitted to road lines on the sheet",
+  "map_scale": 14500,
+  "left_out_roads_median_error_m": 2.7,
+  "left_out_roads_p90_error_m": 5.5,
+  "pipe_km": 22.8,
+  "pipes": 456,
+  "pipe_to_road_median_m": 5.4,
+  "catch_basins": 989,
+  "basin_to_road_median_m": 5.2
+ },
+ "layers": [
+  {
+   "file": "pdf_drain_pipe.geojson",
+   "what": "drain pipes, geometry only",
+   "count_fetched": 456
+  },
+  {
+   "file": "pdf_catch_basin.geojson",
+   "what": "catch basins, position only",
+   "count_fetched": 989
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "town": "acton",
+ "downloaded_utc": "2026-12-25",
+ "access": "public PDF map on the town website, plain download, no sign-in",
+ "source": "https://actonma.gov/DocumentCenter/View/5488/20181101-Town-of-Acton---SWMP",
+ "page": 32,
+ "map_date": "June 2022",
+ "map_by": "Woodard & Curran",
+ "how": "vector lines read from the PDF and placed by proto/pipes_pdf_register.py; no sizes, materials or inverts; for planning use only",
+ "check": {
+  "method": "corner coordinates stored in the PDF",
+  "map_scale": 39495,
+  "pipe_km": 135.9,
+  "pipes": 5364,
+  "pipe_to_road_median_m": 5.5,
+  "catch_basins": 3006,
+  "basin_to_road_median_m": 5.2
+ },
+ "layers": [
+  {
+   "file": "pdf_drain_pipe.geojson",
+   "what": "drain pipes, geometry only",
+   "count_fetched": 5364
+  },
+  {
+   "file": "pdf_catch_basin.geojson",
+   "what": "catch basins, position only",
+   "count_fetched": 3006
+  }
+ ]
+}

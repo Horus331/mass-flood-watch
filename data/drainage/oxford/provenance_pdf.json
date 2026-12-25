@@ -1,0 +1,25 @@
+{
+ "town": "oxford",
+ "downloaded_utc": "2026-12-25",
+ "access": "public PDF map on the town website, plain download, no sign-in",
+ "source": "https://www.oxfordma.us/DocumentCenter/View/655/Stormwater-Inventory-Map-PDF",
+ "page": 1,
+ "map_date": "September 2008",
+ "map_by": "Central Massachusetts Regional Planning Commission",
+ "how": "vector lines read from the PDF and placed by proto/pipes_pdf_register.py; no sizes, materials or inverts; for planning use only",
+ "check": {
+  "method": "fitted to road lines on the sheet",
+  "map_scale": 12503,
+  "left_out_roads_median_error_m": 2.6,
+  "left_out_roads_p90_error_m": 4.9,
+  "catch_basins": 1476,
+  "basin_to_road_median_m": 5.1
+ },
+ "layers": [
+  {
+   "file": "pdf_catch_basin.geojson",
+   "what": "catch basins, position only",
+   "count_fetched": 1476
+  }
+ ]
+}

@@ -114,7 +114,8 @@ out['bar_met'] = out['district3']['near_pipe'] >= 0.5 and all(v['near_pipe'] >= 
 os.makedirs(os.path.join(R, 'docs/proto/drains'), exist_ok=True)
 json.dump(out, open(os.path.join(R, 'docs/proto/drains/PIPE_COVERAGE.json'), 'w'), indent=1)
 d3 = out['district3']
-md = ['# How much of District 3 has mapped storm drains (14 Dec 2026)', '',
+notes = open(os.path.join(R, 'docs/proto/drains/PIPE_COVERAGE_NOTES.md')).read().strip()
+md = ['# How much of District 3 has mapped storm drains (first count 14 Dec 2026, updated 25 Dec 2026)', '', notes, '', '## Now', '',
       f"Roads in the model: {d3['road_km']} km in {d3['towns_in_graph']} towns (District 3 and the edges of its boxes). Towns with "
       f"at least half their road length near a mapped pipe: {d3['towns_half_mapped']}.", '',
       f"- Road length within 30 m of a mapped pipe: **{d3['near_pipe']:.1%}**",
