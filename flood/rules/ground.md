@@ -107,3 +107,5 @@ The 9.2 and 37 mm at Gates Brook came from the stream script, which also used th
 
 ## Soak-in limit, rules moved to the second build, 15:47Z, still before any run
 Same change and same three conditions as written at the top of "Soak-in limit", with two differences because the piece itself changed: water is measured like for like, and f comes from the soil group: the middle of the textbook lowest soak-in rates (NEH 630: A over 7.6 mm/h, B 3.8 to 7.6, C 1.3 to 3.8, D under 1.3), taken as A 11, B 5.7, C 2.5, D 0.6, wet pairs as B, B/C middle 4, C/D middle 1.5, unknown as C. One number a multiplies all: 1, 2, 4, 8, 16 or none.
+
+Result, 15:47Z: it stays out. Every limit made both all storms and cloudbursts worse (error on held back cloudbursts 0.50 without; 0.70 to 2.04 with). Woods and lawns here take in far more than the textbook lowest rates. With the new soil piece cloudbursts already come out at 1.14 times the rivers in total; Sevenmile, Sep 2023: 10.0 against 16.9.
