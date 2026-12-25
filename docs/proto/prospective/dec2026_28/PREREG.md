@@ -62,3 +62,8 @@ Operations note 3 (25 Dec 19:50Z; before any rain of this storm; descriptive):
 
 Operations note 4 (25 Dec 20:48Z; before any rain): as Op note 73 of the 24 Dec test, every list also reports the share of road length it
 flags and its hit rate at 3 % of road length, beside the 3 %-of-segments headline (LEN_BUDGET1).
+
+Operations note 5 (25 Dec 22:00Z; before any rain; descriptive): the outlook issued 21:18Z has risen to a District mean of 48.6 mm, at most
+54.3 mm in 24 h and 73 towns over the gate (Op note 3: 37.4 mm, 48 mm, 31 towns); WPC marginal; ECMWF 12Z chance of 25 mm up to 98 %, of
+50 mm up to 56 % (autopilot read). HRRR reaches only Sunday 1 PM so far. Ground reads wet in ground.json (AMC III, 76.5 mm in 5 days,
+window to 25 Dec 12Z), so the Op note 3 ground check is met at this reading; rechecked at the issue cycle.

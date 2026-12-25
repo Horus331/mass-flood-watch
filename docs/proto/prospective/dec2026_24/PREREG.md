@@ -835,3 +835,12 @@ Operations note 73 (25 Dec 20:48Z; before any flood report of this storm is read
 - LEN_BUDGET1: the 3 % budget counts road segments, not length (autopilot: on Aug 2021 and Sep 2023 the old model's top 3 % of segments is
   6.3 % of road length). Every list scored here also reports the share of District road length it flags, and its hit rate at 3 % of road
   LENGTH (segments taken in rank order until their length reaches 3 % of the total). The rule-6 headline stays the 3 % of segments.
+
+Operations note 74 (25 Dec 22:00Z; before any flood report of this storm is read; descriptive, no rule or list change):
+- District 18Z shadow (2 of 8 members finished at reading, 0 mm forecast rain): 0 likely, 9 possible. Closed hollows (HOLLOW1): Ash St
+  Clinton (25330, 25331), East Park Terrace Worcester (24147). The other 6, read as water left from the storm in the older member: Boundary
+  St Marlborough (46146), Route 117 Lancaster (50340), Gilboa St Douglas (46789), Bridge St Southborough (32705), Rogerson Crossing Uxbridge
+  (32147), an unnamed Framingham segment (235). Final split after 8 of 8.
+- Live display changes merged at 21:56Z (CHANGELOG): headline and outlook wording, and river Flood Warnings sent ahead now set the sentinel
+  to WATCH (first such record 21:58Z: Bellingham/Blackstone from 26 Dec 00Z, Assabet towns from 26 Dec 11Z and 27 Dec 00Z). No probability,
+  count or list changed; the record gap of Op notes 69-70 for warnings sent ahead ends at 21:58Z.
