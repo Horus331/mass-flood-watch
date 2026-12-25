@@ -29,6 +29,7 @@ Feature freeze holds: one fix at a time, rules written before runs, judged once 
 9. 5-7 Jan: one test on the 23 held-out storms, 3 % rate (red-line rate and % roads flagged beside it). **Decision 7 Jan**: adopt, or
    change approach as above.
 10. Then CAL1 (if adopted) or the change of approach (if not), decided as above.
+10b. After the 7 Jan step (Mo asked 25 Dec when we go finer than 20 m): queue a 1 m test only where the forecast flags risk (FINE1M_FLAGGED in the backlog); no Turing time before the ranking fix and the District switch are done; live only if it improves the result.
 11. Figures for the January advisor meeting: miss chart, Leominster map, forward-test results, before/after 3 % rate.
 
 What could slip: the Turing queue over the holidays (24-25 Dec, 31 Dec - 1 Jan); the 28 Dec storm may not come; data replies slow over
