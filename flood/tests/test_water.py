@@ -30,3 +30,9 @@ def test_dip_keeps_its_water_and_the_drain_empties_it():
 
 def test_no_rain_no_water():
     o = water.run(water.prepare(np.random.default_rng(1).random((100, 100)) * 5), np.zeros((1, 20, 20)), 24); assert o['left'].sum() == 0 and o['steps'] < 1e6
+
+
+def test_a_pipe_moves_water_and_loses_none():
+    z = np.full((55, 55), 5.) + .02 * np.abs(np.arange(55) - 27) + .02 * np.abs(np.arange(55) - 27)[:, None]; z[:, 30:] += 3; g = water.prepare(z); rain = np.zeros((2, 11, 11)); rain[0] = 40
+    a = water.run(g, rain, 2, open_edge=False); b = water.run(g, rain, 2, pipes=[[5, 5, 5, 9]], pipe_m3s=[.05], open_edge=False)
+    assert 100 < b['carried'][0] <= .05 * 7200 + 1 and b['top'][5, 5] < a['top'][5, 5] and abs(b['balance']) < 1e-6

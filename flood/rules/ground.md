@@ -38,3 +38,11 @@ Model water over river water, middle storm: fitted 1.05; years 2022-2025 1.07; g
 11-12 Sep 2023: rivers 0 to 30 mm, mean 10.8; model mean 11.5. 18-24 Aug 2021: rivers 0 to 12.6, mean 1.7; model 1.8. Curve number fails cold 40+ at unfitted gauges (0.66, mark 0.67) and is short in the cold in total (0.4 to 0.6). Green-Ampt fails more.
 Weak spots: the middle ratio uses (mm + 1), which is gentle on small storms; in total the model gives 1.0 to 1.3 times the rivers, and 1.3 to 1.8 times in warm storms. Many warm storms put almost nothing in the river (middle 0.05 mm). Three settings sit on the edge of the range tried. Sevenmile River in Sep 2023 is far too low (2.9 against 16.7 mm).
 14 gauges, 1,399 storms, 2014 to 2025; 620 used to fit.
+
+## Second fit, 14:56Z: four rivers behind dams taken out
+Looking for why warm storms came out too wet: the excess sits in October storms at Ware and Quinapoxet, where 65 to 75 mm of rain moved the river by 1 to 5 mm while neighbours rose 13 to 28. These rivers are held back by people:
+01172500 and 01173000 and 01173180 lie below Barre Falls Dam (flood control), and at 01173000 water is taken to Quabbin; 01095375 lies below Worcester's supply reservoirs. The rule was to leave out gauges below dams, and it was applied by name only, so these four slipped through.
+They are taken out for that reason. This is known from general knowledge of the rivers, not read in the gauge records here. Same grid, same split, same marks. Because it follows a look at the results, the numbers before and after are both kept.
+Result: the choice does not change (same method, same three numbers). 10 rivers, 1,039 storms. Warm storms of 40 mm or more: model total 1.30 times the rivers on fitted storms (was 1.52), 1.18 in later years (was 1.28), 1.25 at gauges never fitted.
+Small warm storms stay 1.4 to 1.7 times in total, about 0.3 mm too much a storm. All groups stay inside the marks.
+Still open: Sevenmile, Sep 2023 (2.9 against 16.7 mm). The store has no limit on how fast rain can soak in, so a cloudburst on dry soil gives too little. That is the next thing to add to this piece, with its own test.
