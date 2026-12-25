@@ -21,7 +21,8 @@ def _basins():
 
 
 def place(name):
-    """(outline, roads) of a basin; one with no road of ours has an empty list."""
+    """(outline, roads) of a basin; one with no road of ours has an empty list. The number of a river gauge (8 digits) gives all the land above it, without roads."""
+    if len(name) == 8: return json.loads((ROOT / 'flood/data/usgs_basins.json').read_text())[name]['geometry'], np.array([], int)
     if name in _basins(): return _basins()[name]
     F = json.loads((ROOT / 'docs/network/basins/wbd_hu12_d3.geojson').read_text())['features']; return next(f['geometry'] for f in F if f['properties']['huc'] == name), np.array([], int)
 
@@ -41,6 +42,13 @@ def order(wanted):
         if n not in out: out.append(n)
     for n in sorted(wanted): add(n)
     return out
+
+
+@functools.lru_cache(None)
+def km2(name):
+    """Land that drains through the end of this basin: its own and all above it."""
+    from shapely.geometry import shape; from shapely.ops import transform; from pyproj import Transformer
+    f = Transformer.from_crs(4326, T.CRS, always_xy=True).transform; return sum(transform(f, shape(place(n)[0])).area for n in order([name])) / 1e6
 
 
 def names(): return sorted(_basins())

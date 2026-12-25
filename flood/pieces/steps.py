@@ -20,14 +20,27 @@ def lidar(tray, side=20):
     return dict(street_m=Z, ground_m=np.where(inside, Z, np.nan), box=(x0, y0, w, h), road_points=(R, P))
 
 
-@piece('openings.culverts_and_beds', needs=['street_m', 'ground_m', 'box'], gives=['ground_m', 'sags'])
-def culverts_and_beds(tray, side=20, brook_ha=25):
-    """Mapped crossings, hidden culverts and brook beds are cut open; street sags get a drain."""
-    x0, y0, w, h = tray['box']; Z, _ = T.openings(tray['street_m'].copy(), x0, y0); road = T.roads(x0, y0, w // 2, h // 2); Z, _ = T.hidden_culverts(np.where(np.isfinite(tray['ground_m']), Z, np.nan), road); Z, _ = T.brook_beds(Z, side // 2, brook_m2=brook_ha * 1e4); return dict(ground_m=Z, sags=T.street_drains(Z, road, side // 2)[0])
+def _entries(place, low, D, x0, y0):
+    """Where the rivers from the basins just above come in: the lowest square along the shared border. -> [(basin, row, column)], and True on every square beside a basin above"""
+    on = np.isfinite(low) & (low < LAND); got = []; up = np.zeros(on.shape, bool)
+    for a in places.above(place):
+        m = T.inside(places.place(a)[0], x0, y0, on.shape[1], on.shape[0], D); up |= m; q = on & binary_dilation(m, np.ones((3, 3)), iterations=2)
+        if q.any(): got.append((a, *(int(v) for v in np.unravel_index(np.where(q, low, np.inf).argmin(), low.shape))))
+    return got, up
 
 
-@piece('grid.fine_inside', needs=['ground_m'], gives=['grid'])
-def fine_inside(tray, side=20, rough=.08): return dict(grid=water.prepare(tray['ground_m'], k=side // 2, rough=rough))
+@piece('openings.culverts_and_beds', needs=['street_m', 'ground_m', 'box', 'place'], gives=['ground_m', 'sags', 'brooks'])
+def culverts_and_beds(tray, side=20, brook_ha=25, dig=True):
+    """Mapped crossings and hidden culverts are cut open. Brooks and rivers get a bed that runs down all the way, as wide and deep as a Massachusetts river of that size (terrain.channel). Street sags get a drain."""
+    x0, y0, w, h = tray['box']; k = side // 2; Z, _ = T.openings(tray['street_m'].copy(), x0, y0); road = T.roads(x0, y0, w // 2, h // 2); Z, _ = T.hidden_culverts(np.where(np.isfinite(tray['ground_m']), Z, np.nan), road)
+    ny, nx = Z.shape[0] // k, Z.shape[1] // k; low = np.where(np.isfinite(Z[:ny * k, :nx * k]), Z[:ny * k, :nx * k], np.inf).reshape(ny, k, nx, k).min((1, 3)); come = [(y, x, places.km2(a) * 1e6) for a, y, x in _entries(tray['place'], low, side, x0, y0)[0]]
+    Z, _, brooks = T.brook_beds(Z, k, brook_m2=brook_ha * 1e4, dig=dig, comes_in=come); return dict(ground_m=Z, sags=T.street_drains(Z, road, k)[0], brooks=brooks)
+
+
+@piece('grid.fine_inside', needs=['ground_m', 'brooks'], gives=['grid'])
+def fine_inside(tray, side=20, rough=.08, rough_brook=.04):
+    """Squares of `side` m that keep the 2 m heights inside. Roughness (Manning): land, and squares with a brook or river in them."""
+    return dict(grid=water.prepare(tray['ground_m'], k=side // 2, rough=np.where(tray['brooks'], rough_brook, rough)))
 
 
 @piece('surface.paving_and_soil', needs=['grid', 'box'], gives=['joined_share', 'paved_near', 'soil_group'])
@@ -69,12 +82,10 @@ def none(tray): return dict(inflow=[], closed_edge=np.zeros(tray['grid']['s'].sh
 
 
 @piece('inflow.from_above', needs=['storm', 'place', 'grid', 'box'], gives=['inflow', 'closed_edge'])
-def from_above(tray, folder='work/outflow', near=600):
-    """What the river basins just above this one sent down in the same storm. Each comes in at the lowest square near the place where it left (run places in the order of places.order).
+def from_above(tray, folder='work/outflow'):
+    """What the river basins just above this one sent down in the same storm. Each comes in at the lowest square along the shared border (run places in the order of places.order).
     Along the border with a basin above, the edge is closed: a river that has just come in must not fall out again there."""
-    low, on, _, _, _ = _squares(tray['grid']); D = tray['grid']['dx']; x0, y0 = tray['box'][:2]; got = []; up = np.zeros(on.shape, bool)
-    for a in places.above(tray['place']):
-        up |= T.inside(places.place(a)[0], x0, y0, on.shape[1], on.shape[0], D); z = np.load(Path(folder, f'{a}_{tray["storm"]}.npz')); r, c = (float(z['y']) - y0) / D, (float(z['x']) - x0) / D; y, x = np.nonzero(on); d = np.hypot(y + .5 - r, x + .5 - c) * D; q = np.nonzero(d <= max(near, d.min() + 3 * D))[0]; i = q[low[y[q], x[q]].argmin()]; got.append((int(y[i]), int(x[i]), z['m3s']))
+    low, on, _, _, _ = _squares(tray['grid']); at, up = _entries(tray['place'], low, tray['grid']['dx'], *tray['box'][:2]); got = [(y, x, np.load(Path(folder, f'{a}_{tray["storm"]}.npz'))['m3s']) for a, y, x in at]
     edge = lambda out: on & binary_dilation(np.pad(out, 1, constant_values=True), np.ones((3, 3)))[1:-1, 1:-1]; return dict(inflow=got, closed_edge=edge(~on) & ~edge(~on & ~up))
 
 

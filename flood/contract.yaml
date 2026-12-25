@@ -4,6 +4,7 @@ street_m:       {units: m above NAVD88 as the lidar sees it, on: 2 m squares}
 ground_m:       {units: m above NAVD88 with culverts and brook beds open, on: 2 m squares, blank outside the basin}
 box:            {units: 'x and y of the south-west corner, width and height in m (UTM 19N)'}
 road_points:    {units: 'road number, x, y every 2 m along each road'}
+brooks:         {units: true where a brook or river runs, on: [y, x]}
 sags:           {units: 'from and to square of every street sag drain'}
 grid:           {units: 'squares for the water step, with the 2 m heights kept inside (water.prepare)'}
 joined_share:   {units: share of the square that is paving joined to pipes, on: [square], range: [0, 1]}

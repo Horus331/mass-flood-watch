@@ -52,7 +52,7 @@ def test_pipes_come_out_at_the_brook():
 def test_a_brook_never_ends_in_a_hole():
     from flood.pieces import terrain
     y, x = np.mgrid[:400, :400]; z = np.abs(x - 200) * .1 + y * .02; z[200:210] += 2      # a road bank across the valley, with no culvert on the map
-    q, n = terrain.brook_beds(z, brook_m2=.02e6); assert n >= 1; f = terrain.fill(q); assert (f - q)[215:, 195:206].max() < .3 < (terrain.fill(z) - z).max()
+    q, n, _ = terrain.brook_beds(z, brook_m2=.02e6); assert n >= 1; f = terrain.fill(q); assert (f - q)[215:, 195:206].max() < .3 < (terrain.fill(z) - z).max()
 
 
 def test_water_that_leaves_is_told_hour_by_hour():

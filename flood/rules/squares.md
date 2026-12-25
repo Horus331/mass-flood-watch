@@ -17,3 +17,11 @@ Of the reported spots, 55 % (August 2021) and 60 % (September 2023) are on roads
 
 ## 10 m squares instead of 20 m
 The same 20 basins and two storms, one change. 10 m takes the place of 20 m if the mean of the two scores rises by 3 points or more with the reading above. Otherwise 20 m stays, because 10 m costs eight times as much.
+
+## Result, 21:30Z: 20 m stays
+| Length over 15 cm | All roads | Similar traffic |
+|---|---|---|
+| 20 m squares | 34.0 | 31.2 |
+| 10 m squares | 33.3 | 29.8 |
+10 m squares wet a few more of the reported spots (60 and 64 % against 55 and 60 %) and a few more roads with them (10.5 and 18 % against 9 and 16 %), so the order of the roads does not get better.
+19 of the 20 basins; the one left out (010700040201) has 5 roads and no reported spot.

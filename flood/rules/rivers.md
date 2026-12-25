@@ -1,3 +1,20 @@
 # Rivers from the basins above: rules written 20:45Z, 25 Dec 2026
 September 2023: 8 basins down to the North Nashua and Nashua. August 2021: 5 basins down the Blackstone. One change against the base: inflow from_above.
 Kept if the mean of the two scores (length over 15 cm) on the building storms does not fall by more than 1 point, because rivers are physics that has to be there for roads along big rivers, and the March 2010 marks test them directly (rules/marks2010.md). Left out if it falls more, until I know why.
+
+## Result of the first trial, 21:35Z
+On the building storms, length over 15 cm: with rivers 34.8 / 29.8, without 34.0 / 31.2. Mean 32.3 against 32.6: kept by the rule above. The 10 m trial is in rules/squares.md.
+But the rivers themselves are wrong, seen beside the gauges:
+| River | Measured | Model |
+|---|---|---|
+| North Nashua near Leominster (285 km2), Sep 2023 | 156 m3/s at hour 12 | 98 at hour 26, a little further down |
+| Blackstone at Millbury (185 km2), Aug 2021 | 68 at hour 8 | 9 at hour 7 |
+Enough water is made (16.5 mm in the Worcester basin, 13 mm measured in the river), but 11 mm of it is still on the ground after 31 hours, most of it in the valley of the buried Mill Brook.
+Why: the lidar sees the water surface of a river, not its bed, and a street where a river runs in a pipe; our cut was 4 m wide whatever the river; and rivers had the roughness of a meadow.
+
+## Rivers as wide and deep as they are: rules written 21:55Z, before any big river was run with it
+Every brook and river gets the width and depth of a Massachusetts river with that much land above it (terrain.channel): width by Bent and Waite 2013, depth by the line through the 365 crossings of the Massachusetts Stream Crossings Project. The bed lies that deep below the ground just beside the river, unless the lidar already saw it lower. Roughness 0.04 in squares with a brook or river, 0.08 elsewhere, both textbook numbers.
+Seen before this was written: only Gates Brook (Aug 2021 3.36 against 3.17 m3/s in the same hour; Sep 2023 1.49 against 1.04).
+Building: the three runs in experiments/gauges_dev.json. Judged on experiments/gauges_judge.json: 9 other gauges in 6 storms, and the same three in their other storms. Rivers held back by flood-control dams or by Wachusett are left out (Barre Falls, West Hill, Westville, East Brimfield, Birch Hill, Clinton), and so are Lake Quinsigamond and Lake Cochituate.
+Usable: the river rose 1 mm or more. A run where it did not is shown and judged on this: the model must not rise more than 1 mm either.
+Pass marks: (1) highest flow within half to twice the measured one in at least 70 % of usable runs; (2) its hour within 3 hours, or within a fifth of the measured time to peak, in at least 70 %; (3) the middle of model / measured highest flow between 0.75 and 1.33.

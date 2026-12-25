@@ -185,27 +185,44 @@ def outfalls(low, on, dx, brook_m2=.25e6):
     return _follow(to, A, order, brook_m2, out)
 
 
+def channel(km2):
+    """Width and mean depth in m of a Massachusetts river at the top of its banks, from the land above it. Width: Bent and Waite 2013 (USGS SIR 2013-5155), 15.0418 x DA^0.4038 in feet and square miles, as MassDOT quotes it.
+    Depth: the line through the 365 crossings of the Massachusetts Stream Crossings Project held in docs/network/crossings_ma.json (0.03 to 20 km2, all within a third; larger rivers are on the same line, not checked)."""
+    return .3048 * 15.0418 * (km2 / 2.58999) ** .4038, .233 * km2 ** .290
+
+
 @nb.njit(cache=True)
-def _bed(Z, low, at, to, A, order, brook):
-    n = 0; nx = Z.shape[1]
-    for i in order[::-1]:                                    # from the top of the land down
+def _bed(Z, low, at, to, A, order, brook, wide, deep):
+    """Beds from the top of the land down. A bed lies `deep` below its banks (the middle height of the ground just beside it) if the lidar did not already see it that low, never rises on its way down, and is `wide` across."""
+    n = 0; ny, nx = Z.shape; Z0 = Z.copy() if deep.max() > 0 else Z; res = 2.
+    for i in order:
+        if A[i] < brook or deep[i] <= 0: continue
+        r, c = at[i] // nx, at[i] % nx; w = wide[i] / 2; m = int((w + 12) / res) + 1; q = []
+        for y in range(max(r - m, 0), min(r + m + 1, ny)):
+            for x in range(max(c - m, 0), min(c + m + 1, nx)):
+                d = np.hypot(y - r, x - c) * res
+                if w < d <= w + 12 and Z0[y, x] == Z0[y, x]: q.append(Z0[y, x])
+        if len(q) > 8: low[i] = min(low[i], np.median(np.array(q)) - deep[i])
+    for i in order[::-1]:
         j = to[i]
         if A[i] < brook or j < 0: continue
-        r, c = at[i] // nx, at[i] % nx; g, h = at[j] // nx, at[j] % nx; m = 2 * max(abs(g - r), abs(h - c)) + 1; cut = False
-        for q in range(m):
-            t = q / max(m - 1, 1); y0, x0 = int(round(r + (g - r) * t)), int(round(c + (h - c) * t))
-            for y in range(y0, min(y0 + 2, Z.shape[0])):
-                for x in range(x0, min(x0 + 2, nx)):
-                    if Z[y, x] > low[i]: cut |= Z[y, x] > low[i] + .1; Z[y, x] = low[i]
+        r, c = at[i] // nx, at[i] % nx; g, h = at[j] // nx, at[j] % nx; m = max(abs(g - r), abs(h - c)) + 1; cut = False; e = max(wide[i] / 2 / res, 1.); k = int(e)
+        for q in range(2 * m - 1):
+            t = q / max(2 * m - 2, 1); y0, x0 = r + (g - r) * t, c + (h - c) * t
+            for y in range(max(int(y0) - k, 0), min(int(y0) + k + 2, ny)):
+                for x in range(max(int(x0) - k, 0), min(int(x0) + k + 2, nx)):
+                    if (y - y0) ** 2 + (x - x0) ** 2 <= e * e and Z[y, x] > low[i]: cut |= Z[y, x] > low[i] + .1; Z[y, x] = low[i]
         low[j] = min(low[j], low[i]); n += cut
     return n
 
 
-def brook_beds(Z, k=10, res=2, brook_m2=.25e6):
-    """A brook never ends in a hole: where brook_m2 of land or more drains through, the bed is cut so that it never rises on its way down. Squares of k x k. -> ground, places cut"""
+def brook_beds(Z, k=10, res=2, brook_m2=.25e6, dig=False, comes_in=()):
+    """A brook never ends in a hole: where brook_m2 of land or more drains through, the bed is cut so that it never rises on its way down. Squares of k x k.
+    dig: the bed also gets the width and depth of a river of its size (channel). comes_in: [(square row, column, m2 of land above)] of the rivers that enter here. -> ground, places cut, True where a brook runs"""
     Z = np.array(Z, 'f4'); ny, nx = Z.shape[0] // k, Z.shape[1] // k; B = np.where(np.isfinite(Z[:ny * k, :nx * k]), Z[:ny * k, :nx * k], np.inf).reshape(ny, k, nx, k).transpose(0, 2, 1, 3).reshape(ny, nx, k * k)
-    a = B.argmin(2); low = np.take_along_axis(B, a[..., None], 2)[..., 0]; r, c = np.indices((ny, nx)); at = (r * k + a // k) * Z.shape[1] + c * k + a % k; low = np.where(np.isfinite(low), low, np.nan)
-    to, A, order = _downhill(low.astype('f4'), np.isfinite(B).sum(2) * float(res * res)); n = _bed(Z, low.astype('f4').ravel(), at.ravel(), to, A, order, brook_m2); return Z, n
+    a = B.argmin(2); low = np.take_along_axis(B, a[..., None], 2)[..., 0]; r, c = np.indices((ny, nx)); at = (r * k + a // k) * Z.shape[1] + c * k + a % k; low = np.where(np.isfinite(low), low, np.nan); land = np.isfinite(B).sum(2) * float(res * res)
+    for y, x, m2 in comes_in: land[y, x] += m2
+    to, A, order = _downhill(low.astype('f4'), land); w, d = channel(A / 1e6) if dig else (np.zeros(A.size), np.zeros(A.size)); n = _bed(Z, low.astype('f4').ravel(), at.ravel(), to, A, order, brook_m2, w, d); return Z, n, (A >= brook_m2).reshape(ny, nx) & np.isfinite(low)
 
 
 @nb.njit(cache=True)
