@@ -254,11 +254,13 @@ def watch_clause(out, sentinel):
     if not (str(out.get('headline', '')).startswith('No road closures expected') or out.get('storm_tail')): return ''
     try:
         v0, v1 = (pd.Timestamp(t) for t in out['valid'])
-        al = [a for a in ((sentinel.get('sources') or {}).get('nws') or {}).get('alerts') or []
+        nws = (sentinel.get('sources') or {}).get('nws') or {}
+        al = [a for a in (nws.get('alerts') or []) + (nws.get('ahead') or [])      # RIVER_AHEAD1: warnings sent ahead of their onset too
               if a.get('event') in ('Flood Watch', 'Flash Flood Watch', 'Flood Warning', 'Flash Flood Warning') and a.get('start') and a.get('end')]
         al = [a for a in al if pd.Timestamp(a['end']) > v0]
         if not al: return ''
         a = min(al, key=lambda a: pd.Timestamp(a['start'])); t0, t1 = pd.Timestamp(a['start']), pd.Timestamp(a['end'])
+        if '.FL.W.' in str(a.get('vtec') or ''): a = dict(a, event='river Flood Warning' + (f" ({', '.join(a['towns'][:3])})" if a.get('towns') else ''))
         loc = lambda t: t.tz_convert('America/New_York').strftime('%a %-I %p').replace(' 0', ' ')
         if t0 >= v1: return f"; an NWS {a['event']} starts {loc(t0)}, after the end of this forecast ({loc(v1)})"
         if t1 > v1: return f"; an NWS {a['event']} runs {loc(t0)} to {loc(t1)}, past the end of this forecast ({loc(v1)})"
@@ -541,6 +543,10 @@ def selftest():
     assert onset_frame([0, 0.6, 0.6, 2], 0.5) == 4 and onset_frame([], 0.5) == 0 and onset_frame([None, None], 0.5) == 0
     assert onset_frame([0.1] * 8, None, [0, 1, 2, 3, 4, 5, 6, 7, 8]) == 8 and onset_frame([0.1] * 8, 0.5) == 16 and onset_frame([0.1] * 8, None) == 10 ** 6
     assert not rises([0, 40, 35], onset_frame([0.0, 0.1, 0.1], None, [0, 1, 2])) and rises([0, 40, 35], onset_frame([2.0, 0, 0], None, [0, 1, 2]))
+    sn = dict(sources=dict(nws=dict(alerts=[], ahead=[dict(event='Flood Warning', start='2026-12-27T00:00Z', end='2026-12-27T06:00Z', towns=['Maynard'],
+                                                            vtec='/O.EXT.KBOX.FL.W.0031.261227T0000Z-261227T0600Z/')])))
+    wc = watch_clause(dict(headline='No road closures expected in District 3 in the next 48 h', valid=['2026-12-25T12:00Z', '2026-12-27T12:00Z']), sn)
+    assert 'river Flood Warning (Maynard)' in wc and 'Sat 7 PM' in wc, wc
     q = dict(state='quiet', issued='2026-12-25T12:00Z', horizon_h=48, headline='No road closures expected in District 3 in the next 48 h')
     h, i = storm_tail_clause(q, dict(issued='2026-12-25T06:00Z', likely_closed=11, possible=78))
     assert h.startswith('Little new rain expected') and '11 road segments likely closed and 78 more possible' in h and i['prev_likely'] == 11, h
