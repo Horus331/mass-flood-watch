@@ -38,9 +38,10 @@ def test_no_rain_no_water():
 
 
 def test_a_pipe_moves_water_and_loses_none():
-    z = np.full((55, 55), 5.) + .02 * np.abs(np.arange(55) - 27) + .02 * np.abs(np.arange(55) - 27)[:, None]; z[:, 30:] += 3; g = water.prepare(z); rain = np.zeros((2, 11, 11)); rain[0] = 40
+    z = np.full((55, 55), 5.) + .02 * np.abs(np.arange(55) - 27) + .02 * np.abs(np.arange(55) - 27)[:, None]; z[:, 30:33] += 3; z[:, 33:] -= 3; g = water.prepare(z); rain = np.zeros((2, 11, 11)); rain[0] = 40
     a = water.run(g, rain, 2, open_edge=False); b = water.run(g, rain, 2, pipes=[[5, 5, 5, 9]], pipe_m3s=[.05], open_edge=False)
     assert 100 < b['carried'][0] <= .05 * 7200 + 1 and b['top'][5, 5] < a['top'][5, 5] and abs(b['balance']) < 1e-6
+    c = water.run(g, rain, 2, pipes=[[5, 9, 5, 5]], pipe_m3s=[.05], open_edge=False); assert c['carried'][0] == 0      # not towards water that stands higher
 
 
 def test_pipes_come_out_at_the_brook():
@@ -65,3 +66,21 @@ def test_bridges_are_put_back_and_underpasses_stay():
     x = np.arange(0, 300, 2.); flat = np.full(len(x), 50.); b = flat.copy(); b[70:78] -= 3; assert abs(terrain.deck(b) - 50).max() < .01          # a 16 m gap 3 m deep
     u = 50 - np.maximum(4 - .08 * np.abs(x - 150), 0); assert abs(terrain.deck(u) - u).max() < .01                                             # an underpass with 8 % ramps
     s = 50 - .3 * np.exp(-((x - 150) / 12) ** 2); assert abs(terrain.deck(s) - s).max() < .01                                                   # a 30 cm street sag
+
+
+def test_bends_in_a_brook_do_not_hold_water_back():
+    """The same 1 m3/s down a 4 m wide bed with a turn at every second square runs as deep as down a straight one, whatever the time step."""
+    ny, nx, k = 24, 40, 5; deep = []
+    for bends in (False, True):
+        r, c, path = 8, 1, [(8, 1)]
+        while c < nx - 1:
+            if bends and len(path) % 4 == 2: r += 1 if (len(path) // 4) % 2 else -1
+            else: c += 1
+            path.append((r, c))
+        z = np.full((ny * k, nx * k), 60.)
+        for i, (r, c) in enumerate(path):
+            for r2, c2 in path[max(i - 1, 0):i + 1]: z[min(r, r2) * k + 2:max(r, r2) * k + 4, min(c, c2) * k + 2:max(c, c2) * k + 4] = np.minimum(z[min(r, r2) * k + 2:max(r, r2) * k + 4, min(c, c2) * k + 2:max(c, c2) * k + 4], 50 - .02 * i)
+        g = water.prepare(z, rough=.04); rain = np.zeros((1, ny, nx)); rain[0, 8, 1] = 3.6e6 / 100
+        for fast in (3., 99.):
+            o = water.run(g, rain, 2, fast=fast); at = path[len(path) // 2 - 4:len(path) // 2 + 4]; deep.append(np.mean([water.level(o['left'][p], g['s'][p], 25)[0] - g['s'][p][0] for p in at]))
+    print(deep); assert max(deep) / min(deep) < 1.15, deep

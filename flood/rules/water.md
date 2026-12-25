@@ -20,3 +20,6 @@ Rule before use in the full run: Gates Brook, Sep 2023 and Sep 2015, cap 3: peak
 Result, 16:24Z: Sep 2023 highest outflow 1.09 against 0.99 m3/s (+9.8 %), Sep 2015 1.77 against 1.61 (+9.4 %), same hours, same volume within 1.5 %. Just inside the mark. (With the river's line taken off, Sep 2015 is +10.3 %; the gauge says 1.50, between the two.) Cap 3 is used from now on in the full runs; the stream checks go on without it.
 
 18:25Z, 25 Dec: the time loop is now in C (flood/water.c), because numba is missing on Turing and the big basins took over an hour. Same equations. Checked against the numba version before the swap: on a real basin (010700040204, 47 km2, the 8 hours around the worst hour of September 2023) the highest water differs by 1 mm at most over 117,305 squares and the outflow is the same to 3 decimals; the made-up cases all still pass. 59 s became 19 s on the same machine.
+
+## Bends, 23:15Z
+A fault in our engine: smoothing the flow along its own direction held water back wherever a brook turns. Mended, with a test (rules/rivers.md, "Water held back at bends"). The same 1.2 km of Leominster against LISFLOOD-FP at 2 m, 10 m squares, no cap, found / false: over 10 cm 0.82 / 0.08 (was 0.84 / 0.09), over 30 cm 0.91 / 0.14 (was 0.91 / 0.16). Open streets were hardly touched.

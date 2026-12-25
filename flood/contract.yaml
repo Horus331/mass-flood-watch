@@ -5,6 +5,7 @@ ground_m:       {units: m above NAVD88 with culverts and brook beds open, on: 2 
 box:            {units: 'x and y of the south-west corner, width and height in m (UTM 19N)'}
 road_points:    {units: 'road number, x, y every 2 m along each road'}
 brooks:         {units: true where a brook or river runs, on: [y, x]}
+built:          {units: true where more than 30 per cent within 250 m is paved, on: [y, x]}
 sags:           {units: 'from and to square of every street sag drain'}
 grid:           {units: 'squares for the water step, with the 2 m heights kept inside (water.prepare)'}
 joined_share:   {units: share of the square that is paving joined to pipes, on: [square], range: [0, 1]}
@@ -15,6 +16,7 @@ rain_mm:        {units: mm in the storm, mean over the basin, range: [0, 1000]}
 paved_mm:       {units: mm each hour that paving sheds, on: [hour, square], range: [0, 300]}
 soil_mm:        {units: mm each hour that soil sheds, on: [hour, square], range: [0, 300]}
 water_in_mm:    {units: mm each hour put on each square, on: [hour, y, x], range: [0, 1000000]}
+street_pipes:   {units: 'from and to square, and m3/s each hour, of the room street pipes have left for water standing on the paving'}
 inflow:         {units: '[(y, x, m3/s hour by hour)] for each river that comes in'}
 closed_edge:    {units: true where the edge of the basin touches a basin above it, on: [y, x]}
 outflow:        {units: 'where most water leaves (x, y) and all that leaves, m3/s hour by hour'}

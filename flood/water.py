@@ -45,18 +45,18 @@ def _engine():
 
 
 def run(grid, rain, hours, *, sink=None, pipes=None, pipe_m3s=None, start=None, cfl=.45, open_edge=True, fast=99.):
-    """rain [hour, y, x] mm/h. sink [y, x]: most a drain can take, mm/h. pipes: [[from y, from x, to y, to x], ...] with the most each can carry, m3/s. Nothing may travel faster than `fast` m/s.
+    """rain [hour, y, x] mm/h. sink [y, x]: most a drain can take, mm/h. pipes: [[from y, from x, to y, to x], ...] with the most each can carry, m3/s, one number or one for every hour [hour, pipe]; they stop while the water at their end stands higher. Nothing may travel faster than `fast` m/s.
     -> dict: top (highest water level in every square, m), left (m of water at the end), taken (m by sinks), out_m3s (what all sinks took, hour by hour), carried (m3 by each pipe), balance (error as a share of the water)."""
     s = grid['s']; ny, nx, n = s.shape; k = grid['k']; a = grid['dx'] ** 2; land = s[..., 0] < 9000; base = s[..., 0].astype(float)
     r = np.where(land[..., None], np.minimum(s - s[..., :1], 9999), 0).astype('f4'); c = np.cumsum(r, 2, dtype=float).astype('f4')      # heights above the lowest one: 4 bytes are enough then
     def crest(z):
         o = np.zeros((ny, nx, k), 'f4'); b = np.full((ny, nx), 9999.); y, x = z.shape[:2]; b[:y, :x] = z[..., 0]; o[:y, :x] = z - z[..., :1]; return b, o
     bx, zx = crest(grid['zx']); by, zy = crest(grid['zy']); V = np.zeros((ny, nx)) if start is None else np.array(start, float); V0 = V.sum(); top = np.where(land, base, -9999.); taken = np.zeros((ny, nx))
-    rain = np.ascontiguousarray(rain, 'f4'); sink = np.zeros((ny, nx), 'f4') if sink is None else np.ascontiguousarray(sink, 'f4'); P = np.asarray(pipes if pipes is not None else [], np.int64).reshape(-1, 4); cap = np.asarray(pipe_m3s if len(P) else [], float).reshape(-1); carried = np.zeros(len(P)); by_hour = np.zeros(max(int(np.ceil(hours)), len(rain), 1))
+    rain = np.ascontiguousarray(rain, 'f4'); sink = np.zeros((ny, nx), 'f4') if sink is None else np.ascontiguousarray(sink, 'f4'); P = np.asarray(pipes if pipes is not None else [], np.int64).reshape(-1, 4); cap = np.ascontiguousarray(np.asarray(pipe_m3s if len(P) else [], float).reshape(-1, max(len(P), 1))); carried = np.zeros(len(P)); by_hour = np.zeros(max(int(np.ceil(hours)), len(rain), 1))
     first = np.where(land.any(1), land.argmax(1), nx).astype('i4'); last = np.where(land.any(1), nx - 1 - land[:, ::-1].argmax(1), -1).astype('i4'); gone = ctypes.c_double(); rough = np.ascontiguousarray(grid['rough'], 'f4')
     if land.any():
         A = lambda q: q.ctypes.data_as(ctypes.c_void_p); I, D = ctypes.c_long, ctypes.c_double
-        steps = _engine().run(I(ny), I(nx), I(n), I(k), *map(A, (r, c, base, bx, by, zx, zy, rough, first, last, V, top, taken)), I(len(rain)), A(rain), A(sink), I(len(P)), A(P), A(cap), A(carried), D(hours), D(grid['res']), D(cfl), D(fast), I(int(open_edge)), A(by_hour), ctypes.byref(gone))
+        steps = _engine().run(I(ny), I(nx), I(n), I(k), *map(A, (r, c, base, bx, by, zx, zy, rough, first, last, V, top, taken)), I(len(rain)), A(rain), A(sink), I(len(P)), A(np.ascontiguousarray(P[:, 0] * nx + P[:, 1])), A(np.ascontiguousarray(P[:, 2] * nx + P[:, 3])), I(len(cap)), A(cap), A(carried), D(hours), D(grid['res']), D(cfl), D(fast), I(int(open_edge)), A(by_hour), ctypes.byref(gone))
     else: steps = 0
     h = np.minimum(np.maximum(hours - np.arange(len(rain)), 0), 1.); h[-1] += max(hours - len(rain), 0); fell = float((rain * h[:, None, None]).sum(0)[land].sum()) * a / 1e3 + V0 * a
     return dict(top=top, left=V, taken=taken, out_m3s=by_hour / 3600, carried=carried, gone=gone.value, steps=steps, fell=fell, balance=(fell - V.sum() * a - taken.sum() * a - gone.value) / max(fell, 1e-9))

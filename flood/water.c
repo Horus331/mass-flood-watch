@@ -24,6 +24,10 @@ static inline double level(double v, F s, F c, int n, Slice *q, double *wet) {
     *wet = (q->i + 1.) / n; return (need + q->c) / (q->i + 1);
 }
 
+/* The old flow, smoothed a little along its own direction against ripples (de Almeida et al. 2012), but only on open ground, where both neighbours carry a like flow. At a bend in a brook the
+   neighbours carry none, and smoothing there would hold the water back at every step, more so the shorter the step (rules/water.md, "Bends"). */
+static inline double smooth(double q, double a, double b) { double s = q * q, u = a * q, v = b * q; return u > .1 * s && v > .1 * s ? SM * q + (1 - SM) * .5 * (a + b) : q; }
+
 /* cube root good to 1 part in 100 000, in a form the compiler can do eight at a time */
 static inline float third(float h) { union { float f; unsigned i; } u = {h}; u.i = 709921077u + u.i / 3; float y = u.f; y = (2 * y + h / (y * y)) * (1.f / 3); y = (2 * y + h / (y * y)) * (1.f / 3); return y; }
 
@@ -51,8 +55,8 @@ static double edges(I n, const double *restrict Q, const double *restrict ea, co
    the lowest crest bx, by.
    from, to [ny]: first and last land square of a row. by_hour: m3 taken by the sinks up to the end of each hour. -> steps */
 I run(I ny, I nx, I n, I k, F s, F c, const double *restrict base, const double *restrict bx, const double *restrict by, F zx, F zy, F rough, const int *from, const int *to, double *restrict V, double *restrict top, double *restrict taken,
-      I hours_rain, F rain, F sink, I np, const I *pipes, const double *cap, double *carried, double hours, double res, double cfl, double fast, I open_edge, double *by_hour, double *gone) {
-    I N = ny * nx, steps = 0; double dx = k * res, area = dx * dx, t = 0, T = hours * 3600, out = 0, m = .45;
+      I hours_rain, F rain, F sink, I np, const I *pa, const I *pb, I cap_hours, const double *cap, double *carried, double hours, double res, double cfl, double fast, I open_edge, double *by_hour, double *gone) {
+    I N = ny * nx, steps = 0; double dx = k * res, area = dx * dx, t = 0, T = hours * 3600, out = 0, m = .45, wait = 0;
     double *Qx = calloc(N, 8), *Qy = calloc(N, 8), *Ox = calloc(N, 8), *Oy = calloc(N, 8), *E = calloc(N, 8), *W = calloc(N, 8), *S = malloc(N * 8); Slice *at = calloc(N, sizeof(Slice));
 #pragma omp parallel for schedule(dynamic, 8)
     for (I y = 0; y < ny; y++) for (I x = 0; x < nx; x++) { I i = y * nx + x; S[i] = 1; E[i] = base[i]; W[i] = 1. / n; at[i].up = -1; if (base[i] < 9000) E[i] += level(V[i], s + i * n, c + i * n, n, at + i, W + i); }
@@ -68,10 +72,10 @@ I run(I ny, I nx, I n, I k, F s, F c, const double *restrict base, const double 
             for (I y = 0; y < ny; y++) {
                 I a = from[y] - 1 > 0 ? from[y] - 1 : 0, e = to[y] + 1, i = y * nx, nb = e - a; if (nb <= 0) continue;
                 I ex = e < nx - 1 ? e : nx - 1;
-                for (I x = a; x < ex; x++) B[x] = SM * Ox[i + x] + (1 - SM) * .5 * (Ox[x ? i + x - 1 : i] + Ox[x < nx - 2 ? i + x + 1 : i + x]);
+                for (I x = a; x < ex; x++) B[x] = smooth(Ox[i + x], Ox[x ? i + x - 1 : i], Ox[x < nx - 2 ? i + x + 1 : i + x]);
                 if (ex > a) mm = hi(mm, edges(ex - a, B + a, E + i + a, E + i + a + 1, bx + i + a, zx + (i + a) * k, rough + i + a, rough + i + a + 1, W + i + a, W + i + a + 1, Qx + i + a, f1, f2, f3, k, res, dx, dt, fast));
                 if (y == ny - 1) continue;
-                I u = y ? nx : 0, d = y < ny - 2 ? nx : 0; for (I x = a; x < e; x++) B[x] = SM * Oy[i + x] + (1 - SM) * .5 * (Oy[i + x - u] + Oy[i + x + d]);
+                I u = y ? nx : 0, d = y < ny - 2 ? nx : 0; for (I x = a; x < e; x++) B[x] = smooth(Oy[i + x], Oy[i + x - u], Oy[i + x + d]);
                 mm = hi(mm, edges(nb, B + a, E + i + a, E + i + a + nx, by + i + a, zy + (i + a) * k, rough + i + a, rough + i + a + nx, W + i + a, W + i + a + nx, Qy + i + a, f1, f2, f3, k, res, dx, dt, fast));
             }
 #pragma omp for schedule(dynamic, 8)
@@ -89,9 +93,14 @@ I run(I ny, I nx, I n, I k, F s, F c, const double *restrict base, const double 
                 V[i] = v; E[i] = base[i] + level(v, s + i * n, c + i * n, n, at + i, W + i); if (E[i] > top[i] && v > 1e-5) top[i] = E[i];
             }
         }
-        for (I p = 0; p < np; p++) {      /* street drains: water goes in at one square and comes out at another */
-            I a = pipes[4 * p] * nx + pipes[4 * p + 1], b = pipes[4 * p + 2] * nx + pipes[4 * p + 3]; double u = lo(V[a], cap[p] * dt / area);
-            if (u > 0) { V[a] -= u; V[b] += u; carried[p] += u * area; E[a] = base[a] + level(V[a], s + a * n, c + a * n, n, at + a, W + a); E[b] = base[b] + level(V[b], s + b * n, c + b * n, n, at + b, W + b); }
+        wait += dt;
+        if (np && (wait >= 20 || t + dt >= T || (I)((t + dt) / 3600) > hr)) {      /* pipes, every 20 s: water goes in at one square and comes out at another, while the water there stands lower */
+            const double *cp = cap + (cap_hours > 1 ? (hr < cap_hours ? hr : cap_hours - 1) * np : 0);
+            for (I p = 0; p < np; p++) {
+                I a = pa[p], b = pb[p]; if (V[a] <= 1e-5 || cp[p] <= 0 || E[a] <= E[b]) continue;
+                double u = lo(V[a], cp[p] * wait / area); V[a] -= u; V[b] += u; carried[p] += u * area; E[a] = base[a] + level(V[a], s + a * n, c + a * n, n, at + a, W + a); E[b] = base[b] + level(V[b], s + b * n, c + b * n, n, at + b, W + b);
+            }
+            wait = 0;
         }
         m = mm; out += went; t += dt; by_hour[hr] += sunk;
     }
