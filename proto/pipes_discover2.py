@@ -92,12 +92,15 @@ for r, s in lists.items():
         if KEEP.search(u.split('/services/')[-1]) or any(t.replace(' ', '').lower() in u.lower() for t in TOWNS): svc.setdefault(u, 'listed on server')
 done = {s['service'] for s in first['services']}
 print('roots', len(roots), 'services', len(svc), round(time.time() - T0), flush=True)
+def safe(u):
+    try: return layers(u)
+    except Exception as e: closed.append([u, 'error', repr(e)[:80]]); return None
 def layers(u):
-    if u in done or time.time() - T0 > 2700 or 'arcgisonline' in u: return None
+    if u in done or time.time() - T0 > 1200 or 'arcgisonline' in u: return None
     d = get(u); out = []
     if not d: return None
     for l in d.get('layers', []):
-        nm = l.get('name', '')
+        nm = l.get('name') or ''
         if l.get('subLayerIds') or NOT.search(nm) or not (KEEP.search(nm) or KEEP.search(u.split('/services/')[-1])): continue
         m = get(f"{u}/{l['id']}")
         if not m or m.get('geometryType') not in ('esriGeometryPolyline', 'esriGeometryPoint'): continue
@@ -106,7 +109,7 @@ def layers(u):
         x = get(f"{u}/{l['id']}/query", where='1=1', returnExtentOnly='true', outSR=4326, geometry=BOX, geometryType='esriGeometryEnvelope', inSR=4326)
         out.append({'id': l['id'], 'name': nm, 'geom': m['geometryType'][12:], 'count': c['count'], 'extent': (x or {}).get('extent'), 'fields': [f['name'] for f in m.get('fields') or []][:50], 'copyright': m.get('copyrightText', '')})
     return {'service': u, 'title': svc[u], 'layers': out} if out else None
-with ThreadPoolExecutor(12) as ex: res = [r for r in ex.map(layers, sorted(svc)) if r]
+with ThreadPoolExecutor(12) as ex: res = [r for r in ex.map(safe, sorted(svc)) if r]
 files = [dict(v, id=k) for k, v in items.items() if v['type'] in ('File Geodatabase', 'Shapefile', 'Layer Package', 'PDF', 'CSV', 'Vector Tile Service')]
 json.dump({'made_utc': time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime()), 'orgs': orgs, 'services': res, 'files': files, 'servers': {r: len(s) for r, s in lists.items()}, 'server_lists': {r: s for r, s in lists.items() if len(s) < 400}, 'closed': closed[:800]}, open(OUT, 'w'), indent=0)
 print('drain services', len(res), 'files', len(files), 'closed', len(closed), round(time.time() - T0))

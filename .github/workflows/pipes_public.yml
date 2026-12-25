@@ -3,7 +3,7 @@ name: Public town storm-drain layers (District 3 pipe audit, 14 Dec 2026)
 on:
   workflow_dispatch:
     inputs:
-      mode: {description: 'fetch | discover | servers | meta | deep | pdf | pdfgeo | pdfmore | atlas | look | massdot', required: false, default: 'fetch'}
+      mode: {description: 'fetch | discover | servers | meta | deep | pdf | pdfgeo | pdfmore | atlas | uxbridge | look | massdot', required: false, default: 'fetch'}
 permissions:
   contents: write
 jobs:
@@ -28,6 +28,8 @@ jobs:
         run: pip install -q pymupdf && python -u proto/pipes_pdf_dump.py docs/proto/drains/pdf_maps more
       - if: inputs.mode == 'atlas'
         run: pip install -q pymupdf && python -u proto/pipes_pdf_dump.py docs/proto/drains/pdf_maps atlas
+      - if: inputs.mode == 'uxbridge'
+        run: pip install -q pymupdf scipy scikit-image pillow && python -u proto/pipes_uxbridge.py read docs/proto/drains/pdf_maps/uxbridge_atlas.json
       - if: inputs.mode == 'look'
         run: pip install -q pymupdf pillow && python -u proto/pipes_pdf_look.py docs/proto/drains/pdf_maps uxbridge
       - if: inputs.mode == 'massdot'
