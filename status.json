@@ -79581,13 +79581,13 @@
    "slurm": {
     "state": "RUNNING",
     "tasks": 7,
-    "done": 4,
+    "done": 6,
     "failed": 0,
-    "elapsed": "00:29:51"
+    "elapsed": "00:31:09"
    }
   },
   "rb_env1": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2843676",
    "kind": "rebuild",
    "env": {
@@ -79600,9 +79600,17 @@
    },
    "after": [],
    "at": "2026-12-25T15:31:20Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:01:18"
+   },
+   "finished": "2026-12-25T16:01:18Z"
   }
  },
- "updated": "2026-12-25T15:31:20Z",
+ "updated": "2026-12-25T16:01:19Z",
  "paused": false
 }
