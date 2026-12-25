@@ -4,6 +4,11 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 
 ## 2026-12-25
 
+- 16:52Z Site text (display only). The District shadow line no longer says it "flags about 3 times too many roads": that was one
+  past storm against a radar-rain run. It now says the run is not yet scored against reports, flags 20-60 % more than the box forecast
+  inside the same boxes (24 Dec, preliminary), and about 3x a radar-rain run in the Sep 2023 hindcast. WEBGL_MSG1: with WebGL off, a
+  quiet forecast showed "Unavailable" because the map threw before the card was filled; the map is now built inside its own try, with
+  a short note in its place.
 - 15:49Z SENTINEL_PUSH2 (live fault, fixed; corrects the 13:07Z entry): my 13:07Z storm-watch change started each push try with a bare
   `git rebase --abort`, which fails when no rebase is open, and GitHub runs the step with bash -e, so every Sentinel run from 13:58Z stopped
   before pushing. docs/site/data/status.json (NWS alerts, storm state) stayed at its 12:58Z version until this fix. The loop now uses the
