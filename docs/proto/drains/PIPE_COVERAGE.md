@@ -1,5 +1,33 @@
 # How much of District 3 has mapped storm drains (first count 14 Dec 2026, updated 25 Dec 2026)
 
+## 25 Dec 2026, fourth update: second, deeper search (this is the newest; where it differs from the parts below, use this one)
+**Near a mapped pipe: 50 % of road length (22 % on the morning of 25 Dec). Near a catch basin: 59 % (21 %). Towns at least half mapped: 41 of 101.**
+Of the 77 District 3 towns, 22 have a full GIS pipe map and 13 more have a whole-town pipe map read from a public plan, without sizes (Uxbridge has some).
+42 have no whole-town pipe map.
+
+New layers:
+- **MassDOT Stormwater Asset Database** (`massdot_roads/`, public domain): drains on state roads. 15,502 pipes among 18,582 conveyances, about 90 % with a
+  size; 51,165 inlets; 46,263 manholes (keep `Utility` = Drainage); 8,850 outfalls. Coverage of state roads is not complete.
+- **Grafton** (4,140 pipes, size on 78 %, no inverts) and **Maynard** (1,839 pipes, size on 94 %): found inside the towns' public web maps.
+- **Devens** (3,571 lines; parts of Ayer, Harvard and Shirley). Lines marked abandoned, removed or proposed are left out of the coverage.
+- **Uxbridge** (`proto/pipes_uxbridge.py`): the town's 2018 drain atlas, 102 sheets at about 1 in = 262 ft. 2,705 pipe pieces, 40 km, 275 with size and
+  material (`diam_in`, `material`), 1,591 catch basins with the town's numbers (the town counted 1,673), 272 manholes.
+- **Pipes and basins from plans**: Natick, Franklin, Milford, Hopkinton, Westminster (part), Oxford (12 sheets), Medway (35 sheets, two memos).
+- **Read by colour from map pictures** (`proto/pipes_pdf_raster.py`): Upton and Rutland (pipes, basins), Holliston (basins). Symbols that hide each other are
+  counted once, so basin counts are low (Holliston 705 of about 2,390 reported).
+- Leicester's basins now come from a 2022 report in place of the older sheet.
+
+Checks:
+- Two independent Oxford maps (2008, placed by roads; 2024, placed by stored corners) put the same basins 2.3 m apart (median).
+- `proto/pipes_check_massdot.py` compares basins with MassDOT's own inlets: 41 to 95 % within 5 m in 17 of 21 towns, 1 to 3 % by chance.
+  **Weak: Hopkinton 33 %, Holliston 23 %, Westminster 16 %, Upton 4 %.** Harvard was off by a constant 17 m and was moved by it.
+- Uxbridge basins lie 2.2 m (median) from the MassDOT inlets they match.
+
+Looked at and not used: Sudbury's public viewer shows every drain with flow direction but is "all rights reserved" and view only; Oxford's open copies of
+unnamed origin (the town's own published plan is used instead); the Charles River Flood Model's trunk drains (no licence given); Shrewsbury's site
+refuses automated readers; reports of Wayland, Auburn, Southbridge and Groton hold no drain map; Northbridge's 2018 sheet and Sterling's 2003 sheet
+are grey scans.
+
 ## 25 Dec 2026, third update: open GIS layers found by searching every public map server
 `proto/pipes_discover.py` listed all public ArcGIS services over District 3 (`PIPE_DISCOVERY.json`, `PIPE_DISCOVERY_SERVERS.json`); publisher and terms of
 each are in `PIPE_SOURCES.json`. No terms forbid use. Staff names and free-text notes were not kept.
@@ -66,7 +94,7 @@ Bar for wiring pipes into the model (set before any pipe test): 50 % of District
 | may2018_shrewsbury | 2631 | 71% | 72% |
 | sep2018_fitchburg | 1106 | 51% | 53% |
 | sep2018b_gardner | 801 | 35% | 44% |
-| sep2018m_milford | 1679 | 61% | 72% |
+| sep2018m_milford | 1679 | 61% | 71% |
 | sep2018w_shrewsbury | 2012 | 66% | 73% |
 | sep2019_northbridge | 1571 | 57% | 67% |
 | sep2021_worcester | 2179 | 67% | 70% |
@@ -155,7 +183,7 @@ Bar for wiring pipes into the model (set before any pipe test): 50 % of District
 | Townsend | 188 | 2% | 23% |
 | Tyngsborough | 85 | 2% | 34% |
 | Upton | 162 | 46% | 59% |
-| Uxbridge | 304 | 58% | 67% |
+| Uxbridge | 304 | 59% | 67% |
 | Walpole | 29 | 6% | 20% |
 | Warren | 14 | 0% | 7% |
 | Wayland | 204 | 5% | 31% |
