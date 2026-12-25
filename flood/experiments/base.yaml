@@ -1,0 +1,12 @@
+# The first whole version. To try something, copy one of the small files beside this one and change one line. Nothing else.
+pieces:
+  shape: lidar                    # 2 m ground of the basin
+  openings: culverts_and_beds     # let water through roads, as culverts do
+  grid: fine_inside               # 20 m squares that keep the 2 m shape
+  surface: paving_and_soil        # what the rain lands on
+  drains: town_pipes              # how much street pipes can take
+  runoff: store                   # rain that does not soak in
+  pipes: to_brook                 # what pipes carry off, what stays on the street
+  water: moving                   # water runs downhill, hour by hour
+  roads: deepest                  # deepest water on every road
+  rank: depth                     # roads in order

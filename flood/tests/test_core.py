@@ -7,16 +7,16 @@ from flood import core
 
 def test_core():
     calls = []
-    @core.piece('rain.toy', gives=['rain_mmh'])
-    def rain(tray, mm=10): calls.append('rain'); return {'rain_mmh': np.full((2, 2, 2), float(mm))}
-    @core.piece('ground.toy', needs=['rain_mmh'], gives=['runoff_mmh'])
-    def ground(tray, keep=.5): calls.append('ground'); return {'runoff_mmh': tray['rain_mmh'] * keep}
+    @core.piece('rain.toy', needs=['storm'], gives=['paved_mm'])
+    def rain(tray, mm=10): calls.append('rain'); return {'paved_mm': np.full((2, 2, 2), float(mm))}
+    @core.piece('ground.toy', needs=['paved_mm'], gives=['soil_mm'])
+    def ground(tray, keep=.5): calls.append('ground'); return {'soil_mm': tray['paved_mm'] * keep}
     with tempfile.TemporaryDirectory() as d:
         d = Path(d); (d / 'base.yaml').write_text(yaml.dump(dict(pieces=dict(rain="toy", ground="toy")), sort_keys=False))
         (d / 'wet.yaml').write_text(yaml.dump(dict(base='base', change=dict(ground=dict(use='toy', keep=.9)))))
-        a = core.run(core.settings(d / 'base.yaml'), 's1', d / 'c'); assert a['runoff_mmh'].max() == 5 and calls == ['rain', 'ground']
+        a = core.run(core.settings(d / 'base.yaml'), 's1', d / 'c'); assert a['soil_mm'].max() == 5 and calls == ['rain', 'ground']
         core.run(core.settings(d / 'base.yaml'), 's1', d / 'c'); assert calls == ['rain', 'ground']                          # nothing twice
-        b = core.run(core.settings(d / 'wet.yaml'), 's1', d / 'c'); assert b['runoff_mmh'].max() == 9 and calls == ['rain', 'ground', 'ground']
+        b = core.run(core.settings(d / 'wet.yaml'), 's1', d / 'c'); assert b['soil_mm'].max() == 9 and calls == ['rain', 'ground', 'ground']
         (d / 'bad.yaml').write_text(yaml.dump(dict(base='base', change=dict(ground=dict(use='toy', keep=-1)))))
         try: core.run(core.settings(d / 'bad.yaml'), 's1'); raise AssertionError('negative water passed')
         except ValueError: pass
@@ -24,6 +24,18 @@ def test_core():
         try: core.settings(d / 'two.yaml'); raise AssertionError('two changes passed')
         except ValueError: pass
     for k in ('rain.toy', 'ground.toy'): core.PIECES.pop(k)
+
+
+def test_what_does_not_depend_on_the_storm_is_worked_out_once():
+    calls = []
+    @core.piece('shape.toy', needs=['place'], gives=['ground_m'])
+    def shape(tray): calls.append('shape'); return {'ground_m': np.zeros(3)}
+    @core.piece('rain.toy', needs=['storm', 'ground_m'], gives=['paved_mm'])
+    def rain(tray): calls.append(tray['storm']); return {'paved_mm': tray['ground_m'] + 1}
+    conf = dict(pieces=dict(shape='toy', rain='toy')); keep = {}
+    for s in ('a', 'b', 'a'): core.run(conf, s, keep, place='here')
+    assert calls == ['shape', 'a', 'b', 'a'] and len(keep) == 1
+    for k in ('rain.toy', 'shape.toy'): core.PIECES.pop(k)
 
 
 if __name__ == '__main__': test_core(); print('ok core')

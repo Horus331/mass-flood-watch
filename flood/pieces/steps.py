@@ -1,0 +1,81 @@
+"""The first version of the model, step by step (what and why: rules/flow.md). Each step is one swappable piece; the order is in experiments/base.yaml."""
+import json
+from pathlib import Path
+import numpy as np
+from scipy.ndimage import binary_dilation, uniform_filter
+from .. import places, water
+from ..core import piece
+from . import terrain as T
+
+ROOT = Path(__file__).resolve().parents[2]; LAND = 9000.
+
+
+def _squares(grid): low = grid['s'][..., 0]; on = low < LAND; y, x = np.nonzero(on); return low, on, y * on.shape[1] + x, x, y
+
+
+@piece('shape.lidar', needs=['place'], gives=['street_m', 'ground_m', 'box', 'road_points'])
+def lidar(tray, side=20):
+    """2 m ground of one basin, and points along its roads."""
+    outline, roads = places.place(tray['place']); x0, y0, w, h = T.box(outline, step=side * 5); Z = T.mosaic(x0, y0, w // 2, h // 2); inside = T.inside(outline, x0, y0, w // 2, h // 2, 2); R, P = places.road_points(roads)
+    return dict(street_m=Z, ground_m=np.where(inside, Z, np.nan), box=(x0, y0, w, h), road_points=(R, P))
+
+
+@piece('openings.culverts_and_beds', needs=['street_m', 'ground_m', 'box'], gives=['ground_m', 'sags'])
+def culverts_and_beds(tray, side=20, brook_ha=25):
+    """Mapped crossings, hidden culverts and brook beds are cut open; street sags get a drain."""
+    x0, y0, w, h = tray['box']; Z, _ = T.openings(tray['street_m'].copy(), x0, y0); road = T.roads(x0, y0, w // 2, h // 2); Z, _ = T.hidden_culverts(np.where(np.isfinite(tray['ground_m']), Z, np.nan), road); Z, _ = T.brook_beds(Z, side // 2, brook_m2=brook_ha * 1e4); return dict(ground_m=Z, sags=T.street_drains(Z, road, side // 2)[0])
+
+
+@piece('grid.fine_inside', needs=['ground_m'], gives=['grid'])
+def fine_inside(tray, side=20, rough=.08): return dict(grid=water.prepare(tray['ground_m'], k=side // 2, rough=rough))
+
+
+@piece('surface.paving_and_soil', needs=['grid', 'box'], gives=['joined_share', 'paved_near', 'soil_group'])
+def paving_and_soil(tray):
+    """Paving joined to pipes grows with how built-up the 250 m around are (Sutherland's rule for average basins)."""
+    from pyproj import Transformer
+    _, _, _, x, y = _squares(tray['grid']); D = tray['grid']['dx']; x0, y0 = tray['box'][:2]; L = np.load(ROOT / 'flood/data/land20.npz'); X, Y = Transformer.from_crs(T.CRS, 26986, always_xy=True).transform(x0 + (x + .5) * D, y0 + (y + .5) * D); B = L['box']; c = np.clip(((X - B[0]) // 20).astype(int), 0, L['paved'].shape[1] - 1); r = np.clip(((Y - B[1]) // 20).astype(int), 0, L['paved'].shape[0] - 1)
+    p = L['paved'].astype('f4') / 100; near = np.clip(uniform_filter(p, 25)[r, c] * 100, 0, 100); return dict(joined_share=p[r, c] * np.minimum(1, .1 * np.sqrt(near)), paved_near=near, soil_group=L['group'][r, c])
+
+
+@piece('drains.town_pipes', needs=['paved_near', 'road_points', 'grid', 'box'], gives=['pipe_mmh'])
+def town_pipes(tray, inlets=100.):
+    """The tightest street in the square, from the drains piece; with no street, the middle of streets with as much paving around."""
+    _, on, flat, _, _ = _squares(tray['grid']); D = tray['grid']['dx']; x0, y0 = tray['box'][:2]; d = {}
+    for l in (ROOT / 'flood/data/road_drains.csv').read_text().split('\n')[1:]:
+        if l: a = l.split(','); d[int(a[0])] = float(a[1])
+    R, P = tray['road_points']; r, c = ((P[:, 1] - y0) // D).astype(int), ((P[:, 0] - x0) // D).astype(int); ok = (r >= 0) & (c >= 0) & (r < on.shape[0]) & (c < on.shape[1]); own = np.full(on.size, np.inf); np.minimum.at(own, r[ok] * on.shape[1] + c[ok], np.array([d.get(s, np.inf) for s in R[ok]])); own = own[flat]; near = tray['paved_near']
+    return dict(pipe_mmh=np.minimum(np.where(np.isfinite(own), own, np.where(near < 10, 220, np.where(near <= 30, 148, 88))), inlets))
+
+
+@piece('runoff.store', needs=['storm', 'grid', 'box', 'soil_group'], gives=['rain_mm', 'paved_mm', 'soil_mm'])
+def store(tray, folder='storms'):
+    """Hourly water from paving and from each soil group, worked out before on the 1 km rain grid (prep/storm_runoff.py, rules/ground.md)."""
+    from pyproj import Transformer
+    _, _, _, x, y = _squares(tray['grid']); D = tray['grid']['dx']; x0, y0 = tray['box'][:2]; z = np.load(ROOT / f'flood/data/{folder}/{tray["storm"]}.npz'); lo, la = Transformer.from_crs(T.CRS, 4326, always_xy=True).transform(x0 + (x + .5) * D, y0 + (y + .5) * D); i = np.abs(z['lat'][:, None] - la).argmin(0); j = np.abs(z['lon'][:, None] - lo).argmin(0)
+    return dict(rain_mm=float(z['rain'].sum(0)[i, j].mean() / 100), paved_mm=z['paved'][:, i, j] / 100., soil_mm=z['soil'][:, tray['soil_group'], i, j] / 100.)
+
+
+@piece('pipes.to_brook', needs=['grid', 'paved_mm', 'soil_mm', 'joined_share', 'pipe_mmh'], gives=['water_in_mm'])
+def to_brook(tray, brook_ha=25):
+    """Joined paving drains to where a brook starts, as fast as the pipes allow. Inside an hour rain is uneven (exponential), so p x exp(-C / p) is above the rate C and stays on the street."""
+    low, on, flat, _, _ = _squares(tray['grid']); out = T.outfalls(low, on, tray['grid']['dx'], brook_m2=brook_ha * 1e4)[flat]; p, a = tray['paved_mm'], tray['joined_share']; over = np.where(p > 0, p * np.exp(-tray['pipe_mmh'] / np.maximum(p, 1e-6)), 0); w = np.zeros((len(p), on.size)); w[:, flat] = over * a + tray['soil_mm'] * (1 - a)
+    for h in range(len(p)): np.add.at(w[h], out, (p[h] - over[h]) * a)
+    return dict(water_in_mm=w.reshape(len(p), *on.shape))
+
+
+@piece('water.moving', needs=['grid', 'water_in_mm', 'sags'], gives=['level_m'])
+def moving(tray, sag_drain_m3s=.03):
+    """Shallow water hour by hour (water.py). Water that reaches the rim of the basin leaves it."""
+    _, on, _, _, _ = _squares(tray['grid']); rim = on & binary_dilation(~np.pad(on, 1))[1:-1, 1:-1]; w = tray['water_in_mm'].astype('f4'); o = water.run(tray['grid'], w, len(w), sink=np.where(rim, 1e7, 0).astype('f4'), pipes=tray['sags'], pipe_m3s=np.full(len(tray['sags']), sag_drain_m3s)); return dict(level_m=o['top'])
+
+
+@piece('roads.deepest', needs=['level_m', 'grid', 'street_m', 'ground_m', 'box', 'road_points'], gives=['road_depth_m'])
+def deepest(tray):
+    """The deepest water over each road's own points. The road is where the lidar sees it; points outside the basin do not count."""
+    Z, Zr = tray['ground_m'], tray['street_m']; low = tray['grid']['s'][..., 0]; k = tray['grid']['k']; x0, y0 = tray['box'][:2]; R, P = tray['road_points']; r, c = ((P[:, 1] - y0) // 2).astype(int), ((P[:, 0] - x0) // 2).astype(int); ok = (r >= 0) & (c >= 0) & (r < low.shape[0] * k) & (c < low.shape[1] * k); ok[ok] = np.isfinite(Z[r[ok], c[ok]]); r, c, R = r[ok], c[ok], R[ok]
+    d = np.maximum(tray['level_m'][r // k, c // k] - np.maximum(Zr[r, c], low[r // k, c // k]), 0); o = np.full(R.max() + 1, np.nan); np.fmax.at(o, R, d); u = np.unique(R); return dict(road_depth_m=dict(zip(u.tolist(), o[u].tolist())))
+
+
+@piece('rank.depth', needs=['road_depth_m'], gives=['road_score'])
+def depth(tray): return dict(road_score=tray['road_depth_m'])

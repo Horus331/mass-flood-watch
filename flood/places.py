@@ -1,0 +1,36 @@
+"""Where the model runs: small river basins (HUC12) and the roads in them."""
+import functools, json, numpy as np
+from pathlib import Path
+from .pieces import terrain as T
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+@functools.lru_cache(1)
+def _roads():
+    g = json.loads((ROOT / 'docs/graph_segments.json').read_text())['geo']; return [s if isinstance(s[0], list) else [s] for s in g]
+
+
+@functools.lru_cache(1)
+def _basins():
+    """{basin: (outline, its roads)}. A road belongs to the basin that holds its middle point."""
+    from shapely import STRtree, points; from shapely.geometry import shape
+    F = json.loads((ROOT / 'docs/network/basins/wbd_hu12_d3.geojson').read_text())['features']; m = []
+    for s in _roads(): a = np.array(s[0]); X, Y = np.cumsum(a[0::2]) / 1e5, np.cumsum(a[1::2]) / 1e5; m.append((X[len(X) // 2], Y[len(Y) // 2]))
+    i, b = STRtree([shape(f['geometry']).buffer(0) for f in F]).query(points(np.array(m)), predicate='within'); return {F[n]['properties']['huc']: (F[n]['geometry'], i[b == n]) for n in np.unique(b)}
+
+
+def place(name): return _basins()[name]
+def names(): return sorted(_basins())
+
+
+def road_points(ids):
+    """A point every 2 m along each road -> road number, x and y (UTM 19N)"""
+    from pyproj import Transformer; from shapely.geometry import LineString
+    f = Transformer.from_crs(4326, T.CRS, always_xy=True).transform; R, P = [], []
+    for s in ids:
+        for p in _roads()[s]:
+            a = np.array(p); X, Y = f(np.cumsum(a[0::2]) / 1e5, np.cumsum(a[1::2]) / 1e5)
+            if len(X) < 2: continue
+            l = LineString(np.c_[X, Y]); q = [l.interpolate(t).coords[0] for t in np.arange(0, l.length + 1, 2)]; P += q; R += [s] * len(q)
+    return np.array(R, int), np.array(P).reshape(-1, 2)

@@ -1,11 +1,19 @@
 # Every name pieces may share. A piece that gives a name not listed here, or a value outside its range, is stopped.
-rain_mmh:           {units: mm/h, on: [time, y, x], range: [0, 300]}
-wetness:            {units: share of soil storage filled at storm start, on: [y, x], range: [0, 1]}
-runoff_mmh:         {units: mm/h left on the ground after soil losses and before drains, on: [time, y, x], range: [0, 300]}
-ground_m:           {units: m above NAVD88, on: [y, x], range: [-10, 1100]}
-paved_share:        {units: share, on: [y, x], range: [0, 1]}
-drain_mmh:          {units: mm/h a street drain can take, on: [road], range: [0, 300]}
-drain_source:       {units: mapped or standard or none, on: [road]}
-depth_m:            {units: m, on: [y, x], range: [0, 50]}
-road_depth_m:       {units: m, on: [road], range: [0, 50]}
-road_score:         {units: higher is more likely to flood, on: [road]}
+# Two names are always there: place (a small river basin, HUC12 number) and storm.
+street_m:       {units: m above NAVD88 as the lidar sees it, on: 2 m squares}
+ground_m:       {units: m above NAVD88 with culverts and brook beds open, on: 2 m squares, blank outside the basin}
+box:            {units: 'x and y of the south-west corner, width and height in m (UTM 19N)'}
+road_points:    {units: 'road number, x, y every 2 m along each road'}
+sags:           {units: 'from and to square of every street sag drain'}
+grid:           {units: 'squares for the water step, with the 2 m heights kept inside (water.prepare)'}
+joined_share:   {units: share of the square that is paving joined to pipes, on: [square], range: [0, 1]}
+paved_near:     {units: paved per cent within 250 m, on: [square], range: [0, 100]}
+soil_group:     {units: '0 unknown, then A B C D A/D B/D C/D', on: [square], range: [0, 7]}
+pipe_mmh:       {units: mm/h that street pipes can take, on: [square], range: [0, 300]}
+rain_mm:        {units: mm in the storm, mean over the basin, range: [0, 1000]}
+paved_mm:       {units: mm each hour that paving sheds, on: [hour, square], range: [0, 300]}
+soil_mm:        {units: mm each hour that soil sheds, on: [hour, square], range: [0, 300]}
+water_in_mm:    {units: mm each hour put on each square, on: [hour, y, x], range: [0, 1000000]}
+level_m:        {units: highest water level, on: [y, x]}
+road_depth_m:   {units: '{road: deepest water in m}'}
+road_score:     {units: '{road: higher is more likely to flood}'}
