@@ -29,7 +29,7 @@ jobs:
       - if: inputs.mode == 'atlas'
         run: pip install -q pymupdf && python -u proto/pipes_pdf_dump.py docs/proto/drains/pdf_maps atlas
       - if: inputs.mode == 'look'
-        run: pip install -q pymupdf pillow && python -u proto/pipes_pdf_look.py docs/proto/drains/pdf_maps holliston_epa,rutland_epa,upton_v1
+        run: pip install -q pymupdf pillow && python -u proto/pipes_pdf_look.py docs/proto/drains/pdf_maps uxbridge
       - if: inputs.mode == 'massdot'
         run: python -u proto/pipes_massdot.py data/drainage/massdot_roads
       - if: inputs.mode == 'pdfgeo'
