@@ -79338,14 +79338,14 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 5,
+    "tasks": 8,
     "done": 1,
     "failed": 0,
     "elapsed": "00:50:51"
    }
   },
   "fcd3_forecast_d3_2026122506_post0": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2841031",
    "kind": "forecast_d3",
    "env": {
@@ -79369,12 +79369,13 @@
    "at": "2026-12-25T07:59:23Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:01:38"
-   }
+    "elapsed": "00:29:01"
+   },
+   "finished": "2026-12-25T09:30:04Z"
   },
   "fcd3_forecast_d3_2026122506_post": {
    "status": "pending",
@@ -79409,6 +79410,6 @@
    }
   }
  },
- "updated": "2026-12-25T08:59:26Z",
+ "updated": "2026-12-25T09:30:04Z",
  "paused": false
 }
