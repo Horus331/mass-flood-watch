@@ -791,3 +791,12 @@ Operations note 68 (25 Dec 14:51Z; before any flood report of this storm is read
   13:30Z; Woonsocket 8.22 ft, +1.02 in 3 h (minor 9.0); Blackstone at Rt 122 Uxbridge 13.21, +0.79 in 3 h; Assabet at Maynard 3.81 with an
   NWS forecast of 5.4 ft at 27 Dec 00Z (minor 5.0). Observed Northbridge peak frozen: 8.88 ft at 25 Dec 12:30Z (NWPS_CAT1).
 - Radar 14:08Z: District 1 h max 3.5 mm, mean 1.1 mm. Rule-3 end not yet logged.
+
+Operations note 69 (25 Dec 15:53Z; before any flood report of this storm is read; missing-data note, no rule or list change):
+- Gap in the sentinel record: docs/site/data/status.json was not updated from 12:58Z to 15:51Z (every Sentinel run from 13:58Z failed at
+  its push step after a change of mine at 13:07Z; fixed 15:49Z, SENTINEL_PUSH2). NWS alerts issued in that gap reached the record only at
+  15:51Z: two Flood Warnings issued 13:51Z and 13:53Z run to 16:00Z, replacing those that ended 14:00Z. The public 12Z headline (built
+  13:51Z) therefore named the Flood Watch but not these warnings. Any alert timing in D-checks for 12:58-15:51Z is read from NWS archives,
+  not from status.json.
+- Storm state 14:56Z (autopilot): radar District 1 h max 3.8 mm, mean 0.99; rule 3 not ended. Rivers 14:00-14:45Z: Northbridge 8.59 ft,
+  falling from its 8.88 peak; Woonsocket 8.40 (minor 9.0) and French at Webster 7.84 (minor 8.5) still rising.
