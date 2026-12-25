@@ -1,0 +1,22 @@
+name: rebuild-collect
+# Brings the result files of a finished run into the rebuild branch, when its own last step could not. flood/experiments/collect.txt: line 1 the run number, line 2 the folder under flood/results.
+on:
+  push:
+    branches: [claude/mfw-rebuild-m4iag0]
+    paths: [flood/experiments/collect.txt]
+permissions: {contents: write, actions: read}
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: claude/mfw-rebuild-m4iag0, sparse-checkout: flood, fetch-depth: 1}
+      - id: a
+        run: |
+          echo "run=$(sed -n 1p flood/experiments/collect.txt | tr -cd '0-9')" >> "$GITHUB_OUTPUT"
+          echo "to=$(sed -n 2p flood/experiments/collect.txt | tr -cd 'a-z0-9_')" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with: {path: "flood/results/${{ steps.a.outputs.to }}", merge-multiple: true, run-id: "${{ steps.a.outputs.run }}", github-token: "${{ github.token }}"}
+      - run: |
+          git config user.name mfw-bot && git config user.email mfw-bot@users.noreply.github.com
+          git add flood/results && git commit -m "Results of run ${{ steps.a.outputs.run }}" && git push

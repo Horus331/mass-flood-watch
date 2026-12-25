@@ -29,9 +29,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with: {sparse-checkout: flood, fetch-depth: 1}
+        with: {ref: claude/mfw-rebuild-m4iag0, sparse-checkout: flood, fetch-depth: 1}
       - uses: actions/download-artifact@v4
         with: {path: flood/results/marks2010, merge-multiple: true}
       - run: |
           git config user.name mfw-bot && git config user.email mfw-bot@users.noreply.github.com
-          git add flood/results/marks2010 && git commit -m "March 2010 flood heights" && for k in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+          git add flood/results/marks2010 && git commit -m "March 2010 flood heights" && for k in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done; exit 1

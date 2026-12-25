@@ -10,7 +10,7 @@ def load(folder, t):
         for s in M:
             if s + '_road' in z:
                 for r, d in zip(z[s + '_road'].tolist(), z[s + '_value'].tolist()):
-                    if np.isfinite(d): M[s][r] = max(M[s][r], d); n += 1
+                    if np.isfinite(d) and r in M[s]: M[s][r] = max(M[s][r], d); n += 1
     w = sum(len(X['roads']) for X in t['storms'].values()); print(f'{n} of {w} road-storms have a depth'); return M
 
 
