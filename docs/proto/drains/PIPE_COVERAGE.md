@@ -37,10 +37,10 @@ Web search and town pages only. No anonymous public pipe layer was found in any 
 
 ## Now
 
-Roads in the model: 18073 km in 101 towns (District 3 and the edges of its boxes). Towns with at least half their road length near a mapped pipe: 31.
+Roads in the model: 18073 km in 101 towns (District 3 and the edges of its boxes). Towns with at least half their road length near a mapped pipe: 36.
 
-- Road length within 30 m of a mapped pipe: **39.4%**
-- Road length within 30 m of a mapped catch basin: **51.2%**
+- Road length within 30 m of a mapped pipe: **45.3%**
+- Road length within 30 m of a mapped catch basin: **55.7%**
 
 Bar for wiring pipes into the model (set before any pipe test): 50 % of District 3 road length near a pipe, and 50 % in every held-out storm box. Met: **no**.
 
@@ -51,24 +51,24 @@ Bar for wiring pipes into the model (set before any pipe test): 50 % of District
 | aug2018b_holden | 1467 | 66% | 49% |
 | aug2019_oxford | 1861 | 45% | 73% |
 | aug2020b_worcester | 2491 | 55% | 70% |
-| aug2023_metrowest | 2145 | 46% | 44% |
+| aug2023_metrowest | 2145 | 64% | 58% |
 | aug2023b_millbury | 2271 | 50% | 73% |
-| aug2026_leominster | 1425 | 66% | 63% |
+| aug2026_leominster | 1425 | 70% | 65% |
 | jul2019_spencer | 1854 | 46% | 70% |
 | jul2021_worcester | 1889 | 47% | 73% |
 | jul2021b_worcester | 2415 | 63% | 71% |
 | jul2023_worcester | 1949 | 59% | 65% |
 | jul2023b_worcester | 2068 | 73% | 68% |
-| jul2023c_fitchburg | 1414 | 59% | 63% |
-| jul2023d_hubbardston | 659 | 21% | 31% |
-| jun2020_northbridge | 1391 | 25% | 41% |
-| jun2020b_gardner | 923 | 30% | 43% |
+| jul2023c_fitchburg | 1414 | 62% | 65% |
+| jul2023d_hubbardston | 659 | 27% | 33% |
+| jun2020_northbridge | 1391 | 58% | 68% |
+| jun2020b_gardner | 923 | 38% | 46% |
 | may2018_shrewsbury | 2631 | 66% | 68% |
-| sep2018_fitchburg | 1106 | 44% | 51% |
-| sep2018b_gardner | 801 | 29% | 42% |
-| sep2018m_milford | 1679 | 21% | 38% |
-| sep2018w_shrewsbury | 2012 | 54% | 63% |
-| sep2019_northbridge | 1571 | 18% | 37% |
+| sep2018_fitchburg | 1106 | 51% | 53% |
+| sep2018b_gardner | 801 | 35% | 44% |
+| sep2018m_milford | 1679 | 45% | 58% |
+| sep2018w_shrewsbury | 2012 | 60% | 69% |
+| sep2019_northbridge | 1571 | 36% | 52% |
 | sep2021_worcester | 2179 | 67% | 70% |
 | sep2022_webster | 823 | 24% | 52% |
 
@@ -102,15 +102,15 @@ Bar for wiring pipes into the model (set before any pipe test): 50 % of District
 | East Brookfield | 62 | 2% | 34% |
 | Fitchburg | 395 | 80% | 81% |
 | Framingham | 545 | 96% | 31% |
-| Franklin | 365 | 0% | 17% |
+| Franklin | 365 | 93% | 95% |
 | Gardner | 252 | 79% | 84% |
 | Grafton | 248 | 10% | 33% |
 | Groton | 264 | 1% | 52% |
 | Harvard | 243 | 0% | 55% |
 | Holden | 284 | 77% | 28% |
 | Holliston | 193 | 1% | 18% |
-| Hopedale | 64 | 85% | 91% |
-| Hopkinton | 313 | 6% | 26% |
+| Hopedale | 64 | 86% | 91% |
+| Hopkinton | 313 | 60% | 77% |
 | Hubbardston | 199 | 0% | 15% |
 | Hudson | 214 | 89% | 89% |
 | Lancaster | 219 | 4% | 34% |
@@ -122,15 +122,15 @@ Bar for wiring pipes into the model (set before any pipe test): 50 % of District
 | Marlborough | 390 | 94% | 94% |
 | Maynard | 105 | 1% | 85% |
 | Medfield | 161 | 92% | 22% |
-| Medway | 163 | 1% | 22% |
+| Medway | 163 | 2% | 22% |
 | Mendon | 114 | 86% | 87% |
-| Milford | 268 | 2% | 29% |
+| Milford | 268 | 82% | 89% |
 | Millbury | 210 | 86% | 86% |
 | Millis | 117 | 78% | 80% |
 | Millville | 52 | 2% | 13% |
-| Natick | 325 | 6% | 32% |
+| Natick | 325 | 89% | 88% |
 | New Braintree | 41 | 0% | 27% |
-| Norfolk | 57 | 5% | 6% |
+| Norfolk | 57 | 6% | 8% |
 | North Brookfield | 134 | 0% | 11% |
 | Northborough | 223 | 85% | 87% |
 | Northbridge | 188 | 0% | 14% |
@@ -140,7 +140,7 @@ Bar for wiring pipes into the model (set before any pipe test): 50 % of District
 | Pepperell | 210 | 67% | 68% |
 | Princeton | 166 | 75% | 19% |
 | Rutland | 221 | 31% | 29% |
-| Sherborn | 114 | 3% | 24% |
+| Sherborn | 114 | 4% | 24% |
 | Shirley | 128 | 0% | 20% |
 | Shrewsbury | 384 | 24% | 35% |
 | Southborough | 203 | 64% | 81% |
@@ -154,18 +154,18 @@ Bar for wiring pipes into the model (set before any pipe test): 50 % of District
 | Templeton | 80 | 19% | 52% |
 | Townsend | 188 | 2% | 23% |
 | Tyngsborough | 85 | 2% | 34% |
-| Upton | 162 | 3% | 17% |
+| Upton | 162 | 4% | 18% |
 | Uxbridge | 304 | 0% | 34% |
 | Walpole | 29 | 6% | 20% |
 | Warren | 14 | 0% | 7% |
-| Wayland | 204 | 4% | 30% |
+| Wayland | 204 | 5% | 31% |
 | Webster | 193 | 75% | 85% |
-| Wellesley | 58 | 50% | 61% |
+| Wellesley | 58 | 53% | 61% |
 | West Boylston | 140 | 84% | 42% |
 | West Brookfield | 27 | 0% | 28% |
 | Westborough | 280 | 74% | 91% |
 | Westford | 392 | 72% | 83% |
-| Westminster | 242 | 1% | 29% |
+| Westminster | 242 | 31% | 41% |
 | Weston | 67 | 32% | 41% |
 | Winchendon | 29 | 5% | 29% |
 | Worcester | 1091 | 93% | 94% |
