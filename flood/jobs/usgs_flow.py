@@ -1,6 +1,7 @@
 """Hourly river flow, 2014 to 2025, at every USGS stream gauge in and around District 3 that drains 350 km2 or less, with its basin outline.
 Runs on a GitHub machine (.github/workflows/rebuild_usgs.yml), because USGS is not reachable from everywhere. Writes flood/data/usgs_flow.npz and usgs_basins.json."""
 import io, json, sys, time, urllib.request as U
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np
 OUT = Path(__file__).parents[1] / 'data'; BOX = '-72.45,41.95,-71.30,42.75'; Y0, Y1 = 2014, 2025
@@ -22,7 +23,7 @@ S = [r for r in rows(get(f'https://waterservices.usgs.gov/nwis/site/?format=rdb&
      if r.get('drain_area_va') and float(r['drain_area_va']) * 2.59 <= 350]
 print(len(S), 'gauges', flush=True)
 T = np.arange(int(np.datetime64(f'{Y0}-01-01T00', 's').astype(int)), int(np.datetime64(f'{Y1 + 1}-01-01T00', 's').astype(int)), 3600); F = {}; B = {}
-for r in S:
+def one(r):
     k = r['site_no']; t, v = [], []
     for y in range(Y0, Y1 + 1):
         x = get(f'https://waterservices.usgs.gov/nwis/iv/?format=json&sites={k}&parameterCd=00060&startDT={y}-01-01T00:00Z&endDT={y}-12-31T23:59Z')
@@ -31,9 +32,10 @@ for r in S:
             for q in s['values'][0]['value']:
                 f = float(q['value'])
                 if f >= 0: t.append(int(np.datetime64(q['dateTime'][:19], 's').astype(int)) - (int(q['dateTime'][-6:-3]) * 3600 if q['dateTime'][-6] in '+-' else 0)); v.append(f)
-    if len(t) < 5000: print(k, 'too short', len(t)); continue
+    if len(t) < 5000: print(k, 'too short', len(t)); return
     t = np.array(t); v = np.array(v); i = (t - T[0] + 1800) // 3600; ok = (i >= 0) & (i < len(T)); n = np.bincount(i[ok], minlength=len(T)); s = np.bincount(i[ok], v[ok], minlength=len(T))
     q = np.where(n > 0, s / np.maximum(n, 1), np.nan) * .0283168; F[k] = np.array([float(f'{x:.3g}') for x in q], 'f4')
     g = get(f'https://api.water.usgs.gov/nldi/linked-data/nwissite/USGS-{k}/basin?f=json'); B[k] = dict(name=r['station_nm'], km2=float(r['drain_area_va']) * 2.59, geometry=json.loads(g)['features'][0]['geometry'] if g else None)
     print(k, r['station_nm'], round(float(np.isfinite(q).mean()), 2), bool(g), flush=True)
+with ThreadPoolExecutor(6) as p: list(p.map(one, S))
 OUT.mkdir(exist_ok=True); np.savez_compressed(OUT / 'usgs_flow.npz', t0=T[0], n=len(T), **F); (OUT / 'usgs_basins.json').write_text(json.dumps(B, separators=(',', ':')))
