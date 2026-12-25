@@ -10,4 +10,4 @@ pieces:
   inflow: none                    # rivers that come in from the basins above
   water: moving                   # water runs downhill, hour by hour
   roads: deepest                  # deepest water on every road
-  rank: depth                     # roads in order
+  rank: wet_length                # roads in order: metres under more than 15 cm

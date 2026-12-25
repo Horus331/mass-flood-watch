@@ -52,3 +52,9 @@ def test_every_experiment_names_pieces_that_exist():
 def test_basins_run_after_the_ones_above_them():
     from flood import places
     o = places.order(['010700040103']); assert o == ['010700040101', '010700040102', '010700040103'] or o.index('010700040103') == len(o) - 1 and set(places.above('010700040103')) <= set(o)
+
+
+def test_wet_length_counts_metres_and_puts_the_deeper_road_first_among_equals():
+    from flood.pieces import steps as S
+    r = np.array([0, 0, 0, 1, 1, 2, 2]); d = np.array([.2, .3, .1, .5, 0, .2, .0]); v = S.wet_length(dict(point_depth_m=(r, d), road_depth_m={0: .3, 1: .5, 2: .2, 3: 0.}))['road_score']
+    assert int(v[0]) == 4 and int(v[1]) == int(v[2]) == 2 and v[0] > v[1] > v[2] > v[3] == 0

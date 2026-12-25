@@ -99,6 +99,12 @@ def deepest(tray):
 def depth(tray): return dict(road_score=tray['road_depth_m'])
 
 
+@piece('rank.wet_length', needs=['road_depth_m', 'point_depth_m'], gives=['road_score'])
+def wet_length(tray, over=.15):
+    """Metres of road under more than `over` m of water (a point every 2 m); among equals, the deeper one first. Chosen in rules/squares.md."""
+    r, d = tray['point_depth_m']; n = np.bincount(r[d > over], minlength=max(tray['road_depth_m'], default=-1) + 1) * 2.; return dict(road_score={k: float(n[k]) + min(v, 9.) / 100 for k, v in tray['road_depth_m'].items()})
+
+
 @piece('pipes.over_ground', needs=['grid', 'paved_mm', 'soil_mm', 'joined_share'], gives=['water_in_mm'])
 def over_ground(tray):
     """No pipes at all: every drop starts where it fell."""
