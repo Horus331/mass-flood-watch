@@ -46,3 +46,17 @@ They are taken out for that reason. This is known from general knowledge of the 
 Result: the choice does not change (same method, same three numbers). 10 rivers, 1,039 storms. Warm storms of 40 mm or more: model total 1.30 times the rivers on fitted storms (was 1.52), 1.18 in later years (was 1.28), 1.25 at gauges never fitted.
 Small warm storms stay 1.4 to 1.7 times in total, about 0.3 mm too much a storm. All groups stay inside the marks.
 Still open: Sevenmile, Sep 2023 (2.9 against 16.7 mm). The store has no limit on how fast rain can soak in, so a cloudburst on dry soil gives too little. That is the next thing to add to this piece, with its own test.
+
+## Pass marks read again on the 10 rivers that are left, 15:22Z
+Same settings, same marks. Middle ratio: fitted 1.13, years 2022-2025 1.15, gauges never fitted 1.00 (mark 0.8 to 1.25): passed. On 14 rivers it was 1.05, 1.07, 1.00.
+Groups, middle ratio (mark 0.67 to 1.5), warm under 40 / warm 40+ / cold under 40 / cold 40+: fitted 1.34, 1.13, 0.98, 0.73; later years 1.33, 1.24, 1.11, 0.82; never fitted 1.00, 1.40, 1.00, 0.72. All twelve passed, some near the edge.
+Totals: 1.01 fitted, 1.23 later years, 1.01 never fitted.
+Sep 2023, seven gauges: river mean 13.6 mm, model 14.2. Aug 2021: 2.3 against 2.2. The mean sits inside the range of the gauges both times. Single gauges do not all: in Sep 2023 one gives 39.0 against 28.3 measured, and Sevenmile 2.9 against 16.7.
+The gauges never fitted are now three, so that column is thin.
+
+## Soak-in limit: rules written 15:23Z, before any run
+Why: Sevenmile, Sep 2023. Known before writing; it is shown but does not count for or against.
+Change: within an hour, rain over a square is uneven, so its rate is taken as an exponential spread around the hour's mean p. Soil takes at most f mm/h. The part that cannot get in, p x exp(-f / p), joins the paved runoff; the rest goes to the store as now.
+f = one number x (how fast the soil map says water goes in, mm/h, kept between 0.5 and 200). One new number, tried at 0.05, 0.1, 0.2, 0.5, 1, 2 and none. The other three stay fixed.
+Data: the same 10 rivers, same split. Cloudburst = warm storm whose wettest basin hour is 12 mm or more.
+Chosen on the fitted storms by the same error. It goes in only if (1) the error over all fitted storms is not worse, (2) the error on cloudbursts in the later years and at never fitted gauges, together and without Sevenmile Sep 2023, is at least 5 % smaller, and (3) every group stays inside its mark. If not, it stays out and the weakness stays written.
