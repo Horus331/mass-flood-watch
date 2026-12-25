@@ -1,57 +1,26 @@
 {
- "made": "2026-12-25T15:50Z",
+ "made": "2026-12-25T16:07Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-24T22:41Z",
- "raw_state": "ACTIVE",
+ "raw_state": "QUIET",
  "last_condition": "2026-12-25T15:50Z",
  "reasons": [
-  "Flood Warning until 2026-12-25T16:00Z (Auburn, Bellingham, Berlin, Blackstone, ...)",
-  "Flood Warning until 2026-12-25T16:00Z (Douglas)"
+  "no warning, watch or heavy rain in District 3"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-25T15:50Z",
+   "last": "2026-12-25T16:07Z",
    "next": "real time (checked every run)",
-   "alerts": [
-    {
-     "event": "Flood Warning",
-     "sent": "2026-12-25T13:53Z",
-     "start": "2026-12-25T13:53Z",
-     "end": "2026-12-25T16:00Z",
-     "towns": [
-      "Auburn",
-      "Bellingham",
-      "Berlin",
-      "Blackstone",
-      "Boylston",
-      "Brookfield",
-      "Charlton",
-      "Douglas",
-      "Dudley",
-      "East Brookfield",
-      "Franklin",
-      "Grafton"
-     ]
-    },
-    {
-     "event": "Flood Warning",
-     "sent": "2026-12-25T13:51Z",
-     "start": "2026-12-25T13:51Z",
-     "end": "2026-12-25T16:00Z",
-     "towns": [
-      "Douglas"
-     ]
-    }
-   ]
+   "alerts": []
   },
   "radar": {
-   "last": "2026-12-25T15:48Z",
-   "next": "2026-12-25T15:50Z",
+   "last": "2026-12-25T16:04Z",
+   "next": "2026-12-25T16:06Z",
    "product": "MRMS RadarOnly QPE 1 h",
-   "max_1h_mm": 3.7
+   "max_1h_mm": 4.1
   },
   "hrrr": {
    "last": "2026-12-25T14:00Z",
