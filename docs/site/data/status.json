@@ -1,12 +1,12 @@
 {
- "made": "2026-12-25T09:23Z",
+ "made": "2026-12-25T09:39Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-24T22:41Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-25T09:23Z",
+ "last_condition": "2026-12-25T09:39Z",
  "reasons": [
   "Flood Warning until 2026-12-25T14:00Z (Auburn, Bellingham, Berlin, Blackstone, ...)",
   "Flash Flood Warning until 2026-12-25T10:00Z (Douglas)",
@@ -18,7 +18,7 @@
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-25T09:23Z",
+   "last": "2026-12-25T09:39Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -123,15 +123,15 @@
    ]
   },
   "radar": {
-   "last": "2026-12-25T09:20Z",
-   "next": "2026-12-25T09:22Z",
+   "last": "2026-12-25T09:36Z",
+   "next": "2026-12-25T09:38Z",
    "product": "MRMS RadarOnly QPE 1 h",
-   "max_1h_mm": 7.4
+   "max_1h_mm": 6.6
   },
   "hrrr": {
-   "last": "2026-12-25T07:00Z",
-   "next": "2026-12-25T08:50Z",
-   "cycle": "2026-12-25 07Z",
+   "last": "2026-12-25T08:00Z",
+   "next": "2026-12-25T09:50Z",
+   "cycle": "2026-12-25 08Z",
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
@@ -147,8 +147,8 @@
    ]
   },
   "live_feeds": {
-   "last": "2026-12-25T08:33Z",
-   "next": "2026-12-25T09:33Z",
+   "last": "2026-12-25T09:29Z",
+   "next": "2026-12-25T10:29Z",
    "feeds": {
     "rain": "ok",
     "nowcast": "ok",
@@ -160,8 +160,8 @@
    }
   },
   "usgs_gauges": {
-   "last": "2026-12-25T08:34Z",
-   "next": "2026-12-25T09:34Z",
+   "last": "2026-12-25T09:30Z",
+   "next": "2026-12-25T10:30Z",
    "gauges": 37,
    "note": "USGS updates every ~15 min; this site reads them hourly (live feeds)"
   }
