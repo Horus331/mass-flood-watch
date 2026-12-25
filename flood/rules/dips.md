@@ -47,3 +47,7 @@ Scored once on the clean open storms with the chosen ground method, against the 
 Headline / traffic-fair on the clean open storms: D5 alone 14.9 / 12.2 % (old model 17.3 / 12.7): can't tell them apart. Average of the ranks of D5 and the old model: 24.4 / 18.9 %, +7.1 points (-3.2 to +17.3) and +6.2 (-1.9 to +15.1): better on both scores, not yet certain.
 D5 uses no flowing water, no rivers and no brooks. The old model has those but no dips. They catch different places.
 Control, run after the result: averaging the old model with a random list gives 10.0 / 11.1, with "road has a sag" 17.8 / 15.6, with the simple map 22.2 / 10.0. So the lift on both scores comes from the filled dips, not from averaging as such.
+
+## With the new soil, on the two building storms, 20:40Z, 25 Dec (no look at the open storms)
+Sags as buckets alone 14.2 / 12.1 %; moving water (length over 15 cm) 34.0 / 31.2; the average of both 23.4 / 22.0. A filled sag counted as 10 to 40 m of wet road beside the moving water changes nothing (34.0 / 30.5).
+So the buckets are not a separate model any more. The same sags stay in, inside the moving water (piece water.moving: sags of 10 cm or more with a street drain of 30 l/s). The planned second look at the open storms is dropped.
