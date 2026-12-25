@@ -4,7 +4,7 @@
  "created": "2026-12-23T06:59Z",
  "evidence": {
   "start": "2026-12-24T16:00Z",
-  "end": "2026-12-25T08:00Z"
+  "end": "2026-12-25T11:00Z"
  },
  "cycles": [
   {
@@ -366,6 +366,75 @@
    ],
    "n_members": 8,
    "dir": "forecast/2026122418"
+  },
+  {
+   "cycle": "2026-12-25T00:00Z",
+   "gate": true,
+   "forced": false,
+   "towns_over": [
+    "Franklin",
+    "Bellingham",
+    "Natick",
+    "Sherborn",
+    "Wayland",
+    "Millis",
+    "Holliston",
+    "Framingham",
+    "Medway",
+    "Milford",
+    "Ashland",
+    "Hopkinton",
+    "Mendon",
+    "Hopedale",
+    "Blackstone",
+    "Douglas",
+    "Webster"
+   ],
+   "alerts": [
+    {
+     "id": "urn:oid:2.49.0.1.840.0.3f297152074d47bb9c327c7de2153be49fc0507a.001.1",
+     "event": "Flash Flood Warning",
+     "start": "2026-12-25T02:06Z",
+     "end": "2026-12-25T10:00Z",
+     "towns": [
+      "Douglas"
+     ],
+     "source": "api.weather.gov",
+     "report": false
+    }
+   ],
+   "reports": [],
+   "state": "run",
+   "likely_closed": 160,
+   "possible": 61,
+   "forecast_boxes": [
+    [
+     186000,
+     856000,
+     206000,
+     876000
+    ],
+    [
+     186000,
+     879000,
+     206000,
+     899000
+    ],
+    [
+     166000,
+     856000,
+     186000,
+     876000
+    ],
+    [
+     186000,
+     896000,
+     206000,
+     916000
+    ]
+   ],
+   "n_members": 8,
+   "dir": "forecast/2026122500"
   }
  ],
  "boxes": [
@@ -544,7 +613,7 @@
  "verify": null,
  "window": {
   "t0": "2026-12-24T10:00Z",
-  "hours": 34
+  "hours": 37
  },
- "updated": "2026-12-25T04:13Z"
+ "updated": "2026-12-25T08:59Z"
 }

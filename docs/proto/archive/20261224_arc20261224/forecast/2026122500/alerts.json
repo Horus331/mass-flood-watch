@@ -1,0 +1,125 @@
+{
+ "source": "api.weather.gov/alerts",
+ "query": {
+  "area": "MA",
+  "start": "2026-12-24T21:47:00Z",
+  "status": "actual"
+ },
+ "window": [
+  "2026-12-24T21:47Z",
+  "2026-12-25T04:17Z"
+ ],
+ "events": [
+  "Flash Flood Warning",
+  "Flood Advisory"
+ ],
+ "n_ma": 15,
+ "alerts": [
+  {
+   "id": "urn:oid:2.49.0.1.840.0.3f297152074d47bb9c327c7de2153be49fc0507a.001.1",
+   "event": "Flash Flood Warning",
+   "source": "api.weather.gov",
+   "sent": "2026-12-25T02:06Z",
+   "start": "2026-12-25T02:06Z",
+   "end": "2026-12-25T10:00Z",
+   "area": "Bristol, MA; Plymouth, MA; Bristol, RI; Kent, RI; Newport, RI; Providence, RI; Washington, RI",
+   "towns": [
+    "Douglas"
+   ],
+   "point": [
+    -71.7943,
+    42.0086
+   ],
+   "polygon": true,
+   "headline": "Flash Flood Warning issued December 24 at 9:06PM EST until December 25 at 5:00AM EST by NWS Boston/Norton MA",
+   "vtec": "/O.NEW.KBOX.FF.W.0018.261225T0206Z-261225T1000Z/",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -71.89,
+       41.33
+      ],
+      [
+       -71.88,
+       41.32
+      ],
+      [
+       -71.86,
+       41.32
+      ],
+      [
+       -71.8,
+       42.01
+      ],
+      [
+       -71.36,
+       41.99
+      ],
+      [
+       -70.84,
+       42.27
+      ],
+      [
+       -70.71,
+       42.0
+      ],
+      [
+       -70.54,
+       41.93
+      ],
+      [
+       -70.85,
+       41.58
+      ],
+      [
+       -70.86,
+       41.61
+      ],
+      [
+       -71.2,
+       41.45
+      ],
+      [
+       -71.23,
+       41.73
+      ],
+      [
+       -71.26,
+       41.72
+      ],
+      [
+       -71.24,
+       41.47
+      ],
+      [
+       -71.36,
+       41.45
+      ],
+      [
+       -71.26,
+       41.64
+      ],
+      [
+       -71.38,
+       41.79
+      ],
+      [
+       -71.48,
+       41.36
+      ],
+      [
+       -71.88,
+       41.31
+      ],
+      [
+       -71.89,
+       41.33
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}
