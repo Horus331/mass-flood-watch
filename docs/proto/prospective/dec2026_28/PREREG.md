@@ -27,3 +27,20 @@ runs low on water at gauges (DEPTH1). This is a clean, forward test of whether a
 
 Nothing on its own. Fewer than 5 located reports: counts only. One storm never adopts a wet start; this storm joins the CAL1 tuning set as
 a wet-start storm, and AMC III is judged only through CAL1 under docs/proto/scoring/MEASURE.md.
+
+## Operations notes
+
+Operations note 1 (25 Dec 17:50Z; before any rain of this storm; descriptive additions, no change to rules 1-5):
+- NWS (forecast discussion 25 Dec 06:32Z, autopilot read): rain Sunday night into Monday, 4-8 h of heavy rain, 1-3 in, locally more on
+  the east slopes of the Worcester Hills, on rivers already high. Outlook 25 Dec 13:51Z: District mean 37.4 mm on 28 Dec, town max 46.0.
+- Member coverage (descriptive, as D3 of the 24 Dec test): for each issue cycle, the number of the 8 members whose window holds at least
+  80 % of that cycle's own storm rain is written before the storm, from each cycle's rain files. A first read from the outlook's 6 h means
+  (autopilot): issue 26 Dec 18Z 1; 27 Dec 00Z 2; 06Z 3; 12Z 4; 18Z 4; 28 Dec 00Z 4-5. So the likely count can rise through the weekend
+  from coverage alone.
+- Frozen lists for every candidate issue run (27 Dec 12Z, 18Z and 28 Dec 00Z, and any later cycle that rule 1 could pick), each copied
+  to this storm's archive folder when its run finishes, as Op note 33 of the 24 Dec test: rule 1 picks the cycle by radar onset.
+- Wet-start arm (rule 3): the issue member's existing wet-band (AMC III) road list is frozen beside the normal list. Scored for both:
+  sites caught at 3 %, the traffic-fair score (top 3 % inside each of ten traffic groups), red-line rate and % of roads flagged.
+- Labels: the reading and location rules of docs/proto/rank/LABELS_OPEN_AUDIT.md Amendments 1-2 apply (a seeclickfix.com link is crowd;
+  NWS reports of flood types only; no main breaks; no road-centre placement). The 24 Dec reports end where that window ends (rule 2).
+- Closed hollows: likely counts are reported with and without HOLLOW1 segments beside each other; nothing is removed from scored lists.
