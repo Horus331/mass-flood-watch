@@ -24,3 +24,20 @@ Also saved from now on: the depth at every road point, so that another way of re
 From here the ten-piece version (flood/run.py) does the runs, and the old job script is gone.
 
 18:25Z: the run is started a third time, only to use the quicker time loop (rules/water.md, same answers). Nothing was scored or looked at. The settings are the same.
+
+## Result, 20:26Z, 25 Dec 2026 (looks 16 and 17)
+49 of 50 basins ran. One (010700050206) lies outside the 2021 lidar; with the other edges of the survey, 2 % of road-storms have no depth and count as dry, and 1 of the 90 spots with them.
+
+| List | All roads | Similar traffic |
+|---|---|---|
+| A1 moving water | 20.0 % (11 to 30) | 18.9 % (10 to 29) |
+| Average of A1 and old | 18.9 % (11 to 28) | 20.0 % (12 to 29) |
+| Old model | 17.3 % (10 to 26) | 12.7 % (6 to 20) |
+| Simple map | 10.0 % (5 to 16) | 10.4 % (4 to 17) |
+| Busy roads | 34.4 % (25 to 46) | 6.4 % (3 to 11) |
+| Chance | 6.4 % | 6.1 % |
+
+By the rule above: kept. The fair score is three times chance and its range does not touch chance.
+Against the old model: can't tell (all roads +2.7 points, -7.8 to +12.8; similar traffic +6.2, -0.8 to +13.9). So it has not beaten the old model yet.
+On all roads the list of busy roads is still far ahead, because busy roads are reported more.
+3.2 % of roads hold over 15 cm, 1.4 % over 30 cm. Nothing in the model was set with flood reports.
