@@ -626,3 +626,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 2026-12-25 12:50Z hand-off logged: non-SCF leak confirmed (curated label from SCF, LSR wind); label Amendment 1, stop-rule edit (best of static+traffic and traffic), power line, Op note 66. GROUND_LAG1 queued.
 - 2026-12-25 13:07Z morning brief pick: pages_deploy 3 fails (in-progress deployment, transient; latest deploy 13:00Z success) -> PAGES_RETRY1; Sentinel 01:29Z rebase conflict -> SENTINEL_PUSH1. Site current.
 - 2026-12-25 13:49Z hand-off logged: LABEL_PLACE1 (midpoint labels, verified place_roads fallback) -> Amendment 2 + Op note 67; LABEL_MORE1 to backlog.
+- 2026-12-25 14:49Z hand-off logged: STORM_TAIL1 built on branch storm-tail1 (merge at rule-3 end); pipe-map placebo control added to LEARN1; Op note 68 (rivers, Northbridge peak 8.88 frozen).

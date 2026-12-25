@@ -781,3 +781,13 @@ Operations note 67 (25 Dec 13:50Z; before any flood report of this storm is read
   name alone is listed as "road only" with its text and is not counted as a point hit; a road-level count beside it is descriptive.
 - Storm state 13:14Z (autopilot): radar District max 4.8 mm in 1 h; rain ending, rule-3 end not yet reached. Blackstone at Northbridge
   8.88 ft, +0.39 in 3 h (minor 9.0); Woonsocket 7.99 (minor 9.0). Observed peaks are frozen when they turn (NWPS_CAT1).
+
+Operations note 68 (25 Dec 14:52Z; before any flood report of this storm is read; descriptive, no rule or list change):
+- The public 12Z cycle (built 13:51Z) is quiet by the gate rule, which counts only NEW forecast rain (HRRR 12Z max 5.3 mm in 48 h). It is
+  not evidence that roads cleared: the 06Z run three hours earlier had 11 likely and 78 possible, and in the 06Z District run all 9 likely
+  roads that carry times are still closed after 18Z. The headline fix (STORM_TAIL1, display only, branch storm-tail1) waits for this
+  storm's rule-3 end; it changes no state, probability or count, and the ledger row of 12Z stays "quiet" with a storm_tail flag.
+- Rivers 13-14Z (autopilot, repo feeds): Blackstone at Northbridge peaked 8.88 ft at 12:30Z (minor 9.0; frozen NWPS peak 7.8), 8.73 at
+  13:30Z; Woonsocket 8.22 ft, +1.02 in 3 h (minor 9.0); Blackstone at Rt 122 Uxbridge 13.21, +0.79 in 3 h; Assabet at Maynard 3.81 with an
+  NWS forecast of 5.4 ft at 27 Dec 00Z (minor 5.0). Observed Northbridge peak frozen: 8.88 ft at 25 Dec 12:30Z (NWPS_CAT1).
+- Radar 14:08Z: District 1 h max 3.5 mm, mean 1.1 mm. Rule-3 end not yet logged.
