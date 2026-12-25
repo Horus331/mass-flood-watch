@@ -3,21 +3,22 @@ import datetime as dt, os
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt, matplotlib.dates as md
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 D = lambda m, d: dt.date(2027 if m == 1 else 2026, m, d)
-rows = [  # label, start, end, colour, kind  (revised 23 Dec 2026: ranking fix after the storm; decision 7 Jan with a fallback)
- ('Why does the model miss? (done 21 Dec)', D(12, 21), D(12, 21), '#d62728', 'core'),
- ('First fix, more water (VOL1): not adopted 22 Dec', D(12, 21), D(12, 22), '#d62728', 'side'),
- ('Low-ground map v2 (HAND2): built 23 Dec', D(12, 23), D(12, 23), '#ff7f0e', 'side'),
+rows = [  # label, start, end, colour, kind  (revised 25 Dec 2026: learned ranking is the main line; physics tweaks stop)
+ ('Physics fixes (VOL1 and others): all inside the noise', D(12, 21), D(12, 24), '#bbbbbb', 'side'),
  ('24 Dec storm: live test, then score', D(12, 22), D(12, 27), '#1f77b4', 'test'),
- ('28 Dec storm: live test if it comes, then score', D(12, 27), D(12, 31), '#1f77b4', 'test'),
- ('Ranking fix: rules first (model water + H×V×C + low ground)', D(12, 26), D(12, 27), '#d62728', 'core'),
- ('Build + tune the ranking fix on the open storms', D(12, 28), D(1, 4), '#d62728', 'core'),
+ ('One forecast for the whole district (checks), else all-boxes map', D(12, 25), D(12, 28), '#1f77b4', 'test'),
+ ('Learned ranking: rules first (inputs, target = reports)', D(12, 26), D(12, 27), '#d62728', 'core'),
+ ('Enough reports to learn from? (learning curve)', D(12, 27), D(12, 28), '#d62728', 'core'),
+ ('28 Dec storm: live test if it comes', D(12, 28), D(12, 31), '#1f77b4', 'test'),
+ ('Train + choose on District 3 dev + open storms', D(12, 29), D(1, 3), '#d62728', 'core'),
+ ('Does physics add? vs equal3, static+traffic, traffic, model', D(12, 29), D(1, 3), '#ff7f0e', 'core'),
+ ('Second test: Districts 4-6 (no fitting there)', D(1, 2), D(1, 4), '#9467bd', 'core'),
  ('One test on the 23 held-out storms (aim 32 %)', D(1, 5), D(1, 7), '#2ca02c', 'core'),
- ('Pass: live + changelog; then joint settings tune', D(1, 7), D(1, 10), '#2ca02c', 'core'),
- ('Miss: change approach (static H×V×C 29.3 % on same sites; test it)', D(1, 7), D(1, 10), '#9467bd', 'core'),
- ('10/100-year road list for Prof. Tao (dike check)', D(12, 28), D(1, 2), '#8c564b', 'side'),
+ ('Pass: live + changelog / miss: say what failed', D(1, 7), D(1, 10), '#2ca02c', 'core'),
+ ('1 m test in flagged areas (queued)', D(1, 8), D(1, 10), '#8c564b', 'side'),
  ('Figures for the January advisor meeting', D(1, 7), D(1, 10), '#7f7f7f', 'side'),
 ]
-dec = [(D(12, 21), 'Biggest cause named'), (D(1, 7), 'Decision 7 Jan: adopt, or change approach')]
+dec = [(D(12, 25), 'Switch to a learned ranking'), (D(1, 7), 'Decision 7 Jan')]
 fig, ax = plt.subplots(figsize=(13, 6.5))
 for i, (lab, a, b, c, k) in enumerate(rows[::-1]):
     ax.barh(i, (b - a).days + 1, left=md.date2num(a), color=c, alpha=0.85 if k != 'side' else 0.55, height=0.6)
@@ -32,5 +33,5 @@ ax.set_xlim(md.date2num(D(12, 21)), md.date2num(D(1, 11))); ax.set_ylim(-1.5, le
 for w, d in (('Week 1', D(12, 21)), ('Week 2', D(12, 28)), ('Week 3', D(1, 4))):
     ax.text(md.date2num(d) + 0.1, -1.45, w, fontsize=10, weight='bold')
 ax.spines[['top', 'right']].set_visible(False); plt.xticks(rotation=0, fontsize=9)
-ax.set_title('Mass Flood Watch to 10 Jan (revised 23 Dec): one ranking fix, one held-out test, decision 7 Jan', fontsize=12)
+ax.set_title('Mass Flood Watch to 10 Jan (revised 25 Dec): physics becomes one layer of a learned ranking', fontsize=12)
 fig.tight_layout(); out = os.path.join(ROOT, 'docs/agent/PLAN_3WEEKS.png'); fig.savefig(out, dpi=110); print(out)

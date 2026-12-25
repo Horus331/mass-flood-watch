@@ -1,8 +1,46 @@
-# Mass Flood Watch: plan for 21 Dec 2026 - 10 Jan 2027 (figure: PLAN_3WEEKS.png; revised 23 Dec 2026)
+# Mass Flood Watch: plan for 25 Dec 2026 - 10 Jan 2027 (figure: PLAN_3WEEKS.png; revised 25 Dec 2026 11:27Z)
 
-Feature freeze holds: one fix at a time, rules written before runs, judged once on the 23 held-out storms at the 3 % budget against 32 %.
+## Revision of 25 Dec: the main line becomes a learned ranking (decided 25 Dec after Mo's call; physics tweaks stop)
+Why: weeks of physics fixes all landed inside the noise; the 3 % rate is still 26.8 % (33/123). MISS1 (docs/proto/case/MISS1.md): of 292
+misses (rain-checked view), 65 (about a fifth) are street-drainage misses where the model had water elsewhere in the box; most of the rest
+sit in boxes where the model put almost no water anywhere ("short of water", 204); 73 % of all misses are at street locations. Going from
+20 m to 10 m kept the same closure decision on 94.6-100 % of roads (RESULT_P1). The open-storm table (docs/proto/rank/RANK1_TABLE.md)
+shows that combining the model's ranks with static and traffic ranks catches more report sites than any one alone.
+So the physics model becomes one input layer of a learned ranking whose target is the flood reports.
 
-## Revision of 23 Dec (Mo asked on a call why nothing is improving; the score is still 26.8 %)
+Main line
+1. LEARN1 (was RANK1), rules 26-27 Dec: a small learned ranking of road segments (logistic regression and shallow gradient-boosted trees,
+   about 10 inputs): model water (p, depth, time over 30 cm), hazard (FEMA share, HAND v2, sink depth x upslope area), traffic counted once,
+   road class, stream and culvert distance. Target: report sites (150 m clusters). Train and choose on the District 3 dev + open storms
+   only (70 runs, 392 sites in MISS1), whole storms kept apart between training and checking (leave-storm-out).
+2. Required comparisons on every check: equal3, static + traffic, traffic alone, the model alone. State plainly whether the physics layer
+   adds anything (learned model with vs without the physics inputs), and whether reports lean toward busy roads (score within traffic
+   tenths beside the normal rate).
+3. Label check first (27-28 Dec): a learning curve (rate vs number of training storms). If it is still rising at the full set, the labels
+   are too few; the fixes are more report sites (the 6 data requests Mo sends after the holidays; the fixed MassDOT log from 25 Dec;
+   SeeClickFix history) checked against the data-requests Doc first.
+4. Second test: Districts 4-6 (81 storms, 510 sites), as the protocol agreed with the advisor says: test only, nothing fitted on them.
+   Their roads are OpenStreetMap with class-default traffic, so only the arm without traffic can be tested there.
+5. One test on the 23 held-out storms, 5-7 Jan: 3 % rate against 32 % (40/123; now 26.8 %, 33/123), red-line rate and % roads flagged
+   beside it; 34-39 hits = "not shown", not "no gain". Decision 7 Jan.
+
+Kept as planned: the 24 Dec storm score (26-27 Dec), the whole-District switch (SWITCH_D3, before the 28 Dec storm if its checks pass;
+FC_ALLBOXES1 ships otherwise), the live-site fixes. Stopped: new physics tweaks (SPINUP_LONG1 and OBS_FILL1 only as SWITCH_D3 needs them).
+Queued behind: the 1 m flagged-area test (FINE1M_FLAGGED), CAL1.
+
+## Dates
+- 25-27 Dec: storm capture; 24 Dec score with two label reads; SWITCH_D3 checks 3-6; LEARN1 rules written before any training.
+- 27-28 Dec: feature table for the dev + open storms; label check (learning curve).
+- 28 Dec: forward test if the gate fires; switch or FC_ALLBOXES1 live before it.
+- 29 Dec - 3 Jan: train and choose on the dev + open storms (leave-storm-out); comparisons; Districts 4-6 test.
+- 5-7 Jan: one held-out test. Decision 7 Jan: adopt (live + changelog), or say plainly what failed and what data would fix it.
+- 7-10 Jan: figures for the January advisor meeting; the 1 m test if the queue allows.
+
+What could slip: Turing over the holidays; the 28 Dec storm may not come; too few labels (step 3 says so early); street drainage stays a
+known gap until pipe data arrives.
+
+## Earlier plan (21-23 Dec, superseded 25 Dec)
+### Revision of 23 Dec (Mo asked on a call why nothing is improving; the score is still 26.8 %)
 - Done so far: MISS1 named "model short of water" (21 Dec); the volume fix VOL1 then adopted nothing (22 Dec). No more volume tweaks.
 - The next fix is a **ranking / where-water-lands fix**, because of what the misses show. In the Sep 2023 Leominster case
   (docs/proto/case/SEP2023_LEOMINSTER.md), of 53 missed sites: 14 had water on the road (0.12-0.18 m) but ranked 153-247 with the cut at
