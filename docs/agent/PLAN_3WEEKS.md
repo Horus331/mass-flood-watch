@@ -32,6 +32,12 @@ Main line
    sites, SE about 3.9 points: a true +5 passes about 25 % of the time, +8 about 54 %, +10 about 73 %), so a miss reads "not shown with
    this few flood labels"; the number of clean labels is LEARN1's first check. The held-out baseline is restated on the clean key inside
    the one 5-7 Jan run, beside 33/123 on the old key, before any new arm is read.
+   Edit 25 Dec 14:07Z, still before any run (checked on the rebuild branch's cleaned open key, flood/score.py, 39 storms, 90 sites: a plain
+   list of busy roads scores 34.4 % on the headline but 6.4 % on the traffic-fair score; the old model 17.3 % and 12.7 %): LEARN1 must pass
+   BOTH (a) the headline against the best of the busy-roads list and static + traffic, and (b) the traffic-fair score (top 3 % inside each of
+   ten traffic groups, flood/score.py) against the busy-roads list, each with a storm-bootstrap interval excluding 0. Both scores are always
+   printed. A gain on the headline alone says nothing about water. The shared key is the rebuild's flood/truth (its reading rule,
+   RULE.md), with LABELS_OPEN_AUDIT.md Amendment 2 (midpoint re-placement) applied before it is frozen.
 7. Every model report opens with one plain line: are we on the right road or not, and why, even when the answer is bad.
 
 Kept as planned: the 24 Dec storm score (26-27 Dec), the whole-District switch (SWITCH_D3, before the 28 Dec storm if its checks pass;
