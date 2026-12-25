@@ -23,3 +23,28 @@ checks pass: model on all 58 storms = 24.8 hits; the subset gives 20.8 / 19.0 / 
   these mostly dry open-storm boxes (0.01 % of roads). Roads flagged: 3.0 % for every arm at the 3 % budget.
 - Open-storm rates sit far below the held-out 26.8 % because the site mix differs (mostly crowd sites in nearly dry boxes); they are not
   on the same scale.
+
+## Update 03:59Z: three-way rank sum and two more placebos (autopilot lead, reproduced here)
+
+Placebo seed fixed (zlib.crc32 of the storm name, so reruns give the same draws); restated: the plain equal average's placebo is mean
+16.6, 95th percentile 23.0 hits, against 28.0 real (no draw reaches it).
+
+| | Sites caught (200) | 3 % rate | 95 % |
+|---|---|---|---|
+| equal3 = rank(model) + rank(static) + rank(traffic) | 37.0 | 18.5 % | 14.2-23.4 |
+| equal3 minus model | | +8.1 pts | +2.6 to +13.9 |
+| equal3 minus equal (model + static) | | +4.5 pts | +0.5 to +8.9 |
+| equal3 minus traffic alone | | +4.5 pts | -1.0 to +9.4 |
+
+- Official sites 46.2 % (of 26), crowd 14.4 % (of 174).
+- Same-traffic placebo (model ranks shuffled only among roads in the same traffic tenth, 200 draws): equal3 mean 25.0, 95th percentile
+  31.0, max 36.0, against 37.0 real; for the equal average, mean 18.9, p95 25.0, max 29.0, against 28.0. So the model's ranks add something
+  beyond traffic.
+- Search placebo (the whole family of 8 combinations tried, best arm of each shuffled draw against the best real arm): real best 38.0
+  (weights 1,2,1), placebo best mean 26.4, p95 32.0; 0.5 % of draws reach 38. So the gain survives pricing in the number of tries.
+- Still not shown better than traffic alone (interval includes 0). Traffic is already inside the static score, so it counts twice; part of
+  any gain may be that busy roads are reported more. Prof. Tao's 1 Dec point (a flooded road that cuts off first responders matters more than
+  one in the middle of nowhere) supports traffic as a consequence term, reported apart from flood physics.
+- For the RANK1 prereg (26-27 Dec): equal3 is the candidate primary arm (no fitted weights), named before any other data is read; then the
+  Districts 4-6 storms as a second test; then one held-out run 5-7 Jan against 32 % (33/123 now), with traffic alone on the same sites,
+  red-line rate and % roads flagged beside it.
