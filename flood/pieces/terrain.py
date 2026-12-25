@@ -158,8 +158,8 @@ def street_drains(Z, road, k, res=2, reach=400, deep=.1):
 
 
 @nb.njit(cache=True)
-def _downhill(Z, area):
-    """Walk in from the edges in order of level; every square points at the one that let its water out. -> next square, m2 of land above each"""
+def _downhill(Z, area, corners=True):
+    """Walk in from the edges in order of level; every square points at the one that let its water out (corners: also over a corner). -> next square, m2 of land above each"""
     ny, nx = Z.shape; to = np.full(ny * nx, -1, np.int64); seen = np.zeros((ny, nx), np.bool_); order = np.empty(ny * nx, np.int64); n = 0; h = [(np.float32(0), 0)]; h.pop()
     for r in range(ny):
         for c in range(nx):
@@ -171,7 +171,7 @@ def _downhill(Z, area):
         l, i = heapq.heappop(h); order[n] = i; n += 1; r, c = i // nx, i % nx
         for a in range(max(r - 1, 0), min(r + 2, ny)):
             for b in range(max(c - 1, 0), min(c + 2, nx)):
-                if not np.isnan(Z[a, b]) and not seen[a, b]: seen[a, b] = True; to[a * nx + b] = i; heapq.heappush(h, (max(l, Z[a, b]), a * nx + b))
+                if (corners or a == r or b == c) and not np.isnan(Z[a, b]) and not seen[a, b]: seen[a, b] = True; to[a * nx + b] = i; heapq.heappush(h, (max(l, Z[a, b]), a * nx + b))
     A = area.copy().ravel()
     for j in range(n - 1, -1, -1):
         i = order[j]
@@ -218,11 +218,11 @@ def _bed(Z, low, at, to, A, order, brook, wide, deep):
 
 def brook_beds(Z, k=10, res=2, brook_m2=.25e6, dig=False, comes_in=()):
     """A brook never ends in a hole: where brook_m2 of land or more drains through, the bed is cut so that it never rises on its way down. Squares of k x k.
-    dig: the bed also gets the width and depth of a river of its size (channel). comes_in: [(square row, column, m2 of land above)] of the rivers that enter here. -> ground, places cut, True where a brook runs"""
+    Beds go from square to square over a side, never over a corner, where a flow would find only a slit. dig: the bed also gets the width and depth of a river of its size (channel). comes_in: [(square row, column, m2 of land above)] of the rivers that enter here. -> ground, places cut, True where a brook runs"""
     Z = np.array(Z, 'f4'); ny, nx = Z.shape[0] // k, Z.shape[1] // k; B = np.where(np.isfinite(Z[:ny * k, :nx * k]), Z[:ny * k, :nx * k], np.inf).reshape(ny, k, nx, k).transpose(0, 2, 1, 3).reshape(ny, nx, k * k)
     a = B.argmin(2); low = np.take_along_axis(B, a[..., None], 2)[..., 0]; r, c = np.indices((ny, nx)); at = (r * k + a // k) * Z.shape[1] + c * k + a % k; low = np.where(np.isfinite(low), low, np.nan); land = np.isfinite(B).sum(2) * float(res * res)
     for y, x, m2 in comes_in: land[y, x] += m2
-    to, A, order = _downhill(low.astype('f4'), land); w, d = channel(A / 1e6) if dig else (np.zeros(A.size), np.zeros(A.size)); n = _bed(Z, low.astype('f4').ravel(), at.ravel(), to, A, order, brook_m2, w, d); return Z, n, (A >= brook_m2).reshape(ny, nx) & np.isfinite(low)
+    to, A, order = _downhill(low.astype('f4'), land, False); w, d = channel(A / 1e6) if dig else (np.zeros(A.size), np.zeros(A.size)); n = _bed(Z, low.astype('f4').ravel(), at.ravel(), to, A, order, brook_m2, w, d); return Z, n, (A >= brook_m2).reshape(ny, nx) & np.isfinite(low)
 
 
 @nb.njit(cache=True)
