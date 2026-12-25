@@ -20,3 +20,25 @@ Handling in LEARN1 (fixed now, before its rules are written or anything is train
 3. If the shared key is not ready by 27 Dec 18Z, the fallback rule is: a SeeClickFix label counts only if its request type names flooding or
    its summary or description has a water word from the list above; every other source is kept as now. The list is frozen in this file.
 4. RANK1 and PAST1 are re-read on the cleaned key once it exists, as descriptive checks only.
+
+## Amendment 1 (25 Dec 12:51Z, from the autopilot's 12:45Z read; still before any LEARN1 rule or run)
+Checked at the source: EV20261207-004 ("Dead Raccoon next to storm drain", Worcester) sits in proto/data/labels_*.csv with source "curated
+label", src_class official, and a seeclickfix.com link. proto/storm_archive.py writes SeeClickFix items to labels_arc*_auto.csv with a word
+filter that accepts "storm drain" or "catch basin" alone, events_build.load_curated reads them as "curated label", and events_import.OFFICIAL
+includes "curated label". So 311 requests can enter as official. EV20220805-001 is an NWS report of "TSTM WND DMG" (trees down) stored as flooded.
+
+The fallback rule (point 3 above) becomes, for any key built here or shared with the rebuild:
+- (a) A row's source is its original source, read from its link: a seeclickfix.com link makes it SeeClickFix and crowd whatever its source
+  column says, and it goes through the SeeClickFix rule.
+- (b) An NWS report counts only if its event type names flooding or heavy rain (FLOOD, FLASH FLOOD, HEAVY RAIN).
+- (c) Water-main breaks and leaks are out: text matching "water main", "main break", "water line", "broken pipe", "hydrant" or "leak".
+- (d) Closures with no cause in their text (EV20180302-001 to -007, Sudbury, 2 Mar 2018, a day with a wind storm) stay in the main key but
+  are flagged; LEARN1 also reports the result without them.
+- Every dropped row is listed with id and reason; no row is deleted; the old key must still give 219 sites / 24.8 hits.
+- The held-out labels get the same rule by script only, counts printed, no score looked at until the LEARN1 rules are committed; the clean-key
+  baseline for the held-out set is computed inside the one 5-7 Jan run, beside 33/123 on the old key.
+This goes to the rebuild task with the shared key; one version.
+
+Exploratory re-read on cleaned open labels (autopilot 12:45Z, to reproduce): model 10.4 -> 16.7 %, traffic alone 14.0 -> 25.0 %,
+static + traffic 13.0 -> 18.5 %, equal3 18.5 -> 27.2 %, flooded before then traffic 31.3 -> 31.5 % (200 sites -> 92). The model did not get
+better; the count lost non-floods. Not comparable with 26.8 % or the 32 % line.

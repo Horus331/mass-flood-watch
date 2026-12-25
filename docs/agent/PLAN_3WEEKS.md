@@ -27,6 +27,11 @@ Main line
 6. Stop rule, fixed 11:28Z 25 Dec before any training (Mo asked on a call for the plain truth from now on): if the learned ranking does not
    beat static hazard + traffic (the no-model ranking) at the 3 % budget on the leave-storm-out checks, with a storm-bootstrap interval
    that excludes 0, this road is not working either, and the report says so in its first line. The same holds at the held-out test.
+   Edit 25 Dec 12:51Z, still before any run (cleaned labels make traffic alone stronger than static + traffic): the comparison is the BEST
+   of static hazard + traffic and traffic alone. Printed beside the rule: its power on the final key (on the cleaned open key, about 92
+   sites, SE about 3.9 points: a true +5 passes about 25 % of the time, +8 about 54 %, +10 about 73 %), so a miss reads "not shown with
+   this few flood labels"; the number of clean labels is LEARN1's first check. The held-out baseline is restated on the clean key inside
+   the one 5-7 Jan run, beside 33/123 on the old key, before any new arm is read.
 7. Every model report opens with one plain line: are we on the right road or not, and why, even when the answer is bad.
 
 Kept as planned: the 24 Dec storm score (26-27 Dec), the whole-District switch (SWITCH_D3, before the 28 Dec storm if its checks pass;

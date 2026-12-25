@@ -763,3 +763,14 @@ Operations note 65 (25 Dec 11:49Z, commit 755d80e1f; time corrected from a misty
 - Storm state 11:18-11:41Z (autopilot): radar District 1 h mean 3.1 mm, max 6.5; nowcast 0-2 h mean 2.2 mm. The rule-3 storm end is not
   reached. Blackstone at Northbridge 8.65 ft at 10:30Z, 0.85 ft over its frozen NWPS peak of 7.8 (minor 9.0); the observed peak is frozen
   when it passes (NWPS_CAT1).
+
+Operations note 66 (25 Dec 12:52Z; before any flood report of this storm is read; descriptive, no rule or list change):
+- Label leak check for this storm: rule 7 takes located reports from NWS LSR, NCEI Storm Events and the MassDOT events log only, so the
+  SeeClickFix rows that storm_archive.py writes to labels_arc20261224_auto.csv are not scored, whatever their source column says (a row with a
+  seeclickfix.com link is crowd, rule 17 tiers, descriptive). The LSR collector keeps only FLOOD and HEAVY RAIN types (storm_archive.py),
+  so wind-damage reports cannot enter. Water-main breaks or leaks in any scored report are listed and left out of the hit count.
+- D11 gets a second split, also descriptive: "reported before" counted on the cleaned open key (LABELS_OPEN_AUDIT.md Amendment 1) as well
+  as on the old one. Both group files are written before hits are counted.
+- Storm state 12:14Z (autopilot): radar District 1 h mean 2.1 mm, max 4.5; nowcast next 2 h mean 1.0 mm. Rain is ending; the rule-3 end is
+  not yet reached. Blackstone at Northbridge 8.79 ft and rising (minor 9.0). The 06Z counts (public 11 / 78, District 68 / 678) leave out
+  water already on the ground (Op notes 50 and 63) and are not read as the risk ending.

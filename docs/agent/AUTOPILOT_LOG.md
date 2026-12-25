@@ -623,3 +623,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 11:28Z: LEARN1 stop rule written before any run (must beat static hazard + traffic, interval excluding 0, else say the road is not working). Reports open with one plain right-road / wrong-road line (Mo asked for the truth).
 - 2026-12-25 11:42Z DRAIN_EST1/2 done: both fail their bars; not in LEARN1; 38-town search: none public, 9 behind coalition password; PIPES_VIEWERS1 queued low.
 - 2026-12-25 11:48Z hand-off logged: PAST1 lead (history of labels on the same road: exploratory 31.2% label-level; model adds nothing on top of history there), LEARN1 fold fix + PAST controls + power line, D11 split. Op note 65 written 11:52Z.
+- 2026-12-25 12:50Z hand-off logged: non-SCF leak confirmed (curated label from SCF, LSR wind); label Amendment 1, stop-rule edit (best of static+traffic and traffic), power line, Op note 66. GROUND_LAG1 queued.
