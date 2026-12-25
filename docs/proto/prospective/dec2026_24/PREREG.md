@@ -749,3 +749,17 @@ Operations note 64 (25 Dec 10:50Z; before any flood report is read and before D1
 - D9 on Pass2 (autopilot box): hours ending 24 Dec 08Z to 25 Dec 09Z mean 69.8 mm, max 122. Rivers 09:30Z: Blackstone at Northbridge 8.49 ft,
   +0.67 in 3 h, 0.7 ft over its frozen NWPS peak (minor 9.0); Woonsocket 7.12; Uxbridge 12.42. Nowcast motion 157.8 km/h at 10:22Z
   (NOWCAST_SPEED case).
+
+Operations note 65 (25 Dec 11:52Z; before any flood report of this storm is read; adds one descriptive check, D11; no rule or list change):
+- D11 "reported before" split (from the autopilot's PAST1 lead, 25 Dec 11:45Z). Each scored 24 Dec site is put in one of two groups before
+  scoring: "reported before" when its matched road segment, or any segment within 100 m of it, carries a label from an OPEN event-database
+  storm dated before 24 Dec 2026, or a SeeClickFix flooding report in the repo dated before 24 Dec 2026; otherwise "new place". FROZEN_FINAL
+  and PROTOCOL-locked storms' labels are not used for the split. The group of every site is written to a file before hits are counted.
+- For each group, at the 3 % budget with the same tie seeds as the headline: hits for the ranking run (list (a)), the District run, and a
+  PAST arm (segments ordered by count of earlier open-storm labels, then model + traffic ranks). Descriptive only; the PAST arm is not a
+  listed ranking of this PREREG and cannot change the D1 result.
+- Reading fixed now: if the model and District hits sit almost all in "reported before", the forecast finds known spots and the report says
+  so in its first line; "new place" hits are the part history cannot give.
+- Storm state 11:18-11:41Z (autopilot): radar District 1 h mean 3.1 mm, max 6.5; nowcast 0-2 h mean 2.2 mm. The rule-3 storm end is not
+  reached. Blackstone at Northbridge 8.65 ft at 10:30Z, 0.85 ft over its frozen NWPS peak of 7.8 (minor 9.0); the observed peak is frozen
+  when it passes (NWPS_CAT1).
