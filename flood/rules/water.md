@@ -9,3 +9,6 @@ Our engine is about 5 times slower than LISFLOOD-FP on the same grid (96 s again
 ## Crossings check: rule written 15:54Z, before looking
 Mark from the design: 95 % of crossings let water through. Counted on whole basins (Tatnuck Brook in Worcester, Still River in the Nashua valley): mapped road and rail crossings with 0.25 km2 or more of land above them. A crossing lets water through if, after all openings are cut, the ground within 30 m of it can fill to at most 0.3 m before spilling on. The same count on the raw lidar is shown beside it.
 Result, 15:57Z: passed. 219 crossings in the two basins, 97 % let water through in each. Raw lidar 21 and 24 %; mapped openings alone 84 and 54 %; with hidden culverts 92 and 76 %. The last step (brook beds) opens the way by construction, so this says the water is not blocked, not that each culvert has the right size.
+
+## Speed cap tried, 16:17Z: not used
+A few edges in a thousand set the time step for all. Holding every signal under 4, 3 or 2 m/s makes a run 2 to 4 times faster, but on Gates Brook the level then differs by up to 12, 14 and 29 cm in 99 of 100 wet squares (middle 0.3 to 0.6 cm) and the outflow by up to 12 %. That is too much to take without its own check. It stays as an option (fast=), off.

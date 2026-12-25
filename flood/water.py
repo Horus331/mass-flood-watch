@@ -39,33 +39,37 @@ def level(v, s, n):
 
 
 @nb.njit(fastmath=True, inline='always', cache=True)
-def edge(Q, ea, eb, z, n, res, dx, rough, dt):
-    """New flow over one edge, from its old flow, the two levels and the crest heights of its strips. -> flow, mean depth over the edge, how fast a rise in level moves (m/s)"""
+def edge(Q, ea, eb, z, n, res, dx, rough, dt, w, fast):
+    """New flow over one edge, from its old flow, the two levels and the crest heights of its strips. w: wet share of the drier square (0.15 at least).
+    Nothing may travel faster than `fast` (m/s): on the few edges in a thousand where it would, the push or the flow is held back, so they do not slow the whole run.
+    -> flow, the fastest signal over this edge (m/s): a wave, or a rise in level running downhill"""
     top = max(ea, eb); A = 0.; K = 0.; wet = 0
     for i in range(n):
         h = top - z[i]
         if h <= 1e-4: break
         A += h; K += h * np.cbrt(h * h); wet += 1
-    if A <= 0.: return 0., 0., 0.
-    A *= res; K *= res / rough; q = (Q - G * A * dt * (eb - ea) / dx) / (1. + G * A * dt * abs(Q) / (K * K)); lim = A * np.sqrt(G * A / (n * res)); q = min(max(q, -lim), lim); return q, A / (n * res), 1.67 * abs(q) / A * wet / n
+    if A <= 0.: return 0., 0.
+    A *= res; K *= res / rough; h = A / (n * res); wave = np.sqrt(G * h / w); g = G * min(1., (fast / wave) ** 2); q = (Q - g * A * dt * (eb - ea) / dx) / (1. + g * A * dt * abs(Q) / (K * K)); lim = A * np.sqrt(G * h); q = min(max(q, -lim), lim); c = 1.67 * abs(q) / A * wet / n / w
+    if c > fast: q *= fast / c; c = fast
+    return q, max(min(wave, fast), c)
 
 
 @nb.njit(fastmath=True, cache=True)
-def _rowx(y, Q, O, E, W, z, k, res, dx, rough, dt):
-    """New flows between neighbours in one row. -> the fastest signal, m/s, which sets the next time step (waves, or a rise in level running downhill), divided by the wet share of the square it feeds (0.15 at least)"""
+def _rowx(y, Q, O, E, W, z, k, res, dx, rough, dt, fast):
+    """New flows between neighbours in one row. -> the fastest signal, m/s, which sets the next time step"""
     m = 0.; nx = E.shape[1]
     for x in range(nx - 1):
-        q, h, c = edge(SM * O[y, x] + (1 - SM) * .5 * (O[y, max(x - 1, 0)] + O[y, min(x + 1, nx - 2)]), E[y, x], E[y, x + 1], z[y, x], k, res, dx, .5 * (rough[y, x] + rough[y, x + 1]), dt)
-        Q[y, x] = q; w = max(min(W[y, x], W[y, x + 1]), .15); m = max(m, np.sqrt(G * h / w), c / w)
+        w = max(min(W[y, x], W[y, x + 1]), .15); q, c = edge(SM * O[y, x] + (1 - SM) * .5 * (O[y, max(x - 1, 0)] + O[y, min(x + 1, nx - 2)]), E[y, x], E[y, x + 1], z[y, x], k, res, dx, .5 * (rough[y, x] + rough[y, x + 1]), dt, w, fast)
+        Q[y, x] = q; m = max(m, c)
     return m
 
 
 @nb.njit(fastmath=True, cache=True)
-def _rowy(y, Q, O, E, W, z, k, res, dx, rough, dt):
+def _rowy(y, Q, O, E, W, z, k, res, dx, rough, dt, fast):
     m = 0.; ny = E.shape[0]
     for x in range(E.shape[1]):
-        q, h, c = edge(SM * O[y, x] + (1 - SM) * .5 * (O[max(y - 1, 0), x] + O[min(y + 1, ny - 2), x]), E[y, x], E[y + 1, x], z[y, x], k, res, dx, .5 * (rough[y, x] + rough[y + 1, x]), dt)
-        Q[y, x] = q; w = max(min(W[y, x], W[y + 1, x]), .15); m = max(m, np.sqrt(G * h / w), c / w)
+        w = max(min(W[y, x], W[y + 1, x]), .15); q, c = edge(SM * O[y, x] + (1 - SM) * .5 * (O[max(y - 1, 0), x] + O[min(y + 1, ny - 2), x]), E[y, x], E[y + 1, x], z[y, x], k, res, dx, .5 * (rough[y, x] + rough[y + 1, x]), dt, w, fast)
+        Q[y, x] = q; m = max(m, c)
     return m
 
 
@@ -103,7 +107,7 @@ def _update(y, V, E, W, Qx, Qy, s, rain, sink, dx, dt, top, taken, edge_open):
 
 
 @nb.njit(parallel=True, fastmath=True, cache=True)
-def _run(V, Qx, Qy, s, zx, zy, rough, res, dx, rain, sink, hours, cfl, top, taken, share, edge_open, pipes, cap_m3s, carried, by_hour):
+def _run(V, Qx, Qy, s, zx, zy, rough, res, dx, rain, sink, hours, cfl, top, taken, share, edge_open, pipes, cap_m3s, carried, by_hour, fast):
     """V: water in m averaged over the square. rain [hour, y, x] mm/h. sink [y, x]: most a drain can take, mm/h. -> (in, out by the outer edge, taken by drains), m3"""
     ny, nx, n2 = s.shape; k = zx.shape[2]; E = np.empty((ny, nx)); W = np.empty((ny, nx)); hx = np.zeros(ny); hy = np.zeros(ny); area = dx * dx; t = 0.; T = hours * 3600.; gone = 0.; steps = 0; cap = np.empty(ny); Ox = np.empty_like(Qx); Oy = np.empty_like(Qy)
     for y in nb.prange(ny):
@@ -112,8 +116,8 @@ def _run(V, Qx, Qy, s, zx, zy, rough, res, dx, rain, sink, hours, cfl, top, take
         hr = min(int(t / 3600.), rain.shape[0] - 1)
         dt = min(cfl * dx / max(hx.max(), hy.max(), .45), T - t, (int(t / 3600.) + 1) * 3600. - t + 1e-6); steps += 1
         Ox[:] = Qx; Oy[:] = Qy
-        for y in nb.prange(ny): hx[y] = _rowx(y, Qx, Ox, E, W, zx, k, res, dx, rough, dt)
-        for y in nb.prange(ny - 1): hy[y] = _rowy(y, Qy, Oy, E, W, zy, k, res, dx, rough, dt)
+        for y in nb.prange(ny): hx[y] = _rowx(y, Qx, Ox, E, W, zx, k, res, dx, rough, dt, fast)
+        for y in nb.prange(ny - 1): hy[y] = _rowy(y, Qy, Oy, E, W, zy, k, res, dx, rough, dt, fast)
         # no square may give more than it holds
         for y in nb.prange(ny): _share(y, V, Qx, Qy, share, area, dt)
         for y in nb.prange(ny):
@@ -129,13 +133,13 @@ def _run(V, Qx, Qy, s, zx, zy, rough, res, dx, rain, sink, hours, cfl, top, take
     return gone, steps
 
 
-def run(grid, rain, hours, *, sink=None, pipes=None, pipe_m3s=None, start=None, cfl=.45, open_edge=True):
+def run(grid, rain, hours, *, sink=None, pipes=None, pipe_m3s=None, start=None, cfl=.45, open_edge=True, fast=99.):
     """pipes: [[from y, from x, to y, to x], ...] with the most each can carry, m3/s.
     -> dict: top (highest water level in every square, m), left (m of water at the end), taken (m by sinks), out_m3s (what all sinks took, hour by hour), carried (m3 by each pipe), balance (error as a share of the water)."""
     s = grid['s']; ny, nx = s.shape[:2]; V = np.zeros((ny, nx)) if start is None else np.array(start, float); V0 = V.sum(); land = s[..., 0] < 9000
     Qx = np.zeros((ny, nx - 1)); Qy = np.zeros((ny - 1, nx)); top = np.where(land, s[..., 0], -9999.).astype(float); taken = np.zeros((ny, nx)); rain = np.ascontiguousarray(rain, dtype='f4')
     sink = np.zeros((ny, nx), 'f4') if sink is None else np.asarray(sink, 'f4'); a = grid['dx'] ** 2; by_hour = np.zeros(max(int(np.ceil(hours)), 1))
     P = np.asarray(pipes if pipes is not None else [], np.int64).reshape(-1, 4); carried = np.zeros(len(P))
-    gone, steps = _run(V, Qx, Qy, s, grid['zx'], grid['zy'], grid['rough'], grid['res'], grid['dx'], rain, sink, float(hours), cfl, top, taken, np.ones((ny, nx)), open_edge, P, np.asarray(pipe_m3s if len(P) else [], float).reshape(-1), carried, by_hour); by_hour[-1] = taken.sum() * a
+    gone, steps = _run(V, Qx, Qy, s, grid['zx'], grid['zy'], grid['rough'], grid['res'], grid['dx'], rain, sink, float(hours), cfl, top, taken, np.ones((ny, nx)), open_edge, P, np.asarray(pipe_m3s if len(P) else [], float).reshape(-1), carried, by_hour, float(fast)); by_hour[-1] = taken.sum() * a
     h = np.minimum(np.maximum(hours - np.arange(rain.shape[0]), 0), 1.); h[-1] += max(hours - rain.shape[0], 0); fell = float((rain * h[:, None, None]).sum(0)[land].sum()) * a / 1e3 + V0 * a
     return dict(top=top, left=V, taken=taken, out_m3s=np.diff(np.maximum.accumulate(by_hour), prepend=0) / 3600, carried=carried, Qx=Qx, Qy=Qy, gone=gone, steps=steps, fell=fell, balance=(fell - V.sum() * a - taken.sum() * a - gone) / max(fell, 1e-9))
