@@ -532,6 +532,26 @@
     "partition",
     "time"
    ]
+  },
+  "rebuild": {
+   "script": "proto/turing/rebuild.slurm",
+   "env": [
+    "PIN",
+    "JOB",
+    "ARG"
+   ],
+   "required": [
+    "PIN",
+    "JOB"
+   ],
+   "sbatch": [
+    "array",
+    "partition",
+    "time",
+    "gres",
+    "mem",
+    "ntasks"
+   ]
   }
  },
  "retired": {
