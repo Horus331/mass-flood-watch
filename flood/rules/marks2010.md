@@ -6,3 +6,8 @@ At each mark: the highest level of the two storms among squares within 60 m that
 Shown: middle and mean error (model minus mark), mean absolute error, share within 0.5 m, by river, and the same for the old model (62 marks: mean error -1.23 m, mean absolute error 1.49 m, 21 % within 0.5 m; it had no river water from above) and for a do-nothing guess, the lowest lidar ground within 60 m.
 Passed if the mean absolute error is below 1.0 m and below both of those.
 Known limits: flood-control dams and reservoirs are cut open where a brook line passes, so they hold back nothing; water already in the river before the storm is only what the lidar surface shows; 20 m squares.
+
+19:40Z, a fault found on the first river (Sudbury, storm of 12 to 18 March), 3 of its 4 basins done; the run was stopped. Water handed on got less on the way down (25.6 then 12.7 m3/s) and left the second basin at the very point where it came in: the river fell out again over the shared border, 300 m beside its entry.
+Fix: along the border with a basin above, the edge is closed. Checked without any mark: 20 m3/s put in at the top of 010700050102 with no rain now runs 4.5 km down and leaves at the other end, all of it after about 30 hours (the reservoirs fill first).
+I had seen the first 25 rows of marks when I stopped (levels mostly within 1 m, more too high than too low). No setting was changed because of them. All ten jobs run again from the start.
+Marks without a surveyed height (three have none in the USGS table: USKNG, ARMDS1 and one with no name) do not count, as in the old test.

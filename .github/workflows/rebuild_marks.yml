@@ -1,5 +1,5 @@
 name: rebuild-marks2010
-# March 2010 flood heights for the new model (flood/): five river systems, two storms. Runs only when flood/experiments/marks_go.txt changes on the rebuild branch. At most 4 machines at once.
+# March 2010 flood heights for the new model (flood/): five river systems, two storms. Runs only when flood/experiments/marks_go.txt changes on the rebuild branch. At most 5 machines at once.
 on:
   push:
     branches: [claude/mfw-rebuild-m4iag0]
@@ -12,7 +12,7 @@ jobs:
     timeout-minutes: 355
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 5
       matrix: {i: [4,5,0,1,2,3,6,7,8,9]}
     steps:
       - uses: actions/checkout@v4

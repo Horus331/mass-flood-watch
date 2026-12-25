@@ -15,6 +15,7 @@ paved_mm:       {units: mm each hour that paving sheds, on: [hour, square], rang
 soil_mm:        {units: mm each hour that soil sheds, on: [hour, square], range: [0, 300]}
 water_in_mm:    {units: mm each hour put on each square, on: [hour, y, x], range: [0, 1000000]}
 inflow:         {units: '[(y, x, m3/s hour by hour)] for each river that comes in'}
+closed_edge:    {units: true where the edge of the basin touches a basin above it, on: [y, x]}
 outflow:        {units: 'where most water leaves (x, y) and all that leaves, m3/s hour by hour'}
 level_m:        {units: highest water level, on: [y, x]}
 road_depth_m:   {units: '{road: deepest water in m}'}
