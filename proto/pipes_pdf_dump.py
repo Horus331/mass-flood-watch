@@ -5,6 +5,7 @@ Public town documents, plain download; a refusal is written down and left. Runs 
 Writes <out>/<town>_p<page>.json.gz (line groups by drawing style, text with positions) and <out>/INDEX.json."""
 import collections, gzip, json, os, re, sys, urllib.error, urllib.request
 import pymupdf
+ATLAS = sys.argv[2:] == ['atlas']         # map books and reports found last: every page with line work, however small
 GEO_ONLY = sys.argv[2:] == ['geo']       # only the index with the corner coordinates
 MORE = sys.argv[2:] == ['more']           # 25 Dec, second round: other plans, and each town's 2018 permit notice on EPA's site
 OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
@@ -56,6 +57,8 @@ if MORE:
         PDFS[t + '_epa'] = [f'{EPA}{t}-sms4gp-noi-{y}.pdf' for y in (2018, 2019)]
 index = {}
 have = {f.split('_p')[0] for f in os.listdir(OUT)}
+if ATLAS: PDF = {'uxbridge': 'https://uxbridge-ma.gov' + D + '950/NPDES-MS4-Stormwater-Atlas', 'uxbridge_linwood': 'https://www.uxbridge-ma.gov' + D + '10184',
+                 'leicester_phos': 'https://www.leicesterma.org' + D + '384/Leicester-Phosphorus-Source-Identification-Report-September-28-2022-PDF'}
 for town, u in PDFS.items():
     try:
         for u in (u if isinstance(u, list) else [u]):
@@ -70,11 +73,11 @@ for town, u in PDFS.items():
     rec = index[town] = {'url': u, 'bytes': len(b), 'pages': len(doc), 'maps': []}
     for i, p in enumerate(doc):
         big = max(p.rect.width, p.rect.height) > 1000; txt = p.get_text()
-        if not big and not (WANT.search(txt) and len(txt) < 6000): continue
+        if not ATLAS and not big and not (WANT.search(txt) and len(txt) < 6000): continue
         dr = p.get_drawings()
         m = {'page': i + 1, 'size_pt': [round(p.rect.width), round(p.rect.height)], 'rotation': p.rotation, 'paths': len(dr), 'images': len(p.get_images()), 'text_chars': len(txt),
              'matches': bool(WANT.search(txt)), 'geo': 'Measure' in doc.xref_object(p.xref) or 'VP' in doc.xref_object(p.xref)}
-        if m['geo'] and big:                                                                   # GeoPDF: page box and the longitude/latitude of its corners
+        if m['geo'] and (big or ATLAS):                                                                   # GeoPDF: page box and the longitude/latitude of its corners
             vp = doc.xref_get_key(p.xref, 'VP'); refs = [int(x) for x in re.findall(r'(\d+) 0 R', vp[1])]; seen, txts = set(), [vp[1]]
             while refs:
                 x = refs.pop()
@@ -85,7 +88,7 @@ for town, u in PDFS.items():
         rec['maps'].append(m)
         if MORE and len(dr) < 1500 and m['images'] and (big or m['matches'] or len(txt) < 1500) and sum('preview' in x for x in rec['maps']) < 8:   # a scanned map: a picture to look at
             z = 1500 / max(p.rect.width, p.rect.height); m['preview'] = f'{town}_p{i + 1}.jpg'; p.get_pixmap(matrix=pymupdf.Matrix(z, z)).save(os.path.join(OUT, m['preview']))
-        if len(dr) < 1500 or not (m['matches'] or len(txt) < 400 or MORE): continue
+        if len(dr) < (30 if ATLAS else 1500) or not (m['matches'] or len(txt) < 400 or MORE or ATLAS): continue
         if GEO_ONLY and town in have: continue
         G = collections.defaultdict(list)
         for d in dr:
@@ -113,6 +116,7 @@ for town, u in PDFS.items():
         with gzip.open(os.path.join(OUT, fn), 'wt') as f: json.dump({'town': town, 'url': u, 'page': m, 'groups': groups, 'text': T}, f)
         m['file'] = fn; m['groups'] = len(groups)
         if os.path.getsize(os.path.join(OUT, fn)) > 25e6: os.remove(os.path.join(OUT, fn)); m['file'] = 'too large'
+        if ATLAS and i % 12 and town == 'uxbridge': continue
         p.get_pixmap(matrix=pymupdf.Matrix(1400 / max(p.rect.width, p.rect.height), 1400 / max(p.rect.width, p.rect.height))).save(os.path.join(OUT, f'{town}_p{i + 1}.jpg'))
     print(town, json.dumps(rec['maps'])[:600], flush=True)
-json.dump(index, open(os.path.join(OUT, 'GEO.json' if GEO_ONLY else 'INDEX2.json' if MORE else 'INDEX.json'), 'w'), indent=1)
+json.dump(index, open(os.path.join(OUT, 'GEO.json' if GEO_ONLY else 'INDEX3.json' if ATLAS else 'INDEX2.json' if MORE else 'INDEX.json'), 'w'), indent=1)
