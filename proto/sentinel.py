@@ -52,7 +52,33 @@ def src_nws(now):
     A = SA.alerts_live(48.0, now)     # SENTINEL_WATCH1: look back 48 h so a watch sent ahead of its onset is fetched (in_force decides what counts)
     if A.get('query') is None and not A.get('alerts'): raise RuntimeError('api.weather.gov unreachable')
     return dict(last=iso(now), next='real time (checked every run)', alerts=[dict(event=a['event'], sent=a.get('sent'), start=a['start'], end=a['end'], towns=a['towns'][:12])
-                                                                             for a in in_force(A['alerts'], now)])
+                                                                             for a in in_force(A['alerts'], now)],
+                ahead=[dict(event=a['event'], sent=a.get('sent'), start=a['start'], end=a['end'], towns=a['towns'][:12], vtec=a.get('vtec', ''))
+                       for a in warnings_ahead(A['alerts'], now)])
+
+
+def vtec_action(v):
+    """'/O.CON.KBOX.FL.W.0012.../' -> 'CON' ('' when there is no VTEC)."""
+    p = str(v or '').strip('/').split('.')
+    return p[1] if len(p) > 1 else ''
+
+
+def warnings_ahead(alerts, now):
+    """RIVER_AHEAD1 (25 Dec 2026): Flood / Flash Flood Warnings already sent whose onset is still in the future (river warnings are often
+    sent a day ahead).  They never count as ACTIVE before onset; decide() makes them WATCH and names them.  Cancelled or expired ones
+    (VTEC CAN / EXP) are left out; per event and onset the newest is kept, with all towns."""
+    out = {}
+    for a in alerts:
+        if a.get('event') not in WARN or vtec_action(a.get('vtec')) in ('CAN', 'EXP'): continue
+        s0, e0, se = pt(a.get('start')), pt(a.get('end')), pt(a.get('sent'))
+        if not s0 or s0 <= now + dt.timedelta(minutes=5) or (e0 and e0 < now) or (se and se > now + dt.timedelta(minutes=5)): continue
+        k = (a.get('event'), a.get('start'))
+        if k not in out: out[k] = dict(a, towns=list(a.get('towns') or []))
+        else:
+            b = out[k]; tw = b['towns'] + [t for t in (a.get('towns') or []) if t not in b['towns']]
+            if (a.get('sent') or '') > (b.get('sent') or ''): b.update(a)
+            b['towns'] = tw
+    return list(out.values())
 
 
 def in_force(alerts, now):
@@ -117,6 +143,9 @@ def decide(S, now):
     for a in (S.get('nws') or {}).get('alerts', []):
         ahead = a['event'] in AHEAD and (pt(a.get('start')) or now) > now
         (R['ACTIVE'] if a['event'] in WARN else R['WATCH']).append(f"{a['event']} {'from ' + str(a['start']) + ' ' if ahead else ''}until {a['end']} ({', '.join(a['towns'][:4])}{', ...' if len(a['towns']) > 4 else ''})")
+    for a in (S.get('nws') or {}).get('ahead', []):   # RIVER_AHEAD1: a warning sent ahead of its onset is a WATCH until it starts
+        kind = ' (river)' if '.FL.W.' in str(a.get('vtec') or '') else ''
+        R['WATCH'].append(f"{a['event']}{kind} from {a['start']} until {a['end']} ({', '.join(a['towns'][:4])}{', ...' if len(a['towns']) > 4 else ''})")
     m = (S.get('radar') or {}).get('max_1h_mm')
     if m is not None:
         if m >= RAIN_ACTIVE: R['ACTIVE'].append(f'radar 1 h rain {m:g} mm >= {RAIN_ACTIVE:g}')
@@ -190,6 +219,18 @@ def selftest():
     U = in_force([W, dict(W, sent='2026-11-11T09:00Z', end='2026-11-14T18:00Z', towns=['Ashby'])], now)
     assert len(U) == 1 and U[0]['end'] == '2026-11-14T18:00Z' and set(U[0]['towns']) == {'Worcester', 'Milford', 'Ashby'}, U
     assert in_force([dict(W, end='2026-11-11T11:00Z')], now) == []                        # over
+    # RIVER_AHEAD1: the 25 Dec 16:32Z Assabet warning (sent ahead of a 27 Dec 00Z onset) is WATCH before onset, ACTIVE from onset
+    RW = dict(event='Flood Warning', sent='2026-12-25T16:32Z', start='2026-12-27T00:00Z', end='2026-12-27T06:00Z', towns=['Maynard', 'Stow'],
+              vtec='/O.EXT.KBOX.FL.W.0031.261227T0000Z-261227T0600Z/')
+    t1 = dt.datetime(2026, 12, 25, 16, 46)
+    Ah = warnings_ahead([RW], t1); assert len(Ah) == 1 and in_force([RW], t1) == [], Ah
+    st, rs = decide(dict(nws=dict(alerts=[], ahead=Ah), radar=dict(max_1h_mm=0), forecast=dict(gate=False)), t1)
+    assert st == 'WATCH' and 'Flood Warning (river) from 2026-12-27T00:00Z' in rs[0] and 'Maynard' in rs[0], rs
+    t2 = dt.datetime(2026, 12, 27, 0, 0)
+    assert warnings_ahead([RW], t2) == [] and decide(dict(nws=dict(alerts=in_force([RW], t2)), radar=dict(max_1h_mm=0), forecast=dict(gate=False)), t2)[0] == 'ACTIVE'
+    assert warnings_ahead([dict(RW, vtec='/O.CAN.KBOX.FL.W.0031.261227T0000Z-261227T0600Z/')], t1) == []        # cancelled
+    assert warnings_ahead([dict(RW, end='2026-12-25T10:00Z')], t1) == []                                     # over
+    assert warnings_ahead([dict(RW, event='Flood Watch')], t1) == []                                         # watches stay in in_force
     print('sentinel selftest ok')
 
 

@@ -1816,7 +1816,7 @@
       (R.max6h_mm || 0).toFixed(0) + ' mm in 6 h</b>, <b>' + (R.max24h_mm || 0).toFixed(0) + ' mm in 24 h</b>' +
       (towns.length ? ' (wettest: ' + towns.map(function (t) { return esc(t.town) + ' ' + t.max24h_mm.toFixed(0) + ' mm'; }).join(', ') + ')' : '') + '.</p>' +
       '<p class="muted">The flood model runs on the road network when a town is forecast ' + (g.max6h_mm || 25) + ' mm in 6 h or ' + (g.max24h_mm || 40) +
-      ' mm in 24 h. Below that, no closures are expected.</p><a href="?run=leominster_sep2023">See what the model shows for a real storm: Leominster 2023</a>';
+      ' mm in 24 h. ' + (s.storm_tail ? 'Little new rain is coming, but water from the storm may still be on roads near streams and low spots.' : 'Below that, no closures are expected.') + '</p><a href="?run=leominster_sep2023">See what the model shows for a real storm: Leominster 2023</a>';
   }
   // every street the model evaluates in District 3 (streets_d3.json, proto/build_streets_d3.py), drawn at every zoom on every tab: the
   // basemap tiles drop minor streets below street zoom, so a flooded side street would otherwise float on an empty map when zoomed out
@@ -3918,6 +3918,12 @@
   function ago(d) { var m = Math.round((Date.now() - d.getTime()) / 60000); return m < 2 ? 'just now' : m < 90 ? m + ' min ago' : Math.round(m / 60) + ' h ago'; }
   function zt(x) { if (!x) return null; var d = new Date(String(x).replace(/Z?$/, 'Z').replace(/:00ZZ$/, ':00Z')); return isNaN(d.getTime()) ? null : d; }
   var ERO = ['none', 'marginal', 'slight', 'moderate', 'high'], ERO_L = { none: 'No risk area', marginal: 'Marginal', slight: 'Slight', moderate: 'Moderate', high: 'High' };
+  function alertBadge(d, ero) {   // ALERT_BADGE1: badge for a day flagged by an NWS alert or the WPC risk, not by a rain limit
+    var a = (d && d.alerts) || [];
+    if (a.some(function (x) { return /warning/i.test(x); })) return 'NWS warning';
+    if (a.some(function (x) { return /watch/i.test(x); })) return 'NWS watch';
+    return ero && ero !== 'none' ? 'WPC risk' : 'flagged';
+  }
   function liveInit(s) {
     if (curTab !== 'live') return;
     document.documentElement.classList.add('live-mode');
@@ -4066,7 +4072,7 @@
         li.className = 'day ios' + (mean == null ? ' na' : '');
         li.innerHTML = '<span class="dn">' + (i === 0 ? 'Today' : d ? esc(d.label.split(' ')[0]) : fmtDay.format(dd)) +
           (ero && ero !== 'none' ? '<i class="ero-dot ' + ero + '" title="NOAA excessive rainfall risk: ' + ERO_L[ero] + '"></i>' : '') +
-          (lv >= 3 ? '<em class="fl ' + vc + '">' + (lv === 4 ? 'model ran' : r24 && r6 ? '6 h + 24 h' : r24 ? '24 h limit' : '6 h limit') + '</em>' : '') + '</span>' +
+          (lv >= 3 ? '<em class="fl ' + vc + '">' + (lv === 4 ? 'model ran' : r24 && r6 ? '6 h + 24 h' : r24 ? '24 h limit' : r6 ? '6 h limit' : alertBadge(d, ero)) + '</em>' : '') + '</span>' +
           sixStrip(R, d && d.date) +
           '<span class="tot' + (tv != null && tv >= 0.05 ? '' : ' dry') + (r24 ? ' over' : '') + '" title="' + (mean != null ? (mxv != null ? mxv.toFixed(1) + ' mm in the wettest town' + (R.town_max ? ' (' + esc(R.town_max) + ')' : '') + ', ' : '') + mean.toFixed(1) + ' mm District 3 average' : '') + '">' +
           (tv == null ? '–' : tv < 0.05 ? '0 mm' : (tv < 10 ? tv.toFixed(1) : Math.round(tv)) + ' mm') + '</span>' +
@@ -4075,10 +4081,13 @@
         if (d && d.ecmwf_note && !(lv >= 3)) { var ecl = document.createElement('li'); ecl.className = 'day-why ec'; ecl.textContent = d.ecmwf_note + ' (a second model; the flood model runs on the 48 h HRRR)'; ol.appendChild(ecl); }
         if (lv >= 3 && R) {   // the reason, in numbers, under the row
           var tw = (d.towns_over || []), why = document.createElement('li'); why.className = 'day-why ' + vc;
-          why.innerHTML = (r24 ? 'Up to <b>' + Math.round(R.max24h_mm) + ' mm in 24 h</b> (limit ' + t24 + ')' : '') + (r24 && r6 ? ' · ' : '') +
-            (r6 ? 'up to <b>' + Math.round(R.max6h_mm) + ' mm in 6 h</b> (limit ' + t6 + ')' : '') +
-            (tw.length ? ' · ' + tw.length + ' town' + (tw.length > 1 ? 's' : '') + ': ' + esc(tw.slice(0, 4).join(', ')) + (tw.length > 4 ? ' +' + (tw.length - 4) : '') : '') +
-            (lv === 4 ? ' · <b>flood model ran</b>: closures on the Forecast map' : ' · the flood model runs once this is within 48 h');
+          var inw = !!(d.flood_model && d.flood_model.in_window), parts = [];   // ALERT_BADGE1 (25 Dec 2026): say why the day is flagged
+          if (r24) parts.push('Up to <b>' + Math.round(R.max24h_mm) + ' mm in 24 h</b> (limit ' + t24 + ')');
+          if (r6) parts.push('up to <b>' + Math.round(R.max6h_mm) + ' mm in 6 h</b> (limit ' + t6 + ')');
+          if (tw.length) parts.push(tw.length + ' town' + (tw.length > 1 ? 's' : '') + ': ' + esc(tw.slice(0, 4).join(', ')) + (tw.length > 4 ? ' +' + (tw.length - 4) : ''));
+          if (!r24 && !r6 && !tw.length) parts.push(esc((d.alerts && d.alerts.length ? d.alerts.join(', ') + ' in force' : ero && ero !== 'none' ? 'NOAA ' + ERO_L[ero] + ' risk of excessive rain' : 'flagged') ));
+          parts.push(lv === 4 ? '<b>flood model ran</b>: closures on the Forecast map' : inw ? 'the 48 h forecast stays under the flood-model limits' : 'the flood model runs once this is within 48 h');
+          why.innerHTML = parts.join(' · ');
           ol.appendChild(why);
         }
         continue;
