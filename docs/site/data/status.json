@@ -1,26 +1,26 @@
 {
- "made": "2026-12-25T10:25Z",
+ "made": "2026-12-25T10:40Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-24T22:41Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-25T10:25Z",
+ "last_condition": "2026-12-25T10:40Z",
  "reasons": [
   "Flood Warning until 2026-12-25T14:00Z (Brookfield, Sturbridge)",
   "Flood Warning until 2026-12-25T14:00Z (Auburn, Bellingham, Berlin, Blackstone, ...)",
   "Flood Warning until 2026-12-25T14:00Z (Douglas)",
   "Flood Warning until 2026-12-25T14:00Z (Auburn, Bellingham, Berlin, Blackstone, ...)",
   "Flood Warning until 2026-12-25T14:00Z (Brookfield, Sturbridge)",
-  "Flood Watch until 2026-12-25T15:00Z (Bellingham, Blackstone, Douglas, Franklin, ...)",
+  "Flood Watch until 2026-12-25T15:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
   "Flood Watch until 2026-12-25T15:00Z (Bellingham, Blackstone, Douglas, Franklin, ...)",
   "Flood Watch until 2026-12-25T15:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
   "forecast rain over the flood-model trigger (issued 2026-12-25T00:00Z)"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-25T10:25Z",
+   "last": "2026-12-25T10:40Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -68,18 +68,18 @@
      "start": "2026-12-25T05:50Z",
      "end": "2026-12-25T15:00Z",
      "towns": [
+      "Ashburnham",
+      "Ashby",
+      "Ashland",
+      "Auburn",
       "Bellingham",
+      "Berlin",
       "Blackstone",
-      "Douglas",
-      "Franklin",
-      "Holliston",
-      "Hopedale",
-      "Medway",
-      "Mendon",
-      "Milford",
-      "Millis",
-      "Millville",
-      "Natick"
+      "Bolton",
+      "Boxborough",
+      "Boylston",
+      "Brookfield",
+      "Charlton"
      ]
     },
     {
@@ -155,15 +155,15 @@
    ]
   },
   "radar": {
-   "last": "2026-12-25T10:22Z",
-   "next": "2026-12-25T10:24Z",
+   "last": "2026-12-25T10:36Z",
+   "next": "2026-12-25T10:38Z",
    "product": "MRMS RadarOnly QPE 1 h",
-   "max_1h_mm": 5.7
+   "max_1h_mm": 8.1
   },
   "hrrr": {
-   "last": "2026-12-25T08:00Z",
-   "next": "2026-12-25T09:50Z",
-   "cycle": "2026-12-25 08Z",
+   "last": "2026-12-25T09:00Z",
+   "next": "2026-12-25T10:50Z",
+   "cycle": "2026-12-25 09Z",
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
@@ -179,8 +179,8 @@
    ]
   },
   "live_feeds": {
-   "last": "2026-12-25T09:29Z",
-   "next": "2026-12-25T10:29Z",
+   "last": "2026-12-25T10:26Z",
+   "next": "2026-12-25T11:26Z",
    "feeds": {
     "rain": "ok",
     "nowcast": "ok",
@@ -192,8 +192,8 @@
    }
   },
   "usgs_gauges": {
-   "last": "2026-12-25T09:30Z",
-   "next": "2026-12-25T10:30Z",
+   "last": "2026-12-25T10:27Z",
+   "next": "2026-12-25T11:27Z",
    "gauges": 37,
    "note": "USGS updates every ~15 min; this site reads them hourly (live feeds)"
   }
