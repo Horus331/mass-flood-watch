@@ -681,7 +681,10 @@ def build(raw, status=None, workflow=None, prev=None, now=None):
         if heavy:
             why = ([f"{len(day['towns_over'])} town{'s' if len(day['towns_over']) != 1 else ''} over the flood-model threshold"] if day['towns_over'] else []) + \
                   ([f"WPC {er['category']} risk of excessive rain"] if el >= 2 else []) + list(dict.fromkeys(x['event'] for x in floodal if 'watch' in x['event'].lower() or 'warning' in x['event'].lower()))[:2]
-            if partial:
+            if not day['towns_over'] and el < 2 and tmx < LIGHT_MM:   # ALERT_BADGE1 (25 Dec 2026): flagged by an NWS alert alone, no rain expected
+                ev = list(dict.fromkeys(x['event'] for x in floodal if 'watch' in x['event'].lower() or 'warning' in x['event'].lower()))
+                lev, verdict, det = 3, f"NWS {' and '.join(ev[:2])} in force, little or no rain expected", '; '.join(why) + '.'
+            elif partial:
                 lev, verdict, det = 3, f"Heavy rain possible: the 48 h forecast reaches only the start (to {to_local(v1):%a %-I %p})", '; '.join(why) + '. The flood model runs as the storm comes into range.'
             elif inwin: lev, verdict, det = 3, 'Heavy rain possible, below the flood-model threshold in the 48 h forecast', '; '.join(why) + '. The 48 h HRRR forecast stays under the gate.'
             else: lev, verdict, det = 3, 'Heavy rain possible: flood model runs when within 48 h', '; '.join(why) + '.'
