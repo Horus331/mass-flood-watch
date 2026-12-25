@@ -809,3 +809,24 @@ Operations note 70 (25 Dec 16:52Z; before any flood report of this storm is read
   8.52 ft, Millbury 5.94, N Nashua near Leominster 8.47, Webster 7.76 (peak 7.84). Rising: Blackstone at Rt 122 Uxbridge 13.84, Woonsocket
   8.54 (minor 9.0), E Pepperell 4.08. The 12Z District shadow rose from 0 likely / 4 possible to 23 / 45 as members finished (older members
   carry earlier rain, Op note 63; not checked per member).
+
+Operations note 71 (25 Dec 17:49Z; before 25 Dec 22Z and before any flood report of this storm is read; descriptive, no rule or list change):
+- A dated claim still ahead, recorded now (autopilot read of the 12Z District run, newest member, to reproduce): Route 117 in Lancaster
+  (segment 50340) first reaches 30 cm at 25 Dec 22:00Z and peaks at 0.39 m at 26 Dec 02:24Z, closed in 8 of 8 members. Read with the
+  location rules (Op note 67) and the reading rule; descriptive only.
+- 12Z District run per member (autopilot): 23 likely with at most 5.3 mm of new rain; the newest member closes 4 (Ash St Clinton x2,
+  Route 117 Lancaster, Boundary St Marlborough); 19 come from older members only, 14 of them only from the 25 Dec 00Z and 24 Dec 18Z
+  members (Op note 63). 6 of the 23 likely are HOLLOW1 segments (closed hollows); the same 6 are in the 06Z list of 68.
+- State 16:53Z: sentinel QUIET, radar 1 h max 0.4 mm. Rivers 15:30-16:30Z: Woonsocket 8.55 ft rising (NWS peak 8.9 at 26 Dec 00Z,
+  minor 9.0); Northbridge 8.52 falling.
+
+Operations note 72 (25 Dec 18:51Z; before D10 output exists and before any flood report is read; adds one descriptive check, D12):
+- D12, rain minus loss against gauge runoff (STORM_VOL24 lead, autopilot 18:45Z, to reproduce). For each unregulated gauge with a basin of
+  at most 350 km2: the District radar-rain solve's (D10) basin rain minus loss against the gauge's storm runoff (flow above a line rising at
+  0.000546 m3/s per km2 per hour from the pre-storm flow). Read when the river is back to 30 % of its rise, or at the first rain of the
+  28 Dec storm, whichever comes first; gauges cut off early are counted and named. Printed: the median model/gauge ratio. Reading fixed now:
+  0.8-1.25 "amount right", above 1.5 "too much water", below 0.67 "too little". No list, rule or setting changes; it says nothing about
+  the 3 % rate. If D10 closes hundreds of roads, D12 is read first, to tell too much water from water in the wrong place.
+- Autopilot lower limits so far (rivers mostly still at 75-100 % of peak, not to be quoted as ratios): Gates Brook 9 %, Sevenmile 13 %,
+  Stillwater 14 %, Quinapoxet 11 %, N Nashua at Fitchburg 13 %, Squannacook 4 %, Millbury 21 %, Nipmuc 18 % of basin rain.
+- gauges.json keeps about 24 h per file; the hourly live-feed commits keep the record through 28 Dec, else the USGS record is pulled after.

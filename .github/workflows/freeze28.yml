@@ -1,0 +1,37 @@
+name: FREEZE28 - dated freeze files for the 28 Dec storm test (top3pct.csv + CRITICAL.csv per District run; builds only what is new)
+on:
+  push:
+    branches: [main]
+    paths: ['docs/proto/turing/top3pct_2026122*/**', 'docs/proto/turing/kofn_2026122*/**', 'docs/site/data/forecast_d3_status.json', 'docs/proto/archive/*/forecast/20*/kofn.csv']
+  workflow_run:                  # forecast.yml commits with the Actions token, which triggers no push workflow (24 Dec 06:54Z)
+    workflows: ['forecast (HRRR rain -> gate -> LISFLOOD-FP -> road closures, District 3)']
+    types: [completed]
+  schedule:
+    - cron: '*/30 * 26-28 12 *'  # backup while the readouts land (26-28 Dec; 26 Dec cycles are the dry run)
+  workflow_dispatch:
+    inputs:
+      cycles: {description: 'comma list of cycles YYYYMMDDHH to (re)build; empty = only new ones', default: ''}
+permissions:
+  contents: write
+concurrency: {group: freeze28, cancel-in-progress: false}
+env: {FREEZE_AR: auto28, FREEZE_OUT: docs/proto/archive/dec2026_28_freeze, FREEZE_GLOB: 'top3pct_2026122[6-8]*'}
+jobs:
+  freeze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pyproj
+      - name: build
+        env: {CYC: "${{ inputs.cycles }}"}
+        run: |
+          [[ -z "$CYC" || "$CYC" =~ ^20[0-9]{8}(,20[0-9]{8})*$ ]] || exit 2
+          python proto/critical24.py build ${CYC:+--cycles $CYC}
+          python proto/critical24.py extras      # Op note 34: shadow_kofn.csv per folder, list (a) snapshot per newest archived cycle (new files only)
+      - name: commit
+        run: |
+          git config user.name 'github-actions'; git config user.email 'actions@github.com'
+          git add docs/proto/archive/dec2026_28_freeze 2>/dev/null || true
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -qm "FREEZE28: freeze files $(ls docs/proto/archive/dec2026_28_freeze | tr '\n' ' ')"
+          for i in 1 2 3 4 5; do { git pull --rebase -q || { git rebase --abort; false; }; } && git push -q && break; sleep $((RANDOM % 20 + 5)); done
