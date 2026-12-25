@@ -24,6 +24,11 @@ Main line
 5. One test on the 23 held-out storms, 5-7 Jan: 3 % rate against 32 % (40/123; now 26.8 %, 33/123), red-line rate and % roads flagged
    beside it; 34-39 hits = "not shown", not "no gain". Decision 7 Jan.
 
+6. Stop rule, fixed 11:28Z 25 Dec before any training (Mo asked on a call for the plain truth from now on): if the learned ranking does not
+   beat static hazard + traffic (the no-model ranking) at the 3 % budget on the leave-storm-out checks, with a storm-bootstrap interval
+   that excludes 0, this road is not working either, and the report says so in its first line. The same holds at the held-out test.
+7. Every model report opens with one plain line: are we on the right road or not, and why, even when the answer is bad.
+
 Kept as planned: the 24 Dec storm score (26-27 Dec), the whole-District switch (SWITCH_D3, before the 28 Dec storm if its checks pass;
 FC_ALLBOXES1 ships otherwise), the live-site fixes. Stopped: new physics tweaks (SPINUP_LONG1 and OBS_FILL1 only as SWITCH_D3 needs them).
 Queued behind: the 1 m flagged-area test (FINE1M_FLAGGED), CAL1.
