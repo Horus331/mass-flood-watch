@@ -4,7 +4,7 @@ for the public layers to be downloaded, contact no one). Run by .github/workflow
 Run on a machine whose network allows these hosts (they were refused from the audit sandbox):
     python3 fetch_public_layers.py <out_dir>
 Writes <out_dir>/<town>/<layerid>_<name>.geojson (EPSG:4326) and <town>/provenance.json. Standard library only."""
-import json, os, sys, time, urllib.parse, urllib.request
+import json, os, re, sys, time, urllib.parse, urllib.request
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'pipes_audit'
 TB2 = 'https://hostingdata2.tighebond.com/arcgis/rest/services'
 LAYERS = [  # (town, service, layer id, short name, where)
@@ -45,6 +45,22 @@ NMSC = 'https://services2.arcgis.com/8sfNXBvIUURUO8wz/arcgis/rest/services/NMSC_
 for town, tw in (('westford', 'Westford'), ('pepperell', 'Pepperell'), ('dunstable', 'Dunstable')):
     for lid, nm in ((6, 'storm_gravity_main'), (2, 'cb_inlet'), (0, 'drain_manhole'), (1, 'outfall'), (7, 'culvert')):
         LAYERS.append((town, NMSC, lid, nm, f"TownSource LIKE '%{tw}%'"))
+
+# 25 Dec 2026, found by proto/pipes_discover.py: public services of the city, the town, its engineer or its regional council; nobody's terms forbid use
+# (docs/proto/drains/PIPE_SOURCES.json). Left alone although readable: Oxford, Medway and Wayland, because those towns keep their own drain map closed.
+WOR, MIL = 'https://services1.arcgis.com/j8dqo2DJE7mVUBU1/arcgis/rest/services/OpenGov_Permitting/FeatureServer', 'https://hostingdata3.tighebond.com/arcgis/rest/services/MillburyMA/MillburyDynamic/MapServer'
+HUD, SOU = 'https://services8.arcgis.com/1u0TfRrqKZ1qeBTd/arcgis/rest/services/DPW_Drain_layers/FeatureServer', 'https://services5.arcgis.com/3C9IuZfVFLPdjgX8/arcgis/rest/services/Stormwater/FeatureServer'
+MLS, MED = 'https://services1.arcgis.com/EFYIRUToGCsM2IHN/arcgis/rest/services/', 'https://services1.arcgis.com/pPCiBGKVEWinlhgU/arcgis/rest/services/HotSpot_Map_Drainage_WFL/FeatureServer'
+MAY, UMM = 'https://services1.arcgis.com/v0Zv3cE6MiKgtU24/arcgis/rest/services/Maynard_MS4_(Public)/FeatureServer', 'https://services5.arcgis.com/kf28RYs2IwHSStOp/arcgis/rest/services/Stormwater_UMMS_Public/FeatureServer'
+NEW = [('worcester', WOR, 8, 'drain_line'), ('millbury', MIL, 46, 'stormwater_pipes'), ('millbury', MIL, 43, 'catch_basins'), ('millbury', MIL, 45, 'stormwater_structures'), ('millbury', MIL, 44, 'outfalls'),
+       ('hudson', HUD, 5, 'drainpipes'), ('hudson', HUD, 2, 'cb'), ('hudson', HUD, 1, 'drain_manhole'), ('hudson', HUD, 3, 'outfalls'), ('hudson', HUD, 6, 'culverts'),
+       ('southborough', SOU, 2, 'stormwater_lines'), ('southborough', SOU, 1, 'stormwater_features'), ('southborough', SOU, 0, 'outfalls'),
+       ('millis', MLS + 'Millis_MA_MS4_IDDE_ReferenceData_HS/FeatureServer', 11, 'stormwater_pipe'), ('millis', MLS + 'Millis_MA_Catchbasins_Investigation/FeatureServer', 0, 'catchbasins'),
+       ('medfield', MED, 4, 'stormdrain_lines'), ('maynard', MAY, 36, 'catch_inlet'), ('maynard', MAY, 28, 'manhole'), ('maynard', MAY, 4, 'outfall'),
+       ('shrewsbury', UMM, 5, 'gravity_pipe_umass_campus'), ('shrewsbury', UMM, 0, 'catch_inlet_umass_campus')]
+LAYERS += [x + ('1=1',) for x in NEW] + [('littleton', NMSC, lid, nm, "TownSource LIKE '%Littleton%'") for lid, nm in ((6, 'storm_gravity_main'), (2, 'cb_inlet'), (0, 'drain_manhole'), (1, 'outfall'), (7, 'culvert'))]
+# names of staff and free-text notes are not data about pipes and are not kept (layers fetched from 25 Dec on)
+DROP = re.compile(r'creat|edit|user|operator|inspector|_insp$|crew|mapped|map_by|comment|remark|note|truck|globalid|photo|lucity|^asset.*by|illegal', re.I)
 
 def get(url, params, post=False):
     body = urllib.parse.urlencode(params)
@@ -91,11 +107,15 @@ for town, svc, lid, name, where in LAYERS:
             feats += fetch_chunk(svc, lid, ids[i:i + 500])
     except Exception as e:
         failed.append((town, lid, name, 'chunk: ' + str(e)[:120])); print('FAILED', town, lid, name, e, flush=True); continue
+    if (town, lid) in {(x[0], x[2]) for x in NEW} or town == 'littleton':
+        for f in feats: f['properties'] = {k: v for k, v in (f.get('properties') or {}).items() if not DROP.search(k)}
     fn = f'{lid}_{name}.geojson'
     json.dump({'type': 'FeatureCollection', 'features': feats}, open(os.path.join(d, fn), 'w'))
+    old = os.path.join(d, 'provenance.json')
+    if town not in prov and os.path.exists(old): prov[town] = json.load(open(old))
     p = prov.setdefault(town, {'town': town, 'downloaded_utc': time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime()),
                                'access': 'public ArcGIS REST query, no token', 'layers': []})
-    p['layers'].append({'service': svc, 'id': lid, 'name': meta.get('name'), 'where': where, 'file': fn,
+    p['layers'].append({'fetched_utc': time.strftime('%Y-%m-%dT%H:%MZ', time.gmtime()), 'service': svc, 'id': lid, 'name': meta.get('name'), 'where': where, 'file': fn,
                         'count_ids': len(ids), 'count_fetched': len(feats), 'geometry': meta.get('geometryType'),
                         'copyright': meta.get('copyrightText', ''), 'service_copyright': svcmeta.get('copyrightText', ''),
                         'description': (meta.get('description') or '')[:2000]})
