@@ -4,6 +4,12 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 
 ## 2026-12-25
 
+- 07:55Z EVENTS_FEED1: the MassDOT roadway-events logger logged only one event per poll. Its parser took each child of the feed's root as
+  one event; the feed wraps its events in one element, so every poll gave one flattened row (the last event) while the feed held 1 to 7
+  (poll sizes moved in steps of about 1,160 bytes with items=1). Now each element holding an EventId is one event, the old rule is kept as
+  a fallback, and the raw XML of every poll whose size changes is saved in docs/proto/obs/massdot_events/raw/. Selftest covers wrapped,
+  unwrapped, empty and namespaced feeds. Old rows stay as written; the log before this fix is incomplete since October.
+
 - 02:51Z KEEPER_F48: the keeper no longer starts the forecast before the new HRRR cycle's 48 h file is on AWS. At 01:49Z it started a run
   with no cycle named, which fell back to 24 Dec 18Z (already published at 00:43Z), ran for about 2 h and held the 25 Dec 00Z run behind it.
   Now, when the due cycle is not yet published, the keeper asks AWS for that cycle's f48 index and waits while it answers 403 or 404; if AWS
