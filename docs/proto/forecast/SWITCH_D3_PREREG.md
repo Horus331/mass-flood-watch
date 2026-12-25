@@ -47,3 +47,11 @@ The "about 3 times too many" line in DISTRICT.md compares the District run on sp
 ## If the switch cannot be ready before 28 Dec
 FC_ALLBOXES1 ships as agreed with Mo (all boxes on the map, towns outside the boxes labelled not computed), so the map is fixed either way.
 BOX_PLACE1 then matters for the fallback.
+
+## Amendment 1 (25 Dec 09:49Z, before any 24 Dec flood report is read; the seven checks are unchanged)
+- Descriptive line added for every cycle, public and District: likely roads split into "the newest run also closes it" and "older runs
+  only". On the public 25 Dec 00Z cycle, 7 of 160 likely roads are closed by the newest run (autopilot read, to reproduce).
+- SPINUP_LONG1 becomes a dependency: the switched forecast would show the same lost-soil-memory fault in any storm longer than 12 h, so
+  its arm A (starting cumulative rain from observed Pass2 since storm onset, opt-in) is replayed on the 25 Dec 06Z and 12Z District cycles
+  with its five fixed checks before the switch is reported as ready. If it is not ready, the switch report says so, with the 25 Dec 06Z/12Z
+  sizes of Op note 63.

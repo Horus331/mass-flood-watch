@@ -718,3 +718,17 @@ Operations note 62 (25 Dec 08:56Z; descriptive, no rule or list change):
 - Rivers (autopilot, 07:30-08:15Z): Blackstone at Northbridge 8.05 ft, past action (8.0) and above its frozen NWPS forecast peak of 7.8;
   N Nashua at Fitchburg 5.45; Woonsocket 6.56 (+0.91 ft in 3 h); Millbury and Gates Brook past their peaks (EARLY_RISE1 windows as written;
   a second rise from the 12-13Z band is possible).
+
+Operations note 63 (25 Dec 09:49Z; before any flood report is read; descriptive, no rule or list change):
+- Public 25 Dec 00Z published (guard stamp run 51716995545): 160 likely, 61 possible. Autopilot read of its members: 153 of the 160 likely are
+  not closed by the 00Z member itself; the members closing the listed segments are mostly 24 Dec 12Z and 06Z. Timed from the District m0
+  maps, 158 of 160 were still open or ahead at 00Z; by about 18Z most are over. So a "next 48 h" count at the end of a storm ages quickly.
+- D9 on Pass2 (autopilot box, not the town mask): hours ending 24 Dec 08Z to 25 Dec 08Z mean 66.7 mm, p99 104.0, max 117.9; last hours 2.3 and
+  1.9 mm.
+- Op note 50 sized: the 25 Dec 06Z run (starts 24 Dec 18Z) leaves out observed rain of about 20 mm box mean (p99 41, max 46) that fell in the
+  hours ending 08-18Z, about a third of the storm so far; the 12Z run (starts 25 Dec 00Z) leaves out about 44 mm (autopilot, Pass2). By-hand
+  TR-55 sizes (not the solver): CN 88 storm runoff from 18Z on 19.6 mm without the early rain vs 32.8 with it. So 25 Dec 06Z and 12Z counts,
+  public or District, are not read as "risk fell". 24 Dec 18Z and 25 Dec 00Z lost under about 1 mm, so their lower counts are forecast rain.
+- Rivers 08-09Z (autopilot): Blackstone at Northbridge 8.26 ft, rising, 0.46 ft above its frozen NWPS peak of 7.8; Woonsocket 6.90; N Nashua at
+  Fitchburg 5.54, near Leominster 8.00 rising; Millbury and Gates Brook falling. Nowcast motion read 112 km/h (NOWCAST_SPEED case).
+- Public 25 Dec 06Z running (run 51759658487, started 09:02Z); the 06Z District run had 1 of 8 members at 09:48Z.
