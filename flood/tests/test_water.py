@@ -5,7 +5,7 @@ from flood import water
 
 def test_still_lake_stays_still():
     r = np.random.default_rng(0); z = r.random((150, 150)) * 2; g = water.prepare(z); s = g['s']; v = np.maximum(3 - s, 0).mean(2)
-    o = water.run(g, np.zeros((1, 30, 30)), 1, start=v, open_edge=False); assert abs(o['Qx']).max() < 1e-3 and abs(o['top'] - 3).max() < 1e-3 and abs(o['balance']) < 1e-6
+    o = water.run(g, np.zeros((1, 30, 30)), 1, start=v, open_edge=False); assert abs(o['left'] - v).max() < 1e-3 and abs(o['top'] - 3).max() < 1e-3 and abs(o['balance']) < 1e-6
 
 
 @pytest.mark.parametrize('S, n', [(.002, .03), (.01, .05), (.05, .1), (.15, .1)])
@@ -26,6 +26,11 @@ def test_dip_keeps_its_water_and_the_drain_empties_it():
     z = np.full((55, 55), 5.) + .02 * np.abs(np.arange(55) - 27) + .02 * np.abs(np.arange(55) - 27)[:, None]; g = water.prepare(z); rain = np.zeros((2, 11, 11)); rain[0] = 40
     a = water.run(g, rain, 2, open_edge=False); assert a['top'][5, 5] - 5 > .2; sink = np.zeros((11, 11)); sink[5, 5] = 5000; b = water.run(g, rain, 2, sink=sink, open_edge=False)
     assert b['top'][5, 5] < a['top'][5, 5] - .05 and abs(a['balance']) < 1e-6 and abs(b['balance']) < 1e-6; assert (b['taken'] <= 40 / 1e3 * 121).all() and (b['left'] >= 0).all()
+
+
+def test_quick_level_is_the_plain_level():
+    """water.c keeps the slice where the water stood; the level must be what the plain formula gives."""
+    r = np.random.default_rng(3); g = water.prepare(np.sort(r.random((25, 25)) * 3, 0)); v = r.random((5, 5)) * 2; o = water.run(g, np.zeros((1, 5, 5)), 1e-6, start=v, open_edge=False); want = [[water.level(o['left'][y, x], g['s'][y, x], 25)[0] for x in range(5)] for y in range(5)]; assert abs(o['top'] - want).max() < 1e-3
 
 
 def test_no_rain_no_water():

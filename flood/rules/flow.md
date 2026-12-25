@@ -22,3 +22,5 @@ What would make me drop it: the fair score not above chance (its range touching 
 Fix: a road's own height is mended along its line. A gap is bridged straight across when it is deeper than 12 % of half its width (looked at for widths of 10 to 62 m). No street goes down and up again at 12 %; underpasses are gentler and stay.
 Also saved from now on: the depth at every road point, so that another way of reading the road does not need a new run. The number that is scored stays the same: the deepest point.
 From here the ten-piece version (flood/run.py) does the runs, and the old job script is gone.
+
+18:25Z: the run is started a third time, only to use the quicker time loop (rules/water.md, same answers). Nothing was scored or looked at. The settings are the same.
