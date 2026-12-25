@@ -5,18 +5,22 @@ Built beside the old one (`proto/`, `sim/`, `docs/`), which stays as it is until
 | File | What it does |
 |---|---|
 | `contract.yaml` | The only names pieces may share, with units and allowed range |
-| `core.py` | Runs pieces in order, checks names and ranges, keeps results so nothing is computed twice |
+| `core.py` | Runs pieces in order, checks names and ranges. What does not depend on the storm is worked out once |
+| `run.py`, `places.py` | Runs one experiment in one small river basin. `python -m flood.run experiments/base.yaml` lists the basins |
 | `score.py` | Scores any model on the same storms: helped, hurt or can't tell |
-| `pieces/` | One file for each part: rain, ground, terrain, drains, water, roads, rank |
+| `pieces/` | `steps.py` holds the ten steps; the other files hold the methods they use |
 | `experiments/` | `base.yaml` is the best model so far; every other file changes one thing in it |
 | `truth/` | Where water was reported on roads. `held23` is sealed; every opening is written to `openings.csv` |
 | `baselines/` | The old model, the simple map and traffic, as numbers to beat |
+| `rules/` | For each part: pass marks written before the run, then the result, passed or not |
+| `checks/` | Each part against real measurements |
+| `prep/`, `jobs/`, `data/` | Making the data files, big runs on other machines, and the small files the model reads |
 | `tests/` | Answers we already know |
 
 ## Add a piece
 1. Write a function in its file under `pieces/`, with `@piece(name, needs=[...], gives=[...])` above it.
 2. Copy a file in `experiments/`, and change one word.
-3. `python -m flood.run experiments/yours.yaml`
+3. `python -m flood.run experiments/yours.yaml --place 010700040204 --storms sep2023`
 
 Nothing else changes. If a step needs a change in `core.py`, the design has failed: say so.
 

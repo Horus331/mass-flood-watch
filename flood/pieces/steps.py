@@ -79,3 +79,9 @@ def deepest(tray):
 
 @piece('rank.depth', needs=['road_depth_m'], gives=['road_score'])
 def depth(tray): return dict(road_score=tray['road_depth_m'])
+
+
+@piece('pipes.over_ground', needs=['grid', 'paved_mm', 'soil_mm', 'joined_share'], gives=['water_in_mm'])
+def over_ground(tray):
+    """No pipes at all: every drop starts where it fell."""
+    _, on, flat, _, _ = _squares(tray['grid']); a = tray['joined_share']; w = np.zeros((len(tray['paved_mm']), on.size)); w[:, flat] = tray['paved_mm'] * a + tray['soil_mm'] * (1 - a); return dict(water_in_mm=w.reshape(len(w), *on.shape))

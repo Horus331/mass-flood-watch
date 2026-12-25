@@ -39,3 +39,11 @@ def test_what_does_not_depend_on_the_storm_is_worked_out_once():
 
 
 if __name__ == '__main__': test_core(); print('ok core')
+
+
+def test_every_experiment_names_pieces_that_exist():
+    core.load_pieces()
+    for f in (core.HERE / 'experiments').glob('*.yaml'):
+        have = {'storm', 'place'}
+        for slot, spec in core.settings(f)['pieces'].items(): p = core.PIECES[f"{slot}.{spec if isinstance(spec, str) else spec['use']}"]; assert set(p['needs']) <= have, (f.name, slot, set(p['needs']) - have); have |= set(p['gives'])
+        assert 'road_score' in have
