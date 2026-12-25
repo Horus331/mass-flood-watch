@@ -37,10 +37,10 @@ Web search and town pages only. No anonymous public pipe layer was found in any 
 
 ## Now
 
-Roads in the model: 18073 km in 101 towns (District 3 and the edges of its boxes). Towns with at least half their road length near a mapped pipe: 38.
+Roads in the model: 18073 km in 101 towns (District 3 and the edges of its boxes). Towns with at least half their road length near a mapped pipe: 39.
 
-- Road length within 30 m of a mapped pipe: **47.2%**
-- Road length within 30 m of a mapped catch basin: **57.3%**
+- Road length within 30 m of a mapped pipe: **48.2%**
+- Road length within 30 m of a mapped catch basin: **57.8%**
 
 Bar for wiring pipes into the model (set before any pipe test): 50 % of District 3 road length near a pipe, and 50 % in every held-out storm box. Met: **no**.
 
@@ -61,14 +61,14 @@ Bar for wiring pipes into the model (set before any pipe test): 50 % of District
 | jul2023b_worcester | 2068 | 73% | 69% |
 | jul2023c_fitchburg | 1414 | 62% | 65% |
 | jul2023d_hubbardston | 659 | 27% | 35% |
-| jun2020_northbridge | 1391 | 64% | 72% |
+| jun2020_northbridge | 1391 | 69% | 74% |
 | jun2020b_gardner | 923 | 38% | 46% |
 | may2018_shrewsbury | 2631 | 66% | 68% |
 | sep2018_fitchburg | 1106 | 51% | 53% |
 | sep2018b_gardner | 801 | 35% | 44% |
-| sep2018m_milford | 1679 | 54% | 68% |
+| sep2018m_milford | 1679 | 61% | 72% |
 | sep2018w_shrewsbury | 2012 | 60% | 69% |
-| sep2019_northbridge | 1571 | 41% | 58% |
+| sep2019_northbridge | 1571 | 51% | 64% |
 | sep2021_worcester | 2179 | 67% | 70% |
 | sep2022_webster | 823 | 35% | 52% |
 
@@ -155,7 +155,7 @@ Bar for wiring pipes into the model (set before any pipe test): 50 % of District
 | Townsend | 188 | 2% | 23% |
 | Tyngsborough | 85 | 2% | 34% |
 | Upton | 162 | 45% | 59% |
-| Uxbridge | 304 | 0% | 34% |
+| Uxbridge | 304 | 58% | 67% |
 | Walpole | 29 | 6% | 20% |
 | Warren | 14 | 0% | 7% |
 | Wayland | 204 | 5% | 31% |
