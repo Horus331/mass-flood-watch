@@ -4,6 +4,9 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 
 ## 2026-12-25
 
+- 11:51Z PAST1 (evaluation, no site change): on open storms, ranking roads by earlier flood reports catches 31.5 % of sites against 12.0 % for
+  flood model + traffic, and the model adds nothing on top of that history. It fails its check outside Fitchburg and Worcester (30 sites), so it is not a
+  learned-ranking input; it tightens the learned-ranking test folds instead (docs/proto/rank/PAST1.md).
 - 11:42Z DRAIN_EST1/2 (evaluation, no site change): a drainage-strength estimate for every District 3 road, learned from the 13 towns
   with whole-town pipe maps and tested by hiding each town, fails the bar written before it, in both tries (docs/proto/drains/DRAIN_EST2.md).
   It does not go into the learned ranking. Search of the 38 towns not checked on 14 Dec found no public pipe layer (PIPE_COVERAGE.md).

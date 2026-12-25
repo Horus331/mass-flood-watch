@@ -1,4 +1,4 @@
-# PAST1: does "flooded before" add to the ranking? (checks written 25 Dec 2026 11:58Z, before the site-level run)
+# PAST1: does "flooded before" add to the ranking? (checks written 25 Dec 2026, committed 11:49Z in 755d80e1f before the site-level run; a mistyped 11:58Z corrected)
 
 Lead: the autopilot's 25 Dec 11:45Z exploratory label-level read (31.2 % with history first vs 13.4 % model + traffic; model adds nothing
 visible on top of history). This file fixes the site-level test before it is run. Open storms only; no held-out or 24 Dec label is read.
