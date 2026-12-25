@@ -4,14 +4,18 @@ from pyproj import Transformer
 from shapely.geometry import shape,LineString,Point
 from shapely import STRtree
 from scipy.spatial import cKDTree
+from scipy.ndimage import uniform_filter
 D='work/drains/data/drainage/'; T1='work/dips/t1/'; to=Transformer.from_crs(4326,26986,always_xy=True)
 SRC={'ashland':('7_drainline','PipeSize',None,None),'fitchburg':('120_*','diameterh','upelev','downelev'),'gardner':('0_drain_line','Diameter',None,None),'leominster':('37_*','PipeSize','UpstreamIn','Downstream'),
  'littleton':('6_*','Diameter',None,None),'marlborough':('8_*','Diameter','UpstreamIn','Downstream'),'medfield':('4_*','dia_in',None,None),'mendon':('4_drain_line','PipeSize',None,None),'millbury':('46_*','PIPESIZE_V','UPINV_ELEV','DWNINV_ELEV'),
  'millis':('11_*','DIAMETER',None,None),'northborough':('4_*','PipeSize','UpstreamInvert','DnstreamInvert'),'pepperell':('6_*','Diameter',None,None),'southborough':('2_*','Size',None,None),'webster':('5_*','PipeSize','UpstreamInvert','DnstreamInvert'),
- 'westford':('6_*','Diameter',None,None),'worcester':('8_*','Size_W','US_Invert','DS_Invert'),'hudson':('5_*','SIZE_TYPE',None,None),'framingham':('*','?',None,None),'sturbridge':('*','?',None,None)}
+ 'westford':('6_*','Diameter',None,None),'worcester':('8_*','Size_W','US_Invert','DS_Invert'),'hudson':('5_*','SIZE_TYPE',None,None),'framingham':('1_*','DIAMETER','INV_UP','INV_DWN'),'sturbridge':('3_*','p_diameter',None,None),'grafton':('4_*','diameter',None,None),'maynard':('2_*','DIAMETER',None,None),'devens':('17_*','DIAMETER','UPELEV','DOWNELEV'),'uxbridge':('pdf_drain_pipe','diam_in',None,None),'state_roads':('5_*','PIPESIZE',None,None)}
 z=np.load('data/imp/ccap2016_d3_20m.npz',allow_pickle=True); IMP=z['imp']/100.; BX=z['box']; NORTH=os.environ.get('NORTHUP','0')=='1'
 if NORTH: IMP=IMP[::-1]
-TT={}
+_g=np.load('work/ground/soil20.npz')['group'][::-1]>=0
+_g&=uniform_filter(IMP.astype('f4'),51)>0
+def inside(l):
+    q=l.interpolate(.5,normalized=True); c,r=int((q.x-BX[0])//20),int((q.y-BX[1])//20); return 5<=c<_g.shape[1]-5 and 5<=r<_g.shape[0]-5 and bool(_g[r,c])
 def ground(X,Y):
     """1 m lidar height at points (state plane)."""
     out=np.full(len(X),np.nan)
@@ -34,15 +38,15 @@ def index():
 def num(v):
     m=re.search(r'\d+(\.\d+)?',str(v or '')); x=float(m.group()) if m else np.nan; return x if 3<=x<=144 else np.nan
 def town(n):
-    g,ds,ui,di=SRC[n]; f=sorted(glob.glob(D+f'{n}/{g}.geojson'))[0]; F=json.load(open(f))['features']; L=[];sz=[];iv=[];cm=[]
+    g,ds,ui,di=SRC[n]; f=sorted(glob.glob(D+f'{dict(state_roads="massdot_roads").get(n,n)}/{g}.geojson'))[0]; F=json.load(open(f))['features']; L=[];sz=[];iv=[];cm=[]
     for x in F:
         p=x['properties']; q=x['geometry']
-        if not q or 'culvert' in str(p.get('TYPE') or p.get('Feat_type') or p.get('Type') or p.get('FeatType') or p.get('pipe_type') or '').lower() or str(p.get('Type')) in('Stream','Swale','ABAN'): continue
+        if not q or 'culvert' in str(p.get('TYPE') or p.get('Feat_type') or p.get('Type') or p.get('FeatType') or p.get('pipe_type') or '').lower() or str(p.get('Type')) in('Stream','Swale','ABAN') or p.get('LINETYPE') in('Swale/Ditch','Underdrain','Other') or p.get('CULVERT')=='Yes' or str(p.get('ServiceStatus') or p.get('STATUS') or '').upper().startswith(('RETIRED','PROPOSED INST','ABAN','REMOV')) or 'Open Conv' in str(p.get('FEATURE_NA')): continue
         for c in (q['coordinates'] if q['type']=='MultiLineString' else [q['coordinates']]):
             c=np.array([k[:2] for k in c],float)
             if len(c)<2: continue
             X,Y=to.transform(c[:,0],c[:,1]); l=LineString(np.c_[X,Y])
-            if l.length<1: continue
+            if l.length<1 or not inside(l): continue
             L.append(l); sz.append(num(p.get(ds))); a,b=[(float(p.get(k)) if k and re.fullmatch(r'-?\d+(\.\d+)?',str(p.get(k) or '')) else np.nan) for k in(ui,di)]; iv.append((a,b)); cm.append(any(w in str(p.get('Material') or p.get('PipeMaterial') or p.get('MATERIAL') or p.get('material') or '').upper() for w in('CM','ACCM','CORR. MET')))
     n_=len(L); sz=np.array(sz); iv=np.array(iv,float); iv[(iv<10)|(iv>2200)]=np.nan; cm=np.array(cm); ln=np.array([l.length for l in L])
     A=np.array([l.coords[0] for l in L]);B=np.array([l.coords[-1] for l in L]); za=ground(A[:,0],A[:,1]);zb=ground(B[:,0],B[:,1])

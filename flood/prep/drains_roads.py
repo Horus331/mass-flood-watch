@@ -17,6 +17,6 @@ for s,geo in enumerate(g):
         l=LineString(np.c_[X,Y]); q+= [l.interpolate(t).coords[0] for t in np.arange(0,l.length+1,10)]
     q=np.array(q); d,k=K.query(q,distance_upper_bound=30); ok=np.isfinite(d); m=q.mean(0); c=np.clip(((m-C.BX[:2])/20).astype(int),0,[C.UNI.shape[1]-1,C.UNI.shape[0]-1]); pave=float(C.UNI[c[1],c[0]])
     if ok.mean()>=.5: out.append((s,round(float(np.percentile(V[k[ok]],25))),'mapped',round(pave,3)))
-    else: out.append((s,[220,148,88][int(np.digitize(pave,[.1,.3]))],'standard',round(pave,3)))
+    else: out.append((s,[213,148,88][int(np.digitize(pave,[.1,.3]))],'standard',round(pave,3)))
 print(len(out),sum(o[2]=='mapped' for o in out)); csv.writer(open('work/drains/road_drains.csv','w')).writerows([('road','pipe_mm_h','source','paved')]+out)
 v=np.array([o[1] for o in out if o[2]=='mapped']); print(np.percentile(v,[5,10,25,50,75]))

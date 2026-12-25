@@ -3,6 +3,7 @@ import json,glob,os,sys,heapq,numpy as np,numba as nb,collections
 from pyproj import Transformer
 from shapely.geometry import LineString
 W='work/dips/'; R='docs/'; S=1500; K=4; M=400; RES=2.
+_z=np.load('work/ground/soil20.npz'); BOX=_z['box']; SO=dict(imp=_z['imp'][::-1]/100.,aws=np.maximum(_z['aws'][::-1],0)*10.,slow=np.isin(_z['group'][::-1],(3,4,5,6,7)).astype(float))
 @nb.njit(cache=True)
 def flood(Z,land):
     """priority flood from the edges: fill level, and for every cell the neighbour its water goes to"""
@@ -90,6 +91,9 @@ def main(part,parts):
         land=np.isfinite(Z)
         if land.mean()<.02: continue
         Zo=np.where(land,Z,9999).astype('f4'); Zf=Zo.copy(); tr=Transformer.from_crs(4326,e,always_xy=True).transform; cut=openings(Zf,x0,y0,N,tr,XC,G,cen); L,to,o=flood(Zf,land); z=Zf.ravel(); D,E,area=label(z,L,to,o,N,N,.03); zo=Zo.ravel(); fill=np.where(land.ravel(),L-zo,0); D2=D
+        gx,gy=Transformer.from_crs(e,26986,always_xy=True).transform(*[v.ravel() for v in np.meshgrid(x0+np.array([0,N])*RES,y0+np.array([0,N])*RES)]); ii=np.arange(N)/N
+        px=(gx[0]+(gx[1]-gx[0])*ii[None,:]+(gx[2]-gx[0])*ii[:,None]); py=(gy[0]+(gy[1]-gy[0])*ii[None,:]+(gy[2]-gy[0])*ii[:,None]); c_=np.clip(((px-BOX[0])//20).astype(int),0,SO['imp'].shape[1]-1); r_=np.clip(((py-BOX[1])//20).astype(int),0,SO['imp'].shape[0]-1)
+        sh={n:np.bincount(E,weights=SO[n][r_,c_].ravel(),minlength=area.size)/np.maximum(np.bincount(E,minlength=area.size),1) for n in SO}
         ix=np.argsort(D,kind='stable'); start=np.searchsorted(D[ix],np.arange(area.size+1))   # cells of each dip
         cx,cy=tr(cen[:,0],cen[:,1])
         inside=(cx>=x0+M)&(cx<x0+M+K*S)&(cy>=y0+M)&(cy<y0+M+K*S)
@@ -112,7 +116,7 @@ def main(part,parts):
                 k=cells[D[cells]==d]; low=float(zo[k].min()); spill=float(L[k[0]]); dc=ix[start[d]:start[d+1]]; A=area[d]; bot=float(z[dc].min())
                 if spill-low<.1: continue
                 v=[round(1000*float(np.maximum(low+q-z[dc],0).sum())/A,2) if spill-low>=q else None for q in(.05,.15,.30)]
-                best['dips'].append(dict(deep=round(spill-low,2),above=round(low-bot,2),ha=round(A*RES*RES/1e4,2),mm=v,wet=int((spill-zo[k]>=.15).sum())))
+                lw=k[np.argmin(zo[k])]; best['dips'].append(dict(x=round(float(px[lw//N,lw%N]),1),y=round(float(py[lw//N,lw%N]),1),paved=round(float(sh['imp'][d]),3),aws=round(float(sh['aws'][d]),1),slow=round(float(sh['slow'][d]),2),deep=round(spill-low,2),above=round(low-bot,2),ha=round(A*RES*RES/1e4,2),mm=v,wet=int((spill-zo[k]>=.15).sum())))
             out.append(best)
-        print(part,n,len(mine),(e,bx,by),cut,int(area.size),len(out),flush=True); json.dump(out,open(W+f'b_{part}{os.environ.get("SKIP","")}.json','w'))
+        print(part,n,len(mine),(e,bx,by),cut,int(area.size),len(out),flush=True); json.dump(out,open(W+f'c_{part}{os.environ.get("SKIP","")}.json','w'))
 if __name__=='__main__': main(int(sys.argv[1]),int(sys.argv[2]))
