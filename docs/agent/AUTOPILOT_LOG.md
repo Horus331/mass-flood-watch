@@ -602,3 +602,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 22:50Z: 22:45Z hand-off logged. Flood Warning 22:32Z-03:30Z; sentinel ACTIVE 22:41Z on it (real, not spike). Op note 52. EARLY_RISE1, ALERT_TOWNS1 queued. Public 18Z 33/45 jobs; expect publish ~01Z; 00Z f48 ~01:45Z, keeper should start it.
 - 23:51Z: 23:45Z hand-off logged. Op note 53: 18Z District 612/211 (member 66), river forecasts frozen, EARLY_RISE1 paper estimate before D10. Public 18Z 40/45 jobs.
 - 00:49Z: 00:45Z hand-off logged. Public 18Z live 00:43Z (163/70); Worcester out of the boxes again (verified). Op note 54. ALERT_TOWNS1, BOX_PLACE1, FC_ALLBOXES1 extended. Autopilot told Mo about Worcester coverage.
+- 01:48Z: 01:45Z hand-off logged. Op note 55. 00Z f48 not posted yet (404 at 01:48Z). RANK1 local-runoff candidate noted. u122392 culvert swung 6.37 -> 1.70 with the cycle (CULV_FIT1).

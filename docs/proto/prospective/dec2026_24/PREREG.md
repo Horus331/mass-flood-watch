@@ -610,3 +610,14 @@ Operations note 54 (25 Dec 00:49Z; before any flood report is read; descriptive,
 - Second Flood Warning in status.json to 25 Dec 14:00Z listing Brookfield and Sturbridge; the autopilot reads the NWS product as Hartford CT
   and Franklin, Hampden, Hampshire MA, not Worcester County, so this may be polygon-edge overlap (ALERT_TOWNS1). For D2 alert timing the
   22:32Z warning is the District 3 warning; the 23:59Z one is reported as edge or neighbour unless its polygon shows District 3 towns.
+
+Operations note 55 (25 Dec 01:48Z; before any flood report is read; descriptive, no rule or list change):
+- D9, town mask, autopilot read: MultiSensor 24 h Pass1 valid 25 Dec 01Z mean 35.0 mm, p99 58.4, max 73.7 (Franklin; Webster 69, Worcester
+  41, Leominster 26). RadarOnly 24 h reads 98.4 at Franklin, the Op note 47 cell, so D10 uses MultiSensor there as Op note 47 says. Still
+  to come (hours ending 02Z-13Z) mean / max: 12Z 47.8/69.3, 18Z 28.0/47.6, 21Z 47.5/75.6, 22Z 43.2/67.2, 23Z 37.2/49.2, 00Z 29.0/40.2.
+- Public 25 Dec 00Z: HRRR 00Z f48 not yet on AWS at 01:48Z; the keeper or the next slot starts it. Its run starts 24 Dec 12Z, after the
+  08-12Z rain, so Op note 50 applies in small part.
+- EARLY_RISE1, fixed for the later comparison: observed and modelled depth over identical hours, both from hourly MEAN flow (not maxima),
+  baseflow removed by the mean flow before 24 Dec 08Z; Millbury reported with and without the treatment-plant caveat. The window is not
+  closed on a peak while the unregulated gauges are still rising. Autopilot rows to about 01Z (from hourly maxima, slightly high): Millbury
+  3.6 mm, Gates Brook 2.4, Sevenmile 1.4, N Nashua near Leominster 1.25, at Fitchburg 1.1, Quinapoxet 0.7, Sudbury at Ashland 0.5.
