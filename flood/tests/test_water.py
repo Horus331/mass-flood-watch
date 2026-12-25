@@ -1,0 +1,32 @@
+"""Made-up cases with known answers. A water engine that misses one of these is not used."""
+import numpy as np, pytest
+from flood import water
+
+
+def test_still_lake_stays_still():
+    r = np.random.default_rng(0); z = r.random((150, 150)) * 2; g = water.prepare(z); s = g['s']; v = np.maximum(3 - s, 0).mean(2)
+    o = water.run(g, np.zeros((1, 30, 30)), 1, start=v, open_edge=False); assert abs(o['Qx']).max() < 1e-3 and abs(o['top'] - 3).max() < 1e-3 and abs(o['balance']) < 1e-6
+
+
+@pytest.mark.parametrize('S, n', [(.002, .03), (.01, .05), (.05, .1), (.15, .1)])
+def test_rain_on_a_slope_reaches_the_textbook_depth(S, n):
+    """Long plane, steady 50 mm/h: depth at distance x is (n q / sqrt(S)) ** 0.6 with q = rain x distance."""
+    ny, nx = 6, 60; z = np.broadcast_to((nx * 5 - np.arange(nx * 5)) * 2 * S + 5, (ny * 5, nx * 5)).copy(); z[:5] = z[-5:] = np.nan; g = water.prepare(z, rough=n)
+    o = water.run(g, np.full((1, ny, nx), 50.), 3); x = 40; q = 50 / 3.6e6 * (x + 1) * 10; want = (n * q / S ** .5) ** .6; got = o['top'][3, x] - g['zx'][3, x, 0]   # depth where water passes from one square to the next
+    assert abs(got / want - 1) < .10, (got, want); assert abs(o['balance']) < .01
+
+
+def test_road_bank_holds_water_until_its_crest():
+    """A 2 m wide bank, 1 m high, crosses the slope. A 10 m average would lose it. Water must stand behind it up to the crest and no higher than a few cm above."""
+    z = np.broadcast_to(10 - np.arange(200) * .02, (50, 200)).copy(); z[:, 120] += 1; z[:5] = z[-5:] = 20; g = water.prepare(z); o = water.run(g, np.full((1, 10, 40), 100.), 8)
+    crest = z[25, 120]; up = o['top'][5, 23]; assert crest - .02 < up < crest + .10, (up, crest); assert o['top'][5, 27] < crest - .5; assert abs(o['balance']) < .01
+
+
+def test_dip_keeps_its_water_and_the_drain_empties_it():
+    z = np.full((55, 55), 5.) + .02 * np.abs(np.arange(55) - 27) + .02 * np.abs(np.arange(55) - 27)[:, None]; g = water.prepare(z); rain = np.zeros((2, 11, 11)); rain[0] = 40
+    a = water.run(g, rain, 2, open_edge=False); assert a['top'][5, 5] - 5 > .2; sink = np.zeros((11, 11)); sink[5, 5] = 5000; b = water.run(g, rain, 2, sink=sink, open_edge=False)
+    assert b['top'][5, 5] < a['top'][5, 5] - .05 and abs(a['balance']) < 1e-6 and abs(b['balance']) < 1e-6; assert (b['taken'] <= 40 / 1e3 * 121).all() and (b['left'] >= 0).all()
+
+
+def test_no_rain_no_water():
+    o = water.run(water.prepare(np.random.default_rng(1).random((100, 100)) * 5), np.zeros((1, 20, 20)), 24); assert o['left'].sum() == 0 and o['steps'] < 1e6
