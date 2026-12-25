@@ -46,4 +46,9 @@ async function results() {
   const S = await (await fetch('data/results.json')).json(), top = Math.max(...S.models.flatMap((m) => [m.headline, m.fair]));
   $('#rows').innerHTML = S.models.map((m) => `<tr><td>${esc(m.name)}<br><span class="soft">${esc(m.note)}</span></td>${['headline', 'fair'].map((k) => `<td class="num">${m[k]}%</td><td style="width:26%"><span class="bar${m.new ? ' new' : ''}" style="width:${100 * m[k] / top}%"></span></td>`).join('')}</tr>`).join(''); $('#when').textContent = `${S.sites} reported spots in ${S.storms} past storms. Last counted ${day(S.made)}.`;
 }
-if ($('#list')) forecast(); if ($('#rows')) results();
+async function past() {
+  const S = await (await fetch('data/past.json')).json(), all = S.storms.flatMap((s) => s.spots), n = Math.round(all.reduce((a, p) => a + p.hit, 0));
+  $('#head').textContent = `${n} of ${all.length} reported flood spots were caught`; if (S.trial) $('#trial').hidden = false, $('#trial').textContent = S.trial;
+  $('#storms').innerHTML = S.storms.map((s) => { const c = s.spots.filter((p) => p.hit >= .5).length; return `<details class="storm"><summary><span class="n">${NY(s.start, { month: 'long', day: 'numeric', year: 'numeric' })}</span><span>${c} of ${s.spots.length} caught</span><span class="w">${s.rain_mm} mm of rain on average. ${s.top} roads picked out of ${s.roads.toLocaleString('en-US')}</span></summary><ul>${s.spots.map((p) => `<li><b class="${p.hit >= .5 ? 'ok' : 'miss'}">${p.hit >= .5 ? 'Caught' : 'Missed'}</b> ${esc(p.road)}, ${esc(p.town)}</li>`).join('')}</ul></details>`; }).join('');
+}
+if ($('#list')) forecast(); if ($('#storms')) past(); if ($('#rows')) results();
