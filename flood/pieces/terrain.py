@@ -157,6 +157,63 @@ def street_drains(Z, road, k, res=2, reach=400, deep=.1):
     return np.array(out, int).reshape(-1, 4), np.array(at, int).reshape(-1, 2)
 
 
+@nb.njit(cache=True)
+def _downhill(Z, area):
+    """Walk in from the edges in order of level; every square points at the one that let its water out. -> next square, m2 of land above each"""
+    ny, nx = Z.shape; to = np.full(ny * nx, -1, np.int64); seen = np.zeros((ny, nx), np.bool_); order = np.empty(ny * nx, np.int64); n = 0; h = [(np.float32(0), 0)]; h.pop()
+    for r in range(ny):
+        for c in range(nx):
+            if np.isnan(Z[r, c]): continue
+            e = r == 0 or c == 0 or r == ny - 1 or c == nx - 1
+            if not e: e = np.isnan(Z[r - 1, c]) or np.isnan(Z[r + 1, c]) or np.isnan(Z[r, c - 1]) or np.isnan(Z[r, c + 1])
+            if e: seen[r, c] = True; heapq.heappush(h, (Z[r, c], r * nx + c))
+    while len(h):
+        l, i = heapq.heappop(h); order[n] = i; n += 1; r, c = i // nx, i % nx
+        for a in range(max(r - 1, 0), min(r + 2, ny)):
+            for b in range(max(c - 1, 0), min(c + 2, nx)):
+                if not np.isnan(Z[a, b]) and not seen[a, b]: seen[a, b] = True; to[a * nx + b] = i; heapq.heappush(h, (max(l, Z[a, b]), a * nx + b))
+    A = area.copy().ravel()
+    for j in range(n - 1, -1, -1):
+        i = order[j]
+        if to[i] >= 0: A[to[i]] += A[i]
+    return to, A, order[:n]
+
+
+def outfalls(low, on, dx, brook_m2=.25e6):
+    """Where the pipes of each square come out: downhill until a brook starts (brook_m2 of land above it). low: lowest ground of each square. -> flat index of the outfall square, -1 off the land"""
+    Z = np.where(on, low, np.nan).astype('f4'); to, A, order = _downhill(Z, np.where(on, dx * dx, 0.).astype('f8')); out = np.full(Z.size, -1)
+    return _follow(to, A, order, brook_m2, out)
+
+
+@nb.njit(cache=True)
+def _bed(Z, low, at, to, A, order, brook):
+    n = 0; nx = Z.shape[1]
+    for i in order[::-1]:                                    # from the top of the land down
+        j = to[i]
+        if A[i] < brook or j < 0: continue
+        r, c = at[i] // nx, at[i] % nx; g, h = at[j] // nx, at[j] % nx; m = 2 * max(abs(g - r), abs(h - c)) + 1; cut = False
+        for q in range(m):
+            t = q / max(m - 1, 1); y0, x0 = int(round(r + (g - r) * t)), int(round(c + (h - c) * t))
+            for y in range(y0, min(y0 + 2, Z.shape[0])):
+                for x in range(x0, min(x0 + 2, nx)):
+                    if Z[y, x] > low[i]: cut |= Z[y, x] > low[i] + .1; Z[y, x] = low[i]
+        low[j] = min(low[j], low[i]); n += cut
+    return n
+
+
+def brook_beds(Z, k=10, res=2, brook_m2=.25e6):
+    """A brook never ends in a hole: where brook_m2 of land or more drains through, the bed is cut so that it never rises on its way down. Squares of k x k. -> ground, places cut"""
+    Z = np.array(Z, 'f4'); ny, nx = Z.shape[0] // k, Z.shape[1] // k; B = np.where(np.isfinite(Z[:ny * k, :nx * k]), Z[:ny * k, :nx * k], np.inf).reshape(ny, k, nx, k).transpose(0, 2, 1, 3).reshape(ny, nx, k * k)
+    a = B.argmin(2); low = np.take_along_axis(B, a[..., None], 2)[..., 0]; r, c = np.indices((ny, nx)); at = (r * k + a // k) * Z.shape[1] + c * k + a % k; low = np.where(np.isfinite(low), low, np.nan)
+    to, A, order = _downhill(low.astype('f4'), np.isfinite(B).sum(2) * float(res * res)); n = _bed(Z, low.astype('f4').ravel(), at.ravel(), to, A, order, brook_m2); return Z, n
+
+
+@nb.njit(cache=True)
+def _follow(to, A, order, brook, out):
+    for i in order: out[i] = i if A[i] >= brook or to[i] < 0 else out[to[i]]
+    return out
+
+
 def roads(x0, y0, nx, ny, res=2, half=4):
     """[ny, nx] True within `half` m of a road line."""
     from pyproj import Transformer; from shapely.geometry import LineString, box as B; from rasterio.features import rasterize; from affine import Affine

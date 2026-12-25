@@ -36,3 +36,15 @@ def test_a_pipe_moves_water_and_loses_none():
     z = np.full((55, 55), 5.) + .02 * np.abs(np.arange(55) - 27) + .02 * np.abs(np.arange(55) - 27)[:, None]; z[:, 30:] += 3; g = water.prepare(z); rain = np.zeros((2, 11, 11)); rain[0] = 40
     a = water.run(g, rain, 2, open_edge=False); b = water.run(g, rain, 2, pipes=[[5, 5, 5, 9]], pipe_m3s=[.05], open_edge=False)
     assert 100 < b['carried'][0] <= .05 * 7200 + 1 and b['top'][5, 5] < a['top'][5, 5] and abs(b['balance']) < 1e-6
+
+
+def test_pipes_come_out_at_the_brook():
+    from flood.pieces import terrain
+    y, x = np.mgrid[:40, :40]; z = np.abs(x - 20) * .5 + y * .1; out = terrain.outfalls(z, np.ones(z.shape, bool), 20., brook_m2=20 * 20 * 60); r, c = np.divmod(out[30 * 40 + 3], 40); assert abs(c - 20) <= 1 and r <= 30
+    far = out.reshape(40, 40); assert (z.ravel()[far] <= z + 1e-6).all(), 'no pipe runs uphill'
+
+
+def test_a_brook_never_ends_in_a_hole():
+    from flood.pieces import terrain
+    y, x = np.mgrid[:400, :400]; z = np.abs(x - 200) * .1 + y * .02; z[200:210] += 2      # a road bank across the valley, with no culvert on the map
+    q, n = terrain.brook_beds(z, brook_m2=.02e6); assert n >= 1; f = terrain.fill(q); assert (f - q)[215:, 195:206].max() < .3 < (terrain.fill(z) - z).max()
