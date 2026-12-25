@@ -64,3 +64,18 @@ BOX_PLACE1 then matters for the fallback.
   area, so edges hold somewhat more than their share but most of the extra (53-84 %) is away from the edges: the difference is not mainly
   edge inflow by this measure. Not yet split out: streams entering a box from upstream reach further than 1 km, so a stream-entry measure
   follows; the rain spreading near box edges is the other candidate.
+
+## Amendment 2 (25 Dec 23:10Z, before any 24 Dec flood report is read; adds check 8, the switch waits for it)
+Found on the 25 Dec 18Z District run: with a District 48 h forecast maximum of 0.0 mm (HRRR 18Z), the finished run (8 of 8 members) lists
+9 likely and 16 possible, while the public forecast says no closures. As the public headline it would read "9 road segments likely closed in
+the next 48 h" on a dry forecast. The 9 likely: closed hollows (HOLLOW1) Ash St Clinton x2 (25330 k5, 25331 k3) and East Park Terrace
+Worcester (24147 k2); read as storm water still standing (all next to streams or rivers that were still high): Boundary St Marlborough
+(46146 k5), Route 117 Lancaster (50340 k5), Gilboa St Douglas (46789 k2), Bridge St Southborough (32705 k2), Rogerson Crossing Uxbridge
+(32147 k2), unnamed Framingham segment (235 k2). Water from the model start-up alone cannot be told apart from roads.json; the per-member
+maps are needed for that (KOFN_FULL1).
+
+8. Dry-cycle check. On a cycle whose District 48 h forecast maximum is under 2 mm, the public headline must not announce new closures.
+   Roads still closed by water from the last storm are shown under their own label ("water from the last storm"), not as forecast closures;
+   roads wet only from model start-up water or in closed hollows (HOLLOW1) are not shown as closures. Pass: on the 25 Dec 18Z cycle replay,
+   the headline announces no new closures, the 6 storm-water roads appear under their own label, and the 3 hollows do not appear; p, k and
+   the frozen 24 Dec files are unchanged. The switch to the District run as the public forecast waits for this check.
