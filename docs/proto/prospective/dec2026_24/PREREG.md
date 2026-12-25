@@ -732,3 +732,20 @@ Operations note 63 (25 Dec 09:49Z; before any flood report is read; descriptive,
 - Rivers 08-09Z (autopilot): Blackstone at Northbridge 8.26 ft, rising, 0.46 ft above its frozen NWPS peak of 7.8; Woonsocket 6.90; N Nashua at
   Fitchburg 5.54, near Leominster 8.00 rising; Millbury and Gates Brook falling. Nowcast motion read 112 km/h (NOWCAST_SPEED case).
 - Public 25 Dec 06Z running (run 51759658487, started 09:02Z); the 06Z District run had 1 of 8 members at 09:48Z.
+
+Operations note 64 (25 Dec 10:50Z; before any flood report is read and before D10 output exists; descriptive, no rule or list change):
+- District headline: 589 likely / 221 possible at 25 Dec 00Z (7 of 8 members) fell to 68 / 678 at 06Z (8 of 8). Two causes, not "risk
+  fell": the 24 Dec 06Z and 12Z members, which carried about 1.8-1.9 times the observed rain to 25 Dec 09Z in their model rain (spread 20,90,
+  District grid; autopilot table from meta.json, observed = Pass2 box, areas differ), drop out of the newer ensembles; and lost soil memory
+  (Op note 63) from the 25 Dec 06Z cycle on. The 25 Dec 00Z member lost only about 0.6 mm of storm rain yet closes 25 roads, so its low count
+  is forecast rain, not memory. The raw-vs-spread split of that excess is part of D9.
+- Newest-run split (SWITCH_D3 Amendment 1), District, from the full member lists (docs/proto/turing/kofn_<cycle>/kofn.json; rows with k>=1 and
+  k>=2 equal the status counts in all four): the newest member also closes 185 of 185 likely (23 Dec 18Z), 294 of 299 (24 Dec 00Z), 598 of
+  611 (06Z), 639 of 697 (12Z). Full lists for 24 Dec 18Z, 25 Dec 00Z and 06Z were queued from Turing at 10:50Z (KOFN_FULL1).
+- Expectation for D10, written before it runs (not a rule): if the storm total stays near 75-85 mm, the radar-rain District solve closes tens
+  of roads, not hundreds (members at 75-97 mm whole-storm model rain closed 25-66 at P >= 0.5). If it closes hundreds, rain total and spreading
+  are not what separates the cycles, and this reading is wrong. Peak hourly rain separates the cycles less well than total (15.6-16.7 mm for
+  the low members, 16.3 for a 657-road member; autopilot read).
+- D9 on Pass2 (autopilot box): hours ending 24 Dec 08Z to 25 Dec 09Z mean 69.8 mm, max 122. Rivers 09:30Z: Blackstone at Northbridge 8.49 ft,
+  +0.67 in 3 h, 0.7 ft over its frozen NWPS peak (minor 9.0); Woonsocket 7.12; Uxbridge 12.42. Nowcast motion 157.8 km/h at 10:22Z
+  (NOWCAST_SPEED case).
