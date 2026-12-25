@@ -43,7 +43,7 @@ Exploratory re-read on cleaned open labels (autopilot 12:45Z, to reproduce): mod
 static + traffic 13.0 -> 18.5 %, equal3 18.5 -> 27.2 %, flooded before then traffic 31.3 -> 31.5 % (200 sites -> 92). The model did not get
 better; the count lost non-floods. Not comparable with 26.8 % or the 32 % line.
 
-## Amendment 2 (25 Dec 13:52Z, LABEL_PLACE1, from the autopilot's 13:45Z read; before any rescoring and before the LEARN1 rules)
+## Amendment 2 (25 Dec 13:50Z, LABEL_PLACE1, from the autopilot's 13:45Z read; before any rescoring and before the LEARN1 rules)
 Checked at the source: proto/events_build.py place_roads() places a named-road report at the road's centre vertex ("road centre vertex",
 coord approx) when no named crossing lies within 80 m and the report has no point; the scorer then matches that point at 30 m. The autopilot
 counts 22 of 45 matched official labels in the 58 open storms as such midpoints (18 more than 1 km from the stored point) and 26 of 38 official

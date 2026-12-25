@@ -775,7 +775,7 @@ Operations note 66 (25 Dec 12:51Z; before any flood report of this storm is read
   not yet reached. Blackstone at Northbridge 8.79 ft and rising (minor 9.0). The 06Z counts (public 11 / 78, District 68 / 678) leave out
   water already on the ground (Op notes 50 and 63) and are not read as the risk ending.
 
-Operations note 67 (25 Dec 13:52Z; before any flood report of this storm is read; descriptive, no rule or list change):
+Operations note 67 (25 Dec 13:50Z; before any flood report of this storm is read; descriptive, no rule or list change):
 - Location check for this storm (LABEL_PLACE1): reports are scored only at points their source gives (NWS LSR latitude/longitude, NCEI
   Storm Events begin point, MassDOT events log point), never at a road's centre vertex. Any report that would need placing from a road
   name alone is listed as "road only" with its text and is not counted as a point hit; a road-level count beside it is descriptive.
