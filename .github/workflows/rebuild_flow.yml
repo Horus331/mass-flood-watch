@@ -1,5 +1,5 @@
 name: rebuild-flow
-# Moving water for the new model (flood/): 50 small river basins, all open storms. Runs only when flood/experiments/flow_go.txt changes on the rebuild branch. At most 10 machines at once, so the live forecast is never kept waiting.
+# Moving water for the new model (flood/): 50 small river basins, all open storms. Runs only when flood/experiments/flow_go.txt changes on the rebuild branch. At most 14 machines at once, so the live forecast is never kept waiting.
 on:
   push:
     branches: [claude/mfw-rebuild-m4iag0]
@@ -23,13 +23,13 @@ jobs:
     timeout-minutes: 340
     strategy:
       fail-fast: false
-      max-parallel: 10
+      max-parallel: 14
       matrix: {i: "${{ fromJSON(needs.list.outputs.basins) }}"}
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: "flood\ndocs/network\n", fetch-depth: 1}
       - run: pip install -q numpy scipy numba shapely pyproj rasterio affine pyyaml
-      - run: python -c "from flood.jobs import flow_run as F; F.main('$ARG', ${{ matrix.i }}, 'out')"
+      - run: python -c "from flood.jobs import basin_run as F; F.main('$ARG', ${{ matrix.i }}, 'out')"
         env: {ARG: "${{ needs.list.outputs.arg }}", FLOOD_WORK: /tmp/work}
       - uses: actions/upload-artifact@v4
         if: always()

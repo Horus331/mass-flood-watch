@@ -223,3 +223,12 @@ def roads(x0, y0, nx, ny, res=2, half=4):
             a = np.array(p); X, Y = f(np.cumsum(a[0::2]) / 1e5, np.cumsum(a[1::2]) / 1e5)
             if len(X) > 1 and X.max() > x0 and X.min() < x0 + nx * res and Y.max() > y0 and Y.min() < y0 + ny * res: out.append(LineString(np.c_[X, Y]).buffer(half))
     return rasterize([(g, 1) for g in out], (ny, nx), transform=Affine(res, 0, x0, 0, res, y0), dtype='uint8') > 0 if out else np.zeros((ny, nx), bool)
+
+
+def deck(e, step=2., steep=.12):
+    """Heights along one road, every `step` m, with bridge gaps closed: the lidar ground has bridges taken out. A gap is bridged when it is deeper than `steep` times half its width. Dips and underpasses are gentler and stay."""
+    from scipy.ndimage import grey_closing
+    e = np.asarray(e, float); out = e.copy()
+    for w in (5, 7, 11, 15, 21, 31):
+        if len(e) >= 3: c = grey_closing(e, w, mode='nearest'); out = np.where(c - e > steep * (w - 1) * step / 2, np.maximum(out, c), out)
+    return out

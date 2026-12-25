@@ -5,11 +5,11 @@ from flood import score as F
 
 def load(folder, t):
     M = {s: {r: -1. for r in X['roads']} for s, X in t['storms'].items()}; n = 0
-    for f in glob.glob(folder + '/*.npz'):
+    for f in glob.glob(folder + '/0*.npz'):
         z = np.load(f)
         for s in M:
             if s + '_road' in z:
-                for r, d in zip(z[s + '_road'].tolist(), z[s + '_deep'].tolist()):
+                for r, d in zip(z[s + '_road'].tolist(), z[s + '_value'].tolist()):
                     if np.isfinite(d): M[s][r] = max(M[s][r], d); n += 1
     w = sum(len(X['roads']) for X in t['storms'].values()); print(f'{n} of {w} road-storms have a depth'); return M
 

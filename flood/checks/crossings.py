@@ -2,7 +2,7 @@
 import json, sys, numpy as np
 from scipy.ndimage import maximum_filter
 from pyproj import Transformer
-from flood.jobs import flow_run as F
+from flood import places as F
 from flood.pieces import terrain as T
 
 G = {f['properties']['huc']: f for f in json.loads((F.ROOT / 'docs/network/basins/wbd_hu12_d3.geojson').read_text())['features']}

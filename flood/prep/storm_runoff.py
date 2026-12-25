@@ -4,7 +4,7 @@ import json, os, sys, numpy as np
 from flood.pieces import ground as G
 
 W = os.environ.get('RAIN', 'work/rain'); C = json.load(open('flood/data/soil_store.json')); R = G.room(np.arange(8)); k, shape, drain = C['p']
-NEED = json.load(open('flood/experiments/flow_first.json'))['storms']
+NEED = sys.argv[3].split(',') if len(sys.argv) > 3 else json.load(open('flood/experiments/flow_first.json'))['storms']
 for f in sorted(s + '.npz' for s in NEED)[int(sys.argv[1])::int(sys.argv[2])]:
     s = f[:-4]
     if os.path.exists(f'flood/data/storms/{s}.npz'): continue

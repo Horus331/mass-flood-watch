@@ -1,0 +1,37 @@
+name: rebuild-marks2010
+# March 2010 flood heights for the new model (flood/): five river systems, two storms. Runs only when flood/experiments/marks_go.txt changes on the rebuild branch. At most 4 machines at once.
+on:
+  push:
+    branches: [claude/mfw-rebuild-m4iag0]
+    paths: [flood/experiments/marks_go.txt]
+permissions: {contents: write}
+concurrency: {group: rebuild-marks2010, cancel-in-progress: true}
+jobs:
+  part:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: {i: [4,5,0,1,2,3,6,7,8,9]}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "flood\ndocs/network\ndocs/proto/depth\n", fetch-depth: 1}
+      - run: pip install -q numpy scipy numba shapely pyproj rasterio affine pyyaml
+      - run: python -c "from flood.jobs import chain_run as C; C.main('experiments/marks2010.json', ${{ matrix.i }}, 'out')"
+        env: {FLOOD_WORK: /tmp/work}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "marks-${{ matrix.i }}", path: out/send, if-no-files-found: ignore}
+  join:
+    needs: part
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: flood, fetch-depth: 1}
+      - uses: actions/download-artifact@v4
+        with: {path: flood/results/marks2010, merge-multiple: true}
+      - run: |
+          git config user.name mfw-bot && git config user.email mfw-bot@users.noreply.github.com
+          git add flood/results/marks2010 && git commit -m "March 2010 flood heights" && for k in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

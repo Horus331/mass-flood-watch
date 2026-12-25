@@ -18,4 +18,5 @@ inflow:         {units: '[(y, x, m3/s hour by hour)] for each river that comes i
 outflow:        {units: 'where most water leaves (x, y) and all that leaves, m3/s hour by hour'}
 level_m:        {units: highest water level, on: [y, x]}
 road_depth_m:   {units: '{road: deepest water in m}'}
+point_depth_m:  {units: 'road number and water in m, every 2 m along each road'}
 road_score:     {units: '{road: higher is more likely to flood}'}

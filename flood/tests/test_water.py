@@ -53,3 +53,10 @@ def test_a_brook_never_ends_in_a_hole():
 def test_water_that_leaves_is_told_hour_by_hour():
     y, x = np.mgrid[:200, :200]; g = water.prepare(y * .04 + np.abs(x - 100) * .02, k=10); r = np.zeros((4, 20, 20), 'f4'); r[0] = 10; sink = np.zeros((20, 20), 'f4'); sink[0] = 1e7; o = water.run(g, r, 4, sink=sink, open_edge=False)
     assert len(o['out_m3s']) == 4 and o['out_m3s'].argmax() <= 1; assert abs(o['out_m3s'].sum() * 3600 - o['taken'].sum() * 400) < 1e-3 * o['fell'] and o['taken'].sum() * 400 > .5 * o['fell']
+
+
+def test_bridges_are_put_back_and_underpasses_stay():
+    from flood.pieces import terrain
+    x = np.arange(0, 300, 2.); flat = np.full(len(x), 50.); b = flat.copy(); b[70:78] -= 3; assert abs(terrain.deck(b) - 50).max() < .01          # a 16 m gap 3 m deep
+    u = 50 - np.maximum(4 - .08 * np.abs(x - 150), 0); assert abs(terrain.deck(u) - u).max() < .01                                             # an underpass with 8 % ramps
+    s = 50 - .3 * np.exp(-((x - 150) / 12) ** 2); assert abs(terrain.deck(s) - s).max() < .01                                                   # a 30 cm street sag

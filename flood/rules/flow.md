@@ -17,3 +17,8 @@ What would make me drop it: the fair score not above chance (its range touching 
 16:24Z: the full run is started again with the speed cap of 3 m/s (rules/water.md), because without it 50 basins need about 6 hours. Nothing had been scored or looked at, except the trial basin.
 
 16:29Z: the stopped run had left results for 6 basins without the cap; removed so the two are never mixed. The ten-piece version (flood/run.py) gives the same depths as the job script on the trial basin (within 0.2 mm).
+
+17:48Z: the full run is stopped after 6 basins and started again. Nothing was scored or looked at. Found while trying two basins for the river chain: the lidar ground has bridges taken out, and road lines sit a few metres off, so in two basins 20 to 29 % of roads have a point 1 m or more below the road on both sides. Water in the brook below would have been read as water on the road.
+Fix: a road's own height is mended along its line. A gap is bridged straight across when it is deeper than 12 % of half its width (looked at for widths of 10 to 62 m). No street goes down and up again at 12 %; underpasses are gentler and stay.
+Also saved from now on: the depth at every road point, so that another way of reading the road does not need a new run. The number that is scored stays the same: the deepest point.
+From here the ten-piece version (flood/run.py) does the runs, and the old job script is gone.
