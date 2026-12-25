@@ -52726,6 +52726,18 @@
    "after": [
     "fcd3_forecast_d3_2026122506_post"
    ]
+  },
+  {
+   "id": "rb_env1",
+   "kind": "rebuild",
+   "env": {
+    "PIN": "5c8bc9adc33ba253b0e8ec246cb74f3a044ecc09",
+    "JOB": "check_env"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   }
   }
  ],
  "cancel": [
