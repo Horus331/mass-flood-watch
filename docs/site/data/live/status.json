@@ -1,12 +1,12 @@
 {
- "made": "2026-12-25T04:23Z",
+ "made": "2026-12-25T05:19Z",
  "made_by": "proto/live_feeds.py run",
  "doc": "docs/proto/live/LIVE_FEEDS.md",
  "feeds": {
   "rain": {
    "state": "ok",
-   "last_success": "2026-12-25T04:23Z",
-   "last_attempt": "2026-12-25T04:23Z",
+   "last_success": "2026-12-25T05:19Z",
+   "last_attempt": "2026-12-25T05:19Z",
    "seconds": 5.3,
    "error": null,
    "file": "rain.json",
@@ -20,9 +20,9 @@
   },
   "nowcast": {
    "state": "ok",
-   "last_success": "2026-12-25T04:23Z",
-   "last_attempt": "2026-12-25T04:23Z",
-   "seconds": 5.2,
+   "last_success": "2026-12-25T05:19Z",
+   "last_attempt": "2026-12-25T05:19Z",
+   "seconds": 4.8,
    "error": null,
    "file": "nowcast.json",
    "source": {
@@ -31,8 +31,8 @@
   },
   "flash": {
    "state": "ok",
-   "last_success": "2026-12-25T04:23Z",
-   "last_attempt": "2026-12-25T04:23Z",
+   "last_success": "2026-12-25T05:19Z",
+   "last_attempt": "2026-12-25T05:19Z",
    "seconds": 4.1,
    "error": null,
    "file": "flash.json",
@@ -45,33 +45,33 @@
   },
   "nwm": {
    "state": "ok",
-   "last_success": "2026-12-25T04:23Z",
-   "last_attempt": "2026-12-25T04:23Z",
-   "seconds": 35.7,
+   "last_success": "2026-12-25T05:19Z",
+   "last_attempt": "2026-12-25T05:19Z",
+   "seconds": 35.2,
    "error": null,
    "file": "nwm.json"
   },
   "snow": {
    "state": "ok",
-   "last_success": "2026-12-25T04:23Z",
-   "last_attempt": "2026-12-25T04:23Z",
-   "seconds": 1.5,
+   "last_success": "2026-12-25T05:19Z",
+   "last_attempt": "2026-12-25T05:19Z",
+   "seconds": 1.4,
    "error": null,
    "file": "snow.json"
   },
   "validation": {
    "state": "ok",
-   "last_success": "2026-12-25T04:23Z",
-   "last_attempt": "2026-12-25T04:23Z",
+   "last_success": "2026-12-25T05:19Z",
+   "last_attempt": "2026-12-25T05:19Z",
    "seconds": 2.2,
    "error": null,
    "file": "validation.json"
   },
   "workzones": {
    "state": "ok",
-   "last_success": "2026-12-25T04:23Z",
-   "last_attempt": "2026-12-25T04:23Z",
-   "seconds": 0.8,
+   "last_success": "2026-12-25T05:19Z",
+   "last_attempt": "2026-12-25T05:19Z",
+   "seconds": 0.7,
    "error": null,
    "file": "workzones.json"
   }
@@ -82,12 +82,8 @@
   "flash_towns": [
    "BELLINGHAM",
    "DOUGLAS",
-   "DUDLEY",
-   "FRANKLIN",
-   "NORTHBRIDGE",
    "OXFORD",
    "SUTTON",
-   "UXBRIDGE",
    "WEBSTER"
   ],
   "nwm_exceed": [
@@ -95,6 +91,7 @@
    "u137299",
    "u55086",
    "u55252",
+   "u75589",
    "u81549",
    "u81567"
   ],
@@ -102,107 +99,34 @@
  },
  "material": {
   "rain": {
-   "m1": 8,
-   "m3": 22,
+   "m1": 6,
+   "m3": 20,
    "wet": [
     "ASHBURNHAM",
-    "ASHBY",
-    "ASHLAND",
-    "AUBURN",
     "BELLINGHAM",
-    "BERLIN",
     "BLACKSTONE",
-    "BOLTON",
-    "BOXBOROUGH",
-    "BOYLSTON",
-    "BROOKFIELD",
-    "CHARLTON",
-    "CLINTON",
-    "DOUGLAS",
-    "DUDLEY",
-    "DUNSTABLE",
-    "EAST BROOKFIELD",
-    "FITCHBURG",
-    "FRAMINGHAM",
     "FRANKLIN",
-    "GARDNER",
-    "GRAFTON",
-    "GROTON",
-    "HARVARD",
-    "HOLDEN",
-    "HOLLISTON",
-    "HOPEDALE",
-    "HOPKINTON",
-    "HUBBARDSTON",
-    "HUDSON",
-    "LANCASTER",
-    "LEICESTER",
-    "LEOMINSTER",
-    "LITTLETON",
-    "LUNENBURG",
-    "MARLBOROUGH",
-    "MAYNARD",
     "MEDWAY",
-    "MENDON",
-    "MILFORD",
     "MILLIS",
-    "MILLVILLE",
     "NATICK",
-    "NORTH BROOKFIELD",
-    "NORTHBOROUGH",
-    "NORTHBRIDGE",
-    "OAKHAM",
-    "OXFORD",
-    "PAXTON",
-    "PEPPERELL",
-    "PRINCETON",
-    "RUTLAND",
-    "SHERBORN",
-    "SHIRLEY",
-    "SHREWSBURY",
-    "SOUTHBOROUGH",
-    "SOUTHBRIDGE",
-    "SPENCER",
-    "STERLING",
-    "STOW",
-    "STURBRIDGE",
-    "SUDBURY",
-    "SUTTON",
-    "TOWNSEND",
-    "UPTON",
-    "UXBRIDGE",
-    "WAYLAND",
-    "WEBSTER",
-    "WEST BOYLSTON",
-    "WESTBOROUGH",
-    "WESTFORD",
-    "WESTMINSTER",
-    "WORCESTER"
+    "SHERBORN"
    ]
   },
   "nowcast": {
-   "m1": 4,
-   "m2": 6,
-   "wet": [
-    "BELLINGHAM",
-    "DOUGLAS",
-    "HOPKINTON"
-   ]
+   "m1": 3,
+   "m2": 4,
+   "wet": []
   },
   "flash": {
    "flagged": [
     "BELLINGHAM",
     "DOUGLAS",
-    "DUDLEY",
-    "FRANKLIN",
-    "NORTHBRIDGE",
     "OXFORD",
     "SUTTON",
-    "UXBRIDGE",
     "WEBSTER"
    ],
-   "q": 1.9,
-   "r": 4.3
+   "q": 1.7,
+   "r": 3.1
   },
   "nwm": {
    "exceed": [
@@ -210,10 +134,11 @@
     "u137299",
     "u55086",
     "u55252",
+    "u75589",
     "u81549",
     "u81567"
    ],
-   "top": 3.5
+   "top": 3.6
   },
   "snow": {
    "date": "2026-12-24",
@@ -240,7 +165,6 @@
     "2e23c26e-5293-8e5e-9190-8da728878706",
     "2fd5427a-15a5-9c54-a575-e4bf5dbe30d2",
     "302c7787-0cbd-1453-a2d6-2b2c79c29f0b",
-    "32fae857-e3de-5c56-ae8d-8c39e40dc8da",
     "35bbb175-bb87-6655-a264-55bcd72670d5",
     "3f344f4c-adab-c65f-b57d-23d9674b79b2",
     "4907c383-b14b-dd58-a3b9-0a2f751b962b",
@@ -291,7 +215,7 @@
   }
  },
  "committed": {
-  "utc": "2026-12-25T04:23Z",
+  "utc": "2026-12-25T05:19Z",
   "reason": "alert change"
  }
 }
