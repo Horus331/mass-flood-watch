@@ -5,7 +5,7 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 ## 2026-12-25
 
 - 13:07Z Live-system fixes (no model change). PAGES_RETRY1: pages_deploy failed three times today (10:51, 11:01, 12:37Z) with "in progress
-  deployment" while the build had passed; each time the next push deployed fine, so the site was at most about 15 minutes behind. The deploy
+  deployment" while the build had passed; each time the next push deployed fine, so the site was at most about half an hour behind. The deploy
   step now retries once after 2 minutes. SENTINEL_PUSH1: the storm watch failed once (25 Dec 01:29Z) on a rebase conflict in status.json that
   left every retry stuck; it now aborts a stuck rebase before each try and keeps its own newer status lines on a conflict. All later runs passed.
 - 11:51Z PAST1 (evaluation, no site change): on open storms, ranking roads by earlier flood reports catches 31.5 % of sites against 12.0 % for
