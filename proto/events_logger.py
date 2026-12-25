@@ -9,33 +9,8 @@ child is one event (old behaviour only if no EventId is found), and the raw XML 
 import os, sys, json, hashlib, datetime as dt, requests, xml.etree.ElementTree as ET
 URL = os.environ.get('EVENTS_URL', 'http://events.massdot.evbg.net/')
 OUT = 'docs/proto/obs/massdot_events'
-def flat(e):
-    d = {}
-    for c in e.iter():
-        if c is e: continue
-        if c.text and c.text.strip() and len(list(c)) == 0: d[c.tag.split('}')[-1]] = c.text.strip()
-    return d
-def tag(e): return e.tag.split('}')[-1]
-
-
-def parse(content):
-    """XML bytes -> list of flat event dicts (one per element holding an EventId child; old root-children rule as fallback)."""
-    root = ET.fromstring(content)
-    ev = [e for e in root.iter() if any(tag(c) == 'EventId' for c in e)]
-    return [flat(e) for e in ev] if ev else [flat(e) for e in root if len(list(e))]
-
-
-def selftest():
-    one = '<Event><EventId>%s</EventId><RoadwayName>%s</RoadwayName>%s</Event>'
-    wrapped = '<Root><Events>' + one % (1, 'A St', '<Direction>NB</Direction>') + one % (2, 'B St', '') + one % (3, 'C St', '') + '</Events></Root>'
-    it = parse(wrapped.encode()); assert [x['EventId'] for x in it] == ['1', '2', '3'], it            # (a) all events, not the last only
-    assert 'Direction' not in it[1] and it[0]['Direction'] == 'NB'                                      # (b) no fields mixed between events
-    flatx = '<Root>' + one % (7, 'X Rd', '') + one % (8, 'Y Rd', '') + '</Root>'
-    assert [x['EventId'] for x in parse(flatx.encode())] == ['7', '8']                                 # (c) unwrapped feed still works
-    assert parse(b'<Root></Root>') == [] and parse(b'<Root><Events/></Root>') == []                    # (d) empty feed: 0 items, no crash
-    ns = '<R xmlns="urn:x"><E><EventId>5</EventId><RoadwayName>Z</RoadwayName></E></R>'
-    assert parse(ns.encode())[0]['EventId'] == '5'                                                      # namespaced tags
-    print('events_logger selftest ok')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from massdot_parse import parse, selftest     # EVENTS_FEED1: one parser for the logger and live_feeds
 
 
 if sys.argv[1:] == ['selftest']: selftest(); raise SystemExit
@@ -45,7 +20,8 @@ try: items = parse(r.content)
 except ET.ParseError: items = []; open(f'{OUT}/last_raw.txt', 'w').write(r.text[:200000])
 # keep the raw feed whenever its size changes (EVENTS_FEED1), so a parser fault can be checked against what the feed sent
 lp = f'{OUT}/last_poll.txt'; prev = open(lp).read() if os.path.exists(lp) else ''
-if f'bytes={len(r.content)}' not in prev:
+RAW = f'{OUT}/raw'
+if f'bytes={len(r.content)}' not in prev or not os.path.isdir(RAW) or not os.listdir(RAW):
     os.makedirs(f'{OUT}/raw', exist_ok=True); open(f'{OUT}/raw/{now.replace(":", "")}.xml', 'wb').write(r.content)
 seen_p = f'{OUT}/seen.json'; seen = json.load(open(seen_p)) if os.path.exists(seen_p) else {}
 new = 0

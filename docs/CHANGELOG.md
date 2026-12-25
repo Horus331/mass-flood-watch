@@ -4,6 +4,12 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 
 ## 2026-12-25
 
+- 08:56Z EVENTS_FEED1, part 2: the live validation feed (proto/live_feeds.py massdot_events) had the same one-event parser and now uses the
+  shared proto/massdot_parse.py with the logger (selftest: wrapped, unwrapped, empty, namespaced feeds; no fields mixed). The logger also
+  saves one raw copy of the feed when raw/ is empty. The loss before the fix is sized from the poll history: 77 % of 3,673 polls since
+  21 Oct dropped events (about 3 events per poll on average, up to 12), 85-100 % in four of the six storm windows of MASSDOT_CHECK.md;
+  notes added there and in the forward-test RESULTS.md (and to their generators) that MassDOT zeros before 25 Dec 07:56Z are not evidence.
+
 - 07:55Z EVENTS_FEED1: the MassDOT roadway-events logger logged only one event per poll. Its parser took each child of the feed's root as
   one event; the feed wraps its events in one element, so every poll gave one flattened row (the last event) while the feed held 1 to 7
   (poll sizes moved in steps of about 1,160 bytes with items=1). Now each element holding an EventId is one event, the old rule is kept as

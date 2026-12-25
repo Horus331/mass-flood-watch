@@ -708,3 +708,13 @@ Operations note 61 (25 Dec 07:59Z; descriptive, no rule or list change; corrects
   Stillwater 3.6 %, Squannacook 0.9 %.
 - Rivers 07:38Z (autopilot): N Nashua at Fitchburg 5.36 ft, Blackstone at Northbridge 7.82 (action 8.0), French at Webster 7.01 (regulated),
   Millbury 1,810 cfs near its 05:30Z peak.
+
+Operations note 62 (25 Dec 08:56Z; descriptive, no rule or list change):
+- EVENTS_FEED1 part 2: the live validation feed used the same one-event parser; fixed at 08:56Z with a shared parser. The loss before the fix,
+  from the poll history: in the 24 Dec storm window up to 07:56Z, 69 of 77 polls dropped events (about 3 events per poll, up to 7). The new
+  feed item of 25 Dec 01:28 local (RT-5, closed, weather) is at 42.473/-72.614, outside District 3: not a District label.
+- D9 on Pass2 (autopilot box, not the town mask): hours ending 24 Dec 08Z to 25 Dec 07Z mean 64.3 mm, p99 100.7, max 114.3. A last band of
+  3-4 mm/h around 12-13Z in HRRR 06Z and 07Z; near zero after 16Z.
+- Rivers (autopilot, 07:30-08:15Z): Blackstone at Northbridge 8.05 ft, past action (8.0) and above its frozen NWPS forecast peak of 7.8;
+  N Nashua at Fitchburg 5.45; Woonsocket 6.56 (+0.91 ft in 3 h); Millbury and Gates Brook past their peaks (EARLY_RISE1 windows as written;
+  a second rise from the 12-13Z band is possible).

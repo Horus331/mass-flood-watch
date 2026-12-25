@@ -736,15 +736,10 @@ def append_archive(recs, label=''):
 
 
 def massdot_events():
-    import xml.etree.ElementTree as ET
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from massdot_parse import parse     # EVENTS_FEED1 (25 Dec 2026): one event per EventId element, not one per child of the root
     r = http_get(EVENTS, timeout=60)
-    root = ET.fromstring(r.content); items = []
-    for e in root:
-        if not len(list(e)): continue
-        d = {}
-        for c in e.iter():
-            if c is not e and c.text and c.text.strip() and not len(list(c)): d[c.tag.split('}')[-1]] = c.text.strip()
-        items.append(d)
+    items = parse(r.content)
     rec = []
     pts = [(i, float(d['PrimaryLongitude']), float(d['PrimaryLatitude'])) for i, d in enumerate(items) if d.get('PrimaryLatitude') and d.get('PrimaryLongitude')]
     T = town_of_points([p[1] for p in pts], [p[2] for p in pts]) if pts else []
