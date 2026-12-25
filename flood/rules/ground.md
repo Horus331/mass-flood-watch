@@ -64,3 +64,13 @@ Chosen on the fitted storms by the same error. It goes in only if (1) the error 
 ## Mistake found 15:23Z: a quarter of the storms were free points. The "passed" above is withdrawn until this is redone
 When the river never rose above its line, the storm window closed after 0 hours. River 0, and model 0 too, because no hour was counted. 328 of 1,399 storms got a perfect score that way, for every method. Found while preparing the soak-in test, which has not run.
 Fix, written before the new numbers: the window always reaches at least the last hour of rain, for the river and for the model alike. Nothing else changes: same rivers (the 10), same split, same grid of settings, same marks, same way of choosing. The settings are chosen again on the fitted storms.
+
+## Result with the free points gone, 15:26Z: the soil piece does NOT pass
+10 rivers, 1,039 storms, settings chosen again on the fitted storms (the same three numbers win; the store still has the smallest error on them after curve number: 0.456 against 0.449 and 0.575).
+Middle ratio (mark 0.8 to 1.25): fitted 1.24, years 2022-2025 1.53, gauges never fitted 1.82. The last two fail. Groups outside 0.67 to 1.5 for the store: later years warm under 40 (1.80); never fitted warm under 40 (2.10), warm 40+ (1.91), cold under 40 (1.72).
+Curve number: 0.99, 1.08, 1.36: passes the first two and fails at gauges never fitted, and is far too low in cold storms. Green-Ampt: 0.83, 1.01, 1.19 in the middle, with totals of 0.40 to 0.46 of the rivers.
+What the free points hid: small storms after which the river does not move, where the paved part still sends water. Totals over all storms stay close (1.04, 1.34, 1.25).
+
+## Second fault, seen in the stream runs
+Used square by square, the piece gives more than it did as one number per basin, which is how it was fitted: Gates Brook, Sep 2023, 9.2 mm by squares, 3.7 as one basin, 1.6 measured; 18 Dec 2023, 37 by squares and 9.7 measured.
+Reason: the room comes from the water plants can use (AWS), which is SMALL in sand. So sand fills first and floods first, which is backwards. The storm files made from it (data/storms) carry this fault and must be made again. The stream runs were stopped for the same reason.

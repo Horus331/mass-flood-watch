@@ -45,6 +45,7 @@ def storms(T,S,M,Q,B,blank):
                 while k<min(n,e+121) and r[e+1:k+1].sum()<5 and not blank[k] and np.isfinite(q[k]) and q[k]-(q[i-1]+.000546*A*(k-i+1))>.3*qk.max(): k+=1
                 if k>=n or not np.isfinite(q[k]) or q[k]-(q[i-1]+.000546*A*(k-i+1))>.3*qk.max(): continue
                 f=pd.Series(q[i-1:k+1]).interpolate().to_numpy(); qk=np.maximum(f-(f[0]+.000546*A*np.arange(len(f))),0); end=len(f)-1
-            last=e; out.append(dict(site=s,i0=int(i),i1=int(i-1+end+1),rain=float(tot),quick=float(qk[:end+1].sum()*3600/A/1e3),peak1=float(r[i:e+1].max()),year=int(dt.datetime.fromtimestamp(int(T[i]),dt.timezone.utc).year),month=int(dt.datetime.fromtimestamp(int(T[i]),dt.timezone.utc).month)))
+            end=min(max(end,e-i+2),len(f)-1)                 # never stop before the last hour of rain: the river may not rise at all, the model must still be counted
+            last=e; out.append(dict(site=s,day=str(dt.datetime.fromtimestamp(int(T[i]),dt.timezone.utc).date()),rose=bool(qk.max()>0),i0=int(i),i1=int(i-1+end+1),rain=float(tot),quick=float(qk[:end+1].sum()*3600/A/1e3),peak1=float(r[i:e+1].max()),year=int(dt.datetime.fromtimestamp(int(T[i]),dt.timezone.utc).year),month=int(dt.datetime.fromtimestamp(int(T[i]),dt.timezone.utc).month)))
     return pd.DataFrame(out)
 def use(B,s): return B.loc[s,'cov']>=.9 and abs(B.loc[s,'km2']/B.loc[s,'km2_usgs']-1)<.1 and not any(k.lower() in B.loc[s,'name'].lower() for k in SKIP)
