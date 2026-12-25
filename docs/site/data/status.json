@@ -1,42 +1,26 @@
 {
- "made": "2026-12-25T12:58Z",
+ "made": "2026-12-25T15:50Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-24T22:41Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-25T12:58Z",
+ "last_condition": "2026-12-25T15:50Z",
  "reasons": [
-  "Flood Warning until 2026-12-25T14:00Z (Brookfield, Sturbridge)",
-  "Flood Warning until 2026-12-25T14:00Z (Auburn, Bellingham, Berlin, Blackstone, ...)",
-  "Flood Warning until 2026-12-25T14:00Z (Douglas)",
-  "Flood Warning until 2026-12-25T14:00Z (Auburn, Bellingham, Berlin, Blackstone, ...)",
-  "Flood Warning until 2026-12-25T14:00Z (Brookfield, Sturbridge)",
-  "Flood Watch until 2026-12-25T15:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
-  "Flood Watch until 2026-12-25T15:00Z (Bellingham, Blackstone, Douglas, Franklin, ...)",
-  "Flood Watch until 2026-12-25T15:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)"
+  "Flood Warning until 2026-12-25T16:00Z (Auburn, Bellingham, Berlin, Blackstone, ...)",
+  "Flood Warning until 2026-12-25T16:00Z (Douglas)"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-25T12:58Z",
+   "last": "2026-12-25T15:50Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
      "event": "Flood Warning",
-     "sent": "2026-12-25T09:58Z",
-     "start": "2026-12-25T09:58Z",
-     "end": "2026-12-25T14:00Z",
-     "towns": [
-      "Brookfield",
-      "Sturbridge"
-     ]
-    },
-    {
-     "event": "Flood Warning",
-     "sent": "2026-12-25T09:54Z",
-     "start": "2026-12-25T09:54Z",
-     "end": "2026-12-25T14:00Z",
+     "sent": "2026-12-25T13:53Z",
+     "start": "2026-12-25T13:53Z",
+     "end": "2026-12-25T16:00Z",
      "towns": [
       "Auburn",
       "Bellingham",
@@ -54,132 +38,42 @@
     },
     {
      "event": "Flood Warning",
-     "sent": "2026-12-25T09:49Z",
-     "start": "2026-12-25T09:49Z",
-     "end": "2026-12-25T14:00Z",
+     "sent": "2026-12-25T13:51Z",
+     "start": "2026-12-25T13:51Z",
+     "end": "2026-12-25T16:00Z",
      "towns": [
       "Douglas"
-     ]
-    },
-    {
-     "event": "Flood Watch",
-     "sent": "2026-12-25T05:50Z",
-     "start": "2026-12-25T05:50Z",
-     "end": "2026-12-25T15:00Z",
-     "towns": [
-      "Ashburnham",
-      "Ashby",
-      "Ashland",
-      "Auburn",
-      "Bellingham",
-      "Berlin",
-      "Blackstone",
-      "Bolton",
-      "Boxborough",
-      "Boylston",
-      "Brookfield",
-      "Charlton"
-     ]
-    },
-    {
-     "event": "Flood Warning",
-     "sent": "2026-12-25T02:18Z",
-     "start": "2026-12-25T02:18Z",
-     "end": "2026-12-25T14:00Z",
-     "towns": [
-      "Auburn",
-      "Bellingham",
-      "Berlin",
-      "Blackstone",
-      "Boylston",
-      "Brookfield",
-      "Charlton",
-      "Douglas",
-      "Dudley",
-      "East Brookfield",
-      "Franklin",
-      "Grafton"
-     ]
-    },
-    {
-     "event": "Flood Warning",
-     "sent": "2026-12-24T23:59Z",
-     "start": "2026-12-24T23:59Z",
-     "end": "2026-12-25T14:00Z",
-     "towns": [
-      "Brookfield",
-      "Sturbridge"
-     ]
-    },
-    {
-     "event": "Flood Watch",
-     "sent": "2026-12-24T19:55Z",
-     "start": "2026-12-24T19:55Z",
-     "end": "2026-12-25T15:00Z",
-     "towns": [
-      "Bellingham",
-      "Blackstone",
-      "Douglas",
-      "Franklin",
-      "Holliston",
-      "Hopedale",
-      "Medway",
-      "Mendon",
-      "Milford",
-      "Millis",
-      "Millville",
-      "Natick"
-     ]
-    },
-    {
-     "event": "Flood Watch",
-     "sent": "2026-12-24T05:53Z",
-     "start": "2026-12-24T06:00Z",
-     "end": "2026-12-25T15:00Z",
-     "towns": [
-      "Ashburnham",
-      "Ashby",
-      "Ashland",
-      "Auburn",
-      "Bellingham",
-      "Berlin",
-      "Blackstone",
-      "Bolton",
-      "Boxborough",
-      "Boylston",
-      "Brookfield",
-      "Charlton"
      ]
     }
    ]
   },
   "radar": {
-   "last": "2026-12-25T12:54Z",
-   "next": "2026-12-25T12:56Z",
+   "last": "2026-12-25T15:48Z",
+   "next": "2026-12-25T15:50Z",
    "product": "MRMS RadarOnly QPE 1 h",
-   "max_1h_mm": 4.8
+   "max_1h_mm": 3.7
   },
   "hrrr": {
-   "last": "2026-12-25T11:00Z",
-   "next": "2026-12-25T12:50Z",
-   "cycle": "2026-12-25 11Z",
+   "last": "2026-12-25T14:00Z",
+   "next": "2026-12-25T15:50Z",
+   "cycle": "2026-12-25 14Z",
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
-   "last": "2026-12-25T11:03Z",
-   "issued": "2026-12-25T06:00Z",
+   "last": "2026-12-25T13:51Z",
+   "issued": "2026-12-25T12:00Z",
    "next": "every 6 h (HRRR 00/06/12/18Z cycles, ~4 h later)",
-   "state": "run",
-   "headline": "11 road segments likely closed in the next 48 h, 78 more possible",
+   "state": "quiet",
+   "headline": "No road closures expected in District 3 in the next 48 h; an NWS Flood Watch is in force Thu 1 AM to Fri 10 AM",
    "gate": false,
    "valid": [
-    "2026-12-25T06:00Z",
-    "2026-12-27T06:00Z"
+    "2026-12-25T12:00Z",
+    "2026-12-27T12:00Z"
    ]
   },
   "live_feeds": {
-   "last": "2026-12-25T12:18Z",
-   "next": "2026-12-25T13:18Z",
+   "last": "2026-12-25T14:59Z",
+   "next": "2026-12-25T15:59Z",
    "feeds": {
     "rain": "ok",
     "nowcast": "ok",
@@ -191,8 +85,8 @@
    }
   },
   "usgs_gauges": {
-   "last": "2026-12-25T12:19Z",
-   "next": "2026-12-25T13:19Z",
+   "last": "2026-12-25T15:00Z",
+   "next": "2026-12-25T16:00Z",
    "gauges": 37,
    "note": "USGS updates every ~15 min; this site reads them hourly (live feeds)"
   }
