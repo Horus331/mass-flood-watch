@@ -5,3 +5,8 @@ A volunteer reads about 7 AM local time (11 or 12Z) for the 24 h before. So the 
 Storm total = the sum of the gauge days that lie fully inside the storm file (hours before and after are taken from the 60-day weather file). Counted when the gauge or the grid gives 20 mm or more, and the gauge has every day.
 Marks from the design: all storms together, model total within 10 % of the gauges' total; the typical (middle) error of one gauge-storm 20 % or less. Also written down: the worst storm, and the same for storms of 50 mm or more.
 No tuning: the rain is used as it comes. If it fails, the next step is mending it with gauges, with a third of them held back.
+
+## Result, 15:33Z: passed
+153 volunteer gauges, 31 storms, 1,386 gauge-storms. Grid total 1.02 of the gauges; typical error of one gauge-storm 12.5 % (marks: within 10 %, and 20 %). At 50 mm or more: 0.98 and 9.3 %. Nine in ten within 40 %.
+Aug 2021 0.98, Sep 2023 1.04. Worst storms: 5 Aug 2022 (4 gauges) 0.46, 29 Sep 2015 1.54 (22 gauges). Small storms are where it goes wrong.
+This is storm totals only. The hourly peak, which is what floods a street, is not checked by a daily gauge.
