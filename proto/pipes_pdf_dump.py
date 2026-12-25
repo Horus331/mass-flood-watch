@@ -57,7 +57,7 @@ if MORE:
         PDFS[t + '_epa'] = [f'{EPA}{t}-sms4gp-noi-{y}.pdf' for y in (2018, 2019)]
 index = {}
 have = {f.split('_p')[0] for f in os.listdir(OUT)}
-if ATLAS: PDF = {'uxbridge': 'https://uxbridge-ma.gov' + D + '950/NPDES-MS4-Stormwater-Atlas', 'uxbridge_linwood': 'https://www.uxbridge-ma.gov' + D + '10184',
+if ATLAS: PDFS = {'uxbridge': 'https://uxbridge-ma.gov' + D + '950/NPDES-MS4-Stormwater-Atlas', 'uxbridge_linwood': 'https://www.uxbridge-ma.gov' + D + '10184',
                  'leicester_phos': 'https://www.leicesterma.org' + D + '384/Leicester-Phosphorus-Source-Identification-Report-September-28-2022-PDF'}
 for town, u in PDFS.items():
     try:
