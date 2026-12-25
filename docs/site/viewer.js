@@ -1776,7 +1776,7 @@
       if (s.shadow && s.shadow.dir) {   // the whole-district shadow run of the same cycle (Turing): linked, never the headline (forecast/DISTRICT.md)
         var sk = String(s.shadow.dir).replace(/^(site\/)?data\//, '').replace(/\/$/, ''), sa = document.createElement('span');
         sa.innerHTML = ' Test only: a <a href="?run=' + encodeURIComponent(sk) + '">whole-district shadow run</a> of this cycle (Turing GPU, 20 m' +
-          (s.shadow.likely_closed != null ? ', ' + n(s.shadow.likely_closed) + ' segments likely closed' : '') + ') is not the forecast: it flags about 3 times too many roads.';
+          (s.shadow.likely_closed != null ? ', ' + n(s.shadow.likely_closed) + ' segments likely closed' : '') + ') is not the forecast yet: it has not been scored against flood reports. Inside the same boxes it flags 20-60 % more roads than the box forecast (24 Dec storm, preliminary), and in one past storm it flagged about 3 times the roads of a radar-rain run.';
         $('runKind').appendChild(sa);
       }
       start(); liveInit(s);
@@ -1887,14 +1887,16 @@
     $('runKind').textContent = 'The forecast feed could not be loaded.';
     $('runStats').innerHTML = '<span class="tag-dev">Unavailable</span>';
     $('forecastCard').hidden = false;   // no replay: the layer panel keeps only the background choice and the coverage key
-    map = new maplibregl.Map({ container: 'map', bounds: D3_BOUNDS, fitBoundsOptions: { padding: framePadding() }, attributionControl: false, dragRotate: false, style: baseStyle() });
-    map.addControl(new maplibregl.AttributionControl({ compact: true }));
-    var at = document.querySelector('.maplibregl-ctrl-attrib'); if (at && small()) at.classList.remove('maplibregl-compact-show');
-    map.once('style.load', function () { addCoverage(); addReportLayers(); addStreets(); applyTheme(); styleReady(); });
-    // phones: the credits stay folded behind their (i) button (MapLibre unfolds them whenever the credit text changes) until it is tapped
-    var atUser = false; document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.maplibregl-ctrl-attrib-button')) atUser = true; }, true);
-    map.on('data', function () { var a = document.querySelector('.maplibregl-ctrl-attrib'); if (a && small() && !atUser) a.classList.remove('maplibregl-compact-show'); });
-    if (frP) frP.then(function (r) { if (r) frInit(r); });
+    try {   // WEBGL_MSG1 (25 Dec 2026): without WebGL the map throws; the forecast card must still be filled by the caller
+      map = new maplibregl.Map({ container: 'map', bounds: D3_BOUNDS, fitBoundsOptions: { padding: framePadding() }, attributionControl: false, dragRotate: false, style: baseStyle() });
+      map.addControl(new maplibregl.AttributionControl({ compact: true }));
+      var at = document.querySelector('.maplibregl-ctrl-attrib'); if (at && small()) at.classList.remove('maplibregl-compact-show');
+      map.once('style.load', function () { addCoverage(); addReportLayers(); addStreets(); applyTheme(); styleReady(); });
+      // phones: the credits stay folded behind their (i) button (MapLibre unfolds them whenever the credit text changes) until it is tapped
+      var atUser = false; document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.maplibregl-ctrl-attrib-button')) atUser = true; }, true);
+      map.on('data', function () { var a = document.querySelector('.maplibregl-ctrl-attrib'); if (a && small() && !atUser) a.classList.remove('maplibregl-compact-show'); });
+      if (frP) frP.then(function (r) { if (r) frInit(r); });
+    } catch (e) { console.error('map unavailable (WebGL?)', e); var mm = $('map'); if (mm) mm.insertAdjacentHTML('beforeend', '<p class="muted" style="padding:1em">The map needs WebGL, which this browser has turned off. The forecast text is still current.</p>'); }
   }
 
   function start() {

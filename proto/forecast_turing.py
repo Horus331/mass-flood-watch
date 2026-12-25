@@ -90,7 +90,7 @@ def shadow_of(turing):
     """the pointer the public status carries to a whole-district shadow run of the same cycle"""
     return dict(dir=turing.get('dir'), issued=turing.get('issued'), likely_closed=turing.get('likely_closed'), possible=turing.get('possible'),
                 state=turing.get('state'), published=(turing.get('turing') or {}).get('published'), label=turing.get('coverage'),
-                note='Not the forecast: the whole-district run over-flags about 3x against the radar run (docs/proto/forecast/DISTRICT.md).')
+                note='Not the forecast yet: not scored against flood reports; inside the same boxes it flags 20-60 % more than the box forecast (24 Dec, preliminary, SWITCH_D3), and in the Sep 2023 hindcast about 3x the radar run (docs/proto/forecast/DISTRICT.md).')
 
 
 def attach_shadow(status, turing):
