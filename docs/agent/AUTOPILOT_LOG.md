@@ -617,3 +617,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 09:23Z: Mo asked to drop the boxes (via coordinator). SWITCH_D3_PREREG.md written before any 24 Dec flood report: 7 checks. Equal-area numbers reproduced: inside public boxes District 55/146/145/298 vs public 37/114/90/251 (holds 96 % of public likely).
 - 09:27Z: FINE1M_FLAGGED queued after 7 Jan (PLAN 10b, BACKLOG); RESULT_P1 20->10 m same-closure 94.6-100 % (L1 94.6 %).
 - 09:49Z: 09:45Z hand-off logged. Public 00Z live (160/61); public 06Z running. Op note 63 (old members, lost soil memory sized, rivers). SWITCH_D3 Amendment 1 (newest-run split; SPINUP_LONG1 dependency with onset rule). HEAD_AGE1 queued.
+- 09:49Z: SWITCH_D3 check 1 passes (95.6-97.8 %); check 2: District-only likely inside boxes mostly away from the outer 1 km (16-47 % near edges), so not mainly edge inflow by that measure; stream-entry split next.

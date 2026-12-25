@@ -55,3 +55,12 @@ BOX_PLACE1 then matters for the fallback.
   its arm A (starting cumulative rain from observed Pass2 since storm onset, opt-in) is replayed on the 25 Dec 06Z and 12Z District cycles
   with its five fixed checks before the switch is reported as ready. If it is not ready, the switch report says so, with the 25 Dec 06Z/12Z
   sizes of Op note 63.
+
+## Results so far (09:49Z; no flood report read)
+- Check 1 (coverage, consistency): passes on all four 24 Dec cycles: the District run holds 36 of 37, 109 of 114, 88 of 90 and 240 of 251
+  public likely roads (95.6-97.8 %).
+- Check 2 (cause of the extra inside the boxes; switch_d3_check2_edge.json): District-only likely roads inside the public boxes within 1 km
+  of the boxes' outer edge: 9 of 19 (18Z), 6 of 37 (00Z), 16 of 57 (06Z), 14 of 59 (12Z). The outer 1 km of a 20 km box is about 19 % of its
+  area, so edges hold somewhat more than their share but most of the extra (53-84 %) is away from the edges: the difference is not mainly
+  edge inflow by this measure. Not yet split out: streams entering a box from upstream reach further than 1 km, so a stream-entry measure
+  follows; the rain spreading near box edges is the other candidate.
