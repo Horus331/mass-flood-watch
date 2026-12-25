@@ -1,5 +1,5 @@
 {
-"made_utc": "2026-12-25T12:22Z",
+"made_utc": "2026-12-25T12:27Z",
 "services": [
 {
 "service": "https://hostingdata2.tighebond.com/arcgis/rest/services/AshlandMA/AshlandCatchBasin/FeatureServer",
@@ -17145,6 +17145,238 @@
 "metaCreator",
 "OBJECTID",
 "Shape.STLength()"
+],
+"copyright": ""
+}
+]
+},
+{
+"service": "https://hostingdata3.tighebond.com/arcgis/rest/services/MillburyMA/MillburyDynamic/MapServer",
+"title": "MillburyDynamic",
+"layers": [
+{
+"id": 43,
+"name": "Catch Basins",
+"geom": "Point",
+"count": 2457,
+"extent": {
+"xmin": -71.82637566614962,
+"ymin": 42.15650347406411,
+"xmax": -71.72586270697526,
+"ymax": 42.23280365167323,
+"spatialReference": {
+"wkid": 4326,
+"latestWkid": 4326
+}
+},
+"fields": [
+"OBJECTID",
+"SHAPE",
+"ROTANGLE",
+"SOURCE_ID",
+"TOP_OF_FRAME_ELEV",
+"SURVEY_METHOD",
+"INSTALLED",
+"GRATE_TYPE",
+"GRATE_STYLE",
+"HOOD_TRAP",
+"SUMP",
+"PROBLEM1",
+"PROBLEM2",
+"PROBLEM3",
+"MAINTENANCE",
+"CODED_REMARKS",
+"REMARKS",
+"CONFIDENCE",
+"CREW_ID",
+"DATE_CAP",
+"Enabled",
+"AncillaryRole",
+"Type",
+"Invert_Elevation",
+"Elev_INFRA"
+],
+"copyright": ""
+},
+{
+"id": 44,
+"name": "Outfalls",
+"geom": "Point",
+"count": 256,
+"extent": {
+"xmin": -71.82878268074205,
+"ymin": 42.156490633621964,
+"xmax": -71.72746712144095,
+"ymax": 42.23306378040684,
+"spatialReference": {
+"wkid": 4326,
+"latestWkid": 4326
+}
+},
+"fields": [
+"OBJECTID",
+"SHAPE",
+"ROTANGLE",
+"SOURCE_ID",
+"SURVEY_METHOD",
+"INSTALLED",
+"TOS_INVERT_DEPTH",
+"PIPE_MATERIAL",
+"PIPESIZE_H",
+"PIPESIZE_V",
+"PIPE_PROBLEM1",
+"PIPE_PROBLEM2",
+"PIPE_PROBLEM3",
+"MAINTENANCE",
+"TOP_HEADWALL_ELEV",
+"HEADWALL_MATERIAL",
+"HEADWALL_PROBLEMS",
+"HEADWALL_MAINTENANCE",
+"CODED_REMARKS",
+"REMARKS",
+"CONFIDENCE",
+"ILLICIT_DISCHARGE",
+"CREW_ID",
+"DATE_CAP",
+"PHOTO_NAME",
+"Enabled",
+"AncillaryRole",
+"OutfallType"
+],
+"copyright": ""
+},
+{
+"id": 45,
+"name": "Stormwater Structures",
+"geom": "Point",
+"count": 464,
+"extent": {
+"xmin": -71.81937852845448,
+"ymin": 42.15990889492842,
+"xmax": -71.72585218832563,
+"ymax": 42.23243175850217,
+"spatialReference": {
+"wkid": 4326,
+"latestWkid": 4326
+}
+},
+"fields": [
+"OBJECTID",
+"SHAPE",
+"ROTANGLE",
+"SOURCE_ID",
+"TOP_OF_FRAME_ELEV",
+"SURVEY_METHOD",
+"INSTALLED",
+"COVER",
+"LOCKING",
+"WELDED",
+"CONST_TYPE",
+"SUMP",
+"PROBLEM1",
+"PROBLEM2",
+"PROBLEM3",
+"MAINTENANCE",
+"CODED_REMARKS",
+"REMARKS",
+"CONFIDENCE",
+"CREW_ID",
+"DATE_",
+"Enabled",
+"Type",
+"INVERT_ELEV"
+],
+"copyright": ""
+},
+{
+"id": 46,
+"name": "Stormwater Pipes",
+"geom": "Polyline",
+"count": 2262,
+"extent": {
+"xmin": -71.82910109445534,
+"ymin": 42.154136603666615,
+"xmax": -71.72443576869334,
+"ymax": 42.23306974618218,
+"spatialReference": {
+"wkid": 4326,
+"latestWkid": 4326
+}
+},
+"fields": [
+"OBJECTID",
+"SHAPE",
+"TYPE",
+"SOURCE_ID",
+"MATERIAL",
+"INSTALLED",
+"PIPESIZE_H",
+"PIPESIZE_V",
+"UPINV_ELEV",
+"DWNINV_ELEV",
+"SLOPE_ASBUILT",
+"SLOPE_CALC",
+"PIPE_PROBLEMS",
+"MAINTENANCE",
+"CODED_REMARKS",
+"REMARKS",
+"CONFIDENCE",
+"CREW_ID",
+"DATE_CAP",
+"Enabled",
+"SHAPE_Length"
+],
+"copyright": ""
+},
+{
+"id": 51,
+"name": "Sewer Pipes",
+"geom": "Polyline",
+"count": 1366,
+"extent": {
+"xmin": -71.79653890439226,
+"ymin": 42.1636029641775,
+"xmax": -71.72526333614562,
+"ymax": 42.23327864703134,
+"spatialReference": {
+"wkid": 4326,
+"latestWkid": 4326
+}
+},
+"fields": [
+"OBJECTID",
+"SHAPE",
+"SOURCE_ID",
+"INSTALLED",
+"PIPE_FLOW",
+"MATERIAL",
+"SIZE_H",
+"SIZE_V",
+"UPINV_ELEV",
+"DWNINV_ELEV",
+"UP_POINT_ID",
+"DWN_POINT_ID",
+"SLOPE_ASBUILT",
+"SLOPE_CALCULATED",
+"PIPE_PROBLEMS",
+"MAINTENANCE",
+"CODED_REMARKS",
+"REMARKS",
+"CONFIDENCE",
+"STREET",
+"EDITOR",
+"CREW_ID",
+"DATE_CAP",
+"Enabled",
+"CONTRACT_NUM",
+"BUILT_DATE",
+"PLAN_DATE",
+"GEOMETRY",
+"UP_PLUGGED",
+"DWN_PLUGGED",
+"ABANDONED",
+"SHAPE_Length",
+"Material_LBL"
 ],
 "copyright": ""
 }
