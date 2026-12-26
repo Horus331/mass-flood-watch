@@ -874,3 +874,15 @@ Operations note 77 (26 Dec 04:55Z; before any flood report is read; D10 set-up, 
   scale 0.88, parity, 2 mm/h infiltration, Q out, notch fix, channel enforce, no baseflow water, frozen rain kept out, results consistent,
   closures counted from rain start), 1 member, light post (per-segment P). Storm entry 'dec2026_24' added to w9_lisflood.STORMS (inert for
   the live forecast). Its top 3 % is compared with frozen list (c) only after label read 1 (from 31 Dec 03Z), as D10 says.
+
+Operations note 78 (26 Dec 09:52Z; before any flood report is read; D10 output, descriptive, no rule or list change):
+- D10 (radar-rain solve, Op note 77) finished: docs/proto/turing/d10_dec2026_24_radar (summary.json, flood_meta.json read; the label fields
+  of seg.json and REPORT.md were not opened). Whole District, MRMS Pass2 23 Dec 18Z + 60 h, no missing hour: rain mean 77.6 mm, max 139 mm,
+  peak hour 15.6 mm at a cell. Roads at P >= 0.5: 10 (16 with the culvert layer), 6.1 km: 235 Framingham, 8975, 24147 East Park Terrace
+  Worcester, 24879, 25330 and 25331 Ash St Clinton, 32147 Rogerson Crossing Uxbridge, 45406, 46789 Gilboa St Douglas, 50340 Route 117 Lancaster.
+  Three are HOLLOW1 (24147, 25330, 25331). All 10 are inside the District likely lists of 24 Dec 00Z (299), 06Z (611) and 12Z (697).
+- Rain against the issue member on the same model grid (District box mean): the 06Z member's model rain sums to 147.7 mm (Op note 44), raw
+  HRRR 115.1, radar 77.6. So the issue member had about 1.9 times the radar rain: about 1.48 from HRRR itself and 1.28 from the 20,90
+  spreading. Peak-hour cell rain is alike (radar 15.6 mm, issue member 16.3 mm, autopilot read), so total rain, not intensity, separates them.
+- Op note 64 expected "tens" of roads on radar rain; 10 is at the low end. Reading fixed by D10 waits for label read 1 (from 31 Dec 03Z): only
+  then is it known which list caught the reports. Nothing here says which list was right.

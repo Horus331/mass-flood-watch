@@ -130,3 +130,18 @@ water is not shown again under possible (display only). Lists, k, p and check (c
 Checks: (a)-(c), (e) unchanged; (d) on 24 Dec 12Z, 18Z, 25 Dec 00Z, 06Z and also 12Z, strict and changed both printed, pass on the changed one
 only if each road it saves shows its drained series; no segment shown in two classes; selftest has a flood-drain-flood road and a drained
 road. Go/no-go for the switch: 27 Dec 18Z; otherwise FC_ALLBOXES1 ships for Monday, as Amendment 4 says.
+
+## Result of the Amendment 5 replays (26 Dec 09:52Z; docs/proto/turing/dry_<cycle>/kofn_dry.json, code 9ecaa99cb; reproduced here)
+- (a) 26 Dec 00Z: 0 likely, 0 possible. (b) 25 Dec 18Z: 0 likely. (e) both: 0 under_water. (c) 23 Dec 12Z to 25 Dec 00Z (7 cycles): lists
+  identical. Pass.
+- (d) strict: FAILS (25 Dec 06Z loses 2787, 45619, 45626; 12Z loses 655, 45628). (d) as changed after the result (Amendment 5 iii): no road
+  lost; all five are under_water_possible with a drained member, and their depth series agree (in the 24 Dec 18Z member they peak at 30-33 cm
+  before the issue, are at 24-29 cm at it, and do not reach 30 cm after; autopilot read of lost_depths). Recorded as: strict failed, changed
+  passed, change made after seeing the result.
+- No road in two shown classes; every road in the old likely or possible list is in some class after (746 of 746 on 25 Dec 06Z, 68 of 68 on
+  12Z). 25 Dec 06Z becomes 18 likely (6 of them HOLLOW1), 47 under water, 135 possible, 590 under_water_possible. Display rule fixed now:
+  the headline names likely and under_water counts only; under_water_possible is a map layer, never a headline number.
+- The switch itself: check 3 needs located reports from label read 1, which is due from 31 Dec 03Z (Op note 76). So SWITCH_D3 cannot pass
+  before the 28 Dec storm as written, whatever checks 1-2, 4-6 and 8 show. The District run stays a shadow for 28 Dec, with the dry-cycle
+  rule wired into it, and FC_ALLBOXES1 ships for Monday as "If the switch cannot be ready before 28 Dec" says. Check 7 (alert volume) will
+  carry the D10 counts (Op note 78: 10 roads on radar rain against 299-697 likely) when the switch is reported to Mo.
