@@ -20,6 +20,6 @@ for r in flagged:      # pieces of one street in one town are one line in the li
     if k in by: by[k]['geo'] += pieces(r)
     else: by[k] = dict(id=r, name=name[r], town=town[r], cm=round(cm[r]), why='Water gathers on the road', geo=list(pieces(r)))
 rows = list(by.values()); b = every.bounds
-out = dict(made=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), trial=a.trial, storm=dict(name=a.name, start=str(z['t0']) + 'Z', hours=int(z['rain'].shape[0]), rain_mm=round(float(z['rain'].sum(0).mean() / 100))), towns=T, not_computed=no, bounds=[[b[0], b[1]], [b[2], b[3]]], gap=json.loads(json.dumps(mapping(gap), default=float)), roads=rows)
+out = dict(made=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), trial=a.trial, storm=dict(name=a.name, start=str(np.datetime64(str(z['t0'])) + np.timedelta64(int(z['lead']), 'h')) + 'Z', hours=int(z['rain'].shape[0] - z['lead']), rain_mm=round(float(z['rain'].sum(0).mean() / 100))), towns=T, not_computed=no, bounds=[[b[0], b[1]], [b[2], b[3]]], gap=json.loads(json.dumps(mapping(gap), default=float)), roads=rows)
 def short(o): return round(o, 4) if isinstance(o, float) else [short(x) for x in o] if isinstance(o, (list, tuple)) else {k: short(v) for k, v in o.items()} if isinstance(o, dict) else o
 (W / 'data').mkdir(exist_ok=True); (W / 'data/run.json').write_text(json.dumps(short(out), separators=(',', ':'))); print(len(rows), 'streets,', len(flagged), 'road pieces flagged of', len(cm), 'worked out;', len(no), 'towns not worked out;', round((W / 'data/run.json').stat().st_size / 1e3), 'kB')

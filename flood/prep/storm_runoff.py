@@ -10,8 +10,8 @@ NEED = sys.argv[3].split(',') if len(sys.argv) > 3 else json.load(open('flood/ex
 for f in sorted(s + '.npz' for s in NEED)[int(sys.argv[1])::int(sys.argv[2])]:
     s = f[:-4]
     if os.path.exists(f'{OUT}/{s}.npz'): continue
-    z = np.load(f'{W}/storms/{f}'); H, ny, nx = z['mm'].shape; b = f'{W}/before/{f}'; t0 = np.datetime64(str(z['t0']))
+    z = np.load(f'{W}/storms/{f}'); H, ny, nx = z['mm'].shape; L = 0; b = f'{W}/before/{f}'; t0 = np.datetime64(str(z['t0']))
     if os.path.exists(b): q = np.load(b); r, t, u = (q[n].reshape(len(q['rain']), -1).astype(float) for n in ('rain', 'temp', 'sun')); start = [.6] * 8; L = LEAD * (r[-H - LEAD:-H].sum(0).mean() >= 1); H += L; t0 -= np.timedelta64(int(L), 'h')
     else: r = z['mm'].reshape(H, -1).astype(float); t = np.full(r.shape, 15.); u = np.zeros(r.shape); start = C['usual_wetness'][str(int(str(z['t0'])[5:7]))]
     w, _ = G.snow(r, t); soil = np.stack([G.store(w, t, u, float(a) * k, shape=shape, drain=drain, start=start[n])[0][-H:] for n, a in enumerate(R)], 1); q = lambda a: np.round(a * 100).astype('u2')
-    np.savez_compressed(f'{OUT}/{s}.npz', paved=q(G.paved_runoff(w)[-H:]).reshape(H, ny, nx), soil=q(soil).reshape(H, len(R), ny, nx), rain=q(r[-H:]).reshape(H, ny, nx), lat=z['lat'].astype('f4'), lon=z['lon'].astype('f4'), t0=str(t0)); print(s, H, 'rain', r[-H:].sum(0).mean().round(1), 'paved', soil.shape, 'soil', soil.sum(0).mean().round(2), round(os.path.getsize(f'{OUT}/{s}.npz') / 1e6, 2), 'MB', flush=True)
+    np.savez_compressed(f'{OUT}/{s}.npz', paved=q(G.paved_runoff(w)[-H:]).reshape(H, ny, nx), soil=q(soil).reshape(H, len(R), ny, nx), rain=q(r[-H:]).reshape(H, ny, nx), lat=z['lat'].astype('f4'), lon=z['lon'].astype('f4'), t0=str(t0), lead=int(L)); print(s, H, 'rain', r[-H:].sum(0).mean().round(1), 'paved', soil.shape, 'soil', soil.sum(0).mean().round(2), round(os.path.getsize(f'{OUT}/{s}.npz') / 1e6, 2), 'MB', flush=True)
