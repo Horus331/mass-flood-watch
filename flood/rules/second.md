@@ -19,6 +19,21 @@ Read crosswise on the building storms, 14:48Z (all / similar traffic / by length
 | FACTS + BOTH | 40.7 / 41.9 / 24.4, +0.44 | 36.4 / 27.3 / 23.6, +0.61 |
 Above 0 in both directions for both. FACTS + BOTH has the larger mean gain (0.53 against 0.37) and goes to the open spots, alone. The other task on this project writes a learned ranking of its own with more road facts; this one stays small and asks one question.
 
+Open spots, one look (20), 26 Dec 14:48Z: THE WATER HAS NOT BEEN SHOWN TO HELP PICK ROADS.
+| List | All roads | Similar traffic | By length |
+|---|---|---|---|
+| FACTS (length and cars, fitted) | 35.6 | 20.2 | 14.9 |
+| FACTS + BOTH (with water) | 28.9 | 21.1 | 16.7 |
+| Busiest roads | 34.4 | 6.4 | 13.3 |
+| Length x cars | 33.3 | 21.3 | 13.3 |
+| Longest roads | 24.4 | 18.4 | 10.0 |
+| New model alone | 24.4 | 17.8 | 15.6 |
+| Old model | 17.3 | 12.7 | 9.1 |
+With water against without: -6.7 (-20.0 to +5.9), +0.9 (-9.7 to +11.7), +1.8 (-7.6 to +11.6). Gain in log chance per report -0.09 (-0.30 to +0.12). By the rule written before: not shown to add anything. It is not shown to hurt either.
+Afterwards, not planned: official reports (38) +0.03 (-0.30 to +0.42), public and crash records (52) -0.18 (-0.42 to +0.06).
+What it means: on two big storms with 141 official reports the water doubles what plain facts catch; on 39 other storms with 90 mixed reports it adds nothing that can be seen. Either it only helps in big storms, or half of these reports are not about water that runs or gathers on a road. These spots cannot say which, and they have now been looked at 20 times.
+So the next step is not more water physics but a better answer key: more storms with official, dated reports of water on the road, and the storms of 24 and 28 December, which nobody has seen. Physics work waits, except what the fresh storms need.
+
 ## What may go in, and what decides
 Nothing below is decided on the 90 open spots. Each has its own measurement:
 | Idea | Decided on | Goes in if |
