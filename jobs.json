@@ -53016,6 +53016,19 @@
     "time": "01:00:00"
    },
    "after": []
+  },
+  {
+   "id": "dry_cycle_replay3",
+   "kind": "site_readout",
+   "env": {
+    "NAMES": "dry_2026122412,dry_2026122418,dry_2026122500,dry_2026122506,dry_2026122512,dry_2026122518,dry_2026122600,dry_2026122312,dry_2026122318,dry_2026122400,dry_2026122406",
+    "SCRIPT": "dry_cycle"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": []
   }
  ],
  "cancel": [
