@@ -1872,6 +1872,13 @@
               (TC.left.length > 6 ? ' and ' + (TC.left.length - 6) + ' more towns' : '') + '.';
             $('runKind').appendChild(tl);
           }
+          // NEVER4 (26 Dec, only if EAST_BOX1 is not live): boxes cannot sit east of x = 206 km, so these four towns are never computed
+          var NEVER = ['Natick', 'Wayland', 'Millis', 'Sherborn'], nv = NEVER.filter(function (t) { return (TC.outside || []).indexOf(t) >= 0; });
+          if (nv.length) {
+            var nn = document.createElement('span'); nn.className = 'cov-note cov-never';
+            nn.textContent = ' ' + nv.join(', ').replace(/, ([^,]*)$/, ' and $1') + (nv.length > 1 ? ' lie' : ' lies') + ' outside the area the forecast boxes can reach, so ' + (nv.length > 1 ? 'they are' : 'it is') + ' never computed.';
+            $('runKind').appendChild(nn);
+          }
           if ((TC.outside && TC.outside.length) || (TC.partial && TC.partial.length)) {
             var dt = document.createElement('details'); dt.className = 'cov-towns';
             var sm = document.createElement('summary'); sm.textContent = (TC.outside || []).length + ' towns not computed, ' + (TC.partial || []).length + ' partly';
