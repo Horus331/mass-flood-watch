@@ -1,6 +1,6 @@
 """One river system for some storms, basin after basin from the top down, with rivers handed on. ARG file: {"experiment": "...yaml", "jobs": [[[basins wanted], [storms]], ...], "marks": csv}. The index picks the job.
 -> send/marks_<index>.json: highest level near each surveyed mark (rules/marks2010.md), and send/chain_<index>.npz: water handed on by every basin; roads and points of each basin as in basin_run."""
-import csv, json, sys, time
+import csv, json, sys, time, traceback
 from pathlib import Path
 import numpy as np
 from pyproj import Transformer
@@ -22,6 +22,10 @@ def main(arg, index, out):
             if not near.any(): continue
             lev = tray['level_m'][near]; lo = low[near]; wet = lev - lo >= .1; rows.append(dict(mark=m['hwm_id'], river=m['river'], place=p, storm=s, mark_m=float(m['elev_navd88_m']), level_m=float(lev[wet].max()) if wet.any() else None, lowest_m=float(lo.min())))
         (O / f'marks_{index}.json').write_text(json.dumps(rows)); np.savez_compressed(O / f'chain_{index}.npz', **sent)
-    for p in places.order(want): run.run_place(conf, p, storms, out=O, look=look, sent='work/outflow')
+    lost = []
+    for p in places.order(want):        # a basin that fails (one lies outside the lidar) must not take the others with it; it is written down
+        try: run.run_place(conf, p, storms, out=O, look=look, sent='work/outflow')
+        except Exception as e: traceback.print_exc(); lost.append([p, repr(e)[:200]]); print('LOST', p, flush=True); (O / f'lost_{index}.json').write_text(json.dumps(lost))
+    if len(lost) == len(places.order(want)): raise SystemExit('every basin failed')
     if J.get('apart'):      # several jobs hold the same basin, for other storms
         for f in [*O.glob('0*.npz'), *O.glob('points_*.npz')]: f.rename(f.with_name(f'{f.stem}_job{index}.npz'))
