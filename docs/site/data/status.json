@@ -1,22 +1,33 @@
 {
- "made": "2026-12-26T02:18Z",
+ "made": "2026-12-26T02:33Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-26T00:00Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-26T02:18Z",
+ "last_condition": "2026-12-26T02:33Z",
  "reasons": [
+  "Flood Warning until 2026-12-26T09:45Z (Bellingham, Blackstone)",
   "Flood Warning until 2026-12-26T06:00Z (Bellingham, Blackstone)",
   "Flood Warning (river) from 2026-12-27T00:00Z until 2026-12-27T06:00Z (Berlin, Bolton, Hudson, Marlborough, ...)",
   "Flood Warning (river) from 2026-12-26T11:00Z until 2026-12-27T05:00Z (Berlin, Bolton, Hudson, Marlborough, ...)"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-26T02:18Z",
+   "last": "2026-12-26T02:33Z",
    "next": "real time (checked every run)",
    "alerts": [
+    {
+     "event": "Flood Warning",
+     "sent": "2026-12-26T02:30Z",
+     "start": "2026-12-26T02:30Z",
+     "end": "2026-12-26T09:45Z",
+     "towns": [
+      "Bellingham",
+      "Blackstone"
+     ]
+    },
     {
      "event": "Flood Warning",
      "sent": "2026-12-25T19:47Z",
@@ -31,7 +42,7 @@
    "ahead": [
     {
      "event": "Flood Warning",
-     "sent": "2026-12-25T16:32Z",
+     "sent": "2026-12-26T02:30Z",
      "start": "2026-12-27T00:00Z",
      "end": "2026-12-27T06:00Z",
      "towns": [
@@ -44,7 +55,7 @@
       "Sudbury",
       "Wayland"
      ],
-     "vtec": "/O.EXT.KBOX.FL.W.0032.261227T0000Z-261227T0600Z/"
+     "vtec": "/O.CON.KBOX.FL.W.0032.261227T0000Z-261227T0600Z/"
     },
     {
      "event": "Flood Warning",
@@ -66,15 +77,15 @@
    ]
   },
   "radar": {
-   "last": "2026-12-26T02:14Z",
-   "next": "2026-12-26T02:16Z",
+   "last": "2026-12-26T02:30Z",
+   "next": "2026-12-26T02:32Z",
    "product": "MRMS RadarOnly QPE 1 h",
-   "max_1h_mm": 0.2
+   "max_1h_mm": 0.1
   },
   "hrrr": {
-   "last": "2026-12-26T00:00Z",
-   "next": "2026-12-26T01:50Z",
-   "cycle": "2026-12-26 00Z",
+   "last": "2026-12-26T01:00Z",
+   "next": "2026-12-26T02:50Z",
+   "cycle": "2026-12-26 01Z",
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
@@ -90,8 +101,8 @@
    ]
   },
   "live_feeds": {
-   "last": "2026-12-26T01:33Z",
-   "next": "2026-12-26T02:33Z",
+   "last": "2026-12-26T02:23Z",
+   "next": "2026-12-26T03:23Z",
    "feeds": {
     "rain": "ok",
     "nowcast": "ok",
@@ -103,8 +114,8 @@
    }
   },
   "usgs_gauges": {
-   "last": "2026-12-26T01:34Z",
-   "next": "2026-12-26T02:34Z",
+   "last": "2026-12-26T02:24Z",
+   "next": "2026-12-26T03:24Z",
    "gauges": 37,
    "note": "USGS updates every ~15 min; this site reads them hourly (live feeds)"
   }
