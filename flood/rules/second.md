@@ -65,3 +65,9 @@ Why: 2,210 district roads had no water at all, and basins that reach over the di
 This is not an idea to be scored: a road without land under it cannot be right. It goes in unless something breaks: experiments/whole.yaml must keep the marks of 2010 under 1.0 m, and the building storms may not lose more than 2 points in the mean of the two fair scores; if they do, the cause is looked for first.
 Roads across a basin edge (experiments/edges.yaml): one road in fifteen touches two basins and was read in one only. Now each basin reads its own part and the metres are added. By the rule above: metres read within 5 % of the road's length, and the mean of the two fair scores on the building storms falls by no more than 1 point. Both readings come from the same run.
 Runs: the 10-year storm, August 2021, September 2023, every basin. The towns' lists (open half) are then read once more, as look 2, with the 14 spots that were missing.
+
+Read 19:26Z (run 51980220161, 74 basins; only 010900030203, wholly in Rhode Island, has no land): BOTH GO IN.
+- 52,416 of 52,698 roads now have a depth, 50,150 before. In the district 99.0 % of the roads are read over their whole length (5 % or 6 m).
+- Building storms: first version 36.9 / 34.0 / 26.2; all land, each road in its own basin 36.9 / 34.0 / 26.2 (corr 0.996, 1,338 roads of the list newly wet or dry); every basin 36.2 / 33.3 / 25.5. The mean of the two fair scores falls by 0.7, one was allowed.
+- The marks of March 2010 still run (marks_land).
+The base of the second version is experiments/edges.yaml.

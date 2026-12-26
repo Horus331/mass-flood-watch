@@ -8,7 +8,7 @@ sc = lambda M, t: {k: F.score(M, t, **o) for k, o in KINDS.items()}
 show = lambda H: ' / '.join(f'{100 * float(np.divide(*F.total(h))):.1f}' for h in H.values())
 
 
-def new(folder): (_, m), = by_road(folder).items(); return m
+def new(folder, storm='design10'): return by_road(folder)[storm]
 
 
 def old(path='docs/proto/design/roads_10yr.csv'): return {int(r['segment']): round(float(r['p_close']), 3) * 1e4 + min(float(r['peak_depth_m']), 9.99) / 10 for r in csv.DictReader(open(path))}

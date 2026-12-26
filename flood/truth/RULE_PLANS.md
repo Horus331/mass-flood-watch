@@ -59,3 +59,14 @@ Looked at afterwards on this open half, to learn, not to decide: a spot against 
 2,210 of the district's 48,350 roads have no water at all: Sturbridge, Southbridge, Brookfield, North and East Brookfield, part of Oakham and Hubbardston. The 2021 lidar stops at 72 degrees west. It was written before as "two basins outside the lidar"; it is more than that. Also, the list of lidar tiles was drawn along the district line, so basins that reach over it to the east were run with part of their land missing. Older MassGIS lidar (2015, 2013-14) covers the west, and the 2021 survey itself covers the east. Both go into the second version.
 
 Tried 17:25Z (look 2, open half): the brooks alone (flow over what the culvert carries) as a list of their own beside length and cars. Towns: 18.3 / 18.3 / 8.7, gain -0.001. Building storms read crosswise: worse than FACTS in both directions (-0.12 and -0.14). Left out: overtopped brooks stay one part of the new model's number, not a list of their own.
+
+## With all the land, 19:27Z 26 Dec (look 3, open half): the same answer with all 118 spots
+| List | All roads | Similar traffic | By length |
+|---|---|---|---|
+| FACTS | 11.9 | 10.7 | 0.8 |
+| FACTS + BOTH | 22.0 | 20.3 | 6.8 |
+| FACTS + NEW | 19.5 | 21.2 | 6.8 |
+| New model alone | 19.5 | 17.8 | 11.0 |
+| Old model alone | 14.4 | 16.9 | 5.1 |
+| Longest / busiest / length x cars | 12.7 / 5.9 / 8.5 | 10.7 / 6.9 / 12.9 | 0.8 / 0.8 / 0.0 |
+FACTS + BOTH against FACTS: +10.2 (+4.6 to +17.3), +9.7 (+6.0 to +14.0), +5.9 (+1.0 to +13.7); gain per spot +0.029 (-0.065 to +0.147), without Maynard +0.091 (+0.011 to +0.166). Not shown, by the same rule. The sealed half stays shut.
