@@ -1,6 +1,6 @@
 # Brooks under roads: rules and results
 
-Written 26 Dec 10:05Z, before any score.
+Written 26 Dec 05:13Z, before any score.
 Why: of the spots in Leominster (11 Sep 2023) that the new model misses and the old one catches, 16 of 16 are on a road with a mapped brook crossing (13 % of all roads have one, 38 % of roads as long). The model cut every crossing open, so any flow passed under the road. Real openings are small: the middle one surveyed in District 3 is 1 m wide.
 What: `crossings: overtop` (pieces/steps.py). The flow of the brook comes from the moving water: what the square hands on in its highest hour, the smaller of the two sides of the road. The opening carries an orifice's flow with the water up to the lowest point of the road within 60 m (0.6 A sqrt(2 g (H - D/2)), a weir when not covered). The rest runs over the road like over a wide low dam (1.6 h^1.5 per metre along the road's own profile), and every road point under that level is wet.
 Sizes: about 1,570 of the 9,393 crossings in District 3 are surveyed (NAACC, UMass, Marlborough). For the others the usual size: opening in m2 = 0.80 x km2 of land ^ 0.49, from 833 surveyed crossings (r 0.63; on a held-out half the middle is 0.97 of the truth and 59 % are within a factor of two). Bridges without a size, and unmeasured crossings with more than 10 km2 of land above, are taken as big enough. Nothing here is fitted to flood reports.
@@ -8,7 +8,7 @@ Left out on purpose: the water that a small opening holds back upstream (the old
 It goes into the base if the mean of the similar-traffic and by-length scores over the two building storms goes up. If it goes down, it stays out as a switch.
 Later check: the six crossings in District 3 for which USGS published surveyed hydraulic models (docs/proto/culverts/USGS_XING30.md).
 
-## First look on two basins, 26 Dec 10:35Z
+## First look on two basins, 26 Dec 05:26Z
 Leominster, 11 Sep 2023 (basin 010700040103, the rest of the storm from the run before): 42 of its roads have a brook more than 15 cm over them, and 35 % of the ones in the test were reported. No other group comes close: 25 % of roads with 60 m or more of water in the street, 3 % of dry roads.
 | all / similar traffic / by length | Leominster, Sep 2023 | Worcester, Aug 2021 |
 |---|---|---|
@@ -19,3 +19,4 @@ Leominster, 11 Sep 2023 (basin 010700040103, the rest of the storm from the run 
 In Worcester none of the 18 roads with a brook over them was reported (about 1 would be by chance), and the score does not change.
 A brook over the road counted only as a few wet metres, though the water there is fast and closes the road, so it gets 60 m more, the length of road the step looks at on each side. Chosen among three values on these two storms: that is a choice made on road reports, and is counted as such.
 By the rule the piece goes in: mean of the two fair scores 29.4 before, 32.6 after.
+(Times in these rule files on 26 Dec were first written by feel, up to five hours too late; at 05:35Z they were set to the time of the commit that holds them.)
