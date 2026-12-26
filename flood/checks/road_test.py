@@ -29,7 +29,7 @@ def main(folder, name, out=None):
             for k in KINDS: v = F.verdict(H[a][k], H[b][k]); D[f'{a} - {b}, {k}'] = [v[0], *(round(float(x), 1) for x in v[1:])]; print(f'{a} against {b}, {k}: {v[1]:+.1f} points ({v[2]:+.1f} to {v[3]:+.1f}) {v[0]}')
     d = np.array([v for m in M.values() for v in m.values()]); print('roads with 2 m or more of water over 15 cm:', round(100 * float((d >= 1).mean()), 1), '%')
     few = lambda M: {s: m for s, m in M.items() if s not in LONGER}; tf = dict(t, storms=few(t['storms']))      # the old model never saw the added hours of these storms, rules/rain.md
-    if len(tf['storms']) < len(t['storms']): print('without the', len(t['storms']) - len(tf['storms']), 'storms whose files were made longer:'); [print(f'{n:20s}' + ''.join(f'{100 * float(np.divide(*F.total(F.score(few(L[n]), tf, **o)))):10.1f} %             ' for o in KINDS.values())) for n in L]
+    if len(tf['storms']) < len(t['storms']): print('without the storms whose files were made longer:'); [print(f'{n:20s}' + ''.join(f'{100 * float(np.divide(*F.total(F.score(few(L[n]), tf, **o)))):10.1f} %             ' for o in KINDS.values())) for n in L]
     if out: open(out, 'w').write(json.dumps(dict(scores=T, chance=C, differences=D), indent=0))
 
 
