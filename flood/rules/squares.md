@@ -25,3 +25,7 @@ The same 20 basins and two storms, one change. 10 m takes the place of 20 m if t
 | 10 m squares | 33.3 | 29.8 |
 10 m squares wet a few more of the reported spots (60 and 64 % against 55 and 60 %) and a few more roads with them (10.5 and 18 % against 9 and 16 %), so the order of the roads does not get better.
 19 of the 20 basins; the one left out (010700040201) has 5 roads and no reported spot.
+
+## Smooth streets: rule written 26 Dec 01:15Z, before any run
+Until now all land has the roughness of grass (0.08). Paving is about 0.02 in the textbooks (asphalt 0.013 to 0.016, with curbs and cars more). A square's roughness becomes the mean by its paved share (experiments/smooth_streets.yaml).
+On the two building storms with rivers, length over 15 cm, both scores. It goes in if the mean of the two does not fall by more than 1 point, because it is known physics, and stays out if it falls more, until I know why.

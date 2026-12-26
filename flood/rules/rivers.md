@@ -52,3 +52,11 @@ It goes in if the best K is not 0 and beats 0 by a tenth or more. Then it is jud
 ## Slow soil water: result, 00:50Z
 11 usable runs on the three building rivers, score (peak error + hours / 12): K = 0 1.12, 6 h 0.60, 12 h 0.63, 24 h 0.94. Middle of model / river: 2.16, 1.26, 1.16, 0.76. By the rule K = 6 goes into the base.
 It is judged on five storms that no river run has used, the ones with most river water among the open storms left (2 Jul 2023, 6 Mar 2025, 1 May 2023, 6 Mar 2024, 14 Mar 2023), at the same 11 gauges and Gates Brook (experiments/gauges_judge2.json). Same three pass marks. No change before they are read.
+
+## Second judging, 01:42Z: NOT passed, just short
+11 of 12 gauges (the Sudbury was stopped), 53 storms, 45 usable. 1. Within half to twice 67 % (mark 70 %). 2. Hour near enough 62 % (mark 70 %). 3. Middle of model / river 0.91 (passes; it was 1.42).
+1 May 2023 is far too low at nearly every river (0.1 to 0.5 of the measured), and its rivers peak at hour 5 to 7, before the model has made water.
+## The storm files were cut in the middle of their rain: found 01:35Z
+Each file began at the first hour of the storm window of the old project. In many storms rain was already falling: on 1 May 2023 10 mm fell in the 24 hours before, on 11 Sep 2023 14 mm. The soil knew that rain, the streets, brooks and rivers did not: they began dry. All files are made again; where 1 mm or more fell in the 24 hours before, they begin 24 hours earlier (prep/storm_runoff.py). The hours that were there before are the same to the last digit.
+This touches the road test and the building storm of Sep 2023 too: both are run again.
+Third judging, on five storms not used in any river run (2 Mar 2018, 25 Jan 2023, 11 Apr 2024, 16 Feb 2025, 4 May 2025), same 12 gauges, same three marks (experiments/gauges_judge3.json). This is the third set of storms, so a pass counts for less than a first one would; if it fails, the rivers go into the first version with their numbers written beside them, and I go on.
