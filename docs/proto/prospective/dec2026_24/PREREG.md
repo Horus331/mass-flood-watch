@@ -900,3 +900,21 @@ Operations note 79 (26 Dec 16:59Z; before any flood report is read; adds numbers
   storm cycles 23 Dec 18Z - 25 Dec 00Z (23 Dec 18Z, 24 Dec 00Z, 06Z, 18Z, 25 Dec 00Z) a gate peak lay east of that limit, near Franklin
   (-71.414, 42.049; 129-132 mm in 24 h in the 23 Dec 18Z and 24 Dec 06Z cycles), and its box was pulled west to end at x = 206 km. Nothing about
   the score follows from this until reports are read.
+
+Operations note 80 (26 Dec 20:53Z; before any flood report is read; a tie rule, no list change):
+- D10 on radar rain gives a rise above 0 to far fewer roads than the 3 % budget of 1,353 (the first all-roads dump gave 493; it lost roads with
+  segment ids >= 45,099, D10's road 45406 among them, so it is being redone and the count will change). The rest tie at 0, and breaking ties by
+  lowest segment id would fill the list at random.
+- Rule, for D10 and for any list whose positive scores are fewer than its budget: hits are counted among the roads scoring above 0, plus the
+  expected hits of a random fill of the remaining places from the tied roads: a site with k of its roads among the tied roads counts
+  1 - (1 - q)^k, with q = places left / roads tied. Every list compared is also shown cut at the same number of roads as D10's positive count,
+  so that all lists are compared at one size. The headline as frozen is still reported, with this beside it.
+
+Operations note 81 (26 Dec 21:50Z; before any flood report is read; numbers for Op note 80 and one descriptive line, no list change):
+- D10 all-roads dump redone with the real road roster (docs/proto/turing/rankdump_d10, rankdump_2026122406): 45,099 rows each, every wet road in
+  the roster, all 10 D10 roads at P >= 0.5 present (45406, 46789 and 50340 included). D10 has 820 roads scoring above 0 (994 with any water),
+  not 493. So Op note 80's common list size is 820 roads, and D10's 3 % list fills its other 533 places at random from 44,279 tied roads.
+- Deep at onset (ONSET_DEEP1): in the 24 Dec 06Z issue run, 10 roads have P(close) >= 0.5 but ranking score 0, because the score subtracts the
+  depth already there at rain onset: 2505, 2508, 2509, 3482, 17780, 22946, 22947, 23938, 46662, 50313. The frozen lists stay as they are.
+  Beside the headline, the score is also shown with these 10 put at the top of the list (pushing the last 10 out), for the issue run and any
+  other list where the same thing happens; the count of such roads is given for each list.

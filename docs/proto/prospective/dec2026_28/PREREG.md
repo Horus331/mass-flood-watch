@@ -74,3 +74,14 @@ miss, and (ii) only reports on computed roads, with the same reports and roads f
 the uncomputed roads are the 5,522 east of x = 206 km; for rule 3 (box arms) a report outside every box is already outside the scored set, and
 the count of located reports outside the boxes is stated beside it. If the public box limit changes before the issue cycle (EAST_BOX1), it is
 logged here first.
+
+Operations note 7 (26 Dec 19:58Z; before any rain; descriptive): the outlook issued 19:07Z is lower: District mean 39.7 mm on Mon 28 Dec (50.4 at
+14:19Z), wettest town Natick 47.8 mm, 49 towns over the gate (73 before); NWS Flood Watch unchanged, 28 Dec 12Z to 29 Dec 12Z. Natick is one of
+the four towns east of the box limit; the public box limit is unchanged (EAST_BOX1 passed its checks but is not live), so a report in Natick,
+Wayland, Millis or Sherborn falls outside every box unless EAST_BOX1 is logged here before the issue cycle.
+
+Operations note 8 (26 Dec 21:50Z; before any rain; descriptive): the outlook issued 21:32Z is up again: District mean 55.1 mm on Mon 28 Dec (39.7 at
+19:07Z), wettest town Wayland 61.3 mm (Natick about 58 by 2-hourly sums), at most 35.1 mm in 6 h (28 Dec 18Z to 29 Dec 00Z), 73 towns over the
+gate; WPC slight; NWS Flood Watch 28 Dec 12Z to 29 Dec 12Z and a High Wind Watch. Wayland and Natick are among the wettest towns and lie
+outside every public box while the box limit is unchanged (EAST_BOX1 not live). For each frozen cycle of this storm the count of roads with
+P(close) >= 0.5 but ranking score 0 (deep already at rain onset, 24 Dec Op note 81) is also given, with the score when they are put at the top.
