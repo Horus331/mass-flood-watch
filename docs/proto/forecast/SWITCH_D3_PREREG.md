@@ -79,3 +79,16 @@ maps are needed for that (KOFN_FULL1).
    roads wet only from model start-up water or in closed hollows (HOLLOW1) are not shown as closures. Pass: on the 25 Dec 18Z cycle replay,
    the headline announces no new closures, the 6 storm-water roads appear under their own label, and the 3 hollows do not appear; p, k and
    the frozen 24 Dec files are unchanged. The switch to the District run as the public forecast waits for this check.
+
+## Amendment 3 (26 Dec 06:10Z, before any 24 Dec flood report is read and before any code for it runs; how check 8 is met)
+Second dry example (autopilot read, to confirm from kofn.json): the 26 Dec 00Z District run, 8 of 8 members, lists 4 likely and 5 possible on
+0.0 mm of forecast rain; all 9 come from the two oldest members (25 Dec 06Z and 12Z), whose 12 h start-up plus lag still hold the storm's rain
+(District max about 9 mm); the 6 newer members close no road. Likely: Ash St Clinton (2 segments), Route 117 Lancaster, Boundary St Marlborough.
+Rule (DRY_CYCLE1), in the k-of-n step of the District run only (forecast_d3.slurm; the GitHub box forecast is not changed): a member's closure
+counts toward k only if (i) that member's District rain from the issue time on is 2 mm or more at some town (max over the District mask of the
+member's forecast total after the issue time), and (ii) the segment first reaches P >= 0.5 depth after the issue time. Closures failing (i) or
+(ii) are kept in kofn.json under "left_over" (with the member list) and shown under their own label "water from the last storm", never in the
+likely or possible counts or the headline.
+Checks, fixed now: (a) 26 Dec 00Z replay gives 0 likely and 0 possible; (b) 25 Dec 18Z replay gives 0 likely; (c) every District cycle issued
+before the 24-25 Dec rain (from 23 Dec 12Z to 24 Dec 06Z) keeps the same likely and possible lists, segment for segment. Pass needs all three.
+Nothing in the frozen 24 Dec or 28 Dec files changes; the replays write to docs/proto/forecast/dry_cycle/ only. The switch waits for this.
