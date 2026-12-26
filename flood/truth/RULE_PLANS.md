@@ -26,7 +26,7 @@ Beside it, not deciding: FACTS + MAP (the simple map: no rain, no moving water).
 - Roads with no name in our road file (26 %) cannot be placed.
 - "Floods often" is not the same question as "floods in this storm". It tells whether the model knows WHERE. WHEN is for the dated storms.
 
-## After placing, before any model was read (16:15Z)
+## After placing, before any model was read (15:41Z)
 A quarter of our road pieces carried no street name, or only a route number. The names of the state's road inventory were added (jobs/street_names.py), so fewer rows were lost. Then the towns were divided.
 567 rows, 507 kept. 219 spots in 50 towns of District 3 (open half 118 in 25 towns, sealed half 101 in 25), 84 of them at a crossing street, the rest a whole short road. 105 long roads are kept apart.
 A short road is short by definition, so a list of long roads is held back here. The weights for length are fitted on these spots, which takes care of it in the question; the crossing spots, which have no limit on length, are also shown alone.

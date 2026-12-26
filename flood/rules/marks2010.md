@@ -29,3 +29,6 @@ Inside the marks set before (under 1.0 m, under both others). Not called passed:
 | Old model, same marks | 64 | -1.08 m | 1.49 m | 22 % |
 | Do nothing | 64 | -2.40 m | 2.46 m | 2 % |
 By river, mean absolute: Sudbury 0.72, Nashua 0.84, Assabet 0.87, Charles 0.86, Otter 1.05. Inside the marks set before (under 1.0 m, under both others). The old model had no river water from above, which is much of its error. PASSED if the last part does not change it.
+
+## Final, 15:15Z 26 Dec: all 10 parts are in
+Nothing changed: 0.79 m on 64 marks (old model 1.49, do nothing 2.46), 44 % within 0.5 m, middle +0.24 m. PASSED.

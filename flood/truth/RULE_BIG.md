@@ -5,3 +5,6 @@ Source kinds, kept apart: O official (town, state, police, weather service), N n
 Nobody looks at what a model says for these storms before the list is closed. The list is closed when four different searches in a row bring no new road.
 A road name without a place on it is tied to every piece of that road in that town; if that is more than 3 km, the entry is kept apart as "road only" and shown on its own.
 Fair to say from the start: newspapers name big roads more than small ones, as everybody does. So length and cars stand beside the water here too.
+
+## What the search brought, 15:25Z 26 Dec
+41 rows: March 2010 27 (Wayland 13, Ayer 3, Groton 3, Sudbury 3, Pepperell 2, Shirley, Concord, Natick), October 2005 11, May 2006 1, Irene 2. Two readers, about 150 searches and pages; the last 12 searches brought nothing new. Newspapers of the time are not open. Too few and too much one river (Sudbury) to settle anything, so there is no test on them; they stay as a side check. The towns' own lists of roads that flood again and again took this place (RULE_PLANS.md).
