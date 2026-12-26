@@ -1,0 +1,62 @@
+# LEARN1: a road ranking learned from flood reports (pre-registration, written 26 Dec 13:54Z 2026, before any LEARN1 training or scoring)
+
+Why: Mo's call of 25 Dec moved the main line to a ranking learned from real flood reports, with the physics model as one input
+(docs/agent/PLAN_3WEEKS.md, 25 Dec revision). This file gathers every rule fixed so far (PLAN_3WEEKS item 6 and its edits, the LEARN1 line
+of docs/agent/BACKLOG.md, docs/proto/rank/LABELS_OPEN_AUDIT.md with Amendments 1-2, PAST1.md, DRAIN_EST2.md) into one place and adds what was
+still open: the model, the inputs, the folds and the exact pass rule. Nothing here has been run. No held-out label or score has been read.
+
+## 1. Answer key (labels)
+- Base: the rebuild task's open key, branch claude/mfw-rebuild-m4iag0, flood/truth/open.json at commit fc01b7d7 (39 storms, 90 sites,
+  reading rule flood/truth/RULE.md), scored with that branch's flood/score.py (headline: top 3 % of all roads; traffic-fair: top 3 % inside
+  each of ten traffic groups).
+- Applied on top, one version, by script (proto/rank/learn1_key.py, to be written; every dropped or moved row listed with id and reason, no row
+  deleted): LABELS_OPEN_AUDIT Amendment 1 (source read from the link; NWS flood types only; no water-main rows; Sudbury 2 Mar 2018 closures
+  flagged) and Amendment 2 (midpoint-placed official labels re-placed from their own text by two blind readers, else "road only").
+- Deadline: if Amendment 2's two blind readings are not complete by 27 Dec 18Z, the key is Amendment 1 only, and the midpoint-placed labels
+  are flagged; the main result is then reported with and without the flagged labels, the "without" line first.
+- Check 1 (before any training): the number of clean labels and storms is printed, with the power line of section 5. The old key must still
+  give 219 sites / 24.8 hits, and 26.8 % (33/123) on the held-out set is quoted, not recomputed, until the one 5-7 Jan run.
+
+## 2. Model
+- One model class, fixed now: gradient-boosted trees (scikit-learn HistGradientBoostingClassifier), pointwise, target = road segment holds a
+  key site in that storm (1) or not (0). Per storm, all District 3 segments the key scores are rows; negatives are sampled 1 in 50 inside each
+  storm (same seed for every arm), weights restore the full count. Score = predicted probability; ties get average ranks.
+- Settings chosen only by an inner leave-storm-out loop on the training storms of each fold, from a grid fixed now: max_depth {3, 5},
+  learning_rate {0.05, 0.1}, max_iter {100, 300}, min_samples_leaf {20, 100}; the grid is never widened after a result is seen.
+- Random seed 1 for everything; the run prints the commit and the key's hash.
+
+## 3. Inputs (all exist for every District 3 segment; none read from a report)
+- Physics: the old model's per-storm peak depth and closure probability on that storm's radar rain (flood/baselines/old_model.npz values for
+  open storms only), the static hazard score (simple_map), HAND, road slope, stream-crossing flag.
+- Exposure: log10 cars a day, road class, road length (so a gain is not only "longer roads catch more reports").
+- Surface: C-CAP impervious share within 30 m and 250 m (DRAIN_EST2.md).
+- History: "flooded before" = the segment holds a key site in an EARLIER storm only (strictly before the storm being predicted; never the
+  same or a later storm), as PAST1 defined it.
+- Not an input: the "town has a pipe map" indicator; it is the placebo control of section 4.
+
+## 4. Folds and controls
+- Main folds: leave one storm out, with no training label within 250 m of any test site of the left-out storm (PAST1 rule).
+- Also printed, not part of the pass rule: a forward-in-time split (train on storms before 2022, test on 2022 on); a run without the two dev
+  storms; the result without the Sudbury 2 Mar 2018 closures.
+- No-water reference lists (scored on the same key and folds): busy roads (traffic), static + traffic, road length, length x raw cars
+  (baselines/length_traffic.npz), length x log10 cars; and the reference line "flooded before, then traffic".
+- Placebo for any drainage or street-sag input: random order inside "sag in a town with a pipe map"; such an input counts only if it beats the
+  placebo's 95th percentile on both scores.
+- Beside every number: red-line rate, % of roads flagged, and the 3 %-of-road-length hit rate (LEN_BUDGET1); the length budget is printed,
+  not a pass condition.
+
+## 5. Pass rule (stop rule of 25 Dec 11:28Z with its edits)
+LEARN1 passes only if BOTH:
+- (a) headline (top 3 % of all roads): it beats the BEST of busy roads, static + traffic, road length, length x raw cars and length x log10 cars;
+- (b) traffic-fair score: it beats the BEST of busy roads, road length, length x raw cars and length x log10 cars (bar on the present key: 21.3 %);
+each with a storm-bootstrap 95 % interval of the difference (5,000 draws, storms resampled) that excludes 0. If it fails either, the report
+opens with "this road is not working either" and says which part failed. Power printed beside the rule: on the cleaned open key (about 90
+sites, SE about 3.9 points) a true +5 passes about 25 % of the time, +8 about 54 %, +10 about 73 %; so a miss reads "not shown with this few
+flood labels", not "proven useless".
+Then, and only then, one held-out run 5-7 Jan: the same rule on the held-out storms, the clean-key baseline computed inside that run beside
+33/123 on the old key; 32 % on the old key stays Mo's line for a real gain.
+
+## 6. What this cannot show
+One District, 39 open storms, about 90 sites: a pass is a first sign, not a product claim; reports follow traffic and people, which the
+traffic-fair score only partly removes; the physics input is the old model, whose rain was about 1.9 times too high in the 24 Dec storm
+(Op note 78), so a weak physics importance may be the rain, not the idea.
