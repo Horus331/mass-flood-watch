@@ -80196,7 +80196,7 @@
    "finished": "2026-12-26T15:36:02Z"
   },
   "design_v1e_runs": {
-   "status": "submitted",
+   "status": "running",
    "slurm_id": "2852349",
    "kind": "design_storm",
    "env": {
@@ -80211,9 +80211,16 @@
    },
    "after": [],
    "at": "2026-12-26T16:06:10Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 6,
+    "done": 2,
+    "failed": 0,
+    "elapsed": "00:29:42"
+   }
   }
  },
- "updated": "2026-12-26T16:06:10Z",
+ "updated": "2026-12-26T16:36:05Z",
  "paused": false
 }
