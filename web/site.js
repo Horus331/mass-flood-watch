@@ -43,8 +43,8 @@ async function map(R) {
 }
 
 async function results() {
-  const S = await (await fetch('data/results.json')).json(), top = Math.max(...S.models.flatMap((m) => [m.headline, m.fair]));
-  $('#rows').innerHTML = S.models.map((m) => `<tr><td>${esc(m.name)}<br><span class="soft">${esc(m.note)}</span></td>${['headline', 'fair'].map((k) => `<td class="num">${m[k]}%</td><td style="width:26%"><span class="bar${m.new ? ' new' : ''}" style="width:${100 * m[k] / top}%"></span></td>`).join('')}</tr>`).join(''); $('#when').textContent = `${S.sites} reported spots in ${S.storms} past storms. Last counted ${day(S.made)}.`;
+  const S = await (await fetch('data/results.json')).json(), top = Math.max(...S.models.flatMap((m) => [m.headline, m.fair, m.length]));
+  $('#rows').innerHTML = S.models.map((m) => `<tr><td>${esc(m.name)}<br><span class="soft">${esc(m.note)}</span></td>${['headline', 'fair', 'length'].map((k) => `<td class="num">${m[k]}%</td><td style="width:18%"><span class="bar${m.new ? ' new' : ''}" style="width:${100 * m[k] / top}%"></span></td>`).join('')}</tr>`).join(''); $('#when').textContent = `${S.sites} reported spots in ${S.storms} past storms. Last counted ${day(S.made)}.`;
 }
 async function past() {
   const S = await (await fetch('data/past.json')).json(), all = S.storms.flatMap((s) => s.spots), n = Math.round(all.reduce((a, p) => a + p.hit, 0));
