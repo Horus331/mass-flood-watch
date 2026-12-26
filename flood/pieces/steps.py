@@ -78,24 +78,24 @@ def town_pipes(tray, inlets=100.):
     return dict(pipe_mmh=np.minimum(np.where(np.isfinite(own), own, np.where(near < 10, 220, np.where(near <= 30, 148, 88))), inlets))
 
 
-@piece('runoff.store', needs=['storm', 'grid', 'box', 'soil_group'], gives=['rain_mm', 'paved_mm', 'soil_mm'])
-def store(tray, folder='storms', slow_h=0):
+@piece('runoff.store', needs=['storm', 'grid', 'box', 'soil_group', 'paved_near'], gives=['rain_mm', 'paved_mm', 'soil_mm'])
+def store(tray, folder='storms', slow_h=0, town=0):
     """Hourly water from paving and from each soil group, worked out before on the 1 km rain grid (prep/storm_runoff.py, rules/ground.md).
-    slow_h: hours that soil water takes on its way through the ground before it comes out (a store that empties with this time constant)."""
+    slow_h: hours that soil water takes on its way through the ground before it comes out (a store that empties with this time constant).
+    town: where this per cent or more within 250 m is paved, soil water runs off on top at once, as it does from short lawns between streets; below it, a share in proportion."""
     from pyproj import Transformer
     _, _, _, x, y = _squares(tray['grid']); D = tray['grid']['dx']; x0, y0 = tray['box'][:2]; z = np.load(ROOT / f'flood/data/{folder}/{tray["storm"]}.npz'); lo, la = Transformer.from_crs(T.CRS, 4326, always_xy=True).transform(x0 + (x + .5) * D, y0 + (y + .5) * D); i = np.abs(z['lat'][:, None] - la).argmin(0); j = np.abs(z['lon'][:, None] - lo).argmin(0)
-    soil = z['soil'][:, tray['soil_group'], i, j] / 100.; k = np.exp(-1 / slow_h) if slow_h else 0; soil = lfilter([1 - k], [1, -k], soil, axis=0) if slow_h else soil
+    soil = z['soil'][:, tray['soil_group'], i, j] / 100.; k = np.exp(-1 / slow_h) if slow_h else 0; q = np.clip(tray['paved_near'] / town, 0, 1) if town else 0; soil = q * soil + (1 - q) * lfilter([1 - k], [1, -k], soil, axis=0) if slow_h else soil
     return dict(rain_mm=float(z['rain'].sum(0)[i, j].mean() / 100), paved_mm=z['paved'][:, i, j] / 100., soil_mm=soil)
 
 
 @piece('pipes.to_brook', needs=['grid', 'paved_mm', 'soil_mm', 'joined_share', 'pipe_mmh', 'standing_m'], gives=['water_in_mm', 'street_pipes'])
-def to_brook(tray, brook_ha=25, soil_under=0.):
+def to_brook(tray, brook_ha=25, soil_under=0., take_standing=False):
     """Joined paving drains to where a brook starts, as fast as the pipes allow. Inside an hour rain is uneven (exponential), so p x exp(-C / p) is above the rate C and stays on the street.
-    When the pipes have room left, they take in water that stands on the paving.
-    soil_under: share of the soil's water that walks through the ground and comes out where the brook starts, not on top of the square it left."""
+    take_standing: when the pipes have room left, they take in water that stands on the paving (left out: rules/squares.md). soil_under: share of the soil's water that walks through the ground and comes out where the brook starts, not on top of the square it left."""
     low, on, flat, _, _ = _squares(tray['grid']); out = T.outfalls(low, on, tray['grid']['dx'], brook_m2=brook_ha * 1e4)[flat]; p, a = tray['paved_mm'], tray['joined_share']; over = np.where(p > 0, p * np.exp(-tray['pipe_mmh'] / np.maximum(p, 1e-6)), 0); w = np.zeros((len(p), on.size)); soil = tray['soil_mm'] * (1 - a); w[:, flat] = over * a + soil * (1 - soil_under)
     for h in range(len(p)): np.add.at(w[h], out, (p[h] - over[h]) * a + soil[h] * soil_under)
-    i = np.nonzero((a > .02) & (out != flat) & (tray['standing_m'].ravel()[flat] == 0))[0]; room = np.maximum(tray['pipe_mmh'][i] - (p - over)[:, i], 0) * a[i] * tray['grid']['dx'] ** 2 / 3.6e6
+    i = np.nonzero((a > .02) & (out != flat) & (tray['standing_m'].ravel()[flat] == 0) & take_standing)[0]; room = np.maximum(tray['pipe_mmh'][i] - (p - over)[:, i], 0) * a[i] * tray['grid']['dx'] ** 2 / 3.6e6
     return dict(water_in_mm=w.reshape(len(p), *on.shape), street_pipes=(np.stack([*np.divmod(flat[i], on.shape[1]), *np.divmod(out[i], on.shape[1])], 1), room))
 
 

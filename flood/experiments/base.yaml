@@ -1,7 +1,7 @@
 # The first whole version. To try something, copy one of the small files beside this one and change one line. Nothing else.
 pieces:
   shape: lidar                    # 2 m ground of the basin
-  openings: {use: culverts_and_beds, city_deeper: 1.75, city_depth_m: 3}   # let water through roads, as culverts do; brooks in towns run in built channels
+  openings: culverts_and_beds     # let water through roads, as culverts do; dig the beds of brooks and rivers
   grid: fine_inside               # 20 m squares that keep the 2 m shape
   surface: paving_and_soil        # what the rain lands on
   drains: town_pipes              # how much street pipes can take
