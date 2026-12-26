@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-26T19:06:37Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-26T19:36:43Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2188,5 +2188,5 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | design_v1e_runs | design_storm | completed | 2852349 | 6 / 0 | 2026-12-26T16:06:10Z | 2026-12-26T17:06:14Z |  |
 | rank_dump_d10_06z | site_readout | failed | 2852711 | 0 / 1 | 2026-12-26T17:06:14Z | 2026-12-26T17:36:22Z | log: logs/rank_dump_d10_06z.txt |
 | design_v1e_collect | collect_scores | completed | 2852840 | 1 / 0 | 2026-12-26T17:36:23Z | 2026-12-26T18:06:31Z |  |
-| design_v1f_runs | design_storm | running | 2852986 | 4 / 0 | 2026-12-26T18:06:32Z |  |  |
-| design_v1f_collect | collect_scores | running | 2852987 | 0 / 0 | 2026-12-26T18:06:32Z |  |  |
+| design_v1f_runs | design_storm | completed | 2852986 | 6 / 0 | 2026-12-26T18:06:32Z | 2026-12-26T19:36:43Z |  |
+| design_v1f_collect | collect_scores | completed | 2852987 | 1 / 0 | 2026-12-26T18:06:32Z | 2026-12-26T19:36:43Z |  |
