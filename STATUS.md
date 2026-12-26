@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-26T22:08:00Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-26T22:38:07Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2192,7 +2192,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | design_v1f_collect | collect_scores | completed | 2852987 | 1 / 0 | 2026-12-26T18:06:32Z | 2026-12-26T19:36:43Z |  |
 | fcd3_forecast_d3_2026122618 | forecast_d3 | completed | 2853822 | 8 / 0 | 2026-12-26T20:06:48Z | 2026-12-26T22:08:00Z |  |
 | fcd3_forecast_d3_2026122618_post0 | forecast_d3 | completed | 2853823 | 1 / 0 | 2026-12-26T20:06:48Z | 2026-12-26T21:37:44Z |  |
-| fcd3_forecast_d3_2026122618_post | forecast_d3 | running | 2853824 | 6 / 0 | 2026-12-26T20:06:48Z |  |  |
+| fcd3_forecast_d3_2026122618_post | forecast_d3 | completed | 2853824 | 7 / 0 | 2026-12-26T20:06:48Z | 2026-12-26T22:38:07Z |  |
 | top3pct_2026122618 | site_readout | completed | 2853825 | 1 / 0 | 2026-12-26T20:06:48Z | 2026-12-26T21:37:44Z |  |
 | design_v1g_runs | design_storm | completed | 2853826 | 6 / 0 | 2026-12-26T20:06:48Z | 2026-12-26T21:07:12Z |  |
 | design_v1g_collect | collect_scores | completed | 2853827 | 1 / 0 | 2026-12-26T20:06:48Z | 2026-12-26T21:07:12Z |  |
