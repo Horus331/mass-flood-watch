@@ -16,7 +16,7 @@ def tile(i, j):
         import subprocess, tempfile, warnings, zipfile, rasterio
         TILES.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=TILES) as d:
-            subprocess.run(['curl', '-sS', '--fail', '--retry', '4', '-m', '300', '-o', f'{d}/z.zip', url], check=True)
+            subprocess.run(['curl', '-sS', '--fail', '--retry', '5', '--retry-all-errors', '-m', '300', '-o', f'{d}/z.zip', url], check=True)
             with zipfile.ZipFile(f'{d}/z.zip') as q, rasterio.MemoryFile(q.read(f'be_{n}.tif')) as m, m.open() as r: A = r.read(1).astype('f4'); nd = r.nodata
             A[(A < -100) | (A > 650)] = np.nan
             if nd is not None: A[A == nd] = np.nan
