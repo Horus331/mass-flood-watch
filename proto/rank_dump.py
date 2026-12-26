@@ -40,6 +40,12 @@ def turing(names):
     W = os.environ.get('LF_WORK') or os.path.expanduser('~/scratch/lisflood')
     sha = subprocess.run(['git', 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
     for name in names:
+        try: one(W, sha, name)
+        except Exception as e: print(name, 'FAILED:', repr(e)[:300])      # one failed run does not stop the next
+
+
+def one(W, sha, name):
+    if True:
         tag = name.split('_', 1)[1]
         if tag == 'd10':
             out = os.path.join(W, D10_RUN, 'out'); pdir = os.path.join(W, D10_RUN, 'proto_rank')
@@ -48,7 +54,7 @@ def turing(names):
                 subprocess.run([sys.executable, os.path.join(HERE, 'prototype.py'), '--run-dir', out, '--out', pdir, '--storm', 'forecast'], env=env, check=True)
         else:
             pdir = (sorted(glob.glob(os.path.join(W, f'fcd3_forecast_d3_{tag}', 'm0', 'proto'))) or [None])[0]
-            if not pdir: print(name, 'no m0 output'); continue
+            if not pdir: print(name, 'no m0 output'); return
         D = dict(name=name, pdir=pdir, commit=sha, rule='peak depth from the rain-onset frame on minus depth at onset (forecast.onset_frame)', **dump(pdir))
         os.makedirs(os.path.join('results', name), exist_ok=True)
         json.dump(D, open(os.path.join('results', name, 'rank_all.json'), 'w'), separators=(',', ':'))
