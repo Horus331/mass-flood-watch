@@ -22,7 +22,7 @@ for folder, unit in (('2015_Mass', 1000), ('2013_2014_Sandy', 100)):
         if not m: continue
         x, y = int(m[2]) * unit, int(m[3]) * unit; y += (4000000 if unit == 1000 else 4600000 if m[1] == 'M' else 4700000); x += 0 if unit == 1000 else 700000; x, y = -(-x // 1500) * 1500, -(-y // 1500) * 1500      # names cut the last digits off; tiles sit on a 1500 m grid
         side = 750 if m[4] else 1500; x += 750 * ('E' in (m[4] or '')); y += 750 * ('N' in (m[4] or '')); lo, la = back(x + side / 2, y + side / 2)
-        if -72.5 < lo < -71.95 and 41.93 < la < 42.85 and (x, y, side) not in seen: seen.add((x, y, side)); OUT.append([x, y, side, k])
+        if -72.5 < lo < -71.95 and 41.93 < la < 42.85 and (folder, x, y, side) not in seen: seen.add((folder, x, y, side)); OUT.append([x, y, side, k])
 from shapely.geometry import box, shape; from shapely.ops import transform, unary_union; from flood import places
 have = {(x, y) for x, y, *_ in json.load(open('flood/data/lidar_tiles.json'))['tiles']}; to = Transformer.from_crs(4326, 6348, always_xy=True).transform; land = unary_union([transform(to, shape(places.place(n)[0]).buffer(0)) for n in places.order(places.names())]).buffer(100); more = []
 for k in names('lidar/2021_LIDAR/be_rasters/'):

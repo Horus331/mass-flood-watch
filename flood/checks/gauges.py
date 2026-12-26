@@ -22,7 +22,7 @@ def main(gauge, storms, experiment='experiments/base.yaml', out=None):
         r = measured(gauge, s, 24 * (places.ROOT / f'flood/data/after/{s}.npz').exists())
         if not np.isfinite(r).all(): print(gauge, s, 'no river data', flush=True); continue
         t = time.time(); m = core.run(conf, s, keep, gauge)['outflow']['m3s']; res[s] = dict(compare(m, r, km2), flow=np.round(m, 2).tolist()); print(gauge, s, {k: v for k, v in res[s].items() if k != 'flow'}, round(time.time() - t), 's', flush=True)
-        if out: Path(out).mkdir(parents=True, exist_ok=True); Path(out, f'{gauge}.json').write_text(json.dumps(res))
+        if out: Path(out).mkdir(parents=True, exist_ok=True); Path(out, f'{gauge}_{storms[0]}.json').write_text(json.dumps(res))
     return res
 
 
