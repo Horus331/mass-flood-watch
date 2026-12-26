@@ -1,12 +1,12 @@
 {
- "made": "2026-12-26T03:19Z",
+ "made": "2026-12-26T03:34Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-26T00:00Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-26T03:19Z",
+ "last_condition": "2026-12-26T03:34Z",
  "reasons": [
   "Flood Warning until 2026-12-26T09:45Z (Bellingham, Blackstone)",
   "Flood Warning until 2026-12-26T06:00Z (Bellingham, Blackstone)",
@@ -15,7 +15,7 @@
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-26T03:19Z",
+   "last": "2026-12-26T03:34Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -77,15 +77,15 @@
    ]
   },
   "radar": {
-   "last": "2026-12-26T03:16Z",
-   "next": "2026-12-26T03:18Z",
+   "last": "2026-12-26T03:30Z",
+   "next": "2026-12-26T03:32Z",
    "product": "MRMS RadarOnly QPE 1 h",
    "max_1h_mm": 0.0
   },
   "hrrr": {
-   "last": "2026-12-26T01:00Z",
-   "next": "2026-12-26T02:50Z",
-   "cycle": "2026-12-26 01Z",
+   "last": "2026-12-26T02:00Z",
+   "next": "2026-12-26T03:50Z",
+   "cycle": "2026-12-26 02Z",
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
@@ -101,8 +101,8 @@
    ]
   },
   "live_feeds": {
-   "last": "2026-12-26T02:23Z",
-   "next": "2026-12-26T03:23Z",
+   "last": "2026-12-26T03:19Z",
+   "next": "2026-12-26T04:19Z",
    "feeds": {
     "rain": "ok",
     "nowcast": "ok",
@@ -114,8 +114,8 @@
    }
   },
   "usgs_gauges": {
-   "last": "2026-12-26T02:24Z",
-   "next": "2026-12-26T03:24Z",
+   "last": "2026-12-26T03:20Z",
+   "next": "2026-12-26T04:20Z",
    "gauges": 37,
    "note": "USGS updates every ~15 min; this site reads them hourly (live feeds)"
   }
