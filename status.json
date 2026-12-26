@@ -79897,11 +79897,11 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:58:48"
+    "elapsed": "01:28:53"
    }
   },
   "dry_cycle_replay1": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2849023",
    "kind": "site_readout",
    "env": {
@@ -79914,9 +79914,17 @@
    },
    "after": [],
    "at": "2026-12-26T07:05:03Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:21"
+   },
+   "finished": "2026-12-26T07:35:08Z"
   }
  },
- "updated": "2026-12-26T07:05:03Z",
+ "updated": "2026-12-26T07:35:09Z",
  "paused": false
 }
