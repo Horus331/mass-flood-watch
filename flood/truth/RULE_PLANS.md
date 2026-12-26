@@ -33,3 +33,5 @@ A short road is short by definition, so a list of long roads is held back here. 
 Maynard alone holds nearly a quarter of the open half. The reading is therefore also shown without Maynard; if the answer changes sign without it, the plain words are "it hangs on one town".
 The test was tried on made-up models only: random numbers read "not shown", and random numbers with a third of the spots planted on top read "adds something". On this list the busiest roads score 5.9 % where chance is 4.7 %, and the longest roads 12.7 %: it does not favour busy roads as the public reports do.
 The dry run also showed the simple map (13 % on all roads, on an earlier division of the towns). No water run was read.
+
+Second reader (15:50Z), 50 rows drawn at random, reading the plans without the first reader's words: 49 say the road floods, 1 only calls it a trouble spot for drainage. No crossing street was contradicted. In about 10 of the 50 the words are loose: a named flood-prone area, or buildings that flood beside the road. Two places may have been mended since.
