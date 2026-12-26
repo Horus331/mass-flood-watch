@@ -6,7 +6,7 @@ on:
     branches: [claude/mfw-rebuild-m4iag0]
     paths: [flood/experiments/flow_go.txt]
 permissions: {contents: write}
-concurrency: {group: rebuild-flow, cancel-in-progress: true}
+concurrency: {group: "rebuild-flow-${{ github.sha }}"}      # a new list does not stop the one that runs
 jobs:
   list:
     runs-on: ubuntu-latest
