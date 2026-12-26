@@ -21,20 +21,22 @@ def paved_runoff(rain, first_mm=1.5, dry_mm_h=.05):
 
 
 @nb.njit(parallel=True, cache=True)
-def _snow(rain, temp, melt, w, s):
+def _snow(rain, temp, phase, melt, w, s):
     H, N = rain.shape
     for i in nb.prange(N):
         pack = 0.
         for h in range(H):
             p, t = rain[h, i], temp[h, i]
-            if t < .5: pack += p; w[h, i] = 0.
-            else: m = min(pack, melt * (t - .5)); pack -= m; w[h, i] = p + m
+            f = phase[h, i]; cold = f == 2 or (f == 0 and t < .5)
+            if cold: pack += p; p = 0.
+            m = min(pack, melt * max(t - .5, 0.)); pack -= m; w[h, i] = p + m
             s[h, i] = pack
 
 
-def snow(rain, temp, melt=.12):
-    """Falls as snow below 0.5 C and melts melt mm per hour and degree above it. -> water reaching the ground, snow store"""
-    w = np.empty_like(rain); s = np.empty_like(rain); _snow(rain, np.asarray(temp, rain.dtype), melt, w, s); return w, s
+def snow(rain, temp, melt=.12, phase=None):
+    """Falls as snow below 0.5 C and melts melt mm per hour and degree above it. phase: 1 rain, 2 snow where a weather model says so (prep/rain_or_snow.py), 0 not known. -> water reaching the ground, snow store"""
+    phase = np.zeros(rain.shape, 'u1') if phase is None else phase
+    w = np.empty_like(rain); s = np.empty_like(rain); _snow(rain, np.asarray(temp, rain.dtype), phase, melt, w, s); return w, s
 
 
 def dry_out(temp, sun):
