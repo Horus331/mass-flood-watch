@@ -80250,7 +80250,7 @@
    ]
   },
   "design_v1e_collect": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2852840",
    "kind": "collect_scores",
    "env": {
@@ -80263,9 +80263,51 @@
    },
    "after": [],
    "at": "2026-12-26T17:36:23Z",
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:08"
+   },
+   "finished": "2026-12-26T18:06:31Z"
+  },
+  "design_v1f_runs": {
+   "status": "submitted",
+   "slurm_id": "2852986",
+   "kind": "design_storm",
+   "env": {
+    "PLAN": "proto/turing/plans/design_v1f.json",
+    "PIN": "271ae2ef6d8517f7fd946d7fda0a1ea90900b686"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-5%3"
+   },
+   "after": [],
+   "at": "2026-12-26T18:06:32Z",
+   "error": null
+  },
+  "design_v1f_collect": {
+   "status": "submitted",
+   "slurm_id": "2852987",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/design_v1f.json",
+    "WAIT_H": "20"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "1-00:00:00"
+   },
+   "after": [],
+   "at": "2026-12-26T18:06:32Z",
    "error": null
   }
  },
- "updated": "2026-12-26T17:36:23Z",
+ "updated": "2026-12-26T18:06:32Z",
  "paused": false
 }
