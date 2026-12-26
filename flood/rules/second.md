@@ -101,3 +101,4 @@ Seen in these runs: part of the "highest flow" is water that falls on the very r
 
 ## The base with dams: rule written 23:34Z, before the run
 experiments/dams_storm.yaml with the last strip of Sturbridge filled: design storm and both building storms, every basin (second_dams). It stays the base unless the mean of the two fair scores on the building storms falls more than 1 point below edges.yaml (33.3 / 25.5). Then the open storms are run with it, and the second version (both models together) gets its one look on the 90 open spots by "How the second version is judged". The list of the department and the towns' open half are not read again for this.
+The open storms start before the building storms are read (23:40Z), to save hours; their scores are not opened unless the base passes.
