@@ -1855,6 +1855,32 @@
         var note = document.createElement('span'); note.className = 'cov-note';
         note.textContent = ' The flood model ran on ' + share + ' % of District 3 for this storm. Roads in the greyed-out part of the district were not modelled, so they are not shown as safe.';
         $('runKind').appendChild(note);
+        // FC_ALLBOXES1 (Mo 24 Dec): name the towns the boxes leave out, and towns that left the boxes since the last cycle (proto/forecast.py town_coverage)
+        var TC = s.town_coverage;
+        if (TC) {
+          var tn = document.createElement('span'); tn.className = 'cov-note'; var bits = [];
+          (TC.left || []).forEach(function (x) { bits.push(x[0] + ': not computed in this cycle; the previous forecast had ' + x[1] + ' likely road' + (x[1] === 1 ? '' : 's') + '.'); });
+          if (TC.outside && TC.outside.length) bits.push('Not computed in this forecast: ' + TC.outside.join(', ') + '.');
+          if (TC.partial && TC.partial.length) bits.push('Partly covered: ' + TC.partial.map(function (x) { return x[0] + ' (' + x[1] + ' %)'; }).join(', ') + '.');
+          tn.textContent = ' ' + bits.join(' '); if (bits.length) $('runKind').appendChild(tn);
+        }
+        // FC_ALLBOXES1: the likely and possible roads of every box are drawn together, not only the open box's; tap one to open its box
+        var others = R.filter(function (r, i) { return cs[i] && feats.some(function (f) { return f.properties.key === r.key && !f.properties.open; }); });
+        Promise.all(others.map(function (r) {
+          return getJson('site/data/' + String(r.viewer).replace(/^(site\/)?data\//, '').replace(/\/?$/, '/') + 'roads.json').then(function (g) {
+            return (g.features || []).filter(function (f) { return f.properties && f.properties.k; }).map(function (f) {
+              return { type: 'Feature', properties: { k: f.properties.k, key: r.key, n: f.properties.n || '', t: f.properties.t || '' }, geometry: f.geometry }; });
+          }).catch(function () { return []; });
+        })).then(function (L) {
+          var fs = [].concat.apply([], L); if (!fs.length || map.getSource('fc-other')) return;
+          map.addSource('fc-other', { type: 'geojson', data: { type: 'FeatureCollection', features: fs } });
+          var col = map.getLayer('agree') ? map.getPaintProperty('agree', 'line-color') : ['case', ['>=', ['get', 'k'], 2], '#D7263D', '#E69F00'];
+          map.addLayer({ id: 'fc-other', type: 'line', source: 'fc-other', layout: { 'line-cap': 'round' },
+            paint: { 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 2, 15, 5], 'line-opacity': 0.9, 'line-color': col || '#D7263D' } }, map.getLayer('hit') ? 'hit' : undefined);
+          map.on('click', 'fc-other', function (e) { var k = e.features[0] && e.features[0].properties.key; if (k) location.search = '?box=' + encodeURIComponent(k) + (params.get('debug') ? '&debug=1' : ''); });
+          map.on('mouseenter', 'fc-other', function () { map.getCanvas().style.cursor = 'pointer'; });
+          map.on('mouseleave', 'fc-other', function () { map.getCanvas().style.cursor = ''; });
+        });
         // open on all the model areas together (not one box), unless a view was asked for in the link or the person already moved the map
         if (!params.get('c') && !params.get('box')) {
           var moved = false, mark = function (e) { if (e.originalEvent) moved = true; };
@@ -3356,6 +3382,7 @@
       map.setPaintProperty('peak', 'line-color', P.peak); map.setPaintProperty('peak', 'line-opacity', P.peakOp);
       map.setPaintProperty('may', 'line-color', P.may);
       if (map.getLayer('agree')) map.setPaintProperty('agree', 'line-color', ['case', ['>=', ['get', 'k'], 2], P.closed, P.amber]);
+      if (map.getLayer('fc-other')) map.setPaintProperty('fc-other', 'line-color', ['case', ['>=', ['get', 'k'], 2], P.closed, P.amber]);
       map.setPaintProperty('risk', 'line-color', ['match', ['get', 'rk'], 'Extreme', css('--rx'), 'High', css('--rh'), 'Medium', css('--rm'), css('--rl')]);
     }
     map.triggerRepaint();

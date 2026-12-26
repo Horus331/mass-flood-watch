@@ -292,6 +292,47 @@ def storm_tail_clause(out, prev):
     except Exception as e:
         log('storm tail clause skipped:', repr(e)[:150]); return '', None
 
+def likely_by_town(st):
+    """{town: likely-closed segments} of a status: its own likely_by_town (full k-of-n, from 26 Dec 2026), else the runs' k-of-n lists
+    (k >= 2; each run's list is cut at 150, so a large town can read a few short), else the single-run by_town counts."""
+    if not st: return {}
+    if st.get('likely_by_town') is not None: return dict(st['likely_by_town'])
+    out = {}
+    for r in st.get('runs') or []:
+        if r.get('k_of_n') is not None:
+            for e in r['k_of_n']:
+                if (e.get('k') or 0) >= 2: out[e['town']] = out.get(e['town'], 0) + 1
+        else:
+            for t_, v in (r.get('by_town') or {}).items(): out[t_] = out.get(t_, 0) + v
+    return out
+
+
+def town_coverage(boxes, prev=None, towns=None, step=0.008):
+    """FC_ALLBOXES1 (display only): which District 3 towns the cycle's flood-model boxes (EPSG:26986 [x0, y0, x1, y1]) cover.
+    -> dict(outside=[towns with no part in a box], partial=[[town, % inside]] for 1-89 %, left=[[town, likely roads in the previous cycle]]
+    for towns now outside every box that had likely roads in the previous status). Share from a ~0.8 km point grid inside each town."""
+    from matplotlib.path import Path
+    from pyproj import Transformer
+    tr = Transformer.from_crs(4326, 26986, always_xy=True); towns = towns or d3_towns(); B = [b['box'] if isinstance(b, dict) else b for b in boxes or []]
+    outside, partial, share = [], [], {}
+    for name, _, rings in towns:
+        allx = np.concatenate([r[:, 0] for r in rings]); ally = np.concatenate([r[:, 1] for r in rings])
+        gx, gy = np.meshgrid(np.arange(allx.min(), allx.max(), step), np.arange(ally.min(), ally.max(), step * 0.74))
+        P = np.c_[gx.ravel(), gy.ravel()]; m = np.zeros(len(P), bool)
+        for r in rings: m ^= Path(r).contains_points(P)
+        P = P[m]
+        if not len(P): P = np.array([[allx.mean(), ally.mean()]])
+        X, Y = tr.transform(P[:, 0], P[:, 1]); X, Y = np.asarray(X), np.asarray(Y)
+        inb = np.zeros(len(X), bool)
+        for b in B: inb |= (X >= b[0]) & (X < b[2]) & (Y >= b[1]) & (Y < b[3])
+        nm = ' '.join(w.capitalize() for w in str(name).split()); sh = float(inb.mean()); share[nm.lower()] = sh
+        if sh == 0: outside.append(nm)
+        elif sh < 0.9: partial.append([nm, int(round(100 * sh))])
+    pl = likely_by_town(prev)
+    left = sorted([[t_, n_] for t_, n_ in pl.items() if n_ > 0 and share.get(str(t_).lower(), 1) == 0], key=lambda x: -x[1])
+    return dict(outside=sorted(outside), partial=sorted(partial), left=left)
+
+
 def cmd_status(a):
     import pandas as pd
     G = json.load(open(a.gate)); runs = []
@@ -330,6 +371,10 @@ def cmd_status(a):
             kk = {e['segment']: e for e in mine}
             for t_ in r.get('top', []): t_['k'] = kk.get(t_['segment'], {}).get('k', 0)
         out['likely_closed'] = K['likely']; out['possible'] = K['possible']; N = K['n_members']; out['ensemble'] = G.get('ensemble')
+        lt = {}
+        for e in segs:
+            if e['k'] >= 2: lt[e['town']] = lt.get(e['town'], 0) + 1
+        out['likely_by_town'] = lt
         if out['state'] == 'run':
             out['headline'] = (f"{K['likely']} road segment{'s' if K['likely'] != 1 else ''} likely closed in the next {G['horizon_h']} h, "
                                f"{K['possible']} more possible") if K['likely'] or K['possible'] else \
@@ -340,6 +385,9 @@ def cmd_status(a):
     if a.extra: out.update(json.load(open(a.extra)))
     try: prev = json.load(open(a.out)) if os.path.exists(a.out) else None
     except Exception: prev = None
+    if out['state'] == 'run' and out.get('boxes'):      # FC_ALLBOXES1: towns the boxes leave out, and towns that left them since the last cycle
+        try: out['town_coverage'] = town_coverage(out['boxes'], prev if prev and prev.get('state') == 'run' else None)
+        except Exception as e: log('town coverage failed:', repr(e)[:150])
     th, ti = storm_tail_clause(out, prev)
     if th: out['headline'] = th; out['storm_tail'] = ti; head = th
     SN = getattr(a, 'sentinel', None) or os.path.join(ROOT, 'docs', 'site', 'data', 'status.json')
@@ -556,6 +604,15 @@ def selftest():
     assert storm_tail_clause(q, dict(issued='2026-12-25T06:00Z', likely_closed=0, possible=0))[0] == '', 'dry before'
     assert storm_tail_clause(dict(q, state='run'), dict(issued='2026-12-25T06:00Z', likely_closed=11))[0] == '', 'run cycles unchanged'
     assert storm_tail_clause(q, None)[0] == ''
+    # FC_ALLBOXES1: a town outside every box that had likely roads in the previous cycle is named with that count
+    import numpy as _np
+    TT = [('LEOMINSTER', None, [_np.array([[-71.80, 42.50], [-71.70, 42.50], [-71.70, 42.56], [-71.80, 42.56]])]),
+          ('WORCESTER', None, [_np.array([[-71.86, 42.23], [-71.76, 42.23], [-71.76, 42.30], [-71.86, 42.30]])])]
+    from pyproj import Transformer as _T
+    x0, y0 = _T.from_crs(4326, 26986, always_xy=True).transform(-71.87, 42.22); x1, y1 = _T.from_crs(4326, 26986, always_xy=True).transform(-71.75, 42.31)
+    tc = town_coverage([[x0, y0, x1, y1]], dict(state='run', likely_by_town={'Leominster': 5, 'Worcester': 9}), towns=TT)
+    assert tc['outside'] == ['Leominster'] and tc['left'] == [['Leominster', 5]] and not tc['partial'], tc
+    assert likely_by_town(dict(runs=[dict(k_of_n=[dict(town='A', k=2), dict(town='A', k=1)])])) == {'A': 1}
     assert storm_tail_clause(q, dict(issued='2026-12-25T12:00Z', storm_tail=i))[0] == h, 'same-cycle re-run keeps it'
     q18 = dict(q, issued='2026-12-25T18:00Z'); p12 = dict(issued='2026-12-25T12:00Z', likely_closed=0, possible=0, storm_tail=i)
     assert storm_tail_clause(q18, p12)[0] == h, '18Z still names the 06Z run (12 h)'

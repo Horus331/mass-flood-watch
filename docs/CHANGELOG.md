@@ -2,6 +2,15 @@
 
 Newest first. Model changes, live-system changes and evaluation results that change what the site says.
 
+## 2026-12-26
+
+- 09:56Z FC_ALLBOXES1 (display only; Mo's yes 24 Dec): the forecast map draws the likely and possible roads of every box together, not
+  only the open box's (tap one to open its box), names the District 3 towns the boxes leave out ("Not computed in this forecast"), the towns
+  only partly covered with their share, and any town that had likely roads in the previous cycle and is now outside every box ("not computed
+  in this cycle; the previous forecast had N likely roads"), so a fall in the headline count does not read as a fall in risk. Checked on the
+  24 Dec 00Z -> 06Z cycles: Worcester 11 and Spencer 10, as specified. The status file now keeps likely_by_town from the full k-of-n.
+  No model output, count or frozen file changes. Preview with ?fc=test_water (a 7 Nov test cycle with two boxes).
+
 ## 2026-12-25
 
 - 21:56Z Live wording and alert display (no probability, count, gate or road class changes), merged from branch storm-tail1. The rain ended
