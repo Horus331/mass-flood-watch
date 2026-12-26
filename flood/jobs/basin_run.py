@@ -7,10 +7,10 @@ from flood import core, places, run, score
 
 
 def keep_points(O):
-    """Saves the water at every road point of a basin, storm after storm, in cm."""
+    """Saves the water at every road point of a basin, storm after storm, in cm, and every brook crossing (contract.yaml)."""
     seen = {}
     def look(p, s, tray):
-        r, d = tray['point_depth_m']; pts = seen.setdefault(p, {}); pts['road'] = r.astype('i4'); pts[s] = np.clip(np.round(d * 100), 0, 255).astype('u1'); np.savez_compressed(O / f'points_{p}.npz', **pts)
+        r, d = tray['point_depth_m']; pts = seen.setdefault(p, {}); pts['road'] = r.astype('i4'); pts[s] = np.clip(np.round(d * 100), 0, 255).astype('u1'); pts[s + '_brooks'] = tray['crossings'].astype('f4'); np.savez_compressed(O / f'points_{p}.npz', **pts)
     return look
 
 

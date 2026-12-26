@@ -56,5 +56,6 @@ def test_basins_run_after_the_ones_above_them():
 
 def test_wet_length_counts_metres_and_puts_the_deeper_road_first_among_equals():
     from flood.pieces import steps as S
-    r = np.array([0, 0, 0, 1, 1, 2, 2]); d = np.array([.2, .3, .1, .5, 0, .2, .0]); v = S.wet_length(dict(point_depth_m=(r, d), road_depth_m={0: .3, 1: .5, 2: .2, 3: 0.}))['road_score']
+    r = np.array([0, 0, 0, 1, 1, 2, 2]); d = np.array([.2, .3, .1, .5, 0, .2, .0]); v = S.wet_length(dict(point_depth_m=(r, d), road_depth_m={0: .3, 1: .5, 2: .2, 3: 0.}, crossings=np.array([[9, 0, 0, 5, 1, .1, 1], [9, 0, 0, 5, 1, .4, 3]])))['road_score']
+    assert int(v.pop(3)) == 60; v[3] = 0      # a brook 40 cm over road 3; the one 10 cm over road 1 does not count
     assert int(v[0]) == 4 and int(v[1]) == int(v[2]) == 2 and v[0] > v[1] > v[2] > v[3] == 0

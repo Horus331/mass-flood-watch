@@ -5,10 +5,11 @@ pieces:
   grid: fine_inside               # 20 m squares that keep the 2 m shape
   surface: paving_and_soil        # what the rain lands on
   drains: town_pipes              # how much street pipes can take
-  runoff: {use: store, slow_h: 6, town: 30}   # rain that does not soak in; soil water comes out over some 6 hours in the woods, at once in towns
+  runoff: {use: store, slow_h: 6, town: 30, under_mmh: 2}   # rain that does not soak in; what the ground can carry comes out over some 6 hours, the rest and all of it in towns at once
   pipes: to_brook                 # what pipes carry off, what stays on the street
   start: flowing                  # rivers already flow when the storm comes
   inflow: none                    # rivers that come in from the basins above
   water: moving                   # water runs downhill, hour by hour
   roads: deepest                  # deepest water on every road
-  rank: wet_length                # roads in order: metres under more than 15 cm
+  crossings: overtop              # a brook that is more than its culvert carries runs over the road
+  rank: wet_length                # roads in order: metres under more than 15 cm, and brooks over the road

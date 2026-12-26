@@ -124,33 +124,88 @@ def from_above(tray, folder='work/outflow'):
     edge = lambda out: on & binary_dilation(np.pad(out, 1, constant_values=True), np.ones((3, 3)))[1:-1, 1:-1]; return dict(inflow=got, closed_edge=edge(~on) & ~edge(~on & ~up))
 
 
-@piece('water.moving', needs=['grid', 'box', 'water_in_mm', 'street_pipes', 'sags', 'inflow', 'closed_edge', 'standing_m', 'river_start'], gives=['level_m', 'outflow'])
+@piece('water.moving', needs=['grid', 'box', 'water_in_mm', 'street_pipes', 'sags', 'inflow', 'closed_edge', 'standing_m', 'river_start'], gives=['level_m', 'flow_m3s', 'outflow'])
 def moving(tray, sag_drain_m3s=.03, fast=3.):
     """Shallow water hour by hour (water.py). Water that reaches the rim of the basin leaves it, except along a closed edge."""
     g = tray['grid']; _, on, _, _, _ = _squares(g); D = g['dx']; rim = on & binary_dilation(~np.pad(on, 1))[1:-1, 1:-1] & ~tray['closed_edge']; mm = 3.6e6 / D ** 2; w = tray['water_in_mm'].astype('f4'); base, early = tray['river_start']; quiet = np.array(base * mm, 'f4'); w += quiet
     for y, x, q in tray['inflow']: n = min(len(q), len(w)); w[:n, y, x] += (np.asarray(q[:n]) * mm).astype('f4'); quiet[y, x] += q[0] * mm
     at, room = tray['street_pipes']; w = np.concatenate([np.repeat(quiet[None], early, 0), w]); room = np.pad(room, ((early, 0), (0, 0))); still = tray['standing_m']
     o = water.run(g, w, len(w), sink=np.where(rim, 1e7, 0).astype('f4'), pipes=np.r_[tray['sags'], at], pipe_m3s=np.c_[np.full((len(w), len(tray['sags'])), sag_drain_m3s), room], fast=fast, start=still if still.any() else None); y, x = np.unravel_index(o['taken'].argmax(), on.shape)
-    return dict(level_m=o['top'], outflow=dict(x=tray['box'][0] + (x + .5) * D, y=tray['box'][1] + (y + .5) * D, m3s=o['out_m3s'][early:]))
+    return dict(level_m=o['top'], flow_m3s=o['flow_m3s'], outflow=dict(x=tray['box'][0] + (x + .5) * D, y=tray['box'][1] + (y + .5) * D, m3s=o['out_m3s'][early:]))
+
+
+def _kept(tray):
+    """Road points inside the basin, the ones that get a depth."""
+    s = tray['grid']['s'][..., 0]; k = tray['grid']['k']; x0, y0 = tray['box'][:2]; _, P = tray['road_points']; r, c = ((P[:, 1] - y0) // 2).astype(int), ((P[:, 0] - x0) // 2).astype(int); ok = (r >= 0) & (c >= 0) & (r < s.shape[0] * k) & (c < s.shape[1] * k); ok[ok] = np.isfinite(tray['ground_m'][r[ok], c[ok]]); return np.nonzero(ok)[0]
 
 
 @piece('roads.deepest', needs=['level_m', 'grid', 'street_m', 'ground_m', 'box', 'road_points'], gives=['road_depth_m', 'point_depth_m'])
 def deepest(tray):
     """The deepest water over each road's own points. The road is where the lidar sees it, with bridges put back; points outside the basin do not count."""
-    Z, Zr = tray['ground_m'], tray['street_m']; low = tray['grid']['s'][..., 0]; k = tray['grid']['k']; x0, y0 = tray['box'][:2]; R, P = tray['road_points']; r, c = ((P[:, 1] - y0) // 2).astype(int), ((P[:, 0] - x0) // 2).astype(int); ok = (r >= 0) & (c >= 0) & (r < low.shape[0] * k) & (c < low.shape[1] * k); ok[ok] = np.isfinite(Z[r[ok], c[ok]]); r, c, R = r[ok], c[ok], R[ok]
+    Zr = tray['street_m']; low = tray['grid']['s'][..., 0]; k = tray['grid']['k']; x0, y0 = tray['box'][:2]; R, P = (v[_kept(tray)] for v in tray['road_points']); r, c = ((P[:, 1] - y0) // 2).astype(int), ((P[:, 0] - x0) // 2).astype(int)
     e = Zr[r, c].astype(float); cut = np.nonzero(np.diff(R, prepend=-1) != 0)[0]
     for a, b in zip(cut, np.append(cut[1:], len(R))): e[a:b] = T.deck(e[a:b])
     d = np.maximum(tray['level_m'][r // k, c // k] - np.maximum(e, low[r // k, c // k]), 0); o = np.full(R.max(initial=0) + 1, np.nan); np.fmax.at(o, R, d); u = np.unique(R); return dict(road_depth_m=dict(zip(u.tolist(), o[u].tolist())), point_depth_m=(R, d))
+
+
+@piece('crossings.free', needs=['grid'], gives=['crossings'])
+def free(tray): return dict(crossings=np.zeros((0, 7)))
+
+
+def opening(r, km2):
+    """Area (m2) and height (m) of the opening at one crossing: as surveyed, or the usual one for the land above it (rules/culverts.md). None: a bridge, too big to matter; so is one on a river of more than 10 km2 that nobody measured."""
+    w, h, n = r['span_m'], r['rise_m'], r['n_barrels'] or 1; bridge = r['shape'] == 'bridge' or r['nbi_id']
+    if w and (h or not bridge): h = h or w; return n * w * h * {'circular': .785, 'elliptical': .785, 'pipe_arch': .85, 'arch_open': .85}.get(r['shape'], 1.), h
+    if bridge or km2 > 10: return None
+    a = .80 * max(km2, .02) ** .49; return a, (a / .785) ** .5
+
+
+def carries(area, height, head):
+    """m3/s through an opening when the water stands `head` m above its bed: an orifice when it is covered, a weir when it is not."""
+    return .6 * area * np.sqrt(2 * 9.81 * (head - height / 2)) if head >= height else min(1.7 * area / height * head ** 1.5, .6 * area * np.sqrt(9.81 * height))
+
+
+@piece('crossings.overtop', needs=['place', 'grid', 'box', 'street_m', 'ground_m', 'flow_m3s', 'road_points', 'road_depth_m', 'point_depth_m'], gives=['crossings', 'road_depth_m', 'point_depth_m'])
+def overtop(tray, reach=25., along=60.):
+    """Where a brook goes under a road, the opening carries what it can with the water up to the road; the rest runs over the road, as over a wide low dam. Sizes: surveys (NAACC, towns), or the usual one for the land above."""
+    from pyproj import Transformer; from scipy.spatial import cKDTree
+    J = json.loads((ROOT / 'docs/network/crossings_d1.json').read_text()); C = [dict(zip(J['columns'], r)) for r in J['rows']]; J2 = json.loads((ROOT / 'docs/network/crossings_all_v2.json').read_text()); more = {q['id']: q for q in (dict(zip(J2['columns'], r)) for r in J2['rows']) if q['span_m']}
+    C = [r if r['span_m'] or r['id'] not in more else more[r['id']] for r in C]; x, y = Transformer.from_crs(4326, T.CRS, always_xy=True).transform([r['lon'] for r in C], [r['lat'] for r in C]); x0, y0, w, h = tray['box']; Z = tray['street_m']; low, on, _, _, _ = _squares(tray['grid']); D = tray['grid']['dx']; Q = tray['flow_m3s']
+    land = np.where(on, D * D, 0.).astype('f8')
+    for a, r, c in _entries(tray['place'], low, D, x0, y0)[0]: land[r, c] += places.km2(a) * 1e6
+    A = T._downhill(np.where(on, low, np.nan).astype('f4'), land)[1].reshape(on.shape) / 1e6; R, P = tray['road_points']; Rw, d = tray['point_depth_m']; d = d.copy(); deep = dict(tray['road_depth_m']); out = []
+    if not len(P): return dict(crossings=np.zeros((0, 7)), road_depth_m=deep, point_depth_m=(Rw, d))
+    ok = np.isin(np.arange(len(R)), _kept(tray)); K = cKDTree(P); row = np.full(len(R), -1); row[ok] = np.arange(ok.sum()); m = int(30 / 2); a_, b_ = np.mgrid[-m:m + 1, -m:m + 1]; ring = a_ ** 2 + b_ ** 2 <= m * m; ang = np.arctan2(a_, b_)
+    for i, (cx, cy) in enumerate(zip(x, y)):
+        if not (x0 + 40 < cx < x0 + w - 40 and y0 + 40 < cy < y0 + h - 40) or not on[int((cy - y0) // D), int((cx - x0) // D)]: continue
+        near = K.query([cx, cy]); j = np.array(K.query_ball_point([cx, cy], along))
+        if near[0] > reach: continue
+        j = np.sort(j[R[j] == R[near[1]]]); r, c = ((P[j, 1] - y0) // 2).astype(int), ((P[j, 0] - x0) // 2).astype(int); in_ = (r >= 0) & (c >= 0) & (r < Z.shape[0]) & (c < Z.shape[1]); j, e = j[in_], T.deck(Z[r[in_], c[in_]].astype(float))
+        if len(j) < 5 or not np.isfinite(e).all(): continue
+        r, c = int((cy - y0) // 2), int((cx - x0) // 2); W = Z[r - m:r + m + 1, c - m:c + m + 1]; good = ring & np.isfinite(W); p = np.unravel_index(np.where(good, W, 9e9).argmin(), W.shape); far = good & (np.abs(np.angle(np.exp(1j * (ang - ang[p])))) > 2 * np.pi / 3) & (a_ ** 2 + b_ ** 2 >= 9)
+        if not far.any(): continue
+        q = np.unravel_index(np.where(far, W, 9e9).argmin(), W.shape); sq = [(int((r - m + v[0]) * 2 // D), int((c - m + v[1]) * 2 // D)) for v in (p, q)]; v = min(sq, key=lambda v: Q[v]); flow = Q[v]      # the smaller of both sides: a side brook that ends in a river beside the road is not the river
+        n = np.s_[max(v[0] - 1, 0):v[0] + 2, max(v[1] - 1, 0):v[1] + 2]; like = (Q[n] >= flow / 2) & (Q[n] <= flow * 2); km2 = max(A[v], A[n][like].max(initial=0))      # the land above the square that carries this flow
+        size = opening(C[i], km2)
+        if size is None: continue
+        crest = e.min(); can = carries(*size, max(crest - max(W[p], W[q]), .3)); over = 0.
+        if flow > can:
+            lo, hi = 0., 5.
+            for _ in range(30): over = (lo + hi) / 2; lo, hi = (over, hi) if 1.6 * 2 * (np.maximum(crest + over - e, 0) ** 1.5).sum() < flow - can else (lo, over)
+            t = row[j] >= 0; d[row[j][t]] = np.maximum(d[row[j][t]], np.maximum(crest + over - e[t], 0)); s = int(R[near[1]]); deep[s] = max(deep.get(s, 0.), over)
+        out.append((i, cx, cy, flow, can, over, R[near[1]]))
+    return dict(crossings=np.array(out).reshape(-1, 7), road_depth_m=deep, point_depth_m=(Rw, d))
 
 
 @piece('rank.depth', needs=['road_depth_m'], gives=['road_score'])
 def depth(tray): return dict(road_score=tray['road_depth_m'])
 
 
-@piece('rank.wet_length', needs=['road_depth_m', 'point_depth_m'], gives=['road_score'])
-def wet_length(tray, over=.15):
-    """Metres of road under more than `over` m of water (a point every 2 m); among equals, the deeper one first. Chosen in rules/squares.md."""
-    r, d = tray['point_depth_m']; n = np.bincount(r[d > over], minlength=max(tray['road_depth_m'], default=-1) + 1) * 2.; return dict(road_score={k: float(n[k]) + min(v, 9.) / 100 for k, v in tray['road_depth_m'].items()})
+@piece('rank.wet_length', needs=['road_depth_m', 'point_depth_m', 'crossings'], gives=['road_score'])
+def wet_length(tray, over=.15, brook_m=60.):
+    """Metres of road under more than `over` m of water (a point every 2 m); among equals, the deeper one first. Chosen in rules/squares.md.
+    brook_m: a road whose brook runs over it by more than `over` counts as this many metres more, because that water is fast and closes the road (rules/culverts.md)."""
+    r, d = tray['point_depth_m']; n = np.bincount(r[d > over], minlength=max(tray['road_depth_m'], default=-1) + 1) * 2.; c = tray['crossings']; n[np.unique(c[c[:, 5] > over, 6]).astype(int)] += brook_m; return dict(road_score={k: float(n[k]) + min(v, 9.) / 100 for k, v in tray['road_depth_m'].items()})
 
 
 @piece('pipes.over_ground', needs=['grid', 'paved_mm', 'soil_mm', 'joined_share'], gives=['water_in_mm', 'street_pipes'])

@@ -1,4 +1,4 @@
 question: What if soil water is slow in towns too?
 base: base
 change:
-  runoff: {use: store, slow_h: 6}
+  runoff: {use: store, slow_h: 6, under_mmh: 2}

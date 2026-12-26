@@ -22,6 +22,8 @@ river_start:    {units: 'm3/s that every square sends to its brook before and du
 inflow:         {units: '[(y, x, m3/s hour by hour)] for each river that comes in'}
 closed_edge:    {units: true where the edge of the basin touches a basin above it, on: [y, x]}
 outflow:        {units: 'where most water leaves (x, y) and all that leaves, m3/s hour by hour'}
+flow_m3s:       {units: 'what the square hands on in its highest hour, m3/s', on: [y, x], range: [0, 100000]}
+crossings:      {units: 'one row per brook crossing: number in the crossing list, x, y, flow and what the opening carries in m3/s, water over the road in m, road'}
 level_m:        {units: highest water level, on: [y, x]}
 road_depth_m:   {units: '{road: deepest water in m}'}
 point_depth_m:  {units: 'road number and water in m, every 2 m along each road'}
