@@ -1,0 +1,11 @@
+== site_readout_2852711.out
+Traceback (most recent call last):
+  File "~/mass-flood-watch/proto/rank_dump.py", line 60, in <module>
+    if sys.argv[1] == 'turing': turing(sys.argv[2:])
+                                ^^^^^^^^^^^^^^^^^^^^
+  File "~/mass-flood-watch/proto/rank_dump.py", line 48, in turing
+    subprocess.run([sys.executable, os.path.join(HERE, 'prototype.py'), '--run-dir', out, '--out', pdir, '--storm', 'forecast'], env=env, check=True)
+  File "~/envs/roadflood/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['~/envs/roadflood/bin/python', '~/mass-flood-watch/proto/prototype.py', '--run-dir', '~/scratch/lisflood/run_dec2026_24_proto_d10_dec2026_24_radar/out', '--out', '~/scratch/lisflood/run_dec2026_24_proto_d10_dec2026_24_radar/proto_rank', '--storm', 'forecast']
+[2026-12-26T17:07:21.883] error: Detected 1 oom_kill event in StepId=2852711.batch. Some of the step tasks have been OOM Killed.

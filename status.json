@@ -80222,7 +80222,7 @@
    "finished": "2026-12-26T17:06:14Z"
   },
   "rank_dump_d10_06z": {
-   "status": "submitted",
+   "status": "failed",
    "slurm_id": "2852711",
    "kind": "site_readout",
    "env": {
@@ -80235,9 +80235,37 @@
    },
    "after": [],
    "at": "2026-12-26T17:06:14Z",
+   "error": null,
+   "slurm": {
+    "state": "FAILED",
+    "tasks": 1,
+    "done": 0,
+    "failed": 1,
+    "elapsed": "00:00:50"
+   },
+   "finished": "2026-12-26T17:36:22Z",
+   "log_checked": true,
+   "why": [
+    "log: logs/rank_dump_d10_06z.txt"
+   ]
+  },
+  "design_v1e_collect": {
+   "status": "submitted",
+   "slurm_id": "2852840",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/design_v1e.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [],
+   "at": "2026-12-26T17:36:23Z",
    "error": null
   }
  },
- "updated": "2026-12-26T17:06:14Z",
+ "updated": "2026-12-26T17:36:23Z",
  "paused": false
 }
