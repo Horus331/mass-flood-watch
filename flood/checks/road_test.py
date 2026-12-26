@@ -2,11 +2,11 @@
 python -m flood.checks.road_test flood/results/whole_open open        (counts looks; on `tuning` it does not)"""
 import json, sys, numpy as np
 from pathlib import Path
-from flood import core, score as F
+from flood import core, places, score as F
 from flood.checks.flow_score import load
 
 KINDS = {'all roads': {}, 'similar traffic': dict(groups=F.traffic_groups()), 'by length': dict(length=F.lengths())}
-FAIR = ('similar traffic', 'by length'); LONGER = ('ev20150531', 'ev20240625', 'ev20250314')
+FAIR = ('similar traffic', 'by length'); NO_LIDAR = ('011000010101', '011000010102'); LONGER = ('ev20150531', 'ev20240625', 'ev20250314')
 
 
 def cars(M):
@@ -21,6 +21,9 @@ def whole(folder):
     """Every part of the list must be there, or a part that failed would count as dry roads without a word."""
     f = core.HERE / 'experiments' / (Path(folder).name + '.json'); n = len(json.loads(f.read_text())['jobs']) if f.exists() else 0; gone = [i for i in range(n) if not Path(folder, f'chain_{i}.npz').exists()]
     if gone: raise SystemExit(f'{folder}: parts {gone} of {n} are missing, nothing is scored')
+    for i, (want, storms) in enumerate(json.loads(f.read_text())['jobs'] if f.exists() else []):      # a basin that failed inside a finished part
+        z = np.load(Path(folder, f'chain_{i}.npz')).files; gone += [f'{p}_{s}' for p in places.order(want) for s in storms if f'{p}_{s}' not in z and p not in NO_LIDAR]
+    if gone: raise SystemExit(f'{folder}: {len(gone)} basin-storms are missing, nothing is scored: {gone[:9]}')
 
 
 def judge(D):

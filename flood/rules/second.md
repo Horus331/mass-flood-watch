@@ -1,6 +1,24 @@
 # The second version: rules written 26 Dec 14:46Z, before any of it is built
 The first version (tag in git: commit 5427796f0) is frozen as experiments/rivers.yaml and stays runnable. What it showed: heights right where they are measured (0.79 m on 64 marks), rivers about right in big storms and too low in small and spring ones, road list ahead of the old model but not beyond luck, and not beyond a list of long roads.
 
+## First of all: what does the water add? Rule written 14:47Z, before any fit
+The busiest roads, with no water at all, score 34.4 on all roads against 24.4 for the new model; length x cars 33.3; among similar traffic length x cars has 21.3 against 17.8. So the first question of the second version is not more water physics. It is: beside two plain facts of a road, how long it is and how many cars use it, does the water tell anything?
+Ranking: every road gets a number s = a1 x log(length) + a2 x log(cars) + b x w. w = -log(place of the road in the water list, as a share of all roads; equal roads share the middle place). The chance that a report falls on a road is exp(s) over the sum of all roads of that storm. a1, a2, b are fitted by the most likely values on the reports of the building storms, with a weak pull to 0 (one unit on each, features in standard units). Nothing else is fitted.
+Three rankings, no more: FACTS (b = 0), FACTS + NEW (w from the first version), FACTS + BOTH (w from the better of the two places, old and new model).
+Read on the building storms crosswise: fitted on Aug 2021 and read on Sep 2023, and the other way round. Measures: the three scores, and the gain in log chance per report over FACTS, which uses every report and not only those near the top 3 %.
+It goes on to the open spots if the gain is above 0 in both directions. The better of the two water rankings by mean gain goes, one only.
+Open spots, one look, fitted on both building storms: the ranking with water against FACTS on the same spots. Water adds something if the range of the gain per report, over storms, is above 0; and on the roads if one of the two fair scores is above FACTS with its range above 0 and the other is not lower. If not, the plain words are: the water has not been shown to help pick roads, and Mo is told so that day.
+Always shown beside it: busiest roads, longest roads, length x cars, old model, chance. Known bias: busy and long roads are reported more, so FACTS partly learns who reports and not what floods; the similar-traffic and by-length scores are there for that.
+The building storms have official reports only, more than half of the open ones are from the public and crash records. So a fit there may not carry over; that is part of the test.
+
+Read crosswise on the building storms, 14:48Z (all / similar traffic / by length, gain per report over FACTS):
+| Ranking | Fitted Aug 2021, read Sep 2023 | Fitted Sep 2023, read Aug 2021 |
+|---|---|---|
+| FACTS | 17.4 / 20.9 / 7.0 | 23.6 / 10.9 / 14.5 |
+| FACTS + NEW | 36.0 / 30.2 / 20.9, +0.11 | 38.2 / 23.6 / 25.5, +0.63 |
+| FACTS + BOTH | 40.7 / 41.9 / 24.4, +0.44 | 36.4 / 27.3 / 23.6, +0.61 |
+Above 0 in both directions for both. FACTS + BOTH has the larger mean gain (0.53 against 0.37) and goes to the open spots, alone. The other task on this project writes a learned ranking of its own with more road facts; this one stays small and asks one question.
+
 ## What may go in, and what decides
 Nothing below is decided on the 90 open spots. Each has its own measurement:
 | Idea | Decided on | Goes in if |
@@ -9,6 +27,7 @@ Nothing below is decided on the 90 open spots. Each has its own measurement:
 | Flood-control dams hold a set release | river gauges below dams, storms not used to set the release | highest flow within half to twice in 70 % of the usable runs there, and the seven gauges change by less than 1 % |
 | New pipe maps | towns hidden from the fit, as in rules/drains.md | the size check still passes, and the building storms are not worse |
 | Winter and spring water | the 10 rivers over 11 years, a rule of its own; not the two ways already tried | a rule of its own |
+| Roads that cross a basin edge are read in every basin they touch | building storms (found by another check on this project: 5.5 % of the roads have a fifth of their length unread, 10 of the 89 open spots touch one) | metres read within 5 % of the road, and the mean of the two fair scores falls by no more than 1 point |
 | Leaves in the woods | the seven gauges with all storms, once more | they stay unless worse than experiments/delay.yaml by more than 5 % on all storms with the new files |
 
 ## How the second version is judged
@@ -21,3 +40,5 @@ The storms of 24 and 28 December 2026 came after everything in the first version
 - Compared with the old model on the same measured rain, both lists of long roads, and chance. Same three scores, same way of reading a report as flood/truth/RULE.md, reports read by two readers before any list is opened.
 - Few reports are expected (one storm of this size gave 1 to 10), so these storms are added to a running total and not judged alone.
 - The task that owns the live forecast keeps its own storm test. This one changes nothing there and only reads its rain and its reports.
+
+Read 14:46Z: both models together on the building storms, with the frozen first version: 39.7 / 38.3 / 28.4, new alone 36.9 / 34.0 / 26.2, old alone 31.2 / 32.6 / 26.2. Mean of the two fair scores 33.4 against 30.1 and 29.4. It goes in. Still no proof: two storms, both used to build.
