@@ -57,3 +57,5 @@ Looked at afterwards on this open half, to learn, not to decide: a spot against 
 
 ## A hole found on the way
 2,210 of the district's 48,350 roads have no water at all: Sturbridge, Southbridge, Brookfield, North and East Brookfield, part of Oakham and Hubbardston. The 2021 lidar stops at 72 degrees west. It was written before as "two basins outside the lidar"; it is more than that. Also, the list of lidar tiles was drawn along the district line, so basins that reach over it to the east were run with part of their land missing. Older MassGIS lidar (2015, 2013-14) covers the west, and the 2021 survey itself covers the east. Both go into the second version.
+
+Tried 17:25Z (look 2, open half): the brooks alone (flow over what the culvert carries) as a list of their own beside length and cars. Towns: 18.3 / 18.3 / 8.7, gain -0.001. Building storms read crosswise: worse than FACTS in both directions (-0.12 and -0.14). Left out: overtopped brooks stay one part of the new model's number, not a list of their own.
