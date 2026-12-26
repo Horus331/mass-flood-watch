@@ -92,3 +92,8 @@ likely or possible counts or the headline.
 Checks, fixed now: (a) 26 Dec 00Z replay gives 0 likely and 0 possible; (b) 25 Dec 18Z replay gives 0 likely; (c) every District cycle issued
 before the 24-25 Dec rain (from 23 Dec 12Z to 24 Dec 06Z) keeps the same likely and possible lists, segment for segment. Pass needs all three.
 Nothing in the frozen 24 Dec or 28 Dec files changes; the replays write to docs/proto/forecast/dry_cycle/ only. The switch waits for this.
+Amendment 3, note (26 Dec 06:51Z, before any replay output exists): rule (i) is measured as the sum, over the hours ending after the issue
+time, of the member's District hourly maximum rain (rainstats.npz hourly_max), an upper bound on any town's total after the issue, so the rule
+leaves a closure in when in doubt; where that file is gone from scratch, the member's District hourly mean is used and the basis is printed.
+Code: proto/forecast_kofn.py (ensemble --issue, off unless given; the GitHub box forecast never passes it), replays proto/dry_cycle.py
+(site_readout SCRIPT=dry_cycle). The live District shadow keeps its present k-of-n until checks (a)-(c) pass.
