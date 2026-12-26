@@ -1,0 +1,23 @@
+name: rebuild-paving
+# Paving beyond the old map edge, for the new model (flood/). Runs only when this file changes on the rebuild branch. Same source and script as data/imp/ccap2016_h2_20m.npz.
+on:
+  push:
+    branches: [claude/mfw-rebuild-m4iag0]
+    paths: [.github/workflows/rebuild_paving.yml]
+permissions: {contents: write}
+jobs:
+  paving:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "proto/ccap_imp.py\nflood/data", sparse-checkout-cone-mode: false, fetch-depth: 1}
+      - run: pip install -q requests numpy pillow
+      - run: |
+          python -u proto/ccap_imp.py --out flood/data/paving_east.npz --box 216000,844000,232000,956000
+          python -u proto/ccap_imp.py --out flood/data/paving_east.npz --retry
+          python -u proto/ccap_imp.py --out flood/data/paving_north.npz --box 128000,948000,216000,956000
+          python -u proto/ccap_imp.py --out flood/data/paving_north.npz --retry
+      - run: |
+          git config user.name mfw-bot && git config user.email mfw-bot@users.noreply.github.com
+          git add flood/data && git commit -m "Paving beyond the old map edge" && git pull --rebase && git push
