@@ -8,9 +8,12 @@ import os, sys, json, datetime as dt, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import live_feeds as LF
 
-T0, T1 = dt.datetime(2026, 12, 14, 0), dt.datetime(2026, 12, 17, 6)
-W0, W1 = dt.datetime(2026, 12, 14, 12), dt.datetime(2026, 12, 16, 6)
-OUT = os.path.join(HERE, '..', 'docs', 'proto', 'prospective', 'dec2026', 'radar_hourly.json')
+# RADAR_T0/T1/W0/W1 (YYYYmmddHH) and RADAR_OUT (path under the repo) reuse this for later storms (24 Dec: rule 3 of
+# docs/proto/prospective/dec2026_24/PREREG.md); unset = the 14-15 Dec test as committed.
+_h = lambda k, d: dt.datetime.strptime(os.environ[k], '%Y%m%d%H') if os.environ.get(k) else d
+T0, T1 = _h('RADAR_T0', dt.datetime(2026, 12, 14, 0)), _h('RADAR_T1', dt.datetime(2026, 12, 17, 6))
+W0, W1 = _h('RADAR_W0', dt.datetime(2026, 12, 14, 12)), _h('RADAR_W1', dt.datetime(2026, 12, 16, 6))
+OUT = os.path.join(HERE, '..', os.environ['RADAR_OUT']) if os.environ.get('RADAR_OUT') else os.path.join(HERE, '..', 'docs', 'proto', 'prospective', 'dec2026', 'radar_hourly.json')
 CACHE = os.environ.get('RADAR_CACHE', '/tmp/radar')
 
 
@@ -53,7 +56,7 @@ def main():
         if hours[k] - dt.timedelta(hours=24) < W0: continue
         tot = S[k - 23:k + 1].sum(0).ravel()[U]
         if tot.max() > best[0]: best = (float(tot.max()), LF.iso(hours[k]), None)
-    storm_tot = S[[i for i, h in enumerate(hours) if W0 < h <= dt.datetime(2026, 12, 17, 0)]].sum(0).ravel()
+    storm_tot = S[[i for i, h in enumerate(hours) if W0 < h <= _h('RADAR_TOT_END', dt.datetime(2026, 12, 17, 0))]].sum(0).ravel()
     tw_tot = {n: round(float(storm_tot[idx_].max()), 1) for n, idx_ in T}
     out = dict(made=LF.iso(LF.utcnow()), product='MRMS RadarOnly_QPE_01H_00.00 (hour ending)', box=[LF.LAT, LF.LON],
                first_over_2mm=over2[0] if over2 else None, last_over_2mm=over2[-1] if over2 else None,

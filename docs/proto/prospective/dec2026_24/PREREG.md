@@ -854,3 +854,13 @@ Operations note 75 (26 Dec 00:48Z; before D10 output exists and before any flood
 - Gauges at 23:37Z (repo feed): Northbridge 8.43 ft, falling from its 8.88 ft peak at 12:30Z (action 8, minor 9); Blackstone at Millbury
   5.01 ft, falling; Blackstone at Uxbridge (Rt 122) 15.44 ft and Woonsocket 9.14 ft, both still rising; Assabet at Maynard 4.28 ft,
   rising, NWS forecast 5.0 ft (minor) at 27 Dec 00Z. So the lower Blackstone and the Assabet have not peaked; D12 there waits.
+
+Operations note 76 (26 Dec 04:53Z; radar only, before any flood report is read and before D10; no rule or list change):
+- Rule 3 read from the archived hourly MRMS RadarOnly QPE (radar_hourly.json in this folder, built with proto/prospective_dec2026_radar.py,
+  now set by environment for this storm; the 14-15 Dec default is unchanged). First hour over 2 mm anywhere in District 3: ending 24 Dec 08Z.
+  Last hour over 2 mm: ending 25 Dec 15Z (2.7 mm, Pepperell; 16Z 0.8 mm; 0.3 mm or less after). So the rule-3 storm end is 26 Dec 03:00Z,
+  earlier than the "about 04:30Z" of Op note 72's era, which came from the live 2-minute radar (2.6 mm in the hour to 16:34Z); rule 3 is the
+  archived hourly product as written. Missing hours inside 24 Dec 06Z - 26 Dec 03Z: none (26 Dec 05Z and 06Z not posted yet, outside it).
+- Radar storm total (hours ending 24 Dec 07Z - 26 Dec 06Z, town mask): District mean 65.9 mm, pixel max 145.6 mm; largest 24 h at a pixel
+  141.0 mm, ending 25 Dec 12Z. Town maxima: Bellingham 133.3, Milford 116.4, Douglas 111.0, Hopkinton 107.3, Upton 102.5, Sutton 102.0 mm.
+- Label read 1 is therefore due from 31 Dec 03Z (storm end + 5 days, rule of the reading plan). D10 (radar-rain solve) may start now.
