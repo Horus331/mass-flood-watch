@@ -143,6 +143,7 @@ Waiting, in order:
 - FLAT_RIVER1 (26 Dec, OWNED BY THE REBUILD TASK, not started here): judge_gauges.py skips runs where the river stayed flat but the model rose (21 of 71 runs flat).
 - SOIL_DELAY1 (26 Dec, OWNED BY THE REBUILD TASK, not started here): set the channel delay from the engine's own outflow before choosing a soil delay.
 - PIPE_OUT1 (26 Dec, OWNED BY THE REBUILD TASK, not started here): pipe outfalls into brooks too small to carry them depress the Blackstone at Millbury Aug 2021 peak; moving outfalls from 25 ha to 400 ha drainage raised it 35.6 to 44.2 (measured 65). One gauge, one storm, probe only; 3% not run.
+- EDGE_ROADS1 (26 Dec, OWNED BY THE REBUILD TASK, not started here): roads crossing a basin edge are read only in the basin of their middle point; 5.5 % of test roads have 20 % or more unread; 10 of 89 open spots touch one.
 - DAM_HOLD1 (26 Dec, OWNED BY THE REBUILD TASK, not started here).
 - WEBGL_MSG2 (26 Dec, low): pages with a replay (?fc=, Leominster) still say 'The storm data did not load' where the map cannot draw; the catch is in start() (viewer-next.js ~2100).
 - HEADLINE_EXPIRE1 BUILT 26 Dec (nws_clause_until; page drops the clause after it). Live case was (26 Dec 10:50Z): forecast_status.json still says an NWS Flood Warning 'is in force Fri 9 PM to Sat 4 AM' after it ended; the headline is fixed at publish time.
