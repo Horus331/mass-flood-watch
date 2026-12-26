@@ -1,0 +1,18 @@
+name: rebuild-usgs-early
+# River flow of 2007 to 2013 at ten rivers, for the soil piece of the new model (flood/). Runs only when its script changes on the rebuild branch.
+on:
+  push:
+    branches: [claude/mfw-rebuild-m4iag0]
+    paths: [.github/workflows/rebuild_usgs_early.yml, flood/jobs/usgs_early.py]
+permissions: {contents: write}
+jobs:
+  flow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: flood, fetch-depth: 1}
+      - run: pip install -q numpy && python flood/jobs/usgs_early.py 01094400,01094500,01095220,01095434,01097000,01097480,01109730,01163200,01174500,01175670
+      - run: |
+          git config user.name mfw-bot && git config user.email mfw-bot@users.noreply.github.com
+          git add flood/data && git commit -m "River flow of 2007 to 2013" && git pull --rebase && git push
