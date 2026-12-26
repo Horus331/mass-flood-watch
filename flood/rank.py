@@ -25,9 +25,14 @@ def chances(w, A, X):
     v = A @ w; at = {r: i for i, r in enumerate(X['roads'])}; return np.array([logsumexp(v[[at[r] for r in x['roads'] if r in at]]) for x in X['sites']]) - logsumexp(v)
 
 
+def slope(w, A, X):
+    """how the summed log chance changes with each weight: mean feature on the reported roads minus mean feature on all roads"""
+    v = A @ w; at = {r: i for i, r in enumerate(X['roads'])}; m = lambda i: np.exp(v[i] - logsumexp(v[i])) @ A[i]; all_ = m(slice(None)); return sum(m([at[r] for r in x['roads'] if r in at]) - all_ for x in X['sites'])
+
+
 def fit(t, A, pull=1.):
-    sd = np.concatenate(list(A.values())).std(0); f = lambda u: -sum(chances(u / sd, A[s], X).sum() for s, X in t['storms'].items()) + pull * (u ** 2).sum() / 2
-    return minimize(f, np.zeros(len(sd)), method='BFGS').x / sd
+    sd = np.concatenate(list(A.values())).std(0); S = t['storms'].items(); f = lambda u: -sum(chances(u / sd, A[s], X).sum() for s, X in S) + pull * (u ** 2).sum() / 2
+    return minimize(f, np.zeros(len(sd)), jac=lambda u: -sum(slope(u / sd, A[s], X) for s, X in S) / sd + pull * u, method='BFGS').x / sd
 
 
 def ranked(w, A, t): return {s: dict(zip(X['roads'], (A[s] @ w).tolist())) for s, X in t['storms'].items()}

@@ -25,3 +25,7 @@ Beside it, not deciding: FACTS + MAP (the simple map: no rain, no moving water).
 - Towns look at flood maps when they write plans, so a map of river land has a head start here.
 - Roads with no name in our road file (26 %) cannot be placed.
 - "Floods often" is not the same question as "floods in this storm". It tells whether the model knows WHERE. WHEN is for the dated storms.
+
+## After placing, before any model was read (15:45Z)
+567 rows, 507 kept, 99 not found by name, 225 spots in 55 towns (open half 119 in 27 towns, sealed half 106 in 28), 76 of them at a crossing street, 149 a whole short road. 113 long roads are kept apart.
+A short road is short by definition, so a list of long roads is held back here. The weights for length are fitted on these spots, which takes care of it in the question; the crossing spots, which have no limit on length, are also shown alone.
