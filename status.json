@@ -80274,7 +80274,7 @@
    "finished": "2026-12-26T18:06:31Z"
   },
   "design_v1f_runs": {
-   "status": "submitted",
+   "status": "running",
    "slurm_id": "2852986",
    "kind": "design_storm",
    "env": {
@@ -80289,10 +80289,17 @@
    },
    "after": [],
    "at": "2026-12-26T18:06:32Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 5,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:29:39"
+   }
   },
   "design_v1f_collect": {
-   "status": "submitted",
+   "status": "running",
    "slurm_id": "2852987",
    "kind": "collect_scores",
    "env": {
@@ -80305,9 +80312,16 @@
    },
    "after": [],
    "at": "2026-12-26T18:06:32Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:29:39"
+   }
   }
  },
- "updated": "2026-12-26T18:06:32Z",
+ "updated": "2026-12-26T18:36:22Z",
  "paused": false
 }
