@@ -1,0 +1,89 @@
+{
+ "id": "design_v1g",
+ "about": "DESIGN_EAST1 join check: one column of 10-year tiles centred on the old/new join (x 196-216 km), same settings, compared with both sides on roads more than 500 m from any tile edge (DESIGN1.md, 26 Dec correction)",
+ "results_root": "design_v1g",
+ "dest": "docs/proto/design/design_v1g",
+ "common": {
+  "RES": "20",
+  "LF_PARITY": "1",
+  "LF_LOSS": "cn",
+  "LF_CN_SCALE": "0.88",
+  "LF_INFIL_MMH": "2",
+  "LF_CN_AMC": "II",
+  "LF_QOUT": "1",
+  "LF_VOUT": "1",
+  "LF_NOTCH_FIX": "1",
+  "LF_CHAN_ENFORCE": "1",
+  "LF_PHASE": "0",
+  "PROTO_RES_CONSISTENT": "1",
+  "PROTO_RC_START_H": "rain"
+ },
+ "tasks": [
+  {
+   "name": "des1g_10yr_196_856",
+   "storm": "design10yr24h",
+   "arm": "design",
+   "role": "Atlas 14 10-yr 24-h, tile 196000,856000 (join column, DESIGN_EAST1)",
+   "env": {
+    "BOX": "196000,856000,216000,876000",
+    "HOURS": "36",
+    "STORM": "design10yr24h"
+   }
+  },
+  {
+   "name": "des1g_10yr_196_872",
+   "storm": "design10yr24h",
+   "arm": "design",
+   "role": "Atlas 14 10-yr 24-h, tile 196000,872000 (join column, DESIGN_EAST1)",
+   "env": {
+    "BOX": "196000,872000,216000,892000",
+    "HOURS": "36",
+    "STORM": "design10yr24h"
+   }
+  },
+  {
+   "name": "des1g_10yr_196_888",
+   "storm": "design10yr24h",
+   "arm": "design",
+   "role": "Atlas 14 10-yr 24-h, tile 196000,888000 (join column, DESIGN_EAST1)",
+   "env": {
+    "BOX": "196000,888000,216000,908000",
+    "HOURS": "36",
+    "STORM": "design10yr24h"
+   }
+  },
+  {
+   "name": "des1g_10yr_196_904",
+   "storm": "design10yr24h",
+   "arm": "design",
+   "role": "Atlas 14 10-yr 24-h, tile 196000,904000 (join column, DESIGN_EAST1)",
+   "env": {
+    "BOX": "196000,904000,216000,924000",
+    "HOURS": "36",
+    "STORM": "design10yr24h"
+   }
+  },
+  {
+   "name": "des1g_10yr_196_920",
+   "storm": "design10yr24h",
+   "arm": "design",
+   "role": "Atlas 14 10-yr 24-h, tile 196000,920000 (join column, DESIGN_EAST1)",
+   "env": {
+    "BOX": "196000,920000,216000,940000",
+    "HOURS": "36",
+    "STORM": "design10yr24h"
+   }
+  },
+  {
+   "name": "des1g_10yr_196_926",
+   "storm": "design10yr24h",
+   "arm": "design",
+   "role": "Atlas 14 10-yr 24-h, tile 196000,926000 (join column, DESIGN_EAST1)",
+   "env": {
+    "BOX": "196000,926000,216000,946000",
+    "HOURS": "36",
+    "STORM": "design10yr24h"
+   }
+  }
+ ]
+}

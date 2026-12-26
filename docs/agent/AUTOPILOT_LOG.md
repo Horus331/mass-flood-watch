@@ -658,3 +658,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 
 - 17:13Z 26 Dec: LEARN1 key built (65 sites, 13 official) with two blind readers; EAST_BOX1 built and replayed, GitHub test running; D10_RANK1 queued; uncomputed-roads rule in the Dec 24/28 PREREGs; DISTRICT_EAST1 corrected to 11.4 %.
 - 18:55Z 26 Dec: 18:55Z hand-off logged. EAST_BOX1 passed checks (a)-(d); going live held for Mo (auto mode stopped the live push in an unattended turn). EDGE_STRIP1 backlogged.
+- 19:58Z 26 Dec: 20:05Z hand-off logged. design_v1f identical to v1e: pin not the cause (my 18:55Z explanation wrong); edge effect; join column design_v1g queued. 28 Dec outlook 39.7 mm mean, Natick 47.8, 49 towns (Op note 7). EAST_BOX1 still waits for Mo.

@@ -250,3 +250,12 @@ either run fall on the same side of the red line (93.5 %, mark 95 %). Checks (b)
 while the tiles behind roads_10yr.csv (design_v1b) ran on 271ae2ef, so the two runs are different model versions. Nothing from design_v1e is
 used. Re-run design_v1f: same 6 tiles, same settings, on 271ae2ef, judged by the same checks (a)-(c), unchanged. proto/design_east.py writes
 roads_10yr_east.csv, computed_10yr.csv and DESIGN_EAST1.json only from a set that passes.
+
+DESIGN_EAST1 correction (26 Dec 19:58Z): design_v1f (the same 6 tiles on 271ae2ef) came back byte for byte the same as design_v1e, so the pin was
+not the cause I wrote above; that explanation was wrong. Check (a) fails again as written: 243 of 260 (93.5 %). The disagreement sits at the
+tile edges: x 204.0-204.5 km (the east tile's edge) 64 of 69 (92.8 %), x 204.5-205.5 km (at least 500 m from both edges) 113 of 117 (96.6 %),
+x 205.5-206.0 km (the old tile's edge) 66 of 74 (89.2 %); red roads 20 old vs 9 east, most of the gap at the edges. This is the same fault as
+EDGE_STRIP1 (box edges read too little water), now seen on a second storm. Nothing from the east tiles is used yet. Amendment, made AFTER
+seeing these numbers: the 96.6 % on 117 roads away from both edges makes the east tiles usable with a caveat, not passed. The clean test is a
+join column centred on the join (design_v1g, x 196-216 km, same settings), compared with both sides on roads more than 500 m from any tile
+edge, bar 95 %; queued.

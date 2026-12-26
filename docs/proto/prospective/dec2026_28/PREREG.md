@@ -74,3 +74,8 @@ miss, and (ii) only reports on computed roads, with the same reports and roads f
 the uncomputed roads are the 5,522 east of x = 206 km; for rule 3 (box arms) a report outside every box is already outside the scored set, and
 the count of located reports outside the boxes is stated beside it. If the public box limit changes before the issue cycle (EAST_BOX1), it is
 logged here first.
+
+Operations note 7 (26 Dec 19:58Z; before any rain; descriptive): the outlook issued 19:07Z is lower: District mean 39.7 mm on Mon 28 Dec (50.4 at
+14:19Z), wettest town Natick 47.8 mm, 49 towns over the gate (73 before); NWS Flood Watch unchanged, 28 Dec 12Z to 29 Dec 12Z. Natick is one of
+the four towns east of the box limit; the public box limit is unchanged (EAST_BOX1 passed its checks but is not live), so a report in Natick,
+Wayland, Millis or Sherborn falls outside every box unless EAST_BOX1 is logged here before the issue cycle.
