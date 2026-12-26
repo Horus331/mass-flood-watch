@@ -235,3 +235,11 @@ Merge: each segment from one fixed home tile for every return period (13016 segm
 | 24 | Ash Street | Clinton | 1.00 | 2.49 |
 | 25 | Rogerson Crossing | Uxbridge | 1.00 | 2.48 |
 
+
+## Note (26 Dec 15:56Z 2026): the eastern edge is not in these lists
+The design_v1 tiles stop at x = 206 km (EPSG:26986), so 5,606 of 48,350 District 3 road segments (12 %) were never computed (autopilot count,
+26 Dec): Natick 1,277, Framingham 955, Franklin 840, Wayland 613, Sudbury 410, Westford 402, Millis 341, Medway 318, Sherborn 239,
+Holliston 183, Ashland 28. A road missing from roads_<T>yr.csv in those towns is "not computed", never "dry". DESIGN_EAST1 runs the missing
+column (x 204-224 km, 6 tiles, 10-year only, design_v1 settings, plan design_v1e); its rows go in a new file with their home tile, no existing
+row changes. Checks fixed before use: (a) in the 2 km overlap with the old tiles, roads wet in either run fall on the same side of the red line
+in at least 95 %; (b) roads_10yr.csv is unchanged; (c) every District road is marked computed or not computed.

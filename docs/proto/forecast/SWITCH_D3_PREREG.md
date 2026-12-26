@@ -145,3 +145,9 @@ road. Go/no-go for the switch: 27 Dec 18Z; otherwise FC_ALLBOXES1 ships for Mond
   before the 28 Dec storm as written, whatever checks 1-2, 4-6 and 8 show. The District run stays a shadow for 28 Dec, with the dry-cycle
   rule wired into it, and FC_ALLBOXES1 ships for Monday as "If the switch cannot be ready before 28 Dec" says. Check 7 (alert volume) will
   carry the D10 counts (Op note 78: 10 roads on radar rain against 299-697 likely) when the switch is reported to Mo.
+
+## Note (26 Dec 15:56Z): the District run is not the whole District
+Its box (128-206 km by 856-946 km, EPSG:26986) stops at x = 206 km, so Natick, Wayland, Millis and Sherborn (wholly) and parts of Framingham,
+Franklin, Holliston, Medway, Sudbury, Westford and Ashland are not computed (45,099 of about 48,350 District segments). Check 6 ("towns
+outside nothing, all of District 3 is computed, need no 'not computed' label") does not hold as written: either the box is widened
+(DISTRICT_EAST1, after the 28 Dec test, whose frozen lists use the present box) or those towns are labelled "not computed" on the District map.
