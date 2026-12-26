@@ -2,6 +2,27 @@
 
 Newest first. Model changes, live-system changes and evaluation results that change what the site says.
 
+## 2026-12-26
+
+- 11:52Z FC_ALLBOXES1 display fix: the other boxes' roads now hide and return with the open box's own (slider outside the flood window,
+  and the forecast-agreement tick box). The open box's agreement layer also comes back when the slider returns to the flood window; before,
+  it stayed hidden once the slider had left it. ui_check probes the slider in, out and back in, and records the page version it loaded.
+- 10:57Z HEADLINE_EXPIRE1 (display only): the status keeps the end time of the NWS alert named in the headline (nws_clause_until), and the
+  page drops that clause once the alert has ended (live case: "an NWS Flood Warning is in force Fri 9 PM to Sat 4 AM" still showed on
+  Saturday morning). Takes effect from the next forecast run.
+- 10:52Z FC_ALLBOXES1 fixes (autopilot review, checked): the "not computed now" note counts every likely road of the previous cycle that
+  lies in no current box, per road, so partly covered towns count too (24 Dec 12Z -> 18Z: Worcester 63, Grafton 14, Charlton 9 ... 141 roads
+  from the cut list; 359 over the 7 storm cycle changes, the autopilot's own count from the same lists). The status now keeps an uncut list
+  of likely roads (KOFN_CAP1, likely only), so later cycles count all of them. A re-publish of the same cycle keeps the note. The note is one
+  line ("Likely closed in the previous forecast, not computed now: ..."); the long town lists sit behind a tap. tools/ui_check.py opens the
+  two-box test cycle on desktop and iPhone 13 and fails if the other box's roads or the town note are missing.
+- 09:56Z FC_ALLBOXES1 (display only; Mo's yes 24 Dec): the forecast map draws the likely and possible roads of every box together, not
+  only the open box's (tap one to open its box), names the District 3 towns the boxes leave out ("Not computed in this forecast"), the towns
+  only partly covered with their share, and any town that had likely roads in the previous cycle and is now outside every box ("not computed
+  in this cycle; the previous forecast had N likely roads"), so a fall in the headline count does not read as a fall in risk. Checked on the
+  24 Dec 00Z -> 06Z cycles: Worcester 11 and Spencer 10, as specified. The status file now keeps likely_by_town from the full k-of-n.
+  No model output, count or frozen file changes. Preview with ?fc=test_water (a 7 Nov test cycle with two boxes).
+
 ## 2026-12-25
 
 - 21:56Z Live wording and alert display (no probability, count, gate or road class changes), merged from branch storm-tail1. The rain ended

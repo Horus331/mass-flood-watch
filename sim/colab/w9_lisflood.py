@@ -53,6 +53,9 @@ STORMS = {'sep2023': dict(t0='2023-09-11T16:00Z', hours=36, frame_min=30, title=
           'aug2023': dict(t0='2023-08-08T07:00Z', hours=18, frame_min=30, title='Aug 8, 2023 flash floods, MetroWest'),
           'aug2023b': dict(t0='2023-08-18T05:00Z', hours=18, frame_min=30, title='Aug 18, 2023 flash floods, Millbury-Grafton'),
           'aug2026': dict(t0='2026-08-03T04:00Z', hours=18, frame_min=30, title='Aug 3, 2026 flash floods, Leominster-Fitchburg'),
+          # 24 Dec 2026 forward test, check D10 (docs/proto/prospective/dec2026_24/PREREG.md Op notes 44, 60, 76): MRMS Pass2 from 12 h before the
+          # 24 Dec 06Z issue cycle (= the District run's 12 h start-up) to its 48 h end, 26 Dec 06Z; rule-3 storm end 26 Dec 03Z
+          'dec2026_24': dict(t0='2026-12-23T18:00Z', hours=60, frame_min=30, title='Dec 24-25, 2026 storm, District 3 (radar rain, D10)'),
           # live forecast (LF_RAIN=hrrr): t0 and hours come from the HRRR cycle (proto/forecast.py, .github/workflows/forecast.yml)
           'forecast': dict(t0='2026-01-01T00:00Z', hours=54, frame_min=30, title='Forecast')}
 ZENODO_RECORDS = ['13121102', '4073010']        # LISFLOOD-FP v8.2 (DOI 10.5281/zenodo.13121102); 4073010 = concept record (latest)

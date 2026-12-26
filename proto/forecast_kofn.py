@@ -43,9 +43,25 @@ def _ts(s):
     return t.tz_convert('UTC').tz_localize(None) if t.tzinfo is not None else t
 
 
-def closures(pdir):
+DRY_MM = 2.0     # DRY_CYCLE1 (SWITCH_D3_PREREG.md Amendments 2-3): a member's closure counts only with >= 2 mm after the issue time
+
+
+def member_rain_after(pdir, S, issue):
+    """(mm, basis): sum over the hours ending after `issue` of the member's District hourly maximum (rainstats.npz hourly_max, found through
+    <pdir>/../OUTDIR), an upper bound on any town's total after the issue time; basis 'hourly_max', else 'hourly_mean' from summary.json."""
+    t0 = _ts(S['storm_start']); off = (issue - t0).total_seconds() / 3600.0; k0 = max(0, int(np.ceil(off - 1e-6)))
+    try:
+        od = open(os.path.join(os.path.dirname(os.path.abspath(pdir)), 'OUTDIR')).read().strip()
+        hm = np.load(os.path.join(od, 'rainstats.npz'))['hourly_max']; return float(np.sum(hm[k0:])), 'hourly_max', off
+    except Exception:
+        return float(np.sum((S.get('rain_hourly_mean_mm') or [])[k0:])), 'hourly_mean', off
+
+
+def closures(pdir, issue=None):
     """Segments at P >= 0.5 in one prototype run (segments.geojson), minus water already standing at the start and segments where the storm adds
-    under 30 cm (P1 rise rule), as forecast.run_summary."""
+    under 30 cm (P1 rise rule), as forecast.run_summary.
+    issue (DRY_CYCLE1, opt-in): the cycle's issue time; each closure gets left_over=True when the member has under DRY_MM of rain after it
+    (member_rain_after) or the segment first reaches 30 cm before it."""
     from pyproj import Transformer
     S = json.load(open(os.path.join(pdir, 'summary.json'))); g = json.load(open(os.path.join(pdir, 'segments.geojson')))
     from forecast import onset_frame, rises
@@ -54,6 +70,8 @@ def closures(pdir):
         nd = max((len(f['properties'].get('d') or []) for f in g['features']), default=0)
         fh = len(rain) / (nd - 1) if rain and nd > 1 else 0.5
     i0 = onset_frame(rain, fh, S.get('frame_hours'))
+    FHs = S.get('frame_hours') or []
+    if issue is not None: after_mm, basis, off = member_rain_after(pdir, S, _ts(issue))
     tr = Transformer.from_crs(4326, 26986, always_xy=True); out = []
     for f in g['features']:
         q = f['properties']
@@ -64,7 +82,24 @@ def closures(pdir):
         c = np.array(_coords(f['geometry']), float)
         if not len(c): continue
         x, y = tr.transform(float(c[:, 0].mean()), float(c[:, 1].mean()))
-        out.append(dict(segment=int(q['segment']), p=round(float(q['p_close']), 2), x=round(x), y=round(y), road=q.get('road') or '', town=q.get('town') or ''))
+        e = dict(segment=int(q['segment']), p=round(float(q['p_close']), 2), x=round(x), y=round(y), road=q.get('road') or '', town=q.get('town') or '')
+        if issue is not None:
+            k30 = next((k for k, v in enumerate(d) if v is not None and v >= 30), None)
+            t30 = (FHs[k30] if k30 is not None and k30 < len(FHs) else (k30 * fh if k30 is not None else None))
+            ki = next((k for k, h in enumerate(FHs) if h >= off), None) if FHs else (int(np.ceil(off / fh)) if fh else None)
+            at_issue = d[ki] if ki is not None and ki < len(d) and d[ki] is not None else 0
+            pre = t30 is not None and t30 <= off
+            tt = lambda k: FHs[k] if k < len(FHs) else k * fh
+            # Amendment 5 (i): any upward crossing of 30 cm after the issue hour is a new closure (flood, drain, flood again)
+            again = any(tt(k) > off and (d[k] or 0) >= 30 and (d[k - 1] or 0) < 30 for k in range(1, len(d)))
+            wet = after_mm >= DRY_MM
+            e['left_over'] = bool(not wet or (pre and not again))
+            # MID_STORM1 (Amendment 4): rain still coming and the road already at 30 cm at the issue hour; Amendment 5 (iii): closed before the
+            # issue, drained below 30 cm by it, rain still coming and no new crossing -> 'drained' (shown as may be under water, possible)
+            e['under_water'] = bool(wet and pre and not again and at_issue >= 30)
+            e['drained'] = bool(wet and pre and not again and at_issue < 30)
+            e['rain_after_mm'] = round(after_mm, 1); e['rain_basis'] = basis
+        out.append(e)
     return out
 
 
@@ -187,17 +222,28 @@ def _box_of(key, G):
     return next((b for b in G['boxes'] if b['id'] == bid), None)
 
 
-def ensemble(G, members):
-    """members: list of (init str, box id, prototype dir or None).  -> kofn dict."""
+def ensemble(G, members, issue=None):
+    """members: list of (init str, box id, prototype dir or None).  -> kofn dict.
+    issue (DRY_CYCLE1, opt-in, District run only): closures marked left_over by closures() do not count toward k; they are listed under
+    'left_over' (segment, road, town, members) for their own label, never in likely, possible or the headline."""
     mem = G.get('ensemble', {}).get('members') or sorted({m for m, _, _ in members}, reverse=True)
     B = {b['id']: b['box'] for b in G['boxes']}
     runs = {}
     for m, bid, d in members:
-        try: runs[(m, bid)] = closures(d) if d and os.path.exists(os.path.join(d, 'summary.json')) else None
+        try: runs[(m, bid)] = closures(d, issue) if d and os.path.exists(os.path.join(d, 'summary.json')) else None
         except Exception as e: log('member', m, bid, 'unreadable', repr(e)[:120]); runs[(m, bid)] = None
-    seg = {}
+    seg, left, uw = {}, {}, {}
     for (m, bid), cl in runs.items():
         for s_ in cl or []:
+            if s_.get('under_water') or s_.get('drained'):
+                e = uw.setdefault(s_['segment'], dict(segment=s_['segment'], road=s_['road'], town=s_['town'], x=s_['x'], y=s_['y'], members=[], drained=[]))
+                L_ = e['members'] if s_.get('under_water') else e['drained']
+                if m not in L_: L_.append(m)
+                continue
+            if s_.get('left_over'):
+                e = left.setdefault(s_['segment'], dict(segment=s_['segment'], road=s_['road'], town=s_['town'], x=s_['x'], y=s_['y'], members=[]))
+                if m not in e['members']: e['members'].append(m)
+                continue
             e = seg.setdefault(s_['segment'], dict(segment=s_['segment'], road=s_['road'], town=s_['town'], x=s_['x'], y=s_['y'], members=[], p_max=0.0))
             if m not in e['members']: e['members'].append(m)
             e['p_max'] = max(e['p_max'], s_['p'])
@@ -209,16 +255,50 @@ def ensemble(G, members):
         e['class'] = 'likely' if e['k'] >= 2 else 'possible'; out.append(e)
     out.sort(key=lambda e: (-e['k'], -e['p_max']))
     done = {bid: [m for m in mem if runs.get((m, bid)) is not None] for bid in B}
-    return dict(rule='likely closed = closed (P >= 0.5) in >= 2 of the 8 time-lagged HRRR members; possible = 1 of 8 (ENSEMBLE.md, validated on 9 storms)',
-                members=mem, n_members=len(mem), finished=done, likely=sum(e['k'] >= 2 for e in out), possible=sum(e['k'] == 1 for e in out),
-                counts={f'k>={k}': sum(1 for e in out if e['k'] >= k) for k in range(1, len(mem) + 1)}, segments=out)
+    K = dict(rule='likely closed = closed (P >= 0.5) in >= 2 of the 8 time-lagged HRRR members; possible = 1 of 8 (ENSEMBLE.md, validated on 9 storms)',
+             members=mem, n_members=len(mem), finished=done, likely=sum(e['k'] >= 2 for e in out), possible=sum(e['k'] == 1 for e in out),
+             counts={f'k>={k}': sum(1 for e in out if e['k'] >= k) for k in range(1, len(mem) + 1)}, segments=out)
+    if issue is not None:
+        K['dry_rule'] = dict(issue=str(issue), dry_mm=DRY_MM, note='DRY_CYCLE1: a closure counts only with >= dry_mm of District rain after the issue '
+                             'time in that member and a first 30 cm after it; the rest is water from the last storm (SWITCH_D3_PREREG.md Amendment 3)')
+        H = hollow_segments()
+        K['left_over'] = sorted(left.values(), key=lambda e: (-len(e['members']), e['segment']))
+        for e in K['left_over']: e['members'].sort(reverse=True); e['hollow'] = e['segment'] in H   # closed hollows are not shown (Amendment 2)
+        # MID_STORM1: members that close a road after the issue and members in which it is already under water at the issue hour, counted
+        # together; a segment that reaches 2 that way without being likely is "may already be under water"
+        newk = {e['segment']: set(e['members']) for e in out}
+        U = []
+        for sg, e in uw.items():
+            allm = newk.get(sg, set()) | set(e['members'])
+            if len(newk.get(sg, ())) >= 2: continue
+            e['members'].sort(reverse=True); e['drained'].sort(reverse=True); e['k_all'] = len(allm)
+            e['class'] = 'under_water' if len(allm) >= 2 else 'under_water_possible'
+            if e['class'] == 'under_water_possible' and e['drained'] and len(allm | set(e['drained'])) >= 2:
+                e['reason'] = 'closed earlier in this storm and drained below 30 cm by the issue hour in a member with rain still to come'
+            e['hollow'] = sg in H; U.append(e)
+        K['under_water'] = sorted(U, key=lambda e: (-e['k_all'], e['segment']))
+        K['under_water_n'] = sum(e['class'] == 'under_water' for e in U)
+        # Amendment 5 (iv)-(v), display only (lists, k, p unchanged): hollows tagged; a segment shown as under water is not shown again as possible
+        shown_uw = {e['segment'] for e in U}
+        for e in out:
+            e['hollow'] = e['segment'] in H
+            if e['segment'] in shown_uw: e['shown_as'] = 'under_water'
+    return K
+
+
+def hollow_segments():
+    """HOLLOW1 closed hollows (docs/proto/hollow/HOLLOW1.csv), empty when the file is missing."""
+    import csv
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs', 'proto', 'hollow', 'HOLLOW1.csv')
+    try: return {int(r['segment']) for r in csv.DictReader(open(f))}
+    except Exception: return set()
 
 
 def cmd_ensemble(a):
     G = json.load(open(a.gate)); M = []
     for spec in a.member or []:
         mb, _, d = spec.partition('='); m, _, bid = mb.partition(':'); M.append((m, bid, d or None))
-    K = ensemble(G, M)
+    K = ensemble(G, M, getattr(a, 'issue', None))
     rk = {}                                     # each member's 1 km rain (rain_km.json, written by forecast.yml) -> kofn_meta.json in the storm archive
     for m, bid, d in M:
         f = os.path.join(d or '', 'rain_km.json')
@@ -363,6 +443,39 @@ def selftest_ensemble():
     S = {e['segment']: e for e in K['segments']}
     assert S[1]['k'] == 2 and S[1]['n'] == 2 and S[1]['class'] == 'likely' and S[2]['k'] == 1 and K['likely'] == 1 and K['possible'] == 1, S
     assert len(member_inits('2026-10-23T12:00Z')) == 8 and abs(_overlap([0, 0, 2, 2], [1, 0, 3, 2]) - 0.5) < 1e-9
+    # DRY_CYCLE1: an old member that still holds past rain (closure first at 30 cm before the issue, little rain after) is left over;
+    # a member with rain after the issue whose road closes after it still counts; with no issue given nothing changes (checked above)
+    def mk2(name, segs, rain, d30, fh, outdir_max=None):
+        p = os.path.join(d, name, 'proto'); os.makedirs(p)
+        json.dump(dict(storm_start='2026-12-25T00:00Z', rain_hourly_mean_mm=rain, frame_hours=fh, frame_min=60), open(os.path.join(p, 'summary.json'), 'w'))
+        json.dump(dict(type='FeatureCollection', features=[dict(type='Feature', geometry=dict(type='LineString', coordinates=[[-71.7, 42.3], [-71.699, 42.3]]),
+                                                               properties=dict(segment=s_, p_close=0.9, d=d30, road='A', town='T')) for s_ in segs]), open(os.path.join(p, 'segments.geojson'), 'w'))
+        if outdir_max is not None:
+            od = os.path.join(d, name, 'out'); os.makedirs(od); np.savez(os.path.join(od, 'rainstats.npz'), hourly_max=np.array(outdir_max, float))
+            open(os.path.join(d, name, 'OUTDIR'), 'w').write(od)
+        return p
+    fh = [float(h) for h in range(13)]
+    old_m = mk2('old', [7], [5, 5, 5, 5, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40], fh, [9, 9, 9, 9, 0.2, 0.2, 0, 0, 0, 0, 0, 0])
+    new_m = mk2('new', [7, 8], [0] * 6 + [4] * 6, [0] * 8 + [40] * 5, fh, [0] * 6 + [6] * 6)
+    G2 = dict(boxes=[dict(id='b1', box=[128000, 856000, 206000, 946000])], ensemble=dict(members=['2026-12-25T06Z', '2026-12-25T00Z']))
+    K2 = ensemble(G2, [('2026-12-25T06Z', 'b1', new_m), ('2026-12-25T00Z', 'b1', old_m)], issue='2026-12-25T06:00Z')
+    S2 = {e['segment']: e for e in K2['segments']}; L2 = {e['segment']: e for e in K2['left_over']}
+    assert S2[7]['k'] == 1 and S2[7]['members'] == ['2026-12-25T06Z'] and S2[8]['k'] == 1 and K2['likely'] == 0 and K2['possible'] == 2, (S2, L2)
+    assert L2[7]['members'] == ['2026-12-25T00Z'] and K2['dry_rule']['dry_mm'] == 2.0
+    K3 = ensemble(G2, [('2026-12-25T06Z', 'b1', new_m), ('2026-12-25T00Z', 'b1', old_m)])
+    assert {e['segment']: e['k'] for e in K3['segments']} == {7: 2, 8: 1} and 'left_over' not in K3
+    # MID_STORM1: two members with rain still to come in which road 9 is already at 30 cm at the issue hour -> 'under_water', not left over
+    mid = [mk2(f'mid{i}', [9], [5] * 12, [0, 0, 40] + [40] * 10, fh, [9] * 12) for i in range(2)]
+    K4 = ensemble(G2, [('2026-12-25T06Z', 'b1', mid[0]), ('2026-12-25T00Z', 'b1', mid[1])], issue='2026-12-25T06:00Z')
+    assert K4['likely'] == 0 and K4['under_water_n'] == 1 and K4['under_water'][0]['segment'] == 9 and not K4['left_over'], K4
+    # Amendment 5: flood (before issue), drain, flood again after it -> a new closure in both members -> likely
+    fdf = [mk2(f'fdf{i}', [10], [5] * 12, [0, 40, 40, 10, 10, 10, 10, 10, 40, 40, 40, 40, 40], fh, [9] * 12) for i in range(2)]
+    K5 = ensemble(G2, [('2026-12-25T06Z', 'b1', fdf[0]), ('2026-12-25T00Z', 'b1', fdf[1])], issue='2026-12-25T06:00Z')
+    assert K5['likely'] == 1 and not K5['under_water'] and not K5['left_over'], K5
+    # drained, not flooding again, rain still to come -> under_water_possible with the drained reason
+    dr = [mk2(f'dr{i}', [11], [5] * 12, [0, 40, 40, 10] + [10] * 9, fh, [9] * 12) for i in range(2)]
+    K6 = ensemble(G2, [('2026-12-25T06Z', 'b1', dr[0]), ('2026-12-25T00Z', 'b1', dr[1])], issue='2026-12-25T06:00Z')
+    assert K6['likely'] == 0 and K6['under_water'][0]['class'] == 'under_water_possible' and K6['under_water'][0].get('reason'), K6
 
 
 def selftest():
@@ -393,6 +506,7 @@ if __name__ == '__main__':
     p = sp.add_parser('members'); p.add_argument('--gate', required=True); p.add_argument('--single', action='store_true'); p.add_argument('--github-output')
     p = sp.add_parser('ensemble'); p.add_argument('--gate', required=True); p.add_argument('--member', action='append'); p.add_argument('--out', required=True)
     p.add_argument('--viewers'); p.add_argument('--prefix', default='forecast_latest')
+    p.add_argument('--issue', help='DRY_CYCLE1 (District run only, opt-in): issue time; closures without rain after it are listed as left_over')
     p = sp.add_parser('memberargs'); p.add_argument('--gate', required=True); p.add_argument('--arts', default='arts')
     p = sp.add_parser('pack'); p.add_argument('--kofn', required=True); p.add_argument('--key', required=True); p.add_argument('--box', required=True); p.add_argument('--dir'); p.add_argument('--segments')
     p = sp.add_parser('band'); p.add_argument('--gate', required=True); p.add_argument('--kofn'); p.add_argument('--arts', default='arts'); p.add_argument('--out', required=True)

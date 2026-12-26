@@ -1,13 +1,13 @@
 {
- "made": "2026-12-25T21:44Z",
+ "made": "2026-12-26T16:45Z",
  "made_by": "proto/live_feeds.py run",
  "doc": "docs/proto/live/LIVE_FEEDS.md",
  "feeds": {
   "rain": {
    "state": "ok",
-   "last_success": "2026-12-25T21:44Z",
-   "last_attempt": "2026-12-25T21:44Z",
-   "seconds": 6.1,
+   "last_success": "2026-12-26T16:45Z",
+   "last_attempt": "2026-12-26T16:45Z",
+   "seconds": 3.3,
    "error": null,
    "file": "rain.json",
    "source": {
@@ -20,9 +20,9 @@
   },
   "nowcast": {
    "state": "ok",
-   "last_success": "2026-12-25T21:44Z",
-   "last_attempt": "2026-12-25T21:44Z",
-   "seconds": 5.0,
+   "last_success": "2026-12-26T16:45Z",
+   "last_attempt": "2026-12-26T16:45Z",
+   "seconds": 1.9,
    "error": null,
    "file": "nowcast.json",
    "source": {
@@ -31,9 +31,9 @@
   },
   "flash": {
    "state": "ok",
-   "last_success": "2026-12-25T21:44Z",
-   "last_attempt": "2026-12-25T21:44Z",
-   "seconds": 4.8,
+   "last_success": "2026-12-26T16:45Z",
+   "last_attempt": "2026-12-26T16:45Z",
+   "seconds": 2.8,
    "error": null,
    "file": "flash.json",
    "source": {
@@ -45,33 +45,33 @@
   },
   "nwm": {
    "state": "ok",
-   "last_success": "2026-12-25T21:44Z",
-   "last_attempt": "2026-12-25T21:44Z",
-   "seconds": 34.5,
+   "last_success": "2026-12-26T16:45Z",
+   "last_attempt": "2026-12-26T16:45Z",
+   "seconds": 31.1,
    "error": null,
    "file": "nwm.json"
   },
   "snow": {
    "state": "ok",
-   "last_success": "2026-12-25T21:44Z",
-   "last_attempt": "2026-12-25T21:44Z",
-   "seconds": 1.5,
+   "last_success": "2026-12-26T16:45Z",
+   "last_attempt": "2026-12-26T16:45Z",
+   "seconds": 1.8,
    "error": null,
    "file": "snow.json"
   },
   "validation": {
    "state": "ok",
-   "last_success": "2026-12-25T21:44Z",
-   "last_attempt": "2026-12-25T21:44Z",
-   "seconds": 1.8,
+   "last_success": "2026-12-26T16:45Z",
+   "last_attempt": "2026-12-26T16:45Z",
+   "seconds": 1.7,
    "error": null,
    "file": "validation.json"
   },
   "workzones": {
    "state": "ok",
-   "last_success": "2026-12-25T21:44Z",
-   "last_attempt": "2026-12-25T21:44Z",
-   "seconds": 1.0,
+   "last_success": "2026-12-26T16:45Z",
+   "last_attempt": "2026-12-26T16:45Z",
+   "seconds": 0.7,
    "error": null,
    "file": "workzones.json"
   }
@@ -81,15 +81,10 @@
   "nowcast_level": 0,
   "flash_towns": [],
   "nwm_exceed": [
-   "u117001",
-   "u122392",
-   "u129729",
    "u137299",
    "u54926",
    "u55252",
-   "u57893",
-   "u75589",
-   "u81549"
+   "u58268"
   ],
   "snow": false
  },
@@ -106,25 +101,20 @@
   },
   "flash": {
    "flagged": [],
-   "q": 1.4,
+   "q": 1.3,
    "r": 0
   },
   "nwm": {
    "exceed": [
-    "u117001",
-    "u122392",
-    "u129729",
     "u137299",
     "u54926",
     "u55252",
-    "u57893",
-    "u75589",
-    "u81549"
+    "u58268"
    ],
-   "top": 3.7
+   "top": 2.0
   },
   "snow": {
-   "date": "2026-12-25",
+   "date": "2026-12-26",
    "d": 0,
    "s": 0
   },
@@ -135,7 +125,11 @@
     "scf:23496085",
     "scf:23496503",
     "scf:23496555",
-    "scf:23496556"
+    "scf:23496556",
+    "scf:23497887",
+    "scf:23498671",
+    "scf:23498773",
+    "scf:23498792"
    ]
   },
   "workzones": {
@@ -148,7 +142,6 @@
     "29d765ba-9a26-7853-9d97-ad608c710630",
     "2e23c26e-5293-8e5e-9190-8da728878706",
     "2fd5427a-15a5-9c54-a575-e4bf5dbe30d2",
-    "302c7787-0cbd-1453-a2d6-2b2c79c29f0b",
     "35bbb175-bb87-6655-a264-55bcd72670d5",
     "3f344f4c-adab-c65f-b57d-23d9674b79b2",
     "4907c383-b14b-dd58-a3b9-0a2f751b962b",
@@ -173,14 +166,11 @@
     "ac504d17-3e65-a355-935d-c87aacc8beb1",
     "aea3b000-305c-215e-ade1-3f514cb2ce73",
     "b0d9d012-ba01-4156-9784-6f04d6cccbee",
-    "b3a4bec4-6f9a-0e50-987b-d97467f3fe4b",
     "bea869d1-8aed-b153-a038-030a2690cce0",
     "cbe23f85-e662-1358-b1f2-1d8283bd20d5",
-    "ced241f8-fdbb-9253-8c77-d274d0e8e3f5",
     "d6b4fab2-f1d1-435f-84f0-0ecf019f61fd",
     "d7ce7f49-e7b3-9f58-8cb9-ffbf3d4d1ffd",
     "d9d8f732-9a3b-ba5b-a6fb-50f743582bf0",
-    "db9258e5-32a2-7c5c-9620-039ba863e114",
     "de2f2e30-fc98-5959-b60a-d5ee6248d6ea",
     "dfd648be-21c4-855a-b989-604deb3574f6",
     "eb964ec7-38ce-995e-8840-3b61184a125f",
@@ -200,7 +190,7 @@
   }
  },
  "committed": {
-  "utc": "2026-12-25T20:46Z",
+  "utc": "2026-12-26T15:29Z",
   "reason": "alert change"
  }
 }

@@ -1742,13 +1742,21 @@
     if (on === frPackOn) return; frPackOn = on;
     if (on) { applyToggles(); slLast = ''; }
     else {
-      ['depth', 'flow', 'wet', 'wetcase', 'halo', 'bar', 'imp', 'imp-case', 'edge', 'rlab-w', 'rlab-r', 'rlab-c', 'agree', 'wetband', 'peak', 'may', 'risk'].forEach(function (l) { vis(l, false); });
+      ['depth', 'flow', 'wet', 'wetcase', 'halo', 'bar', 'imp', 'imp-case', 'edge', 'rlab-w', 'rlab-r', 'rlab-c', 'agree', 'fc-other', 'wetband', 'peak', 'may', 'risk'].forEach(function (l) { vis(l, false); });
       $('kClosed').textContent = $('kRisk').textContent = '–'; slLast = '';
     }
     var a = t0, b = t0 && new Date(t0.getTime() + (nf - 1) * meta.frame_min * 60000);
     $('slMode').textContent = on ? (meta && meta.kofn ? 'Newest of the ' + meta.kofn.n + ' forecast runs (the headline counts all ' + meta.kofn.n + ')' : 'Flood model, NOAA HRRR forecast') : (b && frMs(FR._now) > b.getTime() ? 'Flood model covers ' + fmtFr.format(a) + ' to ' + fmtFr.format(b) + ' (an earlier forecast): move the slider back'   // a past cycle (test preview): the window ended before now
       : 'Flood model covers ' + fmtFr.format(new Date(Math.max(a.getTime(), frMs(FR._now)))) + ' to ' + fmtFr.format(b) + ': move the slider there');
   }
+  // screenshot checks (ui_check.py, FC_ALLBOXES1): move the slider into or out of the flood window
+  if (params.get('debug') === '1') window.__mfwFr = { to: function (where) {
+    if (!FR || !t0 || !meta) return 'no slider';
+    var tst = /^test_/.test(params.get('fc') || '');   // a test cycle from another date: the live slider never reaches its frames
+    if (where === 'in') { for (var f = 0; f < FR.n; f++) { var pf = (frMs(f) - t0.getTime()) / 60000 / meta.frame_min; if (pf >= 0 && pf <= nf - 1) { frSetTime(f + Math.min(6, FR.n - 1 - f)); return f; } }
+      if (tst) { frPack(true); return 'forced'; } return -1; }
+    if (tst) { frPack(false); return 'forced'; }
+    frSetTime(0); return 0; }, pack: function () { return frPackOn; } };
   var frLastLabel = '';
   function frSetTime(v) {
     if (!FR) return;
@@ -1855,6 +1863,43 @@
         var note = document.createElement('span'); note.className = 'cov-note';
         note.textContent = ' The flood model ran on ' + share + ' % of District 3 for this storm. Roads in the greyed-out part of the district were not modelled, so they are not shown as safe.';
         $('runKind').appendChild(note);
+        // FC_ALLBOXES1 (Mo 24 Dec): name the towns the boxes leave out, and towns that left the boxes since the last cycle (proto/forecast.py town_coverage)
+        var TC = s.town_coverage;
+        if (TC) {   // one short line for roads that left the boxes; the long town lists behind a tap (phone width)
+          if (TC.left && TC.left.length) {
+            var tl = document.createElement('span'); tl.className = 'cov-note cov-left';
+            tl.textContent = ' Likely closed in the previous forecast, not computed now: ' + TC.left.slice(0, 6).map(function (x) { return x[0] + ' ' + x[1]; }).join(', ') +
+              (TC.left.length > 6 ? ' and ' + (TC.left.length - 6) + ' more towns' : '') + '.';
+            $('runKind').appendChild(tl);
+          }
+          if ((TC.outside && TC.outside.length) || (TC.partial && TC.partial.length)) {
+            var dt = document.createElement('details'); dt.className = 'cov-towns';
+            var sm = document.createElement('summary'); sm.textContent = (TC.outside || []).length + ' towns not computed, ' + (TC.partial || []).length + ' partly';
+            var dv = document.createElement('div');
+            dv.textContent = ((TC.outside || []).length ? 'Not computed in this forecast: ' + TC.outside.join(', ') + '. ' : '') +
+              ((TC.partial || []).length ? 'Partly covered: ' + TC.partial.map(function (x) { return x[0] + ' (' + x[1] + ' %)'; }).join(', ') + '.' : '');
+            dt.appendChild(sm); dt.appendChild(dv); $('runKind').appendChild(dt);
+          }
+        }
+        // FC_ALLBOXES1: the likely and possible roads of every box are drawn together, not only the open box's; tap one to open its box
+        var others = R.filter(function (r, i) { return cs[i] && feats.some(function (f) { return f.properties.key === r.key && !f.properties.open; }); });
+        Promise.all(others.map(function (r) {
+          return getJson('site/data/' + String(r.viewer).replace(/^(site\/)?data\//, '').replace(/\/?$/, '/') + 'roads.json').then(function (g) {
+            return (g.features || []).filter(function (f) { return f.properties && f.properties.k; }).map(function (f) {
+              return { type: 'Feature', properties: { k: f.properties.k, key: r.key, n: f.properties.n || '', t: f.properties.t || '' }, geometry: f.geometry }; });
+          }).catch(function () { return []; });
+        })).then(function (L) {
+          var fs = [].concat.apply([], L); if (!fs.length || map.getSource('fc-other')) return;
+          map.addSource('fc-other', { type: 'geojson', data: { type: 'FeatureCollection', features: fs } });
+          var col = map.getLayer('agree') ? map.getPaintProperty('agree', 'line-color') : ['case', ['>=', ['get', 'k'], 2], '#D7263D', '#E69F00'];
+          map.addLayer({ id: 'fc-other', type: 'line', source: 'fc-other', layout: { 'line-cap': 'round' },
+            paint: { 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 2, 15, 5], 'line-opacity': 0.9, 'line-color': col || '#D7263D' } }, map.getLayer('hit') ? 'hit' : undefined);
+          // it loads late: start hidden when the slider is outside the flood window or the agreement layer is switched off
+          vis('fc-other', (typeof frPackOn === 'undefined' || frPackOn !== false) && (!$('lyAgree') || $('lyAgree').checked));
+          map.on('click', 'fc-other', function (e) { var k = e.features[0] && e.features[0].properties.key; if (k) location.search = '?box=' + encodeURIComponent(k) + (params.get('debug') ? '&debug=1' : ''); });
+          map.on('mouseenter', 'fc-other', function () { map.getCanvas().style.cursor = 'pointer'; });
+          map.on('mouseleave', 'fc-other', function () { map.getCanvas().style.cursor = ''; });
+        });
         // open on all the model areas together (not one box), unless a view was asked for in the link or the person already moved the map
         if (!params.get('c') && !params.get('box')) {
           var moved = false, mark = function (e) { if (e.originalEvent) moved = true; };
@@ -1873,6 +1918,8 @@
     getJson('site/data/' + fcp).then(function (s) {
       // open on the box with the most likely closures (the first box is the heaviest rain, which may close nothing: 6 Nov 06Z opened on
       // Pepperell with 0 likely while all 22 were in Worcester); ?box=<key> still picks one
+      // HEADLINE_EXPIRE1: the NWS clause added at publish time is dropped once that alert has ended (the forecast itself is unchanged)
+      if (s && s.nws_beyond_window && s.nws_clause_until && Date.now() > Date.parse(s.nws_clause_until) && s.headline) { s.headline = s.headline.replace('; ' + s.nws_beyond_window, ''); if (s.title) s.title = s.title.replace('; ' + s.nws_beyond_window, ''); }
       var rq = (location.search.match(/[?&]box=([^&]+)/) || [])[1], R = (s && s.runs) || [];
       var run0 = R.filter(function (r) { return r.key === rq; })[0] || R.slice().sort(function (a, b) { return (b.likely_closed || 0) - (a.likely_closed || 0) || (b.possible || 0) - (a.possible || 0); })[0];
       var dir = s && ((run0 && run0.viewer) || s.dir || (s.state === 'run' && s.run));
@@ -2660,7 +2707,7 @@
       (meta.kofn.band ? '<br><i style="display:inline-block;width:18px;height:4px;vertical-align:middle;background:repeating-linear-gradient(90deg,#2F7FD1 0 5px,transparent 5px 8px)"></i> closes only if the ground is wet: the newest forecast run again with wet ground' : '') +
       '<br>Runs from this and the 7 previous HRRR forecasts; the replay shows this forecast\'s run.</p>';
     var gs = lb.querySelectorAll('.grp'); lb.insertBefore(k, gs.length > 2 ? gs[2] : null);
-    $('lyAgree').addEventListener('change', function () { vis('agree', this.checked); });
+    $('lyAgree').addEventListener('change', function () { vis('agree', this.checked); vis('fc-other', this.checked); });
   }
   function showPopup(ll, html) {
     if (popup) popup.remove();
@@ -3225,6 +3272,8 @@
     vis('rain', $('lyRain').checked); vis('depth', $('lyDepth').checked); vis('flow', $('lyFlow').checked);
     ['wet', 'wetcase', 'halo', 'bar'].forEach(function (l) { vis(l, $('lyClosed').checked); });
     vis('peak', $('lyPeak').checked); vis('may', $('lyMay').checked); vis('risk', $('lyRisk').checked);
+    // forecast agreement (this box and, FC_ALLBOXES1, the other boxes) comes back with the flood part of the slider (frPack hides it)
+    var ag = !$('lyAgree') || $('lyAgree').checked; vis('agree', ag); vis('fc-other', ag);
     document.querySelectorAll('input[data-ref]').forEach(function (x) { refVis(x.dataset.ref, x.checked); });
   }
   function storyCam(sc, first) {
@@ -3356,6 +3405,7 @@
       map.setPaintProperty('peak', 'line-color', P.peak); map.setPaintProperty('peak', 'line-opacity', P.peakOp);
       map.setPaintProperty('may', 'line-color', P.may);
       if (map.getLayer('agree')) map.setPaintProperty('agree', 'line-color', ['case', ['>=', ['get', 'k'], 2], P.closed, P.amber]);
+      if (map.getLayer('fc-other')) map.setPaintProperty('fc-other', 'line-color', ['case', ['>=', ['get', 'k'], 2], P.closed, P.amber]);
       map.setPaintProperty('risk', 'line-color', ['match', ['get', 'rk'], 'Extreme', css('--rx'), 'High', css('--rh'), 'Medium', css('--rm'), css('--rl')]);
     }
     map.triggerRepaint();

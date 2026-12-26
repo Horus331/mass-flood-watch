@@ -844,3 +844,45 @@ Operations note 74 (25 Dec 22:00Z; before any flood report of this storm is read
 - Live display changes merged at 21:56Z (CHANGELOG): headline and outlook wording, and river Flood Warnings sent ahead now set the sentinel
   to WATCH (first such record 21:58Z: Bellingham/Blackstone from 26 Dec 00Z, Assabet towns from 26 Dec 11Z and 27 Dec 00Z). No probability,
   count or list changed; the record gap of Op notes 69-70 for warnings sent ahead ends at 21:58Z.
+
+Operations note 75 (26 Dec 00:48Z; before D10 output exists and before any flood report is read; descriptive, no rule or list change):
+- Fixed-hour check (autopilot 00:44Z lead, from the rebuild's RIVER_WINDOW1). Of the 24 Dec gauge reads, only EARLY_RISE1 stops at a fixed
+  hour (08Z-22Z, Op note 45), on purpose: it compares early storm runoff depth, not the peak, and is reported as "early volume" only, never as
+  a peak or total-volume result. D12 (Op note 72) already waits until each river is back to 30 % of its rise, or the first rain of 28 Dec,
+  and names gauges cut off early. D9 is rain only and D10 compares road lists, so neither reads a gauge window. No gauge peak comparison is
+  pre-registered for this storm; if one is added later, each gauge is first shown to have peaked inside the window.
+- Gauges at 23:37Z (repo feed): Northbridge 8.43 ft, falling from its 8.88 ft peak at 12:30Z (action 8, minor 9); Blackstone at Millbury
+  5.01 ft, falling; Blackstone at Uxbridge (Rt 122) 15.44 ft and Woonsocket 9.14 ft, both still rising; Assabet at Maynard 4.28 ft,
+  rising, NWS forecast 5.0 ft (minor) at 27 Dec 00Z. So the lower Blackstone and the Assabet have not peaked; D12 there waits.
+
+Operations note 76 (26 Dec 04:53Z; radar only, before any flood report is read and before D10; no rule or list change):
+- Rule 3 read from the archived hourly MRMS RadarOnly QPE (radar_hourly.json in this folder, built with proto/prospective_dec2026_radar.py,
+  now set by environment for this storm; the 14-15 Dec default is unchanged). First hour over 2 mm anywhere in District 3: ending 24 Dec 08Z.
+  Last hour over 2 mm: ending 25 Dec 15Z (2.7 mm, Pepperell; 16Z 0.8 mm; 0.3 mm or less after). So the rule-3 storm end is 26 Dec 03:00Z,
+  earlier than the "about 04:30Z" of Op note 72's era, which came from the live 2-minute radar (2.6 mm in the hour to 16:34Z); rule 3 is the
+  archived hourly product as written. Missing hours inside 24 Dec 06Z - 26 Dec 03Z: none (26 Dec 05Z and 06Z not posted yet, outside it).
+- Radar storm total (hours ending 24 Dec 07Z - 26 Dec 06Z, town mask): District mean 65.9 mm, pixel max 145.6 mm; largest 24 h at a pixel
+  141.0 mm, ending 25 Dec 12Z. Town maxima: Bellingham 133.3, Milford 116.4, Douglas 111.0, Hopkinton 107.3, Upton 102.5, Sutton 102.0 mm.
+- Label read 1 is therefore due from 31 Dec 03Z (storm end + 5 days, rule of the reading plan). D10 (radar-rain solve) may start now.
+
+Operations note 77 (26 Dec 04:55Z; before any flood report is read; D10 set-up, no rule or list change):
+- Op note 60(b) spike test on Pass2 at the Franklin cell (nearest local maximum to 42.045, -71.395), hours ending 24 Dec 16-19Z: 3.7 / 6.8 /
+  17.0 / 11.2 mm against 5x5 medians 3.4 / 6.3 / 10.2 / 8.8 and best neighbours 3.6 / 7.3 / 12.9 / 10.7. Not flagged in any hour, so D10
+  takes Pass2 as it is, with no cell replaced.
+- D10 solve queued on Turing (run_storm, NAME d10_dec2026_24_radar): whole District, 20 m, MRMS Pass2 hourly from 23 Dec 18Z (the District
+  run's 12 h start-up before the 06Z issue) for 60 h to 26 Dec 06Z, the 06Z run's 48 h end; settings as forecast_d3.slurm (cn, AMC II, CN
+  scale 0.88, parity, 2 mm/h infiltration, Q out, notch fix, channel enforce, no baseflow water, frozen rain kept out, results consistent,
+  closures counted from rain start), 1 member, light post (per-segment P). Storm entry 'dec2026_24' added to w9_lisflood.STORMS (inert for
+  the live forecast). Its top 3 % is compared with frozen list (c) only after label read 1 (from 31 Dec 03Z), as D10 says.
+
+Operations note 78 (26 Dec 09:52Z; before any flood report is read; D10 output, descriptive, no rule or list change):
+- D10 (radar-rain solve, Op note 77) finished: docs/proto/turing/d10_dec2026_24_radar (summary.json, flood_meta.json read; the label fields
+  of seg.json and REPORT.md were not opened). Whole District, MRMS Pass2 23 Dec 18Z + 60 h, no missing hour: rain mean 77.6 mm, max 139 mm,
+  peak hour 15.6 mm at a cell. Roads at P >= 0.5: 10 (16 with the culvert layer), 6.1 km: 235 Framingham, 8975, 24147 East Park Terrace
+  Worcester, 24879, 25330 and 25331 Ash St Clinton, 32147 Rogerson Crossing Uxbridge, 45406, 46789 Gilboa St Douglas, 50340 Route 117 Lancaster.
+  Three are HOLLOW1 (24147, 25330, 25331). All 10 are inside the District likely lists of 24 Dec 00Z (299), 06Z (611) and 12Z (697).
+- Rain against the issue member on the same model grid (District box mean): the 06Z member's model rain sums to 147.7 mm (Op note 44), raw
+  HRRR 115.1, radar 77.6. So the issue member had about 1.9 times the radar rain: about 1.48 from HRRR itself and 1.28 from the 20,90
+  spreading. Peak-hour cell rain is alike (radar 15.6 mm, issue member 16.3 mm, autopilot read), so total rain, not intensity, separates them.
+- Op note 64 expected "tens" of roads on radar rain; 10 is at the low end. Reading fixed by D10 waits for label read 1 (from 31 Dec 03Z): only
+  then is it known which list caught the reports. Nothing here says which list was right.

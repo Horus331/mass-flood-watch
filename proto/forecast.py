@@ -20,6 +20,9 @@ sys.path.insert(0, os.path.join(ROOT, 'sim', 'colab'))
 import hrrr_rain  # noqa: E402
 
 D3_BOX = (128000.0, 856000.0, 206000.0, 946000.0)      # EPSG:26986, as proto/turing/run_storm.slurm and sim/colab/lf_domain.py
+# EAST_BOX1 (26 Dec 2026): public box centres may sit up to x = 224 km, so the towns east of D3_BOX (Natick, Wayland, Millis, Sherborn, and
+# the east of Framingham, Franklin, Holliston, Medway, Sudbury, Westford) can be computed; D3_BOX itself (gate area, District run) is unchanged
+BOX_PLACE = (D3_BOX[0], D3_BOX[1], float(os.environ.get('FORECAST_BOX_X1', '224000')), D3_BOX[3])
 BOX_KM = 20; MAX_BOXES = int(os.environ.get('FORECAST_MAX_BOXES', '4'))
 # Gate thresholds (mm of HRRR forecast rain, maximum over the HRRR points of one District 3 town).  Set from gate_calibration.json: every
 # catalogue closure storm whose HRRR forecast was available before the first report must fire it (see GATE.md for the numbers).
@@ -109,7 +112,7 @@ def evaluate(init, H, R, gate, force=False):
     if trig:
         if not hit:      # forced with no exceedance: one box on the wettest point (forecast total)
             score = np.where(ins, S['total'] + 1e-3 * S['max6h'], -1.0); left = ins.copy()
-        x0d, y0d, x1d, y1d = D3_BOX; half = BOX_KM * 500.0
+        x0d, y0d, x1d, y1d = BOX_PLACE; half = BOX_KM * 500.0
         while left.any() and len(boxes) < (MAX_BOXES if hit else 1):
             k = int(np.argmax(np.where(left, score, -1)))
             cx = min(max(round(gate.X[k] / 1000) * 1000, x0d + half), x1d - half); cy = min(max(round(gate.Y[k] / 1000) * 1000, y0d + half), y1d - half)
@@ -125,7 +128,7 @@ def evaluate(init, H, R, gate, force=False):
                               max6h_window=[iso(S['t6'][k]), iso(S['t6'][k] + min(6, H))], towns=tw))
             left &= ~(cov | (np.hypot(gate.X - gate.X[k], gate.Y - gate.Y[k]) < half + 5000))   # always retire the peak itself, even when the box was clamped away from it
     if trig and not boxes:   # the trigger fired from points outside District 3 (a town's points reach past the district): one box on the wettest point inside
-        k = int(np.argmax(np.where(ins, np.maximum(S['max6h'] / GATE_6H_MM, S['max24h'] / GATE_24H_MM), -1.0))); x0d, y0d, x1d, y1d = D3_BOX; half = BOX_KM * 500.0
+        k = int(np.argmax(np.where(ins, np.maximum(S['max6h'] / GATE_6H_MM, S['max24h'] / GATE_24H_MM), -1.0))); x0d, y0d, x1d, y1d = BOX_PLACE; half = BOX_KM * 500.0
         cx = min(max(round(gate.X[k] / 1000) * 1000, x0d + half), x1d - half); cy = min(max(round(gate.Y[k] / 1000) * 1000, y0d + half), y1d - half)
         b = [cx - half, cy - half, cx + half, cy + half]; inb = (gate.X >= b[0]) & (gate.X < b[2]) & (gate.Y >= b[1]) & (gate.Y < b[3])
         boxes.append(dict(id='b1', box=[int(v) for v in b], center_lonlat=[round(float(gate.lon.ravel()[k]), 3), round(float(gate.lat.ravel()[k]), 3)],
@@ -260,6 +263,7 @@ def watch_clause(out, sentinel):
         al = [a for a in al if pd.Timestamp(a['end']) > v0]
         if not al: return ''
         a = min(al, key=lambda a: pd.Timestamp(a['start'])); t0, t1 = pd.Timestamp(a['start']), pd.Timestamp(a['end'])
+        out['nws_clause_until'] = t1.tz_convert('UTC').strftime('%Y-%m-%dT%H:%MZ') if t1.tzinfo else t1.strftime('%Y-%m-%dT%H:%MZ')   # HEADLINE_EXPIRE1: the page drops the clause after this
         if '.FL.W.' in str(a.get('vtec') or ''): a = dict(a, event='river Flood Warning' + (f" ({', '.join(a['towns'][:3])})" if a.get('towns') else ''))
         loc = lambda t: t.tz_convert('America/New_York').strftime('%a %-I %p').replace(' 0', ' ')
         if t0 >= v1: return f"; an NWS {a['event']} starts {loc(t0)}, after the end of this forecast ({loc(v1)})"
@@ -291,6 +295,68 @@ def storm_tail_clause(out, prev):
         return head, dict(prev_issued=prev['issued'], prev_likely=pl, prev_possible=pp)
     except Exception as e:
         log('storm tail clause skipped:', repr(e)[:150]); return '', None
+
+def likely_by_town(st):
+    """{town: likely-closed segments} of a status: its own likely_by_town (full k-of-n, from 26 Dec 2026), else the runs' k-of-n lists
+    (k >= 2; each run's list is cut at 150, so a large town can read a few short), else the single-run by_town counts."""
+    if not st: return {}
+    if st.get('likely_by_town') is not None: return dict(st['likely_by_town'])
+    out = {}
+    for r in st.get('runs') or []:
+        if r.get('k_of_n') is not None:
+            for e in r['k_of_n']:
+                if (e.get('k') or 0) >= 2: out[e['town']] = out.get(e['town'], 0) + 1
+        else:
+            for t_, v in (r.get('by_town') or {}).items(): out[t_] = out.get(t_, 0) + v
+    return out
+
+
+def town_coverage(boxes, prev=None, towns=None, step=0.008):
+    """FC_ALLBOXES1 (display only): which District 3 towns the cycle's flood-model boxes (EPSG:26986 [x0, y0, x1, y1]) cover.
+    -> dict(outside=[towns with no part in a box], partial=[[town, % inside]] for 1-89 %, left=[[town, likely roads in the previous cycle]]
+    for towns now outside every box that had likely roads in the previous status). Share from a ~0.8 km point grid inside each town."""
+    from matplotlib.path import Path
+    from pyproj import Transformer
+    tr = Transformer.from_crs(4326, 26986, always_xy=True); towns = towns or d3_towns(); B = [b['box'] if isinstance(b, dict) else b for b in boxes or []]
+    outside, partial, share = [], [], {}
+    for name, _, rings in towns:
+        allx = np.concatenate([r[:, 0] for r in rings]); ally = np.concatenate([r[:, 1] for r in rings])
+        gx, gy = np.meshgrid(np.arange(allx.min(), allx.max(), step), np.arange(ally.min(), ally.max(), step * 0.74))
+        P = np.c_[gx.ravel(), gy.ravel()]; m = np.zeros(len(P), bool)
+        for r in rings: m ^= Path(r).contains_points(P)
+        P = P[m]
+        if not len(P): P = np.array([[allx.mean(), ally.mean()]])
+        X, Y = tr.transform(P[:, 0], P[:, 1]); X, Y = np.asarray(X), np.asarray(Y)
+        inb = np.zeros(len(X), bool)
+        for b in B: inb |= (X >= b[0]) & (X < b[2]) & (Y >= b[1]) & (Y < b[3])
+        nm = ' '.join(w.capitalize() for w in str(name).split()); sh = float(inb.mean()); share[nm.lower()] = sh
+        if sh == 0: outside.append(nm)
+        elif sh < 0.9: partial.append([nm, int(round(100 * sh))])
+    # left: every likely road of the previous cycle (k >= 2, its x, y) that now lies in no box, counted under its town (per road, so partly
+    # covered towns count too); from prev's uncut likely_roads, else its k-of-n list (cut at 200), else whole towns now outside (old files)
+    inb_xy = lambda x, y: any(b[0] <= x < b[2] and b[1] <= y < b[3] for b in B)
+    rows = (prev or {}).get('likely_roads')
+    if rows is None: rows = [dict(segment=e.get('segment'), town=e.get('town'), x=e.get('x'), y=e.get('y')) for e in ((prev or {}).get('k_of_n') or {}).get('segments') or [] if (e.get('k') or 0) >= 2]
+    cnt, basis = {}, 'roads'
+    if rows and all(r_.get('x') is not None for r_ in rows):
+        for r_ in rows:
+            if not inb_xy(r_['x'], r_['y']): cnt[r_['town']] = cnt.get(r_['town'], 0) + 1
+        if (prev or {}).get('likely_roads') is None and len(((prev or {}).get('k_of_n') or {}).get('segments') or []) >= 200: basis = 'roads (list cut at 200)'
+    else:
+        basis = 'towns'; pl = likely_by_town(prev)
+        cnt = {t_: n_ for t_, n_ in pl.items() if n_ > 0 and share.get(str(t_).lower(), 1) == 0}
+    left = sorted([[t_, n_] for t_, n_ in cnt.items()], key=lambda x: (-x[1], x[0]))
+    return dict(outside=sorted(outside), partial=sorted(partial), left=left, left_n=sum(cnt.values()), left_basis=basis,
+                left_from=(prev or {}).get('issued'))
+
+
+def coverage_for(out, prev, towns=None):
+    """town_coverage for a status; a re-publish of the same cycle (prev issued the same) keeps prev's 'left' note."""
+    if prev and prev.get('issued') == out.get('issued') and prev.get('town_coverage'):
+        tc = town_coverage(out['boxes'], None, towns=towns); pt = prev['town_coverage']
+        tc.update({k: pt.get(k) for k in ('left', 'left_n', 'left_basis', 'left_from')}); return tc
+    return town_coverage(out['boxes'], prev if prev and prev.get('state') == 'run' else None, towns=towns)
+
 
 def cmd_status(a):
     import pandas as pd
@@ -330,6 +396,11 @@ def cmd_status(a):
             kk = {e['segment']: e for e in mine}
             for t_ in r.get('top', []): t_['k'] = kk.get(t_['segment'], {}).get('k', 0)
         out['likely_closed'] = K['likely']; out['possible'] = K['possible']; N = K['n_members']; out['ensemble'] = G.get('ensemble')
+        lt = {}
+        for e in segs:
+            if e['k'] >= 2: lt[e['town']] = lt.get(e['town'], 0) + 1
+        out['likely_by_town'] = lt
+        out['likely_roads'] = [dict(segment=e['segment'], town=e['town'], x=e['x'], y=e['y']) for e in segs if e['k'] >= 2]   # KOFN_CAP1 (likely only)
         if out['state'] == 'run':
             out['headline'] = (f"{K['likely']} road segment{'s' if K['likely'] != 1 else ''} likely closed in the next {G['horizon_h']} h, "
                                f"{K['possible']} more possible") if K['likely'] or K['possible'] else \
@@ -340,6 +411,9 @@ def cmd_status(a):
     if a.extra: out.update(json.load(open(a.extra)))
     try: prev = json.load(open(a.out)) if os.path.exists(a.out) else None
     except Exception: prev = None
+    if out['state'] == 'run' and out.get('boxes'):      # FC_ALLBOXES1: towns the boxes leave out, and towns that left them since the last cycle
+        try: out['town_coverage'] = coverage_for(out, prev)
+        except Exception as e: log('town coverage failed:', repr(e)[:150])
     th, ti = storm_tail_clause(out, prev)
     if th: out['headline'] = th; out['storm_tail'] = ti; head = th
     SN = getattr(a, 'sentinel', None) or os.path.join(ROOT, 'docs', 'site', 'data', 'status.json')
@@ -538,8 +612,15 @@ def selftest():
     E = evaluate('2026-10-22T12', H, R, g)
     assert E['trigger'] and E['towns'][0]['town'] == 'Worcester' and abs(E['towns'][0]['max6h_mm'] - 36) < 1e-3, E['towns'][0]
     assert E['towns'][0]['max6h_window'] == ['2026-10-23T08:00Z', '2026-10-23T14:00Z'], E['towns'][0]['max6h_window']
-    b = E['boxes'][0]['box']; assert b[2] - b[0] == 20000 and b[0] >= D3_BOX[0] and b[2] <= D3_BOX[2] and b[0] <= g.X[w] < b[2] and b[1] <= g.Y[w] < b[3], b
+    b = E['boxes'][0]['box']; assert b[2] - b[0] == 20000 and b[0] >= BOX_PLACE[0] and b[2] <= BOX_PLACE[2] and b[0] <= g.X[w] < b[2] and b[1] <= g.Y[w] < b[3], b
     assert len(g.town_pts[1]) == 1, 'tiny town gets its nearest point'
+    # EAST_BOX1: a peak in Wayland (x ~ 211 km, east of D3_BOX) gets a box that contains it; it used to be clamped to x <= 206 km
+    g2 = Gate.__new__(Gate); g2.towns = [('WAYLAND', [-71.36, 42.36], [np.array([[-71.40, 42.33], [-71.32, 42.33], [-71.32, 42.39], [-71.40, 42.39]])])]
+    lo2, la2 = np.meshgrid(np.arange(-71.46, -71.28, 0.01), np.arange(42.30, 42.42, 0.01)); g2.lon, g2.lat = lo2, la2
+    P2 = np.c_[lo2.ravel(), la2.ravel()]; k2 = Path(g2.towns[0][2][0]).contains_points(P2); g2.town_pts = [np.nonzero(k2)[0]]; g2.inside = k2.copy()
+    X2, Y2 = Transformer.from_crs(4326, 26986, always_xy=True).transform(P2[:, 0], P2[:, 1]); g2.X, g2.Y = np.asarray(X2), np.asarray(Y2)
+    R2 = np.zeros((H, len(P2)), np.float32); w2 = int(np.argmin((P2[:, 0] + 71.36) ** 2 + (P2[:, 1] - 42.36) ** 2)); R2[20:26, w2] = 6.0
+    b2 = evaluate('2026-10-22T12', H, R2, g2)['boxes'][0]['box']; assert g2.X[w2] > D3_BOX[2] and b2[0] <= g2.X[w2] < b2[2] and b2[2] <= BOX_PLACE[2], (b2, g2.X[w2])
     m, i = running_max(np.array([[1.0], [5.0], [5.0], [0.0]]), 2); assert m[0] == 10 and i[0] == 1
     # onset: reached -> that frame (unchanged); never reached with a series -> last frame, so start-up spill is not a forecast closure
     assert onset_frame([0, 0.6, 0.6, 2], 0.5) == 4 and onset_frame([], 0.5) == 0 and onset_frame([None, None], 0.5) == 0
@@ -556,6 +637,22 @@ def selftest():
     assert storm_tail_clause(q, dict(issued='2026-12-25T06:00Z', likely_closed=0, possible=0))[0] == '', 'dry before'
     assert storm_tail_clause(dict(q, state='run'), dict(issued='2026-12-25T06:00Z', likely_closed=11))[0] == '', 'run cycles unchanged'
     assert storm_tail_clause(q, None)[0] == ''
+    # FC_ALLBOXES1: a town outside every box that had likely roads in the previous cycle is named with that count
+    import numpy as _np
+    TT = [('LEOMINSTER', None, [_np.array([[-71.80, 42.50], [-71.70, 42.50], [-71.70, 42.56], [-71.80, 42.56]])]),
+          ('WORCESTER', None, [_np.array([[-71.86, 42.23], [-71.76, 42.23], [-71.76, 42.30], [-71.86, 42.30]])])]
+    from pyproj import Transformer as _T
+    x0, y0 = _T.from_crs(4326, 26986, always_xy=True).transform(-71.87, 42.22); x1, y1 = _T.from_crs(4326, 26986, always_xy=True).transform(-71.75, 42.31)
+    tc = town_coverage([[x0, y0, x1, y1]], dict(state='run', likely_by_town={'Leominster': 5, 'Worcester': 9}), towns=TT)
+    assert tc['outside'] == ['Leominster'] and tc['left'] == [['Leominster', 5]] and not tc['partial'] and tc['left_basis'] == 'towns', tc
+    # per road: a partly covered town counts its likely roads that fall outside the box; roads inside are not counted
+    xm, _ = _T.from_crs(4326, 26986, always_xy=True).transform(-71.81, 42.26)
+    tc2 = town_coverage([[xm, y0, x1, y1]], dict(state='run', likely_roads=[dict(segment=1, town='Worcester', x=xm - 500, y=y0 + 5000),
+                        dict(segment=2, town='Worcester', x=xm + 500, y=y0 + 5000), dict(segment=3, town='Leominster', x=0, y=0)]), towns=TT)
+    assert tc2['left'] == [['Leominster', 1], ['Worcester', 1]] and tc2['left_n'] == 2 and [p_[0] for p_ in tc2['partial']] == ['Worcester'], tc2
+    o1 = dict(issued='2026-12-24T18:00Z', boxes=[[xm, y0, x1, y1]], state='run', town_coverage=tc2)
+    assert coverage_for(dict(o1), o1, towns=TT)['left'] == tc2['left'], 'a same-cycle re-publish keeps the left note'
+    assert likely_by_town(dict(runs=[dict(k_of_n=[dict(town='A', k=2), dict(town='A', k=1)])])) == {'A': 1}
     assert storm_tail_clause(q, dict(issued='2026-12-25T12:00Z', storm_tail=i))[0] == h, 'same-cycle re-run keeps it'
     q18 = dict(q, issued='2026-12-25T18:00Z'); p12 = dict(issued='2026-12-25T12:00Z', likely_closed=0, possible=0, storm_tail=i)
     assert storm_tail_clause(q18, p12)[0] == h, '18Z still names the 06Z run (12 h)'
