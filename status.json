@@ -79855,7 +79855,7 @@
    "finished": "2026-12-26T06:35:08Z"
   },
   "d10_dec2026_24_post": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2848095",
    "kind": "run_storm",
    "env": {
@@ -79893,12 +79893,13 @@
    "at": "2026-12-26T05:04:55Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "02:29:13"
-   }
+    "elapsed": "02:42:10"
+   },
+   "finished": "2026-12-26T09:05:35Z"
   },
   "dry_cycle_replay1": {
    "status": "completed",
@@ -79949,14 +79950,14 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 6,
-    "done": 0,
+    "tasks": 8,
+    "done": 3,
     "failed": 0,
-    "elapsed": "00:27:47"
+    "elapsed": "00:57:31"
    }
   },
   "fcd3_forecast_d3_2026122606_post0": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2849486",
    "kind": "forecast_d3",
    "env": {
@@ -79980,15 +79981,15 @@
    "at": "2026-12-26T08:05:33Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "RUNNING",
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:00:12"
    }
   },
   "fcd3_forecast_d3_2026122606_post": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2849487",
    "kind": "forecast_d3",
    "env": {
@@ -80012,11 +80013,11 @@
    "at": "2026-12-26T08:05:33Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
-    "tasks": 1,
+    "state": "RUNNING",
+    "tasks": 3,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:07:13"
    }
   },
   "dry_cycle_replay2": {
@@ -80042,8 +80043,24 @@
     "elapsed": "00:00:34"
    },
    "finished": "2026-12-26T08:35:28Z"
+  },
+  "dry_cycle_replay3": {
+   "status": "submitted",
+   "slurm_id": "2849862",
+   "kind": "site_readout",
+   "env": {
+    "NAMES": "dry_2026122412,dry_2026122418,dry_2026122500,dry_2026122506,dry_2026122512,dry_2026122518,dry_2026122600,dry_2026122312,dry_2026122318,dry_2026122400,dry_2026122406",
+    "SCRIPT": "dry_cycle"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [],
+   "at": "2026-12-26T09:05:35Z",
+   "error": null
   }
  },
- "updated": "2026-12-26T08:35:28Z",
+ "updated": "2026-12-26T09:05:35Z",
  "paused": false
 }
