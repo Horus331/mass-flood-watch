@@ -1,6 +1,6 @@
 """Rain or snow, hour by hour, as HRRR says (one-hour forecast, 3 km), on the 1 km rain grid, for the hours of a storm file and the 24 after. Rule: rules/ground.md, "Rain or snow".
 -> flood/data/phase/<storm>.npz: phase [hour, y, x] 0 nothing falls, 1 rain (also freezing rain), 2 snow (also ice pellets). Run: python -m flood.prep.rain_or_snow <storm> ..."""
-import os, re, sys, urllib.request, numpy as np
+import http.client, os, sys, urllib.request, numpy as np
 from concurrent.futures import ThreadPoolExecutor
 
 HOST = 'https://noaa-hrrr-bdp-pds.s3.amazonaws.com/'; WANT = ('CSNOW', 'CICEP', 'CFRZR', 'CRAIN'); OUT = 'flood/data/phase'
@@ -11,7 +11,7 @@ def get(url, span=None):
         try: return urllib.request.urlopen(urllib.request.Request(url, headers={'Range': span} if span else {}), timeout=40).read()
         except urllib.error.HTTPError as e:
             if e.code in (403, 404): return None
-        except OSError: pass
+        except (OSError, http.client.HTTPException): pass
 
 
 def hour(t, at={}):

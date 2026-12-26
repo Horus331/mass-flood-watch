@@ -22,3 +22,4 @@ for f in sorted((D / 'storms').glob('*.npz')):
         if v and float(v[0]['value']) >= 0: q[k] = round(float(v[0]['value']) * .0283168 / B[k]['km2'], 5)
     out[f.stem] = dict(day=day, flow=q); print(f.stem, day, len(q), 'gauges, middle', round(float(np.median(list(q.values()))), 4) if q else None)
 (D / 'usgs_days.json').write_text(json.dumps(out, indent=0))
+
