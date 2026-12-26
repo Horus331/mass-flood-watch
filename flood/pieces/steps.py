@@ -53,10 +53,11 @@ def culverts_and_beds(tray, side=20, brook_ha=25, dig=True, city=30., city_deepe
 
 
 @piece('grid.fine_inside', needs=['ground_m', 'brooks', 'built', 'box'], gives=['grid'])
-def fine_inside(tray, side=20, rough=.08, rough_brook=.04, rough_built=.04, rough_paved=None):
+def fine_inside(tray, side=20, rough=.08, rough_brook=.04, rough_built=.04, rough_paved=None, rough_woods=None):
     """Squares of `side` m that keep the 2 m heights inside. Roughness (Manning): land, squares with a brook or river in them, and built channels in towns.
-    rough_paved: roughness of paving; a square's own is the mean by its paved share."""
+    rough_paved: roughness of paving; a square's own is the mean by its paved share. rough_woods: open land, where thin water creeps through litter and roots; less and less of it up to 30 per cent paved within 250 m."""
     ny, nx = tray['brooks'].shape; x0, y0 = tray['box'][:2]; r, c = np.indices((ny, nx))
+    if rough_woods: near = _land((x0 + (c + .5) * side).ravel(), (y0 + (r + .5) * side).ravel())[1].reshape(ny, nx); rough = rough_woods + (rough - rough_woods) * np.clip(near / 30, 0, 1)
     if rough_paved: p = _land((x0 + (c + .5) * side).ravel(), (y0 + (r + .5) * side).ravel())[0].reshape(ny, nx); rough = rough + (rough_paved - rough) * p
     return dict(grid=water.prepare(tray['ground_m'], k=side // 2, rough=np.where(tray['brooks'], np.where(tray['built'], rough_built, rough_brook), rough)))
 
