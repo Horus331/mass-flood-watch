@@ -79897,10 +79897,26 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:28:53"
+    "elapsed": "00:58:48"
    }
+  },
+  "dry_cycle_replay1": {
+   "status": "submitted",
+   "slurm_id": "2849023",
+   "kind": "site_readout",
+   "env": {
+    "NAMES": "dry_2026122600,dry_2026122518,dry_2026122312,dry_2026122318,dry_2026122400,dry_2026122406",
+    "SCRIPT": "dry_cycle"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [],
+   "at": "2026-12-26T07:05:03Z",
+   "error": null
   }
  },
- "updated": "2026-12-26T06:35:08Z",
+ "updated": "2026-12-26T07:05:03Z",
  "paused": false
 }
