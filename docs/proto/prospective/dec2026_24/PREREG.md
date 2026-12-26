@@ -844,3 +844,13 @@ Operations note 74 (25 Dec 22:00Z; before any flood report of this storm is read
 - Live display changes merged at 21:56Z (CHANGELOG): headline and outlook wording, and river Flood Warnings sent ahead now set the sentinel
   to WATCH (first such record 21:58Z: Bellingham/Blackstone from 26 Dec 00Z, Assabet towns from 26 Dec 11Z and 27 Dec 00Z). No probability,
   count or list changed; the record gap of Op notes 69-70 for warnings sent ahead ends at 21:58Z.
+
+Operations note 75 (26 Dec 00:48Z; before D10 output exists and before any flood report is read; descriptive, no rule or list change):
+- Fixed-hour check (autopilot 00:44Z lead, from the rebuild's RIVER_WINDOW1). Of the 24 Dec gauge reads, only EARLY_RISE1 stops at a fixed
+  hour (08Z-22Z, Op note 45), on purpose: it compares early storm runoff depth, not the peak, and is reported as "early volume" only, never as
+  a peak or total-volume result. D12 (Op note 72) already waits until each river is back to 30 % of its rise, or the first rain of 28 Dec,
+  and names gauges cut off early. D9 is rain only and D10 compares road lists, so neither reads a gauge window. No gauge peak comparison is
+  pre-registered for this storm; if one is added later, each gauge is first shown to have peaked inside the window.
+- Gauges at 23:37Z (repo feed): Northbridge 8.43 ft, falling from its 8.88 ft peak at 12:30Z (action 8, minor 9); Blackstone at Millbury
+  5.01 ft, falling; Blackstone at Uxbridge (Rt 122) 15.44 ft and Woonsocket 9.14 ft, both still rising; Assabet at Maynard 4.28 ft,
+  rising, NWS forecast 5.0 ft (minor) at 27 Dec 00Z. So the lower Blackstone and the Assabet have not peaked; D12 there waits.
