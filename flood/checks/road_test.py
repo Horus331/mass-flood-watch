@@ -1,11 +1,12 @@
 """The second road test, by flood/rules/flow.md: one table of every list on every score, and the differences that decide.
 python -m flood.checks.road_test flood/results/whole_open open        (counts looks; on `tuning` it does not)"""
 import json, sys, numpy as np
-from flood import score as F
+from pathlib import Path
+from flood import core, score as F
 from flood.checks.flow_score import load
 
 KINDS = {'all roads': {}, 'similar traffic': dict(groups=F.traffic_groups()), 'by length': dict(length=F.lengths())}
-LONGER = ('ev20150531', 'ev20240625', 'ev20250314')
+FAIR = ('similar traffic', 'by length'); LONGER = ('ev20150531', 'ev20240625', 'ev20250314')
 
 
 def cars(M):
@@ -16,7 +17,21 @@ def chance(t, n=20):
     g = np.random.default_rng(1); return {s: {r: float(v) for r, v in zip(X['roads'], g.random(len(X['roads'])))} for s, X in t['storms'].items()}
 
 
+def whole(folder):
+    """Every part of the list must be there, or a part that failed would count as dry roads without a word."""
+    f = core.HERE / 'experiments' / (Path(folder).name + '.json'); n = len(json.loads(f.read_text())['jobs']) if f.exists() else 0; gone = [i for i in range(n) if not Path(folder, f'chain_{i}.npz').exists()]
+    if gone: raise SystemExit(f'{folder}: parts {gone} of {n} are missing, nothing is scored')
+
+
+def judge(D):
+    """rules/flow.md: better than the old model, and above both lists of long roads, on the two fair scores. Look 18 (the model as it is) decides."""
+    d = [D[f'new model - old model, {k}'] for k in FAIR]; up = [v[2] > 0 for v in d]; low = [v[3] < 0 for v in d]
+    old = 'BETTER than the old model' if any(up) and all(v[1] >= 0 for v in d) else 'WORSE than the old model' if any(low) and all(v[1] <= 0 for v in d) else "CAN'T TELL from the old model"
+    under = [f'{b} ({k})' for b in ('length', 'length_traffic') for k in FAIR if D[f'new model - {b}, {k}'][1] <= 0]; return f'By the rule: {old}; ' + ('above both lists of long roads' if not under else 'NOT above ' + ', '.join(under) + ', so a gain may be road length')
+
+
 def main(folder, name, out=None):
+    if name == 'open': whole(folder)
     t = F.truth(name); M = load(folder, t); L = {'new model': M, 'new model x cars': cars(M), 'old model': None, 'simple_map': None, 'traffic': None, 'length': None, 'length_traffic': None}; L['old model'] = F.load_model('old_model', t)
     for n in L: L[n] = L[n] or F.load_model(n, t)
     if name == 'open': print('looks at these spots so far:', [F.look(n, t) for n in ('whole version, second test', 'whole version x cars')][-1])
@@ -27,7 +42,7 @@ def main(folder, name, out=None):
     for a in ('new model', 'new model x cars'):
         for b in ('old model', 'length', 'length_traffic', 'traffic'):
             for k in KINDS: v = F.verdict(H[a][k], H[b][k]); D[f'{a} - {b}, {k}'] = [v[0], *(round(float(x), 1) for x in v[1:])]; print(f'{a} against {b}, {k}: {v[1]:+.1f} points ({v[2]:+.1f} to {v[3]:+.1f}) {v[0]}')
-    d = np.array([v for m in M.values() for v in m.values()]); print('roads with 2 m or more of water over 15 cm:', round(100 * float((d >= 1).mean()), 1), '%')
+    print(judge(D)); d = np.array([v for m in M.values() for v in m.values()]); print('roads with 2 m or more of water over 15 cm:', round(100 * float((d >= 1).mean()), 1), '%')
     few = lambda M: {s: m for s, m in M.items() if s not in LONGER}; tf = dict(t, storms=few(t['storms']))      # the old model never saw the added hours of these storms, rules/rain.md
     if len(tf['storms']) < len(t['storms']): print('without the storms whose files were made longer:'); [print(f'{n:20s}' + ''.join(f'{100 * float(np.divide(*F.total(F.score(few(L[n]), tf, **o)))):10.1f} %             ' for o in KINDS.values())) for n in L]
     if out: open(out, 'w').write(json.dumps(dict(scores=T, chance=C, differences=D), indent=0))

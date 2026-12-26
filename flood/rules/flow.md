@@ -59,3 +59,10 @@ Added 26 Dec 04:54Z, still before the run: since the rule was written the base a
 ## Old and new model together, a look on the building storms only, 26 Dec 09:31Z
 Mo asked for several models combined. Every road takes the better of its two places in the lists (old model, new model). Building storms, all / similar traffic / by length: 39.0 / 34.8 / 29.2, against 37.6 / 30.5 / 24.8 for the new and 31.2 / 32.6 / 26.2 for the old model alone. The mean of the two places gives 35.5 / 31.2 / 25.5, the product 38.3 / 35.5 / 26.2. A gain of 1 to 4 points is less than these storms can tell from luck, and three ways were tried.
 It is not in the first version and gets no look at the open spots now. It is a candidate for the second version, with its own rule before the look.
+
+## Two wordings settled before look 18 is read, 26 Dec 12:42Z
+1. Look 18, the model as it is, decides. Look 19 (x cars) is only shown.
+2. "Above both length lists" means the number itself; the range is shown beside it. road_test prints the verdict by these rules.
+3. How much the test can see: the range is some 7 to 8 points on either side, so a real gain under about 7 points will most likely read "can't tell". (Worked out by another check on this project, by swapping the first test's list and the old model at random by storm: a false win in 3.8 % of 400 tries.)
+4. Results of the stopped runs (parts 2, 6, 11, 12) were lying in results/whole_open, and the scorer keeps the highest value it finds. They are taken out, and the open score now refuses to run when any of the 41 parts is missing.
+5. Known hole: two basins of the upper Quinebaug (011000010101, 011000010102) lie outside the lidar, so the river below them gets nothing from above. Two of the 90 spots are in that basin, on the turnpike in Charlton, away from the river.
