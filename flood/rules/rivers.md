@@ -67,3 +67,13 @@ Change: where the lidar saw water that is level over a hectare or more, the pond
 Building runs: Nashoba Brook 01097300, Sevenmile 01175670 and the North Nashua at Fitchburg 01094400, Sep 2023, 18 Dec 2023, 9 Jan 2024, 22 Dec 2022, with the mended storm files, with and without ponds. Score as for slow soil water: mean of |ln(model / river)| + |hours apart| / 12 over usable runs.
 It goes in if the score does not get worse, because the dams are really there.
 Result, 02:50Z: they stay out, as a switch (experiments/ponds.yaml). 9 usable runs, 0.819 with ponds, 0.808 without. Fitchburg was read in one storm only (18 Dec 2023: 70 with, 69 without, 47 measured), because a run takes 10 minutes. So ponds that start full hold back almost nothing, and are not the reason for the high peaks. The first try leaked: a dam that crosses a 20 m square cannot hold, since a square has one water level; the ground in such a square is now filled to the pond's level (tests/test_ponds.py). What real reservoirs do before a storm (gates, a lower winter level) is still not in the model.
+
+## Third judging, 02:50Z: NOT passed, far off
+11 of 12 gauges, 51 storms, 25 usable. Within half to twice 24 %, hour near enough 72 %, middle of model / river 0.18. These are small storms (the rivers rose 1 to 5 mm), some with snow. The water is made too little and too little of it arrives.
+The three judgings together, one sentence: in big storms (rivers up 5 mm or more) the highest flow is about right, in small ones it is far too low. As written before, the rivers go into the first version with these numbers beside them.
+
+## Soil water under the ground: rule written 02:55Z, before any run
+Why small storms are lost: soil water is put on top of the square it left, hours late, and in the runs 2 to 3 mm of water stays caught in the hollows of the lidar. Water that walks through the ground does not fill hollows on the hill: it comes out at the foot, at the brook. So its place was wrong, not only its hour.
+Change: soil water comes out where the brook starts, as pipe water does (soil_under = 1), after 6 or 12 hours. Compared with the base (6 hours, on top).
+Building runs, all seen before: Gates Brook, Nashoba Brook, Sevenmile, Sixmile (01163200) and Stillwater (01095220) in 8 storms, big and small (experiments/soil_on.json, soil_under6.json, soil_under12.json). Score: mean of |ln((model + e) / (river + e))| of the highest flow, e = 0.02 mm/h, plus hours apart / 12, at most 1. The best goes in if it beats the base by a tenth or more.
+It also takes water off lawns and streets, so it must pass the road rule too: on the two building storms the mean of the two scores (length over 15 cm) may not fall by more than 1 point.

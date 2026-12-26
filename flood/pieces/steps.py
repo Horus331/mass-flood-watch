@@ -89,11 +89,12 @@ def store(tray, folder='storms', slow_h=0):
 
 
 @piece('pipes.to_brook', needs=['grid', 'paved_mm', 'soil_mm', 'joined_share', 'pipe_mmh', 'standing_m'], gives=['water_in_mm', 'street_pipes'])
-def to_brook(tray, brook_ha=25):
+def to_brook(tray, brook_ha=25, soil_under=0.):
     """Joined paving drains to where a brook starts, as fast as the pipes allow. Inside an hour rain is uneven (exponential), so p x exp(-C / p) is above the rate C and stays on the street.
-    When the pipes have room left, they take in water that stands on the paving."""
-    low, on, flat, _, _ = _squares(tray['grid']); out = T.outfalls(low, on, tray['grid']['dx'], brook_m2=brook_ha * 1e4)[flat]; p, a = tray['paved_mm'], tray['joined_share']; over = np.where(p > 0, p * np.exp(-tray['pipe_mmh'] / np.maximum(p, 1e-6)), 0); w = np.zeros((len(p), on.size)); w[:, flat] = over * a + tray['soil_mm'] * (1 - a)
-    for h in range(len(p)): np.add.at(w[h], out, (p[h] - over[h]) * a)
+    When the pipes have room left, they take in water that stands on the paving.
+    soil_under: share of the soil's water that walks through the ground and comes out where the brook starts, not on top of the square it left."""
+    low, on, flat, _, _ = _squares(tray['grid']); out = T.outfalls(low, on, tray['grid']['dx'], brook_m2=brook_ha * 1e4)[flat]; p, a = tray['paved_mm'], tray['joined_share']; over = np.where(p > 0, p * np.exp(-tray['pipe_mmh'] / np.maximum(p, 1e-6)), 0); w = np.zeros((len(p), on.size)); soil = tray['soil_mm'] * (1 - a); w[:, flat] = over * a + soil * (1 - soil_under)
+    for h in range(len(p)): np.add.at(w[h], out, (p[h] - over[h]) * a + soil[h] * soil_under)
     i = np.nonzero((a > .02) & (out != flat) & (tray['standing_m'].ravel()[flat] == 0))[0]; room = np.maximum(tray['pipe_mmh'][i] - (p - over)[:, i], 0) * a[i] * tray['grid']['dx'] ** 2 / 3.6e6
     return dict(water_in_mm=w.reshape(len(p), *on.shape), street_pipes=(np.stack([*np.divmod(flat[i], on.shape[1]), *np.divmod(out[i], on.shape[1])], 1), room))
 
