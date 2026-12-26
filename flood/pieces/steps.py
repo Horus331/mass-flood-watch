@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import numpy as np
+from scipy.signal import lfilter
 from scipy.ndimage import binary_dilation, uniform_filter
 from .. import places, water
 from ..core import piece
@@ -70,11 +71,13 @@ def town_pipes(tray, inlets=100.):
 
 
 @piece('runoff.store', needs=['storm', 'grid', 'box', 'soil_group'], gives=['rain_mm', 'paved_mm', 'soil_mm'])
-def store(tray, folder='storms'):
-    """Hourly water from paving and from each soil group, worked out before on the 1 km rain grid (prep/storm_runoff.py, rules/ground.md)."""
+def store(tray, folder='storms', slow_h=0):
+    """Hourly water from paving and from each soil group, worked out before on the 1 km rain grid (prep/storm_runoff.py, rules/ground.md).
+    slow_h: hours that soil water takes on its way through the ground before it comes out (a store that empties with this time constant)."""
     from pyproj import Transformer
     _, _, _, x, y = _squares(tray['grid']); D = tray['grid']['dx']; x0, y0 = tray['box'][:2]; z = np.load(ROOT / f'flood/data/{folder}/{tray["storm"]}.npz'); lo, la = Transformer.from_crs(T.CRS, 4326, always_xy=True).transform(x0 + (x + .5) * D, y0 + (y + .5) * D); i = np.abs(z['lat'][:, None] - la).argmin(0); j = np.abs(z['lon'][:, None] - lo).argmin(0)
-    return dict(rain_mm=float(z['rain'].sum(0)[i, j].mean() / 100), paved_mm=z['paved'][:, i, j] / 100., soil_mm=z['soil'][:, tray['soil_group'], i, j] / 100.)
+    soil = z['soil'][:, tray['soil_group'], i, j] / 100.; k = np.exp(-1 / slow_h) if slow_h else 0; soil = lfilter([1 - k], [1, -k], soil, axis=0) if slow_h else soil
+    return dict(rain_mm=float(z['rain'].sum(0)[i, j].mean() / 100), paved_mm=z['paved'][:, i, j] / 100., soil_mm=soil)
 
 
 @piece('pipes.to_brook', needs=['grid', 'paved_mm', 'soil_mm', 'joined_share', 'pipe_mmh'], gives=['water_in_mm', 'street_pipes'])
