@@ -71,3 +71,12 @@ Read 19:26Z (run 51980220161, 74 basins; only 010900030203, wholly in Rhode Isla
 - Building storms: first version 36.9 / 34.0 / 26.2; all land, each road in its own basin 36.9 / 34.0 / 26.2 (corr 0.996, 1,338 roads of the list newly wet or dry); every basin 36.2 / 33.3 / 25.5. The mean of the two fair scores falls by 0.7, one was allowed.
 - The marks of March 2010 still run (marks_land).
 The base of the second version is experiments/edges.yaml.
+
+## Note, 26 Dec: the new pipe maps
+The towns found in the third search (Sudbury, Ayer, Boylston, Blackstone and others) show where pipes lie and not how big they are. The drains piece works from sizes, so they change nothing in it now. They stay on the list for the day sizes come.
+
+## Winter and spring water: closed, 26 Dec
+A wet share of land fitted together with the soil: stays out on 605 unseen storms of 2007 to 2013 and on the storm of 24 December 2026 (rules/ground.md). No fifth way without a measurement of how wet the ground is.
+
+## The department's own list of flood places, 26 Dec
+36 places without dates, each against 400 roads with the same traffic and length: both models together beat 65 % of them (54 to 76), the new one alone 65 %, the old one 61 %, chance is 50 % (truth/RULE_STATE.md). First pass of a rule on "does the water tell anything beside traffic and length".
