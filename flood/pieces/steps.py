@@ -153,13 +153,14 @@ def from_above(tray, folder='work/outflow'):
 
 
 @piece('water.moving', needs=['grid', 'box', 'water_in_mm', 'street_pipes', 'sags', 'flood_dams', 'inflow', 'closed_edge', 'standing_m', 'river_start'], gives=['level_m', 'flow_m3s', 'outflow'])
-def moving(tray, sag_drain_m3s=.03, fast=3.):
-    """Shallow water hour by hour (water.py). Water that reaches the rim of the basin leaves it, except along a closed edge."""
+def moving(tray, sag_drain_m3s=.03, fast=3., outlet_m=0):
+    """Shallow water hour by hour (water.py). Water that reaches the rim of the basin leaves it, except along a closed edge.
+    outlet_m: count as outflow only what leaves within so many metres of the lowest square of the rim, as a river gauge there would (0: all of it)."""
     g = tray['grid']; _, on, _, _, _ = _squares(g); D = g['dx']; rim = on & binary_dilation(~np.pad(on, 1))[1:-1, 1:-1] & ~tray['closed_edge']; mm = 3.6e6 / D ** 2; w = tray['water_in_mm'].astype('f4'); base, early = tray['river_start']; quiet = np.array(base * mm, 'f4'); w += quiet
     for y, x, q in tray['inflow']: n = min(len(q), len(w)); w[:n, y, x] += (np.asarray(q[:n]) * mm).astype('f4'); quiet[y, x] += q[0] * mm
-    at, room = tray['street_pipes']; dam = tray['flood_dams']; w = np.concatenate([np.repeat(quiet[None], early, 0), w]); room = np.pad(room, ((early, 0), (0, 0))); still = tray['standing_m']
-    o = water.run(g, w, len(w), sink=np.where(rim, 1e7, 0).astype('f4'), pipes=np.r_[tray['sags'], at, dam[:, :4].astype(int)], pipe_m3s=np.c_[np.full((len(w), len(tray['sags'])), sag_drain_m3s), room, np.tile(dam[:, 4], (len(w), 1))], fast=fast, start=still if still.any() else None); y, x = np.unravel_index(o['taken'].argmax(), on.shape)
-    return dict(level_m=o['top'], flow_m3s=o['flow_m3s'], outflow=dict(x=tray['box'][0] + (x + .5) * D, y=tray['box'][1] + (y + .5) * D, m3s=o['out_m3s'][early:]))
+    at, room = tray['street_pipes']; dam = tray['flood_dams']; w = np.concatenate([np.repeat(quiet[None], early, 0), w]); room = np.pad(room, ((early, 0), (0, 0))); still = tray['standing_m']; ry, rx = np.nonzero(rim); low = np.argmin(g['s'][ry, rx, 0]); Y, X = np.indices(on.shape); here = np.hypot(Y - ry[low], X - rx[low]) * D <= outlet_m if outlet_m else np.ones(on.shape, bool)
+    o = water.run(g, w, len(w), sink=np.where(rim, 1e7, 0).astype('f4'), pipes=np.r_[tray['sags'], at, dam[:, :4].astype(int)], pipe_m3s=np.c_[np.full((len(w), len(tray['sags'])), sag_drain_m3s), room, np.tile(dam[:, 4], (len(w), 1))], fast=fast, start=still if still.any() else None, counts=here.astype('f4')); y, x = np.unravel_index(o['taken'].argmax(), on.shape)
+    return dict(level_m=o['top'], flow_m3s=o['flow_m3s'], outflow=dict(x=tray['box'][0] + (x + .5) * D, y=tray['box'][1] + (y + .5) * D, m3s=o['out_m3s'][early:], elsewhere=float(o['taken'][~here].sum() / max(o['taken'].sum(), 1e-9))))
 
 
 def _kept(tray):

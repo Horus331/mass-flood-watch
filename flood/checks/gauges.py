@@ -1,4 +1,4 @@
-"""The whole model above a river gauge, against the measured flow (rules/rivers.md). python -m flood.checks.gauges <gauge> <storm,storm> [experiment.yaml] [folder]"""
+"""The whole model above a river gauge, against the measured flow (rules/rivers.md): only what leaves at the gauge counts, `elsewhere` is the share that leaves over the rest of the rim. python -m flood.checks.gauges <gauge> <storm,storm> [experiment.yaml] [folder]"""
 import json, sys, time
 from pathlib import Path
 import numpy as np
@@ -17,11 +17,11 @@ def compare(model, real, km2):
 
 
 def main(gauge, storms, experiment='experiments/base.yaml', out=None):
-    conf = core.settings(core.HERE / experiment); r = conf['pieces']['runoff']; conf['pieces']['runoff'] = dict(r if isinstance(r, dict) else dict(use=r), after=True); keep = {}; res = {}; km2 = json.loads((places.ROOT / 'flood/data/usgs_basins.json').read_text())[gauge]['km2']
+    conf = core.settings(core.HERE / experiment); r = conf['pieces']['runoff']; conf['pieces']['runoff'] = dict(r if isinstance(r, dict) else dict(use=r), after=True); w = conf['pieces']['water']; conf['pieces']['water'] = dict(w if isinstance(w, dict) else dict(use=w), outlet_m=150); keep = {}; res = {}; km2 = json.loads((places.ROOT / 'flood/data/usgs_basins.json').read_text())[gauge]['km2']
     for s in storms:
         r = measured(gauge, s, 24 * (places.ROOT / f'flood/data/after/{s}.npz').exists())
         if not np.isfinite(r).all(): print(gauge, s, 'no river data', flush=True); continue
-        t = time.time(); m = core.run(conf, s, keep, gauge)['outflow']['m3s']; res[s] = dict(compare(m, r, km2), flow=np.round(m, 2).tolist()); print(gauge, s, {k: v for k, v in res[s].items() if k != 'flow'}, round(time.time() - t), 's', flush=True)
+        t = time.time(); o = core.run(conf, s, keep, gauge)['outflow']; m = o['m3s']; res[s] = dict(compare(m, r, km2), elsewhere=round(o['elsewhere'], 3), flow=np.round(m, 2).tolist()); print(gauge, s, {k: v for k, v in res[s].items() if k != 'flow'}, round(time.time() - t), 's', flush=True)
         if out: Path(out).mkdir(parents=True, exist_ok=True); Path(out, f'{gauge}_{storms[0]}.json').write_text(json.dumps(res))
     return res
 
