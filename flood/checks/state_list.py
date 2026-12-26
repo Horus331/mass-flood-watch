@@ -48,7 +48,10 @@ def main(folder, made_up=None):
         print(f"{s['id']:>4} {s['town']:13s} {s['name']:44s} {s['how']:8s} pieces {len(s['roads']):2d} (stand-ins {len(C)}, band {band})  " + '  '.join(f'{k} {T[k][-1]:.2f}' for k in ('both', 'new model', 'old model')) + ''.join(f'  also {k}' for k, h in half.items() if s['roads'] & h))
     towns = sorted({s['town'] for s in S}); at = np.array([towns.index(s['town']) for s in S]); g = np.random.default_rng(11); draw = np.stack([np.bincount(g.integers(0, len(towns), len(towns)), minlength=len(towns)) for _ in range(10000)])[:, at]
     T['cars (check)'], T['length (check)'] = T.pop('cars (check)'), T.pop('length (check)')
-    for k, v in T.items(): v = np.array(v); m = (draw * v).sum(1) / draw.sum(1); lo, hi = np.percentile(m, [2.5, 97.5]); print(f'{k:16s} mean {v.mean():.3f} ({lo:.3f} to {hi:.3f}), in the top tenth {np.mean(v > .9):.2f}' + ('   KNOWS SOMETHING' if k == 'both' and lo > .5 else ''))
+    out = {}
+    for k, v in T.items(): v = np.array(v); m = (draw * v).sum(1) / draw.sum(1); lo, hi = np.percentile(m, [2.5, 97.5]); print(f'{k:16s} mean {v.mean():.3f} ({lo:.3f} to {hi:.3f}), in the top tenth {np.mean(v > .9):.2f}' + ('   KNOWS SOMETHING' if k == 'both' and lo > .5 else '')); out[k] = [round(100 * float(x), 1) for x in (v.mean(), lo, hi)]
+    return dict(places=len(S), towns=len(towns), beats=out)
 
 
-if __name__ == '__main__': main(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else None)
+if __name__ == '__main__': R_ = main(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else None)
+if __name__ == '__main__' and len(sys.argv) == 2: (ROOT / 'flood/results/state_list.json').write_text(json.dumps(R_))

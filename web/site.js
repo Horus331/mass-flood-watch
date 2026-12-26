@@ -45,6 +45,7 @@ async function map(R) {
 async function results() {
   const S = await (await fetch('data/results.json')).json(), top = Math.max(...S.models.flatMap((m) => [m.headline, m.fair, m.length]));
   $('#rows').innerHTML = S.models.map((m) => `<tr><td>${esc(m.name)}<br><span class="soft">${esc(m.note)}</span></td>${['headline', 'fair', 'length'].map((k) => `<td class="num">${m[k]}%</td><td style="width:18%"><span class="bar${m.new ? ' new' : ''}" style="width:${100 * m[k] / top}%"></span></td>`).join('')}</tr>`).join(''); $('#when').textContent = `${S.sites} reported spots in ${S.storms} past storms. Last counted ${day(S.made)}.`;
+  if (S.own) { $('#own').hidden = false; $('#ownrows').innerHTML = S.own.rows.map((m) => `<tr><td>${esc(m.name)}<br><span class="soft">${esc(m.note)}</span></td><td class="num">${m.beats}%</td><td style="width:30%"><span class="bar${m.new ? ' new' : ''}" style="width:${m.beats}%"></span></td><td class="num">${m.low} to ${m.high}%</td></tr>`).join(''); $('#ownwhen').textContent = `${S.own.places} places in ${S.own.towns} towns, all under the same 10-year storm. The list has no dates, so it tests where, not when.`; }
 }
 async function past() {
   const S = await (await fetch('data/past.json')).json(), all = S.storms.flatMap((s) => s.spots), n = Math.round(all.reduce((a, p) => a + p.hit, 0));
