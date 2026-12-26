@@ -41,3 +41,10 @@ By the rule above: kept. The fair score is three times chance and its range does
 Against the old model: can't tell (all roads +2.7 points, -7.8 to +12.8; similar traffic +6.2, -0.8 to +13.9). So it has not beaten the old model yet.
 On all roads the list of busy roads is still far ahead, because busy roads are reported more.
 3.2 % of roads hold over 15 cm, 1.4 % over 30 cm. Nothing in the model was set with flood reports.
+
+## Second road test, the whole first version: rule written 26 Dec 02:35Z, before the run
+What changed since the first: water no longer held back at bends, river beds dug, rivers handed on from basin to basin, soil water over six hours, storm files that begin with the rain before the storm, and roads read as metres under more than 15 cm (chosen on the building storms). Smooth streets and ponds are in only if their own rules let them in.
+Run: all 39 open storms, every basin with a road of the test and every basin above it (experiments/whole_open.json, 23 jobs).
+Two looks, no more: 18, the model as it is; 19, the model's metres of wet road x the cars that use it, because a road test counts what people report. Both beside the old model, the simple map, busy roads and chance, all roads and similar traffic.
+Better than the old model means that the range of the difference on one of the two scores is above 0 and the other score is not lower. Anything else is "can't tell" or "worse", and is reported in those words.
+If look 18 is lower than the first test on both scores, the changes made the rivers better and the roads worse; then I look for why on the building storms before anything else.

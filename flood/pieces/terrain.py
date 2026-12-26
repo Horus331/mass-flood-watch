@@ -192,7 +192,7 @@ def channel(km2):
 
 
 @nb.njit(cache=True)
-def _bed(Z, low, at, to, A, order, brook, wide, deep):
+def _bed(Z, low, at, to, A, order, brook, wide, deep, pond):
     """Beds from the top of the land down. A bed lies `deep` below its banks (the middle height of the ground just beside it) if the lidar did not already see it that low, falls evenly on its way down, and is `wide` across."""
     n = 0; ny, nx = Z.shape; Z0 = Z.copy() if deep.max() > 0 else Z; res = 2.
     for i in order:
@@ -203,6 +203,12 @@ def _bed(Z, low, at, to, A, order, brook, wide, deep):
                 d = np.hypot(y - r, x - c) * res
                 if w < d <= w + 12 and Z0[y, x] == Z0[y, x]: q.append(Z0[y, x])
         if len(q) > 8: low[i] = min(low[i], np.median(np.array(q)) - deep[i])
+    # a pond stays at its level behind its dam: nothing on the way down to it is dug below that
+    if pond.any():
+        floor = np.full(len(low), -np.inf, low.dtype)
+        for i in order:
+            floor[i] = low[i] if pond[i] else (floor[to[i]] if to[i] >= 0 else -np.inf)
+            if low[i] < floor[i]: low[i] = floor[i]
     # the profile: never up on the way down, and between two spots where the lidar saw it that low it falls evenly, not in steps
     B = low.copy(); up = np.zeros(len(low), np.int64); down = np.zeros(len(low), np.int64); then = low.copy()
     for i in order[::-1]:
@@ -229,13 +235,22 @@ def _bed(Z, low, at, to, A, order, brook, wide, deep):
     return n
 
 
-def brook_beds(Z, k=10, res=2, brook_m2=.25e6, dig=False, comes_in=(), deeper=1., least=0.):
+def ponds(Z, least_ha=1., res=2):
+    """[cell] True where the lidar saw a pond or lake: ground flat to 2 cm over least_ha or more. (The lidar sees the top of the water, and the state has made it level.)"""
+    from scipy.ndimage import binary_dilation, label, maximum_filter, minimum_filter
+    F = np.where(np.isfinite(Z), Z, -999.); flat = (maximum_filter(F, 3) - minimum_filter(F, 3) <= .021) & np.isfinite(Z); L, n = label(flat)
+    if not n: return flat
+    size = np.bincount(L.ravel()) * res * res >= least_ha * 1e4; size[0] = False; hi = np.full(n + 1, -np.inf); lo = np.full(n + 1, np.inf); np.maximum.at(hi, L.ravel(), F.ravel()); np.minimum.at(lo, L.ravel(), F.ravel()); size &= hi - lo <= .3
+    m = size[L]; edge = binary_dilation(m) & ~m & np.isfinite(Z); return m | (edge & (np.abs(F - maximum_filter(np.where(m, F, -999.), 3)) <= .05))
+
+
+def brook_beds(Z, k=10, res=2, brook_m2=.25e6, dig=False, comes_in=(), deeper=1., least=0., pond=None):
     """A brook never ends in a hole: where brook_m2 of land or more drains through, the bed is cut so that it never rises on its way down. Squares of k x k.
-    Beds go from square to square over a side, never over a corner, where a flow would find only a slit. dig: the bed also gets the width and depth of a river of its size (channel). comes_in: [(square row, column, m2 of land above)] of the rivers that enter here. -> ground, places cut, True where a brook runs"""
+    Beds go from square to square over a side, never over a corner, where a flow would find only a slit. dig: the bed also gets the width and depth of a river of its size (channel). comes_in: [(square row, column, m2 of land above)] of the rivers that enter here. pond: [square] True where a pond or lake stands; it keeps its level. -> ground, places cut, True where a brook runs"""
     Z = np.array(Z, 'f4'); ny, nx = Z.shape[0] // k, Z.shape[1] // k; B = np.where(np.isfinite(Z[:ny * k, :nx * k]), Z[:ny * k, :nx * k], np.inf).reshape(ny, k, nx, k).transpose(0, 2, 1, 3).reshape(ny, nx, k * k)
     a = B.argmin(2); low = np.take_along_axis(B, a[..., None], 2)[..., 0]; r, c = np.indices((ny, nx)); at = (r * k + a // k) * Z.shape[1] + c * k + a % k; low = np.where(np.isfinite(low), low, np.nan); land = np.isfinite(B).sum(2) * float(res * res)
     for y, x, m2 in comes_in: land[y, x] += m2
-    to, A, order = _downhill(low.astype('f4'), land, False); w, d = channel(A / 1e6) if dig else (np.zeros(A.size), np.zeros(A.size)); d = np.maximum(d * np.broadcast_to(deeper, (ny, nx)).ravel(), np.broadcast_to(least, (ny, nx)).ravel() * (d > 0)); n = _bed(Z, low.astype('f4').ravel(), at.ravel(), to, A, order, brook_m2, w, d); return Z, n, (A >= brook_m2).reshape(ny, nx) & np.isfinite(low)
+    to, A, order = _downhill(low.astype('f4'), land, False); w, d = channel(A / 1e6) if dig else (np.zeros(A.size), np.zeros(A.size)); d = np.maximum(d * np.broadcast_to(deeper, (ny, nx)).ravel(), np.broadcast_to(least, (ny, nx)).ravel() * (d > 0)); still = np.zeros(A.size, bool) if pond is None else pond.ravel(); d[still] = 0; n = _bed(Z, low.astype('f4').ravel(), at.ravel(), to, A, order, brook_m2, w, d, still); return Z, n, (A >= brook_m2).reshape(ny, nx) & np.isfinite(low)
 
 
 @nb.njit(cache=True)

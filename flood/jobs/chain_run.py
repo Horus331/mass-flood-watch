@@ -23,3 +23,5 @@ def main(arg, index, out):
             lev = tray['level_m'][near]; lo = low[near]; wet = lev - lo >= .1; rows.append(dict(mark=m['hwm_id'], river=m['river'], place=p, storm=s, mark_m=float(m['elev_navd88_m']), level_m=float(lev[wet].max()) if wet.any() else None, lowest_m=float(lo.min())))
         (O / f'marks_{index}.json').write_text(json.dumps(rows)); np.savez_compressed(O / f'chain_{index}.npz', **sent)
     for p in places.order(want): run.run_place(conf, p, storms, out=O, look=look, sent='work/outflow')
+    if J.get('apart'):      # several jobs hold the same basin, for other storms
+        for f in [*O.glob('0*.npz'), *O.glob('points_*.npz')]: f.rename(f.with_name(f'{f.stem}_job{index}.npz'))

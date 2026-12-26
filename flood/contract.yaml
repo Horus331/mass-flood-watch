@@ -6,6 +6,7 @@ box:            {units: 'x and y of the south-west corner, width and height in m
 road_points:    {units: 'road number, x, y every 2 m along each road'}
 brooks:         {units: true where a brook or river runs, on: [y, x]}
 built:          {units: true where more than 30 per cent within 250 m is paved, on: [y, x]}
+standing_m:     {units: 'water that stands in ponds and lakes before the storm, m over the square', on: [y, x], range: [0, 20]}
 sags:           {units: 'from and to square of every street sag drain'}
 grid:           {units: 'squares for the water step, with the 2 m heights kept inside (water.prepare)'}
 joined_share:   {units: share of the square that is paving joined to pipes, on: [square], range: [0, 1]}
