@@ -1,21 +1,42 @@
 {
- "made": "2026-12-26T11:16Z",
+ "made": "2026-12-26T12:10Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-26T11:16Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-26T11:16Z",
+ "last_condition": "2026-12-26T12:10Z",
  "reasons": [
   "Flood Warning until 2026-12-27T05:00Z (Berlin, Bolton, Hudson, Marlborough, ...)",
+  "Flood Watch from 2026-12-28T12:00Z until 2026-12-29T12:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
   "Flood Warning (river) from 2026-12-27T00:00Z until 2026-12-27T06:00Z (Berlin, Bolton, Hudson, Marlborough, ...)"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-26T11:16Z",
+   "last": "2026-12-26T12:10Z",
    "next": "real time (checked every run)",
    "alerts": [
+    {
+     "event": "Flood Watch",
+     "sent": "2026-12-26T11:52Z",
+     "start": "2026-12-28T12:00Z",
+     "end": "2026-12-29T12:00Z",
+     "towns": [
+      "Ashburnham",
+      "Ashby",
+      "Ashland",
+      "Auburn",
+      "Bellingham",
+      "Berlin",
+      "Blackstone",
+      "Bolton",
+      "Boxborough",
+      "Boylston",
+      "Brookfield",
+      "Charlton"
+     ]
+    },
     {
      "event": "Flood Warning",
      "sent": "2026-12-25T06:47Z",
@@ -54,15 +75,15 @@
    ]
   },
   "radar": {
-   "last": "2026-12-26T11:12Z",
-   "next": "2026-12-26T11:14Z",
+   "last": "2026-12-26T12:06Z",
+   "next": "2026-12-26T12:08Z",
    "product": "MRMS RadarOnly QPE 1 h",
    "max_1h_mm": 0.0
   },
   "hrrr": {
-   "last": "2026-12-26T09:00Z",
-   "next": "2026-12-26T10:50Z",
-   "cycle": "2026-12-26 09Z",
+   "last": "2026-12-26T10:00Z",
+   "next": "2026-12-26T11:50Z",
+   "cycle": "2026-12-26 10Z",
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
