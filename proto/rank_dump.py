@@ -26,12 +26,18 @@ def dump(pdir, share=0.03):
         q = f['properties']; d = [v if v is not None else 0 for v in (q.get('d') or [])]
         wet[int(q['segment'])] = dict(score=round(float((max(d[i0:]) - d[i0]) if len(d) > i0 else 0.0), 2), p=round(float(q.get('p_close') or 0), 4),
                                       h30=q.get('h30_h', q.get('h30')))
+    # roster: the run box's road segments (ids are NOT 0..N-1: they run to 52,696); docs/proto/drains/drain_est_d3.csv lists exactly the
+    # 45,099 segments of the District run box (26 Dec: the first dump used range(N) and lost every road with an id >= 45,099, D10's 45406 among them)
+    import csv as _csv
+    roster = [int(r['segment']) for r in _csv.DictReader(open(os.path.join(os.path.dirname(HERE), 'docs', 'proto', 'drains', 'drain_est_d3.csv')))]
+    assert len(roster) == N, (len(roster), N)
     rows = [[s, wet[s]['score'] if s in wet else 0.0, wet[s]['p'] if s in wet else 0.0, wet[s]['h30'] if s in wet else None, 0 if s in wet else 1]
-            for s in range(N)]
+            for s in roster]
+    out_of_roster = sorted(set(wet) - set(roster))
     rows.sort(key=lambda x: (-x[1], x[0]))
     budget = math.ceil(share * N); cut = rows[budget - 1][1] if N else None
     return dict(columns=['segment', 'score_cm', 'p_close', 'h30_h', 'never_wet'], segments_total=N, segments_with_water=len(wet),
-                extra_ids_not_in_box=sorted(s for s in wet if s >= N)[:20], onset_frame=i0, rain_hours=len(rain), budget=budget,
+                wet_not_in_roster=len(out_of_roster), wet_not_in_roster_ids=out_of_roster[:20], onset_frame=i0, rain_hours=len(rain), budget=budget,
                 cut_score_cm=cut, above_cut=sum(x[1] > cut for x in rows) if N else None, tie_at_cut=sum(x[1] == cut for x in rows) if N else None,
                 p_ge_50=sorted(x[0] for x in rows if x[2] >= 0.5), rows=rows)
 

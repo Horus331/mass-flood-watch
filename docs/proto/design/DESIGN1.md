@@ -259,3 +259,11 @@ EDGE_STRIP1 (box edges read too little water), now seen on a second storm. Nothi
 seeing these numbers: the 96.6 % on 117 roads away from both edges makes the east tiles usable with a caveat, not passed. The clean test is a
 join column centred on the join (design_v1g, x 196-216 km, same settings), compared with both sides on roads more than 500 m from any tile
 edge, bar 95 %; queued.
+
+DESIGN_EAST1 join check (26 Dec 20:53Z; rule and merge chosen AFTER the first check failed): the join column design_v1g (x 196-216 km) against
+each side, on roads at least 500 m from the edge of the tile each run takes them from, listed in either run, same side of P 0.5: old tiles
+design_v1b 1,031 of 1,042 (98.9 %; red 97 vs 86), east tiles design_v1e 931 of 948 (98.2 %; red 82 vs 97). Both pass 95 %. The east tiles
+still miss red roads near their own edge (one-way gap), so each road east of x = 206 km takes the tile where it lies deepest inside among
+v1b, v1e and v1g: roads_10yr_east.csv, 756 listed roads, 78 red, none within 500 m of its tile's edge (3,965 roads from v1g, 1,668 from v1e).
+computed_10yr.csv marks all 48,350 District roads (2 not computed); roads_10yr.csv unchanged. Usable as the old model's 10-year answer for
+the eastern towns, with the caveat that the merge rule was chosen after seeing the data.

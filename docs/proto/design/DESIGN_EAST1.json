@@ -1,0 +1,38 @@
+{
+ "rule": "join column check and deepest-tile merge, chosen after the first check failed (DESIGN1.md 26 Dec correction)",
+ "district_roads": 48350,
+ "computed": {
+  "old tiles": 42715,
+  "east tiles (v1g)": 3965,
+  "east tiles (v1e)": 1668,
+  "not computed": 2
+ },
+ "east_rows": 756,
+ "east_red": 78,
+ "east_rows_within_500m_of_edge": 0,
+ "first_check_a": "failed: 243 of 260 (93.5 %) in the 2 km overlap, tile edges",
+ "join_checks": {
+  "old_v1b_vs_join": {
+   "roads": 1042,
+   "same_side": 1031,
+   "share": 0.989,
+   "red_side": 97,
+   "red_join": 86,
+   "pass_": true
+  },
+  "east_v1e_vs_join": {
+   "roads": 948,
+   "same_side": 931,
+   "share": 0.982,
+   "red_side": 82,
+   "red_join": 97,
+   "pass_": true
+  }
+ },
+ "check_b": {
+  "roads_10yr_unchanged": true
+ },
+ "check_c": {
+  "all_marked": true
+ }
+}
