@@ -53057,6 +53057,20 @@
    },
    "after": [],
    "why": "D10_RANK1: ranking score of all 45,099 roads for D10 and the 24 Dec 06Z issue run (no reports read)"
+  },
+  {
+   "id": "design_v1e_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/design_v1e.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [],
+   "why": "DESIGN_EAST1: bring the 6 eastern 10-year tiles back to main"
   }
  ],
  "cancel": [
