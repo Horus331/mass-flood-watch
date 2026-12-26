@@ -80348,13 +80348,13 @@
    "slurm": {
     "state": "RUNNING",
     "tasks": 8,
-    "done": 2,
+    "done": 5,
     "failed": 0,
     "elapsed": "00:48:28"
    }
   },
   "fcd3_forecast_d3_2026122618_post0": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2853823",
    "kind": "forecast_d3",
    "env": {
@@ -80377,12 +80377,13 @@
    "at": "2026-12-26T20:06:48Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:12:47"
-   }
+    "elapsed": "00:32:00"
+   },
+   "finished": "2026-12-26T21:37:44Z"
   },
   "fcd3_forecast_d3_2026122618_post": {
    "status": "running",
@@ -80409,14 +80410,14 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 2,
-    "done": 0,
+    "tasks": 5,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:05:13"
+    "elapsed": "00:24:26"
    }
   },
   "top3pct_2026122618": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2853825",
    "kind": "site_readout",
    "env": {
@@ -80433,12 +80434,13 @@
    "at": "2026-12-26T20:06:48Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:00:15"
+   },
+   "finished": "2026-12-26T21:37:44Z"
   },
   "design_v1g_runs": {
    "status": "completed",
@@ -80516,7 +80518,7 @@
    "finished": "2026-12-26T20:36:50Z"
   },
   "rank_dump_d10_06z_c": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2854382",
    "kind": "site_readout",
    "env": {
@@ -80530,9 +80532,17 @@
    },
    "after": [],
    "at": "2026-12-26T21:07:12Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:11"
+   },
+   "finished": "2026-12-26T21:37:44Z"
   }
  },
- "updated": "2026-12-26T21:07:12Z",
+ "updated": "2026-12-26T21:37:44Z",
  "paused": false
 }
