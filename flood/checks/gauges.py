@@ -13,13 +13,13 @@ def measured(gauge, storm, more=0):
 
 def compare(model, real, km2):
     """Storm water only: both flows above the same rising line. -> highest flow and its hour, and mm, model then river"""
-    line = lambda q: np.maximum(q - q[0] - river.SLOPE * km2 * np.arange(len(q)), 0); m, r = line(np.r_[0, model]), line(real); return dict(model=round(float(m.max()), 2), river=round(float(r.max()), 2), model_hour=int(m.argmax()), river_hour=int(r.argmax()), model_mm=round(float(river.above_line(np.r_[0, model], km2)), 2), river_mm=round(float(river.above_line(real, km2)), 2))
+    line = lambda q: np.maximum(q - q[0] - river.SLOPE * km2 * np.arange(len(q)), 0); m, r = line(np.r_[model[0], model]), line(real); return dict(model=round(float(m.max()), 2), river=round(float(r.max()), 2), model_hour=int(m.argmax()), river_hour=int(r.argmax()), model_mm=round(float(river.above_line(np.r_[model[0], model], km2)), 2), river_mm=round(float(river.above_line(real, km2)), 2))
 
 
 def main(gauge, storms, experiment='experiments/base.yaml', out=None):
-    conf = core.settings(core.HERE / experiment); keep = {}; res = {}; km2 = json.loads((places.ROOT / 'flood/data/usgs_basins.json').read_text())[gauge]['km2']
+    conf = core.settings(core.HERE / experiment); r = conf['pieces']['runoff']; conf['pieces']['runoff'] = dict(r if isinstance(r, dict) else dict(use=r), after=True); keep = {}; res = {}; km2 = json.loads((places.ROOT / 'flood/data/usgs_basins.json').read_text())[gauge]['km2']
     for s in storms:
-        r = measured(gauge, s)
+        r = measured(gauge, s, 24 * (places.ROOT / f'flood/data/after/{s}.npz').exists())
         if not np.isfinite(r).all(): print(gauge, s, 'no river data', flush=True); continue
         t = time.time(); m = core.run(conf, s, keep, gauge)['outflow']['m3s']; res[s] = dict(compare(m, r, km2), flow=np.round(m, 2).tolist()); print(gauge, s, {k: v for k, v in res[s].items() if k != 'flow'}, round(time.time() - t), 's', flush=True)
         if out: Path(out).mkdir(parents=True, exist_ok=True); Path(out, f'{gauge}.json').write_text(json.dumps(res))

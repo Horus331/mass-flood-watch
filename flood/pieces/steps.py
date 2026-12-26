@@ -79,14 +79,16 @@ def town_pipes(tray, inlets=100.):
 
 
 @piece('runoff.store', needs=['storm', 'grid', 'box', 'soil_group', 'paved_near'], gives=['rain_mm', 'paved_mm', 'soil_mm'])
-def store(tray, folder='storms', slow_h=0, town=0):
+def store(tray, folder='storms', slow_h=0, town=0, after=False):
     """Hourly water from paving and from each soil group, worked out before on the 1 km rain grid (prep/storm_runoff.py, rules/ground.md).
     slow_h: hours that soil water takes on its way through the ground before it comes out (a store that empties with this time constant).
-    town: where this per cent or more within 250 m is paved, soil water runs off on top at once, as it does from short lawns between streets; below it, a share in proportion."""
+    town: where this per cent or more within 250 m is paved, soil water runs off on top at once, as it does from short lawns between streets; below it, a share in proportion.
+    after: go on for the 24 hours after the storm (prep/storm_after.py), for checks against river gauges."""
     from pyproj import Transformer
     _, _, _, x, y = _squares(tray['grid']); D = tray['grid']['dx']; x0, y0 = tray['box'][:2]; z = np.load(ROOT / f'flood/data/{folder}/{tray["storm"]}.npz'); lo, la = Transformer.from_crs(T.CRS, 4326, always_xy=True).transform(x0 + (x + .5) * D, y0 + (y + .5) * D); i = np.abs(z['lat'][:, None] - la).argmin(0); j = np.abs(z['lon'][:, None] - lo).argmin(0)
-    soil = z['soil'][:, tray['soil_group'], i, j] / 100.; k = np.exp(-1 / slow_h) if slow_h else 0; q = np.clip(tray['paved_near'] / town, 0, 1) if town else 0; soil = q * soil + (1 - q) * lfilter([1 - k], [1, -k], soil, axis=0) if slow_h else soil
-    return dict(rain_mm=float(z['rain'].sum(0)[i, j].mean() / 100), paved_mm=z['paved'][:, i, j] / 100., soil_mm=soil)
+    more = [np.load(f)] if after and (f := ROOT / f'flood/data/after/{tray["storm"]}.npz').exists() else []; all_ = lambda n: np.concatenate([z[n], *(m[n] for m in more)])
+    soil = all_('soil')[:, tray['soil_group'], i, j] / 100.; k = np.exp(-1 / slow_h) if slow_h else 0; q = np.clip(tray['paved_near'] / town, 0, 1) if town else 0; soil = q * soil + (1 - q) * lfilter([1 - k], [1, -k], soil, axis=0) if slow_h else soil
+    return dict(rain_mm=float(z['rain'].sum(0)[i, j].mean() / 100), paved_mm=all_('paved')[:, i, j] / 100., soil_mm=soil)
 
 
 @piece('pipes.to_brook', needs=['grid', 'paved_mm', 'soil_mm', 'joined_share', 'pipe_mmh', 'standing_m'], gives=['water_in_mm', 'street_pipes'])
@@ -97,6 +99,16 @@ def to_brook(tray, brook_ha=25, soil_under=0., take_standing=False):
     for h in range(len(p)): np.add.at(w[h], out, (p[h] - over[h]) * a + soil[h] * soil_under)
     i = np.nonzero((a > .02) & (out != flat) & (tray['standing_m'].ravel()[flat] == 0) & take_standing)[0]; room = np.maximum(tray['pipe_mmh'][i] - (p - over)[:, i], 0) * a[i] * tray['grid']['dx'] ** 2 / 3.6e6
     return dict(water_in_mm=w.reshape(len(p), *on.shape), street_pipes=(np.stack([*np.divmod(flat[i], on.shape[1]), *np.divmod(out[i], on.shape[1])], 1), room))
+
+
+@piece('start.dry', needs=['grid'], gives=['river_start'])
+def dry(tray): return dict(river_start=(np.zeros(tray['grid']['s'].shape[:2]), 0))
+
+
+@piece('start.flowing', needs=['storm', 'grid'], gives=['river_start'])
+def flowing(tray, warm_h=24, brook_ha=25):
+    """Rivers are not empty when a storm comes. Every square sends the flow measured just before the storm (prep/base_flow.py) to where its brook starts, all through the storm, and for warm_h hours before it so that the beds fill."""
+    low, on, flat, _, _ = _squares(tray['grid']); D = tray['grid']['dx']; b = json.loads((ROOT / 'flood/data/base_flow.json').read_text())[tray['storm']]; m = np.zeros(on.size); np.add.at(m, T.outfalls(low, on, D, brook_m2=brook_ha * 1e4)[flat], b * D * D / 1e6); return dict(river_start=(m.reshape(on.shape), warm_h))
 
 
 @piece('inflow.none', needs=['grid'], gives=['inflow', 'closed_edge'])
@@ -111,12 +123,14 @@ def from_above(tray, folder='work/outflow'):
     edge = lambda out: on & binary_dilation(np.pad(out, 1, constant_values=True), np.ones((3, 3)))[1:-1, 1:-1]; return dict(inflow=got, closed_edge=edge(~on) & ~edge(~on & ~up))
 
 
-@piece('water.moving', needs=['grid', 'box', 'water_in_mm', 'street_pipes', 'sags', 'inflow', 'closed_edge', 'standing_m'], gives=['level_m', 'outflow'])
+@piece('water.moving', needs=['grid', 'box', 'water_in_mm', 'street_pipes', 'sags', 'inflow', 'closed_edge', 'standing_m', 'river_start'], gives=['level_m', 'outflow'])
 def moving(tray, sag_drain_m3s=.03, fast=3.):
     """Shallow water hour by hour (water.py). Water that reaches the rim of the basin leaves it, except along a closed edge."""
-    g = tray['grid']; _, on, _, _, _ = _squares(g); D = g['dx']; rim = on & binary_dilation(~np.pad(on, 1))[1:-1, 1:-1] & ~tray['closed_edge']; w = tray['water_in_mm'].astype('f4')
-    for y, x, q in tray['inflow']: n = min(len(q), len(w)); w[:n, y, x] += (np.asarray(q[:n]) * 3.6e6 / D ** 2).astype('f4')
-    at, room = tray['street_pipes']; o = water.run(g, w, len(w), sink=np.where(rim, 1e7, 0).astype('f4'), pipes=np.r_[tray['sags'], at], pipe_m3s=np.c_[np.full((len(w), len(tray['sags'])), sag_drain_m3s), room], fast=fast, start=tray['standing_m'] if tray['standing_m'].any() else None); y, x = np.unravel_index(o['taken'].argmax(), on.shape); return dict(level_m=o['top'], outflow=dict(x=tray['box'][0] + (x + .5) * D, y=tray['box'][1] + (y + .5) * D, m3s=o['out_m3s']))
+    g = tray['grid']; _, on, _, _, _ = _squares(g); D = g['dx']; rim = on & binary_dilation(~np.pad(on, 1))[1:-1, 1:-1] & ~tray['closed_edge']; mm = 3.6e6 / D ** 2; w = tray['water_in_mm'].astype('f4'); base, early = tray['river_start']; quiet = np.array(base * mm, 'f4'); w += quiet
+    for y, x, q in tray['inflow']: n = min(len(q), len(w)); w[:n, y, x] += (np.asarray(q[:n]) * mm).astype('f4'); quiet[y, x] += q[0] * mm
+    at, room = tray['street_pipes']; w = np.concatenate([np.repeat(quiet[None], early, 0), w]); room = np.pad(room, ((early, 0), (0, 0))); still = tray['standing_m']
+    o = water.run(g, w, len(w), sink=np.where(rim, 1e7, 0).astype('f4'), pipes=np.r_[tray['sags'], at], pipe_m3s=np.c_[np.full((len(w), len(tray['sags'])), sag_drain_m3s), room], fast=fast, start=still if still.any() else None); y, x = np.unravel_index(o['taken'].argmax(), on.shape)
+    return dict(level_m=o['top'], outflow=dict(x=tray['box'][0] + (x + .5) * D, y=tray['box'][1] + (y + .5) * D, m3s=o['out_m3s'][early:]))
 
 
 @piece('roads.deepest', needs=['level_m', 'grid', 'street_m', 'ground_m', 'box', 'road_points'], gives=['road_depth_m', 'point_depth_m'])

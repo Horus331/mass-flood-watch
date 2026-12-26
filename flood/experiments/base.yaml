@@ -7,6 +7,7 @@ pieces:
   drains: town_pipes              # how much street pipes can take
   runoff: {use: store, slow_h: 6}  # rain that does not soak in; soil water comes out over some 6 hours
   pipes: to_brook                 # what pipes carry off, what stays on the street
+  start: dry                      # rivers empty or already flowing when the storm comes
   inflow: none                    # rivers that come in from the basins above
   water: moving                   # water runs downhill, hour by hour
   roads: deepest                  # deepest water on every road

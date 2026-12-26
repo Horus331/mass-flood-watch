@@ -1,0 +1,11 @@
+"""How much the rivers carry just before each storm: the middle of all river gauges we have, m3/s per km2 of land, at the first hour of the storm file; and the middle of every month, for storms without gauge data. -> flood/data/base_flow.json
+Run: python -m flood.prep.base_flow"""
+import glob, json, numpy as np
+from pathlib import Path
+
+F = np.load('flood/data/usgs_flow.npz'); B = json.load(open('flood/data/usgs_basins.json')); G = [g for g in B if g in F.files and B[g]['geometry']]; Q = np.stack([F[g] / B[g]['km2'] for g in G]); t0 = np.datetime64(int(F['t0']), 's').astype('datetime64[h]')
+month = (t0 + np.arange(Q.shape[1])).astype('datetime64[M]').astype(int) % 12; out = {'month': [round(float(np.nanmedian(Q[:, month == m])), 4) for m in range(12)]}
+for f in sorted(glob.glob('flood/data/storms/*.npz')):
+    h = int((np.datetime64(str(np.load(f)['t0'])[:13]) - t0) / np.timedelta64(1, 'h')); q = Q[:, h] if 0 <= h < Q.shape[1] else np.array([np.nan])
+    out[Path(f).stem] = round(float(np.nanmedian(q)), 4) if np.isfinite(q).sum() >= 10 else out['month'][int(str(np.load(f)['t0'])[5:7]) - 1]
+json.dump(out, open('flood/data/base_flow.json', 'w'), indent=0); print(out)

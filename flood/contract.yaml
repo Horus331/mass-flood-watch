@@ -18,6 +18,7 @@ paved_mm:       {units: mm each hour that paving sheds, on: [hour, square], rang
 soil_mm:        {units: mm each hour that soil sheds, on: [hour, square], range: [0, 300]}
 water_in_mm:    {units: mm each hour put on each square, on: [hour, y, x], range: [0, 1000000]}
 street_pipes:   {units: 'from and to square, and m3/s each hour, of the room street pipes have left for water standing on the paving'}
+river_start:    {units: 'm3/s that every square sends to its brook before and during the storm, on [y, x], and for how many hours before it'}
 inflow:         {units: '[(y, x, m3/s hour by hour)] for each river that comes in'}
 closed_edge:    {units: true where the edge of the basin touches a basin above it, on: [y, x]}
 outflow:        {units: 'where most water leaves (x, y) and all that leaves, m3/s hour by hour'}
