@@ -35,3 +35,25 @@ The test was tried on made-up models only: random numbers read "not shown", and 
 The dry run also showed the simple map (13 % on all roads, on an earlier division of the towns). No water run was read.
 
 Second reader (15:50Z), 50 rows drawn at random, reading the plans without the first reader's words: 49 say the road floods, 1 only calls it a trouble spot for drainage. No crossing street was contradicted. In about 10 of the 50 the words are loose: a named flood-prone area, or buildings that flood beside the road. Two places may have been mended since.
+
+## The reading, 16:55Z 26 Dec (look 1): NOT SHOWN by the rule, though every score at the top of the list goes up
+104 spots in 22 towns. 14 of the 118 (Brookfield, North Brookfield, Southbridge) fall in a part of the district where our lidar has a hole, see below.
+| List | All roads | Similar traffic | By length |
+|---|---|---|---|
+| FACTS (length and cars, fitted) | 12.5 | 12.3 | 1.9 |
+| FACTS + BOTH (with water), the one that decides | 22.1 | 20.2 | 8.7 |
+| FACTS + NEW | 18.3 | 17.3 | 7.7 |
+| FACTS + OLD | 18.3 | 16.3 | 8.7 |
+| FACTS + MAP | 11.5 | 13.5 | 3.8 |
+| New model alone | 18.3 | 15.4 | 11.5 |
+| Old model alone | 15.4 | 18.3 | 5.8 |
+| Longest / busiest / length x cars | 14.4 / 6.7 / 9.6 | 12.1 / 8.3 / 14.6 | 1.0 / 1.0 / 0.0 |
+| Chance | 4.8 | | |
+FACTS + BOTH against FACTS: +9.6 (+3.4 to +18.3), +7.9 (+3.5 to +12.6), +6.7 (+1.2 to +16.1): above luck on all three. But the gain in chance per spot, which counts every spot and not only the top 3 %, is +0.016 (-0.074 to +0.136). The rule asked for both, so: not shown. The sealed half stays shut.
+Without Maynard (28 spots, a list of names with no reason given) the gain is +0.081 (+0.002 to +0.153): the answer hangs on one town.
+The simple map adds nothing here.
+
+Looked at afterwards on this open half, to learn, not to decide: a spot against 60 roads of the same length in its town (0.50 = chance): brook flow over culvert capacity 0.57, old model 0.55, new model 0.55, metres under 15 cm 0.53, street dips 0.48, drains 0.51. So the brooks under the roads carry most of what the water knows; dips and drains carry nothing here. All of it is weak.
+
+## A hole found on the way
+2,210 of the district's 48,350 roads have no water at all: Sturbridge, Southbridge, Brookfield, North and East Brookfield, part of Oakham and Hubbardston. The 2021 lidar stops at 72 degrees west. It was written before as "two basins outside the lidar"; it is more than that. Also, the list of lidar tiles was drawn along the district line, so basins that reach over it to the east were run with part of their land missing. Older MassGIS lidar (2015, 2013-14) covers the west, and the 2021 survey itself covers the east. Both go into the second version.
