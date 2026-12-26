@@ -20,3 +20,6 @@ In Worcester none of the 18 roads with a brook over them was reported (about 1 w
 A brook over the road counted only as a few wet metres, though the water there is fast and closes the road, so it gets 60 m more, the length of road the step looks at on each side. Chosen among three values on these two storms: that is a choice made on road reports, and is counted as such.
 By the rule the piece goes in: mean of the two fair scores 29.4 before, 32.6 after.
 (Times in these rule files on 26 Dec were first written by feel, up to five hours too late; at 05:35Z they were set to the time of the commit that holds them.)
+
+06:20Z, two faults seen in the list of overtopped crossings, not in the scores. (1) In the middle of Worcester brooks run in buried channels; the lidar shows no bed beside the road, so the opening got almost no head. Now a pipe has at least 30 cm of cover above it. (2) Where the size is not surveyed, the land above was sometimes read in the wrong square (3 m3/s from 0.02 km2). Now the land above is at least the flow divided by 10 m3/s per km2, which is 36 mm in an hour with all of it running off.
+Overtopped by more than 15 cm: Leominster 42 -> 29 crossings (37 % of these roads reported), Worcester 24 -> 8. Scores with 60 m more: 36.0 / 31.4 / 29.1 and 38.2 / 38.2 / 32.7.

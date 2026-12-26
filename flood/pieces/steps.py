@@ -186,9 +186,10 @@ def overtop(tray, reach=25., along=60.):
         if not far.any(): continue
         q = np.unravel_index(np.where(far, W, 9e9).argmin(), W.shape); sq = [(int((r - m + v[0]) * 2 // D), int((c - m + v[1]) * 2 // D)) for v in (p, q)]; v = min(sq, key=lambda v: Q[v]); flow = Q[v]      # the smaller of both sides: a side brook that ends in a river beside the road is not the river
         n = np.s_[max(v[0] - 1, 0):v[0] + 2, max(v[1] - 1, 0):v[1] + 2]; like = (Q[n] >= flow / 2) & (Q[n] <= flow * 2); km2 = max(A[v], A[n][like].max(initial=0))      # the land above the square that carries this flow
-        size = opening(C[i], km2)
+        size = opening(C[i], max(km2, flow / 10))      # 10 m3/s from 1 km2 is 36 mm in an hour, all of it running off: less land than that was read in the wrong square
         if size is None: continue
-        crest = e.min(); can = carries(*size, max(crest - max(W[p], W[q]), .3)); over = 0.
+        crest = e.min(); can = carries(*size, max(crest - max(W[p], W[q]), size[1] + .3))      # the pipe fits under the road, with 30 cm on top, also where the lidar shows no bed
+        over = 0.
         if flow > can:
             lo, hi = 0., 5.
             for _ in range(30): over = (lo + hi) / 2; lo, hi = (over, hi) if 1.6 * 2 * (np.maximum(crest + over - e, 0) ** 1.5).sum() < flow - can else (lo, over)
