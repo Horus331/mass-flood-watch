@@ -1,0 +1,101 @@
+# Every dataset we hold, and where it stands in the new model. in = a piece uses it; check = the model is measured against it; next = has a place, not built yet; left out = with the reason.
+# Long notes on each: the design document. Nothing is thrown away: "left out" means not read by the model.
+D01: {now: left out, name: "3DEP 10 m elevation", how: "the 0.5 m lidar replaces it"}
+D02: {now: left out, name: "3DEP 1 m elevation boxes", how: "same ground as the lidar, 4 boxes only"}
+D03: {now: in, name: "MassGIS 2021 QL1 lidar, 0.5 m", how: "pieces/terrain.py: the ground, 2 m shape kept in 20 m squares"}
+D04: {now: left out, name: "HAND version 1 (height above nearest drainage)", how: "0 on half of the roads, a fault in it"}
+D05: {now: left out, name: "HAND version 2", how: "flood spots sit at the middle of all roads (48th percentile)"}
+D06: {now: left out, name: "Closed hollows list (HOLLOW1)", how: "dips from the 2 m lidar replace it; alone 8 % against 17 % (rules/dips.md)"}
+D07: {now: left out, name: "Water bodies / lake cells", how: "the flat water surfaces are in the lidar"}
+D08: {now: in, name: "SSURGO hydrologic group and water table", how: "prep/storm_runoff.py: how much each soil can hold"}
+D09: {now: left out, name: "SSURGO Green-Ampt parameters", how: "a limit on soaking in made every group of storms worse (rules/ground.md)"}
+D10: {now: next, name: "Surficial geology 1:24,000", how: "soil where the soil map says city"}
+D11: {now: next, name: "gNATSGO", how: "soil where the soil map says city"}
+D12: {now: in, name: "MRMS hourly gauge-corrected rain, Pass 2", how: "data/storms: hourly rain, 1 km"}
+D13: {now: in, name: "MRMS gauge-corrected rain before Oct 2020", how: "data/storms: hourly rain, 1 km"}
+D14: {now: next, name: "MRMS 2-minute rate / 5-minute forcing", how: "minute rain for street peaks"}
+D15: {now: next, name: "MRMS radar-only and Pass 1", how: "rain of the last hours in the live forecast"}
+D16: {now: next, name: "MRMS FLASH (CREST flow, rain to guidance ratio)", how: "flow in small streams, as a second opinion"}
+D17: {now: next, name: "Stage IV rain", how: "rain of March 2010"}
+D18: {now: check, name: "AORC 1 km rain", how: "11 years of rain to build the soil piece (rules/ground.md)"}
+D19: {now: check, name: "Daily gauge rain (CoCoRaHS, GHCN)", how: "rules/rain.md: 2 % off in total, 12.5 % at a gauge"}
+D20: {now: check, name: "ASOS 1-minute rain", how: "rules/rain.md: how uneven rain is inside an hour"}
+D21: {now: left out, name: "IMERG satellite rain", how: "radar is finer and better here"}
+D22: {now: check, name: "Atlas 14 rain frequencies", how: "rules/drains.md: second estimate of what pipes carry, by the design standards"}
+D23: {now: next, name: "HRRR forecast", how: "the live forecast"}
+D24: {now: next, name: "REFS / RRFS ensemble", how: "the live forecast"}
+D25: {now: next, name: "ECMWF and AIFS", how: "the live forecast"}
+D26: {now: next, name: "NBM blend", how: "the live forecast"}
+D27: {now: next, name: "Station rain climatology (ACIS)", how: "rain days without reports"}
+D28: {now: in, name: "NHDPlus HR streams, regional widths", how: "pieces/terrain.py: only the rule for channel width; streams come from the lidar itself"}
+D29: {now: in, name: "Crossings version 1", how: "pieces/terrain.py, openings: where water goes under a road"}
+D30: {now: in, name: "Crossings version 2", how: "pieces/terrain.py, openings: where water goes under a road"}
+D31: {now: next, name: "NAACC surveys, 30 Nov 2026 pull", how: "real culvert sizes; now every crossing lets water through freely"}
+D32: {now: next, name: "Culvert sizes D1 (Marlborough and others)", how: "real culvert sizes; now every crossing lets water through freely"}
+D33: {now: next, name: "Marlborough hydraulic vulnerability points", how: "sizes where nobody surveyed"}
+D34: {now: in, name: "CMRPC culvert hub", how: "pieces/terrain.py, openings: where water goes under a road"}
+D35: {now: in, name: "MA stream crossings design flows", how: "pieces/terrain.py, channel: depth of river beds, from the measured crossings"}
+D36: {now: next, name: "Bridges, National Bridge Inventory 2024", how: "waterway openings of bridges"}
+D37: {now: next, name: "Dams", how: "dams and reservoirs hold flood water back; rivers behind flood dams are left out of the checks until then"}
+D38: {now: next, name: "FEMA cross-sections, flood heights, profiles", how: "river cross-sections and 10 and 100-year heights, to check the beds"}
+D39: {now: check, name: "FEMA flood zones", how: "baselines/simple_map"}
+D40: {now: next, name: "USGS channel measurements and ratings", how: "bankfull width and depth measured at gauges, to check the beds"}
+D41: {now: next, name: "Culvert drainage areas", how: "flow at each culvert"}
+D42: {now: next, name: "USGS HEC-RAS models at crossings", how: "check of the culvert law"}
+D43: {now: in, name: "Marlborough drains", how: "prep/drains_capacity.py: how much the street pipes carry, per road"}
+D44: {now: in, name: "Leominster drains (city layer and the earlier zip)", how: "prep/drains_capacity.py: how much the street pipes carry, per road"}
+D45: {now: in, name: "Fitchburg drains", how: "prep/drains_capacity.py: how much the street pipes carry, per road"}
+D46: {now: in, name: "Gardner drains", how: "prep/drains_capacity.py: how much the street pipes carry, per road"}
+D47: {now: in, name: "Westborough drains", how: "prep/drains_capacity.py: how much the street pipes carry, per road"}
+D48: {now: in, name: "Framingham drains", how: "prep/drains_capacity.py: how much the street pipes carry, per road"}
+D49: {now: in, name: "Wachusett watershed drains (DCR)", how: "prep/drains_capacity.py: how much the street pipes carry, per road"}
+D50: {now: in, name: "Northborough, Ashland, Mendon, Sturbridge, Webster drains", how: "prep/drains_capacity.py: how much the street pipes carry, per road"}
+D51: {now: in, name: "Westford, Pepperell, Dunstable drains", how: "prep/drains_capacity.py: how much the street pipes carry, per road"}
+D52: {now: next, name: "Worcester catch basins", how: "basins per street in Worcester"}
+D53: {now: in, name: "MassDOT stormwater inlets and manholes", how: "prep/drains_capacity.py: how much the street pipes carry, per road"}
+D54: {now: next, name: "EPA stormwater permit reports (MS4)", how: "how well a town looks after its pipes"}
+D55: {now: left out, name: "Uniform drain rate (6/12/18 mm/h)", how: "one rate for all towns; the pipe piece replaces it"}
+D56: {now: in, name: "Regional 30-town maps; Worcester pipes", how: "prep/drains_capacity.py: how much the street pipes carry, per road"}
+D57: {now: left out, name: "NLCD 2021 impervious", how: "the 1 m map of paving (C-CAP) replaces it"}
+D58: {now: in, name: "C-CAP 1 m impervious (2016)", how: "data/land20.npz: paved share, from the 1 m map"}
+D59: {now: next, name: "NLCD land cover", how: "roughness by surface: streets smooth, woods rough"}
+D60: {now: next, name: "MassGIS land cover / land use 2016", how: "roughness by surface: streets smooth, woods rough"}
+D61: {now: next, name: "MassGIS building outlines", how: "buildings, when squares are 1 to 2 m"}
+D62: {now: next, name: "Curbs and road width (Road Inventory)", how: "curbs and road width, when squares are 1 to 2 m"}
+D63: {now: next, name: "NWM soil wetness", how: "wetness of the soil before a storm, against the store that remembers (which has it from rain alone)"}
+D64: {now: next, name: "SMAP soil moisture", how: "wetness of the soil before a storm, against the store that remembers (which has it from rain alone)"}
+D65: {now: next, name: "SPoRT-LIS soil moisture", how: "wetness of the soil before a storm, against the store that remembers (which has it from rain alone)"}
+D66: {now: next, name: "SNODAS snow", how: "snow and frost for winter storms"}
+D67: {now: next, name: "Frost: soil temperature, freezing index", how: "snow and frost for winter storms"}
+D68: {now: left out, name: "USGS wells", how: "wells say nothing at the scale of a road"}
+D69: {now: check, name: "USGS stream gauges", how: "rules/ground.md, streams.md, rivers.md"}
+D70: {now: check, name: "High-water marks March 2010", how: "rules/marks2010.md"}
+D71: {now: next, name: "USGS Short-Term Network marks", how: "depth on streets, against photos and marks"}
+D72: {now: next, name: "Road water depths from photos and news", how: "depth on streets, against photos and marks"}
+D73: {now: next, name: "USGS river-inflow gauges", how: "flow that comes in from outside the district"}
+D74: {now: check, name: "NWS local storm reports and Storm Events", how: "truth/: where water was on a road"}
+D75: {now: check, name: "News, town and police written records", how: "truth/: where water was on a road"}
+D76: {now: check, name: "SeeClickFix reports", how: "truth/: where water was on a road"}
+D77: {now: next, name: "MassDOT wet-road crashes", how: "true reports for a learned last step"}
+D78: {now: next, name: "MassDOT event log", how: "true reports for a learned last step"}
+D79: {now: next, name: "Leominster public works damage points", how: "one worked storm in Leominster, Sep 2023"}
+D80: {now: next, name: "Resident flood map, Leominster", how: "one worked storm in Leominster, Sep 2023"}
+D81: {now: next, name: "Worcester records request", how: "reports in Worcester, already in truth/ where they name a road"}
+D82: {now: next, name: "Lunenburg damage list and photos", how: "one worked storm in Leominster, Sep 2023"}
+D83: {now: next, name: "State disaster damage list DR-4780", how: "damage, for the consequence layer"}
+D84: {now: next, name: "MassDOT repeating flood sites", how: "places that flood again and again; kept apart from the scoring sites"}
+D85: {now: next, name: "Flood spots in town hazard plans", how: "places that flood again and again; kept apart from the scoring sites"}
+D86: {now: next, name: "Dated road-flood reports file", how: "true reports for a learned last step"}
+D87: {now: next, name: "District 4-6 storms", how: "a second test outside the district, once"}
+D88: {now: next, name: "Flood insurance claims", how: "damage, for the consequence layer"}
+D89: {now: next, name: "Waze alerts, probe speeds, Groundsource, fire calls", how: "needs a request that only Mo can send"}
+D90: {now: next, name: "Vermont July 2023 closures", how: "outside check of the culvert law"}
+D91: {now: in, name: "Road graph", how: "places.py: the roads"}
+D92: {now: in, name: "Traffic counts (AADT)", how: "score.py: roads are compared with roads of similar traffic"}
+D93: {now: next, name: "Census blocks, facilities", how: "who is cut off: the consequence layer of the site"}
+D94: {now: check, name: "Latent reporting model outputs", how: "baselines/old_model"}
+D95: {now: next, name: "Satellite water maps (Sentinel-1, OPERA)", how: "water seen from space on big rivers"}
+D96: {now: next, name: "Annual NLCD, MassDEP wetlands, NWM long archive, ERA5-Land, NLDAS", how: "wetland outlines for slow soil water"}
+D97: {now: next, name: "NWM streamflow", how: "flow that comes in from outside the district"}
+D98: {now: next, name: "NWS flash-flood warnings", how: "a list to beat: flash-flood warnings"}
+D99: {now: next, name: "Published local studies (BSC / MRPC, Woodwell)", how: "check of the depth maps"}

@@ -14,6 +14,7 @@ Built beside the old one (`proto/`, `sim/`, `docs/`), which stays as it is until
 | `baselines/` | The old model, the simple map and traffic, as numbers to beat |
 | `rules/` | For each part: pass marks written before the run, then the result, passed or not |
 | `checks/` | Each part against real measurements |
+| `catalog.yaml` | All 99 datasets we hold: used, a check, next, or left out and why |
 | `prep/`, `jobs/`, `data/` | Making the data files, big runs on other machines, and the small files the model reads |
 | `tests/` | Answers we already know |
 
