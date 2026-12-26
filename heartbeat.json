@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-26T18:36:22Z",
- "job": "2852983",
- "host": "compute-2-01.int.turing.wpi.edu",
+ "updated": "2026-12-26T19:06:38Z",
+ "job": "2853209",
+ "host": "compute-2-07.int.turing.wpi.edu",
  "chained": true,
- "next_tick": "2853209",
+ "next_tick": "2853403",
  "cluster_tz": "+0000",
  "reservations": [
   {
@@ -54,31 +54,15 @@
  ],
  "my_jobs": [
   {
-   "id": "2852986_[4-5%3]",
-   "name": "q_design_v1f_runs",
-   "state": "PENDING",
-   "reason": "JobArrayTaskLimit",
-   "partition": "long",
-   "start": "N/A"
-  },
-  {
-   "id": "2852986_3",
+   "id": "2852986_4",
    "name": "q_design_v1f_runs",
    "state": "RUNNING",
    "reason": "None",
    "partition": "long",
-   "start": "2026-12-26T18:26:14"
+   "start": "2026-12-26T18:44:47"
   },
   {
    "id": "2852986_0",
-   "name": "q_design_v1f_runs",
-   "state": "RUNNING",
-   "reason": "None",
-   "partition": "long",
-   "start": "2026-12-26T18:06:42"
-  },
-  {
-   "id": "2852986_1",
    "name": "q_design_v1f_runs",
    "state": "RUNNING",
    "reason": "None",
@@ -102,22 +86,22 @@
    "start": "2026-12-26T21:33:46"
   },
   {
-   "id": "2853209",
+   "id": "2853403",
    "name": "flood_queue",
    "state": "PENDING",
    "reason": "Dependency",
    "partition": "short",
-   "start": "2026-12-26T19:06:17"
+   "start": "2026-12-26T19:36:23"
   },
   {
-   "id": "2852983",
+   "id": "2853209",
    "name": "flood_queue",
    "state": "RUNNING",
    "reason": "None",
    "partition": "short",
-   "start": "2026-12-26T18:36:15"
+   "start": "2026-12-26T19:06:22"
   }
  ],
- "short_pending": 205,
- "short_running": 182
+ "short_pending": 198,
+ "short_running": 159
 }
