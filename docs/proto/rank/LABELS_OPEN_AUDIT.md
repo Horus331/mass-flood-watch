@@ -65,3 +65,7 @@ Rule for the shared key (one version, with the rebuild task):
    5-7 Jan run, beside 33/123 on the old key. No held-out score before the LEARN1 rules are committed.
 Not shown by this: that the model is better than thought (6 of 22 midpoint labels hit at the stored point, 11 of 22 anywhere on the road;
 too few to claim anything).
+
+## Result of Amendments 1-2 on the rebuild's open key (26 Dec 17:12Z)
+Applied by proto/rank/learn1_key.py: 90 sites -> 65 (official 38 -> 13). 9 rows dropped (NWS snow and wind reports), 11 moved, 14 "road only",
+7 flagged. Detail and the readers' agreement: docs/proto/rank/LEARN1_PREREG.md, "Key built".

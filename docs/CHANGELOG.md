@@ -4,6 +4,11 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 
 ## 2026-12-26
 
+- 17:13Z LEARN1 answer key built (no model change, nothing live): proto/rank/learn1_key.py applies LABELS_OPEN_AUDIT Amendments 1-2 to the rebuild's
+  open key. 90 sites -> 65 (official 38 -> 13): 9 NWS snow/wind rows out, 11 labels moved to the crossing their text names, 14 "road only",
+  Sudbury 2 Mar 2018 flagged. Two blind readers agreed on every point both placed; 4 house numbers differ (one reader had no geocoder).
+  Files in docs/proto/rank/learn1_key/; reader tool proto/rank/place_tool.py.
+
 - 11:52Z FC_ALLBOXES1 display fix: the other boxes' roads now hide and return with the open box's own (slider outside the flood window,
   and the forecast-agreement tick box). The open box's agreement layer also comes back when the slider returns to the flood window; before,
   it stayed hidden once the slider had left it. ui_check probes the slider in, out and back in, and records the page version it loaded.
