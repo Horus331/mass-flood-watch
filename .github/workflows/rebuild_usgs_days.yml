@@ -1,0 +1,17 @@
+name: rebuild-usgs-days
+# River flow of the day before the few storms outside 2014 to 2025, for the new model (flood/). Runs only when its script changes on the rebuild branch.
+on:
+  push:
+    branches: [claude/mfw-rebuild-m4iag0]
+    paths: [.github/workflows/rebuild_usgs_days.yml, flood/jobs/usgs_days.py]
+permissions: {contents: write}
+jobs:
+  days:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: flood, fetch-depth: 1}
+      - run: pip install -q numpy && python flood/jobs/usgs_days.py
+      - run: |
+          git config user.name mfw-bot && git config user.email mfw-bot@users.noreply.github.com
+          git add flood/data && git commit -m "River flow before the storms outside 2014 to 2025" && git pull --rebase && git push

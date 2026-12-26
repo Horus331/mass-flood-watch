@@ -1,0 +1,15 @@
+"""Mean flow of the day before a storm (m3/s per km2) at our river gauges, for storms outside 2014 to 2025. Runs on GitHub (rebuild_usgs_days.yml), because USGS is not reachable from everywhere. -> flood/data/usgs_days.json"""
+import datetime as dt, json, urllib.request as U
+from pathlib import Path
+import numpy as np
+
+D = Path(__file__).parents[1] / 'data'; B = json.loads((D / 'usgs_basins.json').read_text()); out = {}
+for f in sorted((D / 'storms').glob('*.npz')):
+    t = str(np.load(f)['t0'])[:10]
+    if 2014 <= int(t[:4]) <= 2025: continue
+    day = str(dt.date.fromisoformat(t) - dt.timedelta(1)); u = f'https://waterservices.usgs.gov/nwis/dv/?format=json&sites={",".join(B)}&startDT={day}&endDT={day}&parameterCd=00060&statCd=00003'; q = {}
+    for s in json.loads(U.urlopen(U.Request(u, headers={'User-Agent': 'flood-research'}), timeout=180).read())['value']['timeSeries']:
+        k = s['sourceInfo']['siteCode'][0]['value']; v = s['values'][0]['value']
+        if v and float(v[0]['value']) >= 0: q[k] = round(float(v[0]['value']) * .0283168 / B[k]['km2'], 5)
+    out[f.stem] = dict(day=day, flow=q); print(f.stem, day, len(q), 'gauges, middle', round(float(np.median(list(q.values()))), 4) if q else None)
+(D / 'usgs_days.json').write_text(json.dumps(out, indent=0))
