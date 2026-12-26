@@ -79808,7 +79808,7 @@
    "finished": "2026-12-26T05:34:56Z"
   },
   "d10_dec2026_24_solve": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2848094",
    "kind": "run_storm",
    "env": {
@@ -79846,15 +79846,16 @@
    "at": "2026-12-26T05:04:55Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:57:12"
-   }
+    "elapsed": "00:58:06"
+   },
+   "finished": "2026-12-26T06:35:08Z"
   },
   "d10_dec2026_24_post": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2848095",
    "kind": "run_storm",
    "env": {
@@ -79892,14 +79893,14 @@
    "at": "2026-12-26T05:04:55Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "RUNNING",
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:28:53"
    }
   }
  },
- "updated": "2026-12-26T06:04:49Z",
+ "updated": "2026-12-26T06:35:08Z",
  "paused": false
 }
