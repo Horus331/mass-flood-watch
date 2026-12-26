@@ -1,0 +1,89 @@
+{
+ "id": "design_v1f",
+ "about": "DESIGN_EAST1 re-run: the same 6 eastern tiles as design_v1e, on the design_v1b / design_v2 pin (271ae2ef) so they match the tiles of roads_10yr.csv; design_v1e ran on fc958adac by mistake and failed check (a)",
+ "results_root": "design_v1f",
+ "dest": "docs/proto/design/design_v1f",
+ "common": {
+  "RES": "20",
+  "LF_PARITY": "1",
+  "LF_LOSS": "cn",
+  "LF_CN_SCALE": "0.88",
+  "LF_INFIL_MMH": "2",
+  "LF_CN_AMC": "II",
+  "LF_QOUT": "1",
+  "LF_VOUT": "1",
+  "LF_NOTCH_FIX": "1",
+  "LF_CHAN_ENFORCE": "1",
+  "LF_PHASE": "0",
+  "PROTO_RES_CONSISTENT": "1",
+  "PROTO_RC_START_H": "rain"
+ },
+ "tasks": [
+  {
+   "name": "des1f_10yr_204_856",
+   "storm": "design10yr24h",
+   "arm": "design",
+   "role": "Atlas 14 10-yr 24-h, tile 204000,856000 (eastern edge, DESIGN_EAST1)",
+   "env": {
+    "BOX": "204000,856000,224000,876000",
+    "HOURS": "36",
+    "STORM": "design10yr24h"
+   }
+  },
+  {
+   "name": "des1f_10yr_204_872",
+   "storm": "design10yr24h",
+   "arm": "design",
+   "role": "Atlas 14 10-yr 24-h, tile 204000,872000 (eastern edge, DESIGN_EAST1)",
+   "env": {
+    "BOX": "204000,872000,224000,892000",
+    "HOURS": "36",
+    "STORM": "design10yr24h"
+   }
+  },
+  {
+   "name": "des1f_10yr_204_888",
+   "storm": "design10yr24h",
+   "arm": "design",
+   "role": "Atlas 14 10-yr 24-h, tile 204000,888000 (eastern edge, DESIGN_EAST1)",
+   "env": {
+    "BOX": "204000,888000,224000,908000",
+    "HOURS": "36",
+    "STORM": "design10yr24h"
+   }
+  },
+  {
+   "name": "des1f_10yr_204_904",
+   "storm": "design10yr24h",
+   "arm": "design",
+   "role": "Atlas 14 10-yr 24-h, tile 204000,904000 (eastern edge, DESIGN_EAST1)",
+   "env": {
+    "BOX": "204000,904000,224000,924000",
+    "HOURS": "36",
+    "STORM": "design10yr24h"
+   }
+  },
+  {
+   "name": "des1f_10yr_204_920",
+   "storm": "design10yr24h",
+   "arm": "design",
+   "role": "Atlas 14 10-yr 24-h, tile 204000,920000 (eastern edge, DESIGN_EAST1)",
+   "env": {
+    "BOX": "204000,920000,224000,940000",
+    "HOURS": "36",
+    "STORM": "design10yr24h"
+   }
+  },
+  {
+   "name": "des1f_10yr_204_926",
+   "storm": "design10yr24h",
+   "arm": "design",
+   "role": "Atlas 14 10-yr 24-h, tile 204000,926000 (eastern edge, DESIGN_EAST1)",
+   "env": {
+    "BOX": "204000,926000,224000,946000",
+    "HOURS": "36",
+    "STORM": "design10yr24h"
+   }
+  }
+ ]
+}
