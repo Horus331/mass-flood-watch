@@ -10,7 +10,7 @@ concurrency: {group: "rebuild-flow-${{ github.sha }}"}      # a new list does no
 jobs:
   list:
     runs-on: ubuntu-latest
-    outputs: {all: "${{ steps.a.outputs.all }}"}
+    outputs: {all: "${{ steps.a.outputs.all }}", most: "${{ steps.a.outputs.most }}"}
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: flood/experiments, fetch-depth: 1}
@@ -18,6 +18,7 @@ jobs:
         run: |
           python3 - <<'P' >> "$GITHUB_OUTPUT"
           import json, re
+          first = open('flood/experiments/flow_go.txt').readline(); m = re.search(r'at once: (\d+)', first); print('most=' + str(min(int(m[1]) if m else 14, 14)))      # how many machines; 14 at most
           L = [[x.strip() for x in l.split(',')] for l in open('flood/experiments/flow_go.txt').read().splitlines()[1:] if l.strip()]
           assert all(re.fullmatch('[a-z_]+', a) and re.fullmatch('[a-z0-9_]+', b) for a, b, n in L)
           print('all=' + json.dumps([f'{a} {b} {i}' for a, b, n in L for i in range(int(n))]))
@@ -28,7 +29,7 @@ jobs:
     timeout-minutes: 340
     strategy:
       fail-fast: false
-      max-parallel: 14
+      max-parallel: ${{ fromJSON(needs.list.outputs.most) }}
       matrix: {what: "${{ fromJSON(needs.list.outputs.all) }}"}
     steps:
       - uses: actions/checkout@v4
