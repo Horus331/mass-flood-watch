@@ -86,7 +86,12 @@ def closures(pdir, issue=None):
         if issue is not None:
             k30 = next((k for k, v in enumerate(d) if v is not None and v >= 30), None)
             t30 = (FHs[k30] if k30 is not None and k30 < len(FHs) else (k30 * fh if k30 is not None else None))
-            e['left_over'] = bool(after_mm < DRY_MM or (t30 is not None and t30 <= off))
+            ki = next((k for k, h in enumerate(FHs) if h >= off), None) if FHs else (int(np.ceil(off / fh)) if fh else None)
+            at_issue = d[ki] if ki is not None and ki < len(d) and d[ki] is not None else 0
+            pre = t30 is not None and t30 <= off
+            e['left_over'] = bool(after_mm < DRY_MM or pre)
+            # MID_STORM1 (SWITCH_D3_PREREG.md Amendment 4): rain still coming and the road already at 30 cm at the issue hour
+            e['under_water'] = bool(after_mm >= DRY_MM and pre and at_issue >= 30)
             e['rain_after_mm'] = round(after_mm, 1); e['rain_basis'] = basis
         out.append(e)
     return out
@@ -221,9 +226,13 @@ def ensemble(G, members, issue=None):
     for m, bid, d in members:
         try: runs[(m, bid)] = closures(d, issue) if d and os.path.exists(os.path.join(d, 'summary.json')) else None
         except Exception as e: log('member', m, bid, 'unreadable', repr(e)[:120]); runs[(m, bid)] = None
-    seg, left = {}, {}
+    seg, left, uw = {}, {}, {}
     for (m, bid), cl in runs.items():
         for s_ in cl or []:
+            if s_.get('under_water'):
+                e = uw.setdefault(s_['segment'], dict(segment=s_['segment'], road=s_['road'], town=s_['town'], x=s_['x'], y=s_['y'], members=[]))
+                if m not in e['members']: e['members'].append(m)
+                continue
             if s_.get('left_over'):
                 e = left.setdefault(s_['segment'], dict(segment=s_['segment'], road=s_['road'], town=s_['town'], x=s_['x'], y=s_['y'], members=[]))
                 if m not in e['members']: e['members'].append(m)
@@ -245,9 +254,29 @@ def ensemble(G, members, issue=None):
     if issue is not None:
         K['dry_rule'] = dict(issue=str(issue), dry_mm=DRY_MM, note='DRY_CYCLE1: a closure counts only with >= dry_mm of District rain after the issue '
                              'time in that member and a first 30 cm after it; the rest is water from the last storm (SWITCH_D3_PREREG.md Amendment 3)')
+        H = hollow_segments()
         K['left_over'] = sorted(left.values(), key=lambda e: (-len(e['members']), e['segment']))
-        for e in K['left_over']: e['members'].sort(reverse=True)
+        for e in K['left_over']: e['members'].sort(reverse=True); e['hollow'] = e['segment'] in H   # closed hollows are not shown (Amendment 2)
+        # MID_STORM1: members that close a road after the issue and members in which it is already under water at the issue hour, counted
+        # together; a segment that reaches 2 that way without being likely is "may already be under water"
+        newk = {e['segment']: set(e['members']) for e in out}
+        U = []
+        for sg, e in uw.items():
+            allm = newk.get(sg, set()) | set(e['members'])
+            if len(newk.get(sg, ())) >= 2: continue
+            e['members'].sort(reverse=True); e['k_all'] = len(allm); e['class'] = 'under_water' if len(allm) >= 2 else 'under_water_possible'
+            U.append(e)
+        K['under_water'] = sorted(U, key=lambda e: (-e['k_all'], e['segment']))
+        K['under_water_n'] = sum(e['class'] == 'under_water' for e in U)
     return K
+
+
+def hollow_segments():
+    """HOLLOW1 closed hollows (docs/proto/hollow/HOLLOW1.csv), empty when the file is missing."""
+    import csv
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs', 'proto', 'hollow', 'HOLLOW1.csv')
+    try: return {int(r['segment']) for r in csv.DictReader(open(f))}
+    except Exception: return set()
 
 
 def cmd_ensemble(a):
@@ -420,6 +449,10 @@ def selftest_ensemble():
     assert L2[7]['members'] == ['2026-12-25T00Z'] and K2['dry_rule']['dry_mm'] == 2.0
     K3 = ensemble(G2, [('2026-12-25T06Z', 'b1', new_m), ('2026-12-25T00Z', 'b1', old_m)])
     assert {e['segment']: e['k'] for e in K3['segments']} == {7: 2, 8: 1} and 'left_over' not in K3
+    # MID_STORM1: two members with rain still to come in which road 9 is already at 30 cm at the issue hour -> 'under_water', not left over
+    mid = [mk2(f'mid{i}', [9], [5] * 12, [0, 0, 40] + [40] * 10, fh, [9] * 12) for i in range(2)]
+    K4 = ensemble(G2, [('2026-12-25T06Z', 'b1', mid[0]), ('2026-12-25T00Z', 'b1', mid[1])], issue='2026-12-25T06:00Z')
+    assert K4['likely'] == 0 and K4['under_water_n'] == 1 and K4['under_water'][0]['segment'] == 9 and not K4['left_over'], K4
 
 
 def selftest():

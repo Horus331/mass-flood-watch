@@ -32,11 +32,15 @@ def turing(names):
         out = dict(run=f'fcd3_forecast_d3_{cyc}', issue=issue, commit=sha, members=mem, member_rain=mi,
                    before=dict(likely=K0.get('likely'), possible=K0.get('possible')), after=dict(likely=K['likely'], possible=K['possible']),
                    same_lists=before == after, lists_before=before, lists_after=after,
-                   left_over=[{k: e.get(k) for k in ('segment', 'road', 'town', 'members')} for e in K.get('left_over') or []],
+                   left_over=[{k: e.get(k) for k in ('segment', 'road', 'town', 'members', 'hollow')} for e in K.get('left_over') or []],
+                   under_water=[{k: e.get(k) for k in ('segment', 'road', 'town', 'members', 'k_all', 'class')} for e in K.get('under_water') or []],
+                   under_water_n=K.get('under_water_n'),
+                   # MID_STORM1 check (Amendment 4): every segment likely before is likely or 'under_water' after
+                   likely_lost=sorted(set(before['likely']) - set(after['likely']) - {e['segment'] for e in K.get('under_water') or [] if e.get('class') == 'under_water'}),
                    segments=[{k: e.get(k) for k in ('segment', 'road', 'town', 'k', 'n', 'class', 'p_max', 'members')} for e in K['segments']])
         os.makedirs(os.path.join('results', name), exist_ok=True)
         json.dump(out, open(os.path.join('results', name, 'kofn_dry.json'), 'w'))
-        print(name, 'before', out['before'], 'after', out['after'], 'same lists' if out['same_lists'] else 'lists differ', len(out['left_over']), 'left over')
+        print(name, 'before', out['before'], 'after', out['after'], 'same lists' if out['same_lists'] else 'lists differ', len(out['left_over']), 'left over;', out['under_water_n'], 'under water; likely lost', len(out['likely_lost']))
 
 
 if __name__ == '__main__':

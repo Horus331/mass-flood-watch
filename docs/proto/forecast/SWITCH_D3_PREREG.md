@@ -97,3 +97,18 @@ time, of the member's District hourly maximum rain (rainstats.npz hourly_max), a
 leaves a closure in when in doubt; where that file is gone from scratch, the member's District hourly mean is used and the basis is printed.
 Code: proto/forecast_kofn.py (ensemble --issue, off unless given; the GitHub box forecast never passes it), replays proto/dry_cycle.py
 (site_readout SCRIPT=dry_cycle). The live District shadow keeps its present k-of-n until checks (a)-(c) pass.
+
+## Amendment 4 (26 Dec 07:51Z; after the Amendment 3 replays, before any replay of the rule below and before any 24 Dec flood report is read)
+Amendment 3 replays (docs/proto/turing/dry_<cycle>/kofn_dry.json, code c9ab43e48), reproduced here: (a) 26 Dec 00Z 4 likely / 5 possible to
+0 / 0; (b) 25 Dec 18Z 9 / 16 to 0 / 0; (c) 23 Dec 12Z, 18Z, 24 Dec 00Z, 06Z unchanged segment for segment (81/120, 185/512, 299/399,
+611/124). All three pass. Two gaps found (autopilot 07:55Z lead, checked): the left-over list of 25 Dec 18Z holds the three HOLLOW1 roads
+(25330, 25331, 24147), which check 8 says are not shown; and rule (ii) also drops, in a cycle issued DURING a storm, a road already at 30 cm at
+the issue hour in a member that still has rain to come (autopilot estimate: 25 Dec 06Z would fall from 68 likely to about 12-22).
+MID_STORM1: in a member with 2 mm or more after the issue, a closure that fails only (ii) and is at 30 cm or more at the issue hour is
+"under water at issue", not left over. Per segment, the members with a new closure and the members with it under water are counted
+together; a segment not likely that reaches 2 that way is "may already be under water" (class under_water), listed apart and named in the
+headline beside new closures; 1 is under_water_possible. Members with under 2 mm after the issue keep the Amendment 3 rule. Left-over
+entries carry hollow=True for HOLLOW1 roads, which the site does not show.
+Checks, fixed now: (a)-(c) unchanged; (d) on 24 Dec 12Z, 18Z, 25 Dec 00Z and 06Z every segment likely before is likely or under_water after
+(likely_lost empty); (e) 25 Dec 18Z and 26 Dec 00Z stay at 0 likely and 0 under_water. p, k (new closures), the frozen 24 and 28 Dec files and
+the GitHub box forecast are unchanged. If this is not ready before the 28 Dec issue run, the all-boxes fallback (FC_ALLBOXES1) ships instead.
