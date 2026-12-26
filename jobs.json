@@ -53029,6 +53029,20 @@
     "time": "01:00:00"
    },
    "after": []
+  },
+  {
+   "id": "design_v1e_runs",
+   "kind": "design_storm",
+   "env": {
+    "PLAN": "proto/turing/plans/design_v1e.json",
+    "PIN": "fc958adac82098512759a7f84fb9775ecfbf6253"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-5%3"
+   }
   }
  ],
  "cancel": [
