@@ -9,4 +9,5 @@ for g, s, r in A: print(g, f'{s:11s}', 'model / river: highest', f'{r["model"]:7
 ok = (ratio >= .5) & (ratio <= 2); mid = np.median(ratio)
 print(f'usable {len(use)} of {len(A)}\n1. highest flow within half to twice: {ok.mean():.0%} (mark 70 %)\n2. hour near enough: {near.mean():.0%} (mark 70 %)\n3. middle of model / river: {mid:.2f} (mark 0.75 to 1.33); middle half {np.quantile(ratio, .25):.2f} to {np.quantile(ratio, .75):.2f}; middle hours late {np.median(late):.0f}')
 flat = [r for _, _, r in A if r['river_mm'] < 1]; print(f'rivers that did not rise: {len(flat)}; the model rose by more than 1 mm in {sum(r["model_mm"] > 1 for r in flat)} of them (shown, no mark)')
+cold = json.loads((Path(__file__).parents[1] / 'data/frozen.json').read_text()); f = np.array([cold.get(s, 0) > .25 for _, s, _ in use]); print(f'without the {f.sum()} runs where a quarter of the rain fell below 1.5 C (shown, no mark): height {ok[~f].mean():.0%}, hour {near[~f].mean():.0%}, middle {np.median(ratio[~f]):.2f}')
 print('PASSED' if ok.mean() >= .7 and near.mean() >= .7 and .75 <= mid <= 1.33 else 'NOT PASSED')
