@@ -5,7 +5,7 @@ from flood import score as F
 from flood.checks.flow_score import load
 
 KINDS = {'all roads': {}, 'similar traffic': dict(groups=F.traffic_groups()), 'by length': dict(length=F.lengths())}
-; LONGER = ('ev20150531', 'ev20240625', 'ev20250314')
+LONGER = ('ev20150531', 'ev20240625', 'ev20250314')
 
 
 def cars(M):
