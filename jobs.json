@@ -53043,6 +53043,20 @@
     "mem": "64G",
     "array": "0-5%3"
    }
+  },
+  {
+   "id": "rank_dump_d10_06z",
+   "kind": "site_readout",
+   "env": {
+    "NAMES": "rankdump_d10,rankdump_2026122406",
+    "SCRIPT": "rank_dump"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00"
+   },
+   "after": [],
+   "why": "D10_RANK1: ranking score of all 45,099 roads for D10 and the 24 Dec 06Z issue run (no reports read)"
   }
  ],
  "cancel": [
