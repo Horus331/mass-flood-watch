@@ -57,3 +57,5 @@ The storms of 24 and 28 December 2026 came after everything in the first version
 - The task that owns the live forecast keeps its own storm test. This one changes nothing there and only reads its rain and its reports.
 
 Read 14:46Z: both models together on the building storms, with the frozen first version: 39.7 / 38.3 / 28.4, new alone 36.9 / 34.0 / 26.2, old alone 31.2 / 32.6 / 26.2. Mean of the two fair scores 33.4 against 30.1 and 29.4. It goes in. Still no proof: two storms, both used to build.
+
+Storm of 24 December 2026, started 15:08Z, before any report of it was read. Rain: gauge-corrected radar (MRMS), 40 hours from 24 Dec 10Z, 77 mm on average, no snow by HRRR. Soil: 60 days of the same radar before it, air temperature from HRRR, sunlight from the same days of 2023. Rivers at the start: day before, 30 gauges. All basins with lidar but one, the Merrimack main stem (251 roads), which would need 53 basins above it; its roads are left out of the count of roads. (prep/fresh_storm.py)
