@@ -80137,7 +80137,7 @@
    "finished": "2026-12-26T15:36:02Z"
   },
   "fcd3_forecast_d3_2026122612_post": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2851722",
    "kind": "forecast_d3",
    "env": {
@@ -80161,12 +80161,13 @@
    "at": "2026-12-26T14:06:08Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 7,
-    "done": 5,
+    "done": 7,
     "failed": 0,
-    "elapsed": "00:39:00"
-   }
+    "elapsed": "00:45:44"
+   },
+   "finished": "2026-12-26T16:06:09Z"
   },
   "top3pct_2026122612": {
    "status": "completed",
@@ -80193,8 +80194,26 @@
     "elapsed": "00:00:07"
    },
    "finished": "2026-12-26T15:36:02Z"
+  },
+  "design_v1e_runs": {
+   "status": "submitted",
+   "slurm_id": "2852349",
+   "kind": "design_storm",
+   "env": {
+    "PLAN": "proto/turing/plans/design_v1e.json",
+    "PIN": "fc958adac82098512759a7f84fb9775ecfbf6253"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-5%3"
+   },
+   "after": [],
+   "at": "2026-12-26T16:06:10Z",
+   "error": null
   }
  },
- "updated": "2026-12-26T15:36:02Z",
+ "updated": "2026-12-26T16:06:10Z",
  "paused": false
 }
