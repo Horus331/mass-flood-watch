@@ -55,7 +55,8 @@ def page_checks(shots):
         if sh['name'].startswith('allboxes') and (not pr or not pr.get('other') or not pr.get('notes')):
             P.append(f"{sh['name']}: all-boxes map shows no other-box roads or no town note ({pr})")
         if sh['name'].startswith('allboxes') and pr and 'agree_in' in pr and not (pr['agree_in'] == pr['other_in'] == pr['agree_back'] == pr['other_back'] == 'visible'
-                                                                                   and pr['agree_out'] == pr['other_out'] == 'none'):
+                                                                                   and pr['agree_out'] == pr['other_out'] == 'none'
+                                                                                   and pr.get('agree_tickoff', 'none') == pr.get('other_tickoff', 'none') == 'none'):
             P.append(f"{sh['name']}: agreement layers do not follow the flood window on the slider ({pr})")
     for sh in shots:
         if sh.get('stuck'): P.append(f"{sh['name']}: page never finished loading ({sh.get('loadtext')!r}): the map is dead")
@@ -114,7 +115,9 @@ def main():
                      "note_text:Array.prototype.map.call(n,function(e){return e.textContent}).join(' | ').slice(0,400)};"
                      "if(window.__mfwFr){o.in_frame=window.__mfwFr.to('in');await new Promise(function(z){setTimeout(z,1500)});o.agree_in=V('agree');o.other_in=V('fc-other');"
                      "window.__mfwFr.to('out');await new Promise(function(z){setTimeout(z,1500)});o.agree_out=V('agree');o.other_out=V('fc-other');"
-                     "window.__mfwFr.to('in');await new Promise(function(z){setTimeout(z,1500)});o.agree_back=V('agree');o.other_back=V('fc-other');}"
+                     "window.__mfwFr.to('in');await new Promise(function(z){setTimeout(z,1500)});o.agree_back=V('agree');o.other_back=V('fc-other');"
+                     "var tb=document.getElementById('lyAgree');if(tb){tb.checked=false;tb.dispatchEvent(new Event('change'));window.__mfwFr.to('out');window.__mfwFr.to('in');"
+                     "await new Promise(function(z){setTimeout(z,1500)});o.agree_tickoff=V('agree');o.other_tickoff=V('fc-other');tb.checked=true;tb.dispatchEvent(new Event('change'));}}"
                      "return o;})()")
             await shot('viewer.html?fc=test_water&debug=1', 'allboxes_desktop.png', wait=30000, probe=PROBE)
             await shot('viewer.html?fc=test_water&debug=1', 'allboxes_phone.png', wait=30000, phone=True, probe=PROBE)

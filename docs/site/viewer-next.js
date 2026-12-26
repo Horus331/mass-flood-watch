@@ -1752,7 +1752,10 @@
   // screenshot checks (ui_check.py, FC_ALLBOXES1): move the slider into or out of the flood window
   if (params.get('debug') === '1') window.__mfwFr = { to: function (where) {
     if (!FR || !t0 || !meta) return 'no slider';
-    if (where === 'in') { for (var f = 0; f < FR.n; f++) { var pf = (frMs(f) - t0.getTime()) / 60000 / meta.frame_min; if (pf >= 0 && pf <= nf - 1) { frSetTime(f + Math.min(6, FR.n - 1 - f)); return f; } } return -1; }
+    var tst = /^test_/.test(params.get('fc') || '');   // a test cycle from another date: the live slider never reaches its frames
+    if (where === 'in') { for (var f = 0; f < FR.n; f++) { var pf = (frMs(f) - t0.getTime()) / 60000 / meta.frame_min; if (pf >= 0 && pf <= nf - 1) { frSetTime(f + Math.min(6, FR.n - 1 - f)); return f; } }
+      if (tst) { frPack(true); return 'forced'; } return -1; }
+    if (tst) { frPack(false); return 'forced'; }
     frSetTime(0); return 0; }, pack: function () { return frPackOn; } };
   var frLastLabel = '';
   function frSetTime(v) {

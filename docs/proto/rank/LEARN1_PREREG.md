@@ -60,3 +60,21 @@ Then, and only then, one held-out run 5-7 Jan: the same rule on the held-out sto
 One District, 39 open storms, about 90 sites: a pass is a first sign, not a product claim; reports follow traffic and people, which the
 traffic-fair score only partly removes; the physics input is the old model, whose rain was about 1.9 times too high in the 24 Dec storm
 (Op note 78), so a weak physics importance may be the rain, not the idea.
+
+## Amendment 1 (26 Dec 14:52Z, before any training; autopilot 15:00Z lead from the rebuild's 14:48Z look)
+The rebuild found that water adds nothing visible to road length and cars on the 90 open spots (gain per report -0.09, range -0.30 to +0.12,
+its own reading). As written, LEARN1 could pass on traffic, length and history alone and be read as a win for the flood model. So:
+- Arm B, "no water": the same folds, seed, grid and inputs, without the old model's per-storm depth and closure probability (static hazard,
+  HAND, slope and crossings stay, being terrain). Printed beside the full arm, with the storm-bootstrap 95 % range of full minus B on both
+  scores. If that range includes 0, the report says plainly "the flood model's water was not shown to help", even if LEARN1 passes section 5.
+- Arm C (printed, not a pass condition): the rebuild's metres of wet road per segment and storm (flood/results/whole_open) as the only
+  physics input, in place of the old model's.
+- The pass rule of section 5 is unchanged; arms B and C only say where any gain comes from.
+
+## Amendment 2 (26 Dec 14:52Z): more labels, one key (LABEL_MORE1)
+The answer key, not the model, is now the limit: docs/proto/events/sites.csv holds 186 placed official reports in 69 storms that are not in
+the open key, the existing test pool or the 38 frozen storms (59 exact, 127 approximate; 121 from 2002-13, 65 from 2014 on; autopilot count,
+to reproduce), against 38 official sites in the open key. These may join the training key only through the same script and rules as section 1
+(Amendments 1-2 of LABELS_OPEN_AUDIT), built once and shared with the rebuild task, which has the same lead; no second key is made here. They
+need the old model's radar-rain runs for their storms before they can be used as physics rows; until then they enter arms B and C only, and
+any result with them is printed apart. The frozen and held-out storms stay untouched.
