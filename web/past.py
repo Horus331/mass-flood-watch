@@ -7,7 +7,7 @@ from flood import places, score as F
 from flood.checks.flow_score import load
 
 A = argparse.ArgumentParser(); A.add_argument('model'); A.add_argument('--trial', default=''); a = A.parse_args(); t = F.truth('open'); M = load(a.model, t) if Path(a.model).is_dir() else F.load_model(a.model, t)
-P = json.loads((places.ROOT / 'docs/graph_segments.json').read_text())['props']; out = []
+P = dict(json.loads((places.ROOT / 'docs/graph_segments.json').read_text())['props'], road=places.road_names()); out = []
 for s, X in t['storms'].items():
     z = np.load(places.ROOT / f'flood/data/storms/{s}.npz'); h = F.hits(M[s], X); spots = []
     for x, y in zip(X['sites'], h): r = next((r for r in x['roads'] if P['road'][r]), x['roads'][0]); spots.append(dict(road=P['road'][r] or 'Unnamed road', town=P['town'][r], hit=round(float(y), 1)))

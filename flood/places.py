@@ -64,3 +64,11 @@ def road_points(ids):
             if len(X) < 2: continue
             l = LineString(np.c_[X, Y]); q = [l.interpolate(t).coords[0] for t in np.arange(0, l.length + 1, 2)]; P += q; R += [s] * len(q)
     return np.array(R, int), np.array(P).reshape(-1, 2)
+
+
+def road_names():
+    """What people call every road: 'Main Street (Route 12)', or the street name of the state's road inventory where our road file has none."""
+    ours = json.loads((ROOT / 'docs/graph_segments.json').read_text())['props']['road']; d = json.loads((ROOT / 'flood/data/street_names.json').read_text()); out = []
+    for r, i in zip(ours, d['of']):
+        n = d['names'][i]; n = '' if n.lower().startswith('ramp') else n; number = r.startswith(('Route ', 'I-', 'US ')); out.append(f'{n} ({r})' if number and n and r.lower() not in n.lower() else r or n)
+    return out

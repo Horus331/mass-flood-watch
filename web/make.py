@@ -8,7 +8,7 @@ from shapely.ops import unary_union
 from flood import places, score
 
 A = argparse.ArgumentParser(); A.add_argument('folder'); A.add_argument('storm'); A.add_argument('--name', required=True); A.add_argument('--trial', default=''); a = A.parse_args(); W = Path(__file__).parent
-g = json.loads((places.ROOT / 'docs/graph_segments.json').read_text()); name, town, geo = g['props']['road'], g['props']['town'], g['geo']; z = np.load(places.ROOT / f'flood/data/storms/{a.storm}.npz'); S, cm, brook, done = {}, {}, {}, []
+g = json.loads((places.ROOT / 'docs/graph_segments.json').read_text()); name, town, geo = places.road_names(), g['props']['town'], g['geo']; z = np.load(places.ROOT / f'flood/data/storms/{a.storm}.npz'); S, cm, brook, done = {}, {}, {}, []
 C = json.loads((places.ROOT / 'docs/network/crossings_d1.json').read_text()); stream = [r[C['columns'].index('stream')] for r in C['rows']]
 for f in glob.glob(a.folder + '/0*.npz'):      # how high each road stands in the list
     q = np.load(f)
