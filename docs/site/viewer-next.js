@@ -1742,13 +1742,18 @@
     if (on === frPackOn) return; frPackOn = on;
     if (on) { applyToggles(); slLast = ''; }
     else {
-      ['depth', 'flow', 'wet', 'wetcase', 'halo', 'bar', 'imp', 'imp-case', 'edge', 'rlab-w', 'rlab-r', 'rlab-c', 'agree', 'wetband', 'peak', 'may', 'risk'].forEach(function (l) { vis(l, false); });
+      ['depth', 'flow', 'wet', 'wetcase', 'halo', 'bar', 'imp', 'imp-case', 'edge', 'rlab-w', 'rlab-r', 'rlab-c', 'agree', 'fc-other', 'wetband', 'peak', 'may', 'risk'].forEach(function (l) { vis(l, false); });
       $('kClosed').textContent = $('kRisk').textContent = '–'; slLast = '';
     }
     var a = t0, b = t0 && new Date(t0.getTime() + (nf - 1) * meta.frame_min * 60000);
     $('slMode').textContent = on ? (meta && meta.kofn ? 'Newest of the ' + meta.kofn.n + ' forecast runs (the headline counts all ' + meta.kofn.n + ')' : 'Flood model, NOAA HRRR forecast') : (b && frMs(FR._now) > b.getTime() ? 'Flood model covers ' + fmtFr.format(a) + ' to ' + fmtFr.format(b) + ' (an earlier forecast): move the slider back'   // a past cycle (test preview): the window ended before now
       : 'Flood model covers ' + fmtFr.format(new Date(Math.max(a.getTime(), frMs(FR._now)))) + ' to ' + fmtFr.format(b) + ': move the slider there');
   }
+  // screenshot checks (ui_check.py, FC_ALLBOXES1): move the slider into or out of the flood window
+  if (params.get('debug') === '1') window.__mfwFr = { to: function (where) {
+    if (!FR || !t0 || !meta) return 'no slider';
+    if (where === 'in') { for (var f = 0; f < FR.n; f++) { var pf = (frMs(f) - t0.getTime()) / 60000 / meta.frame_min; if (pf >= 0 && pf <= nf - 1) { frSetTime(f + Math.min(6, FR.n - 1 - f)); return f; } } return -1; }
+    frSetTime(0); return 0; }, pack: function () { return frPackOn; } };
   var frLastLabel = '';
   function frSetTime(v) {
     if (!FR) return;
@@ -1886,6 +1891,8 @@
           var col = map.getLayer('agree') ? map.getPaintProperty('agree', 'line-color') : ['case', ['>=', ['get', 'k'], 2], '#D7263D', '#E69F00'];
           map.addLayer({ id: 'fc-other', type: 'line', source: 'fc-other', layout: { 'line-cap': 'round' },
             paint: { 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 2, 15, 5], 'line-opacity': 0.9, 'line-color': col || '#D7263D' } }, map.getLayer('hit') ? 'hit' : undefined);
+          // it loads late: start hidden when the slider is outside the flood window or the agreement layer is switched off
+          vis('fc-other', (typeof frPackOn === 'undefined' || frPackOn !== false) && (!$('lyAgree') || $('lyAgree').checked));
           map.on('click', 'fc-other', function (e) { var k = e.features[0] && e.features[0].properties.key; if (k) location.search = '?box=' + encodeURIComponent(k) + (params.get('debug') ? '&debug=1' : ''); });
           map.on('mouseenter', 'fc-other', function () { map.getCanvas().style.cursor = 'pointer'; });
           map.on('mouseleave', 'fc-other', function () { map.getCanvas().style.cursor = ''; });
@@ -2697,7 +2704,7 @@
       (meta.kofn.band ? '<br><i style="display:inline-block;width:18px;height:4px;vertical-align:middle;background:repeating-linear-gradient(90deg,#2F7FD1 0 5px,transparent 5px 8px)"></i> closes only if the ground is wet: the newest forecast run again with wet ground' : '') +
       '<br>Runs from this and the 7 previous HRRR forecasts; the replay shows this forecast\'s run.</p>';
     var gs = lb.querySelectorAll('.grp'); lb.insertBefore(k, gs.length > 2 ? gs[2] : null);
-    $('lyAgree').addEventListener('change', function () { vis('agree', this.checked); });
+    $('lyAgree').addEventListener('change', function () { vis('agree', this.checked); vis('fc-other', this.checked); });
   }
   function showPopup(ll, html) {
     if (popup) popup.remove();
@@ -3262,6 +3269,8 @@
     vis('rain', $('lyRain').checked); vis('depth', $('lyDepth').checked); vis('flow', $('lyFlow').checked);
     ['wet', 'wetcase', 'halo', 'bar'].forEach(function (l) { vis(l, $('lyClosed').checked); });
     vis('peak', $('lyPeak').checked); vis('may', $('lyMay').checked); vis('risk', $('lyRisk').checked);
+    // forecast agreement (this box and, FC_ALLBOXES1, the other boxes) comes back with the flood part of the slider (frPack hides it)
+    var ag = !$('lyAgree') || $('lyAgree').checked; vis('agree', ag); vis('fc-other', ag);
     document.querySelectorAll('input[data-ref]').forEach(function (x) { refVis(x.dataset.ref, x.checked); });
   }
   function storyCam(sc, first) {

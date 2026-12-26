@@ -54,6 +54,9 @@ def page_checks(shots):
         pr = sh.get('probe')
         if sh['name'].startswith('allboxes') and (not pr or not pr.get('other') or not pr.get('notes')):
             P.append(f"{sh['name']}: all-boxes map shows no other-box roads or no town note ({pr})")
+        if sh['name'].startswith('allboxes') and pr and 'agree_in' in pr and not (pr['agree_in'] == pr['other_in'] == pr['agree_back'] == pr['other_back'] == 'visible'
+                                                                                   and pr['agree_out'] == pr['other_out'] == 'none'):
+            P.append(f"{sh['name']}: agreement layers do not follow the flood window on the slider ({pr})")
     for sh in shots:
         if sh.get('stuck'): P.append(f"{sh['name']}: page never finished loading ({sh.get('loadtext')!r}): the map is dead")
         t = ' '.join((sh.get('rank') or []) + [sh.get('fhist') or '', sh.get('body') or ''])
@@ -101,10 +104,18 @@ def main():
             await shot('viewer.html?run=forecast', 'fc_phone.png', phone=True)
             await shot('viewer.html?run=forecast', 'fc_click_road.png', js="var b=document.querySelector('#rankList li button, #rankList li'); if(b) b.click()")
             # FC_ALLBOXES1 (26 Dec): a two-box test cycle; every box's flagged roads drawn together and the town note shown
-            PROBE = ("(()=>{var m=window.__mfwMap,s=m&&m.getSource&&m.getSource('fc-other'),f=s&&s._data&&s._data.features||[];"
+            PROBE = ("(async()=>{var m=window.__mfwMap,s=m&&m.getSource&&m.getSource('fc-other'),f=s&&s._data&&s._data.features||[];"
                      "var n=document.querySelectorAll('#runKind .cov-left,#runKind .cov-towns');"
-                     "return {other:f.length,other_k2:f.filter(function(x){return x.properties.k>=2}).length,notes:n.length,"
-                     "note_text:Array.prototype.map.call(n,function(e){return e.textContent}).join(' | ').slice(0,400)};})()")
+                     "var r=m&&m.getSource&&m.getSource('roads'),rf=r&&r._data&&r._data.features||[];"
+                     "var V=function(id){return m&&m.getLayer&&m.getLayer(id)?(m.getLayoutProperty(id,'visibility')||'visible'):'none'};"
+                     "var sc=Array.prototype.map.call(document.scripts,function(x){return x.src}).filter(function(x){return x.indexOf('viewer-next.js')>=0})[0]||'';"
+                     "var o={version:sc.split('?')[1]||'',other:f.length,other_k2:f.filter(function(x){return x.properties.k>=2}).length,"
+                     "open_k2:rf.filter(function(x){return (x.properties.k||0)>=2}).length,notes:n.length,"
+                     "note_text:Array.prototype.map.call(n,function(e){return e.textContent}).join(' | ').slice(0,400)};"
+                     "if(window.__mfwFr){o.in_frame=window.__mfwFr.to('in');await new Promise(function(z){setTimeout(z,1500)});o.agree_in=V('agree');o.other_in=V('fc-other');"
+                     "window.__mfwFr.to('out');await new Promise(function(z){setTimeout(z,1500)});o.agree_out=V('agree');o.other_out=V('fc-other');"
+                     "window.__mfwFr.to('in');await new Promise(function(z){setTimeout(z,1500)});o.agree_back=V('agree');o.other_back=V('fc-other');}"
+                     "return o;})()")
             await shot('viewer.html?fc=test_water&debug=1', 'allboxes_desktop.png', wait=30000, probe=PROBE)
             await shot('viewer.html?fc=test_water&debug=1', 'allboxes_phone.png', wait=30000, phone=True, probe=PROBE)
             await shot('viewer.html?run=leominster_sep2023', 'replay_leominster.png', wait=60000)

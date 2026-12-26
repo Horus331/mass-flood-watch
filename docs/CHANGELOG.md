@@ -4,6 +4,9 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 
 ## 2026-12-26
 
+- 11:52Z FC_ALLBOXES1 display fix: the other boxes' roads now hide and return with the open box's own (slider outside the flood window,
+  and the forecast-agreement tick box). The open box's agreement layer also comes back when the slider returns to the flood window; before,
+  it stayed hidden once the slider had left it. ui_check probes the slider in, out and back in, and records the page version it loaded.
 - 10:57Z HEADLINE_EXPIRE1 (display only): the status keeps the end time of the NWS alert named in the headline (nws_clause_until), and the
   page drops that clause once the alert has ended (live case: "an NWS Flood Warning is in force Fri 9 PM to Sat 4 AM" still showed on
   Saturday morning). Takes effect from the next forecast run.
