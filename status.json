@@ -79710,7 +79710,7 @@
    "finished": "2026-12-25T23:03:41Z"
   },
   "fcd3_forecast_d3_2026122600": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2847003",
    "kind": "forecast_d3",
    "env": {
@@ -79733,12 +79733,13 @@
    "at": "2026-12-26T02:04:18Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 8,
-    "done": 7,
+    "done": 8,
     "failed": 0,
     "elapsed": "00:58:26"
-   }
+   },
+   "finished": "2026-12-26T05:04:55Z"
   },
   "fcd3_forecast_d3_2026122600_post0": {
    "status": "completed",
@@ -79800,12 +79801,90 @@
    "slurm": {
     "state": "RUNNING",
     "tasks": 7,
-    "done": 3,
+    "done": 6,
     "failed": 0,
-    "elapsed": "00:27:05"
+    "elapsed": "00:30:51"
    }
+  },
+  "d10_dec2026_24_solve": {
+   "status": "submitted",
+   "slurm_id": "2848094",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "STORM": "dec2026_24",
+    "HOURS": "60",
+    "NAME": "d10_dec2026_24_radar",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "LF_BASEFLOW_WATER": "0",
+    "LF_PHASE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "LF_SAVEINT": "300",
+    "LF_COMPACT": "1",
+    "PROTO_FRAME_PNG": "0",
+    "SEGDUMP": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "06:00:00",
+    "mem": "160G"
+   },
+   "after": [],
+   "at": "2026-12-26T05:04:55Z",
+   "error": null
+  },
+  "d10_dec2026_24_post": {
+   "status": "submitted",
+   "slurm_id": "2848095",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "STORM": "dec2026_24",
+    "HOURS": "60",
+    "NAME": "d10_dec2026_24_radar",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "LF_BASEFLOW_WATER": "0",
+    "LF_PHASE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "LF_SAVEINT": "300",
+    "LF_COMPACT": "1",
+    "PROTO_FRAME_PNG": "0",
+    "SEGDUMP": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "06:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "d10_dec2026_24_solve"
+   ],
+   "at": "2026-12-26T05:04:55Z",
+   "error": null
   }
  },
- "updated": "2026-12-26T04:34:47Z",
+ "updated": "2026-12-26T05:04:55Z",
  "paused": false
 }
