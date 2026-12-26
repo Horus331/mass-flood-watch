@@ -18,6 +18,7 @@ FFG = 'FLASH_QPE_FFGMAX_00.00'; Q1 = 'RadarOnly_QPE_01H_00.00'; Q3 = 'RadarOnly_
 FFG_PCT, Q1_MM, MIN_CELLS = 100.0, 25.0, 4
 STORMS = ['jul2021', 'jul2021b', 'aug2021', 'sep2021', 'sep2022', 'jul2023', 'jul2023b', 'jul2023c', 'jul2023d', 'aug2023', 'aug2023b', 'sep2023', 'aug2026']
 D3_BOX = (128000.0, 856000.0, 206000.0, 946000.0); BOX_KM = 20; MAX_BOXES = 4
+BOX_X1 = float(__import__('os').environ.get('FORECAST_BOX_X1', '224000'))   # EAST_BOX1 (26 Dec 2026): public box centres may sit east of D3_BOX
 LOG = LF.log
 
 
@@ -72,7 +73,7 @@ def r_boxes(t):
     if not g: return None
     _, V, la, lo = g; LO, LA = np.meshgrid(lo, la); X, Y = Transformer.from_crs(4326, 26986, always_xy=True).transform(LO, LA)
     X, Y, S = X.ravel(), Y.ravel(), V.ravel()
-    x0d, y0d, x1d, y1d = D3_BOX; half = BOX_KM * 500.0
+    x0d, y0d, x1d, y1d = D3_BOX[0], D3_BOX[1], BOX_X1, D3_BOX[3]; half = BOX_KM * 500.0   # EAST_BOX1, as proto/forecast.py BOX_PLACE
     left = (X >= x0d) & (X < x1d) & (Y >= y0d) & (Y < y1d) & (S > 0); boxes = []
     while left.any() and len(boxes) < MAX_BOXES:
         k = int(np.argmax(np.where(left, S, -1)))
