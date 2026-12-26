@@ -1,0 +1,7 @@
+# Official road closings in older big storms: rule written 26 Dec 2026, 15:09Z, before any search
+Why: 90 mixed reports cannot say whether water helps to pick roads (rules/second.md). In our storms since 2014 only two have a long official list. Older big storms had them too, in newspapers and in the lists of towns, the state and the National Weather Service: March 2010 (two storms, whose water is already computed here in 26 basins), October 2005, May 2006, August 2011 (Irene). Rain exists back to 1979 (AORC).
+What counts: a public road in District 3 that a named source of that time says was closed, under water or washed out by the flood, with the storm's date. The road and the town must be named, and the place on it when the source gives one (between two streets, a bridge, a number). "Many roads in X were flooded" does not count. Closed for trees, wires or a bridge taken out of use for inspection only does not count.
+Source kinds, kept apart: O official (town, state, police, weather service), N newspaper that names the road. Every entry has its source, its date and the exact words.
+Nobody looks at what a model says for these storms before the list is closed. The list is closed when four different searches in a row bring no new road.
+A road name without a place on it is tied to every piece of that road in that town; if that is more than 3 km, the entry is kept apart as "road only" and shown on its own.
+Fair to say from the start: newspapers name big roads more than small ones, as everybody does. So length and cars stand beside the water here too.
