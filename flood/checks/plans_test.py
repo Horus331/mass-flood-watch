@@ -1,19 +1,14 @@
 """The towns' own lists of roads that flood, against both models on the same 10-year storm. truth/RULE_PLANS.md. python -m flood.checks.plans_test <results folder> [sealed "<reason>"]"""
 import csv, glob, sys, numpy as np
 from flood import rank as R, score as F
+from flood.checks.flow_score import by_road
 
 KINDS = {'all': {}, 'traffic': dict(groups=F.traffic_groups()), 'length': dict(length=F.lengths())}
 sc = lambda M, t: {k: F.score(M, t, **o) for k, o in KINDS.items()}
 show = lambda H: ' / '.join(f'{100 * float(np.divide(*F.total(h))):.1f}' for h in H.values())
 
 
-def new(folder):
-    """a road on the edge of two basins takes the larger value"""
-    v = {}
-    for f in sorted(glob.glob(f'{folder}/0*.npz')):
-        z = np.load(f); a, b = (next(z[k] for k in z.files if k.endswith(e)) for e in ('_road', '_value'))
-        for r, x in zip(a.tolist(), b.tolist()): v[r] = max(v.get(r, -1.), x)
-    return v
+def new(folder): (_, m), = by_road(folder).items(); return m
 
 
 def old(path='docs/proto/design/roads_10yr.csv'): return {int(r['segment']): round(float(r['p_close']), 3) * 1e4 + min(float(r['peak_depth_m']), 9.99) / 10 for r in csv.DictReader(open(path))}

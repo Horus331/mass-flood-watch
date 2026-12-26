@@ -3,14 +3,21 @@ import glob, sys, numpy as np
 from flood import score as F
 
 
+def by_road(folder):
+    """{storm: {road: number}} from the files of every basin. A road in two basins gets the sum of its parts; the same basin run twice (as the land above two jobs) counts once."""
+    B = {}
+    for f in sorted(glob.glob(folder + '/0*.npz')):
+        z = np.load(f); basin = f.split('/')[-1][:12]
+        for k in z.files:
+            if not k.endswith('_road'): continue
+            s = k[:-5]; at = B.setdefault(s, {})
+            for r, d in zip(z[k].tolist(), z[s + '_value'].tolist()):
+                if np.isfinite(d): q = at.setdefault(r, {}); q[basin] = max(q.get(basin, 0.), d)
+    return {s: {r: sum(q.values()) for r, q in at.items()} for s, at in B.items()}
+
+
 def load(folder, t):
-    M = {s: {r: -1. for r in X['roads']} for s, X in t['storms'].items()}; n = 0
-    for f in glob.glob(folder + '/0*.npz'):
-        z = np.load(f)
-        for s in M:
-            if s + '_road' in z:
-                for r, d in zip(z[s + '_road'].tolist(), z[s + '_value'].tolist()):
-                    if np.isfinite(d) and r in M[s]: M[s][r] = max(M[s][r], d); n += 1
+    B = by_road(folder); M = {s: {r: B.get(s, {}).get(r, -1.) for r in X['roads']} for s, X in t['storms'].items()}; n = sum(v >= 0 for m in M.values() for v in m.values())
     w = sum(len(X['roads']) for X in t['storms'].values()); print(f'{n} of {w} road-storms have a depth'); return M
 
 

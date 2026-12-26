@@ -28,6 +28,21 @@ def place(name):
 
 
 @functools.lru_cache(1)
+def _reach():
+    """{basin: every road with a point in it}. One road in twenty crosses a basin edge."""
+    from shapely import STRtree, linestrings; from shapely.geometry import shape
+    F = json.loads((ROOT / 'docs/network/basins/wbd_hu12_d3.geojson').read_text())['features']; L, n = [], []
+    for s, parts in enumerate(_roads()):
+        for p in parts:
+            a = np.array(p); q = np.c_[np.cumsum(a[0::2]), np.cumsum(a[1::2])] / 1e5
+            if len(q) > 1: L.append(linestrings(q)); n.append(s)
+    i, b = STRtree([shape(f['geometry']).buffer(0) for f in F]).query(np.array(L), predicate='intersects'); n = np.array(n); return {F[k]['properties']['huc']: np.unique(n[i[b == k]]) for k in np.unique(b)}
+
+
+def touching(name): """Roads with any part in this basin."""; return _reach().get(name, np.array([], int)) if len(name) != 8 else np.array([], int)
+
+
+@functools.lru_cache(1)
 def _down(): return {f['properties']['huc']: f['properties']['tohuc'] for f in json.loads((ROOT / 'docs/network/basins/wbd_hu12_d3.geojson').read_text())['features']}
 
 

@@ -1,0 +1,4 @@
+question: Do roads that cross a basin edge get all their metres when each basin reads its own part of them?
+base: whole
+change:
+  shape: {use: lidar, whole: true, edges: true}

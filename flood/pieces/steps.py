@@ -15,9 +15,10 @@ def _squares(grid): low = grid['s'][..., 0]; on = low < LAND; y, x = np.nonzero(
 
 
 @piece('shape.lidar', needs=['place'], gives=['street_m', 'ground_m', 'box', 'road_points'])
-def lidar(tray, side=20):
-    """2 m ground of one basin, and points along its roads."""
-    outline, roads = places.place(tray['place']); x0, y0, w, h = T.box(outline, step=side * 5); Z = T.mosaic(x0, y0, w // 2, h // 2); inside = T.inside(outline, x0, y0, w // 2, h // 2, 2); R, P = places.road_points(roads)
+def lidar(tray, side=20, whole=False, edges=False):
+    """2 m ground of one basin, and points along its roads. whole: with the older lidar west of 72 degrees and the 2021 tiles beyond the district line (prep/older_lidar.py).
+    edges: a road that crosses into another basin is read in both, each its own part; the metres are added when the basins are put together (checks/flow_score.py)."""
+    outline, roads = places.place(tray['place']); roads = places.touching(tray['place']) if edges else roads; x0, y0, w, h = T.box(outline, step=side * 5); Z = T.mosaic(x0, y0, w // 2, h // 2, whole=whole); inside = T.inside(outline, x0, y0, w // 2, h // 2, 2); R, P = places.road_points(roads)
     return dict(street_m=Z, ground_m=np.where(inside, Z, np.nan), box=(x0, y0, w, h), road_points=(R, P))
 
 

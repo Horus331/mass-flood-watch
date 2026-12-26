@@ -6,31 +6,72 @@ import numpy as np, numba as nb
 ROOT = Path(__file__).resolve().parents[2]; TILES = Path(os.environ.get('FLOOD_TILES') or Path(os.environ.get('FLOOD_WORK', ROOT / 'work')) / 'tiles'); SIDE, CRS = 1500, 6348
 
 
-def tile(i, j):
-    """One 1500 m lidar tile as 1 m heights (2 cm steps), fetched from MassGIS the first time. None outside the 2021 survey."""
-    global _LIST
-    if '_LIST' not in globals(): L = json.loads((ROOT / 'flood/data/lidar_tiles.json').read_text()); _LIST = {(x, y): (n, L['url'] + e) for x, y, n, e in L['tiles']}
-    if (i, j) not in _LIST: return None
-    n, url = _LIST[i, j]; f = TILES / f'{n}.npz'
+def _lists():
+    """Where the ground is known: the 2021 tiles of the district, those our basins need beyond it, and older tiles west of 72 degrees (prep/older_lidar.py)."""
+    global _LIST, _MORE, _OLD
+    if '_LIST' not in globals():
+        d = ROOT / 'flood/data'; L = json.loads((d / 'lidar_tiles.json').read_text()); O = json.loads((d / 'lidar_older.json').read_text()); f = lambda q: {(x, y): (n, L['url'] + e) for x, y, n, e in q}; _LIST, _MORE, _OLD = f(L['tiles']), f(O['more']), [(x, y, s, O['url'] + k) for x, y, s, k in O['tiles']]
+    return _LIST, _MORE, _OLD
+
+
+def _fetch(url, to): import subprocess; subprocess.run(['curl', '-sS', '--fail', '--retry', '5', '--retry-all-errors', '-m', '300', '-o', to, url], check=True)
+
+
+def _keep(f, A, d): np.savez_compressed(f'{d}/t.npz', cm=np.where(np.isnan(A), -32768, np.round(A * 50)).astype('i2')); os.replace(f'{d}/t.npz', f)
+
+
+def _survey(n, url):
+    """One 1500 m tile of 2021 as 1 m heights in 2 cm steps, row 0 = north. Fetched from MassGIS the first time."""
+    f = TILES / f'{n}.npz'
     if not f.exists():
-        import subprocess, tempfile, warnings, zipfile, rasterio
+        import tempfile, warnings, zipfile, rasterio
         TILES.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=TILES) as d:
-            subprocess.run(['curl', '-sS', '--fail', '--retry', '5', '--retry-all-errors', '-m', '300', '-o', f'{d}/z.zip', url], check=True)
+            _fetch(url, f'{d}/z.zip')
             with zipfile.ZipFile(f'{d}/z.zip') as q, rasterio.MemoryFile(q.read(f'be_{n}.tif')) as m, m.open() as r: A = r.read(1).astype('f4'); nd = r.nodata
             A[(A < -100) | (A > 650)] = np.nan
             if nd is not None: A[A == nd] = np.nan
             with warnings.catch_warnings(): warnings.simplefilter('ignore'); h, w = A.shape; A = np.nanmean(A[:h // 2 * 2, :w // 2 * 2].reshape(h // 2, 2, w // 2, 2), axis=(1, 3))
-            np.savez_compressed(f'{d}/t.npz', cm=np.where(np.isnan(A), -32768, np.round(A * 50)).astype('i2')); os.replace(f'{d}/t.npz', f)
+            _keep(f, A, d)
     return np.load(f)['cm']
 
 
-def mosaic(x0, y0, nx, ny, res=2):
-    """[ny, nx] heights in m, row 0 = south, nan where the 2021 lidar has none. Corners in UTM 19N."""
+def _older(i, j, A):
+    """Fills the empty metres of a tile from the older surveys, turned from map zone 18 into 19. They sit in 1 m squares of their own, so a height moves by half a metre at most."""
+    import bz2, tempfile, rasterio; from pyproj import Transformer; from rasterio.warp import reproject, Resampling; from affine import Affine
+    x0, y0 = i * SIDE, j * SIDE; X, Y = Transformer.from_crs(CRS, 26918, always_xy=True).transform([x0, x0, x0 + SIDE, x0 + SIDE], [y0, y0 + SIDE, y0, y0 + SIDE]); TILES.mkdir(parents=True, exist_ok=True)
+    for x, y, s, url in _lists()[2]:
+        if x + s <= min(X) or x >= max(X) or y + s <= min(Y) or y >= max(Y) or not np.isnan(A).any(): continue
+        f = TILES / ('old_' + url.split('/')[-1][:-8] + '.tif')
+        if not f.exists():
+            with tempfile.TemporaryDirectory(dir=TILES) as d:
+                _fetch(url, f'{d}/z')
+                with rasterio.MemoryFile(bz2.decompress(Path(f'{d}/z').read_bytes()), ext='.img') as m, m.open() as r: q = r.read(1).astype('f4'); q[(q < -100) | (q > 1100)] = np.nan; prof = dict(driver='GTiff', width=q.shape[1], height=q.shape[0], count=1, dtype='float32', crs='EPSG:26918', transform=r.transform, nodata=np.nan, compress='deflate')
+                with rasterio.open(f'{d}/o.tif', 'w', **prof) as w: w.write(q, 1)
+                os.replace(f'{d}/o.tif', f)
+        with rasterio.open(f) as r: B = np.full_like(A, np.nan); reproject(r.read(1), B, src_transform=r.transform, src_crs='EPSG:26918', src_nodata=np.nan, dst_transform=Affine(1, 0, x0, 0, -1, y0 + SIDE), dst_crs=f'EPSG:{CRS}', dst_nodata=np.nan, resampling=Resampling.bilinear); A = np.where(np.isnan(A), B, A)
+    return A
+
+
+def tile(i, j, whole=False):
+    """One 1500 m tile as 1 m heights (2 cm steps), or None where nobody measured. whole: also beyond the district line, and older lidar where the 2021 survey is empty."""
+    here, more, old = _lists()
+    if not whole: return _survey(*here[i, j]) if (i, j) in here else None
+    f = TILES / f'whole_{i}_{j}.npz'; t = here.get((i, j)) or more.get((i, j)); c = _survey(*t) if t else None
+    if c is not None and c.shape == (SIDE, SIDE) and (c != -32768).all(): return c
+    if not f.exists():
+        import tempfile
+        A = _older(i, j, np.full((SIDE, SIDE), np.nan, 'f4') if c is None or c.shape != (SIDE, SIDE) else np.where(c == -32768, np.nan, c / 50.).astype('f4'))
+        with tempfile.TemporaryDirectory(dir=TILES) as d: _keep(f, A, d)
+    c = np.load(f)['cm']; return c if (c != -32768).any() else None
+
+
+def mosaic(x0, y0, nx, ny, res=2, whole=False):
+    """[ny, nx] heights in m, row 0 = south, nan where nobody measured. Corners in UTM 19N."""
     Z = np.full((ny, nx), np.nan, 'f4')
     for i in range(int(x0 // SIDE), int((x0 + nx * res) // SIDE) + 1):
         for j in range(int(y0 // SIDE), int((y0 + ny * res) // SIDE) + 1):
-            c = tile(i, j)
+            c = tile(i, j, whole)
             if c is None or c.ndim < 2: continue
             a = np.where(c == -32768, np.nan, c / 50.).astype('f4'); h = a.shape[0] // res; a = a[:h * res, :h * res].reshape(h, res, h, res).mean((1, 3))[::-1]
             c0 = int((i * SIDE - x0) // res); r0 = int((j * SIDE - y0) // res); r1, r2, c1, c2 = max(r0, 0), min(r0 + h, ny), max(c0, 0), min(c0 + h, nx)
