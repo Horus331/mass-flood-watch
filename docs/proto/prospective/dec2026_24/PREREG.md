@@ -886,3 +886,17 @@ Operations note 78 (26 Dec 09:52Z; before any flood report is read; D10 output, 
   spreading. Peak-hour cell rain is alike (radar 15.6 mm, issue member 16.3 mm, autopilot read), so total rain, not intensity, separates them.
 - Op note 64 expected "tens" of roads on radar rain; 10 is at the low end. Reading fixed by D10 waits for label read 1 (from 31 Dec 03Z): only
   then is it known which list caught the reports. Nothing here says which list was right.
+
+Operations note 79 (26 Dec 16:59Z; before any flood report is read; adds numbers beside the headline, no list change):
+- Roads the model never computed. The District run box stops at x = 206 km (DISTRICT_EAST1), so 5,522 of the 48,350 District 3 roads (11.4 %;
+  Natick, Wayland, Millis and Sherborn wholly, and the east of Framingham, Franklin, Holliston, Medway, Sudbury, Westford and Ashland) have no
+  model value. The run box holds 45,099 roads, of which 2,271 are in towns outside District 3; the top 3 % list of 1,353 is 3 % of all 45,099,
+  so it is not 3 % of District 3 roads.
+- Rule, for every list compared (frozen lists (a)-(d), the D-lists, D10 and the static list alike), and fixed before any report is read: the
+  headline is reported as the frozen scorer computes it, and beside it two numbers: (i) all located reports on District 3 roads, with a report
+  on a road outside the run box counted as a miss for every list; (ii) only reports on the 42,828 District roads the run computed. Every list is
+  scored on the same report set and the same road set, the static list included, and the count of reports on uncomputed roads is stated.
+- Public boxes, descriptive (EAST_BOX1 replay, 26 Dec): every public box was placed with its centre at x <= 196 km. In five of the eight
+  storm cycles 23 Dec 18Z - 25 Dec 00Z (23 Dec 18Z, 24 Dec 00Z, 06Z, 18Z, 25 Dec 00Z) a gate peak lay east of that limit, near Franklin
+  (-71.414, 42.049; 129-132 mm in 24 h in the 23 Dec 18Z and 24 Dec 06Z cycles), and its box was pulled west to end at x = 206 km. Nothing about
+  the score follows from this until reports are read.

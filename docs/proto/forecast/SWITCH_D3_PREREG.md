@@ -148,6 +148,7 @@ road. Go/no-go for the switch: 27 Dec 18Z; otherwise FC_ALLBOXES1 ships for Mond
 
 ## Note (26 Dec 15:56Z): the District run is not the whole District
 Its box (128-206 km by 856-946 km, EPSG:26986) stops at x = 206 km, so Natick, Wayland, Millis and Sherborn (wholly) and parts of Framingham,
-Franklin, Holliston, Medway, Sudbury, Westford and Ashland are not computed (45,099 of about 48,350 District segments). Check 6 ("towns
+Franklin, Holliston, Medway, Sudbury, Westford and Ashland are not computed. Corrected 26 Dec 16:57Z: 5,522 of 48,350 District roads (11.4 %) are not computed; the box holds 45,099 roads, but 2,271 of them
+are in towns outside District 3, so only 42,828 District roads are computed. The 3 % list of 1,353 roads is 3 % of all 45,099, outside towns included. Check 6 ("towns
 outside nothing, all of District 3 is computed, need no 'not computed' label") does not hold as written: either the box is widened
 (DISTRICT_EAST1, after the 28 Dec test, whose frozen lists use the present box) or those towns are labelled "not computed" on the District map.
