@@ -143,6 +143,8 @@ Waiting, in order:
 - FLAT_RIVER1 (26 Dec, OWNED BY THE REBUILD TASK, not started here): judge_gauges.py skips runs where the river stayed flat but the model rose (21 of 71 runs flat).
 - SOIL_DELAY1 (26 Dec, OWNED BY THE REBUILD TASK, not started here): set the channel delay from the engine's own outflow before choosing a soil delay.
 - PIPE_OUT1 (26 Dec, OWNED BY THE REBUILD TASK, not started here): pipe outfalls into brooks too small to carry them depress the Blackstone at Millbury Aug 2021 peak; moving outfalls from 25 ha to 400 ha drainage raised it 35.6 to 44.2 (measured 65). One gauge, one storm, probe only; 3% not run.
+- WEBGL_MSG2 (26 Dec, low): pages with a replay (?fc=, Leominster) still say 'The storm data did not load' where the map cannot draw; the catch is in start() (viewer-next.js ~2100).
+- HEADLINE_EXPIRE1 live case (26 Dec 10:50Z): forecast_status.json still says an NWS Flood Warning 'is in force Fri 9 PM to Sat 4 AM' after it ended; the headline is fixed at publish time.
 - SPREAD_ARM1 (26 Dec, shadow only, autopilot lead): for the 28 Dec issue cycle, one extra District member with the 20,90 spreading off, all else identical (~50 min GPU). Checks fixed: against a radar-rain run of the same storm, (i) |ln(n_arm/n_radar)| at most half the issue member's; (ii) keeps >= 90 % of the radar run's closures; (iii) after reports, no fewer located sites at 3 %, red-line and % flagged beside. One storm adopts nothing; 20,90 stays live.
 - SWITCH_D3 for 28 Dec: NOT POSSIBLE (check 3 needs reports from 31 Dec 03Z). FC_ALLBOXES1 ships for Monday; District stays shadow with DRY_CYCLE1/MID_STORM1 wired.
 - WORC_BLIND1 (26 Dec, OWNED BY THE REBUILD TASK, not started here): Worcester cannot tell the soil-water options apart.
