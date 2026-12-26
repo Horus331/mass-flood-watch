@@ -38,6 +38,13 @@ Main line
    ten traffic groups, flood/score.py) against the busy-roads list, each with a storm-bootstrap interval excluding 0. Both scores are always
    printed. A gain on the headline alone says nothing about water. The shared key is the rebuild's flood/truth (its reading rule,
    RULE.md), with LABELS_OPEN_AUDIT.md Amendment 2 (midpoint re-placement) applied before it is frozen.
+   Edit 26 Dec 03:04Z, still before any run (autopilot lead, reproduced here with flood/score.py on the cleaned open key, 39 storms, 90 sites;
+   road length from docs/graph_segments.json): road length alone scores 24.4 % headline and 17.8 % traffic-fair, above the old model (17.3 /
+   12.7); length x cars a day, with no water in it, scores 35.6 % and 15.6 %. So the no-water reference set for both (a) and (b) adds road
+   length and length x traffic: LEARN1 passes only if it beats the BEST no-water list on each score (headline: busy roads, static + traffic,
+   length, length x traffic; traffic-fair: busy roads, length, length x traffic), each with a storm-bootstrap interval excluding 0. Road
+   length is also given to LEARN1 as an input, so a gain is not only "longer roads catch more reports". The 3 %-of-length budget (LEN_BUDGET1)
+   stays printed beside both.
 7. Every model report opens with one plain line: are we on the right road or not, and why, even when the answer is bad.
 
 Kept as planned: the 24 Dec storm score (26-27 Dec), the whole-District switch (SWITCH_D3, before the 28 Dec storm if its checks pass;
