@@ -21,7 +21,8 @@ def main(folder, made_up=None):
     share['both'] = np.maximum(share['new model'], share['old model']); cars, length = (np.zeros(n) for _ in 'ab')
     for w, v in ((cars, F.load_model('traffic', dict(storms=dict(x=dict(roads=pool.tolist()))))['x']), (length, dict(enumerate(P['len'])))): a = np.array([v.get(int(i), 0.) for i in pool]); w[pool] = (np.searchsorted(np.sort(a), a, 'left') + np.searchsorted(np.sort(a), a, 'right')) / 2 / len(a)
     share['cars (check)'], share['length (check)'] = cars, length
-    if made_up is not None: del share['simple map']; S, lost = [], []
+    if made_up is not None: del share['simple map']
+    S, lost = [], []
     for r in csv.DictReader(open(ROOT / 'proto/data/massdot_repeat_flood_d3.csv')):
         p = np.array(XY(float(r['lon']), float(r['lat']))); want = {w for t in ('route', 'location') for w in names(re.sub(r'\b(EB|WB|NB|SB)\b|(?<=\d)[NSEW]\b|MM [\d.]+', ' ', r[t])) if w}; close = [i for i in around(p, NEAR) if have[i]]; f = [i for i in close if own[i] & want]; how = 'by name'
         if not f:
