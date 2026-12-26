@@ -112,3 +112,21 @@ entries carry hollow=True for HOLLOW1 roads, which the site does not show.
 Checks, fixed now: (a)-(c) unchanged; (d) on 24 Dec 12Z, 18Z, 25 Dec 00Z and 06Z every segment likely before is likely or under_water after
 (likely_lost empty); (e) 25 Dec 18Z and 26 Dec 00Z stay at 0 likely and 0 under_water. p, k (new closures), the frozen 24 and 28 Dec files and
 the GitHub box forecast are unchanged. If this is not ready before the 28 Dec issue run, the all-boxes fallback (FC_ALLBOXES1) ships instead.
+
+## Amendment 5 (26 Dec 08:51Z; after the Amendment 4 replays, before any replay of the changes below)
+Amendment 4 replays (docs/proto/turing/dry_<cycle>/kofn_dry.json, code 3971d549f), checked here: (a)-(c) pass (23 Dec 12Z to 25 Dec 00Z keep
+identical lists); (e) passes (25 Dec 18Z and 26 Dec 00Z: 0 likely, 0 under_water). (d) FAILED on 25 Dec 06Z: 68 likely became 17 likely, 48
+under_water and 3 lost (2787 Bellingham, 45619 West St Wrentham, 45626 Wrentham Rd Bellingham). 25 Dec 12Z (not on the check list) loses 655
+Bellingham and 45628 Grove St Franklin. Pattern in all five (autopilot 08:55Z read): one member has the road under water at issue, the other
+(24 Dec 18Z) reached 30 cm before the issue and is under 30 cm at it, so it went to left over. Also: 6 of the 17 likely on 25 Dec 06Z are
+HOLLOW1 roads, and 42 of the 48 under_water roads are also in possible, so the page would list them twice.
+Changes: (i) any upward crossing of 30 cm after the issue hour, in a member with 2 mm or more to come, is a new closure (Amendment 3's "first
+reaches 30 cm" missed flood, drain, flood again). (ii) The replay prints each lost road's depth series in every member from 6 h before the
+issue. (iii) A closure before the issue that has drained below 30 cm by it, in a member with rain still to come and no new crossing, is
+"drained": such a road, if it reaches 2 members that way with the others, is shown as under_water_possible with that reason. This changes
+check (d) after its result was seen, and is said so here: the strict (d) is still printed (likely_lost_strict) beside the changed one
+(likely_lost_after_drained). (iv) hollow is tagged on likely, possible and under_water entries, display only. (v) A segment shown as under
+water is not shown again under possible (display only). Lists, k, p and check (c) are unchanged by (iv)-(v).
+Checks: (a)-(c), (e) unchanged; (d) on 24 Dec 12Z, 18Z, 25 Dec 00Z, 06Z and also 12Z, strict and changed both printed, pass on the changed one
+only if each road it saves shows its drained series; no segment shown in two classes; selftest has a flood-drain-flood road and a drained
+road. Go/no-go for the switch: 27 Dec 18Z; otherwise FC_ALLBOXES1 ships for Monday, as Amendment 4 says.

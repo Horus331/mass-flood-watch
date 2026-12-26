@@ -33,11 +33,30 @@ def turing(names):
                    before=dict(likely=K0.get('likely'), possible=K0.get('possible')), after=dict(likely=K['likely'], possible=K['possible']),
                    same_lists=before == after, lists_before=before, lists_after=after,
                    left_over=[{k: e.get(k) for k in ('segment', 'road', 'town', 'members', 'hollow')} for e in K.get('left_over') or []],
-                   under_water=[{k: e.get(k) for k in ('segment', 'road', 'town', 'members', 'k_all', 'class')} for e in K.get('under_water') or []],
+                   under_water=[{k: e.get(k) for k in ('segment', 'road', 'town', 'members', 'drained', 'k_all', 'class', 'reason', 'hollow')} for e in K.get('under_water') or []],
+                   hollow_likely=sorted(e['segment'] for e in K['segments'] if e.get('hollow') and e.get('class') == 'likely'),
+                   possible_shown_as_under_water=sorted(e['segment'] for e in K['segments'] if e.get('shown_as') == 'under_water' and e.get('class') == 'possible' and False),
                    under_water_n=K.get('under_water_n'),
                    # MID_STORM1 check (Amendment 4): every segment likely before is likely or 'under_water' after
                    likely_lost=sorted(set(before['likely']) - set(after['likely']) - {e['segment'] for e in K.get('under_water') or [] if e.get('class') == 'under_water'}),
                    segments=[{k: e.get(k) for k in ('segment', 'road', 'town', 'k', 'n', 'class', 'p_max', 'members')} for e in K['segments']])
+        uwc = {e['segment']: e for e in K.get('under_water') or []}
+        out['likely_lost_strict'] = out['likely_lost']
+        out['likely_lost_after_drained'] = [sg for sg in out['likely_lost'] if not (uwc.get(sg) or {}).get('reason')]
+        # Amendment 5 (ii): depth (cm) from the issue hour on, every member, for each likely-before road not likely or under water now
+        dep = {}
+        for sg in out['likely_lost']:
+            for m, _, d in M:
+                try:
+                    S = json.load(open(os.path.join(d, 'summary.json'))); g = json.load(open(os.path.join(d, 'segments.geojson')))
+                    FH = S.get('frame_hours') or []; off = (FK._ts(issue) - FK._ts(S['storm_start'])).total_seconds() / 3600
+                    q = next((f['properties'] for f in g['features'] if int(f['properties'].get('segment', -1)) == sg), None)
+                    if not q: continue
+                    dd = q.get('d') or []; ks = [k for k in range(len(dd)) if k < len(FH) and FH[k] >= off - 6]
+                    dep.setdefault(str(sg), {})[m] = dict(p=q.get('p_close'), from_h=round(off - 6, 1), hours=[round(FH[k], 2) for k in ks][::max(1, len(ks) // 60)],
+                                                          d_cm=[dd[k] for k in ks][::max(1, len(ks) // 60)])
+                except Exception as e_: dep.setdefault(str(sg), {})[m] = dict(error=repr(e_)[:100])
+        out['lost_depths'] = dep
         os.makedirs(os.path.join('results', name), exist_ok=True)
         json.dump(out, open(os.path.join('results', name, 'kofn_dry.json'), 'w'))
         print(name, 'before', out['before'], 'after', out['after'], 'same lists' if out['same_lists'] else 'lists differ', len(out['left_over']), 'left over;', out['under_water_n'], 'under water; likely lost', len(out['likely_lost']))

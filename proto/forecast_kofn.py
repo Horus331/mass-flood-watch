@@ -89,9 +89,15 @@ def closures(pdir, issue=None):
             ki = next((k for k, h in enumerate(FHs) if h >= off), None) if FHs else (int(np.ceil(off / fh)) if fh else None)
             at_issue = d[ki] if ki is not None and ki < len(d) and d[ki] is not None else 0
             pre = t30 is not None and t30 <= off
-            e['left_over'] = bool(after_mm < DRY_MM or pre)
-            # MID_STORM1 (SWITCH_D3_PREREG.md Amendment 4): rain still coming and the road already at 30 cm at the issue hour
-            e['under_water'] = bool(after_mm >= DRY_MM and pre and at_issue >= 30)
+            tt = lambda k: FHs[k] if k < len(FHs) else k * fh
+            # Amendment 5 (i): any upward crossing of 30 cm after the issue hour is a new closure (flood, drain, flood again)
+            again = any(tt(k) > off and (d[k] or 0) >= 30 and (d[k - 1] or 0) < 30 for k in range(1, len(d)))
+            wet = after_mm >= DRY_MM
+            e['left_over'] = bool(not wet or (pre and not again))
+            # MID_STORM1 (Amendment 4): rain still coming and the road already at 30 cm at the issue hour; Amendment 5 (iii): closed before the
+            # issue, drained below 30 cm by it, rain still coming and no new crossing -> 'drained' (shown as may be under water, possible)
+            e['under_water'] = bool(wet and pre and not again and at_issue >= 30)
+            e['drained'] = bool(wet and pre and not again and at_issue < 30)
             e['rain_after_mm'] = round(after_mm, 1); e['rain_basis'] = basis
         out.append(e)
     return out
@@ -229,9 +235,10 @@ def ensemble(G, members, issue=None):
     seg, left, uw = {}, {}, {}
     for (m, bid), cl in runs.items():
         for s_ in cl or []:
-            if s_.get('under_water'):
-                e = uw.setdefault(s_['segment'], dict(segment=s_['segment'], road=s_['road'], town=s_['town'], x=s_['x'], y=s_['y'], members=[]))
-                if m not in e['members']: e['members'].append(m)
+            if s_.get('under_water') or s_.get('drained'):
+                e = uw.setdefault(s_['segment'], dict(segment=s_['segment'], road=s_['road'], town=s_['town'], x=s_['x'], y=s_['y'], members=[], drained=[]))
+                L_ = e['members'] if s_.get('under_water') else e['drained']
+                if m not in L_: L_.append(m)
                 continue
             if s_.get('left_over'):
                 e = left.setdefault(s_['segment'], dict(segment=s_['segment'], road=s_['road'], town=s_['town'], x=s_['x'], y=s_['y'], members=[]))
@@ -264,10 +271,18 @@ def ensemble(G, members, issue=None):
         for sg, e in uw.items():
             allm = newk.get(sg, set()) | set(e['members'])
             if len(newk.get(sg, ())) >= 2: continue
-            e['members'].sort(reverse=True); e['k_all'] = len(allm); e['class'] = 'under_water' if len(allm) >= 2 else 'under_water_possible'
-            U.append(e)
+            e['members'].sort(reverse=True); e['drained'].sort(reverse=True); e['k_all'] = len(allm)
+            e['class'] = 'under_water' if len(allm) >= 2 else 'under_water_possible'
+            if e['class'] == 'under_water_possible' and e['drained'] and len(allm | set(e['drained'])) >= 2:
+                e['reason'] = 'closed earlier in this storm and drained below 30 cm by the issue hour in a member with rain still to come'
+            e['hollow'] = sg in H; U.append(e)
         K['under_water'] = sorted(U, key=lambda e: (-e['k_all'], e['segment']))
         K['under_water_n'] = sum(e['class'] == 'under_water' for e in U)
+        # Amendment 5 (iv)-(v), display only (lists, k, p unchanged): hollows tagged; a segment shown as under water is not shown again as possible
+        shown_uw = {e['segment'] for e in U}
+        for e in out:
+            e['hollow'] = e['segment'] in H
+            if e['segment'] in shown_uw: e['shown_as'] = 'under_water'
     return K
 
 
@@ -453,6 +468,14 @@ def selftest_ensemble():
     mid = [mk2(f'mid{i}', [9], [5] * 12, [0, 0, 40] + [40] * 10, fh, [9] * 12) for i in range(2)]
     K4 = ensemble(G2, [('2026-12-25T06Z', 'b1', mid[0]), ('2026-12-25T00Z', 'b1', mid[1])], issue='2026-12-25T06:00Z')
     assert K4['likely'] == 0 and K4['under_water_n'] == 1 and K4['under_water'][0]['segment'] == 9 and not K4['left_over'], K4
+    # Amendment 5: flood (before issue), drain, flood again after it -> a new closure in both members -> likely
+    fdf = [mk2(f'fdf{i}', [10], [5] * 12, [0, 40, 40, 10, 10, 10, 10, 10, 40, 40, 40, 40, 40], fh, [9] * 12) for i in range(2)]
+    K5 = ensemble(G2, [('2026-12-25T06Z', 'b1', fdf[0]), ('2026-12-25T00Z', 'b1', fdf[1])], issue='2026-12-25T06:00Z')
+    assert K5['likely'] == 1 and not K5['under_water'] and not K5['left_over'], K5
+    # drained, not flooding again, rain still to come -> under_water_possible with the drained reason
+    dr = [mk2(f'dr{i}', [11], [5] * 12, [0, 40, 40, 10] + [10] * 9, fh, [9] * 12) for i in range(2)]
+    K6 = ensemble(G2, [('2026-12-25T06Z', 'b1', dr[0]), ('2026-12-25T00Z', 'b1', dr[1])], issue='2026-12-25T06:00Z')
+    assert K6['likely'] == 0 and K6['under_water'][0]['class'] == 'under_water_possible' and K6['under_water'][0].get('reason'), K6
 
 
 def selftest():
