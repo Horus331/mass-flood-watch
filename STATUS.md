@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-26T20:06:48Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-26T20:36:50Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2190,10 +2190,10 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | design_v1e_collect | collect_scores | completed | 2852840 | 1 / 0 | 2026-12-26T17:36:23Z | 2026-12-26T18:06:31Z |  |
 | design_v1f_runs | design_storm | completed | 2852986 | 6 / 0 | 2026-12-26T18:06:32Z | 2026-12-26T19:36:43Z |  |
 | design_v1f_collect | collect_scores | completed | 2852987 | 1 / 0 | 2026-12-26T18:06:32Z | 2026-12-26T19:36:43Z |  |
-| fcd3_forecast_d3_2026122618 | forecast_d3 | submitted | 2853822 |  /  | 2026-12-26T20:06:48Z |  |  |
-| fcd3_forecast_d3_2026122618_post0 | forecast_d3 | submitted | 2853823 |  /  | 2026-12-26T20:06:48Z |  |  |
-| fcd3_forecast_d3_2026122618_post | forecast_d3 | submitted | 2853824 |  /  | 2026-12-26T20:06:48Z |  |  |
-| top3pct_2026122618 | site_readout | submitted | 2853825 |  /  | 2026-12-26T20:06:48Z |  |  |
-| design_v1g_runs | design_storm | submitted | 2853826 |  /  | 2026-12-26T20:06:48Z |  |  |
-| design_v1g_collect | collect_scores | submitted | 2853827 |  /  | 2026-12-26T20:06:48Z |  |  |
-| rank_dump_d10_06z_b | site_readout | submitted | 2853828 |  /  | 2026-12-26T20:06:48Z |  |  |
+| fcd3_forecast_d3_2026122618 | forecast_d3 | running | 2853822 | 0 / 0 | 2026-12-26T20:06:48Z |  |  |
+| fcd3_forecast_d3_2026122618_post0 | forecast_d3 | pending | 2853823 | 0 / 0 | 2026-12-26T20:06:48Z |  |  |
+| fcd3_forecast_d3_2026122618_post | forecast_d3 | pending | 2853824 | 0 / 0 | 2026-12-26T20:06:48Z |  |  |
+| top3pct_2026122618 | site_readout | pending | 2853825 | 0 / 0 | 2026-12-26T20:06:48Z |  |  |
+| design_v1g_runs | design_storm | running | 2853826 | 3 / 0 | 2026-12-26T20:06:48Z |  |  |
+| design_v1g_collect | collect_scores | running | 2853827 | 0 / 0 | 2026-12-26T20:06:48Z |  |  |
+| rank_dump_d10_06z_b | site_readout | completed | 2853828 | 1 / 0 | 2026-12-26T20:06:48Z | 2026-12-26T20:36:50Z |  |
