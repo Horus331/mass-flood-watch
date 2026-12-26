@@ -53071,6 +53071,36 @@
    },
    "after": [],
    "why": "DESIGN_EAST1: bring the 6 eastern 10-year tiles back to main"
+  },
+  {
+   "id": "design_v1f_runs",
+   "kind": "design_storm",
+   "env": {
+    "PLAN": "proto/turing/plans/design_v1f.json",
+    "PIN": "271ae2ef6d8517f7fd946d7fda0a1ea90900b686"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-5%3"
+   },
+   "after": [],
+   "why": "DESIGN_EAST1 re-run on the roads_10yr pin"
+  },
+  {
+   "id": "design_v1f_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/design_v1f.json",
+    "WAIT_H": "20"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "1-00:00:00"
+   },
+   "after": [],
+   "why": "collect design_v1f"
   }
  ],
  "cancel": [
