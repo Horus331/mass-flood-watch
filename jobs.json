@@ -53208,6 +53208,21 @@
    },
    "after": [],
    "why": "D10_RANK1 retry with memory (24G ran out)"
+  },
+  {
+   "id": "rank_dump_d10_06z_c",
+   "kind": "site_readout",
+   "env": {
+    "NAMES": "rankdump_2026122406,rankdump_d10",
+    "SCRIPT": "rank_dump"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "64G"
+   },
+   "after": [],
+   "why": "D10_RANK1 rerun with the real road roster (first dump lost ids >= 45,099)"
   }
  ],
  "cancel": [
