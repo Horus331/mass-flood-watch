@@ -864,3 +864,13 @@ Operations note 76 (26 Dec 04:53Z; radar only, before any flood report is read a
 - Radar storm total (hours ending 24 Dec 07Z - 26 Dec 06Z, town mask): District mean 65.9 mm, pixel max 145.6 mm; largest 24 h at a pixel
   141.0 mm, ending 25 Dec 12Z. Town maxima: Bellingham 133.3, Milford 116.4, Douglas 111.0, Hopkinton 107.3, Upton 102.5, Sutton 102.0 mm.
 - Label read 1 is therefore due from 31 Dec 03Z (storm end + 5 days, rule of the reading plan). D10 (radar-rain solve) may start now.
+
+Operations note 77 (26 Dec 04:55Z; before any flood report is read; D10 set-up, no rule or list change):
+- Op note 60(b) spike test on Pass2 at the Franklin cell (nearest local maximum to 42.045, -71.395), hours ending 24 Dec 16-19Z: 3.7 / 6.8 /
+  17.0 / 11.2 mm against 5x5 medians 3.4 / 6.3 / 10.2 / 8.8 and best neighbours 3.6 / 7.3 / 12.9 / 10.7. Not flagged in any hour, so D10
+  takes Pass2 as it is, with no cell replaced.
+- D10 solve queued on Turing (run_storm, NAME d10_dec2026_24_radar): whole District, 20 m, MRMS Pass2 hourly from 23 Dec 18Z (the District
+  run's 12 h start-up before the 06Z issue) for 60 h to 26 Dec 06Z, the 06Z run's 48 h end; settings as forecast_d3.slurm (cn, AMC II, CN
+  scale 0.88, parity, 2 mm/h infiltration, Q out, notch fix, channel enforce, no baseflow water, frozen rain kept out, results consistent,
+  closures counted from rain start), 1 member, light post (per-segment P). Storm entry 'dec2026_24' added to w9_lisflood.STORMS (inert for
+  the live forecast). Its top 3 % is compared with frozen list (c) only after label read 1 (from 31 Dec 03Z), as D10 says.
