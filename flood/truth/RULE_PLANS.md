@@ -26,6 +26,10 @@ Beside it, not deciding: FACTS + MAP (the simple map: no rain, no moving water).
 - Roads with no name in our road file (26 %) cannot be placed.
 - "Floods often" is not the same question as "floods in this storm". It tells whether the model knows WHERE. WHEN is for the dated storms.
 
-## After placing, before any model was read (15:45Z)
-567 rows, 507 kept, 99 not found by name, 225 spots in 55 towns (open half 119 in 27 towns, sealed half 106 in 28), 76 of them at a crossing street, 149 a whole short road. 113 long roads are kept apart.
+## After placing, before any model was read (16:15Z)
+A quarter of our road pieces carried no street name, or only a route number. The names of the state's road inventory were added (jobs/street_names.py), so fewer rows were lost. Then the towns were divided.
+567 rows, 507 kept. 219 spots in 50 towns of District 3 (open half 118 in 25 towns, sealed half 101 in 25), 84 of them at a crossing street, the rest a whole short road. 105 long roads are kept apart.
 A short road is short by definition, so a list of long roads is held back here. The weights for length are fitted on these spots, which takes care of it in the question; the crossing spots, which have no limit on length, are also shown alone.
+Maynard alone holds nearly a quarter of the open half. The reading is therefore also shown without Maynard; if the answer changes sign without it, the plain words are "it hangs on one town".
+The test was tried on made-up models only: random numbers read "not shown", and random numbers with a third of the spots planted on top read "adds something". On this list the busiest roads score 5.9 % where chance is 4.7 %, and the longest roads 12.7 %: it does not favour busy roads as the public reports do.
+The dry run also showed the simple map (13 % on all roads, on an earlier division of the towns). No water run was read.

@@ -28,14 +28,16 @@ XY = Transformer.from_crs(4326, 26986, always_xy=True).transform
 
 def main():
     by = {}
+    N = json.loads((HERE.parent / 'data/street_names.json').read_text())      # both names of a road: 'Route 12' in our road file, 'Main Street' in the state's
     for i, (r, t) in enumerate(zip(P['road'], P['town'])):
-        if r: by.setdefault((t, norm(r)), []).append(i)
+        for n in {norm(r), norm(N['names'][N['of'][i]])} - {''}: by.setdefault((t, n), []).append(i)
     towns = {}; [towns.setdefault(t, []).append(i) for i, t in enumerate(P['town'])]; R = list(csv.DictReader(open(HERE / 'plans.csv'))); S, lost = {}, []
+    D3 = {f['properties']['name'].title() for f in json.load(open(HERE.parents[1] / 'docs/data.json'))['towns']['features'] if str(f['properties'].get('district')).split('.')[0] == '3'}
     dense = lambda a: np.concatenate([np.linspace(p, q, 2 + int(np.hypot(*(q - p)) // 20)) for p, q in zip(a[:-1], a[1:])]) if len(a) > 1 else a; pts = {}
     get = lambda i: pts[i] if i in pts else pts.setdefault(i, dense(points(i)))
     for r in R:
         t = r['town']
-        if r['keep'] != 'ok' or t not in towns: continue
+        if r['keep'] != 'ok' or t not in D3: continue
         own = sorted({i for n in names(r['road']) for i in by.get((t, n), [])})
         if not own: lost.append((t, r['road'])); continue
         meet = [i for n in names(r['cross']) for i in by.get((t, n), []) if i not in own]; found, how = own, 'short road' if sum(P['len'][i] for i in own) <= SHORT else 'long road'

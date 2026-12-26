@@ -55,6 +55,7 @@ def main(folder, sealed=False, why=None):
         d = {s: G[k][s] - G['FACTS'][s] for s in t['storms']}; lo, hi = F.interval(d); V = {q: F.verdict(H[k][q], H['FACTS'][q]) for q in KINDS}; fair = [V['traffic'], V['length']]
         ok = lo > 0 and any(v[2] > 0 for v in fair) and all(v[1] >= 0 for v in fair)
         print(f'{k:13s} against FACTS: gain per spot {np.concatenate(list(d.values())).mean():+.3f} ({lo / 100:+.3f} to {hi / 100:+.3f}); ' + '; '.join(f'{q} {v[1]:+.1f} ({v[2]:+.1f} to {v[3]:+.1f})' for q, v in V.items()) + ('  ADDS SOMETHING' if ok else '  not shown'))
+        big = max(d, key=lambda s: len(d[s])); e = {s: x for s, x in d.items() if s != big}; lo, hi = F.interval(e); print(f'{"":13s} without {big} ({len(d[big])} spots): gain per spot {np.concatenate(list(e.values())).mean():+.3f} ({lo / 100:+.3f} to {hi / 100:+.3f})')
 
 
 if __name__ == '__main__': main(sys.argv[1], len(sys.argv) > 2 and sys.argv[2] == 'sealed', sys.argv[3] if len(sys.argv) > 3 else None)
