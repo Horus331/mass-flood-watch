@@ -22,7 +22,7 @@ D19: {now: check, name: "Daily gauge rain (CoCoRaHS, GHCN)", how: "rules/rain.md
 D20: {now: check, name: "ASOS 1-minute rain", how: "rules/rain.md: how uneven rain is inside an hour"}
 D21: {now: left out, name: "IMERG satellite rain", how: "radar is finer and better here"}
 D22: {now: check, name: "Atlas 14 rain frequencies", how: "rules/drains.md: second estimate of what pipes carry, by the design standards"}
-D23: {now: next, name: "HRRR forecast", how: "the live forecast"}
+D23: {now: in, name: "HRRR forecast", how: "prep/rain_or_snow.py: rain or snow, hour by hour (rules/ground.md); its rain is for the live forecast, next"}
 D24: {now: next, name: "REFS / RRFS ensemble", how: "the live forecast"}
 D25: {now: next, name: "ECMWF and AIFS", how: "the live forecast"}
 D26: {now: next, name: "NBM blend", how: "the live forecast"}
