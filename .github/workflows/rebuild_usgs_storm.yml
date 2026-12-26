@@ -1,0 +1,18 @@
+name: rebuild-usgs-storm
+# River flow of a storm that has just passed, at every gauge the new model (flood/) knows. Runs only when its script or this line changes on the rebuild branch.
+on:
+  push:
+    branches: [claude/mfw-rebuild-m4iag0]
+    paths: [.github/workflows/rebuild_usgs_storm.yml, flood/jobs/usgs_storm.py]
+permissions: {contents: write}
+jobs:
+  flow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: flood, fetch-depth: 1}
+      - run: pip install -q numpy && python flood/jobs/usgs_storm.py ev20261224 2026-12-24T09 58
+      - run: |
+          git config user.name mfw-bot && git config user.email mfw-bot@users.noreply.github.com
+          git add flood/data && git commit -m "River flow of the storm" && git pull --rebase && git push
