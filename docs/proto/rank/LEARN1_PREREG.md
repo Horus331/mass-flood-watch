@@ -78,3 +78,23 @@ to reproduce), against 38 official sites in the open key. These may join the tra
 (Amendments 1-2 of LABELS_OPEN_AUDIT), built once and shared with the rebuild task, which has the same lead; no second key is made here. They
 need the old model's radar-rain runs for their storms before they can be used as physics rows; until then they enter arms B and C only, and
 any result with them is printed apart. The frozen and held-out storms stay untouched.
+
+## Key built (26 Dec 17:12Z; before any training, before any held-out score is opened)
+proto/rank/learn1_key.py -> docs/proto/rank/learn1_key/ (key_open.json, changes.csv, road_only.csv, summary.json; inputs copied beside it
+with hashes: the rebuild's open.json @ fc01b7d7, its readings.csv, the reader packet and both readers' answers). Open storms only; no label
+file changed (proto/data unchanged), no row deleted.
+- Base: 39 storms, 90 sites (38 official, 52 crowd) from 96 matched report rows.
+- Amendment 1: 9 rows dropped, all NWS reports whose event type is not flooding: 7 of 23 Mar 2023 ("HEAVY SNOW", trees down) and 2 of
+  5 Aug 2022 ("TSTM WND DMG"). No seeclickfix-linked official row and no water-main row in this key. The 7 Sudbury 2 Mar 2018 rows are flagged.
+- Amendment 2: 24 labels went to the two blind readers (22 placed at a road's centre vertex, 2 "Grafton St (Route 122)" labels whose two names
+  are one road). Wherever both readers gave a point they gave the same point (11 of 11 pairs, 0 m apart). They differ on 4 labels, all four
+  Sudbury 2 Mar 2018 house numbers: reader 1 reached a public geocoder, reader 2 did not, so those 4 go to "road only" by rule 3. Agreement is
+  20 of 24 (83 %), under the 90 % mark; rule 3 sends the disagreeing labels to "road only", which is what was done, and the cause is stated
+  here rather than re-run. 11 labels moved (Framingham Route 9 x Route 126 now at the crossing, 22 m gap, up to 3.0 km from the old point;
+  Worcester Route 20 x Route 122 up to 4.6 km), 14 are "road only" (13 by the readers, plus Groton Route 40 x Route 119, whose new point has
+  no scored road within 30 m).
+- Result: 34 storms, 65 sites: 13 official, 52 crowd; 1 site flagged (Sudbury 2 Mar 2018), 64 without it. The official share falls from 38
+  to 13 sites, so the power line of section 5 is recomputed on 65 sites at the first run and printed beside the result.
+- Check 1 parts that can be done now: label files unchanged (the old key's 219 sites / 24.8 hits come from those files, so they hold by
+  construction); the Route 9 x Route 126 example re-placed. The held-out key is not read here; it gets the same rule by script at the 5-7 Jan run.
+- One key for both tasks (Amendment 2): the rebuild is told through the work log that key_open.json is the shared key.

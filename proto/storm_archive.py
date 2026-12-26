@@ -31,6 +31,7 @@ ARCHIVE = os.path.join('docs', 'proto', 'archive')
 LABELS_DIR = os.path.join('proto', 'data')
 UA = {'User-Agent': 'mass-flood-watch research (github.com/Horus331/mass-flood-watch)', 'Accept': 'application/geo+json, application/json'}
 D3_BOX = (128000.0, 856000.0, 206000.0, 946000.0)          # EPSG:26986, as proto/forecast.py
+BOX_X1 = float(__import__('os').environ.get('FORECAST_BOX_X1', '224000'))   # EAST_BOX1 (26 Dec 2026): public box centres may sit east of D3_BOX
 BOX_M = 20000.0; MAX_BOXES = 8   # 8 radar boxes per storm (was 4: the first-come cap left out the 6 Nov 2026 Worcester box with 22 likely closures)
 # NWS products that archive a storm (event names as api.weather.gov; VTEC phenomena.significance as IEM)
 ALERT_EVENTS = tuple(s.strip() for s in os.environ.get('ARCHIVE_ALERT_EVENTS', 'Flash Flood Warning,Flood Advisory').split(','))
@@ -128,7 +129,7 @@ def to26986(lon, lat):
 
 def box_at(x, y):
     """20 x 20 km box centred on (x, y) EPSG:26986, snapped to 1 km and kept inside the District 3 box (as forecast.evaluate)."""
-    half = BOX_M / 2; x0d, y0d, x1d, y1d = D3_BOX
+    half = BOX_M / 2; x0d, y0d, x1d, y1d = D3_BOX[0], D3_BOX[1], BOX_X1, D3_BOX[3]    # EAST_BOX1: centres up to x = 224 km, as proto/forecast.py BOX_PLACE
     cx = min(max(round(x / 1000) * 1000, x0d + half), x1d - half); cy = min(max(round(y / 1000) * 1000, y0d + half), y1d - half)
     return [int(cx - half), int(cy - half), int(cx + half), int(cy + half)]
 

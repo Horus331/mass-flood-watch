@@ -243,3 +243,10 @@ Holliston 183, Ashland 28. A road missing from roads_<T>yr.csv in those towns is
 column (x 204-224 km, 6 tiles, 10-year only, design_v1 settings, plan design_v1e); its rows go in a new file with their home tile, no existing
 row changes. Checks fixed before use: (a) in the 2 km overlap with the old tiles, roads wet in either run fall on the same side of the red line
 in at least 95 %; (b) roads_10yr.csv is unchanged; (c) every District road is marked computed or not computed.
+
+DESIGN_EAST1 result (26 Dec 17:43Z): the 6 eastern tiles (design_v1e) finished, and check (a) failed: in the 2 km overlap, 243 of 260 roads wet in
+either run fall on the same side of the red line (93.5 %, mark 95 %). Checks (b) roads_10yr.csv unchanged and (c) every District road marked
+(42,715 old tiles, 5,633 east tiles, 2 not computed) pass. Cause found after the result, my set-up error: design_v1e ran on commit fc958adac,
+while the tiles behind roads_10yr.csv (design_v1b) ran on 271ae2ef, so the two runs are different model versions. Nothing from design_v1e is
+used. Re-run design_v1f: same 6 tiles, same settings, on 271ae2ef, judged by the same checks (a)-(c), unchanged. proto/design_east.py writes
+roads_10yr_east.csv, computed_10yr.csv and DESIGN_EAST1.json only from a set that passes.

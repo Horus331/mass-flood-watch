@@ -67,3 +67,10 @@ Operations note 5 (25 Dec 22:00Z; before any rain; descriptive): the outlook iss
 54.3 mm in 24 h and 73 towns over the gate (Op note 3: 37.4 mm, 48 mm, 31 towns); WPC marginal; ECMWF 12Z chance of 25 mm up to 98 %, of
 50 mm up to 56 % (autopilot read). HRRR reaches only Sunday 1 PM so far. Ground reads wet in ground.json (AMC III, 76.5 mm in 5 days,
 window to 25 Dec 12Z), so the Op note 3 ground check is met at this reading; rechecked at the issue cycle.
+
+Operations note 6 (26 Dec 16:59Z; before any rain; adds numbers beside the headline, no list change): the 24 Dec Op note 79 rule for roads the
+model never computed applies here too: beside each headline, (i) all located District 3 reports, a report on an uncomputed road counted as a
+miss, and (ii) only reports on computed roads, with the same reports and roads for every list, the static list included. For the District run
+the uncomputed roads are the 5,522 east of x = 206 km; for rule 3 (box arms) a report outside every box is already outside the scored set, and
+the count of located reports outside the boxes is stated beside it. If the public box limit changes before the issue cycle (EAST_BOX1), it is
+logged here first.
