@@ -1,0 +1,27 @@
+# Roads that towns say flood again and again: rule written 26 Dec 2026, before the list was put on the map and before any model was read on it
+Why: 90 mixed reports cannot say whether water helps to pick roads, and older big storms gave only 41 named roads (work of today, RULE_BIG.md). Towns write their own lists of roads that flood repeatedly, in hazard and climate plans. They are written by people who close and pump those roads, not by whoever drives past, so busy roads have less of a head start. Dataset D85, held since 13 Dec and never used to score anything.
+List: 296 rows collected on 13 Dec and about 270 more read on 26 Dec, by readers who saw no model result.
+
+## What counts
+- A public road the plan names as a place that floods. Left out: rows of 13 Dec marked "other"; rows the reader marked weak, doubtful or a single event; and rows whose town is not in District 3.
+- Placed: the road is found by name in that town. With a crossing street that it really meets (within 100 m): its pieces within 150 m of the meeting point. Without one: the whole road, if it is 1.5 km or shorter in that town. Longer roads with no place on them are kept apart ("long road") and shown on their own.
+- A place named only by a brook or a bridge is NOT put at the model's own culvert there, because that would hand the new model its answer. It counts as a road without a place.
+- Two rows that share a road piece are one spot.
+
+## Two halves
+Towns are ordered by their number of spots; of each two in a row, one goes to the open half and one to the sealed half, by a fixed draw. The sealed half is opened once for a version that has earned it on the open half. Every reading is counted, as before.
+
+## Rain
+These places have no date. Both models get the same storm of the same rarity everywhere: NOAA Atlas 14, 10 years, 24 hours, alternating blocks, then 12 dry hours. The old model ran it on 18 Dec (docs/proto/design/roads_10yr.csv). The new one runs it as the frozen first version, soil and rivers as on an average day of the year.
+
+## Reading
+Each town is ranked inside itself, because towns differ in how carefully they list. Three scores as before: top 3 % of the town's roads, top 3 % among similar traffic, and by road length. Shown for: new model, old model, both, longest roads, busiest roads, length x cars, the simple map, chance.
+The question: beside length and cars, does the water add anything? As in rules/second.md: FACTS, FACTS + NEW, FACTS + BOTH; the chance that a spot is a given road of its town. Weights are fitted on the other towns of the open half (one town left out at a time). FACTS + BOTH is the one that decides, because it was chosen before.
+The water adds something if the range of the gain per spot, drawn over towns, is above 0, and one of the two fair scores is above FACTS with its range above 0 and the other is not lower. Then, and only then, the sealed half is read once, with weights from the open half, by the same rule.
+Beside it, not deciding: FACTS + MAP (the simple map: no rain, no moving water). If the map does as well as the moving water, that is said too.
+
+## Fair to say from the start
+- Some of these places have been mended since the plan was written. That lowers every model alike.
+- Towns look at flood maps when they write plans, so a map of river land has a head start here.
+- Roads with no name in our road file (26 %) cannot be placed.
+- "Floods often" is not the same question as "floods in this storm". It tells whether the model knows WHERE. WHEN is for the dated storms.
