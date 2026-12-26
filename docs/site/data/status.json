@@ -1,23 +1,22 @@
 {
- "made": "2026-12-25T23:45Z",
+ "made": "2026-12-26T00:00Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
- "state": "WATCH",
+ "state": "ACTIVE",
  "blind": false,
- "since": "2026-12-25T21:58Z",
- "raw_state": "WATCH",
- "last_condition": "2026-12-25T23:45Z",
+ "since": "2026-12-26T00:00Z",
+ "raw_state": "ACTIVE",
+ "last_condition": "2026-12-26T00:00Z",
  "reasons": [
-  "Flood Warning (river) from 2026-12-26T00:00Z until 2026-12-26T06:00Z (Bellingham, Blackstone)",
+  "Flood Warning until 2026-12-26T06:00Z (Bellingham, Blackstone)",
   "Flood Warning (river) from 2026-12-27T00:00Z until 2026-12-27T06:00Z (Berlin, Bolton, Hudson, Marlborough, ...)",
   "Flood Warning (river) from 2026-12-26T11:00Z until 2026-12-27T05:00Z (Berlin, Bolton, Hudson, Marlborough, ...)"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-25T23:45Z",
+   "last": "2026-12-26T00:00Z",
    "next": "real time (checked every run)",
-   "alerts": [],
-   "ahead": [
+   "alerts": [
     {
      "event": "Flood Warning",
      "sent": "2026-12-25T19:47Z",
@@ -26,9 +25,10 @@
      "towns": [
       "Bellingham",
       "Blackstone"
-     ],
-     "vtec": "/O.NEW.KBOX.FL.W.0033.261226T0000Z-261226T0600Z/"
-    },
+     ]
+    }
+   ],
+   "ahead": [
     {
      "event": "Flood Warning",
      "sent": "2026-12-25T16:32Z",
@@ -66,8 +66,8 @@
    ]
   },
   "radar": {
-   "last": "2026-12-25T23:42Z",
-   "next": "2026-12-25T23:44Z",
+   "last": "2026-12-25T23:56Z",
+   "next": "2026-12-25T23:58Z",
    "product": "MRMS RadarOnly QPE 1 h",
    "max_1h_mm": 0.0
   },
