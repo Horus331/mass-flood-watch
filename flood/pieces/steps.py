@@ -40,7 +40,7 @@ def _entries(place, low, D, x0, y0):
 @piece('openings.culverts_and_beds', needs=['street_m', 'ground_m', 'box', 'place'], gives=['ground_m', 'sags', 'brooks', 'built', 'standing_m'])
 def culverts_and_beds(tray, side=20, brook_ha=25, dig=True, city=30., city_deeper=1., city_depth_m=0., pond_m=0.):
     """Mapped crossings and hidden culverts are cut open. Brooks and rivers get a bed that runs down all the way, as wide and deep as a Massachusetts river of that size (terrain.channel).
-    Where more than `city` per cent within 250 m is paved, a brook counts as built; it can be made `city_deeper` times as deep and at least `city_depth_m` deep (experiments/natural.yaml is without), and smoother (fine_inside). Street sags get a drain.
+    Where more than `city` per cent within 250 m is paved, a brook counts as built; it can be made `city_deeper` times as deep and at least `city_depth_m` deep (experiments/built.yaml), and smoother (fine_inside). Street sags get a drain.
     pond_m: ponds and lakes are this deep, start full, and keep their level behind their dam (0: they count as flat ground, and brooks are dug through them)."""
     x0, y0, w, h = tray['box']; k = side // 2; Z, _ = T.openings(tray['street_m'].copy(), x0, y0); road = T.roads(x0, y0, w // 2, h // 2); Z, _ = T.hidden_culverts(np.where(np.isfinite(tray['ground_m']), Z, np.nan), road)
     ny, nx = Z.shape[0] // k, Z.shape[1] // k; low = np.where(np.isfinite(Z[:ny * k, :nx * k]), Z[:ny * k, :nx * k], np.inf).reshape(ny, k, nx, k).min((1, 3)); come = [(y, x, places.km2(a) * 1e6) for a, y, x in _entries(tray['place'], low, side, x0, y0)[0]]

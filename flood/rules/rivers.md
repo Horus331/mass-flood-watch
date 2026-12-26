@@ -29,7 +29,7 @@ The Worcester basin alone was then run with the limit on speed at 3, at 6 and at
 Now the smoothing works only where both neighbours carry a like flow, as on open slopes. The made-up brook stands 0.41 m deep, bends or not, at any limit on speed (tests/test_water.py). The Worcester basin now sends down 50 to 60 m3/s at hour 6 to 8, and runs 3 to 5 times faster.
 Everything run before this (the road test, looks 16 and 17, the building storms, the first reading of the 2010 marks, the three small streams) was run with the fault. It touched water in brooks, much less water on open streets.
 Two more changes from the same search stay in: a bed falls evenly between the spots where the lidar saw it, not in steps, and street pipes with room left take in water that stands on the paving.
-Deeper built channels in towns were an attempt to mend the same miss by another road. They are off in the base. Tried once more on the three building runs (experiments/natural.yaml is without): kept only if the Blackstone comes at least a tenth closer to its measured peak and the North Nashua does not get worse.
+Deeper built channels in towns were an attempt to mend the same miss by another road. They are off in the base. Tried once more on the three building runs (experiments/built.yaml): kept only if the Blackstone comes at least a tenth closer to its measured peak and the North Nashua does not get worse.
 
 ## Building runs after the mend, 23:50Z
 | River | Measured | Natural beds | Built channels in towns |

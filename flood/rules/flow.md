@@ -48,3 +48,9 @@ Run: all 39 open storms, every basin with a road of the test and every basin abo
 Two looks, no more: 18, the model as it is; 19, the model's metres of wet road x the cars that use it, because a road test counts what people report. Both beside the old model, the simple map, busy roads and chance, all roads and similar traffic.
 Better than the old model means that the range of the difference on one of the two scores is above 0 and the other score is not lower. Anything else is "can't tell" or "worse", and is reported in those words.
 If look 18 is lower than the first test on both scores, the changes made the rivers better and the roads worse; then I look for why on the building storms before anything else.
+
+Added 26 Dec 04:05Z, still before the run. The other task on this project found that a list of simply the longest roads scores 24.4 % / 17.8 % on the 90 spots, and length x cars 35.6 % / 15.6 %. Metres of wet road favours long roads, so this has to be faced.
+1. Both lists (baselines length, length_traffic) stand beside every score from now on.
+2. A third score: take roads from the top of the list until they add up to 3 % of all road length. A list of long roads gains nothing there.
+On the two building storms, all roads / similar traffic / by length: longest roads 19.9 / 17.0 / 6.4, length x cars 22.7 / 10.6 / 5.7, busy roads 13.5 / 5.4 / 5.0, chance about 6 on each; moving water of the first test (metres over 15 cm) 34.0 / 31.2 / 27.7, old model 31.2 / 32.6 / 26.2. So on those storms the water knows something that length does not.
+For the second road test: the model must also be above both length lists on the similar-traffic score and on the by-length score. If it is not, the gain is road length, and I say so. "Better than the old model" is read on the similar-traffic and by-length scores; all roads is shown beside them.
