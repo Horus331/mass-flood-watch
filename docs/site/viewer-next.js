@@ -1908,6 +1908,8 @@
     getJson('site/data/' + fcp).then(function (s) {
       // open on the box with the most likely closures (the first box is the heaviest rain, which may close nothing: 6 Nov 06Z opened on
       // Pepperell with 0 likely while all 22 were in Worcester); ?box=<key> still picks one
+      // HEADLINE_EXPIRE1: the NWS clause added at publish time is dropped once that alert has ended (the forecast itself is unchanged)
+      if (s && s.nws_beyond_window && s.nws_clause_until && Date.now() > Date.parse(s.nws_clause_until) && s.headline) { s.headline = s.headline.replace('; ' + s.nws_beyond_window, ''); if (s.title) s.title = s.title.replace('; ' + s.nws_beyond_window, ''); }
       var rq = (location.search.match(/[?&]box=([^&]+)/) || [])[1], R = (s && s.runs) || [];
       var run0 = R.filter(function (r) { return r.key === rq; })[0] || R.slice().sort(function (a, b) { return (b.likely_closed || 0) - (a.likely_closed || 0) || (b.possible || 0) - (a.possible || 0); })[0];
       var dir = s && ((run0 && run0.viewer) || s.dir || (s.state === 'run' && s.run));

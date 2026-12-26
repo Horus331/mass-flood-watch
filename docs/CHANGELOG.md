@@ -4,6 +4,9 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 
 ## 2026-12-26
 
+- 10:57Z HEADLINE_EXPIRE1 (display only): the status keeps the end time of the NWS alert named in the headline (nws_clause_until), and the
+  page drops that clause once the alert has ended (live case: "an NWS Flood Warning is in force Fri 9 PM to Sat 4 AM" still showed on
+  Saturday morning). Takes effect from the next forecast run.
 - 10:52Z FC_ALLBOXES1 fixes (autopilot review, checked): the "not computed now" note counts every likely road of the previous cycle that
   lies in no current box, per road, so partly covered towns count too (24 Dec 12Z -> 18Z: Worcester 63, Grafton 14, Charlton 9 ... 141 roads
   from the cut list; 359 over the 7 storm cycle changes, the autopilot's own count from the same lists). The status now keeps an uncut list

@@ -260,6 +260,7 @@ def watch_clause(out, sentinel):
         al = [a for a in al if pd.Timestamp(a['end']) > v0]
         if not al: return ''
         a = min(al, key=lambda a: pd.Timestamp(a['start'])); t0, t1 = pd.Timestamp(a['start']), pd.Timestamp(a['end'])
+        out['nws_clause_until'] = t1.tz_convert('UTC').strftime('%Y-%m-%dT%H:%MZ') if t1.tzinfo else t1.strftime('%Y-%m-%dT%H:%MZ')   # HEADLINE_EXPIRE1: the page drops the clause after this
         if '.FL.W.' in str(a.get('vtec') or ''): a = dict(a, event='river Flood Warning' + (f" ({', '.join(a['towns'][:3])})" if a.get('towns') else ''))
         loc = lambda t: t.tz_convert('America/New_York').strftime('%a %-I %p').replace(' 0', ' ')
         if t0 >= v1: return f"; an NWS {a['event']} starts {loc(t0)}, after the end of this forecast ({loc(v1)})"
