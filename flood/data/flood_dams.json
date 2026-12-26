@@ -1,5 +1,5 @@
 {
-"about": "Flood-control dams of the Army Corps. pool and foot: ends of the outlet; wall: the crest, both m in EPSG:26919 (UTM 19N), read by eye off the lidar. most_m3s: what the dam lets out at most = the flow that the gauge below it passed in only 1 hour of 1000 in 2014 to 2021, per km2, times the land above; without a gauge, the middle of the other four (0.128 m3/s per km2). crest_m: middle height of the crest",
+"about": "Flood-control dams of the Army Corps. pool and foot: ends of the outlet; wall: the crest, both m in EPSG:26919 (UTM 19N), read by eye off the lidar. most_m3s: what the dam lets out at most = the flow that the gauge below it passed in only 1 hour of 1000 in 2014 to 2021, per km2, times the land above; without a gauge, the middle of the other four (0.128 m3/s per km2). crest_m: middle height of the crest. storm_m3s: the same way, from the highest flow in the first 60 hours of storms of 40 mm or more in 2014 to 2021, the middle of 45 or so storms at each gauge (0.030, 0.031, 0.042, 0.060 m3/s per km2; 0.0365 without a gauge)",
 "dams": [
 {
 "name": "Barre Falls Dam",
@@ -40,7 +40,8 @@
 "km2": 143,
 "most_m3s": 16.4,
 "gauge": "01172500",
-"crest_m": 253
+"crest_m": 253,
+"storm_m3s": 4.3
 },
 {
 "name": "East Brimfield Lake Dam",
@@ -73,7 +74,8 @@
 "km2": 162,
 "most_m3s": 23.3,
 "gauge": "01123360",
-"crest_m": 205
+"crest_m": 205,
+"storm_m3s": 5.0
 },
 {
 "name": "Westville Lake Dam",
@@ -110,7 +112,8 @@
 "km2": 244,
 "most_m3s": 34.4,
 "gauge": "01123600",
-"crest_m": 179
+"crest_m": 179,
+"storm_m3s": 10.2
 },
 {
 "name": "Hodges Village Dam",
@@ -151,7 +154,8 @@
 "km2": 80,
 "most_m3s": 8.8,
 "gauge": "01125000",
-"crest_m": 158
+"crest_m": 158,
+"storm_m3s": 4.8
 },
 {
 "name": "Buffumville Dam",
@@ -204,7 +208,8 @@
 "km2": 68,
 "most_m3s": 7.5,
 "gauge": "01125000",
-"crest_m": 164
+"crest_m": 164,
+"storm_m3s": 4.1
 },
 {
 "name": "Birch Hill Dam",
@@ -245,7 +250,8 @@
 "km2": 453,
 "most_m3s": 58.0,
 "gauge": null,
-"crest_m": 263
+"crest_m": 263,
+"storm_m3s": 16.5
 },
 {
 "name": "Tully Lake Dam",
@@ -282,7 +288,8 @@
 "km2": 131,
 "most_m3s": 16.8,
 "gauge": null,
-"crest_m": 209
+"crest_m": 209,
+"storm_m3s": 4.8
 },
 {
 "name": "West Hill Dam",
@@ -323,7 +330,8 @@
 "km2": 72,
 "most_m3s": 9.2,
 "gauge": null,
-"crest_m": 86
+"crest_m": 86,
+"storm_m3s": 2.6
 }
 ]
 }

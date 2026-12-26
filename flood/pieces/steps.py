@@ -52,14 +52,14 @@ def _flood_dams(ground, street, x0, y0):
     return ground, D
 
 
-def _walls(Z, D, x0, y0, k):
+def _walls(Z, D, x0, y0, k, most='most_m3s'):
     """Puts the crest back over the cut. A square has one water level, so every square under the crest is filled up to it. -> [row and column above the dam, below it, most m3/s]"""
     out = []; S = k * 2; sq = lambda P: (((P[:, 1] - y0) // S).astype(int), ((P[:, 0] - x0) // S).astype(int)); ny, nx = Z.shape[0] // k, Z.shape[1] // k
     for d in D:
         W = np.array(d['wall'], float); s = np.r_[0, np.hypot(*np.diff(W, axis=0).T).cumsum()]; t = np.arange(0, s[-1], 2.); r, c = sq(np.stack([np.interp(t, s, W[:, i]) for i in (0, 1)], 1)); ok = (r >= 0) & (c >= 0) & (r < ny) & (c < nx); w = np.unique(np.stack([r[ok], c[ok]], 1), axis=0); H = float(d['crest_m']); wall = {tuple(q) for q in w.tolist()}
         for r, c in wall: q = Z[r * k:r * k + k, c * k:c * k + k]; q[:] = np.where(np.isfinite(q), np.maximum(q, H), q)
         a, b = np.array(d['pool']), np.array(d['foot']); r, c = sq(a + np.linspace(0, 1, 400)[:, None] * (b - a)); way = [q for q in dict.fromkeys(zip(r.tolist(), c.tolist())) if 0 <= q[0] < ny and 0 <= q[1] < nx and np.isfinite(Z[q[0] * k:q[0] * k + k, q[1] * k:q[1] * k + k]).any()]; hit = [i for i, q in enumerate(way) if q in wall]; assert hit, d['name'] + ': the outlet does not cross the wall'
-        assert hit[-1] + 1 < len(way), d['name'] + ': no land below the wall'; out.append([*way[max(hit[0] - 1, 0)], *way[-1], d['most_m3s']])
+        assert hit[-1] + 1 < len(way), d['name'] + ': no land below the wall'; out.append([*way[max(hit[0] - 1, 0)], *way[-1], d[most]])
     return np.array(out, float).reshape(-1, 5)
 
 
@@ -68,12 +68,12 @@ def culverts_and_beds(tray, side=20, brook_ha=25, dig=True, city=30., city_deepe
     """Mapped crossings and hidden culverts are cut open. Brooks and rivers get a bed that runs down all the way, as wide and deep as a Massachusetts river of that size (terrain.channel).
     Where more than `city` per cent within 250 m is paved, a brook counts as built; it can be made `city_deeper` times as deep and at least `city_depth_m` deep (experiments/built.yaml), and smoother (fine_inside). Street sags get a drain.
     pond_m: ponds and lakes are this deep, start full, and keep their level behind their dam (0: they count as flat ground, and brooks are dug through them).
-    flood_dams: the dams of the Army Corps hold water back and let out only so much (data/flood_dams.json, rules/second.md)."""
+    flood_dams: the dams of the Army Corps hold water back and let out only so much (data/flood_dams.json, rules/second.md): true, the most they ever do; storm, what they do in the first 60 hours of a storm."""
     x0, y0, w, h = tray['box']; k = side // 2; Z, _ = T.openings(tray['street_m'].copy(), x0, y0); road = T.roads(x0, y0, w // 2, h // 2); ground, dams = _flood_dams(tray['ground_m'].copy(), tray['street_m'], x0, y0) if flood_dams else (tray['ground_m'], []); Z, _ = T.hidden_culverts(np.where(np.isfinite(ground), np.minimum(Z, ground) if dams else Z, np.nan), road)
     ny, nx = Z.shape[0] // k, Z.shape[1] // k; low = np.where(np.isfinite(Z[:ny * k, :nx * k]), Z[:ny * k, :nx * k], np.inf).reshape(ny, k, nx, k).min((1, 3)); come = [(y, x, places.km2(a) * 1e6) for a, y, x in _entries(tray['place'], low, side, x0, y0)[0]]
     r, c = np.indices((ny, nx)); built = _land((x0 + (c + .5) * side).ravel(), (y0 + (r + .5) * side).ravel())[1].reshape(ny, nx) > city
     inner = binary_erosion(np.isfinite(low), np.ones((3, 3)), 2); wet = (T.ponds(Z) if pond_m else np.zeros(Z.shape, bool))[:ny * k, :nx * k].reshape(ny, k, nx, k) & inner[:, None, :, None]      # not at the rim, where water leaves the model
-    Z, _, brooks = T.brook_beds(Z, k, brook_m2=brook_ha * 1e4, dig=dig, comes_in=come, deeper=np.where(built, city_deeper, 1.), least=np.where(built, city_depth_m, 0.), pond=wet.mean((1, 3)) > .5 if pond_m else None); dams = _walls(Z, dams, x0, y0, k); sags = T.street_drains(Z, road, k)[0]
+    Z, _, brooks = T.brook_beds(Z, k, brook_m2=brook_ha * 1e4, dig=dig, comes_in=come, deeper=np.where(built, city_deeper, 1.), least=np.where(built, city_depth_m, 0.), pond=wet.mean((1, 3)) > .5 if pond_m else None); dams = _walls(Z, dams, x0, y0, k, 'storm_m3s' if flood_dams == 'storm' else 'most_m3s'); sags = T.street_drains(Z, road, k)[0]
     if pond_m: w = wet.reshape(ny * k, nx * k); q = Z[:ny * k, :nx * k]; shore = maximum_filter(np.where(w, q, -999.), 7); shore = np.maximum(shore, np.repeat(np.repeat(np.where(wet, q.reshape(ny, k, nx, k), -999.).max((1, 3)), k, 0), k, 1)); q[:] = np.where(np.isfinite(q), np.maximum(q, shore), q)      # nothing within 6 m of a pond, or in the same square, lies below its water: a dam inside a square would not hold
     Z[:ny * k, :nx * k] -= (wet * pond_m).reshape(ny * k, nx * k); still = (wet * pond_m).mean((1, 3)).astype('f4')
     return dict(ground_m=Z, sags=sags[still[sags[:, 0], sags[:, 1]] == 0], brooks=brooks, built=built, standing_m=still, flood_dams=dams)      # no street drain empties a pond
