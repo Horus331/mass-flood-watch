@@ -149,3 +149,19 @@ Judged once on October 2007 to 2013, same rivers, same way of cutting storms, sa
 It goes in if, on the new years, (1) the error is at least 5 % smaller than the present piece, (2) the total of all storms is between 0.8 and 1.25 of the rivers, (3) every group (warm or cold, under or over 40 mm) is inside 0.67 to 1.5 in the middle, and (4) big storms (40 mm and more) are not worse in error than now. After that it must not make the seven river gauges worse inside the moving water (5 %).
 If it fails, the spring stays as it is for the second version and Mo is told that the cold half of the year is its weak half.
 Fitted, 19:31Z (180 settings, 410 storms): room x 2, shape 0.01, drain 0.03, c = 0.04. Error 0.3611 against 0.4383 now, 18 % smaller. Without a wet share the best refit gives 0.4176, so 13 of the 18 come from the share. Shape and drain sit on the low edge of what was tried, c and room do not. March to May 0.486 against 0.655. This one setting is judged; the script that judges gives back the known numbers of the fitted storms first.
+Judged once, 19:49Z, October 2007 to 2013: 605 storms at 10 rivers nobody had read. IT DOES NOT GO IN.
+| Storms | n | Error now | Error with the wet share | Middle now | Middle with | Total now | Total with |
+|---|---|---|---|---|---|---|---|
+| All | 605 | 0.439 | 0.434 | 1.06 | 1.25 | 1.08 | 1.26 |
+| May... warm, under 40 mm | 286 | 0.331 | 0.403 | 1.09 | 1.30 | 0.99 | 1.62 |
+| Warm, 40 mm and more | 125 | 0.554 | 0.499 | 1.31 | 1.17 | 1.71 | 1.37 |
+| Cold, under 40 mm | 132 | 0.478 | 0.434 | 0.95 | 1.29 | 0.47 | 1.24 |
+| Cold, 40 mm and more | 62 | 0.619 | 0.447 | 0.61 | 1.00 | 0.69 | 1.02 |
+| March to May | 93 | 0.592 | 0.441 | 0.65 | 1.09 | 0.59 | 0.98 |
+(1) asked 5 % less error, it is 1.2 %; (2) asked a total of at most 1.25, it is 1.26. (3) and (4) hold. So the piece as a whole stays out, as the rule says.
+Also new and not good for the present piece: on these unseen years big warm storms come out 1.71 times too wet in total and big cold ones 0.69.
+
+## The same thing for the cold half only, on trial: rule written 19:52Z
+What the table shows was asked beforehand in the same words: cold and warm storms were always read apart (November to May, June to October). In the cold half the wet share did on the fitted storms what it did again on the unseen years: error 0.620 to 0.481 and 0.398 to 0.311 there, 0.478 to 0.434 and 0.619 to 0.447 here, March to May 26 % smaller in both. In the warm half it helped on the fitted storms and hurt on the unseen ones. So for the warm half the answer is no. For the cold half it is a finding that came back, but the split into halves is chosen after seeing this table, and that must be paid for:
+It may go in for November to May only, and only if it passes on water nobody has seen: the storm of 24 December 2026 at every river gauge in the district with land we know, and then the one of 28 December. Same measure (storm water by the rising line, like for like). It goes in if the error over these gauges is at least 10 % smaller than with the present piece, and the total is nearer to the rivers'. The two storms count together; after the first one it is "in on trial" or out.
+No road report is read for this. Warm half: unchanged, June to October keeps the present piece.
