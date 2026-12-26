@@ -66,3 +66,23 @@ It is not in the first version and gets no look at the open spots now. It is a c
 3. How much the test can see: the range is some 7 to 8 points on either side, so a real gain under about 7 points will most likely read "can't tell". (Worked out by another check on this project, by swapping the first test's list and the old model at random by storm: a false win in 3.8 % of 400 tries.)
 4. Results of the stopped runs (parts 2, 6, 11, 12) were lying in results/whole_open, and the scorer keeps the highest value it finds. They are taken out, and the open score now refuses to run when any of the 41 parts is missing.
 5. Known hole: two basins of the upper Quinebaug (011000010101, 011000010102) lie outside the lidar, so the river below them gets nothing from above. Two of the 90 spots are in that basin, on the turnpike in Charlton, away from the river.
+
+## Second road test, read once, 26 Dec 14:42Z: CAN'T TELL
+All 41 parts, 90 spots, 39 storms. All roads / similar traffic / by length:
+| List | All roads | Similar traffic | By length |
+|---|---|---|---|
+| New model (look 18, decides) | 24.4 | 17.8 | 15.6 |
+| New model x cars (look 19, shown) | 28.9 | 17.8 | 16.7 |
+| Old model | 17.3 | 12.7 | 9.1 |
+| Longest roads, no water | 24.4 | 18.4 | 10.0 |
+| Length x cars, no water | 33.3 | 21.3 | 13.3 |
+| Busiest roads, no water | 34.4 | 6.4 | 13.3 |
+| Chance | 6.8 | 6.9 | 6.5 |
+Against the old model +7.1 (-2.5 to +17.0), +5.1 (-2.3 to +12.5), +6.4 (0.0 to +12.9). By the rule: CAN'T TELL from the old model, and NOT above the two lists of long roads among similar traffic. So the first version does not replace the old one, and a part of its place in the list may be road length.
+Without the three storms whose files were made longer: 23.2 / 18.3 / 14.6 against 15.4 / 11.5 / 8.8 for the old model. The picture is the same.
+Against the first test (20.0 / 18.9): all roads up, similar traffic one spot down. So the rule about "lower on both scores" does not apply.
+
+Looked at afterwards, not planned, so these are ideas and not findings (14:45Z):
+- Reports by officials, 38 spots: new 36.8 / 21.1 / 21.1, old 26.3 / 16.3 / 15.8, length x cars 50.0 / 18.9 / 15.8. Reports by the public and crash records, 52 spots: new 15.4 / 15.4 / 11.5, old 10.8 / 10.0 / 4.2, longest roads 25.0 / 23.1 / 5.8. The building storms had only official reports. A crash "in the rain" on a long highway may say little about water on it.
+- Storms with 40 mm or more: new 25.0 / 20.5 / 13.6, old 12.7 / 14.1 / 7.3. Smaller storms: 23.9 / 15.2 / 17.4 and 21.7 / 11.3 / 10.9.
+Nothing is changed because of these numbers, and the open spots get no further look until a second version has its own rule.

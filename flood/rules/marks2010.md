@@ -20,3 +20,12 @@ Marks without a surveyed height (three have none in the USGS table: USKNG, ARMDS
 | Old model, same marks | 59 | -1.06 m | 1.44 m | 22 % |
 | Do nothing (lowest lidar ground) | 59 | -1.89 m | 1.95 m | 5 % |
 Inside the marks set before (under 1.0 m, under both others). Not called passed: rivers were then too rough and too shallow (rules/rivers.md), which also makes levels too high, as seen. It runs again, whole, with the mended rivers, and that reading counts.
+
+## The first whole version, read 14:45Z 26 Dec with 9 of 10 parts
+64 of 64 marks with a height, none dry. For 15 of them the second storm (28 March to 3 April) is still running, which can only raise the level there.
+| | Marks | Middle | Mean absolute | Within 0.5 m |
+|---|---|---|---|---|
+| New model | 64 | +0.24 m | 0.79 m | 44 % |
+| Old model, same marks | 64 | -1.08 m | 1.49 m | 22 % |
+| Do nothing | 64 | -2.40 m | 2.46 m | 2 % |
+By river, mean absolute: Sudbury 0.72, Nashua 0.84, Assabet 0.87, Charles 0.86, Otter 1.05. Inside the marks set before (under 1.0 m, under both others). The old model had no river water from above, which is much of its error. PASSED if the last part does not change it.
