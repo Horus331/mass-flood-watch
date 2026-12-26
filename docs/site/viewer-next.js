@@ -1857,12 +1857,21 @@
         $('runKind').appendChild(note);
         // FC_ALLBOXES1 (Mo 24 Dec): name the towns the boxes leave out, and towns that left the boxes since the last cycle (proto/forecast.py town_coverage)
         var TC = s.town_coverage;
-        if (TC) {
-          var tn = document.createElement('span'); tn.className = 'cov-note'; var bits = [];
-          (TC.left || []).forEach(function (x) { bits.push(x[0] + ': not computed in this cycle; the previous forecast had ' + x[1] + ' likely road' + (x[1] === 1 ? '' : 's') + '.'); });
-          if (TC.outside && TC.outside.length) bits.push('Not computed in this forecast: ' + TC.outside.join(', ') + '.');
-          if (TC.partial && TC.partial.length) bits.push('Partly covered: ' + TC.partial.map(function (x) { return x[0] + ' (' + x[1] + ' %)'; }).join(', ') + '.');
-          tn.textContent = ' ' + bits.join(' '); if (bits.length) $('runKind').appendChild(tn);
+        if (TC) {   // one short line for roads that left the boxes; the long town lists behind a tap (phone width)
+          if (TC.left && TC.left.length) {
+            var tl = document.createElement('span'); tl.className = 'cov-note cov-left';
+            tl.textContent = ' Likely closed in the previous forecast, not computed now: ' + TC.left.slice(0, 6).map(function (x) { return x[0] + ' ' + x[1]; }).join(', ') +
+              (TC.left.length > 6 ? ' and ' + (TC.left.length - 6) + ' more towns' : '') + '.';
+            $('runKind').appendChild(tl);
+          }
+          if ((TC.outside && TC.outside.length) || (TC.partial && TC.partial.length)) {
+            var dt = document.createElement('details'); dt.className = 'cov-towns';
+            var sm = document.createElement('summary'); sm.textContent = (TC.outside || []).length + ' towns not computed, ' + (TC.partial || []).length + ' partly';
+            var dv = document.createElement('div');
+            dv.textContent = ((TC.outside || []).length ? 'Not computed in this forecast: ' + TC.outside.join(', ') + '. ' : '') +
+              ((TC.partial || []).length ? 'Partly covered: ' + TC.partial.map(function (x) { return x[0] + ' (' + x[1] + ' %)'; }).join(', ') + '.' : '');
+            dt.appendChild(sm); dt.appendChild(dv); $('runKind').appendChild(dt);
+          }
         }
         // FC_ALLBOXES1: the likely and possible roads of every box are drawn together, not only the open box's; tap one to open its box
         var others = R.filter(function (r, i) { return cs[i] && feats.some(function (f) { return f.properties.key === r.key && !f.properties.open; }); });

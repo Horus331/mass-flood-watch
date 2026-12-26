@@ -4,6 +4,12 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 
 ## 2026-12-26
 
+- 10:52Z FC_ALLBOXES1 fixes (autopilot review, checked): the "not computed now" note counts every likely road of the previous cycle that
+  lies in no current box, per road, so partly covered towns count too (24 Dec 12Z -> 18Z: Worcester 63, Grafton 14, Charlton 9 ... 141 roads
+  from the cut list; 359 over the 7 storm cycle changes, the autopilot's own count from the same lists). The status now keeps an uncut list
+  of likely roads (KOFN_CAP1, likely only), so later cycles count all of them. A re-publish of the same cycle keeps the note. The note is one
+  line ("Likely closed in the previous forecast, not computed now: ..."); the long town lists sit behind a tap. tools/ui_check.py opens the
+  two-box test cycle on desktop and iPhone 13 and fails if the other box's roads or the town note are missing.
 - 09:56Z FC_ALLBOXES1 (display only; Mo's yes 24 Dec): the forecast map draws the likely and possible roads of every box together, not
   only the open box's (tap one to open its box), names the District 3 towns the boxes leave out ("Not computed in this forecast"), the towns
   only partly covered with their share, and any town that had likely roads in the previous cycle and is now outside every box ("not computed

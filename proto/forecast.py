@@ -328,9 +328,30 @@ def town_coverage(boxes, prev=None, towns=None, step=0.008):
         nm = ' '.join(w.capitalize() for w in str(name).split()); sh = float(inb.mean()); share[nm.lower()] = sh
         if sh == 0: outside.append(nm)
         elif sh < 0.9: partial.append([nm, int(round(100 * sh))])
-    pl = likely_by_town(prev)
-    left = sorted([[t_, n_] for t_, n_ in pl.items() if n_ > 0 and share.get(str(t_).lower(), 1) == 0], key=lambda x: -x[1])
-    return dict(outside=sorted(outside), partial=sorted(partial), left=left)
+    # left: every likely road of the previous cycle (k >= 2, its x, y) that now lies in no box, counted under its town (per road, so partly
+    # covered towns count too); from prev's uncut likely_roads, else its k-of-n list (cut at 200), else whole towns now outside (old files)
+    inb_xy = lambda x, y: any(b[0] <= x < b[2] and b[1] <= y < b[3] for b in B)
+    rows = (prev or {}).get('likely_roads')
+    if rows is None: rows = [dict(segment=e.get('segment'), town=e.get('town'), x=e.get('x'), y=e.get('y')) for e in ((prev or {}).get('k_of_n') or {}).get('segments') or [] if (e.get('k') or 0) >= 2]
+    cnt, basis = {}, 'roads'
+    if rows and all(r_.get('x') is not None for r_ in rows):
+        for r_ in rows:
+            if not inb_xy(r_['x'], r_['y']): cnt[r_['town']] = cnt.get(r_['town'], 0) + 1
+        if (prev or {}).get('likely_roads') is None and len(((prev or {}).get('k_of_n') or {}).get('segments') or []) >= 200: basis = 'roads (list cut at 200)'
+    else:
+        basis = 'towns'; pl = likely_by_town(prev)
+        cnt = {t_: n_ for t_, n_ in pl.items() if n_ > 0 and share.get(str(t_).lower(), 1) == 0}
+    left = sorted([[t_, n_] for t_, n_ in cnt.items()], key=lambda x: (-x[1], x[0]))
+    return dict(outside=sorted(outside), partial=sorted(partial), left=left, left_n=sum(cnt.values()), left_basis=basis,
+                left_from=(prev or {}).get('issued'))
+
+
+def coverage_for(out, prev, towns=None):
+    """town_coverage for a status; a re-publish of the same cycle (prev issued the same) keeps prev's 'left' note."""
+    if prev and prev.get('issued') == out.get('issued') and prev.get('town_coverage'):
+        tc = town_coverage(out['boxes'], None, towns=towns); pt = prev['town_coverage']
+        tc.update({k: pt.get(k) for k in ('left', 'left_n', 'left_basis', 'left_from')}); return tc
+    return town_coverage(out['boxes'], prev if prev and prev.get('state') == 'run' else None, towns=towns)
 
 
 def cmd_status(a):
@@ -375,6 +396,7 @@ def cmd_status(a):
         for e in segs:
             if e['k'] >= 2: lt[e['town']] = lt.get(e['town'], 0) + 1
         out['likely_by_town'] = lt
+        out['likely_roads'] = [dict(segment=e['segment'], town=e['town'], x=e['x'], y=e['y']) for e in segs if e['k'] >= 2]   # KOFN_CAP1 (likely only)
         if out['state'] == 'run':
             out['headline'] = (f"{K['likely']} road segment{'s' if K['likely'] != 1 else ''} likely closed in the next {G['horizon_h']} h, "
                                f"{K['possible']} more possible") if K['likely'] or K['possible'] else \
@@ -386,7 +408,7 @@ def cmd_status(a):
     try: prev = json.load(open(a.out)) if os.path.exists(a.out) else None
     except Exception: prev = None
     if out['state'] == 'run' and out.get('boxes'):      # FC_ALLBOXES1: towns the boxes leave out, and towns that left them since the last cycle
-        try: out['town_coverage'] = town_coverage(out['boxes'], prev if prev and prev.get('state') == 'run' else None)
+        try: out['town_coverage'] = coverage_for(out, prev)
         except Exception as e: log('town coverage failed:', repr(e)[:150])
     th, ti = storm_tail_clause(out, prev)
     if th: out['headline'] = th; out['storm_tail'] = ti; head = th
@@ -611,7 +633,14 @@ def selftest():
     from pyproj import Transformer as _T
     x0, y0 = _T.from_crs(4326, 26986, always_xy=True).transform(-71.87, 42.22); x1, y1 = _T.from_crs(4326, 26986, always_xy=True).transform(-71.75, 42.31)
     tc = town_coverage([[x0, y0, x1, y1]], dict(state='run', likely_by_town={'Leominster': 5, 'Worcester': 9}), towns=TT)
-    assert tc['outside'] == ['Leominster'] and tc['left'] == [['Leominster', 5]] and not tc['partial'], tc
+    assert tc['outside'] == ['Leominster'] and tc['left'] == [['Leominster', 5]] and not tc['partial'] and tc['left_basis'] == 'towns', tc
+    # per road: a partly covered town counts its likely roads that fall outside the box; roads inside are not counted
+    xm, _ = _T.from_crs(4326, 26986, always_xy=True).transform(-71.81, 42.26)
+    tc2 = town_coverage([[xm, y0, x1, y1]], dict(state='run', likely_roads=[dict(segment=1, town='Worcester', x=xm - 500, y=y0 + 5000),
+                        dict(segment=2, town='Worcester', x=xm + 500, y=y0 + 5000), dict(segment=3, town='Leominster', x=0, y=0)]), towns=TT)
+    assert tc2['left'] == [['Leominster', 1], ['Worcester', 1]] and tc2['left_n'] == 2 and [p_[0] for p_ in tc2['partial']] == ['Worcester'], tc2
+    o1 = dict(issued='2026-12-24T18:00Z', boxes=[[xm, y0, x1, y1]], state='run', town_coverage=tc2)
+    assert coverage_for(dict(o1), o1, towns=TT)['left'] == tc2['left'], 'a same-cycle re-publish keeps the left note'
     assert likely_by_town(dict(runs=[dict(k_of_n=[dict(town='A', k=2), dict(town='A', k=1)])])) == {'A': 1}
     assert storm_tail_clause(q, dict(issued='2026-12-25T12:00Z', storm_tail=i))[0] == h, 'same-cycle re-run keeps it'
     q18 = dict(q, issued='2026-12-25T18:00Z'); p12 = dict(issued='2026-12-25T12:00Z', likely_closed=0, possible=0, storm_tail=i)
