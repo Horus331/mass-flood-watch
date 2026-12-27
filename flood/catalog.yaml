@@ -63,7 +63,7 @@ D60: {now: next, name: "MassGIS land cover / land use 2016", how: "roughness by 
 D61: {now: next, name: "MassGIS building outlines", how: "buildings, when squares are 1 to 2 m"}
 D62: {now: next, name: "Curbs and road width (Road Inventory)", how: "curbs and road width, when squares are 1 to 2 m"}
 D63: {now: next, name: "NWM soil wetness", how: "wetness of the soil before a storm, against the store that remembers (which has it from rain alone)"}
-D64: {now: next, name: "SMAP soil moisture", how: "wetness of the soil before a storm, against the store that remembers (which has it from rain alone)"}
+D64: {now: next, name: "SMAP soil moisture", how: "NASA's free daily root-zone wetness (MERRA-2) does not know what our soil piece misses (-0.18, -0.15, rules/ground.md); SMAP itself is finer, its full record needs an account"}
 D65: {now: next, name: "SPoRT-LIS soil moisture", how: "wetness of the soil before a storm, against the store that remembers (which has it from rain alone)"}
 D66: {now: next, name: "SNODAS snow", how: "snow and frost for winter storms"}
 D67: {now: next, name: "Frost: soil temperature, freezing index", how: "snow and frost for winter storms"}
@@ -85,7 +85,7 @@ D82: {now: next, name: "Lunenburg damage list and photos", how: "one worked stor
 D83: {now: next, name: "State disaster damage list DR-4780", how: "damage, for the consequence layer"}
 D84: {now: check, name: "MassDOT repeating flood sites", how: "checks/state_list.py: 36 places the department lists itself, each against roads with the same traffic and length"}
 D85: {now: check, name: "Flood spots in town hazard plans", how: "truth/plans.csv, 567 rows of 60 towns: roads towns say flood again and again; a scoring list of its own, half sealed"}
-D86: {now: next, name: "Dated road-flood reports file", how: "true reports for a learned last step"}
+D86: {now: check, name: "Dated road-flood reports file", how: "truth/more.json: 131 official places in 51 storms no model had run on (truth/RULE_MORE.md)"}
 D87: {now: next, name: "District 4-6 storms", how: "a second test outside the district, once"}
 D88: {now: next, name: "Flood insurance claims", how: "damage, for the consequence layer"}
 D89: {now: next, name: "Waze alerts, probe speeds, Groundsource, fire calls", how: "needs a request that only Mo can send"}
