@@ -229,3 +229,15 @@ Operations note 22 (27 Dec 19:53Z; before any rain; descriptive):
   rough estimate of rain excess at 12Z: spreading on / AMC II (live) 33 mm, spreading off / AMC II (the arm) 17 mm, off / AMC III 31 mm,
   on / AMC III 53 mm. So the spreading-off arm alone may look too dry on Monday for a reason that says nothing against raw rain. An AMC III arm
   (WET_RAW1) needs a change to forecast_d3.slurm, which stays untouched during this test; it is not run for Monday.
+
+Operations note 23 (27 Dec 20:49Z; before any rain; descriptive):
+- The spreading-off 12Z District member landed 20:34Z. At p_close >= 0.5 it closes 82 roads against 301 for the live 12Z member, and all 82
+  are among the 301 (autopilot count). It keeps 22 of the 28 roads at 3 of 8, 31 of 86 at 2 of 8 and 29 of 227 at 1 of 8; of the public 12Z
+  list it closes 11 of 21 likely and 12 of 45 possible. By live peak score it keeps 3 of 163 roads at 30-40 cm, 40 of 93 at 40-60, 29 of 34
+  at 60-100 and 10 of 11 above 100: spreading mostly adds marginal roads and the deep core stays. It starts at AMC II on wet ground, so 82 is
+  likely low (Op note 22).
+- No 3 % list of the arm existed (check iii needs one). proto/top3pct_dec2026.py now reads a shadow run by name (top3pct_spreadoff_<cycle>
+  reads fcd3_spreadoff_<cycle>); plain top3pct_<cycle> names read the live run exactly as before (selftest). Queued at 20:49Z: the 3 % lists of the
+  12Z and 18Z spreading-off runs, and the 18Z spreading-off member. These lists keep their own names and are not mixed with the frozen live
+  lists; each gets a dated copy before rain. Checks before any report is read: the list names the spreadoff run, 45,099 segments and budget
+  1,353; all closed roads are in it or the exceptions are explained; if fewer than 1,353 roads rise, the number is recorded.
