@@ -22,7 +22,7 @@ The same place in several reports of one storm is one place. A place outside the
 - a longer road with no point, a landmark, or two readers who differ: out, listed.
 Mark for the reading: the two agree on yes / not yes for at least 90 % of the places both list.
 
-Added 27 Dec 00:25Z, after the reading and before any run on these storms, because it uses more of the reports:
+Added 27 Dec 00:18Z, after the reading and before any run on these storms, because it uses more of the reports:
 - road: both say yes and name the same road and town, but it is longer than 1.0 km or the spot is a landmark. All pieces of that road in that town are the place. This kind is used ONLY where each place is set against stand-ins of the same number of pieces, length and traffic (as in RULE_STATE.md), never in a "found among the top 3 %" score, which a long road would win by its length.
 - A stretch from A to B is one place with the pieces at both ends.
 
