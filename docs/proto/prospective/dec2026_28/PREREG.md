@@ -179,3 +179,16 @@ Operations note 17 (27 Dec 14:21Z; before any rain and before the issue cycle; M
   percentile, 13 of 13 live likely roads kept: pass (the water-balance file was not read); (d) town notes stop listing covered towns: pass.
 - Effect on this storm so far: the 27 Dec 06Z and 12Z cycles give the same boxes with or without the change (every peak west of 196 km). Boxes
   reach the eastern towns only in a cycle whose rain peak lies there. Rule 3 scores reports inside the boxes, as before.
+
+Operations note 18 (27 Dec 15:54Z; before any rain; descriptive, no list or rule change):
+- District shadow 27 Dec 12Z: 114 likely, 229 possible (06Z: 28 and 128); freeze 2026122712 present. Do not read the rise as only a worse storm:
+  3 of the 8 members (12Z, 06Z, 00Z) reach the storm by their windows, 2 did at 06Z, and the rule stays "at least 2 of 8"; no road is above 3 of
+  8, and the 28 roads at 3 of 8 are the firm core. The count may rise again at 18Z for the same reason, so every count of this storm is given
+  with the number of members that reach it.
+- 8 of the 114 are bicycle/pedestrian paths (NONROAD1: 43, 179, 182, 195, 235, 451, 655, 673; 235 Framingham is at 3 of 8). 14 lie in the Mill
+  Brook low-confidence zone. On the 12Z member 29 of the 114 still rise by more than 5 % of their peak in the last 3 h (TAIL_D3 cuts depths);
+  first 30 cm comes 28 Dec 18Z-24Z for 62 roads and 29 Dec 00Z-06Z for 48. Rain on the model grid 115 mm against 90 mm mean in the HRRR gate
+  table (1.28 times, the 20 km / 90th percentile spreading). Its top 3 % shares 989 of 1,353 roads (73 %) with the 06Z list (autopilot read).
+- Map switch for Monday (decision due 27 Dec 18Z): no switch. The one-box District map cannot pass its pre-registered checks before Monday
+  (SWITCH_D3 result, 26 Dec), and the points above (members reaching the storm, paths, unequal run length) stand; the public boxes stay the
+  forecast and the District run stays the shadow.
