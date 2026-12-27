@@ -196,3 +196,11 @@ Operations note 18 (27 Dec 15:54Z; before any rain; descriptive, no list or rule
 Operations note 19 (27 Dec 16:51Z; before any rain; descriptive): NBM 27 Dec 13Z read directly at the 73 town label points (autopilot): about 51 mm
 to 29 Dec 06Z (07Z run 56.5), then about 5 mm to 12Z; 18Z-00Z about 32 mm, the evening part 9.3 mm (13.9 before). HRRR 12Z about 82 mm to
 29 Dec 06Z. The outlook page's 84.5 mm Monday mean / 98 mm town figure (12:37Z) was a display fault (OUTLOOK_SEAM1) and is not a forecast.
+
+Operations note 20 (27 Dec 17:51Z; before any rain; descriptive):
+- NBM 27 Dec 17Z (autopilot's direct read at 1,318 road midpoints): mean 51.6 mm, highest 61.5 mm to 29 Dec 06Z, then 5.1 mm to 12Z; by 6 h
+  block 0.3 (to 28 Dec 12Z), 9.6 (to 18Z), 32.2 (18Z to 00Z), 9.5 (to 29 Dec 06Z). Same as the 13Z run (Op note 19).
+- Public run timing: with about 4.5 h of flood jobs after each gate (6.5-7.3 h after the cycle), the 27 Dec 12Z public run lands about 18:30Z,
+  18Z about 00:30Z, 28 Dec 00Z about 06:30Z, 06Z about 12:30Z and 12Z about 18:30Z on Monday. So the 28 Dec 06Z run is probably the last public
+  map before the heaviest block (28 Dec 18Z to 00Z). At 17:50Z the 12Z run had 42 of 45 jobs done. Each run is checked to start right after the
+  one before it; a slip of more than 2 h is logged here.
