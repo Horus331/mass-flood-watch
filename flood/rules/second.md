@@ -231,3 +231,31 @@ Read: stays OUT. Gain -0.651 on the building storms, -0.056 on the official ones
 ## Trees instead of weights? Rule written before it is tried
 The other task's plan for the learned ranking was boosted trees (LEARN1_PREREG.md: every road a row, 1 in 50 of the roads without a report, storms kept apart, grid fixed: depth 3 or 5, step 0.05 or 0.1, 100 or 300 trees, leaf 20 or 100). They get the same five facts as the weights, are fitted on one set and read on the other, both ways; the grid is settled inside the fitting set by leaving storms out. Trees go in only if their gain in log chance per report over the weights is above 0 both ways and the range is above 0. Else the five weights stay, because a person can read them.
 Read 27 Dec 13:43Z: trees stay OUT. Minus the weights: -0.644 on the building storms, -0.141 on the official ones, together -0.507 (-0.653 to -0.362). In the top 3 %: 28.4 / 26.2 / 19.9 against 42.6 / 31.9 / 26.2, and 43.4 / 50.6 / 24.5 against 45.3 / 41.5 / 32.1. With 194 spots, five weights that a person can read do better.
+
+## THE ONE LOOK OF THE SECOND VERSION, 27 Dec 19:49Z (look 22 on the 90 spots): CAN'T TELL FROM THE OLD MODEL, NOT ABOVE THE LISTS OF LONG ROADS
+All 430 basin-storms are in. results/second_look.json. Found in the top 3 %:
+| 39 storms, 90 spots | All roads | Similar traffic | By length |
+|---|---|---|---|
+| Both models together (decides) | 18.9 | 14.0 | 14.4 |
+| New model alone | 22.2 | 17.8 | 15.6 |
+| Old model alone | 17.3 | 12.7 | 9.1 |
+| New model, one fixed 10-year storm | 14.4 | 11.1 | 10.0 |
+| Busiest roads / length x cars / longest | 34.4 / 33.3 / 24.4 | 6.4 / 21.3 / 18.4 | 13.3 / 13.3 / 10.0 |
+| FACTS (length and cars) | 35.6 | 20.2 | 14.9 |
+| FACTS + NEW | 28.9 | 23.3 | 14.4 |
+| Simple map / chance | 10.0 / 6.3 | 10.4 / 5.9 | 7.8 / 6.3 |
+Both against old: +1.6 (-6.4 to 9.0), +1.3 (-5.7 to 8.3), +5.3 (-1.0 to 11.3). Water beside length and cars: -0.045 per report (-0.221 to 0.142).
+In plain words: the second version is not better than the first on these spots (24.4 / 17.8 / 15.6), putting the two models together did not help here, and on these 90 spots the water adds nothing that can be seen to two plain facts. The gain of both together on the building storms did not carry over.
+The key of the other task (34 storms, 65 spots, cleaned for place; overlaps, no second proof): both 21.5 / 16.9 / 21.5, new 24.6 / 23.1 / 21.5, old 13.2 / 11.1 / 6.5, FACTS 29.2 / 18.5 / 9.8, FACTS + NEW 32.3 / 30.8 / 18.5, length x cars 30.8 / 21.5 / 9.2. Water beside length and cars +0.127 (-0.142 to 0.412). There the new model stands clearly before the old one, and the water points the right way without being settled.
+Better place of two models in the full ranking: +0.003 (-0.082 to 0.095) on the 90, -0.066 on the 65. See rules/sealed.md.
+
+## WHEN, read 27 Dec 19:50Z (look 3 on the new key): NOT SETTLED, SO PLAIN RAIN IS THE SIMPLER ANSWER
+114 places with 5 other storms or more (23 in the middle). Share of the other storms in which the place had less than in its own:
+| | Mean | By spot | By storm |
+|---|---|---|---|
+| Water of the model | 0.677 | 0.622 to 0.731 | 0.574 to 0.763 |
+| Most rain in 1 hour (the bar) | 0.710 | 0.657 to 0.759 | 0.629 to 0.778 |
+| Most in 3 hours / total | 0.707 / 0.637 | | |
+| Water minus the bar | -0.033 | -0.078 to 0.012 | -0.102 to 0.023 |
+| Mean of water and rain | 0.694 | 0.644 to 0.739 | 0.607 to 0.765 |
+The model does know something about when (0.68 where luck gives 0.50), but the heaviest hour of rain at the spot, with no model at all, knows it at least as well. The heaviest hour is already in the ranking.

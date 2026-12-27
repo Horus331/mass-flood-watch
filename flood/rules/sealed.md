@@ -52,3 +52,8 @@ Weights of list B (without water): length 1.32, cars 0.13, drains -0.59, heavies
 On the building storms, beside length, cars, drains and heaviest hour, weights from one storm read on the other: the better place of the two models adds +0.167 per report over the new model alone (0.064 to 0.279), in both storms. The old model beside the new one, as a sixth fact, adds nothing (-0.039). Both models were built on these storms.
 So on the 90 open spots one more number is read, by the second version's look: the ranking with the better place in list A minus the ranking with the new model's place, weights as they are. If it is above 0, list A takes the better place of the two models; if not, it keeps the new model alone. Either way this is the last choice before the freeze that uses the 90 spots.
 (The old model has to run on every storm for that. It does for the 23, and it does for every live forecast.)
+
+### Read 27 Dec 19:49Z on the 90 open spots
++0.003 per report (-0.082 to 0.095). It is above 0, so by the rule LIST A TAKES THE BETTER PLACE OF THE TWO MODELS. The rule had no margin and the number is as good as nothing: on the cleaned 65 spots it is -0.066, and in the plain lists the new model alone stands before the two together on all three scores. The rule is kept because it was written first. The same ranking with the new model only is printed beside it as list a, does not decide, and is named in the report.
+Nothing else in the ranking may use the 90 spots from now on. The 1 m squares (rules/finest.md) are judged on the building storms and may still change the water before the freeze.
+Files of the 23 storms made 27 Dec 19:49Z: soil and paved water of every storm (data/storms). No map and no score of them exists yet.

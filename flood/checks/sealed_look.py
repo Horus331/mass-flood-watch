@@ -21,7 +21,7 @@ def without(t, gone): return dict(t, storms={s: dict(X, roads=[r for r in X['roa
 
 def lists(t, W, D):
     on = lambda M: {s: {r: M[s].get(r, 0.) for r in X['roads']} for s, X in t['storms'].items()}; N, fixed = on(W), on({s: D for s in t['storms']}); O = F.load_model('old_model', t); O = {s: {r: O[s].get(r, 0.) for r in X['roads']} for s, X in t['storms'].items()}
-    A = {'A ranking with water': {s: R.second(s, N[s], X['roads']) for s, X in t['storms'].items()}, 'B the same without water': {s: R.second(s, None, X['roads']) for s, X in t['storms'].items()}, 'C water alone': N, 'D ranking, fixed 10-year water': {s: R.second(s, fixed[s], X['roads']) for s, X in t['storms'].items()}, 'E old model': O,
+    A = {'A ranking with water': {s: R.second(s, N[s], X['roads'], O[s]) for s, X in t['storms'].items()}, 'a the same, new model only': {s: R.second(s, N[s], X['roads']) for s, X in t['storms'].items()}, 'B the same without water': {s: R.second(s, None, X['roads']) for s, X in t['storms'].items()}, 'C water alone': N, 'D ranking, fixed 10-year water': {s: R.second(s, fixed[s], X['roads']) for s, X in t['storms'].items()}, 'E old model': O,
          'F both models': {s: dict(zip(X['roads'], np.max([R.place(N[s], X), R.place(O[s], X)], 0).tolist())) for s, X in t['storms'].items()}}; lg, tr = F.lengths(), F.load_model('traffic', dict(storms={}), whole=True)
     A.update({'G busiest roads': F.load_model('traffic', t), 'G longest roads': F.load_model('length', t), 'G length x cars': F.load_model('length_traffic', t), 'G length x log cars': {s: {r: lg.get(r, 0.) * tr.get(r, 0.) for r in X['roads']} for s, X in t['storms'].items()}, 'H simple map': F.load_model('simple_map', t), 'I chance': chance(t)}); return A
 
