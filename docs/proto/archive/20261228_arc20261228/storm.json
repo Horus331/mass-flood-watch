@@ -3,7 +3,7 @@
  "folder": "20261228_arc20261228",
  "created": "2026-12-27T07:18Z",
  "evidence": {
-  "start": "2026-12-28T18:00Z",
+  "start": "2026-12-28T17:00Z",
   "end": "2026-12-29T02:00Z"
  },
  "cycles": [
@@ -126,6 +126,66 @@
    ],
    "n_members": 8,
    "dir": "forecast/2026122706"
+  },
+  {
+   "cycle": "2026-12-27T12:00Z",
+   "gate": true,
+   "forced": false,
+   "towns_over": [
+    "Ashburnham",
+    "Ashby",
+    "Westminster",
+    "Fitchburg",
+    "Sterling",
+    "Princeton",
+    "Hubbardston",
+    "Westford",
+    "Gardner",
+    "Paxton",
+    "Holden",
+    "Littleton",
+    "Rutland",
+    "Boylston",
+    "Groton",
+    "Franklin",
+    "Webster",
+    "Worcester",
+    "Leominster",
+    "West Boylston"
+   ],
+   "alerts": [],
+   "reports": [],
+   "state": "run",
+   "likely_closed": 21,
+   "possible": 45,
+   "forecast_boxes": [
+    [
+     157000,
+     924000,
+     177000,
+     944000
+    ],
+    [
+     159000,
+     908000,
+     179000,
+     928000
+    ],
+    [
+     163000,
+     857000,
+     183000,
+     877000
+    ],
+    [
+     151000,
+     892000,
+     171000,
+     912000
+    ]
+   ],
+   "n_members": 8,
+   "dir": "forecast/2026122712"
   }
  ],
  "boxes": [
@@ -213,6 +273,23 @@
     "Spencer"
    ],
    "id": "b4"
+  },
+  {
+   "box": [
+    157000,
+    924000,
+    177000,
+    944000
+   ],
+   "source": "gate 2026-12-27T12Z",
+   "towns": [
+    "Ashburnham",
+    "Ashby",
+    "Fitchburg",
+    "Gardner",
+    "Westminster"
+   ],
+   "id": "b5"
   }
  ],
  "radar": {
@@ -228,8 +305,8 @@
  },
  "verify": null,
  "window": {
-  "t0": "2026-12-28T12:00Z",
-  "hours": 26
+  "t0": "2026-12-28T11:00Z",
+  "hours": 27
  },
- "updated": "2026-12-27T12:31Z"
+ "updated": "2026-12-27T18:18Z"
 }
