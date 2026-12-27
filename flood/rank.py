@@ -90,7 +90,7 @@ def flooded_before(storm):
     day = np.datetime64(str(np.load(ROOT / f'flood/data/storms/{storm}.npz')['t0'])[:10]); v = np.zeros(len(middles())); v[[r for d, L in reports() if d < day - 3 for r in L]] = 1; return v
 
 
-def second(storm, water, roads):
-    """The ranking of the second version: {road: score}, more is worse. water {road: number}, or None for the same ranking without water. Weights: data/rank_weights.json and rank_weights_dry.json, fitted by checks/facts.py."""
-    X = dict(roads=roads, sites=[]); w = json.loads((ROOT / f'flood/data/rank_weights{"" if water else "_dry"}.json').read_text()); A = features(dict(storms={storm: X}), [{storm: water}] if water else [])[storm]
+def second(storm, water, roads, other=None):
+    """The ranking of the second version: {road: score}, more is worse. water {road: number}, or None for the same ranking without water; other: the water of a second model, then a road takes the better of its two places. Weights: data/rank_weights.json and rank_weights_dry.json, fitted by checks/facts.py."""
+    X = dict(roads=roads, sites=[]); w = json.loads((ROOT / f'flood/data/rank_weights{"" if water else "_dry"}.json').read_text()); A = features(dict(storms={storm: X}), [{storm: m} for m in (water, other) if m])[storm]
     v = A @ [w[n] for n in ('log length', 'log cars', 'place by water')[:A.shape[1]]] + sum(k * column(FACTS[n][0](storm), X, FACTS[n][1]) for n, k in w.items() if n in FACTS); return dict(zip(roads, v.tolist()))

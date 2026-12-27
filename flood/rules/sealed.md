@@ -47,3 +47,8 @@ Tried and left out: "flooded before" and boosted trees (rules/second.md). Not ta
 ## The check is written and tried, 27 Dec 14:40Z (checks/sealed_look.py rehearse: the two building storms, not counted)
 It runs all lists, the three questions and the second measure. Seen there, to be kept in mind and not a result: against 400 stand-ins per place the old model's water beats 0.790 of them and the new model's 0.733. Both storms were used to build both models. If the look at the 90 open spots favours both models together, the water in list A becomes the better place of the two models, before the freeze and by a rule written then.
 Weights of list B (without water): length 1.32, cars 0.13, drains -0.59, heaviest hour 0.35 (data/rank_weights_dry.json).
+
+## One model's water or the better place of two? Rule written 27 Dec 15:25Z, before the 90 open spots are read
+On the building storms, beside length, cars, drains and heaviest hour, weights from one storm read on the other: the better place of the two models adds +0.167 per report over the new model alone (0.064 to 0.279), in both storms. The old model beside the new one, as a sixth fact, adds nothing (-0.039). Both models were built on these storms.
+So on the 90 open spots one more number is read, by the second version's look: the ranking with the better place in list A minus the ranking with the new model's place, weights as they are. If it is above 0, list A takes the better place of the two models; if not, it keeps the new model alone. Either way this is the last choice before the freeze that uses the 90 spots.
+(The old model has to run on every storm for that. It does for the 23, and it does for every live forecast.)
