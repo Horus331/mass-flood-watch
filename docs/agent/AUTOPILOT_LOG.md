@@ -678,3 +678,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 11:57Z 27 Dec: COVER_TEXT1 built and checked on a branch (not live).
 - 12:55Z 27 Dec: 12:50Z hand-off logged. Public 06Z landed 12:33Z: 9 likely / 44 possible, 2 of 8 members reach the storm (COVER_TEXT1 line correctly not shown); 28 Dec Op note 15. NONROAD1 list built (672 paths, check (a) passes, (b) pending).
 - 13:26Z 27 Dec: coordinator note (weekly review): LEARN1 handed to the rebuild (docs/proto/rank/LEARN1_HANDOVER.md); BACKLOG queue top refreshed (old lines marked finished/parked, none deleted); PLAN_3WEEKS revision line.
+- 13:55Z 27 Dec: 14:00Z hand-off logged. HRRR 12Z wetter over the same hours (+14-18 %), peak moved north to Ashburnham (28 Dec Op note 16). 12Z public gate started 13:54Z. MEASURE.md note: held-out intervals should draw 20 weather storms, not 23 entries.

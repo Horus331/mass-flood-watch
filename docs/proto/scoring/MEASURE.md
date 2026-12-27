@@ -52,3 +52,7 @@ From now on:
 4. A part that passes goes first to a shadow run beside the live forecast, then live with a changelog entry.
 
 5. Target (Mo agreed 20 Dec 2026): a 3 % rate of 32 % or more on held-out storms is the first real gain over 26.8 %; 30 % could be noise.
+
+Note (27 Dec 13:55Z, autopilot read of docs/proto/events/storms.csv; held-out results not opened): the 23 held-out storm entries are 20 separate
+weather storms (sep2018, sep2018w and sep2018m are all ev20180917; jun2020 and jun2020b are ev20200628), all May to September. Any bootstrap
+or interval for the held-out 3 % rate (26.8 %) should resample the 20 weather storms, with the entries of one storm kept together, not 23.

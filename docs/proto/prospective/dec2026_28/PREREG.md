@@ -161,3 +161,10 @@ Operations note 15 (27 Dec 12:55Z; before any rain; descriptive, no list or rule
   are footpaths by name (Midstate Trail, Douglas, 3676; Chasm Loop Trail, Sutton, 11183) that the inventory files as local roads. The frozen
   lists stay as they are; before rain (28 Dec 15Z at the latest) named extra lists may be added: the District top 3 % and list (e) without the
   path ids, refilled. No located report in the open key (90 sites) or the two building storms (141 sites) lies only on path segments.
+
+Operations note 16 (27 Dec 13:55Z; before any rain; descriptive):
+- HRRR 27 Dec 12Z (autopilot's direct read, mean over the middles of all roads): to 29 Dec 00Z 68.3 mm (06Z cycle 57.9), to 29 Dec 06Z 81.5 mm
+  (06Z cycle 71.4), to 29 Dec 12Z 87.7 mm. Highest road 112 mm to 29 Dec 06Z and 123 mm to 12Z, near Ashburnham (42.67 N, 71.91 W); the 06Z
+  high was near Webster/Dudley. Over the same hours 12Z is 14-18 % wetter than 06Z, and its peak is in the north of the District.
+- NBM (outlook of 12:37Z, run 07Z) still reads 55.9 mm on Monday, wettest town Natick 64.2. HRRR was about 1.5 times the radar on 24 Dec. Both
+  are logged; neither changes a list. The 12Z public run's gate started 13:54Z.
