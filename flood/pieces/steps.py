@@ -22,11 +22,11 @@ def lidar(tray, side=20, whole=False, edges=False):
     return dict(street_m=Z, ground_m=np.where(inside, Z, np.nan), box=(x0, y0, w, h), road_points=(R, P))
 
 
-def _land(x, y):
-    """Paved share, paved per cent within 250 m and soil group at points (UTM 19N)."""
+def _land(x, y, land=False):
+    """Paved share, paved per cent within 250 m and soil group at points (UTM 19N). land: every point is ground we run, so the map must reach it."""
     from pyproj import Transformer
-    L = np.load(ROOT / 'flood/data/land20.npz'); X, Y = Transformer.from_crs(T.CRS, 26986, always_xy=True).transform(x, y); B = L['box']; c = np.clip(((X - B[0]) // 20).astype(int), 0, L['paved'].shape[1] - 1); r = np.clip(((Y - B[1]) // 20).astype(int), 0, L['paved'].shape[0] - 1)
-    p = L['paved'].astype('f4') / 100; return p[r, c], np.clip(uniform_filter(p, 25)[r, c] * 100, 0, 100), L['group'][r, c]
+    L = np.load(ROOT / 'flood/data/land20.npz'); X, Y = Transformer.from_crs(T.CRS, 26986, always_xy=True).transform(x, y); B = L['box']; c, r = ((X - B[0]) // 20).astype(int), ((Y - B[1]) // 20).astype(int); off = (c < 0) | (r < 0) | (c >= L['paved'].shape[1]) | (r >= L['paved'].shape[0]); assert not (land and off.any()), f'{off.sum()} squares lie outside the map of paving and soil'; c, r = np.where(off, 0, c), np.where(off, 0, r)
+    p = L['paved'].astype('f4') / 100; return tuple(np.where(off, 0, v) for v in (p[r, c], np.clip(uniform_filter(p, 25)[r, c] * 100, 0, 100), L['group'][r, c]))
 
 
 def _entries(place, low, D, x0, y0):
@@ -92,7 +92,7 @@ def fine_inside(tray, side=20, rough=.08, rough_brook=.04, rough_built=.04, roug
 @piece('surface.paving_and_soil', needs=['grid', 'box'], gives=['joined_share', 'paved_near', 'soil_group'])
 def paving_and_soil(tray):
     """Paving joined to pipes grows with how built-up the 250 m around are (Sutherland's rule for average basins)."""
-    _, _, _, x, y = _squares(tray['grid']); D = tray['grid']['dx']; x0, y0 = tray['box'][:2]; p, near, group = _land(x0 + (x + .5) * D, y0 + (y + .5) * D); return dict(joined_share=p * np.minimum(1, .1 * np.sqrt(near)), paved_near=near, soil_group=group)
+    _, _, _, x, y = _squares(tray['grid']); D = tray['grid']['dx']; x0, y0 = tray['box'][:2]; p, near, group = _land(x0 + (x + .5) * D, y0 + (y + .5) * D, land=True); return dict(joined_share=p * np.minimum(1, .1 * np.sqrt(near)), paved_near=near, soil_group=group)
 
 
 
