@@ -105,3 +105,16 @@ Operations note 10 (27 Dec 04:55Z; before any rain; a file added beside the free
   and says so. Checks: selftest passes; the three existing freeze folders are unchanged.
 - Public 00Z box run: its flood jobs started about 03:53Z, 1.5 h after its gate job (02:26Z); GitHub runners were shared with rebuild jobs
   (6 running at 04:55Z beside 12 forecast flood jobs). See SLOTS1.
+
+Operations note 11 (27 Dec 07:53Z; before any rain; descriptive, no list, rule or setting change for this storm):
+- TAIL_D3: the District run and the public boxes do not run the same length. The District job exports HOURS=48, and w9_lisflood.py adds the
+  6 dry drain-down hours only when HOURS is unset, so the District run has 721 frames (12 h spin-up + 48 h) and the boxes 793 (+ 6 h). Same in
+  the 26 Dec 12Z and 18Z cycles. For 27 Dec 00Z, same member, inside the four public boxes (autopilot read): public 39 roads at P >= 0.5, District
+  4, shared 3; 36 of the 39 first close after frame 720, after the District run has ended. So District counts are low partly for this reason,
+  most for members whose rain is still falling at hour 48.
+- Not fixed for this storm: forecast_d3.slurm is not changed mid-test, and a fix needs its own checks (frames up to 720 identical, nf 793,
+  run time). Every District against box comparison for this storm states the unequal length. Earlier comparisons of the two (SWITCH_D3,
+  the "20-60 % more in the same boxes" line) also compared runs of unequal length and are marked so in SWITCH_D3_PREREG.md.
+- Public 00Z box run landed 07:20Z: 0 likely, 39 possible, no missing hours, 73 towns over the gate. Mean box rain by member (autopilot read):
+  00Z 81.9 mm, 26 Dec 18Z 15.9, 12Z 2.5, the other five 0.0. Only 1 of 8 members reaches the storm, so "likely" (2 of 8) cannot be above 0 in
+  this cycle whatever the water does (Op note 1 expected 2 covering members).
