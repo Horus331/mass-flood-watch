@@ -14,6 +14,12 @@ There is one learned ranking and one sealed look for the whole project. This tas
 5. Footpaths (docs/proto/curbs/nonroad.json, 672 pieces) leave the list of roads for every ranking alike. The numbers with them are printed beside, as a correction and not as a gain.
 6. The check is tried on the building storms and on random numbers first.
 
+### Step 3 done, 27 Dec 14:15Z (truth/sealed_key.py, truth/sealed_read/, truth/held23_clean.json; only counts were shown, no place and no score)
+137 reports of the 23 storms, two blind readers. They agree on water or not for all 137 and on the kind of place for 135. 133 say water on a public road.
+Only 48 have an exact point of their own and 19 more a crossing that both readers found; 13 of those 19 had stood more than 150 m from it. The other 66 name a road and nothing more, and stood at its middle. So half of the old key of 123 spots, and of the 26.8 % read on it, rests on points that nobody reported.
+The clean key: 56 points and 13 short streets for the lists, and 28 long roads or landmarks that count only against roads of like traffic and length, as in rules/second.md.
+With 69 spots instead of 123 the lists can show less than was hoped: about what the 65 spots of the other task's key can. So a second measure stands beside question 2, with more places and less noise: all 97 places against 400 stand-ins each (same storm, like traffic, length and number of pieces), for the ranking's water, the fixed 10-year water, the old model and the simple map. WATER KNOWS WHERE if the mean share beaten has its range above 0.50, by spot and by storm.
+
 ## The lists, all on the same storms, roads and spots
 A. The ranking: length, cars, water of the storm, drains, heaviest hour (rank.second).
 B. The same ranking without the water: length, cars, drains, heaviest hour, its weights fitted again on the same two sets.
@@ -27,7 +33,7 @@ Scores: top 3 % of all roads, top 3 % among similar traffic, top 3 % of the road
 3. NEW OR OLD? A against E on the two fair scores, as in rules/flow.md: better, worse or can't tell.
 4. Beside them: A on the old key of 123 spots against 26.8 % and against the 32 % that was agreed as a real gain.
 5. Printed, not deciding: D (does the storm add anything to a fixed map?), C, F, Worcester and Fitchburg apart from the rest, May to October apart from the rest, how many of the roads on the list are flagged for nothing.
-Power, by the other task's count for about 90 spots: a true gain of 5 points shows about one time in four, 10 points about three times in four; with 123 spots a little better, after cleaning perhaps not. "Not settled" is therefore a likely answer, and it will be called that.
+Power (before the cleaning), by the other task's count for about 90 spots: a true gain of 5 points shows about one time in four, 10 points about three times in four; with 123 spots a little better, after cleaning perhaps not. "Not settled" is therefore a likely answer, and it will be called that.
 
 ## What follows on 7 January
 - 1 and 2 YES: the new ranking goes to the site (after a go-ahead for the switch), and the locked storms are kept for the paper.
