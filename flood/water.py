@@ -6,7 +6,7 @@ Equations: the simplified shallow-water form used by LISFLOOD-FP (Bates, Horritt
 Sizes: fine ground z [ny*k, nx*k] in m, row 0 = south. Runoff in mm/h. Land outside (nan) is a wall; the outer edge lets water leave.
 Each flow keeps 80 % of itself and takes 20 % from its two neighbours, which stops ripples (de Almeida et al. 2012). The time loop is in water.c.
 """
-import ctypes, hashlib, os, subprocess
+import ctypes, hashlib, os, subprocess, threading
 from pathlib import Path
 import numpy as np
 
@@ -35,7 +35,8 @@ def level(v, s, n):
 
 def _engine(name='water'):
     """water.c or plain.c as a library, compiled once for this machine."""
-    if name not in _LIB:
+    with _ONE:      # two threads must not compile it at once
+        if name in _LIB: return _LIB[name]
         src = Path(__file__).with_name(name + '.c'); cpu = Path('/proc/cpuinfo').read_text().split('flags')[1][:4000] if Path('/proc/cpuinfo').exists() else ''; d = Path(os.environ.get('FLOOD_WORK', Path(__file__).resolve().parents[1] / 'work')); so = d / f'{name}_{hashlib.md5(src.read_bytes() + cpu.encode()).hexdigest()[:10]}.so'
         if not so.exists():
             d.mkdir(parents=True, exist_ok=True); t = so.with_suffix(f'.{os.getpid()}'); subprocess.run(['gcc', '-O3', '-march=native', '-mprefer-vector-width=512', '-ffast-math', '-fopenmp', '-shared', '-fPIC', '-o', str(t), str(src), '-lm'], check=True); os.replace(t, so)
@@ -43,7 +44,7 @@ def _engine(name='water'):
     return _LIB[name]
 
 
-_LIB = {}
+_LIB, _ONE = {}, threading.Lock()
 
 
 def run(grid, rain, hours, *, sink=None, pipes=None, pipe_m3s=None, start=None, cfl=.45, open_edge=True, fast=99., counts=None):
