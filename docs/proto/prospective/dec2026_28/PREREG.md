@@ -95,3 +95,13 @@ Operations note 9 (27 Dec 03:53Z; before any rain; descriptive, no list or rule 
   hour's mean rain. Op note 8 check for this cycle: all 33 roads at P >= 0.5 are in its top 3 % list, so none is deep at onset with score 0
   (20 of the 33 are in Worcester). HRRR was about 1.5 times the radar on 24 Dec; the NBM outlook of 01:31Z reads 55.1 mm mean, Wayland 61.3.
 - The 00Z public box run and the freeze job for 2026122700 were still queued on GitHub at this time (runner backlog); checked when they land.
+
+Operations note 10 (27 Dec 04:55Z; before any rain; a file added beside the freeze, no list or rule change):
+- The 2026122700 freeze is complete for lists (c) and (d) (1,353 listed, lowest score 9 cm, onset frame 504 = 28 Dec 06Z after the 12 h spin-up),
+  but lists (a) and (b) are empty (a 0, b 0, gate towns 0) because no 28 Dec storm archive exists yet, and a freeze is never rewritten.
+  List (a) is already kept beside the freeze folders by critical24.py extras (list_a_upto_<cycle>.csv). FREEZE_B1: extras now also writes
+  list_b_upto_<cycle>.csv (the MassDOT repeat-flood sites in the archived gate towns), new files only, for this test only. Where the ranking
+  run's freeze has an empty list (a) or (b), the scorer uses the newest list_a_upto / list_b_upto snapshot written before the first report,
+  and says so. Checks: selftest passes; the three existing freeze folders are unchanged.
+- Public 00Z box run: its flood jobs started about 03:53Z, 1.5 h after its gate job (02:26Z); GitHub runners were shared with rebuild jobs
+  (6 running at 04:55Z beside 12 forecast flood jobs). See SLOTS1.

@@ -12,7 +12,7 @@ freeze folder yet, write docs/proto/archive/20261224_arc20261224/forecast/freeze
   FREEZE.json   counts, the inputs used and their paths; the git commit time of the folder is the freeze time (PREREG check i)
 Rule 4 picks the ranking run after onset; this script never picks.
     python proto/critical24.py build [--cycles 2026122318,...]
-    python proto/critical24.py extras          # Op note 34: shadow_kofn.csv per freeze folder, and freeze/list_a_upto_<cycle>.csv (new files only)
+    python proto/critical24.py extras          # Op note 34: shadow_kofn.csv per freeze folder, and freeze/list_a_upto_<cycle>.csv and (FREEZE_B1) list_b_upto_<cycle>.csv (new files only)
     python proto/critical24.py selftest
 """
 import os, sys, csv, json, glob, argparse, subprocess
@@ -146,6 +146,19 @@ def lista_snapshot(tr):
     print('list (a) snapshot', os.path.basename(out), len(A), 'rows from', cycles); return out
 
 
+def listb_snapshot():
+    """FREEZE_B1 (27 Dec 2026): list (b) as it stands, beside the freeze folders (new files only), like list (a): a freeze written before the
+    storm archive exists has an empty list (b) and is never rewritten, so the repeat-flood sites of the archived gate towns are kept here."""
+    cycles = sorted(os.path.basename(os.path.dirname(p)) for p in glob.glob(os.path.join(AR, '20*', 'gate.json')))
+    if not cycles: return None
+    out = os.path.join(OUT, f'list_b_upto_{cycles[-1]}.csv')
+    if os.path.exists(out): return None
+    towns = gate_towns(); B = list_b(towns); os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out, 'w', newline='') as f:
+        w = csv.writer(f); w.writerow(COLS); [w.writerow(r) for r in B]
+    print('list (b) snapshot', os.path.basename(out), len(B), 'rows from', len(towns), 'gate towns,', len(cycles), 'cycles'); return out
+
+
 def turing_rows(cyc):
     kp = os.path.join(TURING, f'kofn_{cyc}', 'kofn.json')
     if not os.path.exists(kp): return None, None
@@ -157,6 +170,7 @@ def turing_rows(cyc):
 
 def cmd_extras(a):
     tr = _tr(); lista_snapshot(tr)
+    if os.environ.get('FREEZE_AR') == 'auto28': listb_snapshot()     # FREEZE_B1: the 28 Dec test only; the 24 Dec folders get no new file
     for d in sorted(glob.glob(os.path.join(OUT, '20*'))):      # Op note 37: the Turing copy, always beside, never rewritten
         cyc = os.path.basename(d); out = os.path.join(d, 'shadow_kofn_turing.csv')
         if os.path.exists(out): continue
@@ -194,6 +208,10 @@ def selftest():
     global TURING; keep = TURING; TURING = t
     r, m = shadow_rows('2099010100'); TURING = keep
     assert r is None and 'waiting' in m, (r, m)                      # KOFN_PARTIAL1: 3 of 8 members writes nothing
+    global AR, OUT; ka, ko = AR, OUT; AR = tempfile.mkdtemp(); OUT = os.path.join(AR, 'freeze'); os.makedirs(os.path.join(AR, '2099010100'))
+    json.dump(dict(towns_over=['Auburn']), open(os.path.join(AR, '2099010100', 'gate.json'), 'w'))
+    pb = listb_snapshot(); nb = sum(1 for _ in open(pb)) - 1; again = listb_snapshot(); AR, OUT = ka, ko
+    assert pb.endswith('list_b_upto_2099010100.csv') and nb == len(B) and again is None, (pb, nb, len(B))   # FREEZE_B1: written once, never rewritten
     print('critical24 selftest ok:', len(A), 'a rows;', len(list_d(tr)), 'd rows;', len(gate_towns()), 'gate towns')
 
 
