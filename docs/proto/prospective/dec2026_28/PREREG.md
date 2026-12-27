@@ -85,3 +85,13 @@ Operations note 8 (26 Dec 21:50Z; before any rain; descriptive): the outlook iss
 gate; WPC slight; NWS Flood Watch 28 Dec 12Z to 29 Dec 12Z and a High Wind Watch. Wayland and Natick are among the wettest towns and lie
 outside every public box while the box limit is unchanged (EAST_BOX1 not live). For each frozen cycle of this storm the count of roads with
 P(close) >= 0.5 but ranking score 0 (deep already at rain onset, 24 Dec Op note 81) is also given, with the score when they are put at the top.
+
+Operations note 9 (27 Dec 03:53Z; before any rain; descriptive, no list or rule change):
+- District shadow run, cycle 27 Dec 00Z (landed 03:38Z): 0 likely, 33 possible, no missing hours, 73 towns over the gate, rain mean total 64.8 mm,
+  max 81.9 mm (autopilot's direct HRRR read: mean 59.7 over a wider box, max 81.9 near Webster/Oxford, up to 53 mm in the run's last 6 h).
+  The run ends 29 Dec 00Z while the rain is at its heaviest: closed roads per hour are 0 until hour 45, then 1 (h46), 8 (h47), 34 (h48), and the
+  hourly mean rain is highest in the last hour (9.9 mm). So the 33 is a floor for this storm, not its forecast.
+- For each later cycle of this storm the same three numbers are given: roads closed in the last frame, one hour before it, and the last
+  hour's mean rain. Op note 8 check for this cycle: all 33 roads at P >= 0.5 are in its top 3 % list, so none is deep at onset with score 0
+  (20 of the 33 are in Worcester). HRRR was about 1.5 times the radar on 24 Dec; the NBM outlook of 01:31Z reads 55.1 mm mean, Wayland 61.3.
+- The 00Z public box run and the freeze job for 2026122700 were still queued on GitHub at this time (runner backlog); checked when they land.
