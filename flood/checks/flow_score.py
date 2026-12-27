@@ -4,9 +4,9 @@ from flood import score as F
 
 
 def by_road(folder):
-    """{storm: {road: number}} from the files of every basin. A road in two basins gets the sum of its parts; the same basin run twice (as the land above two jobs) counts once."""
+    """{storm: {road: number}} from the files of every basin in one folder, or in several with commas. A road in two basins gets the sum of its parts; the same basin run twice (as the land above two jobs) counts once."""
     B = {}
-    for f in sorted(glob.glob(folder + '/0*.npz')):
+    for f in sorted(q for d in folder.split(',') for q in glob.glob(d + '/0*.npz')):
         z = np.load(f); basin = f.split('/')[-1][:12]
         for k in z.files:
             if not k.endswith('_road'): continue

@@ -1,6 +1,6 @@
 """The look on the key of more official reports, by rules/second.md ("The new key of official reports"). python -m flood.checks.more_look tries the test on random numbers;
 python -m flood.checks.more_look <folder a,folder b> <folder with the design storm and the building storms> is the look, and is counted."""
-import json, sys, numpy as np
+import json, sys, zlib, numpy as np
 from pathlib import Path
 from scipy.spatial import cKDTree
 from flood import places, rank as R, score as F
@@ -30,7 +30,7 @@ def stand_ins(storms):
 
 def of_storm(s, X):
     """For every place up to 400 sets of roads (100 with a tight match if there are, else a looser one) of the same storm with as many pieces, like traffic (of the busiest piece) and like length in all. A crossing gets other crossings, a road gets stretches of other roads. -> [(storm, site, sets, band)]"""
-    own, pts, tree, of = NET; g = np.random.default_rng(int(s[2:])); out = []; cars_ = F.load_model('traffic', dict(storms={}), whole=True); C = np.array([cars_.get(i, 0.) for i in range(N)])
+    own, pts, tree, of = NET; g = np.random.default_rng(int(s[2:]) if s[2:].isdigit() else zlib.crc32(s.encode())); out = []; cars_ = F.load_model('traffic', dict(storms={}), whole=True); C = np.array([cars_.get(i, 0.) for i in range(N)])
     pool = np.array(X['roads']); have = np.zeros(N, bool); have[pool] = True; cars = np.zeros(N); cars[pool] = share(C[pool]); by = {}
     for i in pool:
         for w in own[i]: by.setdefault(w, []).append(int(i))

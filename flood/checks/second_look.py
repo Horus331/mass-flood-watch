@@ -8,11 +8,7 @@ from flood.checks.road_test import KINDS, chance, whole
 KEY = core.HERE / 'truth/more.json'; OFF = []; BASE = ('flood/results/second_free', 'flood/results/second_corps'); RUN = 'flood/results/second_open'
 
 
-def water(folders):
-    B = {}
-    for f in folders:
-        for s, d in by_road(f).items(): B.setdefault(s, {}).update({r: max(v, B.get(s, {}).get(r, -1.)) for r, v in d.items()})
-    return B
+def water(folders): return by_road(','.join(folders))
 
 
 def official():

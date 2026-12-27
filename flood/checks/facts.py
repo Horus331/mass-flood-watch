@@ -55,6 +55,7 @@ def main():
     if up: tell(gains(T, base, base + [C[q] for q in up]), T, 'all of them')
     if up:      # the weights of the second version's ranking: both sets together
         t = dict(T[0][0], storms={**T[0][0]['storms'], **T[1][0]['storms']}); K = base + [C[q] for q in up]; w = R.fit(t, {s: np.stack([{**f[0], **f[1]}[s] for f in K], 1) for s in t['storms']}); out = dict(zip(['log length', 'log cars', 'place by water', *up], np.round(w, 3).tolist())); print(out); (ROOT / 'flood/data/rank_weights.json').write_text(json.dumps(out, indent=0))
+        K = base[:2] + [C[q] for q in up]; w = R.fit(t, {s: np.stack([{**f[0], **f[1]}[s] for f in K], 1) for s in t['storms']}); (ROOT / 'flood/data/rank_weights_dry.json').write_text(json.dumps(dict(zip(['log length', 'log cars', *up], np.round(w, 3).tolist())), indent=0))      # the same ranking without water
     from concurrent.futures import ProcessPoolExecutor
     with ProcessPoolExecutor(3) as X: print('random facts that pass:', sum(X.map(by_chance, range(60))), 'of 60')
 

@@ -43,3 +43,7 @@ Power (before the cleaning), by the other task's count for about 90 spots: a tru
 ## What was taken over from the other task, and what was not
 Taken: the no-water arm, the fixed 10-year map as a required comparison, footpaths out of the list, key cleaning by two blind readers, the best of all no-water lists as the bar.
 Tried and left out: "flooded before" and boosted trees (rules/second.md). Not taken: a second key; its cleaned open key (65 spots) is scored beside the 90.
+
+## The check is written and tried, 27 Dec 14:40Z (checks/sealed_look.py rehearse: the two building storms, not counted)
+It runs all lists, the three questions and the second measure. Seen there, to be kept in mind and not a result: against 400 stand-ins per place the old model's water beats 0.790 of them and the new model's 0.733. Both storms were used to build both models. If the look at the 90 open spots favours both models together, the water in list A becomes the better place of the two models, before the freeze and by a rule written then.
+Weights of list B (without water): length 1.32, cars 0.13, drains -0.59, heaviest hour 0.35 (data/rank_weights_dry.json).

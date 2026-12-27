@@ -2,7 +2,7 @@
 Windows: flood/truth/more_windows.json, {storm: [first hour, hours]}. python -m flood.prep.aorc_storm windows   (writes them)   |   python -m flood.prep.aorc_storm <part> <of>"""
 import json, os, sys, numpy as np
 
-W = os.environ.get('RAIN', 'work/rain'); LIST = 'flood/truth/more_windows.json'; h = lambda t: np.datetime64(t, 'h'); H = lambda a, b: int((b - a) / np.timedelta64(1, 'h'))
+W = os.environ.get('RAIN', 'work/rain'); LIST = os.environ.get('LIST', 'flood/truth/more_windows.json'); h = lambda t: np.datetime64(t, 'h'); H = lambda a, b: int((b - a) / np.timedelta64(1, 'h'))
 
 
 def windows():
@@ -33,7 +33,7 @@ def main(a, of):
     import s3fs
     fs = s3fs.S3FileSystem(anon=True, config_kwargs=dict(max_pool_connections=40)); L = json.load(open(LIST))
     for s in sorted(L)[int(a)::int(of)]:
-        if not os.path.exists(f'{W}/storms/{s}.npz'): pull(s, *L[s], fs)
+        if L[s][0] < '2026' and not os.path.exists(f'{W}/storms/{s}.npz'): pull(s, *L[s], fs)
 
 
 if __name__ == '__main__': windows() if sys.argv[1] == 'windows' else main(*sys.argv[1:])
