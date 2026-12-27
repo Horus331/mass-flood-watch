@@ -1,5 +1,7 @@
 # Mass Flood Watch: plan for 25 Dec 2026 - 10 Jan 2027 (figure: PLAN_3WEEKS.png; revised 25 Dec 2026 11:27Z)
 
+## Revision of 27 Dec (13:26Z, weekly review): LEARN1 moves to the rebuild task (docs/proto/rank/LEARN1_HANDOVER.md); this thread keeps the live site, the 28 Dec forecast and storm scoring, and does not open the 23 held-out storms. Items 1, 3 and 5 below are now the rebuild's.
+
 ## Revision of 25 Dec: the main line becomes a learned ranking (decided 25 Dec after Mo's call; physics tweaks stop)
 Why: weeks of physics fixes all landed inside the noise; the 3 % rate is still 26.8 % (33/123). MISS1 (docs/proto/case/MISS1.md): of 292
 misses (rain-checked view), 65 (about a fifth) are street-drainage misses where the model had water elsewhere in the box; most of the rest

@@ -149,3 +149,50 @@ Operations note 14 (27 Dec 11:56Z; before any rain; a list named, no list or rul
   by length, red-line rate and share flagged. The autopilot rebuilt its scores from the committed water files (largest difference 0.00005).
 - Expect no verdict from this storm alone: with the same weights, 73 % of the rebuild's 3 % list stays if the fixed 10-year water replaces
   Monday's water, and 69 % with the 24 Dec water, so only about a quarter to a third of its roads can tell the lists apart.
+
+Operations note 15 (27 Dec 12:55Z; before any rain; descriptive, no list or rule changed):
+- Public 27 Dec 06Z cycle (landed 12:33Z): 9 likely, 44 possible, no missing hours, the first likely roads for this storm. 2 of 8 members reach
+  the storm (box mean rain: 06Z 90-112 mm, 00Z 75-87, 18Z 14-19, 12Z 2-5, the four short hourly members 0), so "likely" here means both agree.
+- Public against District: the four boxes cover about 4 % of Worcester, where the District trial has 20 of its 28 likely roads; inside the
+  boxes the two agree (42 of the District's 46 flagged roads there are on the public list), so 9 against 28 is mostly coverage. All 9 public
+  likely roads are on control list (e) (51 of all 53 flagged).
+- NONROAD1: 672 segments of the 52,698-road network (571 km) are bicycle or pedestrian paths by MassDOT's Road Inventory (Route_System B;
+  tools/nonroad.py, docs/proto/curbs/nonroad.json). In this storm's lists: District 06Z top 3 % holds 40, list (e) 48; two public likely roads
+  are footpaths by name (Midstate Trail, Douglas, 3676; Chasm Loop Trail, Sutton, 11183) that the inventory files as local roads. The frozen
+  lists stay as they are; before rain (28 Dec 15Z at the latest) named extra lists may be added: the District top 3 % and list (e) without the
+  path ids, refilled. No located report in the open key (90 sites) or the two building storms (141 sites) lies only on path segments.
+
+Operations note 16 (27 Dec 13:55Z; before any rain; descriptive):
+- HRRR 27 Dec 12Z (autopilot's direct read, mean over the middles of all roads): to 29 Dec 00Z 68.3 mm (06Z cycle 57.9), to 29 Dec 06Z 81.5 mm
+  (06Z cycle 71.4), to 29 Dec 12Z 87.7 mm. Highest road 112 mm to 29 Dec 06Z and 123 mm to 12Z, near Ashburnham (42.67 N, 71.91 W); the 06Z
+  high was near Webster/Dudley. Over the same hours 12Z is 14-18 % wetter than 06Z, and its peak is in the north of the District.
+- NBM (outlook of 12:37Z, run 07Z) still reads 55.9 mm on Monday, wettest town Natick 64.2. HRRR was about 1.5 times the radar on 24 Dec. Both
+  are logged; neither changes a list. The 12Z public run's gate started 13:54Z.
+
+Operations note 17 (27 Dec 14:21Z; before any rain and before the issue cycle; Mo said yes at 14:20Z; where public boxes may sit, no rule change):
+- EAST_BOX1 goes live: public 20 km box centres may sit up to x = 214 km (box edge 224 km), so Natick, Wayland, Millis, Sherborn and the east of
+  Framingham, Franklin, Holliston, Medway and Sudbury can be inside a box. Before, every box ended at x <= 206 km. D3_BOX, the gate area, the
+  number of boxes (4) and the whole-District run are unchanged; archive boxes (storm_archive.py) and the observed-rain trigger use the same limit.
+- Checks (BACKLOG EAST_BOX1, written before the runs): (a) a Wayland peak gets a box containing it: pass; (b) replay of the 8 cycles 23 Dec 00Z -
+  25 Dec 00Z: the 3 cycles with every peak west of x = 196 km give identical boxes, the other 5 move east: pass; (c) GitHub test run, 24 Dec 18Z,
+  one member, box x 193-213 km: elevation, land cover and roads present, no missing edge cells, 105 shared roads within 1 cm at the 95th
+  percentile, 13 of 13 live likely roads kept: pass (the water-balance file was not read); (d) town notes stop listing covered towns: pass.
+- Effect on this storm so far: the 27 Dec 06Z and 12Z cycles give the same boxes with or without the change (every peak west of 196 km). Boxes
+  reach the eastern towns only in a cycle whose rain peak lies there. Rule 3 scores reports inside the boxes, as before.
+
+Operations note 18 (27 Dec 15:54Z; before any rain; descriptive, no list or rule change):
+- District shadow 27 Dec 12Z: 114 likely, 229 possible (06Z: 28 and 128); freeze 2026122712 present. Do not read the rise as only a worse storm:
+  3 of the 8 members (12Z, 06Z, 00Z) reach the storm by their windows, 2 did at 06Z, and the rule stays "at least 2 of 8"; no road is above 3 of
+  8, and the 28 roads at 3 of 8 are the firm core. The count may rise again at 18Z for the same reason, so every count of this storm is given
+  with the number of members that reach it.
+- 8 of the 114 are bicycle/pedestrian paths (NONROAD1: 43, 179, 182, 195, 235, 451, 655, 673; 235 Framingham is at 3 of 8). 14 lie in the Mill
+  Brook low-confidence zone. On the 12Z member 29 of the 114 still rise by more than 5 % of their peak in the last 3 h (TAIL_D3 cuts depths);
+  first 30 cm comes 28 Dec 18Z-24Z for 62 roads and 29 Dec 00Z-06Z for 48. Rain on the model grid 115 mm against 90 mm mean in the HRRR gate
+  table (1.28 times, the 20 km / 90th percentile spreading). Its top 3 % shares 989 of 1,353 roads (73 %) with the 06Z list (autopilot read).
+- Map switch for Monday (decision due 27 Dec 18Z): no switch. The one-box District map cannot pass its pre-registered checks before Monday
+  (SWITCH_D3 result, 26 Dec), and the points above (members reaching the storm, paths, unequal run length) stand; the public boxes stay the
+  forecast and the District run stays the shadow.
+
+Operations note 19 (27 Dec 16:51Z; before any rain; descriptive): NBM 27 Dec 13Z read directly at the 73 town label points (autopilot): about 51 mm
+to 29 Dec 06Z (07Z run 56.5), then about 5 mm to 12Z; 18Z-00Z about 32 mm, the evening part 9.3 mm (13.9 before). HRRR 12Z about 82 mm to
+29 Dec 06Z. The outlook page's 84.5 mm Monday mean / 98 mm town figure (12:37Z) was a display fault (OUTLOOK_SEAM1) and is not a forecast.

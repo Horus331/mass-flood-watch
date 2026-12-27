@@ -314,6 +314,17 @@ def day_hourly2(d, H):
                 town_mm=[None if np.isnan(v) else round(float(v), 1) for v in tot])   # per town, order of outlook['towns'] (the Forecast map)
 
 
+def hourly2_guard(h2, d3_mean_mm, partial, hi=1.35, lo=0.65, floor_mm=5.0):
+    """OUTLOOK_SEAM1 (27 Dec 2026): Open-Meteo's hourly NBM can put a whole 6 h total into the last hour where NBM goes from hourly to 6-hourly
+    (27 Dec 12:35Z fetch: Monday 84.5 mm mean against 55.9 from the NBM GRIB, 18Z-00Z counted nearly twice). The 2-hour bars are display only;
+    when their day total is off the GRIB day total by more than 35 % on a full day with at least 5 mm, drop them so the page shows the NBM
+    bars and the GRIB totals instead. -> (h2 or None, note or None)"""
+    if not h2 or partial or d3_mean_mm is None or d3_mean_mm < floor_mm: return h2, None
+    r = h2['mean_mm'] / d3_mean_mm
+    if r > hi or r < lo: return None, f"2-hour bars dropped: their day total {h2['mean_mm']} mm is {r:.2f} x the NBM GRIB total {d3_mean_mm} mm (OUTLOOK_SEAM1)"
+    return h2, None
+
+
 # ------------------------------------------------------------------ WPC Excessive Rainfall Outlook
 def ero_category(props):
     """Highest ERO level named in a feature's properties (dn 1-4 or text Marginal/Slight/Moderate/High, MRGL/SLGT/MDT/HIGH)."""
@@ -646,6 +657,9 @@ def build(raw, status=None, workflow=None, prev=None, now=None):
                                    six_hourly_mean_mm=[round(float(R[i].mean()), 1) for i in ib], six_hourly_max_mm=[round(float(T6[i].max()), 1) for i in ib],
                                    six_hourly_start=[rain['buckets'][i][0] for i in ib], bars=day_bars(d, s, e, rain, R, raw, tmax),
                                    hourly2=day_hourly2(d, (raw or {}).get('hourly')), pop=day_pop12(d, rain, raw))
+                h2, note = hourly2_guard(day['rain'].get('hourly2'), day['rain']['d3_mean_mm'], day['partial'])
+                day['rain']['hourly2'] = h2
+                if note: day['rain']['hourly2_note'] = note; log(d, note)
                 day['towns_over'] = sorted(set(o6) | set(o24)); day['towns_over_6h'] = o6; day['towns_over_24h'] = o24
             else: day['rain'] = None; day['towns_over'] = []
         else: day['rain'] = None; day['towns_over'] = []; day['hours'] = 0; day['partial'] = True
@@ -818,6 +832,10 @@ def cmd_run(a):
 
 
 def selftest():
+    # OUTLOOK_SEAM1: a doubled day is dropped, a normal one kept, partial and small days left alone
+    assert hourly2_guard(dict(mean_mm=84.5), 55.9, False)[0] is None and hourly2_guard(dict(mean_mm=57.0), 55.9, False)[0] is not None
+    assert hourly2_guard(dict(mean_mm=10.6), 8.0, False)[0] is not None and hourly2_guard(dict(mean_mm=9.0), 3.0, False)[0] is not None
+    assert hourly2_guard(dict(mean_mm=90.0), 55.9, True)[0] is not None and hourly2_guard(dict(mean_mm=32.1), 15.8, False)[0] is None
     """Synthetic raw input: day assignment, gate exceedances, verdicts, storms, health; no network."""
     now = dt.datetime(2026, 10, 29, 3, 0)
     names = ['Worcester', 'Leominster', 'Tiny']; TP = [[0, 1], [2, 3], [4]]
