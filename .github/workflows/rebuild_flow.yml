@@ -21,7 +21,8 @@ jobs:
           first = open('flood/experiments/flow_go.txt').readline(); m = re.search(r'at once: (\d+)', first); print('most=' + str(min(int(m[1]) if m else 14, 14)))      # how many machines; 14 at most
           L = [[x.strip() for x in l.split(',')] for l in open('flood/experiments/flow_go.txt').read().splitlines()[1:] if l.strip()]
           assert all(re.fullmatch('[a-z_]+', a) and re.fullmatch('[a-z0-9_]+', b) for a, b, n in L)
-          print('all=' + json.dumps([f'{a} {b} {i}' for a, b, n in L for i in range(int(n))]))
+          parts = lambda n: range(int(n)) if n.isdigit() else [i for q in n.split() for i in range(int(q.split('-')[0]), int(q.split('-')[-1]) + 1)]      # "41" is all of them from 0; "0 4 10-40" only those
+          print('all=' + json.dumps([f'{a} {b} {i}' for a, b, n in L for i in parts(n)]))
           P
   part:
     needs: list
