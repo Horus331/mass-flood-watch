@@ -260,3 +260,23 @@ Operations note 24 (27 Dec 21:51Z; before any rain):
   are NONROAD1 paths.
 - Rain range for the log (autopilot's GFS read over 4,000 road midpoints to 29 Dec 12Z): GFS 12Z 76 mm, 18Z 53 mm, 06Z 56 mm; HRRR by the same
   code 88 (12Z) and 92 (18Z); NBM about 50. The newest GFS sides with NBM; HRRR is the wet one. No list changes.
+
+Operations note 25 (27 Dec 22:51Z; before any rain):
+- District 18Z shadow: 313 likely / 74 possible (12Z: 114 / 229). Mostly the counting rule, not a worse storm. Closed roads per issue member
+  (frozen top3pct files, p_close >= 0.5): 00Z 33, 06Z 151, 12Z 301, 18Z 356; these rebuild the k counts exactly (k=1 74, k=2 200, k=3 85,
+  k=4 28). 12Z and 18Z share 293 closed roads. At 12Z one member held the whole storm, at 18Z two do, so 2 of 8 now means about "the two
+  newest agree"; the members ending before the heavy rain cannot vote. Successive HRRR runs are all wet against NBM, so their agreement is not
+  independent evidence. All 114 roads likely at 12Z stay likely. 14 of the 313 are NONROAD1 paths; 305 of 313 are on control list (e).
+- Reading rule added now: each cycle's likely count is reported beside (a) the closed count of its issue member alone, (b) the number of
+  members holding >= 80 % of the storm rain, (c) roads closed in all of those members. Cycles are compared on (a), not on likely. The same goes
+  for the public 18Z run: a jump from 21 likely is expected from this alone.
+- 3 % list 18Z vs 12Z: 1,259 of 1,353 shared; vs 06Z 999, 00Z 888; vs control list (e) 1,163, list (f) 1,153.
+- Freeze gap: 2026122718/shadow_kofn.csv holds 311 of 313 likely, and 2026122712's misses the same two roads (227 of 229 possible).
+  Segments 12583 (Westford trail) and 29143 (Gregory Road, Framingham) are closed in both issue members and are in both top3pct.csv files.
+  They are named with k=2 in a dated addendum beside each frozen file (shadow_kofn_addendum_20261227T2251Z.csv); the frozen files are not rewritten.
+  Cause not checked (both near the run's east edge). The same check runs on the 28 Dec 00Z freeze.
+- SPREAD_ARM1 18Z (landed 22:43Z): 100 roads closed (12Z: 82; 73 in both), all inside the live 18Z closed set and the 313. Its 3 % list passes
+  its checks (run fcd3_spreadoff_2026122718, 45,099 segments, budget 1,353, 1,353 listed, 3,481 positive scores, all 100 closed roads listed;
+  1,154 shared with the live 18Z list). Dated copy in spreadoff/.
+- NBM 19Z-21Z at the 1,447 roads on the 12Z or 18Z 3 % list: 46.6 mm mean to 29 Dec 12Z, 68 max, heaviest block 28 Dec 18Z-00Z (22 mm).
+  Range unchanged, about 50 to 90 mm.
