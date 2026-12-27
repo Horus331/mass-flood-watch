@@ -1,5 +1,7 @@
 """A ranking of roads from plain facts (length, cars) with or without water. Rule: rules/second.md, "what does the water add?".
-place: -log of a road's place in a list, as a share of all roads. fit: most likely weights on reported spots. gain: how much likelier each report is than under another ranking."""
+place: -log of a road's place in a list, as a share of all roads. fit: most likely weights on reported spots. gain: how much likelier each report is than under another ranking.
+A new fact about roads: write a function (storm) -> one number per road, with @fact("name") above it. python -m flood.checks.facts then tries it on two sets of storms, and it goes in or stays out by the rule."""
+import csv, functools, json, re
 import numpy as np
 from scipy.optimize import minimize
 from scipy.special import logsumexp
@@ -36,3 +38,44 @@ def fit(t, A, pull=1.):
 
 
 def ranked(w, A, t): return {s: dict(zip(X['roads'], (A[s] @ w).tolist())) for s, X in t['storms'].items()}
+
+
+FACTS, ROOT = {}, F.HERE.parent
+
+
+def fact(name, listed=False):
+    """listed: only the road's place among the others counts, not the number itself"""
+    def add(f): FACTS[name] = (f, listed); return f
+    return add
+
+
+def column(v, X, listed): q = np.asarray(v)[X['roads']]; return place(dict(zip(X['roads'], q.tolist())), X) if listed else q
+
+
+@functools.lru_cache(1)
+def middles():
+    """lon, lat of the middle of every road"""
+    from pyproj import Transformer; from flood.truth.plans import P, points
+    m = []
+    for i in range(len(P['road'])): a = points(i); d = np.r_[0, np.hypot(*np.diff(a, axis=0).T).cumsum()]; m.append([np.interp(d[-1] / 2, d, a[:, k]) for k in (0, 1)])
+    return np.stack(Transformer.from_crs(26986, 4326, always_xy=True).transform(*np.array(m).T), 1)
+
+
+@fact('drains')
+@functools.lru_cache(1)
+def drains(storm=None):
+    """log of the rain (mm an hour) that the street's drains carry"""
+    r = sorted((int(x['road']), float(x['pipe_mm_h'])) for x in csv.DictReader(open(ROOT / 'flood/data/road_drains.csv'))); return np.log(np.maximum([v for _, v in r], 1))
+
+
+@fact('heaviest hour', listed=True)
+@functools.lru_cache(128)
+def heaviest_hour(storm):
+    """most rain in one hour at the road, mm"""
+    z = np.load(ROOT / f'flood/data/storms/{storm}.npz'); i, j = (np.abs(z[k][None] - w[:, None]).argmin(1) for k, w in (('lat', middles()[:, 1]), ('lon', middles()[:, 0]))); return z['rain'][:].max(0)[i, j] / 100
+
+
+def second(storm, water, roads):
+    """The ranking of the second version: {road: score}, more is worse. water {road: number}. Weights: data/rank_weights.json, fitted by checks/facts.py."""
+    X = dict(roads=roads, sites=[]); w = json.loads((ROOT / 'flood/data/rank_weights.json').read_text()); A = features(dict(storms={storm: X}), [{storm: water}])[storm]
+    v = A @ [w['log length'], w['log cars'], w['place by water']] + sum(k * column(FACTS[n][0](storm), X, FACTS[n][1]) for n, k in w.items() if n in FACTS); return dict(zip(roads, v.tolist()))

@@ -1,12 +1,11 @@
 """Which road facts belong beside length, cars and water? rules/second.md. python -m flood.checks.facts"""
-import csv, json, re, numpy as np
+import json, re, numpy as np
 from pyproj import Transformer
 from scipy.spatial import cKDTree
 from flood import rank as R, score as F
 from flood.checks import second_look as S
 from flood.checks.more_look import N, ROOT, network
 from flood.checks.plans_test import old
-from flood.checks.when import rains
 from flood.truth.plans import P
 
 
@@ -16,15 +15,11 @@ def sets():
 
 
 def facts(T, D):
-    """{name: {storm: {road: number}}}, a place in a list where `place` says so, else the number itself"""
-    _, pts, tree, of = network(); mid = np.array([p[len(p) // 2] for p in pts]); ll = np.stack(Transformer.from_crs(26986, 4326, always_xy=True).transform(*mid.T), 1); full = lambda d: np.array([d.get(i, 0.) for i in range(N)], float)
+    """{name: per set {storm: number per road}}: those that went in live in rank.py, the others that were tried stand here"""
+    _, _, tree, of = network(); full = lambda d: np.array([d.get(i, 0.) for i in range(N)], float)
     J = json.loads((ROOT / 'docs/network/crossings_d1.json').read_text()); c = np.array([r[:2] for r in J['rows']], float); hit = np.zeros(N, bool); hit[of[np.concatenate(tree.query_ball_point(np.stack(Transformer.from_crs(4326, 26986, always_xy=True).transform(*c.T), 1), 30)).astype(int)]] = True
-    z = np.load(ROOT / 'flood/data/dips.npz'); dip = np.zeros(N); dip[z['road']] = 1; dr = np.zeros(N); [dr.__setitem__(int(r['road']), float(r['pipe_mm_h'])) for r in csv.DictReader(open(ROOT / 'flood/data/road_drains.csv'))]
-    fixed = {'water, 10-year storm': (full(D), 1), 'old model, 10-year storm': (full(old()), 1), 'simple map': (full(F.load_model('simple_map', dict(storms={}), whole=True)), 1), 'has a dip': (dip, 0), 'crosses a brook': (hit * 1., 0), 'drains': (np.log(np.maximum(dr, 1)), 0), 'numbered road': (np.array([bool(re.search(r'route|interstate|\bI-|\bUS\b|\bSR\b|highway', x, re.I)) for x in P['road']]) * 1., 0)}
-    out = {k: [{s: col(v, X, p) for s, X in t['storms'].items()} for t, _ in T] for k, (v, p) in fixed.items()}; out['heaviest hour'] = [{s: col(rains(s, ll)[0], X, 1) for s, X in t['storms'].items()} for t, _ in T]; return out
-
-
-def col(v, X, p): q = v[X['roads']]; return R.place(dict(zip(X['roads'], q.tolist())), X) if p else q
+    dip = np.zeros(N); dip[np.load(ROOT / 'flood/data/dips.npz')['road']] = 1; tried = {'water, 10-year storm': (full(D), 1), 'old model, 10-year storm': (full(old()), 1), 'simple map': (full(F.load_model('simple_map', dict(storms={}), whole=True)), 1), 'has a dip': (dip, 0), 'crosses a brook': (hit * 1., 0), 'numbered road': (np.array([bool(re.search(r'route|interstate|\bI-|\bUS\b|\bSR\b|highway', x, re.I)) for x in P['road']]) * 1., 0)}
+    return {n: [{s: R.column(f(s), X, k) for s, X in t['storms'].items()} for t, _ in T] for n, (f, k) in {**R.FACTS, **{n: (lambda s, v=v: v, k) for n, (v, k) in tried.items()}}.items()}
 
 
 def gains(T, base, more):
@@ -50,7 +45,7 @@ def lots(T):
 
 
 def by_chance(i):
-    T, _ = sets(); base = lots(T); v = np.random.default_rng(100 + i).random(N); return tell(gains(T, base, base + [[{s: col(v, X, 1) for s, X in t['storms'].items()} for t, _ in T]]), T, '', True, 500)
+    T, _ = sets(); base = lots(T); v = np.random.default_rng(100 + i).random(N); return tell(gains(T, base, base + [[{s: R.column(v, X, 1) for s, X in t['storms'].items()} for t, _ in T]]), T, '', True, 500)
 
 
 def main():
