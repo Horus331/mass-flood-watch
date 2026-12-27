@@ -141,3 +141,11 @@ Operations note 13 (27 Dec 09:52Z; before any rain; two control lists added, no 
   rate and share of roads flagged. The ranking run's hits are also split into roads shared with (e) and roads only the storm run lists.
 - Reading, fixed now: descriptive for one storm. The storm run adds value over a fixed map only if its hits minus list (e)'s hits have a range
   above 0, pooled over fresh storms. Fewer than 5 located reports: counts only.
+
+Operations note 14 (27 Dec 11:56Z; before any rain; a list named, no list or rule changed):
+- The rebuild task's frozen forecast for this storm: branch claude/mfw-rebuild-m4iag0, commit a581a739f (27 Dec 10:57Z), file
+  flood/results/fc2026122706/order.csv (52,470 roads with rank_score, water, deepest_cm; sha256 of the file 9f38a0fa5bae879a). Its 3 % list is
+  1,574 roads (of its own 52,470-road roster). It is scored beside lists (a)-(f) on the same located reports, with all roads, similar traffic,
+  by length, red-line rate and share flagged. The autopilot rebuilt its scores from the committed water files (largest difference 0.00005).
+- Expect no verdict from this storm alone: with the same weights, 73 % of the rebuild's 3 % list stays if the fixed 10-year water replaces
+  Monday's water, and 69 % with the 24 Dec water, so only about a quarter to a third of its roads can tell the lists apart.
