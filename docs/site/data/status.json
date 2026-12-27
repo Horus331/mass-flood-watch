@@ -1,20 +1,22 @@
 {
- "made": "2026-12-27T21:28Z",
+ "made": "2026-12-27T21:44Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "WATCH",
  "blind": false,
  "since": "2026-12-27T06:49Z",
  "raw_state": "WATCH",
- "last_condition": "2026-12-27T21:28Z",
+ "last_condition": "2026-12-27T21:44Z",
  "reasons": [
   "Flood Watch from 2026-12-28T11:00Z until 2026-12-29T12:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
   "Flood Watch from 2026-12-28T12:00Z until 2026-12-29T12:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
+  "Flood Warning (river) from 2026-12-29T03:00Z until 2026-12-28T11:15Z (Framingham, Natick, Sudbury, Wayland)",
+  "Flood Warning (river) from 2026-12-28T22:48Z until 2026-12-28T11:15Z (Franklin, Holliston, Medway, Millis, ...)",
   "forecast rain over the flood-model trigger (issued 2026-12-27T12:00Z)"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-27T21:28Z",
+   "last": "2026-12-27T21:44Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -58,11 +60,40 @@
      ]
     }
    ],
-   "ahead": []
+   "ahead": [
+    {
+     "event": "Flood Warning",
+     "sent": "2026-12-27T21:29Z",
+     "start": "2026-12-29T03:00Z",
+     "end": "2026-12-28T11:15Z",
+     "towns": [
+      "Framingham",
+      "Natick",
+      "Sudbury",
+      "Wayland"
+     ],
+     "vtec": "/O.NEW.KBOX.FL.W.0036.261229T0300Z-000000T0000Z/"
+    },
+    {
+     "event": "Flood Warning",
+     "sent": "2026-12-27T21:29Z",
+     "start": "2026-12-28T22:48Z",
+     "end": "2026-12-28T11:15Z",
+     "towns": [
+      "Franklin",
+      "Holliston",
+      "Medway",
+      "Millis",
+      "Natick",
+      "Sherborn"
+     ],
+     "vtec": "/O.NEW.KBOX.FL.W.0034.261228T2248Z-000000T0000Z/"
+    }
+   ]
   },
   "radar": {
-   "last": "2026-12-27T21:26Z",
-   "next": "2026-12-27T21:28Z",
+   "last": "2026-12-27T21:40Z",
+   "next": "2026-12-27T21:42Z",
    "product": "MRMS RadarOnly QPE 1 h",
    "max_1h_mm": 0.0
   },
