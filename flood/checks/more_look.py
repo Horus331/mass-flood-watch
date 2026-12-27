@@ -117,12 +117,15 @@ def look(key, runs, base, name=None):
 
 def main(a, b):
     from flood.checks.road_test import whole
-    key = json.loads(KEY.read_text()); runs = {}
-    for f in a.split(','):
-        whole(f)
-        for s, m in by_road(f).items(): runs.setdefault(s, {}).update({r: runs.get(s, {}).get(r, 0.) + v for r, v in m.items()})
-    whole(b); gone = [s for s in key['storms'] if s not in runs]; assert not gone, f'storms without a run: {gone}'
-    json.dump(look(key, runs, by_road(b), 'new key: ' + a), open(ROOT / 'flood/results/more_look.json', 'w'), indent=0)
+    key = json.loads(KEY.read_text())
+    def both(folders):
+        o = {}
+        for f in folders.split(','):
+            whole(f)
+            for s, m in by_road(f).items(): o.setdefault(s, {}).update({r: o.get(s, {}).get(r, 0.) + v for r, v in m.items()})      # a road in two basins gets the sum of its parts
+        return o
+    runs, base = both(a), both(b); gone = [s for s in key['storms'] if s not in runs]; assert not gone, f'storms without a run: {gone}'
+    json.dump(look(key, runs, base, 'new key: ' + a), open(ROOT / 'flood/results/more_look.json', 'w'), indent=0)
 
 
 if __name__ == '__main__':
