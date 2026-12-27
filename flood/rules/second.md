@@ -108,7 +108,7 @@ The open storms start before the building storms are read (23:40Z), to save hour
 2. The dams were called "in" from a reading that counted rain on the rim as river. The 73 % is withdrawn until the same runs are read at the gauge (outlet_m 150), with and without dams, by the same mark. Both numbers will stand here.
 The readings already made with the faulty east stay as they are in the log and are marked: road test 2 (7 of 90 spots), the towns' lists (11 of 118), the department's list (6 of 36: without them both models together read 67 %, by the other check).
 
-## The new key of official reports: rule of its one look, written 27 Dec 00:33Z, before any run on these storms
+## The new key of official reports: rule of its one look, written 27 Dec 00:26Z, before any run on these storms
 Key: truth/more.json (RULE_MORE.md): 51 storms of 2005 to 2024, 131 official places, all water on a public road by two readers. Neither the old nor the new model has been looked at on it. Its median place had 48 mm of rain in its storm and 16 mm in the worst hour, by the rain grid; seven places had under 10 mm (two of them none at all: the date in the town's plan must be wrong). They stay in.
 Runs: experiments/edges.yaml with the mended land, hours from truth/more_windows.json, the basins that hold a place and all above them (lists more_a, more_b). If the dams pass at the gauge, more_b runs with dams_storm.yaml, else with edges.yaml; more_a has no dam and starts now.
 The old model has never run on these storms and is not part of this look. So this look asks what the water tells, not which model is better.
