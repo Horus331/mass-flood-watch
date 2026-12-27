@@ -75,6 +75,21 @@ def heaviest_hour(storm):
     z = np.load(ROOT / f'flood/data/storms/{storm}.npz'); i, j = (np.abs(z[k][None] - w[:, None]).argmin(1) for k, w in (('lat', middles()[:, 1]), ('lon', middles()[:, 0]))); return z['rain'][:].max(0)[i, j] / 100
 
 
+@functools.lru_cache(1)
+def reports():
+    """[(day the storm began, its roads)] from every key that is not sealed; long roads and landmarks are left out"""
+    out = []
+    for k in ('open', 'tuning', 'more'):
+        for s, X in json.loads((F.HERE / f'truth/{k}.json').read_text())['storms'].items():
+            f = ROOT / f'flood/data/storms/{s}.npz'; day = np.datetime64(str(np.load(f)['t0'])[:10]); out.append((day, [r for x in X['sites'] if x.get('kind') != 'road' for r in x['roads']]))
+    return out
+
+
+def flooded_before(storm):
+    """1 where a road holds a reported spot of an earlier storm"""
+    day = np.datetime64(str(np.load(ROOT / f'flood/data/storms/{storm}.npz')['t0'])[:10]); v = np.zeros(len(middles())); v[[r for d, L in reports() if d < day - 3 for r in L]] = 1; return v
+
+
 def second(storm, water, roads):
     """The ranking of the second version: {road: score}, more is worse. water {road: number}. Weights: data/rank_weights.json, fitted by checks/facts.py."""
     X = dict(roads=roads, sites=[]); w = json.loads((ROOT / 'flood/data/rank_weights.json').read_text()); A = features(dict(storms={storm: X}), [{storm: water}])[storm]

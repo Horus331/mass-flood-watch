@@ -1,0 +1,39 @@
+# The one look at the 23 sealed storms: rules, written 27 Dec 2026, before any of it
+There is one learned ranking and one sealed look for the whole project. This task leads both; the task that keeps the live site has handed over its plan and key (docs/proto/rank/LEARN1_HANDOVER.md on main) and will not open these storms. Decision day: 7 January 2027. The look happens once, between 5 and 7 January.
+
+## What is and is not still sealed
+- truth/held23.json: 23 storms, 123 official and written spots. In this task it was opened once, 25 Dec 12:40Z, with the OLD model only, to check that the scorer gives the old published number (33 of 123). No new model, no weight, no fact and no rule here has ever been read on it (truth/openings.csv). On 27 Dec the names of its storms and the number of spots were listed for this file; no spot was looked at and nothing was scored.
+- For the OLD model these storms are not sealed: its 26.8 % was read on them many times since autumn, and versions of it were kept or dropped by that number. So a comparison with the old model is, if anything, kind to the old one.
+- The 38 locked storms (docs/proto/events/FROZEN_FINAL.json) stay locked after this look too.
+
+## Before the look (nothing of it shows a score)
+1. The ranking is frozen in one commit, named here: facts, weights, settings of the water model (experiments/edges.yaml unless the 90 open spots or the 1 m squares change it first), list of roads.
+2. Rain, soil water and river start of the 23 storms are made by the same steps as for the other storms. Storms too new for AORC use radar.
+3. The answer key is cleaned as the others were (truth/RULE.md, truth/RULE_MORE.md): is it water on a public road, and where? Two readers who see neither a map of the model nor a score. Dropped and moved spots are listed with the reason. Both keys are then scored: the old one of 123 spots, because 26.8 % and 32 % were said of it, and the clean one, which decides.
+4. All 23 storms are run whole; a missing basin stops the scoring.
+5. Footpaths (docs/proto/curbs/nonroad.json, 672 pieces) leave the list of roads for every ranking alike. The numbers with them are printed beside, as a correction and not as a gain.
+6. The check is tried on the building storms and on random numbers first.
+
+## The lists, all on the same storms, roads and spots
+A. The ranking: length, cars, water of the storm, drains, heaviest hour (rank.second).
+B. The same ranking without the water: length, cars, drains, heaviest hour, its weights fitted again on the same two sets.
+C. The water of the new model alone. D. The ranking with the water of one fixed 10-year storm in place of the storm's own. E. The old model. F. Both models together.
+G. No water at all: busiest roads, longest roads, length times cars, length times log cars. H. Simple map. I. Chance.
+Scores: top 3 % of all roads, top 3 % among similar traffic, top 3 % of the road length. Ranges: 95 %, storms drawn again 10,000 times.
+
+## What decides (clean key)
+1. IS THE RANKING WORTH USING? YES if A is above the best list of G on all roads AND above the best list of G among similar traffic, each with the range of the difference above 0. "In front but not settled" if both differences are above 0 and a range is not. Else NO.
+2. DOES THE WATER HELP? YES if A gains over B in log chance per report with the range above 0, and A is not below B on either fair score. This is the question of the whole project, and its answer is reported whatever question 1 says.
+3. NEW OR OLD? A against E on the two fair scores, as in rules/flow.md: better, worse or can't tell.
+4. Beside them: A on the old key of 123 spots against 26.8 % and against the 32 % that was agreed as a real gain.
+5. Printed, not deciding: D (does the storm add anything to a fixed map?), C, F, Worcester and Fitchburg apart from the rest, May to October apart from the rest, how many of the roads on the list are flagged for nothing.
+Power, by the other task's count for about 90 spots: a true gain of 5 points shows about one time in four, 10 points about three times in four; with 123 spots a little better, after cleaning perhaps not. "Not settled" is therefore a likely answer, and it will be called that.
+
+## What follows on 7 January
+- 1 and 2 YES: the new ranking goes to the site (after a go-ahead for the switch), and the locked storms are kept for the paper.
+- 2 YES, 1 not: the water is real but the list is not yet better than length times cars; work goes on the ranking, the site stays.
+- 2 NO: the report opens with it. A flood model that adds nothing to length and cars is not what should be built further, and the plan is changed that day.
+
+## What was taken over from the other task, and what was not
+Taken: the no-water arm, the fixed 10-year map as a required comparison, footpaths out of the list, key cleaning by two blind readers, the best of all no-water lists as the bar.
+Tried and left out: "flooded before" and boosted trees (rules/second.md). Not taken: a second key; its cleaned open key (65 spots) is scored beside the 90.
