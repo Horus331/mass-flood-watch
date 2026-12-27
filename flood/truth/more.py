@@ -6,6 +6,8 @@ from scipy.cluster.hierarchy import fcluster, linkage
 from flood.truth.more_read.place_tool import LE, T, graph, norm, town_idx
 
 HERE = Path(__file__).parent; LONGEST = 1000.      # m of a street named alone
+OUT = {'ev20100301': 'undated: "the March 2010 flood"', 'ev20100318': 'tells of the locked storm of 14 March 2010',
+       'ev20110308': 'the rain fell in a locked storm the day before', 'ev20160812': 'within 24 hours of a locked storm', 'ev20180925': 'within 24 hours of a held-out storm'}
 
 
 def lines(i):
@@ -57,6 +59,7 @@ def main():
         else: tell('readers name different roads or towns')
     storms = {}
     for s, K in sorted(kept.items()):
+        if s in OUT: out += [[s, '', k['what'], '', OUT[s]] for k in K]; continue
         P = [k for k in K if 'at' in k]; sites = []
         if P:
             X = np.array([m for k in P for m in k['at']]); own = [n for n, k in enumerate(P) for _ in k['at']]; c = fcluster(linkage(X, 'single'), 150, 'distance') if len(X) > 1 else np.ones(1, int)
