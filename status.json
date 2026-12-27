@@ -81037,7 +81037,7 @@
    "finished": "2026-12-27T21:47:34Z"
   },
   "fcd3_forecast_d3_2026122718_post0": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2863908",
    "kind": "forecast_d3",
    "env": {
@@ -81060,12 +81060,13 @@
    "at": "2026-12-27T20:17:22Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:41:43"
-   }
+    "elapsed": "00:54:23"
+   },
+   "finished": "2026-12-27T22:17:49Z"
   },
   "fcd3_forecast_d3_2026122718_post": {
    "status": "running",
@@ -81093,13 +81094,13 @@
    "slurm": {
     "state": "RUNNING",
     "tasks": 7,
-    "done": 1,
+    "done": 2,
     "failed": 0,
-    "elapsed": "00:40:14"
+    "elapsed": "01:10:28"
    }
   },
   "top3pct_2026122718": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2863910",
    "kind": "site_readout",
    "env": {
@@ -81116,12 +81117,13 @@
    "at": "2026-12-27T20:17:22Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:00:19"
+   },
+   "finished": "2026-12-27T22:17:49Z"
   },
   "kofn_2026122718": {
    "status": "pending",
@@ -81149,7 +81151,7 @@
    }
   },
   "fcd3_spreadoff_2026122718": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2864237",
    "kind": "forecast_d3",
    "env": {
@@ -81174,15 +81176,16 @@
    "at": "2026-12-27T21:17:39Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:29:43"
-   }
+    "elapsed": "00:47:37"
+   },
+   "finished": "2026-12-27T22:17:49Z"
   },
   "fcd3_spreadoff_2026122718_post0": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2864238",
    "kind": "forecast_d3",
    "env": {
@@ -81208,11 +81211,11 @@
    "at": "2026-12-27T21:17:39Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "RUNNING",
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:11:49"
    }
   },
   "top3pct_spreadoff_2026122712": {
@@ -81267,6 +81270,6 @@
    }
   }
  },
- "updated": "2026-12-27T21:47:35Z",
+ "updated": "2026-12-27T22:17:50Z",
  "paused": false
 }

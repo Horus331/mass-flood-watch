@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-27T21:47:35Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-27T22:17:50Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2214,11 +2214,11 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fcd3_spreadoff_2026122712 | forecast_d3 | completed | 2863549 | 1 / 0 | 2026-12-27T19:17:18Z | 2026-12-27T20:17:22Z |  |
 | fcd3_spreadoff_2026122712_post0 | forecast_d3 | completed | 2863550 | 1 / 0 | 2026-12-27T19:17:18Z | 2026-12-27T20:47:33Z |  |
 | fcd3_forecast_d3_2026122718 | forecast_d3 | completed | 2863907 | 8 / 0 | 2026-12-27T20:17:22Z | 2026-12-27T21:47:34Z |  |
-| fcd3_forecast_d3_2026122718_post0 | forecast_d3 | running | 2863908 | 0 / 0 | 2026-12-27T20:17:22Z |  |  |
-| fcd3_forecast_d3_2026122718_post | forecast_d3 | running | 2863909 | 1 / 0 | 2026-12-27T20:17:22Z |  |  |
-| top3pct_2026122718 | site_readout | pending | 2863910 | 0 / 0 | 2026-12-27T20:17:22Z |  |  |
+| fcd3_forecast_d3_2026122718_post0 | forecast_d3 | completed | 2863908 | 1 / 0 | 2026-12-27T20:17:22Z | 2026-12-27T22:17:49Z |  |
+| fcd3_forecast_d3_2026122718_post | forecast_d3 | running | 2863909 | 2 / 0 | 2026-12-27T20:17:22Z |  |  |
+| top3pct_2026122718 | site_readout | completed | 2863910 | 1 / 0 | 2026-12-27T20:17:22Z | 2026-12-27T22:17:49Z |  |
 | kofn_2026122718 | site_readout | pending | 2863911 | 0 / 0 | 2026-12-27T20:17:22Z |  |  |
-| fcd3_spreadoff_2026122718 | forecast_d3 | running | 2864237 | 0 / 0 | 2026-12-27T21:17:39Z |  |  |
-| fcd3_spreadoff_2026122718_post0 | forecast_d3 | pending | 2864238 | 0 / 0 | 2026-12-27T21:17:39Z |  |  |
+| fcd3_spreadoff_2026122718 | forecast_d3 | completed | 2864237 | 1 / 0 | 2026-12-27T21:17:39Z | 2026-12-27T22:17:49Z |  |
+| fcd3_spreadoff_2026122718_post0 | forecast_d3 | running | 2864238 | 0 / 0 | 2026-12-27T21:17:39Z |  |  |
 | top3pct_spreadoff_2026122712 | site_readout | completed | 2864239 | 1 / 0 | 2026-12-27T21:17:39Z | 2026-12-27T21:47:35Z |  |
 | top3pct_spreadoff_2026122718 | site_readout | pending | 2864240 | 0 / 0 | 2026-12-27T21:17:39Z |  |  |
