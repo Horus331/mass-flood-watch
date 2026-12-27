@@ -5,7 +5,7 @@ from flood import core, rank as R, score as F
 from flood.checks.flow_score import by_road
 from flood.checks.road_test import KINDS, chance, whole
 
-BASE = ('flood/results/second_free', 'flood/results/second_corps'); RUN = 'flood/results/second_open'
+KEY = core.HERE / 'truth/more.json'; OFF = []; BASE = ('flood/results/second_free', 'flood/results/second_corps'); RUN = 'flood/results/second_open'
 
 
 def water(folders):
@@ -15,11 +15,16 @@ def water(folders):
     return B
 
 
+def official():
+    """The key of official reports (points and short streets) and the model's water in those storms: for weights only"""
+    t = json.loads(KEY.read_text()); B = water(('flood/results/more_a', 'flood/results/more_b')); t['storms'] = {s: dict(X, sites=S) for s, X in t['storms'].items() if s in B and (S := [x for x in X['sites'] if x['kind'] != 'road'])}; return t, {s: {r: B[s].get(r, -1.) for r in X['roads']} for s, X in t['storms'].items()}
+
+
 def table(t, B, D, fit):
     """Every list on the three scores, then the differences that decide"""
     of = lambda W, t: {s: {r: W[s].get(r, -1.) for r in X['roads']} for s, X in t['storms'].items()}; N, O = of(B, t), F.load_model('old_model', t); put = lambda a, b: {s: dict(zip(X['roads'], np.max([R.place(a[s], X), R.place(b[s], X)], 0).tolist())) for s, X in t['storms'].items()}
     L = {'both together': put(N, O), 'new model': N, 'old model': O, 'new model, one 10-year storm': of({s: D for s in t['storms']}, t), **{n: F.load_model(n, t) for n in ('traffic', 'length', 'length_traffic', 'simple_map')}}; b, Bb = fit; G = {}
-    for n, w, wb in (('FACTS', [], []), ('FACTS + NEW', [N], [of(Bb, b)])): c = R.fit(b, R.features(b, wb)); A = R.features(t, w); L[n] = R.ranked(c, A, t); G[n] = {s: R.chances(c, A[s], X) for s, X in t['storms'].items()}
+    for n, w, (d, wb) in (('FACTS', [], (b, [])), ('FACTS + NEW', [N], (b, [of(Bb, b)])), ('FACTS, official weights', [], (OFF[0], [])), ('FACTS + NEW, official weights', [N], (OFF[0], [OFF[1]]))): c = R.fit(d, R.features(d, wb)); print(n, 'weights', np.round(c, 2)); A = R.features(t, w); L[n] = R.ranked(c, A, t); G[n] = {s: R.chances(c, A[s], X) for s, X in t['storms'].items()}
     H = {n: {k: F.score(m, t, **o) for k, o in KINDS.items()} for n, m in L.items()}; S = {}; print(f'{t["name"]}: {len(t["storms"])} storms, {sum(len(X["sites"]) for X in t["storms"].values())} spots; roads with a depth {np.mean([v >= 0 for m in N.values() for v in m.values()]):.3f}\n{"":30s}' + ''.join(f'{k:>22s}' for k in KINDS))
     for n, h in H.items(): S[n] = {k: [round(100 * float(np.divide(*F.total(v))), 1), *(round(float(x), 1) for x in F.interval(v))] for k, v in h.items()}; print(f'{n:30s}' + ''.join(f'{v[0]:8.1f} ({v[1]:4.1f} to {v[2]:4.1f})' for v in S[n].values()))
     C = {k: round(float(np.mean([100 * np.divide(*F.total(F.score(chance(t, i), t, **o))) for i in range(12)])), 1) for k, o in KINDS.items()}; print(f'{"chance":30s}' + ''.join(f'{v:22.1f}' for v in C.values())); V = {}
@@ -31,7 +36,7 @@ def table(t, B, D, fit):
 
 
 def main(what, shared=None):
-    B = water(BASE); b = F.truth('tuning')
+    B = water(BASE); b = F.truth('tuning'); OFF[:] = official()
     if what == 'rehearse': table(b, B, B['design10'], (b, B)); return
     whole(RUN); t = F.truth('open'); print('looks at these spots so far:', F.look('second version: both models together', t)); W = water([RUN]); out = {'open': table(t, W, B['design10'], (b, B)), 'shared key': table(json.load(open(shared)), W, B['design10'], (b, B))}; (core.HERE / 'results/second_look.json').write_text(json.dumps(out, indent=0))
 
