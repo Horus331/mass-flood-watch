@@ -111,7 +111,7 @@ def look(key, runs, base, name=None):
     print('\n3. As a list,', sum(len(X['sites']) for X in t['storms'].values()), 'points and short streets in', len(t['storms']), 'storms, share found in the top 3 %:', ' / '.join(KINDS)); G = {}; H = {}
     for n, (tb, tt) in {'FACTS': ([], []), 'FACTS + NEW': ([L(base, b)], [L(runs, t)])}.items(): w = R.fit(b, R.features(b, tb)); A = R.features(t, tt); G[n] = {s: R.chances(w, A[s], X) for s, X in t['storms'].items()}; H[n] = R.ranked(w, A, t); print('   weights', n, np.round(w, 2))
     g_ = np.random.default_rng(1); H.update({'new model alone': L(runs, t), 'busiest roads': F.load_model('traffic', t), 'length x cars': F.load_model('length_traffic', t), 'longest roads': F.load_model('length', t), 'simple map': F.load_model('simple_map', t), 'random': {s: {r: float(g_.random()) for r in X['roads']} for s, X in t['storms'].items()}})
-    for n, m in H.items(): q = [100 * float(np.divide(*F.total(F.score(m, t, **o)))) for o in KINDS.values()]; out[n] = [round(x, 1) for x in q]; print(f'   {n:18s}' + ' / '.join(f'{x:5.1f}' for x in q))
+    for n, m in H.items(): q = [100 * float(np.divide(*F.total(F.score(m, t, **o)))) for o in KINDS.values()]; out['list: ' + n] = [round(x, 1) for x in q]; print(f'   {n:18s}' + ' / '.join(f'{x:5.1f}' for x in q))
     e = {s: G['FACTS + NEW'][s] - G['FACTS'][s] for s in t['storms']}; lo, hi = F.interval(e); m = np.concatenate(list(e.values())).mean(); out['gain'] = [round(float(x), 3) for x in (m, lo / 100, hi / 100)]; print(f'   gain in log chance per report {m:+.3f} ({lo / 100:+.3f} to {hi / 100:+.3f})', 'YES' if lo > 0 else ''); return out
 
 
