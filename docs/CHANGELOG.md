@@ -2,6 +2,12 @@
 
 Newest first. Model changes, live-system changes and evaluation results that change what the site says.
 
+## 2026-12-28
+
+- 23:55Z LABEL_WORDS1 (report labels, before any 28 Dec report was read): the not-flood word 'ice' now matches only as a whole word (police,
+  service, office, notice and advice no longer drop flood reports), and a report whose only flood word is 'impassable' and that names a fallen
+  tree or wires is not counted as flood (with a real water word it stays flood, tagged wind+water). No forecast, list or score changes.
+
 ## 2026-12-27
 
 - 23:39Z OUTLOOK_SEAM1 fix live (display only; Mo's yes 23:38Z): the week table's 2-hour rain bars come from Open-Meteo's hourly NBM, which on

@@ -925,3 +925,12 @@ Operations note 82 (27 Dec 09:52Z; before any flood report is read; a control li
   the same file used for 28 Dec). Scored like the frozen lists, with all roads, similar traffic, by length, red-line rate and share flagged; the
   ranking run's hits split into roads shared with (e) and roads only the storm run lists. Reading as 28 Dec Op note 13: descriptive for one
   storm; the storm run adds value only if its hits minus (e)'s have a range above 0, pooled over fresh storms.
+
+Operations note 83 (27 Dec 23:55Z; before any report of this storm was read): LABEL_WORDS1, report labels only. In proto/storm_archive.py (lab_massdot,
+lab_scf) and massdot_check.classify: (1) the not-flood word 'ice' had no word start, so police, service, office, notice and advice counted as ice
+and real flood reports were dropped; now ice, icing and frozen match as whole words only. (2) A report whose only flood word is 'impassable'
+and that names a tree, limb, branch, wire, pole or power line is not a flood report; with a real water word as well it stays a flood report and
+is tagged wind+water. This changes which reports count as flood labels, not any frozen list. Labels are counted under the old and the new
+rule side by side when the reports are read. Checked: the example sentences come out right (selftest); none of the 3 saved MassDOT flood rows
+since October changes. Not checked here: the autopilot's count over the 1,139 saved SeeClickFix issues (19 come back), because that file set
+includes protocol-locked storm windows that this thread does not open.

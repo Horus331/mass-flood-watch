@@ -38,7 +38,7 @@ def classify(e):
     """'F' flood-related (scored), 'C' closure without a stated cause (reported only), None."""
     t = text(e)
     if re.search(r'crews treating roadway', t, re.I): return None
-    if A.FLOOD_RE.search(t) and not A.NOT_FLOOD.search(t): return 'F'
+    if A.flood_label(t): return 'F'   # LABEL_WORDS1 (28 Dec): word-start ice rule and the tree/wire 'impassable' rule
     if CLOSE_RE.search(t) and not NOT_C.search(t): return 'C'
     return None
 

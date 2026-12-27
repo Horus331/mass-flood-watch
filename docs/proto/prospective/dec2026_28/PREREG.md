@@ -280,3 +280,12 @@ Operations note 25 (27 Dec 22:51Z; before any rain):
   1,154 shared with the live 18Z list). Dated copy in spreadoff/.
 - NBM 19Z-21Z at the 1,447 roads on the 12Z or 18Z 3 % list: 46.6 mm mean to 29 Dec 12Z, 68 max, heaviest block 28 Dec 18Z-00Z (22 mm).
   Range unchanged, about 50 to 90 mm.
+
+Operations note 26 (27 Dec 23:55Z; before any report of this storm was read): LABEL_WORDS1, report labels only. In proto/storm_archive.py (lab_massdot,
+lab_scf) and massdot_check.classify: (1) the not-flood word 'ice' had no word start, so police, service, office, notice and advice counted as ice
+and real flood reports were dropped; now ice, icing and frozen match as whole words only. (2) A report whose only flood word is 'impassable'
+and that names a tree, limb, branch, wire, pole or power line is not a flood report; with a real water word as well it stays a flood report and
+is tagged wind+water. This changes which reports count as flood labels, not any frozen list. Labels are counted under the old and the new
+rule side by side when the reports are read. Checked: the example sentences come out right (selftest); none of the 3 saved MassDOT flood rows
+since October changes. Not checked here: the autopilot's count over the 1,139 saved SeeClickFix issues (19 come back), because that file set
+includes protocol-locked storm windows that this thread does not open.

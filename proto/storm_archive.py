@@ -557,7 +557,20 @@ ROAD_RE = re.compile(r"\b((?:(?:north|south|east|west|old|upper|lower|new)\s+)?(
                      r"(?:us|state)\s+(?:route|highway)\s*\d{1,3})", re.I)
 FLOOD_RE = re.compile(r'flood|washout|washed out|wash out|ponding|standing water|high water|water (on|in|across|over|covering) (the )?(road|street|roadway|lanes?)|'
                       r'impassable|sinkhole|culvert|storm ?drain|catch ?basin|stormwater|road closed due to water|submerged', re.I)
-NOT_FLOOD = re.compile(r'water main|hydrant|sewer odor|ice\b|icing|frozen', re.I)
+NOT_FLOOD = re.compile(r'water main|hydrant|sewer odor|\bice\b|\bicing\b|\bfrozen\b', re.I)
+# LABEL_WORDS1 (28 Dec 2026, before any 28 Dec report was read; 24 Dec and 28 Dec PREREG op notes): 'ice\b' had no word start, so police,
+# service, office, notice and advice counted as ice and dropped real flood reports. And 'impassable' alone made a flood label of a road blocked
+# by a fallen tree or wires: when 'impassable' is the only flood word and the text names a tree, limb, wire or pole it is not flood; with a real
+# water word as well it stays flood and is tagged wind+water. Changes labels, not lists.
+WIND_RE = re.compile(r'\btrees?\b|\blimbs?\b|\bbranch(es)?\b|\bwires?\b|\bpoles?\b|power lines?', re.I)
+
+
+def flood_label(txt):
+    """None (not a flood report), 'flood', or 'wind+water' (a flood word besides 'impassable' and a fallen tree / wire)."""
+    if not FLOOD_RE.search(txt) or NOT_FLOOD.search(txt): return None
+    if not WIND_RE.search(txt): return 'flood'
+    water = FLOOD_RE.search(re.sub(r'impassable', ' ', txt, flags=re.I))
+    return 'wind+water' if water else None
 
 
 def ltype(t):
@@ -677,7 +690,8 @@ def lab_massdot(S, w0, w1):
             try: e = json.loads(line)
             except Exception: continue
             n += 1; txt = ' '.join(str(e.get(k, '')) for k in ('EventType', 'EventSubType', 'LocationDescription', 'LaneBlockageDescription', 'EventDescription', 'Description', 'Cause'))
-            if not FLOOD_RE.search(txt) or NOT_FLOOD.search(txt): continue
+            fl = flood_label(txt)
+            if not fl: continue
             try:
                 t = utc(local_naive(e.get('EventCreatedDate') or e.get('EventStartDate'))); lon, lat = float(e['PrimaryLongitude']), float(e['PrimaryLatitude'])
             except Exception: continue
@@ -687,7 +701,7 @@ def lab_massdot(S, w0, w1):
             seen.add(e.get('EventId'))
             out.append(dict(name=f"{e.get('RoadwayName', '')}: {e.get('EventSubType') or e.get('EventType')}", road=e.get('RoadwayName', ''), town=tw, type=ltype(txt),
                             time_local=local(t).strftime('%Y-%m-%dT%H:%M'), time_quality='exact', lon=round(lon, 5), lat=round(lat, 5), coord_quality='exact',
-                            source_url=f"massdot_events/{m}.jsonl#EventId={e.get('EventId')}", quote=(e.get('LocationDescription', '') + ' | ' + e.get('LaneBlockageDescription', ''))[:300],
+                            source_url=f"massdot_events/{m}.jsonl#EventId={e.get('EventId')}", quote=(('[wind+water] ' if fl == 'wind+water' else '') + e.get('LocationDescription', '') + ' | ' + e.get('LaneBlockageDescription', ''))[:300],
                             source='MassDOT', quality='high'))
     return out, dict(ok=True, events_scanned=n, kept=len(out))
 
@@ -715,7 +729,8 @@ def lab_scf(S, w0, w1):
                 if i.get('id') in seen: continue
                 seen.add(i.get('id')); rt = (i.get('request_type') or {}).get('title') or ''
                 txt = f"{rt} {i.get('summary') or ''} {i.get('description') or ''}"
-                if not FLOOD_RE.search(txt) or NOT_FLOOD.search(txt): continue
+                fl = flood_label(txt)
+                if not fl: continue
                 try: lon, lat = float(i['lng']), float(i['lat'])
                 except Exception: continue
                 tw = town_of(lon, lat)
@@ -723,7 +738,7 @@ def lab_scf(S, w0, w1):
                 t = utc(i.get('created_at')); addr = i.get('address') or ''; road = (ROAD_RE.search(addr).group(1).title() if ROAD_RE.search(addr) else '')
                 out.append(dict(name=f"{road or addr[:40]}: {(i.get('summary') or rt)[:60]}", road=road, town=tw, type=ltype(txt), time_local=local(t).strftime('%Y-%m-%dT%H:%M'),
                                 time_quality='report', lon=round(lon, 5), lat=round(lat, 5), coord_quality='approx', source_url=i.get('html_url') or '',
-                                quote=re.sub(r'\s+', ' ', (i.get('description') or i.get('summary') or ''))[:300], source='SeeClickFix', quality='low'))
+                                quote=(('[wind+water] ' if fl == 'wind+water' else '') + re.sub(r'\s+', ' ', (i.get('description') or i.get('summary') or '')))[:300], source='SeeClickFix', quality='low'))
             pg = (J.get('metadata') or {}).get('pagination') or {}
             if not pg.get('next_page') or not I: break
             page += 1; time.sleep(0.6)
@@ -947,6 +962,10 @@ def cmd_index(a):
 
 # ------------------------------------------------------------------ selftest (offline)
 def selftest():
+    for t, want in (('State Police on scene, road flooded', 'flood'), ('Route 9 Service Road flooded', 'flood'), ('Road impassable due to downed tree and wires', None),
+                    ('Tree down, flooding on Main St', 'wind+water'), ('Evergreen Rd impassable, over 6 inches of water, called service', 'flood'),
+                    ('Road impassable, icing', None), ('Hydrant leaking, water on the road', None), ('Main St impassable', 'flood')):
+        assert flood_label(t) == want, (t, flood_label(t), want)
     import tempfile
     root = tempfile.mkdtemp()
     G = dict(issued='2023-09-11T12:00Z', trigger=True, forced=False, towns_over=['Leominster'], district=dict(max6h_window=['2023-09-11T18:00Z', '2023-09-12T00:00Z']),
