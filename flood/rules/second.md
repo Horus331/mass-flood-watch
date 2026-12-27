@@ -133,3 +133,8 @@ The same 25 runs, now counting only what leaves within 150 m of the gauge (check
 | River did not rise, model did | 1 of 14 | 0 of 14 | |
 So the 73 % was the rain on the rim, as the other check said. The real dams let the water go two to four days later and the river below does rise; a dam that nearly shuts keeps it for good. No third try. The base of the second version stays experiments/edges.yaml; second_corps and more_b run with it.
 Seen here, for the list of faults: (1) without the dam piece the Ware at Barre Falls still leaves its pool by the saddle beside the dam: 99 % of the water of that basin goes out elsewhere, so the river is in the wrong valley for some kilometres below; (2) on these larger basins 15 to 28 % of the water leaves over the rim away from the gauge, against 5 % on the small ones; part of the reason why these rivers read low. Both are to be looked at with gauges_again, not on roads.
+
+## The base on the mended land, read 27 Dec 05:58Z
+Building storms, all three lists of rules as before: new model 36.2 / 33.3 / 25.5, exactly as before the paving map was mended (both storms' reports lie west of the fault); both models together 39.0 / 38.3 / 27.2; old model 31.2 / 32.6 / 26.2. Within the rule, so experiments/edges.yaml on the mended land is the second version's model. 52,470 roads have water in the three storms (54 more than before, the last strip in Sturbridge). Against the run before, 2 % of the roads change by more than 5 m in the design storm.
+The basin wholly in Rhode Island (010900030203) has no ground and is expected missing, as before.
+The 39 open storms are run now with it (second_open, 41 jobs), for the one look on the 90 spots by "How the second version is judged".

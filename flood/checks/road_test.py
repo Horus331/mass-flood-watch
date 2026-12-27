@@ -6,7 +6,7 @@ from flood import core, places, score as F
 from flood.checks.flow_score import load
 
 KINDS = {'all roads': {}, 'similar traffic': dict(groups=F.traffic_groups()), 'by length': dict(length=F.lengths())}
-FAIR = ('similar traffic', 'by length'); NO_LIDAR = ('011000010101', '011000010102'); LONGER = ('ev20150531', 'ev20240625', 'ev20250314')
+FAIR = ('similar traffic', 'by length'); NO_LIDAR = ('011000010101', '011000010102', '010900030203'); LONGER = ('ev20150531', 'ev20240625', 'ev20250314')
 
 
 def cars(M):
