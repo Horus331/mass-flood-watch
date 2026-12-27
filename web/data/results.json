@@ -1,5 +1,5 @@
 {
-"made": "2026-12-26T14:45Z",
+"made": "2026-12-27T07:09Z",
 "sites": 90,
 "storms": 39,
 "models": [
@@ -79,6 +79,68 @@
 "beats": 52,
 "low": 43,
 "high": 60
+}
+]
+},
+"seen": {
+"places": 125,
+"storms": 51,
+"old_places": 99,
+"rows": [
+{
+"name": "New model",
+"note": "the water of each storm itself",
+"new": 1,
+"beats": 66,
+"low": 59,
+"high": 73
+},
+{
+"name": "New model, one fixed storm",
+"note": "the same 10-year storm every time",
+"beats": 68,
+"low": 61,
+"high": 75
+},
+{
+"name": "Old model, one fixed storm",
+"note": "the same 10-year storm every time, on the places it covers",
+"beats": 68,
+"low": 61,
+"high": 75
+},
+{
+"name": "Simple flood map",
+"note": "low ground, knows nothing about rain",
+"beats": 55,
+"low": 46,
+"high": 63
+}
+],
+"top": [
+{
+"name": "Length and traffic, with water",
+"headline": 47,
+"fair": 45,
+"length": 30
+},
+{
+"name": "Length and traffic only",
+"headline": 36,
+"fair": 19,
+"length": 9
+},
+{
+"name": "Length times cars",
+"headline": 53,
+"fair": 28,
+"length": 8
+},
+{
+"name": "Busiest roads",
+"headline": 31,
+"fair": 7,
+"length": 8
 }
 ]
 }
