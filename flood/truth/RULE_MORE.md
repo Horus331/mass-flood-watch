@@ -22,6 +22,10 @@ The same place in several reports of one storm is one place. A place outside the
 - a longer road with no point, a landmark, or two readers who differ: out, listed.
 Mark for the reading: the two agree on yes / not yes for at least 90 % of the places both list.
 
+Added 27 Dec 00:25Z, after the reading and before any run on these storms, because it uses more of the reports:
+- road: both say yes and name the same road and town, but it is longer than 1.0 km or the spot is a landmark. All pieces of that road in that town are the place. This kind is used ONLY where each place is set against stand-ins of the same number of pieces, length and traffic (as in RULE_STATE.md), never in a "found among the top 3 %" score, which a long road would win by its length.
+- A stretch from A to B is one place with the pieces at both ends.
+
 ## How it will be used
 - One look, with everything written before it: the ranking, its weights (fitted on the two building storms only) and the lists without water. The rules of the look go into rules/second.md before the runs are read.
 - The roads that are ranked in a storm: every road of the basins that hold a place of that storm, plus the basins that drain into them within the district.
