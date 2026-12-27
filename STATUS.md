@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-27T20:47:33Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-27T21:17:39Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2213,8 +2213,12 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | kofn_2026122712 | site_readout | completed | 2861649 | 1 / 0 | 2026-12-27T14:12:47Z | 2026-12-27T15:43:06Z |  |
 | fcd3_spreadoff_2026122712 | forecast_d3 | completed | 2863549 | 1 / 0 | 2026-12-27T19:17:18Z | 2026-12-27T20:17:22Z |  |
 | fcd3_spreadoff_2026122712_post0 | forecast_d3 | completed | 2863550 | 1 / 0 | 2026-12-27T19:17:18Z | 2026-12-27T20:47:33Z |  |
-| fcd3_forecast_d3_2026122718 | forecast_d3 | running | 2863907 | 0 / 0 | 2026-12-27T20:17:22Z |  |  |
-| fcd3_forecast_d3_2026122718_post0 | forecast_d3 | pending | 2863908 | 0 / 0 | 2026-12-27T20:17:22Z |  |  |
-| fcd3_forecast_d3_2026122718_post | forecast_d3 | pending | 2863909 | 0 / 0 | 2026-12-27T20:17:22Z |  |  |
+| fcd3_forecast_d3_2026122718 | forecast_d3 | running | 2863907 | 3 / 0 | 2026-12-27T20:17:22Z |  |  |
+| fcd3_forecast_d3_2026122718_post0 | forecast_d3 | running | 2863908 | 0 / 0 | 2026-12-27T20:17:22Z |  |  |
+| fcd3_forecast_d3_2026122718_post | forecast_d3 | running | 2863909 | 0 / 0 | 2026-12-27T20:17:22Z |  |  |
 | top3pct_2026122718 | site_readout | pending | 2863910 | 0 / 0 | 2026-12-27T20:17:22Z |  |  |
 | kofn_2026122718 | site_readout | pending | 2863911 | 0 / 0 | 2026-12-27T20:17:22Z |  |  |
+| fcd3_spreadoff_2026122718 | forecast_d3 | submitted | 2864237 |  /  | 2026-12-27T21:17:39Z |  |  |
+| fcd3_spreadoff_2026122718_post0 | forecast_d3 | submitted | 2864238 |  /  | 2026-12-27T21:17:39Z |  |  |
+| top3pct_spreadoff_2026122712 | site_readout | submitted | 2864239 |  /  | 2026-12-27T21:17:39Z |  |  |
+| top3pct_spreadoff_2026122718 | site_readout | submitted | 2864240 |  /  | 2026-12-27T21:17:39Z |  |  |
