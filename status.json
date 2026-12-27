@@ -80543,8 +80543,100 @@
     "elapsed": "00:00:11"
    },
    "finished": "2026-12-26T21:37:44Z"
+  },
+  "fcd3_forecast_d3_2026122700": {
+   "status": "submitted",
+   "slurm_id": "2857429",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-27T00Z",
+    "MEMBERS": "2026-12-27T00Z,2026-12-26T18Z,2026-12-26T12Z,2026-12-26T06Z,2026-12-26T23Z,2026-12-26T22Z,2026-12-26T21Z,2026-12-26T20Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-27T02:09:48Z",
+    "FORCE": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-7",
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00"
+   },
+   "after": [],
+   "at": "2026-12-27T02:09:48Z",
+   "error": null
+  },
+  "fcd3_forecast_d3_2026122700_post0": {
+   "status": "submitted",
+   "slurm_id": "2857430",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-27T00Z",
+    "MEMBERS": "2026-12-27T00Z,2026-12-26T18Z,2026-12-26T12Z,2026-12-26T06Z,2026-12-26T23Z,2026-12-26T22Z,2026-12-26T21Z,2026-12-26T20Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-27T02:09:48Z",
+    "FORCE": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "array": "0",
+    "partition": "short",
+    "mem": "112G",
+    "time": "02:30:00"
+   },
+   "after": [
+    "fcd3_forecast_d3_2026122700@0"
+   ],
+   "at": "2026-12-27T02:09:48Z",
+   "error": null
+  },
+  "fcd3_forecast_d3_2026122700_post": {
+   "status": "submitted",
+   "slurm_id": "2857431",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-27T00Z",
+    "MEMBERS": "2026-12-27T00Z,2026-12-26T18Z,2026-12-26T12Z,2026-12-26T06Z,2026-12-26T23Z,2026-12-26T22Z,2026-12-26T21Z,2026-12-26T20Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-27T02:09:48Z",
+    "FORCE": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "array": "1-7",
+    "partition": "short",
+    "mem": "112G",
+    "time": "02:30:00"
+   },
+   "after": [
+    "fcd3_forecast_d3_2026122700"
+   ],
+   "at": "2026-12-27T02:09:48Z",
+   "error": null
+  },
+  "top3pct_2026122700": {
+   "status": "submitted",
+   "slurm_id": "2857432",
+   "kind": "site_readout",
+   "env": {
+    "NAMES": "top3pct_2026122700",
+    "SCRIPT": "top3pct_dec2026"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [
+    "fcd3_forecast_d3_2026122700_post0"
+   ],
+   "at": "2026-12-27T02:09:48Z",
+   "error": null
   }
  },
- "updated": "2026-12-26T22:38:07Z",
+ "updated": "2026-12-27T02:09:48Z",
  "paused": false
 }
