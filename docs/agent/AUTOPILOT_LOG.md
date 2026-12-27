@@ -677,3 +677,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 11:56Z 27 Dec: 12:00Z hand-off logged. Public 06Z run 37 of 45 jobs done, 8 running. rebuild-flow has 12 machines running (above the 4 asked); 12Z gate about 14Z; nothing cancelled. 28 Dec Op note 14 names the rebuild frozen list (a581a739f, order.csv). INLET1 backlogged.
 - 11:57Z 27 Dec: COVER_TEXT1 built and checked on a branch (not live).
 - 12:55Z 27 Dec: 12:50Z hand-off logged. Public 06Z landed 12:33Z: 9 likely / 44 possible, 2 of 8 members reach the storm (COVER_TEXT1 line correctly not shown); 28 Dec Op note 15. NONROAD1 list built (672 paths, check (a) passes, (b) pending).
+- 13:26Z 27 Dec: coordinator note (weekly review): LEARN1 handed to the rebuild (docs/proto/rank/LEARN1_HANDOVER.md); BACKLOG queue top refreshed (old lines marked finished/parked, none deleted); PLAN_3WEEKS revision line.

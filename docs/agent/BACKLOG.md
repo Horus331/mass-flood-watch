@@ -5,14 +5,23 @@
 Work the top of the list. An item moves into "in progress" only when one of the three finishes or is blocked. Missing data stays on
 the list so it is never forgotten. Updated by the thread at least daily, with AUTOPILOT_LOG.md.
 
-In progress (3):
-1. 24 Dec forward test: run it as pre-registered (shadow runs ahead of other Turing work from 22 Dec 12Z), then score.
-2. Is the model short of water? Evidence so far: small streams barely rise at gauges (DEPTH1, inflow ruled out there; that inflow test is to rerun with EDGE1, it put water at river exits in 7 storms); HWM2010's
+Refreshed 27 Dec 13:26Z (weekly review; nothing deleted, the 20 Dec lines below are kept and marked):
+In progress (3), this thread:
+1. 28 Dec storm: live forecast cycles, freeze files, operations notes before rain; then scoring from storm end + 5 days.
+2. 24 Dec forward test: scoring from label read 1 (31 Dec 03Z) under the frozen rules and Op notes 79-82.
+3. Live site fixes waiting for Mo's yes or an attended turn: EAST_BOX1 (east towns), NEVER4 fallback, COVER_TEXT1, NONROAD1 display.
+Handed over 27 Dec: LEARN1 (learned ranking) goes to the rebuild task, one ranking and one sealed look (docs/proto/rank/LEARN1_HANDOVER.md).
+This thread does not open or score the 23 held-out storms.
+
+Old list of 20 Dec (kept for the record):
+In progress (3) [20 Dec]:
+1. [FINISHED as a run; scoring is item 2 above] 24 Dec forward test: run it as pre-registered (shadow runs ahead of other Turing work from 22 Dec 12Z), then score.
+2. [PARKED 25 Dec: physics tweaks stopped when the plan moved to a learned ranking; VOL1 not adopted 22 Dec] Is the model short of water? Evidence so far: small streams barely rise at gauges (DEPTH1, inflow ruled out there; that inflow test is to rerun with EDGE1, it put water at river exits in 7 storms); HWM2010's
    1.2 m low bias came from runs with no river inflow, so it is not yet evidence (inflow arm, PREREG_HWM2010 amendment 1). Next:
    the HWM2010 inflow arm (running), VOL1 (rain volume vs routing), HAND v2. Only then re-tune soak-in with the other settings (CAL1).
    SGC2 step 0 (21 Dec): channel drawing is not the main cause (check 2 failed: Otter, Quinebaug and Quinsigamond stay dry with a
    full-width channel), so SGC2 stops (docs/proto/depth/SGC2_STEP0.md). The Sep 2023 case study (below) is the test bed for VOL1.
-3. Design-storm road list (10- and 100-year): drop trails and unnamed non-roads; hold Ash Street Clinton until the
+3. [FINISHED in part: 10- and 100-year lists built; trails and paths now NONROAD1; Ash Street hold stands] Design-storm road list (10- and 100-year): drop trails and unnamed non-roads; hold Ash Street Clinton until the
    Wachusett dike check (DEM_CREST1) says whether its water is a reservoir leak in the 20 m terrain.
 
 Note (21 Dec): the DCIA "no" (docs/proto/urban/DCIA.md) and the ROADMAP section 4 line on loss variants were tested with the 2 mm/h
