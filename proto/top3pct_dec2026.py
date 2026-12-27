@@ -3,6 +3,7 @@ frozen whole-District run, ranked by peak depth from the rain-onset frame on min
 no-onset rule of CHANGE_2026-12-13). Reads only; run on Turing where the run output sits.
 
     python proto/top3pct_dec2026.py turing top3pct_2026121306      # $LF_WORK/fcd3_forecast_d3_2026121306/m0/proto -> results/<name>/top3pct.json
+    python proto/top3pct_dec2026.py turing top3pct_spreadoff_2026122712   # shadow run fcd3_spreadoff_2026122712 (SPREAD_ARM1)
 """
 import glob, json, math, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -34,11 +35,19 @@ def rank(pdir, share=SHARE):
                 listed_share=n / N if N else None, min_listed_score_cm=rows[n - 1]['score_cm'] if n else None, top=rows[:n])
 
 
+def run_for(name):
+    """top3pct_<cycle> -> the live District run fcd3_forecast_d3_<cycle> (as before); top3pct_<prefix>_<cycle> -> the shadow run
+    fcd3_<prefix>_<cycle> (27 Dec, SPREAD_ARM1 check iii: e.g. top3pct_spreadoff_2026122712 -> fcd3_spreadoff_2026122712)."""
+    parts = name.split('_'); cyc = parts[-1]
+    pfx = '_'.join(parts[1:-1]) if len(parts) > 2 and parts[0] == 'top3pct' else 'forecast_d3'
+    return f'fcd3_{pfx}_{cyc}'
+
+
 def turing(names):
     W = os.environ.get('LF_WORK') or os.path.expanduser('~/scratch/lisflood')
     sha = subprocess.run(['git', 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
     for name in names:
-        cyc = name.split('_')[-1]; run = f'fcd3_forecast_d3_{cyc}'
+        run = run_for(name); cyc = name.split('_')[-1]
         pdirs = sorted(glob.glob(os.path.join(W, run, 'm0', 'proto')))
         if not pdirs: print(name, 'no m0 output under', os.path.join(W, run)); continue
         out = dict(run=run, member='m0', pdir=pdirs[0], commit=sha, share=SHARE, prereg='docs/proto/prospective/dec2026/PREREG.md item 6',
@@ -49,4 +58,9 @@ def turing(names):
 
 
 if __name__ == '__main__':
+    if sys.argv[1] == 'selftest':
+        assert run_for('top3pct_2026122712') == 'fcd3_forecast_d3_2026122712'
+        assert run_for('top3pct_spreadoff_2026122712') == 'fcd3_spreadoff_2026122712'
+        assert run_for('top3pct_wet_raw_2026122718') == 'fcd3_wet_raw_2026122718'
+        print('top3pct selftest ok')
     if sys.argv[1] == 'turing': turing(sys.argv[2:])
