@@ -23,3 +23,4 @@ for f in sorted((D / 'storms').glob('*.npz')):
     out[f.stem] = dict(day=day, flow=q); print(f.stem, day, len(q), 'gauges, middle', round(float(np.median(list(q.values()))), 4) if q else None)
 (D / 'usgs_days.json').write_text(json.dumps(out, indent=0))
 
+# 27 Dec: also for the forecast storm
