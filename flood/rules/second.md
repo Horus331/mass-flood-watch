@@ -169,3 +169,11 @@ First reading of look 2, 06:39Z, thrown away as wrong and not used: the old run'
 99 places the old run covers, each model in its own 10-year storm: new 0.672 (0.587 to 0.747), old 0.683 (0.606 to 0.753), both together 0.673. New minus old -0.011 (-0.069 to 0.048 by spot, -0.063 to 0.039 by storm). As maps of where water gathers on roads the two are equally good, and putting them together adds nothing here.
 So on this key the rebuild has not made the map of roads better. What it has over the old one so far is water at the right height (0.81 m against 1.49 m on the marks of 2010) and rivers, not a better list.
 What both show is the same thing: where, not when. The next question for the second version is therefore WHEN: does the water of a storm tell in which storm a known spot floods, better than the rain at that spot does?
+
+## WHEN: does the water of a storm tell in which storm a known spot floods? Rule written 27 Dec 06:50Z, before any of it is read
+Places: the new key (truth/more.json), all kinds, as on look 1. Comparison: the same place in every other storm that was run over the same basins with the second version (more_a, more_b, second_open, the two building storms) and in which neither key reports that place. A place with fewer than 5 such storms stays out. Number of a place in a storm: metres under water, the largest of its pieces, as before.
+Measure: the share of the other storms in which the place had less water than in its own storm, ties half (0.50 = no idea).
+The bar is not 0.50, because every storm with much rain beats one with little. The bar is the rain itself at that place, three plain numbers from the same rain grid: the most in one hour, the most in three hours, the total. Whichever of the three has the highest mean is the bar.
+WATER KNOWS WHEN if water minus that rain has its range (95 %, places drawn by spot, and by storm) above 0. RAIN IS BETTER if below 0. Else NOT SETTLED, and then the plain rain is the simpler answer for "when".
+Beside it: model water per rain group, and both ranks averaged (water and the best rain). Counted as look 3 on the new key. No setting of the model is chosen from it.
+The storms compared are nearly all storms in which something flooded somewhere in the district, so this is harder than telling a flood day from an ordinary one. That easier question is for later.
