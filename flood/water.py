@@ -33,15 +33,17 @@ def level(v, s, n):
     need = v * n; c = np.cumsum(np.asarray(s[:n], float)); e = (need + c) / np.arange(1, n + 1); i = int(np.argmax(np.append(e[:-1] <= s[1:n], True))); return e[i], (i + 1) / n
 
 
-def _engine():
-    """water.c as a library, compiled once for this machine."""
-    global _LIB
-    if '_LIB' not in globals():
-        src = Path(__file__).with_suffix('.c'); cpu = Path('/proc/cpuinfo').read_text().split('flags')[1][:4000] if Path('/proc/cpuinfo').exists() else ''; d = Path(os.environ.get('FLOOD_WORK', Path(__file__).resolve().parents[1] / 'work')); so = d / f'water_{hashlib.sha256(src.read_bytes() + cpu.split(chr(10))[0].encode()).hexdigest()[:12]}.so'
+def _engine(name='water'):
+    """water.c or plain.c as a library, compiled once for this machine."""
+    if name not in _LIB:
+        src = Path(__file__).with_name(name + '.c'); cpu = Path('/proc/cpuinfo').read_text().split('flags')[1][:4000] if Path('/proc/cpuinfo').exists() else ''; d = Path(os.environ.get('FLOOD_WORK', Path(__file__).resolve().parents[1] / 'work')); so = d / f'{name}_{hashlib.md5(src.read_bytes() + cpu.encode()).hexdigest()[:10]}.so'
         if not so.exists():
-            d.mkdir(parents=True, exist_ok=True); t = so.with_suffix(f'.{os.getpid()}'); subprocess.run(['gcc', '-O3', '-march=native', '-ffast-math', '-fopenmp', '-shared', '-fPIC', '-o', str(t), str(src), '-lm'], check=True); os.replace(t, so)
-        _LIB = ctypes.CDLL(str(so)); _LIB.run.restype = ctypes.c_long
-    return _LIB
+            d.mkdir(parents=True, exist_ok=True); t = so.with_suffix(f'.{os.getpid()}'); subprocess.run(['gcc', '-O3', '-march=native', '-mprefer-vector-width=512', '-ffast-math', '-fopenmp', '-shared', '-fPIC', '-o', str(t), str(src), '-lm'], check=True); os.replace(t, so)
+        _LIB[name] = ctypes.CDLL(str(so)); getattr(_LIB[name], {'water': 'run'}.get(name, name)).restype = ctypes.c_long
+    return _LIB[name]
+
+
+_LIB = {}
 
 
 def run(grid, rain, hours, *, sink=None, pipes=None, pipe_m3s=None, start=None, cfl=.45, open_edge=True, fast=99., counts=None):
@@ -60,3 +62,13 @@ def run(grid, rain, hours, *, sink=None, pipes=None, pipe_m3s=None, start=None, 
     else: steps = 0
     h = np.minimum(np.maximum(hours - np.arange(len(rain)), 0), 1.); h[-1] += max(hours - len(rain), 0); fell = float((rain * h[:, None, None]).sum(0)[land].sum()) * a / 1e3 + V0 * a
     return dict(top=top, left=V, taken=taken, out_m3s=by_hour / 3600, flow_m3s=flow, carried=carried, gone=gone.value, steps=steps, fell=fell, balance=(fell - V.sum() * a - taken.sum() * a - gone.value) / max(fell, 1e-9))
+
+
+def run_fine(z, res, rain, hours, *, rough=.06, sink=None, start=None, cfl=.45, open_edge=True, fast=99.):
+    """The same water on plain squares of `res` metres, one height z [y, x] each: about ten times quicker than run(), for small windows of 1 m or half a metre (plain.c). rain [hour, y, x] mm/h; an hour may also be one number.
+    -> dict: top (highest level, m, -9999 where dry), depth (deepest water, m), left, taken, steps, balance"""
+    ny, nx = z.shape; land = np.isfinite(z) & (z < 9000); low = float(z[land].min()); h = np.where(land, z - low, 9999).astype('f4'); f = lambda q: np.ascontiguousarray(np.broadcast_to(np.asarray(q, 'f4'), (ny, nx)))
+    zx = np.full((ny, nx), 9999, 'f4'); zy = zx.copy(); zx[:, :-1] = np.maximum(h[:, :-1], h[:, 1:]); zy[:-1] = np.maximum(h[:-1], h[1:]); rain = np.ascontiguousarray(np.stack([f(r) for r in rain])) * land; V = np.array(f(0 if start is None else start)); V0 = V.sum(dtype=float); top = np.full((ny, nx), -9999, 'f4'); taken = np.zeros((ny, nx), 'f4'); gone = ctypes.c_double()
+    A = lambda q: q.ctypes.data_as(ctypes.c_void_p); I, D = ctypes.c_long, ctypes.c_double; rough, sink = f(rough), f(0 if sink is None else sink); rain = np.ascontiguousarray(rain, 'f4')
+    steps = _engine('plain').plain(I(ny), I(nx), *map(A, (h, zx, zy, rough, V, top, taken)), I(len(rain)), A(rain), A(sink), D(hours), D(res), D(cfl), D(fast), I(int(open_edge)), ctypes.byref(gone))
+    w = np.minimum(np.maximum(hours - np.arange(len(rain)), 0), 1.); fell = float((rain * w[:, None, None]).sum(dtype=float)) + 1e3 * V0; return dict(top=np.where(top > -9000, top + low, -9999), depth=np.where(top > -9000, top - h, 0), left=V, taken=taken, steps=steps, balance=(fell / 1e3 - V.sum(dtype=float) - taken.sum(dtype=float) - gone.value / res ** 2) / max(fell / 1e3, 1e-9))
