@@ -128,3 +128,16 @@ Operations note 12 (27 Dec 08:50Z; before any rain; descriptive, no list or rule
   compared only over the same valid hours. Where the heaviest hour falls is not stable between cycles (top 3 % of the 1 km grid by heaviest hour:
   6 % shared between 00Z and 06Z over the same hours; by storm total 52 %), so a road flagged in one cycle only is weak evidence.
 - The 06Z public run's gate finished 07:59Z and its first flood job started 08:01Z (SLOTS1 eased: the rebuild is on 4 machines since 08:44Z).
+
+Operations note 13 (27 Dec 09:52Z; before any rain; two control lists added, no existing list or rule changed) (MAP10_28):
+- Why: the District top 3 % is mostly the same map whatever the storm (autopilot 10:00Z: 27 Dec 06Z shares 1,068 of 1,353 with the 24 Dec
+  06Z issue list and 1,022 with this storm's own 00Z cycle; chance about 41). So the storm run is judged against fixed lists too.
+- List (e): the top 1,353 roads of docs/proto/design/roads_10yr.csv (version on main since 20 Dec, commit ee22933f4) by peak_depth_m, inside the
+  45,099-road District roster, ties broken by lowest segment id (7 roads tie at the cut, 0.216 m): controls/list_e_map10_top3.csv.
+  List (f): the 24 Dec 06Z issue top 3 % list reused unchanged (freeze/2026122406/top3pct.csv of the 24 Dec archive, sha256 f04aa62e749128f4):
+  controls/list_f_dec24_06z_top3.csv. Both 1,353 unique roads in the roster; (e) and (f) share 1,127. The 10-year map has no eastern tiles,
+  like the District run box.
+- Both are scored on the same located reports and the same computed roads as the ranking run: all roads, similar traffic, by length, red-line
+  rate and share of roads flagged. The ranking run's hits are also split into roads shared with (e) and roads only the storm run lists.
+- Reading, fixed now: descriptive for one storm. The storm run adds value over a fixed map only if its hits minus list (e)'s hits have a range
+  above 0, pooled over fresh storms. Fewer than 5 located reports: counts only.
