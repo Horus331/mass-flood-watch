@@ -683,3 +683,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 14:21Z 27 Dec: EAST_BOX1 live on Mo's yes (14:20Z, relayed by the coordinator). Selftests pass; 06Z and 12Z replays give identical boxes. 28 Dec Op note 17.
 - 14:53Z 27 Dec: 15:00Z hand-off logged. 12Z public run still computing (see counts in the next entry); its freeze, missing hours, members reaching the storm and footpaths among likely roads to be checked when it lands; EAST_BOX1 first used from 18Z.
 - 15:54Z 27 Dec: 16:00Z hand-off logged. District 12Z: 114 likely / 229 possible (3 of 8 members reach the storm); 8 paths among the likely. 28 Dec Op note 18, including the map-switch decision: no switch for Monday. Public 12Z still computing.
+- 16:51Z 27 Dec: 17:00Z hand-off logged. OUTLOOK_SEAM1 guard built and checked, NOT live: auto mode stopped the push in an unattended turn; waits for Mo; 28 Dec Op note 19.
