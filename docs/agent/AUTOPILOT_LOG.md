@@ -686,3 +686,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 16:51Z 27 Dec: 17:00Z hand-off logged. OUTLOOK_SEAM1 guard built and checked, NOT live: auto mode stopped the push in an unattended turn; waits for Mo; 28 Dec Op note 19.
 - 17:51Z 27 Dec: 18:00Z hand-off logged. 12Z public run 42 of 45 jobs done. 28 Dec Op note 20 (NBM 17Z; expected landing times; 28 Dec 06Z probably the last public map before the heaviest block). OUTLOOK_QUEUE1 backlogged. OUTLOOK_SEAM1 fix still waits for Mo.
 - 18:56Z 27 Dec: 19:00Z hand-off logged. Public 12Z: 21 likely / 45 possible. 28 Dec Op note 21. SPREAD_ARM1 spreading-off member queued for 12Z. WINTER_SPREAD1 backlogged.
+- 19:53Z 27 Dec: 20:00Z hand-off logged. 28 Dec Op note 22 (HRRR 18Z 93.5 mm; reading note on spreading vs wet ground). WET_RAW1 backlogged, not run for Monday (slurm frozen mid-test). 18Z public run not started yet.

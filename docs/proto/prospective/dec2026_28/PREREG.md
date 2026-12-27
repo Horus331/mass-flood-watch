@@ -218,3 +218,14 @@ Operations note 21 (27 Dec 18:56Z; before any rain; descriptive):
 - SPREAD_ARM1: a spreading-off District member (raw HRRR rain, PUBLISH=0, own prefix) was queued for the 27 Dec 12Z cycle at 18:56Z, and goes on
   each later cycle as it lands, so a no-spreading list exists before radar first shows 2 mm, whichever cycle rule 1 picks. Its checks (i)-(iii)
   stay as written. Nothing live changes before or during this storm.
+
+Operations note 22 (27 Dec 19:53Z; before any rain; descriptive):
+- HRRR 18Z (autopilot read, complete to f48): raw mean over District road cells to 29 Dec 12Z 93.5 mm (12Z: 88.7), highest cell 129 mm on the
+  Hubbardston/Templeton side; heaviest hours 28 Dec 21Z to 29 Dec 00Z, about 8-10 mm/h mean; pattern correlation with 12Z 0.80. NBM stays near
+  50 mm for Monday (outlook 19:10Z: mean 50.3, Natick 60.6). Flood Watch to 29 Dec 12Z; the High Wind Watch became a Wind Advisory. No snow on
+  the ground, so no melt.
+- More members reach the storm at 18Z than at 12Z, so the likely count can rise from that alone.
+- Reading note for SPREAD_ARM1: the ground reads wet (AMC III by 5-day rain), and the model starts every run at a normal AMC II. The autopilot's
+  rough estimate of rain excess at 12Z: spreading on / AMC II (live) 33 mm, spreading off / AMC II (the arm) 17 mm, off / AMC III 31 mm,
+  on / AMC III 53 mm. So the spreading-off arm alone may look too dry on Monday for a reason that says nothing against raw rain. An AMC III arm
+  (WET_RAW1) needs a change to forecast_d3.slurm, which stays untouched during this test; it is not run for Monday.
