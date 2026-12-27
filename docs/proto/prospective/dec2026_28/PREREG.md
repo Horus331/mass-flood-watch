@@ -192,3 +192,7 @@ Operations note 18 (27 Dec 15:54Z; before any rain; descriptive, no list or rule
 - Map switch for Monday (decision due 27 Dec 18Z): no switch. The one-box District map cannot pass its pre-registered checks before Monday
   (SWITCH_D3 result, 26 Dec), and the points above (members reaching the storm, paths, unequal run length) stand; the public boxes stay the
   forecast and the District run stays the shadow.
+
+Operations note 19 (27 Dec 16:51Z; before any rain; descriptive): NBM 27 Dec 13Z read directly at the 73 town label points (autopilot): about 51 mm
+to 29 Dec 06Z (07Z run 56.5), then about 5 mm to 12Z; 18Z-00Z about 32 mm, the evening part 9.3 mm (13.9 before). HRRR 12Z about 82 mm to
+29 Dec 06Z. The outlook page's 84.5 mm Monday mean / 98 mm town figure (12:37Z) was a display fault (OUTLOOK_SEAM1) and is not a forecast.
