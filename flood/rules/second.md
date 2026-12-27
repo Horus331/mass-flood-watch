@@ -186,3 +186,28 @@ The same table is printed for the key that the learned ranking uses (34 storms, 
 Seen on the building storms in the rehearsal: the storm's own water beats the fixed 10-year map there by 15, 14 and 11 points (36.2 / 33.3 / 25.5 against 21.3 / 19.1 / 14.2). Both storms were very local, and they built the model. On the 51 official storms, where most places come from long wide rain, the storm added nothing.
 Added before the look: two more lists that do not decide, FACTS and FACTS + NEW with weights from the 53 official points and short streets of truth/more.json instead of the two building storms. From here on that key has also been used to fit weights, so a list with those weights may not be judged on it.
 Weights (length, cars, water): from the two building storms 0.93, 0.11, 0.54; from the 51 official storms 0.82, 0.26, 0.59. Two sets with no storm in common, one mostly town and city reports and one only official, give nearly the same ranking. Read on the building storms, the official weights give 36.9 / 31.2 / 21.3 with water and 22.0 / 15.6 / 7.1 without; length times cars gives 22.7 / 10.6 / 5.7. (The water model was built on those storms, the weights were not.)
+
+## Which road facts belong beside the water? Rule written 27 Dec, before any is tried
+The ranking has three weights now: length, cars, water of the storm. Eight more facts are tried, one at a time beside those three:
+1. water of the model in the fixed 10-year storm (place in the list); 2. old model, 10-year storm (place); 3. simple map (place); 4. heaviest hour of the storm at the road (place); 5. the road has a dip that fills (yes or no); 6. the road crosses a mapped brook (yes or no); 7. what its drains carry (log of mm an hour); 8. it is a numbered road (yes or no: more often reported).
+Two sets with no storm in common: the two building storms (141 spots) and the 53 official points and short streets of 51 storms. Weights are fitted on one and read on the other, both ways, so no fact is judged where it was fitted. The 90 open spots, the held-out and the locked storms are not used.
+Measure: gain in log chance per report over the three weights. A fact GOES IN if the gain is above 0 in both directions and the range of all 194 spots together (95 %, spots drawn within their set; the 53 by storm) is above 0. Then all facts that went in are fitted together, and one that no longer helps (same test, left out one at a time) goes out again. The control is a random fact, 200 times: how often does chance pass this rule?
+What comes out is the ranking of the second version ONLY after the look on the 90 spots is read with the three weights, and it is then judged on the 23 held-out storms, not on the 90.
+
+### Read 27 Dec 07:29Z (checks/facts.py)
+| Beside length, cars and the storm's water: gain per report | read on the building storms | read on the official ones | together (range) | |
+|---|---|---|---|---|
+| (water itself, beside length and cars) | +0.370 | +0.453 | +0.393 (0.241 to 0.544) | |
+| What the drains carry | +0.088 | +0.073 | +0.084 (0.029 to 0.141) | GOES IN |
+| Heaviest hour of rain at the road | +0.058 | +0.010 | +0.045 (0.009 to 0.082) | GOES IN |
+| Old model, 10-year storm | +0.015 | 0.000 | +0.011 (-0.015 to 0.037) | out |
+| Simple map | +0.004 | +0.005 | +0.004 (-0.008 to 0.016) | out |
+| Crosses a brook | -0.004 | +0.012 | 0.000 (-0.027 to 0.027) | out |
+| Has a dip | -0.012 | +0.012 | -0.005 (-0.035 to 0.025) | out |
+| Water in the fixed 10-year storm | -0.222 | -0.208 | -0.218 (-0.269 to -0.165) | out |
+| Numbered road | -0.407 | -0.123 | -0.329 (-0.421 to -0.239) | out |
+Both that went in stay when taken together: +0.131 (0.061 to 0.201). Of 60 random facts none passes.
+The weights are the same from either set, with the sign physics asks for: drains -0.41 and -0.40 (weaker drains, more reports), heaviest hour +0.30 and +0.23. They are not chosen, they come out of two sets with no storm in common.
+What this says about the water: fitted on one set and read on the other, both ways, the water adds +0.393 to length and cars. It is the clearest sign so far, with one reserve: the water model was built on the two building storms.
+Limits. (1) In the top 3 % the change is small and mixed: building storms 36.9 / 31.2 / 21.3 to 42.6 / 31.9 / 26.2, official 47.2 / 45.3 / 30.2 to 45.3 / 41.5 / 32.1 (one spot is 1.9 points there). (2) The drains number is nearly the same thing as paved ground: beside the paved share it adds nothing (+0.005). Read it as "paved street with weak drains", not as proof of the pipe data. The paved share alone did not pass the rule. (3) The fixed 10-year storm tells opposite things in the two sets: official places flood where water always gathers, the reports of the two local storms where the rain fell. That is the WHEN question again.
+The ranking of the second version: length, cars, water, drains, heaviest hour (data/rank_weights.json, fitted on both sets). It is judged on the 23 held-out storms, once.
