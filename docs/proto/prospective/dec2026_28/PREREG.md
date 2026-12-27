@@ -149,3 +149,15 @@ Operations note 14 (27 Dec 11:56Z; before any rain; a list named, no list or rul
   by length, red-line rate and share flagged. The autopilot rebuilt its scores from the committed water files (largest difference 0.00005).
 - Expect no verdict from this storm alone: with the same weights, 73 % of the rebuild's 3 % list stays if the fixed 10-year water replaces
   Monday's water, and 69 % with the 24 Dec water, so only about a quarter to a third of its roads can tell the lists apart.
+
+Operations note 15 (27 Dec 12:55Z; before any rain; descriptive, no list or rule changed):
+- Public 27 Dec 06Z cycle (landed 12:33Z): 9 likely, 44 possible, no missing hours, the first likely roads for this storm. 2 of 8 members reach
+  the storm (box mean rain: 06Z 90-112 mm, 00Z 75-87, 18Z 14-19, 12Z 2-5, the four short hourly members 0), so "likely" here means both agree.
+- Public against District: the four boxes cover about 4 % of Worcester, where the District trial has 20 of its 28 likely roads; inside the
+  boxes the two agree (42 of the District's 46 flagged roads there are on the public list), so 9 against 28 is mostly coverage. All 9 public
+  likely roads are on control list (e) (51 of all 53 flagged).
+- NONROAD1: 672 segments of the 52,698-road network (571 km) are bicycle or pedestrian paths by MassDOT's Road Inventory (Route_System B;
+  tools/nonroad.py, docs/proto/curbs/nonroad.json). In this storm's lists: District 06Z top 3 % holds 40, list (e) 48; two public likely roads
+  are footpaths by name (Midstate Trail, Douglas, 3676; Chasm Loop Trail, Sutton, 11183) that the inventory files as local roads. The frozen
+  lists stay as they are; before rain (28 Dec 15Z at the latest) named extra lists may be added: the District top 3 % and list (e) without the
+  path ids, refilled. No located report in the open key (90 sites) or the two building storms (141 sites) lies only on path segments.
