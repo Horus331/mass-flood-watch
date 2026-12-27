@@ -138,3 +138,28 @@ Seen here, for the list of faults: (1) without the dam piece the Ware at Barre F
 Building storms, all three lists of rules as before: new model 36.2 / 33.3 / 25.5, exactly as before the paving map was mended (both storms' reports lie west of the fault); both models together 39.0 / 38.3 / 27.2; old model 31.2 / 32.6 / 26.2. Within the rule, so experiments/edges.yaml on the mended land is the second version's model. 52,470 roads have water in the three storms (54 more than before, the last strip in Sturbridge). Against the run before, 2 % of the roads change by more than 5 m in the design storm.
 The basin wholly in Rhode Island (010900030203) has no ground and is expected missing, as before.
 The 39 open storms are run now with it (second_open, 41 jobs), for the one look on the 90 spots by "How the second version is judged".
+
+## THE LOOK ON THE NEW KEY, 27 Dec 06:35Z (look 1): THE WATER TELLS SOMETHING, AND IT HELPS THE LIST
+| Against stand-ins with the same traffic and length (chance 0.50) | Mean | Range by spot | Range by storm |
+|---|---|---|---|
+| 1. New model, the storm itself (decides): YES | 0.662 | 0.589 to 0.729 | 0.598 to 0.719 |
+| New model, one fixed 10-year storm | 0.683 | 0.611 to 0.749 | 0.620 to 0.739 |
+| Simple map, no rain | 0.545 | 0.464 to 0.629 | 0.496 to 0.593 |
+| Check: length / cars | 0.550 / 0.471 | | |
+| 2. The storm minus the 10-year storm: NO | -0.021 | -0.064 to 0.020 | -0.062 to 0.021 |
+Crossings 0.67 (38), short streets 0.67 (12), long roads and landmarks 0.66 (75). A third of the places beat nine in ten of their stand-ins.
+| 3. Found in the top 3 % (53 points and short streets, 29 storms) | All | Similar traffic | By length |
+|---|---|---|---|
+| FACTS (length and cars) | 35.8 | 18.9 | 9.4 |
+| FACTS + NEW (with water, weights from the two building storms) | 47.2 | 45.3 | 30.2 |
+| New model alone | 45.3 | 41.5 | 37.7 |
+| Busiest roads / length x cars / longest roads | 30.6 / 52.8 / 30.2 | 6.8 / 28.3 / 15.8 | 7.9 / 7.5 / 5.7 |
+| Simple map / random | 17.4 / 11.3 | 7.9 / 13.2 | 15.5 / 9.4 |
+Gain in log chance per report +0.453 (+0.097 to +0.782): YES.
+In plain words: on 51 storms the model had never seen, the water picks out the reported roads among roads with the same traffic and length, two times in three where luck gives one in two, and it more than doubles a list of length and cars on both fair scores. On all roads together, length x cars alone still finds a little more (52.8 against 47.2).
+And: WHICH storm it is adds nothing that can be seen; a fixed map of a 10-year storm does as well. The model knows where water gathers, not yet when. (The roads ranked are only those of the basins that hold a report, so where in the district the rain fell is not tested here.)
+Checked afterwards, same numbers, no new list: every spot counted once 0.628 (0.568 to 0.686); only the 99 places on roads that were not reported in the two building storms 0.615 (0.546 to 0.682), the 26 that were 0.841, so part of the 0.66 is places the model was built around; Worcester 0.813 (41), everywhere else 0.589 (0.516 to 0.659). Gain of the list by spot +0.453 (+0.025 to +0.892). With every spot once the list reads 37 / 36 / 18 against 25 / 15 / 8 for length and cars, and the fixed 10-year storm alone 50 / 34 / 33. The YES stands in each of these, smaller.
+
+## Look 2 on the new key: new model against old, rule written 27 Dec 06:40Z, before it is read
+The old model never ran on these storms, but its 10-year storm is in hand (the one read against the towns' lists and the department's). So the two are compared as maps of where water gathers: both read in their own 10-year storm, same places, same stand-ins. The old run does not reach the east (all of Wayland, parts of Medway, Sudbury, Westford): a place or stand-in with a road the old run does not cover is left out for both.
+NEW BETTER if new minus old has its range above 0 by spot and by storm; OLD BETTER if below; else NOT SETTLED. Shown beside it: both together (each road the better of its two places). Nothing is tuned on it.
