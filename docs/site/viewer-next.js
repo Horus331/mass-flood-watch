@@ -1864,6 +1864,13 @@
         note.textContent = ' The flood model ran on ' + share + ' % of District 3 for this storm. Roads in the greyed-out part of the district were not modelled, so they are not shown as safe.';
         $('runKind').appendChild(note);
         // FC_ALLBOXES1 (Mo 24 Dec): name the towns the boxes leave out, and towns that left the boxes since the last cycle (proto/forecast.py town_coverage)
+        // COVER_TEXT1 (27 Dec, display only): when fewer than 2 forecast runs reach the storm, 'likely' (2 of 8 agree) cannot count yet
+        var MR = s.members_reach;
+        if (MR && MR.early) {
+          var er = document.createElement('span'); er.className = 'cov-note cov-early';
+          er.textContent = ' Early look: only ' + MR.n + ' of ' + (MR.n_members || 8) + ' forecast runs reach the storm so far, so likely closures (2 runs agreeing) cannot be counted yet. Possible roads are shown.';
+          $('runKind').appendChild(er);
+        }
         var TC = s.town_coverage;
         if (TC) {   // one short line for roads that left the boxes; the long town lists behind a tap (phone width)
           if (TC.left && TC.left.length) {

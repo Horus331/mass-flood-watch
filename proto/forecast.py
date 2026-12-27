@@ -293,6 +293,25 @@ def storm_tail_clause(out, prev):
     except Exception as e:
         log('storm tail clause skipped:', repr(e)[:150]); return '', None
 
+def members_reach(K, share=0.5, floor_mm=10.0):
+    """COVER_TEXT1 (27 Dec 2026, display only): how many ensemble members carry the storm's rain in each box. A member reaches the storm in a
+    box when its mean 1 km rain total over that box is at least `share` of the wettest member's there and at least floor_mm. -> dict(n=most
+    members reaching it in any box, n_members, by_box={box: [[member, mean mm], ...]}, early=True when fewer than 2 members reach it in every
+    box while the wettest member is over floor_mm, so 'likely' (2 of n) cannot count yet). None when the status has no member rain."""
+    rk = (K or {}).get('rain_km') or {}
+    if not rk: return None
+    box = {}
+    for key, v in rk.items():
+        m, b = key.rsplit(':', 1); T = np.asarray(v.get('total_mm') or [[0]], float)
+        box.setdefault(b, []).append([m, round(float(np.nanmean(T)), 1)])
+    n, wet = 0, False
+    for b, L in box.items():
+        top = max(x[1] for x in L); wet |= top >= floor_mm
+        n = max(n, sum(x[1] >= max(share * top, floor_mm) for x in L))
+    return dict(n=n, n_members=K.get('n_members'), by_box={b: sorted(L, key=lambda x: -x[1]) for b, L in box.items()}, early=bool(wet and n < 2),
+                rule=f'a member reaches the storm in a box when its mean rain there is >= {share:.0%} of the wettest member and >= {floor_mm:.0f} mm')
+
+
 def likely_by_town(st):
     """{town: likely-closed segments} of a status: its own likely_by_town (full k-of-n, from 26 Dec 2026), else the runs' k-of-n lists
     (k >= 2; each run's list is cut at 150, so a large town can read a few short), else the single-run by_town counts."""
@@ -393,6 +412,8 @@ def cmd_status(a):
             kk = {e['segment']: e for e in mine}
             for t_ in r.get('top', []): t_['k'] = kk.get(t_['segment'], {}).get('k', 0)
         out['likely_closed'] = K['likely']; out['possible'] = K['possible']; N = K['n_members']; out['ensemble'] = G.get('ensemble')
+        try: out['members_reach'] = members_reach(K)          # COVER_TEXT1: display only
+        except Exception as e: log('members_reach failed:', repr(e)[:120])
         lt = {}
         for e in segs:
             if e['k'] >= 2: lt[e['town']] = lt.get(e['town'], 0) + 1
@@ -643,6 +664,12 @@ def selftest():
     o1 = dict(issued='2026-12-24T18:00Z', boxes=[[xm, y0, x1, y1]], state='run', town_coverage=tc2)
     assert coverage_for(dict(o1), o1, towns=TT)['left'] == tc2['left'], 'a same-cycle re-publish keeps the left note'
     assert likely_by_town(dict(runs=[dict(k_of_n=[dict(town='A', k=2), dict(town='A', k=1)])])) == {'A': 1}
+    mr = members_reach(dict(n_members=8, rain_km={'00Z:b1': dict(total_mm=[[80, 84]]), '18Z:b1': dict(total_mm=[[15, 17]]), '12Z:b1': dict(total_mm=[[2, 3]]),
+                                                  '06Z:b1': dict(total_mm=[[0, 0]])}))
+    assert mr['n'] == 1 and mr['early'], mr                         # 27 Dec 00Z: one member holds the storm
+    mr2 = members_reach(dict(n_members=8, rain_km={'00Z:b1': dict(total_mm=[[80]]), '18Z:b1': dict(total_mm=[[60]]), '12Z:b1': dict(total_mm=[[5]])}))
+    assert mr2['n'] == 2 and not mr2['early'], mr2
+    assert not members_reach(dict(n_members=8, rain_km={'00Z:b1': dict(total_mm=[[3]])}))['early']   # a quiet cycle is not an 'early look'
     assert storm_tail_clause(q, dict(issued='2026-12-25T12:00Z', storm_tail=i))[0] == h, 'same-cycle re-run keeps it'
     q18 = dict(q, issued='2026-12-25T18:00Z'); p12 = dict(issued='2026-12-25T12:00Z', likely_closed=0, possible=0, storm_tail=i)
     assert storm_tail_clause(q18, p12)[0] == h, '18Z still names the 06Z run (12 h)'
