@@ -4,6 +4,12 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 
 ## 2026-12-27
 
+- 23:39Z OUTLOOK_SEAM1 fix live (display only; Mo's yes 23:38Z): the week table's 2-hour rain bars come from Open-Meteo's hourly NBM, which on
+  27 Dec put a whole 6-hour total into one hour where NBM goes from hourly to 6-hourly, so Monday showed about 76-84 mm mean / up to 98 mm in a
+  town against the NBM's ~50-56 / ~64. The outlook now drops a day's 2-hour bars when their total is more than 35 % off the NBM GRIB total
+  (full days with at least 5 mm), and the page shows the NBM totals for that day. Gate, levels, towns over the gate and verdicts are unchanged.
+  Proper fix (bars from the NBM GRIB itself) after the storm (OUTLOOK_SEAM1 B).
+
 - 14:21Z EAST_BOX1 live (Mo's yes, 14:20Z): public forecast boxes may now sit as far east as x = 224 km (was 206 km), so Natick, Wayland, Millis and
   Sherborn can be computed when the rain peaks there. Test run on GitHub (24 Dec 18Z) passed: same depths as the live box in the shared strip,
   all 13 likely roads kept. Archive and observed-rain boxes use the same limit. The 27 Dec 06Z and 12Z cycles' boxes are unchanged by it.

@@ -690,3 +690,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 20:49Z 27 Dec: 21:00Z hand-off logged. Spreading-off 12Z: 82 roads closed, all inside the live 301. top3pct reads shadow runs by name; 3 % lists for spreadoff 12Z/18Z and the 18Z member queued. 28 Dec Op note 23. REPORT_SPLIT1 backlogged.
 - 21:51Z 27 Dec: 22:00Z hand-off logged. 28 Dec Op note 24 (RIVER_LATE1 separate river count, gauge file frozen; spreadoff 12Z 3 % list passes checks, frozen, reading note; GFS range). WARN_END1 and RFC_FIM1 backlogged.
 - 22:51Z 27 Dec: 23:00Z hand-off logged. 28 Dec Op note 25 (District 18Z 313/74 explained by the count rule; reading rule; freeze-gap addenda for 2 roads; spreadoff 18Z list frozen). KOFN_REACH1, FREEZE_GAP1 backlogged. 00Z spreadoff waits for its HRRR.
+- 23:39Z 27 Dec: OUTLOOK_SEAM1 guard put live on Mo's yes (23:38Z).
