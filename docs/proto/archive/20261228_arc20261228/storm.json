@@ -4,7 +4,7 @@
  "created": "2026-12-27T07:18Z",
  "evidence": {
   "start": "2026-12-28T18:00Z",
-  "end": "2026-12-29T00:00Z"
+  "end": "2026-12-29T02:00Z"
  },
  "cycles": [
   {
@@ -66,6 +66,66 @@
    ],
    "n_members": 8,
    "dir": "forecast/2026122700"
+  },
+  {
+   "cycle": "2026-12-27T06:00Z",
+   "gate": true,
+   "forced": false,
+   "towns_over": [
+    "Webster",
+    "Douglas",
+    "Oxford",
+    "Dudley",
+    "Charlton",
+    "Southbridge",
+    "Sutton",
+    "Auburn",
+    "Sterling",
+    "Hubbardston",
+    "Grafton",
+    "Rutland",
+    "Leicester",
+    "Natick",
+    "Franklin",
+    "Sherborn",
+    "Upton",
+    "Worcester",
+    "Bellingham",
+    "Paxton"
+   ],
+   "alerts": [],
+   "reports": [],
+   "state": "run",
+   "likely_closed": 9,
+   "possible": 44,
+   "forecast_boxes": [
+    [
+     168000,
+     856000,
+     188000,
+     876000
+    ],
+    [
+     150000,
+     889000,
+     170000,
+     909000
+    ],
+    [
+     152000,
+     863000,
+     172000,
+     883000
+    ],
+    [
+     152000,
+     907000,
+     172000,
+     927000
+    ]
+   ],
+   "n_members": 8,
+   "dir": "forecast/2026122706"
   }
  ],
  "boxes": [
@@ -133,6 +193,26 @@
     "Westborough"
    ],
    "id": "b3"
+  },
+  {
+   "box": [
+    150000,
+    889000,
+    170000,
+    909000
+   ],
+   "source": "gate 2026-12-27T06Z",
+   "towns": [
+    "Holden",
+    "Leicester",
+    "North Brookfield",
+    "Oakham",
+    "Paxton",
+    "Princeton",
+    "Rutland",
+    "Spencer"
+   ],
+   "id": "b4"
   }
  ],
  "radar": {
@@ -149,7 +229,7 @@
  "verify": null,
  "window": {
   "t0": "2026-12-28T12:00Z",
-  "hours": 24
+  "hours": 26
  },
- "updated": "2026-12-27T07:18Z"
+ "updated": "2026-12-27T12:31Z"
 }
