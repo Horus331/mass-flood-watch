@@ -204,3 +204,17 @@ Operations note 20 (27 Dec 17:51Z; before any rain; descriptive):
   18Z about 00:30Z, 28 Dec 00Z about 06:30Z, 06Z about 12:30Z and 12Z about 18:30Z on Monday. So the 28 Dec 06Z run is probably the last public
   map before the heaviest block (28 Dec 18Z to 00Z). At 17:50Z the 12Z run had 42 of 45 jobs done. Each run is checked to start right after the
   one before it; a slip of more than 2 h is logged here.
+
+Operations note 21 (27 Dec 18:56Z; before any rain; descriptive):
+- Public 27 Dec 12Z run landed 18:18Z (autopilot read): 21 likely, 45 possible (06Z: 9 / 44); no missing hours; 3 of 8 members reach the
+  storm (14 of the 21 close in all 3, 7 in 2); freeze 2026122712 present. First public run holding the whole storm.
+- 4 of the 21 are paths: 2 are in nonroad.json (Leominster, Holden); 2 trails are not and go on the NONROAD1 hand check. The other 17 sit at
+  about 13 places; three Gardner roads share one pond.
+- Against the District 12Z run, 11 of the 21 are only 'possible' there and 1 is absent; the shorter District run (TAIL_D3) is the likely
+  reason, not proved.
+- 5 of the 9 roads likely at 06Z are in no list at 12Z because the boxes moved north with the rain. A road outside every box is not computed,
+  not 'no longer at risk' (rule on uncomputed roads, Op note 6).
+- The outlook page was re-stamped 18:17Z but still holds the NBM 07Z run (with OUTLOOK_QUEUE1). OUTLOOK_SEAM1 still waits for Mo.
+- SPREAD_ARM1: a spreading-off District member (raw HRRR rain, PUBLISH=0, own prefix) was queued for the 27 Dec 12Z cycle at 18:56Z, and goes on
+  each later cycle as it lands, so a no-spreading list exists before radar first shows 2 mm, whichever cycle rule 1 picks. Its checks (i)-(iii)
+  stay as written. Nothing live changes before or during this storm.

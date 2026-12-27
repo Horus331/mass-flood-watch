@@ -685,3 +685,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 15:54Z 27 Dec: 16:00Z hand-off logged. District 12Z: 114 likely / 229 possible (3 of 8 members reach the storm); 8 paths among the likely. 28 Dec Op note 18, including the map-switch decision: no switch for Monday. Public 12Z still computing.
 - 16:51Z 27 Dec: 17:00Z hand-off logged. OUTLOOK_SEAM1 guard built and checked, NOT live: auto mode stopped the push in an unattended turn; waits for Mo; 28 Dec Op note 19.
 - 17:51Z 27 Dec: 18:00Z hand-off logged. 12Z public run 42 of 45 jobs done. 28 Dec Op note 20 (NBM 17Z; expected landing times; 28 Dec 06Z probably the last public map before the heaviest block). OUTLOOK_QUEUE1 backlogged. OUTLOOK_SEAM1 fix still waits for Mo.
+- 18:56Z 27 Dec: 19:00Z hand-off logged. Public 12Z: 21 likely / 45 possible. 28 Dec Op note 21. SPREAD_ARM1 spreading-off member queued for 12Z. WINTER_SPREAD1 backlogged.
