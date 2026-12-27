@@ -177,3 +177,10 @@ The bar is not 0.50, because every storm with much rain beats one with little. T
 WATER KNOWS WHEN if water minus that rain has its range (95 %, places drawn by spot, and by storm) above 0. RAIN IS BETTER if below 0. Else NOT SETTLED, and then the plain rain is the simpler answer for "when".
 Beside it: model water per rain group, and both ranks averaged (water and the best rain). Counted as look 3 on the new key. No setting of the model is chosen from it.
 The storms compared are nearly all storms in which something flooded somewhere in the district, so this is harder than telling a flood day from an ordinary one. That easier question is for later.
+
+## The one look of the second version on the 90 open spots: how it is read (written 27 Dec 07:10Z, run second_open under way, unread)
+checks/second_look.py. Tried on the building storms: it gives the known 39.0 / 38.3 / 27.2.
+DECIDES: both models together against the old model and the two lists of long roads, by point 1 of "How the second version is judged". Nothing else in the table can turn that answer round.
+In the same table, declared now and not deciding: the new model alone, the new model in one fixed 10-year storm, busiest roads, length times cars, longest roads, simple map, FACTS, FACTS + NEW (weights from the two building storms). These 90 spots have been looked at about 20 times, so a gain here is weaker evidence than one on the new key.
+The same table is printed for the key that the learned ranking uses (34 storms, 65 spots, docs/proto/rank/learn1_key), for that work to read. It overlaps with the 90 spots and is not a second proof.
+Seen on the building storms in the rehearsal: the storm's own water beats the fixed 10-year map there by 15, 14 and 11 points (36.2 / 33.3 / 25.5 against 21.3 / 19.1 / 14.2). Both storms were very local, and they built the model. On the 51 official storms, where most places come from long wide rain, the storm added nothing.

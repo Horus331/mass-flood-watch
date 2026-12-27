@@ -13,8 +13,8 @@ def cars(M):
     t = F.load_model('traffic', {'storms': {}}, whole=True); return {s: {r: v * 10 ** t.get(r, 2.8) if v > 0 else v for r, v in m.items()} for s, m in M.items()}      # traffic is kept as log10 of cars a day
 
 
-def chance(t, n=20):
-    g = np.random.default_rng(1); return {s: {r: float(v) for r, v in zip(X['roads'], g.random(len(X['roads'])))} for s, X in t['storms'].items()}
+def chance(t, seed=1):
+    g = np.random.default_rng(seed); return {s: {r: float(v) for r, v in zip(X['roads'], g.random(len(X['roads'])))} for s, X in t['storms'].items()}
 
 
 def whole(folder):
