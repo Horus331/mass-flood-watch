@@ -152,3 +152,8 @@ Franklin, Holliston, Medway, Sudbury, Westford and Ashland are not computed. Cor
 are in towns outside District 3, so only 42,828 District roads are computed. The 3 % list of 1,353 roads is 3 % of all 45,099, outside towns included. Check 6 ("towns
 outside nothing, all of District 3 is computed, need no 'not computed' label") does not hold as written: either the box is widened
 (DISTRICT_EAST1, after the 28 Dec test, whose frozen lists use the present box) or those towns are labelled "not computed" on the District map.
+
+## Note (27 Dec 07:53Z): unequal run length (TAIL_D3)
+The District run stops at hour 48 (721 frames) while the public boxes run 6 more dry hours (793), so every District against box comparison in
+this file, including the "20-60 % more in the same boxes" line, compared runs of unequal length; roads that close in the last 6 hours count only
+for the boxes. To be redone with equal lengths after the 28 Dec test.

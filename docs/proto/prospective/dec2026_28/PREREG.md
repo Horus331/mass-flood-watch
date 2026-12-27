@@ -85,3 +85,67 @@ Operations note 8 (26 Dec 21:50Z; before any rain; descriptive): the outlook iss
 gate; WPC slight; NWS Flood Watch 28 Dec 12Z to 29 Dec 12Z and a High Wind Watch. Wayland and Natick are among the wettest towns and lie
 outside every public box while the box limit is unchanged (EAST_BOX1 not live). For each frozen cycle of this storm the count of roads with
 P(close) >= 0.5 but ranking score 0 (deep already at rain onset, 24 Dec Op note 81) is also given, with the score when they are put at the top.
+
+Operations note 9 (27 Dec 03:53Z; before any rain; descriptive, no list or rule change):
+- District shadow run, cycle 27 Dec 00Z (landed 03:38Z): 0 likely, 33 possible, no missing hours, 73 towns over the gate, rain mean total 64.8 mm,
+  max 81.9 mm (autopilot's direct HRRR read: mean 59.7 over a wider box, max 81.9 near Webster/Oxford, up to 53 mm in the run's last 6 h).
+  The run ends 29 Dec 00Z while the rain is at its heaviest: closed roads per hour are 0 until hour 45, then 1 (h46), 8 (h47), 34 (h48), and the
+  hourly mean rain is highest in the last hour (9.9 mm). So the 33 is a floor for this storm, not its forecast.
+- For each later cycle of this storm the same three numbers are given: roads closed in the last frame, one hour before it, and the last
+  hour's mean rain. Op note 8 check for this cycle: all 33 roads at P >= 0.5 are in its top 3 % list, so none is deep at onset with score 0
+  (20 of the 33 are in Worcester). HRRR was about 1.5 times the radar on 24 Dec; the NBM outlook of 01:31Z reads 55.1 mm mean, Wayland 61.3.
+- The 00Z public box run and the freeze job for 2026122700 were still queued on GitHub at this time (runner backlog); checked when they land.
+
+Operations note 10 (27 Dec 04:55Z; before any rain; a file added beside the freeze, no list or rule change):
+- The 2026122700 freeze is complete for lists (c) and (d) (1,353 listed, lowest score 9 cm, onset frame 504 = 28 Dec 06Z after the 12 h spin-up),
+  but lists (a) and (b) are empty (a 0, b 0, gate towns 0) because no 28 Dec storm archive exists yet, and a freeze is never rewritten.
+  List (a) is already kept beside the freeze folders by critical24.py extras (list_a_upto_<cycle>.csv). FREEZE_B1: extras now also writes
+  list_b_upto_<cycle>.csv (the MassDOT repeat-flood sites in the archived gate towns), new files only, for this test only. Where the ranking
+  run's freeze has an empty list (a) or (b), the scorer uses the newest list_a_upto / list_b_upto snapshot written before the first report,
+  and says so. Checks: selftest passes; the three existing freeze folders are unchanged.
+- Public 00Z box run: its flood jobs started about 03:53Z, 1.5 h after its gate job (02:26Z); GitHub runners were shared with rebuild jobs
+  (6 running at 04:55Z beside 12 forecast flood jobs). See SLOTS1.
+
+Operations note 11 (27 Dec 07:53Z; before any rain; descriptive, no list, rule or setting change for this storm):
+- TAIL_D3: the District run and the public boxes do not run the same length. The District job exports HOURS=48, and w9_lisflood.py adds the
+  6 dry drain-down hours only when HOURS is unset, so the District run has 721 frames (12 h spin-up + 48 h) and the boxes 793 (+ 6 h). Same in
+  the 26 Dec 12Z and 18Z cycles. For 27 Dec 00Z, same member, inside the four public boxes (autopilot read): public 39 roads at P >= 0.5, District
+  4, shared 3; 36 of the 39 first close after frame 720, after the District run has ended. So District counts are low partly for this reason,
+  most for members whose rain is still falling at hour 48.
+- Not fixed for this storm: forecast_d3.slurm is not changed mid-test, and a fix needs its own checks (frames up to 720 identical, nf 793,
+  run time). Every District against box comparison for this storm states the unequal length. Earlier comparisons of the two (SWITCH_D3,
+  the "20-60 % more in the same boxes" line) also compared runs of unequal length and are marked so in SWITCH_D3_PREREG.md.
+- Public 00Z box run landed 07:20Z: 0 likely, 39 possible, no missing hours, 73 towns over the gate. Mean box rain by member (autopilot read):
+  00Z 81.9 mm, 26 Dec 18Z 15.9, 12Z 2.5, the other five 0.0. Only 1 of 8 members reaches the storm, so "likely" (2 of 8) cannot be above 0 in
+  this cycle whatever the water does (Op note 1 expected 2 covering members).
+
+Operations note 12 (27 Dec 08:50Z; before any rain; descriptive, no list or rule change):
+- HRRR 27 Dec 06Z (autopilot's direct read): 65.7 mm District mean to 29 Dec 06Z, max 106.5 mm near 42.00 N 71.79 W (Webster/Dudley); about
+  half fallen by 28 Dec 22Z, heaviest hours 22Z to 00Z at about 7 mm/h. Over the hours both cycles cover (to 29 Dec 00Z) 06Z is lower than 00Z,
+  51.8 against 57.8 mm mean; the higher 06Z total comes from its longer window, not from more rain in the same hours.
+- Reading rule for this storm: results of the 00Z and 06Z cycles are floors for roads fed by rivers, because they end only hours after half the
+  rain (in the rebuild's 24 Dec run, 66 % of basins had not reached 90 % of peak outflow by then); together with TAIL_D3 (Op note 11), cycles are
+  compared only over the same valid hours. Where the heaviest hour falls is not stable between cycles (top 3 % of the 1 km grid by heaviest hour:
+  6 % shared between 00Z and 06Z over the same hours; by storm total 52 %), so a road flagged in one cycle only is weak evidence.
+- The 06Z public run's gate finished 07:59Z and its first flood job started 08:01Z (SLOTS1 eased: the rebuild is on 4 machines since 08:44Z).
+
+Operations note 13 (27 Dec 09:52Z; before any rain; two control lists added, no existing list or rule changed) (MAP10_28):
+- Why: the District top 3 % is mostly the same map whatever the storm (autopilot 10:00Z: 27 Dec 06Z shares 1,068 of 1,353 with the 24 Dec
+  06Z issue list and 1,022 with this storm's own 00Z cycle; chance about 41). So the storm run is judged against fixed lists too.
+- List (e): the top 1,353 roads of docs/proto/design/roads_10yr.csv (version on main since 20 Dec, commit ee22933f4) by peak_depth_m, inside the
+  45,099-road District roster, ties broken by lowest segment id (7 roads tie at the cut, 0.216 m): controls/list_e_map10_top3.csv.
+  List (f): the 24 Dec 06Z issue top 3 % list reused unchanged (freeze/2026122406/top3pct.csv of the 24 Dec archive, sha256 f04aa62e749128f4):
+  controls/list_f_dec24_06z_top3.csv. Both 1,353 unique roads in the roster; (e) and (f) share 1,127. The 10-year map has no eastern tiles,
+  like the District run box.
+- Both are scored on the same located reports and the same computed roads as the ranking run: all roads, similar traffic, by length, red-line
+  rate and share of roads flagged. The ranking run's hits are also split into roads shared with (e) and roads only the storm run lists.
+- Reading, fixed now: descriptive for one storm. The storm run adds value over a fixed map only if its hits minus list (e)'s hits have a range
+  above 0, pooled over fresh storms. Fewer than 5 located reports: counts only.
+
+Operations note 14 (27 Dec 11:56Z; before any rain; a list named, no list or rule changed):
+- The rebuild task's frozen forecast for this storm: branch claude/mfw-rebuild-m4iag0, commit a581a739f (27 Dec 10:57Z), file
+  flood/results/fc2026122706/order.csv (52,470 roads with rank_score, water, deepest_cm; sha256 of the file 9f38a0fa5bae879a). Its 3 % list is
+  1,574 roads (of its own 52,470-road roster). It is scored beside lists (a)-(f) on the same located reports, with all roads, similar traffic,
+  by length, red-line rate and share flagged. The autopilot rebuilt its scores from the committed water files (largest difference 0.00005).
+- Expect no verdict from this storm alone: with the same weights, 73 % of the rebuild's 3 % list stays if the fixed 10-year water replaces
+  Monday's water, and 69 % with the 24 Dec water, so only about a quarter to a third of its roads can tell the lists apart.

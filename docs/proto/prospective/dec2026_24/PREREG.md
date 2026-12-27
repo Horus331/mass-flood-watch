@@ -918,3 +918,10 @@ Operations note 81 (26 Dec 21:50Z; before any flood report is read; numbers for 
   depth already there at rain onset: 2505, 2508, 2509, 3482, 17780, 22946, 22947, 23938, 46662, 50313. The frozen lists stay as they are.
   Beside the headline, the score is also shown with these 10 put at the top of the list (pushing the last 10 out), for the issue run and any
   other list where the same thing happens; the count of such roads is given for each list.
+
+Operations note 82 (27 Dec 09:52Z; before any flood report is read; a control list added, no list or rule changed) (MAP10_28):
+- List (e), the fixed 10-year map: the top 1,353 roads of docs/proto/design/roads_10yr.csv (commit ee22933f4, on main since 20 Dec) by
+  peak_depth_m inside the 45,099-road roster, ties by lowest segment id (docs/proto/archive/dec2026_28_freeze/controls/list_e_map10_top3.csv,
+  the same file used for 28 Dec). Scored like the frozen lists, with all roads, similar traffic, by length, red-line rate and share flagged; the
+  ranking run's hits split into roads shared with (e) and roads only the storm run lists. Reading as 28 Dec Op note 13: descriptive for one
+  storm; the storm run adds value only if its hits minus (e)'s have a range above 0, pooled over fresh storms.
