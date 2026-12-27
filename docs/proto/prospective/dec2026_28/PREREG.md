@@ -118,3 +118,13 @@ Operations note 11 (27 Dec 07:53Z; before any rain; descriptive, no list, rule o
 - Public 00Z box run landed 07:20Z: 0 likely, 39 possible, no missing hours, 73 towns over the gate. Mean box rain by member (autopilot read):
   00Z 81.9 mm, 26 Dec 18Z 15.9, 12Z 2.5, the other five 0.0. Only 1 of 8 members reaches the storm, so "likely" (2 of 8) cannot be above 0 in
   this cycle whatever the water does (Op note 1 expected 2 covering members).
+
+Operations note 12 (27 Dec 08:50Z; before any rain; descriptive, no list or rule change):
+- HRRR 27 Dec 06Z (autopilot's direct read): 65.7 mm District mean to 29 Dec 06Z, max 106.5 mm near 42.00 N 71.79 W (Webster/Dudley); about
+  half fallen by 28 Dec 22Z, heaviest hours 22Z to 00Z at about 7 mm/h. Over the hours both cycles cover (to 29 Dec 00Z) 06Z is lower than 00Z,
+  51.8 against 57.8 mm mean; the higher 06Z total comes from its longer window, not from more rain in the same hours.
+- Reading rule for this storm: results of the 00Z and 06Z cycles are floors for roads fed by rivers, because they end only hours after half the
+  rain (in the rebuild's 24 Dec run, 66 % of basins had not reached 90 % of peak outflow by then); together with TAIL_D3 (Op note 11), cycles are
+  compared only over the same valid hours. Where the heaviest hour falls is not stable between cycles (top 3 % of the 1 km grid by heaviest hour:
+  6 % shared between 00Z and 06Z over the same hours; by storm total 52 %), so a road flagged in one cycle only is weak evidence.
+- The 06Z public run's gate finished 07:59Z and its first flood job started 08:01Z (SLOTS1 eased: the rebuild is on 4 machines since 08:44Z).
