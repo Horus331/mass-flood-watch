@@ -168,3 +168,14 @@ Operations note 16 (27 Dec 13:55Z; before any rain; descriptive):
   high was near Webster/Dudley. Over the same hours 12Z is 14-18 % wetter than 06Z, and its peak is in the north of the District.
 - NBM (outlook of 12:37Z, run 07Z) still reads 55.9 mm on Monday, wettest town Natick 64.2. HRRR was about 1.5 times the radar on 24 Dec. Both
   are logged; neither changes a list. The 12Z public run's gate started 13:54Z.
+
+Operations note 17 (27 Dec 14:21Z; before any rain and before the issue cycle; Mo said yes at 14:20Z; where public boxes may sit, no rule change):
+- EAST_BOX1 goes live: public 20 km box centres may sit up to x = 214 km (box edge 224 km), so Natick, Wayland, Millis, Sherborn and the east of
+  Framingham, Franklin, Holliston, Medway and Sudbury can be inside a box. Before, every box ended at x <= 206 km. D3_BOX, the gate area, the
+  number of boxes (4) and the whole-District run are unchanged; archive boxes (storm_archive.py) and the observed-rain trigger use the same limit.
+- Checks (BACKLOG EAST_BOX1, written before the runs): (a) a Wayland peak gets a box containing it: pass; (b) replay of the 8 cycles 23 Dec 00Z -
+  25 Dec 00Z: the 3 cycles with every peak west of x = 196 km give identical boxes, the other 5 move east: pass; (c) GitHub test run, 24 Dec 18Z,
+  one member, box x 193-213 km: elevation, land cover and roads present, no missing edge cells, 105 shared roads within 1 cm at the 95th
+  percentile, 13 of 13 live likely roads kept: pass (the water-balance file was not read); (d) town notes stop listing covered towns: pass.
+- Effect on this storm so far: the 27 Dec 06Z and 12Z cycles give the same boxes with or without the change (every peak west of 196 km). Boxes
+  reach the eastern towns only in a cycle whose rain peak lies there. Rule 3 scores reports inside the boxes, as before.

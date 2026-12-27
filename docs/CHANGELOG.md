@@ -2,6 +2,13 @@
 
 Newest first. Model changes, live-system changes and evaluation results that change what the site says.
 
+## 2026-12-27
+
+- 14:21Z EAST_BOX1 live (Mo's yes, 14:20Z): public forecast boxes may now sit as far east as x = 224 km (was 206 km), so Natick, Wayland, Millis and
+  Sherborn can be computed when the rain peaks there. Test run on GitHub (24 Dec 18Z) passed: same depths as the live box in the shared strip,
+  all 13 likely roads kept. Archive and observed-rain boxes use the same limit. The 27 Dec 06Z and 12Z cycles' boxes are unchanged by it.
+  Logged in the 28 Dec PREREG (Op note 17) before the issue cycle.
+
 ## 2026-12-26
 
 - 17:13Z LEARN1 answer key built (no model change, nothing live): proto/rank/learn1_key.py applies LABELS_OPEN_AUDIT Amendments 1-2 to the rebuild's
