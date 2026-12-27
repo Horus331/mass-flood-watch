@@ -53517,6 +53517,82 @@
     "mem": "112G",
     "time": "02:30:00"
    }
+  },
+  {
+   "id": "fcd3_spreadoff_2026122718",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-27T18Z",
+    "MEMBERS": "2026-12-27T18Z",
+    "HOURS": "48",
+    "PFX": "spreadoff",
+    "NBHD": "off",
+    "PUBLISH": "0",
+    "FORCE": "1",
+    "REQ_AT": "2026-12-27T20:49:42Z",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-0",
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00"
+   }
+  },
+  {
+   "id": "fcd3_spreadoff_2026122718_post0",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-27T18Z",
+    "MEMBERS": "2026-12-27T18Z",
+    "HOURS": "48",
+    "PFX": "spreadoff",
+    "NBHD": "off",
+    "PUBLISH": "0",
+    "FORCE": "1",
+    "REQ_AT": "2026-12-27T20:49:42Z",
+    "STAGE": "post"
+   },
+   "after": [
+    "fcd3_spreadoff_2026122718@0"
+   ],
+   "sbatch": {
+    "array": "0",
+    "partition": "short",
+    "mem": "112G",
+    "time": "02:30:00"
+   }
+  },
+  {
+   "id": "top3pct_spreadoff_2026122712",
+   "kind": "site_readout",
+   "env": {
+    "NAMES": "top3pct_spreadoff_2026122712",
+    "SCRIPT": "top3pct_dec2026"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [
+    "fcd3_spreadoff_2026122712_post0"
+   ]
+  },
+  {
+   "id": "top3pct_spreadoff_2026122718",
+   "kind": "site_readout",
+   "env": {
+    "NAMES": "top3pct_spreadoff_2026122718",
+    "SCRIPT": "top3pct_dec2026"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00"
+   },
+   "after": [
+    "fcd3_spreadoff_2026122718_post0"
+   ]
   }
  ],
  "cancel": [
