@@ -20,9 +20,20 @@ def _basins():
     i, b = STRtree([shape(f['geometry']).buffer(0) for f in F]).query(points(np.array(m)), predicate='within'); return {F[n]['properties']['huc']: (F[n]['geometry'], i[b == n]) for n in np.unique(b)}
 
 
+ROOM = 250      # m of ground kept around the land above a gauge, so that the real ridge lies inside: a rim that cuts across a slope lets water out that belongs to the river
+
+
+@functools.lru_cache(None)
+def gauge_land(name):
+    """The land above a river gauge: the full outline where we have it, with ROOM around it."""
+    from shapely.geometry import mapping, shape; from shapely.ops import transform; from pyproj import Transformer
+    f = ROOT / 'flood/data/gauge_outlines.json'; J = json.loads(f.read_text()) if f.exists() else {}; g = J.get(name) or json.loads((ROOT / 'flood/data/usgs_basins.json').read_text())[name]['geometry']
+    to, back = (Transformer.from_crs(a, b, always_xy=True).transform for a, b in ((4326, T.CRS), (T.CRS, 4326))); return mapping(transform(back, transform(to, shape(g)).buffer(ROOM).simplify(2)))
+
+
 def place(name):
     """(outline, roads) of a basin; one with no road of ours has an empty list. The number of a river gauge (8 digits) gives all the land above it, without roads."""
-    if len(name) == 8: return json.loads((ROOT / 'flood/data/usgs_basins.json').read_text())[name]['geometry'], np.array([], int)
+    if len(name) == 8: return gauge_land(name), np.array([], int)
     if name in _basins(): return _basins()[name]
     F = json.loads((ROOT / 'docs/network/basins/wbd_hu12_d3.geojson').read_text())['features']; return next(f['geometry'] for f in F if f['properties']['huc'] == name), np.array([], int)
 
