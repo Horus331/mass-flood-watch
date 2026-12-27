@@ -1,20 +1,20 @@
 {
- "made": "2026-12-26T23:54Z",
+ "made": "2026-12-27T00:19Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-26T11:16Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-26T23:54Z",
+ "last_condition": "2026-12-27T00:19Z",
  "reasons": [
+  "Flood Warning until 2026-12-27T06:00Z (Berlin, Bolton, Hudson, Marlborough, ...)",
   "Flood Warning until 2026-12-27T05:00Z (Berlin, Bolton, Hudson, Marlborough, ...)",
-  "Flood Watch from 2026-12-28T12:00Z until 2026-12-29T12:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
-  "Flood Warning (river) from 2026-12-27T00:00Z until 2026-12-27T06:00Z (Berlin, Bolton, Hudson, Marlborough, ...)"
+  "Flood Watch from 2026-12-28T12:00Z until 2026-12-29T12:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-26T23:54Z",
+   "last": "2026-12-27T00:19Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -39,6 +39,22 @@
     },
     {
      "event": "Flood Warning",
+     "sent": "2026-12-26T02:30Z",
+     "start": "2026-12-27T00:00Z",
+     "end": "2026-12-27T06:00Z",
+     "towns": [
+      "Berlin",
+      "Bolton",
+      "Hudson",
+      "Marlborough",
+      "Maynard",
+      "Stow",
+      "Sudbury",
+      "Wayland"
+     ]
+    },
+    {
+     "event": "Flood Warning",
      "sent": "2026-12-25T06:47Z",
      "start": "2026-12-26T11:00Z",
      "end": "2026-12-27T05:00Z",
@@ -54,29 +70,11 @@
      ]
     }
    ],
-   "ahead": [
-    {
-     "event": "Flood Warning",
-     "sent": "2026-12-26T02:30Z",
-     "start": "2026-12-27T00:00Z",
-     "end": "2026-12-27T06:00Z",
-     "towns": [
-      "Berlin",
-      "Bolton",
-      "Hudson",
-      "Marlborough",
-      "Maynard",
-      "Stow",
-      "Sudbury",
-      "Wayland"
-     ],
-     "vtec": "/O.CON.KBOX.FL.W.0032.261227T0000Z-261227T0600Z/"
-    }
-   ]
+   "ahead": []
   },
   "radar": {
-   "last": "2026-12-26T23:50Z",
-   "next": "2026-12-26T23:52Z",
+   "last": "2026-12-27T00:16Z",
+   "next": "2026-12-27T00:18Z",
    "product": "MRMS RadarOnly QPE 1 h",
    "max_1h_mm": 0.0
   },
