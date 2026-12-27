@@ -241,3 +241,22 @@ Operations note 23 (27 Dec 20:49Z; before any rain; descriptive):
   12Z and 18Z spreading-off runs, and the 18Z spreading-off member. These lists keep their own names and are not mixed with the frozen live
   lists; each gets a dated copy before rain. Checks before any report is read: the list names the spreadoff run, 45,099 segments and budget
   1,353; all closed roads are in it or the exceptions are explained; if fewer than 1,353 roads rise, the number is recorded.
+
+Operations note 24 (27 Dec 21:51Z; before any rain):
+- RIVER_LATE1 (descriptive, written before rain). NWS issued two river Flood Warnings at 21:29Z (Franklin/Holliston/Medway/Millis/Natick/
+  Sherborn from 28 Dec 22:48Z; Framingham/Natick/Sudbury/Wayland from 29 Dec 03Z). The site's gauge file (20:54Z) has five gauges forecast to
+  reach minor flood: Fitchburg (29 Dec 12Z), Northbridge (29 Dec 12Z), Woonsocket (30 Dec 00Z), East Pepperell (30 Dec 12Z), Maynard (30 Dec
+  12Z). At least Maynard and Pepperell crest after the District run ends and after rule 2's window closes. Of 1,239 road segments within
+  1.5 km of those gauges, 17 are in the live 12Z 3 % list (1.4 %) and 2 close (autopilot count; gauge distance is only a rough flood-plain
+  stand-in). Added now, before rain: the headline window and all lists stay as they are. A separate count is kept of located road reports
+  from the window's close until those gauges fall below minor stage (cap 96 h), tagged river or street by the blind readers, never mixed into
+  the 3 % rate; inside the window, reports are tagged river/street too. Dated copy of the gauge file: river/gauges_20261227T2151Z.json; another at the
+  issue cycle.
+- SPREAD_ARM1 3 % list, 12Z: top3pct_spreadoff_2026122712 landed 21:18Z and passes its checks (run fcd3_spreadoff_2026122712, 45,099
+  segments, budget 1,353, 1,353 listed, 3,192 positive scores, all 82 closed roads listed). Dated copy: spreadoff/. Reading note, written
+  now: it shares 1,152 of 1,353 roads (85 %) with the live 12Z list, and 288 of the live run's 301 closed roads are in it. Spreading changes how
+  many roads close far more than which rank high, so check (iii) rests on about 201 differing roads and will probably be a tie; a tie says
+  nothing for spreading. The red-line rate with % flagged and check (i) are where this arm can speak. 46 of the live list and 39 of the off list
+  are NONROAD1 paths.
+- Rain range for the log (autopilot's GFS read over 4,000 road midpoints to 29 Dec 12Z): GFS 12Z 76 mm, 18Z 53 mm, 06Z 56 mm; HRRR by the same
+  code 88 (12Z) and 92 (18Z); NBM about 50. The newest GFS sides with NBM; HRRR is the wet one. No list changes.

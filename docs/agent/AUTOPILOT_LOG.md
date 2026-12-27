@@ -688,3 +688,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 18:56Z 27 Dec: 19:00Z hand-off logged. Public 12Z: 21 likely / 45 possible. 28 Dec Op note 21. SPREAD_ARM1 spreading-off member queued for 12Z. WINTER_SPREAD1 backlogged.
 - 19:53Z 27 Dec: 20:00Z hand-off logged. 28 Dec Op note 22 (HRRR 18Z 93.5 mm; reading note on spreading vs wet ground). WET_RAW1 backlogged, not run for Monday (slurm frozen mid-test). 18Z public run not started yet.
 - 20:49Z 27 Dec: 21:00Z hand-off logged. Spreading-off 12Z: 82 roads closed, all inside the live 301. top3pct reads shadow runs by name; 3 % lists for spreadoff 12Z/18Z and the 18Z member queued. 28 Dec Op note 23. REPORT_SPLIT1 backlogged.
+- 21:51Z 27 Dec: 22:00Z hand-off logged. 28 Dec Op note 24 (RIVER_LATE1 separate river count, gauge file frozen; spreadoff 12Z 3 % list passes checks, frozen, reading note; GFS range). WARN_END1 and RFC_FIM1 backlogged.
