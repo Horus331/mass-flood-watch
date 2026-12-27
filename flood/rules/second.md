@@ -122,3 +122,14 @@ Details fixed 27 Dec 00:38Z, on random numbers and the lists without water only,
 Tried: 12 sets of random numbers mean 0.50, none says YES. 150 more: false YES in 1 per cent for question 1, 1 per cent for question 2. Length check 0.55 (0.48 to 0.62), cars 0.47: the places' longest piece is still a little longer than their stand-ins', a small head start for every water list; so the simple map is read beside it. Weakest gain it can show: a mean of about 0.56.
 Known before the look, no water in it: on the 53 points and short streets length x cars finds 53 / 28 / 8 per cent, busiest roads 31 / 7 / 8, longest roads 30 / 16 / 6. Weather service reports sit on big roads.
 How the base runs are cut, 27 Dec 01:09Z: second_free (18 jobs, basins with no flood-control dam above them) starts now, because the dam piece does nothing there and either base gives the same water; second_corps (15 jobs) and more_b wait for the reading at the gauge and take the base it decides. The two lists together stand in for second_dams.
+
+## The dams read at the gauge, 27 Dec 01:43Z: THEY STAY OUT
+The same 25 runs, now counting only what leaves within 150 m of the gauge (checks/dams_read.py), 11 usable:
+| | Without dams | With dams (storm setting) | Mark |
+|---|---|---|---|
+| Highest storm flow within half to twice of the river | 55 % (6 of 11) | 27 % (3 of 11) | 70 % |
+| Middle of model / river | 0.71 | 0.40 | |
+| Storm water in all, model / river | 0.66 | 0.18 | |
+| River did not rise, model did | 1 of 14 | 0 of 14 | |
+So the 73 % was the rain on the rim, as the other check said. The real dams let the water go two to four days later and the river below does rise; a dam that nearly shuts keeps it for good. No third try. The base of the second version stays experiments/edges.yaml; second_corps and more_b run with it.
+Seen here, for the list of faults: (1) without the dam piece the Ware at Barre Falls still leaves its pool by the saddle beside the dam: 99 % of the water of that basin goes out elsewhere, so the river is in the wrong valley for some kilometres below; (2) on these larger basins 15 to 28 % of the water leaves over the rim away from the gauge, against 5 % on the small ones; part of the reason why these rivers read low. Both are to be looked at with gauges_again, not on roads.
