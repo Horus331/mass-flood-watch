@@ -1,15 +1,16 @@
 {
- "made": "2026-12-28T23:19Z",
+ "made": "2026-12-28T23:34Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-28T23:19Z",
+ "last_condition": "2026-12-28T23:34Z",
  "reasons": [
   "Flood Warning until 2026-12-29T14:00Z (Franklin, Holliston, Medway, Millis, ...)",
   "Flood Warning until 2026-12-29T00:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
+  "Flood Warning until 2026-12-29T05:30Z (Framingham, Natick, Sudbury, Wayland)",
   "Flood Warning until 2026-12-29T05:30Z (Franklin, Holliston, Medway, Millis, ...)",
   "Flood Watch until 2026-12-29T12:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
   "Flood Watch until 2026-12-29T12:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
@@ -21,15 +22,14 @@
   "Flood Warning (river) from 2026-12-29T09:45Z until 2026-12-31T04:48Z (Bellingham, Blackstone)",
   "Flood Warning (river) from 2026-12-29T06:00Z until 2026-12-30T00:00Z (Auburn, Blackstone, Douglas, Grafton, ...)",
   "Flood Warning (river) from 2026-12-29T10:25Z until 2026-12-31T06:00Z (Bellingham, Blackstone)",
-  "Flood Warning (river) from 2026-12-28T23:26Z until 2026-12-29T05:30Z (Framingham, Natick, Sudbury, Wayland)",
   "Flood Warning (river) from 2026-12-29T02:43Z until 2026-12-30T00:00Z (Ashby, Fitchburg, Lancaster, Leominster, ...)",
   "Flood Warning (river) from 2026-12-29T09:00Z until 2026-12-29T02:00Z (Framingham, Natick, Sudbury, Wayland)",
-  "radar 1 h rain 10.8 mm >= 10",
+  "radar 1 h rain 10.2 mm >= 10",
   "forecast rain over the flood-model trigger (issued 2026-12-28T12:00Z)"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-28T23:19Z",
+   "last": "2026-12-28T23:34Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -67,6 +67,18 @@
       "Boylston",
       "Charlton",
       "Clinton"
+     ]
+    },
+    {
+     "event": "Flood Warning",
+     "sent": "2026-12-28T17:16Z",
+     "start": "2026-12-28T23:26Z",
+     "end": "2026-12-29T05:30Z",
+     "towns": [
+      "Framingham",
+      "Natick",
+      "Sudbury",
+      "Wayland"
      ]
     },
     {
@@ -259,19 +271,6 @@
     },
     {
      "event": "Flood Warning",
-     "sent": "2026-12-28T17:16Z",
-     "start": "2026-12-28T23:26Z",
-     "end": "2026-12-29T05:30Z",
-     "towns": [
-      "Framingham",
-      "Natick",
-      "Sudbury",
-      "Wayland"
-     ],
-     "vtec": "/O.EXT.KBOX.FL.W.0036.261228T2326Z-000000T0000Z/"
-    },
-    {
-     "event": "Flood Warning",
      "sent": "2026-12-28T13:46Z",
      "start": "2026-12-29T02:43Z",
      "end": "2026-12-30T00:00Z",
@@ -303,15 +302,15 @@
    ]
   },
   "radar": {
-   "last": "2026-12-28T23:16Z",
-   "next": "2026-12-28T23:18Z",
+   "last": "2026-12-28T23:30Z",
+   "next": "2026-12-28T23:32Z",
    "product": "MRMS RadarOnly QPE 1 h",
-   "max_1h_mm": 10.8
+   "max_1h_mm": 10.2
   },
   "hrrr": {
-   "last": "2026-12-28T21:00Z",
-   "next": "2026-12-28T22:50Z",
-   "cycle": "2026-12-28 21Z",
+   "last": "2026-12-28T22:00Z",
+   "next": "2026-12-28T23:50Z",
+   "cycle": "2026-12-28 22Z",
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
