@@ -289,3 +289,18 @@ is tagged wind+water. This changes which reports count as flood labels, not any 
 rule side by side when the reports are read. Checked: the example sentences come out right (selftest); none of the 3 saved MassDOT flood rows
 since October changes. Not checked here: the autopilot's count over the 1,139 saved SeeClickFix issues (19 come back), because that file set
 includes protocol-locked storm windows that this thread does not open.
+
+Operations note 27 (28 Dec 00:53Z; before any rain; descriptive):
+- Public 27 Dec 18Z run landed 00:34Z, no missing hours: 66 likely / 13 possible (12Z: 21 / 45). HRRR District mean 94.9 mm, wettest 130 mm
+  (Hubbardston). Not a three times worse storm: 32 of the 55 new likely roads were already possible; 49 of the 66 sit at exactly 2 of 8
+  (17 at 3 or more, 10 at 4); Op note 25 expected the jump. The issue-member-only counts of the public 12Z and 18Z runs are still to be added
+  (reading rule of Op note 25).
+- 11 of the 21 roads likely at 12Z stay likely. The other 10 are all outside the new boxes, none computed dry (Leominster 5, Oxford 2,
+  Sutton 2, Douglas 1); all 10 are still likely in the District 18Z shadow.
+- Coverage: the boxes cover 1,388 km2; only 19 % of Leominster and 12 % of Worcester are computed, and 46 towns not at all, including
+  Natick, Wayland, Sherborn, Millis, Framingham and Franklin (under river Flood Warnings). In the same boxes, 65 of the 66 public likely roads
+  are also likely in the District run (exception: 23031 Mill Street, Holden); 72 of the District's 311 located likely roads lie inside the
+  boxes and 239 outside. So the two agree where both ran; the gap is coverage. The status text "flags 20-60 % more inside the same boxes" is
+  about 9 % on this cycle.
+- 4 of the 66 are NONROAD1 paths; the known-doubtful Clinton Water/Ash Street segments and Route 117 Lancaster are among the 66 and also close in
+  the dry band. Segment 475 shows an empty box and n = 0 of 8 with k = 3 (kofn merge fault, logged; nothing changed mid-test).
