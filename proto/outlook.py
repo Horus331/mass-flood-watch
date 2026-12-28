@@ -314,14 +314,18 @@ def day_hourly2(d, H):
                 town_mm=[None if np.isnan(v) else round(float(v), 1) for v in tot])   # per town, order of outlook['towns'] (the Forecast map)
 
 
-def hourly2_guard(h2, d3_mean_mm, partial, hi=1.35, lo=0.65, floor_mm=5.0):
+def hourly2_guard(h2, d3_mean_mm, partial, hi=1.35, lo=0.65, floor_mm=5.0, gap_mm=5.0, hi2=1.2, lo2=0.8):
     """OUTLOOK_SEAM1 (27 Dec 2026): Open-Meteo's hourly NBM can put a whole 6 h total into the last hour where NBM goes from hourly to 6-hourly
     (27 Dec 12:35Z fetch: Monday 84.5 mm mean against 55.9 from the NBM GRIB, 18Z-00Z counted nearly twice). The 2-hour bars are display only;
-    when their day total is off the GRIB day total by more than 35 % on a full day with at least 5 mm, drop them so the page shows the NBM
-    bars and the GRIB totals instead. -> (h2 or None, note or None)"""
-    if not h2 or partial or d3_mean_mm is None or d3_mean_mm < floor_mm: return h2, None
-    r = h2['mean_mm'] / d3_mean_mm
-    if r > hi or r < lo: return None, f"2-hour bars dropped: their day total {h2['mean_mm']} mm is {r:.2f} x the NBM GRIB total {d3_mean_mm} mm (OUTLOOK_SEAM1)"
+    on a full day, drop them so the page shows the NBM bars and the GRIB totals instead when either (a) their day total is off the GRIB day
+    total by more than 35 % with at least 5 mm of GRIB rain, or (b, 28 Dec: the 00:39Z outlook had Monday 76.2 vs 59.6, ratio 1.28, and Tuesday
+    11.7 vs 4.0 under the 5 mm floor) they differ by at least 5 mm and by more than 20 %. -> (h2 or None, note or None)"""
+    if not h2 or partial or d3_mean_mm is None: return h2, None
+    b = h2['mean_mm']; g = d3_mean_mm
+    r = b / g if g > 0 else (float('inf') if b > 0 else 1.0)
+    a = g >= floor_mm and (r > hi or r < lo)
+    c = abs(b - g) >= gap_mm and (r > hi2 or r < lo2)
+    if a or c: return None, f"2-hour bars dropped: their day total {b} mm is {r:.2f} x the NBM GRIB total {g} mm (OUTLOOK_SEAM1)"
     return h2, None
 
 
@@ -834,7 +838,8 @@ def cmd_run(a):
 def selftest():
     # OUTLOOK_SEAM1: a doubled day is dropped, a normal one kept, partial and small days left alone
     assert hourly2_guard(dict(mean_mm=84.5), 55.9, False)[0] is None and hourly2_guard(dict(mean_mm=57.0), 55.9, False)[0] is not None
-    assert hourly2_guard(dict(mean_mm=10.6), 8.0, False)[0] is not None and hourly2_guard(dict(mean_mm=9.0), 3.0, False)[0] is not None
+    assert hourly2_guard(dict(mean_mm=10.6), 8.0, False)[0] is not None and hourly2_guard(dict(mean_mm=9.0), 3.0, False)[0] is None and hourly2_guard(dict(mean_mm=6.0), 3.0, False)[0] is not None
+    assert hourly2_guard(dict(mean_mm=76.2), 59.6, False)[0] is None and hourly2_guard(dict(mean_mm=11.7), 4.0, False)[0] is None and hourly2_guard(dict(mean_mm=62.0), 59.6, False)[0] is not None
     assert hourly2_guard(dict(mean_mm=90.0), 55.9, True)[0] is not None and hourly2_guard(dict(mean_mm=32.1), 15.8, False)[0] is None
     """Synthetic raw input: day assignment, gate exceedances, verdicts, storms, health; no network."""
     now = dt.datetime(2026, 10, 29, 3, 0)

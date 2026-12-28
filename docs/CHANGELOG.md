@@ -4,6 +4,11 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 
 ## 2026-12-28
 
+- 00:52Z OUTLOOK_SEAM1 cut widened (same display fix Mo said yes to on 27 Dec): the 00:39Z outlook still showed Monday 76 mm in the 2-hour bars
+  against 60 from the NBM GRIB (ratio 1.28, under the 1.35 cut) and Tuesday 12 against 4 (under the 5 mm floor). The bars are now also dropped
+  when they differ from the GRIB day total by at least 5 mm and by more than 20 %. Back-test on 228 past outlooks: every earlier drop kept, 22
+  more days dropped, all real mismatches. Applied to the current outlook too. Gate, levels, towns over the gate and verdicts unchanged.
+
 - 23:55Z LABEL_WORDS1 (report labels, before any 28 Dec report was read): the not-flood word 'ice' now matches only as a whole word (police,
   service, office, notice and advice no longer drop flood reports), and a report whose only flood word is 'impassable' and that names a fallen
   tree or wires is not counted as flood (with a real water word it stays flood, tagged wind+water). No forecast, list or score changes.
