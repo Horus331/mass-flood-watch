@@ -350,12 +350,48 @@ def town_coverage(boxes, prev=None, towns=None, step=0.008):
                 left_from=(prev or {}).get('issued'))
 
 
-def coverage_for(out, prev, towns=None):
+def earlier_likely(issued, root=None, gap_h=24):
+    """LEFT_ALL1 (28 Dec 2026): likely roads (k >= 2, with x, y) of every earlier archived cycle of the open storm. The open storm is the
+    archive folder (docs/proto/archive/*_arc*/forecast/<cycle>/kofn.csv) holding the newest cycle before `issued`, if that cycle is at most
+    gap_h hours before it; otherwise a new storm, and []. -> (rows, cycles)"""
+    import csv as _csv, glob as _glob
+    root = root or ROOT; tag = ''.join(c for c in str(issued or '') if c.isdigit())[:10]
+    if len(tag) != 10: return [], []
+    t0 = dt.datetime.strptime(tag, '%Y%m%d%H')
+    best = None
+    for d in _glob.glob(os.path.join(root, 'docs', 'proto', 'archive', '*_arc*', 'forecast')):
+        cy = sorted(c for c in os.listdir(d) if c.isdigit() and len(c) == 10 and c < tag and os.path.exists(os.path.join(d, c, 'kofn.csv')))
+        if cy and (best is None or cy[-1] > best[1][-1]): best = (d, cy)
+    if not best or (t0 - dt.datetime.strptime(best[1][-1], '%Y%m%d%H')).total_seconds() > gap_h * 3600: return [], []
+    rows = {}
+    for c in best[1]:
+        for r in _csv.DictReader(open(os.path.join(best[0], c, 'kofn.csv'))):
+            try:
+                if int(r.get('k') or 0) >= 2 and r.get('x') not in (None, ''):
+                    rows[int(r['segment'])] = dict(segment=int(r['segment']), town=r.get('town') or '', x=float(r['x']), y=float(r['y']), cycle=c)
+            except (ValueError, TypeError): continue
+    return list(rows.values()), best[1]
+
+
+def coverage_for(out, prev, towns=None, root=None):
     """town_coverage for a status; a re-publish of the same cycle (prev issued the same) keeps prev's 'left' note."""
     if prev and prev.get('issued') == out.get('issued') and prev.get('town_coverage'):
         tc = town_coverage(out['boxes'], None, towns=towns); pt = prev['town_coverage']
         tc.update({k: pt.get(k) for k in ('left', 'left_n', 'left_basis', 'left_from')}); return tc
-    return town_coverage(out['boxes'], prev if prev and prev.get('state') == 'run' else None, towns=towns)
+    p = prev if prev and prev.get('state') == 'run' else None
+    # LEFT_ALL1: 'left' looks back over every earlier cycle of the open storm (archive) and the previous status, not one cycle only, and
+    # never names a road the present cycle lists as likely
+    try: ear, cyc = earlier_likely(out.get('issued'), root=root)
+    except Exception as e: ear, cyc = [], []; log('earlier likely roads failed:', repr(e)[:120])
+    if ear or (p or {}).get('likely_roads') is not None:
+        now = {r_.get('segment') for r_ in out.get('likely_roads') or []}
+        rows = {r_['segment']: r_ for r_ in ear}
+        for r_ in (p or {}).get('likely_roads') or []: rows[r_.get('segment')] = r_
+        rows = [r_ for k_, r_ in rows.items() if k_ not in now and r_.get('x') is not None]
+        tc = town_coverage(out['boxes'], dict(state='run', likely_roads=rows, issued=(p or {}).get('issued')), towns=towns)
+        tc.update(left_scope='storm', left_cycles=sorted(set(cyc) | ({''.join(c for c in p['issued'] if c.isdigit())[:10]} if p and p.get('issued') else set())))
+        return tc
+    return town_coverage(out['boxes'], p, towns=towns)
 
 
 def cmd_status(a):
@@ -653,6 +689,21 @@ def selftest():
     o1 = dict(issued='2026-12-24T18:00Z', boxes=[[xm, y0, x1, y1]], state='run', town_coverage=tc2)
     assert coverage_for(dict(o1), o1, towns=TT)['left'] == tc2['left'], 'a same-cycle re-publish keeps the left note'
     assert likely_by_town(dict(runs=[dict(k_of_n=[dict(town='A', k=2), dict(town='A', k=1)])])) == {'A': 1}
+    # LEFT_ALL1: earlier cycles of the open storm count too; a road likely now is never 'left'; a new storm (> 24 h gap) starts empty
+    import tempfile as _tf
+    with _tf.TemporaryDirectory() as R_:
+        for c_, rows_ in (('2026122700', [(1, 'Leominster', xm - 800), (2, 'Worcester', xm + 600)]), ('2026122706', [(3, 'Worcester', xm - 600)])):
+            d_ = os.path.join(R_, 'docs', 'proto', 'archive', '20261228_arc20261228', 'forecast', c_); os.makedirs(d_)
+            with open(os.path.join(d_, 'kofn.csv'), 'w') as f_:
+                f_.write('segment,road,town,box,k,n,n_members,p_max,cls,x,y\n')
+                for sg, tw, xx in rows_: f_.write(f'{sg},R,{tw},b1,2,8,8,1.0,likely,{xx},{y0 + 5000}\n')
+        ear, cy = earlier_likely('2026-12-27T12:00Z', root=R_); assert sorted(r_['segment'] for r_ in ear) == [1, 2, 3] and cy == ['2026122700', '2026122706'], (ear, cy)
+        assert earlier_likely('2026-12-29T12:00Z', root=R_) == ([], []), 'a new storm starts empty'
+        assert earlier_likely('2026-12-27T00:00Z', root=R_) == ([], []), 'nothing before the first cycle'
+        o2 = dict(issued='2026-12-27T12:00Z', boxes=[[xm, y0, x1, y1]], state='run', likely_roads=[dict(segment=3, town='Worcester', x=xm - 600, y=y0 + 5000)])
+        tc3 = coverage_for(o2, dict(state='run', issued='2026-12-27T06:00Z', likely_roads=[]), towns=TT, root=R_)
+        assert tc3['left'] == [['Leominster', 1]] and tc3['left_n'] == 1 and tc3['left_scope'] == 'storm', tc3
+        assert coverage_for(dict(o2), dict(o2, town_coverage=tc3), towns=TT, root=R_)['left'] == tc3['left'], 'same-cycle re-publish'
     assert storm_tail_clause(q, dict(issued='2026-12-25T12:00Z', storm_tail=i))[0] == h, 'same-cycle re-run keeps it'
     q18 = dict(q, issued='2026-12-25T18:00Z'); p12 = dict(issued='2026-12-25T12:00Z', likely_closed=0, possible=0, storm_tail=i)
     assert storm_tail_clause(q18, p12)[0] == h, '18Z still names the 06Z run (12 h)'

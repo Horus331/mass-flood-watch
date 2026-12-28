@@ -1868,7 +1868,7 @@
         if (TC) {   // one short line for roads that left the boxes; the long town lists behind a tap (phone width)
           if (TC.left && TC.left.length) {
             var tl = document.createElement('span'); tl.className = 'cov-note cov-left';
-            tl.textContent = ' Likely closed in the previous forecast, not computed now: ' + TC.left.slice(0, 6).map(function (x) { return x[0] + ' ' + x[1]; }).join(', ') +
+            tl.textContent = (TC.left_scope === 'storm' ? ' Likely closed in an earlier forecast of this storm, not computed now: ' : ' Likely closed in the previous forecast, not computed now: ') + TC.left.slice(0, 6).map(function (x) { return x[0] + ' ' + x[1]; }).join(', ') +
               (TC.left.length > 6 ? ' and ' + (TC.left.length - 6) + ' more towns' : '') + '.';
             $('runKind').appendChild(tl);
           }
