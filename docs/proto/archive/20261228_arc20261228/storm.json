@@ -366,6 +366,66 @@
    ],
    "n_members": 8,
    "dir": "forecast/2026122806"
+  },
+  {
+   "cycle": "2026-12-28T12:00Z",
+   "gate": true,
+   "forced": false,
+   "towns_over": [
+    "Wayland",
+    "Sudbury",
+    "Maynard",
+    "Natick",
+    "Littleton",
+    "Framingham",
+    "Grafton",
+    "Stow",
+    "Boxborough",
+    "Sterling",
+    "Westford",
+    "Shrewsbury",
+    "Worcester",
+    "Groton",
+    "Harvard",
+    "Westborough",
+    "Sherborn",
+    "Upton",
+    "Hudson",
+    "Marlborough"
+   ],
+   "alerts": [],
+   "reports": [],
+   "state": "run",
+   "likely_closed": 104,
+   "possible": 15,
+   "forecast_boxes": [
+    [
+     166000,
+     900000,
+     186000,
+     920000
+    ],
+    [
+     202000,
+     895000,
+     222000,
+     915000
+    ],
+    [
+     154000,
+     922000,
+     174000,
+     942000
+    ],
+    [
+     150000,
+     889000,
+     170000,
+     909000
+    ]
+   ],
+   "n_members": 8,
+   "dir": "forecast/2026122812"
   }
  ],
  "boxes": [
@@ -490,6 +550,23 @@
     "Townsend"
    ],
    "id": "b6"
+  },
+  {
+   "box": [
+    202000,
+    895000,
+    222000,
+    915000
+   ],
+   "source": "gate 2026-12-28T12Z",
+   "towns": [
+    "Framingham",
+    "Maynard",
+    "Natick",
+    "Sudbury",
+    "Wayland"
+   ],
+   "id": "b7"
   }
  ],
  "radar": {
@@ -508,5 +585,5 @@
   "t0": "2026-12-28T11:00Z",
   "hours": 27
  },
- "updated": "2026-12-28T12:48Z"
+ "updated": "2026-12-28T20:52Z"
 }
