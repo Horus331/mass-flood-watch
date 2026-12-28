@@ -23,6 +23,8 @@ def whole(folder):
     if gone: raise SystemExit(f'{folder}: parts {gone} of {n} are missing, nothing is scored')
     for i, (want, storms) in enumerate(json.loads(f.read_text())['jobs'] if f.exists() else []):      # a basin that failed inside a finished part
         z = np.load(Path(folder, f'chain_{i}.npz')).files; gone += [f'{p}_{s}' for p in places.order(want) for s in storms if f'{p}_{s}' not in z and p not in NO_LIDAR]
+    read = {f'{q.name[:12]}_{k[:-5]}' for q in Path(folder).glob('0*.npz') for k in np.load(q).files if k.endswith('_road')} if f.exists() else set()      # the water may be there and the file of its roads lost
+    gone += sorted({f'roads of {p}_{s}' for want, storms in (json.loads(f.read_text())['jobs'] if f.exists() else []) for p in places.order(want) for s in storms if p not in NO_LIDAR and len(places.touching(p)) and f'{p}_{s}' not in read})
     if gone: raise SystemExit(f'{folder}: {len(gone)} basin-storms are missing, nothing is scored: {gone[:9]}')
 
 
