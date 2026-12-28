@@ -534,3 +534,19 @@ Operations note 42 (28 Dec 16:52Z; before any report was read; descriptive):
   HRRR 12Z, so radar is no longer ahead of the forecast. HRRR 15Z main block (hours ending 19Z-00Z) 45.8 mm against 51-54 in 12Z-14Z: one run.
 - Alerts: at 16:40Z the sentinel could not reach api.weather.gov and the site dropped every warning (NWS_HOLD1). A fix that holds the last
   good read for up to 12 h is built and tested but not live; it waits for Mo's yes. Until then the site's warning list is not to be trusted.
+
+Operations note 43 (28 Dec 17:50Z; before any report was read):
+- Correction to Op note 42: radar for the hours ending 14-16Z is 4.8 mm (town mask), not 6.6 (one reading was added twice), against 8.5 in
+  HRRR 12Z; through 17Z 7.0 against 11.2.
+- Radar, town mask: hour ending 17Z 2.1 mm mean, 9.1 max (Milford); hour to 17:42Z 4.2 mean, 9.8 max (Webster). Hours ending 12-17Z: radar
+  10.3, gauge-corrected 9.7, the ranking run's HRRR 06Z 11.3, so the amount is on track for the frozen 06Z list but not the place (town rank
+  correlation 0.03 in this light rain).
+- Main block (hours ending 19Z-00Z), town mask mean: HRRR 06Z 50.7, 12Z 51.5, 15Z 45.8, 16Z 46.9; hours ending 18Z-09Z 79.1, 72.1, 67.4, 72.5.
+  Two runs in a row about 5 mm lower in the main block: a small easing. Wettest in 16Z: Natick 64, Ashland and Framingham 61. Town rank
+  correlation with 06Z: 0.26 (12Z), 0.18 (15Z), 0.68 (16Z).
+- Rivers rose in the 17:38Z feed: Maynard forecast 6.1 ft, now moderate (threshold 6.0), 30 Dec 18Z; Fitchburg 7.7, 29 Dec 06Z; West Groton 7.2,
+  now minor, 29 Dec 18Z; East Pepperell 10.2, 30 Dec 18Z; Woonsocket 10.6, 30 Dec 00Z; Northbridge 9.3, 29 Dec 12Z. All observed stages still
+  below flood. RIVER_LATE1 (Op note 24) adds West Groton as a sixth gauge, written now before any report is read. Dated copy of this gauge
+  file in river/.
+- Alerts: the weather-service outage was one reading (warnings gone at 16:40Z, back at 16:55Z, 13 reasons at 17:41Z). Op note 42's "not to be
+  trusted" applies to that gap only.
