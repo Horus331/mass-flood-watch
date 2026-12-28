@@ -647,3 +647,24 @@ Operations note 48 (28 Dec 22:56Z; before any report was read):
   window being each road's own storm rain (a fixed 28 Dec 16Z-04Z window gives far too few). SPREAD_ARM1 check (i) (off passes for n 17-122,
   Op note 36) then turns on n near 17, set by the forecast being about 1.6 times too wet, not by the spreading. So a pass or fail of check (i)
   here is read as about the rain amount, not the 20 km / 90th setting. No rule changes.
+
+Operations note 49 (29 Dec 23:56Z; before any report was read):
+- Correction to Op notes 45-48: their "x % under the ranking run" compared RadarOnly; totals are to be compared with Pass2 (Op note 37). Pass2
+  for hours ending 13-22Z is 42.0 mm (cell mean, 73-town mask) against RadarOnly 33.6 and HRRR 06Z 50.6, so the ranking run was about 17 % too
+  wet over those hours, not 34 %. RadarOnly misses most in the east: town Pass2/RadarOnly for 13-22Z about 1.5-1.6 in Millis, Southborough,
+  Framingham, Natick, Ashland, Sherborn, about 1.0-1.1 in Dunstable, Groton, Pepperell, Maynard. Town correlation: Pass2 with HRRR 12Z 0.80,
+  with 06Z 0.60. Wettest by Pass2: Blackstone 56, Southborough 55, Millville 55, Natick 55, Ashland 55; driest Brookfield 28, Sturbridge 29.
+- Hour ending 23Z: RadarOnly and Pass1 both 4.0 mean (HRRR 06Z 8.6). Still to come (hours ending 00Z-11Z 29 Dec): 06Z 32.9, 12Z 25.7, 18Z 26.0,
+  20Z 29.5, 21Z 14.0, 22Z 12.2. Storm total on Pass2 heads for about 61-63 mm (up to about 78 if 20Z were right) against 94.7 in 06Z; most of
+  the shortfall is now in the hours from 23Z on, not in the main block.
+- D10 count written ahead, revised (Op note 48's 10-35, point 18, stays beside it as written): D10 solves on Pass2, and the autopilot's rebuilt
+  lookup gives 33 (RadarOnly + HRRR 22Z), 41 (Pass2 + RadarOnly 23Z + HRRR 22Z), 70 (HRRR 20Z instead), good to about a factor of 2 on four
+  known runs. Revised range 20-75, point about 40. With n near 40, SPREAD_ARM1 check (i) sits well inside 17-122, so Op note 48's "turns on n
+  near 17" rested on RadarOnly; the reading that check (i) is about the rain amount stays. SPREAD_SCALE1's k (0.83 at 22Z) is fixed only when
+  Pass2 is complete.
+- Alerts: the site is ACTIVE at 23:49Z, in line with the warnings in force (Framingham-Natick-Sudbury-Wayland to 05:30Z; Franklin-Holliston-
+  Medway-Millis and others to 14:00Z; the wide District warning to 00Z), where Pass2 is wettest. Rivers: Fitchburg 5.27 ft (action 5.0, forecast
+  7.7); Maynard 4.54 (action 4.5, forecast 6.5); Webster 7.31; Quaboag at West Brimfield 5.16 over action 5.0, no forecast, outside District 3:
+  listed for RIVER_LATE1 as context only.
+- Disclosure: the autopilot saw a few SeeClickFix entries dated 26-27 Dec (before this storm's window) while reading the live feed file; none
+  from 28 Dec.
