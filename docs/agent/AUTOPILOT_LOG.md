@@ -694,3 +694,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 23:55Z 28 Dec: 00:00Z hand-off logged. LABEL_WORDS1 fixed (whole-word ice; tree/wire impassable rule), op notes 26 (28 Dec) and 83 (24 Dec). OUTLOOK_SEAM1 B rethink backlogged.
 - 00:52Z 28 Dec: 01:00Z hand-off logged. OUTLOOK_SEAM1 cut widened (5 mm and 20 %), applied to the 00:39Z outlook.
 - 00:53Z 28 Dec: 28 Dec Op note 27 (public 18Z 66/13; coverage gap). BOX_KEEP1, KOFN_EDGE1 backlogged.
+- 01:50Z 28 Dec: 02:00Z hand-off logged. Spreadoff 00Z member and 3 % list queued. 28 Dec Op note 28 (HRRR 00Z 74 mm; likely count cannot fall; 00Z member expected 100-200). KOFN_STALE1 backlogged.

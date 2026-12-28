@@ -304,3 +304,14 @@ Operations note 27 (28 Dec 00:53Z; before any rain; descriptive):
   about 9 % on this cycle.
 - 4 of the 66 are NONROAD1 paths; the known-doubtful Clinton Water/Ash Street segments and Route 117 Lancaster are among the 66 and also close in
   the dry band. Segment 475 shows an empty box and n = 0 of 8 with k = 3 (kofn merge fault, logged; nothing changed mid-test).
+
+Operations note 28 (28 Dec 01:50Z; before the 00Z District run landed; before any rain):
+- Rain (autopilot's read at all road midpoints, totals to 29 Dec 12Z): HRRR 00Z 74.1 mm mean, max 121 (18Z 92.2, 12Z 87.7); the loss is
+  mostly 28 Dec 12-18Z (10.4 vs 24.7 mm), the 18Z-00Z block is unchanged (44.9 vs 45.8). NBM 00Z 64.1 mm (18Z run 56.8). Range now about 65-75.
+- The likely count cannot show a drier run: the 12Z and 18Z members close the same 293 roads and both stay among the 8 members for the 00Z and
+  06Z cycles, so District likely should stay at about 293 or more however dry the new member is (small exceptions from the left-over rules).
+  The public count carries the same bias inside its boxes. Cycles are compared on the newest member alone (Op note 25).
+- Expectation written before it lands: the 00Z member alone closes well below 18Z's 356, roughly 100 to 200 roads (autopilot's rough
+  curve-number estimate, one soil mix, storm totals). If it lands far outside that, the estimate is wrong, not the run.
+- SPREAD_ARM1: the 00Z spreading-off member and its 3 % list were queued at 01:50Z (rule 4: the scored ranking run must finish before radar first
+  shows 2 mm; 06Z may not land in time). On landing: newest member alone, all whole-storm members, then likely; FREEZE_GAP1 check on 00Z.
