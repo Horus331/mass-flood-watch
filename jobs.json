@@ -53968,6 +53968,34 @@
    "after": [
     "fcd3_spreadoff_2026122812_post0"
    ]
+  },
+  {
+   "id": "rankdump_2026122806",
+   "kind": "site_readout",
+   "env": {
+    "NAMES": "rankdump_2026122806",
+    "SCRIPT": "rank_dump"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "64G"
+   },
+   "why": "RANKDUMP28: full ranking of the 28 Dec scored run (06Z) and its sensitivity run (00Z) for the similar-traffic score; saved after rain began, from stored run output"
+  },
+  {
+   "id": "rankdump_2026122800",
+   "kind": "site_readout",
+   "env": {
+    "NAMES": "rankdump_2026122800",
+    "SCRIPT": "rank_dump"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "64G"
+   },
+   "why": "RANKDUMP28: full ranking of the 28 Dec scored run (06Z) and its sensitivity run (00Z) for the similar-traffic score; saved after rain began, from stored run output"
   }
  ],
  "cancel": [
