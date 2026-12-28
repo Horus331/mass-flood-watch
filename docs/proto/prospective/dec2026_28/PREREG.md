@@ -518,3 +518,19 @@ Operations note 41 (28 Dec 15:55Z; before any report was read; descriptive):
   Framingham 66, Sherborn 65, Sudbury 63; peak hours ending 22-24Z, 10-11 mm/h.
 - Written ahead of the 12Z District run (not landed at 15:55Z): the autopilot's rebuilt LOOKUP1 table gives 383 closed roads for the 12Z member
   alone; divided by its 28 Dec over-count (1.20-1.33) about 290-320, inside Op note 39's 280-460.
+
+Operations note 42 (28 Dec 16:52Z; before any report was read; descriptive):
+- District 28 Dec 12Z landed 16:16Z: 456 likely / 68 possible (06Z 345 / 49), inside Op note 39's 430-560. Not a worse storm: 101 of the 456
+  do not close in two or more of the four 6-hourly runs (27 Dec 18Z, 28 Dec 00Z, 06Z, 12Z) and come in through the hourly 08-11Z members; by
+  those four runs alone 355 close in two or more and 187 in all four. 342 of 06Z's likely roads are kept, 114 new (45 possible before), 1
+  dropped. Late for the ranking run; the 06Z list stays the scored one.
+- 12Z member alone: about 355-362 closed (exact number from its top3pct when it lands). Inside Op note 39's 280-460; above Op note 41's
+  290-320, which is recorded as a miss (the raw LOOKUP1 table's 383 was nearer; its 1.20-1.33 correction is not used again).
+- Spreading-off 12Z: 107 closed, all inside the member's closures; written ahead 45-90: a miss, too low. Its 3 % list shares 1,152 of 1,353
+  with its 06Z list, 1,081 with the live 06Z list, 1,064 with control (e).
+- Public map still 06Z (79 / 13); 77 of the 79 are in the new District list. 337 District-likely roads lie outside today's public boxes
+  (Worcester 71, Leominster 16, Northborough 14, Framingham 12, Hudson 12).
+- Radar (town mask): hour ending 16Z 1.1 mm mean, 6.9 max; sum 07-16Z 11.1 mean, 21.1 max. Hours ending 14-16Z radar about 6.6 against 8.5 in
+  HRRR 12Z, so radar is no longer ahead of the forecast. HRRR 15Z main block (hours ending 19Z-00Z) 45.8 mm against 51-54 in 12Z-14Z: one run.
+- Alerts: at 16:40Z the sentinel could not reach api.weather.gov and the site dropped every warning (NWS_HOLD1). A fix that holds the last
+  good read for up to 12 h is built and tested but not live; it waits for Mo's yes. Until then the site's warning list is not to be trusted.
