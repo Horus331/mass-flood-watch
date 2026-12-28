@@ -467,3 +467,19 @@ Operations note 37 (28 Dec 11:57Z; before any report was read):
 - Rain, town mask: NBM 10Z and 11Z both 81 mm District mean for hours ending 28 Dec 13Z to 29 Dec 12Z, highest 96-97 (01Z and 07Z: 80). HRRR
   10Z vs 06Z, hours ending 13Z-00Z: 71 vs 68 mm. Peak hours ending 19Z to 00Z. Earlier NBM figures of about 68 were box means to 29 Dec 12Z,
   not the town mask, so 68 to 81 is not a rise.
+
+Operations note 38 (28 Dec 12:55Z; before any report was read; descriptive):
+- Public 28 Dec 06Z landed 12:50Z: 79 likely / 13 possible (00Z: 70 / 6). Not a worse storm: 44 roads shared with 00Z's 70, 35 new, only 1 of
+  the 35 possible before; the boxes moved south (Spencer, Oxford, Charlton, Leicester). k of 8: 2 -> 16 roads, 3 -> 19, 4 -> 42, 5 -> 2. 77 of
+  79 are also likely in the District 06Z run; two are NONROAD1 paths. 44 towns are not computed at all, holding 147 District-likely roads. It
+  landed after the 10:00Z deadline, so its k-of-n and wet band are late; the on-time wet arm stays 00Z.
+- LEFT_ALL1 re-applied to it at 12:55Z (it started before the fix): the line now names 42 roads likely in an earlier cycle of this storm and
+  outside today's boxes (Worcester 6, Leominster 5, Clinton 4, West Boylston 4, Lunenburg 3, Northborough 3, others 1-2), none likely now; the
+  run itself had named 22. Matches the autopilot's independent count (42).
+- Rain, town mask (autopilot's decode): hours ending 07-11Z RadarOnly 2.9 mm mean, Pass1 1.6, Pass2 1.5, HRRR 06Z 1.8. HRRR 11Z vs 06Z, hours
+  ending 13Z-05Z: 82.9 vs 82.4 mm; heavy block 19Z-01Z 62.9 vs 55.7, peak 1-2 h later (22Z-00Z).
+- Where is not settled: HRRR 06Z and 11Z town totals correlate only r 0.39; of the 15 wettest towns in 19Z-01Z, 12 to 13 lie outside today's
+  public boxes in the 06Z, 10Z and 11Z runs (2-3 in 08Z and 09Z), but the spread is small (11Z: 64 mm outside, 61 inside), so a quiet area on
+  the public map is no sign of safety. The District 12Z run is frozen and logged when it lands, ahead of the public 12Z map.
+- Two river warnings show an end of 15:15Z today (the message expiry) before their onsets (WARN_END1); checked after 15:15Z, no code change
+  mid-storm.
