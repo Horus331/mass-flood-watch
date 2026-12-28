@@ -615,3 +615,18 @@ Operations note 46 (28 Dec 20:55Z; before any report was read):
   (61 roads, top Worcester 9, Oxford 7, Charlton 5). The boxes sit over the centre and south plus one east box (x 202-222 km); Sherborn is the
   only one of the wettest eastern towns left fully outside. The rise is mostly more members reaching the storm (Op note 39). Outlook 20:51Z:
   Monday bars 75.6 mm against the GRIB 63.3 (ratio 1.19, inside the 20 % cut; the normal 1 h vs 6 h difference, OUTLOOK_SEAM1 B).
+
+Operations note 47 (28 Dec 21:53Z; before any report was read):
+- Rain (73-town mask, autopilot's decoder): radar hour ending 21Z 3.0 mm mean, 6.4 max; sum 07-21Z 34.8 (Pass1 33.6), max cell 49 (Bellingham).
+  Hours ending 13-21Z: radar 30.7 against HRRR 06Z (ranking run) 41.7 and 12Z 39.4, about 26 % under the ranking run; town correlation 0.64 with
+  06Z, 0.76 with 12Z. Still to come (hours ending 22Z to 29 Dec 11Z): 06Z 50.6, 12Z 46.5, 18Z 41.6, 19Z 37.7, 20Z 45.2; the 20Z run puts 74-84 mm
+  on Maynard, Sudbury, Stow, Hudson and Wayland (one run). Wayland lies outside the District run's box and Sudbury is only 49 % covered, so a
+  quiet District list there says nothing.
+- District 18Z trial: 375 likely / 51 possible with 7 of 8 members (12Z: 456 / 68); its newest member alone closes 203 (12Z's 357). Member 4
+  (17Z) solved but its post ended ok:false at 21:00Z (cause not read here); the post was queued again at 21:53Z. If it lands, likely can only stay or
+  rise: that is the counting rule, not a worse storm.
+- Length budget (LEN_BUDGET1), stop rule fixed now: each list in its frozen order, keeping the last road that leaves the running length at or
+  under 3 % of District road length (roster 45,099 roads, 15,493 km by length_m in d3_sep2023_t2/features_sep2023.csv); ties at the cut by lowest
+  segment id as in Op note 46; the tied count printed beside the score. Expected (autopilot's count, the scorer must reproduce it): 06Z 614 roads
+  (cut 23 cm, 50 tied), 00Z 623 (19 cm, 64 tied), static d 770 (1 tied), map10 e 645 (9), Dec 24 list f 626 (34), all inside the saved top 1,353.
+  Overlap with 06Z by length: 00Z 0.79, d 0.15, e 0.82, f 0.80.
