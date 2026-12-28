@@ -315,3 +315,13 @@ Operations note 28 (28 Dec 01:50Z; before the 00Z District run landed; before an
   curve-number estimate, one soil mix, storm totals). If it lands far outside that, the estimate is wrong, not the run.
 - SPREAD_ARM1: the 00Z spreading-off member and its 3 % list were queued at 01:50Z (rule 4: the scored ranking run must finish before radar first
   shows 2 mm; 06Z may not land in time). On landing: newest member alone, all whole-storm members, then likely; FREEZE_GAP1 check on 00Z.
+
+Operations note 29 (28 Dec 02:54Z; before any rain; descriptive):
+- Correction to Op note 25 (dated, Op note 25 is not rewritten): its NBM 19Z-21Z figure of 46.6 mm mean / 68 max at the 3 % list roads was a
+  decoding slip in the autopilot's read. NBM GRIB files store every second row right to left (alternativeRowScanning=1); read without turning
+  those rows, the 19Z file gives 47.3 mm in a fixed box and Natick 25, with them 63.3 and Natick 68. The NBM figures in Op notes 19, 20 and 28
+  fit the correct decoding. outlook.py is not affected (its 28 Dec 18Z-00Z mean 36.2 matches the corrected 36.3); HRRR is not affected.
+- NBM by run, fixed box (42.02-42.72 N, 72.10-71.35 W; compare only within this list), sum of five 6 h blocks ending 28 Dec 12Z to 29 Dec
+  12Z: 07Z 63.7 mm; 13Z/17Z/18Z 55.2 (identical fields); 19Z/00Z about 63 (identical fields); 02Z about 67 on four blocks from 12Z (00Z on the
+  same blocks 62.9). Highest cell about 75 near Natick. Block 28 Dec 18Z-00Z 39.1 (00Z 36.3). HRRR 00Z in the same box 76.7 mean, 121 max.
+  Range stays about 65-75 mm.
