@@ -4,6 +4,13 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 
 ## 2026-12-28
 
+- 09:14Z LEFT_ALL1 live (display only; Mo's yes 09:13Z): the line "Likely closed in the previous forecast, not computed now" looked back one
+  cycle, so on 28 Dec 00Z it named 16 roads and forgot 14 of the 30 that left the boxes during this storm (Leominster 5, Oxford 4, Douglas 2,
+  Sutton 2, Spencer 1, Charlton 1), and it named Winchendon although its road was likely in the same forecast. It now looks back over every
+  earlier cycle of the open storm (the forecast archive), never names a road the present cycle lists as likely, and reads "Likely closed in an
+  earlier forecast of this storm, not computed now". Applied to the current (00Z) status too: only its town_coverage changed. Counts, boxes,
+  lists and gate unchanged. Page version n29.
+
 - 00:52Z OUTLOOK_SEAM1 cut widened (same display fix Mo said yes to on 27 Dec): the 00:39Z outlook still showed Monday 76 mm in the 2-hour bars
   against 60 from the NBM GRIB (ratio 1.28, under the 1.35 cut) and Tuesday 12 against 4 (under the 5 mm floor). The bars are now also dropped
   when they differ from the GRIB day total by at least 5 mm and by more than 20 %. Back-test on 228 past outlooks: every earlier drop kept, 22
