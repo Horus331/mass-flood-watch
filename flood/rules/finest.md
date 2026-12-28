@@ -26,3 +26,11 @@ The number of a road: metres under more than 15 cm on the fine squares.
 Test: does its place among the roads with fine water add to the list of the second version (rank.second, weights kept as they are)? A road without a fine tile gets 0, and the middle is taken off, so that being chosen counts for nothing. Two weights only, the list and the fine water, fitted on one storm and read on the other, both ways. It GOES IN if the gain in log chance per report is above 0 in both directions and the range of all 141 spots (drawn within their storm) is above 0. Shown beside it: the three scores with and without.
 (Changed before any fine water was read: in a rehearsal with random fine water the first form of this test, all fine roads put before all others with seven weights fitted on one storm, let the random water in. checks/fine_test.py rehearse now counts how often random water passes.)
 If it does not go in, the finest squares have been given their fair try, and 20 m squares stay for the district.
+
+### Read 28 Dec 05:15Z, all 54 parts: STAYS OUT
+857 roads of August 2021 and 450 of September 2023 have fine water; 34 of 55 and 44 of 86 spots lie on them. Gain per report -0.002 and -0.003, together -0.003 (-0.009 to 0.003); the weight found for the fine water is -0.03 on one storm and 0.06 on the other, so nothing.
+| Top 3 %, weights from the other storm | August 2021 | September 2023 |
+|---|---|---|
+| The list | 36.4 / 32.7 / 30.9 | 44.2 / 31.4 / 22.1 |
+| The list with fine water | 36.4 / 32.7 / 29.1 | 44.2 / 32.6 / 23.3 |
+In plain words: 1 m squares see the water along the street much better, and that does not tell which of the wet roads people report. The finest squares have had their fair try and 20 m squares, with the 2 m heights inside, stay for the district. Limits: only the first tenth of the roads had fine water, and only the street's own water, no brook from above.

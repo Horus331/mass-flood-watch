@@ -58,3 +58,7 @@ So on the 90 open spots one more number is read, by the second version's look: t
 Nothing else in the ranking may use the 90 spots from now on. The 1 m squares (rules/finest.md) are judged on the building storms and may still change the water before the freeze.
 Files of the 23 storms made 27 Dec 19:49Z: soil and paved water of every storm (data/storms). No map and no score of them exists yet.
 List of runs: experiments/sealed_runs.json (prep/job_list.py), 53 jobs, 314 basin-storms, every basin that holds a ranked road and all above it. River start: gauges at the first hour of each file (August 2026 still waits for its day at the gauges). The runs start after the storm of 28 December.
+
+## FROZEN, 28 Dec 05:20Z
+Everything that could still change the ranking has been read: the 90 open spots (better place of two models: yes, by the rule) and the 1 m squares (out). List A is now: experiments/edges.yaml, 20 m squares; rank.second with the better place of the new and the old model; weights data/rank_weights.json (length 1.009, cars 0.138, water 0.48, drains -0.404, heaviest hour 0.279); list B data/rank_weights_dry.json. The commit that adds this paragraph is the frozen one. Until the look only faults that stop a run may be mended, and each is written here.
+The runs of the 23 storms begin here now, on this computer and not on GitHub, which belongs to the live forecast until the storm of 28 December is over. The largest river systems go first.
