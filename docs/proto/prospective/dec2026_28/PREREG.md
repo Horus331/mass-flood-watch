@@ -413,3 +413,22 @@ Operations note 34 (28 Dec 08:51Z; written before any 06Z District list was look
 - The public forecast workflow for the 06Z cycle was started at 07:49Z and was still waiting for a runner at 08:51Z (the 04:10Z and 05:50Z
   schedule slots did not start).
 - HRRR 07Z, 28 Dec 07Z to 29 Dec 01Z over District towns: 70.5 mm mean (06Z 74.8); heaviest 18Z-00Z unchanged. 68-95 mm stands.
+
+Operations note 35 (28 Dec 09:50Z; written before any report was read):
+- Onset over the town mask (prospective_dec2026_radar.py, RadarOnly 1 h): hour ending 08Z max 0.9 mm, hour ending 09Z 1.6 mm (Franklin;
+  mean 0.36); the hour ending 10Z was not yet posted at 09:50Z and is logged when it is. 2-min files (autopilot's read, same mask): 09:12Z 2.0
+  (not over), 09:14Z 2.2 (first over), 09:40Z 2.5 (West Boylston, mean 0.57). So the primary clock-hour deadline cannot be before 10:00Z.
+- Ranking run under rule 4, both readings reported: primary (clock hour) 28 Dec 06Z, on time (member finished 09:13:53Z, map 09:26:56Z,
+  top3pct committed 09:27:27Z, freeze folder 2026122806 09:29:26Z with 1,353 listed and its checks ok) if the hour ending 10Z is the first over
+  2.0 or later; sensitivity (2-min, 09:14Z) 28 Dec 00Z, since 06Z's list and freeze came after 09:14Z. Op note 33's expectation of 00Z does
+  not hold on the primary reading.
+- Not on time at 06Z: only 1 of 8 members was finished when the 06Z District status was published, so its k-of-n (0 likely / 336 possible) is
+  partial and no 06Z shadow_kofn.csv exists. The on-time red-line list is 00Z's frozen shadow_kofn.csv with its 2-road addendum (332 likely);
+  06Z's full k-of-n is labelled late unless it lands before the deadline. Newest list (a) on time: list_a_upto_2026122800.
+- Expected value: from the four frozen top3pct files (27 Dec 12Z, 18Z, 28 Dec 00Z, 06Z; p_close >= 0.5) 344 roads close in two or more and 175
+  in all four, so the finished 06Z District likely count cannot be below 344; a rise from 332 to about 344 is the count rule, not a worse storm.
+- 06Z member alone: 336 closed (Op note 33 expected 300-400: hit); 192 of 00Z's 211 are in it. Its 3 % list shares 1,152 of 1,353 with 00Z,
+  1,242 with 18Z, 1,219 with 12Z, 1,164 with control (e), 1,162 with control (f): close to the fixed 10-year map, so a tie with it is likely.
+- SPREAD_ARM1 06Z had not landed at 09:50Z; if it lands after the deadline it is labelled late and the on-time pair stays 00Z (35 / 211).
+- Public 06Z forecast run: started 07:49:40Z (its flood jobs from 07:51Z); at 09:50Z 22 of 45 jobs were done.
+- HRRR 06Z over District towns to 29 Dec 12Z: 95.7 mm mean, highest 122.8 (Paxton); 07Z and 08Z steady over the same hours.

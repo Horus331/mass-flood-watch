@@ -703,3 +703,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 07:50Z 28 Dec: 08:00Z hand-off logged. 28 Dec Op note 33 (onset earlier than 11Z; ranking run 00Z expected; rain back up to 68-95 mm; likely floor 312 rebuilt). Forecast workflow had not run since 03:26Z; started one at 07:49Z for the 06Z cycle (another start at 07:49:40Z ran first).
 - 08:51Z 28 Dec: 09:00Z hand-off logged. 28 Dec Op note 34 (corrects 33: onset over the town mask; hour ending 08Z masked max 0.9 mm; deadline rules; rule 4 as written). Public 06Z workflow waiting for a runner since 07:49Z. SENTINEL_MASK1 not built mid-storm.
 - 09:14Z 28 Dec: LEFT_ALL1 put live on Mo's yes (09:13Z); current status updated (16 -> 30 roads named).
+- 09:50Z 28 Dec: 10:00Z hand-off logged. 28 Dec Op note 35 (ranking run: primary 06Z, sensitivity 00Z; 06Z k-of-n partial; floor 344). WET_LIST1 backlogged. Public 06Z run 22 of 45 jobs done.
