@@ -325,3 +325,18 @@ Operations note 29 (28 Dec 02:54Z; before any rain; descriptive):
   12Z: 07Z 63.7 mm; 13Z/17Z/18Z 55.2 (identical fields); 19Z/00Z about 63 (identical fields); 02Z about 67 on four blocks from 12Z (00Z on the
   same blocks 62.9). Highest cell about 75 near Natick. Block 28 Dec 18Z-00Z 39.1 (00Z 36.3). HRRR 00Z in the same box 76.7 mean, 121 max.
   Range stays about 65-75 mm.
+
+Operations note 30 (28 Dec 03:53Z; before any rain; descriptive):
+- District 28 Dec 00Z shadow, all 8 members (03:44Z): 332 likely / 57 possible. The 222 / 142 shown at 03:21-03:29Z had only 5 of 8 members
+  (without 27 Dec 18Z, the wettest) and is not compared with 313. Closed per member (top3pct p_close >= 0.5): 00Z 211, 18Z 356, 12Z 301,
+  06Z 151; these rebuild the counts exactly. Op note 28's expectation for the 00Z member (100-200) is a miss at 211; its other one, likely
+  stays at 293 or more, held. Of the 332, 125 do not close in the newest member; 188 close in all three whole-storm members; 19 are NONROAD1
+  paths. Of the public 18Z 66, 58 close in the 00Z member and 65 are in the District 332. The 00Z 3 % list shares 89 % with the 18Z and 12Z
+  lists, 80 % with control list (e), 76 % with the 24 Dec 06Z list.
+- Freeze: at 03:53Z the 2026122800 folder has FREEZE.json, top3pct.csv and CRITICAL.csv but no shadow_kofn.csv yet (the map is still pending;
+  freeze28 runs every 30 min and writes it once the full k-of-n is on main, from the Turing dump or the status). FREEZE_GAP1 check and the 00Z
+  spreading-off 3 % list follow when they land.
+- Rule-4 clock, written now: HRRR 02Z is earlier and wetter than 00Z up to 28 Dec 20Z (31 vs 23 mm in the fixed box); its highest cell
+  reaches 3 mm in the hour ending 11Z and 4 mm by 12Z, so radar may first show 2 mm about 11Z on 28 Dec. The 00Z ranking list took about
+  1 h 41 min from request; a 06Z ranking list requested on time should finish before then. Whichever cycle rule 1 picks is logged with the time
+  radar first shows 2 mm.
