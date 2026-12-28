@@ -340,3 +340,24 @@ Operations note 30 (28 Dec 03:53Z; before any rain; descriptive):
   reaches 3 mm in the hour ending 11Z and 4 mm by 12Z, so radar may first show 2 mm about 11Z on 28 Dec. The 00Z ranking list took about
   1 h 41 min from request; a 06Z ranking list requested on time should finish before then. Whichever cycle rule 1 picks is logged with the time
   radar first shows 2 mm.
+
+Operations note 31 (28 Dec 04:52Z; before any rain):
+- River: a new river Flood Warning (03:01Z) covers Fitchburg, Leominster, Lancaster, Lunenburg, Sterling, Westminster, Ashby and Townsend,
+  29 Dec 02:43Z to 30 Dec 00Z. Gauge forecasts moved (frozen 20:54Z file vs 03:58Z file): Fitchburg 6.6 to 7.1 ft, crest now 29 Dec 06Z;
+  Northbridge 9.2 to 9.5, crest 29 Dec 06Z; East Pepperell 8.6 to 9.5, crest 30 Dec 18Z; Maynard 5.9, 30 Dec 18Z; Woonsocket 10.3, 29 Dec 18Z.
+  Fitchburg and Northbridge now crest very likely inside rule 2's window, so reports there are tagged river or street too (Op note 24).
+- Rain, fixed box of Op note 29: NBM 01Z-03Z (identical 6 h fields) 67.4 mm to 29 Dec 12Z, max 75; HRRR 03Z wetter early than 00Z (37.4 vs
+  30.7 mm to 21Z). Range stays about 65-75. Rule-4 clock: the box's highest cell first passes 2 mm in the hour ending 12Z in HRRR 03Z (ending
+  11Z in 02Z); 11Z stays the safe deadline.
+- SPREAD_ARM1 00Z: landed 03:55Z; its 3 % list passes the checks (45,099 segments, budget 1,353, 1,353 listed, 2,097 positive scores). It
+  closes 35 roads against 211 for the live 00Z member; all 35 are inside the live 211 and close in all three live whole-storm members. Off/live
+  by cycle: 12Z 82/301, 18Z 100/356, 00Z 35/211; 3 % list shared with live 1,115 of 1,353. The drier run cuts the off count by about 65 % and
+  the live count by about 41 %. Both arms start at normal ground wetness while the ground reads wet, so neither count is shown right.
+  Dated copy in spreadoff/.
+- Reading of check (i), written now (adopts nothing): with off and live closed counts and the radar-rain run's count n (same AMC II start),
+  off passes (|ln(off/n)| at most half of |ln(live/n)|) only for off^2/live <= n <= (off^2 x live)^(1/3); live is nearer on a log scale above
+  sqrt(off x live). For the 00Z pair: off passes for n from 6 to 63; live is nearer above about 86. Recomputed for the cycle rule 1 picks.
+- FREEZE_GAP1, 00Z: shadow_kofn.csv holds 330 of 332 likely; missing are the same two roads (12583, 29143). A dated addendum names them
+  (shadow_kofn_addendum_20261228T0452Z.csv); the frozen file is not rewritten. Rebuilding from the frozen per-member top3pct files gives exactly 332.
+- 06Z: the spreading-off 06Z member and its 3 % list are queued to start after the live 06Z member 0 solve, so a like-for-like arm exists if
+  rule 1 picks 06Z.

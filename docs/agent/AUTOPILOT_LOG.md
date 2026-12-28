@@ -697,3 +697,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 01:50Z 28 Dec: 02:00Z hand-off logged. Spreadoff 00Z member and 3 % list queued. 28 Dec Op note 28 (HRRR 00Z 74 mm; likely count cannot fall; 00Z member expected 100-200). KOFN_STALE1 backlogged.
 - 02:54Z 28 Dec: 03:00Z hand-off logged. 28 Dec Op note 29 (correction to Op note 25 NBM read; NBM by run). NBM_ROWS1 backlogged.
 - 03:53Z 28 Dec: 04:00Z hand-off logged. 28 Dec Op note 30 (District 00Z 332/57; 00Z member 211, a miss of the 100-200 guess; rule-4 clock about 11Z). freeze28 dispatched; shadow_kofn for 00Z waits for the map. Backlog KOFN_STALE1 update, KOFN_PARTIAL_TEXT1.
+- 04:52Z 28 Dec: 05:00Z hand-off logged. 28 Dec Op note 31 (river crests earlier; spreadoff 00Z 35/211 frozen; check (i) reading; FREEZE_GAP1 00Z addendum). Spreadoff 06Z queued behind the live 06Z member 0. SHIFT_ARM1 backlogged.
