@@ -1,16 +1,20 @@
 {
- "made": "2026-12-28T17:26Z",
+ "made": "2026-12-28T17:41Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "WATCH",
  "blind": false,
  "since": "2026-12-27T06:49Z",
  "raw_state": "WATCH",
- "last_condition": "2026-12-28T17:26Z",
+ "last_condition": "2026-12-28T17:41Z",
  "reasons": [
   "Flood Watch until 2026-12-29T12:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
   "Flood Watch until 2026-12-29T12:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
   "Flood Watch until 2026-12-29T12:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
+  "Flood Warning (river) from 2026-12-29T06:00Z until 2026-12-30T00:00Z (Auburn, Blackstone, Douglas, Grafton, ...)",
+  "Flood Warning (river) from 2026-12-29T11:32Z until 2026-12-30T02:00Z (Groton, Lunenburg, Pepperell, Shirley, ...)",
+  "Flood Warning (river) from 2026-12-29T10:25Z until 2026-12-31T06:00Z (Bellingham, Blackstone)",
+  "Flood Warning (river) from 2026-12-29T12:00Z until 2026-12-29T06:00Z (Berlin, Bolton, Hudson, Marlborough, ...)",
   "Flood Warning (river) from 2026-12-28T23:26Z until 2026-12-29T05:30Z (Framingham, Natick, Sudbury, Wayland)",
   "Flood Warning (river) from 2026-12-29T01:30Z until 2026-12-30T03:00Z (Ashby, Fitchburg, Lancaster, Leominster, ...)",
   "Flood Warning (river) from 2026-12-28T21:36Z until 2026-12-29T05:30Z (Franklin, Holliston, Medway, Millis, ...)",
@@ -20,7 +24,7 @@
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-28T17:26Z",
+   "last": "2026-12-28T17:41Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -85,6 +89,69 @@
     }
    ],
    "ahead": [
+    {
+     "event": "Flood Warning",
+     "sent": "2026-12-28T17:38Z",
+     "start": "2026-12-29T06:00Z",
+     "end": "2026-12-30T00:00Z",
+     "towns": [
+      "Auburn",
+      "Blackstone",
+      "Douglas",
+      "Grafton",
+      "Mendon",
+      "Millville",
+      "Northbridge",
+      "Shrewsbury",
+      "Sutton",
+      "Upton",
+      "Uxbridge",
+      "Worcester"
+     ],
+     "vtec": "/O.NEW.KBOX.FL.W.0040.261229T0600Z-261230T0000Z/"
+    },
+    {
+     "event": "Flood Warning",
+     "sent": "2026-12-28T17:38Z",
+     "start": "2026-12-29T11:32Z",
+     "end": "2026-12-30T02:00Z",
+     "towns": [
+      "Groton",
+      "Lunenburg",
+      "Pepperell",
+      "Shirley",
+      "Townsend"
+     ],
+     "vtec": "/O.NEW.KBOX.FL.W.0043.261229T1132Z-261230T0200Z/"
+    },
+    {
+     "event": "Flood Warning",
+     "sent": "2026-12-28T17:38Z",
+     "start": "2026-12-29T10:25Z",
+     "end": "2026-12-31T06:00Z",
+     "towns": [
+      "Bellingham",
+      "Blackstone"
+     ],
+     "vtec": "/O.NEW.KBOX.FL.W.0042.261229T1025Z-261231T0600Z/"
+    },
+    {
+     "event": "Flood Warning",
+     "sent": "2026-12-28T17:38Z",
+     "start": "2026-12-29T12:00Z",
+     "end": "2026-12-29T06:00Z",
+     "towns": [
+      "Berlin",
+      "Bolton",
+      "Hudson",
+      "Marlborough",
+      "Maynard",
+      "Stow",
+      "Sudbury",
+      "Wayland"
+     ],
+     "vtec": "/O.NEW.KBOX.FL.W.0044.261229T1200Z-000000T0000Z/"
+    },
     {
      "event": "Flood Warning",
      "sent": "2026-12-28T17:16Z",
@@ -163,10 +230,10 @@
    ]
   },
   "radar": {
-   "last": "2026-12-28T17:22Z",
-   "next": "2026-12-28T17:24Z",
+   "last": "2026-12-28T17:38Z",
+   "next": "2026-12-28T17:40Z",
    "product": "MRMS RadarOnly QPE 1 h",
-   "max_1h_mm": 8.2
+   "max_1h_mm": 9.7
   },
   "hrrr": {
    "last": "2026-12-28T16:00Z",
