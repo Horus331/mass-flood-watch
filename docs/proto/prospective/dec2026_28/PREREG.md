@@ -611,3 +611,7 @@ Operations note 46 (28 Dec 20:55Z; before any report was read):
   21Z to 29 Dec 11Z: HRRR 19Z 45 mm, 18Z 48, 06Z (ranking run) 59, so about 77 mm at most and the ranking run on the wet side.
 - Alerts: the site is ACTIVE since 19:59Z on an areal NWS Flood Warning (sent 19:47Z, to 00Z), the first in force this storm.
 - French River at Webster 7.20 ft has passed action stage (7.0; minor 8.5) with no current forecast; added to RIVER_LATE1's gauge list now.
+- Public 28 Dec 12Z landed (by 20:56Z): 104 likely / 15 possible, no missing hours; its "not computed now" line already uses the whole-storm rule
+  (61 roads, top Worcester 9, Oxford 7, Charlton 5). The boxes sit over the centre and south plus one east box (x 202-222 km); Sherborn is the
+  only one of the wettest eastern towns left fully outside. The rise is mostly more members reaching the storm (Op note 39). Outlook 20:51Z:
+  Monday bars 75.6 mm against the GRIB 63.3 (ratio 1.19, inside the 20 % cut; the normal 1 h vs 6 h difference, OUTLOOK_SEAM1 B).
