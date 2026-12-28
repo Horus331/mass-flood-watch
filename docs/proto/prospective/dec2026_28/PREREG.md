@@ -361,3 +361,18 @@ Operations note 31 (28 Dec 04:52Z; before any rain):
   (shadow_kofn_addendum_20261228T0452Z.csv); the frozen file is not rewritten. Rebuilding from the frozen per-member top3pct files gives exactly 332.
 - 06Z: the spreading-off 06Z member and its 3 % list are queued to start after the live 06Z member 0 solve, so a like-for-like arm exists if
   rule 1 picks 06Z.
+
+Operations note 32 (28 Dec 06:54Z; before any rain; descriptive):
+- Public 28 Dec 00Z landed 06:08Z, no missing hours: 70 likely / 6 possible (18Z: 66 / 13); 50 roads in both lists, 20 new, 16 gone; 52 of
+  the 70 at k >= 3 (17 at 18Z). 58 of the 70 close in the newest District member; Mill Street, Holden is not in the District list. 4 of the
+  70 are NONROAD1 paths.
+- Over the five public cycles 101 roads were likely at least once; 31 are not likely at 00Z: 30 lie outside today's boxes and one (Route 31,
+  Paxton) is inside and now possible. All 31 are still likely in the District 00Z shadow. No road that left the list was shown dry.
+- Reading rule, written before 06Z lands: 06Z holds four whole-storm members (12Z, 18Z, 00Z, 06Z) and likely still needs 2, so a higher count
+  alone does not mean a wetter storm; compare the newest member alone (Op note 25).
+- HRRR 05Z (fixed box) 55.4 mm to 23Z against 48.9 in 00Z; it ends at 23Z. Highest cell first passes 2 mm in the hour ending 12Z in both; 11Z
+  stays the safe rule-4 deadline.
+- Display fault found (LEFT_ALL1): the page line for roads that left the boxes looks back one cycle, so at 00Z it names 16 roads in 8 towns,
+  including Winchendon whose road is likely in the same forecast, and leaves out Leominster 5, Oxford 4, Douglas 2, Sutton 2, Spencer 1 and
+  Charlton 1. A fix (whole storm, never a road likely now; replay of 00Z gives 30 roads) is built and tested but not live: it waits for Mo's
+  yes. It changes no count, box or list.
