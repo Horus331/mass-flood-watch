@@ -455,3 +455,15 @@ Operations note 36 (28 Dec 10:48Z; before any report was read):
 - River pre-rise reading: all gauges with a defined flood stage below it at about 09:30Z (nearest Maynard 4.29 ft against 5.0, forecast 5.9 on
   30 Dec 18Z). Dated copy of the gauge file: river/gauges_20261228T1048Z.json.
 - Rain: HRRR 09Z matches 06Z over District towns (hours ending 12Z-00Z 69.2 vs 67.9 mm; to 03Z 78.6 vs 78.3); radar so far follows HRRR 06Z.
+
+Operations note 37 (28 Dec 11:57Z; before any report was read):
+- Second onset reading confirmed (autopilot's read, RadarOnly 1 h, 73-town mask): hour ending 11Z mean 1.71 mm, max 3.5 (Sturbridge); hour
+  ending 10Z mean 0.85. The District-mean 1 mm/h deadline is 11:00Z; the full 06Z k-of-n (10:32Z) and the 06Z spreading-off list (10:17Z) are
+  on time for that reading only. The primary ranking run (rule 4, first reading) stays 06Z with its on-time red-line list from 00Z.
+- For the record, no rule change: the gauge-corrected products read much less. MultiSensor Pass1 District means 0.24 / 0.68 / 0.67 mm for
+  hours ending 09 / 10 / 11Z against RadarOnly 0.36 / 0.85 / 1.71; Pass2 maxima 1.2 and 1.9 mm for 09Z and 10Z, so Pass2 had not crossed 2 mm by
+  10Z. Rule 1 names RadarOnly, so 06Z stands; the result says so, as 24 Dec did. Rain totals are compared with Pass2, not RadarOnly (07-11Z:
+  RadarOnly 2.9 mm, HRRR 06Z 1.8, Pass1 about 1.6).
+- Rain, town mask: NBM 10Z and 11Z both 81 mm District mean for hours ending 28 Dec 13Z to 29 Dec 12Z, highest 96-97 (01Z and 07Z: 80). HRRR
+  10Z vs 06Z, hours ending 13Z-00Z: 71 vs 68 mm. Peak hours ending 19Z to 00Z. Earlier NBM figures of about 68 were box means to 29 Dec 12Z,
+  not the town mask, so 68 to 81 is not a rise.
