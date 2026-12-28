@@ -1,13 +1,13 @@
 {
- "made": "2026-12-28T09:32Z",
+ "made": "2026-12-28T10:28Z",
  "made_by": "proto/live_feeds.py run",
  "doc": "docs/proto/live/LIVE_FEEDS.md",
  "feeds": {
   "rain": {
    "state": "ok",
-   "last_success": "2026-12-28T09:32Z",
-   "last_attempt": "2026-12-28T09:32Z",
-   "seconds": 4.3,
+   "last_success": "2026-12-28T10:28Z",
+   "last_attempt": "2026-12-28T10:28Z",
+   "seconds": 5.8,
    "error": null,
    "file": "rain.json",
    "source": {
@@ -20,9 +20,9 @@
   },
   "nowcast": {
    "state": "ok",
-   "last_success": "2026-12-28T09:32Z",
-   "last_attempt": "2026-12-28T09:32Z",
-   "seconds": 3.4,
+   "last_success": "2026-12-28T10:28Z",
+   "last_attempt": "2026-12-28T10:28Z",
+   "seconds": 5.4,
    "error": null,
    "file": "nowcast.json",
    "source": {
@@ -31,9 +31,9 @@
   },
   "flash": {
    "state": "ok",
-   "last_success": "2026-12-28T09:32Z",
-   "last_attempt": "2026-12-28T09:32Z",
-   "seconds": 3.3,
+   "last_success": "2026-12-28T10:28Z",
+   "last_attempt": "2026-12-28T10:28Z",
+   "seconds": 4.6,
    "error": null,
    "file": "flash.json",
    "source": {
@@ -45,33 +45,33 @@
   },
   "nwm": {
    "state": "ok",
-   "last_success": "2026-12-28T09:32Z",
-   "last_attempt": "2026-12-28T09:32Z",
-   "seconds": 24.7,
+   "last_success": "2026-12-28T10:28Z",
+   "last_attempt": "2026-12-28T10:28Z",
+   "seconds": 45.7,
    "error": null,
    "file": "nwm.json"
   },
   "snow": {
    "state": "ok",
-   "last_success": "2026-12-28T09:32Z",
-   "last_attempt": "2026-12-28T09:32Z",
-   "seconds": 5.4,
+   "last_success": "2026-12-28T10:28Z",
+   "last_attempt": "2026-12-28T10:28Z",
+   "seconds": 1.4,
    "error": null,
    "file": "snow.json"
   },
   "validation": {
    "state": "ok",
-   "last_success": "2026-12-28T09:32Z",
-   "last_attempt": "2026-12-28T09:32Z",
-   "seconds": 2.3,
+   "last_success": "2026-12-28T10:28Z",
+   "last_attempt": "2026-12-28T10:28Z",
+   "seconds": 3.0,
    "error": null,
    "file": "validation.json"
   },
   "workzones": {
    "state": "ok",
-   "last_success": "2026-12-28T09:32Z",
-   "last_attempt": "2026-12-28T09:32Z",
-   "seconds": 0.7,
+   "last_success": "2026-12-28T10:28Z",
+   "last_attempt": "2026-12-28T10:28Z",
+   "seconds": 0.9,
    "error": null,
    "file": "workzones.json"
   }
@@ -82,29 +82,48 @@
   "flash_towns": [],
   "nwm_exceed": [
    "u108028",
+   "u108497",
+   "u108507",
    "u108532",
    "u117001",
    "u122392",
+   "u126532",
    "u129729",
    "u137299",
    "u151458",
    "u50788",
+   "u53495",
+   "u54883",
+   "u54894",
    "u54926",
    "u54927",
    "u55086",
    "u55252",
+   "u55880",
+   "u56913",
+   "u56918",
    "u57064",
+   "u57074",
    "u57075",
    "u57077",
    "u57893",
    "u58268",
+   "u58480",
    "u58565",
+   "u58702",
    "u58956",
    "u58957",
+   "u59392",
+   "u59927",
    "u61788",
    "u62450",
+   "u62696",
+   "u62697",
    "u63516",
    "u63963",
+   "u64673",
+   "u66408",
+   "u67795",
    "u75589",
    "u79142",
    "u82606"
@@ -113,14 +132,38 @@
  },
  "material": {
   "rain": {
-   "m1": 2,
-   "m3": 2,
-   "wet": []
+   "m1": 3,
+   "m3": 3,
+   "wet": [
+    "DOUGLAS",
+    "HOLDEN",
+    "HOPKINTON",
+    "HUBBARDSTON",
+    "LANCASTER",
+    "NORTH BROOKFIELD",
+    "NORTHBOROUGH",
+    "NORTHBRIDGE",
+    "OAKHAM",
+    "PAXTON",
+    "PRINCETON",
+    "SUTTON",
+    "UXBRIDGE",
+    "WESTBOROUGH",
+    "WORCESTER"
+   ]
   },
   "nowcast": {
-   "m1": 3,
-   "m2": 5,
-   "wet": []
+   "m1": 4,
+   "m2": 6,
+   "wet": [
+    "EAST BROOKFIELD",
+    "GARDNER",
+    "NORTH BROOKFIELD",
+    "OAKHAM",
+    "PAXTON",
+    "RUTLAND",
+    "SPENCER"
+   ]
   },
   "flash": {
    "flagged": [],
@@ -130,34 +173,53 @@
   "nwm": {
    "exceed": [
     "u108028",
+    "u108497",
+    "u108507",
     "u108532",
     "u117001",
     "u122392",
+    "u126532",
     "u129729",
     "u137299",
     "u151458",
     "u50788",
+    "u53495",
+    "u54883",
+    "u54894",
     "u54926",
     "u54927",
     "u55086",
     "u55252",
+    "u55880",
+    "u56913",
+    "u56918",
     "u57064",
+    "u57074",
     "u57075",
     "u57077",
     "u57893",
     "u58268",
+    "u58480",
     "u58565",
+    "u58702",
     "u58956",
     "u58957",
+    "u59392",
+    "u59927",
     "u61788",
     "u62450",
+    "u62696",
+    "u62697",
     "u63516",
     "u63963",
+    "u64673",
+    "u66408",
+    "u67795",
     "u75589",
     "u79142",
     "u82606"
    ],
-   "top": 6.5
+   "top": 6.7
   },
   "snow": {
    "date": "2026-12-27",
@@ -235,7 +297,7 @@
   }
  },
  "committed": {
-  "utc": "2026-12-28T09:32Z",
+  "utc": "2026-12-28T10:28Z",
   "reason": "alert change"
  }
 }
