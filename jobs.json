@@ -54058,6 +54058,25 @@
     "mem": "64G"
    },
    "why": "RANKDUMP28: full ranking of the 28 Dec scored run (06Z) and its sensitivity run (00Z) for the similar-traffic score; saved after rain began, from stored run output"
+  },
+  {
+   "id": "fcd3_forecast_d3_2026122818_post4r",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-28T18Z",
+    "MEMBERS": "2026-12-28T18Z,2026-12-28T12Z,2026-12-28T06Z,2026-12-28T00Z,2026-12-28T17Z,2026-12-28T16Z,2026-12-28T15Z,2026-12-28T14Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-28T20:55:42Z",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "array": "4",
+    "partition": "short",
+    "mem": "112G",
+    "time": "02:30:00"
+   },
+   "why": "retry of member 4 post (ok false at 21:00Z after post_start)"
   }
  ],
  "cancel": [
