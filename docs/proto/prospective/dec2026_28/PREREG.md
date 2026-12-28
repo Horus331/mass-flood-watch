@@ -630,3 +630,20 @@ Operations note 47 (28 Dec 21:53Z; before any report was read):
   segment id as in Op note 46; the tied count printed beside the score. Expected (autopilot's count, the scorer must reproduce it): 06Z 614 roads
   (cut 23 cm, 50 tied), 00Z 623 (19 cm, 64 tied), static d 770 (1 tied), map10 e 645 (9), Dec 24 list f 626 (34), all inside the saved top 1,353.
   Overlap with 06Z by length: 00Z 0.79, d 0.15, e 0.82, f 0.80.
+
+Operations note 48 (28 Dec 22:56Z; before any report was read):
+- Rain (73-town mask, autopilot's decoder): radar hour ending 22Z 3.2 mm mean, 9.5 max; sum 07-22Z 38.0 (Pass1 36.8), max cell 58. Hours
+  ending 13-22Z radar 33.6 against HRRR 06Z (ranking run) 50.6 and 12Z 49.0: 34 % under the ranking run; town correlation 0.56 with 06Z, 0.78
+  with 12Z. Still to come (hours ending 23Z to 29 Dec 11Z): 06Z 41.5, 12Z 36.5, 20Z 36.3, 21Z 18.9; NBM 21Z 22.5. So about 57-61 mm for 28 Dec
+  07Z-29 Dec 11Z against 94.6 in the ranking run (ratio about 0.61), to be rechecked with later runs.
+- District 18Z complete: 393 likely / 46 possible with 8 members. The public 104 / 15 and this count come from wetter members and did not follow
+  the rain down.
+- Rivers (22:51Z feed): Maynard forecast peak 6.5 ft (moderate 6.0), 30 Dec 18Z, observed 4.54; Fitchburg 5.27 ft (action passed), forecast
+  7.7; French River at Webster 7.31. Kept on RIVER_LATE1's list.
+- D10 reading rule, added now: a D10 (radar-rain run) catch counts only on a road with new water. N = roads with new water in D10 is stated;
+  the comparison is with the first N roads of the frozen 06Z list, and the full 1,353 reading is printed beside it. A report on a tie-filled
+  dry road of D10's list is not a D10 catch.
+- Written ahead for D10 (autopilot's LOOKUP-style estimate): 10-35 closed roads (point 18), from radar plus HRRR 21Z, with the table's rain
+  window being each road's own storm rain (a fixed 28 Dec 16Z-04Z window gives far too few). SPREAD_ARM1 check (i) (off passes for n 17-122,
+  Op note 36) then turns on n near 17, set by the forecast being about 1.6 times too wet, not by the spreading. So a pass or fail of check (i)
+  here is read as about the rain amount, not the 20 km / 90th setting. No rule changes.
