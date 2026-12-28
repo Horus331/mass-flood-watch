@@ -1,5 +1,5 @@
 {
- "made": "2026-12-28T00:34Z",
+ "made": "2026-12-28T06:07Z",
  "made_by": "proto/ground_state.py",
  "area": "MassDOT District 3",
  "wetness": {
@@ -234,7 +234,7 @@
     false
    ]
   ],
-  "read_at": "2026-12-28T00:34Z",
+  "read_at": "2026-12-28T06:07Z",
   "source": "NWS daily climate report, Worcester (KORH), via Iowa Environmental Mesonet; CFGI after Molnau & Bissell (1983)",
   "snodas": {
    "date": "2026-12-27",
@@ -246,33 +246,33 @@
  },
  "soil": {
   "state": "wet",
-  "soilsat_top": 0.7023,
+  "soilsat_top": 0.6993,
   "stats": {
-   "source": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20261227/analysis_assim/nwm.t23z.analysis_assim.land.tm00.conus.nc",
-   "valid": "2026-12-27T23:00Z",
-   "mb": 134.6,
-   "mean": 0.7023,
+   "source": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20261228/analysis_assim/nwm.t05z.analysis_assim.land.tm00.conus.nc",
+   "valid": "2026-12-28T05:00Z",
+   "mb": 131.6,
+   "mean": 0.6993,
    "n_cells": 6534,
-   "p5": 0.569,
-   "p10": 0.584,
-   "p25": 0.649,
-   "p50": 0.697,
-   "p75": 0.759,
-   "p90": 0.813,
-   "p95": 0.856
+   "p5": 0.565,
+   "p10": 0.58,
+   "p25": 0.645,
+   "p50": 0.694,
+   "p75": 0.756,
+   "p90": 0.81,
+   "p95": 0.8514
   },
-  "valid_utc": "2026-12-27T23:00Z",
+  "valid_utc": "2026-12-28T05:00Z",
   "source": "NOAA National Water Model v3 operational analysis (analysis_assim, land, tm00): SOILSAT_TOP, fraction of saturation of the top 40 cm of soil, 1 km, District 3 mean",
-  "percentile": 91.1,
+  "percentile": 89.9,
   "clim_n": 1375,
   "clim_pcts": {
-   "p5": 0.6241,
-   "p10": 0.6312,
-   "p25": 0.6445,
-   "p50": 0.6611,
+   "p5": 0.6237,
+   "p10": 0.6311,
+   "p25": 0.6444,
+   "p50": 0.661,
    "p75": 0.6794,
-   "p90": 0.7,
-   "p95": 0.7135
+   "p90": 0.6996,
+   "p95": 0.7138
   },
   "clim_source": "NWM v3.0 retrospective (AWS noaa-nwm-retrospective-3-0-pds, CONUS/zarr/ldasout.zarr), SOIL_M layers 1-2 (0.1 / 0.3 m) / operational porosity per cell (= SOILSAT_TOP scale), daily mean of the 3-hourly District 3 box mean (lat (41.98, 42.75), lon (-72.25, -71.25)), 1979-02-01..2023-02-01, +-15 days of the date",
   "clim_note": "Percentile of the operational value among retrospective days; the two runs differ in forcing, so read it as approximate."
