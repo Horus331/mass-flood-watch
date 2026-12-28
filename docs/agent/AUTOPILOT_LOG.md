@@ -708,3 +708,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 11:57Z 28 Dec: 12:00Z hand-off logged. 28 Dec Op note 37 (second onset reading 11Z; gauge-corrected rain lower; NBM 81 mm town mask). ARCH_WIN1 backlogged. Public 06Z: 41 of 45 jobs done. Literature scouting: nothing to test.
 - 12:55Z 28 Dec: LEFT_ALL1 re-applied to the public 06Z status (Mo's 09:13Z yes): left 22 -> 42 roads, none likely now; only town_coverage changed.
 - 12:55Z 28 Dec: 13:00Z hand-off logged. 28 Dec Op note 38 (public 06Z 79/13, boxes moved south; LEFT_ALL1 42 roads; where-uncertainty). EDGE_STRIP1 evidence added.
+- 13:54Z 28 Dec: 14:00Z hand-off logged. 28 Dec Op note 39 (rain; freeze untouched; counts written ahead of the 12Z District run). Spreadoff 12Z queued behind the live 12Z member 0. LOOKUP1 and rebuild note backlogged.

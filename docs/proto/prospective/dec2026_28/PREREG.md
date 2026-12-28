@@ -483,3 +483,15 @@ Operations note 38 (28 Dec 12:55Z; before any report was read; descriptive):
   the public map is no sign of safety. The District 12Z run is frozen and logged when it lands, ahead of the public 12Z map.
 - Two river warnings show an end of 15:15Z today (the message expiry) before their onsets (WARN_END1); checked after 15:15Z, no code change
   mid-storm.
+
+Operations note 39 (28 Dec 13:54Z; written before the 28 Dec 12Z District run landed; descriptive):
+- Radar (autopilot's decode, town mask): hour ending 13Z 1.9 mm mean (Pass1 also 1.9); 13:42Z 1.9 mean, highest 7.3. Rain for hours ending
+  28 Dec 14Z to 29 Dec 12Z: HRRR 12Z 84 mm (06Z 92), NBM 12Z 79; block 18-00Z 51 / 51 / 47. HRRR 12Z peaks in the hours ending 22-23Z
+  (10-11 mm/h mean) and puts the wettest 18-00Z towns in the east (Wayland 64, Sudbury 62, Maynard 62, Natick 60), where the District run box has
+  no roads (x > 206 km); which towns the public 12Z boxes cover is logged when it lands.
+- Freeze folder check: no file in dec2026_28_freeze was modified after it was first committed.
+- Expected counts, written now (autopilot's LOOKUP1 estimate, unvalidated): the 12Z member alone about 368 closed roads (range 280-460); the
+  12Z spreading-off member about 66 (45-90; queued at 13:54Z, late for the primary reading). Likely floor: 321 roads already close in 2 of the 3
+  full runs that stay in (27 Dec 18Z, 28 Dec 00Z, 06Z). Expected likely about 430-560: the 08-11Z hourly members now reach 02-05Z on 29 Dec
+  and hold most of the heavy block, which the 06Z cycle's short members did not. A jump from 345 is therefore coverage of the storm by more
+  members, not a worse storm; the public 12Z count can jump the same way, and any status or note says so.
