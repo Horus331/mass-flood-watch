@@ -394,3 +394,22 @@ Operations note 33 (28 Dec 07:50Z; written as rain reaches the area, before any 
 - Expected counts, written before 06Z lands: the 06Z member alone about 300-400 closed roads (rough line through 00Z 211 at 77 mm, 12Z 301 at
   90, 18Z 356 at 94). District likely cannot be below 312: that many roads close in two or more of the 27 Dec 12Z, 18Z and 28 Dec 00Z members
   (rebuilt here from the frozen top3pct files at p_close >= 0.5: 312 in two or more, 56 in exactly one, 368 in any).
+
+Operations note 34 (28 Dec 08:51Z; written before any 06Z District list was looked at):
+- Correction to Op note 33: onset is read over the District 3 town mask, not from the sentinel. The sentinel's max_1h_mm (2.6 mm at 08:32Z)
+  takes the maximum over its whole box (SENTINEL_MASK1, open), and that cell was on the Rhode Island side (42.015 N, 71.465 W). Op note 33's
+  line that onset would be logged from the sentinel's own radar read is withdrawn.
+- Masked reading so far (proto/prospective_dec2026_radar.py, RadarOnly 1 h, 73 towns): hour ending 08Z District max 0.9 mm (Blackstone),
+  mean 0.01; hour ending 09Z not yet posted at 08:51Z. The autopilot's read of the 2-min files with the same polygons: District max 1.7 mm at
+  08:46Z (Millville, Bellingham), mean 0.25, while the unmasked box first passed 2 mm at 08:24Z. So rule 1's line has not been crossed as of
+  08:46Z.
+- Deadline under each reading, fixed now: by the 24 Dec precedent (24 Dec Op note 38) the primary is the clock-hour reading, so the deadline
+  is the end of the first clock hour whose masked District maximum is over 2.0 mm; the 2-min reading (first 2-min file whose masked maximum
+  is over 2.0 mm) is the sensitivity.
+- Rule 4 as written: if the 06Z District map is finished before the deadline, it is the ranking run; otherwise 00Z. Op note 33's expectation
+  (00Z) is replaced by this rule. The 06Z District solve was requested at 07:51:12Z; its start and finish times are logged when they land.
+  Forecasts put the onset anywhere from about 09Z to 14Z (HRRR 06Z District max 2.0 in the hour ending 10Z and 2.5 ending 12Z; HRRR 07Z 1.9 or
+  less until 3.1 ending 14Z; 08:34Z nowcast 1.4 in the first hour). Second reading (District mean 1 mm/h): hour ending 13Z in both HRRR runs.
+- The public forecast workflow for the 06Z cycle was started at 07:49Z and was still waiting for a runner at 08:51Z (the 04:10Z and 05:50Z
+  schedule slots did not start).
+- HRRR 07Z, 28 Dec 07Z to 29 Dec 01Z over District towns: 70.5 mm mean (06Z 74.8); heaviest 18Z-00Z unchanged. 68-95 mm stands.
