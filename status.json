@@ -82107,8 +82107,30 @@
     "elapsed": "00:00:21"
    },
    "finished": "2026-12-28T20:51:09Z"
+  },
+  "fcd3_forecast_d3_2026122818_post4r": {
+   "status": "submitted",
+   "slurm_id": "2870059",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-28T18Z",
+    "MEMBERS": "2026-12-28T18Z,2026-12-28T12Z,2026-12-28T06Z,2026-12-28T00Z,2026-12-28T17Z,2026-12-28T16Z,2026-12-28T15Z,2026-12-28T14Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-28T20:55:42Z",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "array": "4",
+    "partition": "short",
+    "mem": "112G",
+    "time": "02:30:00"
+   },
+   "after": [],
+   "at": "2026-12-28T22:21:18Z",
+   "error": null
   }
  },
- "updated": "2026-12-28T21:51:09Z",
+ "updated": "2026-12-28T22:21:18Z",
  "paused": false
 }
