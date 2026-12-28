@@ -1,12 +1,12 @@
 {
- "made": "2026-12-28T06:02Z",
+ "made": "2026-12-28T06:19Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "WATCH",
  "blind": false,
  "since": "2026-12-27T06:49Z",
  "raw_state": "WATCH",
- "last_condition": "2026-12-28T06:02Z",
+ "last_condition": "2026-12-28T06:19Z",
  "reasons": [
   "Flood Watch from 2026-12-28T11:00Z until 2026-12-29T12:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
   "Flood Watch from 2026-12-28T12:00Z until 2026-12-29T12:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
@@ -15,11 +15,11 @@
   "Flood Warning (river) from 2026-12-29T09:00Z until 2026-12-28T15:15Z (Framingham, Natick, Sudbury, Wayland)",
   "Flood Warning (river) from 2026-12-29T03:00Z until 2026-12-28T11:15Z (Framingham, Natick, Sudbury, Wayland)",
   "Flood Warning (river) from 2026-12-28T22:48Z until 2026-12-28T11:15Z (Franklin, Holliston, Medway, Millis, ...)",
-  "forecast rain over the flood-model trigger (issued 2026-12-27T18:00Z)"
+  "forecast rain over the flood-model trigger (issued 2026-12-28T00:00Z)"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-28T06:02Z",
+   "last": "2026-12-28T06:19Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -140,8 +140,8 @@
    ]
   },
   "radar": {
-   "last": "2026-12-28T05:58Z",
-   "next": "2026-12-28T06:00Z",
+   "last": "2026-12-28T06:16Z",
+   "next": "2026-12-28T06:18Z",
    "product": "MRMS RadarOnly QPE 1 h",
    "max_1h_mm": 0.0
   },
@@ -152,15 +152,15 @@
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
-   "last": "2026-12-28T00:34Z",
-   "issued": "2026-12-27T18:00Z",
+   "last": "2026-12-28T06:07Z",
+   "issued": "2026-12-28T00:00Z",
    "next": "every 6 h (HRRR 00/06/12/18Z cycles, ~4 h later)",
    "state": "run",
-   "headline": "66 road segments likely closed in the next 48 h, 13 more possible",
+   "headline": "70 road segments likely closed in the next 48 h, 6 more possible",
    "gate": true,
    "valid": [
-    "2026-12-27T18:00Z",
-    "2026-12-29T18:00Z"
+    "2026-12-28T00:00Z",
+    "2026-12-30T00:00Z"
    ]
   },
   "live_feeds": {
