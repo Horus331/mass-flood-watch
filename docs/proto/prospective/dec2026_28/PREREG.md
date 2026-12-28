@@ -565,3 +565,26 @@ Operations note 44 (28 Dec 18:54Z; before any report was read):
   under 5 located reports. Checks: no missing radar hour; the window covers every hour over 2 mm (ARCH_WIN1); 1,353 roads listed; the number
   of roads with new water is stated, and under 1,353 the 24 Dec tie rule applies (24 Dec Op note 80); frozen files untouched. No 3 % gain claimed.
   The same run serves SPREAD_ARM1's checks (i)-(iii).
+
+Operations note 45 (28 Dec 19:55Z; before any report was read):
+- Radar (73-town mask, autopilot's decoder): hour ending 19Z 5.5 mm mean, 9.2 max; hour to 19:44Z 8.1 mean, 12.4 max (Boxborough); sum 07-19Z
+  24.1 (Pass1 08-19Z 22.9). Hours ending 13-19Z: radar 19.8, Pass1 20.5, HRRR 06Z 24.2, 12Z 22.6, so radar is about 18 % under the ranking run;
+  town correlation with 06Z 0.51.
+- HRRR 18Z (to 48 h): main block (hours ending 19Z-00Z) 45.1 mm (06Z 50.7, 12Z 51.5); hours ending 20Z to 29 Dec 12Z 57.8 (06Z 69.0, 12Z 63.4).
+  Radar so far plus 18Z gives about 82 mm by 29 Dec 12Z. Wettest 20Z-00Z in 18Z: Wayland 64, Natick 58, Sudbury 57 (back east; one run). Its
+  last hour over 1 mm mean ends 29 Dec 09Z.
+- Rivers (19:30Z feed): all below flood; peaks unchanged (Maynard 6.1 ft 30 Dec 18Z; Fitchburg 7.7 ft 29 Dec 06Z). French River at Webster 6.95
+  ft, just under action stage 7.0 (minor 8.5), no current forecast.
+- Scoring definitions, fixed now (FWD_SCORER1), before any report is read:
+  (a) Similar-traffic groups use the rebuild's fixed cuts (flood/truth/traffic_groups.json, sha256 a90f2d98bfdefce1..., cuts 800, 1100, 1300,
+  2500, 5000, 10000, 20000, 40000, 70000), not ten equal groups: 15,367 roads share 1,000 cars a day and 9,132 share 682, so equal groups would
+  depend on how ties are sorted.
+  (b) Chance line: with reports spread evenly along road length, each list catches by chance about 8.0 % (c), 7.4 % (d), 8.0 % (e), 8.2 % (f)
+  (autopilot's simulation), against 4.5 % for random lists of the same size, because listed roads are longer. Each list's own chance rate is
+  shown beside the 0.066 of rule 8, which stays as written.
+- RANKDUMP28: the scored run (06Z) has only its top 1,353 roads saved, and the similar-traffic score needs the full ranking (on 24 Dec 06Z, 378
+  of the 1,352 similar-traffic roads were outside the top 3 %). Full rank dumps of the 06Z and 00Z District runs were queued on Turing at 19:55Z,
+  labelled "saved after rain began, from stored run output". Checks: 45,099 rows; the dump's first 1,353 equal the frozen 2026122806/top3pct.csv
+  exactly; onset frame as frozen; frozen files untouched.
+- Public 12Z forecast run: 44 of 45 jobs done at 19:55Z; the last, a dry-ground box run, started its flood step at 19:22Z, so the public 12Z map is
+  expected about 21:00-21:30Z. Slow, not stuck.
