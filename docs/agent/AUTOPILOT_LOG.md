@@ -706,3 +706,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 09:50Z 28 Dec: 10:00Z hand-off logged. 28 Dec Op note 35 (ranking run: primary 06Z, sensitivity 00Z; 06Z k-of-n partial; floor 344). WET_LIST1 backlogged. Public 06Z run 22 of 45 jobs done.
 - 10:48Z 28 Dec: 11:00Z hand-off logged. 28 Dec Op note 36 (onset hour ending 10Z: ranking run 06Z; late items labelled; District 06Z 345/49; addendum; power note; river pre-rise copy).
 - 11:57Z 28 Dec: 12:00Z hand-off logged. 28 Dec Op note 37 (second onset reading 11Z; gauge-corrected rain lower; NBM 81 mm town mask). ARCH_WIN1 backlogged. Public 06Z: 41 of 45 jobs done. Literature scouting: nothing to test.
+- 12:55Z 28 Dec: LEFT_ALL1 re-applied to the public 06Z status (Mo's 09:13Z yes): left 22 -> 42 roads, none likely now; only town_coverage changed.
