@@ -510,3 +510,11 @@ Operations note 40 (28 Dec 14:53Z; before any report was read; descriptive):
   events as they hold (counts only, no content read).
 - Alert caveat until WARN_END1 is fixed after the storm: if the site shows ACTIVE tonight or tomorrow, it is checked against the newest message for
   that warning number before it is quoted (an older version of a warning drove about 13 h of false ACTIVE on 26 Dec).
+
+Operations note 41 (28 Dec 15:55Z; before any report was read; descriptive):
+- Radar (RadarOnly 1 h, 73-town mask), mean mm for hours ending 07Z-15Z: 0.0 0.0 0.4 0.9 1.7 1.4 1.9 1.8 1.9; sum 9.9 mean, 17.2 max; hour
+  to 15:42Z 1.1 mean, 4.7 max (Millis). Main block not started.
+- HRRR main block (hours ending 19Z-00Z), mean mm: 06Z 50.7, 12Z 51.5, 13Z 52.5, 14Z 53.7, steady. 14Z wettest towns Natick 72, Wayland 68,
+  Framingham 66, Sherborn 65, Sudbury 63; peak hours ending 22-24Z, 10-11 mm/h.
+- Written ahead of the 12Z District run (not landed at 15:55Z): the autopilot's rebuilt LOOKUP1 table gives 383 closed roads for the 12Z member
+  alone; divided by its 28 Dec over-count (1.20-1.33) about 290-320, inside Op note 39's 280-460.
