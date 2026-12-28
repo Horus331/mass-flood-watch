@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-28T03:49:08Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-28T04:19:15Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2224,9 +2224,9 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | top3pct_spreadoff_2026122718 | site_readout | completed | 2864240 | 1 / 0 | 2026-12-27T21:17:39Z | 2026-12-27T22:47:58Z |  |
 | fcd3_forecast_d3_2026122800 | forecast_d3 | completed | 2865994 | 8 / 0 | 2026-12-28T01:49:05Z | 2026-12-28T03:49:08Z |  |
 | fcd3_forecast_d3_2026122800_post0 | forecast_d3 | completed | 2865995 | 1 / 0 | 2026-12-28T01:49:05Z | 2026-12-28T03:49:08Z |  |
-| fcd3_forecast_d3_2026122800_post | forecast_d3 | running | 2865996 | 6 / 0 | 2026-12-28T01:49:05Z |  |  |
+| fcd3_forecast_d3_2026122800_post | forecast_d3 | completed | 2865996 | 7 / 0 | 2026-12-28T01:49:05Z | 2026-12-28T04:19:15Z |  |
 | top3pct_2026122800 | site_readout | completed | 2865997 | 1 / 0 | 2026-12-28T01:49:05Z | 2026-12-28T03:49:08Z |  |
-| kofn_2026122800 | site_readout | pending | 2865998 | 0 / 0 | 2026-12-28T01:49:05Z |  |  |
+| kofn_2026122800 | site_readout | completed | 2865998 | 1 / 0 | 2026-12-28T01:49:05Z | 2026-12-28T04:19:15Z |  |
 | fcd3_spreadoff_2026122800 | forecast_d3 | completed | 2866131 | 1 / 0 | 2026-12-28T02:19:10Z | 2026-12-28T03:49:08Z |  |
-| fcd3_spreadoff_2026122800_post0 | forecast_d3 | running | 2866132 | 0 / 0 | 2026-12-28T02:19:10Z |  |  |
-| top3pct_spreadoff_2026122800 | site_readout | pending | 2866133 | 0 / 0 | 2026-12-28T02:19:10Z |  |  |
+| fcd3_spreadoff_2026122800_post0 | forecast_d3 | completed | 2866132 | 1 / 0 | 2026-12-28T02:19:10Z | 2026-12-28T04:19:15Z |  |
+| top3pct_spreadoff_2026122800 | site_readout | completed | 2866133 | 1 / 0 | 2026-12-28T02:19:10Z | 2026-12-28T04:19:15Z |  |
