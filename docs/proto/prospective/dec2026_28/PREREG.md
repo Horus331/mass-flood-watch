@@ -376,3 +376,21 @@ Operations note 32 (28 Dec 06:54Z; before any rain; descriptive):
   including Winchendon whose road is likely in the same forecast, and leaves out Leominster 5, Oxford 4, Douglas 2, Sutton 2, Spencer 1 and
   Charlton 1. A fix (whole storm, never a road likely now; replay of 00Z gives 30 roads) is built and tested but not live: it waits for Mo's
   yes. It changes no count, box or list.
+
+Operations note 33 (28 Dec 07:50Z; written as rain reaches the area, before any report was read):
+- Onset (autopilot's read, box 41.98-42.75 N, 72.35-71.25 W, not town-masked): at 07:44Z MRMS PrecipRate shows up to 5.8 mm/h inside the box
+  and rain over about 46 % of CT/RI; RadarOnly 1 h there was still 0.4 mm at most. The 07:38Z nowcast gives up to 2.1 mm in the first hour near
+  Blackstone; HRRR 06Z first passes 2 mm in the hour ending 10Z. So rule 1's first reading may come between about 08:15Z and 10Z, earlier than
+  the 11Z deadline of Op notes 30-32. The exact minute and clock-hour reading over the town mask are logged from the sentinel's own radar
+  read when it fires (not read here).
+- Expected reading, written now: issue cycle 28 Dec 06Z, ranking run 28 Dec 00Z under rule 4, because the 06Z District run had not been
+  requested at 07:50Z (the forecast workflow last ran 03:26Z; the scheduled 04:10Z and 05:50Z runs did not start; a run was started at 07:49Z for
+  the 06Z cycle). If 06Z finishes after onset it is labelled late and not swapped in. The second reading (District mean 1 mm/h) is about the hour
+  ending 13Z in HRRR 06Z, so 06Z may still be on time for that one. The 00Z freeze folder is complete (top3pct, CRITICAL, shadow_kofn with its
+  addendum, list a and b snapshots, controls, river file).
+- Rain went back up, so the range in Op notes 29-31 no longer holds. Fixed box of Op note 29, 28 Dec 06Z to 29 Dec 12Z: HRRR 27 Dec 12Z
+  89.8, 18Z 94.3, 28 Dec 00Z 76.7, 06Z 95.3 mm mean (max 123); NBM 00Z 63.3, 06Z 67.8 (max 76). About 68 to 95 mm. The gain is mostly south of
+  42.25 N (93 vs 66 mm in 00Z). Heaviest 28 Dec 18Z to 29 Dec 00Z in both.
+- Expected counts, written before 06Z lands: the 06Z member alone about 300-400 closed roads (rough line through 00Z 211 at 77 mm, 12Z 301 at
+  90, 18Z 356 at 94). District likely cannot be below 312: that many roads close in two or more of the 27 Dec 12Z, 18Z and 28 Dec 00Z members
+  (rebuilt here from the frozen top3pct files at p_close >= 0.5: 312 in two or more, 56 in exactly one, 368 in any).
