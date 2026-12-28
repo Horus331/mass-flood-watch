@@ -82109,7 +82109,7 @@
    "finished": "2026-12-28T20:51:09Z"
   },
   "fcd3_forecast_d3_2026122818_post4r": {
-   "status": "submitted",
+   "status": "running",
    "slurm_id": "2870059",
    "kind": "forecast_d3",
    "env": {
@@ -82128,9 +82128,16 @@
    },
    "after": [],
    "at": "2026-12-28T22:21:18Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:30:01"
+   }
   }
  },
- "updated": "2026-12-28T22:21:18Z",
+ "updated": "2026-12-28T22:51:20Z",
  "paused": false
 }
