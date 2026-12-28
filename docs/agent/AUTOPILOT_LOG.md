@@ -713,3 +713,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 15:55Z 28 Dec: 16:00Z hand-off logged. 28 Dec Op note 41 (radar still light; HRRR main block steady 51-54 mm; LOOKUP1 estimate for the 12Z member written ahead). LOOKUP1 check (b) not passed so far. Rebuild 8 of 53.
 - 16:52Z 28 Dec: 17:00Z hand-off logged. 28 Dec Op note 42 (District 12Z 456/68; misses logged). NWS outage dropped all warnings at 16:40Z; NWS_HOLD1 built and tested (local branch nwshold1), push stopped by auto mode; asked Mo.
 - 17:50Z 28 Dec: 18:00Z hand-off logged. 28 Dec Op note 43 (radar correction; amount on track, place not; rivers rose, West Groton added; NWS outage was one reading). Gauge file copy saved.
+- 18:54Z 28 Dec: 19:00Z hand-off logged. 28 Dec Op note 44 (main block starting; place still moving; D10 radar-rain run named for this storm). Public 12Z not landed at 18:43Z.

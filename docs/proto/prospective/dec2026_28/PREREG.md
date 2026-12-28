@@ -550,3 +550,18 @@ Operations note 43 (28 Dec 17:50Z; before any report was read):
   file in river/.
 - Alerts: the weather-service outage was one reading (warnings gone at 16:40Z, back at 16:55Z, 13 reasons at 17:41Z). Op note 42's "not to be
   trusted" applies to that gap only.
+
+Operations note 44 (28 Dec 18:54Z; before any report was read):
+- Radar (RadarOnly 1 h, 73-town mask, autopilot's decoder), mean mm for hours ending 08-18Z: 0.0 0.4 0.8 1.7 1.4 1.9 1.8 1.9 1.1 2.1 5.4; sum
+  18.6 mean, 31.6 max (Pass1 17.4 / 26.4). Hour to 18:46Z 5.6 mean, 10.5 max (Charlton area): the main block is starting. Hours ending 13-18Z:
+  radar 14.2, Pass1 15.0, HRRR 06Z 16.5, 12Z 16.4; amount close to the ranking run, slightly under; town correlation radar vs 06Z 0.39.
+- Main block (hours ending 19Z-00Z): HRRR 06Z 50.7, 12Z 51.4, 16Z 46.9, 17Z 49.4 (the easing of Op note 43 mostly gone). Place still moves:
+  wettest towns in 17Z Webster 65, Douglas 64, Oxford 62, Grafton 61, Shrewsbury 60 (16Z: Natick, Ashland, Framingham); town correlation with
+  06Z 0.71 (16Z), 0.28 (17Z). Rivers (18:34Z feed): all observed stages below flood; forecast peaks as in Op note 43.
+- Radar-rain run, carried over from 24 Dec by name (D10), written now; descriptive, no list or rule change: after the storm, one whole-District
+  solve on MRMS Pass2 rain, starting at AMC II with all else as the 06Z ranking member, full 3 % list saved. Fixed reading: a located report
+  caught by the radar-rain 3 % list but not by the 06Z list counts as a rain-placement miss; one missed by both counts as a ranking or
+  water-routing miss. Beside each located report, its town's Pass2 storm total divided by the 06Z forecast total for the same hours. Counts only
+  under 5 located reports. Checks: no missing radar hour; the window covers every hour over 2 mm (ARCH_WIN1); 1,353 roads listed; the number
+  of roads with new water is stated, and under 1,353 the 24 Dec tie rule applies (24 Dec Op note 80); frozen files untouched. No 3 % gain claimed.
+  The same run serves SPREAD_ARM1's checks (i)-(iii).
