@@ -588,3 +588,26 @@ Operations note 45 (28 Dec 19:55Z; before any report was read):
   exactly; onset frame as frozen; frozen files untouched.
 - Public 12Z forecast run: 44 of 45 jobs done at 19:55Z; the last, a dry-ground box run, started its flood step at 19:22Z, so the public 12Z map is
   expected about 21:00-21:30Z. Slow, not stuck.
+
+Operations note 46 (28 Dec 20:55Z; before any report was read):
+- RANKDUMP28 landed and passes (autopilot's check, confirmed in the file counts): 45,099 unique rows each; the first 1,353 equal the frozen
+  top3pct.csv in the same order for 2026122806 and 2026122800; onset frames 180 and 276. 06Z: 8,057 roads with water, cut 14 cm, 159 roads tied
+  for the last 25 places. 2 roads with P >= 0.5 lie outside the top 3 % with score 0 (3 in 00Z); they are listed beside the result (Op note 8).
+- Similar-traffic lists (Op note 45 groups): 1,352 roads each; outside the plain top 3 %: 06Z 334, 00Z 319, list f 378, list e 368. Overlap of
+  06Z's similar-traffic list with e 1,192, with f 1,196, so a tie is likely. In 06Z about 58 places are filled by tie order alone (40 in the
+  18,082-road group); in 00Z the top traffic group (341 roads) has only 9 roads with water.
+- List d (static) full ranking rebuilt with proto/prospective_static_list.py --share 1.0 (unchanged score): STATIC_FULL_RANK.csv, 45,099 rows,
+  its first 1,353 equal STATIC_TOP3.csv exactly; so list d gets a similar-traffic score.
+- Scoring definitions fixed now (28 Dec 20:55Z), before any report of this storm is read, the same for every list:
+- Ties in similar-traffic lists: round(0.03 x n) roads per traffic group, ties broken by lowest segment id (as the frozen top 3 % lists and
+  list d already do). Where a group's last places are filled by tie order alone, the count of such places is reported beside the score.
+- Repeated reports: the per-report count of rule 8 stays as written. Beside it, a per-place count: reports within 150 m of each other (single
+  link, same storm window) are one place, caught if any of its reports is caught (the rebuild's site rule, flood/truth/build.py). The
+  'under 5 located reports: counts only' rule is judged on places.
+- FWD_SCORER1 matching core (autopilot's private build, made-up reports only): network.json has 45,148 ids, all 45,099 roster roads in it;
+  49 ids are not in the roster, and a report touching only those is on an unranked road (Op note 6). 200 points 29 or 31 m from a road: 0
+  wrong; a point east of the box finds no road (a miss for every list); four reports at one place: 4 report hits, 1 place hit.
+- Rain (autopilot's decoder): hour ending 20Z 7.7 mm mean, 11.9 max; about 32 mm for 07-20Z; hour to 20:50Z a lull (3.2 mean). Hours ending
+  21Z to 29 Dec 11Z: HRRR 19Z 45 mm, 18Z 48, 06Z (ranking run) 59, so about 77 mm at most and the ranking run on the wet side.
+- Alerts: the site is ACTIVE since 19:59Z on an areal NWS Flood Warning (sent 19:47Z, to 00Z), the first in force this storm.
+- French River at Webster 7.20 ft has passed action stage (7.0; minor 8.5) with no current forecast; added to RIVER_LATE1's gauge list now.

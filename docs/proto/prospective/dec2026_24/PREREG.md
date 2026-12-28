@@ -934,3 +934,11 @@ is tagged wind+water. This changes which reports count as flood labels, not any 
 rule side by side when the reports are read. Checked: the example sentences come out right (selftest); none of the 3 saved MassDOT flood rows
 since October changes. Not checked here: the autopilot's count over the 1,139 saved SeeClickFix issues (19 come back), because that file set
 includes protocol-locked storm windows that this thread does not open.
+
+Operations note 84 (28 Dec 20:55Z; before any report of this storm is read):
+Scoring definitions fixed now (28 Dec 20:55Z), before any report of this storm is read, the same for every list:
+- Ties in similar-traffic lists: round(0.03 x n) roads per traffic group, ties broken by lowest segment id (as the frozen top 3 % lists and
+  list d already do). Where a group's last places are filled by tie order alone, the count of such places is reported beside the score.
+- Repeated reports: the per-report count of rule 8 stays as written. Beside it, a per-place count: reports within 150 m of each other (single
+  link, same storm window) are one place, caught if any of its reports is caught (the rebuild's site rule, flood/truth/build.py). The
+  'under 5 located reports: counts only' rule is judged on places.
