@@ -432,3 +432,26 @@ Operations note 35 (28 Dec 09:50Z; written before any report was read):
 - SPREAD_ARM1 06Z had not landed at 09:50Z; if it lands after the deadline it is labelled late and the on-time pair stays 00Z (35 / 211).
 - Public 06Z forecast run: started 07:49:40Z (its flood jobs from 07:51Z); at 09:50Z 22 of 45 jobs were done.
 - HRRR 06Z over District towns to 29 Dec 12Z: 95.7 mm mean, highest 122.8 (Paxton); 07Z and 08Z steady over the same hours.
+
+Operations note 36 (28 Dec 10:48Z; before any report was read):
+- Onset settled on the primary reading (prospective_dec2026_radar.py, RadarOnly 1 h over the 73-town mask, run here): hour ending 08Z max
+  0.9 mm, 09Z 1.6, 10Z 2.7 (Holden; Leicester 2.6; mean 0.85). First clock hour over 2.0 mm ends 10:00Z, so the rule-4 deadline is 10:00Z.
+  The 28 Dec 06Z ranking list (freeze 09:29Z) is on time and is the ranking run; the 2-min sensitivity (first over at 09:14Z) stays 00Z.
+- Late for that deadline, reported beside the on-time ones and labelled late: the full 06Z k-of-n (built 10:31Z, frozen 10:32Z) and the 06Z
+  spreading-off 3 % list (committed 10:17Z; copy in spreadoff/ marked LATE). The on-time red-line list stays 00Z's (332 with its addendum) and
+  the on-time spreading pair stays 00Z (35 / 211).
+- Second reading (District mean 1 mm/h): the hour to 10:44Z already averages 1.76 mm (autopilot's 2-min read); the hour ending 11Z was not
+  posted at 10:48Z. If it confirms, that reading's deadline is 11:00Z and both 06Z late items are on time for that reading only.
+- District 06Z in full: 345 likely / 49 possible (floor 344: the count rule, not a wetter storm); 325 shared with 00Z's 332; 34 of the 345 do
+  not close in the 06Z member; 175 close in all four whole-storm members. FREEZE_GAP1 again: 06Z shadow_kofn.csv holds 343 of 345 likely,
+  missing 12583 and 29143; dated addendum shadow_kofn_addendum_20261228T1048Z.csv, the frozen file not rewritten.
+- Spreading-off 06Z (late): 74 closed against 336 live, all 74 inside; 3 % lists share 1,110 of 1,353. Check (i) for this pair: off passes for
+  a radar-run count n from 17 to 122; live is nearer above about 157.
+- Power, written before any report is read: this storm cannot settle list against list on its own. The 06Z list differs from control (e) by 189
+  roads each way, from (f) by 191 and from spreading-off by 243; only reports on those roads count in a paired test, which needs at least
+  6 to 0 (two-sided p 0.031). The autopilot's simulation with made-up rates (10 % of reports on live-only roads, 2 % on control-only): a clear
+  answer has about 1 % chance with 20 reports, 11 % with 40, 44 % with 80. So every pair's disagreeing-road counts are reported, anything short
+  of the bar is "not settled", and the counts are carried forward to pool with later storms. Changes no rule or list.
+- River pre-rise reading: all gauges with a defined flood stage below it at about 09:30Z (nearest Maynard 4.29 ft against 5.0, forecast 5.9 on
+  30 Dec 18Z). Dated copy of the gauge file: river/gauges_20261228T1048Z.json.
+- Rain: HRRR 09Z matches 06Z over District towns (hours ending 12Z-00Z 69.2 vs 67.9 mm; to 03Z 78.6 vs 78.3); radar so far follows HRRR 06Z.
