@@ -709,3 +709,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 12:55Z 28 Dec: LEFT_ALL1 re-applied to the public 06Z status (Mo's 09:13Z yes): left 22 -> 42 roads, none likely now; only town_coverage changed.
 - 12:55Z 28 Dec: 13:00Z hand-off logged. 28 Dec Op note 38 (public 06Z 79/13, boxes moved south; LEFT_ALL1 42 roads; where-uncertainty). EDGE_STRIP1 evidence added.
 - 13:54Z 28 Dec: 14:00Z hand-off logged. 28 Dec Op note 39 (rain; freeze untouched; counts written ahead of the 12Z District run). Spreadoff 12Z queued behind the live 12Z member 0. LOOKUP1 and rebuild note backlogged.
+- 14:53Z 28 Dec: 15:00Z hand-off logged. 28 Dec Op note 40 (radar ahead of the ranking run in light rain; HRRR 12Z wettest in the east; rule 2 close about 29 Dec 22Z; gauges below flood; alert caveat). WARN_END1 widened to three faults (after the storm). Rebuild: 7 of 53 sealed parts in.

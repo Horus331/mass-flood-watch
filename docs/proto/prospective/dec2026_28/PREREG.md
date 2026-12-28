@@ -495,3 +495,18 @@ Operations note 39 (28 Dec 13:54Z; written before the 28 Dec 12Z District run la
   full runs that stay in (27 Dec 18Z, 28 Dec 00Z, 06Z). Expected likely about 430-560: the 08-11Z hourly members now reach 02-05Z on 29 Dec
   and hold most of the heavy block, which the 06Z cycle's short members did not. A jump from 345 is therefore coverage of the storm by more
   members, not a worse storm; the public 12Z count can jump the same way, and any status or note says so.
+
+Operations note 40 (28 Dec 14:53Z; before any report was read; descriptive):
+- Radar (RadarOnly 1 h, town mask, autopilot's read), mean mm for hours ending 09Z-14Z: 0.4, 0.9, 1.7, 1.4, 1.9, 1.8; sum to 14Z 8.0 mean,
+  15.1 max; hour to 14:46Z 2.0 mean, 6.6 max (Worcester). For 07-14Z radar 8.0 against HRRR 06Z 5.5 and 00Z 4.8: radar ran ahead of the
+  ranking run's rain by about 2.5 mm in light rain (gauge-corrected radar read lower earlier today), so nothing yet about the main block.
+- HRRR 12Z, town mask, hours ending 16Z-08Z: 77 mm mean (06Z 84); block 18-00Z 52 (06Z 51); peak hours ending 22-23Z, 10-11 mm/h. Wettest towns in
+  that block Wayland 65, Sudbury 62, Maynard 62, Natick 60; after 00Z 12 mm by 06Z (06Z run 19), wettest Gardner, Westminster, Ashburnham.
+- Rule 2: in HRRR 12Z the last hour over 2 mm anywhere in the towns ends 29 Dec 10Z, so rule 2 would close about 29 Dec 22Z; set from measured
+  radar when known (ARCH_WIN1). The later gauge pull is still needed for the Maynard and East Pepperell crests about 30 Dec 18Z.
+- Gauges (13:54Z feed): every gauge with a flood stage is below it; nearest Maynard 4.24 ft against 5.0. Forecast peaks Fitchburg 7.1 and
+  Northbridge 9.5 ft, both 29 Dec 06Z.
+- MassDOT events log, the one source that cannot be fetched again later: polling about every 20 min; the last 6 raw files parse to as many
+  events as they hold (counts only, no content read).
+- Alert caveat until WARN_END1 is fixed after the storm: if the site shows ACTIVE tonight or tomorrow, it is checked against the newest message for
+  that warning number before it is quoted (an older version of a warning drove about 13 h of false ACTIVE on 26 Dec).
