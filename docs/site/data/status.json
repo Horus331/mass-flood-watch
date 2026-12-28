@@ -1,12 +1,12 @@
 {
- "made": "2026-12-28T17:41Z",
+ "made": "2026-12-28T17:57Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "WATCH",
  "blind": false,
  "since": "2026-12-27T06:49Z",
  "raw_state": "WATCH",
- "last_condition": "2026-12-28T17:41Z",
+ "last_condition": "2026-12-28T17:57Z",
  "reasons": [
   "Flood Watch until 2026-12-29T12:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
   "Flood Watch until 2026-12-29T12:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
@@ -20,11 +20,12 @@
   "Flood Warning (river) from 2026-12-28T21:36Z until 2026-12-29T05:30Z (Franklin, Holliston, Medway, Millis, ...)",
   "Flood Warning (river) from 2026-12-29T02:43Z until 2026-12-30T00:00Z (Ashby, Fitchburg, Lancaster, Leominster, ...)",
   "Flood Warning (river) from 2026-12-29T09:00Z until 2026-12-29T02:00Z (Framingham, Natick, Sudbury, Wayland)",
+  "radar 1 h rain 10.9 mm >= 10",
   "forecast rain over the flood-model trigger (issued 2026-12-28T06:00Z)"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-28T17:41Z",
+   "last": "2026-12-28T17:57Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -230,10 +231,10 @@
    ]
   },
   "radar": {
-   "last": "2026-12-28T17:38Z",
-   "next": "2026-12-28T17:40Z",
+   "last": "2026-12-28T17:54Z",
+   "next": "2026-12-28T17:56Z",
    "product": "MRMS RadarOnly QPE 1 h",
-   "max_1h_mm": 9.7
+   "max_1h_mm": 10.9
   },
   "hrrr": {
    "last": "2026-12-28T16:00Z",
@@ -254,8 +255,8 @@
    ]
   },
   "live_feeds": {
-   "last": "2026-12-28T16:40Z",
-   "next": "2026-12-28T17:40Z",
+   "last": "2026-12-28T17:37Z",
+   "next": "2026-12-28T18:37Z",
    "feeds": {
     "rain": "ok",
     "nowcast": "ok",
@@ -267,8 +268,8 @@
    }
   },
   "usgs_gauges": {
-   "last": "2026-12-28T16:41Z",
-   "next": "2026-12-28T17:41Z",
+   "last": "2026-12-28T17:38Z",
+   "next": "2026-12-28T18:38Z",
    "gauges": 37,
    "note": "USGS updates every ~15 min; this site reads them hourly (live feeds)"
   }
