@@ -285,6 +285,14 @@ def ponds(Z, least_ha=1., res=2):
     m = size[L]; edge = binary_dilation(m) & ~m & np.isfinite(Z); return m | (edge & (np.abs(F - maximum_filter(np.where(m, F, -999.), 3)) <= .05))
 
 
+def river_squares(Z, brooks, k=10, reach=3, over=.3, share=.5):
+    """[square] True where a river fills the square though its path runs through another: at least `share` of it lies no more than `over` m above the bed of the nearest brook square, at most `reach` squares away. Such ground is under the river every day."""
+    from scipy.ndimage import distance_transform_edt
+    ny, nx = brooks.shape; F = np.where(np.isfinite(Z[:ny * k, :nx * k]), Z[:ny * k, :nx * k], 9999.).reshape(ny, k, nx, k); low = F.min((1, 3))
+    if not brooks.any(): return np.zeros((ny, nx), bool)
+    far, (r, c) = distance_transform_edt(~brooks, return_indices=True); return (far <= reach) & ((F <= (low[r, c] + over)[:, None, :, None]).mean((1, 3)) >= share)
+
+
 def brook_beds(Z, k=10, res=2, brook_m2=.25e6, dig=False, comes_in=(), deeper=1., least=0., pond=None):
     """A brook never ends in a hole: where brook_m2 of land or more drains through, the bed is cut so that it never rises on its way down. Squares of k x k.
     Beds go from square to square over a side, never over a corner, where a flow would find only a slit. dig: the bed also gets the width and depth of a river of its size (channel). comes_in: [(square row, column, m2 of land above)] of the rivers that enter here. pond: [square] True where a pond or lake stands; it keeps its level. -> ground, places cut, True where a brook runs"""

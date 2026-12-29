@@ -21,7 +21,7 @@ static inline R edge(R q, R l, R r, R ea, R eb, R z, R n, R dt, R dx, R fast) {
 static inline R speed(R q, R ea, R eb, R z, R fast) { R h = hi(ea, eb) - z, on = h > 1e-4f ? 1.f : 0.f; h = h > 1e-4f ? h : 1e-4f; return on * hi(lo(sqrtf(G * h), fast), lo(1.67f * fabsf(q) / h, fast)); }
 
 /* z: height of every square (9999: no land), zx, zy: crest to the next square east and north. V: water, m. top: highest level. -> steps */
-I plain(I ny, I nx, const R *restrict z, const R *restrict zx, const R *restrict zy, const R *restrict rough, R *restrict V, R *restrict top, R *restrict taken, I hours_rain, const R *restrict rain, const R *restrict sink, double hours, double dxd, double cfl, double fastd, I open_edge, double *gone) {
+I plain(I ny, I nx, const R *restrict z, const R *restrict zx, const R *restrict zy, const R *restrict rough, R *restrict V, R *restrict top, R *restrict taken, I hours_rain, const R *restrict rain, const R *restrict sink, double hours, double dxd, double cfl, double fastd, I open_edge, double *gone, const R *restrict hold) {
     I N = ny * nx, steps = 0; R dx = dxd, fast = fastd; double t = 0, T = hours * 3600, out = 0, m = .45; R *Qx = calloc(N, 4), *Qy = calloc(N, 4), *Ox = calloc(N, 4), *Oy = calloc(N, 4), *E = malloc(N * 4), *S = malloc(N * 4);
 #pragma omp parallel for
     for (I i = 0; i < N; i++) E[i] = z[i] + V[i];
@@ -67,7 +67,7 @@ I plain(I ny, I nx, const R *restrict z, const R *restrict zx, const R *restrict
 #pragma omp simd
                 for (I x = 1; x < nx; x++) { R w = hi(v[x] + f * (a[x - 1] - a[x] + first * c[x] - b[x]), 0) + p[x] * wet, u = lo(w, k[x] * wet); u = k[x] > 0 ? u : 0; tk[x] += u; w -= u; w = h[x] > 9000 ? 0 : w; v[x] = w; }
                 v0 = hi(v0, 0) + p[0] * wet; { R u = k[0] > 0 ? lo(v0, k[0] * wet) : 0; tk[0] += u; v0 -= u; } v[0] = h[0] > 9000 ? 0 : v0;
-                if (open_edge) for (I x = 0; x < nx; x += (y == 0 || y == ny - 1) ? 1 : nx - 1) { R u = lo(v[x], v[x] * sqrtf(G * v[x]) * .5f * f); v[x] -= u; went += u; }
+                if (open_edge) for (I x = 0; x < nx; x += (y == 0 || y == ny - 1) ? 1 : nx - 1) { R u = lo(hi(v[x] - hold[y * nx + x], 0), v[x] * sqrtf(G * v[x]) * .5f * f); v[x] -= u; went += u; }
 #pragma omp simd
                 for (I x = 0; x < nx; x++) { e[x] = h[x] + v[x]; tp[x] = (v[x] > 1e-5f && e[x] > tp[x]) ? e[x] : tp[x]; }
             }

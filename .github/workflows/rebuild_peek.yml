@@ -1,0 +1,27 @@
+name: rebuild-peek
+# Cuts a small window out of the big hour files of a finished run, to look at a river or a street closely. Runs only when flood/site/peek.txt changes on the rebuild branch. Last line: storm | run numbers | list name | basin | west south east north (UTM 19N, m)
+on:
+  push:
+    branches: [claude/mfw-rebuild-m4iag0]
+    paths: [flood/site/peek.txt]
+permissions: {contents: write, actions: read}
+jobs:
+  cut:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: flood/site, fetch-depth: 1}
+      - run: pip install -q numpy
+      - run: |
+          IFS='|' read -r S RUNS L B W <<< "$(grep -v '^#' flood/site/peek.txt | tail -1 | tr -s ' ')"; S=$(echo $S); L=$(echo $L); B=$(echo $B)
+          for r in $RUNS; do gh run download $r -R "$GITHUB_REPOSITORY" -p "$L *" -D got; done
+          python3 - "$(find got -name "hours_${B}_$S.npz" | tail -1)" $W "flood/results/peek/${B}_$S.npz" <<'P'
+          import numpy as np, sys; from pathlib import Path
+          z = np.load(sys.argv[1]); a, b, c, d = map(float, sys.argv[2:6]); x, y = z['box'][:2]; r = slice(max(int(b - y) // 20, 0), int(d - y) // 20); q = slice(max(int(a - x) // 20, 0), int(c - x) // 20)
+          Path(sys.argv[6]).parent.mkdir(parents=True, exist_ok=True); np.savez_compressed(sys.argv[6], depth=z['depth'][:, r, q], east=z['east'][:, r, q], north=z['north'][:, r, q], low=z['low'][r, q], box=[x + q.start * 20, y + r.start * 20])
+          P
+        env: {GH_TOKEN: "${{ github.token }}"}
+      - run: |
+          git config user.name mfw-bot && git config user.email mfw-bot@users.noreply.github.com
+          git add flood/results/peek && git commit -m "A window of the hour files" && git pull --rebase && git push
