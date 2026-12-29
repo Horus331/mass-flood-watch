@@ -1,5 +1,3 @@
 # name | width x height x sharpness | address | script ;; script
-town | 1440x960x1 | sep2023-272610-4711560-4100-30 | (()=>{const t=performance.now();drawWet();gl.finish();const a=performance.now();drawLand();const b=performance.now();drawOver();return 'water '+Math.round(a-t)+' ms, land '+Math.round(b-a)+' ms, houses and names '+Math.round(performance.now()-b)+' ms'})()
+town | 1440x960x1 | sep2023-272610-4711560-4100-30 |
 street | 1440x960x1 | sep2023-273128-4711780-740-31 |
-phone2 | 402x874x2 | sep2023-273000-4711900-2200-30 |
-phone1 | 402x874x2 | |
