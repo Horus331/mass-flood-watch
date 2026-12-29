@@ -64,16 +64,19 @@ def _walls(Z, D, x0, y0, k, most='most_m3s'):
 
 
 @piece('openings.culverts_and_beds', needs=['street_m', 'ground_m', 'box', 'place'], gives=['ground_m', 'sags', 'brooks', 'built', 'standing_m', 'flood_dams'])
-def culverts_and_beds(tray, side=20, brook_ha=25, dig=True, city=30., city_deeper=1., city_depth_m=0., pond_m=0., flood_dams=False):
+def culverts_and_beds(tray, side=20, brook_ha=25, dig=True, city=30., city_deeper=1., city_depth_m=0., pond_m=0., flood_dams=False, tunnels=False):
     """Mapped crossings and hidden culverts are cut open. Brooks and rivers get a bed that runs down all the way, as wide and deep as a Massachusetts river of that size (terrain.channel).
     Where more than `city` per cent within 250 m is paved, a brook counts as built; it can be made `city_deeper` times as deep and at least `city_depth_m` deep (experiments/built.yaml), and smoother (fine_inside). Street sags get a drain.
     pond_m: ponds and lakes are this deep, start full, and keep their level behind their dam (0: they count as flat ground, and brooks are dug through them).
-    flood_dams: the dams of the Army Corps hold water back and let out only so much (data/flood_dams.json, rules/second.md): true, the most they ever do; storm, what they do in the first 60 hours of a storm."""
+    flood_dams: the dams of the Army Corps hold water back and let out only so much (data/flood_dams.json, rules/second.md): true, the most they ever do; storm, what they do in the first 60 hours of a storm.
+    tunnels: brooks that a town's own map shows in a tunnel run there, below the streets (data/tunnels.npz, rules/sealed.md)."""
     x0, y0, w, h = tray['box']; k = side // 2; Z, _ = T.openings(tray['street_m'].copy(), x0, y0); road = T.roads(x0, y0, w // 2, h // 2); ground, dams = _flood_dams(tray['ground_m'].copy(), tray['street_m'], x0, y0) if flood_dams else (tray['ground_m'], []); Z, _ = T.hidden_culverts(np.where(np.isfinite(ground), np.minimum(Z, ground) if dams else Z, np.nan), road)
+    pipe = None
+    if tunnels: Z, pipe = T.tunnels(np.where(np.isfinite(Z), Z, np.nan), x0, y0, k)
     ny, nx = Z.shape[0] // k, Z.shape[1] // k; low = np.where(np.isfinite(Z[:ny * k, :nx * k]), Z[:ny * k, :nx * k], np.inf).reshape(ny, k, nx, k).min((1, 3)); come = [(y, x, places.km2(a) * 1e6) for a, y, x in _entries(tray['place'], low, side, x0, y0)[0]]
     r, c = np.indices((ny, nx)); built = _land((x0 + (c + .5) * side).ravel(), (y0 + (r + .5) * side).ravel())[1].reshape(ny, nx) > city
     inner = binary_erosion(np.isfinite(low), np.ones((3, 3)), 2); wet = (T.ponds(Z) if pond_m else np.zeros(Z.shape, bool))[:ny * k, :nx * k].reshape(ny, k, nx, k) & inner[:, None, :, None]      # not at the rim, where water leaves the model
-    Z, _, brooks = T.brook_beds(Z, k, brook_m2=brook_ha * 1e4, dig=dig, comes_in=come, deeper=np.where(built, city_deeper, 1.), least=np.where(built, city_depth_m, 0.), pond=wet.mean((1, 3)) > .5 if pond_m else None); dams = _walls(Z, dams, x0, y0, k, 'storm_m3s' if flood_dams == 'storm' else 'most_m3s'); sags = T.street_drains(Z, road, k)[0]
+    Z, _, brooks = T.brook_beds(Z, k, brook_m2=brook_ha * 1e4, dig=dig, comes_in=come, deeper=np.where(built, city_deeper, 1.), least=np.where(built, city_depth_m, 0.), pond=wet.mean((1, 3)) > .5 if pond_m else None, tunnel=pipe); dams = _walls(Z, dams, x0, y0, k, 'storm_m3s' if flood_dams == 'storm' else 'most_m3s'); sags = T.street_drains(Z, road, k)[0]
     if pond_m: w = wet.reshape(ny * k, nx * k); q = Z[:ny * k, :nx * k]; shore = maximum_filter(np.where(w, q, -999.), 7); shore = np.maximum(shore, np.repeat(np.repeat(np.where(wet, q.reshape(ny, k, nx, k), -999.).max((1, 3)), k, 0), k, 1)); q[:] = np.where(np.isfinite(q), np.maximum(q, shore), q)      # nothing within 6 m of a pond, or in the same square, lies below its water: a dam inside a square would not hold
     Z[:ny * k, :nx * k] -= (wet * pond_m).reshape(ny * k, nx * k); still = (wet * pond_m).mean((1, 3)).astype('f4')
     return dict(ground_m=Z, sags=sags[still[sags[:, 0], sags[:, 1]] == 0], brooks=brooks, built=built, standing_m=still, flood_dams=dams)      # no street drain empties a pond

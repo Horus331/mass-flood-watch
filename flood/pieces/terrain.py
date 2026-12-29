@@ -295,13 +295,30 @@ def river_squares(Z, street, brooks, k=10, reach=5, over=.3, share=.5):
     return (far <= reach) & (((F <= bed + over) | (seen & (F < bed + 4))).mean((1, 3)) >= share)
 
 
-def brook_beds(Z, k=10, res=2, brook_m2=.25e6, dig=False, comes_in=(), deeper=1., least=0., pond=None):
+def tunnels(Z, x0, y0, k=10, res=2):
+    """Cuts the beds of the mapped tunnels into the ground (prep/tunnels.py), at their own width and depth. -> ground, [square] width of the tunnel in it, 0 where there is none"""
+    Z = np.array(Z, 'f4'); f = ROOT / 'flood/data/tunnels.npz'; wide = np.zeros((Z.shape[0] // k, Z.shape[1] // k)); q = np.load(f); P, low, w = q['xy'], q['floor'], q['width']; P = np.asarray(P, float); at = np.r_[0, np.cumsum(q['n'])]
+    for a, b in zip(at, at[1:]):
+        L = P[a:b]
+        if L[:, 0].max() < x0 or L[:, 1].max() < y0 or L[:, 0].min() > x0 + Z.shape[1] * res or L[:, 1].min() > y0 + Z.shape[0] * res: continue
+        s = np.arange(b - a); t = np.arange(0, b - a - 1 + 1e-6, .2); x, y, h, v = (np.interp(t, s, u) for u in (L[:, 0], L[:, 1], low[a:b], w[a:b]))
+        for x_, y_, h_, v_ in zip((x - x0) / res, (y - y0) / res, h, v):
+            r, c = int(y_), int(x_)
+            if not (2 <= r < Z.shape[0] - 3 and 2 <= c < Z.shape[1] - 3): continue
+            m = max(v_ / 2 / res, .5); i, j = np.mgrid[r - 2:r + 3, c - 2:c + 3]; on = np.hypot(i + .5 - y_, j + .5 - x_) <= m; on[2, 2] = True; o = Z[r - 2:r + 3, c - 2:c + 3]; o[on & (o > h_)] = h_
+            if r // k < wide.shape[0] and c // k < wide.shape[1]: wide[r // k, c // k] = max(wide[r // k, c // k], v_)
+    return Z, wide
+
+
+def brook_beds(Z, k=10, res=2, brook_m2=.25e6, dig=False, comes_in=(), deeper=1., least=0., pond=None, tunnel=None):
     """A brook never ends in a hole: where brook_m2 of land or more drains through, the bed is cut so that it never rises on its way down. Squares of k x k.
-    Beds go from square to square over a side, never over a corner, where a flow would find only a slit. dig: the bed also gets the width and depth of a river of its size (channel). comes_in: [(square row, column, m2 of land above)] of the rivers that enter here. pond: [square] True where a pond or lake stands; it keeps its level. -> ground, places cut, True where a brook runs"""
+    Beds go from square to square over a side, never over a corner, where a flow would find only a slit. dig: the bed also gets the width and depth of a river of its size (channel). comes_in: [(square row, column, m2 of land above)] of the rivers that enter here. pond: [square] True where a pond or lake stands; it keeps its level. tunnel: [square] width of a tunnel that is cut there already (tunnels); the brook keeps to it. -> ground, places cut, True where a brook runs"""
     Z = np.array(Z, 'f4'); ny, nx = Z.shape[0] // k, Z.shape[1] // k; B = np.where(np.isfinite(Z[:ny * k, :nx * k]), Z[:ny * k, :nx * k], np.inf).reshape(ny, k, nx, k).transpose(0, 2, 1, 3).reshape(ny, nx, k * k)
     a = B.argmin(2); low = np.take_along_axis(B, a[..., None], 2)[..., 0]; r, c = np.indices((ny, nx)); at = (r * k + a // k) * Z.shape[1] + c * k + a % k; low = np.where(np.isfinite(low), low, np.nan); land = np.isfinite(B).sum(2) * float(res * res)
     for y, x, m2 in comes_in: land[y, x] += m2
-    to, A, order = _downhill(low.astype('f4'), land, False); w, d = channel(A / 1e6) if dig else (np.zeros(A.size), np.zeros(A.size)); d = np.maximum(d * np.broadcast_to(deeper, (ny, nx)).ravel(), np.broadcast_to(least, (ny, nx)).ravel() * (d > 0)); still = np.zeros(A.size, bool) if pond is None else pond.ravel(); d[still] = 0; n = _bed(Z, low.astype('f4').ravel(), at.ravel(), to, A, order, brook_m2, w, d, still); return Z, n, (A >= brook_m2).reshape(ny, nx) & np.isfinite(low)
+    to, A, order = _downhill(low.astype('f4'), land, False); w, d = channel(A / 1e6) if dig else (np.zeros(A.size), np.zeros(A.size)); d = np.maximum(d * np.broadcast_to(deeper, (ny, nx)).ravel(), np.broadcast_to(least, (ny, nx)).ravel() * (d > 0)); still = np.zeros(A.size, bool) if pond is None else pond.ravel(); d[still] = 0
+    if tunnel is not None: u = tunnel.ravel() > 0; w = np.where(u, tunnel.ravel(), w); d = np.where(u, 1e-3, d)      # no bed of its own inside a tunnel
+    n = _bed(Z, low.astype('f4').ravel(), at.ravel(), to, A, order, brook_m2, w, d, still); return Z, n, (A >= brook_m2).reshape(ny, nx) & np.isfinite(low)
 
 
 @nb.njit(cache=True)
