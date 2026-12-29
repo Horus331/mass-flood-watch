@@ -1,6 +1,6 @@
 name: rebuild-site-pack
 # Makes the website's files of one storm from a finished run of rebuild_site.yml: rain, water and closed roads (flood/site/storm.py), then the street views (flood/site/streets.py). Runs only when flood/site/pack_go.txt changes on the rebuild branch.
-# pack_go.txt, last line: storm | run numbers | list name | machines for the street views | most street views | more settings for storm.py
+# pack_go.txt, last line: storm | run numbers | list name | machines for the street views (0: none) | most street views | more settings for storm.py | a packing whose street views are taken again
 on:
   push:
     branches: [claude/mfw-rebuild-m4iag0]
@@ -11,7 +11,7 @@ jobs:
   storm:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    outputs: {parts: "${{ steps.a.outputs.parts }}", n: "${{ steps.a.outputs.n }}", storm: "${{ steps.a.outputs.storm }}", most: "${{ steps.a.outputs.most }}", run: "${{ steps.a.outputs.run }}", list: "${{ steps.a.outputs.list }}", more: "${{ steps.a.outputs.more }}"}
+    outputs: {parts: "${{ steps.a.outputs.parts }}", n: "${{ steps.a.outputs.n }}", storm: "${{ steps.a.outputs.storm }}", most: "${{ steps.a.outputs.most }}", run: "${{ steps.a.outputs.run }}", list: "${{ steps.a.outputs.list }}", more: "${{ steps.a.outputs.more }}", old: "${{ steps.a.outputs.old }}"}
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: "flood\ndocs/network\ndocs/proto/depth\n", fetch-depth: 1}
@@ -21,7 +21,7 @@ jobs:
           python3 - <<'P' >> "$GITHUB_OUTPUT"
           import json, re
           a = [x.strip() for x in [l for l in open('flood/site/pack_go.txt').read().splitlines() if l.strip() and l[0] != '#'][-1].split('|')]; assert re.fullmatch('[a-z0-9]+', a[0]) and re.fullmatch('[0-9 ]+', a[1]) and re.fullmatch('[a-z0-9_]+', a[2])
-          print(f'storm={a[0]}\nrun={a[1]}\nlist={a[2]}\nn={int(a[3])}\nmost={int(a[4])}\nparts={json.dumps(list(range(int(a[3]))))}\nmore={a[5] if len(a) > 5 else ""}')
+          print(f'storm={a[0]}\nrun={a[1]}\nlist={a[2]}\nn={int(a[3])}\nmost={int(a[4])}\nparts={json.dumps(list(range(int(a[3]))))}\nmore={a[5] if len(a) > 5 else ""}\nold={int(a[6]) if len(a) > 6 else ""}')
           P
       - run: |
           mkdir -p hours; for r in $RUNS; do gh run download $r -R "$GITHUB_REPOSITORY" -p "$LIST *" -D got_$r; find got_$r -name 'hours_*.npz' -exec mv -f -t hours {} +; done; cp flood/site/corner/hours_*_$S.npz hours/ 2>/dev/null || true; ls hours | wc -l
@@ -65,6 +65,9 @@ jobs:
         with: {name: pack-storm, path: pack}
       - uses: actions/download-artifact@v4
         with: {pattern: pack-streets-*, path: streets, merge-multiple: true}
+      - if: needs.storm.outputs.old != ''      # the street views of an earlier packing once more
+        run: gh run download $OLD -R "$GITHUB_REPOSITORY" -p "pack-streets-*" -D old && mkdir -p streets && for d in old/*/; do cp -r "$d". streets/; done; ls streets/* | wc -l
+        env: {GH_TOKEN: "${{ github.token }}", OLD: "${{ needs.storm.outputs.old }}"}
       - run: |
           mkdir -p hours; for r in $RUNS; do gh run download $r -R "$GITHUB_REPOSITORY" -p "$LIST *" -D got_$r; find got_$r -name 'hours_*.npz' -exec mv -f -t hours {} +; done; cp flood/site/corner/hours_*_$S.npz hours/ 2>/dev/null || true; ls hours | wc -l
         env: {GH_TOKEN: "${{ github.token }}", RUNS: "${{ needs.storm.outputs.run }}", LIST: "${{ needs.storm.outputs.list }}", S: "${{ needs.storm.outputs.storm }}"}
