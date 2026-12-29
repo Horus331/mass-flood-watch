@@ -33,4 +33,4 @@ Measure: share of places on former wetland, divided by the average share among t
 
 One reading. The layer is checked by eye and frozen before it.
 
-Layer frozen before the reading: former8.npz, sha256 eb8405d65b0d39683542bb197acc642b84d5dd4926f8343e178719bb42c7c293. Checked by eye against the old sheets in Hopkinton, Framingham, Westford, Franklin, Westminster and Maynard: the traced places sit on the marsh symbols in all six.
+Layer frozen before the reading (73 towns; Acton, Ayer, Medfield and Millbury were added afterwards by the same steps): former8.npz, sha256 eb8405d65b0d39683542bb197acc642b84d5dd4926f8343e178719bb42c7c293. Checked by eye against the old sheets in Hopkinton, Framingham, Westford, Franklin, Westminster and Maynard: the traced places sit on the marsh symbols in all six.

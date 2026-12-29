@@ -1,0 +1,19 @@
+# the layers as files anyone can open
+import numpy as np,rasterio,pandas as pd,geopandas as gpd,json,lab,cv2
+from rasterio.transform import from_origin;from rasterio.features import shapes;from shapely.geometry import shape
+O='/root/w/pub/';T=from_origin(lab.X0,lab.Y1,8,8);N=dict(np.load('/root/w/out/now8.npz').items());F=np.load('/root/w/out/former8.npz');A=np.load('/root/w/out/old_a.npz')['G']==1;B=np.load('/root/w/out/old_b.npz')['G']==1;D=N['town']>0
+def tif(n,a,**tags):
+    with rasterio.open(O+n+'.tif','w',driver='GTiff',width=a.shape[1],height=a.shape[0],count=1,dtype='uint8',crs='EPSG:26986',transform=T,compress='deflate',predictor=1,zlevel=9,tiled=True,nodata=None) as r: r.write(a.astype('uint8'),1);r.update_tags(**tags)
+C=F['C'];tif('former_wetland_8m',C,classes='0 none, 1 low, 2 medium, 3 high confidence. RULE.md');tif('former_wetland_evidence_8m',F['src'],bits='1 marsh 1885-87, 2 marsh 1935-46, 4 wet soil or swamp deposit, 8 artificial fill on the geology map, 16 loss recorded by the state, 32 soil named wet substratum')
+W=np.zeros(D.shape,'u1');W[N['nwi']>0]=2;W[N['dep']>0]=1;W[(N['nwiwater']>0)]=4;W[(N['depwater']>0)]=3;tif('today_wetland_8m',W*D,classes='1 wetland MassDEP, 2 wetland NWI only, 3 water MassDEP, 4 water NWI only')
+S=((N['hydric']>0)*1+(N['verypoor']>0)*2+(N['swampdep']>0)*4+(N['fill']>0)*8+(N['madeland']>0)*16+(N['wetsub']>0)*32+(N['floodsoil']>0)*64+(N['alluv']>0)*128).astype('u1');tif('wet_soil_and_fill_8m',S*D,bits='1 hydric soil, 2 very poorly drained, 4 swamp deposit, 8 artificial fill (geology), 16 urban land or made soil, 32 wet substratum, 64 soil that floods, 128 river deposits')
+tif('old_marsh_8m',(A*1+B*2)*D,bits='1 marsh symbol on sheets surveyed 1885-87, 2 on sheets of 1935-46')
+P=[(shape(g),int(v)) for g,v in shapes(C,mask=C>=2,transform=T,connectivity=8)];g=gpd.GeoDataFrame(dict(confidence=[{2:'medium',3:'high'}[v] for _,v in P]),geometry=[p.simplify(6) for p,_ in P],crs=26986);g['acres']=(g.area/4046.86).round(2);g=g[g.area>=600];print(len(g));g.to_file(O+'former_wetland.gpkg',layer='former_wetland')
+Z=dict(np.load('/root/w/out/roads.npz').items());G=json.load(open('/root/mfw/docs/graph_segments.json'))['props'];q=np.flatnonzero((Z['high']+Z['medium']+Z['low']+Z['near']+Z['hydric'])>0);pd.DataFrame(dict(road=q,former_high_m=Z['high'][q],former_medium_m=Z['medium'][q],former_low_m=Z['low'][q],near_today_wetland_30m_m=Z['near'][q],wet_soil_m=Z['hydric'][q])).astype(int).to_csv(O+'roads.csv',index=False)
+import roads as R
+t=R.at(R.town,R.P);c=R.at(R.C,R.P);tn=pd.read_csv('/root/w/out/towns.csv');k=lambda m:np.bincount(t[m],minlength=78)[1:]*2/1000;tn['road_km']=k(t>0).round(1);tn['road_km_former']=k(c>=2).round(2);tn['road_share_former_pct']=(100*tn.road_km_former/tn.road_km).round(2);tn['old_sheet_1880s']='yes';tn['marsh_shown_1880s']=np.where(tn.marsh_1880s>0,'yes','none shown');tn.to_csv(O+'towns.csv',index=False);print(tn.sort_values('road_km_former',ascending=False)[['town','road_km','road_km_former','road_share_former_pct']].head(12).to_string(),(tn.road_km_former>0).sum())
+SH=json.load(open('/root/w/out/shift.json'));s=pd.read_pickle('/root/w/out/sheets.pkl').set_index('scan_id');L=[]
+import re
+for n,v in SH.items():
+    i=int(n.split('_')[-2]);r=s.loc[i];L.append(dict(survey='1885-87' if n[0]=='a' else '1935-46',sheet=r.map_name,scan_id=i,scale=f'1:{r.map_scale:,}',survey_year=r.survey_year,date_on_map=r.date_on_map,aerial_photo_year=r.aerial_photo_year,shift_east_m=v['dx'],shift_north_m=v['dy'],matched_on=v['how'],windows=v['n'],left_over_error_median_m=v.get('local_left',v['left']),left_over_error_90pct_m=v.get('local_left90',v['left90']),url=r.geotiff_url))
+L=pd.DataFrame(L);L.to_csv(O+'old_map_sheets.csv',index=False);print(L.groupby('survey')[['left_over_error_median_m','left_over_error_90pct_m']].median())

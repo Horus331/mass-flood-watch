@@ -1,0 +1,1 @@
+Order: sheets, clip, warp, lab, samp, train, pred, prop, (sheet, obj: labelling), regist, present, mosaic, layer, roads, test, beside, publish, figs. Paths point to the machine they ran on (/root/w). `test.py` was read once; do not tune the layer on it.
