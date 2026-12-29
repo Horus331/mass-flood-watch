@@ -738,3 +738,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 11:51Z 29 Dec: 12:00Z hand-off logged. GAUGE_GAP28 rule in 28 Dec Op note 59 (Leominster gauge peak not scored unless filled); gauge copy saved; D10_28 inflow check and GAUGE_STALE1 in BACKLOG. Rain nearly over.
 - 13:04Z 29 Dec: 13:00Z hand-off logged. Rule-2 end provisional 29 Dec 21Z (last hour over 2 mm ended 09Z), pending the 13Z hour (28 Dec Op note 60). WIN28_GAP1 first pass done, unread. TAIL_NOTE1 in BACKLOG. Gauge copy saved.
 - 13:52Z 29 Dec: 14:00Z hand-off logged. Rule-2 end fixed at 29 Dec 21Z (28 Dec Op note 61). D10_28 queued (D10 settings; old engine starts channels a third full, so no gauge-flow inflow either way). Gauge copy and second WARN_END1 case saved.
+- 13:52Z 29 Dec: EDGE_WALL1 check: old engine's Sept 2023 District run keeps Route 2 (51321 / 51400) open, peak 3 cm.
