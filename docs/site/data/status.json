@@ -1,16 +1,16 @@
 {
- "made": "2026-12-29T09:20Z",
+ "made": "2026-12-29T09:35Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-29T09:20Z",
+ "last_condition": "2026-12-29T09:35Z",
  "reasons": [
   "Flood Warning until 2026-12-29T18:00Z (Framingham, Natick, Sudbury, Wayland)",
-  "Flood Warning until 2026-12-29T18:00Z (Franklin, Holliston, Medway, Millis, ...)",
   "Flood Warning until 2026-12-29T18:00Z (Berlin, Bolton, Hudson, Marlborough, ...)",
+  "Flood Warning until 2026-12-29T18:00Z (Franklin, Holliston, Medway, Millis, ...)",
   "Flood Warning until 2026-12-30T21:36Z (Bellingham, Blackstone)",
   "Flood Warning until 2026-12-29T14:00Z (Franklin, Holliston, Medway, Millis, ...)",
   "Flood Warning until 2026-12-30T03:00Z (Ashby, Fitchburg, Lancaster, Leominster, ...)",
@@ -30,7 +30,7 @@
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-29T09:20Z",
+   "last": "2026-12-29T09:35Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -68,6 +68,22 @@
     {
      "event": "Flood Warning",
      "sent": "2026-12-29T03:45Z",
+     "start": "2026-12-29T08:00Z",
+     "end": "2026-12-29T18:00Z",
+     "towns": [
+      "Berlin",
+      "Bolton",
+      "Hudson",
+      "Marlborough",
+      "Maynard",
+      "Stow",
+      "Sudbury",
+      "Wayland"
+     ]
+    },
+    {
+     "event": "Flood Warning",
+     "sent": "2026-12-29T03:45Z",
      "start": "2026-12-29T03:45Z",
      "end": "2026-12-29T18:00Z",
      "towns": [
@@ -83,22 +99,6 @@
       "Leominster",
       "Lunenburg",
       "Sterling"
-     ]
-    },
-    {
-     "event": "Flood Warning",
-     "sent": "2026-12-29T03:45Z",
-     "start": "2026-12-29T08:00Z",
-     "end": "2026-12-29T18:00Z",
-     "towns": [
-      "Berlin",
-      "Bolton",
-      "Hudson",
-      "Marlborough",
-      "Maynard",
-      "Stow",
-      "Sudbury",
-      "Wayland"
      ]
     },
     {
@@ -350,15 +350,15 @@
    ]
   },
   "radar": {
-   "last": "2026-12-29T09:18Z",
-   "next": "2026-12-29T09:20Z",
+   "last": "2026-12-29T09:32Z",
+   "next": "2026-12-29T09:34Z",
    "product": "MRMS RadarOnly QPE 1 h",
-   "max_1h_mm": 5.1
+   "max_1h_mm": 4.0
   },
   "hrrr": {
-   "last": "2026-12-29T07:00Z",
-   "next": "2026-12-29T08:50Z",
-   "cycle": "2026-12-29 07Z",
+   "last": "2026-12-29T08:00Z",
+   "next": "2026-12-29T09:50Z",
+   "cycle": "2026-12-29 08Z",
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
