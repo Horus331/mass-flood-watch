@@ -54331,6 +54331,20 @@
     "mem": "32G"
    },
    "why": "RAIN_SOFAR1 (28 Dec Op note 55): issue-rule replays of 7 cycles with each member's rain so far; read only, no reports"
+  },
+  {
+   "id": "dry_issue_wire1_2026122918",
+   "kind": "site_readout",
+   "env": {
+    "NAMES": "dry_2026122918",
+    "SCRIPT": "dry_cycle"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00",
+    "mem": "24G"
+   },
+   "why": "ISSUE_WIRE1 case 18Z (mark: likely falls to 2 or fewer); read only"
   }
  ],
  "cancel": [
