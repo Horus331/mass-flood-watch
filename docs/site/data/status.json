@@ -1,18 +1,18 @@
 {
- "made": "2026-12-29T15:11Z",
+ "made": "2026-12-29T15:26Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-29T15:11Z",
+ "last_condition": "2026-12-29T15:26Z",
  "reasons": [
   "Flood Warning until 2026-12-29T22:15Z (Ashland, Auburn, Bellingham, Blackstone, ...)",
   "Flood Warning until 2026-12-31T02:00Z (Bellingham, Blackstone, Berlin, Bolton, ...)",
   "Flood Warning until 2026-12-29T18:00Z (Framingham, Natick, Sudbury, Wayland)",
-  "Flood Warning until 2026-12-29T18:00Z (Franklin, Holliston, Medway, Millis, ...)",
   "Flood Warning until 2026-12-29T18:00Z (Berlin, Bolton, Hudson, Marlborough, ...)",
+  "Flood Warning until 2026-12-29T18:00Z (Franklin, Holliston, Medway, Millis, ...)",
   "Flood Warning until 2026-12-30T02:00Z (Groton, Lunenburg, Pepperell, Shirley, ...)",
   "Flood Warning until 2026-12-30T21:36Z (Bellingham, Blackstone)",
   "Flood Warning until 2026-12-30T03:00Z (Ashby, Fitchburg, Lancaster, Leominster, ...)",
@@ -26,7 +26,7 @@
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-29T15:11Z",
+   "last": "2026-12-29T15:26Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -84,6 +84,22 @@
     {
      "event": "Flood Warning",
      "sent": "2026-12-29T03:45Z",
+     "start": "2026-12-29T08:00Z",
+     "end": "2026-12-29T18:00Z",
+     "towns": [
+      "Berlin",
+      "Bolton",
+      "Hudson",
+      "Marlborough",
+      "Maynard",
+      "Stow",
+      "Sudbury",
+      "Wayland"
+     ]
+    },
+    {
+     "event": "Flood Warning",
+     "sent": "2026-12-29T03:45Z",
      "start": "2026-12-29T03:45Z",
      "end": "2026-12-29T18:00Z",
      "towns": [
@@ -99,22 +115,6 @@
       "Leominster",
       "Lunenburg",
       "Sterling"
-     ]
-    },
-    {
-     "event": "Flood Warning",
-     "sent": "2026-12-29T03:45Z",
-     "start": "2026-12-29T08:00Z",
-     "end": "2026-12-29T18:00Z",
-     "towns": [
-      "Berlin",
-      "Bolton",
-      "Hudson",
-      "Marlborough",
-      "Maynard",
-      "Stow",
-      "Sudbury",
-      "Wayland"
      ]
     },
     {
@@ -269,15 +269,15 @@
    ]
   },
   "radar": {
-   "last": "2026-12-29T15:08Z",
-   "next": "2026-12-29T15:10Z",
+   "last": "2026-12-29T15:24Z",
+   "next": "2026-12-29T15:26Z",
    "product": "MRMS RadarOnly QPE 1 h",
    "max_1h_mm": 0.0
   },
   "hrrr": {
-   "last": "2026-12-29T13:00Z",
-   "next": "2026-12-29T14:50Z",
-   "cycle": "2026-12-29 13Z",
+   "last": "2026-12-29T14:00Z",
+   "next": "2026-12-29T15:50Z",
+   "cycle": "2026-12-29 14Z",
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
