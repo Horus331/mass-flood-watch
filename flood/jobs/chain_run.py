@@ -10,11 +10,12 @@ from flood.jobs.basin_run import keep_points
 from flood.pieces import terrain as T
 
 
-def main(arg, index, out):
+def main(arg, index, out, more=lambda p, s, tray, out: None):
+    """more: a job of its own that also wants to see every basin (hours_run.py)"""
     J = json.loads((core.HERE / arg).read_text()); want, storms = J['jobs'][index]; conf = core.settings(core.HERE / J['experiment']); O = Path(out, 'send'); O.mkdir(parents=True, exist_ok=True); t = time.time(); rows = []; sent = {}; points = keep_points(O)
     M = list(csv.DictReader(open(places.ROOT / J['marks']))) if J.get('marks') else []; to = Transformer.from_crs(4326, T.CRS, always_xy=True)
     def look(p, s, tray):
-        points(p, s, tray)
+        points(p, s, tray); more(p, s, tray, O)
         g = shape(places.place(p)[0]); x0, y0 = tray['box'][:2]; G = tray['grid']; D = G['dx']; low = G['s'][..., 0]; q = tray['outflow']['m3s']; sent[f'{p}_{s}'] = q; print(p, s, 'most water handed on', round(float(q.max()), 1), 'm3/s at hour', int(q.argmax()), 'comes in from', len(tray['inflow']), round(time.time() - t), 's', flush=True)
         for m in M:
             if not g.buffer(.001).contains(Point(float(m['lon']), float(m['lat']))): continue

@@ -1,0 +1,44 @@
+name: rebuild-site-runs
+# Storms for the new website, water kept hour by hour (flood/jobs/hours_run.py). Starts only when flood/experiments/site_go.txt changes on the rebuild branch.
+# site_go.txt: line 1 a note with "at once: 5", then one line per storm: list file, how many jobs ("11" is all of them from 0, "0 4 7-9" only those). The results stay with the run; rebuild_site_pack.yml makes the website files from them.
+on:
+  push:
+    branches: [claude/mfw-rebuild-m4iag0]
+    paths: [flood/experiments/site_go.txt]
+permissions: {contents: read}
+concurrency: {group: "rebuild-site-${{ github.sha }}"}
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs: {all: "${{ steps.a.outputs.all }}", most: "${{ steps.a.outputs.most }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: flood/experiments, fetch-depth: 1}
+      - id: a
+        run: |
+          python3 - <<'P' >> "$GITHUB_OUTPUT"
+          import json, re
+          t = open('flood/experiments/site_go.txt').read().splitlines(); m = re.search(r'at once: (\d+)', t[0]); print('most=' + str(min(int(m[1]) if m else 4, 14)))
+          L = [[x.strip() for x in l.split(',')] for l in t[1:] if l.strip()]; assert all(re.fullmatch('site_[a-z0-9_]+', a) and re.fullmatch('[0-9 -]+', n) for a, n in L)
+          parts = lambda n: range(int(n)) if n.isdigit() else [i for q in n.split() for i in range(int(q.split('-')[0]), int(q.split('-')[-1]) + 1)]
+          print('all=' + json.dumps([f'{a} {i}' for a, n in L for i in parts(n)]))
+          P
+  part:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(needs.list.outputs.most) }}
+      matrix: {what: "${{ fromJSON(needs.list.outputs.all) }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "flood\ndocs/network\ndocs/proto/depth\n", fetch-depth: 1}
+      - run: pip install -q numpy scipy numba shapely pyproj rasterio affine pyyaml
+      - run: |
+          read list i <<< "$WHAT"
+          python -c "import sys; from flood.jobs import hours_run; hours_run.main(f'experiments/{sys.argv[1]}.json', int(sys.argv[2]), 'out')" "$list" "$i"
+        env: {WHAT: "${{ matrix.what }}", FLOOD_WORK: /tmp/work}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "${{ matrix.what }}", path: out/send, if-no-files-found: ignore, retention-days: 90}

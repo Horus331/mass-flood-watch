@@ -30,6 +30,17 @@ def fetch(box):
         if not F or not J.get('exceededTransferLimit'): return out
 
 
+def district(side=9000):
+    """The whole of District 3, square after square, for the website: district.npz with one ring after the other. n: points in each ring; xy: decimetres from the corner, first the start of a ring, then the steps."""
+    import numpy as np; from concurrent.futures import ThreadPoolExecutor
+    B = json.loads((Path(__file__).parents[1] / 'data/site_blocks.json').read_text())['blocks']; at = lambda b: (b[0] * side, b[1] * side, (b[0] + 1) * side, (b[1] + 1) * side)
+    with ThreadPoolExecutor(6) as X: G = list(X.map(lambda b: fetch(at(b)), B))
+    out = {}
+    for b, R in zip(B, G): out['n_%d_%d' % tuple(b)] = np.array([len(r) // 2 for r in R], 'u2'); out['xy_%d_%d' % tuple(b)] = np.array([v for r in R for v in r], 'i4'); print(b, len(R), flush=True)
+    f = Path(__file__).parents[1] / 'data/buildings/district.npz'; np.savez_compressed(f, **out); print(sum(map(len, G)), 'rings', f.stat().st_size)
+
+
 if __name__ == '__main__':
+    if sys.argv[1:] == ['district']: district(); raise SystemExit
     for n in sys.argv[1:] or BOXES:
         R = fetch(BOXES[n]); f = Path(__file__).parents[1] / f'data/buildings/{n}.json'; f.parent.mkdir(exist_ok=True); f.write_text(json.dumps(dict(crs='EPSG:26919', box=BOXES[n], rings=R), separators=(',', ':'))); print(n, len(R), 'rings', f.stat().st_size)

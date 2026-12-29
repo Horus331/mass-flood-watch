@@ -54,16 +54,17 @@ static double edges(I n, const double *restrict Q, const double *restrict ea, co
 /* s, c: [ny*nx*n] heights above the lowest and their running sum; base: the lowest height; zx, zy [ny*nx*k]: crest heights to the next square east and north, above
    the lowest crest bx, by.
    from, to [ny]: first and last land square of a row. by_hour: m3 taken by the sinks in each hour, each sink times its share in counts.
-   flow: the most each square hands on, mean of its highest hour, m3/s. -> steps */
+   flow: the most each square hands on, mean of its highest hour, m3/s.
+   htop, hflow, hx, hy [hour, ny, nx], or all NULL: the same hour by hour: highest level, what the square hands on, and what crosses its east and its north side (m3/s, mean of the hour). -> steps */
 I run(I ny, I nx, I n, I k, F s, F c, const double *restrict base, const double *restrict bx, const double *restrict by, F zx, F zy, F rough, const int *from, const int *to, double *restrict V, double *restrict top, double *restrict taken,
-      I hours_rain, F rain, F sink, I np, const I *pa, const I *pb, I cap_hours, const double *cap, double *carried, double hours, double res, double cfl, double fast, I open_edge, F counts, double *by_hour, double *flow, double *gone) {
+      I hours_rain, F rain, F sink, I np, const I *pa, const I *pb, I cap_hours, const double *cap, double *carried, double hours, double res, double cfl, double fast, I open_edge, F counts, double *by_hour, double *flow, double *gone, float *htop, float *hflow, float *hx, float *hy) {
     I N = ny * nx, steps = 0; double dx = k * res, area = dx * dx, t = 0, T = hours * 3600, out = 0, m = .45, wait = 0;
     double *Qx = calloc(N, 8), *Qy = calloc(N, 8), *Ox = calloc(N, 8), *Oy = calloc(N, 8), *E = calloc(N, 8), *W = calloc(N, 8), *S = malloc(N * 8), *K = calloc(N, 8); Slice *at = calloc(N, sizeof(Slice));
 #pragma omp parallel for schedule(dynamic, 8)
     for (I y = 0; y < ny; y++) for (I x = 0; x < nx; x++) { I i = y * nx + x; S[i] = 1; E[i] = base[i]; W[i] = 1. / n; at[i].up = -1; if (base[i] < 9000) E[i] += level(V[i], s + i * n, c + i * n, n, at + i, W + i); }
     int nt = lo(omp_get_max_threads(), 1 + N / 4000);      /* small grids: many threads only wait for each other */
     while (t < T) {
-        I hr = (I)(t / 3600); hr = hr < hours_rain - 1 ? hr : hours_rain - 1; F R = rain + hr * N;
+        I hr = (I)(t / 3600); hr = hr < hours_rain - 1 ? hr : hours_rain - 1; F R = rain + hr * N; float *ht = htop ? htop + hr * N : 0, *gx = htop ? hx + hr * N : 0, *gy = htop ? hy + hr * N : 0;
         double dt = lo(cfl * dx / m, lo(T - t, ((I)(t / 3600) + 1) * 3600. - t + 1e-6)), mm = .45, went = 0, sunk = 0; steps++;
         { double *a = Ox; Ox = Qx; Qx = a; a = Oy; Oy = Qy; Qy = a; }
 #pragma omp parallel num_threads(nt)
@@ -93,6 +94,7 @@ I run(I ny, I nx, I n, I k, F s, F c, const double *restrict base, const double 
                 if (sink[i] > 0) { double u = lo(v, sink[i] * dt / 3.6e6); v -= u; taken[i] += u; sunk += u * area * counts[i]; }
                 if (open_edge && (x == 0 || y == 0 || x == nx - 1 || y == ny - 1)) { double h = level(v, s + i * n, c + i * n, n, at + i, W + i), u = lo(v, v * sqrt(G * hi(h, 0)) * .5 * dt / dx); v -= u; went += u * area; }
                 V[i] = v; E[i] = base[i] + level(v, s + i * n, c + i * n, n, at + i, W + i); if (E[i] > top[i] && v > 1e-5) top[i] = E[i];
+                if (ht) { if (v > 1e-5 && E[i] > ht[i]) ht[i] = E[i]; gx[i] += Qx[i] * dt / 3600; gy[i] += Qy[i] * dt / 3600; }
             }
         }
         wait += dt;
@@ -105,7 +107,7 @@ I run(I ny, I nx, I n, I k, F s, F c, const double *restrict base, const double 
             wait = 0;
         }
         m = mm; out += went; t += dt; by_hour[hr] += sunk;
-        if ((I)(t / 3600) > hr || t >= T) for (I i = 0; i < N; i++) { flow[i] = hi(flow[i], K[i] / 3600); K[i] = 0; }
+        if ((I)(t / 3600) > hr || t >= T) for (I i = 0; i < N; i++) { flow[i] = hi(flow[i], K[i] / 3600); if (htop) hflow[hr * N + i] = K[i] / 3600; K[i] = 0; }
     }
     *gone = out; free(Qx); free(Qy); free(Ox); free(Oy); free(E); free(W); free(S); free(K); free(at); return steps;
 }
