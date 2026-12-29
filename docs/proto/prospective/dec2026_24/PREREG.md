@@ -959,3 +959,11 @@ input, keeping reports whose UTC time is inside the rule-2/3 window (time_local 
 (descriptive, rule 7). A report placed only at a town point (coord_quality 'town': no road named, so not snapped to a road) is not a located
 report in the primary count; it is scored at its reported point as a sensitivity beside it. The follow-up collects only inside the archive's
 own window, so that window must cover the rule window before collection (ARCH_WIN1). Tested end to end on the 14-15 Dec labels only.
+
+Operations note 87 (29 Dec 00:02Z; before any report of this storm is read): window gap. Rule 3's report window runs from the issue cycle
+(24 Dec 00Z) to 12 h after the last radar hour over 2 mm (hour ending 25 Dec 15Z, radar_hourly.json), so 24 Dec 00Z to 26 Dec 03Z. The
+archive follow-up collected labels on 26 Dec 12:02Z for its own window, 24 Dec 10Z to 26 Dec 11Z, which misses 24 Dec 00Z-10Z (rain began
+about 07Z). At read 1 a supplementary pass collects the same sources (LSR, MassDOT events log, SeeClickFix; Storm Events at read 2) for
+24 Dec 00Z-10Z with the same storm_archive.py filters, into its own file, and the scorer reads both files clipped to 24 Dec 00Z - 26 Dec 03Z.
+Reports from 26 Dec 03Z to 11Z that the archive file holds are outside the rule window and are not counted (rule 2 of the 28 Dec PREREG:
+they count for neither storm). Nothing from either file has been read.

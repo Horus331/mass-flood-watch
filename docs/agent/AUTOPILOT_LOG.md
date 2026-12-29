@@ -721,3 +721,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 23:56Z 29 Dec: 00:00Z hand-off logged. 28 Dec Op note 49 (Pass2 correction: ranking run 17 % too wet over 13-22Z, not 34 %; storm total about 61-63 mm; D10 count revised 20-75). RADAR_PASS2 backlogged.
 - 00:00Z 29 Dec: FWD_SCORER1 scorer built (proto/forward_score.py), selftest ok; RANKDUMP24 queued; report collector still to build.
 - 00:01Z 29 Dec: FWD_SCORER1 collect step built and tested on 14-15 Dec labels; op notes 86 (24 Dec) and 51 (28 Dec).
+- 00:02Z 29 Dec: 24 Dec report-window gap found (archive labels start 10Z, rule window 00Z); plan written as 24 Dec Op note 87; WIN24_GAP1 backlogged.
