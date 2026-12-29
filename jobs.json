@@ -54167,6 +54167,20 @@
     "mem": "24G"
    },
    "why": "ISSUE_WIRE1: replay the 29 Dec 00Z, 28 Dec 18Z and 28 Dec 00Z District members with the issue-hour rule (DRY_CYCLE1 / MID_STORM1), read only, no site files"
+  },
+  {
+   "id": "spinzero1_20261229",
+   "kind": "site_readout",
+   "env": {
+    "NAMES": "spinzero_2026122900,spinzero_2026122818",
+    "SCRIPT": "dry_cycle"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00",
+    "mem": "24G"
+   },
+   "why": "SPIN_ZERO1: same replay as ISSUE_WIRE1, now recording each member's zero-rain spin-up hours; read only"
   }
  ],
  "cancel": [
