@@ -23,10 +23,10 @@ def main(arg, index, out, more=lambda p, s, tray, out: None):
             if not near.any(): continue
             lev = tray['level_m'][near]; lo = low[near]; wet = lev - lo >= .1; rows.append(dict(mark=m['hwm_id'], river=m['river'], place=p, storm=s, mark_m=float(m['elev_navd88_m']), level_m=float(lev[wet].max()) if wet.any() else None, lowest_m=float(lo.min())))
         (O / f'marks_{index}.json').write_text(json.dumps(rows)); np.savez_compressed(O / f'chain_{index}.npz', **sent)
-    lost = []
-    for p in places.order(want):        # a basin that fails (one lies outside the lidar) must not take the others with it; it is written down
+    lost = []; order = sorted(want) if J.get('alone') else places.order(want)      # alone: without the basins above (its experiment has inflow: none)
+    for p in order:        # a basin that fails (one lies outside the lidar) must not take the others with it; it is written down
         try: run.run_place(conf, p, storms, out=O, look=look, sent='work/outflow')
         except Exception as e: traceback.print_exc(); lost.append([p, repr(e)[:200]]); print('LOST', p, flush=True); (O / f'lost_{index}.json').write_text(json.dumps(lost))
-    if len(lost) == len(places.order(want)): raise SystemExit('every basin failed')
+    if len(lost) == len(order): raise SystemExit('every basin failed')
     if J.get('apart'):      # several jobs hold the same basin, for other storms
         for f in [*O.glob('0*.npz'), *O.glob('points_*.npz')]: f.rename(f.with_name(f'{f.stem}_job{index}.npz'))
