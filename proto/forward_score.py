@@ -152,14 +152,15 @@ def chance(net, keep, sets, n=20000, seed=1):
     return {k: round(v / n, 4) for k, v in hit.items()}
 
 
-def score(net, reports, lists, roster_ids, chance_n=20000):
-    tr = ll2xy(); R = set(roster_ids); loc = []
+def score(net, reports, lists, roster_ids, chance_n=20000, include_town=False):
+    tr = ll2xy(); R = set(roster_ids); loc = []; town_only = []
     for r in reports:
         if r.get('source') == 'crowd': continue
+        if r.get('cq') == 'town' and not include_town: town_only.append(r['id']); continue      # placed only at a town point, no road: not a located report
         x, y = tr.transform(float(r['lon']), float(r['lat'])); nb = net.near(x, y) & R
         loc.append(dict(r, x=x, y=y, near=sorted(nb), on_roster=bool(nb)))
     P = places([(q['x'], q['y']) for q in loc]); sets = {k: (v if isinstance(v, Pts) else set(v)) for k, v in lists.items()}
-    out = dict(reports=len(loc), places=len(P), off_roster=sum(not q['on_roster'] for q in loc), lists={})
+    out = dict(reports=len(loc), places=len(P), off_roster=sum(not q['on_roster'] for q in loc), town_only=town_only, lists={})
     for k, S in sets.items():
         hr = [S.hit(q['x'], q['y']) if isinstance(S, Pts) else bool(set(q['near']) & S) for q in loc]
         out['lists'][k] = dict(n=len(S), report_hits=sum(hr), place_hits=sum(any(hr[i] for i in c) for c in P))
@@ -182,12 +183,39 @@ def build_lists(storm, L):
     lists.update(extra); return lists
 
 
+SRC = dict(LSR='lsr', StormEvents='stormevents', MassDOT='massdot', SeeClickFix='crowd')
+
+
+def collect(labels_csv, t0, t1):
+    """The archive follow-up's labels file (proto/data/labels_<storm>_auto.csv, written by storm_archive.py labels: LSR, Storm Events,
+    MassDOT events log, SeeClickFix, already flood-filtered and inside District 3 towns) -> scorer rows source,id,t,lon,lat,cq,town,quality
+    for reports whose time falls in [t0, t1] (UTC ISO). time_local is US/Eastern wall clock. SeeClickFix becomes 'crowd' (descriptive).
+    The follow-up collects only inside the archive's own window, so that window must cover [t0, t1] (ARCH_WIN1)."""
+    from zoneinfo import ZoneInfo
+    out = []
+    for r in csv.DictReader(open(labels_csv)):
+        t = dt.datetime.fromisoformat(r['time_local']).replace(tzinfo=ZoneInfo('America/New_York')).astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
+        if not (t0 <= t <= t1): continue
+        out.append(dict(source=SRC.get(r['source'], r['source'].lower()), id=r['id'], t=t, lon=r['lon'], lat=r['lat'], cq=r.get('coord_quality', ''),
+                        town=r.get('town', ''), quality=r.get('quality', '')))
+    return out
+
+
+def cmd_collect(a):
+    R = collect(a.labels, a.t0, a.t1)
+    with open(a.out, 'w', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=['source', 'id', 't', 'lon', 'lat', 'cq', 'town', 'quality']); w.writeheader(); w.writerows(R)
+    from collections import Counter
+    print(len(R), 'rows ->', a.out, dict(Counter(r['source'] for r in R)), dict(Counter(r['cq'] for r in R)))
+
+
 def cmd_score(a):
     net = Net(); L = lengths(); lists = build_lists(a.storm, L); ro = roster() or sorted(L)
     t0, t1 = a.t0, a.t1
     rep = [r for r in csv.DictReader(open(a.reports)) if t0 <= r['t'] <= t1]
     out = dict(made=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), storm=a.storm, window=[t0, t1], reports_file=a.reports,
                **score(net, rep, lists, ro))
+    out['sensitivity_with_town_points'] = score(net, rep, lists, ro, chance_n=0, include_town=True)    # town-level points scored where reported
     json.dump(out, open(a.out, 'w'), indent=1); print(json.dumps({k: v for k, v in out.items() if k != 'lists'}, indent=1))
     for k, v in out['lists'].items(): print(k, v)
 
@@ -229,10 +257,18 @@ def selftest():
     share = {k: sum(L.get(s, 0) for s in lists[k]) / sum(L.values()) for k in ('c', 'd')}
     print('chance', ch, 'length share', {k: round(v, 4) for k, v in share.items()})
     assert all(ch[k] >= share[k] for k in ch), (ch, share)
+    # collect: the 14-15 Dec labels file (a storm already scored) converts, local time to UTC, sources mapped
+    p14 = os.path.join(ROOT, 'proto', 'data', 'labels_arc20261214_auto.csv')
+    if os.path.exists(p14):
+        C = collect(p14, '2026-12-14T00:00Z', '2026-12-17T00:00Z'); assert C and all(c['t'].endswith('Z') for c in C)
+        assert {c['source'] for c in C} <= {'lsr', 'stormevents', 'massdot', 'crowd'}, {c['source'] for c in C}
+    St = score(net, [dict(source='lsr', id='t1', t='x', lon=lo, lat=la, cq='town')], {'c': lists['c']}, ro, chance_n=0)
+    assert St['reports'] == 0 and St['town_only'] == ['t1'], St
     print('forward_score selftest ok')
 
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('cmd'); ap.add_argument('--storm', default='28'); ap.add_argument('--reports')
-    ap.add_argument('--t0'); ap.add_argument('--t1'); ap.add_argument('--out', default='/tmp/forward_score.json'); a = ap.parse_args()
-    selftest() if a.cmd == 'selftest' else cmd_score(a)
+    ap.add_argument('--t0'); ap.add_argument('--t1'); ap.add_argument('--labels'); ap.add_argument('--out', default='/tmp/forward_score.json'); a = ap.parse_args()
+    ap2 = a
+    {'selftest': lambda: selftest(), 'collect': lambda: cmd_collect(a), 'score': lambda: cmd_score(a)}[a.cmd]()

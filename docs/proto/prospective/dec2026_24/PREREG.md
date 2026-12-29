@@ -951,3 +951,11 @@ made-up reports only (29/31 m placements; 4 reports at one place give 4 report h
 every list; listed roads all have geometry). The ranking run here is 24 Dec 00Z (FREEZE_USED.json); its full rank dump was queued at 00:00Z, so
 list (c)'s similar-traffic score waits for it. Collecting the located reports (LSR, Storm Events, MassDOT events log) into the scorer's
 input is a separate step, not yet built.
+
+Operations note 86 (29 Dec 00:01Z; before any report of this storm is read):
+Report collection, fixed now (29 Dec 00:01Z), before any report of this storm is read: proto/forward_score.py collect turns the archive follow-up's
+labels file (proto/data/labels_<storm>_auto.csv, already flood-filtered by storm_archive.py and inside District 3 towns) into the scorer's
+input, keeping reports whose UTC time is inside the rule-2/3 window (time_local read as US/Eastern). SeeClickFix rows become crowd
+(descriptive, rule 7). A report placed only at a town point (coord_quality 'town': no road named, so not snapped to a road) is not a located
+report in the primary count; it is scored at its reported point as a sensitivity beside it. The follow-up collects only inside the archive's
+own window, so that window must cover the rule window before collection (ARCH_WIN1). Tested end to end on the 14-15 Dec labels only.

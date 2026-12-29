@@ -673,3 +673,11 @@ Operations note 50 (29 Dec 00:00Z; before any report was read): the scorer is pr
 the length-budget counts written ahead in Op note 47 exactly (06Z 614, 00Z 623, d 770, e 645, f 626) and gives chance rates of 8.3 % (c) and
 7.5 % (d) against length shares of 6.5 % and 5.6 %. Similar-traffic lists use docs/proto/scoring/traffic_groups.json (copied from the
 rebuild, sha256 a90f2d98bfdefce1..., checked on load): 1,352 roads each.
+
+Operations note 51 (29 Dec 00:01Z; before any report was read):
+Report collection, fixed now (29 Dec 00:01Z), before any report of this storm is read: proto/forward_score.py collect turns the archive follow-up's
+labels file (proto/data/labels_<storm>_auto.csv, already flood-filtered by storm_archive.py and inside District 3 towns) into the scorer's
+input, keeping reports whose UTC time is inside the rule-2/3 window (time_local read as US/Eastern). SeeClickFix rows become crowd
+(descriptive, rule 7). A report placed only at a town point (coord_quality 'town': no road named, so not snapped to a road) is not a located
+report in the primary count; it is scored at its reported point as a sensitivity beside it. The follow-up collects only inside the archive's
+own window, so that window must cover the rule window before collection (ARCH_WIN1). Tested end to end on the 14-15 Dec labels only.
