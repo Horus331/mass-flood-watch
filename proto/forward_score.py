@@ -1,0 +1,238 @@
+"""Forward-test scorer for the 24 Dec and 28 Dec 2026 storms (FWD_SCORER1; docs/proto/prospective/dec2026_24/PREREG.md rules 6-8 and
+dec2026_28/PREREG.md rule 1 with their operations notes). Read-only: no model setting, archive file or frozen list is changed.
+
+    python proto/forward_score.py selftest
+    python proto/forward_score.py score --storm 28 --reports <reports.csv> --t0 <ISO> --t1 <ISO> --out <json>
+
+reports.csv columns: source,id,t,lon,lat (source in lsr / stormevents / massdot / crowd; crowd is descriptive only, rule 7).
+Collecting the reports is a separate step (archive follow-up); this file only scores what it is given.
+
+Per list, at a 30 m match to the run's own road geometry (docs/site/data/forecast_d3/network.json):
+  - per report hits (rule 8) and per place hits (reports within 150 m, single link, are one place; 28 Dec Op note 46 / 24 Dec Op note 84);
+  - the same at a 3 % length budget (LEN_BUDGET1, 28 Dec Op note 47: frozen order, last road keeping the running length <= 3 %);
+  - the same on similar-traffic lists (fixed traffic cuts, docs/proto/scoring/traffic_groups.json, round(0.03 n) per group, ties by
+    lowest id; 28 Dec Op notes 45-46), where a full ranking exists;
+  - each list's own chance rate (reports spread evenly along road length) beside the rule-8 matched-random 0.066;
+  - under 5 located places: counts only (no rate is called skill).
+A report whose 30 m set holds no roster road (outside the run box, or only on the 49 unranked ids) is a miss for every list (24 Dec Op note 79).
+"""
+import os, sys, csv, json, math, argparse, hashlib, datetime as dt
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.normpath(os.path.join(HERE, '..'))
+NET = os.path.join(ROOT, 'docs', 'site', 'data', 'forecast_d3', 'network.json')
+FEAT = os.path.join(ROOT, 'docs', 'proto', 'turing', 'd3_sep2023_t2', 'features_sep2023.csv')
+ROSTER = os.path.join(ROOT, 'docs', 'proto', 'drains', 'drain_est_d3.csv')
+TG = os.path.join(ROOT, 'docs', 'proto', 'scoring', 'traffic_groups.json')
+TG_SHA = 'a90f2d98bfdefce1'
+MATCH_M, PLACE_M, SHARE, CELL = 30.0, 150.0, 0.03, 200.0
+F28 = 'docs/proto/archive/dec2026_28_freeze'
+A24 = 'docs/proto/archive/20261224_arc20261224/forecast'
+STORMS = {
+    '28': dict(lists={'c': f'{F28}/2026122806/top3pct.csv', 'c_sens_00z': f'{F28}/2026122800/top3pct.csv',
+                      'd': 'docs/proto/prospective/dec2026_24/STATIC_TOP3.csv', 'e': f'{F28}/controls/list_e_map10_top3.csv',
+                      'f': f'{F28}/controls/list_f_dec24_06z_top3.csv', 'a': f'{F28}/list_a_upto_2026122800.csv',
+                      'b': (f'{F28}/2026122806/CRITICAL.csv', 'b')},
+               full={'c': 'docs/proto/turing/rankdump_2026122806/rank_all.json', 'c_sens_00z': 'docs/proto/turing/rankdump_2026122800/rank_all.json',
+                     'd': 'docs/proto/prospective/dec2026_28/STATIC_FULL_RANK.csv', 'f': 'docs/proto/turing/rankdump_2026122406/rank_all.json'}),
+    '24': dict(lists={'c': f'{A24}/top3pct.csv', 'd': 'docs/proto/prospective/dec2026_24/STATIC_TOP3.csv',
+                      'a': f'{A24}/freeze/list_a_upto_2026122400.csv', 'b': (f'{A24}/CRITICAL.csv', 'b')},
+               # the 24 Dec ranking run is 2026122400 (FREEZE_USED.json); its full dump is queued (RANKDUMP24); until it lands, no c_traffic
+               full={'c': 'docs/proto/turing/rankdump_2026122400/rank_all.json', 'd': 'docs/proto/prospective/dec2026_28/STATIC_FULL_RANK.csv'}),
+}
+
+
+def ll2xy():
+    from pyproj import Transformer
+    return Transformer.from_crs(4326, 26986, always_xy=True)
+
+
+class Net:
+    """Road lines in EPSG:26986 with a grid index of line pieces."""
+    def __init__(self, path=NET):
+        N = json.load(open(path)); tr = ll2xy(); self.seg, self.ax, self.ay, self.bx, self.by = [], [], [], [], []
+        for sid, g in zip(N['id'], N['g']):
+            v = np.asarray(g, dtype=np.int64)
+            if len(v) < 4: continue
+            lo = np.cumsum(v[0::2]) / 1e5; la = np.cumsum(v[1::2]) / 1e5
+            x, y = tr.transform(lo, la); x, y = np.asarray(x), np.asarray(y)
+            if len(x) == 1: x, y = np.r_[x, x], np.r_[y, y]
+            for i in range(len(x) - 1):
+                self.seg.append(int(sid)); self.ax.append(x[i]); self.ay.append(y[i]); self.bx.append(x[i + 1]); self.by.append(y[i + 1])
+        for k in ('seg', 'ax', 'ay', 'bx', 'by'): setattr(self, k, np.asarray(getattr(self, k)))
+        self.ids = set(self.seg.tolist()); self.grid = {}
+        x0 = np.minimum(self.ax, self.bx); x1 = np.maximum(self.ax, self.bx); y0 = np.minimum(self.ay, self.by); y1 = np.maximum(self.ay, self.by)
+        for i in range(len(self.seg)):
+            for gx in range(int((x0[i] - MATCH_M) // CELL), int((x1[i] + MATCH_M) // CELL) + 1):
+                for gy in range(int((y0[i] - MATCH_M) // CELL), int((y1[i] + MATCH_M) // CELL) + 1):
+                    self.grid.setdefault((gx, gy), []).append(i)
+
+    def near(self, x, y, r=MATCH_M):
+        """Segment ids with a line within r metres of (x, y)."""
+        I = self.grid.get((int(x // CELL), int(y // CELL)))
+        if not I: return set()
+        I = np.asarray(I); ax, ay, bx, by = self.ax[I], self.ay[I], self.bx[I], self.by[I]
+        dx, dy = bx - ax, by - ay; L2 = dx * dx + dy * dy
+        t = np.where(L2 > 0, ((x - ax) * dx + (y - ay) * dy) / np.where(L2 > 0, L2, 1), 0).clip(0, 1)
+        d = np.hypot(ax + t * dx - x, ay + t * dy - y)
+        return set(self.seg[I[d <= r]].tolist())
+
+
+class Pts(list):
+    """A list of site points (x, y): a report or a chance point hits it within MATCH_M metres."""
+    def hit(self, x, y, r=MATCH_M): return any(math.hypot(x - a, y - b) <= r for a, b in self)
+
+
+def roster():
+    return [int(r['segment']) for r in csv.DictReader(open(ROSTER))] if os.path.exists(ROSTER) else None
+
+
+def lengths():
+    return {int(r['segment']): float(r['length_m'] or 0) for r in csv.DictReader(open(FEAT))}
+
+
+def read_list(spec):
+    """Ordered segment ids of a frozen list (a csv with a 'segment' column, or CRITICAL.csv rows of one source letter)."""
+    if isinstance(spec, tuple):      # list (b): MassDOT repeat-flood SITES (points, not road ids): matched by 30 m to the site point
+        p, letter = spec; tr = ll2xy()
+        return Pts([tr.transform(float(r['lon']), float(r['lat'])) for r in csv.DictReader(open(os.path.join(ROOT, p))) if r['source'].split('_')[0] == letter])
+    R = list(csv.DictReader(open(os.path.join(ROOT, spec))))
+    k = 'segment' if 'segment' in R[0] else 'id'
+    if 'rank' in R[0]: R.sort(key=lambda r: int(r['rank']))
+    return [int(r[k]) for r in R]
+
+
+def read_full(path):
+    """Full ranking (45,099 ids, best first) from a rank dump (rows [segment, score, ...], sorted) or a full static csv (rank column)."""
+    p = os.path.join(ROOT, path)
+    if p.endswith('.json'):
+        D = json.load(open(p)); rows = sorted(D['rows'], key=lambda r: (-(r[1] or 0), r[0])); return [int(r[0]) for r in rows]
+    return read_list(path)
+
+
+def length_budget(order, L, share=SHARE):
+    """LEN_BUDGET1: keep roads in order while the running length stays <= share of the total road length."""
+    tot = sum(L.values()); run, out = 0.0, []
+    for s in order:
+        if run + L.get(s, 0) > share * tot: break
+        run += L.get(s, 0); out.append(s)
+    return out
+
+
+def traffic_list(full, groups, share=SHARE):
+    """Similar-traffic list: in each fixed traffic group, the round(share x n) best roads of the full ranking (ties already by lowest id)."""
+    pos = {s: i for i, s in enumerate(full)}; out = []
+    for g in groups:
+        k = int(round(share * len(g))); out += sorted(g, key=lambda s: (pos.get(s, 10 ** 9), s))[:k]
+    return out
+
+
+def places(pts, r=PLACE_M):
+    """Single-link clusters of points closer than r metres -> list of index lists."""
+    n = len(pts); par = list(range(n))
+    def f(i):
+        while par[i] != i: par[i] = par[par[i]]; i = par[i]
+        return i
+    for i in range(n):
+        for j in range(i + 1, n):
+            if math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]) <= r: par[f(i)] = f(j)
+    C = {}
+    for i in range(n): C.setdefault(f(i), []).append(i)
+    return list(C.values())
+
+
+def chance(net, keep, sets, n=20000, seed=1):
+    """Share of points spread evenly along the roster roads' length whose 30 m set meets each list."""
+    rng = np.random.default_rng(seed); m = np.isin(net.seg, list(keep))
+    L = np.hypot(net.bx - net.ax, net.by - net.ay) * m; p = L / L.sum(); I = rng.choice(len(L), n, p=p); t = rng.random(n)
+    X = net.ax[I] + t * (net.bx[I] - net.ax[I]); Y = net.ay[I] + t * (net.by[I] - net.ay[I])
+    hit = {k: 0 for k in sets}
+    for x, y in zip(X, Y):
+        nb = net.near(x, y)
+        for k, S in sets.items(): hit[k] += S.hit(x, y) if isinstance(S, Pts) else bool(nb & S)
+    return {k: round(v / n, 4) for k, v in hit.items()}
+
+
+def score(net, reports, lists, roster_ids, chance_n=20000):
+    tr = ll2xy(); R = set(roster_ids); loc = []
+    for r in reports:
+        if r.get('source') == 'crowd': continue
+        x, y = tr.transform(float(r['lon']), float(r['lat'])); nb = net.near(x, y) & R
+        loc.append(dict(r, x=x, y=y, near=sorted(nb), on_roster=bool(nb)))
+    P = places([(q['x'], q['y']) for q in loc]); sets = {k: (v if isinstance(v, Pts) else set(v)) for k, v in lists.items()}
+    out = dict(reports=len(loc), places=len(P), off_roster=sum(not q['on_roster'] for q in loc), lists={})
+    for k, S in sets.items():
+        hr = [S.hit(q['x'], q['y']) if isinstance(S, Pts) else bool(set(q['near']) & S) for q in loc]
+        out['lists'][k] = dict(n=len(S), report_hits=sum(hr), place_hits=sum(any(hr[i] for i in c) for c in P))
+    if chance_n:
+        for k, v in chance(net, R, sets, chance_n).items(): out['lists'][k]['chance'] = v
+    out['counts_only'] = len(P) < 5
+    out['rule8_matched_random'] = 0.066
+    return out
+
+
+def build_lists(storm, L):
+    C = STORMS[storm]; lists = {k: read_list(v) for k, v in C['lists'].items()}; extra = {}
+    for k in ('c', 'c_sens_00z', 'd', 'e', 'f'):
+        if k in lists and k not in ('a', 'b'): extra[k + '_len'] = length_budget(lists[k], L)
+    if os.path.exists(TG):
+        assert hashlib.sha256(open(TG, 'rb').read()).hexdigest()[:16] == TG_SHA, 'traffic_groups.json changed'
+        G = json.load(open(TG))['groups']
+        for k, p in C['full'].items():
+            if os.path.exists(os.path.join(ROOT, p)): extra[k + '_traffic'] = traffic_list(read_full(p), G)
+    lists.update(extra); return lists
+
+
+def cmd_score(a):
+    net = Net(); L = lengths(); lists = build_lists(a.storm, L); ro = roster() or sorted(L)
+    t0, t1 = a.t0, a.t1
+    rep = [r for r in csv.DictReader(open(a.reports)) if t0 <= r['t'] <= t1]
+    out = dict(made=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), storm=a.storm, window=[t0, t1], reports_file=a.reports,
+               **score(net, rep, lists, ro))
+    json.dump(out, open(a.out, 'w'), indent=1); print(json.dumps({k: v for k, v in out.items() if k != 'lists'}, indent=1))
+    for k, v in out['lists'].items(): print(k, v)
+
+
+def selftest():
+    net = Net(); L = lengths(); ro = roster() or sorted(L); R = set(ro); tr = ll2xy(); inv = __import__('pyproj').Transformer.from_crs(26986, 4326, always_xy=True)
+    assert len(net.ids) == 45148 and R <= net.ids and len(net.ids - R) == 49, (len(net.ids), len(R), len(net.ids - R))
+    # 29 / 31 m from a road's own piece, away from other roads: found at 29, not at 31
+    rng = np.random.default_rng(3); ok = bad = 0
+    for i in rng.choice(len(net.seg), 400, replace=False):
+        ax, ay, bx, by = net.ax[i], net.ay[i], net.bx[i], net.by[i]; Lp = math.hypot(bx - ax, by - ay)
+        if Lp < 20: continue
+        mx, my = (ax + bx) / 2, (ay + by) / 2; nx, ny = -(by - ay) / Lp, (bx - ax) / Lp; s = int(net.seg[i])
+        if net.near(mx + 45 * nx, my + 45 * ny, 60) - {s} or net.near(mx - 45 * nx, my - 45 * ny, 60) - {s}: continue
+        J = np.where(net.seg == s)[0]; J = J[J != i]     # skip where another piece of the same road lies near the test point
+        if len(J) and np.min(np.hypot((net.ax[J] + net.bx[J]) / 2 - (mx + 31 * nx), (net.ay[J] + net.by[J]) / 2 - (my + 31 * ny))) < 80: continue
+        a29 = s in net.near(mx + 29 * nx, my + 29 * ny); a31 = s in net.near(mx + 31 * nx, my + 31 * ny)
+        ok += a29 and not a31; bad += (not a29) or a31
+    assert ok >= 100 and bad == 0, (ok, bad)
+    # every listed road of the 28 Dec lists has geometry and finds itself at its own line
+    lists = build_lists('28', L)
+    for k, v in lists.items(): assert isinstance(v, Pts) or set(v) <= net.ids, (k, len(set(v) - net.ids))
+    assert len(lists['c']) == 1353 and len(lists['d']) == 1353 and len(lists['a']) == 313 and len(lists['b']) == 38
+    # length budget counts written ahead in 28 Dec Op note 47
+    exp = dict(c_len=614, c_sens_00z_len=623, d_len=770, e_len=645, f_len=626); got = {k: len(lists[k]) for k in exp}
+    print('length budget', got, 'expected', exp)
+    assert got == exp, (got, exp)
+    for k in ('c_traffic', 'd_traffic'): assert k in lists and 1340 <= len(lists[k]) <= 1365, (k, len(lists.get(k, [])))
+    # made-up reports: one on a c road (4 reports at one place), one east of the box, one on a road in no list
+    i = int(np.where(net.seg == lists['c'][0])[0][0]); x, y = (net.ax[i] + net.bx[i]) / 2, (net.ay[i] + net.by[i]) / 2
+    lo, la = inv.transform(x, y); rep = [dict(source='lsr', id=f'r{j}', t='2026-12-28T20:00Z', lon=lo + j * 1e-5, lat=la) for j in range(4)]
+    lo2, la2 = inv.transform(240000.0, 900000.0); rep.append(dict(source='lsr', id='east', t='2026-12-28T20:00Z', lon=lo2, lat=la2))
+    rep.append(dict(source='crowd', id='crowd1', t='2026-12-28T20:00Z', lon=lo, lat=la))
+    S = score(net, rep, {'c': lists['c'], 'd': lists['d']}, ro, chance_n=0)
+    assert S['reports'] == 5 and S['places'] == 2 and S['off_roster'] == 1, S
+    assert S['lists']['c']['report_hits'] == 4 and S['lists']['c']['place_hits'] == 1 and S['counts_only'], S
+    # chance rates sit above the plain length share of each list
+    ch = chance(net, R, {'c': set(lists['c']), 'd': set(lists['d'])}, 4000)
+    share = {k: sum(L.get(s, 0) for s in lists[k]) / sum(L.values()) for k in ('c', 'd')}
+    print('chance', ch, 'length share', {k: round(v, 4) for k, v in share.items()})
+    assert all(ch[k] >= share[k] for k in ch), (ch, share)
+    print('forward_score selftest ok')
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser(); ap.add_argument('cmd'); ap.add_argument('--storm', default='28'); ap.add_argument('--reports')
+    ap.add_argument('--t0'); ap.add_argument('--t1'); ap.add_argument('--out', default='/tmp/forward_score.json'); a = ap.parse_args()
+    selftest() if a.cmd == 'selftest' else cmd_score(a)

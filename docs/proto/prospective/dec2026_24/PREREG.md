@@ -942,3 +942,12 @@ Scoring definitions fixed now (28 Dec 20:55Z), before any report of this storm i
 - Repeated reports: the per-report count of rule 8 stays as written. Beside it, a per-place count: reports within 150 m of each other (single
   link, same storm window) are one place, caught if any of its reports is caught (the rebuild's site rule, flood/truth/build.py). The
   'under 5 located reports: counts only' rule is judged on places.
+
+Operations note 85 (29 Dec 00:00Z; before any report of this storm is read): rule 6's scorer for this storm and the 28 Dec storm is
+proto/forward_score.py (FWD_SCORER1; the 14-15 Dec scorer is left unchanged). It matches each located report to the run's road lines in
+docs/site/data/forecast_d3/network.json within 30 m, scores lists (a)-(d) per report and per place (Op note 84), at a 3 % length budget and
+on similar-traffic lists, and prints each list's chance rate beside 0.066. List (b) is matched to its site points. Its selftest passes on
+made-up reports only (29/31 m placements; 4 reports at one place give 4 report hits and 1 place hit; a point east of the box is a miss for
+every list; listed roads all have geometry). The ranking run here is 24 Dec 00Z (FREEZE_USED.json); its full rank dump was queued at 00:00Z, so
+list (c)'s similar-traffic score waits for it. Collecting the located reports (LSR, Storm Events, MassDOT events log) into the scorer's
+input is a separate step, not yet built.

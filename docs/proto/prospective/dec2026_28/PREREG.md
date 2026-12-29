@@ -668,3 +668,8 @@ Operations note 49 (29 Dec 23:56Z; before any report was read):
   listed for RIVER_LATE1 as context only.
 - Disclosure: the autopilot saw a few SeeClickFix entries dated 26-27 Dec (before this storm's window) while reading the live feed file; none
   from 28 Dec.
+
+Operations note 50 (29 Dec 00:00Z; before any report was read): the scorer is proto/forward_score.py (24 Dec Op note 85). Its selftest reproduces
+the length-budget counts written ahead in Op note 47 exactly (06Z 614, 00Z 623, d 770, e 645, f 626) and gives chance rates of 8.3 % (c) and
+7.5 % (d) against length shares of 6.5 % and 5.6 %. Similar-traffic lists use docs/proto/scoring/traffic_groups.json (copied from the
+rebuild, sha256 a90f2d98bfdefce1..., checked on load): 1,352 roads each.
