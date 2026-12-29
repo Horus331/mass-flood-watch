@@ -82229,7 +82229,7 @@
    "finished": "2026-12-29T03:22:32Z"
   },
   "fcd3_forecast_d3_2026122900_post": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2871233",
    "kind": "forecast_d3",
    "env": {
@@ -82253,14 +82253,32 @@
    "at": "2026-12-29T01:52:26Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 7,
-    "done": 4,
+    "done": 7,
     "failed": 0,
-    "elapsed": "00:40:59"
-   }
+    "elapsed": "00:53:43"
+   },
+   "finished": "2026-12-29T03:52:35Z"
+  },
+  "dry_issue_wire1_20261229": {
+   "status": "submitted",
+   "slurm_id": "2872511",
+   "kind": "site_readout",
+   "env": {
+    "NAMES": "dry_2026122900,dry_2026122818,dry_2026122800",
+    "SCRIPT": "dry_cycle"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00",
+    "mem": "24G"
+   },
+   "after": [],
+   "at": "2026-12-29T03:52:35Z",
+   "error": null
   }
  },
- "updated": "2026-12-29T03:22:33Z",
+ "updated": "2026-12-29T03:52:35Z",
  "paused": false
 }
