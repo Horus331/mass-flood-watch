@@ -259,3 +259,8 @@ Better place of two models in the full ranking: +0.003 (-0.082 to 0.095) on the 
 | Water minus the bar | -0.033 | -0.078 to 0.012 | -0.102 to 0.023 |
 | Mean of water and rain | 0.694 | 0.644 to 0.739 | 0.607 to 0.765 |
 The model does know something about when (0.68 where luck gives 0.50), but the heaviest hour of rain at the spot, with no model at all, knows it at least as well. The heaviest hour is already in the ranking.
+
+## The storm of 28 December 2026 on measured rain: written 29 Dec 10:25Z, before its rain file is made and before any of its reports is read
+Rain: gauge-corrected radar (MRMS), 30 hours from 28 Dec 08Z, when the first rain fell, to 29 Dec 13Z, with the 60 days of radar before it, temperature from HRRR, sunlight of the same days of 2023, rain or snow by HRRR. The storm came later than the forecast said: about 65 mm by 29 Dec 09Z on the average of the box.
+Two runs, nothing changed in either: the frozen first version (experiments/rivers.yaml, list fresh_dec_a) for the running total of fresh storms, and the second version (experiments/edges.yaml, list fresh_dec_b), to say of each miss of the saved forecast whether the rain forecast or the model was wrong.
+Lists compared when the reports are read (two readers, no list open): the saved forecast (results/fc2026122706/order.csv), the ranking on measured rain with the better place of both models if the old model's run on measured rain exists, else the new one, the old model's list saved before the rain, busiest roads, length times cars, longest roads, and the ranking without water. Three scores. Few reports are expected, so it goes into the running total.
