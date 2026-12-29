@@ -49,7 +49,8 @@ def turing(names):
         for m, _, d in M:
             try:
                 S = json.load(open(os.path.join(d, 'summary.json'))); mm, basis, off = FK.member_rain_after(d, S, FK._ts(issue))
-                mi[m] = dict(rain_after_mm=round(mm, 1), basis=basis, issue_offset_h=round(off, 1), rain_missing_hours=_missing(d, S), rain_products=_products(d))   # SPIN_ZERO1: spin-up hours not on AWS yet were solved as zero rain
+                mi[m] = dict(rain_after_mm=round(mm, 1), basis=basis, issue_offset_h=round(off, 1), rain_missing_hours=_missing(d, S), rain_products=_products(d),
+                             storm_start=S.get('storm_start'), rain_hourly_mean_mm=[round(float(x), 3) for x in (S.get('rain_hourly_mean_mm') or [])])   # RAIN_SOFAR1: member rain so far   # SPIN_ZERO1: spin-up hours not on AWS yet were solved as zero rain
             except Exception as e: mi[m] = dict(error=repr(e)[:120])
         out = dict(run=f'fcd3_forecast_d3_{cyc}', issue=issue, commit=sha, members=mem, member_rain=mi,
                    before=dict(likely=K0.get('likely'), possible=K0.get('possible')), after=dict(likely=K['likely'], possible=K['possible']),
