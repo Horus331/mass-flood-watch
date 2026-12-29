@@ -742,3 +742,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 14:10Z 29 Dec: RELIAB1 and FAST_RAIN1 added to BACKLOG (low priority, coordinator's note from a video Mo shared); RELIAB1 not covered before, FAST_RAIN1 partly covered by HINDCAST.md.
 - 15:05Z 29 Dec: 15:00Z hand-off logged. STORM_TAIL3 live (wording; 12Z headline now names the 00Z run as the last run with likely closures). Road-height gap closing like the rebuild's deck(): not shared (this engine's only grey_dilation is on channel depth in w4_flood_gpu.py). Gauge copy saved; Fitchburg back under minor.
 - 15:13Z 29 Dec: four ideas from the coordinator's idea search queued after the storm work (BACKLOG IDEAS_DEC29: NO_RAIN_LABELS1 first, then DRY_CONTRAST1, NFIRS_FLOOD1, TOWN_SHARE1).
+- 15:52Z 29 Dec: 16:00Z hand-off logged. D10_28 solve done, post running. District 12Z votes logged (Op note 62). Third WARN_END1 case and gauge copy saved.

@@ -811,3 +811,13 @@ Operations note 61 (29 Dec 13:52Z; before any flood report of this storm is read
   are under-started in both, which the comparison cannot correct. The rebuild's base-flow step is the one that needs the 27 Dec flows.
 - River copy river/gauges_20261229T1352Z_from_fcfc786d1.json; keep one each hour until Maynard and East Pepperell crest. A second WARN_END1 live case (Nashua warning start after its
   end) is in the sentinel copy at docs/proto/sentinel/cases.
+
+Operations note 62 (29 Dec 15:52Z; before any flood report of this storm is read; descriptive, no rule change):
+- District shadow 12Z (21 likely / 182 possible with about 2 mm District mean rain left): votes on the 200 listed roads by member: 28 Dec 18Z
+  200, 29 Dec 00Z 21, 06Z 10, 08Z 4, 09Z 4, 10Z 4, 11Z 3, 12Z 3. The oldest member, which started before most of the rain, votes on every
+  listed road; the newest member alone closes 3 (all three in all 8 members). One more descriptive case of the ISSUE_WIRE1 / RAIN_SOFAR1
+  pattern; it is not added to the RAIN_SOFAR1 test.
+- D10_28: solve finished on Turing; post-processing running since 15:02Z (job state on the queue branch). Its missing hours are read from the
+  run's summary when it lands.
+- Third WARN_END1 live case (Nashua warning start after its end) kept in docs/proto/sentinel/cases. Gauge copy saved; Maynard and East
+  Pepperell at their highest so far, Fitchburg under minor.
