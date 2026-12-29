@@ -1,17 +1,16 @@
 {
- "made": "2026-12-29T22:10Z",
+ "made": "2026-12-29T22:26Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-29T22:10Z",
+ "last_condition": "2026-12-29T22:26Z",
  "reasons": [
   "Flood Warning until 2026-12-30T06:00Z (Franklin, Holliston, Medfield, Medway, ...)",
   "Flood Warning until 2026-12-30T05:30Z (Framingham, Natick, Sudbury, Wayland)",
   "Flood Warning until 2026-12-30T03:00Z (Auburn, Blackstone, Douglas, Grafton, ...)",
-  "Flood Warning until 2026-12-29T22:15Z (Ashland, Auburn, Bellingham, Blackstone, ...)",
   "Flood Warning until 2026-12-31T02:00Z (Bellingham, Blackstone, Acton, Berlin, ...)",
   "Flood Warning until 2026-12-30T03:00Z (Ashby, Fitchburg, Lancaster, Leominster, ...)",
   "Flood Warning until 2026-12-30T02:00Z (Ayer, Groton, Lunenburg, Pepperell, ...)",
@@ -27,7 +26,7 @@
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-29T22:10Z",
+   "last": "2026-12-29T22:26Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -80,26 +79,6 @@
       "Sutton",
       "Upton",
       "Uxbridge"
-     ]
-    },
-    {
-     "event": "Flood Warning",
-     "sent": "2026-12-29T13:18Z",
-     "start": "2026-12-29T13:18Z",
-     "end": "2026-12-29T22:15Z",
-     "towns": [
-      "Ashland",
-      "Auburn",
-      "Bellingham",
-      "Blackstone",
-      "Boylston",
-      "Brookfield",
-      "Charlton",
-      "Douglas",
-      "Dudley",
-      "East Brookfield",
-      "Framingham",
-      "Franklin"
      ]
     },
     {
@@ -293,15 +272,15 @@
    ]
   },
   "radar": {
-   "last": "2026-12-29T22:08Z",
-   "next": "2026-12-29T22:10Z",
+   "last": "2026-12-29T22:22Z",
+   "next": "2026-12-29T22:24Z",
    "product": "MRMS RadarOnly QPE 1 h",
    "max_1h_mm": 0.0
   },
   "hrrr": {
-   "last": "2026-12-29T20:00Z",
-   "next": "2026-12-29T21:50Z",
-   "cycle": "2026-12-29 20Z",
+   "last": "2026-12-29T21:00Z",
+   "next": "2026-12-29T22:50Z",
+   "cycle": "2026-12-29 21Z",
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
