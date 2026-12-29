@@ -11,7 +11,7 @@ from flood import core, places
 from flood.pieces import terrain as T
 from flood.site import pack
 
-ROOT = places.ROOT; S = pack.SIDE; N = S // 20; LAND = np.array([233, 235, 226.]); PAPER = np.array([240, 239, 232.]); LOST = ('010700061206',)      # along the Merrimack, not run: 53 basins above it, most of them in New Hampshire (truth/more_list.py)
+ROOT = places.ROOT; S = pack.SIDE; N = S // 20; LAND = np.array([233, 235, 226.]); PAPER = np.array([240, 239, 232.]); LOST = ()      # basins that were not run
 BLOCKS = [tuple(b) for b in json.loads((core.HERE / 'data/site_blocks.json').read_text())['blocks']]
 
 

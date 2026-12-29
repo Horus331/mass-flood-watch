@@ -1,4 +1,6 @@
 # name | width x height x sharpness | address | script ;; script
+district | 1440x960x1 | |
 worc_street | 1440x960x1 | sep2023-269307-4683173-900-1900 |
-town | 1440x960x1 | sep2023-272610-4711560-4100-1830 |
-piece | 1440x960x1 | sep2023-273128-4711780-740-1910 | document.querySelectorAll('.list button')[0].click()
+old | 1440x960x1 | sep2023-270350-4683120-900-1900 |
+old_piece | 1440x960x1 | sep2023-270350-4683120-900-1900 | (() => { const st = S.storm, r = [...st.at].find(([id]) => st.old.has(id) && st.townOf(st.at.get(id)) === 'Worcester' && st.nameOf(st.at.get(id)) !== 'Unnamed road')[1]; S.pick = {n: st.nameOf(r), t: st.townOf(r)}; panel(); draw(); return st.nameOf(r) + ' ' + st.old.size + ' ' + st.deep; })()
+phone_key | 402x874x2 | sep2023-269307-4683173-900-1900 | document.querySelector('#key').classList.add('open')

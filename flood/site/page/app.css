@@ -70,3 +70,5 @@ dl{margin:14px 0;padding:8px 0;border:solid var(--line);border-width:.8px 0;disp
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .seg button:disabled{color:#98A2AD;cursor:default}.seg small{font-size:11px;font-weight:500}
+#key:has(#oldkey:not([hidden]))~#layers{top:349px}#key:has(#oldkey:not([hidden]))~#zoom{top:399px}
+@media(max-width:760px){#key:has(#oldkey:not([hidden])).open~#layers{top:auto}#key.open #oldkey[hidden]{display:none}}
