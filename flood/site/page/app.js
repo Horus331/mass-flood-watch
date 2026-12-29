@@ -8,7 +8,7 @@ const WORDS = ['Light', 'Light', 'Moderate', 'Moderate', 'Heavy', 'Heavy', 'Very
 const CM = Float32Array.from({length: 256}, (_, c) => c <= 40 ? 3 * c : 120 + 6 * (c - 40));      // pack.py
 const rainClass = v => { let k = -1; for (const r of RAIN) if (v >= r[0]) k++; return k; };
 /* whole hours, or ten minutes where a street view is open */
-const clockTime = () => layer().spot ? Math.floor(S.t * 6 + 1e-6) / 6 : Math.floor(S.t);
+const clockTime = () => S.storm && layer().spot ? Math.floor(S.t * 6 + 1e-6) / 6 : Math.floor(S.t);
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
 const calmMotion = matchMedia('(prefers-reduced-motion: reduce)').matches, phone = () => innerWidth < 760;
 
