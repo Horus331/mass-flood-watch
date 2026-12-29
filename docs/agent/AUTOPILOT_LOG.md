@@ -746,3 +746,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 16:00Z 29 Dec: D3_TOWNS77: District 3 now 77 towns (Acton, Ayer, Medfield, Millbury added, as MassDOT lists); 24 / 28 Dec tests keep the 73 (towns73.json, scorer filter). Wetlands result parked.
 - 16:19Z 29 Dec: first warnings check on the 77 towns ran cleanly (16:17Z, ACTIVE, NWS read, alerts now include the four towns). Four-town backfill for six open storms: 0 flood reports. ms4_fetch list now 77.
 - 16:51Z 29 Dec: 17:00Z hand-off logged. D10_28 post still running on Turing (started about 15:02Z, 6 h limit; not stuck, not restarted). SMALL_RAIN1 added. Gauge copy saved; Maynard 5.80 ft still rising.
+- 17:50Z 29 Dec: 18:00Z hand-off logged. D10_28 post still running. RAIN_PLACE1 added. Gauge copy saved; Maynard 5.82 ft still rising.
