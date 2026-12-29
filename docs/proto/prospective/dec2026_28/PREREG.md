@@ -762,3 +762,14 @@ Operations note 56 (29 Dec 05:50Z; before any flood report of this storm is read
 - Descriptive (autopilot): the newest (00Z) member is also running wet: 15.7 mm against 10.6 measured over the hours ending 01-05Z.
 - River copy saved: river/gauges_20261229T0549Z_from_f254137f3.json (feed generated 2026-12-29T04:48:56Z). Woonsocket 9.02 ft at its minor stage (9.0); Northbridge 8.74 (minor 9.0), Fitchburg 6.46
   (minor 6.5), Maynard 4.86 (minor 5.0) in that feed (autopilot's reading). The feed's observed_category runs an hour behind its stage.
+
+Operations note 57 (29 Dec 06:50Z; before any flood report of this storm is read; descriptive, no rule, list or live change):
+- Public 00Z run (landed 06:20Z; 87 likely / 38 possible, water mode): the two newest members close none of the 87; new-closure votes by member
+  (autopilot): 00Z 0, 23Z 0, 22Z 3, 21Z 12, 20Z 98, 18Z 50, 12Z 79, 06Z 72; only 3 roads have 6 or more votes (18Z run: 52 roads at 8). The
+  older members' rain in box b2 is 121-149 mm against about 75 measured plus forecast; the newest are near 70 (spread and start hours differ, so
+  not like for like). Logged as a descriptive public cycle of the RAIN_SOFAR1 pattern; it is not added to that test and the pass marks stay.
+- Boxes late in the storm (BOX_FALLEN1, autopilot): boxes are placed on rain after the issue hour only, so the 00Z boxes hold 58-77 mm of measured
+  plus forecast rain against 75-86 in the 18Z boxes; 109 of the 110 roads that left the likely list are outside the new boxes, and 22 of the 29
+  towns in Flood Warnings now in force are wholly outside them. Planned after the storm as an arm of BOX_PLACE1, coverage only.
+- Storm state (autopilot): Pass2 box mean 61.6 mm for the hours ending 28 Dec 09Z to 29 Dec 05Z; HRRR 05Z adds about 8 mm, so about 70 mm in all.
+  Feed 05:47Z: Fitchburg 6.53 ft, just over minor (6.5); Woonsocket 9.34 (minor 9.0); Northbridge 8.94 (minor 9.0); Maynard 4.96 (minor 5.0).
