@@ -1,12 +1,12 @@
 {
- "made": "2026-12-29T06:16Z",
+ "made": "2026-12-29T06:31Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-29T06:16Z",
+ "last_condition": "2026-12-29T06:31Z",
  "reasons": [
   "Flood Warning until 2026-12-29T18:00Z (Franklin, Holliston, Medway, Millis, ...)",
   "Flood Warning until 2026-12-29T14:00Z (Franklin, Holliston, Medway, Millis, ...)",
@@ -17,6 +17,7 @@
   "Flood Watch until 2026-12-29T12:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
   "Flood Watch until 2026-12-29T12:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
   "Flood Watch until 2026-12-29T12:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
+  "Flood Watch until 2026-12-29T12:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
   "Flood Warning (river) from 2026-12-30T00:51Z until 2026-12-29T18:00Z (Dunstable, Groton, Harvard, Lancaster, ...)",
   "Flood Warning (river) from 2026-12-29T08:00Z until 2026-12-29T18:00Z (Berlin, Bolton, Hudson, Marlborough, ...)",
   "Flood Warning (river) from 2026-12-29T11:32Z until 2026-12-30T02:00Z (Groton, Lunenburg, Pepperell, Shirley, ...)",
@@ -24,14 +25,33 @@
   "Flood Warning (river) from 2026-12-29T12:00Z until 2026-12-29T14:00Z (Berlin, Bolton, Hudson, Marlborough, ...)",
   "Flood Warning (river) from 2026-12-29T09:45Z until 2026-12-31T04:48Z (Bellingham, Blackstone)",
   "Flood Warning (river) from 2026-12-29T10:25Z until 2026-12-31T06:00Z (Bellingham, Blackstone)",
-  "radar 1 h rain 15.1 mm >= 10",
-  "forecast rain over the flood-model trigger (issued 2026-12-28T18:00Z)"
+  "radar 1 h rain 13.4 mm >= 10"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-29T06:16Z",
+   "last": "2026-12-29T06:31Z",
    "next": "real time (checked every run)",
    "alerts": [
+    {
+     "event": "Flood Watch",
+     "sent": "2026-12-29T06:17Z",
+     "start": "2026-12-29T06:17Z",
+     "end": "2026-12-29T12:00Z",
+     "towns": [
+      "Ashburnham",
+      "Ashby",
+      "Ashland",
+      "Auburn",
+      "Bellingham",
+      "Berlin",
+      "Blackstone",
+      "Bolton",
+      "Boxborough",
+      "Boylston",
+      "Brookfield",
+      "Charlton"
+     ]
+    },
     {
      "event": "Flood Warning",
      "sent": "2026-12-29T03:45Z",
@@ -303,27 +323,27 @@
    ]
   },
   "radar": {
-   "last": "2026-12-29T06:14Z",
-   "next": "2026-12-29T06:16Z",
+   "last": "2026-12-29T06:28Z",
+   "next": "2026-12-29T06:30Z",
    "product": "MRMS RadarOnly QPE 1 h",
-   "max_1h_mm": 15.1
+   "max_1h_mm": 13.4
   },
   "hrrr": {
-   "last": "2026-12-29T04:00Z",
-   "next": "2026-12-29T05:50Z",
-   "cycle": "2026-12-29 04Z",
+   "last": "2026-12-29T05:00Z",
+   "next": "2026-12-29T06:50Z",
+   "cycle": "2026-12-29 05Z",
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
-   "last": "2026-12-29T02:09Z",
-   "issued": "2026-12-28T18:00Z",
+   "last": "2026-12-29T06:19Z",
+   "issued": "2026-12-29T00:00Z",
    "next": "every 6 h (HRRR 00/06/12/18Z cycles, ~4 h later)",
    "state": "run",
-   "headline": "140 road segments likely closed in the next 48 h, 12 more possible",
-   "gate": true,
+   "headline": "87 road segments likely closed in the next 48 h, 38 more possible",
+   "gate": false,
    "valid": [
-    "2026-12-28T18:00Z",
-    "2026-12-30T18:00Z"
+    "2026-12-29T00:00Z",
+    "2026-12-31T00:00Z"
    ]
   },
   "live_feeds": {
