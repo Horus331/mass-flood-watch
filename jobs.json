@@ -54317,6 +54317,20 @@
     "d10_dec2026_28_solve"
    ],
    "why": "D10_28 (28 Dec PREREG Op note 61): measured-rain District run with D10 settings, truth for RAIN_SOFAR1; no reports read"
+  },
+  {
+   "id": "rainsofar1_replays_20261229",
+   "kind": "site_readout",
+   "env": {
+    "NAMES": "rainsofar_2026122406,rainsofar_2026122412,rainsofar_2026122418,rainsofar_2026122500,rainsofar_2026122812,rainsofar_2026122818,rainsofar_2026122900",
+    "SCRIPT": "dry_cycle"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "02:00:00",
+    "mem": "32G"
+   },
+   "why": "RAIN_SOFAR1 (28 Dec Op note 55): issue-rule replays of 7 cycles with each member's rain so far; read only, no reports"
   }
  ],
  "cancel": [
