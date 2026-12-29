@@ -184,12 +184,19 @@ def _kept(tray):
     s = tray['grid']['s'][..., 0]; k = tray['grid']['k']; x0, y0 = tray['box'][:2]; _, P = tray['road_points']; r, c = ((P[:, 1] - y0) // 2).astype(int), ((P[:, 0] - x0) // 2).astype(int); ok = (r >= 0) & (c >= 0) & (r < s.shape[0] * k) & (c < s.shape[1] * k); ok[ok] = np.isfinite(tray['ground_m'][r[ok], c[ok]]); return np.nonzero(ok)[0]
 
 
-@piece('roads.deepest', needs=['level_m', 'grid', 'street_m', 'ground_m', 'box', 'road_points'], gives=['road_depth_m', 'point_depth_m'])
-def deepest(tray):
-    """The deepest water over each road's own points. The road is where the lidar sees it, with bridges put back; points outside the basin do not count."""
+def _mended(tray, R, P):
+    """Heights of road points with bridges back in place and steep street ends as they are (site/heights.py, made once for every road); nan for a point it does not hold."""
+    from flood.site import heights as H, storm; A, B, _, h, _ = H.load(); n = H.of(tray['place']); at = dict(zip(storm.near(A[n], B[n]), h[n].tolist())); return np.array([at.get(k, np.nan) for k in storm.near(R, P)], float)
+
+
+@piece('roads.deepest', needs=['place', 'level_m', 'grid', 'street_m', 'ground_m', 'box', 'road_points'], gives=['road_depth_m', 'point_depth_m'])
+def deepest(tray, mended=False):
+    """The deepest water over each road's own points. The road is where the lidar sees it, with bridges put back; points outside the basin do not count.
+    mended: long bridges too, and no steep street end lifted (rules/sealed.md, faults 2 and 3)."""
     Zr = tray['street_m']; low = tray['grid']['s'][..., 0]; k = tray['grid']['k']; x0, y0 = tray['box'][:2]; R, P = (v[_kept(tray)] for v in tray['road_points']); r, c = ((P[:, 1] - y0) // 2).astype(int), ((P[:, 0] - x0) // 2).astype(int)
     e = Zr[r, c].astype(float); cut = np.nonzero(np.diff(R, prepend=-1) != 0)[0]
     for a, b in zip(cut, np.append(cut[1:], len(R))): e[a:b] = T.deck(e[a:b])
+    if mended: m = _mended(tray, R, P); e = np.where(np.isfinite(m), m, e)
     d = np.maximum(tray['level_m'][r // k, c // k] - np.maximum(e, low[r // k, c // k]), 0); o = np.full(R.max(initial=0) + 1, np.nan); np.fmax.at(o, R, d); u = np.unique(R); return dict(road_depth_m=dict(zip(u.tolist(), o[u].tolist())), point_depth_m=(R, d))
 
 
@@ -211,7 +218,7 @@ def carries(area, height, head):
 
 
 @piece('crossings.overtop', needs=['place', 'grid', 'box', 'street_m', 'ground_m', 'flow_m3s', 'road_points', 'road_depth_m', 'point_depth_m'], gives=['crossings', 'road_depth_m', 'point_depth_m'])
-def overtop(tray, reach=25., along=60.):
+def overtop(tray, reach=25., along=60., mended=False):
     """Where a brook goes under a road, the opening carries what it can with the water up to the road; the rest runs over the road, as over a wide low dam. Sizes: surveys (NAACC, towns), or the usual one for the land above."""
     from pyproj import Transformer; from scipy.spatial import cKDTree
     J = json.loads((ROOT / 'docs/network/crossings_d1.json').read_text()); C = [dict(zip(J['columns'], r)) for r in J['rows']]; J2 = json.loads((ROOT / 'docs/network/crossings_all_v2.json').read_text()); more = {q['id']: q for q in (dict(zip(J2['columns'], r)) for r in J2['rows']) if q['span_m']}
@@ -220,12 +227,13 @@ def overtop(tray, reach=25., along=60.):
     for a, r, c in _entries(tray['place'], low, D, x0, y0)[0]: land[r, c] += places.km2(a) * 1e6
     A = T._downhill(np.where(on, low, np.nan).astype('f4'), land)[1].reshape(on.shape) / 1e6; R, P = tray['road_points']; Rw, d = tray['point_depth_m']; d = d.copy(); deep = dict(tray['road_depth_m']); out = []
     if not len(P): return dict(crossings=np.zeros((0, 7)), road_depth_m=deep, point_depth_m=(Rw, d))
-    ok = np.isin(np.arange(len(R)), _kept(tray)); K = cKDTree(P); row = np.full(len(R), -1); row[ok] = np.arange(ok.sum()); m = int(30 / 2); a_, b_ = np.mgrid[-m:m + 1, -m:m + 1]; ring = a_ ** 2 + b_ ** 2 <= m * m; ang = np.arctan2(a_, b_)
+    ok = np.isin(np.arange(len(R)), _kept(tray)); K = cKDTree(P); H = _mended(tray, R, P) if mended else None; row = np.full(len(R), -1); row[ok] = np.arange(ok.sum()); m = int(30 / 2); a_, b_ = np.mgrid[-m:m + 1, -m:m + 1]; ring = a_ ** 2 + b_ ** 2 <= m * m; ang = np.arctan2(a_, b_)
     for i, (cx, cy) in enumerate(zip(x, y)):
         if not (x0 + 40 < cx < x0 + w - 40 and y0 + 40 < cy < y0 + h - 40) or not on[int((cy - y0) // D), int((cx - x0) // D)]: continue
         near = K.query([cx, cy]); j = np.array(K.query_ball_point([cx, cy], along))
         if near[0] > reach: continue
         j = np.sort(j[R[j] == R[near[1]]]); r, c = ((P[j, 1] - y0) // 2).astype(int), ((P[j, 0] - x0) // 2).astype(int); in_ = (r >= 0) & (c >= 0) & (r < Z.shape[0]) & (c < Z.shape[1]); j, e = j[in_], T.deck(Z[r[in_], c[in_]].astype(float))
+        if mended: e = np.where(np.isfinite(H[j]), H[j], e)
         if len(j) < 5 or not np.isfinite(e).all(): continue
         r, c = int((cy - y0) // 2), int((cx - x0) // 2); W = Z[r - m:r + m + 1, c - m:c + m + 1]; good = ring & np.isfinite(W); p = np.unravel_index(np.where(good, W, 9e9).argmin(), W.shape); far = good & (np.abs(np.angle(np.exp(1j * (ang - ang[p])))) > 2 * np.pi / 3) & (a_ ** 2 + b_ ** 2 >= 9)
         if not far.any(): continue
