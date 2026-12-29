@@ -279,6 +279,17 @@ def _dec(v):
     v = str(v or ''); return len(v.split('.')[-1]) if '.' in v else 0
 
 
+_T73 = None
+
+
+def in_t73(town):
+    """TOWNS73_FROZEN (29 Dec 2026): the 24 Dec and 28 Dec tests were registered on the 73 towns docs/data.json then marked as District 3; reports
+    in Acton, Ayer, Medfield and Millbury (added to District 3 on 29 Dec, MassDOT's list of 77) stay out of these two tests."""
+    global _T73
+    if _T73 is None: _T73 = {t.upper() for t in json.load(open(os.path.join(ROOT, 'docs', 'proto', 'scoring', 'towns73.json')))['towns']}
+    return bool(town) and town.upper() in _T73
+
+
 def collect_src(raw_lsr, labels, t0, t1, raw_se=()):
     """SNAP_SCORE1 (29 Dec; 24 Dec Op note 67, 28 Dec rule 1): reports at the point their SOURCE gives, never moved to a road vertex.
     LSR from the raw IEM rows (archive obs/lsr.csv and any side file of raw rows), same filters as storm_archive.lab_lsr, at LAT/LON;
@@ -294,7 +305,7 @@ def collect_src(raw_lsr, labels, t0, t1, raw_se=()):
             if not ('FLOOD' in tt or 'HEAVY RAIN' in tt) or ('HEAVY RAIN' in tt and not SA.FLOOD_RE.search(rem)): continue
             try: lon, lat = float(x['LON']), float(x['LAT'])
             except Exception: continue
-            if not SA.town_of(lon, lat): continue
+            if not in_t73(SA.town_of(lon, lat)): continue
             t = SA.iso(SA.utc(x['VALID']))
             if not (t0 <= t <= t1): continue
             k = (x.get('VALID'), x.get('LAT'), x.get('LON'), tt, rem)
@@ -311,13 +322,14 @@ def collect_src(raw_lsr, labels, t0, t1, raw_se=()):
                 lon, lat = float(x['BEGIN_LON']), float(x['BEGIN_LAT'])
                 t = SA.iso(dt.datetime.strptime(x['BEGIN_DATE_TIME'], '%d-%b-%y %H:%M:%S').replace(tzinfo=ZoneInfo('America/New_York')).astimezone(dt.timezone.utc))
             except Exception: continue
-            if not (t0 <= t <= t1) or not SA.town_of(lon, lat): continue
+            if not (t0 <= t <= t1) or not in_t73(SA.town_of(lon, lat)): continue
             ev.add(x.get('EVENT_ID'))
             out.append(dict(source='stormevents', id=f"SE-{x['EVENT_ID']}", t=t, lon=lon, lat=lat, cq='source',
                             src_decimals=max(_dec(x['BEGIN_LAT']), _dec(x['BEGIN_LON'])), moved_m=0, town=SA.town_of(lon, lat)))
     for p in labels:
         if not p or not os.path.exists(p): continue
         for r in collect(p, t0, t1):
+            if not in_t73(r.get('town')): continue
             if r['source'] in ('massdot', 'crowd'): out.append(dict(r, cq='source' if r['source'] == 'massdot' else r['cq'], src_decimals=max(_dec(r['lon']), _dec(r['lat'])), moved_m=0))
     return out
 
@@ -443,6 +455,7 @@ def selftest():
     print('interstate under a listed local road: plain hit, class miss')
     for k, v in STORMS['28']['lists'].items():
         p = os.path.join(ROOT, v[0] if isinstance(v, tuple) else v); print('frozen', k, hashlib.sha256(open(p, 'rb').read()).hexdigest()[:12])
+    assert in_t73('Worcester') and in_t73('MAYNARD') and not any(in_t73(t) for t in ('Acton', 'Ayer', 'Medfield', 'Millbury', None)), 'TOWNS73_FROZEN'
     print('forward_score selftest ok')
 
 

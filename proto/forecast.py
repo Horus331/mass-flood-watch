@@ -38,7 +38,7 @@ def log(*a): print(*a, flush=True)
 
 # ------------------------------------------------------------------ District 3 towns
 def d3_towns():
-    """[(name, label lon/lat, [rings lon/lat])] for the 73 District 3 towns (docs/towns.json polygons, district from docs/data.json)."""
+    """[(name, label lon/lat, [rings lon/lat])] for the 77 District 3 towns (docs/towns.json polygons, district from docs/data.json; 73 until 29 Dec 2026, when Acton, Ayer, Medfield and Millbury were added to match MassDOT; the 24 and 28 Dec tests keep the 73, docs/proto/scoring/towns73.json)."""
     B = json.load(open(os.path.join(ROOT, 'docs', 'major.json')))['origin']; OX, OY, Q = B
     D = json.load(open(os.path.join(ROOT, 'docs', 'data.json')))
     names = {f['properties']['name'] for f in D['towns']['features'] if str(f['properties'].get('district')).split('.')[0] == '3'}

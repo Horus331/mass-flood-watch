@@ -821,3 +821,8 @@ Operations note 62 (29 Dec 15:52Z; before any flood report of this storm is read
   run's summary when it lands.
 - Third WARN_END1 live case (Nashua warning start after its end) kept in docs/proto/sentinel/cases. Gauge copy saved; Maynard and East
   Pepperell at their highest so far, Fitchburg under minor.
+
+Operations note 63 (29 Dec 16:00Z; before any flood report of this storm is read):
+- TOWNS73_FROZEN: from 29 Dec the site's District 3 has MassDOT's 77 towns (Acton, Ayer, Medfield and Millbury added; docs/data.json had them
+  in Districts 4 and 5 since 17 Oct). This test keeps the 73 towns it was registered on: docs/proto/scoring/towns73.json lists them, and the
+  scorer drops reports located in the four towns. Rule 2, the rain mask and every frozen list stay as written. The four towns are left out.

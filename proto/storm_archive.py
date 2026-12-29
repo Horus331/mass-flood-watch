@@ -100,7 +100,7 @@ _D3 = {}
 
 
 def d3():
-    """{'towns': [(name, shapely polygon lon/lat)], 'union': polygon} for the 73 District 3 towns (forecast.d3_towns)."""
+    """{'towns': [(name, shapely polygon lon/lat)], 'union': polygon} for the District 3 towns (forecast.d3_towns; 77 from 29 Dec 2026)."""
     if not _D3:
         from shapely.geometry import Polygon
         from shapely.ops import unary_union
