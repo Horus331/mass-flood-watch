@@ -1,17 +1,18 @@
 {
- "made": "2026-12-29T02:32Z",
+ "made": "2026-12-29T02:47Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-29T02:32Z",
+ "last_condition": "2026-12-29T02:47Z",
  "reasons": [
   "Flood Warning until 2026-12-29T14:00Z (Franklin, Holliston, Medway, Millis, ...)",
   "Flood Warning until 2026-12-30T03:00Z (Ashby, Fitchburg, Lancaster, Leominster, ...)",
   "Flood Warning until 2026-12-29T05:30Z (Framingham, Natick, Sudbury, Wayland)",
   "Flood Warning until 2026-12-29T05:30Z (Franklin, Holliston, Medway, Millis, ...)",
+  "Flood Warning until 2026-12-30T00:00Z (Ashby, Fitchburg, Lancaster, Leominster, ...)",
   "Flood Watch until 2026-12-29T12:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
   "Flood Watch until 2026-12-29T12:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
   "Flood Watch until 2026-12-29T12:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
@@ -21,12 +22,11 @@
   "Flood Warning (river) from 2026-12-29T09:45Z until 2026-12-31T04:48Z (Bellingham, Blackstone)",
   "Flood Warning (river) from 2026-12-29T06:00Z until 2026-12-30T00:00Z (Auburn, Blackstone, Douglas, Grafton, ...)",
   "Flood Warning (river) from 2026-12-29T10:25Z until 2026-12-31T06:00Z (Bellingham, Blackstone)",
-  "Flood Warning (river) from 2026-12-29T02:43Z until 2026-12-30T00:00Z (Ashby, Fitchburg, Lancaster, Leominster, ...)",
   "forecast rain over the flood-model trigger (issued 2026-12-28T18:00Z)"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-29T02:32Z",
+   "last": "2026-12-29T02:47Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -106,6 +106,22 @@
       "Boylston",
       "Brookfield",
       "Charlton"
+     ]
+    },
+    {
+     "event": "Flood Warning",
+     "sent": "2026-12-28T13:46Z",
+     "start": "2026-12-29T02:43Z",
+     "end": "2026-12-30T00:00Z",
+     "towns": [
+      "Ashby",
+      "Fitchburg",
+      "Lancaster",
+      "Leominster",
+      "Lunenburg",
+      "Sterling",
+      "Townsend",
+      "Westminster"
      ]
     },
     {
@@ -244,29 +260,12 @@
       "Blackstone"
      ],
      "vtec": "/O.NEW.KBOX.FL.W.0042.261229T1025Z-261231T0600Z/"
-    },
-    {
-     "event": "Flood Warning",
-     "sent": "2026-12-28T13:46Z",
-     "start": "2026-12-29T02:43Z",
-     "end": "2026-12-30T00:00Z",
-     "towns": [
-      "Ashby",
-      "Fitchburg",
-      "Lancaster",
-      "Leominster",
-      "Lunenburg",
-      "Sterling",
-      "Townsend",
-      "Westminster"
-     ],
-     "vtec": "/O.CON.KBOX.FL.W.0039.261229T0243Z-261230T0000Z/"
     }
    ]
   },
   "radar": {
-   "last": "2026-12-29T02:28Z",
-   "next": "2026-12-29T02:30Z",
+   "last": "2026-12-29T02:44Z",
+   "next": "2026-12-29T02:46Z",
    "product": "MRMS RadarOnly QPE 1 h",
    "max_1h_mm": 9.4
   },
@@ -289,8 +288,8 @@
    ]
   },
   "live_feeds": {
-   "last": "2026-12-29T02:00Z",
-   "next": "2026-12-29T03:00Z",
+   "last": "2026-12-29T02:38Z",
+   "next": "2026-12-29T03:38Z",
    "feeds": {
     "rain": "ok",
     "nowcast": "ok",
@@ -302,8 +301,8 @@
    }
   },
   "usgs_gauges": {
-   "last": "2026-12-29T02:01Z",
-   "next": "2026-12-29T03:01Z",
+   "last": "2026-12-29T02:39Z",
+   "next": "2026-12-29T03:39Z",
    "gauges": 37,
    "note": "USGS updates every ~15 min; this site reads them hourly (live feeds)"
   }
