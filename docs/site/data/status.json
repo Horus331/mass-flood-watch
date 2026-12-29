@@ -1,18 +1,19 @@
 {
- "made": "2026-12-29T03:18Z",
+ "made": "2026-12-29T03:33Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-29T03:18Z",
+ "last_condition": "2026-12-29T03:33Z",
  "reasons": [
   "Flood Warning until 2026-12-29T14:00Z (Franklin, Holliston, Medway, Millis, ...)",
   "Flood Warning until 2026-12-30T03:00Z (Ashby, Fitchburg, Lancaster, Leominster, ...)",
   "Flood Warning until 2026-12-29T05:30Z (Framingham, Natick, Sudbury, Wayland)",
   "Flood Warning until 2026-12-29T05:30Z (Franklin, Holliston, Medway, Millis, ...)",
   "Flood Warning until 2026-12-30T00:00Z (Ashby, Fitchburg, Lancaster, Leominster, ...)",
+  "Flood Watch until 2026-12-29T12:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
   "Flood Watch until 2026-12-29T12:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
   "Flood Watch until 2026-12-29T12:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
   "Flood Watch until 2026-12-29T12:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
@@ -26,9 +27,29 @@
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-29T03:18Z",
+   "last": "2026-12-29T03:33Z",
    "next": "real time (checked every run)",
    "alerts": [
+    {
+     "event": "Flood Watch",
+     "sent": "2026-12-29T03:28Z",
+     "start": "2026-12-29T03:28Z",
+     "end": "2026-12-29T12:00Z",
+     "towns": [
+      "Ashburnham",
+      "Ashby",
+      "Ashland",
+      "Auburn",
+      "Bellingham",
+      "Berlin",
+      "Blackstone",
+      "Bolton",
+      "Boxborough",
+      "Boylston",
+      "Brookfield",
+      "Charlton"
+     ]
+    },
     {
      "event": "Flood Warning",
      "sent": "2026-12-28T21:51Z",
@@ -264,15 +285,15 @@
    ]
   },
   "radar": {
-   "last": "2026-12-29T03:14Z",
-   "next": "2026-12-29T03:16Z",
+   "last": "2026-12-29T03:30Z",
+   "next": "2026-12-29T03:32Z",
    "product": "MRMS RadarOnly QPE 1 h",
-   "max_1h_mm": 5.8
+   "max_1h_mm": 5.5
   },
   "hrrr": {
-   "last": "2026-12-29T01:00Z",
-   "next": "2026-12-29T02:50Z",
-   "cycle": "2026-12-29 01Z",
+   "last": "2026-12-29T02:00Z",
+   "next": "2026-12-29T03:50Z",
+   "cycle": "2026-12-29 02Z",
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
