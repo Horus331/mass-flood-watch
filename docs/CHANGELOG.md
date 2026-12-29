@@ -2,6 +2,19 @@
 
 Newest first. Model changes, live-system changes and evaluation results that change what the site says.
 
+## 2026-12-29
+
+- 10:31Z NWS_HOLD1 and STORM_TAIL2 live (display only; Mo's yes 10:30Z). (1) When the sentinel cannot read api.weather.gov, it keeps the last
+  good read's warnings for up to 12 h, re-judged at the new time, and says "NWS alerts unreachable: warnings shown are from <time>" (or
+  "warnings may be missing here, check weather.gov" when it has nothing to hold); a good read gives the same output as before. Limit: a warning
+  cancelled during an outage can stay up to 12 h. (2) The forecast headline says "Water from the storm may still be on roads: the last flood run
+  (issued <time>) had N likely and M more possible" also on a forced run with no likely road (this morning's 06Z read "0 likely, 14 more
+  possible" during Flood Warnings, after 87 / 38 at 00Z), adds "this run has N possibly closed", and hands the named flood run on to the next
+  cycles within 12 h of it. The warning clause now runs beside it and names the warning in force that ends last, warnings before watches.
+  No state, box, probability, k-of-n or count changes. Checks: forecast and sentinel selftests; quiet-cycle text byte-identical; a dry day with
+  no recent storm gets no line (quiet or forced); replays on the real 00Z, 06Z and sentinel files. Limit: the line ends 12 h after the named
+  flood run (00Z -> through 12Z), so the 18Z map drops it while the warning sentence stays.
+
 ## 2026-12-28
 
 - 09:14Z LEFT_ALL1 live (display only; Mo's yes 09:13Z): the line "Likely closed in the previous forecast, not computed now" looked back one

@@ -253,7 +253,7 @@ def watch_clause(out, sentinel):
     Flood Watch / Warning for District 3 (from the sentinel, docs/site/data/status.json) overlaps or follows this forecast window, say so,
     and say when it runs past the window's end.  Returns the clause ('' when none applies).  Never changes state or counts."""
     import pandas as pd
-    if not sentinel or out.get('likely_closed') or out.get('possible'): return ''
+    if not sentinel or out.get('likely_closed') or (out.get('possible') and not out.get('storm_tail')): return ''
     if not (str(out.get('headline', '')).startswith('No road closures expected') or out.get('storm_tail')): return ''
     try:
         v0, v1 = (pd.Timestamp(t) for t in out['valid'])
@@ -262,7 +262,12 @@ def watch_clause(out, sentinel):
               if a.get('event') in ('Flood Watch', 'Flash Flood Watch', 'Flood Warning', 'Flash Flood Warning') and a.get('start') and a.get('end')]
         al = [a for a in al if pd.Timestamp(a['end']) > v0]
         if not al: return ''
-        a = min(al, key=lambda a: pd.Timestamp(a['start'])); t0, t1 = pd.Timestamp(a['start']), pd.Timestamp(a['end'])
+        # STORM_TAIL2 addendum: warnings before watches; among those starting within 6 h of the forecast start, the one that ends last (a short
+        # areal warning must not hide a river warning running two days); else, as before, the one that starts first
+        pool = [a for a in al if 'Warning' in a['event']] or al
+        near = [a for a in pool if pd.Timestamp(a['start']) <= v0 + pd.Timedelta(hours=6)]
+        a = max(near, key=lambda a: pd.Timestamp(a['end'])) if near else min(pool, key=lambda a: pd.Timestamp(a['start']))
+        t0, t1 = pd.Timestamp(a['start']), pd.Timestamp(a['end'])
         out['nws_clause_until'] = t1.tz_convert('UTC').strftime('%Y-%m-%dT%H:%MZ') if t1.tzinfo else t1.strftime('%Y-%m-%dT%H:%MZ')   # HEADLINE_EXPIRE1: the page drops the clause after this
         if '.FL.W.' in str(a.get('vtec') or ''): a = dict(a, event='river Flood Warning' + (f" ({', '.join(a['towns'][:3])})" if a.get('towns') else ''))
         loc = lambda t: t.tz_convert('America/New_York').strftime('%a %-I %p').replace(' 0', ' ')
@@ -279,8 +284,13 @@ def storm_tail_clause(out, prev):
     so instead.  Returns (headline, info) or ('', None).  Never changes state, p, k or any count."""
     import pandas as pd
     try:
-        if not prev or out.get('state') != 'quiet': return '', None
-        if prev.get('storm_tail') and not (prev.get('likely_closed') or prev.get('possible')):
+        # STORM_TAIL2 (29 Dec): water mode forces a run with 8-25 mm left; when that forced run closes nothing (0 likely, 0 possible) it reads
+        # like a quiet cycle and gets the same clause, worded for a cycle that did run. state, boxes, p, k and every count stay as they are.
+        # STORM_TAIL2 addendum (29 Dec 10Z): a forced run with no LIKELY road gets the clause whatever its possible count (06Z: 0 / 14 after
+        # 00Z 87 / 38), and a cycle hands on the flood run named by the previous clause whenever the previous cycle had no likely road.
+        forced00 = out.get('state') == 'run' and (out.get('gate') or {}).get('forced') and not out.get('likely_closed')
+        if not prev or not (out.get('state') == 'quiet' or forced00): return '', None
+        if prev.get('storm_tail') and not prev.get('likely_closed'):
             # a quiet cycle that already carried the clause hands on the flood run it named (same-cycle re-run or the next quiet cycle);
             # the 12 h limit below is then counted from that run, so 06Z run -> 12Z and 18Z show it, 26 Dec 00Z (18 h) does not
             i = prev['storm_tail']; prev = dict(issued=i['prev_issued'], likely_closed=i['prev_likely'], possible=i['prev_possible'])
@@ -290,8 +300,10 @@ def storm_tail_clause(out, prev):
         if not (pd.Timedelta(0) < t_now - t_prev <= pd.Timedelta(hours=12)): return '', None
         loc = t_prev.tz_convert('America/New_York').strftime('%a %-I %p') if t_prev.tzinfo else t_prev.strftime('%a %H:%MZ')
         what = f"{pl} road segment{'s' if pl != 1 else ''} likely closed" + (f" and {pp} more possible" if pp else '') if pl else f"{pp} road segment{'s' if pp != 1 else ''} possibly closed"
-        head = (f"Little new rain expected in District 3 in the next {out.get('horizon_h', 48)} h. Water from the storm may still be on roads: "
+        head = (f"Little new {'flooding ' if forced00 else ''}rain expected in District 3 in the next {out.get('horizon_h', 48)} h. Water from the storm may still be on roads: "
                 f"the last flood run (issued {loc}) had {what}")
+        npos = int(out.get('possible') or 0) if forced00 else 0
+        if npos: head += f"; this run has {npos} road segment{'s' if npos != 1 else ''} possibly closed"
         return head, dict(prev_issued=prev['issued'], prev_likely=pl, prev_possible=pp)
     except Exception as e:
         log('storm tail clause skipped:', repr(e)[:150]); return '', None
@@ -709,6 +721,18 @@ def selftest():
     assert storm_tail_clause(q18, p12)[0] == h, '18Z still names the 06Z run (12 h)'
     assert storm_tail_clause(dict(q, issued='2026-12-26T00:00Z'), dict(issued='2026-12-25T18:00Z', likely_closed=0, possible=0, storm_tail=i))[0] == '', '18 h: gone'
     assert storm_tail_clause(dict(q, state='run'), p12)[0] == '', 'a new run cycle clears it'
+    # STORM_TAIL2: a forced run (water mode) that closes nothing gets the clause; any other run does not
+    p18 = dict(issued='2026-12-28T18:00Z', likely_closed=140, possible=12); f6 = dict(q, state='run', issued='2026-12-29T06:00Z', gate=dict(forced=True), likely_closed=0, possible=0)
+    h6, i6 = storm_tail_clause(f6, p18); assert h6.startswith('Little new flooding rain expected') and '140 road segments likely closed and 12 more possible' in h6, h6
+    assert storm_tail_clause(dict(f6, likely_closed=3), p18)[0] == '', 'forced run with likely roads: unchanged'
+    hp = storm_tail_clause(dict(f6, possible=14), p18)[0]; assert '140 road segments likely closed' in hp and hp.endswith('this run has 14 road segments possibly closed'), hp
+    assert storm_tail_clause(dict(f6, possible=14, gate=dict(forced=False)), p18)[0] == '', 'unforced 0 / 14: unchanged'
+    # hand-on after a forced 0 / 14 cycle that carried the clause: a quiet 12Z names the 00Z flood run, not the 14
+    _, i14 = storm_tail_clause(dict(f6, possible=14), dict(p18, issued='2026-12-29T00:00Z', likely_closed=87, possible=38))
+    h12 = storm_tail_clause(dict(q, issued='2026-12-29T12:00Z'), dict(f6, possible=14, storm_tail=i14))[0]; assert '87 road segments likely closed and 38 more possible' in h12, h12
+    assert storm_tail_clause(dict(f6, gate=dict(forced=False)), p18)[0] == '', 'unforced run with 0/0: unchanged'
+    assert storm_tail_clause(dict(f6, issued='2026-12-29T07:00Z'), p18)[0] == '', 'more than 12 h after the last flood run: none'
+    q12 = dict(q, issued='2026-12-29T12:00Z'); assert storm_tail_clause(q12, dict(f6, storm_tail=i6))[0] == '', '12Z is 18 h after 18Z: silent by the 12 h rule'
     print('forecast selftest ok:', E['district'], E['boxes'][0]['box'])
 
 

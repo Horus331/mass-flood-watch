@@ -168,13 +168,34 @@ def hysteresis(raw, prev, now):
     return ps, prev.get('since') or N, iso(lc)
 
 
+def nws_hold(prev, now, hold_h=12):
+    """NWS_HOLD1 (28 Dec 2026): when api.weather.gov cannot be read, carry the last good read's alerts (in force and ahead) for up to
+    hold_h hours, re-judged at `now` with in_force() and warnings_ahead(), so a warning sent before the outage still turns the site ACTIVE at
+    its onset. -> dict(last, held_from, alerts, ahead) or None (no good read within hold_h)."""
+    P = ((prev or {}).get('sources') or {}).get('nws') or {}
+    t0 = pt(P.get('held_from') or (P.get('last') if not P.get('error') else None))
+    if not t0 or (now - t0).total_seconds() > hold_h * 3600: return None
+    allA = list(P.get('alerts') or []) + list(P.get('ahead') or [])
+    if not allA and P.get('error'): return None
+    keep = lambda L: [dict(event=x['event'], sent=x.get('sent'), start=x['start'], end=x['end'], towns=(x.get('towns') or [])[:12], **({'vtec': x['vtec']} if x.get('vtec') else {})) for x in L]
+    return dict(last=P.get('last'), held_from=iso(t0), alerts=keep(in_force(allA, now)), ahead=keep(warnings_ahead(allA, now)))
+
+
 def run(a):
     now = utcnow(); prev = jload(OUT); S = {}; errors = {}
     for name, fn in (('nws', src_nws), ('radar', src_radar), ('hrrr', src_hrrr)):
         try: S[name] = fn(now)
         except Exception as e: errors[name] = repr(e)[:300]; S[name] = dict(error=errors[name], last=((prev or {}).get('sources', {}).get(name) or {}).get('last'))
     S.update(src_files(now))
+    hold = None
+    if 'nws' in errors:      # NWS_HOLD1: keep the last good warnings (up to 12 h) instead of dropping them, and say so
+        try: hold = nws_hold(prev, now)
+        except Exception as e: hold = None; print('nws hold failed:', repr(e)[:150], flush=True)
+        if hold: S['nws'] = dict(S['nws'], **hold)
     raw, reasons = decide(S, now); state, since, lastc = hysteresis(raw, prev, now)
+    if 'nws' in errors:
+        reasons = reasons + ([f"NWS alerts unreachable: warnings shown are from {hold['held_from']}"] if hold else
+                             ['NWS alerts unreachable: warnings may be missing here, check weather.gov'])
     blind = 'nws' in errors and 'radar' in errors
     if blind:   # cannot see warnings or rain: keep the previous state, say so, and fail the job so an Issue is opened
         state, since, lastc = ((prev or {}).get('state') or 'QUIET'), ((prev or {}).get('since') or iso(now)), (prev or {}).get('last_condition')
@@ -231,6 +252,16 @@ def selftest():
     assert warnings_ahead([dict(RW, vtec='/O.CAN.KBOX.FL.W.0031.261227T0000Z-261227T0600Z/')], t1) == []        # cancelled
     assert warnings_ahead([dict(RW, end='2026-12-25T10:00Z')], t1) == []                                     # over
     assert warnings_ahead([dict(RW, event='Flood Watch')], t1) == []                                         # watches stay in in_force
+    # NWS_HOLD1: an outage keeps the last good read's warnings for 12 h, re-judged at the new time
+    FR = dict(event='Flood Warning', sent='2026-12-28T03:01Z', start='2026-12-29T02:43Z', end='2026-12-30T00:00Z', towns=['Fitchburg'], vtec='/O.NEW.KBOX.FL.W.0039.x/')
+    FW = dict(event='Flood Watch', sent='2026-12-27T20:00Z', start='2026-12-28T11:00Z', end='2026-12-29T12:00Z', towns=['Worcester'])
+    good = dict(sources=dict(nws=dict(last='2026-12-28T16:14Z', alerts=[FW], ahead=[FR])))
+    h = nws_hold(good, dt.datetime(2026, 12, 28, 16, 40)); assert h and h['held_from'] == '2026-12-28T16:14Z' and len(h['alerts']) == 1 and len(h['ahead']) == 1, h
+    h2 = nws_hold(dict(sources=dict(nws=dict(h, error='x'))), dt.datetime(2026, 12, 29, 3, 0))
+    assert h2 and [x['event'] for x in h2['alerts']] == ['Flood Watch', 'Flood Warning'] and h2['ahead'] == [], h2
+    assert decide(dict(nws=h2, radar=dict(max_1h_mm=0), forecast=dict(gate=False)), dt.datetime(2026, 12, 29, 3, 0))[0] == 'ACTIVE'
+    assert nws_hold(dict(sources=dict(nws=dict(h, error='x'))), dt.datetime(2026, 12, 29, 4, 30)) is None, 'hold ends after 12 h'
+    assert nws_hold(None, dt.datetime(2026, 12, 28, 16, 40)) is None and nws_hold(dict(sources=dict(nws=dict(error='x', last='2026-12-28T16:14Z'))), dt.datetime(2026, 12, 28, 16, 40)) is None
     print('sentinel selftest ok')
 
 
