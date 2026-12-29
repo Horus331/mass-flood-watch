@@ -13,14 +13,14 @@ def get(u):
 
 
 D = Path(__file__).parents[1] / 'data'; B = json.loads((D / 'usgs_basins.json').read_text()); out = {}
-for f in sorted((D / 'storms').glob('*.npz')):
-    t = str(np.load(f)['t0'])[:10]
+SOON = {'ev20261228': '2026-12-28'}      # storms whose file is not made yet: name and first day
+for name, t in sorted({**SOON, **{f.stem: str(np.load(f)['t0'])[:10] for f in (D / 'storms').glob('*.npz')}}.items()):
     if 2014 <= int(t[:4]) <= 2025: continue
     day = str(dt.date.fromisoformat(t) - dt.timedelta(1)); u = f'https://waterservices.usgs.gov/nwis/dv/?format=json&sites={",".join(B)}&startDT={day}&endDT={day}&parameterCd=00060&statCd=00003'; q = {}
     for s in json.loads(get(u))['value']['timeSeries']:
         k = s['sourceInfo']['siteCode'][0]['value']; v = s['values'][0]['value']
         if v and float(v[0]['value']) >= 0: q[k] = round(float(v[0]['value']) * .0283168 / B[k]['km2'], 5)
-    out[f.stem] = dict(day=day, flow=q); print(f.stem, day, len(q), 'gauges, middle', round(float(np.median(list(q.values()))), 4) if q else None)
+    out[name] = dict(day=day, flow=q); print(name, day, len(q), 'gauges, middle', round(float(np.median(list(q.values()))), 4) if q else None)
 (D / 'usgs_days.json').write_text(json.dumps(out, indent=0))
 
-# 27 Dec: also for the forecast storm
+# 27 Dec: also for the forecast storm. 29 Dec: also for the storm of 28 December, before its file is made

@@ -31,13 +31,13 @@ def table(t, W, D, name):
     return A, H, dict(scores={n: {k: P(n, k) for k in KINDS} for n in H})
 
 
-def answers(t, A, H):
-    G = [n for n in H if n[0] == 'G']; out = {}; ok = []
-    for k in ('all roads', 'similar traffic'): b = max(G, key=lambda n: F.total(H[n][k])[0]); d = diff(H['A ranking with water'][k], H[b][k]); ok.append(d); out[f'A minus best without water, {k}'] = [b, *d]; print(f'1. A minus {b[2:]} ({k}): {d[0]:+.1f} ({d[1]:+.1f} to {d[2]:+.1f})')
+def answers(t, A, H, me='A ranking with water'):
+    G = [n for n in H if n[0] == 'G']; out = {}; ok = []; print(f'\n--- {me} ---')
+    for k in ('all roads', 'similar traffic'): b = max(G, key=lambda n: F.total(H[n][k])[0]); d = diff(H[me][k], H[b][k]); ok.append(d); out[f'A minus best without water, {k}'] = [b, *d]; print(f'1. {me[0]} minus {b[2:]} ({k}): {d[0]:+.1f} ({d[1]:+.1f} to {d[2]:+.1f})')
     out['1'] = 'YES' if all(d[1] > 0 for d in ok) else 'in front but not settled' if all(d[0] > 0 for d in ok) else 'NO'; print('1. IS THE RANKING WORTH USING?', out['1'])
-    lg = lambda n: {s: R.chances(np.ones(1), np.array([[A[n][s][r]] for r in X['roads']]), X) for s, X in t['storms'].items()}; a, b = lg('A ranking with water'), lg('B the same without water'); g = [round(v / 100, 3) for v in diff(a, b)]; fair = [diff(H['A ranking with water'][k], H['B the same without water'][k]) for k in ('similar traffic', 'by length')]
-    out.update({'gain by water per report': g, 'A minus B, fair scores': fair, '2': 'YES' if g[1] > 0 and all(d[0] >= 0 for d in fair) else 'WORSE' if g[2] < 0 else 'not shown'}); print(f'2. gain by water per report {g[0]:+.3f} ({g[1]:+.3f} to {g[2]:+.3f}); A minus B {fair[0]} and {fair[1]}\n2. DOES THE WATER HELP?', out['2'])
-    f = [diff(H['A ranking with water'][k], H['E old model'][k]) for k in ('similar traffic', 'by length')]; out['A minus old, fair scores'] = f; out['3'] = 'better' if any(d[1] > 0 for d in f) and all(d[0] >= 0 for d in f) else 'worse' if any(d[2] < 0 for d in f) and all(d[0] <= 0 for d in f) else "can't tell"; print('3. A minus old model', f, '\n3. NEW OR OLD?', out['3']); return out
+    lg = lambda n: {s: R.chances(np.ones(1), np.array([[A[n][s][r]] for r in X['roads']]), X) for s, X in t['storms'].items()}; a, b = lg(me), lg('B the same without water'); g = [round(v / 100, 3) for v in diff(a, b)]; fair = [diff(H[me][k], H['B the same without water'][k]) for k in ('similar traffic', 'by length')]
+    out.update({'gain by water per report': g, 'A minus B, fair scores': fair, '2': 'YES' if g[1] > 0 and all(d[0] >= 0 for d in fair) else 'WORSE' if g[2] < 0 else 'not shown'}); print(f'2. gain by water per report {g[0]:+.3f} ({g[1]:+.3f} to {g[2]:+.3f}); {me[0]} minus B {fair[0]} and {fair[1]}\n2. DOES THE WATER HELP?', out['2'])
+    f = [diff(H[me][k], H['E old model'][k]) for k in ('similar traffic', 'by length')]; out['A minus old, fair scores'] = f; out['3'] = 'better' if any(d[1] > 0 for d in f) and all(d[0] >= 0 for d in f) else 'worse' if any(d[2] < 0 for d in f) and all(d[0] <= 0 for d in f) else "can't tell"; print(f'3. {me[0]} minus old model', f, '\n3. NEW OR OLD?', out['3']); return out
 
 
 def places(t, W, D):
@@ -53,7 +53,7 @@ def main(folder, why=None):
     out = {}
     for n, t in K.items():
         A, H, out[n] = table(without(t, PATHS), W, D, n + ', footpaths out')
-        if n == 'clean key': out[n].update(answers(without(t, PATHS), A, H)); out[n]['places'] = places(t, W, D)
+        if n == 'clean key': out[n].update(answers(without(t, PATHS), A, H)); out[n]['new model only'] = answers(without(t, PATHS), A, H, 'a the same, new model only'); out[n]['places'] = places(t, W, D)
         out[n]['with footpaths'] = table(without(t, set()), W, D, n + ', footpaths in')[2]
     if folder != 'rehearse': (core.HERE / 'results/sealed_look.json').write_text(json.dumps(out, indent=0))
 

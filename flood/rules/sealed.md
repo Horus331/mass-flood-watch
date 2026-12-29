@@ -64,3 +64,13 @@ Everything that could still change the ranking has been read: the 90 open spots 
 The runs of the 23 storms begin here now, on this computer and not on GitHub, which belongs to the live forecast until the storm of 28 December is over. The largest river systems go first.
 28 Dec 12:25Z, checks only, the frozen ranking is untouched: a lost file of roads now stops the scoring (it would have counted as dry roads), tested, and the earlier runs all pass it. August 2026 has no river start yet and cannot run without one: the river piece stops with an error, it does not start empty. Its three jobs (4, 19, 20) wait for the gauge day.
 29 Dec 10:20Z: river start of August 2026 measured (day before, 2 Aug), its three jobs run on GitHub. The other 50 jobs are in.
+
+## The three questions for the new model alone: rule written 29 Dec 12:05Z, no key opened, no sealed run scored
+Why: list A takes the better place of the new and the old model, and the old model was chosen by its number on these same 23 storms. So a YES of list A may come from the old model. The ranking stays frozen and list A still decides whether the ranking is used.
+checks/sealed_look.py now answers the same three questions a second time, for list a (the same facts and weights, the new model's water only). How the two are read together:
+- Question 1 (use the ranking?): list A decides, as written before. List a is printed beside it.
+- Question 2 (does the water help?): "THE NEW MODEL'S WATER HELPS" is said only if list a says YES by the same test (gain over B with its range above 0, and not below B on either fair score). If A says YES and a does not, the report says: "the two models together help; it is not shown that the new one does", and the old model stays in every run that is made for the site.
+- Question 2 NO: only if A is not YES. Then a is not needed, and what follows is as written above (the plan is changed that day). If a says YES and A does not, that is reported as "not settled", not as a YES: it was not the list that was frozen to decide.
+- Question 3 (new or old?): the answer that is told is list a's. List A holds the old model and cannot be compared with it fairly. The comparison is kind to the old model on these storms, so "can't tell" does not mean that they are equal.
+- Both answers are told, whatever they are, in the same sentence.
+Two readings of one key raise the chance of a lucky YES a little; that is why neither can turn a NO of the other into a YES.
