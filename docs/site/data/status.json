@@ -1,12 +1,12 @@
 {
- "made": "2026-12-29T02:02Z",
+ "made": "2026-12-29T02:17Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-29T02:02Z",
+ "last_condition": "2026-12-29T02:17Z",
  "reasons": [
   "Flood Warning until 2026-12-29T14:00Z (Franklin, Holliston, Medway, Millis, ...)",
   "Flood Warning until 2026-12-30T03:00Z (Ashby, Fitchburg, Lancaster, Leominster, ...)",
@@ -22,11 +22,11 @@
   "Flood Warning (river) from 2026-12-29T06:00Z until 2026-12-30T00:00Z (Auburn, Blackstone, Douglas, Grafton, ...)",
   "Flood Warning (river) from 2026-12-29T10:25Z until 2026-12-31T06:00Z (Bellingham, Blackstone)",
   "Flood Warning (river) from 2026-12-29T02:43Z until 2026-12-30T00:00Z (Ashby, Fitchburg, Lancaster, Leominster, ...)",
-  "forecast rain over the flood-model trigger (issued 2026-12-28T12:00Z)"
+  "forecast rain over the flood-model trigger (issued 2026-12-28T18:00Z)"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-29T02:02Z",
+   "last": "2026-12-29T02:17Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -265,10 +265,10 @@
    ]
   },
   "radar": {
-   "last": "2026-12-29T01:58Z",
-   "next": "2026-12-29T02:00Z",
+   "last": "2026-12-29T02:14Z",
+   "next": "2026-12-29T02:16Z",
    "product": "MRMS RadarOnly QPE 1 h",
-   "max_1h_mm": 8.8
+   "max_1h_mm": 7.8
   },
   "hrrr": {
    "last": "2026-12-29T00:00Z",
@@ -277,20 +277,20 @@
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
-   "last": "2026-12-28T20:51Z",
-   "issued": "2026-12-28T12:00Z",
+   "last": "2026-12-29T02:09Z",
+   "issued": "2026-12-28T18:00Z",
    "next": "every 6 h (HRRR 00/06/12/18Z cycles, ~4 h later)",
    "state": "run",
-   "headline": "104 road segments likely closed in the next 48 h, 15 more possible",
+   "headline": "140 road segments likely closed in the next 48 h, 12 more possible",
    "gate": true,
    "valid": [
-    "2026-12-28T12:00Z",
-    "2026-12-30T12:00Z"
+    "2026-12-28T18:00Z",
+    "2026-12-30T18:00Z"
    ]
   },
   "live_feeds": {
-   "last": "2026-12-29T00:45Z",
-   "next": "2026-12-29T01:45Z",
+   "last": "2026-12-29T02:00Z",
+   "next": "2026-12-29T03:00Z",
    "feeds": {
     "rain": "ok",
     "nowcast": "ok",
@@ -302,8 +302,8 @@
    }
   },
   "usgs_gauges": {
-   "last": "2026-12-29T00:47Z",
-   "next": "2026-12-29T01:47Z",
+   "last": "2026-12-29T02:01Z",
+   "next": "2026-12-29T03:01Z",
    "gauges": 37,
    "note": "USGS updates every ~15 min; this site reads them hourly (live feeds)"
   }
