@@ -773,3 +773,10 @@ Operations note 57 (29 Dec 06:50Z; before any flood report of this storm is read
   towns in Flood Warnings now in force are wholly outside them. Planned after the storm as an arm of BOX_PLACE1, coverage only.
 - Storm state (autopilot): Pass2 box mean 61.6 mm for the hours ending 28 Dec 09Z to 29 Dec 05Z; HRRR 05Z adds about 8 mm, so about 70 mm in all.
   Feed 05:47Z: Fitchburg 6.53 ft, just over minor (6.5); Woonsocket 9.34 (minor 9.0); Northbridge 8.94 (minor 9.0); Maynard 4.96 (minor 5.0).
+
+Operations note 58 (29 Dec 07:50Z; before any flood report of this storm is read; descriptive, no rule or list change):
+- Rain (autopilot, its box 42.0-42.75 N, 72.3-71.4 W): Pass2 60.3 mm mean for the hours ending 28 Dec 09Z to 29 Dec 06Z; HRRR 06Z adds about
+  4.6 mm, so about 65 mm in that box. The rule-2 end is likely 29 Dec 21Z, but HRRR 06Z still has single cells over 2 mm up to the hour ending
+  12Z, which would move it to 30 Dec 00Z; it is fixed from measured radar, checked every hour through at least 13Z, before WIN28_GAP1 runs.
+- Rivers, feed copy river/gauges_20261229T0750Z_from_ffe5edb9c.json: four gauges over minor stage (autopilot's reading): Fitchburg 6.60 ft (minor 6.5), Maynard 5.16 (minor 5.0,
+  forecast 6.0 = moderate on 30 Dec 18Z), Northbridge 9.17 (minor 9.0, above its forecast peak), Woonsocket 9.59 (minor 9.0, forecast 10.5).

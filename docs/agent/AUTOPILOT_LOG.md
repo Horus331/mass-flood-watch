@@ -731,3 +731,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 04:55Z 29 Dec: 05:00Z hand-off logged. ISSUE_WIRE1 replays pass (check d confirmed: only the three replay files). RAIN_SOFAR1 test fixed in 28 Dec Op note 55. SPIN_ZERO1 member check queued.
 - 05:50Z 29 Dec: 06:00Z hand-off: SPIN_ZERO1 closed (no zero-filled hours; 00Z member spin-up equals Pass2); RAIN_SOFAR1 hour wording (28 Dec Op note 56); 00Z member 15.7 against 10.6 mm over 01-05Z; Woonsocket at minor stage; gauge copy saved.
 - 06:50Z 29 Dec: 07:00Z hand-off logged. Public 00Z (87 / 38): newest two members close none of them; logged as descriptive (28 Dec Op note 57). BOX_FALLEN1 added to BACKLOG after WIN28_GAP1, D10_28, RAIN_SOFAR1. Fitchburg just over minor stage.
+- 07:50Z 29 Dec: 08:00Z hand-off logged. Four gauges over minor stage; gauge copy saved. WARN_END1 live case (end before start) kept for replay. Storm window end set from radar, checked hourly through 13Z.
