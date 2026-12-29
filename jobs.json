@@ -54153,6 +54153,20 @@
     "mem": "64G"
    },
    "why": "RANKDUMP24: full ranking of the 24 Dec ranking run (00Z) for the similar-traffic score"
+  },
+  {
+   "id": "dry_issue_wire1_20261229",
+   "kind": "site_readout",
+   "env": {
+    "NAMES": "dry_2026122900,dry_2026122818,dry_2026122800",
+    "SCRIPT": "dry_cycle"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00",
+    "mem": "24G"
+   },
+   "why": "ISSUE_WIRE1: replay the 29 Dec 00Z, 28 Dec 18Z and 28 Dec 00Z District members with the issue-hour rule (DRY_CYCLE1 / MID_STORM1), read only, no site files"
   }
  ],
  "cancel": [
