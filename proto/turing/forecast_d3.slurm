@@ -102,7 +102,8 @@ G['ensemble'] = dict(members=sys.argv[2].split(','), rule='likely closed: >= 2 o
 json.dump(G, open(sys.argv[1], 'w'), indent=1)
 PY
 MA=""; for j in $(seq 0 $((N - 1))); do MA="$MA --member ${M[$j]}:b1=$FC/m$j/proto"; done
-python proto/forecast_kofn.py ensemble --gate $P/gate.json $MA --out $P/kofn.json --viewers $P/viewers.txt --prefix $PFX
+ISSUE="${CYCLE%Z}:00Z"     # ISSUE_WIRE1 (29 Dec 2026): DRY_CYCLE1 / MID_STORM1 issue-hour rule on in the shadow District run (replays passed a-d and the 18Z case)
+python proto/forecast_kofn.py ensemble --gate $P/gate.json $MA --out $P/kofn.json --viewers $P/viewers.txt --prefix $PFX --issue "$ISSUE"
 read KEY DIR BID MM < $P/viewers.txt || { echo "no member finished"; exit 1; }
 if [ "$PUBLISH" = 0 ]; then   # test run (SPINUP_D3.md): only the k-of-n readout and the solve times go to main
   O=docs/proto/forecast/spinup; mkdir -p $REPO/$O; cp $P/kofn.json $REPO/$O/${PFX}_${TAG}_kofn.json

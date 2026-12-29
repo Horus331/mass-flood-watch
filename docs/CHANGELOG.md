@@ -4,6 +4,12 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 
 ## 2026-12-29
 
+- 23:51Z ISSUE_WIRE1 wired (shadow District run only, not the public map): forecast_d3.slurm now passes the cycle's issue time to the k-of-n step
+  (--issue), so a member's closure counts as new only with rain still to come after the issue hour; roads already flooded or left over from
+  before are listed apart (left over / may already be under water). Replays passed checks a-d (29 Dec 00Z 349 / 103 -> 266 / 133; 28 Dec
+  00Z and 18Z unchanged), and the 29 Dec 18Z case passed its mark written before the run (likely 10 -> 0, mark 2 or fewer; possible 11 -> 2).
+  Wired between cycles, with no District cycle running. Check on the first cycle: its lists must equal a replay of the same cycle exactly.
+
 - 16:00Z D3_TOWNS77: District 3 now has MassDOT's 77 towns, not 73. Since the site started (17 Oct 2026) docs/data.json marked Acton and Ayer as
   District 4 and Medfield and Millbury as District 5, against MassDOT's own list (mass.gov, Highway District 3 Office, read 29 Dec). Those four
   are now District 3 (old value kept as district_before_20261229). Affected from 17 Oct to now, and changed from this commit: the sentinel's
