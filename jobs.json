@@ -54077,6 +54077,20 @@
     "time": "02:30:00"
    },
    "why": "retry of member 4 post (ok false at 21:00Z after post_start)"
+  },
+  {
+   "id": "rankdump_2026122400",
+   "kind": "site_readout",
+   "env": {
+    "NAMES": "rankdump_2026122400",
+    "SCRIPT": "rank_dump"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "04:00:00",
+    "mem": "64G"
+   },
+   "why": "RANKDUMP24: full ranking of the 24 Dec ranking run (00Z) for the similar-traffic score"
   }
  ],
  "cancel": [
