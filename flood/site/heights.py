@@ -66,6 +66,26 @@ def goes_on(P, C, most=200):
     return [(on(k, False)[::-1], on(k, True)) for k in range(n)]
 
 
+def feet(f, h, wide=8, times=3):
+    """Along one street: the few points at the foot of a bridge's abutment, beside points that were lifted, still at the bottom of the wall (1.5 m under the road on both sides). f: ground, h: height so far -> height."""
+    h = np.asarray(h, float).copy()
+    for _ in range(times):
+        up = h - f > .2; y = small_gaps(h); more = (y - h > .2) & ~up; e = np.flatnonzero(np.diff(np.r_[False, more, False])); done = True
+        for a, b in zip(e[::2], e[1::2]):
+            if b - a <= wide and (up[max(a - 1, 0)] or up[min(b, len(h) - 1)]): h[a:b] = y[a:b]; done = False
+        if done: break
+    return h
+
+
+def all_feet(P, C, f, h):
+    """feet() for every piece, with the street before and after it. -> new heights"""
+    out = h.copy(); up = h - f > .2; has = np.add.reduceat(up, C[:-1]) > 0
+    for k, (u, v) in enumerate(goes_on(P, C)):
+        if not (has[k] or up[u[-9:]].any() or up[v[:9]].any()): continue
+        N = np.r_[u, np.arange(C[k], C[k + 1]), v]; out[C[k]:C[k + 1]] = feet(f[N], h[N])[len(u):len(u) + C[k + 1] - C[k]]
+    return out
+
+
 def make():
     from collections import defaultdict
     R, P = places.road_points(range(len(places._roads()))); tiles = defaultdict(list); e = np.full(len(R), np.nan); I, J = (P[:, 0] // T.SIDE).astype(int), (P[:, 1] // T.SIDE).astype(int); o = np.lexsort((J, I)); cut = np.flatnonzero(np.r_[True, (np.diff(I[o]) != 0) | (np.diff(J[o]) != 0), True]); here, more, _ = T._lists()
@@ -95,6 +115,7 @@ def make():
         if b - a > 40 or (h[a:b] - f[a:b]).max() > 1.5: continue
         (d, i), (d2, j) = t.query(P[a], distance_upper_bound=5), t.query(P[b - 1], distance_upper_bound=5)
         if np.isfinite(d) and np.isfinite(d2) and min(h[up[i]] - f[a], h[up[j]] - f[b - 1]) > 1.5 and same(R[up[i]], R[a]) and same(R[up[j]], R[a]): h[a:b] = np.maximum(h[a:b], np.linspace(h[up[i]], h[up[j]], b - a)); G.append((a, b - 1))
+    h = all_feet(P, C, f, h)
     lift = np.where(np.isfinite(e), np.round((h - f) * 100), 0).astype('i4')
     cm = np.where(np.isfinite(e), np.round(e * 100), 0).astype('i4'); np.savez_compressed(FILE, ground=np.diff(cm, prepend=0), lift=lift.clip(0, 65535).astype('u2'), bridges=np.array(G, 'i4').reshape(-1, 2)); print(len(R), 'points, on small gaps', int((lift > 19).sum()), 'points, without a height', int(np.isnan(e).sum()), len(chain), 'pieces', len(G), 'long bridges')
 
