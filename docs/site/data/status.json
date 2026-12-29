@@ -1,12 +1,12 @@
 {
- "made": "2026-12-29T00:35Z",
+ "made": "2026-12-29T01:00Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-29T00:35Z",
+ "last_condition": "2026-12-29T01:00Z",
  "reasons": [
   "Flood Warning until 2026-12-29T14:00Z (Franklin, Holliston, Medway, Millis, ...)",
   "Flood Warning until 2026-12-29T05:30Z (Framingham, Natick, Sudbury, Wayland)",
@@ -23,11 +23,12 @@
   "Flood Warning (river) from 2026-12-29T10:25Z until 2026-12-31T06:00Z (Bellingham, Blackstone)",
   "Flood Warning (river) from 2026-12-29T02:43Z until 2026-12-30T00:00Z (Ashby, Fitchburg, Lancaster, Leominster, ...)",
   "Flood Warning (river) from 2026-12-29T09:00Z until 2026-12-29T02:00Z (Framingham, Natick, Sudbury, Wayland)",
+  "radar 1 h rain 10.6 mm >= 10",
   "forecast rain over the flood-model trigger (issued 2026-12-28T12:00Z)"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-29T00:35Z",
+   "last": "2026-12-29T01:00Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -280,15 +281,15 @@
    ]
   },
   "radar": {
-   "last": "2026-12-29T00:32Z",
-   "next": "2026-12-29T00:34Z",
+   "last": "2026-12-29T00:56Z",
+   "next": "2026-12-29T00:58Z",
    "product": "MRMS RadarOnly QPE 1 h",
-   "max_1h_mm": 8.9
+   "max_1h_mm": 10.6
   },
   "hrrr": {
-   "last": "2026-12-28T22:00Z",
-   "next": "2026-12-28T23:50Z",
-   "cycle": "2026-12-28 22Z",
+   "last": "2026-12-28T23:00Z",
+   "next": "2026-12-29T00:50Z",
+   "cycle": "2026-12-28 23Z",
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
@@ -304,8 +305,8 @@
    ]
   },
   "live_feeds": {
-   "last": "2026-12-28T23:49Z",
-   "next": "2026-12-29T00:49Z",
+   "last": "2026-12-29T00:45Z",
+   "next": "2026-12-29T01:45Z",
    "feeds": {
     "rain": "ok",
     "nowcast": "ok",
@@ -317,8 +318,8 @@
    }
   },
   "usgs_gauges": {
-   "last": "2026-12-28T23:50Z",
-   "next": "2026-12-29T00:50Z",
+   "last": "2026-12-29T00:47Z",
+   "next": "2026-12-29T01:47Z",
    "gauges": 37,
    "note": "USGS updates every ~15 min; this site reads them hourly (live feeds)"
   }
