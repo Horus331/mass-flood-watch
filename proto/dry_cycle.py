@@ -9,6 +9,19 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import forecast_kofn as FK
 
 
+def _missing(d, S):
+    """SPIN_ZERO1: hours the solver filled with zero rain (spin-up MRMS hour not on AWS yet, or a missing HRRR bucket): summary.json, else the
+    run's meta.json found through <member>/OUTDIR, else the w9 solve log's 'spin-up: no MRMS' lines."""
+    if S.get('rain_missing_hours') is not None: return S['rain_missing_hours']
+    base = os.path.dirname(os.path.abspath(d))
+    try:
+        od = open(os.path.join(base, 'OUTDIR')).read().strip(); M = json.load(open(os.path.join(od, 'meta.json')))
+        if 'rain_missing_hours' in M: return M['rain_missing_hours']
+    except Exception: pass
+    try: return ['log: ' + l.strip()[:120] for l in open(os.path.join(base, 'w9_solve.txt')) if 'no MRMS' in l or 'spin-up:' in l]
+    except Exception: return None
+
+
 def turing(names):
     W = os.environ.get('LF_WORK') or os.path.expanduser('~/scratch/lisflood')
     sha = subprocess.run(['git', 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
@@ -27,7 +40,7 @@ def turing(names):
         for m, _, d in M:
             try:
                 S = json.load(open(os.path.join(d, 'summary.json'))); mm, basis, off = FK.member_rain_after(d, S, FK._ts(issue))
-                mi[m] = dict(rain_after_mm=round(mm, 1), basis=basis, issue_offset_h=round(off, 1))
+                mi[m] = dict(rain_after_mm=round(mm, 1), basis=basis, issue_offset_h=round(off, 1), rain_missing_hours=_missing(d, S))   # SPIN_ZERO1: spin-up hours not on AWS yet were solved as zero rain
             except Exception as e: mi[m] = dict(error=repr(e)[:120])
         out = dict(run=f'fcd3_forecast_d3_{cyc}', issue=issue, commit=sha, members=mem, member_rain=mi,
                    before=dict(likely=K0.get('likely'), possible=K0.get('possible')), after=dict(likely=K['likely'], possible=K['possible']),
