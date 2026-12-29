@@ -5,7 +5,6 @@
 #include <stdlib.h>
 #include <string.h>
 #define G 9.81f
-#define SM .8f
 typedef long I;
 typedef float R;
 static inline R lo(R a, R b) { return a < b ? a : b; }
@@ -13,8 +12,9 @@ static inline R hi(R a, R b) { return a > b ? a : b; }
 static inline R third(R h) { union { float f; unsigned i; } u = {h}; u.i = 709921077u + u.i / 3; R y = u.f; y = (2 * y + h / (y * y)) * (1.f / 3); y = (2 * y + h / (y * y)) * (1.f / 3); return y; }
 #pragma omp declare simd uniform(dt, dx, fast) notinbranch
 static inline R edge(R q, R l, R r, R ea, R eb, R z, R n, R dt, R dx, R fast) {
-    R s = q * q, a = l * q, b = r * q; q = (a > .1f * s && b > .1f * s) ? SM * q + (1 - SM) * .5f * (l + r) : q;
-    R h = hi(ea, eb) - z, on = h > 1e-4f ? 1.f : 0.f; h = h > 1e-4f ? h : 1e-4f; R g = G * lo(1, fast * fast / (G * h)), c = third(h);
+    R s = q * q, a = l * q, b = r * q, h = hi(ea, eb) - z, on = h > 1e-4f ? 1.f : 0.f; h = h > 1e-4f ? h : 1e-4f; R u = lo(1, fabsf(eb - ea) / h);
+    q += ((a > .1f * s && b > .1f * s) ? u * .2f + (1 - u) * lo(dt / dx * lo(fabsf(q) / h, sqrtf(G * h)), .5f) : 0) * (.5f * (l + r) - q);      /* as in water.c */
+    R g = G * lo(1, fast * fast / (G * h)), c = third(h);
     q = (q - g * h * dt * (eb - ea) / dx) / (1 + g * dt * n * n * fabsf(q) / (h * h * c)); R lim = h * sqrtf(G * h); q = lo(hi(q, -lim), lim); R v = 1.67f * fabsf(q) / h; q *= v > fast ? fast / v : 1; return q * on;
 }
 #pragma omp declare simd uniform(fast) notinbranch

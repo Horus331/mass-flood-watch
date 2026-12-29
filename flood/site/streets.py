@@ -37,7 +37,7 @@ def basin_at(x, y):
 
 def before_water(name, storm, sent):
     """Everything the model knows of a basin before the water moves."""
-    core.load_pieces(); conf = core.settings(core.HERE / 'experiments/edges.yaml')['pieces']; tray = dict(storm=storm, place=name)
+    core.load_pieces(); conf = core.settings(core.HERE / 'experiments/free_rivers.yaml')['pieces']; tray = dict(storm=storm, place=name)
     for slot in ('shape', 'openings', 'grid', 'surface', 'drains', 'runoff', 'pipes'):
         s = conf[slot]; n, o = (s, {}) if isinstance(s, str) else (s['use'], {k: v for k, v in s.items() if k != 'use'}); p = core.PIECES[f'{slot}.{n}']; tray.update(p['f']({k: tray[k] for k in p['needs']}, **o))
     return tray

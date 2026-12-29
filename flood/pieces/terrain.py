@@ -285,12 +285,14 @@ def ponds(Z, least_ha=1., res=2):
     m = size[L]; edge = binary_dilation(m) & ~m & np.isfinite(Z); return m | (edge & (np.abs(F - maximum_filter(np.where(m, F, -999.), 3)) <= .05))
 
 
-def river_squares(Z, brooks, k=10, reach=3, over=.3, share=.5):
-    """[square] True where a river fills the square though its path runs through another: at least `share` of it lies no more than `over` m above the bed of the nearest brook square, at most `reach` squares away. Such ground is under the river every day."""
-    from scipy.ndimage import distance_transform_edt
-    ny, nx = brooks.shape; F = np.where(np.isfinite(Z[:ny * k, :nx * k]), Z[:ny * k, :nx * k], 9999.).reshape(ny, k, nx, k); low = F.min((1, 3))
+def river_squares(Z, street, brooks, k=10, reach=5, over=.3, share=.5):
+    """[square] True where a river fills the square though its path runs through another: at least `share` of it lies no more than `over` m above the bed of the nearest brook square, or is water that the lidar saw (flat to 2 cm over a hectare or more, less than 4 m above that bed); at most `reach` squares away."""
+    from scipy.ndimage import distance_transform_edt, label, maximum_filter, minimum_filter
+    ny, nx = brooks.shape; cut = lambda A: np.where(np.isfinite(A[:ny * k, :nx * k]), A[:ny * k, :nx * k], 9999.)
     if not brooks.any(): return np.zeros((ny, nx), bool)
-    far, (r, c) = distance_transform_edt(~brooks, return_indices=True); return (far <= reach) & ((F <= (low[r, c] + over)[:, None, :, None]).mean((1, 3)) >= share)
+    S = cut(street); flat = (maximum_filter(S, 3) - minimum_filter(S, 3) <= .021) & (S < 9000); L, n = label(flat); size = np.bincount(L.ravel(), minlength=n + 1) * 4 >= 1e4; size[0] = False; seen = size[L].reshape(ny, k, nx, k)
+    F = cut(Z).reshape(ny, k, nx, k); far, (r, c) = distance_transform_edt(~brooks, return_indices=True); bed = F.min((1, 3))[r, c][:, None, :, None]
+    return (far <= reach) & (((F <= bed + over) | (seen & (F < bed + 4))).mean((1, 3)) >= share)
 
 
 def brook_beds(Z, k=10, res=2, brook_m2=.25e6, dig=False, comes_in=(), deeper=1., least=0., pond=None):
