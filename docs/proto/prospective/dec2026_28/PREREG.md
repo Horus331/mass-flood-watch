@@ -844,3 +844,14 @@ Operations note 64 (29 Dec 18:55Z; before any flood report of this storm is read
   truths of 10 and 12 roads its 90 % mark allows losing one road at most, so counts are printed beside every share.
 - Control noted before any further test: 8 roads close in both measured-rain runs (D10 and D10_28; union 14), so repeating the 24 Dec list
   would catch 8 of 12 with 10 roads; any lead from these two storms may be a few standing model hollows, not forecast skill.
+
+Operations note 65 (29 Dec 20:49Z; shadow District run only, no flood report read):
+- RAIN_SOFAR1 RESULT: NOT ADOPTED by the marks fixed in Op note 55. proto/rain_sofar.py on the seven issue-rule replays (commit c4c971b43);
+  output docs/proto/forecast/RAIN_SOFAR1.json. Median shared / union gain of B over A: +0.021 (24 Dec), +0.008 (28 Dec), needed 0.05 on both.
+  B keeps every true closure A finds (40 of 40, 29 of 29). Roads listed A / B / C (newest member alone), truth kept by all three:
+  24 Dec 06Z 611 / 611 / 650, 10 of 10 (B = A, Pass2 so far 0 mm); 12Z 697 / 697 / 746, 10 of 10 (B = A, 0.7 mm); 18Z 612 / 171 / 66, 10 of
+  10; 25 Dec 00Z 589 / 66 / 24, 10 of 10; 28 Dec 12Z 456 / 456 / 354, 12 of 12 (B = A, 2.5 mm); 18Z 393 / 349 / 203, 12 of 12; 29 Dec 00Z
+  266 / 16 / 14, 5 of 6 (the miss, Bridge Street, Southborough, is missed by all three).
+- How to read it: in 3 of 7 cycles B equals A by rule, so the median hides the four where it acts; that is a reason for a new test on a new
+  storm (RAIN_SOFAR2), not for changing this verdict. The 'keeps' figure is weak: the 8 roads closed in both measured-rain runs are 8 of the 10
+  and 8 of the 12 truths; without them the truths are 2, 4 and 1 roads. Truth is the model on measured rain, not floods.

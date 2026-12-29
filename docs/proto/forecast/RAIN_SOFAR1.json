@@ -7,23 +7,231 @@
    "cycles": [
     {
      "cycle": "2026122406",
-     "missing": true
+     "issue": "2026-12-24T06:00Z",
+     "pass2_sofar_mm": 0.0,
+     "member_sofar_mm": {
+      "2026-12-24T06Z": 0.0,
+      "2026-12-24T00Z": 0.0,
+      "2026-12-23T18Z": 0.3,
+      "2026-12-23T12Z": 0.0,
+      "2026-12-24T05Z": 0.0,
+      "2026-12-24T04Z": 0.0,
+      "2026-12-24T03Z": 0.1,
+      "2026-12-24T02Z": 0.2
+     },
+     "qualifying": [],
+     "B_is": "A (Pass2 so far under 10 mm: rain test skipped)",
+     "truth_after_issue": [
+      235,
+      8975,
+      24147,
+      24879,
+      25330,
+      25331,
+      32147,
+      45406,
+      46789,
+      50340
+     ],
+     "A": {
+      "listed": 611,
+      "share_flagged": 0.0135,
+      "kept": 10,
+      "truth": 10,
+      "shared_over_union": 0.016
+     },
+     "B": {
+      "listed": 611,
+      "share_flagged": 0.0135,
+      "kept": 10,
+      "truth": 10,
+      "shared_over_union": 0.016
+     },
+     "C": {
+      "listed": 650,
+      "share_flagged": 0.0144,
+      "kept": 10,
+      "truth": 10,
+      "shared_over_union": 0.015
+     },
+     "C_member": "2026-12-24T06Z",
+     "B_keeps_of_A": "10/10"
     },
     {
      "cycle": "2026122412",
-     "missing": true
+     "issue": "2026-12-24T12:00Z",
+     "pass2_sofar_mm": 0.7,
+     "member_sofar_mm": {
+      "2026-12-24T12Z": 0.7,
+      "2026-12-24T06Z": 0.7,
+      "2026-12-24T00Z": 0.3,
+      "2026-12-23T18Z": 2.6,
+      "2026-12-24T11Z": 0.7,
+      "2026-12-24T10Z": 1.1,
+      "2026-12-24T09Z": 1.3,
+      "2026-12-24T08Z": 1.6
+     },
+     "qualifying": [
+      "2026-12-24T12Z",
+      "2026-12-24T06Z",
+      "2026-12-24T11Z"
+     ],
+     "B_is": "A (Pass2 so far under 10 mm: rain test skipped)",
+     "truth_after_issue": [
+      235,
+      8975,
+      24147,
+      24879,
+      25330,
+      25331,
+      32147,
+      45406,
+      46789,
+      50340
+     ],
+     "A": {
+      "listed": 697,
+      "share_flagged": 0.0155,
+      "kept": 10,
+      "truth": 10,
+      "shared_over_union": 0.014
+     },
+     "B": {
+      "listed": 697,
+      "share_flagged": 0.0155,
+      "kept": 10,
+      "truth": 10,
+      "shared_over_union": 0.014
+     },
+     "C": {
+      "listed": 746,
+      "share_flagged": 0.0165,
+      "kept": 10,
+      "truth": 10,
+      "shared_over_union": 0.013
+     },
+     "C_member": "2026-12-24T12Z",
+     "B_keeps_of_A": "10/10"
     },
     {
      "cycle": "2026122418",
-     "missing": true
+     "issue": "2026-12-24T18:00Z",
+     "pass2_sofar_mm": 20.8,
+     "member_sofar_mm": {
+      "2026-12-24T18Z": 20.8,
+      "2026-12-24T12Z": 17.3,
+      "2026-12-24T06Z": 26.0,
+      "2026-12-24T00Z": 16.8,
+      "2026-12-24T17Z": 19.8,
+      "2026-12-24T16Z": 21.1,
+      "2026-12-24T15Z": 18.8,
+      "2026-12-24T14Z": 18.5
+     },
+     "qualifying": [
+      "2026-12-24T18Z",
+      "2026-12-24T17Z",
+      "2026-12-24T16Z",
+      "2026-12-24T15Z",
+      "2026-12-24T14Z"
+     ],
+     "B_is": "2 votes among 5 members within 15 %",
+     "truth_after_issue": [
+      235,
+      8975,
+      24147,
+      24879,
+      25330,
+      25331,
+      32147,
+      45406,
+      46789,
+      50340
+     ],
+     "A": {
+      "listed": 612,
+      "share_flagged": 0.0136,
+      "kept": 10,
+      "truth": 10,
+      "shared_over_union": 0.016
+     },
+     "B": {
+      "listed": 171,
+      "share_flagged": 0.0038,
+      "kept": 10,
+      "truth": 10,
+      "shared_over_union": 0.058
+     },
+     "C": {
+      "listed": 66,
+      "share_flagged": 0.0015,
+      "kept": 10,
+      "truth": 10,
+      "shared_over_union": 0.152
+     },
+     "C_member": "2026-12-24T18Z",
+     "B_keeps_of_A": "10/10"
     },
     {
      "cycle": "2026122500",
-     "missing": true
+     "issue": "2026-12-25T00:00Z",
+     "pass2_sofar_mm": 43.0,
+     "member_sofar_mm": {
+      "2026-12-25T00Z": 42.3,
+      "2026-12-24T12Z": 57.3,
+      "2026-12-24T06Z": 74.6,
+      "2026-12-24T23Z": 42.7,
+      "2026-12-24T22Z": 48.8,
+      "2026-12-24T21Z": 49.8,
+      "2026-12-24T20Z": 55.5
+     },
+     "qualifying": [
+      "2026-12-25T00Z",
+      "2026-12-24T23Z",
+      "2026-12-24T22Z"
+     ],
+     "B_is": "2 votes among 3 members within 15 %",
+     "truth_after_issue": [
+      235,
+      8975,
+      24147,
+      24879,
+      25330,
+      25331,
+      32147,
+      45406,
+      46789,
+      50340
+     ],
+     "A": {
+      "listed": 589,
+      "share_flagged": 0.0131,
+      "kept": 10,
+      "truth": 10,
+      "shared_over_union": 0.017
+     },
+     "B": {
+      "listed": 66,
+      "share_flagged": 0.0015,
+      "kept": 10,
+      "truth": 10,
+      "shared_over_union": 0.152
+     },
+     "C": {
+      "listed": 24,
+      "share_flagged": 0.0005,
+      "kept": 10,
+      "truth": 10,
+      "shared_over_union": 0.417
+     },
+     "C_member": "2026-12-25T00Z",
+     "B_keeps_of_A": "10/10"
     }
    ],
    "mark": {
-    "note": "no cycle with truth after issue yet"
+    "median_gain": 0.021,
+    "gain_ok": false,
+    "keeps": "40/40",
+    "keeps_ok": true
    }
   },
   "28": {
@@ -32,19 +240,180 @@
    "cycles": [
     {
      "cycle": "2026122812",
-     "missing": true
+     "issue": "2026-12-28T12:00Z",
+     "pass2_sofar_mm": 2.5,
+     "member_sofar_mm": {
+      "2026-12-28T12Z": 2.5,
+      "2026-12-28T06Z": 3.6,
+      "2026-12-28T00Z": 2.2,
+      "2026-12-27T18Z": 3.5,
+      "2026-12-28T11Z": 3.1,
+      "2026-12-28T10Z": 3.4,
+      "2026-12-28T09Z": 3.6,
+      "2026-12-28T08Z": 4.4
+     },
+     "qualifying": [
+      "2026-12-28T12Z",
+      "2026-12-28T00Z"
+     ],
+     "B_is": "A (Pass2 so far under 10 mm: rain test skipped)",
+     "truth_after_issue": [
+      235,
+      24147,
+      24879,
+      25330,
+      25331,
+      32147,
+      32705,
+      45406,
+      45617,
+      45624,
+      46146,
+      50340
+     ],
+     "A": {
+      "listed": 456,
+      "share_flagged": 0.0101,
+      "kept": 12,
+      "truth": 12,
+      "shared_over_union": 0.026
+     },
+     "B": {
+      "listed": 456,
+      "share_flagged": 0.0101,
+      "kept": 12,
+      "truth": 12,
+      "shared_over_union": 0.026
+     },
+     "C": {
+      "listed": 354,
+      "share_flagged": 0.0078,
+      "kept": 12,
+      "truth": 12,
+      "shared_over_union": 0.034
+     },
+     "C_member": "2026-12-28T12Z",
+     "B_keeps_of_A": "12/12"
     },
     {
      "cycle": "2026122818",
-     "missing": true
+     "issue": "2026-12-28T18:00Z",
+     "pass2_sofar_mm": 16.8,
+     "member_sofar_mm": {
+      "2026-12-28T18Z": 16.8,
+      "2026-12-28T12Z": 21.9,
+      "2026-12-28T06Z": 22.6,
+      "2026-12-28T00Z": 16.3,
+      "2026-12-28T17Z": 15.1,
+      "2026-12-28T16Z": 14.2,
+      "2026-12-28T15Z": 15.9,
+      "2026-12-28T14Z": 17.2
+     },
+     "qualifying": [
+      "2026-12-28T18Z",
+      "2026-12-28T00Z",
+      "2026-12-28T17Z",
+      "2026-12-28T15Z",
+      "2026-12-28T14Z"
+     ],
+     "B_is": "2 votes among 5 members within 15 %",
+     "truth_after_issue": [
+      235,
+      24147,
+      24879,
+      25330,
+      25331,
+      32147,
+      32705,
+      45406,
+      45617,
+      45624,
+      46146,
+      50340
+     ],
+     "A": {
+      "listed": 393,
+      "share_flagged": 0.0087,
+      "kept": 12,
+      "truth": 12,
+      "shared_over_union": 0.031
+     },
+     "B": {
+      "listed": 349,
+      "share_flagged": 0.0077,
+      "kept": 12,
+      "truth": 12,
+      "shared_over_union": 0.034
+     },
+     "C": {
+      "listed": 203,
+      "share_flagged": 0.0045,
+      "kept": 12,
+      "truth": 12,
+      "shared_over_union": 0.059
+     },
+     "C_member": "2026-12-28T18Z",
+     "B_keeps_of_A": "12/12"
     },
     {
      "cycle": "2026122900",
-     "missing": true
+     "issue": "2026-12-29T00:00Z",
+     "pass2_sofar_mm": 45.8,
+     "member_sofar_mm": {
+      "2026-12-29T00Z": 43.3,
+      "2026-12-28T18Z": 63.7,
+      "2026-12-28T12Z": 76.9,
+      "2026-12-28T06Z": 79.2,
+      "2026-12-28T23Z": 45.4,
+      "2026-12-28T22Z": 47.1,
+      "2026-12-28T21Z": 51.6,
+      "2026-12-28T20Z": 59.6
+     },
+     "qualifying": [
+      "2026-12-29T00Z",
+      "2026-12-28T23Z",
+      "2026-12-28T22Z",
+      "2026-12-28T21Z"
+     ],
+     "B_is": "2 votes among 4 members within 15 %",
+     "truth_after_issue": [
+      24147,
+      25330,
+      25331,
+      32147,
+      32705,
+      45406
+     ],
+     "A": {
+      "listed": 266,
+      "share_flagged": 0.0059,
+      "kept": 5,
+      "truth": 6,
+      "shared_over_union": 0.019
+     },
+     "B": {
+      "listed": 16,
+      "share_flagged": 0.0004,
+      "kept": 5,
+      "truth": 6,
+      "shared_over_union": 0.294
+     },
+     "C": {
+      "listed": 14,
+      "share_flagged": 0.0003,
+      "kept": 5,
+      "truth": 6,
+      "shared_over_union": 0.333
+     },
+     "C_member": "2026-12-29T00Z",
+     "B_keeps_of_A": "5/5"
     }
    ],
    "mark": {
-    "note": "no cycle with truth after issue yet"
+    "median_gain": 0.008,
+    "gain_ok": false,
+    "keeps": "29/29",
+    "keeps_ok": true
    }
   }
  },
