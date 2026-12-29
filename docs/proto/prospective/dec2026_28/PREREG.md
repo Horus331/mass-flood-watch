@@ -731,3 +731,24 @@ pooled over the fresh storms (about 20 places for 80 % power against a 6.6 % cha
   Fitchburg 6.07 ft (minor 6.5), Maynard 4.75 (minor 5.0), Northbridge 7.76 (minor 9.0), Webster 7.68 (minor 8.5); none at minor flood.
 - Public 18Z map, 140 likely / 12 possible against 104 / 15 at 12Z: the boxes moved east and south (16 roads in both lists); it is not read
   as a worse storm. The page names the towns it does not compute and greys out the part of the District not modelled (viewer code).
+
+Operations note 55 (29 Dec 04:55Z; before any flood report of this storm is read and before any D10_28 result exists; shadow District run only, no
+list, rule or live change):
+- ISSUE_WIRE1 replays (issue-hour rule, read only): 29 Dec 00Z goes from 349 likely / 103 possible to 266 / 133; 83 roads leave likely,
+  82 to 'may already be under water' and 1 to the drained class (check a passes). 28 Dec 00Z (332 / 57) and 28 Dec 18Z (393 / 46) are
+  unchanged (check b passes). 266 of 349 stay new closures (c). Only the three replay files were written; no roads.json, site or frozen file
+  changed (d). The rule is safe to wire between cycles, but it does not remove the 00Z jump: it explains 83 of 349.
+- RAIN_SOFAR1, a lead from one cycle (autopilot): the 29 Dec 00Z members that were 18-39 % too wet against measured rain so far (06Z, 12Z, 18Z,
+  20Z) cast nearly all new-closure votes; 24 Dec 18Z shows the opposite (its 45 % too dry 12Z member voted most), so no filter is taken from
+  28 Dec. Test fixed now, after the storm, shadow only: truth = closures in the measured-rain runs (D10 for 24 Dec, D10_28 for 28 Dec) on roads
+  first reaching 30 cm after the issue hour; rules, all with the issue-hour rule: (A) 2 of 8 as now; (B) 2 votes among members whose District
+  mean rain from the first member's start to the issue hour is within 15 % of Pass2 (only Pass2 hours available at issue time), falling back to
+  A when fewer than 3 members qualify; (C) the newest whole-storm member alone. Cycles 24 Dec 06Z, 12Z, 18Z, 25 Dec 00Z, 28 Dec 12Z, 18Z, 29 Dec
+  00Z; the rain test is skipped where Pass2 so far is under 10 mm. B is adopted only if its shared / union with truth beats A by 0.05 or more in
+  the median over cycles AND it keeps at least 90 % of the true closures A finds, on both storms; the share of roads flagged is given beside it.
+  It changes likely / possible counts only and is never claimed as a 3 % gain.
+- SPIN_ZERO1 check queued: the solver puts zero rain in a spin-up hour not yet on AWS (Pass2 ran 1-2 h late tonight). Each member's zero-filled
+  hours are read from its run files; if the late members' last hours are zero, the rain comparison above is partly wrong and Pass1, then
+  RadarOnly, is proposed as the fallback.
+- Storm state 04:26Z (autopilot): radar District mean 2.2 mm in the last hour; HRRR 03Z about 7 mm more, near zero by 13Z. Northbridge 8.46 ft,
+  above its forecast crest (minor 9.0); Fitchburg 6.37 (minor 6.5); Maynard 4.86 (minor 5.0); Woonsocket 8.71 (minor 9.0). None at minor flood.
