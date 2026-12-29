@@ -1,6 +1,6 @@
 """One storm for the website: python -m flood.site.storm <hours folder> <storm> <out> <rank.json> [reports.json] -> s_<storm>/storm.bin and s_<storm>/w_<i>_<j>.bin
 storm.bin: about, rain [hour, y, x] tenths of mm on 1 km, one line per road that gets 15 cm of water or more, and every closed (2) or risky (1) piece of it in every hour.
-w_*.bin: depth [hour, 452, 452], pack.code bytes above the lowest ground of each 20 m square; hour 0 is the quiet hour before the storm.
+w_*.bin: depth [452, 452, hour], pack.code bytes above the lowest ground of each 20 m square; the first is the quiet hour before the storm, the next is hour `from`.
 python -m flood.site.storm deepest <out.npz> <hours folder> ... : the deepest water of all these storms, for base.py"""
 import json, sys
 from pathlib import Path
@@ -37,11 +37,11 @@ def rain_grid(storm):
     ny0, nx0 = z['rain'].shape[1:]; edge = np.clip(np.minimum.reduce([i, j, ny0 - 1 - i, nx0 - 1 - j]) / 7, 0, 1); R = np.stack([map_coordinates(r / 100., [i, j], order=1, mode='nearest') for r in z['rain']]); return R, edge, (x0, y0), str(z['t0'])
 
 
-def water(F, storm, out):
+def water(F, storm, out, first, last):
     H = None; files = [(f, np.load(f)) for f in F]; box = {f: z['box'] for f, z in files}; tot = 0
     A = {b: None for b in base.BLOCKS}
     for f, z in files:
-        on = np.isfinite(z['low']); D = pack.code(z['depth']); X, Y, w, h = box[f]; ny, nx = on.shape; H = len(D)
+        on = np.isfinite(z['low']); D = pack.code(z['depth'][np.r_[0, first + 1:last + 2]]); X, Y, w, h = box[f]; ny, nx = on.shape; H = len(D)
         for b in A:
             c0, r0 = int(X - b[0] * 9000) // 20 + 1, int(Y - b[1] * 9000) // 20 + 1; r1, r2, c1, c2 = max(r0, 0), min(r0 + ny, M), max(c0, 0), min(c0 + nx, M)
             if r2 <= r1 or c2 <= c1: continue
@@ -50,20 +50,21 @@ def water(F, storm, out):
             if A[b] is None: A[b] = np.zeros((H, M, M), 'u1')
             t = A[b][:, r1:r2, c1:c2]; t[:, on[s]] = D[(slice(None), *s)][:, on[s]]
     for (i, j), a in A.items():
-        if a is not None: tot += pack.write(Path(out) / f'w_{i}_{j}.bin', depth=pack.steps(a, 0))
+        if a is not None: tot += pack.write(Path(out) / f'w_{i}_{j}.bin', depth=pack.steps(np.moveaxis(a, 0, 2), 2))
     return tot, [b for b in A if A[b] is None]
 
 
-def main(folder, storm, out, rank, reports=None, **say):
-    F = sorted(Path(folder).glob(f'hours_*_{storm}.npz')); out = Path(out) / f's_{storm}'; out.mkdir(parents=True, exist_ok=True); size, dry = water(F, storm, out); print(len(F), 'basins, water', round(size / 1e6, 1), 'MB, squares without a run', dry); S = []
+def main(folder, storm, out, rank, reports=None, first=0, last=None, **say):
+    """first, last: the hours of the storm the page shows"""
+    last = len(np.load(core.HERE / f'data/storms/{storm}.npz')['rain']) - 1 if last is None else last; F = sorted(Path(folder).glob(f'hours_*_{storm}.npz')); out = Path(out) / f's_{storm}'; out.mkdir(parents=True, exist_ok=True); size, dry = water(F, storm, out, first, last); print(len(F), 'basins, water', round(size / 1e6, 1), 'MB, squares without a run', dry); S = []
     for f in F: z = np.load(f); S += spans(z['road'], z['xy'], z['cm'].astype(int))
     _, _, R = base.roads(); TT = [t['n'] for t in base.towns()[0] if t['d3']]; S = [s for s in S if (R['town'][s[0]] or '').title() in TT]; P = pieces(S); ids = sorted({s[0] for s in S}); at = {r: k for k, r in enumerate(ids)}; own = np.array([at[s[0]] for s in S]); H = len(S[0][2]); cm = np.zeros((len(ids), H), 'i4')
     for k, s in zip(own, S): cm[k] = np.maximum(cm[k], s[2].max(1))
     best = {}
     for k, (r, p, d) in enumerate(S): q = d.max(0); a = int(q.argmax()); best[r] = max(best.get(r, (0,)), (int(q[a]), round(float(p[a, 0])), round(float(p[a, 1]))))
     closed = {r for r in ids if cm[at[r]].max() >= 30}; order = [r for r in json.loads(Path(rank).read_text()) if r in closed]; place = {r: k + 1 for k, r in enumerate(order)}; rain, edge, corner, t0 = rain_grid(storm); names = sorted({R['name'][r] for r in ids}); na = {n: k for k, n in enumerate(names)}; n, xy = base.chain([s[1] for s in S], corner[0], corner[1]); inside = base_mask(corner, rain.shape[1:]); L = json.loads(Path(reports).read_text()) if reports else []
-    about = dict(id=storm, t0=t0, hours=len(rain), corner=corner, side=1000, net=rain.shape[1:], deep=len(closed), towns=TT, names=names, dry=dry, reports=L, **say)
-    print('storm', pack.write(out / 'storm.bin', about=about, rain=pack.steps(np.round(rain * 10).astype('u2'), 2), edge=(edge * 255).astype('u1'), heavy=np.round(rain[:, inside].max(1) * 10).astype('u2'), road=np.array(ids, 'i4'), name=np.array([na[R['name'][r]] for r in ids], 'u2'), town=np.array([TT.index((R['town'][r] or '').title()) for r in ids], 'u1'), cls=np.array([R['cls'][r] for r in ids], 'u1'), cars=np.array([R['cars'][r] for r in ids], 'i4'), rank=np.array([place.get(r, 0) for r in ids], 'u2'), spot=np.array([best[r][1:] for r in ids], 'i4'), cm=pack.steps(pack.code(cm), 1), span_road=own.astype('u2'), span_n=n, span_xy=xy, piece=P.astype('i2')), len(ids), 'roads', len(closed), 'closed', len(P), 'pieces')
+    about = dict(id=storm, first=first, last=last, t0=t0, hours=len(rain), corner=corner, side=1000, net=rain.shape[1:], deep=len(closed), towns=TT, names=names, dry=dry, reports=L, **say)
+    print('storm', pack.write(out / 'storm.bin', about=about, rain=pack.steps(np.round(rain * 10).astype('u2'), 2), edge=(edge * 255).astype('u1'), heavy=np.round(rain[:, inside].max(1) * 10).astype('u2'), road=np.array(ids, 'i4'), name=np.array([na[R['name'][r]] for r in ids], 'u2'), town=np.array([TT.index((R['town'][r] or '').title()) for r in ids], 'u1'), cls=np.array([R['cls'][r] for r in ids], 'u1'), cars=np.array([R['cars'][r] for r in ids], 'i4'), rank=np.array([place.get(r, 0) for r in ids], 'u2'), spot=np.array([best[r][1:] for r in ids], 'i4'), cm=pack.steps(np.minimum(cm, 9999).astype('u2'), 1), span_road=own.astype('u2'), span_n=n, span_xy=xy, piece=P.astype('i2')), len(ids), 'roads', len(closed), 'closed', len(P), 'pieces')
 
 
 def base_mask(corner, shape):

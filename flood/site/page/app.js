@@ -5,7 +5,7 @@
 const $ = s => document.querySelector(s), DATA = 'data/', INK = '#16202B', RED = '#C8102E';
 const RAIN = [[.5, '#ECE6FA'], [1, '#D3C3F2'], [2.5, '#B697E6'], [5, '#976AD6'], [7.5, '#FFD400'], [10, '#FFA800'], [15, '#FF7A00'], [25, '#E04A00'], [50, '#8E2600']];
 const WORDS = ['Light', 'Light', 'Moderate', 'Moderate', 'Heavy', 'Heavy', 'Very heavy', 'Very heavy', 'Extreme'];
-const CM = Float32Array.from({length: 256}, (_, c) => c <= 100 ? c : 100 + 2 * (c - 100) + .05 * (c - 100) ** 2);      // pack.py
+const CM = Float32Array.from({length: 256}, (_, c) => c <= 40 ? 3 * c : 120 + 6 * (c - 40));      // pack.py
 const rainClass = v => { let k = -1; for (const r of RAIN) if (v >= r[0]) k++; return k; };
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
 const calmMotion = matchMedia('(prefers-reduced-motion: reduce)').matches, phone = () => innerWidth < 760;
@@ -23,9 +23,8 @@ async function unpack(url) {
   }));
   return out;
 }
-/* undo pack.steps: along the last axis, row after row, or from one hour to the next */
+/* undo pack.steps along the last axis */
 function unrow(a, w) { for (let i = 0; i < a.length; i += w) for (let j = i + 1; j < i + w; j++) a[j] += a[j - 1]; return a; }
-function unhour(a, n) { for (let i = n; i < a.length; i++) a[i] += a[i - n]; return a; }
 /* chained lines -> one Float32Array of x, y for each */
 function lines(n, xy, q) { let at = 0; return Array.from(n, k => { const p = new Float32Array(k * 2); let x = 0, y = 0; for (let i = 0; i < k; i++) { x += xy[at++]; y += xy[at++]; p[2 * i] = x / q; p[2 * i + 1] = y / q; } return p; }); }
 
@@ -51,7 +50,7 @@ async function landBlock(k) {
   for (const n of b.house_n) { let x = sx += b.house_xy[at++], y = sy += b.house_xy[at++]; const g = Math.min(5, Math.max(0, x / 15000 | 0)) + 6 * Math.min(5, Math.max(0, y / 15000 | 0)), q = b.house[g] ||= new Path2D(); q.moveTo(x / 10, y / 10); for (let i = 1; i < n; i++) { x += b.house_xy[at++]; y += b.house_xy[at++]; q.lineTo(x / 10, y / 10); } q.closePath(); }
   delete b.road_xy; delete b.house_xy; b.tex = groundTexture(b); return b;
 }
-async function waterBlock(k, storm) { const b = await unpack(`${DATA}s_${storm.id}/w_${k}.bin`), n = 452 * 452; unhour(b.depth, n); b.n = n; b.hours = b.depth.length / n; b.tex = new Map(); return b; }
+async function waterBlock(k, storm) { const b = await unpack(`${DATA}s_${storm.id}/w_${k}.bin`); b.hours = b.depth.length / (452 * 452); unrow(b.depth, b.hours); b.tex = new Map(); return b; }
 function want(store, k, make) { if (!store.has(k)) { const e = {at: 0}; store.set(k, e); make().then(b => { e.b = b; draw(); }, err => { e.lost = true; console.warn(err.message); draw(); }); } const e = store.get(k); e.at = performance.now(); return e.b; }
 function tidy() {      // keep what was seen last, drop the rest
   for (const [store, most] of [[land, phone() ? 6 : 14], [water, phone() ? 6 : 14]]) if (store.size > most) for (const [k, e] of [...store].sort((a, b) => a[1].at - b[1].at).slice(0, store.size - most)) { if (!e.b) continue; const t = e.b.tex; t instanceof Map ? t.forEach(q => gl.deleteTexture(q)) : t && Object.values(t).forEach(q => gl.deleteTexture(q)); store.delete(k); }
@@ -65,12 +64,12 @@ const RAMP = `vec3 blue(float d){ const vec3 c0=vec3(196,224,248),c1=vec3(122,18
 vec4 paint(float d, float calm, float pond){ float a = max(clamp((calm-3.)/5.,0.,1.), pond*step(2.,d)), rise = pond>.5?0.:clamp((d-calm-10.)/50.,0.,1.), m = a*(1.-rise*.55); vec3 c = mix(blue(d), vec3(150,182,204)/255., m); float al = d<4.?0.:d<10.?mix(130.,215.,(d-4.)/6.):mix(215.,238.,clamp((d-10.)/20.,0.,1.)); al = max(al/255., a*step(2.,d)); return vec4(c*al, al); }`;
 const WATER = `#version 300 es
 precision highp float; precision highp int; precision highp usampler2D; in vec2 p; out vec4 o; uniform usampler2D low, A, B, C, G; uniform float mixed;
-float cm(uint c){ float f = float(c); return f <= 100. ? f : 100. + 2.*(f-100.) + .05*(f-100.)*(f-100.); }
-float level(usampler2D D){ vec2 q = p/20. + .5; ivec2 i = ivec2(floor(q)); vec2 f = fract(q); float n = 0., w = 0.; for (int k = 0; k < 4; k++){ ivec2 e = i + ivec2(k&1, k>>1); uint d = texelFetch(D, e, 0).r; if (d >= 3u){ float b = ((k&1)==1?f.x:1.-f.x)*((k>>1)==1?f.y:1.-f.y); n += b*(float(texelFetch(low, e, 0).r) + cm(d)); w += b; } } return w > .05 ? n/w : -1.; }
+float cm(uint c){ float f = float(c); return f <= 40. ? 3.*f : 6.*f - 120.; }
+float level(usampler2D D){ vec2 q = p/20. + .5; ivec2 i = ivec2(floor(q)); vec2 f = fract(q); float n = 0., w = 0.; for (int k = 0; k < 4; k++){ ivec2 e = i + ivec2(k&1, k>>1); uint d = texelFetch(D, e, 0).r; if (d > 0u){ float b = ((k&1)==1?f.x:1.-f.x)*((k>>1)==1?f.y:1.-f.y); n += b*(float(texelFetch(low, e, 0).r) + cm(d)); w += b; } } return w > .05 ? n/w : -1.; }
 ${RAMP}
 void main(){ vec2 q = p/4. + .5; ivec2 i = ivec2(floor(q)); vec2 f = fract(q); uvec2 here = texelFetch(G, ivec2(floor(p/4.)) + 1, 0).rg; if (here.r == 255u) discard; float h = 0., pond = 0.;
- float own = float(texelFetch(low, ivec2(floor(p/20.)) + 1, 0).r) + 2.*float(here.r);
- for (int k = 0; k < 4; k++){ ivec2 e = i + ivec2(k&1, k>>1); uvec2 g = texelFetch(G, e, 0).rg; float b = ((k&1)==1?f.x:1.-f.x)*((k>>1)==1?f.y:1.-f.y); h += b*(g.r == 255u ? own + 40. : float(texelFetch(low, (e+4)/5, 0).r) + 2.*float(g.r)); pond += b*float(g.g); }
+ float own = float(texelFetch(low, ivec2(floor(p/20.)) + 1, 0).r) + 4.*float(here.r);
+ for (int k = 0; k < 4; k++){ ivec2 e = i + ivec2(k&1, k>>1); uvec2 g = texelFetch(G, e, 0).rg; float b = ((k&1)==1?f.x:1.-f.x)*((k>>1)==1?f.y:1.-f.y); h += b*(g.r == 255u ? own + 30. : float(texelFetch(low, (e+4)/5, 0).r) + 4.*float(g.r)); pond += b*float(g.g); }
  float a = level(A), b2 = level(B), c = level(C); float da = a < 0. ? 0. : max(a-h, 0.), db = b2 < 0. ? 0. : max(b2-h, 0.); float d = mix(da, db, mixed), calm = c < 0. ? 0. : max(c-h, 0.); o = paint(d, calm, step(.5, pond)); }`;
 const FINE = `#version 300 es
 precision highp float; precision highp int; precision highp usampler2D; in vec2 p; out vec4 o; uniform usampler2D A, B, C, G; uniform float mixed, res;
@@ -91,14 +90,15 @@ function startGL() {
 function texture(inner, format, type, w, h, data, soft) { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, inner, w, h, 0, format, type, data); const f = soft ? gl.LINEAR : gl.NEAREST; gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, f); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, f); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); return t; }
 const byte1 = (w, h, d) => texture(gl.R8UI, gl.RED_INTEGER, gl.UNSIGNED_BYTE, w, h, d), byte2 = (w, h, d) => texture(gl.R16UI, gl.RED_INTEGER, gl.UNSIGNED_SHORT, w, h, d);
 function groundTexture(b) { if (!gl) return null; const n = b.ground.length, a = new Uint8Array(2 * n); for (let i = 0; i < n; i++) { a[2 * i] = b.ground[i]; a[2 * i + 1] = b.pond[i >> 3] >> (7 - (i & 7)) & 1; } return {low: byte2(452, 452, b.low), G: texture(gl.RG8UI, gl.RG_INTEGER, gl.UNSIGNED_BYTE, 2252, 2252, a)}; }
-function hourTexture(b, h, w = 452, k = 452) { h = clamp(h, 0, b.hours - 1); if (!b.tex.has(h)) { if (b.tex.size > 8) { const [o, t] = [...b.tex].find(([q]) => q && Math.abs(q - h) > 1) || []; if (t) { gl.deleteTexture(t); b.tex.delete(o); } } b.tex.set(h, byte1(w, k, b.depth.subarray(h * w * k, (h + 1) * w * k))); } return b.tex.get(h); }
+/* 0 the quiet hour, 1 the first hour we show */
+function hourTexture(b, h) { h = clamp(h, 0, b.hours - 1); if (!b.tex.has(h)) { if (b.tex.size > 8) { const [o, t] = [...b.tex].find(([q]) => q && Math.abs(q - h) > 1) || []; if (t) { gl.deleteTexture(t); b.tex.delete(o); } } const a = new Uint8Array(452 * 452); for (let i = 0, j = h; i < a.length; i++, j += b.hours) a[i] = b.depth[j]; b.tex.set(h, byte1(452, 452, a)); } return b.tex.get(h); }
 function quad(p, x, y, w, h, tex, nums) { gl.useProgram(p.p); const [mx, my] = mid(); gl.uniform4f(p.u.box, x - V.x, y - V.y, w, h); gl.uniform4f(p.u.view, 2 * V.s / W, 2 * V.s / H, 2 * mx / W - 1, 1 - 2 * my / H); Object.entries(tex).forEach(([n, t], i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(p.u[n], i); }); for (const [n, v] of Object.entries(nums)) gl.uniform1f(p.u[n], v); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
 /* the hour on the clock: T hours after the start; a water hour h + 1 holds the highest water of hour h */
 function clockAt() { const h = Math.floor(S.t), f = S.t - h; return [h, f]; }
 function drawWet() {
   if (!gl) return; const st = S.storm; gl.viewport(0, 0, gl.canvas.width, gl.canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); if (!st) return; const [h, f] = clockAt(), last = st.hours - 1;
   if (S.on.rain) { const sky = i => st.sky.get(clamp(i, 0, last)) || (st.sky.set(clamp(i, 0, last), texture(gl.R16F, gl.RED, gl.FLOAT, st.nx, st.ny, st.rainOf(clamp(i, 0, last)), true)), st.sky.get(clamp(i, 0, last))); const far = clamp((wide() - 9000) / 32000, 0, 1), p = P.sky; gl.useProgram(p.p); gl.uniform3fv(p.u.color, RAIN.flatMap(r => [1, 3, 5].map(i => parseInt(r[1].slice(i, i + 2), 16) / 255))); gl.uniform1fv(p.u.from, RAIN.map(r => r[0])); quad(p, st.corner[0] - 500, st.corner[1] - 500, st.nx * 1000, st.ny * 1000, {A: sky(h), B: sky(h + 1), E: st.edgeTex}, {mixed: f, side: 1000, strong: .13 + far * .655, edge: far * .43}); }
-  if (S.on.water && isTown()) for (const [i, j] of inView()) { const k = i + '_' + j, b = land.get(k)?.b, w = st.dry.has(k) ? null : want(water, k, () => waterBlock(k, st)); if (b && w) quad(P.water, i * 9000, j * 9000, 9000, 9000, {low: b.tex.low, G: b.tex.G, A: hourTexture(w, h + 1), B: hourTexture(w, h + 2), C: hourTexture(w, 0)}, {mixed: f}); }
+  if (S.on.water && isTown()) for (const [i, j] of inView()) { const k = i + '_' + j, b = land.get(k)?.b, w = st.dry.has(k) ? null : want(water, k, () => waterBlock(k, st)); if (b && w) quad(P.water, i * 9000, j * 9000, 9000, 9000, {low: b.tex.low, G: b.tex.G, A: hourTexture(w, h - st.first + 1), B: hourTexture(w, h - st.first + 2), C: hourTexture(w, 0)}, {mixed: f}); }
 }
 
 /* ---------- land and streets ---------- */
@@ -199,10 +199,10 @@ let lastTick = 0;
 async function openStorm(id, keep) {
   const m = LIST.find(s => s.id === id); $('#wait').classList.remove('done'); const b = await unpack(`${DATA}s_${id}/storm.bin`), a = b.about, [ny, nx] = a.net, st = {...m, ...a, ny, nx}; if (S.storm) { S.storm.sky.forEach(t => gl?.deleteTexture(t)); water.forEach(e => e.b?.tex.forEach(t => gl.deleteTexture(t))); water.clear(); }
   st.rain = unrow(b.rain, nx); st.rainOf = h => Float32Array.from(st.rain.subarray(h * nx * ny, (h + 1) * nx * ny), v => v / 10); st.heavy = Float32Array.from(b.heavy, v => v / 10); st.sky = new Map(); st.edgeTex = gl && texture(gl.R8, gl.RED, gl.UNSIGNED_BYTE, nx, ny, b.edge, true); st.dry = new Set(a.dry.map(([i, j]) => i + '_' + j));
-  Object.assign(st, {road: b.road, cls: b.cls, cars: b.cars, rank: b.rank, spot: b.spot, own: b.span_road, townOf: r => a.towns[b.town[r]], nameOf: r => a.names[b.name[r]] || 'Unnamed road'}); const nh = b.cm.length / b.road.length; st.nh = nh; st.cm = Float32Array.from(unrow(b.cm, nh), c => CM[c]); st.most = Float32Array.from(b.road, (_, r) => Math.max(...st.cm.subarray(r * nh, (r + 1) * nh)));
+  Object.assign(st, {road: b.road, cls: b.cls, cars: b.cars, rank: b.rank, spot: b.spot, own: b.span_road, townOf: r => a.towns[b.town[r]], nameOf: r => a.names[b.name[r]] || 'Unnamed road'}); const nh = b.cm.length / b.road.length; st.nh = nh; st.cm = Float32Array.from(unrow(b.cm, nh)); st.most = Float32Array.from(b.road, (_, r) => Math.max(...st.cm.subarray(r * nh, (r + 1) * nh)));
   st.line = lines(b.span_n, b.span_xy, 10); st.bb = st.line.map(p => { let q = [1e9, 1e9, -1e9, -1e9]; for (let i = 0; i < p.length; i += 2) { q[0] = Math.min(q[0], p[i]); q[2] = Math.max(q[2], p[i]); q[1] = Math.min(q[1], p[i + 1]); q[3] = Math.max(q[3], p[i + 1]); } return [q[0] + a.corner[0], q[1] + a.corner[1], q[2] + a.corner[0], q[3] + a.corner[1]]; });
   st.spansOf = Array.from(b.road, () => []); st.own.forEach((r, k) => st.spansOf[r].push(k)); st.deepest = new Float32Array(st.line.length); st.byHour = Array.from({length: nh}, () => []); for (let i = 0; i < b.piece.length; i += 6) { const p = b.piece.subarray(i, i + 6); st.byHour[p[1]].push(p); st.deepest[p[0]] = Math.max(st.deepest[p[0]], p[5]); }
-  st.now = () => st.byHour[clamp(Math.floor(S.t) + 1, 0, nh - 1)] || []; const at = new Date(a.t0.slice(0, 13) + ':00:00Z'); st.time = h => new Date(+at + h * 36e5); st.first = m.first ?? 0; st.last = m.last ?? a.hours - 1; S.storm = st; S.pick = null; if (!keep) S.t = (m.show ?? st.first) + .5; $('#repkey').hidden = !st.reports.length; $('#storm b').textContent = st.title; $('#storm span').textContent = st.sub; header(); $('#wait').classList.add('done'); moved();
+  st.now = () => st.byHour[clamp(Math.floor(S.t) + 1, 0, nh - 1)] || []; const at = new Date(a.t0.slice(0, 13) + ':00:00Z'); st.time = h => new Date(+at + h * 36e5); S.storm = st; S.pick = null; if (!keep) S.t = (m.show ?? st.first) + .5; $('#repkey').hidden = !st.reports.length; $('#storm b').textContent = st.title; $('#storm span').textContent = st.sub; header(); $('#wait').classList.add('done'); moved();
 }
 const FMT = o => new Intl.DateTimeFormat('en-US', {timeZone: 'America/New_York', ...o}), HOUR = FMT({hour: 'numeric'}), CLOCK = FMT({weekday: 'short', hour: 'numeric', minute: '2-digit'}), DAY = FMT({weekday: 'short', month: 'short', day: 'numeric'}), H24 = FMT({hour: 'numeric', hourCycle: 'h23'});
 const clock = d => CLOCK.format(d).replace(',', ''), day = d => DAY.format(d).replace(',', '');

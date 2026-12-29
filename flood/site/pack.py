@@ -1,14 +1,14 @@
 """How the website's files are written. One file holds a few named parts: 4 bytes with the length of the list, the list (JSON: name -> [start, length, type, shape]), then the parts, each squeezed with zlib.
-app.js opens them with `unpack`. Water depth is one byte: 1 cm steps up to 1 m, wider steps for deeper water (cm_of)."""
+app.js opens them with `unpack`. Water depth is one byte: 3 cm steps up to 1.2 m, then 6 cm steps (CM); less than 8 cm in a square of 20 m counts as dry."""
 import json, struct, zlib
 from pathlib import Path
 import numpy as np
 
-CM = np.array([c if c <= 100 else 100 + 2 * (c - 100) + .05 * (c - 100) ** 2 for c in range(256)])      # byte -> cm; the same line stands in app.js
+CM = np.array([3 * c if c <= 40 else 120 + 6 * (c - 40) for c in range(256)])      # byte -> cm; the same line stands in app.js
 SIDE = 9000
 
 
-def code(cm): return np.searchsorted((CM[1:] + CM[:-1]) / 2, np.asarray(cm, float)).astype('u1')
+def code(cm, least=8): cm = np.asarray(cm, float); return np.where(cm < least, 0, np.searchsorted((CM[1:] + CM[:-1]) / 2, cm)).astype('u1')
 
 
 def steps(A, axis):
