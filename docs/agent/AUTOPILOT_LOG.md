@@ -724,3 +724,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 00:02Z 29 Dec: 24 Dec report-window gap found (archive labels start 10Z, rule window 00Z); plan written as 24 Dec Op note 87; WIN24_GAP1 backlogged.
 - 00:09Z 29 Dec: WIN24_GAP1 supplementary labels pass ran (Actions, success), file committed unread; source flags checked at read 1.
 - 00:51Z 29 Dec: 01:00Z hand-off logged. SNAP_SCORE1 fixed (source points; op notes 89 / 52). RANKDUMP24 passes. Supplementary 24 Dec pass re-run to keep raw LSR rows.
+- 00:57Z 29 Dec: 24 Dec supplementary pass re-run, raw LSR side file committed unread.

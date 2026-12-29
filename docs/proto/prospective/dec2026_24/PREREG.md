@@ -989,3 +989,4 @@ primary count; the placed count is given too. The 'town' exclusion of Op notes 8
   order. Lists for this storm: c 1,353, c at the 3 % length budget 606, d 1,353 (length 770), a 444, b 38 sites, similar-traffic c and d 1,352.
 - The 00Z-10Z supplementary pass (Op note 88) is run again saving its raw LSR rows to a side file, so its source points are kept; neither file
   is opened before read 1.
+- 24 Dec pass re-run at 00:57Z (Actions run 52420334049, success): proto/data/labels_arc20261224_gap0010_lsr_raw.csv now holds the raw LSR rows (its presence shows the LSR source answered); neither file opened.
