@@ -787,3 +787,13 @@ Operations note 59 (29 Dec 11:51Z; before any flood report of this storm is read
   timing are not scored for this storm unless USGS fills the gap; it is reported as "peak not observed, at least 3,660 cfs".
 - Rain nearly over (radar 11:20Z: District mean 0.27 mm in 1 h, max 1.8). River copy river/gauges_20261229T1151Z_from_0fb01a68f.json: Fitchburg 6.66 ft (peak so far 6.74 at
   10:00Z, minor 6.5); Maynard 5.33 rising (minor 5.0); Northbridge 9.51 (minor 9.0); Woonsocket 10.42 rising (minor 9.0); none at moderate.
+
+Operations note 60 (29 Dec 13:04Z; before any flood report of this storm is read):
+- Rule 2 end, read from the site's saved radar file (MRMS MultiSensor Pass1 hourly, District maximum over the towns): hours ending 29 Dec
+  04Z 6.4 mm, 05Z 9.9, 07Z 10.1, 08Z 8.6, 09Z 5.1, 10Z 1.6, 11Z 1.3, 12Z 1.7 (RadarOnly, 1 h to 12:16Z: 1.6). The last hour over 2 mm ends
+  29 Dec 09Z, so rule 2 closes the report window at 29 Dec 21Z, provided the hour ending 13Z also stays under 2 mm; that hour is checked
+  when it lands and the end is then fixed here.
+- WIN28_GAP1 first pass: Actions run 52525584473 (success) wrote proto/data/labels_arc20261228_gap0611_auto.csv and its raw LSR side file
+  (so the LSR source answered) for 28 Dec 06Z-11Z. Neither file is opened before scoring; the pass is run again just before the read so late
+  LSR entries are in. MassDOT rows are de-duplicated by EventId against the archive labels at scoring.
+- River copy river/gauges_20261229T1304Z_from_f322cd121.json.
