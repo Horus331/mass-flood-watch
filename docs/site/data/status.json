@@ -1,15 +1,14 @@
 {
- "made": "2026-12-28T23:49Z",
+ "made": "2026-12-29T00:05Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-28T23:49Z",
+ "last_condition": "2026-12-29T00:05Z",
  "reasons": [
   "Flood Warning until 2026-12-29T14:00Z (Franklin, Holliston, Medway, Millis, ...)",
-  "Flood Warning until 2026-12-29T00:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
   "Flood Warning until 2026-12-29T05:30Z (Framingham, Natick, Sudbury, Wayland)",
   "Flood Warning until 2026-12-29T05:30Z (Franklin, Holliston, Medway, Millis, ...)",
   "Flood Watch until 2026-12-29T12:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
@@ -28,7 +27,7 @@
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-28T23:49Z",
+   "last": "2026-12-29T00:05Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -46,26 +45,6 @@
       "Framingham",
       "Sudbury",
       "Wayland"
-     ]
-    },
-    {
-     "event": "Flood Warning",
-     "sent": "2026-12-28T19:47Z",
-     "start": "2026-12-28T19:47Z",
-     "end": "2026-12-29T00:00Z",
-     "towns": [
-      "Ashburnham",
-      "Ashby",
-      "Ashland",
-      "Auburn",
-      "Bellingham",
-      "Berlin",
-      "Blackstone",
-      "Bolton",
-      "Boxborough",
-      "Boylston",
-      "Charlton",
-      "Clinton"
      ]
     },
     {
@@ -301,10 +280,10 @@
    ]
   },
   "radar": {
-   "last": "2026-12-28T23:46Z",
-   "next": "2026-12-28T23:48Z",
+   "last": "2026-12-29T00:02Z",
+   "next": "2026-12-29T00:04Z",
    "product": "MRMS RadarOnly QPE 1 h",
-   "max_1h_mm": 9.9
+   "max_1h_mm": 7.3
   },
   "hrrr": {
    "last": "2026-12-28T22:00Z",
@@ -325,8 +304,8 @@
    ]
   },
   "live_feeds": {
-   "last": "2026-12-28T22:50Z",
-   "next": "2026-12-28T23:50Z",
+   "last": "2026-12-28T23:49Z",
+   "next": "2026-12-29T00:49Z",
    "feeds": {
     "rain": "ok",
     "nowcast": "ok",
@@ -338,8 +317,8 @@
    }
   },
   "usgs_gauges": {
-   "last": "2026-12-28T22:51Z",
-   "next": "2026-12-28T23:51Z",
+   "last": "2026-12-28T23:50Z",
+   "next": "2026-12-29T00:50Z",
    "gauges": 37,
    "note": "USGS updates every ~15 min; this site reads them hourly (live feeds)"
   }
