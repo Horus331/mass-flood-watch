@@ -739,3 +739,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 13:04Z 29 Dec: 13:00Z hand-off logged. Rule-2 end provisional 29 Dec 21Z (last hour over 2 mm ended 09Z), pending the 13Z hour (28 Dec Op note 60). WIN28_GAP1 first pass done, unread. TAIL_NOTE1 in BACKLOG. Gauge copy saved.
 - 13:52Z 29 Dec: 14:00Z hand-off logged. Rule-2 end fixed at 29 Dec 21Z (28 Dec Op note 61). D10_28 queued (D10 settings; old engine starts channels a third full, so no gauge-flow inflow either way). Gauge copy and second WARN_END1 case saved.
 - 13:52Z 29 Dec: EDGE_WALL1 check: old engine's Sept 2023 District run keeps Route 2 (51321 / 51400) open, peak 3 cm.
+- 14:10Z 29 Dec: RELIAB1 and FAST_RAIN1 added to BACKLOG (low priority, coordinator's note from a video Mo shared); RELIAB1 not covered before, FAST_RAIN1 partly covered by HINDCAST.md.
