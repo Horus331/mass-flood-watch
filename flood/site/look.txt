@@ -1,9 +1,3 @@
 # name | width x height x sharpness | address | script ;; script
-district | 1440x960x1 | |
-town | 1440x960x1 | sep2023-272610-4711560-4100-30 |
-street | 1440x960x1 | sep2023-273128-4711780-740-31 |
-piece | 1440x960x1 | sep2023-272610-4711560-4100-31 | document.querySelector('.list button').click()
-phone1 | 402x874x2 | |
+town | 1440x960x1 | sep2023-272610-4711560-4100-30 | (()=>{const w=water.get('30_523'),l=land.get('30_523');return JSON.stringify({err:gl.getError(),w:!!w?.b,h:w?.b?.hours,l:!!l?.b,tex:w?.b&&[...w.b.tex.keys()],u:Object.keys(P.water.u),first:S.storm.first,dry:S.storm.dry.has('30_523'),g:l?.b?.ground?.[1500*2252+1500],hrs:clockAt()})})();;(()=>{const a=new Uint8Array(4*100);let n=0;for(let y=0;y<900;y+=10){for(let x=400;x<1000;x+=10){gl.readPixels(x,y,1,1,gl.RGBA,gl.UNSIGNED_BYTE,a);if(a[2]>120&&a[0]<120)n++}}return n+' '+gl.getError()})()
 phone2 | 402x874x2 | sep2023-273000-4711900-2200-30 |
-phone3 | 402x874x2 | sep2023-273000-4711900-2200-31 | document.querySelector('.list button').click()
-search | 1000x700x1 | | (()=>{const q=document.querySelector('#q');q.focus();q.value='adams st, leo';q.dispatchEvent(new Event('input'))})()

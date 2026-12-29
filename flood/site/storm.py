@@ -26,8 +26,10 @@ def spans(road, xy, cm, least=15):
 
 
 def pieces(S):
-    """-> [stretch, hour, first point, last point, kind, deepest]: kind 2 is 30 cm or more, 1 is 15 cm or more. At least 6 m long."""
-    return np.array([(k, h, a, b - 1, kind, min(int(d[h, a:b].max()), 9999)) for k, (_, _, d) in enumerate(S) for h in range(len(d)) for kind, l in ((1, 15), (2, 30)) for a, b in runs(d[h] >= l) if b - a >= 3], 'i4').reshape(-1, 6)
+    """-> [stretch, hour, first point, last point, kind, deepest]: kind 2 is 30 cm or more, 1 is 15 cm or more. At least 6 m long; a gap of up to 10 m inside a piece counts to it."""
+    from scipy.ndimage import binary_closing
+    whole = lambda on: binary_closing(np.pad(on, 6), np.ones(6))[6:-6] if on.any() else on
+    return np.array([(k, h, a, b - 1, kind, min(int(d[h, a:b].max()), 9999)) for k, (_, _, d) in enumerate(S) for h in range(len(d)) for kind, l in ((1, 15), (2, 30)) for a, b in runs(whole(d[h] >= l)) if b - a >= 3], 'i4').reshape(-1, 6)
 
 
 def rain_grid(storm):
