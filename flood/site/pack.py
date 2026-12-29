@@ -1,0 +1,39 @@
+"""How the website's files are written. One file holds a few named parts: 4 bytes with the length of the list, the list (JSON: name -> [start, length, type, shape]), then the parts, each squeezed with zlib.
+app.js opens them with `unpack`. Water depth is one byte: 1 cm steps up to 1 m, wider steps for deeper water (cm_of)."""
+import json, struct, zlib
+from pathlib import Path
+import numpy as np
+
+CM = np.array([c if c <= 100 else 100 + 2 * (c - 100) + .05 * (c - 100) ** 2 for c in range(256)])      # byte -> cm; the same line stands in app.js
+SIDE = 9000
+
+
+def code(cm): return np.searchsorted((CM[1:] + CM[:-1]) / 2, np.asarray(cm, float)).astype('u1')
+
+
+def steps(A, axis):
+    """Differences along one axis, wrapping around, so that slow changes squeeze well."""
+    B = A.copy(); a = [slice(None)] * A.ndim; b = list(a); a[axis] = slice(1, None); b[axis] = slice(None, -1); B[tuple(a)] = A[tuple(a)] - A[tuple(b)]; return B
+
+
+def write(path, **parts):
+    """parts: numpy array, or bytes that are already squeezed (a picture), or anything JSON can hold."""
+    L, body, at = {}, [], 0
+    for n, v in parts.items():
+        if isinstance(v, bytes): t, s, b = 'raw', [], v
+        elif isinstance(v, np.ndarray): v = np.ascontiguousarray(v); t, s, b = v.dtype.str[1:], list(v.shape), zlib.compress(v.tobytes(), 9)
+        else: t, s, b = 'json', [], zlib.compress(json.dumps(v, separators=(',', ':'), ensure_ascii=False).encode(), 9)
+        L[n] = [at, len(b), t, s]; body.append(b); at += len(b)
+    h = json.dumps(L, separators=(',', ':')).encode(); Path(path).parent.mkdir(parents=True, exist_ok=True); Path(path).write_bytes(struct.pack('<I', len(h)) + h + b''.join(body)); return Path(path).stat().st_size
+
+
+def read(path):
+    b = Path(path).read_bytes(); n = struct.unpack('<I', b[:4])[0]; L = json.loads(b[4:4 + n]); o = {}
+    for k, (at, m, t, s) in L.items(): q = b[4 + n + at:4 + n + at + m]; o[k] = q if t == 'raw' else json.loads(zlib.decompress(q)) if t == 'json' else np.frombuffer(zlib.decompress(q), t).reshape(s)
+    return o
+
+
+def picture(A, quality=60):
+    """[y, x, 3] north up -> WebP"""
+    from io import BytesIO; from PIL import Image
+    f = BytesIO(); Image.fromarray(A.astype('u1')).save(f, 'WEBP', quality=quality, method=6); return f.getvalue()

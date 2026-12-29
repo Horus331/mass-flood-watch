@@ -1,0 +1,84 @@
+"""One storm for the website: python -m flood.site.storm <hours folder> <storm> <out> <rank.json> [reports.json] -> s_<storm>/storm.bin and s_<storm>/w_<i>_<j>.bin
+storm.bin: about, rain [hour, y, x] tenths of mm on 1 km, one line per road that gets 15 cm of water or more, and every closed (2) or risky (1) piece of it in every hour.
+w_*.bin: depth [hour, 452, 452], pack.code bytes above the lowest ground of each 20 m square; hour 0 is the quiet hour before the storm.
+python -m flood.site.storm deepest <out.npz> <hours folder> ... : the deepest water of all these storms, for base.py"""
+import json, sys
+from pathlib import Path
+import numpy as np
+from flood import core, places
+from flood.site import base, pack
+
+N = pack.SIDE // 20; M = N + 2; STEP = 2.6
+
+
+def runs(on):
+    e = np.flatnonzero(np.diff(np.r_[False, on, False].astype(int))); return zip(e[::2], e[1::2])
+
+
+def spans(road, xy, cm, least=15):
+    """Stretches of road that ever get `least` cm: [(road, points, cm [hour, point])]; points lie 2 m apart, a jump starts a new stretch."""
+    out = []; cut = np.flatnonzero(np.r_[True, np.diff(road) != 0, True])
+    for a, b in zip(cut, cut[1:]):
+        p, d = xy[a:b], cm[:, a:b]; jump = np.r_[True, np.hypot(*np.diff(p, axis=0).T) > STEP]; hot = d.max(0) >= least
+        for u, v in runs(hot):
+            c = [u] + [t for t in range(u + 1, v) if jump[t]] + [v]; out += [(int(road[a]), p[s:t], d[:, s:t]) for s, t in zip(c, c[1:]) if t - s >= 3]
+    return out
+
+
+def pieces(S):
+    """-> [stretch, hour, first point, last point, kind, deepest]: kind 2 is 30 cm or more, 1 is 15 cm or more. At least 6 m long."""
+    return np.array([(k, h, a, b - 1, kind, min(int(d[h, a:b].max()), 9999)) for k, (_, _, d) in enumerate(S) for h in range(len(d)) for kind, l in ((1, 15), (2, 30)) for a, b in runs(d[h] >= l) if b - a >= 3], 'i4').reshape(-1, 6)
+
+
+def rain_grid(storm):
+    """The storm's rain on a 1 km net in map metres."""
+    from pyproj import Transformer; from scipy.ndimage import map_coordinates
+    z = np.load(core.HERE / f'data/storms/{storm}.npz'); U = base.outline().bounds; x0, y0 = (int(v // 1000) * 1000 - 24000 for v in U[:2]); nx, ny = int((U[2] - x0) // 1000) + 25, int((U[3] - y0) // 1000) + 25; X, Y = np.meshgrid(x0 + np.arange(nx) * 1000., y0 + np.arange(ny) * 1000.); lo, la = Transformer.from_crs(6348, 4326, always_xy=True).transform(X, Y); i = (la - z['lat'][0]) / (z['lat'][1] - z['lat'][0]); j = (lo - z['lon'][0]) / (z['lon'][1] - z['lon'][0])
+    ny0, nx0 = z['rain'].shape[1:]; edge = np.clip(np.minimum.reduce([i, j, ny0 - 1 - i, nx0 - 1 - j]) / 7, 0, 1); R = np.stack([map_coordinates(r / 100., [i, j], order=1, mode='nearest') for r in z['rain']]); return R, edge, (x0, y0), str(z['t0'])
+
+
+def water(F, storm, out):
+    H = None; files = [(f, np.load(f)) for f in F]; box = {f: z['box'] for f, z in files}; tot = 0
+    A = {b: None for b in base.BLOCKS}
+    for f, z in files:
+        on = np.isfinite(z['low']); D = pack.code(z['depth']); X, Y, w, h = box[f]; ny, nx = on.shape; H = len(D)
+        for b in A:
+            c0, r0 = int(X - b[0] * 9000) // 20 + 1, int(Y - b[1] * 9000) // 20 + 1; r1, r2, c1, c2 = max(r0, 0), min(r0 + ny, M), max(c0, 0), min(c0 + nx, M)
+            if r2 <= r1 or c2 <= c1: continue
+            s = np.s_[r1 - r0:r2 - r0, c1 - c0:c2 - c0]
+            if not on[s].any(): continue
+            if A[b] is None: A[b] = np.zeros((H, M, M), 'u1')
+            t = A[b][:, r1:r2, c1:c2]; t[:, on[s]] = D[(slice(None), *s)][:, on[s]]
+    for (i, j), a in A.items():
+        if a is not None: tot += pack.write(Path(out) / f'w_{i}_{j}.bin', depth=pack.steps(a, 0))
+    return tot, [b for b in A if A[b] is None]
+
+
+def main(folder, storm, out, rank, reports=None, **say):
+    F = sorted(Path(folder).glob(f'hours_*_{storm}.npz')); out = Path(out) / f's_{storm}'; out.mkdir(parents=True, exist_ok=True); size, dry = water(F, storm, out); print(len(F), 'basins, water', round(size / 1e6, 1), 'MB, squares without a run', dry); S = []
+    for f in F: z = np.load(f); S += spans(z['road'], z['xy'], z['cm'].astype(int))
+    _, _, R = base.roads(); TT = [t['n'] for t in base.towns()[0] if t['d3']]; S = [s for s in S if (R['town'][s[0]] or '').title() in TT]; P = pieces(S); ids = sorted({s[0] for s in S}); at = {r: k for k, r in enumerate(ids)}; own = np.array([at[s[0]] for s in S]); H = len(S[0][2]); cm = np.zeros((len(ids), H), 'i4')
+    for k, s in zip(own, S): cm[k] = np.maximum(cm[k], s[2].max(1))
+    best = {}
+    for k, (r, p, d) in enumerate(S): q = d.max(0); a = int(q.argmax()); best[r] = max(best.get(r, (0,)), (int(q[a]), round(float(p[a, 0])), round(float(p[a, 1]))))
+    closed = {r for r in ids if cm[at[r]].max() >= 30}; order = [r for r in json.loads(Path(rank).read_text()) if r in closed]; place = {r: k + 1 for k, r in enumerate(order)}; rain, edge, corner, t0 = rain_grid(storm); names = sorted({R['name'][r] for r in ids}); na = {n: k for k, n in enumerate(names)}; n, xy = base.chain([s[1] for s in S], corner[0], corner[1]); inside = base_mask(corner, rain.shape[1:]); L = json.loads(Path(reports).read_text()) if reports else []
+    about = dict(id=storm, t0=t0, hours=len(rain), corner=corner, side=1000, net=rain.shape[1:], deep=len(closed), towns=TT, names=names, dry=dry, reports=L, **say)
+    print('storm', pack.write(out / 'storm.bin', about=about, rain=pack.steps(np.round(rain * 10).astype('u2'), 2), edge=(edge * 255).astype('u1'), heavy=np.round(rain[:, inside].max(1) * 10).astype('u2'), road=np.array(ids, 'i4'), name=np.array([na[R['name'][r]] for r in ids], 'u2'), town=np.array([TT.index((R['town'][r] or '').title()) for r in ids], 'u1'), cls=np.array([R['cls'][r] for r in ids], 'u1'), cars=np.array([R['cars'][r] for r in ids], 'i4'), rank=np.array([place.get(r, 0) for r in ids], 'u2'), spot=np.array([best[r][1:] for r in ids], 'i4'), cm=pack.steps(pack.code(cm), 1), span_road=own.astype('u2'), span_n=n, span_xy=xy, piece=P.astype('i2')), len(ids), 'roads', len(closed), 'closed', len(P), 'pieces')
+
+
+def base_mask(corner, shape):
+    import shapely
+    U = base.outline(); shapely.prepare(U); X, Y = np.meshgrid(corner[0] + np.arange(shape[1]) * 1000., corner[1] + np.arange(shape[0]) * 1000.); return shapely.contains_xy(U, X, Y)
+
+
+def deepest(out, *folders):
+    D = {}
+    for d in folders:
+        for f in sorted(Path(d).glob('hours_*.npz')): z = np.load(f); b = f.stem.split('_')[1]; m = z['depth'].max(0); D[b] = np.maximum(D[b], m) if b in D else m
+    np.savez_compressed(out, **D); print(len(D), 'basins')
+
+
+if __name__ == '__main__':
+    if sys.argv[1] == 'deepest': deepest(*sys.argv[2:])
+    else:
+        a = [v for v in sys.argv[1:] if '=' not in v]; main(*a, **{k: json.loads(v) if v[:1] in '[{0123456789tf"' else v for k, v in (q.split('=', 1) for q in sys.argv[1:] if '=' in q)})
