@@ -1,4 +1,4 @@
-"""Mean flow of the day before a storm (m3/s per km2) at our river gauges, for storms outside 2014 to 2025. Runs on GitHub (rebuild_usgs_days.yml), because USGS is not reachable from everywhere. -> flood/data/usgs_days.json"""
+"""(Run again 29 Dec for August 2026.) Mean flow of the day before a storm (m3/s per km2) at our river gauges, for storms outside 2014 to 2025. Runs on GitHub (rebuild_usgs_days.yml), because USGS is not reachable from everywhere. -> flood/data/usgs_days.json"""
 import datetime as dt, json, time, urllib.request as U
 from pathlib import Path
 import numpy as np
