@@ -15,9 +15,10 @@ EVENTS_FEED1 (25 Dec 2026): the MassDOT events log was incomplete before 25 Dec 
 | arc20261207 | 2026-12-07T00:00Z – 2026-12-08T03:00Z | 0 (0 / 0 / 0) | 0 | - | - | - | - | no class-F events in the window |
 | arc20261214 | 2026-12-14T18:00Z – 2026-12-17T10:00Z | 0 (0 / 0 / 0) | 0 | - | - | - | - | no class-F events in the window |
 | arc20261224 | 2026-12-24T10:00Z – 2026-12-25T23:00Z | 0 (0 / 0 / 0) | 0 | - | - | - | - | no class-F events in the window |
+| arc20261228 | 2026-12-28T10:59Z – 2026-12-29T14:00Z | 1 (1 / 0 / 0) | 0 | 1 | 1 | 0 | 0 | scored |
 
 ## Pooled (primary: 30 m match, latest cycle issued at least 1 h before the first flood event)
 
-- Sites: 0; inside the forecast boxes: 0; on a likely segment: 0; on a likely-or-possible segment: 0.
+- Sites: 1; inside the forecast boxes: 1; on a likely segment: 0; on a likely-or-possible segment: 0.
 
 Per-storm details, the union-of-cycles reading, lift, lead times and the closures with no stated cause are in `docs/proto/archive/<storm>/massdot_check.json`.
