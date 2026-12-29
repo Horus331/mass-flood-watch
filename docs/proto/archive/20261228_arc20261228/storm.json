@@ -368,64 +368,64 @@
    "dir": "forecast/2026122806"
   },
   {
-   "cycle": "2026-12-28T12:00Z",
+   "cycle": "2026-12-28T18:00Z",
    "gate": true,
    "forced": false,
    "towns_over": [
     "Wayland",
-    "Sudbury",
-    "Maynard",
     "Natick",
-    "Littleton",
+    "Sudbury",
     "Framingham",
-    "Grafton",
-    "Stow",
-    "Boxborough",
-    "Sterling",
+    "Hopkinton",
     "Westford",
-    "Shrewsbury",
-    "Worcester",
-    "Groton",
-    "Harvard",
     "Westborough",
-    "Sherborn",
+    "Marlborough",
+    "Milford",
+    "Maynard",
+    "Southborough",
     "Upton",
+    "Sherborn",
+    "Littleton",
+    "Ashland",
+    "Holliston",
+    "Grafton",
     "Hudson",
-    "Marlborough"
+    "Medway",
+    "Stow"
    ],
    "alerts": [],
    "reports": [],
    "state": "run",
-   "likely_closed": 104,
-   "possible": 15,
+   "likely_closed": 140,
+   "possible": 12,
    "forecast_boxes": [
     [
-     166000,
-     900000,
-     186000,
-     920000
-    ],
-    [
-     202000,
-     895000,
-     222000,
-     915000
-    ],
-    [
-     154000,
-     922000,
-     174000,
-     942000
-    ],
-    [
-     150000,
+     203000,
      889000,
-     170000,
+     223000,
      909000
+    ],
+    [
+     187000,
+     875000,
+     207000,
+     895000
+    ],
+    [
+     198000,
+     912000,
+     218000,
+     932000
+    ],
+    [
+     185000,
+     891000,
+     205000,
+     911000
     ]
    ],
    "n_members": 8,
-   "dir": "forecast/2026122812"
+   "dir": "forecast/2026122818"
   }
  ],
  "boxes": [
@@ -553,20 +553,39 @@
   },
   {
    "box": [
-    202000,
-    895000,
-    222000,
-    915000
+    203000,
+    889000,
+    223000,
+    909000
    ],
-   "source": "gate 2026-12-28T12Z",
+   "source": "gate 2026-12-28T18Z",
    "towns": [
+    "Ashland",
     "Framingham",
     "Maynard",
     "Natick",
+    "Sherborn",
     "Sudbury",
     "Wayland"
    ],
    "id": "b7"
+  },
+  {
+   "box": [
+    198000,
+    912000,
+    218000,
+    932000
+   ],
+   "source": "gate 2026-12-28T18Z",
+   "towns": [
+    "Boxborough",
+    "Groton",
+    "Littleton",
+    "Stow",
+    "Westford"
+   ],
+   "id": "b8"
   }
  ],
  "radar": {
@@ -585,5 +604,5 @@
   "t0": "2026-12-28T11:00Z",
   "hours": 27
  },
- "updated": "2026-12-28T20:52Z"
+ "updated": "2026-12-29T02:10Z"
 }
