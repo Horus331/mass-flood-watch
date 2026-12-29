@@ -780,3 +780,10 @@ Operations note 58 (29 Dec 07:50Z; before any flood report of this storm is read
   12Z, which would move it to 30 Dec 00Z; it is fixed from measured radar, checked every hour through at least 13Z, before WIN28_GAP1 runs.
 - Rivers, feed copy river/gauges_20261229T0750Z_from_ffe5edb9c.json: four gauges over minor stage (autopilot's reading): Fitchburg 6.60 ft (minor 6.5), Maynard 5.16 (minor 5.0,
   forecast 6.0 = moderate on 30 Dec 18Z), Northbridge 9.17 (minor 9.0, above its forecast peak), Woonsocket 9.59 (minor 9.0, forecast 10.5).
+
+Operations note 59 (29 Dec 11:51Z; before any flood report of this storm is read; descriptive plus one gauge rule, no list change):
+- GAUGE_GAP28: North Nashua River near Leominster (USGS 01094500) has sent no reading since 07:15Z (last 10.79 ft / 3,660 cfs, still rising
+  about 0.25 ft an hour); USGS's own service shows the same last reading (autopilot), so the gap is at the gauge or its link. Its peak and
+  timing are not scored for this storm unless USGS fills the gap; it is reported as "peak not observed, at least 3,660 cfs".
+- Rain nearly over (radar 11:20Z: District mean 0.27 mm in 1 h, max 1.8). River copy river/gauges_20261229T1151Z_from_0fb01a68f.json: Fitchburg 6.66 ft (peak so far 6.74 at
+  10:00Z, minor 6.5); Maynard 5.33 rising (minor 5.0); Northbridge 9.51 (minor 9.0); Woonsocket 10.42 rising (minor 9.0); none at moderate.
