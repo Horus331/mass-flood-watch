@@ -1,12 +1,12 @@
 {
- "made": "2026-12-29T09:05Z",
+ "made": "2026-12-29T09:20Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-29T09:05Z",
+ "last_condition": "2026-12-29T09:20Z",
  "reasons": [
   "Flood Warning until 2026-12-29T18:00Z (Framingham, Natick, Sudbury, Wayland)",
   "Flood Warning until 2026-12-29T18:00Z (Franklin, Holliston, Medway, Millis, ...)",
@@ -21,6 +21,7 @@
   "Flood Watch until 2026-12-29T12:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
   "Flood Watch until 2026-12-29T12:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
   "Flood Watch until 2026-12-29T12:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
+  "Flood Warning (river) from 2026-12-30T03:25Z until 2027-01-01T01:30Z (Dunstable, Groton, Harvard, Lancaster, ...)",
   "Flood Warning (river) from 2026-12-30T00:51Z until 2026-12-29T18:00Z (Dunstable, Groton, Harvard, Lancaster, ...)",
   "Flood Warning (river) from 2026-12-29T11:32Z until 2026-12-30T02:00Z (Groton, Lunenburg, Pepperell, Shirley, ...)",
   "Flood Warning (river) from 2026-12-29T12:00Z until 2026-12-29T14:00Z (Berlin, Bolton, Hudson, Marlborough, ...)",
@@ -29,7 +30,7 @@
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-29T09:05Z",
+   "last": "2026-12-29T09:20Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -76,12 +77,12 @@
       "Millis",
       "Natick",
       "Sherborn",
-      "Framingham",
-      "Sudbury",
-      "Wayland",
       "Ashby",
       "Fitchburg",
-      "Lancaster"
+      "Lancaster",
+      "Leominster",
+      "Lunenburg",
+      "Sterling"
      ]
     },
     {
@@ -263,6 +264,22 @@
    "ahead": [
     {
      "event": "Flood Warning",
+     "sent": "2026-12-29T09:12Z",
+     "start": "2026-12-30T03:25Z",
+     "end": "2027-01-01T01:30Z",
+     "towns": [
+      "Dunstable",
+      "Groton",
+      "Harvard",
+      "Lancaster",
+      "Lunenburg",
+      "Pepperell",
+      "Shirley"
+     ],
+     "vtec": "/O.EXT.KBOX.FL.W.0045.261230T0325Z-270101T0130Z/"
+    },
+    {
+     "event": "Flood Warning",
      "sent": "2026-12-29T03:47Z",
      "start": "2026-12-30T00:51Z",
      "end": "2026-12-29T18:00Z",
@@ -333,10 +350,10 @@
    ]
   },
   "radar": {
-   "last": "2026-12-29T09:02Z",
-   "next": "2026-12-29T09:04Z",
+   "last": "2026-12-29T09:18Z",
+   "next": "2026-12-29T09:20Z",
    "product": "MRMS RadarOnly QPE 1 h",
-   "max_1h_mm": 5.6
+   "max_1h_mm": 5.1
   },
   "hrrr": {
    "last": "2026-12-29T07:00Z",
