@@ -681,3 +681,16 @@ input, keeping reports whose UTC time is inside the rule-2/3 window (time_local 
 (descriptive, rule 7). A report placed only at a town point (coord_quality 'town': no road named, so not snapped to a road) is not a located
 report in the primary count; it is scored at its reported point as a sensitivity beside it. The follow-up collects only inside the archive's
 own window, so that window must cover the rule window before collection (ARCH_WIN1). Tested end to end on the 14-15 Dec labels only.
+
+Operations note 52 (29 Dec 00:51Z):
+SNAP_SCORE1, correction (29 Dec 00:51Z), before any report of this storm is read; it replaces the located-report part of the collection note
+(24 Dec Op note 86 / 28 Dec Op note 51). The labels file's LSR and Storm Events points were moved by storm_archive.snap() to the nearest vertex
+of a road named in the text, up to 4 km away (on the 2014-2026 District LSR catalogue: 334 of 449 reports moved, median 1,253 m, 333 over
+30 m), which breaks 24 Dec Op note 67. So the scorer now takes LSR from the raw IEM rows (archive obs/lsr.csv and the raw side file of any
+supplementary pass) at the LAT/LON the source gives, and Storm Events from the raw rows at the begin point, one report per EVENT_ID; MassDOT
+events-log points and SeeClickFix (crowd) come from the labels file. Every report is scored at its source point; nothing is placed from a road
+name. The count of reports whose source point has only 2 decimals (up to about 0.7 km off) is stated beside the primary count; on the
+catalogue all 449 LSR points have 2 decimals, and 208 of 449 fall within 30 m of some roster road, so a 30 m hit at a raw LSR point is
+close to chance. Beside it, descriptive only: reports placed from text at a named crossing, house number or landmark by the LABEL_PLACE1
+rule (two blind readers, within 150 m), and 'road only' reports with a road-level count. The 'under 5 places: counts only' rule uses the
+primary count; the placed count is given too. The 'town' exclusion of Op notes 86 / 51 is withdrawn (an LSR point is a source point).

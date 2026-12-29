@@ -14,7 +14,9 @@ def main():
     ap.add_argument('--t0'); ap.add_argument('--t1'); ap.add_argument('--out'); a = ap.parse_args()
     S = SA.find_storm(a.root, a.storm); w0, w1 = SA.utc(a.t0), SA.utc(a.t1); rows = []; ok = {}
     for name, fn in (('LSR', SA.lab_lsr), ('MassDOT', SA.lab_massdot), ('SeeClickFix', SA.lab_scf)):
-        try: R, M = fn(S, w0, w1); ok[name] = bool(M.get('ok', True))
+        try:
+            R, M = fn(S, w0, w1); ok[name] = bool(M.get('ok', True))
+            if name == 'LSR' and M.get('raw'): SA.write_csv(a.out.replace('_auto.csv', '_lsr_raw.csv'), M['raw'], list(M['raw'][0].keys()))   # SNAP_SCORE1: source points
         except Exception as e: R = []; ok[name] = False
         rows += R
     for i, r in enumerate(rows): r['id'] = f"{S['id'].upper()}-GAP-{i + 1:03d}"

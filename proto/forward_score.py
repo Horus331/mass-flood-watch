@@ -201,7 +201,60 @@ def collect(labels_csv, t0, t1):
     return out
 
 
+def _dec(v):
+    v = str(v or ''); return len(v.split('.')[-1]) if '.' in v else 0
+
+
+def collect_src(raw_lsr, labels, t0, t1, raw_se=()):
+    """SNAP_SCORE1 (29 Dec; 24 Dec Op note 67, 28 Dec rule 1): reports at the point their SOURCE gives, never moved to a road vertex.
+    LSR from the raw IEM rows (archive obs/lsr.csv and any side file of raw rows), same filters as storm_archive.lab_lsr, at LAT/LON;
+    Storm Events from the raw rows (obs/stormevents.csv), one report per EVENT_ID at its begin point; MassDOT events-log points and
+    SeeClickFix (crowd) from the labels file(s). Each row keeps src_decimals; moved_m says how far storm_archive.snap() would have moved it."""
+    import storm_archive as SA
+    from zoneinfo import ZoneInfo
+    tr = ll2xy(); out, seen = [], set()
+    for p in raw_lsr:
+        if not p or not os.path.exists(p): continue
+        for x in csv.DictReader(open(p)):
+            tt = (x.get('TYPETEXT') or '').upper(); rem = x.get('REMARK') or ''
+            if not ('FLOOD' in tt or 'HEAVY RAIN' in tt) or ('HEAVY RAIN' in tt and not SA.FLOOD_RE.search(rem)): continue
+            try: lon, lat = float(x['LON']), float(x['LAT'])
+            except Exception: continue
+            if not SA.town_of(lon, lat): continue
+            t = SA.iso(SA.utc(x['VALID']))
+            if not (t0 <= t <= t1): continue
+            k = (x.get('VALID'), x.get('LAT'), x.get('LON'), tt, rem)
+            if k in seen: continue
+            seen.add(k); lo2, la2, cq, _ = SA.snap(lon, lat, rem); a_, b_ = tr.transform(lon, lat); c_, d_ = tr.transform(lo2, la2)
+            out.append(dict(source='lsr', id=f"LSR-{x.get('VALID')}-{x.get('LAT')}-{x.get('LON')}", t=t, lon=lon, lat=lat, cq='source',
+                            src_decimals=min(_dec(x['LAT']), _dec(x['LON'])), moved_m=round(math.hypot(a_ - c_, b_ - d_)), town=SA.town_of(lon, lat)))
+    for p in raw_se:
+        if not p or not os.path.exists(p): continue
+        ev = set()
+        for x in csv.DictReader(open(p)):
+            if x.get('EVENT_ID') in ev: continue
+            try:
+                lon, lat = float(x['BEGIN_LON']), float(x['BEGIN_LAT'])
+                t = SA.iso(dt.datetime.strptime(x['BEGIN_DATE_TIME'], '%d-%b-%y %H:%M:%S').replace(tzinfo=ZoneInfo('America/New_York')).astimezone(dt.timezone.utc))
+            except Exception: continue
+            if not (t0 <= t <= t1) or not SA.town_of(lon, lat): continue
+            ev.add(x.get('EVENT_ID'))
+            out.append(dict(source='stormevents', id=f"SE-{x['EVENT_ID']}", t=t, lon=lon, lat=lat, cq='source',
+                            src_decimals=min(_dec(x['BEGIN_LAT']), _dec(x['BEGIN_LON'])), moved_m=0, town=SA.town_of(lon, lat)))
+    for p in labels:
+        if not p or not os.path.exists(p): continue
+        for r in collect(p, t0, t1):
+            if r['source'] in ('massdot', 'crowd'): out.append(dict(r, cq='source' if r['source'] == 'massdot' else r['cq'], src_decimals=_dec(r['lon']), moved_m=0))
+    return out
+
+
 def cmd_collect(a):
+    if a.raw_lsr or a.raw_se:
+        R = collect_src(a.raw_lsr.split(',') if a.raw_lsr else [], a.labels.split(',') if a.labels else [], a.t0, a.t1, a.raw_se.split(',') if a.raw_se else [])
+        with open(a.out, 'w', newline='') as f:
+            w = csv.DictWriter(f, fieldnames=['source', 'id', 't', 'lon', 'lat', 'cq', 'town', 'quality', 'src_decimals', 'moved_m'], extrasaction='ignore')
+            w.writeheader(); w.writerows(R)
+        print(len(R), 'rows ->', a.out); return
     R = collect(a.labels, a.t0, a.t1)
     with open(a.out, 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=['source', 'id', 't', 'lon', 'lat', 'cq', 'town', 'quality']); w.writeheader(); w.writerows(R)
@@ -264,11 +317,30 @@ def selftest():
         assert {c['source'] for c in C} <= {'lsr', 'stormevents', 'massdot', 'crowd'}, {c['source'] for c in C}
     St = score(net, [dict(source='lsr', id='t1', t='x', lon=lo, lat=la, cq='town')], {'c': lists['c']}, ro, chance_n=0)
     assert St['reports'] == 0 and St['town_only'] == ['t1'], St
+    # SNAP_SCORE1: an LSR row naming a road 1-3 km from its point is scored at the SOURCE point, not moved to the road
+    import storm_archive as SA, tempfile
+    cat = os.path.join(ROOT, 'docs', 'proto', 'obs', 'catalog', 'lsr_ma_flood_2014_2026.csv')
+    if os.path.exists(cat):
+        best = None
+        for x in csv.DictReader(open(cat)):
+            try: lon, lat = float(x['LON']), float(x['LAT'])
+            except Exception: continue
+            lo2, la2, cq, road = SA.snap(lon, lat, x.get('REMARK') or '')
+            if cq != 'approx': continue
+            a_, b_ = tr.transform(lon, lat); c_, d_ = tr.transform(lo2, la2); m = math.hypot(a_ - c_, b_ - d_)
+            if 1000 <= m <= 3000: best = (x, lon, lat, m); break
+        assert best, 'no catalogue LSR row with a road 1-3 km away'
+        x, lon, lat, m = best; td = tempfile.mkdtemp(); fp = os.path.join(td, 'lsr.csv')
+        y = dict(x, VALID='202612281200', TYPETEXT=x.get('TYPETEXT') or 'FLOOD')
+        with open(fp, 'w', newline='') as f: w = csv.DictWriter(f, fieldnames=list(y)); w.writeheader(); w.writerow(y)
+        C2 = collect_src([fp, fp], [], '2026-12-28T00:00Z', '2026-12-29T00:00Z')
+        assert len(C2) == 1 and C2[0]['lon'] == lon and C2[0]['lat'] == lat and C2[0]['moved_m'] >= 1000, (C2, m)
+        print('snap check: source point kept, snap would have moved it', C2[0]['moved_m'], 'm')
     print('forward_score selftest ok')
 
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('cmd'); ap.add_argument('--storm', default='28'); ap.add_argument('--reports')
-    ap.add_argument('--t0'); ap.add_argument('--t1'); ap.add_argument('--labels'); ap.add_argument('--out', default='/tmp/forward_score.json'); a = ap.parse_args()
+    ap.add_argument('--t0'); ap.add_argument('--t1'); ap.add_argument('--labels'); ap.add_argument('--raw-lsr', dest='raw_lsr'); ap.add_argument('--raw-se', dest='raw_se'); ap.add_argument('--out', default='/tmp/forward_score.json'); a = ap.parse_args()
     ap2 = a
     {'selftest': lambda: selftest(), 'collect': lambda: cmd_collect(a), 'score': lambda: cmd_score(a)}[a.cmd]()

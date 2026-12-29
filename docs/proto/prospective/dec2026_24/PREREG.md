@@ -972,3 +972,20 @@ Operations note 88 (29 Dec 00:09Z; no report read): the supplementary pass of Op
 52413638226, success) and committed proto/data/labels_arc20261224_gap0010_auto.csv at 00:08:43Z for 24 Dec 00Z-10Z. The file has not been
 opened. Whether each source answered (the run prints LSR / MassDOT / SeeClickFix ok flags) is checked at read 1 from the run log; if LSR
 did not answer, the pass is run again then.
+
+Operations note 89 (29 Dec 00:51Z):
+SNAP_SCORE1, correction (29 Dec 00:51Z), before any report of this storm is read; it replaces the located-report part of the collection note
+(24 Dec Op note 86 / 28 Dec Op note 51). The labels file's LSR and Storm Events points were moved by storm_archive.snap() to the nearest vertex
+of a road named in the text, up to 4 km away (on the 2014-2026 District LSR catalogue: 334 of 449 reports moved, median 1,253 m, 333 over
+30 m), which breaks 24 Dec Op note 67. So the scorer now takes LSR from the raw IEM rows (archive obs/lsr.csv and the raw side file of any
+supplementary pass) at the LAT/LON the source gives, and Storm Events from the raw rows at the begin point, one report per EVENT_ID; MassDOT
+events-log points and SeeClickFix (crowd) come from the labels file. Every report is scored at its source point; nothing is placed from a road
+name. The count of reports whose source point has only 2 decimals (up to about 0.7 km off) is stated beside the primary count; on the
+catalogue all 449 LSR points have 2 decimals, and 208 of 449 fall within 30 m of some roster road, so a 30 m hit at a raw LSR point is
+close to chance. Beside it, descriptive only: reports placed from text at a named crossing, house number or landmark by the LABEL_PLACE1
+rule (two blind readers, within 150 m), and 'road only' reports with a road-level count. The 'under 5 places: counts only' rule uses the
+primary count; the placed count is given too. The 'town' exclusion of Op notes 86 / 51 is withdrawn (an LSR point is a source point).
+- RANKDUMP24 landed and passes (autopilot's check): rankdump_2026122400 has 45,099 rows and its first 1,353 equal the frozen top3pct.csv in
+  order. Lists for this storm: c 1,353, c at the 3 % length budget 606, d 1,353 (length 770), a 444, b 38 sites, similar-traffic c and d 1,352.
+- The 00Z-10Z supplementary pass (Op note 88) is run again saving its raw LSR rows to a side file, so its source points are kept; neither file
+  is opened before read 1.
