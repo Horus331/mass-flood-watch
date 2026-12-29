@@ -82285,8 +82285,25 @@
     "elapsed": "00:00:22"
    },
    "finished": "2026-12-29T04:22:30Z"
+  },
+  "spinzero1_20261229": {
+   "status": "submitted",
+   "slurm_id": "2872992",
+   "kind": "site_readout",
+   "env": {
+    "NAMES": "spinzero_2026122900,spinzero_2026122818",
+    "SCRIPT": "dry_cycle"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00",
+    "mem": "24G"
+   },
+   "after": [],
+   "at": "2026-12-29T05:22:43Z",
+   "error": null
   }
  },
- "updated": "2026-12-29T04:22:30Z",
+ "updated": "2026-12-29T05:22:43Z",
  "paused": false
 }
