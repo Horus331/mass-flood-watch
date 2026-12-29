@@ -1,0 +1,4 @@
+question: Do closed hollows in the city stay empty in ordinary rain once each has a drain, beside the tunnels (one basin, no river from above)?
+base: open_edge_alone
+change:
+  openings: {use: culverts_and_beds, tunnels: true, city_hollows: true}
