@@ -1,9 +1,4 @@
 # name | width x height x sharpness | address | script ;; script
-district | 1440x960x1 | |
-phone_district | 402x874x2 | |
-town | 1440x960x1 | sep2023-272610-4711560-4100-1830 |
 worc_street | 1440x960x1 | sep2023-269307-4683173-900-1900 |
-fitch_town | 1440x960x1 | sep2023-266500-4718000-4100-1900 |
-phone_town | 402x874x2 | sep2023-272900-4711600-1500-1850 |
-search | 1440x960x1 | | (() => { const q = document.querySelector('#find input'); q.focus(); q.value = 'Shrewsbury St'; q.dispatchEvent(new Event('input', {bubbles: true})); })()
-dunstable | 1440x960x1 | sep2023-296500-4727500-9000-1900 |
+town | 1440x960x1 | sep2023-272610-4711560-4100-1830 |
+piece | 1440x960x1 | sep2023-273128-4711780-740-1910 | document.querySelectorAll('.list button')[0].click()
