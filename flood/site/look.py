@@ -20,7 +20,7 @@ with sync_playwright() as p:
         c = b.new_context(viewport=dict(width=int(w), height=int(h)), device_scale_factor=float(s), is_mobile=phone, has_touch=phone, timezone_id='America/New_York'); g = c.new_page(); g.on('console', lambda m, n=name: log.append(f'{n} {m.type}: {m.text}') if m.type in ('error', 'warning', 'log') else None); g.on('pageerror', lambda e, n=name: log.append(f'{n} ERROR {e}'))
         t = time.time()
         try:
-            g.goto('http://127.0.0.1:8123/index.html' + (('#' + address) if address else '')); g.wait_for_function('window.ready === true', timeout=60000); log.append(f'{name} open after {time.time() - t:.1f} s'); g.wait_for_function("document.querySelector('#note').hidden || !document.querySelector('#note').textContent.startsWith('Loading')", timeout=60000)
+            g.goto('http://127.0.0.1:8123/index.html' + (('#' + address) if address else '')); g.wait_for_function('window.ready === true', timeout=60000); log.append(f'{name} open after {time.time() - t:.1f} s'); g.wait_for_function("document.querySelector('#note').hidden || !document.querySelector('#note').textContent.startsWith('Loading')", timeout=60000); g.wait_for_function("document.querySelector('#panel h2')", timeout=20000); g.wait_for_timeout(700)
             for q in [q for q in script.split(';;') if q.strip()]: r = g.evaluate(q); g.wait_for_timeout(1500); r is not None and log.append(f'{name} -> {str(r)[:400]}')
             g.wait_for_timeout(1200); g.evaluate('cancelAnimationFrame(raf)')      # the falling rain would keep a slow test machine busy for ever
         except Exception as e: log.append(f'{name} FAILED {str(e)[:300]}')

@@ -11,7 +11,7 @@ from flood import core, places
 from flood.pieces import terrain as T
 from flood.site import pack
 
-ROOT = places.ROOT; S = pack.SIDE; N = S // 20; LAND = np.array([233, 235, 226.]); PAPER = np.array([240, 239, 232.])
+ROOT = places.ROOT; S = pack.SIDE; N = S // 20; LAND = np.array([233, 235, 226.]); PAPER = np.array([240, 239, 232.]); LOST = ()      # basins outside the lidar
 BLOCKS = [tuple(b) for b in json.loads((core.HERE / 'data/site_blocks.json').read_text())['blocks']]
 
 
@@ -20,6 +20,12 @@ def utm(x, y):
     global _F
     if '_F' not in globals(): _F = Transformer.from_crs(4326, 6348, always_xy=True).transform
     return _F(x, y)
+
+
+def not_computed():
+    """Pieces of the District that lie in none of our river basins, or in one without a ground: they get no water, and the page says so."""
+    import shapely; from shapely.geometry import shape; from shapely.ops import unary_union
+    G = outline().difference(unary_union([shapely.transform(shape(places.place(n)[0]), lambda a: np.c_[utm(a[:, 0], a[:, 1])]).buffer(5) for n in places.names() if n not in LOST])); return [np.array(p.exterior.coords) for p in getattr(G, 'geoms', [G]) if p.area > 2e4]
 
 
 def shade(H, dx, up):
@@ -65,7 +71,7 @@ def over(out):
     TT, dec = towns(); U = outline(); X0, Y0, X1, Y1 = [int(round(v / 1000)) * 1000 for v in (U.bounds[0] - 32000, U.bounds[1] - 18000, U.bounds[2] + 32000, U.bounds[3] + 18000)]; room = U.buffer(1500); shapely.prepare(room); near = lambda a: len(a) > 1 and room.intersects(shapely.LineString(a))
     H = hills40(X0, Y0, X1, Y1); W = json.loads((ROOT / 'docs/water.json').read_text()); L = [dec(r) for r in W.get('lakes', []) + W.get('areas', [])]; L = [thin(a, 6) for a in L if near(a)]; R = [thin(dec(r, 1), 8) for r in W.get('rivers', [])]; R = [a for a in R if near(a)]
     own, P, D = roads(); big = [(i, thin(p, 5)) for i, p in zip(own, P) if D['cls'][i] == 2]; mid = [(i, thin(p, 5)) for i, p in zip(own, P) if D['cls'][i] == 1]; o = {}
-    for k, v in dict(lakes=L, rivers=R, big=[p for _, p in big], mid=[p for _, p in mid], out=[np.array(U.exterior.coords)], town=[thin(r, 8) for t in TT if t['d3'] for p in t['p'] for r in p]).items(): o[k + '_n'], o[k] = chain(v, X0, Y0, 1)
+    for k, v in dict(lakes=L, rivers=R, big=[p for _, p in big], mid=[p for _, p in mid], out=[np.array(U.exterior.coords)], gap=[thin(p, 5) for p in not_computed()], town=[thin(r, 8) for t in TT if t['d3'] for p in t['p'] for r in p]).items(): o[k + '_n'], o[k] = chain(v, X0, Y0, 1)
     own_t = [k for k, t in enumerate([t for t in TT if t['d3']]) for p in t['p'] for r in p]
     print('over', pack.write(out / 'over.bin', about=dict(x0=X0, y0=Y0, x1=X1, y1=Y1, hill=40, blocks=BLOCKS, side=S, towns=[dict(n=t['n'], x=round(t['at'][0]), y=round(t['at'][1])) for t in TT if t['d3']], town_of=own_t), hills=pack.picture(H, 62), **o))
     N_ = {}; 
