@@ -5,7 +5,7 @@ p_<k>.bin: x0, y0, side, minute of every frame; depth [y, x, frame] pack.code by
 import json, os, sys, time
 from pathlib import Path
 import numpy as np
-from scipy.ndimage import binary_dilation, distance_transform_edt, maximum_filter
+from scipy.ndimage import binary_dilation, distance_transform_edt
 from flood import core, places, water
 from flood.pieces import terrain as T
 from flood.pieces.steps import _kept
@@ -83,7 +83,7 @@ def one(tray, z, x0, y0, say=print, frames=None):
     inside = np.s_[int(max(y0 - Y0, 0)) // 2:int(y0 - Y0 + SHOW) // 2, int(max(x0 - X0, 0)) // 2:int(x0 - X0 + SHOW) // 2]; hx, hy = X0 + inside[1].start * 2, Y0 + inside[0].start * 2
     R, Pt = (v[_kept(tray)] for v in tray['road_points']); m = (Pt[:, 0] > hx + 6) & (Pt[:, 0] < X0 + min(inside[1].stop, w_) * 2 - 6) & (Pt[:, 1] > hy + 6) & (Pt[:, 1] < Y0 + min(inside[0].stop, h_) * 2 - 6); keep = np.isin(R, np.unique(R[m])); R, Pt = R[keep], Pt[keep]; e = tray['street_m'][((Pt[:, 1] - by) // 2).astype(int), ((Pt[:, 0] - bx) // 2).astype(int)].astype(float); cut = np.flatnonzero(np.r_[True, np.diff(R) != 0, True])
     for u, v in zip(cut, cut[1:]): e[u:v] = T.deck(np.nan_to_num(e[u:v], nan=9999.))
-    m = (Pt[:, 0] > X0) & (Pt[:, 0] < X0 + w_ * 2 - 2) & (Pt[:, 1] > Y0) & (Pt[:, 1] < Y0 + h_ * 2 - 2) & (e < 9000); m &= (Pt[:, 0] > hx) & (Pt[:, 1] > hy) & (Pt[:, 0] < hx + SHOW) & (Pt[:, 1] < hy + SHOW); R, Pt, e = R[m], Pt[m], e[m]; py, px = ((Pt[:, 1] - Y0) // 2).astype(int), ((Pt[:, 0] - X0) // 2).astype(int); dug = street[py, px] < e - .3
+    m = (Pt[:, 0] > X0) & (Pt[:, 0] < X0 + w_ * 2 - 2) & (Pt[:, 1] > Y0) & (Pt[:, 1] < Y0 + h_ * 2 - 2) & (e < 9000); m &= (Pt[:, 0] > hx) & (Pt[:, 1] > hy) & (Pt[:, 0] < hx + SHOW) & (Pt[:, 1] < hy + SHOW); R, Pt, e = R[m], Pt[m], e[m]; py, px = ((Pt[:, 1] - Y0) // 2).astype(int), ((Pt[:, 0] - X0) // 2).astype(int)
     # the hours worth showing: from two hours before a road here gets 15 cm to two hours after the last; of a longer flood the 16 with the most closed road
     wet = np.array([(up(dep[h] + np.nan_to_num(low))[py, px] - e).max(initial=0) for h in range(H)]); on = np.flatnonzero(wet >= .15); on = on if len(on) else np.array([wet.argmax()]); h0, h1 = max(on[0] - 2, 1), min(on[-1] + 2, H - 1); shut = np.array([((up(dep[h] + np.nan_to_num(low))[py, px] - e) >= .3).sum() for h in range(H)]); h0 = h0 if h1 - h0 < 16 else max(range(h0, h1 - 14), key=lambda u: shut[u:u + 16].sum()); h1 = min(h1, h0 + 15); calm = 6 if h0 > 1 else 0; h0 -= calm > 0      # one hour more at the start, not shown: the town's 20 m water settles on the 2 m ground
     lv = up(np.where(dep[h0 - 1] > .02, dep[h0 - 1] + low, -999)); V = np.where(ok & (lv - np.nan_to_num(G, nan=9e9) > .03), lv - G, 0).astype('f4'); fr, tm, frc, steps = [V.copy()], [(h0 - 1) * 60], [], 0; mm = 3.6e6 / 4
@@ -92,14 +92,22 @@ def one(tray, z, x0, y0, say=print, frames=None):
         rain = up(w[h - 1]); fall = np.where(ok, rain, 0).astype('f4'); lost = ~ok & land; np.add.at(fall, (iy[lost], ix[lost]), np.where(rain[lost] > 0, rain[lost], 0))
         for k in range(60 // STEP):
             f = (k + .5) * STEP / 60 - .5; o_ = min(max(h + (1 if f > 0 else -1), 0), H - 1); Q = q[h] * (1 - abs(f)) + q[o_] * abs(f); o = water.run_fine(Zf, 2, [fall + up(Q) * put * mm], STEP / 60, rough=rough, sink=sink, start=V, fast=3., cfl=.5); V = o['left'].astype('f4'); steps += o['steps']; fr.append(V.copy()); tm.append((h - 1) * 60 + (k + 1) * STEP)
-    fr, tm = fr[calm:], tm[calm:]; A = np.stack(fr); L = np.where(A > .015, A + np.nan_to_num(G), -999); dry = np.nan_to_num(street, nan=9999.); wetr = np.stack([maximum_filter(np.where(A[k] > .015, np.maximum(L[k] - dry, 0), 0), 3)[py, px] for k in range(len(A))]); C = np.where(dug, np.maximum(L[:, py, px] - e, 0), wetr); C = np.round(C * 100).astype(int)
+    fr, tm = fr[calm:], tm[calm:]; A = np.stack(fr); L = np.where(A > .015, A + np.nan_to_num(G), -999); C = np.zeros((len(A), len(R)))
+    for dy in (-1, 0, 1):      # water on the road: at the point or beside it, never deeper than the water there nor than its level stands above the road, so that a brook under a bridge does not count
+        for dx in (-1, 0, 1): j, i = np.clip(py + dy, 0, h_ - 1), np.clip(px + dx, 0, w_ - 1); C = np.maximum(C, np.minimum(np.where(A[:, j, i] > .015, A[:, j, i], 0), L[:, j, i] - e))
+    C = np.round(C * 100).astype(int)
     SP = st.spans(R, Pt, C); PC = st.pieces(SP); D_ = pack.code(A[(slice(None), *inside)] * 100, 3); gr = np.where(np.isfinite(G), G, 655); say('window', hx, hy, 'hours', h0 - 1, h1 - 1, 'in', round(float(q[h0:h1 + 1].sum((1, 2)).max()), 1), 'm3/s', steps, 'steps', round(time.time() - t0), 's, closed', [int(sum(2 * (p[3] - p[2] + 1) for p in PC if p[1] == k and p[4] == 2)) for k in range(0, len(A), 6)], flush=True)
-    return dict(x0=int(hx), y0=int(hy), depth=D_, ground=np.round(gr[inside] * 100).astype('u2'), minute=np.array(tm, 'i4'), spans=SP, pieces=PC, deep=C)
+    return dict(x0=int(hx), y0=int(hy), depth=D_, ground=np.round(gr[inside] * 100).astype('u2'), minute=np.array(tm, 'i4'), spans=SP, pieces=PC, deep=C, road=R, xy=Pt)
 
 
 def save(o, path, corner):
     _, _, R = base.roads(); S = o['spans']; who = {str(r): [R['name'][r], (R['town'][r] or '').title(), int(R['cars'][r]), int(R['cls'][r])] for r in {s[0] for s in S}}; n, xy = base.chain([s[1] for s in S], *corner); ids = np.array([s[0] for s in S], 'i4')
     return pack.write(path, about=dict(x0=o['x0'], y0=o['y0'], res=2, net=o['ground'].shape, frames=len(o['minute']), roads=who), minute=o['minute'], depth=pack.steps(np.moveaxis(o['depth'], 0, 2), 2), ground=pack.steps(o['ground'], 1), span_road=ids, span_n=n, span_xy=xy, piece=o['pieces'].astype('i2'), span_cm=pack.steps(np.array([s[2].max(1) for s in S], 'u2').reshape(len(S), -1), 1) if S else np.zeros((0, 0), 'u2'))
+
+
+def by_hour(o):
+    """The same road points hour by hour, for storm.py: the deepest of the frames in each hour the window covers. The number of an hour is that of the hours file (0 is the quiet hour)."""
+    h = (o['minute'] - 1) // 60 + 1; H = np.unique(h[1:]); return dict(road=o['road'], xy=o['xy'], hour=H, cm=np.stack([o['deep'][h == k].max(0) for k in H]).astype('u2'))
 
 
 def main(storm_bin, hours, out, part='0/1', most='60'):
@@ -111,7 +119,7 @@ def main(storm_bin, hours, out, part='0/1', most='60'):
         if not f.exists(): print('no hours for', name); continue
         t = time.time(); tray = before_water(name, s, None); z = {k: v for k, v in np.load(f).items()}; print(name, len(by[name]), 'windows, ground ready after', round(time.time() - t), 's', flush=True)
         for k in by[name]:
-            try: print('p', k, save(one(tray, z, *W[k]), out / f'p_{k}.bin', B['about']['corner']), flush=True)
+            try: o = one(tray, z, *W[k]); np.savez_compressed(out / f'q_{name}_{k}.npz', **by_hour(o)); print('p', k, save(o, out / f'p_{k}.bin', B['about']['corner']), flush=True)
             except Exception as e: import traceback; traceback.print_exc(); print('LOST window', k, repr(e)[:200], flush=True)
 
 

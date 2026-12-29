@@ -11,7 +11,7 @@ jobs:
   storm:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    outputs: {parts: "${{ steps.a.outputs.parts }}", n: "${{ steps.a.outputs.n }}", storm: "${{ steps.a.outputs.storm }}", most: "${{ steps.a.outputs.most }}", run: "${{ steps.a.outputs.run }}", list: "${{ steps.a.outputs.list }}"}
+    outputs: {parts: "${{ steps.a.outputs.parts }}", n: "${{ steps.a.outputs.n }}", storm: "${{ steps.a.outputs.storm }}", most: "${{ steps.a.outputs.most }}", run: "${{ steps.a.outputs.run }}", list: "${{ steps.a.outputs.list }}", more: "${{ steps.a.outputs.more }}"}
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: "flood\ndocs/network\ndocs/proto/depth\n", fetch-depth: 1}
@@ -51,19 +51,24 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "pack-streets-${{ matrix.i }}", path: out, if-no-files-found: ignore}
-  join:
+  join:      # the storm file once more, now with the closed pieces of the street views, and everything into the repo
     needs: [storm, streets]
     if: always() && needs.storm.result == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with: {ref: claude/mfw-rebuild-m4iag0, sparse-checkout: flood/site, fetch-depth: 1}
+        with: {ref: claude/mfw-rebuild-m4iag0, sparse-checkout: "flood\ndocs/network\ndocs/proto/depth\n", fetch-depth: 1}
+      - run: pip install -q numpy scipy numba shapely pyproj rasterio affine pyyaml pillow
       - uses: actions/download-artifact@v4
         with: {name: pack-storm, path: pack}
       - uses: actions/download-artifact@v4
         with: {pattern: pack-streets-*, path: streets, merge-multiple: true}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "${{ needs.storm.outputs.list }} *", path: hours, merge-multiple: true, run-id: "${{ needs.storm.outputs.run }}", github-token: "${{ github.token }}"}
       - run: |
-          rm -rf "flood/site/page/data/s_$S"; mkdir -p flood/site/page/data flood/site/deep; cp -r pack/out/* flood/site/page/data/; cp -r streets/* flood/site/page/data/ 2>/dev/null || true; cp pack/deep/* flood/site/deep/; du -sh flood/site/page/data/*
+          R=flood/site/rank/${S}_reports.json; [ -f $R ] || R=
+          mkdir -p streets/s_$S; python -m flood.site.storm hours $S out flood/site/rank/$S.json $R windows=streets/s_$S $MORE
+          rm -rf "flood/site/page/data/s_$S"; mkdir -p flood/site/page/data flood/site/deep; cp -r out/* flood/site/page/data/; cp streets/s_$S/p_*.bin streets/s_$S/spots.json flood/site/page/data/s_$S/ 2>/dev/null || true; cp pack/deep/* flood/site/deep/; du -sh flood/site/page/data/*
           git config user.name mfw-bot && git config user.email mfw-bot@users.noreply.github.com
           git add -A flood/site && git commit -qm "Website files of a storm" && for k in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep 6; done; exit 1
-        env: {S: "${{ needs.storm.outputs.storm }}"}
+        env: {S: "${{ needs.storm.outputs.storm }}", MORE: "${{ needs.storm.outputs.more }}"}
