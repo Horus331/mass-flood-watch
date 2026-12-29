@@ -306,7 +306,7 @@ function stands(L, R) { const b = L.fine ? L.nh - 1 : S.storm.last + 1, n = L.fi
 /* from when to when; the weekday as soon as another day comes in */
 function spanText(L, hs, R) {
   const st = S.storm, a = Math.min(...hs), b = Math.max(...hs), from = L.fine ? L.timeOf(Math.max(a - 1, 0)) : a - 1, to = L.fine ? L.timeOf(b) : b, T0 = st.time(from), T1 = st.time(to), days = DAY.format(T0) !== DAY.format(T1), z = (d, w) => (w ? WEEK.format(d) + ' ' : '') + (L.fine ? MINUTE : HOUR).format(d), early = a <= (L.fine ? 0 : st.first + 1) ? 'before ' : '', head = early + z(T0, to - from > 24);
-  if (b < (L.fine ? L.nh - 1 : st.last + 1)) return `${head} to ${z(T1, days)}`; return R && stands(L, R) ? `${early}${z(T0, true)} on, then stands` : `${early}${z(T0, true)} to the end`;
+  if (b < (L.fine ? L.nh - 1 : st.last + 1)) return `${head} to ${z(T1, days)}`; return early ? `since before ${z(T0, true)}` : R && stands(L, R) ? `${z(T0, true)} on, then stands` : `${z(T0, true)} to the end`;
 }
 function townHere() { let best; for (const t of OVER.about.towns) { const d = Math.hypot(t.x - V.x, t.y - V.y); if (OVER.inTown(t.n, V.x, V.y)) return t.n; if (!best || d < best[0]) best = [d, t.n]; } return best[0] < 9000 ? best[1] : 'Outside District 3'; }
 function panel() {
