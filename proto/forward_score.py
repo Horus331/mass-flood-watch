@@ -82,6 +82,20 @@ class Pts(list):
     def hit(self, x, y, r=MATCH_M): return any(math.hypot(x - a, y - b) <= r for a, b in self)
 
 
+def classes():
+    """Road class per segment (features_sep2023.csv road_class): highway / arterial / local / collector."""
+    return {int(r['segment']): r['road_class'] for r in csv.DictReader(open(FEAT))}
+
+
+def name_class(road):
+    """SRC_CHANCE1: the class a MassDOT RoadwayName gives: I- = highway; RT / US / MA / SR / Route = arterial (other numbered routes); else None."""
+    import re
+    t = (road or '').upper().strip()
+    if re.match(r'^(I|INTERSTATE)[\s\-]*\d', t): return 'highway'
+    if re.match(r'^(RT|RTE|ROUTE|US|MA|SR)[\s\-]*\d', t): return 'arterial'
+    return None
+
+
 def roster():
     return [int(r['segment']) for r in csv.DictReader(open(ROSTER))] if os.path.exists(ROSTER) else None
 
@@ -155,14 +169,15 @@ def round_xy(X, Y, decimals):
     return ll2xy().transform(np.round(lo, decimals), np.round(la, decimals))
 
 
-def chance(net, keep, sets, n=20000, seed=1, decimals=None):
-    """Share of points spread evenly along the roster roads' length whose 30 m set meets each list; with `decimals`, after rounding the
-    points' lon/lat as a source with that many decimals would (LSR_ROUND1)."""
+def chance(net, keep, sets, n=20000, seed=1, decimals=None, cls=None, C=None, r_m=MATCH_M):
+    """Share of points spread evenly along the length of the roads in `keep` whose r_m set meets each list; with `decimals`, after rounding the
+    points' lon/lat as a source with that many decimals would (LSR_ROUND1); with `cls`, only listed roads of that class count (SRC_CHANCE1)."""
     X, Y = round_xy(*road_points(net, keep, n, seed), decimals)
     hit = {k: 0 for k in sets}
     for x, y in zip(X, Y):
-        nb = net.near(x, y)
-        for k, S in sets.items(): hit[k] += S.hit(x, y) if isinstance(S, Pts) else bool(nb & S)
+        nb = net.near(x, y, r_m)
+        if cls: nb = {i for i in nb if C.get(i) == cls}
+        for k, S in sets.items(): hit[k] += S.hit(x, y, r_m) if isinstance(S, Pts) else bool(nb & S)
     return {k: round(v / n, 4) for k, v in hit.items()}
 
 
@@ -173,7 +188,31 @@ def score(net, reports, lists, roster_ids, chance_n=20000, include_town=False, m
         if r.get('source') != 'crowd' and str(r.get('src_decimals', '')).strip() == '': raise ValueError(f"report {r.get('id')} has no src_decimals (old reports file?)")
     hi = [r for r in reports if r.get('source') == 'crowd' or int(r['src_decimals']) >= min_dec]
     lo = [r for r in reports if r.get('source') != 'crowd' and int(r['src_decimals']) < min_dec]
-    out = _score(net, hi, lists, roster_ids, chance_n, include_town)
+    out = _score(net, hi, lists, roster_ids, 0, include_town)
+    out['note'] = 'counts only across sources; rates are per source (SRC_CHANCE1), never one mixed rate'
+    # SRC_CHANCE1 (29 Dec; 24 Dec Op note 91 / 28 Dec Op note 54): one line per source, each with a chance rate drawn on its own yardstick
+    C = classes(); out['by_source'] = {}
+    for src in sorted({r['source'] for r in hi if r.get('source') != 'crowd'}):
+        Rs = [r for r in hi if r['source'] == src]
+        if src == 'massdot':
+            o = _score(net, Rs, lists, roster_ids, 0, include_town)
+            for cl in ('highway', 'arterial', None):
+                Rc = [r for r in Rs if name_class(r.get('road')) == cl]
+                if not Rc: continue
+                keep = {i for i in roster_ids if C.get(i) == cl} if cl else set(roster_ids)
+                oc = _score(net, Rc, lists, roster_ids, 0, include_town, cls=cl, C=C)
+                if chance_n:
+                    for k, v in chance(net, keep, {k: (v_ if isinstance(v_, Pts) else set(v_)) for k, v_ in lists.items()}, chance_n, cls=cl, C=C).items():
+                        oc['lists'][k]['chance'] = v
+                for k, v_ in lists.items():
+                    oc['lists'][k]['list_holds_class'] = (not cl) or isinstance(v_, Pts) or any(C.get(i) == cl for i in v_)
+                o.setdefault('by_class', {})[cl or 'unnamed / local'] = oc
+            out['by_source'][src] = o
+        else:
+            o = _score(net, Rs, lists, roster_ids, chance_n, include_town)
+            if src == 'stormevents':
+                o['sens_150m'] = _score(net, Rs, lists, roster_ids, chance_n, include_town, r_m=PLACE_M)
+            out['by_source'][src] = o
     out['coarse'] = {}
     for d in sorted({int(r['src_decimals']) for r in lo}):
         R_ = [r for r in lo if int(r['src_decimals']) == d]; o = _score(net, R_, lists, roster_ids, 0, include_town)
@@ -183,20 +222,24 @@ def score(net, reports, lists, roster_ids, chance_n=20000, include_town=False, m
     return out
 
 
-def _score(net, reports, lists, roster_ids, chance_n=20000, include_town=False):
+def _score(net, reports, lists, roster_ids, chance_n=20000, include_town=False, cls=None, C=None, r_m=MATCH_M):
+    """cls: SRC_CHANCE1 class reading (a report on a road of that class is a hit only if a LISTED road of that class is within r_m);
+    the plain reading is kept beside it as report_hits_plain / place_hits_plain. r_m: match distance (150 m sensitivity for Storm Events)."""
     tr = ll2xy(); R = set(roster_ids); loc = []; town_only = []
     for r in reports:
         if r.get('source') == 'crowd': continue
         if r.get('cq') == 'town' and not include_town: town_only.append(r['id']); continue      # placed only at a town point, no road: not a located report
-        x, y = tr.transform(float(r['lon']), float(r['lat'])); nb = net.near(x, y) & R
+        x, y = tr.transform(float(r['lon']), float(r['lat'])); nb = net.near(x, y, r_m) & R
         loc.append(dict(r, x=x, y=y, near=sorted(nb), on_roster=bool(nb)))
     P = places([(q['x'], q['y']) for q in loc]); sets = {k: (v if isinstance(v, Pts) else set(v)) for k, v in lists.items()}
-    out = dict(reports=len(loc), places=len(P), off_roster=sum(not q['on_roster'] for q in loc), town_only=town_only, lists={})
+    out = dict(reports=len(loc), places=len(P), off_roster=sum(not q['on_roster'] for q in loc), town_only=town_only, match_m=r_m, lists={})
     for k, S in sets.items():
-        hr = [S.hit(q['x'], q['y']) if isinstance(S, Pts) else bool(set(q['near']) & S) for q in loc]
+        hp = [S.hit(q['x'], q['y'], r_m) if isinstance(S, Pts) else bool(set(q['near']) & S) for q in loc]
+        hr = hp if (cls is None or isinstance(S, Pts)) else [bool({i for i in q['near'] if C.get(i) == cls} & S) for q in loc]
         out['lists'][k] = dict(n=len(S), report_hits=sum(hr), place_hits=sum(any(hr[i] for i in c) for c in P))
+        if cls: out['lists'][k].update(report_hits_plain=sum(hp), place_hits_plain=sum(any(hp[i] for i in c) for c in P))
     if chance_n:
-        for k, v in chance(net, R, sets, chance_n).items(): out['lists'][k]['chance'] = v
+        for k, v in chance(net, R, sets, chance_n, r_m=r_m).items(): out['lists'][k]['chance'] = v
     out['counts_only'] = len(P) < 5
     out['rule8_matched_random'] = 0.066
     return out
@@ -228,7 +271,7 @@ def collect(labels_csv, t0, t1):
         t = dt.datetime.fromisoformat(r['time_local']).replace(tzinfo=ZoneInfo('America/New_York')).astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
         if not (t0 <= t <= t1): continue
         out.append(dict(source=SRC.get(r['source'], r['source'].lower()), id=r['id'], t=t, lon=r['lon'], lat=r['lat'], cq=r.get('coord_quality', ''),
-                        town=r.get('town', ''), quality=r.get('quality', '')))
+                        town=r.get('town', ''), quality=r.get('quality', ''), road=r.get('road', '')))
     return out
 
 
@@ -271,11 +314,11 @@ def collect_src(raw_lsr, labels, t0, t1, raw_se=()):
             if not (t0 <= t <= t1) or not SA.town_of(lon, lat): continue
             ev.add(x.get('EVENT_ID'))
             out.append(dict(source='stormevents', id=f"SE-{x['EVENT_ID']}", t=t, lon=lon, lat=lat, cq='source',
-                            src_decimals=min(_dec(x['BEGIN_LAT']), _dec(x['BEGIN_LON'])), moved_m=0, town=SA.town_of(lon, lat)))
+                            src_decimals=max(_dec(x['BEGIN_LAT']), _dec(x['BEGIN_LON'])), moved_m=0, town=SA.town_of(lon, lat)))
     for p in labels:
         if not p or not os.path.exists(p): continue
         for r in collect(p, t0, t1):
-            if r['source'] in ('massdot', 'crowd'): out.append(dict(r, cq='source' if r['source'] == 'massdot' else r['cq'], src_decimals=_dec(r['lon']), moved_m=0))
+            if r['source'] in ('massdot', 'crowd'): out.append(dict(r, cq='source' if r['source'] == 'massdot' else r['cq'], src_decimals=max(_dec(r['lon']), _dec(r['lat'])), moved_m=0))
     return out
 
 
@@ -283,7 +326,7 @@ def cmd_collect(a):
     if a.raw_lsr or a.raw_se:
         R = collect_src(a.raw_lsr.split(',') if a.raw_lsr else [], a.labels.split(',') if a.labels else [], a.t0, a.t1, a.raw_se.split(',') if a.raw_se else [])
         with open(a.out, 'w', newline='') as f:
-            w = csv.DictWriter(f, fieldnames=['source', 'id', 't', 'lon', 'lat', 'cq', 'town', 'quality', 'src_decimals', 'moved_m'], extrasaction='ignore')
+            w = csv.DictWriter(f, fieldnames=['source', 'id', 't', 'lon', 'lat', 'cq', 'town', 'quality', 'src_decimals', 'moved_m', 'road'], extrasaction='ignore')
             w.writeheader(); w.writerows(R)
         print(len(R), 'rows ->', a.out); return
     R = collect(a.labels, a.t0, a.t1)
@@ -378,6 +421,28 @@ def selftest():
     S5 = score(net, five, {'c': lists['c']}, ro, chance_n=0); assert S5['reports'] == 0 and S5['counts_only'] and S5['coarse']['2']['reports'] == 5, S5
     try: score(net, [dict(source='lsr', id='old', t='x', lon=lo, lat=la)], {'c': lists['c']}, ro, chance_n=0); raise AssertionError('no src_decimals must fail')
     except ValueError: pass
+    # SRC_CHANCE1: chance on highway / arterial roads in the plain reading (autopilot: c 0.035 / d 0.075 highway, c 0.147 / d 0.048 numbered)
+    Cl = classes(); Sd = set(lists['d']); got = {}
+    for cl in ('highway', 'arterial'):
+        keep = {i for i in R if Cl.get(i) == cl}; got[cl] = chance(net, keep, {'c': Sc, 'd': Sd}, 20000)
+    cls_hw = chance(net, {i for i in R if Cl.get(i) == 'highway'}, {'c': Sc, 'd': Sd}, 20000, cls='highway', C=Cl)
+    print('chance on highway', got['highway'], 'arterial', got['arterial'], 'highway, class reading', cls_hw)
+    assert abs(got['highway']['c'] - 0.035) <= 0.01 and abs(got['highway']['d'] - 0.075) <= 0.01, got
+    assert abs(got['arterial']['c'] - 0.147) <= 0.01 and abs(got['arterial']['d'] - 0.048) <= 0.01, got
+    assert name_class('I-290 EB') == 'highway' and name_class('RT 9 WB') == 'arterial' and name_class('Main St') is None
+    # a report on an interstate where it passes under a LISTED local road: hit in the plain reading, miss in the class reading
+    hw = [i for i in range(len(net.seg)) if Cl.get(int(net.seg[i])) == 'highway' and int(net.seg[i]) in R]; found = None
+    for i in hw:
+        x, y = (net.ax[i] + net.bx[i]) / 2, (net.ay[i] + net.by[i]) / 2; nb = net.near(x, y)
+        loc_l = {j for j in nb if Cl.get(j) not in ('highway',) and j in Sc}
+        if loc_l and not ({j for j in nb if Cl.get(j) == 'highway'} & Sc): found = (x, y); break
+    assert found, 'no interstate point under a listed local road'
+    lo3, la3 = inv.transform(*found)
+    o = score(net, [dict(source='massdot', id='hw1', t='x', lon=round(lo3, 6), lat=round(la3, 6), cq='source', src_decimals=6, road='I-290 EB')], {'c': lists['c']}, ro, chance_n=0)
+    q = o['by_source']['massdot']['by_class']['highway']['lists']['c']; assert q['report_hits_plain'] == 1 and q['report_hits'] == 0, q
+    print('interstate under a listed local road: plain hit, class miss')
+    for k, v in STORMS['28']['lists'].items():
+        p = os.path.join(ROOT, v[0] if isinstance(v, tuple) else v); print('frozen', k, hashlib.sha256(open(p, 'rb').read()).hexdigest()[:12])
     print('forward_score selftest ok')
 
 

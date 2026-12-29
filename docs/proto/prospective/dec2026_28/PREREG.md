@@ -707,3 +707,27 @@ reports file without src_decimals is refused, not defaulted.
 - WIN28_GAP1: the archive window starts 28 Dec 11Z but rule 2 starts at the 06Z issue cycle, so LSR and SeeClickFix for 06Z-11Z are run as a
   supplementary pass (labels_window, own output file, unread) after the storm and again just before read 1; MassDOT is covered by its 6 h pad and
   is de-duplicated by EventId.
+
+Operations note 54 (29 Dec 02:52Z):
+SRC_CHANCE1 (29 Dec 02:52Z), before any report of this storm is read; adds to LSR_ROUND1. One chance rate drawn along all roster roads is the wrong
+yardstick for MassDOT log points (mostly interstates) and for Storm Events. Rules from now on: (a) one line per source, never one mixed rate;
+the combined line gives counts only. (b) MassDOT: chance is drawn on the road class its RoadwayName gives (I- = highway; RT / US / MA / SR =
+arterial, the other numbered routes; anything else, all roster roads). Selftest on the frozen 28 Dec lists: highway c 0.035, d 0.075;
+arterial c 0.149, d 0.047 (all roster roads c 0.083, d 0.075). (c) A report on a highway or arterial road is a hit only if a LISTED road of
+that class is within 30 m (on highways this gives c 0.008, d 0.000 by chance, since lists c and d hold 2 and 0 of the 473 highway roads); the
+plain 30 m reading is printed beside it. Selftest: a made-up interstate report under a listed local road is a plain hit and a class miss.
+(d) Each line says whether the list holds that road class at all. (e) Storm Events: decimals are the larger of lat and lon (NCEI drops
+trailing zeros; on the 2014-2026 catalogue 30 of 182 points have one side short); raw LSR keeps the smaller; MassDOT the larger. (f) Storm
+Events points are often off the named road (autopilot, 125 catalogue events naming a road we hold: median 33 m, 46 % within 30 m, 73 % within
+150 m), so beside the 30 m primary line a 150 m reading with its own chance rate is printed. (g) How much a storm can say: precise Storm
+Events reached 5 places on only 5 of 53 storm days in 12 years and never above 2 on a November-March day, and the MassDOT log held 1 flood
+event statewide in 173 (autopilot). So 5 places only allows a rate to be printed; it is not evidence of skill. Skill is judged on counts
+pooled over the fresh storms (about 20 places for 80 % power against a 6.6 % chance if the true rate were 26.8 %; about 28 against 8.8 %).
+- Disclosure: reading the last live-feed commit, the autopilot saw the header of two SeeClickFix rows from this storm's window (one Worcester
+  with its point, one Fitchburg cut off). Crowd tier, descriptive only; no list or rule was chosen from them.
+- Storm state (autopilot, 73-town mask, its own decoder): Pass2 hours ending 07Z-01Z 55.5 mm mean, highest cell 86 (Southborough 74, Ashland
+  72, Sherborn 72, Framingham 71; Sturbridge 37). HRRR 00Z about 10 mm more, 01Z about 7, so about 65-69 mm in all; HRRR 01Z last passes 2 mm in
+  the hour ending 09Z, which would close rule 2 near 29 Dec 21Z. The end is fixed from measured radar, not the forecast. Rivers 02:39Z feed:
+  Fitchburg 6.07 ft (minor 6.5), Maynard 4.75 (minor 5.0), Northbridge 7.76 (minor 9.0), Webster 7.68 (minor 8.5); none at minor flood.
+- Public 18Z map, 140 likely / 12 possible against 104 / 15 at 12Z: the boxes moved east and south (16 roads in both lists); it is not read
+  as a worse storm. The page names the towns it does not compute and greys out the part of the District not modelled (viewer code).

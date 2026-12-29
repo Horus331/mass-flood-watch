@@ -1000,3 +1000,19 @@ reports whose source point has 4 or more decimals (MassDOT events-log points; St
 3-decimal reports get their own line per decimals, descriptive, with a chance rate computed after the same rounding (about 3 % for c at 2
 decimals, against 8.3 % unrounded); (c) no rate from LSR alone is quoted; LABEL_PLACE1 text-placed reports stay descriptive as written. A
 reports file without src_decimals is refused, not defaulted.
+
+Operations note 91 (29 Dec 02:52Z):
+SRC_CHANCE1 (29 Dec 02:52Z), before any report of this storm is read; adds to LSR_ROUND1. One chance rate drawn along all roster roads is the wrong
+yardstick for MassDOT log points (mostly interstates) and for Storm Events. Rules from now on: (a) one line per source, never one mixed rate;
+the combined line gives counts only. (b) MassDOT: chance is drawn on the road class its RoadwayName gives (I- = highway; RT / US / MA / SR =
+arterial, the other numbered routes; anything else, all roster roads). Selftest on the frozen 28 Dec lists: highway c 0.035, d 0.075;
+arterial c 0.149, d 0.047 (all roster roads c 0.083, d 0.075). (c) A report on a highway or arterial road is a hit only if a LISTED road of
+that class is within 30 m (on highways this gives c 0.008, d 0.000 by chance, since lists c and d hold 2 and 0 of the 473 highway roads); the
+plain 30 m reading is printed beside it. Selftest: a made-up interstate report under a listed local road is a plain hit and a class miss.
+(d) Each line says whether the list holds that road class at all. (e) Storm Events: decimals are the larger of lat and lon (NCEI drops
+trailing zeros; on the 2014-2026 catalogue 30 of 182 points have one side short); raw LSR keeps the smaller; MassDOT the larger. (f) Storm
+Events points are often off the named road (autopilot, 125 catalogue events naming a road we hold: median 33 m, 46 % within 30 m, 73 % within
+150 m), so beside the 30 m primary line a 150 m reading with its own chance rate is printed. (g) How much a storm can say: precise Storm
+Events reached 5 places on only 5 of 53 storm days in 12 years and never above 2 on a November-March day, and the MassDOT log held 1 flood
+event statewide in 173 (autopilot). So 5 places only allows a rate to be printed; it is not evidence of skill. Skill is judged on counts
+pooled over the fresh storms (about 20 places for 80 % power against a 6.6 % chance if the true rate were 26.8 %; about 28 against 8.8 %).
