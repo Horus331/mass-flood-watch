@@ -727,3 +727,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 00:57Z 29 Dec: 24 Dec supplementary pass re-run, raw LSR side file committed unread.
 - 01:51Z 29 Dec: 02:00Z hand-off logged. LSR_ROUND1 fixed (op notes 90 / 53). WIN28_GAP1 queued for after the storm. Rain heads for about 64-69 mm (autopilot); Fitchburg near minor stage.
 - 02:52Z 29 Dec: 03:00Z hand-off logged. SRC_CHANCE1 fixed (op notes 91 / 54); SeeClickFix header disclosure written. WIN28_GAP1 and D10_28 wait for measured radar.
+- 03:51Z 29 Dec: 04:00Z hand-off logged. STORM_TAIL2 built on a local branch (not live, mid-storm). ISSUE_WIRE1 replays queued; BACKLOG line on DRY_CYCLE1 wiring corrected. Partial-headline label item added.
