@@ -290,10 +290,12 @@ def storm_tail_clause(out, prev):
         # 00Z 87 / 38), and a cycle hands on the flood run named by the previous clause whenever the previous cycle had no likely road.
         forced00 = out.get('state') == 'run' and (out.get('gate') or {}).get('forced') and not out.get('likely_closed')
         if not prev or not (out.get('state') == 'quiet' or forced00): return '', None
+        handed = False
         if prev.get('storm_tail') and not prev.get('likely_closed'):
             # a quiet cycle that already carried the clause hands on the flood run it named (same-cycle re-run or the next quiet cycle);
             # the 12 h limit below is then counted from that run, so 06Z run -> 12Z and 18Z show it, 26 Dec 00Z (18 h) does not
-            i = prev['storm_tail']; prev = dict(issued=i['prev_issued'], likely_closed=i['prev_likely'], possible=i['prev_possible'])
+            i = prev['storm_tail']; i_issued = prev['issued']; prev = dict(issued=i['prev_issued'], likely_closed=i['prev_likely'], possible=i['prev_possible'])
+            handed = pd.Timestamp(i_issued) != pd.Timestamp(out['issued'])      # STORM_TAIL3: a later cycle came in between, so the named run is not the last run
         pl, pp = int(prev.get('likely_closed') or 0), int(prev.get('possible') or 0)
         if not (pl or pp): return '', None
         t_prev, t_now = pd.Timestamp(prev['issued']), pd.Timestamp(out['issued'])
@@ -301,7 +303,7 @@ def storm_tail_clause(out, prev):
         loc = t_prev.tz_convert('America/New_York').strftime('%a %-I %p') if t_prev.tzinfo else t_prev.strftime('%a %H:%MZ')
         what = f"{pl} road segment{'s' if pl != 1 else ''} likely closed" + (f" and {pp} more possible" if pp else '') if pl else f"{pp} road segment{'s' if pp != 1 else ''} possibly closed"
         head = (f"Little new {'flooding ' if forced00 else ''}rain expected in District 3 in the next {out.get('horizon_h', 48)} h. Water from the storm may still be on roads: "
-                f"the last flood run (issued {loc}) had {what}")
+                f"the last {'run with likely closures' if handed and pl else 'run with possible closures' if handed else 'flood run'} (issued {loc}) had {what}")
         npos = int(out.get('possible') or 0) if forced00 else 0
         if npos: head += f"; this run has {npos} road segment{'s' if npos != 1 else ''} possibly closed"
         return head, dict(prev_issued=prev['issued'], prev_likely=pl, prev_possible=pp)
@@ -718,7 +720,7 @@ def selftest():
         assert coverage_for(dict(o2), dict(o2, town_coverage=tc3), towns=TT, root=R_)['left'] == tc3['left'], 'same-cycle re-publish'
     assert storm_tail_clause(q, dict(issued='2026-12-25T12:00Z', storm_tail=i))[0] == h, 'same-cycle re-run keeps it'
     q18 = dict(q, issued='2026-12-25T18:00Z'); p12 = dict(issued='2026-12-25T12:00Z', likely_closed=0, possible=0, storm_tail=i)
-    assert storm_tail_clause(q18, p12)[0] == h, '18Z still names the 06Z run (12 h)'
+    h18 = storm_tail_clause(q18, p12)[0]; assert h18 == h.replace('the last flood run', 'the last run with likely closures'), ('18Z still names the 06Z run (12 h), as the last run with likely closures', h18)
     assert storm_tail_clause(dict(q, issued='2026-12-26T00:00Z'), dict(issued='2026-12-25T18:00Z', likely_closed=0, possible=0, storm_tail=i))[0] == '', '18 h: gone'
     assert storm_tail_clause(dict(q, state='run'), p12)[0] == '', 'a new run cycle clears it'
     # STORM_TAIL2: a forced run (water mode) that closes nothing gets the clause; any other run does not

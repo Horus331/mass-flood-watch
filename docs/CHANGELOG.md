@@ -4,6 +4,11 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 
 ## 2026-12-29
 
+- 15:04Z STORM_TAIL3 (wording only): when the storm-water line is handed on through a later cycle that had no likely road, it now says "the
+  last run with likely closures (issued <time>)" instead of "the last flood run", since a later run came in between (12Z named the 00Z run
+  although the 06Z run came after it). The case without a cycle in between, and the quiet-cycle text, are unchanged; forecast selftest passes.
+  The live 12Z status headline was rewritten the same way (headline only; no count changed).
+
 - 10:31Z NWS_HOLD1 and STORM_TAIL2 live (display only; Mo's yes 10:30Z). (1) When the sentinel cannot read api.weather.gov, it keeps the last
   good read's warnings for up to 12 h, re-judged at the new time, and says "NWS alerts unreachable: warnings shown are from <time>" (or
   "warnings may be missing here, check weather.gov" when it has nothing to hold); a good read gives the same output as before. Limit: a warning
