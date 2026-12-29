@@ -990,3 +990,13 @@ primary count; the placed count is given too. The 'town' exclusion of Op notes 8
 - The 00Z-10Z supplementary pass (Op note 88) is run again saving its raw LSR rows to a side file, so its source points are kept; neither file
   is opened before read 1.
 - 24 Dec pass re-run at 00:57Z (Actions run 52420334049, success): proto/data/labels_arc20261224_gap0010_lsr_raw.csv now holds the raw LSR rows (its presence shows the LSR source answered); neither file opened.
+
+Operations note 90 (29 Dec 01:51Z):
+LSR_ROUND1 (29 Dec 01:51Z), before any report of this storm is read; adds to SNAP_SCORE1. A 2-decimal point (as every District LSR gives) can sit up
+to about 0.7 km from where the flood was, so a 30 m match cannot measure a list with it. Checked in the scorer's selftest: made-up floods placed
+ON the roads of the 28 Dec list c are all found at 4 decimals and only 7 % at 2 decimals; the autopilot's own simulation gave 8.0 % (c),
+10.9 % (d), about 68 % at 3 decimals. Rule from now on: (a) the located count, its rates and the 'under 5 places: counts only' rule use only
+reports whose source point has 4 or more decimals (MassDOT events-log points; Storm Events begin points where they carry 4); (b) 2- and
+3-decimal reports get their own line per decimals, descriptive, with a chance rate computed after the same rounding (about 3 % for c at 2
+decimals, against 8.3 % unrounded); (c) no rate from LSR alone is quoted; LABEL_PLACE1 text-placed reports stay descriptive as written. A
+reports file without src_decimals is refused, not defaulted.

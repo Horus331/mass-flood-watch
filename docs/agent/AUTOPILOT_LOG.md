@@ -725,3 +725,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 00:09Z 29 Dec: WIN24_GAP1 supplementary labels pass ran (Actions, success), file committed unread; source flags checked at read 1.
 - 00:51Z 29 Dec: 01:00Z hand-off logged. SNAP_SCORE1 fixed (source points; op notes 89 / 52). RANKDUMP24 passes. Supplementary 24 Dec pass re-run to keep raw LSR rows.
 - 00:57Z 29 Dec: 24 Dec supplementary pass re-run, raw LSR side file committed unread.
+- 01:51Z 29 Dec: 02:00Z hand-off logged. LSR_ROUND1 fixed (op notes 90 / 53). WIN28_GAP1 queued for after the storm. Rain heads for about 64-69 mm (autopilot); Fitchburg near minor stage.

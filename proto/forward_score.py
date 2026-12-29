@@ -140,11 +140,25 @@ def places(pts, r=PLACE_M):
     return list(C.values())
 
 
-def chance(net, keep, sets, n=20000, seed=1):
-    """Share of points spread evenly along the roster roads' length whose 30 m set meets each list."""
+def road_points(net, keep, n, seed=1):
+    """n points spread evenly along the length of the roads in `keep` (EPSG:26986)."""
     rng = np.random.default_rng(seed); m = np.isin(net.seg, list(keep))
     L = np.hypot(net.bx - net.ax, net.by - net.ay) * m; p = L / L.sum(); I = rng.choice(len(L), n, p=p); t = rng.random(n)
-    X = net.ax[I] + t * (net.bx[I] - net.ax[I]); Y = net.ay[I] + t * (net.by[I] - net.ay[I])
+    return net.ax[I] + t * (net.bx[I] - net.ax[I]), net.ay[I] + t * (net.by[I] - net.ay[I])
+
+
+def round_xy(X, Y, decimals):
+    """LSR_ROUND1: put points through lon/lat rounded to `decimals` places, as a 2- or 3-decimal source would give them."""
+    if decimals is None: return X, Y
+    from pyproj import Transformer
+    inv = Transformer.from_crs(26986, 4326, always_xy=True); lo, la = inv.transform(X, Y)
+    return ll2xy().transform(np.round(lo, decimals), np.round(la, decimals))
+
+
+def chance(net, keep, sets, n=20000, seed=1, decimals=None):
+    """Share of points spread evenly along the roster roads' length whose 30 m set meets each list; with `decimals`, after rounding the
+    points' lon/lat as a source with that many decimals would (LSR_ROUND1)."""
+    X, Y = round_xy(*road_points(net, keep, n, seed), decimals)
     hit = {k: 0 for k in sets}
     for x, y in zip(X, Y):
         nb = net.near(x, y)
@@ -152,7 +166,24 @@ def chance(net, keep, sets, n=20000, seed=1):
     return {k: round(v / n, 4) for k, v in hit.items()}
 
 
-def score(net, reports, lists, roster_ids, chance_n=20000, include_town=False):
+def score(net, reports, lists, roster_ids, chance_n=20000, include_town=False, min_dec=4):
+    """LSR_ROUND1 (29 Dec; 24 Dec Op note 90 / 28 Dec Op note 53): the located count and the 'under 5 places' rule use only reports whose
+    source point has >= 4 decimals; 2- and 3-decimal reports get their own descriptive line with a chance rate after the same rounding."""
+    for r in reports:
+        if r.get('source') != 'crowd' and str(r.get('src_decimals', '')).strip() == '': raise ValueError(f"report {r.get('id')} has no src_decimals (old reports file?)")
+    hi = [r for r in reports if r.get('source') == 'crowd' or int(r['src_decimals']) >= min_dec]
+    lo = [r for r in reports if r.get('source') != 'crowd' and int(r['src_decimals']) < min_dec]
+    out = _score(net, hi, lists, roster_ids, chance_n, include_town)
+    out['coarse'] = {}
+    for d in sorted({int(r['src_decimals']) for r in lo}):
+        R_ = [r for r in lo if int(r['src_decimals']) == d]; o = _score(net, R_, lists, roster_ids, 0, include_town)
+        if chance_n:
+            for k, v in chance(net, set(roster_ids), {k: (v_ if isinstance(v_, Pts) else set(v_)) for k, v_ in lists.items()}, chance_n, decimals=d).items(): o['lists'][k]['chance'] = v
+        o['note'] = f'{d}-decimal source points: descriptive only, no rate quoted (LSR_ROUND1)'; out['coarse'][str(d)] = o
+    return out
+
+
+def _score(net, reports, lists, roster_ids, chance_n=20000, include_town=False):
     tr = ll2xy(); R = set(roster_ids); loc = []; town_only = []
     for r in reports:
         if r.get('source') == 'crowd': continue
@@ -299,8 +330,8 @@ def selftest():
     for k in ('c_traffic', 'd_traffic'): assert k in lists and 1340 <= len(lists[k]) <= 1365, (k, len(lists.get(k, [])))
     # made-up reports: one on a c road (4 reports at one place), one east of the box, one on a road in no list
     i = int(np.where(net.seg == lists['c'][0])[0][0]); x, y = (net.ax[i] + net.bx[i]) / 2, (net.ay[i] + net.by[i]) / 2
-    lo, la = inv.transform(x, y); rep = [dict(source='lsr', id=f'r{j}', t='2026-12-28T20:00Z', lon=lo + j * 1e-5, lat=la) for j in range(4)]
-    lo2, la2 = inv.transform(240000.0, 900000.0); rep.append(dict(source='lsr', id='east', t='2026-12-28T20:00Z', lon=lo2, lat=la2))
+    lo, la = inv.transform(x, y); rep = [dict(source='lsr', id=f'r{j}', t='2026-12-28T20:00Z', lon=lo + j * 1e-5, lat=la, src_decimals=5) for j in range(4)]
+    lo2, la2 = inv.transform(240000.0, 900000.0); rep.append(dict(source='lsr', id='east', t='2026-12-28T20:00Z', lon=lo2, lat=la2, src_decimals=5))
     rep.append(dict(source='crowd', id='crowd1', t='2026-12-28T20:00Z', lon=lo, lat=la))
     S = score(net, rep, {'c': lists['c'], 'd': lists['d']}, ro, chance_n=0)
     assert S['reports'] == 5 and S['places'] == 2 and S['off_roster'] == 1, S
@@ -315,7 +346,7 @@ def selftest():
     if os.path.exists(p14):
         C = collect(p14, '2026-12-14T00:00Z', '2026-12-17T00:00Z'); assert C and all(c['t'].endswith('Z') for c in C)
         assert {c['source'] for c in C} <= {'lsr', 'stormevents', 'massdot', 'crowd'}, {c['source'] for c in C}
-    St = score(net, [dict(source='lsr', id='t1', t='x', lon=lo, lat=la, cq='town')], {'c': lists['c']}, ro, chance_n=0)
+    St = score(net, [dict(source='lsr', id='t1', t='x', lon=lo, lat=la, cq='town', src_decimals=5)], {'c': lists['c']}, ro, chance_n=0)
     assert St['reports'] == 0 and St['town_only'] == ['t1'], St
     # SNAP_SCORE1: an LSR row naming a road 1-3 km from its point is scored at the SOURCE point, not moved to the road
     import storm_archive as SA, tempfile
@@ -336,6 +367,17 @@ def selftest():
         C2 = collect_src([fp, fp], [], '2026-12-28T00:00Z', '2026-12-29T00:00Z')
         assert len(C2) == 1 and C2[0]['lon'] == lon and C2[0]['lat'] == lat and C2[0]['moved_m'] >= 1000, (C2, m)
         print('snap check: source point kept, snap would have moved it', C2[0]['moved_m'], 'm')
+    # LSR_ROUND1: floods placed ON list c roads: 4 decimals find them all, 2 decimals only a few; rounded chance about 3 %
+    X, Y = road_points(net, set(lists['c']), 1500, seed=5); Sc = set(lists['c']); rate = {}
+    for d in (4, 2):
+        Xr, Yr = round_xy(X, Y, d); rate[d] = sum(bool(net.near(x, y) & Sc) for x, y in zip(Xr, Yr)) / len(X)
+    chr2 = chance(net, R, {'c': Sc}, 4000, decimals=2)['c']
+    print('perfect list c at 4 / 2 decimals', round(rate[4], 3), round(rate[2], 3), 'chance at 2 decimals', chr2)
+    assert rate[4] >= 0.99 and rate[2] < 0.2 and chr2 < 0.06, (rate, chr2)
+    five = [dict(source='lsr', id=f'p{j}', t='x', lon=lo, lat=la, cq='source', src_decimals=2) for j in range(5)]
+    S5 = score(net, five, {'c': lists['c']}, ro, chance_n=0); assert S5['reports'] == 0 and S5['counts_only'] and S5['coarse']['2']['reports'] == 5, S5
+    try: score(net, [dict(source='lsr', id='old', t='x', lon=lo, lat=la)], {'c': lists['c']}, ro, chance_n=0); raise AssertionError('no src_decimals must fail')
+    except ValueError: pass
     print('forward_score selftest ok')
 
 
