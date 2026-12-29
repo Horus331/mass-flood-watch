@@ -797,3 +797,17 @@ Operations note 60 (29 Dec 13:04Z; before any flood report of this storm is read
   (so the LSR source answered) for 28 Dec 06Z-11Z. Neither file is opened before scoring; the pass is run again just before the read so late
   LSR entries are in. MassDOT rows are de-duplicated by EventId against the archive labels at scoring.
 - River copy river/gauges_20261229T1304Z_from_f322cd121.json.
+
+Operations note 61 (29 Dec 13:52Z; before any flood report of this storm is read):
+- Rule 2 end FIXED: the hour ending 29 Dec 13Z is in (MultiSensor Pass1 District maximum 0.3 mm; RadarOnly 1 h to 13:12Z 0.7), so the last
+  hour over 2 mm anywhere in the District towns ended 29 Dec 09Z and the report window is 28 Dec 06Z to 29 Dec 21Z.
+- D10_28 queued: the measured-rain District run with exactly D10's settings (box 128-206 km x 856-946 km, 20 m, CN loss AMC II scaled 0.88,
+  2 mm/h infiltration, the same channel, notch, parity and lake switches), MRMS Pass2 from 27 Dec 18Z (12 h before the 06Z issue cycle) for
+  60 h to 30 Dec 06Z. Hours not yet on AWS when the solve reads them are run dry and listed as missing in its log and summary; they all fall
+  after the rule-2 rain end (HRRR 07Z adds under 1 mm District mean after 09Z), and are named in the result note.
+- Inflow check: this engine does not start rivers from a flow at all. Every run, forecast and replay alike, starts channel cells a third full
+  of their bankfull depth (no water on lake cells), so neither the 27 Dec gauge flows (about 0.070 m3/s per km2) nor December's mean (0.0187)
+  enters D10_28. It matches the forecast members it is compared with, so RAIN_SOFAR1 stays like for like; it also means river-driven closures
+  are under-started in both, which the comparison cannot correct. The rebuild's base-flow step is the one that needs the 27 Dec flows.
+- River copy river/gauges_20261229T1352Z_from_fcfc786d1.json; keep one each hour until Maynard and East Pepperell crest. A second WARN_END1 live case (Nashua warning start after its
+  end) is in the sentinel copy at docs/proto/sentinel/cases.
