@@ -1,13 +1,14 @@
 {
- "made": "2026-12-29T12:39Z",
+ "made": "2026-12-29T12:54Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-29T12:39Z",
+ "last_condition": "2026-12-29T12:54Z",
  "reasons": [
+  "Flood Warning until 2026-12-31T02:00Z (Bellingham, Blackstone, Berlin, Bolton, ...)",
   "Flood Warning until 2026-12-29T18:00Z (Framingham, Natick, Sudbury, Wayland)",
   "Flood Warning until 2026-12-29T18:00Z (Berlin, Bolton, Hudson, Marlborough, ...)",
   "Flood Warning until 2026-12-29T18:00Z (Franklin, Holliston, Medway, Millis, ...)",
@@ -26,9 +27,29 @@
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-29T12:39Z",
+   "last": "2026-12-29T12:54Z",
    "next": "real time (checked every run)",
    "alerts": [
+    {
+     "event": "Flood Warning",
+     "sent": "2026-12-29T12:48Z",
+     "start": "2026-12-29T12:48Z",
+     "end": "2026-12-31T02:00Z",
+     "towns": [
+      "Bellingham",
+      "Blackstone",
+      "Berlin",
+      "Bolton",
+      "Hudson",
+      "Marlborough",
+      "Maynard",
+      "Stow",
+      "Sudbury",
+      "Wayland",
+      "Ashby",
+      "Fitchburg"
+     ]
+    },
     {
      "event": "Flood Warning",
      "sent": "2026-12-29T07:52Z",
@@ -229,7 +250,7 @@
    "ahead": [
     {
      "event": "Flood Warning",
-     "sent": "2026-12-29T09:12Z",
+     "sent": "2026-12-29T12:48Z",
      "start": "2026-12-30T03:25Z",
      "end": "2027-01-01T01:30Z",
      "towns": [
@@ -241,7 +262,7 @@
       "Pepperell",
       "Shirley"
      ],
-     "vtec": "/O.EXT.KBOX.FL.W.0045.261230T0325Z-270101T0130Z/"
+     "vtec": "/O.CON.KBOX.FL.W.0045.261230T0325Z-270101T0130Z/"
     },
     {
      "event": "Flood Warning",
@@ -262,10 +283,10 @@
    ]
   },
   "radar": {
-   "last": "2026-12-29T12:36Z",
-   "next": "2026-12-29T12:38Z",
+   "last": "2026-12-29T12:52Z",
+   "next": "2026-12-29T12:54Z",
    "product": "MRMS RadarOnly QPE 1 h",
-   "max_1h_mm": 1.6
+   "max_1h_mm": 0.9
   },
   "hrrr": {
    "last": "2026-12-29T11:00Z",
