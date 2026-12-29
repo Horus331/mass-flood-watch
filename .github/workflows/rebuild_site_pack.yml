@@ -24,7 +24,7 @@ jobs:
           print(f'storm={a[0]}\nrun={a[1]}\nlist={a[2]}\nn={int(a[3])}\nmost={int(a[4])}\nparts={json.dumps(list(range(int(a[3]))))}\nmore={a[5] if len(a) > 5 else ""}')
           P
       - run: |
-          mkdir -p hours; for r in $RUNS; do gh run download $r -R "$GITHUB_REPOSITORY" -p "$LIST *" -D got; done; find got -name 'hours_*.npz' -exec mv -t hours {} +; cp flood/site/corner/hours_*_$S.npz hours/ 2>/dev/null || true; ls hours | wc -l
+          mkdir -p hours; for r in $RUNS; do gh run download $r -R "$GITHUB_REPOSITORY" -p "$LIST *" -D got_$r; find got_$r -name 'hours_*.npz' -exec mv -f -t hours {} +; done; cp flood/site/corner/hours_*_$S.npz hours/ 2>/dev/null || true; ls hours | wc -l
         env: {GH_TOKEN: "${{ github.token }}", RUNS: "${{ steps.a.outputs.run }}", LIST: "${{ steps.a.outputs.list }}", S: "${{ steps.a.outputs.storm }}"}
       - run: |
           ls hours | grep -c hours_; R=flood/site/rank/${S}_reports.json; [ -f $R ] || R=
@@ -46,7 +46,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {name: pack-storm, path: pack}
       - run: |
-          mkdir -p hours; for r in $RUNS; do gh run download $r -R "$GITHUB_REPOSITORY" -p "$LIST *" -D got; done; find got -name 'hours_*.npz' -exec mv -t hours {} +; cp flood/site/corner/hours_*_$S.npz hours/ 2>/dev/null || true; ls hours | wc -l
+          mkdir -p hours; for r in $RUNS; do gh run download $r -R "$GITHUB_REPOSITORY" -p "$LIST *" -D got_$r; find got_$r -name 'hours_*.npz' -exec mv -f -t hours {} +; done; cp flood/site/corner/hours_*_$S.npz hours/ 2>/dev/null || true; ls hours | wc -l
         env: {GH_TOKEN: "${{ github.token }}", RUNS: "${{ needs.storm.outputs.run }}", LIST: "${{ needs.storm.outputs.list }}", S: "${{ needs.storm.outputs.storm }}"}
       - run: python -m flood.site.streets pack/out/s_$S/storm.bin hours out ${{ matrix.i }}/${{ needs.storm.outputs.n }} ${{ needs.storm.outputs.most }}
         env: {S: "${{ needs.storm.outputs.storm }}", FLOOD_WORK: /tmp/work}
@@ -66,7 +66,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {pattern: pack-streets-*, path: streets, merge-multiple: true}
       - run: |
-          mkdir -p hours; for r in $RUNS; do gh run download $r -R "$GITHUB_REPOSITORY" -p "$LIST *" -D got; done; find got -name 'hours_*.npz' -exec mv -t hours {} +; cp flood/site/corner/hours_*_$S.npz hours/ 2>/dev/null || true; ls hours | wc -l
+          mkdir -p hours; for r in $RUNS; do gh run download $r -R "$GITHUB_REPOSITORY" -p "$LIST *" -D got_$r; find got_$r -name 'hours_*.npz' -exec mv -f -t hours {} +; done; cp flood/site/corner/hours_*_$S.npz hours/ 2>/dev/null || true; ls hours | wc -l
         env: {GH_TOKEN: "${{ github.token }}", RUNS: "${{ needs.storm.outputs.run }}", LIST: "${{ needs.storm.outputs.list }}", S: "${{ needs.storm.outputs.storm }}"}
       - run: |
           R=flood/site/rank/${S}_reports.json; [ -f $R ] || R=
