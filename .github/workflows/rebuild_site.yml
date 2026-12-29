@@ -26,7 +26,7 @@ jobs:
   part:
     needs: list
     runs-on: ubuntu-latest
-    timeout-minutes: 345
+    timeout-minutes: 358
     strategy:
       fail-fast: false
       max-parallel: ${{ fromJSON(needs.list.outputs.most) }}
