@@ -1,3 +1,4 @@
 # name | width x height x sharpness | address | script ;; script
 town | 1440x960x1 | sep2023-272610-4711560-4100-30 | (()=>{const w=water.get('30_523'),l=land.get('30_523');return JSON.stringify({err:gl.getError(),w:!!w?.b,h:w?.b?.hours,l:!!l?.b,tex:w?.b&&[...w.b.tex.keys()],u:Object.keys(P.water.u),first:S.storm.first,dry:S.storm.dry.has('30_523'),g:l?.b?.ground?.[1500*2252+1500],hrs:clockAt()})})();;(()=>{const a=new Uint8Array(4*100);let n=0;for(let y=0;y<900;y+=10){for(let x=400;x<1000;x+=10){gl.readPixels(x,y,1,1,gl.RGBA,gl.UNSIGNED_BYTE,a);if(a[2]>120&&a[0]<120)n++}}return n+' '+gl.getError()})()
 phone2 | 402x874x2 | sep2023-273000-4711900-2200-30 |
+# Tue Dec 29 13:13:28 UTC 2026
