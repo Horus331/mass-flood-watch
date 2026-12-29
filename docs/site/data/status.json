@@ -1,20 +1,19 @@
 {
- "made": "2026-12-29T17:50Z",
+ "made": "2026-12-29T18:05Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-29T17:50Z",
+ "last_condition": "2026-12-29T18:05Z",
  "reasons": [
+  "Flood Warning until 2026-12-30T06:00Z (Franklin, Holliston, Medfield, Medway, ...)",
   "Flood Warning until 2026-12-30T05:30Z (Framingham, Natick, Sudbury, Wayland)",
   "Flood Warning until 2026-12-30T03:00Z (Auburn, Blackstone, Douglas, Grafton, ...)",
   "Flood Warning until 2026-12-29T22:15Z (Ashland, Auburn, Bellingham, Blackstone, ...)",
   "Flood Warning until 2026-12-31T02:00Z (Bellingham, Blackstone, Acton, Berlin, ...)",
-  "Flood Warning until 2026-12-29T18:00Z (Framingham, Natick, Sudbury, Wayland)",
-  "Flood Warning until 2026-12-29T18:00Z (Franklin, Holliston, Medfield, Medway, ...)",
-  "Flood Warning until 2026-12-29T18:00Z (Acton, Berlin, Bolton, Hudson, ...)",
+  "Flood Warning until 2026-12-30T03:00Z (Ashby, Fitchburg, Lancaster, Leominster, ...)",
   "Flood Warning until 2026-12-30T02:00Z (Ayer, Groton, Lunenburg, Pepperell, ...)",
   "Flood Warning until 2026-12-30T21:36Z (Bellingham, Blackstone)",
   "Flood Warning until 2026-12-30T03:00Z (Ashby, Fitchburg, Lancaster, Leominster, ...)",
@@ -24,14 +23,33 @@
   "Flood Warning until 2026-12-31T06:00Z (Bellingham, Blackstone)",
   "Flood Warning until 2026-12-30T00:00Z (Ashby, Fitchburg, Lancaster, Leominster, ...)",
   "Flood Warning (river) from 2026-12-30T06:00Z until 2027-01-01T14:00Z (Ayer, Dunstable, Groton, Harvard, ...)",
-  "Flood Warning (river) from 2026-12-30T03:25Z until 2027-01-01T01:30Z (Ayer, Dunstable, Groton, Harvard, ...)",
-  "Flood Warning (river) from 2026-12-30T00:51Z until 2026-12-29T18:00Z (Ayer, Dunstable, Groton, Harvard, ...)"
+  "Flood Warning (river) from 2026-12-30T03:25Z until 2027-01-01T01:30Z (Ayer, Dunstable, Groton, Harvard, ...)"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-29T17:50Z",
+   "last": "2026-12-29T18:05Z",
    "next": "real time (checked every run)",
    "alerts": [
+    {
+     "event": "Flood Warning",
+     "sent": "2026-12-29T17:52Z",
+     "start": "2026-12-29T17:52Z",
+     "end": "2026-12-30T06:00Z",
+     "towns": [
+      "Franklin",
+      "Holliston",
+      "Medfield",
+      "Medway",
+      "Millis",
+      "Natick",
+      "Sherborn",
+      "Acton",
+      "Berlin",
+      "Bolton",
+      "Hudson",
+      "Marlborough"
+     ]
+    },
     {
      "event": "Flood Warning",
      "sent": "2026-12-29T17:20Z",
@@ -106,51 +124,18 @@
     },
     {
      "event": "Flood Warning",
-     "sent": "2026-12-29T07:52Z",
-     "start": "2026-12-29T07:52Z",
-     "end": "2026-12-29T18:00Z",
-     "towns": [
-      "Framingham",
-      "Natick",
-      "Sudbury",
-      "Wayland"
-     ]
-    },
-    {
-     "event": "Flood Warning",
      "sent": "2026-12-29T03:45Z",
      "start": "2026-12-29T03:45Z",
-     "end": "2026-12-29T18:00Z",
+     "end": "2026-12-30T03:00Z",
      "towns": [
-      "Franklin",
-      "Holliston",
-      "Medfield",
-      "Medway",
-      "Millis",
-      "Natick",
-      "Sherborn",
       "Ashby",
       "Fitchburg",
       "Lancaster",
       "Leominster",
-      "Lunenburg"
-     ]
-    },
-    {
-     "event": "Flood Warning",
-     "sent": "2026-12-29T03:45Z",
-     "start": "2026-12-29T08:00Z",
-     "end": "2026-12-29T18:00Z",
-     "towns": [
-      "Acton",
-      "Berlin",
-      "Bolton",
-      "Hudson",
-      "Marlborough",
-      "Maynard",
-      "Stow",
-      "Sudbury",
-      "Wayland"
+      "Lunenburg",
+      "Sterling",
+      "Townsend",
+      "Westminster"
      ]
     },
     {
@@ -304,29 +289,12 @@
       "Shirley"
      ],
      "vtec": "/O.CON.KBOX.FL.W.0045.261230T0325Z-270101T0130Z/"
-    },
-    {
-     "event": "Flood Warning",
-     "sent": "2026-12-29T03:47Z",
-     "start": "2026-12-30T00:51Z",
-     "end": "2026-12-29T18:00Z",
-     "towns": [
-      "Ayer",
-      "Dunstable",
-      "Groton",
-      "Harvard",
-      "Lancaster",
-      "Lunenburg",
-      "Pepperell",
-      "Shirley"
-     ],
-     "vtec": "/O.NEW.KBOX.FL.W.0045.261230T0051Z-000000T0000Z/"
     }
    ]
   },
   "radar": {
-   "last": "2026-12-29T17:46Z",
-   "next": "2026-12-29T17:48Z",
+   "last": "2026-12-29T18:02Z",
+   "next": "2026-12-29T18:04Z",
    "product": "MRMS RadarOnly QPE 1 h",
    "max_1h_mm": 0.0
   },
