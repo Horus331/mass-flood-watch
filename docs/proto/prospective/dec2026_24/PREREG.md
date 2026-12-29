@@ -967,3 +967,8 @@ about 07Z). At read 1 a supplementary pass collects the same sources (LSR, MassD
 24 Dec 00Z-10Z with the same storm_archive.py filters, into its own file, and the scorer reads both files clipped to 24 Dec 00Z - 26 Dec 03Z.
 Reports from 26 Dec 03Z to 11Z that the archive file holds are outside the rule window and are not counted (rule 2 of the 28 Dec PREREG:
 they count for neither storm). Nothing from either file has been read.
+
+Operations note 88 (29 Dec 00:09Z; no report read): the supplementary pass of Op note 87 ran on GitHub Actions (labels_window.yml, run
+52413638226, success) and committed proto/data/labels_arc20261224_gap0010_auto.csv at 00:08:43Z for 24 Dec 00Z-10Z. The file has not been
+opened. Whether each source answered (the run prints LSR / MassDOT / SeeClickFix ok flags) is checked at read 1 from the run log; if LSR
+did not answer, the pass is run again then.
