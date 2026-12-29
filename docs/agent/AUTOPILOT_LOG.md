@@ -729,3 +729,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 02:52Z 29 Dec: 03:00Z hand-off logged. SRC_CHANCE1 fixed (op notes 91 / 54); SeeClickFix header disclosure written. WIN28_GAP1 and D10_28 wait for measured radar.
 - 03:51Z 29 Dec: 04:00Z hand-off logged. STORM_TAIL2 built on a local branch (not live, mid-storm). ISSUE_WIRE1 replays queued; BACKLOG line on DRY_CYCLE1 wiring corrected. Partial-headline label item added.
 - 04:55Z 29 Dec: 05:00Z hand-off logged. ISSUE_WIRE1 replays pass (check d confirmed: only the three replay files). RAIN_SOFAR1 test fixed in 28 Dec Op note 55. SPIN_ZERO1 member check queued.
+- 05:50Z 29 Dec: 06:00Z hand-off: SPIN_ZERO1 closed (no zero-filled hours; 00Z member spin-up equals Pass2); RAIN_SOFAR1 hour wording (28 Dec Op note 56); 00Z member 15.7 against 10.6 mm over 01-05Z; Woonsocket at minor stage; gauge copy saved.

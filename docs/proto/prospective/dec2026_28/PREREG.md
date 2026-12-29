@@ -752,3 +752,13 @@ list, rule or live change):
   RadarOnly, is proposed as the fallback.
 - Storm state 04:26Z (autopilot): radar District mean 2.2 mm in the last hour; HRRR 03Z about 7 mm more, near zero by 13Z. Northbridge 8.46 ft,
   above its forecast crest (minor 9.0); Fitchburg 6.37 (minor 6.5); Maynard 4.86 (minor 5.0); Woonsocket 8.71 (minor 9.0). None at minor flood.
+
+Operations note 56 (29 Dec 05:50Z; before any flood report of this storm is read and before any D10_28 result exists; wording only, no rule change):
+- RAIN_SOFAR1 rule B wording: "only Pass2 hours available at issue time" means the hours ending at or before the issue hour, as uploaded when
+  the k-of-n is computed (about 3 h after issue; Pass2 reaches AWS about 56 min after its hour). Rules, cycles and pass marks are unchanged.
+- SPIN_ZERO1 closed, not the cause: the replays record no zero-filled rain hour in any of the 16 members of 29 Dec 00Z and 28 Dec 18Z, and the
+  00Z member's 12 spin-up hours match Pass2 (autopilot). A RadarOnly fallback hour is not counted as missing; tonight its size is under 1.5 mm
+  per member and in the dry direction, so it cannot make members too wet. The replay script now also copies each member's MRMS product per hour.
+- Descriptive (autopilot): the newest (00Z) member is also running wet: 15.7 mm against 10.6 measured over the hours ending 01-05Z.
+- River copy saved: river/gauges_20261229T0549Z_from_f254137f3.json (feed generated 2026-12-29T04:48:56Z). Woonsocket 9.02 ft at its minor stage (9.0); Northbridge 8.74 (minor 9.0), Fitchburg 6.46
+  (minor 6.5), Maynard 4.86 (minor 5.0) in that feed (autopilot's reading). The feed's observed_category runs an hour behind its stage.

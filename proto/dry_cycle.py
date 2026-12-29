@@ -22,6 +22,15 @@ def _missing(d, S):
     except Exception: return None
 
 
+def _products(d):
+    """MRMS product per spin-up hour (inputs.rain_products by hour in the run's meta.json): a hour filled from RadarOnly is not 'missing'."""
+    try:
+        od = open(os.path.join(os.path.dirname(os.path.abspath(d)), 'OUTDIR')).read().strip(); M = json.load(open(os.path.join(od, 'meta.json')))
+        rp = (M.get('inputs') or {}).get('rain_products') or M.get('rain_products')
+        return (rp.get('by_hour') if isinstance(rp, dict) and 'by_hour' in rp else rp)
+    except Exception: return None
+
+
 def turing(names):
     W = os.environ.get('LF_WORK') or os.path.expanduser('~/scratch/lisflood')
     sha = subprocess.run(['git', 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
@@ -40,7 +49,7 @@ def turing(names):
         for m, _, d in M:
             try:
                 S = json.load(open(os.path.join(d, 'summary.json'))); mm, basis, off = FK.member_rain_after(d, S, FK._ts(issue))
-                mi[m] = dict(rain_after_mm=round(mm, 1), basis=basis, issue_offset_h=round(off, 1), rain_missing_hours=_missing(d, S))   # SPIN_ZERO1: spin-up hours not on AWS yet were solved as zero rain
+                mi[m] = dict(rain_after_mm=round(mm, 1), basis=basis, issue_offset_h=round(off, 1), rain_missing_hours=_missing(d, S), rain_products=_products(d))   # SPIN_ZERO1: spin-up hours not on AWS yet were solved as zero rain
             except Exception as e: mi[m] = dict(error=repr(e)[:120])
         out = dict(run=f'fcd3_forecast_d3_{cyc}', issue=issue, commit=sha, members=mem, member_rain=mi,
                    before=dict(likely=K0.get('likely'), possible=K0.get('possible')), after=dict(likely=K['likely'], possible=K['possible']),
