@@ -1,0 +1,4 @@
+question: Does a highway cut that crosses the line to the basin above stop holding a false pool, when the edge is open wherever the ground beyond it lies lower?
+base: edges
+change:
+  inflow: {use: from_above, open_low_m: 300}
