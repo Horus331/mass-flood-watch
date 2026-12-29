@@ -54243,6 +54243,80 @@
     "mem": "24G"
    },
    "why": "SPIN_ZERO1: same replay as ISSUE_WIRE1, now recording each member's zero-rain spin-up hours; read only"
+  },
+  {
+   "id": "d10_dec2026_28_solve",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "STORM": "dec2026_28",
+    "HOURS": "60",
+    "NAME": "d10_dec2026_28_radar",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "LF_BASEFLOW_WATER": "0",
+    "LF_PHASE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "LF_SAVEINT": "300",
+    "LF_COMPACT": "1",
+    "PROTO_FRAME_PNG": "0",
+    "SEGDUMP": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "06:00:00",
+    "mem": "160G"
+   },
+   "after": [],
+   "why": "D10_28 (28 Dec PREREG Op note 61): measured-rain District run with D10 settings, truth for RAIN_SOFAR1; no reports read"
+  },
+  {
+   "id": "d10_dec2026_28_post",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "STORM": "dec2026_28",
+    "HOURS": "60",
+    "NAME": "d10_dec2026_28_radar",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "LF_BASEFLOW_WATER": "0",
+    "LF_PHASE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "LF_SAVEINT": "300",
+    "LF_COMPACT": "1",
+    "PROTO_FRAME_PNG": "0",
+    "SEGDUMP": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "06:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "d10_dec2026_28_solve"
+   ],
+   "why": "D10_28 (28 Dec PREREG Op note 61): measured-rain District run with D10 settings, truth for RAIN_SOFAR1; no reports read"
   }
  ],
  "cancel": [
