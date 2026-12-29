@@ -340,7 +340,7 @@ function drawCurve(st) {
 }
 
 /* ---------- around the map ---------- */
-function header() { $('#mode').innerHTML = [['forecast', 'Forecast'], ['replay', 'Storm replay']].map(([k, t]) => `<button role="tab" data-kind="${k}" aria-selected="${S.storm.kind === k}">${t}</button>`).join(''); $('#storms').innerHTML = LIST.filter(s => s.kind === S.storm.kind).map(s => `<li role="option" data-storm="${esc(s.id)}" aria-selected="${s.id === S.storm.id}"><b>${esc(s.title)}</b><span>${esc(s.sub)}</span></li>`).join(''); }
+function header() { $('#mode').innerHTML = [['forecast', 'Forecast'], ['replay', 'Storm replay']].map(([k, t]) => `<button role="tab" data-kind="${k}" aria-selected="${S.storm.kind === k}"${LIST.some(s => s.kind === k) ? '' : ' disabled title="Still being computed"'}>${t}${LIST.some(s => s.kind === k) ? '' : ' <small>soon</small>'}</button>`).join(''); $('#storms').innerHTML = LIST.filter(s => s.kind === S.storm.kind).map(s => `<li role="option" data-storm="${esc(s.id)}" aria-selected="${s.id === S.storm.id}"><b>${esc(s.title)}</b><span>${esc(s.sub)}</span></li>`).join(''); }
 function furniture() {
   const st = S.storm; if (!st) return; const town = isTown(), mm = town ? rainAt(V.x, V.y) : 0, chip = $('#chip'); chip.hidden = !town; if (town) { const k = rainClass(mm); chip.children[0].style.background = k < 0 ? '#EEF0F2' : RAIN[k][1]; chip.children[1].textContent = `${mm < 10 && mm >= .5 ? mm.toFixed(1) : Math.round(mm)} mm/h`; chip.children[2].textContent = k < 0 ? 'No rain' : WORDS[k] + ' rain'; }
   const nowE = $('#now'); nowE.hidden = !town || mm < .5; if (!nowE.hidden) { const j = rainClass(mm), lim = [...RAIN.map(r => r[0]), 100]; nowE.style.left = (j + clamp((mm - lim[j]) / (lim[j + 1] - lim[j]), 0, 1)) / 9 * 100 + '%'; }
