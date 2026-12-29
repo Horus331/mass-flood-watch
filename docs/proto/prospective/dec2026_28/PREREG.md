@@ -826,3 +826,21 @@ Operations note 63 (29 Dec 16:00Z; before any flood report of this storm is read
 - TOWNS73_FROZEN: from 29 Dec the site's District 3 has MassDOT's 77 towns (Acton, Ayer, Medfield and Millbury added; docs/data.json had them
   in Districts 4 and 5 since 17 Oct). This test keeps the 73 towns it was registered on: docs/proto/scoring/towns73.json lists them, and the
   scorer drops reports located in the four towns. Rule 2, the rain mask and every frozen list stay as written. The four towns are left out.
+
+Operations note 64 (29 Dec 18:55Z; before any flood report of this storm is read; the measured-rain run is model output, not reports):
+- D10_28 landed (results docs/proto/turing/d10_dec2026_28_radar, commit 750afecd1, 18:02Z): 12 roads at P >= 0.5 (6.7 km), 45,099 roads in the
+  box, expected closures 97.4, heaviest hour 23.8 mm, run 2,917 s. The hours from 29 Dec 16Z, not yet on AWS, ran dry as written in Op note 61.
+  Its '0 storm-day reports' line only means no labels file was given to it. The run ends 30 Dec 06Z with 7 roads still closed and Ash Street,
+  Clinton reaching 30 cm at hour 50.8, so roads closed by late river crests (Maynard, East Pepperell) can be cut off; D10_28 is truth for the
+  rule-2 window only.
+- The count written ahead in Op note 50 (20-75, point about 40) is MISSED: 12. Logged as a miss, not explained away.
+- Against the District forecasts (autopilot, from the committed roads.json files): likely roads 06Z 345, 12Z 456, 18Z 393, 29 Dec 00Z 349;
+  each contains all 12, and about 94 % of each list stays under 20 cm in D10_28. 06Z: member 0 closes 341, the spreading-off member 74,
+  measured rain 12. On this storm the overcount is mainly the 20 km / 90th-percentile rain spreading, then too much raw rain. Model against its
+  own best-rain run, not a 3 % result.
+- Rules applied as written: SPREAD_SCALE1 (e): under 20 roads closed in D10_28, so counts only; its two extra GPU runs are not queued, since
+  they could give counts only. SPREAD_ARM1 (i), n_radar = 12: the 00Z pair passes (|ln(35/12)| = 1.07 against half of |ln(211/12)| = 1.43);
+  the 06Z pair fails (|ln(74/12)| = 1.82 against 1.67). (ii) waits for the arm's closed ids. RAIN_SOFAR1 can now run on both storms; with
+  truths of 10 and 12 roads its 90 % mark allows losing one road at most, so counts are printed beside every share.
+- Control noted before any further test: 8 roads close in both measured-rain runs (D10 and D10_28; union 14), so repeating the 24 Dec list
+  would catch 8 of 12 with 10 roads; any lead from these two storms may be a few standing model hollows, not forecast skill.

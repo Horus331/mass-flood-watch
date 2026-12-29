@@ -747,3 +747,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 16:19Z 29 Dec: first warnings check on the 77 towns ran cleanly (16:17Z, ACTIVE, NWS read, alerts now include the four towns). Four-town backfill for six open storms: 0 flood reports. ms4_fetch list now 77.
 - 16:51Z 29 Dec: 17:00Z hand-off logged. D10_28 post still running on Turing (started about 15:02Z, 6 h limit; not stuck, not restarted). SMALL_RAIN1 added. Gauge copy saved; Maynard 5.80 ft still rising.
 - 17:50Z 29 Dec: 18:00Z hand-off logged. D10_28 post still running. RAIN_PLACE1 added. Gauge copy saved; Maynard 5.82 ft still rising.
+- 18:55Z 29 Dec: 19:00Z hand-off logged. D10_28 landed: 12 roads at P >= 0.5 (written-ahead 20-75 missed). Forecast lists hold all 12 but ~94 % stay under 20 cm in D10_28 (28 Dec Op note 64). SPREAD_SCALE1 closed (counts only); SPREAD_ARM1 (i): 00Z pass, 06Z fail. DEEP_CORE1 and CHRONIC8 added. Gauge copy saved.
