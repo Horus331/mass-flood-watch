@@ -1,14 +1,15 @@
 {
- "made": "2026-12-29T07:18Z",
+ "made": "2026-12-29T07:33Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-29T07:18Z",
+ "last_condition": "2026-12-29T07:33Z",
  "reasons": [
   "Flood Warning until 2026-12-29T18:00Z (Franklin, Holliston, Medway, Millis, ...)",
+  "Flood Warning until 2026-12-30T21:36Z (Bellingham, Blackstone)",
   "Flood Warning until 2026-12-29T14:00Z (Franklin, Holliston, Medway, Millis, ...)",
   "Flood Warning until 2026-12-30T03:00Z (Ashby, Fitchburg, Lancaster, Leominster, ...)",
   "Flood Warning until 2026-12-29T22:48Z (Auburn, Blackstone, Douglas, Grafton, ...)",
@@ -21,15 +22,14 @@
   "Flood Warning (river) from 2026-12-30T00:51Z until 2026-12-29T18:00Z (Dunstable, Groton, Harvard, Lancaster, ...)",
   "Flood Warning (river) from 2026-12-29T08:00Z until 2026-12-29T18:00Z (Berlin, Bolton, Hudson, Marlborough, ...)",
   "Flood Warning (river) from 2026-12-29T11:32Z until 2026-12-30T02:00Z (Groton, Lunenburg, Pepperell, Shirley, ...)",
-  "Flood Warning (river) from 2026-12-29T07:30Z until 2026-12-30T21:36Z (Bellingham, Blackstone)",
   "Flood Warning (river) from 2026-12-29T12:00Z until 2026-12-29T14:00Z (Berlin, Bolton, Hudson, Marlborough, ...)",
   "Flood Warning (river) from 2026-12-29T09:45Z until 2026-12-31T04:48Z (Bellingham, Blackstone)",
   "Flood Warning (river) from 2026-12-29T10:25Z until 2026-12-31T06:00Z (Bellingham, Blackstone)",
-  "radar 1 h rain 15.6 mm >= 10"
+  "radar 1 h rain 14.1 mm >= 10"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-29T07:18Z",
+   "last": "2026-12-29T07:33Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -70,6 +70,16 @@
       "Leominster",
       "Lunenburg",
       "Sterling"
+     ]
+    },
+    {
+     "event": "Flood Warning",
+     "sent": "2026-12-29T03:39Z",
+     "start": "2026-12-29T07:30Z",
+     "end": "2026-12-30T21:36Z",
+     "towns": [
+      "Bellingham",
+      "Blackstone"
      ]
     },
     {
@@ -272,17 +282,6 @@
     },
     {
      "event": "Flood Warning",
-     "sent": "2026-12-29T03:39Z",
-     "start": "2026-12-29T07:30Z",
-     "end": "2026-12-30T21:36Z",
-     "towns": [
-      "Bellingham",
-      "Blackstone"
-     ],
-     "vtec": "/O.EXT.KBOX.FL.W.0042.261229T0730Z-261230T2136Z/"
-    },
-    {
-     "event": "Flood Warning",
      "sent": "2026-12-28T21:51Z",
      "start": "2026-12-29T12:00Z",
      "end": "2026-12-29T14:00Z",
@@ -323,10 +322,10 @@
    ]
   },
   "radar": {
-   "last": "2026-12-29T07:14Z",
-   "next": "2026-12-29T07:16Z",
+   "last": "2026-12-29T07:30Z",
+   "next": "2026-12-29T07:32Z",
    "product": "MRMS RadarOnly QPE 1 h",
-   "max_1h_mm": 15.6
+   "max_1h_mm": 14.1
   },
   "hrrr": {
    "last": "2026-12-29T06:00Z",
@@ -347,8 +346,8 @@
    ]
   },
   "live_feeds": {
-   "last": "2026-12-29T05:46Z",
-   "next": "2026-12-29T06:46Z",
+   "last": "2026-12-29T07:25Z",
+   "next": "2026-12-29T08:25Z",
    "feeds": {
     "rain": "ok",
     "nowcast": "ok",
@@ -360,8 +359,8 @@
    }
   },
   "usgs_gauges": {
-   "last": "2026-12-29T05:47Z",
-   "next": "2026-12-29T06:47Z",
+   "last": "2026-12-29T07:26Z",
+   "next": "2026-12-29T08:26Z",
    "gauges": 37,
    "note": "USGS updates every ~15 min; this site reads them hourly (live feeds)"
   }
