@@ -1,4 +1,4 @@
-"""P5 d-ms4 (data only): EPA Region 1 MS4 annual reports (MA 2016 small MS4 general permit) for the 73 District 3 towns.
+"""P5 d-ms4 (data only): EPA Region 1 MS4 annual reports (MA 2016 small MS4 general permit) for the 77 District 3 towns (73 until 29 Dec 2026).
 Tries the two public EPA URL patterns per town and report year, keeps the PDF text (gzip) and the catch-basin / outfall lines.
 No model use here: clogging enters only under P2 (SWMM_PLAN Amendment 2).
 
@@ -6,8 +6,8 @@ No model use here: clogging enters only under P2 (SWMM_PLAN Amendment 2).
 """
 import argparse, gzip, io, json, os, re, time
 
-# the 73 District 3 towns (proto/forecast.py d3_towns, listed here so the fetch needs no model imports)
-D3 = ['ASHBURNHAM', 'ASHBY', 'ASHLAND', 'AUBURN', 'BELLINGHAM', 'BERLIN', 'BLACKSTONE', 'BOLTON', 'BOXBOROUGH', 'BOYLSTON', 'BROOKFIELD', 'CHARLTON', 'CLINTON', 'DOUGLAS', 'DUDLEY', 'DUNSTABLE', 'EAST BROOKFIELD', 'FITCHBURG', 'FRAMINGHAM', 'FRANKLIN', 'GARDNER', 'GRAFTON', 'GROTON', 'HARVARD', 'HOLDEN', 'HOLLISTON', 'HOPEDALE', 'HOPKINTON', 'HUBBARDSTON', 'HUDSON', 'LANCASTER', 'LEICESTER', 'LEOMINSTER', 'LITTLETON', 'LUNENBURG', 'MARLBOROUGH', 'MAYNARD', 'MEDWAY', 'MENDON', 'MILFORD', 'MILLIS', 'MILLVILLE', 'NATICK', 'NORTH BROOKFIELD', 'NORTHBOROUGH', 'NORTHBRIDGE', 'OAKHAM', 'OXFORD', 'PAXTON', 'PEPPERELL', 'PRINCETON', 'RUTLAND', 'SHERBORN', 'SHIRLEY', 'SHREWSBURY', 'SOUTHBOROUGH', 'SOUTHBRIDGE', 'SPENCER', 'STERLING', 'STOW', 'STURBRIDGE', 'SUDBURY', 'SUTTON', 'TOWNSEND', 'UPTON', 'UXBRIDGE', 'WAYLAND', 'WEBSTER', 'WEST BOYLSTON', 'WESTBOROUGH', 'WESTFORD', 'WESTMINSTER', 'WORCESTER']
+# the 77 District 3 towns (proto/forecast.py d3_towns; Acton, Ayer, Medfield, Millbury added 29 Dec 2026, listed here so the fetch needs no model imports)
+D3 = ['ACTON', 'ASHBURNHAM', 'ASHBY', 'ASHLAND', 'AUBURN', 'AYER', 'BELLINGHAM', 'BERLIN', 'BLACKSTONE', 'BOLTON', 'BOXBOROUGH', 'BOYLSTON', 'BROOKFIELD', 'CHARLTON', 'CLINTON', 'DOUGLAS', 'DUDLEY', 'DUNSTABLE', 'EAST BROOKFIELD', 'FITCHBURG', 'FRAMINGHAM', 'FRANKLIN', 'GARDNER', 'GRAFTON', 'GROTON', 'HARVARD', 'HOLDEN', 'HOLLISTON', 'HOPEDALE', 'HOPKINTON', 'HUBBARDSTON', 'HUDSON', 'LANCASTER', 'LEICESTER', 'LEOMINSTER', 'LITTLETON', 'LUNENBURG', 'MARLBOROUGH', 'MAYNARD', 'MEDFIELD', 'MEDWAY', 'MENDON', 'MILFORD', 'MILLBURY', 'MILLIS', 'MILLVILLE', 'NATICK', 'NORTH BROOKFIELD', 'NORTHBOROUGH', 'NORTHBRIDGE', 'OAKHAM', 'OXFORD', 'PAXTON', 'PEPPERELL', 'PRINCETON', 'RUTLAND', 'SHERBORN', 'SHIRLEY', 'SHREWSBURY', 'SOUTHBOROUGH', 'SOUTHBRIDGE', 'SPENCER', 'STERLING', 'STOW', 'STURBRIDGE', 'SUDBURY', 'SUTTON', 'TOWNSEND', 'UPTON', 'UXBRIDGE', 'WAYLAND', 'WEBSTER', 'WEST BOYLSTON', 'WESTBOROUGH', 'WESTFORD', 'WESTMINSTER', 'WORCESTER']
 YEARS = range(2019, 2026)          # AR19 .. AR25 (permit year ends 30 June)
 
 

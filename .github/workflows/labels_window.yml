@@ -6,6 +6,7 @@ on:
       t0: {description: 'window start, UTC ISO', required: true}
       t1: {description: 'window end, UTC ISO', required: true}
       out: {description: 'output csv under proto/data', required: true}
+      towns: {description: 'optional: keep only these towns (comma list)', required: false, default: ''}
 permissions:
   contents: write
 jobs:
@@ -15,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q numpy scipy pandas requests pyproj shapely matplotlib
-      - run: python proto/labels_window.py --storm "${{ inputs.storm }}" --t0 "${{ inputs.t0 }}" --t1 "${{ inputs.t1 }}" --out "${{ inputs.out }}"
+      - run: python proto/labels_window.py --storm "${{ inputs.storm }}" --t0 "${{ inputs.t0 }}" --t1 "${{ inputs.t1 }}" --out "${{ inputs.out }}" --towns "${{ inputs.towns }}"
       - run: |
           git config user.name 'flood-watch-bot'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add proto/data/;  git commit -qm "Labels for a fixed window: ${{ inputs.storm }} ${{ inputs.t0 }} to ${{ inputs.t1 }} (WIN24_GAP1)" || exit 0

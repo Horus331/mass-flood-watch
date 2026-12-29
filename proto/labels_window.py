@@ -11,11 +11,16 @@ import storm_archive as SA
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--storm'); ap.add_argument('--root', default='docs/proto/archive')
-    ap.add_argument('--t0'); ap.add_argument('--t1'); ap.add_argument('--out'); a = ap.parse_args()
+    ap.add_argument('--t0'); ap.add_argument('--t1'); ap.add_argument('--out')
+    ap.add_argument('--towns', default='', help='TOWNS4_BACKFILL: keep only reports in these towns (comma list)'); a = ap.parse_args()
+    keep = {t.strip().upper() for t in a.towns.split(',') if t.strip()}
     S = SA.find_storm(a.root, a.storm); w0, w1 = SA.utc(a.t0), SA.utc(a.t1); rows = []; ok = {}
     for name, fn in (('LSR', SA.lab_lsr), ('MassDOT', SA.lab_massdot), ('SeeClickFix', SA.lab_scf)):
         try:
             R, M = fn(S, w0, w1); ok[name] = bool(M.get('ok', True))
+            if keep: R = [r for r in R if str(r.get('town') or '').upper() in keep]
+            raw = [x for x in (M.get('raw') or []) if not keep or str(SA.town_of(float(x['LON']), float(x['LAT'])) or '').upper() in keep] if name == 'LSR' else []
+            if name == 'LSR' and raw: M['raw'] = raw
             if name == 'LSR' and M.get('raw'): SA.write_csv(a.out.replace('_auto.csv', '_lsr_raw.csv'), M['raw'], list(M['raw'][0].keys()))   # SNAP_SCORE1: source points
         except Exception as e: R = []; ok[name] = False
         rows += R
