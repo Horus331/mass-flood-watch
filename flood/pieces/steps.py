@@ -122,14 +122,24 @@ def store(tray, folder='storms', slow_h=0, town=0, under_mmh=None, after=False):
     return dict(rain_mm=float(z['rain'].sum(0)[i, j].mean() / 100), paved_mm=all_('paved')[:, i, j] / 100., soil_mm=soil)
 
 
-@piece('pipes.to_brook', needs=['grid', 'paved_mm', 'soil_mm', 'joined_share', 'pipe_mmh', 'standing_m'], gives=['water_in_mm', 'street_pipes'])
-def to_brook(tray, brook_ha=25, soil_under=0., take_standing=False):
+@piece('pipes.to_brook', needs=['grid', 'paved_mm', 'soil_mm', 'joined_share', 'pipe_mmh', 'standing_m', 'sags'], gives=['water_in_mm', 'street_pipes'])
+def to_brook(tray, brook_ha=25, soil_under=0., take_standing=False, sag_trunk=False):
     """Joined paving drains to where a brook starts, as fast as the pipes allow. Inside an hour rain is uneven (exponential), so p x exp(-C / p) is above the rate C and stays on the street.
-    take_standing: when the pipes have room left, they take in water that stands on the paving (left out: rules/squares.md). soil_under: share of the soil's water that walks through the ground and comes out where the brook starts, not on top of the square it left."""
+    take_standing: when the pipes have room left, they take in water that stands on the paving (left out: rules/squares.md). soil_under: share of the soil's water that walks through the ground and comes out where the brook starts, not on top of the square it left.
+    sag_trunk: the pipe under a street hollow is as large as the paved land that drains to it asks for; what the inlets higher up leave free takes the water that stands in the hollow (rules/sealed.md, "A drain that fits the hollow")."""
     low, on, flat, _, _ = _squares(tray['grid']); out = T.outfalls(low, on, tray['grid']['dx'], brook_m2=brook_ha * 1e4)[flat]; p, a = tray['paved_mm'], tray['joined_share']; over = np.where(p > 0, p * np.exp(-tray['pipe_mmh'] / np.maximum(p, 1e-6)), 0); w = np.zeros((len(p), on.size)); soil = tray['soil_mm'] * (1 - a); w[:, flat] = over * a + soil * (1 - soil_under)
     for h in range(len(p)): np.add.at(w[h], out, (p[h] - over[h]) * a + soil[h] * soil_under)
     i = np.nonzero((a > .02) & (out != flat) & (tray['standing_m'].ravel()[flat] == 0) & take_standing)[0]; room = np.maximum(tray['pipe_mmh'][i] - (p - over)[:, i], 0) * a[i] * tray['grid']['dx'] ** 2 / 3.6e6
-    return dict(water_in_mm=w.reshape(len(p), *on.shape), street_pipes=(np.stack([*np.divmod(flat[i], on.shape[1]), *np.divmod(out[i], on.shape[1])], 1), room))
+    ways = np.stack([*np.divmod(flat[i], on.shape[1]), *np.divmod(out[i], on.shape[1])], 1)
+    if sag_trunk and len(tray['sags']): more, free = _sag_trunks(tray, low, on, flat, out, p); ways, room = np.concatenate([ways, more]), np.concatenate([room, free], 1)
+    return dict(water_in_mm=w.reshape(len(p), *on.shape), street_pipes=(ways, room))
+
+
+def _sag_trunks(tray, low, on, flat, out, p):
+    """-> [from and to square of the pipe under every street hollow], its room hour by hour in m3/s"""
+    nx = on.shape[1]; D = tray['grid']['dx']; full = lambda v: (lambda A: (A.__setitem__(flat, v), A.reshape(on.shape))[1])(np.zeros(on.size)); Z = np.where(on, low, np.nan).astype('f4'); a = tray['joined_share'] * D * D
+    land = T._downhill(Z, full(a))[1]; rate = T._downhill(Z, full(a * tray['pipe_mmh']))[1]; at = np.unique(tray['sags'][:, 0] * nx + tray['sags'][:, 1]); of = np.full(on.size, -1); of[flat] = np.arange(len(flat)); k = of[at]; ok = (k >= 0) & (land[at] > 0); ok[ok] &= out[k[ok]] != at[ok]; at, k = at[ok], k[ok]
+    return np.stack([*np.divmod(at, nx), *np.divmod(out[k], nx)], 1), np.maximum(rate[at] - p[:, k] * land[at], 0) / 3.6e6
 
 
 @piece('start.dry', needs=['grid'], gives=['river_start'])
