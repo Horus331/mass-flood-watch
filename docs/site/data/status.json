@@ -1,16 +1,17 @@
 {
- "made": "2026-12-29T11:23Z",
+ "made": "2026-12-29T11:38Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-29T11:23Z",
+ "last_condition": "2026-12-29T11:38Z",
  "reasons": [
   "Flood Warning until 2026-12-29T18:00Z (Framingham, Natick, Sudbury, Wayland)",
   "Flood Warning until 2026-12-29T18:00Z (Franklin, Holliston, Medway, Millis, ...)",
   "Flood Warning until 2026-12-29T18:00Z (Berlin, Bolton, Hudson, Marlborough, ...)",
+  "Flood Warning until 2026-12-30T02:00Z (Groton, Lunenburg, Pepperell, Shirley, ...)",
   "Flood Warning until 2026-12-30T21:36Z (Bellingham, Blackstone)",
   "Flood Warning until 2026-12-29T14:00Z (Franklin, Holliston, Medway, Millis, ...)",
   "Flood Warning until 2026-12-30T03:00Z (Ashby, Fitchburg, Lancaster, Leominster, ...)",
@@ -23,16 +24,36 @@
   "Flood Watch until 2026-12-29T12:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
   "Flood Watch until 2026-12-29T12:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
   "Flood Watch until 2026-12-29T12:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
+  "Flood Watch until 2026-12-29T12:00Z (Ashburnham, Ashby, Ashland, Auburn, ...)",
   "Flood Warning (river) from 2026-12-30T03:25Z until 2027-01-01T01:30Z (Dunstable, Groton, Harvard, Lancaster, ...)",
   "Flood Warning (river) from 2026-12-30T00:51Z until 2026-12-29T18:00Z (Dunstable, Groton, Harvard, Lancaster, ...)",
-  "Flood Warning (river) from 2026-12-29T11:32Z until 2026-12-30T02:00Z (Groton, Lunenburg, Pepperell, Shirley, ...)",
   "Flood Warning (river) from 2026-12-29T12:00Z until 2026-12-29T14:00Z (Berlin, Bolton, Hudson, Marlborough, ...)"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-29T11:23Z",
+   "last": "2026-12-29T11:38Z",
    "next": "real time (checked every run)",
    "alerts": [
+    {
+     "event": "Flood Watch",
+     "sent": "2026-12-29T11:23Z",
+     "start": "2026-12-29T11:23Z",
+     "end": "2026-12-29T12:00Z",
+     "towns": [
+      "Ashburnham",
+      "Ashby",
+      "Ashland",
+      "Auburn",
+      "Bellingham",
+      "Berlin",
+      "Blackstone",
+      "Bolton",
+      "Boxborough",
+      "Boylston",
+      "Brookfield",
+      "Charlton"
+     ]
+    },
     {
      "event": "Flood Warning",
      "sent": "2026-12-29T07:52Z",
@@ -99,6 +120,19 @@
       "Stow",
       "Sudbury",
       "Wayland"
+     ]
+    },
+    {
+     "event": "Flood Warning",
+     "sent": "2026-12-29T03:45Z",
+     "start": "2026-12-29T11:32Z",
+     "end": "2026-12-30T02:00Z",
+     "towns": [
+      "Groton",
+      "Lunenburg",
+      "Pepperell",
+      "Shirley",
+      "Townsend"
      ]
     },
     {
@@ -316,20 +350,6 @@
     },
     {
      "event": "Flood Warning",
-     "sent": "2026-12-29T03:45Z",
-     "start": "2026-12-29T11:32Z",
-     "end": "2026-12-30T02:00Z",
-     "towns": [
-      "Groton",
-      "Lunenburg",
-      "Pepperell",
-      "Shirley",
-      "Townsend"
-     ],
-     "vtec": "/O.CON.KBOX.FL.W.0043.261229T1132Z-261230T0200Z/"
-    },
-    {
-     "event": "Flood Warning",
      "sent": "2026-12-28T21:51Z",
      "start": "2026-12-29T12:00Z",
      "end": "2026-12-29T14:00Z",
@@ -348,15 +368,15 @@
    ]
   },
   "radar": {
-   "last": "2026-12-29T11:20Z",
-   "next": "2026-12-29T11:22Z",
+   "last": "2026-12-29T11:34Z",
+   "next": "2026-12-29T11:36Z",
    "product": "MRMS RadarOnly QPE 1 h",
    "max_1h_mm": 2.2
   },
   "hrrr": {
-   "last": "2026-12-29T09:00Z",
-   "next": "2026-12-29T10:50Z",
-   "cycle": "2026-12-29 09Z",
+   "last": "2026-12-29T10:00Z",
+   "next": "2026-12-29T11:50Z",
+   "cycle": "2026-12-29 10Z",
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
@@ -372,8 +392,8 @@
    ]
   },
   "live_feeds": {
-   "last": "2026-12-29T10:27Z",
-   "next": "2026-12-29T11:27Z",
+   "last": "2026-12-29T11:23Z",
+   "next": "2026-12-29T12:23Z",
    "feeds": {
     "rain": "ok",
     "nowcast": "ok",
@@ -385,8 +405,8 @@
    }
   },
   "usgs_gauges": {
-   "last": "2026-12-29T10:28Z",
-   "next": "2026-12-29T11:28Z",
+   "last": "2026-12-29T11:24Z",
+   "next": "2026-12-29T12:24Z",
    "gauges": 37,
    "note": "USGS updates every ~15 min; this site reads them hourly (live feeds)"
   }
