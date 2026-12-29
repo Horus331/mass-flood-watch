@@ -82414,7 +82414,7 @@
    "finished": "2026-12-29T10:23:15Z"
   },
   "fcd3_forecast_d3_2026122912": {
-   "status": "submitted",
+   "status": "running",
    "slurm_id": "2874686",
    "kind": "forecast_d3",
    "env": {
@@ -82435,10 +82435,17 @@
    },
    "after": [],
    "at": "2026-12-29T13:53:28Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 8,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:29:57"
+   }
   },
   "fcd3_forecast_d3_2026122912_post0": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2874687",
    "kind": "forecast_d3",
    "env": {
@@ -82460,10 +82467,17 @@
     "fcd3_forecast_d3_2026122912@0"
    ],
    "at": "2026-12-29T13:53:28Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   },
   "fcd3_forecast_d3_2026122912_post": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2874688",
    "kind": "forecast_d3",
    "env": {
@@ -82485,10 +82499,17 @@
     "fcd3_forecast_d3_2026122912"
    ],
    "at": "2026-12-29T13:53:28Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   },
   "d10_dec2026_28_solve": {
-   "status": "submitted",
+   "status": "running",
    "slurm_id": "2874689",
    "kind": "run_storm",
    "env": {
@@ -82524,10 +82545,17 @@
    },
    "after": [],
    "at": "2026-12-29T13:53:28Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:29:57"
+   }
   },
   "d10_dec2026_28_post": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2874690",
    "kind": "run_storm",
    "env": {
@@ -82563,9 +82591,16 @@
     "d10_dec2026_28_solve"
    ],
    "at": "2026-12-29T13:53:28Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   }
  },
- "updated": "2026-12-29T13:53:28Z",
+ "updated": "2026-12-29T14:23:27Z",
  "paused": false
 }
