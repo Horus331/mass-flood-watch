@@ -31,3 +31,22 @@ exactly this. That is a hypothesis only.
 Next (read-only, Turing, no reports): (1) water mask, start depth and spill level of the water body beside Ash Street and Water Street, and
 whether it starts empty in the run; (2) lidar profile along 50340 and 235 and the NBI deck height for the 1927 bridge; (3) culvert sizes at
 24879 and 32147 (NAACC or MassDOT). Until then all 8 are counted apart as 'chronic' in RAIN_SOFAR2 and DEEP_CORE1, as already fixed.
+
+## Update 29 Dec 22:55Z
+
+Second engine (the rebuild's own model, points files, highest water on the road in its 28 Dec forecast, wet start; read by the autopilot):
+235 25 cm, 24147 223 cm, 24879 5 cm, 25330 12 cm, 25331 3 cm, 45406 6 cm, 32147 5 cm, 50340 13 cm. Only East Park Terrace passes 30 cm. In
+the rebuild's open storms the other seven pass 30 cm once in all (50340, 1 of 7). Two models disagreeing proves neither right, but seven of the
+eight look specific to this engine's 20 m reading; East Park Terrace is the one both engines close (and it is the closed hollow over the
+brook tunnel).
+
+Clinton lake check, from mapped water (docs/water.json, 10,019 lake polygons): the nearest mapped lake is about 680-690 m from Ash Street
+(25330, 25331) and 1.46 km from Water Street (45406). So the 'lake started empty' idea is unlikely; the slow late rise beside those roads more
+likely comes from the stream channel 20-28 m away (this engine starts channels a third full and has no gauge inflow), i.e. water read at river
+level. The Turing check of the run's own water mask and start depth still decides it.
+
+Added to explain: 46146 Boundary Street, Marlborough: the only road in the 29 Dec 18Z District list voted by members after 12Z (k = 5, also
+14Z and 15Z). It is in D10_28 too (P 0.83, 30 cm at 25.8 h, over 30 cm 34 h) but not in D10 (24 Dec).
+
+29 Dec 18Z District list (autopilot): 10 likely / 11 possible with about 3 mm left; 7 of the 10 likely are CHRONIC8 roads and the 8th
+(24879) is among the possible. Old water plus the chronic spots, not a new storm.
