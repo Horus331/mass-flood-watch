@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-29T21:55:25Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-29T22:25:41Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2266,5 +2266,5 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | d10_dec2026_28_post | run_storm | completed | 2874690 | 1 / 0 | 2026-12-29T13:53:28Z | 2026-12-29T18:24:00Z |  |
 | fcd3_forecast_d3_2026122918 | forecast_d3 | completed | 2875659 | 8 / 0 | 2026-12-29T19:54:13Z | 2026-12-29T21:25:06Z |  |
 | fcd3_forecast_d3_2026122918_post0 | forecast_d3 | completed | 2875660 | 1 / 0 | 2026-12-29T19:54:13Z | 2026-12-29T21:25:06Z |  |
-| fcd3_forecast_d3_2026122918_post | forecast_d3 | running | 2875661 | 6 / 0 | 2026-12-29T19:54:13Z |  |  |
+| fcd3_forecast_d3_2026122918_post | forecast_d3 | completed | 2875661 | 7 / 0 | 2026-12-29T19:54:13Z | 2026-12-29T22:25:41Z |  |
 | rainsofar1_replays_20261229 | site_readout | completed | 2875662 | 1 / 0 | 2026-12-29T19:54:13Z | 2026-12-29T20:24:26Z |  |
