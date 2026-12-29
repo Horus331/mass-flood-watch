@@ -83,7 +83,7 @@ const RAMP = `vec3 blue(float d){ const vec3 c0=vec3(196,224,248),c1=vec3(122,18
 vec4 paint(float d, float calm, float pond, float calmer){ float a = max(clamp((calm-3.)/5.,0.,1.), pond), rise = (1.-pond)*clamp((d-calm-10.)/50.,0.,1.), m = a*(1.-rise*calmer); vec3 c = mix(blue(d), vec3(150,182,204)/255., m); float al = d<4.?0.:d<10.?mix(130.,215.,(d-4.)/6.):mix(215.,238.,clamp((d-10.)/20.,0.,1.)); al = max(al/255., max(pond, a*step(2.,d))); return vec4(c*al, al); }`;
 /* how much of a place belongs to street view k: all of it 60 m from its edge, nothing at the edge */
 const SHARE = `uniform vec4 gap[8]; uniform int own; float inside(int k){ vec4 g = gap[k]; float d = min(min(p.x-g.x, g.z-p.x), min(p.y-g.y, g.w-p.y)); return smoothstep(0., 60., d); }
-float all(){ float s = 0.; for (int k = 0; k < 8; k++) s += inside(k); return s; }`;
+float total(){ float s = 0.; for (int k = 0; k < 8; k++) s += inside(k); return s; }`;
 const SHEET = `#version 300 es
 precision highp float; out vec4 o; uniform sampler2D T; void main(){ o = texelFetch(T, ivec2(gl_FragCoord.xy), 0); }`;
 const WATER = `#version 300 es
@@ -94,7 +94,7 @@ float level(usampler2D D){ vec2 q = p/20. + .5; ivec2 i = ivec2(floor(q)); vec2 
  if (w < .05) return -1.; float m = n/w, t = 0.; for (int k = 0; k < 4; k++) t += b[k]*(on[k] ? l[k] : l[k] > 0. ? min(l[k], m) : m); return t; }      // towards a dry square the water falls to its lowest ground, and never climbs
 ${RAMP}
 ${SHARE}
-void main(){ float mine = 1. - min(1., all()); if (mine <= 0.) discard; vec2 q = p/4. + .5; ivec2 i = ivec2(floor(q)); vec2 f = fract(q); uvec2 here = texelFetch(G, ivec2(floor(p/4.)) + 1, 0).rg; if (here.r == 255u) discard; float h = 0., pond = 0.;
+void main(){ float mine = 1. - min(1., total()); if (mine <= 0.) discard; vec2 q = p/4. + .5; ivec2 i = ivec2(floor(q)); vec2 f = fract(q); uvec2 here = texelFetch(G, ivec2(floor(p/4.)) + 1, 0).rg; if (here.r == 255u) discard; float h = 0., pond = 0.;
  float own = float(texelFetch(low, ivec2(floor(p/20.)) + 1, 0).r) + 4.*float(here.r);
  for (int k = 0; k < 4; k++){ ivec2 e = i + ivec2(k&1, k>>1); uvec2 g = texelFetch(G, e, 0).rg; float b = ((k&1)==1?f.x:1.-f.x)*((k>>1)==1?f.y:1.-f.y); h += b*(g.r == 255u ? own + 30. : float(texelFetch(low, (e+4)/5, 0).r) + 4.*float(g.r)); pond += b*float(g.g); }
  float a = level(A), b2 = level(B), c = level(C); float da = a < 0. ? 0. : max(a-h, 0.), db = b2 < 0. ? 0. : max(b2-h, 0.); float d = mix(da, db, mixed), calm = c < 0. ? 0. : max(c-h, 0.); o = paint(d, calm, clamp(pond*1.6-.3, 0., 1.), .7)*mine; }`;
@@ -105,7 +105,7 @@ float g(ivec2 e){ return float(texelFetch(G, clamp(e, ivec2(0), textureSize(G,0)
 float depth(usampler2D D, float h){ vec2 q = p/res - .5; ivec2 i = ivec2(floor(q)); vec2 f = fract(q); float n = 0., w = 0.; for (int k = 0; k < 4; k++){ ivec2 e = clamp(i + ivec2(k&1, k>>1), ivec2(0), textureSize(D,0)-1); uint d = texelFetch(D, e, 0).r; if (d > 0u){ float b = ((k&1)==1?f.x:1.-f.x)*((k>>1)==1?f.y:1.-f.y); n += b*(g(e) + cm(d)); w += b; } } return w > .25 ? max(n/w - h, 0.) : 0.; }
 ${RAMP}
 ${SHARE}
-void main(){ vec2 q = p/res - .5; ivec2 i = ivec2(floor(q)); vec2 f = fract(q); float h = mix(mix(g(i),g(i+ivec2(1,0)),f.x), mix(g(i+ivec2(0,1)),g(i+ivec2(1,1)),f.x), f.y); float d = mix(depth(A,h), depth(B,h), mixed); o = paint(d, depth(C,h), float(texelFetch(Q, clamp(ivec2(p/res), ivec2(0), textureSize(Q,0)-1), 0).r), 1.)*inside(own)/max(1., all()); }`;
+void main(){ vec2 q = p/res - .5; ivec2 i = ivec2(floor(q)); vec2 f = fract(q); float h = mix(mix(g(i),g(i+ivec2(1,0)),f.x), mix(g(i+ivec2(0,1)),g(i+ivec2(1,1)),f.x), f.y); float d = mix(depth(A,h), depth(B,h), mixed); o = paint(d, depth(C,h), float(texelFetch(Q, clamp(ivec2(p/res), ivec2(0), textureSize(Q,0)-1), 0).r), 1.)*inside(own)/max(1., total()); }`;
 const SKY = `#version 300 es
 precision highp float; in vec2 p; out vec4 o; uniform sampler2D A, B, E; uniform float mixed, side, strong, edge; uniform vec3 color[9]; uniform float from[9];
 float cubic(sampler2D T, vec2 q){ vec2 z = vec2(textureSize(T,0)), i = floor(q-.5)+.5, f = q-i, w0 = f*(f*(-f+3.)-3.)+1., w1 = f*f*(3.*f-6.)+4., w2 = f*(f*(-3.*f+3.)+3.)+1., w3 = f*f*f, g0 = w0+w1, g1 = w2+w3, h0 = i-1.+w1/g0, h1 = i+1.+w3/g1; return (g0.y*(g0.x*texture(T,h0/z).r+g1.x*texture(T,vec2(h1.x,h0.y)/z).r)+g1.y*(g0.x*texture(T,vec2(h0.x,h1.y)/z).r+g1.x*texture(T,h1/z).r))/36.; }
