@@ -56,7 +56,7 @@ def goes_on(P, C, most=200):
     way = lambda i, j: (P[j] - P[i]) / max(np.hypot(*(P[j] - P[i])), 1e-6)
     def on(k, end):
         a, b = A[k], B[k]
-        if b - a < 2: return np.zeros(0, int)
+        if b - a < 1: return np.zeros(0, int)
         here = b if end else a; d = way(max(a, b - 8), b) if end else way(min(b, a + 8), a); best = (.6, None)
         for q in t.query_ball_point(P[here], 5):
             m = q % n
@@ -76,20 +76,25 @@ def make():
         if c is None or c.shape != (T.SIDE, T.SIDE): continue
         z = np.where(c == -32768, np.nan, c / 50.).reshape(T.SIDE // 2, 2, -1, 2); z = np.nanmean(z, (1, 3))[::-1]; e[k] = z[((P[k, 1] - j * T.SIDE) // 2).astype(int), ((P[k, 0] - i * T.SIDE) // 2).astype(int)]
     chain = np.flatnonzero(np.r_[True, (np.diff(R) != 0) | (np.hypot(*np.diff(P, axis=0).T) > 5)]); f = np.where(np.isfinite(e), e, 9999.); river, road = crossed(R, P); G = []
-    C = np.r_[chain, len(R)]; h = f.copy(); from flood.site import base; _, _, D = base.roads(); far = [400. if c or n.startswith('Ramp') else 120. if n else 250. for c, n in zip(D['cls'], D['name'])]
+    C = np.r_[chain, len(R)]; h = f.copy(); from flood.site import base; _, _, D = base.roads(); same = lambda a, b: D['name'][a] == D['name'][b]; far = [400. if c or n.startswith('Ramp') else 120. if n else 250. for c, n in zip(D['cls'], D['name'])]
     for (a, b), (u, v) in zip(zip(C, C[1:]), goes_on(P, C)):
         N = np.r_[u, np.arange(a, b), v]; k = len(u); m = k + b - a; h[a:b] = small_gaps(f[N])[k:m]
         for p, q in long_gaps(f[N], river[N] | road[N], longest=far[R[a]]):
             line = np.linspace(f[N[p]], f[N[q]], q - p + 1); p0, q0 = max(p, k), min(q, m - 1)
             if q0 > p0: h[N[p0:q0 + 1]] = np.maximum(h[N[p0:q0 + 1]], line[p0 - p:q0 - p + 1]); G.append((N[p0], N[q0]))
-    from scipy.spatial import cKDTree      # a ramp that leaves a bridge: its first points hang between the bridge and its own first rim
+    from scipy.spatial import cKDTree      # a ramp that leaves a bridge: its first points hang between the bridge and its own first rim, up which it climbs as steeply as no road does (a street that passes under the bridge does not)
     up = np.flatnonzero(h - f > 1.5); t = cKDTree(P[up])
     for a, b in zip(C, C[1:]):
         for N in (np.arange(a, b), np.arange(b - 1, a - 1, -1)):
             d, i = t.query(P[N[0]], distance_upper_bound=5)
             if len(N) < 6 or not np.isfinite(d) or R[up[i]] == R[a] or h[up[i]] - h[N[0]] < 1.5: continue
             z = h[up[i]]; m = np.arange(len(N[:150])) * 2.; k = np.flatnonzero(f[N[:150]] >= z - .06 * m - 1)
-            if len(k): h[N[:k[0] + 1]] = np.maximum(h[N[:k[0] + 1]], np.linspace(z, f[N[k[0]]], k[0] + 1)); G.append((min(N[0], N[k[0]]), max(N[0], N[k[0]])))
+            if len(k) and k[0] >= 5 and (f[N[5:k[0] + 1]] - f[N[:k[0] - 4]]).max() >= 1.8: h[N[:k[0] + 1]] = np.maximum(h[N[:k[0] + 1]], np.linspace(z, f[N[k[0]]], k[0] + 1)); G.append((min(N[0], N[k[0]]), max(N[0], N[k[0]])))
+    up = np.flatnonzero(h - f > 1.5); t = cKDTree(P[up])      # short pieces that lie on a bridge from end to end
+    for a, b in zip(C, C[1:]):
+        if b - a > 40 or (h[a:b] - f[a:b]).max() > 1.5: continue
+        (d, i), (d2, j) = t.query(P[a], distance_upper_bound=5), t.query(P[b - 1], distance_upper_bound=5)
+        if np.isfinite(d) and np.isfinite(d2) and min(h[up[i]] - f[a], h[up[j]] - f[b - 1]) > 1.5 and same(R[up[i]], R[a]) and same(R[up[j]], R[a]): h[a:b] = np.maximum(h[a:b], np.linspace(h[up[i]], h[up[j]], b - a)); G.append((a, b - 1))
     lift = np.where(np.isfinite(e), np.round((h - f) * 100), 0).astype('i4')
     cm = np.where(np.isfinite(e), np.round(e * 100), 0).astype('i4'); np.savez_compressed(FILE, ground=np.diff(cm, prepend=0), lift=lift.clip(0, 65535).astype('u2'), bridges=np.array(G, 'i4').reshape(-1, 2)); print(len(R), 'points, on small gaps', int((lift > 19).sum()), 'points, without a height', int(np.isnan(e).sum()), len(chain), 'pieces', len(G), 'long bridges')
 

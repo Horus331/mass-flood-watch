@@ -37,7 +37,7 @@ def shade(H, dx, up):
 def towns():
     """All towns of the state map: name, label point, outlines in metres, and whether MassDOT counts it to District 3."""
     J = json.loads((ROOT / 'docs/major.json').read_text())['origin']; dec = lambda a, s=0: np.c_[utm(J[0] + np.cumsum(np.array(a[s:], float)[0::2]) / J[2], J[1] + np.cumsum(np.array(a[s:], float)[1::2]) / J[2])]
-    D3 = {f['properties']['name'].title() for f in json.loads((ROOT / 'docs/data.json').read_text())['towns']['features'] if str(f['properties'].get('district')).split('.')[0] == '3'}
+    D3 = {f['properties']['name'].title() for f in json.loads((ROOT / 'docs/data.json').read_text())['towns']['features'] if str(f['properties'].get('district')).split('.')[0] == '3'} | {'Acton', 'Ayer', 'Medfield', 'Millbury'}      # MassDOT counts 77 towns; docs/data.json still has these four in other districts (29 December 2026)
     return [dict(n=t['n'].title(), at=utm(*t['l']), d3=t['n'].title() in D3, p=[[dec(r) for r in p] for p in t['p']]) for t in json.loads((ROOT / 'docs/towns.json').read_text())['towns']], dec
 
 
