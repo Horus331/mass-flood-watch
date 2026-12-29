@@ -2,11 +2,11 @@
 storm.bin: about, rain [hour, y, x] tenths of mm on 1 km, one line per road that gets 15 cm of water or more, and every closed (2) or risky (1) piece of it in every hour.
 w_*.bin: depth [452, 452, hour], pack.code bytes above the lowest ground of each 20 m square; the first is the quiet hour before the storm, the next is hour `from`.
 python -m flood.site.storm deepest <out.npz> <hours folder> ... : the deepest water of all these storms in steps of 5 cm, for base.py"""
-import functools, json, sys
+import json, sys
 from pathlib import Path
 import numpy as np
 from flood import core, places
-from flood.site import base, pack
+from flood.site import base, heights, pack
 
 N = pack.SIDE // 20; M = N + 2; STEP = 2.6
 
@@ -59,15 +59,9 @@ def water(F, storm, out, first, last):
 near = lambda r, p: list(zip(r.tolist(), np.round(p[:, 0] * 10).astype(int).tolist(), np.round(p[:, 1] * 10).astype(int).tolist()))      # a road point by its road and place
 
 
-@functools.lru_cache(1)
-def lifts():
-    """How much higher a road runs on its long bridges than the model read it, cm (prep/decks.py)."""
-    z = np.load(core.HERE / 'data/decks.npz'); return dict(zip(near(z['road'], z['xy']), z['lift_cm'].tolist()))
-
-
 def finer(z, name, W):
     """The road points of a basin, with those inside a street view (streets.py, q_<basin>_<k>.npz) taken from there for the hours it covers: one street, one answer. Windows that overlap: the deeper one."""
-    road, xy, cm = z['road'], z['xy'], z['cm'].astype(int); L = lifts(); cm = np.maximum(cm - np.array([L.get(k, 0) for k in near(road, xy)], int), 0)
+    road, xy, cm, _ = heights.again(z, name)
     if not W: return road, xy, cm
     R, P = places.road_points(places.touching(name)); key = near; order = {k: i for i, k in enumerate(key(R, P))}; at = [order.get(k, -1) for k in key(road, xy)]; assert min(at, default=0) >= 0, 'road points of the run are not those of the map'
     got = dict(zip(at, cm.T.copy())); new = {}
@@ -80,6 +74,15 @@ def finer(z, name, W):
     got.update(new); I = sorted(i for i, v in got.items() if v.max() >= 5); return R[I], P[I], np.stack([got[i] for i in I], 1)
 
 
+def ranking(storm, F):
+    """The frozen ranking with the new model's water alone, for a storm that has no list of its own."""
+    from flood import rank; m = {}
+    for f in F:
+        z = np.load(f); c = z['cm'].max(0).astype(float) if z['cm'].size else np.zeros(0)
+        for r, v in zip(z['road'].tolist(), c.tolist()): m[r] = max(m.get(r, 0.), v)
+    n = len(places._roads()); v = rank.second(storm, m, list(range(n))); return sorted(v, key=lambda r: -v[r])[:3000]
+
+
 def main(folder, storm, out, rank, reports=None, first=0, last=None, windows=None, **say):
     """first, last: the hours of the storm the page shows; windows: folder with the q files of the street views"""
     last = len(np.load(core.HERE / f'data/storms/{storm}.npz')['rain']) - 1 if last is None else last; F = sorted(Path(folder).glob(f'hours_*_{storm}.npz')); out = Path(out) / f's_{storm}'; out.mkdir(parents=True, exist_ok=True); size, dry = water(F, storm, out, first, last); print(len(F), 'basins, water', round(size / 1e6, 1), 'MB, squares without a run', dry); S = []
@@ -88,7 +91,7 @@ def main(folder, storm, out, rank, reports=None, first=0, last=None, windows=Non
     for k, s in zip(own, S): cm[k] = np.maximum(cm[k], s[2].max(1))
     best = {}
     for k, (r, p, d) in enumerate(S): q = d.max(0); a = int(q.argmax()); best[r] = max(best.get(r, (0,)), (int(q[a]), round(float(p[a, 0])), round(float(p[a, 1]))))
-    closed = {r for r in ids if cm[at[r]].max() >= 30}; order = [r for r in json.loads(Path(rank).read_text()) if r in closed]; place = {r: k + 1 for k, r in enumerate(order)}; rain, edge, corner, t0 = rain_grid(storm); names = sorted({R['name'][r] for r in ids}); na = {n: k for k, n in enumerate(names)}; n, xy = base.chain([s[1] for s in S], corner[0], corner[1]); inside = base_mask(corner, rain.shape[1:]); L = json.loads(Path(reports).read_text()) if reports else []
+    closed = {r for r in ids if cm[at[r]].max() >= 30}; order = [r for r in (json.loads(Path(rank).read_text()) if Path(rank).exists() else ranking(storm, F)) if r in closed]; place = {r: k + 1 for k, r in enumerate(order)}; rain, edge, corner, t0 = rain_grid(storm); names = sorted({R['name'][r] for r in ids}); na = {n: k for k, n in enumerate(names)}; n, xy = base.chain([s[1] for s in S], corner[0], corner[1]); inside = base_mask(corner, rain.shape[1:]); L = json.loads(Path(reports).read_text()) if reports else []
     about = dict(id=storm, first=first, last=last, t0=t0, hours=len(rain), corner=corner, side=1000, net=rain.shape[1:], deep=len(closed), towns=TT, names=names, dry=dry, reports=L, **say)
     print('storm', pack.write(out / 'storm.bin', about=about, rain=pack.steps(np.round(rain * 10).astype('u2'), 2), edge=(edge * 255).astype('u1'), heavy=np.round(rain[:, inside].max(1) * 10).astype('u2'), road=np.array(ids, 'i4'), name=np.array([na[R['name'][r]] for r in ids], 'u2'), town=np.array([TT.index((R['town'][r] or '').title()) for r in ids], 'u1'), cls=np.array([R['cls'][r] for r in ids], 'u1'), cars=np.array([R['cars'][r] for r in ids], 'i4'), rank=np.array([place.get(r, 0) for r in ids], 'u2'), spot=np.array([best[r][1:] for r in ids], 'i4'), cm=pack.steps(np.minimum(cm, 9999).astype('u2'), 1), span_road=own.astype('u2'), span_n=n, span_xy=xy, piece=P.astype('i4')), len(ids), 'roads', len(closed), 'closed', len(P), 'pieces')
 

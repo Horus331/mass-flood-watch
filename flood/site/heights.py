@@ -1,0 +1,119 @@
+"""How high the roads run, for the website: python -m flood.site.heights -> flood/data/road_heights.npz (needs the lidar tiles).
+The model reads a road from the laser ground, which has no bridges, and closes the gaps with terrain.deck. On 29 December 2026 two faults of that reading came out: a long bridge stays at river level (a highway closes because of the river under it), and the low end of a street steeper than 12 % is lifted (a street that floods stays open).
+Here both are put right, and `again` reads the water of a finished run once more with the right heights. The scored runs keep their own reading (rules/sealed.md).
+road_heights.npz: ground [point] cm, steps from the point before, for every road point of places.road_points in its order; lift [point] cm that the road runs above it, on bridges and over culverts; bridges: first and last point of the long ones."""
+import functools, json
+import numpy as np
+from flood import core, places
+from flood.pieces import terrain as T
+
+FILE = core.HERE / 'data/road_heights.npz'
+
+
+def small_gaps(e, step=2., steep=.12):
+    """terrain.deck without its lifted ends: a gap is closed only where the road stands higher on both sides."""
+    from scipy.ndimage import grey_closing
+    e = np.asarray(e, float); out = e.copy(); n = len(e)
+    for w in (5, 7, 11, 15, 21, 31):
+        if n >= 3: c = grey_closing(np.pad(e, w, constant_values=-1e6), w)[w:-w]; out = np.where(c - e > steep * (w - 1) * step / 2, np.maximum(out, c), out)
+    return out
+
+
+def long_gaps(e, under, step=2., drop=1.8, over=5, longest=400., grade=.2):
+    """-> [(first, last)] rims of long bridges: the ground falls by `drop` m or more within `over` points, as no road does, climbs the same way again within `longest` m to a height the road could reach, stays below the line between the rims, and `under` says that a river or another road passes there."""
+    n = len(e); got = []
+    if n <= over + 1: return got
+    d = e[over:] - e[:-over]; fine = np.abs(d) < 40; down, up = np.flatnonzero((d <= -drop) & fine), np.flatnonzero((d >= drop) & fine); k = 0
+    while k < len(down):
+        a = down[k]; u = up[(up > a) & (up <= a + longest / step)]; best = None
+        while a > 0 and .15 < e[a - 1] - e[a] < 5: a -= 1      # up to the rim
+        for steep in (lambda m: .06 * m + 1, lambda m: grade * m):      # the nearest rim at the height of a normal road, else one that the road could just reach
+            for b in u:
+                b = b + over
+                while b < n - 1 and .15 < e[b + 1] - e[b] < 5: b += 1
+                if abs(e[b] - e[a]) > steep((b - a) * step) or not under[a:b + 1].any(): continue
+                line = e[a] + (e[b] - e[a]) * np.arange(b - a + 1) / (b - a)
+                if (e[a:b + 1] <= line + .8).all(): best = b; break
+            if best: break
+        if best: got.append((a, best)); k = np.searchsorted(down, best)
+        else: k += 1
+    return got
+
+
+def crossed(R, P):
+    """[point] True where a river of the state map lies within 25 m, or another road within 6 m that is not the same street."""
+    from scipy.spatial import cKDTree; from shapely.geometry import LineString; from flood.site import base
+    _, dec = base.towns(); W = json.loads((places.ROOT / 'docs/water.json').read_text()); L = [dec(r, 1) for r in W['rivers']]; L = [a for a in L if len(a) > 1]; Q = np.concatenate([np.array([LineString(a).interpolate(t).coords[0] for t in np.arange(0, LineString(a).length, 8)]) for a in L]); on = cKDTree(Q).query(P, distance_upper_bound=25)[0] < 25
+    names = np.array(places.road_names(), object); t = cKDTree(P); D, I = t.query(P, k=12, distance_upper_bound=6); other = np.zeros(len(P), bool)
+    for q in range(1, 12): ok = np.isfinite(D[:, q]); i = np.where(ok, I[:, q], 0); other |= ok & (R[i] != R) & (np.array([names[a] != names[b] or not names[a] for a, b in zip(R.tolist(), R[i].tolist())]))
+    return on, other
+
+
+def goes_on(P, C, most=200):
+    """For every piece the points that carry its street on before its start and after its end, up to `most`: of the pieces that begin or end within 5 m the one that keeps the direction best. -> [(points before, in road order; points after)]"""
+    from scipy.spatial import cKDTree
+    A, B = C[:-1], C[1:] - 1; n = len(A); E = np.r_[A, B]; t = cKDTree(P[E]); out = []
+    way = lambda i, j: (P[j] - P[i]) / max(np.hypot(*(P[j] - P[i])), 1e-6)
+    def on(k, end):
+        a, b = A[k], B[k]
+        if b - a < 2: return np.zeros(0, int)
+        here = b if end else a; d = way(max(a, b - 8), b) if end else way(min(b, a + 8), a); best = (.6, None)
+        for q in t.query_ball_point(P[here], 5):
+            m = q % n
+            if m == k or B[m] - A[m] < 2: continue
+            I = np.arange(A[m], B[m] + 1)[:most] if q < n else np.arange(B[m], A[m] - 1, -1)[:most]; best = max(best, (float(way(I[0], I[min(8, len(I) - 1)]) @ d), m, tuple(I)), key=lambda v: v[0])
+        return np.array(best[2], int) if best[1] is not None else np.zeros(0, int)
+    return [(on(k, False)[::-1], on(k, True)) for k in range(n)]
+
+
+def make():
+    from collections import defaultdict
+    R, P = places.road_points(range(len(places._roads()))); tiles = defaultdict(list); e = np.full(len(R), np.nan); I, J = (P[:, 0] // T.SIDE).astype(int), (P[:, 1] // T.SIDE).astype(int); o = np.lexsort((J, I)); cut = np.flatnonzero(np.r_[True, (np.diff(I[o]) != 0) | (np.diff(J[o]) != 0), True]); here, more, _ = T._lists()
+    for a, b in zip(cut, cut[1:]):
+        k = o[a:b]; i, j = I[k[0]], J[k[0]]
+        try: c = T.tile(i, j, whole=True) if (T.TILES / f'whole_{i}_{j}.npz').exists() or any((t := q.get((i, j))) and (T.TILES / f'{t[0]}.npz').exists() for q in (here, more)) else None
+        except Exception: c = None
+        if c is None or c.shape != (T.SIDE, T.SIDE): continue
+        z = np.where(c == -32768, np.nan, c / 50.).reshape(T.SIDE // 2, 2, -1, 2); z = np.nanmean(z, (1, 3))[::-1]; e[k] = z[((P[k, 1] - j * T.SIDE) // 2).astype(int), ((P[k, 0] - i * T.SIDE) // 2).astype(int)]
+    chain = np.flatnonzero(np.r_[True, (np.diff(R) != 0) | (np.hypot(*np.diff(P, axis=0).T) > 5)]); f = np.where(np.isfinite(e), e, 9999.); river, road = crossed(R, P); G = []
+    C = np.r_[chain, len(R)]; h = f.copy(); from flood.site import base; _, _, D = base.roads(); far = [400. if c or n.startswith('Ramp') else 120. if n else 250. for c, n in zip(D['cls'], D['name'])]
+    for (a, b), (u, v) in zip(zip(C, C[1:]), goes_on(P, C)):
+        N = np.r_[u, np.arange(a, b), v]; k = len(u); m = k + b - a; h[a:b] = small_gaps(f[N])[k:m]
+        for p, q in long_gaps(f[N], river[N] | road[N], longest=far[R[a]]):
+            line = np.linspace(f[N[p]], f[N[q]], q - p + 1); p0, q0 = max(p, k), min(q, m - 1)
+            if q0 > p0: h[N[p0:q0 + 1]] = np.maximum(h[N[p0:q0 + 1]], line[p0 - p:q0 - p + 1]); G.append((N[p0], N[q0]))
+    from scipy.spatial import cKDTree      # a ramp that leaves a bridge: its first points hang between the bridge and its own first rim
+    up = np.flatnonzero(h - f > 1.5); t = cKDTree(P[up])
+    for a, b in zip(C, C[1:]):
+        for N in (np.arange(a, b), np.arange(b - 1, a - 1, -1)):
+            d, i = t.query(P[N[0]], distance_upper_bound=5)
+            if len(N) < 6 or not np.isfinite(d) or R[up[i]] == R[a] or h[up[i]] - h[N[0]] < 1.5: continue
+            z = h[up[i]]; m = np.arange(len(N[:150])) * 2.; k = np.flatnonzero(f[N[:150]] >= z - .06 * m - 1)
+            if len(k): h[N[:k[0] + 1]] = np.maximum(h[N[:k[0] + 1]], np.linspace(z, f[N[k[0]]], k[0] + 1)); G.append((min(N[0], N[k[0]]), max(N[0], N[k[0]])))
+    lift = np.where(np.isfinite(e), np.round((h - f) * 100), 0).astype('i4')
+    cm = np.where(np.isfinite(e), np.round(e * 100), 0).astype('i4'); np.savez_compressed(FILE, ground=np.diff(cm, prepend=0), lift=lift.clip(0, 65535).astype('u2'), bridges=np.array(G, 'i4').reshape(-1, 2)); print(len(R), 'points, on small gaps', int((lift > 19).sum()), 'points, without a height', int(np.isnan(e).sum()), len(chain), 'pieces', len(G), 'long bridges')
+
+
+@functools.lru_cache(1)
+def load():
+    """-> R, P of all road points, ground, height as the road really runs (m, 9999 where nobody measured), first point of every road"""
+    z = np.load(FILE); R, P = places.road_points(range(len(places._roads()))); g = np.cumsum(z['ground']) / 100.; g = np.where(g > 0, g, 9999.); h = g + z['lift'] / 100.
+    return R, P, g, h, np.r_[np.flatnonzero(np.r_[True, np.diff(R) != 0]), len(R)]
+
+
+def of(name):
+    """The points of the roads that touch a basin, in the order of places.road_points -> numbers into load()"""
+    R, _, _, _, s = load(); at = dict(zip(R[s[:-1]].tolist(), range(len(s) - 1))); K = [at[r] for r in places.touching(name).tolist() if r in at]; return np.concatenate([np.arange(s[k], s[k + 1]) for k in K]) if K else np.zeros(0, int)
+
+
+def again(z, name):
+    """The hours file of a basin read once more: -> road, xy, cm [hour, point] with the right heights. Water that a culvert sends over the road is kept as the run had it."""
+    from flood.site.storm import near
+    R, P, g, h, _ = load(); N = of(name); X, Y = z['box'][:2]; low = z['low']; r, c = ((P[N, 1] - Y) // 20).astype(int), ((P[N, 0] - X) // 20).astype(int); ok = (r >= 0) & (c >= 0) & (r < low.shape[0]) & (c < low.shape[1]); ok[ok] = np.isfinite(low[r[ok], c[ok]]); N, r, c = N[ok], r[ok], c[ok]
+    old = np.zeros(len(N)); cut = np.flatnonzero(np.r_[True, np.diff(R[N]) != 0, True])
+    for a, b in zip(cut, cut[1:]): old[a:b] = T.deck(g[N[a:b]])
+    depth = z['depth'][:, r, c].astype(float); level = np.where(depth > 0, low[r, c] * 100 + depth, -1e6); read = lambda e: np.maximum(level - np.maximum(e, low[r, c]) * 100, 0); was, new = read(old), read(h[N]); at = {k: i for i, k in enumerate(near(z['road'], z['xy']))}; J = np.array([at.get(k, -1) for k in near(R[N], P[N])]); run = np.where(J >= 0, z['cm'][:, J].astype(float), 0); over = run > was + 4      # a culvert that runs over
+    cm = np.round(np.where(over, np.maximum(new, run), new)).astype(int); keep = cm.max(0) >= 5; same = np.abs(run - was)[:, J >= 0]; return R[N][keep], P[N][keep], cm[:, keep], dict(points=len(N), same=float((same <= 2).mean()), over=int(over.any(0).sum()))
+
+
+if __name__ == '__main__': make()

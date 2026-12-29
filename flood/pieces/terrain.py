@@ -318,24 +318,3 @@ def deck(e, step=2., steep=.12):
     for w in (5, 7, 11, 15, 21, 31):
         if len(e) >= 3: c = grey_closing(e, w, mode='nearest'); out = np.where(c - e > steep * (w - 1) * step / 2, np.maximum(out, c), out)
     return out
-
-
-def long_bridge(e, step=2., drop=1.8, over=5, longest=400., grade=.25):
-    """Heights along one road with long bridges put back, which deck() leaves out because the gap is wide: the ground falls by `drop` m or more within `over` points, as no road does, and climbs the same way again within `longest` m, to a height the road could reach. Between the two rims the road is a straight line.
-    For the website only (29 December 2026); the runs that are scored read their roads with deck() alone."""
-    e = np.asarray(e, float); n = len(e); out = e.copy()
-    if n <= over + 1: return out
-    d = e[over:] - e[:-over]; down, up = np.flatnonzero((d <= -drop) & (e[over:] > -90) & (e[:-over] < 9000)), np.flatnonzero((d >= drop) & (e[over:] < 9000)); k = 0
-    while k < len(down):
-        a = down[k]
-        while a > 0 and e[a - 1] > e[a] + .15: a -= 1      # up to the rim
-        u = up[(up > a) & (up <= a + longest / step)]; best = None
-        for b in u[::-1]:      # the farthest rim that is high enough; what lies between must stay below the line
-            b = b + over
-            while b < n - 1 and .15 < e[b + 1] - e[b] < 5: b += 1
-            if abs(e[b] - e[a]) > grade * (b - a) * step: continue
-            line = e[a] + (e[b] - e[a]) * np.arange(b - a + 1) / (b - a)
-            if (e[a:b + 1] <= line + .8).all() and (line - e[a:b + 1]).max() >= drop: best = (b, line); break
-        if best: b, line = best; out[a:b + 1] = np.maximum(out[a:b + 1], line); k = np.searchsorted(down, b)
-        else: k += 1
-    return out

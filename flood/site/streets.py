@@ -9,7 +9,7 @@ from scipy.ndimage import binary_dilation, distance_transform_edt
 from flood import core, places, water
 from flood.pieces import terrain as T
 from flood.pieces.steps import _kept
-from flood.site import base, pack, storm as st
+from flood.site import base, heights, pack, storm as st
 
 SHOW, ROOM, STEP = 800, 100, 10      # metres shown, metres around, minutes
 
@@ -58,8 +58,8 @@ def houses(x0, y0, w, h, res):
     return A.reshape(h // res, 2, w // res, 2).mean((1, 3))
 
 
-def one(tray, z, x0, y0, say=print, frames=None):
-    """x0, y0: south-west corner of what is shown. z: the hours file of the basin."""
+def one(tray, z, x0, y0, say=print, page=(0, 999)):
+    """x0, y0: south-west corner of what is shown. z: the hours file of the basin. page: first and last hour of the storm that the page shows."""
     t0 = time.time(); g = tray['grid']; D = 20; bx, by = tray['box'][:2]; ny, nx = g['s'].shape[:2]; r0, c0 = int(y0 - ROOM - by) // D, int(x0 - ROOM - bx) // D; M = (SHOW + 2 * ROOM) // D; a, b, c, d = max(r0, 0), min(r0 + M, ny), max(c0, 0), min(c0 + M, nx); S = np.s_[a:b, c:d]; F = np.s_[a * 10:b * 10, c * 10:d * 10]
     G, street = tray['ground_m'][F].astype('f4'), tray['street_m'][F]; h_, w_ = G.shape; X0, Y0 = bx + c * D, by + a * D; roof = houses(X0, Y0, w_ * 2, h_ * 2, 2) > .5; bed = binary_dilation(np.nan_to_num(street - G) > .4, iterations=1); wall = roof & ~bed & np.isfinite(G); land = np.isfinite(G)
     up = lambda A, n=10: np.repeat(np.repeat(A, n, -2), n, -1); low = z['low'][S]; dep = z['depth'][:, a:b, c:d].astype(float) / 100; E, N = z['east'].astype('f4'), z['north'].astype('f4'); H = len(dep)
@@ -81,11 +81,10 @@ def one(tray, z, x0, y0, say=print, frames=None):
         for q, m in zip(np.asarray(P), big): drain(int(q[0]), int(q[1]), float(m))
     rough = up(g['rough'][S]).astype('f4'); inside = np.s_[(y0 - Y0) // 2:(y0 - Y0) // 2 + SHOW // 2, (x0 - X0) // 2:(x0 - X0) // 2 + SHOW // 2] if x0 >= X0 and y0 >= Y0 else np.s_[:, :]
     inside = np.s_[int(max(y0 - Y0, 0)) // 2:int(y0 - Y0 + SHOW) // 2, int(max(x0 - X0, 0)) // 2:int(x0 - X0 + SHOW) // 2]; hx, hy = X0 + inside[1].start * 2, Y0 + inside[0].start * 2
-    R, Pt = (v[_kept(tray)] for v in tray['road_points']); m = (Pt[:, 0] > hx + 6) & (Pt[:, 0] < X0 + min(inside[1].stop, w_) * 2 - 6) & (Pt[:, 1] > hy + 6) & (Pt[:, 1] < Y0 + min(inside[0].stop, h_) * 2 - 6); keep = np.isin(R, np.unique(R[m])); R, Pt = R[keep], Pt[keep]; e = tray['street_m'][((Pt[:, 1] - by) // 2).astype(int), ((Pt[:, 0] - bx) // 2).astype(int)].astype(float); cut = np.flatnonzero(np.r_[True, np.diff(R) != 0, True])
-    for u, v in zip(cut, cut[1:]): e[u:v] = T.long_bridge(T.deck(np.nan_to_num(e[u:v], nan=9999.)))
+    R, Pt = (v[_kept(tray)] for v in tray['road_points']); m = (Pt[:, 0] > hx + 6) & (Pt[:, 0] < X0 + min(inside[1].stop, w_) * 2 - 6) & (Pt[:, 1] > hy + 6) & (Pt[:, 1] < Y0 + min(inside[0].stop, h_) * 2 - 6); keep = np.isin(R, np.unique(R[m])); R, Pt = R[keep], Pt[keep]; at = {k: n for n, k in enumerate(st.near(*(v[heights.of(tray['place'])] for v in heights.load()[:2])))}; e = heights.load()[3][heights.of(tray['place'])][[at[k] for k in st.near(R, Pt)]]      # the road as it runs, bridges in place
     m = (Pt[:, 0] > X0) & (Pt[:, 0] < X0 + w_ * 2 - 2) & (Pt[:, 1] > Y0) & (Pt[:, 1] < Y0 + h_ * 2 - 2) & (e < 9000); m &= (Pt[:, 0] > hx) & (Pt[:, 1] > hy) & (Pt[:, 0] < hx + SHOW) & (Pt[:, 1] < hy + SHOW); R, Pt, e = R[m], Pt[m], e[m]; py, px = ((Pt[:, 1] - Y0) // 2).astype(int), ((Pt[:, 0] - X0) // 2).astype(int)
     # the hours worth showing: from two hours before a road here gets 15 cm to two hours after the last; of a longer flood the 16 with the most closed road
-    wet = np.array([(up(dep[h] + np.nan_to_num(low))[py, px] - e).max(initial=0) for h in range(H)]); on = np.flatnonzero(wet >= .15); on = on if len(on) else np.array([wet.argmax()]); h0, h1 = max(on[0] - 2, 1), min(on[-1] + 2, H - 1); shut = np.array([((up(dep[h] + np.nan_to_num(low))[py, px] - e) >= .3).sum() for h in range(H)]); h0 = h0 if h1 - h0 < 16 else max(range(h0, h1 - 14), key=lambda u: shut[u:u + 16].sum()); h1 = min(h1, h0 + 15); calm = 6 if h0 > 1 else 0; h0 -= calm > 0      # one hour more at the start, not shown: the town's 20 m water settles on the 2 m ground
+    wet = np.array([(up(dep[h] + np.nan_to_num(low))[py, px] - e).max(initial=0) for h in range(H)]); on = np.flatnonzero(wet >= .15); on = on if len(on) else np.array([wet.argmax()]); on = on[(on > page[0]) & (on <= page[1] + 1)] if ((on > page[0]) & (on <= page[1] + 1)).any() else on; h0, h1 = max(on[0] - 2, 1, min(page[0] + 1, H - 1)), min(on[-1] + 2, H - 1, page[1] + 1); shut = np.array([((up(dep[h] + np.nan_to_num(low))[py, px] - e) >= .3).sum() for h in range(H)]); h0 = h0 if h1 - h0 < 16 else max(range(h0, h1 - 14), key=lambda u: (shut[u:u + 16].sum(), -abs(u + 3 - (np.flatnonzero(shut[h0:] > 0)[:1].sum() + h0)))); h1 = min(h1, h0 + 15); calm = 6 if h0 > 1 else 0; h0 -= calm > 0      # one hour more at the start, not shown: the town's 20 m water settles on the 2 m ground
     lv = up(np.where(dep[h0 - 1] > .02, dep[h0 - 1] + low, -999)); V = np.where(ok & (lv - np.nan_to_num(G, nan=9e9) > .03), lv - G, 0).astype('f4'); fr, tm, frc, steps = [V.copy()], [(h0 - 1) * 60], [], 0; mm = 3.6e6 / 4
     q = np.maximum(come, 0) * inn
     for h in range(h0, h1 + 1):      # hours file: 0 is the quiet hour, h is hour h - 1 of the storm
@@ -119,7 +118,7 @@ def main(storm_bin, hours, out, part='0/1', most='60'):
         if not f.exists(): print('no hours for', name); continue
         t = time.time(); tray = before_water(name, s, None); z = {k: v for k, v in np.load(f).items()}; print(name, len(by[name]), 'windows, ground ready after', round(time.time() - t), 's', flush=True)
         for k in by[name]:
-            try: o = one(tray, z, *W[k]); np.savez_compressed(out / f'q_{name}_{k}.npz', **by_hour(o)); print('p', k, save(o, out / f'p_{k}.bin', B['about']['corner']), flush=True)
+            try: o = one(tray, z, *W[k], page=(B['about']['first'], B['about']['last'])); np.savez_compressed(out / f'q_{name}_{k}.npz', **by_hour(o)); print('p', k, save(o, out / f'p_{k}.bin', B['about']['corner']), flush=True)
             except Exception as e: import traceback; traceback.print_exc(); print('LOST window', k, repr(e)[:200], flush=True)
 
 
