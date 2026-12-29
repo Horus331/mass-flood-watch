@@ -744,3 +744,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 15:13Z 29 Dec: four ideas from the coordinator's idea search queued after the storm work (BACKLOG IDEAS_DEC29: NO_RAIN_LABELS1 first, then DRY_CONTRAST1, NFIRS_FLOOD1, TOWN_SHARE1).
 - 15:52Z 29 Dec: 16:00Z hand-off logged. D10_28 solve done, post running. District 12Z votes logged (Op note 62). Third WARN_END1 case and gauge copy saved.
 - 16:00Z 29 Dec: D3_TOWNS77: District 3 now 77 towns (Acton, Ayer, Medfield, Millbury added, as MassDOT lists); 24 / 28 Dec tests keep the 73 (towns73.json, scorer filter). Wetlands result parked.
+- 16:19Z 29 Dec: first warnings check on the 77 towns ran cleanly (16:17Z, ACTIVE, NWS read, alerts now include the four towns). Four-town backfill for six open storms: 0 flood reports. ms4_fetch list now 77.
