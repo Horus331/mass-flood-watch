@@ -123,6 +123,14 @@ def hills4(x0, y0):
     s = shade(gaussian_filter(np.where(ok, Z, np.nanmedian(Z)), .8), 2, 2.2); s = np.where(ok, s, .707); v = np.clip(1 + (s - .707) * .42, .74, 1.07); p = pad // 2; v = v[p:-p, p:-p]; v = v.reshape(S // 4, 2, S // 4, 2).mean((1, 3)); return np.clip(LAND * v[::-1, :, None], 0, 255)
 
 
+def pools(f, least=60):
+    """[4 m cell] True on small ponds as well: ground level to 1 cm over least cells, the top of the water as the laser saw it."""
+    from scipy.ndimage import binary_dilation, label, maximum, minimum, minimum_filter
+    f = f.astype(int); flat = (maximum_filter(f, 3) - minimum_filter(f, 3) <= 1) & (f > 0); L, n = label(flat)
+    if not n: return flat
+    i = np.arange(n + 1); big = np.bincount(L.ravel(), minlength=n + 1) >= least; big[0] = False; big &= maximum(f, L, i) - minimum(f, L, i) <= 3; m = big[L]; return m | (binary_dilation(m, np.ones((3, 3))) & (np.abs(f - maximum_filter(np.where(m, f, -999), 3)) <= 4) & (f > 0))
+
+
 def block(a):
     b, G, out, deep = a; i, j = b; x0, y0 = i * S, j * S; M = N + 2; low = np.zeros((M, M), 'u2'); gr = np.zeros((M * 5 - 8, M * 5 - 8), 'u2'); pond = np.zeros(gr.shape, bool); most = np.zeros((M, M), 'u2'); G = Path(G); K = N * 5 + 2; D = {}
     for d in deep or []:
@@ -133,7 +141,7 @@ def block(a):
         if r2 <= r1 or c2 <= c1: continue
         s = np.s_[r1 - r0:r2 - r0, c1 - c0:c2 - c0]; on = lo[s] > 0
         if not on.any(): continue
-        low[r1:r2, c1:c2] = np.where(on, lo[s], low[r1:r2, c1:c2]); g = z['ground']; p = np.unpackbits(z['pond'])[:g.size].reshape(g.shape) > 0; e = np.s_[(r1 - r0) * 5:(r2 - r0) * 5, (c1 - c0) * 5:(c2 - c0) * 5]; q = np.s_[r1 * 5:r2 * 5, c1 * 5:c2 * 5]; five = np.repeat(np.repeat(on, 5, 0), 5, 1) & (g[e] > 0); big[q] = np.where(five, g[e], big[q]); bp[q] |= p[e]
+        low[r1:r2, c1:c2] = np.where(on, lo[s], low[r1:r2, c1:c2]); g = z['ground']; p = (np.unpackbits(z['pond'])[:g.size].reshape(g.shape) > 0) | pools(g); e = np.s_[(r1 - r0) * 5:(r2 - r0) * 5, (c1 - c0) * 5:(c2 - c0) * 5]; q = np.s_[r1 * 5:r2 * 5, c1 * 5:c2 * 5]; five = np.repeat(np.repeat(on, 5, 0), 5, 1) & (g[e] > 0); big[q] = np.where(five, g[e], big[q]); bp[q] |= p[e]
         if f.stem in D: most[r1:r2, c1:c2] = np.where(on, D[f.stem][s].astype('u2') * 5, most[r1:r2, c1:c2])
     cap = np.where(maximum_filter(most, 3) > 7, np.clip(maximum_filter(np.where(most > 7, low.astype(int) + most, 0), 3) - low + 40, 40, 1000), 0) if deep else np.full((M, M), 120); up = lambda A: np.repeat(np.repeat(A, 5, 0), 5, 1); rel = np.minimum(big.astype(int) - up(low.astype(int)), up(cap)); rel = np.where((big > 0) & (up(cap) > 0), np.clip(np.round(rel / 4), 0, 250), 255).astype('u1')
     rel, bp = rel[4:-4, 4:-4], bp[4:-4, 4:-4]; own, P, R = roads(); keep = [k for k, p in enumerate(P) if p[:, 0].max() > x0 - 30 and p[:, 0].min() < x0 + S + 30 and p[:, 1].max() > y0 - 30 and p[:, 1].min() < y0 + S + 30]; n, xy = chain([thin(P[k], .4) for k in keep], x0, y0); ids = [own[k] for k in keep]; names = sorted({R['name'][k] for k in ids}); at = {s: k for k, s in enumerate(names)}
