@@ -1,4 +1,4 @@
-"""Which share of each District 3 town's road length the website's runs compute: road points every 2 m against the squares of the basins in the job list.  python -m flood.checks.towns_covered <folder of ground files> <job list>"""
+"""Which share of each District 3 town's road length the website's runs compute: road points every 2 m against the squares of the basins in the job list.  python -m flood.checks.towns_covered <folder of ground files> <job list> [more job lists]"""
 import json, re, sys
 from pathlib import Path
 import numpy as np
@@ -6,10 +6,10 @@ from .. import places
 from ..site import base, heights
 
 
-def main(ground, jobs):
-    want = set(re.findall(r'\b0\d{11}\b', Path(jobs).read_text())); more = want
+def main(ground, *jobs):
+    J = [json.loads(Path(j).read_text()) for j in jobs]; named = lambda alone: {b for j in J if bool(j.get('alone')) == alone for q, _ in j['jobs'] for b in q}; want = named(False); more = want
     while more: more = {a for b in more for a in places.above(b)} - want; want |= more      # a run takes every basin above the ones named
-    have = {f.stem: f for f in Path(ground).glob('*.npz')}; road, P = heights.load()[:2]; done = np.zeros(len(road), bool)
+    want |= named(True); have = {f.stem: f for f in Path(ground).glob('*.npz')}; road, P = heights.load()[:2]; done = np.zeros(len(road), bool)
     print('basins that the job list runs', len(want), '| without a ground file:', sorted(want - set(have)), '| ground files not in the list:', sorted(set(have) - want))
     for b in sorted(want & set(have)):
         z = np.load(have[b]); x, y, w, h = z['box']; on = z['low'] > 0; c, r = ((P[:, 0] - x) // 20).astype(int), ((P[:, 1] - y) // 20).astype(int); k = (c >= 0) & (r >= 0) & (c < on.shape[1]) & (r < on.shape[0]); done[k] |= on[r[k], c[k]]
