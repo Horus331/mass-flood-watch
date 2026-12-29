@@ -740,3 +740,4 @@ Hand-offs 17 Dec 08:45Z to 20 Dec read and acted on below; the hourly status lin
 - 13:52Z 29 Dec: 14:00Z hand-off logged. Rule-2 end fixed at 29 Dec 21Z (28 Dec Op note 61). D10_28 queued (D10 settings; old engine starts channels a third full, so no gauge-flow inflow either way). Gauge copy and second WARN_END1 case saved.
 - 13:52Z 29 Dec: EDGE_WALL1 check: old engine's Sept 2023 District run keeps Route 2 (51321 / 51400) open, peak 3 cm.
 - 14:10Z 29 Dec: RELIAB1 and FAST_RAIN1 added to BACKLOG (low priority, coordinator's note from a video Mo shared); RELIAB1 not covered before, FAST_RAIN1 partly covered by HINDCAST.md.
+- 15:05Z 29 Dec: 15:00Z hand-off logged. STORM_TAIL3 live (wording; 12Z headline now names the 00Z run as the last run with likely closures). Road-height gap closing like the rebuild's deck(): not shared (this engine's only grey_dilation is on channel depth in w4_flood_gpu.py). Gauge copy saved; Fitchburg back under minor.
