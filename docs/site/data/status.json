@@ -1,13 +1,14 @@
 {
- "made": "2026-12-29T13:09Z",
+ "made": "2026-12-29T13:24Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-29T13:09Z",
+ "last_condition": "2026-12-29T13:24Z",
  "reasons": [
+  "Flood Warning until 2026-12-29T22:15Z (Ashland, Auburn, Bellingham, Blackstone, ...)",
   "Flood Warning until 2026-12-31T02:00Z (Bellingham, Blackstone, Berlin, Bolton, ...)",
   "Flood Warning until 2026-12-29T18:00Z (Framingham, Natick, Sudbury, Wayland)",
   "Flood Warning until 2026-12-29T18:00Z (Franklin, Holliston, Medway, Millis, ...)",
@@ -27,9 +28,29 @@
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-29T13:09Z",
+   "last": "2026-12-29T13:24Z",
    "next": "real time (checked every run)",
    "alerts": [
+    {
+     "event": "Flood Warning",
+     "sent": "2026-12-29T13:18Z",
+     "start": "2026-12-29T13:18Z",
+     "end": "2026-12-29T22:15Z",
+     "towns": [
+      "Ashland",
+      "Auburn",
+      "Bellingham",
+      "Blackstone",
+      "Boylston",
+      "Brookfield",
+      "Charlton",
+      "Douglas",
+      "Dudley",
+      "East Brookfield",
+      "Framingham",
+      "Franklin"
+     ]
+    },
     {
      "event": "Flood Warning",
      "sent": "2026-12-29T12:48Z",
@@ -283,15 +304,15 @@
    ]
   },
   "radar": {
-   "last": "2026-12-29T13:06Z",
-   "next": "2026-12-29T13:08Z",
+   "last": "2026-12-29T13:22Z",
+   "next": "2026-12-29T13:24Z",
    "product": "MRMS RadarOnly QPE 1 h",
-   "max_1h_mm": 0.8
+   "max_1h_mm": 0.4
   },
   "hrrr": {
-   "last": "2026-12-29T11:00Z",
-   "next": "2026-12-29T12:50Z",
-   "cycle": "2026-12-29 11Z",
+   "last": "2026-12-29T12:00Z",
+   "next": "2026-12-29T13:50Z",
+   "cycle": "2026-12-29 12Z",
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
@@ -307,8 +328,8 @@
    ]
   },
   "live_feeds": {
-   "last": "2026-12-29T12:19Z",
-   "next": "2026-12-29T13:19Z",
+   "last": "2026-12-29T13:15Z",
+   "next": "2026-12-29T14:15Z",
    "feeds": {
     "rain": "ok",
     "nowcast": "ok",
@@ -320,8 +341,8 @@
    }
   },
   "usgs_gauges": {
-   "last": "2026-12-29T12:20Z",
-   "next": "2026-12-29T13:20Z",
+   "last": "2026-12-29T13:16Z",
+   "next": "2026-12-29T14:16Z",
    "gauges": 37,
    "note": "USGS updates every ~15 min; this site reads them hourly (live feeds)"
   }
