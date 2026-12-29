@@ -1,7 +1,7 @@
 """One storm for the website: python -m flood.site.storm <hours folder> <storm> <out> <rank.json> [reports.json] -> s_<storm>/storm.bin and s_<storm>/w_<i>_<j>.bin
 storm.bin: about, rain [hour, y, x] tenths of mm on 1 km, one line per road that gets 15 cm of water or more, and every closed (2) or risky (1) piece of it in every hour.
 w_*.bin: depth [452, 452, hour], pack.code bytes above the lowest ground of each 20 m square; the first is the quiet hour before the storm, the next is hour `from`.
-python -m flood.site.storm deepest <out.npz> <hours folder> ... : the deepest water of all these storms, for base.py"""
+python -m flood.site.storm deepest <out.npz> <hours folder> ... : the deepest water of all these storms in steps of 5 cm, for base.py"""
 import json, sys
 from pathlib import Path
 import numpy as np
@@ -77,7 +77,7 @@ def base_mask(corner, shape):
 def deepest(out, *folders):
     D = {}
     for d in folders:
-        for f in sorted(Path(d).glob('hours_*.npz')): z = np.load(f); b = f.stem.split('_')[1]; m = z['depth'].max(0); D[b] = np.maximum(D[b], m) if b in D else m
+        for f in sorted(Path(d).glob('hours_*.npz')): z = np.load(f); b = f.stem.split('_')[1]; m = np.minimum(-(-z['depth'].max(0).astype(int) // 5), 255).astype('u1'); D[b] = np.maximum(D[b], m) if b in D else m
     np.savez_compressed(out, **D); print(len(D), 'basins')
 
 

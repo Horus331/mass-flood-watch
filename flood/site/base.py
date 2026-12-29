@@ -1,7 +1,7 @@
-"""The map under every storm of the website: python -m flood.site.base <ground folder> <out> [deepest.npz]. Needs the lidar tiles (FLOOD_TILES).
+"""The map under every storm of the website: python -m flood.site.base <ground folder> <out> [deepest.npz ...]. Needs the lidar tiles (FLOOD_TILES).
 -> map/over.bin the whole District (hills, towns, lakes, main roads), map/names.bin what the search finds, map/b_<i>_<j>.bin one square of 9 km:
    hills (WebP, 4 m), low [452, 452] cm, ground [2252, 2252] steps of 4 cm above low, 255 where water never comes, pond (bits, same grid), roads, houses. The grids have one extra square on every side.
-deepest.npz: for each basin the deepest water of any storm we show, cm [y, x] (storm.py writes it); without it the ground is kept wherever it lies less than 1.2 m above the lowest point of its square."""
+deepest.npz: for each basin the deepest water of any storm we show, in steps of 5 cm [y, x] (storm.py writes it); without it the ground is kept wherever it lies less than 1.2 m above the lowest point of its square."""
 import json, re, sys, functools
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -118,7 +118,9 @@ def hills4(x0, y0):
 
 
 def block(a):
-    b, G, out, deep = a; i, j = b; x0, y0 = i * S, j * S; M = N + 2; low = np.zeros((M, M), 'u2'); gr = np.zeros((M * 5 - 8, M * 5 - 8), 'u2'); pond = np.zeros(gr.shape, bool); most = np.zeros((M, M), 'u2'); G = Path(G); K = N * 5 + 2; D = np.load(deep) if deep else None
+    b, G, out, deep = a; i, j = b; x0, y0 = i * S, j * S; M = N + 2; low = np.zeros((M, M), 'u2'); gr = np.zeros((M * 5 - 8, M * 5 - 8), 'u2'); pond = np.zeros(gr.shape, bool); most = np.zeros((M, M), 'u2'); G = Path(G); K = N * 5 + 2; D = {}
+    for d in deep or []:
+        for k, v in np.load(d).items(): D[k] = np.maximum(D[k], v) if k in D else v
     big, bp = np.zeros((M * 5, M * 5), 'u2'), np.zeros((M * 5, M * 5), bool)      # with a whole extra square around; cut to one extra 4 m cell below
     for f in sorted(G.glob('*.npz')):
         z = np.load(f); X, Y, w, h = z['box']; c0, r0 = int(X - x0) // 20 + 1, int(Y - y0) // 20 + 1; lo = z['low']; ny, nx = lo.shape; r1, r2, c1, c2 = max(r0, 0), min(r0 + ny, M), max(c0, 0), min(c0 + nx, M)
@@ -126,8 +128,8 @@ def block(a):
         s = np.s_[r1 - r0:r2 - r0, c1 - c0:c2 - c0]; on = lo[s] > 0
         if not on.any(): continue
         low[r1:r2, c1:c2] = np.where(on, lo[s], low[r1:r2, c1:c2]); g = z['ground']; p = np.unpackbits(z['pond'])[:g.size].reshape(g.shape) > 0; e = np.s_[(r1 - r0) * 5:(r2 - r0) * 5, (c1 - c0) * 5:(c2 - c0) * 5]; q = np.s_[r1 * 5:r2 * 5, c1 * 5:c2 * 5]; five = np.repeat(np.repeat(on, 5, 0), 5, 1) & (g[e] > 0); big[q] = np.where(five, g[e], big[q]); bp[q] |= p[e]
-        if D is not None and f.stem in D: most[r1:r2, c1:c2] = np.where(on, D[f.stem][s], most[r1:r2, c1:c2])
-    cap = np.where(maximum_filter(most, 3) > 7, np.clip(maximum_filter(np.where(most > 7, low.astype(int) + most, 0), 3) - low + 40, 40, 1000), 0) if D is not None else np.full((M, M), 120); up = lambda A: np.repeat(np.repeat(A, 5, 0), 5, 1); rel = np.minimum(big.astype(int) - up(low.astype(int)), up(cap)); rel = np.where((big > 0) & (up(cap) > 0), np.clip(np.round(rel / 4), 0, 250), 255).astype('u1')
+        if f.stem in D: most[r1:r2, c1:c2] = np.where(on, D[f.stem][s].astype('u2') * 5, most[r1:r2, c1:c2])
+    cap = np.where(maximum_filter(most, 3) > 7, np.clip(maximum_filter(np.where(most > 7, low.astype(int) + most, 0), 3) - low + 40, 40, 1000), 0) if deep else np.full((M, M), 120); up = lambda A: np.repeat(np.repeat(A, 5, 0), 5, 1); rel = np.minimum(big.astype(int) - up(low.astype(int)), up(cap)); rel = np.where((big > 0) & (up(cap) > 0), np.clip(np.round(rel / 4), 0, 250), 255).astype('u1')
     rel, bp = rel[4:-4, 4:-4], bp[4:-4, 4:-4]; own, P, R = roads(); keep = [k for k, p in enumerate(P) if p[:, 0].max() > x0 - 30 and p[:, 0].min() < x0 + S + 30 and p[:, 1].max() > y0 - 30 and p[:, 1].min() < y0 + S + 30]; n, xy = chain([thin(P[k], .4) for k in keep], x0, y0); ids = [own[k] for k in keep]; names = sorted({R['name'][k] for k in ids}); at = {s: k for k, s in enumerate(names)}
     H = core.HERE / 'data/buildings/district.npz'; hs = np.load(H) if H.exists() else {}; hn, hx = (hs[f'n_{i}_{j}'], hs[f'xy_{i}_{j}'].reshape(-1, 2)) if f'n_{i}_{j}' in hs else (np.zeros(0, 'u2'), np.zeros((0, 2), 'i4'))
     small = lambda A: A.astype('i2') if len(A) == 0 or np.abs(A).max() < 32767 else A; hx = hx.copy()
@@ -137,7 +139,7 @@ def block(a):
 
 
 if __name__ == '__main__':
-    G, out = sys.argv[1], Path(sys.argv[2]) / 'map'; rest = sys.argv[3:]; deep = next((a for a in rest if a.endswith('.npz')), None); want = [tuple(map(int, a.split(','))) for a in rest if ',' in a] or BLOCKS
+    G, out = sys.argv[1], Path(sys.argv[2]) / 'map'; rest = sys.argv[3:]; deep = [a for a in rest if a.endswith('.npz')]; want = [tuple(map(int, a.split(','))) for a in rest if ',' in a] or BLOCKS
     if 'blocks' not in rest: over(out)
     roads()
     with ProcessPoolExecutor(3) as X: tot = 0; [(print(*r, flush=True), tot := tot + r[1]) for r in X.map(block, [(b, G, out, deep) for b in want])]; print(round(tot / 1e6, 1), 'MB')

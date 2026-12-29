@@ -1,0 +1,69 @@
+name: rebuild-site-pack
+# Makes the website's files of one storm from a finished run of rebuild_site.yml: rain, water and closed roads (flood/site/storm.py), then the street views (flood/site/streets.py). Runs only when flood/site/pack_go.txt changes on the rebuild branch.
+# pack_go.txt, last line: storm | run number | list name | machines for the street views | most street views | more settings for storm.py
+on:
+  push:
+    branches: [claude/mfw-rebuild-m4iag0]
+    paths: [flood/site/pack_go.txt]
+permissions: {contents: write, actions: read}
+concurrency: {group: "rebuild-site-pack-${{ github.sha }}"}
+jobs:
+  storm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs: {parts: "${{ steps.a.outputs.parts }}", n: "${{ steps.a.outputs.n }}", storm: "${{ steps.a.outputs.storm }}", most: "${{ steps.a.outputs.most }}", run: "${{ steps.a.outputs.run }}", list: "${{ steps.a.outputs.list }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "flood\ndocs/network\ndocs/proto/depth\n", fetch-depth: 1}
+      - run: pip install -q numpy scipy numba shapely pyproj rasterio affine pyyaml pillow
+      - id: a
+        run: |
+          python3 - <<'P' >> "$GITHUB_OUTPUT"
+          import json, re
+          a = [x.strip() for x in [l for l in open('flood/site/pack_go.txt').read().splitlines() if l.strip() and l[0] != '#'][-1].split('|')]; assert re.fullmatch('[a-z0-9]+', a[0]) and a[1].isdigit() and re.fullmatch('[a-z0-9_]+', a[2])
+          print(f'storm={a[0]}\nrun={a[1]}\nlist={a[2]}\nn={int(a[3])}\nmost={int(a[4])}\nparts={json.dumps(list(range(int(a[3]))))}\nmore={a[5] if len(a) > 5 else ""}')
+          P
+      - uses: actions/download-artifact@v4
+        with: {pattern: "${{ steps.a.outputs.list }} *", path: hours, merge-multiple: true, run-id: "${{ steps.a.outputs.run }}", github-token: "${{ github.token }}"}
+      - run: |
+          ls hours | grep -c hours_; R=flood/site/rank/${S}_reports.json; [ -f $R ] || R=
+          python -m flood.site.storm hours $S out flood/site/rank/$S.json $R $MORE
+          mkdir -p deep && python -m flood.site.storm deepest deep/$S.npz hours
+        env: {S: "${{ steps.a.outputs.storm }}", MORE: "${{ steps.a.outputs.more }}"}
+      - uses: actions/upload-artifact@v4
+        with: {name: pack-storm, path: "out\ndeep"}
+  streets:
+    needs: storm
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: {fail-fast: false, matrix: {i: "${{ fromJSON(needs.storm.outputs.parts) }}"}}
+    if: needs.storm.outputs.n != '0'
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "flood\ndocs/network\ndocs/proto/depth\n", fetch-depth: 1}
+      - run: pip install -q numpy scipy numba shapely pyproj rasterio affine pyyaml pillow
+      - uses: actions/download-artifact@v4
+        with: {name: pack-storm, path: pack}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "${{ needs.storm.outputs.list }} *", path: hours, merge-multiple: true, run-id: "${{ needs.storm.outputs.run }}", github-token: "${{ github.token }}"}
+      - run: python -m flood.site.streets pack/out/s_$S/storm.bin hours out ${{ matrix.i }}/${{ needs.storm.outputs.n }} ${{ needs.storm.outputs.most }}
+        env: {S: "${{ needs.storm.outputs.storm }}", FLOOD_WORK: /tmp/work}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "pack-streets-${{ matrix.i }}", path: out, if-no-files-found: ignore}
+  join:
+    needs: [storm, streets]
+    if: always() && needs.storm.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: claude/mfw-rebuild-m4iag0, sparse-checkout: flood/site, fetch-depth: 1}
+      - uses: actions/download-artifact@v4
+        with: {name: pack-storm, path: pack}
+      - uses: actions/download-artifact@v4
+        with: {pattern: pack-streets-*, path: streets, merge-multiple: true}
+      - run: |
+          rm -rf "flood/site/page/data/s_$S"; mkdir -p flood/site/page/data flood/site/deep; cp -r pack/out/* flood/site/page/data/; cp -r streets/* flood/site/page/data/ 2>/dev/null || true; cp pack/deep/* flood/site/deep/; du -sh flood/site/page/data/*
+          git config user.name mfw-bot && git config user.email mfw-bot@users.noreply.github.com
+          git add -A flood/site && git commit -qm "Website files of a storm" && for k in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep 6; done; exit 1
+        env: {S: "${{ needs.storm.outputs.storm }}"}
