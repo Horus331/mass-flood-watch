@@ -75,7 +75,7 @@ checks/sealed_look.py now answers the same three questions a second time, for li
 - Both answers are told, whatever they are, in the same sentence.
 Two readings of one key raise the chance of a lucky YES a little; that is why neither can turn a NO of the other into a YES.
 
-## Faults found after the freeze, written 29 Dec 15:10Z, no key opened, no sealed run scored
+## Faults found after the freeze, written 29 Dec 14:50Z, no key opened, no sealed run scored
 Both were seen on the storm of September 2023 in Leominster (a building storm) while the website was made. The 23 runs and the frozen ranking stay as they are; the look is read with these two in mind, and they are told beside its answer.
 1. A wall at the line to the basin above. Along the border with a basin above, the model closes the whole edge, not only where the river comes in. A highway cut that crosses the line then holds a pool that is not there. In that basin 169 roads close, and with the edge open wherever the ground beyond lies lower (experiments/open_edge.yaml, website only) 161: Route 2 (2 roads, 1.0 m deep), two of its ramps, Merriam Avenue and three small ones reopen, and none is added. Two of them stood high in the ranking.
 2. Long bridges read at river level. The laser ground has no bridges. The model closes the gap only where it is narrow and steep, so a highway high above a wide river counts as 2 to 4 m under water (I-190, the Leominster Connector and Nashua Street over the North Nashua). For the website the deck is put back (prep/decks.py).
