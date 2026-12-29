@@ -4,6 +4,18 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 
 ## 2026-12-29
 
+- 16:00Z D3_TOWNS77: District 3 now has MassDOT's 77 towns, not 73. Since the site started (17 Oct 2026) docs/data.json marked Acton and Ayer as
+  District 4 and Medfield and Millbury as District 5, against MassDOT's own list (mass.gov, Highway District 3 Office, read 29 Dec). Those four
+  are now District 3 (old value kept as district_before_20261229). Affected from 17 Oct to now, and changed from this commit: the sentinel's
+  NWS alerts (only alerts touching the 73 towns counted, so an alert for those four towns alone was missed), the forecast rain gate and the
+  week table (town maxima over 73 towns), the site's rain-by-town list and forecast-area outline (coverage.json rebuilt), the uncomputed-towns
+  note, and which flood reports the archive keeps (reports in the four towns were dropped as outside the District). Not affected: the road
+  roster and the 3 % road total (the roster comes from the run box, which already holds Acton's, Ayer's and Millbury's roads; Medfield lies
+  east of the District run box and has no roads in it). Kept as they were: the frozen rankings, the sealed runs, the 26.8 % headline and the
+  24 Dec and 28 Dec tests, which keep the 73 towns (docs/proto/scoring/towns73.json; proto/forward_score.py drops reports from the four towns
+  for those two tests). Checks: forecast, sentinel, storm_archive, outlook and forward_score selftests pass; d3_towns gives 77; frozen list
+  hashes unchanged.
+
 - 15:04Z STORM_TAIL3 (wording only): when the storm-water line is handed on through a later cycle that had no likely road, it now says "the
   last run with likely closures (issued <time>)" instead of "the last flood run", since a later run came in between (12Z named the 00Z run
   although the 06Z run came after it). The case without a cycle in between, and the quiet-cycle text, are unchanged; forecast selftest passes.

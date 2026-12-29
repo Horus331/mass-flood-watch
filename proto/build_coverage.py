@@ -1,6 +1,6 @@
 """Model coverage for the public map (docs/site/data/coverage.json), run from the repo root: python3 proto/build_coverage.py
 
-forecast : MassDOT District 3, dissolved from its 73 towns (docs/towns.json, as the live forecast gate uses them, proto/forecast.py).
+forecast : MassDOT District 3, dissolved from its 77 towns (73 until 29 Dec 2026) (docs/towns.json, as the live forecast gate uses them, proto/forecast.py).
            The live forecast runs the flood model here.
 tested   : the 20 x 20 km storm boxes of the District 4-6 transfer test (docs/proto/transfer/r1/*/config.json, kind 'test'), dissolved.
            Historical storms only, frozen District 3 settings: tested, not forecast.
