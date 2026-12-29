@@ -272,7 +272,7 @@ let lastTick = 0;
 /* ---------- the storm file ---------- */
 async function openStorm(id, keep) {
   const m = LIST.find(s => s.id === id); $('#wait').classList.remove('done'); const b = await unpack(`${DATA}s_${id}/storm.bin`), a = b.about, [ny, nx] = a.net, st = {...m, ...a, ny, nx}; if (S.storm) { S.storm.sky.forEach(t => gl?.deleteTexture(t)); water.forEach(e => e.b?.tex.forEach(t => gl.deleteTexture(t))); water.clear(); spots.forEach(e => { if (!e.b) return; gl.deleteTexture(e.b.G); e.b.Q && gl.deleteTexture(e.b.Q); e.b.tex.forEach(t => gl.deleteTexture(t)); }); spots.clear(); }
-  st.spots = m.spots ? await fetch(`${DATA}s_${id}/spots.json`).then(r => r.json()) : [];
+  st.spots = m.spots ? await fetch(`${DATA}s_${id}/spots.json`).then(r => r.json()).catch(() => []) : [];
   st.rain = unrow(b.rain, nx); st.rainOf = h => Float32Array.from(st.rain.subarray(h * nx * ny, (h + 1) * nx * ny), v => v / 10); st.heavy = Float32Array.from(b.heavy, v => v / 10); st.sky = new Map(); st.edgeTex = gl && texture(gl.R8, gl.RED, gl.UNSIGNED_BYTE, nx, ny, b.edge, true); st.dry = new Set(a.dry.map(([i, j]) => i + '_' + j));
   Object.assign(st, {at: new Map(Array.from(b.road, (id, r) => [id, r])), road: b.road, cls: b.cls, cars: b.cars, rank: b.rank, spot: b.spot, own: b.span_road, townOf: r => a.towns[b.town[r]], nameOf: r => a.names[b.name[r]] || 'Unnamed road'}); const nh = b.cm.length / b.road.length; st.nh = nh; st.cm = Float32Array.from(unrow(b.cm, nh)); st.most = Float32Array.from(b.road, (_, r) => Math.max(...st.cm.subarray(r * nh, (r + 1) * nh)));
   st.line = lines(b.span_n, b.span_xy, 10); shapeSpans(st, b.piece, nh); st.ids = b.road; st.cmAt = (r, i) => st.cm[r * nh + i]; st.timeOf = i => i - .5; st.index = t => clamp(Math.floor(t) + 1, 0, nh - 1);
