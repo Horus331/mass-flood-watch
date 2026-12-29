@@ -22,8 +22,10 @@ with sync_playwright() as p:
         try:
             g.goto('http://127.0.0.1:8123/index.html' + (('#' + address) if address else '')); g.wait_for_function('window.ready === true', timeout=60000); log.append(f'{name} open after {time.time() - t:.1f} s'); g.wait_for_function("document.querySelector('#note').hidden || !document.querySelector('#note').textContent.startsWith('Loading')", timeout=60000)
             for q in [q for q in script.split(';;') if q.strip()]: r = g.evaluate(q); g.wait_for_timeout(1500); r is not None and log.append(f'{name} -> {str(r)[:400]}')
-            g.wait_for_timeout(1200)
+            g.wait_for_timeout(1200); g.evaluate('cancelAnimationFrame(raf)')      # the falling rain would keep a slow test machine busy for ever
         except Exception as e: log.append(f'{name} FAILED {str(e)[:300]}')
-        g.screenshot(path=str(OUT / f'{name}.jpg'), type='jpeg', quality=72); log.append(f'{name} taken after {time.time() - t:.1f} s'); c.close()
+        try: g.screenshot(path=str(OUT / f'{name}.jpg'), type='jpeg', quality=72, timeout=90000); log.append(f'{name} taken after {time.time() - t:.1f} s')
+        except Exception as e: log.append(f'{name} NO PICTURE {str(e)[:200]}')
+        c.close()
     b.close()
 (OUT / 'log.txt').write_text('\n'.join(log)); print('\n'.join(log))
