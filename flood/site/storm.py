@@ -2,7 +2,7 @@
 storm.bin: about, rain [hour, y, x] tenths of mm on 1 km, one line per road that gets 15 cm of water or more, and every closed (2) or risky (1) piece of it in every hour.
 w_*.bin: depth [452, 452, hour], pack.code bytes above the lowest ground of each 20 m square; the first is the quiet hour before the storm, the next is hour `from`.
 python -m flood.site.storm deepest <out.npz> <hours folder> ... : the deepest water of all these storms in steps of 5 cm, for base.py"""
-import json, sys
+import functools, json, sys
 from pathlib import Path
 import numpy as np
 from flood import core, places
@@ -56,11 +56,20 @@ def water(F, storm, out, first, last):
     return tot, [b for b in A if A[b] is None]
 
 
+near = lambda r, p: list(zip(r.tolist(), np.round(p[:, 0] * 10).astype(int).tolist(), np.round(p[:, 1] * 10).astype(int).tolist()))      # a road point by its road and place
+
+
+@functools.lru_cache(1)
+def lifts():
+    """How much higher a road runs on its long bridges than the model read it, cm (prep/decks.py)."""
+    z = np.load(core.HERE / 'data/decks.npz'); return dict(zip(near(z['road'], z['xy']), z['lift_cm'].tolist()))
+
+
 def finer(z, name, W):
     """The road points of a basin, with those inside a street view (streets.py, q_<basin>_<k>.npz) taken from there for the hours it covers: one street, one answer. Windows that overlap: the deeper one."""
-    road, xy, cm = z['road'], z['xy'], z['cm'].astype(int)
+    road, xy, cm = z['road'], z['xy'], z['cm'].astype(int); L = lifts(); cm = np.maximum(cm - np.array([L.get(k, 0) for k in near(road, xy)], int), 0)
     if not W: return road, xy, cm
-    R, P = places.road_points(places.touching(name)); key = lambda r, p: list(zip(r.tolist(), np.round(p[:, 0] * 10).astype(int).tolist(), np.round(p[:, 1] * 10).astype(int).tolist())); order = {k: i for i, k in enumerate(key(R, P))}; at = [order.get(k, -1) for k in key(road, xy)]; assert min(at, default=0) >= 0, 'road points of the run are not those of the map'
+    R, P = places.road_points(places.touching(name)); key = near; order = {k: i for i, k in enumerate(key(R, P))}; at = [order.get(k, -1) for k in key(road, xy)]; assert min(at, default=0) >= 0, 'road points of the run are not those of the map'
     got = dict(zip(at, cm.T.copy())); new = {}
     for f in W:
         q = np.load(f); c = q['cm'].astype(int)

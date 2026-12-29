@@ -82,7 +82,7 @@ def one(tray, z, x0, y0, say=print, frames=None):
     rough = up(g['rough'][S]).astype('f4'); inside = np.s_[(y0 - Y0) // 2:(y0 - Y0) // 2 + SHOW // 2, (x0 - X0) // 2:(x0 - X0) // 2 + SHOW // 2] if x0 >= X0 and y0 >= Y0 else np.s_[:, :]
     inside = np.s_[int(max(y0 - Y0, 0)) // 2:int(y0 - Y0 + SHOW) // 2, int(max(x0 - X0, 0)) // 2:int(x0 - X0 + SHOW) // 2]; hx, hy = X0 + inside[1].start * 2, Y0 + inside[0].start * 2
     R, Pt = (v[_kept(tray)] for v in tray['road_points']); m = (Pt[:, 0] > hx + 6) & (Pt[:, 0] < X0 + min(inside[1].stop, w_) * 2 - 6) & (Pt[:, 1] > hy + 6) & (Pt[:, 1] < Y0 + min(inside[0].stop, h_) * 2 - 6); keep = np.isin(R, np.unique(R[m])); R, Pt = R[keep], Pt[keep]; e = tray['street_m'][((Pt[:, 1] - by) // 2).astype(int), ((Pt[:, 0] - bx) // 2).astype(int)].astype(float); cut = np.flatnonzero(np.r_[True, np.diff(R) != 0, True])
-    for u, v in zip(cut, cut[1:]): e[u:v] = T.deck(np.nan_to_num(e[u:v], nan=9999.))
+    for u, v in zip(cut, cut[1:]): e[u:v] = T.long_bridge(T.deck(np.nan_to_num(e[u:v], nan=9999.)))
     m = (Pt[:, 0] > X0) & (Pt[:, 0] < X0 + w_ * 2 - 2) & (Pt[:, 1] > Y0) & (Pt[:, 1] < Y0 + h_ * 2 - 2) & (e < 9000); m &= (Pt[:, 0] > hx) & (Pt[:, 1] > hy) & (Pt[:, 0] < hx + SHOW) & (Pt[:, 1] < hy + SHOW); R, Pt, e = R[m], Pt[m], e[m]; py, px = ((Pt[:, 1] - Y0) // 2).astype(int), ((Pt[:, 0] - X0) // 2).astype(int)
     # the hours worth showing: from two hours before a road here gets 15 cm to two hours after the last; of a longer flood the 16 with the most closed road
     wet = np.array([(up(dep[h] + np.nan_to_num(low))[py, px] - e).max(initial=0) for h in range(H)]); on = np.flatnonzero(wet >= .15); on = on if len(on) else np.array([wet.argmax()]); h0, h1 = max(on[0] - 2, 1), min(on[-1] + 2, H - 1); shut = np.array([((up(dep[h] + np.nan_to_num(low))[py, px] - e) >= .3).sum() for h in range(H)]); h0 = h0 if h1 - h0 < 16 else max(range(h0, h1 - 14), key=lambda u: shut[u:u + 16].sum()); h1 = min(h1, h0 + 15); calm = 6 if h0 > 1 else 0; h0 -= calm > 0      # one hour more at the start, not shown: the town's 20 m water settles on the 2 m ground
@@ -97,12 +97,12 @@ def one(tray, z, x0, y0, say=print, frames=None):
         for dx in (-1, 0, 1): j, i = np.clip(py + dy, 0, h_ - 1), np.clip(px + dx, 0, w_ - 1); C = np.maximum(C, np.minimum(np.where(A[:, j, i] > .015, A[:, j, i], 0), L[:, j, i] - e))
     C = np.round(C * 100).astype(int)
     SP = st.spans(R, Pt, C); PC = st.pieces(SP); D_ = pack.code(A[(slice(None), *inside)] * 100, 3); gr = np.where(np.isfinite(G), G, 655); say('window', hx, hy, 'hours', h0 - 1, h1 - 1, 'in', round(float(q[h0:h1 + 1].sum((1, 2)).max()), 1), 'm3/s', steps, 'steps', round(time.time() - t0), 's, closed', [int(sum(2 * (p[3] - p[2] + 1) for p in PC if p[1] == k and p[4] == 2)) for k in range(0, len(A), 6)], flush=True)
-    return dict(x0=int(hx), y0=int(hy), depth=D_, ground=np.round(gr[inside] * 100).astype('u2'), minute=np.array(tm, 'i4'), spans=SP, pieces=PC, deep=C, road=R, xy=Pt)
+    return dict(x0=int(hx), y0=int(hy), depth=D_, ground=np.round(gr[inside] * 100).astype('u2'), minute=np.array(tm, 'i4'), spans=SP, pieces=PC, deep=C, road=R, xy=Pt, pond=(T.ponds(street, .08) & land)[inside])
 
 
 def save(o, path, corner):
     _, _, R = base.roads(); S = o['spans']; who = {str(r): [R['name'][r], (R['town'][r] or '').title(), int(R['cars'][r]), int(R['cls'][r])] for r in {s[0] for s in S}}; n, xy = base.chain([s[1] for s in S], *corner); ids = np.array([s[0] for s in S], 'i4')
-    return pack.write(path, about=dict(x0=o['x0'], y0=o['y0'], res=2, net=o['ground'].shape, frames=len(o['minute']), roads=who), minute=o['minute'], depth=pack.steps(np.moveaxis(o['depth'], 0, 2), 2), ground=pack.steps(o['ground'], 1), span_road=ids, span_n=n, span_xy=xy, piece=o['pieces'].astype('i2'), span_cm=pack.steps(np.array([s[2].max(1) for s in S], 'u2').reshape(len(S), -1), 1) if S else np.zeros((0, 0), 'u2'))
+    return pack.write(path, about=dict(x0=o['x0'], y0=o['y0'], res=2, net=o['ground'].shape, frames=len(o['minute']), roads=who), minute=o['minute'], depth=pack.steps(np.moveaxis(o['depth'], 0, 2), 2), ground=pack.steps(o['ground'], 1), pond=np.packbits(o['pond']), span_road=ids, span_n=n, span_xy=xy, piece=o['pieces'].astype('i2'), span_cm=pack.steps(np.array([s[2].max(1) for s in S], 'u2').reshape(len(S), -1), 1) if S else np.zeros((0, 0), 'u2'))
 
 
 def by_hour(o):
