@@ -13,7 +13,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 8123), functools.partial(Quiet, directory=str(HERE / 'page'))); threading.Thread(target=srv.serve_forever, daemon=True).start(); log = []
 with sync_playwright() as p:
-    b = p.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
+    b = p.chromium.launch(channel='chrome', args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
     for line in (HERE / 'look.txt').read_text().splitlines():
         if not line.strip() or line.startswith('#'): continue
         name, size, address, script = ([s.strip() for s in line.split('|', 3)] + [''] * 3)[:4]; w, h, s = (size.split('x') + ['1'])[:3]; phone = int(w) < 760
