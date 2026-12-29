@@ -3,7 +3,7 @@
  "folder": "20261228_arc20261228",
  "created": "2026-12-27T07:18Z",
  "evidence": {
-  "start": "2026-12-28T17:00Z",
+  "start": "2026-12-28T16:59Z",
   "end": "2026-12-29T02:00Z"
  },
  "cycles": [
@@ -425,7 +425,57 @@
     ]
    ],
    "n_members": 8,
-   "dir": "forecast/2026122818"
+   "dir": "forecast/2026122812"
+  },
+  {
+   "cycle": "2026-12-29T00:00Z",
+   "gate": false,
+   "forced": true,
+   "towns_over": [],
+   "alerts": [],
+   "reports": [
+    {
+     "id": "MassDOT:massdot_events/2026-12.jsonl#EventId=2935491498858544",
+     "event": "MassDOT flood report",
+     "report_time": "2026-12-28T22:59Z",
+     "towns": [
+      "Upton"
+     ],
+     "source": "MassDOT",
+     "text": "RT-3A: Flood"
+    }
+   ],
+   "state": "run",
+   "likely_closed": 87,
+   "possible": 38,
+   "forecast_boxes": [
+    [
+     154000,
+     922000,
+     174000,
+     942000
+    ],
+    [
+     194000,
+     910000,
+     214000,
+     930000
+    ],
+    [
+     152000,
+     885000,
+     172000,
+     905000
+    ],
+    [
+     176000,
+     925000,
+     196000,
+     945000
+    ]
+   ],
+   "n_members": 8,
+   "dir": "forecast/2026122900"
   }
  ],
  "boxes": [
@@ -601,8 +651,8 @@
  },
  "verify": null,
  "window": {
-  "t0": "2026-12-28T11:00Z",
-  "hours": 27
+  "t0": "2026-12-28T10:00Z",
+  "hours": 28
  },
- "updated": "2026-12-29T02:10Z"
+ "updated": "2026-12-29T06:20Z"
 }

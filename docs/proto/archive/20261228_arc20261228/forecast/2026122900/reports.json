@@ -1,0 +1,39 @@
+{
+ "source": "IEM LSR + MassDOT roadway events log",
+ "window": [
+  "2026-12-28T19:43Z",
+  "2026-12-29T02:13Z"
+ ],
+ "sources": {
+  "LSR": {
+   "ok": true,
+   "rows_ma": 139,
+   "kept": 0
+  },
+  "MassDOT": {
+   "ok": true,
+   "events_scanned": 191,
+   "kept": 1
+  }
+ },
+ "reports": [
+  {
+   "id": "MassDOT:massdot_events/2026-12.jsonl#EventId=2935491498858544",
+   "event": "MassDOT flood report",
+   "source": "MassDOT",
+   "report": true,
+   "report_time": "2026-12-28T22:59Z",
+   "start": "2026-12-28T16:59Z",
+   "end": "2026-12-28T22:59Z",
+   "towns": [
+    "Upton"
+   ],
+   "point": [
+    -71.605,
+    42.17236
+   ],
+   "text": "RT-3A: Flood",
+   "quality": "high"
+  }
+ ]
+}
