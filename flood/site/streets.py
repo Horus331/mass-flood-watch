@@ -109,15 +109,22 @@ def by_hour(o):
     h = (o['minute'] - 1) // 60 + 1; H = np.unique(h[1:]); return dict(road=o['road'], xy=o['xy'], hour=H, cm=np.stack([o['deep'][h == k].max(0) for k in H]).astype('u2'))
 
 
+def share(by, n, ground=5, view=2.2, most=8):
+    """The windows of every basin over n machines, so that all end at about the same time: a basin costs `ground` minutes to make ready and `view` minutes a window, and at most `most` windows of it go to one machine."""
+    L = [(b, K[j:j + most]) for b, K in sorted((b, K) for b, K in by.items() if b) for j in range(0, len(K), most)]; out = [[] for _ in range(n)]; load = [0.] * n
+    for b, K in sorted(L, key=lambda t: -len(t[1])): m = min(range(n), key=lambda q: load[q]); out[m].append((b, K)); load[m] += ground + view * len(K)
+    return out
+
+
 def main(storm_bin, hours, out, part='0/1', most='60'):
     B = pack.read(storm_bin); s = B['about']['id']; W = windows(B, int(most)); i, n = map(int, part.split('/')); out = Path(out) / f's_{s}'; out.mkdir(parents=True, exist_ok=True); by = {}
     for k, (x, y) in enumerate(W): by.setdefault(basin_at(x + SHOW / 2, y + SHOW / 2), []).append(k)
     if i == 0: (out / 'spots.json').write_text(json.dumps(W))
-    for name in sorted((b for b in by if b), key=lambda b: -len(by[b]))[i::n]:
+    for name, K in share(by, n)[i]:
         f = Path(hours) / f'hours_{name}_{s}.npz'
         if not f.exists(): print('no hours for', name); continue
-        t = time.time(); tray = before_water(name, s, None); z = {k: v for k, v in np.load(f).items()}; print(name, len(by[name]), 'windows, ground ready after', round(time.time() - t), 's', flush=True)
-        for k in by[name]:
+        t = time.time(); tray = before_water(name, s, None); z = {k: v for k, v in np.load(f).items()}; print(name, len(K), 'windows, ground ready after', round(time.time() - t), 's', flush=True)
+        for k in K:
             try: o = one(tray, z, *W[k], page=(B['about']['first'], B['about']['last'])); np.savez_compressed(out / f'q_{name}_{k}.npz', **by_hour(o)); print('p', k, save(o, out / f'p_{k}.bin', B['about']['corner']), flush=True)
             except Exception as e: import traceback; traceback.print_exc(); print('LOST window', k, repr(e)[:200], flush=True)
 
