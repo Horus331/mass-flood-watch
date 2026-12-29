@@ -117,8 +117,8 @@ def again(z, name):
     R, P, g, h, _ = load(); N = of(name); X, Y = z['box'][:2]; low = z['low']; r, c = ((P[N, 1] - Y) // 20).astype(int), ((P[N, 0] - X) // 20).astype(int); ok = (r >= 0) & (c >= 0) & (r < low.shape[0]) & (c < low.shape[1]); ok[ok] = np.isfinite(low[r[ok], c[ok]]); N, r, c = N[ok], r[ok], c[ok]
     old = np.zeros(len(N)); cut = np.flatnonzero(np.r_[True, np.diff(R[N]) != 0, True])
     for a, b in zip(cut, cut[1:]): old[a:b] = T.deck(g[N[a:b]])
-    depth = z['depth'][:, r, c].astype(float); level = np.where(depth > 0, low[r, c] * 100 + depth, -1e6); read = lambda e: np.maximum(level - np.maximum(e, low[r, c]) * 100, 0); was, new = read(old), read(h[N]); at = {k: i for i, k in enumerate(near(z['road'], z['xy']))}; J = np.array([at.get(k, -1) for k in near(R[N], P[N])]); run = np.where(J >= 0, z['cm'][:, J].astype(float), 0); over = run > was + 4      # a culvert that runs over
-    cm = np.round(np.where(over, np.maximum(new, run), new)).astype(int); keep = cm.max(0) >= 5; same = np.abs(run - was)[:, J >= 0]; return R[N][keep], P[N][keep], cm[:, keep], dict(points=len(N), same=float((same <= 2).mean()), over=int(over.any(0).sum()))
+    depth = z['depth'][:, r, c].astype(float); level = np.where(depth > 0, low[r, c] * 100 + depth, -1e6); read = lambda e: np.maximum(level - np.maximum(e, low[r, c]) * 100, 0); was, new = read(old), read(h[N]); at = {k: i for i, k in enumerate(near(z['road'], z['xy']))}; J = np.array([at.get(k, -1) for k in near(R[N], P[N])], int); run = np.where(J >= 0, z['cm'][:, J].astype(float), 0); over = run > was + 4      # a culvert that runs over
+    cm = np.round(np.where(over, np.maximum(new, run), new)).astype(int); keep = cm.max(0) >= 5; same = np.abs(run - was)[:, J >= 0]; return R[N][keep], P[N][keep], cm[:, keep], dict(points=len(N), same=float((same <= 2).mean()) if same.size else 1., over=int(over.any(0).sum()))
 
 
 if __name__ == '__main__': make()
