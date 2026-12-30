@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-30T11:00:35Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-30T11:30:07Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2279,19 +2279,19 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | prerain_peak1_collect | collect_scores | completed | 2878061 | 1 / 0 | 2026-12-30T02:57:21Z | 2026-12-30T04:58:25Z |  |
 | small_rain2 | site_readout | completed | 2878542 | 1 / 0 | 2026-12-30T04:58:26Z | 2026-12-30T05:28:47Z |  |
 | open_spin1_list | site_readout | completed | 2878816 | 1 / 0 | 2026-12-30T05:58:59Z | 2026-12-30T06:29:15Z |  |
-| open_spin1_runs | run_inlets | running | 2878999 | 6 / 4 | 2026-12-30T06:59:07Z |  |  |
-| open_spin1_segpd | segpd_dump | pending | 2879000 | 0 / 0 | 2026-12-30T06:59:07Z |  |  |
-| open_spin1_collect | collect_scores | pending | 2879001 | 0 / 0 | 2026-12-30T06:59:07Z |  |  |
+| open_spin1_runs | run_inlets | failed | 2878999 | 7 / 4 | 2026-12-30T06:59:07Z | 2026-12-30T11:30:07Z | log: logs/open_spin1_runs.txt |
+| open_spin1_segpd | segpd_dump | failed | 2879000 | 0 / 1 | 2026-12-30T06:59:07Z | 2026-12-30T11:30:07Z |  |
+| open_spin1_collect | collect_scores | failed | 2879001 | 0 / 1 | 2026-12-30T06:59:07Z | 2026-12-30T11:30:07Z |  |
 | fcd3_forecast_d3_2026123006 | forecast_d3 | completed | 2879180 | 8 / 0 | 2026-12-30T07:59:23Z | 2026-12-30T10:30:01Z |  |
 | fcd3_forecast_d3_2026123006_post0 | forecast_d3 | completed | 2879181 | 1 / 0 | 2026-12-30T07:59:23Z | 2026-12-30T09:29:55Z |  |
 | fcd3_forecast_d3_2026123006_post | forecast_d3 | completed | 2879182 | 7 / 0 | 2026-12-30T07:59:23Z | 2026-12-30T11:00:34Z |  |
-| wet_loss28_solve | run_storm | pending | 2879183 | 0 / 0 | 2026-12-30T07:59:23Z |  |  |
-| wet_loss28_post | run_storm | pending | 2879184 | 0 / 0 | 2026-12-30T07:59:23Z |  |  |
+| wet_loss28_solve | run_storm | failed | 2879183 | 0 / 1 | 2026-12-30T07:59:23Z | 2026-12-30T11:30:07Z |  |
+| wet_loss28_post | run_storm | failed | 2879184 | 0 / 1 | 2026-12-30T07:59:23Z | 2026-12-30T11:30:07Z |  |
 | open_spin1b_runs | run_inlets | completed | 2879345 | 4 / 0 | 2026-12-30T08:59:53Z | 2026-12-30T10:00:03Z |  |
 | open_spin1b_segpd | segpd_dump | completed | 2879346 | 1 / 0 | 2026-12-30T08:59:53Z | 2026-12-30T10:00:03Z |  |
 | open_spin1b_collect | collect_scores | completed | 2879347 | 1 / 0 | 2026-12-30T08:59:53Z | 2026-12-30T10:00:03Z |  |
 | wet_loss28b_solve | run_storm | completed | 2879348 | 1 / 0 | 2026-12-30T08:59:53Z | 2026-12-30T10:30:01Z |  |
 | wet_loss28b_post | run_storm | running | 2879349 | 0 / 0 | 2026-12-30T08:59:53Z |  |  |
-| open_spin1c_wait | collect_scores | running | 2879526 | 0 / 0 | 2026-12-30T10:00:03Z |  |  |
-| open_spin1c_segpd | segpd_dump | pending | 2879527 | 0 / 0 | 2026-12-30T10:00:04Z |  |  |
-| open_spin1c_collect | collect_scores | pending | 2879528 | 0 / 0 | 2026-12-30T10:00:04Z |  |  |
+| open_spin1c_wait | collect_scores | completed | 2879526 | 1 / 0 | 2026-12-30T10:00:03Z | 2026-12-30T11:30:07Z |  |
+| open_spin1c_segpd | segpd_dump | completed | 2879527 | 1 / 0 | 2026-12-30T10:00:04Z | 2026-12-30T11:30:07Z |  |
+| open_spin1c_collect | collect_scores | completed | 2879528 | 1 / 0 | 2026-12-30T10:00:04Z | 2026-12-30T11:30:07Z |  |

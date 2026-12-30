@@ -83072,7 +83072,7 @@
    "finished": "2026-12-30T06:29:15Z"
   },
   "open_spin1_runs": {
-   "status": "running",
+   "status": "failed",
    "slurm_id": "2878999",
    "kind": "run_inlets",
    "env": {
@@ -83090,15 +83090,20 @@
    "at": "2026-12-30T06:59:07Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "FAILED",
     "tasks": 11,
-    "done": 6,
+    "done": 7,
     "failed": 4,
-    "elapsed": "03:19:22"
-   }
+    "elapsed": "03:35:32"
+   },
+   "finished": "2026-12-30T11:30:07Z",
+   "log_checked": true,
+   "why": [
+    "log: logs/open_spin1_runs.txt"
+   ]
   },
   "open_spin1_segpd": {
-   "status": "pending",
+   "status": "failed",
    "slurm_id": "2879000",
    "kind": "segpd_dump",
    "env": {
@@ -83114,15 +83119,17 @@
    "at": "2026-12-30T06:59:07Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "FAILED",
     "tasks": 1,
     "done": 0,
-    "failed": 0,
+    "failed": 1,
     "elapsed": "00:00:00"
-   }
+   },
+   "finished": "2026-12-30T11:30:07Z",
+   "log_checked": true
   },
   "open_spin1_collect": {
-   "status": "pending",
+   "status": "failed",
    "slurm_id": "2879001",
    "kind": "collect_scores",
    "env": {
@@ -83139,12 +83146,14 @@
    "at": "2026-12-30T06:59:07Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "FAILED",
     "tasks": 1,
     "done": 0,
-    "failed": 0,
+    "failed": 1,
     "elapsed": "00:00:00"
-   }
+   },
+   "finished": "2026-12-30T11:30:07Z",
+   "log_checked": true
   },
   "fcd3_forecast_d3_2026123006": {
    "status": "completed",
@@ -83245,7 +83254,7 @@
    "finished": "2026-12-30T11:00:34Z"
   },
   "wet_loss28_solve": {
-   "status": "pending",
+   "status": "failed",
    "slurm_id": "2879183",
    "kind": "run_storm",
    "env": {
@@ -83286,15 +83295,17 @@
    "at": "2026-12-30T07:59:23Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "FAILED",
     "tasks": 1,
     "done": 0,
-    "failed": 0,
+    "failed": 1,
     "elapsed": "00:00:00"
-   }
+   },
+   "finished": "2026-12-30T11:30:07Z",
+   "log_checked": true
   },
   "wet_loss28_post": {
-   "status": "pending",
+   "status": "failed",
    "slurm_id": "2879184",
    "kind": "run_storm",
    "env": {
@@ -83333,12 +83344,14 @@
    "at": "2026-12-30T07:59:23Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "FAILED",
     "tasks": 1,
     "done": 0,
-    "failed": 0,
+    "failed": 1,
     "elapsed": "00:00:00"
-   }
+   },
+   "finished": "2026-12-30T11:30:07Z",
+   "log_checked": true
   },
   "open_spin1b_runs": {
    "status": "completed",
@@ -83511,11 +83524,11 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:33:39"
+    "elapsed": "01:03:12"
    }
   },
   "open_spin1c_wait": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2879526",
    "kind": "collect_scores",
    "env": {
@@ -83530,15 +83543,16 @@
    "at": "2026-12-30T10:00:03Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "01:00:13"
-   }
+    "elapsed": "01:20:30"
+   },
+   "finished": "2026-12-30T11:30:07Z"
   },
   "open_spin1c_segpd": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2879527",
    "kind": "segpd_dump",
    "env": {
@@ -83554,15 +83568,16 @@
    "at": "2026-12-30T10:00:04Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:00:36"
+   },
+   "finished": "2026-12-30T11:30:07Z"
   },
   "open_spin1c_collect": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2879528",
    "kind": "collect_scores",
    "env": {
@@ -83579,14 +83594,15 @@
    "at": "2026-12-30T10:00:04Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:00:17"
+   },
+   "finished": "2026-12-30T11:30:07Z"
   }
  },
- "updated": "2026-12-30T11:00:35Z",
+ "updated": "2026-12-30T11:30:07Z",
  "paused": false
 }
