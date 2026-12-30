@@ -11,11 +11,12 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-        with: {sparse-checkout: flood/site, fetch-depth: 1}
-      - run: pip install -q numpy
+        with: {sparse-checkout: "flood/site\nflood/checks\nflood/data\n", fetch-depth: 1}
+      - run: pip install -q numpy pyproj
       - run: |
           IFS='|' read -r S RUNS L B W <<< "$(grep -v '^#' flood/site/peek.txt | tail -1 | tr -s ' ')"; S=$(echo $S); L=$(echo $L); B=$(echo $B)
           for r in $RUNS; do gh run download $r -R "$GITHUB_REPOSITORY" -p "$L *" -D got_$r; done
+          mkdir -p flood/results/peek; if [ "$B" = gauges ]; then python3 -m flood.checks.gauge_rise take . "$S" $W "flood/results/peek/gauges_$S${L#site}.npz"; exit; fi      # the level at every river gauge; the window is then the gauge file, such as ev20261228
           if [ "$B" = rivers ]; then python3 -c "
           import glob, numpy as np, os, sys; Q = {}
           for f in sorted(glob.glob('got_*/*/chain_*.npz') + glob.glob('got_*/*/*/chain_*.npz')): z = np.load(f); Q.update({k: z[k] for k in z.files})
