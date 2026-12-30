@@ -83727,13 +83727,13 @@
    "slurm": {
     "state": "RUNNING",
     "tasks": 8,
-    "done": 1,
+    "done": 6,
     "failed": 0,
-    "elapsed": "00:52:19"
+    "elapsed": "00:55:01"
    }
   },
   "fcd3_forecast_d3_2026123012_post0": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2879948",
    "kind": "forecast_d3",
    "env": {
@@ -83757,15 +83757,16 @@
    "at": "2026-12-30T14:00:46Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:05:38"
-   }
+    "elapsed": "00:31:40"
+   },
+   "finished": "2026-12-30T15:31:01Z"
   },
   "fcd3_forecast_d3_2026123012_post": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2879949",
    "kind": "forecast_d3",
    "env": {
@@ -83789,15 +83790,15 @@
    "at": "2026-12-30T14:00:46Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
-    "tasks": 1,
-    "done": 0,
+    "state": "RUNNING",
+    "tasks": 6,
+    "done": 2,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:24:08"
    }
   },
   "issuewin1_solve": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2879950",
    "kind": "forecast_d3",
    "env": {
@@ -83821,11 +83822,11 @@
    "at": "2026-12-30T14:00:46Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
-    "tasks": 1,
+    "state": "RUNNING",
+    "tasks": 5,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:28:55"
    }
   },
   "issuewin1_post": {
@@ -83862,7 +83863,7 @@
    }
   },
   "start_pool1_arm1_solve": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2880350",
    "kind": "run_storm",
    "env": {
@@ -83899,10 +83900,17 @@
    },
    "after": [],
    "at": "2026-12-30T15:00:42Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   },
   "start_pool1_arm1_post": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2880351",
    "kind": "run_storm",
    "env": {
@@ -83939,9 +83947,16 @@
     "start_pool1_arm1_solve"
    ],
    "at": "2026-12-30T15:00:42Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   }
  },
- "updated": "2026-12-30T15:00:42Z",
+ "updated": "2026-12-30T15:31:01Z",
  "paused": false
 }

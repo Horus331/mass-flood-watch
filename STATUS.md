@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-30T15:00:42Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-30T15:31:01Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2299,10 +2299,10 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | lead_peak1_lp_collect | collect_scores | completed | 2879687 | 1 / 0 | 2026-12-30T12:00:39Z | 2026-12-30T12:30:26Z |  |
 | lead_peak1_lprain_repost | repost_plan | completed | 2879688 | 1 / 0 | 2026-12-30T12:00:39Z | 2026-12-30T12:30:26Z |  |
 | lead_peak1_lprain_collect | collect_scores | completed | 2879689 | 1 / 0 | 2026-12-30T12:00:39Z | 2026-12-30T12:30:26Z |  |
-| fcd3_forecast_d3_2026123012 | forecast_d3 | running | 2879947 | 1 / 0 | 2026-12-30T14:00:46Z |  |  |
-| fcd3_forecast_d3_2026123012_post0 | forecast_d3 | running | 2879948 | 0 / 0 | 2026-12-30T14:00:46Z |  |  |
-| fcd3_forecast_d3_2026123012_post | forecast_d3 | pending | 2879949 | 0 / 0 | 2026-12-30T14:00:46Z |  |  |
-| issuewin1_solve | forecast_d3 | pending | 2879950 | 0 / 0 | 2026-12-30T14:00:46Z |  |  |
+| fcd3_forecast_d3_2026123012 | forecast_d3 | running | 2879947 | 6 / 0 | 2026-12-30T14:00:46Z |  |  |
+| fcd3_forecast_d3_2026123012_post0 | forecast_d3 | completed | 2879948 | 1 / 0 | 2026-12-30T14:00:46Z | 2026-12-30T15:31:01Z |  |
+| fcd3_forecast_d3_2026123012_post | forecast_d3 | running | 2879949 | 2 / 0 | 2026-12-30T14:00:46Z |  |  |
+| issuewin1_solve | forecast_d3 | running | 2879950 | 0 / 0 | 2026-12-30T14:00:46Z |  |  |
 | issuewin1_post | forecast_d3 | pending | 2879951 | 0 / 0 | 2026-12-30T14:00:46Z |  |  |
-| start_pool1_arm1_solve | run_storm | submitted | 2880350 |  /  | 2026-12-30T15:00:42Z |  |  |
-| start_pool1_arm1_post | run_storm | submitted | 2880351 |  /  | 2026-12-30T15:00:42Z |  |  |
+| start_pool1_arm1_solve | run_storm | pending | 2880350 | 0 / 0 | 2026-12-30T15:00:42Z |  |  |
+| start_pool1_arm1_post | run_storm | pending | 2880351 | 0 / 0 | 2026-12-30T15:00:42Z |  |  |
