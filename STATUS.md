@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-30T13:00:41Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-30T13:30:34Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2291,7 +2291,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | open_spin1b_segpd | segpd_dump | completed | 2879346 | 1 / 0 | 2026-12-30T08:59:53Z | 2026-12-30T10:00:03Z |  |
 | open_spin1b_collect | collect_scores | completed | 2879347 | 1 / 0 | 2026-12-30T08:59:53Z | 2026-12-30T10:00:03Z |  |
 | wet_loss28b_solve | run_storm | completed | 2879348 | 1 / 0 | 2026-12-30T08:59:53Z | 2026-12-30T10:30:01Z |  |
-| wet_loss28b_post | run_storm | running | 2879349 | 0 / 0 | 2026-12-30T08:59:53Z |  |  |
+| wet_loss28b_post | run_storm | completed | 2879349 | 1 / 0 | 2026-12-30T08:59:53Z | 2026-12-30T13:30:34Z |  |
 | open_spin1c_wait | collect_scores | completed | 2879526 | 1 / 0 | 2026-12-30T10:00:03Z | 2026-12-30T11:30:07Z |  |
 | open_spin1c_segpd | segpd_dump | completed | 2879527 | 1 / 0 | 2026-12-30T10:00:04Z | 2026-12-30T11:30:07Z |  |
 | open_spin1c_collect | collect_scores | completed | 2879528 | 1 / 0 | 2026-12-30T10:00:04Z | 2026-12-30T11:30:07Z |  |
