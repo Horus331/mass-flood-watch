@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-30T06:59:07Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-30T07:29:20Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2273,12 +2273,12 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | fcd3_forecast_d3_2026123000_post0 | forecast_d3 | completed | 2877603 | 1 / 0 | 2026-12-30T01:56:58Z | 2026-12-30T03:27:34Z |  |
 | fcd3_forecast_d3_2026123000_post | forecast_d3 | completed | 2877604 | 7 / 0 | 2026-12-30T01:56:58Z | 2026-12-30T03:57:48Z |  |
 | level_old1_d10_28_solve | run_storm | completed | 2877605 | 1 / 0 | 2026-12-30T01:56:58Z | 2026-12-30T04:28:07Z |  |
-| level_old1_d10_28_post | run_storm | running | 2877606 | 0 / 0 | 2026-12-30T01:56:58Z |  |  |
+| level_old1_d10_28_post | run_storm | completed | 2877606 | 1 / 0 | 2026-12-30T01:56:58Z | 2026-12-30T07:29:20Z |  |
 | small_rain1 | site_readout | completed | 2877810 | 1 / 0 | 2026-12-30T02:27:24Z | 2026-12-30T02:57:21Z |  |
 | prerain_peak1_repost | repost_plan | completed | 2878060 | 1 / 0 | 2026-12-30T02:57:21Z | 2026-12-30T04:58:25Z |  |
 | prerain_peak1_collect | collect_scores | completed | 2878061 | 1 / 0 | 2026-12-30T02:57:21Z | 2026-12-30T04:58:25Z |  |
 | small_rain2 | site_readout | completed | 2878542 | 1 / 0 | 2026-12-30T04:58:26Z | 2026-12-30T05:28:47Z |  |
 | open_spin1_list | site_readout | completed | 2878816 | 1 / 0 | 2026-12-30T05:58:59Z | 2026-12-30T06:29:15Z |  |
-| open_spin1_runs | run_inlets | submitted | 2878999 |  /  | 2026-12-30T06:59:07Z |  |  |
-| open_spin1_segpd | segpd_dump | submitted | 2879000 |  /  | 2026-12-30T06:59:07Z |  |  |
-| open_spin1_collect | collect_scores | submitted | 2879001 |  /  | 2026-12-30T06:59:07Z |  |  |
+| open_spin1_runs | run_inlets | running | 2878999 | 0 / 0 | 2026-12-30T06:59:07Z |  |  |
+| open_spin1_segpd | segpd_dump | pending | 2879000 | 0 / 0 | 2026-12-30T06:59:07Z |  |  |
+| open_spin1_collect | collect_scores | pending | 2879001 | 0 / 0 | 2026-12-30T06:59:07Z |  |  |
