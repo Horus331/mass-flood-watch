@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-30T04:28:07Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-30T04:58:26Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2275,5 +2275,6 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | level_old1_d10_28_solve | run_storm | completed | 2877605 | 1 / 0 | 2026-12-30T01:56:58Z | 2026-12-30T04:28:07Z |  |
 | level_old1_d10_28_post | run_storm | running | 2877606 | 0 / 0 | 2026-12-30T01:56:58Z |  |  |
 | small_rain1 | site_readout | completed | 2877810 | 1 / 0 | 2026-12-30T02:27:24Z | 2026-12-30T02:57:21Z |  |
-| prerain_peak1_repost | repost_plan | running | 2878060 | 0 / 0 | 2026-12-30T02:57:21Z |  |  |
-| prerain_peak1_collect | collect_scores | pending | 2878061 | 0 / 0 | 2026-12-30T02:57:21Z |  |  |
+| prerain_peak1_repost | repost_plan | completed | 2878060 | 1 / 0 | 2026-12-30T02:57:21Z | 2026-12-30T04:58:25Z |  |
+| prerain_peak1_collect | collect_scores | completed | 2878061 | 1 / 0 | 2026-12-30T02:57:21Z | 2026-12-30T04:58:25Z |  |
+| small_rain2 | site_readout | submitted | 2878542 |  /  | 2026-12-30T04:58:26Z |  |  |

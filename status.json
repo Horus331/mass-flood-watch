@@ -82943,7 +82943,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:13:20"
+    "elapsed": "00:43:38"
    }
   },
   "small_rain1": {
@@ -82972,7 +82972,7 @@
    "finished": "2026-12-30T02:57:21Z"
   },
   "prerain_peak1_repost": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2878060",
    "kind": "repost_plan",
    "env": {
@@ -82986,15 +82986,16 @@
    "at": "2026-12-30T02:57:21Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "01:30:23"
-   }
+    "elapsed": "01:43:51"
+   },
+   "finished": "2026-12-30T04:58:25Z"
   },
   "prerain_peak1_collect": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2878061",
    "kind": "collect_scores",
    "env": {
@@ -83011,14 +83012,32 @@
    "at": "2026-12-30T02:57:21Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:00:10"
+   },
+   "finished": "2026-12-30T04:58:25Z"
+  },
+  "small_rain2": {
+   "status": "submitted",
+   "slurm_id": "2878542",
+   "kind": "site_readout",
+   "env": {
+    "NAMES": "small_rain2",
+    "SCRIPT": "small_rain1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "02:00:00",
+    "mem": "24G"
+   },
+   "after": [],
+   "at": "2026-12-30T04:58:26Z",
+   "error": null
   }
  },
- "updated": "2026-12-30T04:28:07Z",
+ "updated": "2026-12-30T04:58:26Z",
  "paused": false
 }
