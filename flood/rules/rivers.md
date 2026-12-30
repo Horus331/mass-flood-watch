@@ -131,3 +131,13 @@ A straight, even river 40 m wide against Manning's formula (tests/test_long_rive
 Together, on 10 km of the Blackstone with steady water: 60.9 m at 31 m3/s and 62.6 at 110 (was 62.1 and above 64.9).
 The engine file itself changed for 1 and 2, so runs from now on differ from all runs before, whatever their experiment. The first version, its sealed runs and the frozen ranking were computed with the braked engine and stay as they are.
 Check on the gauges (gauges_free): the twelve gauges of gauges_again, the first five storms at each. The same three marks as before (highest flow within half to twice in 70 %, hour near enough in 70 %, middle of model / river 0.75 to 1.33), read next to the same 60 runs of gauges_again. It stays in the website and goes into the second version if it meets the marks, or if none of the three is worse than in gauges_again on those runs. These storms have all been seen before; this is a check of a repair, not new evidence. What I expect, and would be wrong about if it fails: the larger rivers peak earlier.
+
+30 Dec 02:25Z, all 12 parts in, read once (52 usable runs of 60, the same for both): NOT PASSED.
+| | braked engine | repaired engine | mark |
+|---|---|---|---|
+| highest flow within half to twice | 77 % | 63 % | 70 % |
+| hour near enough | 83 % | 85 % | 70 % |
+| middle of model / river | 1.08 | 1.52 | 0.75 to 1.33 |
+| water of the storm, model / river, middle | 0.89 | 1.07 | no mark, looked at afterwards |
+Two of the three are worse, so by the rule above it does not go into the second version as it stands. The repair itself is right physics (Manning's formula, tests/test_long_river.py) and brings the right amount of water, but it takes away a brake that hid another fault: the land hands its water to the rivers too quickly. The storm water is right, the peak is half as high again. What could hold water back in reality and is missing or too weak in the model: ponds, swamps and mill dams, water that goes through the soil, dams. My expectation written before (larger rivers peak earlier) came true, and that they would then be right did not.
+The website keeps the repaired engine, because a braked river stands too high for the water it carries (Blackstone, 61.0 m in the lidar, 62.1 braked and 60.9 repaired at the same flow), and says which rivers are too deep. On the forecast of 28 December, against gauges nobody had used: six rivers without a dam above, all within half to twice, five within a fifth, the Blackstone at Millbury 1.9 times.
