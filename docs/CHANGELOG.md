@@ -4,6 +4,8 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 
 ## 2026-12-30
 
+- FLAT_GUESS1: a flat guess (lowest ground + one fixed depth) added as a standing comparator for the March 2010 high-water marks: 0.81 m mean absolute error, against 0.79 m for the rebuild model and 1.49 m for the old engine. Scoring only; nothing live changes.
+
 - Storm scorer (no live change): the 150 m reading of Storm Events reports could miss roads across a grid cell edge; fixed and checked against a brute-force search. The Dec 24 scoring now also reports the fixed 10-year map list, a common 820-road cut and each list's share of road length.
 - Scoring report (no live change): the open-storm report now prints, beside each 3 % rate, how deep the water is at the 3 % cut and how many hits hold 5 cm or more (CUT_DEPTH1). The start-up water switch (PRERAIN_PEAK1) missed one of its three marks by the letter (3 % rate fell exactly 5.0 points) and stays off.
 - Forecast code (no visible change): forecast.evaluate gained an opt-in input for rain that already fell, used only to place boxes in a shadow test (BOX_FALLEN1, not adopted). The prototype gained an opt-in switch for start-up water (PRERAIN_PEAK1, under test). Both are off; the live map and forecasts are unchanged.

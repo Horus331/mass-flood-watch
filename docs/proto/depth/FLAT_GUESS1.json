@@ -1,0 +1,147 @@
+{
+ "depth_by_left_out_river": {
+  "Assabet River": 2.579,
+  "Charles": 2.409,
+  "Nashua River": 2.245,
+  "Otter River": 2.418,
+  "Sudbury River": 2.528
+ },
+ "flat_all": {
+  "n": 64,
+  "median": 0.03,
+  "mean": 0.01,
+  "mae": 0.81,
+  "within_0_5": 0.41
+ },
+ "flat_wet": {
+  "n": 64,
+  "median": 0.03,
+  "mean": 0.01,
+  "mae": 0.81,
+  "within_0_5": 0.41
+ },
+ "rebuild_wet": {
+  "n": 64,
+  "median": 0.24,
+  "mean": 0.3,
+  "mae": 0.79,
+  "within_0_5": 0.44
+ },
+ "nothing_all": {
+  "n": 64,
+  "median": -2.4,
+  "mean": -2.46,
+  "mae": 2.46,
+  "within_0_5": 0.02
+ },
+ "by_river": {
+  "Assabet River": {
+   "flat": {
+    "n": 12,
+    "median": 0.84,
+    "mean": 0.67,
+    "mae": 0.88,
+    "within_0_5": 0.33
+   },
+   "rebuild": {
+    "n": 12,
+    "median": 0.54,
+    "mean": 0.82,
+    "mae": 0.87,
+    "within_0_5": 0.5
+   }
+  },
+  "Charles": {
+   "flat": {
+    "n": 3,
+    "median": 0.07,
+    "mean": -0.53,
+    "mae": 0.65,
+    "within_0_5": 0.67
+   },
+   "rebuild": {
+    "n": 3,
+    "median": 0.6,
+    "mean": 0.86,
+    "mae": 0.86,
+    "within_0_5": 0.33
+   }
+  },
+  "Nashua River": {
+   "flat": {
+    "n": 15,
+    "median": -1.02,
+    "mean": -1.05,
+    "mae": 1.05,
+    "within_0_5": 0.27
+   },
+   "rebuild": {
+    "n": 15,
+    "median": -0.5,
+    "mean": -0.4,
+    "mae": 0.84,
+    "within_0_5": 0.33
+   }
+  },
+  "Otter River": {
+   "flat": {
+    "n": 2,
+    "median": 0.58,
+    "mean": 0.58,
+    "mae": 0.58,
+    "within_0_5": 0.5
+   },
+   "rebuild": {
+    "n": 2,
+    "median": 1.05,
+    "mean": 1.05,
+    "mae": 1.05,
+    "within_0_5": 0.0
+   }
+  },
+  "Sudbury River": {
+   "flat": {
+    "n": 32,
+    "median": 0.25,
+    "mean": 0.27,
+    "mae": 0.71,
+    "within_0_5": 0.47
+   },
+   "rebuild": {
+    "n": 32,
+    "median": 0.25,
+    "mean": 0.33,
+    "mae": 0.72,
+    "within_0_5": 0.5
+   }
+  }
+ },
+ "old_all": {
+  "n": 62,
+  "median": -1.08,
+  "mean": -1.23,
+  "mae": 1.49,
+  "within_0_5": 0.21
+ },
+ "shared": {
+  "n": 64,
+  "old": {
+   "n": 64,
+   "median": -1.08,
+   "mean": -1.22,
+   "mae": 1.49,
+   "within_0_5": 0.22
+  },
+  "flat": {
+   "n": 64,
+   "median": 0.03,
+   "mean": 0.01,
+   "mae": 0.81,
+   "within_0_5": 0.41
+  }
+ },
+ "checks": {
+  "same_marks": true,
+  "left_out_ok": true
+ }
+}
