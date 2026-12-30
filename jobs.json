@@ -54421,6 +54421,20 @@
     "level_old1_d10_28_solve"
    ],
    "why": "LEVEL_OLD1 (28 Dec PREREG Op note 66): D10_28 re-run with the same settings plus gauge flow and rise output; gauges only, no reports read"
+  },
+  {
+   "id": "small_rain1",
+   "kind": "site_readout",
+   "env": {
+    "NAMES": "small_rain1",
+    "SCRIPT": "small_rain1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "02:00:00",
+    "mem": "24G"
+   },
+   "why": "SMALL_RAIN1 (BACKLOG, method fixed 30 Dec): roads closed on little rain in the 62 kept open-storm runs; counts only, read only"
   }
  ],
  "cancel": [
