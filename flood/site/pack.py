@@ -1,4 +1,4 @@
-"""How the website's files are written. One file holds a few named parts: 4 bytes with the length of the list, the list (JSON: name -> [start, length, type, shape]), then the parts, each squeezed with zlib.
+"""How the website's files are written. One file holds a few named parts: 4 bytes with the length of the list, the list (JSON: name -> [start, length, type, shape]), then the parts, each squeezed with zstd (a list entry that ends in "z") or, in older files, zlib.
 app.js opens them with `unpack`. Water depth is one byte: 3 cm steps up to 1.2 m, then 6 cm steps (CM); less than 8 cm in a square of 20 m counts as dry."""
 import json, struct, zlib
 from pathlib import Path
@@ -27,10 +27,16 @@ def slopes(A):
 
 
 def calm(A):
-    """[..., time] water bytes: a byte moves only when it has moved by two, or to and from dry. At most 3 cm off (6 above 1.2 m), an eighth smaller."""
-    B = A.copy()
-    for t in range(1, A.shape[-1]): v, p = A[..., t], B[..., t - 1]; B[..., t] = np.where((v > 0) & (p > 0) & (np.abs(v.astype('i2') - p) < 2), p, v)
-    return B
+    """[..., time] water bytes with as few moves as can be: every byte at most one step off (3 cm; 6 above 1.2 m), dry stays dry and wet stays wet. A quarter smaller."""
+    n = A.shape[-1]; F = A.reshape(-1, n).astype('i2'); k = np.arange(len(F)); lo, hi, since = F[:, 0].copy(), F[:, 0].copy(), np.zeros(len(F), 'i4'); starts = np.zeros(F.shape, bool); starts[:, 0] = True; V = np.zeros_like(F)
+    for t in range(1, n): v = F[:, t]; l, h = np.minimum(lo, v), np.maximum(hi, v); new = (h - l > 2) | ((v == 0) != (lo == 0)); q = k[new]; V[q, since[q]] = (lo[q] + hi[q]) // 2; starts[q, t] = True; since[q] = t; lo, hi = np.where(new, v, l), np.where(new, v, h)
+    V[k, since] = (lo + hi) // 2; at = np.maximum.accumulate(np.where(starts, np.arange(n), 0), 1); return np.take_along_axis(V, at, 1).astype('u1').reshape(A.shape)
+
+
+def squeeze(b): import zstandard; return zstandard.ZstdCompressor(compression_params=zstandard.ZstdCompressionParameters.from_level(19, window_log=23)).compress(b)
+def open_up(b, how):
+    if not how: return zlib.decompress(b)
+    import zstandard; return zstandard.ZstdDecompressor().decompress(b)
 
 
 def write(path, **parts):
@@ -38,15 +44,16 @@ def write(path, **parts):
     L, body, at = {}, [], 0
     for n, v in parts.items():
         if isinstance(v, bytes): t, s, b = 'raw', [], v
-        elif isinstance(v, np.ndarray): v = np.ascontiguousarray(v); t, s, b = v.dtype.str[1:], list(v.shape), zlib.compress(v.tobytes(), 9)
-        else: t, s, b = 'json', [], zlib.compress(json.dumps(v, separators=(',', ':'), ensure_ascii=False).encode(), 9)
-        L[n] = [at, len(b), t, s]; body.append(b); at += len(b)
+        elif isinstance(v, np.ndarray): v = np.ascontiguousarray(v); t, s, b = v.dtype.str[1:], list(v.shape), squeeze(v.tobytes())
+        else: t, s, b = 'json', [], squeeze(json.dumps(v, separators=(',', ':'), ensure_ascii=False).encode())
+        L[n] = [at, len(b), t, s] + ['z'] * (t != 'raw'); body.append(b); at += len(b)
     h = json.dumps(L, separators=(',', ':')).encode(); Path(path).parent.mkdir(parents=True, exist_ok=True); Path(path).write_bytes(struct.pack('<I', len(h)) + h + b''.join(body)); return Path(path).stat().st_size
 
 
 def read(path):
-    b = Path(path).read_bytes(); n = struct.unpack('<I', b[:4])[0]; L = json.loads(b[4:4 + n]); o = {}
-    for k, (at, m, t, s) in L.items(): q = b[4 + n + at:4 + n + at + m]; o[k] = q if t == 'raw' else json.loads(zlib.decompress(q)) if t == 'json' else np.frombuffer(zlib.decompress(q), t).reshape(s)
+    """path, or the bytes of a file"""
+    b = path if isinstance(path, bytes) else Path(path).read_bytes(); n = struct.unpack('<I', b[:4])[0]; L = json.loads(b[4:4 + n]); o = {}
+    for k, (at, m, t, s, *how) in L.items(): q = b[4 + n + at:4 + n + at + m]; o[k] = q if t == 'raw' else json.loads(open_up(q, how)) if t == 'json' else np.frombuffer(open_up(q, how), t).reshape(s)
     return o
 
 

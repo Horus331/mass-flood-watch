@@ -1,6 +1,6 @@
 name: rebuild-site-pack
 # Makes the website's files of one storm from a finished run of rebuild_site.yml: rain, water and closed roads (flood/site/storm.py), then the street views (flood/site/streets.py). Runs only when flood/site/pack_go.txt changes on the rebuild branch.
-# pack_go.txt, last line: storm | run numbers | list name | machines for the street views (0: none) | most street views | more settings for storm.py | a packing whose street views are taken again
+# pack_go.txt, last line: storm | run numbers | list name | machines for the street views (0: none) | not used any more: every closed street gets its view | more settings for storm.py | a packing whose street views are taken again
 on:
   push:
     branches: [claude/mfw-rebuild-m4iag0]
@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: "flood\ndocs/network\ndocs/proto/depth\n", fetch-depth: 1}
-      - run: pip install -q numpy scipy numba shapely pyproj rasterio affine pyyaml pillow
+      - run: pip install -q numpy scipy numba shapely pyproj rasterio affine pyyaml pillow zstandard
       - id: a
         run: |
           python3 - <<'P' >> "$GITHUB_OUTPUT"
@@ -42,13 +42,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: "flood\ndocs/network\ndocs/proto/depth\n", fetch-depth: 1}
-      - run: pip install -q numpy scipy numba shapely pyproj rasterio affine pyyaml pillow
+      - run: pip install -q numpy scipy numba shapely pyproj rasterio affine pyyaml pillow zstandard
       - uses: actions/download-artifact@v4
         with: {name: pack-storm, path: pack}
       - run: |
           mkdir -p hours; for r in $RUNS; do gh run download $r -R "$GITHUB_REPOSITORY" -p "$LIST *" -D got_$r; find got_$r -name 'hours_*.npz' -exec mv -f -t hours {} +; done; cp flood/site/corner/hours_*_$S.npz hours/ 2>/dev/null || true; ls hours | wc -l
         env: {GH_TOKEN: "${{ github.token }}", RUNS: "${{ needs.storm.outputs.run }}", LIST: "${{ needs.storm.outputs.list }}", S: "${{ needs.storm.outputs.storm }}"}
-      - run: python -m flood.site.streets pack/out/s_$S/storm.bin hours out ${{ matrix.i }}/${{ needs.storm.outputs.n }} ${{ needs.storm.outputs.most }}
+      - run: python -m flood.site.streets pack/out/s_$S/storm.bin hours out ${{ matrix.i }}/${{ needs.storm.outputs.n }} ${{ needs.storm.outputs.list }}
         env: {S: "${{ needs.storm.outputs.storm }}", FLOOD_WORK: /tmp/work}
       - uses: actions/upload-artifact@v4
         if: always()
@@ -60,7 +60,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {ref: claude/mfw-rebuild-m4iag0, sparse-checkout: "flood\ndocs/network\ndocs/proto/depth\n", fetch-depth: 1}
-      - run: pip install -q numpy scipy numba shapely pyproj rasterio affine pyyaml pillow
+      - run: pip install -q numpy scipy numba shapely pyproj rasterio affine pyyaml pillow zstandard
       - uses: actions/download-artifact@v4
         with: {name: pack-storm, path: pack}
       - uses: actions/download-artifact@v4
@@ -74,7 +74,7 @@ jobs:
       - run: |
           R=flood/site/rank/${S}_reports.json; [ -f $R ] || R=
           mkdir -p streets/s_$S; python -m flood.site.storm hours $S out flood/site/rank/$S.json $R windows=streets/s_$S $MORE
-          rm -rf "flood/site/page/data/s_$S"; mkdir -p flood/site/page/data flood/site/deep; cp -r out/* flood/site/page/data/; cp streets/s_$S/p_*.bin streets/s_$S/spots.json flood/site/page/data/s_$S/ 2>/dev/null || true; cp pack/deep/* flood/site/deep/; du -sh flood/site/page/data/*
+          rm -rf "flood/site/page/data/s_$S"; mkdir -p flood/site/page/data flood/site/deep; cp -r out/* flood/site/page/data/; [ ! -f streets/s_$S/windows.json ] || python -m flood.site.streets together streets/s_$S flood/site/page/data/s_$S; cp pack/deep/* flood/site/deep/; du -sh flood/site/page/data/*
           git config user.name mfw-bot && git config user.email mfw-bot@users.noreply.github.com
           git add -A flood/site && git commit -qm "Website files of a storm" && for k in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep 6; done; exit 1
         env: {S: "${{ needs.storm.outputs.storm }}", MORE: "${{ needs.storm.outputs.more }}"}

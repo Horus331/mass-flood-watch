@@ -1,43 +1,56 @@
-"""Street views: the water once more on 2 m squares with the buildings as walls, in windows around the roads most likely to close.
-python -m flood.site.streets <storm.bin> <hours folder> <out> [part of parts, e.g. 0/4] [most windows] -> s_<storm>/p_<k>.bin and, with part 0, spots.json
+"""Street views: the water once more on 2 m squares with the buildings as walls, in windows around every piece of street that closes, in every town of the District.
+python -m flood.site.streets <storm.bin> <hours folder> <out> [part of parts, e.g. 0/4] [the list the run was made from] -> s_<storm>/p_<k>.bin and, with part 0, windows.json; once all parts are in one folder:
+python -m flood.site.streets together <folder of the storm> <out folder> -> v_<k>.bin (the windows of 4.5 km, one behind the other) and spots.json (x, y, width, height, number of the v file, start, length)
 The town run gives the ground, the rain that stays on top, and exactly the water that crosses the edge of a window in every hour (hours_*.npz: east, north). 100 m of room lie around what is shown.
-p_<k>.bin: x0, y0, side, minute of every frame; depth [y, x, frame] pack.code bytes, ground [y, x] cm, and the closed pieces of every frame as in storm.py."""
+p_<k>.bin: x0, y0, minute of every frame; depth [y, x, frame] pack.code bytes, ground [y, x] in steps of `step` cm (NONE outside the basin), and the closed pieces of every frame as in storm.py."""
 import json, os, sys, time
 from pathlib import Path
 import numpy as np
 from scipy.ndimage import binary_dilation, distance_transform_edt
+from scipy.spatial import cKDTree
 from flood import core, places, water
 from flood.pieces import terrain as T
 from flood.pieces.steps import _kept
 from flood.site import base, heights, pack, storm as st
 
-SHOW, ROOM, STEP = 800, 100, 10      # metres shown, metres around, minutes
+MOST, AROUND, ROOM, STEP = 800, 80, 100, 10      # longest side of a window, metres shown around a closed piece (the page blends over 60), metres computed around that, minutes
+GROUND, NONE = 4, 16383      # the page's ground: steps of 4 cm; no ground here
 
 
-def windows(B, most=60, top=150):
-    """Windows of 800 m that together hold as many of the top roads' closed metres as possible, the best first."""
-    a = B['about']; n = B['span_n']; at = np.cumsum(np.r_[0, n[:-1].astype(int)]); xy = B['span_xy'].astype(float).copy(); P = B['piece']; rank = B['rank'][B['span_road']]; pts, w, sp = [], [], []
-    for k in range(len(n)):
-        if not 0 < rank[k] <= top: continue
-        q = P[(P[:, 0] == k) & (P[:, 4] == 2)]
-        if not len(q): continue
-        p = np.cumsum(xy[at[k]:at[k] + n[k]], 0) / 10 + a['corner']; on = np.zeros(len(p), bool)
-        for _, _, u, v, _, _ in q: on[u:v + 1] = True
-        pts.append(p[on]); w.append(np.full(on.sum(), 1 + 2 * (rank[k] <= 50))); sp.append(np.full(on.sum(), B['span_road'][k]))
-    pts, w, sp = np.concatenate(pts), np.concatenate(w).astype(float), np.concatenate(sp); out = []; left = w.copy(); half = SHOW / 2 - 40
-    while len(out) < most and left.sum() > 0:
-        c = pts[left > 0]; c = c[np.random.default_rng(1).permutation(len(c))[:900]]; near = np.abs(pts[None] - c[:, None]).max(2) <= half; best = (near * left).sum(1).argmax(); m = near[best]; mid = (pts[m & (left > 0)].min(0) + pts[m & (left > 0)].max(0)) / 2; mid = np.round(mid / 20) * 20; m = np.abs(pts - mid).max(1) <= half + 40; out.append((mid - SHOW / 2).astype(int).tolist()); left[m] = 0
+def closed(B, step=5):
+    """Every tenth metre of street that the storm file closes: [n, 2] metres."""
+    n = B['span_n'].astype(int); at = np.cumsum(np.r_[0, n[:-1]]); xy = B['span_xy'].astype(float); P = B['piece'][B['piece'][:, 4] == 2]; out = [np.zeros((0, 2))]
+    for k in np.unique(P[:, 0]):
+        p = np.cumsum(xy[at[k]:at[k] + n[k]], 0) / 10 + B['about']['corner']; on = np.zeros(len(p), bool)
+        for u, v in P[P[:, 0] == k][:, 2:4]: on[u:v + 1] = True
+        q = p[on]; out.append(np.r_[q[::step], q[-1:]])
+    return np.concatenate(out)
+
+
+def cover(p, most=MOST, around=AROUND):
+    """Windows [x, y, width, height] that together hold every point with `around` metres of room, each no longer than `most` and no larger than its own points need."""
+    half = most / 2 - around - 10; T = cKDTree(p); c = np.unique(np.round(p / 60) * 60, axis=0); hits = [np.array(h, int) for h in T.query_ball_point(c, half, p=np.inf)]; g = np.array([len(h) for h in hits]); left = np.ones(len(p), bool); out = []
+    while left.any():
+        i = g.argmax(); t = left[hits[i]].sum() if g[i] else 0
+        if t != g[i]: g[i] = t; continue
+        h = hits[i] if t else np.array(T.query_ball_point(p[left.argmax()], half, p=np.inf)); q = p[h[left[h]]]; left[h] = False
+        lo, hi = np.floor((q.min(0) - around) / 20) * 20, np.ceil((q.max(0) + around) / 20) * 20; out.append([*lo.astype(int).tolist(), *(hi - lo).astype(int).tolist()])
     return out
 
 
-def basin_at(x, y):
-    from shapely.geometry import Point, shape; from pyproj import Transformer
-    q = Point(*Transformer.from_crs(6348, 4326, always_xy=True).transform(x, y)); return next((n for n in places.names() if shape(places.place(n)[0]).contains(q)), None)
+def windows(B):
+    """(basin, window) for every closed piece of street. A basin's own water ends at its rim, so every basin gets windows of its own."""
+    from shapely import contains_xy; from shapely.geometry import Point, shape; from pyproj import Transformer
+    p = closed(B); x, y = Transformer.from_crs(6348, 4326, always_xy=True).transform(*p.T); own = np.full(len(p), '', dtype='U20')
+    G = {n: shape(places.place(n)[0]) for n in places.names()}
+    for n, g in G.items(): own[contains_xy(g, x, y)] = n
+    for k in np.flatnonzero(own == ''): own[k] = min(G, key=lambda n: G[n].distance(Point(x[k], y[k])))      # on the seam between two outlines
+    return [(str(n), w) for n in np.unique(own) for w in cover(p[own == n])]
 
 
-def before_water(name, storm, sent):
-    """Everything the model knows of a basin before the water moves."""
-    core.load_pieces(); conf = core.settings(core.HERE / 'experiments/free_rivers.yaml')['pieces']; tray = dict(storm=storm, place=name)
+def before_water(name, storm, conf='stored'):
+    """Everything the model knows of a basin before the water moves. conf: the experiment that made the hours files, so that both have the same water."""
+    core.load_pieces(); conf = core.settings(core.HERE / f'experiments/{conf}.yaml')['pieces']; tray = dict(storm=storm, place=name)
     for slot in ('shape', 'openings', 'grid', 'surface', 'drains', 'runoff', 'pipes'):
         s = conf[slot]; n, o = (s, {}) if isinstance(s, str) else (s['use'], {k: v for k, v in s.items() if k != 'use'}); p = core.PIECES[f'{slot}.{n}']; tray.update(p['f']({k: tray[k] for k in p['needs']}, **o))
     return tray
@@ -58,9 +71,9 @@ def houses(x0, y0, w, h, res):
     return A.reshape(h // res, 2, w // res, 2).mean((1, 3))
 
 
-def one(tray, z, x0, y0, say=print, page=(0, 999)):
+def one(tray, z, x0, y0, wide=MOST, high=MOST, say=print, page=(0, 999)):
     """x0, y0: south-west corner of what is shown. z: the hours file of the basin. page: first and last hour of the storm that the page shows."""
-    t0 = time.time(); g = tray['grid']; D = 20; bx, by = tray['box'][:2]; ny, nx = g['s'].shape[:2]; r0, c0 = int(y0 - ROOM - by) // D, int(x0 - ROOM - bx) // D; M = (SHOW + 2 * ROOM) // D; a, b, c, d = max(r0, 0), min(r0 + M, ny), max(c0, 0), min(c0 + M, nx); S = np.s_[a:b, c:d]; F = np.s_[a * 10:b * 10, c * 10:d * 10]
+    t0 = time.time(); g = tray['grid']; D = 20; bx, by = tray['box'][:2]; ny, nx = g['s'].shape[:2]; r0, c0 = int(y0 - ROOM - by) // D, int(x0 - ROOM - bx) // D; a, b, c, d = max(r0, 0), min(r0 + (high + 2 * ROOM) // D, ny), max(c0, 0), min(c0 + (wide + 2 * ROOM) // D, nx); S = np.s_[a:b, c:d]; F = np.s_[a * 10:b * 10, c * 10:d * 10]
     G, street = tray['ground_m'][F].astype('f4'), tray['street_m'][F]; h_, w_ = G.shape; X0, Y0 = bx + c * D, by + a * D; roof = houses(X0, Y0, w_ * 2, h_ * 2, 2) > .5; bed = binary_dilation(np.nan_to_num(street - G) > .4, iterations=1); wall = roof & ~bed & np.isfinite(G); land = np.isfinite(G)
     up = lambda A, n=10: np.repeat(np.repeat(A, n, -2), n, -1); low = z['low'][S]; dep = z['depth'][:, a:b, c:d].astype(float) / 100; E, N = z['east'].astype('f4'), z['north'].astype('f4'); H = len(dep)
     # what crosses the rim, m3/s into the window [hour, square]: west, east, south, north side
@@ -79,10 +92,9 @@ def one(tray, z, x0, y0, say=print, page=(0, 999)):
     if len(P):
         big = np.asarray(cap); big = big.max(0) if big.ndim > 1 else big
         for q, m in zip(np.asarray(P), big): drain(int(q[0]), int(q[1]), float(m))
-    rough = up(g['rough'][S]).astype('f4'); inside = np.s_[(y0 - Y0) // 2:(y0 - Y0) // 2 + SHOW // 2, (x0 - X0) // 2:(x0 - X0) // 2 + SHOW // 2] if x0 >= X0 and y0 >= Y0 else np.s_[:, :]
-    inside = np.s_[int(max(y0 - Y0, 0)) // 2:int(y0 - Y0 + SHOW) // 2, int(max(x0 - X0, 0)) // 2:int(x0 - X0 + SHOW) // 2]; hx, hy = X0 + inside[1].start * 2, Y0 + inside[0].start * 2
+    rough = up(g['rough'][S]).astype('f4'); inside = np.s_[int(max(y0 - Y0, 0)) // 2:int(y0 - Y0 + high) // 2, int(max(x0 - X0, 0)) // 2:int(x0 - X0 + wide) // 2]; hx, hy = X0 + inside[1].start * 2, Y0 + inside[0].start * 2
     R, Pt = (v[_kept(tray)] for v in tray['road_points']); m = (Pt[:, 0] > hx + 6) & (Pt[:, 0] < X0 + min(inside[1].stop, w_) * 2 - 6) & (Pt[:, 1] > hy + 6) & (Pt[:, 1] < Y0 + min(inside[0].stop, h_) * 2 - 6); keep = np.isin(R, np.unique(R[m])); R, Pt = R[keep], Pt[keep]; at = {k: n for n, k in enumerate(st.near(*(v[heights.of(tray['place'])] for v in heights.load()[:2])))}; e = heights.load()[3][heights.of(tray['place'])][[at[k] for k in st.near(R, Pt)]]      # the road as it runs, bridges in place
-    m = (Pt[:, 0] > X0) & (Pt[:, 0] < X0 + w_ * 2 - 2) & (Pt[:, 1] > Y0) & (Pt[:, 1] < Y0 + h_ * 2 - 2) & (e < 9000); m &= (Pt[:, 0] > hx) & (Pt[:, 1] > hy) & (Pt[:, 0] < hx + SHOW) & (Pt[:, 1] < hy + SHOW); R, Pt, e = R[m], Pt[m], e[m]; py, px = ((Pt[:, 1] - Y0) // 2).astype(int), ((Pt[:, 0] - X0) // 2).astype(int)
+    m = (Pt[:, 0] > X0) & (Pt[:, 0] < X0 + w_ * 2 - 2) & (Pt[:, 1] > Y0) & (Pt[:, 1] < Y0 + h_ * 2 - 2) & (e < 9000); m &= (Pt[:, 0] > hx) & (Pt[:, 1] > hy) & (Pt[:, 0] < hx + wide) & (Pt[:, 1] < hy + high); R, Pt, e = R[m], Pt[m], e[m]; py, px = ((Pt[:, 1] - Y0) // 2).astype(int), ((Pt[:, 0] - X0) // 2).astype(int)
     # the hours worth showing: from two hours before a road here gets 15 cm to two hours after the last; of a longer flood the 16 with the most closed road
     wet = np.array([(up(dep[h] + np.nan_to_num(low))[py, px] - e).max(initial=0) for h in range(H)]); on = np.flatnonzero(wet >= .15); on = on if len(on) else np.array([wet.argmax()]); on = on[(on > page[0]) & (on <= page[1] + 1)] if ((on > page[0]) & (on <= page[1] + 1)).any() else on; h0, h1 = max(on[0] - 2, 1, min(page[0] + 1, H - 1)), min(on[-1] + 2, H - 1, page[1] + 1); shut = np.array([((up(dep[h] + np.nan_to_num(low))[py, px] - e) >= .3).sum() for h in range(H)]); h0 = h0 if h1 - h0 < 16 else max(range(h0, h1 - 14), key=lambda u: (shut[u:u + 16].sum(), -abs(u + 3 - (np.flatnonzero(shut[h0:] > 0)[:1].sum() + h0)))); h1 = min(h1, h0 + 15); calm = 6 if h0 > 1 else 0; h0 -= calm > 0      # one hour more at the start, not shown: the town's 20 m water settles on the 2 m ground
     lv = up(np.where(dep[h0 - 1] > .02, dep[h0 - 1] + low, -999)); V = np.where(ok & (lv - np.nan_to_num(G, nan=9e9) > .03), lv - G, 0).astype('f4'); fr, tm, frc, steps = [V.copy()], [(h0 - 1) * 60], [], 0; mm = 3.6e6 / 4
@@ -96,13 +108,13 @@ def one(tray, z, x0, y0, say=print, page=(0, 999)):
     for dy in (-1, 0, 1):      # water on the road: at the point or beside it, never deeper than the water there nor than its level stands above the road, so that a brook under a bridge does not count
         for dx in (-1, 0, 1): j, i = np.clip(py + dy, 0, h_ - 1), np.clip(px + dx, 0, w_ - 1); C = np.maximum(C, np.minimum(np.where(A[:, j, i] > .015, A[:, j, i], 0), L[:, j, i] - e))
     C = np.round(C * 100).astype(int)
-    SP = st.spans(R, Pt, C); PC = st.pieces(SP); D_ = pack.code(A[(slice(None), *inside)] * 100, 3); gr = np.where(np.isfinite(G), G, 655); say('window', hx, hy, 'hours', h0 - 1, h1 - 1, 'in', round(float(q[h0:h1 + 1].sum((1, 2)).max()), 1), 'm3/s', steps, 'steps', round(time.time() - t0), 's, closed', [int(sum(2 * (p[3] - p[2] + 1) for p in PC if p[1] == k and p[4] == 2)) for k in range(0, len(A), 6)], flush=True)
-    return dict(x0=int(hx), y0=int(hy), depth=D_, ground=np.round(gr[inside] * 100).astype('u2'), minute=np.array(tm, 'i4'), spans=SP, pieces=PC, deep=C, road=R, xy=Pt, pond=(T.ponds(street, .08) & land)[inside])
+    SP = st.spans(R, Pt, C); PC = st.pieces(SP); D_ = pack.code(A[(slice(None), *inside)] * 100, 3); gr = np.where(land, np.minimum(np.round(np.nan_to_num(G) * 100 / GROUND), NONE - 1), NONE).astype('u2'); say('window', hx, hy, 'hours', h0 - 1, h1 - 1, 'in', round(float(q[h0:h1 + 1].sum((1, 2)).max()), 1), 'm3/s', steps, 'steps', round(time.time() - t0), 's, closed', [int(sum(2 * (p[3] - p[2] + 1) for p in PC if p[1] == k and p[4] == 2)) for k in range(0, len(A), 6)], flush=True)
+    return dict(x0=int(hx), y0=int(hy), depth=D_, ground=gr[inside], minute=np.array(tm, 'i4'), spans=SP, pieces=PC, deep=C, road=R, xy=Pt, pond=(T.ponds(street, .08) & land)[inside])
 
 
 def save(o, path, corner):
     _, _, R = base.roads(); S = o['spans']; who = {str(r): [R['name'][r], (R['town'][r] or '').title(), int(R['cars'][r]), int(R['cls'][r])] for r in {s[0] for s in S}}; n, xy = base.chain([s[1] for s in S], *corner); ids = np.array([s[0] for s in S], 'i4')
-    return pack.write(path, about=dict(x0=o['x0'], y0=o['y0'], res=2, net=o['ground'].shape, frames=len(o['minute']), roads=who), minute=o['minute'], depth=pack.steps(pack.calm(np.moveaxis(o['depth'], 0, 2)), 2), slopes=pack.slopes(o['ground']), pond=np.packbits(o['pond']), span_road=ids, span_n=n, span_xy=xy, piece=o['pieces'].astype('i2'), span_cm=pack.steps(np.array([s[2].max(1) for s in S], 'u2').reshape(len(S), -1), 1) if S else np.zeros((0, 0), 'u2'))
+    return pack.write(path, about=dict(x0=o['x0'], y0=o['y0'], res=2, step=GROUND, known=np.unique(o['road']).tolist(), net=o['ground'].shape, frames=len(o['minute']), roads=who), minute=o['minute'], depth=pack.steps(pack.calm(np.moveaxis(o['depth'], 0, 2)), 2), slopes=pack.slopes(o['ground']), pond=np.packbits(o['pond']), span_road=ids, span_n=n, span_xy=xy, piece=o['pieces'].astype('i2'), span_cm=pack.steps(np.array([s[2].max(1) for s in S], 'u2').reshape(len(S), -1), 1) if S else np.zeros((0, 0), 'u2'))
 
 
 def by_hour(o):
@@ -110,24 +122,44 @@ def by_hour(o):
     h = (o['minute'] - 1) // 60 + 1; H = np.unique(h[1:]); return dict(road=o['road'], xy=o['xy'], hour=H, cm=np.stack([o['deep'][h == k].max(0) for k in H]).astype('u2'))
 
 
-def share(by, n, ground=5, view=2.2, most=8):
-    """The windows of every basin over n machines, so that all end at about the same time: a basin costs `ground` minutes to make ready and `view` minutes a window, and at most `most` windows of it go to one machine."""
-    L = [(b, K[j:j + most]) for b, K in sorted((b, K) for b, K in by.items() if b) for j in range(0, len(K), most)]; out = [[] for _ in range(n)]; load = [0.] * n
-    for b, K in sorted(L, key=lambda t: -len(t[1])): m = min(range(n), key=lambda q: load[q]); out[m].append((b, K)); load[m] += ground + view * len(K)
+def share(by, n, ground=5, most=18):
+    """by: basin -> [(window, minutes)]. The windows over n machines, so that all end at about the same time: a basin costs `ground` minutes to make ready, and at most about `most` minutes of its windows go to one machine."""
+    L = []
+    for b, K in sorted(by.items()):
+        if not b: continue
+        k = max(1, int(np.ceil(sum(m for _, m in K) / most))); K = sorted(K, key=lambda t: -t[1]); L += [(b, K[j::k]) for j in range(k)]
+    out = [[] for _ in range(n)]; load = [0.] * n; cost = lambda K: ground + sum(m for _, m in K)
+    for b, K in sorted(L, key=lambda t: -cost(t[1])): m = min(range(n), key=lambda q: load[q]); out[m].append((b, [k for k, _ in K])); load[m] += cost(K)
     return out
 
 
-def main(storm_bin, hours, out, part='0/1', most='60'):
-    B = pack.read(storm_bin); s = B['about']['id']; W = windows(B, int(most)); i, n = map(int, part.split('/')); out = Path(out) / f's_{s}'; out.mkdir(parents=True, exist_ok=True); by = {}
-    for k, (x, y) in enumerate(W): by.setdefault(basin_at(x + SHOW / 2, y + SHOW / 2), []).append(k)
-    if i == 0: (out / 'spots.json').write_text(json.dumps(W))
+def minutes(w): return .2 + 2 * (w[2] + 2 * ROOM) * (w[3] + 2 * ROOM) / 1e6      # on a machine with four cores
+
+
+def main(storm_bin, hours, out, part='0/1', made='site_dec28d'):
+    conf = Path(json.loads((core.HERE / f'experiments/{made}.json').read_text())['experiment']).stem
+    B = pack.read(storm_bin); s = B['about']['id']; W = windows(B); i, n = map(int, part.split('/')); out = Path(out) / f's_{s}'; out.mkdir(parents=True, exist_ok=True); by = {}
+    for k, (b, w) in enumerate(W): by.setdefault(b, []).append((k, minutes(w)))
+    if i == 0: (out / 'windows.json').write_text(json.dumps([w for _, w in W])); print(len(W), 'windows,', round(sum(minutes(w) for _, w in W)), 'minutes of work,', sum(1 for b, _ in W if not b), 'outside every basin')
     for name, K in share(by, n)[i]:
         f = Path(hours) / f'hours_{name}_{s}.npz'
-        if not f.exists(): print('no hours for', name); continue
-        t = time.time(); tray = before_water(name, s, None); z = {k: v for k, v in np.load(f).items()}; print(name, len(K), 'windows, ground ready after', round(time.time() - t), 's', flush=True)
+        if not f.exists(): print('no hours for', name, 'LOST windows', K); continue
+        t = time.time(); tray = before_water(name, s, conf); z = {k: v for k, v in np.load(f).items()}; print(name, len(K), 'windows, ground ready after', round(time.time() - t), 's', flush=True)
         for k in K:
-            try: o = one(tray, z, *W[k], page=(B['about']['first'], B['about']['last'])); np.savez_compressed(out / f'q_{name}_{k}.npz', **by_hour(o)); print('p', k, save(o, out / f'p_{k}.bin', B['about']['corner']), flush=True)
+            try: o = one(tray, z, *W[k][1], page=(B['about']['first'], B['about']['last'])); np.savez_compressed(out / f'q_{name}_{k}.npz', **by_hour(o)); print('p', k, save(o, out / f'p_{k}.bin', B['about']['corner']), flush=True)
             except Exception as e: import traceback; traceback.print_exc(); print('LOST window', k, repr(e)[:200], flush=True)
 
 
-if __name__ == '__main__': main(*sys.argv[1:])
+def together(folder, out, side=4500):
+    """The windows of a storm in few files: those with their middle in the same 4.5 km stand one behind the other."""
+    folder, out = Path(folder), Path(out); W = json.loads((folder / 'windows.json').read_text()); K = [k for k in range(len(W)) if (folder / f'p_{k}.bin').exists()]; key = lambda k: (int((W[k][0] + W[k][2] / 2) // side), int((W[k][1] + W[k][3] / 2) // side)); cells = sorted({key(k) for k in K}); spots = []
+    for f in out.glob('[pv]_*.bin'): f.unlink()
+    for c, q in enumerate(cells):
+        body, at = [], 0
+        for k in K:
+            if key(k) == q: b = (folder / f'p_{k}.bin').read_bytes(); spots.append([*W[k], c, at, len(b)]); body.append(b); at += len(b)
+        (out / f'v_{c}.bin').write_bytes(b''.join(body))
+    (out / 'spots.json').write_text(json.dumps(spots, separators=(',', ':'))); print('street views', len(K), 'of', len(W), 'in', len(cells), 'files,', round(sum(s[6] for s in spots) / 1e6, 1), 'MB'); return spots
+
+
+if __name__ == '__main__': together(*sys.argv[2:]) if sys.argv[1] == 'together' else main(*sys.argv[1:])
