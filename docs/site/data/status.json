@@ -1,28 +1,27 @@
 {
- "made": "2026-12-30T05:49Z",
+ "made": "2026-12-30T06:04Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-30T05:49Z",
+ "last_condition": "2026-12-30T06:04Z",
  "reasons": [
   "Flood Warning until 2026-12-30T19:00Z (Franklin, Holliston, Medfield, Medway, ...)",
   "Flood Warning until 2026-12-31T03:00Z (Bellingham, Blackstone)",
   "Flood Warning until 2026-12-30T19:00Z (Acton, Berlin, Bolton, Hudson, ...)",
-  "Flood Warning until 2026-12-30T06:00Z (Franklin, Holliston, Medfield, Medway, ...)",
+  "Flood Warning until 2027-01-01T14:00Z (Ayer, Dunstable, Groton, Harvard, ...)",
   "Flood Warning until 2026-12-31T04:00Z (Bellingham, Blackstone)",
   "Flood Warning until 2026-12-31T02:00Z (Bellingham, Blackstone)",
   "Flood Warning until 2027-01-01T01:30Z (Ayer, Dunstable, Groton, Harvard, ...)",
   "Flood Warning until 2026-12-30T21:36Z (Bellingham, Blackstone)",
   "Flood Warning until 2026-12-31T04:48Z (Bellingham, Blackstone)",
-  "Flood Warning until 2026-12-31T06:00Z (Bellingham, Blackstone)",
-  "Flood Warning (river) from 2026-12-30T06:00Z until 2027-01-01T14:00Z (Ayer, Dunstable, Groton, Harvard, ...)"
+  "Flood Warning until 2026-12-31T06:00Z (Bellingham, Blackstone)"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-30T05:49Z",
+   "last": "2026-12-30T06:04Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -71,22 +70,18 @@
     },
     {
      "event": "Flood Warning",
-     "sent": "2026-12-29T17:52Z",
-     "start": "2026-12-29T17:52Z",
-     "end": "2026-12-30T06:00Z",
+     "sent": "2026-12-30T04:25Z",
+     "start": "2026-12-30T06:00Z",
+     "end": "2027-01-01T14:00Z",
      "towns": [
-      "Franklin",
-      "Holliston",
-      "Medfield",
-      "Medway",
-      "Millis",
-      "Natick",
-      "Sherborn",
-      "Acton",
-      "Berlin",
-      "Bolton",
-      "Hudson",
-      "Marlborough"
+      "Ayer",
+      "Dunstable",
+      "Groton",
+      "Harvard",
+      "Lancaster",
+      "Lunenburg",
+      "Pepperell",
+      "Shirley"
      ]
     },
     {
@@ -156,29 +151,11 @@
      ]
     }
    ],
-   "ahead": [
-    {
-     "event": "Flood Warning",
-     "sent": "2026-12-30T04:25Z",
-     "start": "2026-12-30T06:00Z",
-     "end": "2027-01-01T14:00Z",
-     "towns": [
-      "Ayer",
-      "Dunstable",
-      "Groton",
-      "Harvard",
-      "Lancaster",
-      "Lunenburg",
-      "Pepperell",
-      "Shirley"
-     ],
-     "vtec": "/O.CON.KBOX.FL.W.0045.261230T0600Z-270101T1400Z/"
-    }
-   ]
+   "ahead": []
   },
   "radar": {
-   "last": "2026-12-30T05:46Z",
-   "next": "2026-12-30T05:48Z",
+   "last": "2026-12-30T06:00Z",
+   "next": "2026-12-30T06:02Z",
    "product": "MRMS RadarOnly QPE 1 h",
    "max_1h_mm": 0.0
   },
@@ -201,8 +178,8 @@
    ]
   },
   "live_feeds": {
-   "last": "2026-12-30T04:53Z",
-   "next": "2026-12-30T05:53Z",
+   "last": "2026-12-30T05:49Z",
+   "next": "2026-12-30T06:49Z",
    "feeds": {
     "rain": "ok",
     "nowcast": "ok",
@@ -214,8 +191,8 @@
    }
   },
   "usgs_gauges": {
-   "last": "2026-12-30T04:54Z",
-   "next": "2026-12-30T05:54Z",
+   "last": "2026-12-30T05:50Z",
+   "next": "2026-12-30T06:50Z",
    "gauges": 36,
    "note": "USGS updates every ~15 min; this site reads them hourly (live feeds)"
   }
