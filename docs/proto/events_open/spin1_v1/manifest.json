@@ -1,7 +1,7 @@
 {
  "plan": "proto/turing/plans/open_spin1_v1.json",
  "dest": "docs/proto/events_open/spin1_v1",
- "collected_utc": "2026-12-30T09:41Z",
+ "collected_utc": "2026-12-30T11:20Z",
  "tasks": {
   "spin1_ev20150531_base": {
    "storm": "ev20150531",
@@ -126,8 +126,13 @@
   "spin1_ev20260415_base": {
    "storm": "ev20260415",
    "arm": "base",
-   "status": "missing",
-   "files": []
+   "status": "done",
+   "files": [
+    "score_v2.json",
+    "points.json",
+    "flood_meta.json",
+    "w9_tail.txt"
+   ]
   }
  }
 }
