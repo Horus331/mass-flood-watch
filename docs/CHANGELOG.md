@@ -4,6 +4,8 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 
 ## 2026-12-30
 
+- Correction (31 Dec 00Z): the 21 Dec start-water setting (LF_BASEFLOW_WATER=0) removes start water not only on lakes and reservoirs but on every water-mask cell, which includes wide rivers and channels draining more than 50 km2. The results measured with it stand; a test of a lake-only version is planned (docs/proto/calib/PREREG_RIVER_BASE1.md). Nothing live changes.
+
 - Practice storms re-run with today's lake setting (SCORE_START0, 14 of 15 so far): the 20 false Framingham closures are gone; the 3 % rate is 10 to 13 of 40 until the last storm runs (27.5 % before), red-line 1 of 40 (2 before). Scoring only; nothing live changes.
 
 - FLAT_GUESS1: a flat guess (lowest ground + one fixed depth) added as a standing comparator for the March 2010 high-water marks: 0.81 m mean absolute error, against 0.79 m for the rebuild model and 1.49 m for the old engine. Scoring only; nothing live changes.

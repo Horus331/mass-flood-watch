@@ -1051,3 +1051,13 @@ Operations note 76 (30 Dec 18:53Z; open storms only; no held-out storm and no 24
   shows whether rivers start emptier; RIVER_EMPTY1 (BACKLOG) is the run that would. ev20180814 failed because its rain was never staged
   on mrms-cache under that name (only ev20180814w3 is; base_v1 read it from the IEM archive, now gone); staging dispatched 22:54Z, the
   one task re-runs after it. Not "all checks passed".
+
+- **Op note 78 (31 Dec 00:05Z, correction to Op notes 76 and 77 and to DEM_CREST3; RIVER_EMPTY1):** LF_BASEFLOW_WATER=0 does not remove
+  start water from lake and reservoir cells only. w9 zeroes the start depth wherever channels30 'water' is set, and sim/channels_grid.py
+  builds that mask as (flowlines wider than a cell buffered to their width, or NHD artificial paths, ftype 558, buffered 60 m) OR
+  (channel cells draining more than 50 km2). Checked in the code 31 Dec 00Z. So it also empties every river channel over 50 km2, and
+  ftype 558 paths run through wide rivers as well as lakes. The autopilot's numbers fit: the DEM_CREST3 drops of 0.22 m (Fitchburg) and
+  0.30 m (Leominster) equal the code's own river start depth at those drainage areas. Wherever 'lake / reservoir cells' is written about
+  this setting (CHANGELOG 21 Dec, DEM_CREST3_RESULT, START_POOL1, Op notes 76-77, the w9 log line), read 'water-mask cells: lakes, wide
+  rivers and channels over 50 km2'. The results stand as measured (the 20 Framingham roads and Ash Street clear with the setting); which
+  cells made them is not known yet. Test plan: docs/proto/calib/PREREG_RIVER_BASE1.md.

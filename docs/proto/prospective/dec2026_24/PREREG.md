@@ -1046,3 +1046,13 @@ Operations note 94 (30 Dec 10:52Z; before the first reading; no flood report ope
 - GRID150: the scorer's road grid was padded by 30 m, so the 150 m Storm Events reading missed roads across a 200 m cell edge. Fixed (padded
   by 150 m); near() now equals a brute-force search at 30 and 150 m on 1,000 points (in the selftest); 30 m results unchanged.
 
+
+- **Op note 95 (31 Dec 00:05Z, ROW_MIX1, written before read 1; no 24 Dec report opened):** MassDOT rows logged before the parser fix
+  (25 Dec 07:56Z) can carry another event's place (docs/proto/obs/massdot_events/SUSPECT_ROWS.md); the autopilot reports that one I-90
+  event appears with 17 different coordinates plus one empty in rows created before 20 Dec, so the problem is wider than that file says.
+  Rule for read 1 and later reads: a MassDOT flood row logged before 25 Dec 07:56Z counts as located only if its EventId has one place in
+  the whole MassDOT log, or its point lies within 150 m of a road segment carrying its RoadwayName (the scorer's name match). Otherwise it
+  is 'road only': listed, not counted as a located report. The read prints how many rows this moves, by source. Beside the MassDOT line
+  it prints the share of polls in the window, up to 25 Dec 07:56Z, that dropped events (the autopilot counts 69 of 77; the read
+  recounts it from the poll log), so that zero MassDOT rows is not read as zero closures. The read uses the fresh pull's _lsr_raw side
+  file and checks that LSR, MassDOT and SeeClickFix each say ok in the run log (Op note 94).

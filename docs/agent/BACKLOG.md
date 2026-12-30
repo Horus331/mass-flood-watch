@@ -346,6 +346,9 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
 - **WARN_TWO_TIMES1 (display, found 30 Dec 23Z; fix needs Mo's yes):** the forecast headline said the Flood Warning runs 'Wed 1 AM to Fri 9 AM' while the outlook said 'to Fri 11 AM'. It is one river warning (Ayer, Dunstable, Groton, ...): NWS sent it at 04:25Z with onset 06Z and end 14Z Fri, then updated it at 16:27Z to end 16:30Z Fri. The sentinel (status.json) still lists the 04:25Z version beside the update, and forecast.py watch_clause picks it; outlook.py reads the update. The outlook also drops the minutes (11:30 shows as 11 AM). Proposed: keep only the latest sent version of a warning for the same towns, and print minutes when they are not :00.
 - **SCORE_START0 (first read 30 Dec 23Z, Op note 77):** see 28 Dec PREREG Op note 77. Waiting on ev20180814 (rain staging, then one task).
 
+- **RIVER_BASE1 (31 Dec 00Z, Calibration, shadow):** RIVER_EMPTY1 cause checked in the code: LF_BASEFLOW_WATER=0 empties every water-mask cell (lakes, wide rivers, channels over 50 km2), not lakes only (28 Dec Op note 78). Plan with checks written first: docs/proto/calib/PREREG_RIVER_BASE1.md (count, lake-only option, steady edge flow with gauges, then open storms).
+- **ROW_MIX1 (31 Dec 00Z):** rule for MassDOT rows logged before the 25 Dec parser fix, written before read 1 (24 Dec Op note 95).
+
 ## Watch every run
 - **Nowcast method:** flag any `pysteps_error` in docs/site/data nowcast.json (failing since 14 Dec; fix after the storm is scored).
 - **Archive health:** read docs/proto/live/archive_health.json. Flag it in the hand-off when `yesterday_complete` is false, when
