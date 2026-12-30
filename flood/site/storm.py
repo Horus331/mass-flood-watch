@@ -69,6 +69,7 @@ def finer(z, name, W):
         q = np.load(f); c = q['cm'].astype(int)
         for i, k in enumerate(key(q['road'], q['xy'])):
             n = order[k]
+            if k in more['false']: c[:, i] = np.minimum(c[:, i], more['false'][k][q['hour']])      # street views made before 30 Dec 2026, 18Z took this water
             if n not in new: new[n] = got.get(n, np.zeros(len(cm), int)).copy(); new[n][q['hour']] = c[:, i]
             else: new[n][q['hour']] = np.maximum(new[n][q['hour']], c[:, i])
     got.update(new); C = more['culvert']

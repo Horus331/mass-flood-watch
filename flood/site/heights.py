@@ -132,14 +132,23 @@ def of(name):
     R, _, _, _, s = load(); at = dict(zip(R[s[:-1]].tolist(), range(len(s) - 1))); K = [at[r] for r in places.touching(name).tolist() if r in at]; return np.concatenate([np.arange(s[k], s[k + 1]) for k in K]) if K else np.zeros(0, int)
 
 
+def at_bridge(p, near=100.):
+    """True within 100 m of a mapped bridge. There a second, unmeasured record of the same crossing can pass for a small culvert under a big river (Boulder Drive over the North Nashua: 178 cm on a dry bridge), so its water is not taken."""
+    global _BRIDGES
+    if '_BRIDGES' not in globals():
+        from pyproj import Transformer; from scipy.spatial import cKDTree
+        J = json.loads((places.ROOT / 'docs/network/crossings_d1.json').read_text()); c = J['columns']; B = [r for r in J['rows'] if r[c.index('nbi_id')] or r[c.index('shape')] == 'bridge']; _BRIDGES = cKDTree(np.c_[Transformer.from_crs(4326, 6348, always_xy=True).transform([r[c.index('lon')] for r in B], [r[c.index('lat')] for r in B])])
+    return _BRIDGES.query(p)[0] < near if len(p) else np.zeros(0, bool)
+
+
 def again(z, name):
     """The hours file of a basin read once more: -> road, xy, cm [hour, point] with the right heights. Water that a culvert sends over the road is kept as the run had it."""
     from flood.site.storm import near
     R, P, g, h, _ = load(); N = of(name); X, Y = z['box'][:2]; low = z['low']; r, c = ((P[N, 1] - Y) // 20).astype(int), ((P[N, 0] - X) // 20).astype(int); ok = (r >= 0) & (c >= 0) & (r < low.shape[0]) & (c < low.shape[1]); ok[ok] = np.isfinite(low[r[ok], c[ok]]); N, r, c = N[ok], r[ok], c[ok]
     old = np.zeros(len(N)); cut = np.flatnonzero(np.r_[True, np.diff(R[N]) != 0, True])
     for a, b in zip(cut, cut[1:]): old[a:b] = T.deck(g[N[a:b]])
-    depth = z['depth'][:, r, c].astype(float); level = np.where(depth > 0, low[r, c] * 100 + depth, -1e6); read = lambda e: np.maximum(level - np.maximum(e, low[r, c]) * 100, 0); was, new = read(old), read(h[N]); at = {k: i for i, k in enumerate(near(z['road'], z['xy']))}; J = np.array([at.get(k, -1) for k in near(R[N], P[N])], int); run = np.pad(z['cm'], ((0, 0), (0, 1)))[:, J].astype(float); over = run > was + 4      # a culvert that runs over
-    cm = np.round(np.where(over, np.maximum(new, run), new)).astype(int); keep = cm.max(0) >= 5; same = np.abs(run - was)[:, J >= 0]; return R[N][keep], P[N][keep], cm[:, keep], dict(points=len(N), same=float((same <= 2).mean()) if same.size else 1., over=int(over.any(0).sum()), culvert=np.where(over, np.round(run), 0).astype(int)[:, keep])
+    depth = z['depth'][:, r, c].astype(float); level = np.where(depth > 0, low[r, c] * 100 + depth, -1e6); read = lambda e: np.maximum(level - np.maximum(e, low[r, c]) * 100, 0); was, new = read(old), read(h[N]); at = {k: i for i, k in enumerate(near(z['road'], z['xy']))}; J = np.array([at.get(k, -1) for k in near(R[N], P[N])], int); run = np.pad(z['cm'], ((0, 0), (0, 1)))[:, J].astype(float); over = run > was + 4; bridge = at_bridge(P[N]); false = over & bridge; over &= ~bridge      # a culvert that runs over
+    cm = np.round(np.where(over, np.maximum(new, run), new)).astype(int); keep = cm.max(0) >= 5; same = np.abs(run - was)[:, J >= 0]; return R[N][keep], P[N][keep], cm[:, keep], dict(points=len(N), same=float((same <= 2).mean()) if same.size else 1., over=int(over.any(0).sum()), culvert=np.where(over, np.round(run), 0).astype(int)[:, keep], false=dict(zip(near(R[N][false.any(0)], P[N][false.any(0)]), np.round(new[:, false.any(0)]).astype(int).T)))
 
 
 if __name__ == '__main__': make()
