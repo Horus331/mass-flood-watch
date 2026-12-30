@@ -974,3 +974,8 @@ Operations note 72 (30 Dec 10:52Z; before any 28 Dec report is read): READ1_FRES
 dispatched afresh over the full rule window (28 Dec 06Z - 29 Dec 21Z, Op note 61) and the reading is taken from that one fresh pair, with the
 checks of 24 Dec Op note 94. The scorer changes of 24 Dec Op note 94 (GRID150, length shares) apply to this storm as well.
 
+- LEAD_PEAK1 additions (11:51Z, before its re-post is queued or read; not deciding): (a) count how many of the 20 roads that close in both
+  ev20150531 and ev20180302 in the spin1 reading (autopilot's list: 297 300 302 13823 15393 15405 16329 20776 27813 28034 30342 33711 45459
+  45501 45502 46341 46350 46356 52428 52497) stay at 30 cm or more in each storm; expected 5 or fewer in each; (b) if more than 5 stay in
+  either, the water is not only a pre-onset pulse: stop and go to START_POOL1; (c) a second re-post with PROTO_RC_START_H=rain plus
+  after_onset, labelled descriptive (what a live run would use).
