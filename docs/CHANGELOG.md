@@ -2,6 +2,9 @@
 
 Newest first. Model changes, live-system changes and evaluation results that change what the site says.
 
+## 2026-12-30
+
+- Forecast code (no visible change): forecast.evaluate gained an opt-in input for rain that already fell, used only to place boxes in a shadow test (BOX_FALLEN1, not adopted). The prototype gained an opt-in switch for start-up water (PRERAIN_PEAK1, under test). Both are off; the live map and forecasts are unchanged.
 ## 2026-12-29
 
 - 23:51Z ISSUE_WIRE1 wired (shadow District run only, not the public map): forecast_d3.slurm now passes the cycle's issue time to the k-of-n step

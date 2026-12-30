@@ -893,3 +893,8 @@ Operations note 68 (30 Dec 03:54Z; forecast gate files and radar rain only, no f
 - Checks: (a) no measured rain -> identical boxes; (b) box mean of measured + forecast rain never lower than with the live boxes, and higher in
   at least half of the cycles issued after onset (District-mean measured rain of the 24 h 1 mm or more); (c) same box and job count in every
   cycle; (d) the Sept 2023 Leominster core stays boxed; (e) nothing tuned. Coverage only; no 3 % rate is computed and no gain is claimed.
+- BOX_FALLEN1 RESULT (04:02Z): NOT ADOPTED. 58 cycles replayed (docs/proto/forecast/BOX_FALLEN1.json). (a) pass; (b) never lower: pass, higher in
+  at least half the after-onset cycles: FAIL, 9 of 20; (c) pass; (d) FAIL, but the live rule also leaves the Leominster core outside every
+  box in both Sept 2023 cycles, so the arm loses nothing there; (e) nothing tuned. Boxes moved in 10 cycles, gains 0.2 to 8.0 mm of box mean.
+  The live replay matches the archived issue boxes in 24 of 56 cycles; the others predate EAST_BOX1 (27 Dec, boxes may reach x 224 km) and
+  the 77-town list (29 Dec), which the replay uses. The option stays in forecast.evaluate, off; nothing live changed.
