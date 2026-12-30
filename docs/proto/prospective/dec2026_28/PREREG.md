@@ -996,3 +996,16 @@ Operations note 73 (30 Dec 11:52Z; open storms only, no held-out storm, no 24 / 
 - Not registered, descriptive only: rcpeak_v1 for 51 storms plus spin1 for 11 gives 7 of 40 (17.5 %), 141 flags; 27.5 % rests on 4 fragile hits.
 - Public ensemble (code read): forecast.yml calls forecast_kofn.py ensemble without --issue, so the issue-hour rule guards only the District
   shadow run; a pulse after an early onset in the lead-in could pass the public rise rule. No proven public case; counts-only replay listed.
+
+Operations note 74 (30 Dec 12:50Z; open storms only; no held-out storm and no 24 / 28 Dec report read): LEAD_PEAK1 read (beside OPEN_SPIN1, not deciding).
+- Reproduced with proto/runoff/g5_eval.py per_site, base_v1 with the 11 swapped in, 62 storms (crowd = summed 3 % hits of 195 sites):
+  registered spin1: official 9/40, red-line 2/40, flags 169, crowd 14.2; lp (start 12 h + after_onset): 11/40, red-line 1/40, flags 122,
+  crowd 16.2; lprain (start at rain onset + after_onset, descriptive): 11/40, red-line 1/40, flags 121, crowd 17.2. No mark moves.
+- (a) of the 20 roads, 0 stay at 30 cm in ev20150531 and 0 in ev20180302 in both re-posts, so (b) does not trigger: in these two storms the
+  water was a pre-onset pulse only. 'No road deeper by more than 1 cm': lprain passes in all 11; lp does not (ev20250306 40 roads, up to
+  5 cm; ev20231218 4, up to 2 cm; ev20230501 1). start_snapshot_h = 12.0 not checked: the re-post published only score_v2 and segpd.
+- One of the two open-storm red-line hits was start-up water: EV20150531-003 (Route 9 Framingham) goes from 36.8 cm to 7.0 cm in lp (still a
+  3 % hit) (autopilot's depths; the red-line count 2 -> 1 is reproduced here). This corrects Op note 69's line that both red-line hits stay.
+- Not registered, descriptive only: rcpeak_v1 for 51 storms plus lp for 11: 9/40, red-line 1/40, flags 94.
+- The 28 Dec storm archive's automatic files (obs/lsr.csv, per-box matches, score.json; commit 835280a1e) exist and stay unopened; read 1 of
+  that storm comes from the fresh pull (Op note 72).
