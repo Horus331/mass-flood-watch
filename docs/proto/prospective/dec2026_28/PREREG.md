@@ -951,3 +951,10 @@ Operations note 71 (30 Dec 07:52Z; shadow District run and gauges only, no flood
   (a) model storm peak / (measured peak minus base) within 0.5 to 2 at 5 or more of the 6 gauges other than Leominster (its gauge stopped
   while rising: reported, not judged); (b) only if (a) passes: roads at P >= 0.5, how many of the 12 are kept, overlap with the rebuild's
   28 Dec list, no pass mark on the count; (c) if (a) fails, stop; no tuning on this storm. Diagnosis only; nothing live; no 3 % gain claimed.
+- OPEN_SPIN1 runs (08:58Z): 7 of 11 finished, 4 FAILED (Slurm 2878999), most likely the 4 storms before Oct 2020: pin 7c1aee21 (13 Dec) has no
+  reader for the staged rain files (that came on 22 Dec, 78297e39f) and asks the IEM archive, which is gone. New pin cc20a788f = 7c1aee21 plus
+  only that reader (31 added lines in sim/colab/w9_lisflood.py, active only for hours before 2020-10-14; diff recorded, physics identical),
+  kept reachable from main by a merge that changes no file. The 4 re-run under it (array 0-3, finished tasks kept). The check of one
+  post-2020 storm under the new pin is replaced by the diff: its code path for post-2020 hours is unchanged byte for byte. Results are read
+  only when all 11 are in; OPEN_SPIN1 is not read on 7 of 11.
+- WET_LOSS28 re-queued without a dependency on OPEN_SPIN1 (it needs none of its results); marks of Op note 71 unchanged.
