@@ -54784,6 +54784,62 @@
     "open_spin1c_segpd"
    ],
    "why": "OPEN_SPIN1: publish the 11 with segpd"
+  },
+  {
+   "id": "lead_peak1_lp_repost",
+   "kind": "repost_plan",
+   "env": {
+    "PLAN": "proto/turing/plans/open_spin1_lp.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "06:00:00"
+   },
+   "why": "LEAD_PEAK1 (lp): re-post the 11 spin1 runs, no solve"
+  },
+  {
+   "id": "lead_peak1_lp_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_spin1_lp.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "lead_peak1_lp_repost"
+   ],
+   "why": "LEAD_PEAK1 (lp): bring score_v2 and segpd to main"
+  },
+  {
+   "id": "lead_peak1_lprain_repost",
+   "kind": "repost_plan",
+   "env": {
+    "PLAN": "proto/turing/plans/open_spin1_lprain.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "06:00:00"
+   },
+   "why": "LEAD_PEAK1 (lprain): re-post the 11 spin1 runs, no solve"
+  },
+  {
+   "id": "lead_peak1_lprain_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_spin1_lprain.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "lead_peak1_lprain_repost"
+   ],
+   "why": "LEAD_PEAK1 (lprain): bring score_v2 and segpd to main"
   }
  ],
  "cancel": [
