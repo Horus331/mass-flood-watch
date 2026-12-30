@@ -82778,14 +82778,14 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 7,
-    "done": 0,
+    "tasks": 8,
+    "done": 3,
     "failed": 0,
-    "elapsed": "00:26:31"
+    "elapsed": "00:52:42"
    }
   },
   "fcd3_forecast_d3_2026123000_post0": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2877603",
    "kind": "forecast_d3",
    "env": {
@@ -82809,15 +82809,15 @@
    "at": "2026-12-30T01:56:58Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "RUNNING",
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:05:38"
    }
   },
   "fcd3_forecast_d3_2026123000_post": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2877604",
    "kind": "forecast_d3",
    "env": {
@@ -82841,11 +82841,11 @@
    "at": "2026-12-30T01:56:58Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
-    "tasks": 1,
+    "state": "RUNNING",
+    "tasks": 3,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:05:38"
    }
   },
   "level_old1_d10_28_solve": {
@@ -82943,7 +82943,7 @@
    }
   },
   "small_rain1": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2877810",
    "kind": "site_readout",
    "env": {
@@ -82957,9 +82957,50 @@
    },
    "after": [],
    "at": "2026-12-30T02:27:24Z",
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:03:09"
+   },
+   "finished": "2026-12-30T02:57:21Z"
+  },
+  "prerain_peak1_repost": {
+   "status": "submitted",
+   "slurm_id": "2878060",
+   "kind": "repost_plan",
+   "env": {
+    "PLAN": "proto/turing/plans/open_base_v1_rcpeak.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "12:00:00"
+   },
+   "after": [],
+   "at": "2026-12-30T02:57:21Z",
+   "error": null
+  },
+  "prerain_peak1_collect": {
+   "status": "submitted",
+   "slurm_id": "2878061",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_base_v1_rcpeak.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "prerain_peak1_repost"
+   ],
+   "at": "2026-12-30T02:57:21Z",
    "error": null
   }
  },
- "updated": "2026-12-30T02:27:24Z",
+ "updated": "2026-12-30T02:57:21Z",
  "paused": false
 }
