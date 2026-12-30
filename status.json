@@ -82943,7 +82943,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "02:14:28"
+    "elapsed": "02:44:20"
    }
   },
   "small_rain1": {
@@ -83069,8 +83069,62 @@
     "elapsed": "00:00:08"
    },
    "finished": "2026-12-30T06:29:15Z"
+  },
+  "open_spin1_runs": {
+   "status": "submitted",
+   "slurm_id": "2878999",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/open_spin1_v1.json",
+    "PIN": "7c1aee215f017f6c5fa49aff0446d9f59e77e59d",
+    "MRMS_REFRESH": "1"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-10%6"
+   },
+   "after": [],
+   "at": "2026-12-30T06:59:07Z",
+   "error": null
+  },
+  "open_spin1_segpd": {
+   "status": "submitted",
+   "slurm_id": "2879000",
+   "kind": "segpd_dump",
+   "env": {
+    "PLAN": "proto/turing/plans/open_spin1_v1.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "03:00:00"
+   },
+   "after": [
+    "open_spin1_runs"
+   ],
+   "at": "2026-12-30T06:59:07Z",
+   "error": null
+  },
+  "open_spin1_collect": {
+   "status": "submitted",
+   "slurm_id": "2879001",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_spin1_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "open_spin1_segpd"
+   ],
+   "at": "2026-12-30T06:59:07Z",
+   "error": null
   }
  },
- "updated": "2026-12-30T06:29:15Z",
+ "updated": "2026-12-30T06:59:07Z",
  "paused": false
 }
