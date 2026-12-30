@@ -166,3 +166,17 @@ The gauge check above reads flow and its hour. The fault that started all this w
 2. The rise at the river gauges in the storm of 28 December 2026, on measured rain (experiments/site_dec28d.json): highest water minus the water in the hour before the storm, measured gauge height against the model's level in the 20 m square within 100 m of the gauge that carries most water (checks/gauge_rise.py). Counted: gauges in our basins with hourly heights, no flood-control dam or big reservoir above, a measured rise of 0.3 m or more. PASSED if the mean absolute error is no more than 0.5 m and the middle of model / measured lies between 0.75 and 1.33. Shown beside it, not deciding: the same for the run without the soil store (site_dec28c), and the gauges behind dams.
 If either fails, the sealed storms may still be computed, but no key is opened before the fault is understood and the coordinator has agreed.
 Limits of that pass, added 30 Dec 10:25Z after a check by the coordinator, worked out again here: by storm the middle of model / river is 0.33 on 1 May 2023 (11 runs) and 1.30 over the other five storms (33 runs; 88 % within half to twice). So 0.98 is the middle of one storm far too low and five about 30 % too high, not a river that is right everywhere. And none of the six storms is a cloudburst as strong as 11 September 2023: the soil sheds 86 mm there in its hardest hour and square, 10 to 29 mm in these six, up to 56 mm in the sealed ones. What six hours in the ground do to streets in a cloudburst is not tested here; the two building storms on the roads have to show it.
+
+## The two building storms on the roads with the soil store, read 30 Dec 14:05Z (tuning_stored, all 22 parts; checks/two_storms.py)
+All roads / similar traffic / by length, in the top 3 %, 141 reported places (55 in August 2021, 86 in September 2023):
+| | both storms | Aug 2021 | Sep 2023 (Leominster) |
+|---|---|---|---|
+| new model, second version | 36.2 / 33.3 / 25.5 | 41.8 / 40.0 / 36.4 | 32.6 / 29.1 / 18.6 |
+| new model, mended rivers and soil store | 29.8 / 28.4 / 24.8 | 38.2 / 40.0 / 34.5 | 24.4 / 20.9 / 18.6 |
+| list A before (new and old together) | 39.0 / 38.3 / 27.2 | 38.2 / 32.7 / 30.9 | 39.5 / 41.9 / 24.9 |
+| list A with the soil store | 38.3 / 34.0 / 28.1 | 36.4 / 30.9 / 29.1 | 39.5 / 36.0 / 27.4 |
+| old model | 31.2 / 32.6 / 26.2 | 20.0 / 21.8 / 16.4 | 38.4 / 39.5 / 32.6 |
+| length x cars | 22.7 / 10.6 / 5.7 | 23.6 / 5.5 / 9.1 | 22.1 / 14.0 / 3.5 |
+| cars (busiest roads) | 13.5 / 5.4 / 5.0 | 14.5 / 5.5 / 7.3 | 12.8 / 5.3 / 3.5 |
+Mean of the two fair scores: new model alone 29.4 -> 26.6 (2.8 down), list A 32.8 -> 31.1 (1.7 down). The rule said: more than 3 down goes to the coordinator. So it does not, but only just.
+What it means: in the cloudburst of September 2023 the streets do come out drier: 15 km of road with 15 cm or more, 31 before. The new model alone finds 7 fewer of the 86 places there on the all-roads score. Right rivers were bought with some of the street water. These two storms built the model, so this is no test of it; the open and the sealed storms are.
