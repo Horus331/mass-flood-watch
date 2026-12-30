@@ -83094,7 +83094,7 @@
     "tasks": 11,
     "done": 6,
     "failed": 4,
-    "elapsed": "01:48:43"
+    "elapsed": "02:18:51"
    }
   },
   "open_spin1_segpd": {
@@ -83172,7 +83172,7 @@
    "slurm": {
     "state": "RUNNING",
     "tasks": 8,
-    "done": 5,
+    "done": 6,
     "failed": 0,
     "elapsed": "00:57:35"
    }
@@ -83236,8 +83236,8 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 5,
-    "done": 2,
+    "tasks": 6,
+    "done": 4,
     "failed": 0,
     "elapsed": "00:23:10"
    }
@@ -83339,7 +83339,7 @@
    }
   },
   "open_spin1b_runs": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2879345",
    "kind": "run_inlets",
    "env": {
@@ -83358,15 +83358,16 @@
    "at": "2026-12-30T08:59:53Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 4,
-    "done": 1,
+    "done": 4,
     "failed": 0,
-    "elapsed": "00:29:52"
-   }
+    "elapsed": "00:39:39"
+   },
+   "finished": "2026-12-30T10:00:03Z"
   },
   "open_spin1b_segpd": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2879346",
    "kind": "segpd_dump",
    "env": {
@@ -83382,15 +83383,16 @@
    "at": "2026-12-30T08:59:53Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:00:38"
+   },
+   "finished": "2026-12-30T10:00:03Z"
   },
   "open_spin1b_collect": {
-   "status": "pending",
+   "status": "completed",
    "slurm_id": "2879347",
    "kind": "collect_scores",
    "env": {
@@ -83407,15 +83409,16 @@
    "at": "2026-12-30T08:59:53Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:00:00"
-   }
+    "elapsed": "00:00:18"
+   },
+   "finished": "2026-12-30T10:00:03Z"
   },
   "wet_loss28b_solve": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2879348",
    "kind": "run_storm",
    "env": {
@@ -83454,11 +83457,11 @@
    "at": "2026-12-30T08:59:53Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "RUNNING",
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:29:20"
    }
   },
   "wet_loss28b_post": {
@@ -83507,8 +83510,59 @@
     "failed": 0,
     "elapsed": "00:00:00"
    }
+  },
+  "open_spin1c_wait": {
+   "status": "submitted",
+   "slurm_id": "2879526",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_spin1_v1.json",
+    "WAIT_H": "8"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "10:00:00"
+   },
+   "after": [],
+   "at": "2026-12-30T10:00:03Z",
+   "error": null
+  },
+  "open_spin1c_segpd": {
+   "status": "submitted",
+   "slurm_id": "2879527",
+   "kind": "segpd_dump",
+   "env": {
+    "PLAN": "proto/turing/plans/open_spin1_v1.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "03:00:00"
+   },
+   "after": [
+    "open_spin1c_wait"
+   ],
+   "at": "2026-12-30T10:00:04Z",
+   "error": null
+  },
+  "open_spin1c_collect": {
+   "status": "submitted",
+   "slurm_id": "2879528",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_spin1_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "open_spin1c_segpd"
+   ],
+   "at": "2026-12-30T10:00:04Z",
+   "error": null
   }
  },
- "updated": "2026-12-30T09:29:55Z",
+ "updated": "2026-12-30T10:00:04Z",
  "paused": false
 }
