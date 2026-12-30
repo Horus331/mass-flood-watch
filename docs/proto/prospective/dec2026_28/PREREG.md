@@ -958,3 +958,14 @@ Operations note 71 (30 Dec 07:52Z; shadow District run and gauges only, no flood
   post-2020 storm under the new pin is replaced by the diff: its code path for post-2020 hours is unchanged byte for byte. Results are read
   only when all 11 are in; OPEN_SPIN1 is not read on 7 of 11.
 - WET_LOSS28 re-queued without a dependency on OPEN_SPIN1 (it needs none of its results); marks of Op note 71 unchanged.
+- OPEN_SPIN1 state (09:53Z, no score opened): 10 of 11 collected at 09:41Z; the four pre-Oct-2020 storms ran under pin cc20a788 and read the
+  staged rain for all hours (flood_meta: dynamical GaugeCorr for every hour, no missing hour), so check (i) holds on the 10. ev20260415
+  is still running; a collector that waits for it and then segpd and a second collect are queued with no dependency on the failed array.
+- LEAD_PEAK1, written before any spin1 score is opened (autopilot lead, from flood_meta and the staged rain only): the 12 added hours can
+  hold another burst, and the closure depth takes the peak over the whole run. In ev20160729 the box-mean rain goes 5 -> 14 mm and the
+  wettest cell 17 -> 43 mm, most of it about 16 h before that storm's one official report. Mark (iii) stays exactly as registered. Beside
+  it, not deciding: the kept spin1 runs re-posted with the peak read from the ORIGINAL t0 on (PROTO_RC_START_H=12, PROTO_RC_PEAK=after_onset,
+  repost_plan.slurm, no solver). Checks: start_snapshot_h = 12.0 in all 11; no road deeper than in the registered reading by more than 1 cm;
+  ev20150531 and ev20180302 (no rain added) on their own line. This also removes water that stood at t0 from real earlier rain, so it is
+  a bound, not a better score; not a mend for 26.8 %; no gain claimed. All official places among the 11 sit in three storms (10 of 40,
+  3 base hits), so (iii) can move only between -3 and +7 hits.
