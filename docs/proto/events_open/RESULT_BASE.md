@@ -166,3 +166,28 @@ Nothing is tuned on these numbers. Changes under 5 points are possible noise.
 | ev20261130 | 0 | 4 / 0 / 0 | 0 / 0 / 0 |
 | ev20261207 | 0 | 4 / 0 / 0 | 0 / 0 / 0 |
 
+## bw0_v1: SCORE_START0: the 15 storms that start in rain, re-run with LF_BASEFLOW_WATER=0 (pin 45adfa29; only these 15)
+
+- 14 storms with a score (collected 2026-12-30T21:35Z).
+- Official: 10 sites; red-line 0/10 = 0.0%; 3 % rate 3/10 = 30.0%.
+- Crowd: 56 sites; red-line 0/56 = 0.0%; 3 % rate 5/56 = 8.2%.
+- Red-line flags 1 of 58837 segments in the boxes (0.00%).
+- Beside the 3 % rate (CUT_DEPTH1): depth at the 3 % cut, median 1.0 cm over 14 storms (under 5 cm in 13); 24% of the 3 % list at 5 cm or more; official 3 % hits with 5 cm or more on their road 1 of 3; official sites with under 1 cm on their road 8 of 10.
+
+| storm | flags | official sites / red-line / 3 % | crowd sites / red-line / 3 % |
+|---|---|---|---|
+| ev20150531 | 0 | 4 / 0 / 2 | 0 / 0 / 0 |
+| ev20160729 | 0 | 1 / 0 / 1 | 1 / 0 / 0 |
+| ev20180302 | 0 | 5 / 0 / 0 | 1 / 0 / 0 |
+| ev20190606 | 0 | 0 / 0 / 0 | 3 / 0 / 0 |
+| ev20201201 | 0 | 0 / 0 / 0 | 2 / 0 / 1 |
+| ev20210527 | 0 | 0 / 0 / 0 | 4 / 0 / 0 |
+| ev20230501 | 0 | 0 / 0 / 0 | 11 / 0 / 1 |
+| ev20230702 | 0 | 0 / 0 / 0 | 3 / 0 / 0 |
+| ev20231218 | 1 | 0 / 0 / 0 | 15 / 0 / 1 |
+| ev20240501 | 0 | 0 / 0 / 0 | 3 / 0 / 0 |
+| ev20250306 | 0 | 0 / 0 / 0 | 4 / 0 / 0 |
+| ev20250510 | 0 | 0 / 0 / 0 | 3 / 0 / 0 |
+| ev20250515 | 0 | 0 / 0 / 0 | 3 / 0 / 1 |
+| ev20260415 | 0 | 0 / 0 / 0 | 3 / 0 / 0 |
+

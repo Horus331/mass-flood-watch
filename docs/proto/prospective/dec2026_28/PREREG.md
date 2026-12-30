@@ -1040,3 +1040,14 @@ Operations note 76 (30 Dec 18:53Z; open storms only; no held-out storm and no 24
   (b) official 3 % rate, red-line rate and flagged share with these 15 swapped into base_v1, printed beside 27.5 % (base) and LEAD_PEAK1's
   27.5 %; no gain claimed; under 5 points is noise; (c) peak flow at each box's gauges (w9 log line) not more than 5 % lower than with
   setting 1, otherwise the report says rivers start emptier.
+
+- **Op note 77 (30 Dec 23:10Z, SCORE_START0 first read, 14 of 15 storms; not final):** collected 21:35Z into docs/proto/events_open/bw0_v1
+  (RESULT_BASE.md section bw0_v1). Rain is the same as base_v1 (same box-mean totals in the w9 logs). (a) holds: none of the 20 Framingham
+  roads reaches 30 cm in ev20150531 (max 13.1 cm; base 49.8 cm, 4 roads over 30 cm) or ev20180302 (max 5.7 cm; base 35.7 cm, 2 roads).
+  (b) with the 14 swapped into base_v1: official 3 % rate 11/40 = 27.5 % if ev20180814 keeps its base result, 10 of the other 37
+  without it, so 10 to 13 of 40 until it is run (it holds 3 sites, 1 hit in base); red-line 1/40 (base 2/40, the lost one was start-up
+  water in ev20150531); flags 121 of 291,105 (base 130); crowd 15.8 of 195 (base 16.6). No gain claimed; under 5 points is noise.
+  (c) cannot be read: these boxes have no gauges in the run (the w9 'gauge peak flow' line is empty in both settings), so nothing here
+  shows whether rivers start emptier; RIVER_EMPTY1 (BACKLOG) is the run that would. ev20180814 failed because its rain was never staged
+  on mrms-cache under that name (only ev20180814w3 is; base_v1 read it from the IEM archive, now gone); staging dispatched 22:54Z, the
+  one task re-runs after it. Not "all checks passed".

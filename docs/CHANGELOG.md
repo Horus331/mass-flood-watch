@@ -4,6 +4,8 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 
 ## 2026-12-30
 
+- Practice storms re-run with today's lake setting (SCORE_START0, 14 of 15 so far): the 20 false Framingham closures are gone; the 3 % rate is 10 to 13 of 40 until the last storm runs (27.5 % before), red-line 1 of 40 (2 before). Scoring only; nothing live changes.
+
 - FLAT_GUESS1: a flat guess (lowest ground + one fixed depth) added as a standing comparator for the March 2010 high-water marks: 0.81 m mean absolute error, against 0.79 m for the rebuild model and 1.49 m for the old engine. Scoring only; nothing live changes.
 
 - Storm scorer (no live change): the 150 m reading of Storm Events reports could miss roads across a grid cell edge; fixed and checked against a brute-force search. The Dec 24 scoring now also reports the fixed 10-year map list, a common 820-road cut and each list's share of road length.
