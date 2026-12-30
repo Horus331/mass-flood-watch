@@ -54740,6 +54740,50 @@
     "wet_loss28b_solve"
    ],
    "why": "WET_LOSS28 (28 Dec PREREG Op note 71): D10_28 with no 2 mm/h loss and AMC III, gauge output; diagnosis only, no reports read"
+  },
+  {
+   "id": "open_spin1c_wait",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_spin1_v1.json",
+    "WAIT_H": "8"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "10:00:00"
+   },
+   "why": "OPEN_SPIN1: wait for all 11 runs (ev20260415 still running), then publish"
+  },
+  {
+   "id": "open_spin1c_segpd",
+   "kind": "segpd_dump",
+   "env": {
+    "PLAN": "proto/turing/plans/open_spin1_v1.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "03:00:00"
+   },
+   "after": [
+    "open_spin1c_wait"
+   ],
+   "why": "OPEN_SPIN1: segpd for all 11"
+  },
+  {
+   "id": "open_spin1c_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_spin1_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "open_spin1c_segpd"
+   ],
+   "why": "OPEN_SPIN1: publish the 11 with segpd"
   }
  ],
  "cancel": [
