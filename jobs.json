@@ -54840,6 +54840,53 @@
     "lead_peak1_lprain_repost"
    ],
    "why": "LEAD_PEAK1 (lprain): bring score_v2 and segpd to main"
+  },
+  {
+   "id": "issuewin1_solve",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-16T06Z",
+    "MEMBERS": "2026-12-16T06Z,2026-12-16T00Z,2026-12-15T18Z,2026-12-15T12Z,2026-12-16T05Z,2026-12-16T04Z,2026-12-16T03Z,2026-12-16T02Z",
+    "HOURS": "48",
+    "PFX": "issuewin1_1606",
+    "SPINUP": "12",
+    "PHASE": "1",
+    "PUBLISH": "0",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-7",
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00"
+   },
+   "why": "ISSUE_WINDOW1 / PUBLIC_SPIN1 replay (BACKLOG 30 Dec): 16 Dec 06Z, 8 members, whole District, issue-hour rule (shadow; no publish)"
+  },
+  {
+   "id": "issuewin1_post",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-16T06Z",
+    "MEMBERS": "2026-12-16T06Z,2026-12-16T00Z,2026-12-15T18Z,2026-12-15T12Z,2026-12-16T05Z,2026-12-16T04Z,2026-12-16T03Z,2026-12-16T02Z",
+    "HOURS": "48",
+    "PFX": "issuewin1_1606",
+    "SPINUP": "12",
+    "PHASE": "1",
+    "PUBLISH": "0",
+    "STAGE": "post"
+   },
+   "after": [
+    "issuewin1_solve"
+   ],
+   "after_each": true,
+   "sbatch": {
+    "array": "0-7",
+    "partition": "short",
+    "mem": "160G",
+    "time": "08:00:00"
+   },
+   "why": "ISSUE_WINDOW1 / PUBLIC_SPIN1 replay (BACKLOG 30 Dec): 16 Dec 06Z, 8 members, whole District, issue-hour rule (shadow; no publish)"
   }
  ],
  "cancel": [
