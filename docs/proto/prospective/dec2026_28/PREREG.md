@@ -1025,3 +1025,18 @@ Operations note 75 (30 Dec 13:51Z; shadow District run and gauges only, no flood
 - MassDOT repeat sites, a lead only (looked after the run, sites not storm-dated): the run's report has 8 of 30 with a flagged road within
   150 m (D10_28: 0). Autopilot's midpoint check at equal list lengths is too few to tell lists apart.
 - Correction to the caveat of Op notes 64, 65 and 71: 12 roads is the dry end and 384 the wet end of the same engine on the same rain.
+
+Operations note 76 (30 Dec 18:53Z; open storms only; no held-out storm and no 24 / 28 Dec report read): START_POOL1 arm 1b and SCORE_START0.
+- START_POOL1 arm 1b (docs/proto/turing/start_pool1_arm1b): zero rain, LF_BASEFLOW_WATER=0: 0 of the 20 roads close, 0 roads at P >= 0.5 in the
+  box (arm 1: 61), highest P 0.15. By the mark fixed before it ran (5 or fewer), the 21 Dec change ALREADY REMOVED the pulse in this box.
+  The two runs differ only in LF_BASEFLOW_WATER: no commit between their code shas (73144321, 0cf563cd) touches sim/, prototype.py or
+  forecast_ens.py. Water in the box at 24 h (LISFLOOD .mass Vol column): 1.39 million m3 (arm 1) against 0.23 million m3 (arm 1b). One box,
+  no rain: it shows the start pulse is gone, not that rivers behave. Arm 2 is closed as not needed.
+- So the open-storm table and the held-out 26.8 % come from runs whose lakes start with channel water (the 13 Dec pin predates the switch),
+  a setting the live map dropped on 21 Dec. The held-out restatement stays in SETTINGS_PARITY1 step 3 and is not run now.
+- SCORE_START0, written before running: the 15 open storms that open in rain (OPEN_SPIN1 list), LF_BASEFLOW_WATER=0, all else as open_base_v1,
+  no lead-in, pin 45adfa29 (= cc20a788 plus only the LF_BASEFLOW_WATER switch, 4 lines; kept reachable from main by a merge that changes no
+  file). Checks: (a) the 20 Framingham roads stay under 30 cm in ev20150531 and ev20180302 unless they cross after the rain starts;
+  (b) official 3 % rate, red-line rate and flagged share with these 15 swapped into base_v1, printed beside 27.5 % (base) and LEAD_PEAK1's
+  27.5 %; no gain claimed; under 5 points is noise; (c) peak flow at each box's gauges (w9 log line) not more than 5 % lower than with
+  setting 1, otherwise the report says rivers start emptier.
