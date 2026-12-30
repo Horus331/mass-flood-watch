@@ -239,13 +239,23 @@ def res_consistent_depth(H, run_dir):
         j = np.nonzero(hrs >= h_start - 1e-6)[0] if np.isfinite(h_start) else np.array([len(hrs) - 1])
         if len(j) and os.environ.get('PROTO_RC_STARTUP', '1') == '1':      # PROTO_RC_STARTUP=0: keep start-up water (spike cap and k only)
             h0 = DC[j[0]].astype(np.float32) / 100.0; info['start_snapshot_h'] = round(float(hrs[j[0]]), 2); info['start_k'] = int(j[0])
+    # PROTO_RC_PEAK=after_onset (PRERAIN_PEAK1, 30 Dec 2026; default off = 'all'): the snapshot peak is taken from the onset snapshot on, so a
+    # start-up pulse that rises and drains BEFORE the rain onset is not kept as storm water.  Where the highest snapshot before the onset is
+    # above the highest from the onset on, the cell's peak is the after-onset snapshot peak with no tolerance and no hsnap.npy (both can hold
+    # the earlier pulse); elsewhere unchanged (hsnap.npy and the 10 cm tolerance as before).
+    after_ = os.environ.get('PROTO_RC_PEAK', 'all') == 'after_onset' and FRM is not None and info.get('start_k') is not None and int(info['start_k']) > 0
+    pre_hi = None
+    if after_:
+        k0_ = int(info['start_k']); hb = DC[:k0_].max(axis=0).astype(np.float32) / 100.0; ha = DC[k0_:].max(axis=0).astype(np.float32) / 100.0
+        pre_hi = hb > ha; hs = ha; info['rc_peak'] = 'after_onset'; info['cells_peak_before_onset'] = int(pre_hi.sum())
     hp = os.path.join(run_dir, 'hsnap.npy')
     if os.path.exists(hp):
         a = np.nan_to_num(np.load(hp).astype(np.float32))
-        if a.shape == H.shape: hs = a if hs is None else np.maximum(hs, a)
+        if a.shape == H.shape: hs = a if hs is None else (np.where(pre_hi, hs, np.maximum(hs, a)) if pre_hi is not None else np.maximum(hs, a))
     if hs is None:
         info['applied'] = 'no snapshots in the run dir: hmax used as is'; return H, info
     He = np.minimum(H, hs + RC_TOL_M); info['cells_capped'] = int((H > hs + RC_TOL_M).sum())
+    if pre_hi is not None: He = np.where(pre_hi, np.minimum(H, hs), He)
     if h0 is not None:
         He = np.maximum(He - h0, 0.0); info['cells_startup_wet_30cm'] = int((h0 >= 0.30).sum())
     if info.get('no_rain_onset') and h0 is not None:

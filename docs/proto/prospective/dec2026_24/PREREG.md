@@ -1021,3 +1021,8 @@ Operations note 92 (29 Dec 16:00Z; before any flood report of this storm is read
 - TOWNS73_FROZEN: from 29 Dec the site's District 3 has MassDOT's 77 towns (Acton, Ayer, Medfield and Millbury added; docs/data.json had them
   in Districts 4 and 5 since 17 Oct). This test keeps the 73 towns it was registered on: docs/proto/scoring/towns73.json lists them, and the
   scorer drops reports located in the four towns. Rule 2, the rain mask and every frozen list stay as written. The four towns are left out.
+
+Operations note 93 (30 Dec 02:55Z; before the first reading): the frozen District lists rank by peak minus the depth at the rain onset, and the
+peak is taken over the whole run, so a start-up pulse that drained before the onset may be counted (28 Dec PREREG Op note 67, PRERAIN_PEAK1).
+The lists stay frozen and are scored as written at 31 Dec 03Z; any listed road whose depth came only before the onset is reported beside,
+not removed.

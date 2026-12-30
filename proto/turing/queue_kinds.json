@@ -554,6 +554,19 @@
     "mem",
     "ntasks"
    ]
+  },
+  "repost_plan": {
+   "script": "proto/turing/repost_plan.slurm",
+   "env": [
+    "PLAN"
+   ],
+   "required": [
+    "PLAN"
+   ],
+   "sbatch": [
+    "partition",
+    "time"
+   ]
   }
  },
  "retired": {

@@ -868,3 +868,19 @@ Operations note 66 (30 Dec 01:55Z; shadow District run only, gauges only, no flo
   the observed flow at 27 Dec 18Z and Qm the model peak flow past the gauge. Difference = model rise (proto/score.py) - rating rise.
 - Marks: at least 5 gauges with both values; |median difference| 0.5 m or less; no |difference| over 1.0 m. Reported beside, not marked:
   H(Qm) - H(Qm at start) where both flows lie inside the pairs, and flows above the largest observed pair.
+
+Operations note 67 (30 Dec 02:55Z; open storms only, no flood report of 24 or 28 Dec read): PRERAIN_PEAK1, and a caveat on the frozen lists.
+- Found (autopilot lead, checked here): SMALL_RAIN1 read raw hmax, not the deployed closure depth, so its '5 % or more' (104 sure, 262
+  estimated of 573) is start-up water, not small rain: 183 of its 262 cross 30 cm in the first half hour, 229 within 3 h, 33 in no snapshot.
+  Against the deployed segpd.json of the same 62 storms, 130 roads are at 30 cm or more; 48 of them are in that early list, and 10 of the
+  130 are in the 26 ordinary storms.
+- Cause, read in proto/prototype.py res_consistent_depth: the snapshot peak is the maximum over the whole run, and the depth at the rain onset
+  is subtracted, so a pulse that rises and drains before the onset is kept as storm water.
+- Switch: PROTO_RC_PEAK=after_onset (default off; selftest in proto/prerain_peak1.py shows the default unchanged): peak from the onset
+  snapshot on; where the highest snapshot before the onset is the higher, no hsnap.npy and no 10 cm tolerance. Re-post of the kept
+  open_base_v1 runs, no new solve (proto/turing/repost_plan.slurm, plan open_base_v1_rcpeak).
+- Checks, fixed before reading: (a) ordinary storms go from 10 deployed closures to 1 or fewer; (b) no road's depth rises by more than 1 cm,
+  falls reported; (c) open-storm official 3 % rate (events_open_report.py) falls by less than 5 points from 11/40 = 27.5 %; red-line rate and
+  flagged share beside. A small loss is expected and no gain is claimed. The 23 held-out storms are not rescored now.
+- Caveat on the frozen lists: the 24 and 28 Dec District lists rank by peak minus the depth at the onset, so they may carry the same hole.
+  They stay frozen and are scored as written; any road on them that closed only before the rain is reported beside, not removed.
