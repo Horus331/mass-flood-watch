@@ -82852,7 +82852,7 @@
    "finished": "2026-12-30T03:57:48Z"
   },
   "level_old1_d10_28_solve": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2877605",
    "kind": "run_storm",
    "env": {
@@ -82891,15 +82891,16 @@
    "at": "2026-12-30T01:56:58Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:49:02"
-   }
+    "elapsed": "01:05:38"
+   },
+   "finished": "2026-12-30T04:28:07Z"
   },
   "level_old1_d10_28_post": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2877606",
    "kind": "run_storm",
    "env": {
@@ -82938,11 +82939,11 @@
    "at": "2026-12-30T01:56:58Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "RUNNING",
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:13:20"
    }
   },
   "small_rain1": {
@@ -82989,7 +82990,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "01:00:04"
+    "elapsed": "01:30:23"
    }
   },
   "prerain_peak1_collect": {
@@ -83018,6 +83019,6 @@
    }
   }
  },
- "updated": "2026-12-30T03:57:48Z",
+ "updated": "2026-12-30T04:28:07Z",
  "paused": false
 }
