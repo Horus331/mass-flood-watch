@@ -1,5 +1,5 @@
 """The one look at the 23 sealed storms, rules/sealed.md. Lists A to I on three scores, then the three questions.
-python -m flood.checks.sealed_look rehearse            the same on the two building storms, not counted
+python -m flood.checks.sealed_look rehearse            the same on the two building storms, not counted; rehearse_stored: with the version that passed the river checks
 python -m flood.checks.sealed_look <results folder> "<reason>"      THE look: opens the sealed keys, once, and writes it down"""
 import json, sys, numpy as np
 from flood import core, rank as R, score as F
@@ -47,15 +47,18 @@ def places(t, W, D):
 
 
 def main(folder, why=None):
-    D = water(BASE)['design10']
-    if folder == 'rehearse': W = water(BASE); K = {'clean key': F.truth('tuning')}
+    """The 10-year storm of list D comes from the same version as the storms, so that A and D differ only in the storm (rules/sealed.md, order of 30 Dec 10:25Z)."""
+    new = folder in ('rehearse_stored', 'flood/results/sealed_stored')
+    if new: whole('flood/results/design_stored')
+    D = water(['flood/results/design_stored'] if new else BASE)['design10']
+    if folder.startswith('rehearse'): W = water(['flood/results/tuning_stored'] if new else BASE); K = {'clean key': F.truth('tuning')}
     else: assert why, 'say why'; whole(folder); W = water([folder]); K = {'clean key': F.truth('held23_clean', why), 'old key of 123 spots': F.truth('held23', why)}
     out = {}
     for n, t in K.items():
         A, H, out[n] = table(without(t, PATHS), W, D, n + ', footpaths out')
         if n == 'clean key': out[n].update(answers(without(t, PATHS), A, H)); out[n]['new model only'] = answers(without(t, PATHS), A, H, 'a the same, new model only'); out[n]['places'] = places(t, W, D)
         out[n]['with footpaths'] = table(without(t, set()), W, D, n + ', footpaths in')[2]
-    if folder != 'rehearse': (core.HERE / 'results/sealed_look.json').write_text(json.dumps(out, indent=0))
+    if not folder.startswith('rehearse'): (core.HERE / 'results/sealed_look.json').write_text(json.dumps(out, indent=0))
 
 
 if __name__ == '__main__': main(*sys.argv[1:])
