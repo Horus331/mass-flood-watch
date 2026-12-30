@@ -83833,7 +83833,7 @@
    "finished": "2026-12-30T17:01:34Z"
   },
   "issuewin1_post": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2879951",
    "kind": "forecast_d3",
    "env": {
@@ -83858,12 +83858,13 @@
    "at": "2026-12-30T14:00:46Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 8,
-    "done": 5,
+    "done": 8,
     "failed": 0,
-    "elapsed": "00:27:47"
-   }
+    "elapsed": "00:27:57"
+   },
+   "finished": "2026-12-30T17:31:51Z"
   },
   "start_pool1_arm1_solve": {
    "status": "completed",
@@ -83962,7 +83963,7 @@
    "finished": "2026-12-30T17:01:34Z"
   },
   "start_pool1_arm1b_solve": {
-   "status": "submitted",
+   "status": "running",
    "slurm_id": "2880935",
    "kind": "run_storm",
    "env": {
@@ -83999,10 +84000,17 @@
    },
    "after": [],
    "at": "2026-12-30T17:01:34Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:21:44"
+   }
   },
   "start_pool1_arm1b_post": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2880936",
    "kind": "run_storm",
    "env": {
@@ -84039,9 +84047,16 @@
     "start_pool1_arm1b_solve"
    ],
    "at": "2026-12-30T17:01:34Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   }
  },
- "updated": "2026-12-30T17:01:34Z",
+ "updated": "2026-12-30T17:31:52Z",
  "paused": false
 }
