@@ -16,6 +16,23 @@ def steps(A, axis):
     B = A.copy(); a = [slice(None)] * A.ndim; b = list(a); a[axis] = slice(1, None); b[axis] = slice(None, -1); B[tuple(a)] = A[tuple(a)] - A[tuple(b)]; return B
 
 
+def _guess(A):
+    """What each number would be by its neighbours to the left, above and between: a slope goes on, an edge stays an edge (the rule of JPEG-LS)."""
+    p = np.pad(A.astype('i4'), ((1, 0), (1, 0))); a, b, c = p[1:, :-1], p[:-1, 1:], p[:-1, :-1]; return np.where(c >= np.maximum(a, b), np.minimum(a, b), np.where(c <= np.minimum(a, b), np.maximum(a, b), a + b - c))
+
+
+def slopes(A):
+    """[y, x] minus that guess, wrapping around. For ground it squeezes a sixth smaller than steps; `unslope` in app.js turns it back."""
+    return (A.astype('i4') - _guess(A)).astype(A.dtype)
+
+
+def calm(A):
+    """[..., time] water bytes: a byte moves only when it has moved by two, or to and from dry. At most 3 cm off (6 above 1.2 m), an eighth smaller."""
+    B = A.copy()
+    for t in range(1, A.shape[-1]): v, p = A[..., t], B[..., t - 1]; B[..., t] = np.where((v > 0) & (p > 0) & (np.abs(v.astype('i2') - p) < 2), p, v)
+    return B
+
+
 def write(path, **parts):
     """parts: numpy array, or bytes that are already squeezed (a picture), or anything JSON can hold."""
     L, body, at = {}, [], 0

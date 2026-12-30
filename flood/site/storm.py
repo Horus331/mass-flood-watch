@@ -52,7 +52,7 @@ def water(F, storm, out, first, last):
             if A[b] is None: A[b] = np.zeros((H, M, M), 'u1')
             t = A[b][:, r1:r2, c1:c2]; t[:, on[s]] = D[(slice(None), *s)][:, on[s]]
     for (i, j), a in A.items():
-        if a is not None: tot += pack.write(Path(out) / f'w_{i}_{j}.bin', depth=pack.steps(np.moveaxis(a, 0, 2), 2))
+        if a is not None: tot += pack.write(Path(out) / f'w_{i}_{j}.bin', depth=pack.steps(pack.calm(np.moveaxis(a, 0, 2)), 2))
     return tot, [b for b in A if A[b] is None]
 
 

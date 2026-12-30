@@ -27,6 +27,12 @@ async function unpack(url) {
 }
 /* undo pack.steps along the last axis */
 function unrow(a, w) { for (let i = 0; i < a.length; i += w) for (let j = i + 1; j < i + w; j++) a[j] += a[j - 1]; return a; }
+/* undo pack.slopes: rows of w numbers, each kept as the distance from a guess by its neighbours */
+function unslope(a, w) {
+  for (let j = 1; j < w; j++) a[j] += a[j - 1];
+  for (let i = w; i < a.length; i += w) { a[i] += a[i - w]; for (let j = i + 1; j < i + w; j++) { const l = a[j - 1], u = a[j - w], c = a[j - w - 1]; a[j] += c >= l && c >= u ? (l < u ? l : u) : c <= l && c <= u ? (l > u ? l : u) : l + u - c; } }
+  return a;
+}
 /* chained lines -> one Float32Array of x, y for each */
 function lines(n, xy, q) { let at = 0; return Array.from(n, k => { const p = new Float32Array(k * 2); let x = 0, y = 0; for (let i = 0; i < k; i++) { x += xy[at++]; y += xy[at++]; p[2 * i] = x / q; p[2 * i + 1] = y / q; } return p; }); }
 
@@ -44,7 +50,7 @@ const ground = (px, py) => [(px - mid()[0]) / V.s + V.x, V.y - (py - mid()[1]) /
 const land = new Map(), water = new Map();
 function inView(pad = 0) { const [x0, y1] = ground(-pad, -pad), [x1, y0] = ground(W + pad, H + pad); return OVER.about.blocks.filter(([i, j]) => i * 9000 < x1 && (i + 1) * 9000 > x0 && j * 9000 < y1 && (j + 1) * 9000 > y0); }
 async function landBlock(k) {
-  const b = await unpack(`${DATA}map/b_${k}.bin`); unrow(b.low, 452); unrow(b.ground, 2252);
+  const b = await unpack(`${DATA}map/b_${k}.bin`); if (b.ground8) { unslope(b.low, 452); b.ground = unslope(b.ground8, 2252); delete b.ground8; const g = b.ground; for (let q = 0; q < g.length; q++) if (g[q] < 255) g[q] *= 2; } else { unrow(b.low, 452); unrow(b.ground, 2252); }
   const [i, j] = k.split('_').map(Number); b.x0 = i * 9000; b.y0 = j * 9000; b.line = lines(b.road_n, b.road_xy, 10);
   b.street = [new Path2D(), new Path2D(), new Path2D()];
   b.line.forEach((p, k) => { const q = b.street[b.cls[k]]; q.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) q.lineTo(p[i], p[i + 1]); });
@@ -62,7 +68,7 @@ function tidy() {      // keep what was seen last, drop the rest
 const spots = new Map(), nearStreet = () => V.s > .62;
 async function spotFile(k, st) {
   const b = await unpack(`${DATA}s_${st.id}/p_${k}.bin`), a = b.about, [ny, nx] = a.net, T = Object.entries(a.roads), L = {fine: true, x0: a.x0, y0: a.y0, ny, nx, frames: a.frames, tex: new Map(), corner: st.corner, minute: b.minute};
-  unrow(b.depth, a.frames); L.depth = b.depth; L.level = unrow(b.ground, nx); L.G = gl && byte2(nx, ny, L.level); if (gl) { const q = new Uint8Array(nx * ny); if (b.pond) for (let i = 0; i < q.length; i++) q[i] = b.pond[i >> 3] >> (7 - (i & 7)) & 1; L.Q = byte1(nx, ny, q); } const at = new Map(T.map(([id], r) => [+id, r])); L.own = Array.from(b.span_road, id => at.get(id)); L.ids = T.map(t => +t[0]); L.nameOf = r => T[r][1][0] || 'Unnamed road'; L.townOf = r => T[r][1][1]; L.cars = T.map(t => t[1][2]); L.cls = T.map(t => t[1][3]);
+  unrow(b.depth, a.frames); L.depth = b.depth; L.level = b.slopes ? unslope(b.slopes, nx) : unrow(b.ground, nx); L.G = gl && byte2(nx, ny, L.level); if (gl) { const q = new Uint8Array(nx * ny); if (b.pond) for (let i = 0; i < q.length; i++) q[i] = b.pond[i >> 3] >> (7 - (i & 7)) & 1; L.Q = byte1(nx, ny, q); } const at = new Map(T.map(([id], r) => [+id, r])); L.own = Array.from(b.span_road, id => at.get(id)); L.ids = T.map(t => +t[0]); L.nameOf = r => T[r][1][0] || 'Unnamed road'; L.townOf = r => T[r][1][1]; L.cars = T.map(t => t[1][2]); L.cls = T.map(t => t[1][3]);
   L.line = lines(b.span_n, b.span_xy, 10); shapeSpans(L, b.piece, a.frames); aside(L, st); const w = a.frames, c = b.span_cm.length ? unrow(b.span_cm, w) : []; L.cmAt = (r, i) => Math.max(0, ...L.spansOf[r].map(k => c[k * w + i])); L.timeOf = i => L.minute[i] / 60; L.index = t => clamp(Math.round((t * 60 - L.minute[0]) / 10), 0, w - 1); return L;
 }
 /* the pieces of the roads that only hold old water become a kind of their own: 3 */

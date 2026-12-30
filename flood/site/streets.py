@@ -102,7 +102,7 @@ def one(tray, z, x0, y0, say=print, page=(0, 999)):
 
 def save(o, path, corner):
     _, _, R = base.roads(); S = o['spans']; who = {str(r): [R['name'][r], (R['town'][r] or '').title(), int(R['cars'][r]), int(R['cls'][r])] for r in {s[0] for s in S}}; n, xy = base.chain([s[1] for s in S], *corner); ids = np.array([s[0] for s in S], 'i4')
-    return pack.write(path, about=dict(x0=o['x0'], y0=o['y0'], res=2, net=o['ground'].shape, frames=len(o['minute']), roads=who), minute=o['minute'], depth=pack.steps(np.moveaxis(o['depth'], 0, 2), 2), ground=pack.steps(o['ground'], 1), pond=np.packbits(o['pond']), span_road=ids, span_n=n, span_xy=xy, piece=o['pieces'].astype('i2'), span_cm=pack.steps(np.array([s[2].max(1) for s in S], 'u2').reshape(len(S), -1), 1) if S else np.zeros((0, 0), 'u2'))
+    return pack.write(path, about=dict(x0=o['x0'], y0=o['y0'], res=2, net=o['ground'].shape, frames=len(o['minute']), roads=who), minute=o['minute'], depth=pack.steps(pack.calm(np.moveaxis(o['depth'], 0, 2)), 2), slopes=pack.slopes(o['ground']), pond=np.packbits(o['pond']), span_road=ids, span_n=n, span_xy=xy, piece=o['pieces'].astype('i2'), span_cm=pack.steps(np.array([s[2].max(1) for s in S], 'u2').reshape(len(S), -1), 1) if S else np.zeros((0, 0), 'u2'))
 
 
 def by_hour(o):
