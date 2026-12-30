@@ -82,7 +82,7 @@ let gl, P = {};
 const VERT = `#version 300 es
 in vec2 a; uniform vec4 box; uniform vec4 view; out vec2 p; void main(){ p = a * box.zw; vec2 q = (box.xy + p) * view.xy + view.zw; gl_Position = vec4(q, 0., 1.); }`;
 const RAMP = `vec3 blue(float d){ const vec3 c0=vec3(196,224,248),c1=vec3(122,184,240),c2=vec3(52,128,222),c3=vec3(20,78,178),c4=vec3(10,40,110); return (d<15.?mix(c0,c1,clamp((d-2.)/13.,0.,1.)):d<30.?mix(c1,c2,(d-15.)/15.):d<60.?mix(c2,c3,(d-30.)/30.):mix(c3,c4,clamp((d-60.)/60.,0.,1.)))/255.; }
-vec4 paint(float d, float calm, float pond, float calmer){ float a = max(clamp((calm-3.)/5.,0.,1.), pond), rise = (1.-pond)*clamp((d-calm-10.)/50.,0.,1.), m = a*(1.-rise*calmer); vec3 c = mix(blue(d), vec3(150,182,204)/255., m); float al = d<4.?0.:d<10.?mix(130.,215.,(d-4.)/6.):mix(215.,238.,clamp((d-10.)/20.,0.,1.)); al = max(al/255., max(pond, a*step(2.,d))); return vec4(c*al, al); }`;
+vec4 paint(float d, float calm, float pond, float calmer){ float a = max(clamp((calm-3.)/5.,0.,1.), pond), rise = clamp((d-calm-10.-10.*pond)/50.,0.,1.), m = a*(1.-rise*calmer); vec3 c = mix(blue(d), vec3(150,182,204)/255., m); float al = d<4.?0.:d<10.?mix(130.,215.,(d-4.)/6.):mix(215.,238.,clamp((d-10.)/20.,0.,1.)); al = max(al/255., max(pond, a*step(2.,d))); return vec4(c*al, al); }`;
 /* how much of a place belongs to street view k: all of it 60 m from its edge, nothing at the edge */
 const SHARE = `uniform vec4 gap[8]; uniform int own; float inside(int k){ vec4 g = gap[k]; float d = min(min(p.x-g.x, g.z-p.x), min(p.y-g.y, g.w-p.y)); return smoothstep(0., 60., d); }
 float total(){ float s = 0.; for (int k = 0; k < 8; k++) s += inside(k); return s; }`;
