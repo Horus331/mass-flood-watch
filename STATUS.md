@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-30T12:00:39Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-30T12:30:26Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2295,7 +2295,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | open_spin1c_wait | collect_scores | completed | 2879526 | 1 / 0 | 2026-12-30T10:00:03Z | 2026-12-30T11:30:07Z |  |
 | open_spin1c_segpd | segpd_dump | completed | 2879527 | 1 / 0 | 2026-12-30T10:00:04Z | 2026-12-30T11:30:07Z |  |
 | open_spin1c_collect | collect_scores | completed | 2879528 | 1 / 0 | 2026-12-30T10:00:04Z | 2026-12-30T11:30:07Z |  |
-| lead_peak1_lp_repost | repost_plan | submitted | 2879686 |  /  | 2026-12-30T12:00:39Z |  |  |
-| lead_peak1_lp_collect | collect_scores | submitted | 2879687 |  /  | 2026-12-30T12:00:39Z |  |  |
-| lead_peak1_lprain_repost | repost_plan | submitted | 2879688 |  /  | 2026-12-30T12:00:39Z |  |  |
-| lead_peak1_lprain_collect | collect_scores | submitted | 2879689 |  /  | 2026-12-30T12:00:39Z |  |  |
+| lead_peak1_lp_repost | repost_plan | completed | 2879686 | 1 / 0 | 2026-12-30T12:00:39Z | 2026-12-30T12:30:26Z |  |
+| lead_peak1_lp_collect | collect_scores | completed | 2879687 | 1 / 0 | 2026-12-30T12:00:39Z | 2026-12-30T12:30:26Z |  |
+| lead_peak1_lprain_repost | repost_plan | completed | 2879688 | 1 / 0 | 2026-12-30T12:00:39Z | 2026-12-30T12:30:26Z |  |
+| lead_peak1_lprain_collect | collect_scores | completed | 2879689 | 1 / 0 | 2026-12-30T12:00:39Z | 2026-12-30T12:30:26Z |  |
