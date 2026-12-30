@@ -936,3 +936,18 @@ Operations note 70 (30 Dec 05:53Z; open storms only; no held-out storm, no 24 / 
   ev20150531, ev20160729, ev20180302, ev20190606, ev20230501, ev20230702, ev20231218, ev20240501, ev20250306, ev20250515, ev20260415);
   4 skipped as re-run in a2 / a3 (ev20180814, ev20201201, ev20210527, ev20250510). Those 4 also start in rain, so (iii) is reported with
   '4 of 15 cold starts not mended' beside it; no second list and no new threshold. Storms that reach 1 mm only in hour 4 are not added.
+
+Operations note 71 (30 Dec 07:52Z; shadow District run and gauges only, no flood report read): LEVEL_OLD1 result, a caveat on D10 / D10_28, WET_LOSS28.
+- LEVEL_OLD1 (docs/proto/turing/d10_dec2026_28_radar_gq/level_old1.md): PASS by the marks of Op note 66: 7 gauges, median difference
+  +0.26 m, none over 1.0 m (largest +0.73, Northbridge). The re-run's seg.json is identical to D10_28 (same 12 roads).
+- It says little about flood levels: model peak flow past the gauges is 1.8 to 6.0 m3/s, below each river's flow at the storm start (6.8
+  to 28.6 m3/s), and 4 to 24 % of the measured storm part (autopilot's sums, peak minus base). Likely cause (autopilot, offline formula, no
+  solver run): CN at AMC II x 0.88 and then 2 mm/h leaves under 1 mm of runoff on pervious ground up to CN 79 for this rain: VOL1's known
+  double loss, now seen as flow.
+- Caveat, added to Op notes 64 and 65 (not rewritten): D10_28's 12 roads, and probably D10's 10, are the model on measured rain, NOT a truth
+  or yardstick for how many roads should close. 'The overcount is mainly rain spreading' holds only as the model against itself; spreading
+  may partly stand in for missing runoff. No verdict is reopened by this alone.
+- WET_LOSS28, marks fixed before queueing: D10_28 again with GAUGE_OUT=1, LF_INFIL_MMH=0 and LF_CN_AMC=III, everything else unchanged.
+  (a) model storm peak / (measured peak minus base) within 0.5 to 2 at 5 or more of the 6 gauges other than Leominster (its gauge stopped
+  while rising: reported, not judged); (b) only if (a) passes: roads at P >= 0.5, how many of the 12 are kept, overlap with the rebuild's
+  28 Dec list, no pass mark on the count; (c) if (a) fails, stop; no tuning on this storm. Diagnosis only; nothing live; no 3 % gain claimed.
