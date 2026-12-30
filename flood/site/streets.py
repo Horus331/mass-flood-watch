@@ -71,7 +71,12 @@ def houses(x0, y0, w, h, res):
     return A.reshape(h // res, 2, w // res, 2).mean((1, 3))
 
 
-def one(tray, z, x0, y0, wide=MOST, high=MOST, say=print, page=(0, 999)):
+def culverts(z, name):
+    """Where a brook too big for its culvert runs over the road in the run: road point -> cm in every hour. The windows do not compute culverts, so this water is taken as it is."""
+    R, P, _, more = heights.again(z, name); C = more['culvert']; k = st.near(R, P); return {k[i]: C[:, i] for i in np.flatnonzero(C.any(0))}
+
+
+def one(tray, z, x0, y0, wide=MOST, high=MOST, say=print, page=(0, 999), over=None):
     """x0, y0: south-west corner of what is shown. z: the hours file of the basin. page: first and last hour of the storm that the page shows."""
     t0 = time.time(); g = tray['grid']; D = 20; bx, by = tray['box'][:2]; ny, nx = g['s'].shape[:2]; r0, c0 = int(y0 - ROOM - by) // D, int(x0 - ROOM - bx) // D; a, b, c, d = max(r0, 0), min(r0 + (high + 2 * ROOM) // D, ny), max(c0, 0), min(c0 + (wide + 2 * ROOM) // D, nx); S = np.s_[a:b, c:d]; F = np.s_[a * 10:b * 10, c * 10:d * 10]
     G, street = tray['ground_m'][F].astype('f4'), tray['street_m'][F]; h_, w_ = G.shape; X0, Y0 = bx + c * D, by + a * D; roof = houses(X0, Y0, w_ * 2, h_ * 2, 2) > .5; bed = binary_dilation(np.nan_to_num(street - G) > .4, iterations=1); wall = roof & ~bed & np.isfinite(G); land = np.isfinite(G)
@@ -94,9 +99,9 @@ def one(tray, z, x0, y0, wide=MOST, high=MOST, say=print, page=(0, 999)):
         for q, m in zip(np.asarray(P), big): drain(int(q[0]), int(q[1]), float(m))
     rough = up(g['rough'][S]).astype('f4'); inside = np.s_[int(max(y0 - Y0, 0)) // 2:int(y0 - Y0 + high) // 2, int(max(x0 - X0, 0)) // 2:int(x0 - X0 + wide) // 2]; hx, hy = X0 + inside[1].start * 2, Y0 + inside[0].start * 2
     R, Pt = (v[_kept(tray)] for v in tray['road_points']); m = (Pt[:, 0] > hx + 6) & (Pt[:, 0] < X0 + min(inside[1].stop, w_) * 2 - 6) & (Pt[:, 1] > hy + 6) & (Pt[:, 1] < Y0 + min(inside[0].stop, h_) * 2 - 6); keep = np.isin(R, np.unique(R[m])); R, Pt = R[keep], Pt[keep]; at = {k: n for n, k in enumerate(st.near(*(v[heights.of(tray['place'])] for v in heights.load()[:2])))}; e = heights.load()[3][heights.of(tray['place'])][[at[k] for k in st.near(R, Pt)]]      # the road as it runs, bridges in place
-    m = (Pt[:, 0] > X0) & (Pt[:, 0] < X0 + w_ * 2 - 2) & (Pt[:, 1] > Y0) & (Pt[:, 1] < Y0 + h_ * 2 - 2) & (e < 9000); m &= (Pt[:, 0] > hx) & (Pt[:, 1] > hy) & (Pt[:, 0] < hx + wide) & (Pt[:, 1] < hy + high); R, Pt, e = R[m], Pt[m], e[m]; py, px = ((Pt[:, 1] - Y0) // 2).astype(int), ((Pt[:, 0] - X0) // 2).astype(int)
+    m = (Pt[:, 0] > X0) & (Pt[:, 0] < X0 + w_ * 2 - 2) & (Pt[:, 1] > Y0) & (Pt[:, 1] < Y0 + h_ * 2 - 2) & (e < 9000); m &= (Pt[:, 0] > hx) & (Pt[:, 1] > hy) & (Pt[:, 0] < hx + wide) & (Pt[:, 1] < hy + high); R, Pt, e = R[m], Pt[m], e[m]; py, px = ((Pt[:, 1] - Y0) // 2).astype(int), ((Pt[:, 0] - X0) // 2).astype(int); none = np.zeros(H, int); run = np.stack([(over or {}).get(k, none) for k in st.near(R, Pt)], 1) if len(R) else np.zeros((H, 0), int)      # cm of culvert water [hour, point]
     # the hours worth showing: from two hours before a road here gets 15 cm to two hours after the last; of a longer flood the 16 with the most closed road
-    wet = np.array([(up(dep[h] + np.nan_to_num(low))[py, px] - e).max(initial=0) for h in range(H)]); on = np.flatnonzero(wet >= .15); on = on if len(on) else np.array([wet.argmax()]); on = on[(on > page[0]) & (on <= page[1] + 1)] if ((on > page[0]) & (on <= page[1] + 1)).any() else on; h0, h1 = max(on[0] - 2, 1, min(page[0] + 1, H - 1)), min(on[-1] + 2, H - 1, page[1] + 1); shut = np.array([((up(dep[h] + np.nan_to_num(low))[py, px] - e) >= .3).sum() for h in range(H)]); h0 = h0 if h1 - h0 < 16 else max(range(h0, h1 - 14), key=lambda u: (shut[u:u + 16].sum(), -abs(u + 3 - (np.flatnonzero(shut[h0:] > 0)[:1].sum() + h0)))); h1 = min(h1, h0 + 15); calm = 6 if h0 > 1 else 0; h0 -= calm > 0      # one hour more at the start, not shown: the town's 20 m water settles on the 2 m ground
+    stand = np.array([np.maximum(up(dep[h] + np.nan_to_num(low))[py, px] - e, run[h] / 100) for h in range(H)]); wet = stand.max(1, initial=0); a_, b_ = min(page[0] + 1, H - 1), min(page[1] + 2, H); on = a_ + np.flatnonzero(wet[a_:b_] >= .15); on = on if len(on) else np.array([a_ + wet[a_:b_].argmax()]); h0, h1 = max(on[0] - 2, 1, min(page[0] + 1, H - 1)), min(on[-1] + 2, H - 1, page[1] + 1); shut = (stand >= .3).sum(1); h0 = h0 if h1 - h0 < 16 else max(range(h0, h1 - 14), key=lambda u: (shut[u:u + 16].sum(), -abs(u + 3 - (np.flatnonzero(shut[h0:] > 0)[:1].sum() + h0)))); h1 = min(h1, h0 + 15); calm = 6 if h0 > 1 else 0; h0 -= calm > 0      # one hour more at the start, not shown: the town's 20 m water settles on the 2 m ground
     lv = up(np.where(dep[h0 - 1] > .02, dep[h0 - 1] + low, -999)); V = np.where(ok & (lv - np.nan_to_num(G, nan=9e9) > .03), lv - G, 0).astype('f4'); fr, tm, frc, steps = [V.copy()], [(h0 - 1) * 60], [], 0; mm = 3.6e6 / 4
     q = np.maximum(come, 0) * inn
     outside = lambda h: np.where(ok & (up(dep[h]) > .02), np.maximum(up(dep[h] + np.nan_to_num(low)) - np.nan_to_num(G, nan=9e9), 0), 0).astype('f4')      # a river leaves the window at the level it has in the town run, not over a fall
@@ -107,7 +112,7 @@ def one(tray, z, x0, y0, wide=MOST, high=MOST, say=print, page=(0, 999)):
     fr, tm = fr[calm:], tm[calm:]; A = np.stack(fr); L = np.where(A > .015, A + np.nan_to_num(G), -999); C = np.zeros((len(A), len(R)))
     for dy in (-1, 0, 1):      # water on the road: at the point or beside it, never deeper than the water there nor than its level stands above the road, so that a brook under a bridge does not count
         for dx in (-1, 0, 1): j, i = np.clip(py + dy, 0, h_ - 1), np.clip(px + dx, 0, w_ - 1); C = np.maximum(C, np.minimum(np.where(A[:, j, i] > .015, A[:, j, i], 0), L[:, j, i] - e))
-    C = np.round(C * 100).astype(int)
+    C = np.maximum(np.round(C * 100).astype(int), run[np.minimum((np.array(tm) - 1) // 60 + 1, H - 1)])
     SP = st.spans(R, Pt, C); PC = st.pieces(SP); D_ = pack.code(A[(slice(None), *inside)] * 100, 3); gr = np.where(land, np.minimum(np.round(np.nan_to_num(G) * 100 / GROUND), NONE - 1), NONE).astype('u2'); say('window', hx, hy, 'hours', h0 - 1, h1 - 1, 'in', round(float(q[h0:h1 + 1].sum((1, 2)).max()), 1), 'm3/s', steps, 'steps', round(time.time() - t0), 's, closed', [int(sum(2 * (p[3] - p[2] + 1) for p in PC if p[1] == k and p[4] == 2)) for k in range(0, len(A), 6)], flush=True)
     return dict(x0=int(hx), y0=int(hy), depth=D_, ground=gr[inside], minute=np.array(tm, 'i4'), spans=SP, pieces=PC, deep=C, road=R, xy=Pt, pond=(T.ponds(street, .08) & land)[inside])
 
@@ -144,9 +149,9 @@ def main(storm_bin, hours, out, part='0/1', made='site_dec28d'):
     for name, K in share(by, n)[i]:
         f = Path(hours) / f'hours_{name}_{s}.npz'
         if not f.exists(): print('no hours for', name, 'LOST windows', K); continue
-        t = time.time(); tray = before_water(name, s, conf); z = {k: v for k, v in np.load(f).items()}; print(name, len(K), 'windows, ground ready after', round(time.time() - t), 's', flush=True)
+        t = time.time(); tray = before_water(name, s, conf); z = {k: v for k, v in np.load(f).items()}; over = culverts(z, name); print(name, len(over), 'road points under culvert water,', len(K), 'windows, ground ready after', round(time.time() - t), 's', flush=True)
         for k in K:
-            try: o = one(tray, z, *W[k][1], page=(B['about']['first'], B['about']['last'])); np.savez_compressed(out / f'q_{name}_{k}.npz', **by_hour(o)); print('p', k, save(o, out / f'p_{k}.bin', B['about']['corner']), flush=True)
+            try: o = one(tray, z, *W[k][1], page=(B['about']['first'], B['about']['last']), over=over); np.savez_compressed(out / f'q_{name}_{k}.npz', **by_hour(o)); print('p', k, save(o, out / f'p_{k}.bin', B['about']['corner']), flush=True)
             except Exception as e: import traceback; traceback.print_exc(); print('LOST window', k, repr(e)[:200], flush=True)
 
 

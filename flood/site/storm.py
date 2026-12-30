@@ -60,8 +60,8 @@ near = lambda r, p: list(zip(r.tolist(), np.round(p[:, 0] * 10).astype(int).toli
 
 
 def finer(z, name, W):
-    """The road points of a basin, with those inside a street view (streets.py, q_<basin>_<k>.npz) taken from there for the hours it covers: one street, one answer. Windows that overlap: the deeper one."""
-    road, xy, cm, _ = heights.again(z, name)
+    """The road points of a basin, with those inside a street view (streets.py, q_<basin>_<k>.npz) taken from there for the hours it covers: one street, one answer. Windows that overlap: the deeper one. Where a brook too big for its culvert runs over the road, the run's own depth stays: a street view does not compute culverts."""
+    road, xy, cm, more = heights.again(z, name)
     if not W: return road, xy, cm
     R, P = places.road_points(places.touching(name)); key = near; order = {k: i for i, k in enumerate(key(R, P))}; at = [order.get(k, -1) for k in key(road, xy)]; assert min(at, default=0) >= 0, 'road points of the run are not those of the map'
     got = dict(zip(at, cm.T.copy())); new = {}
@@ -71,7 +71,9 @@ def finer(z, name, W):
             n = order[k]
             if n not in new: new[n] = got.get(n, np.zeros(len(cm), int)).copy(); new[n][q['hour']] = c[:, i]
             else: new[n][q['hour']] = np.maximum(new[n][q['hour']], c[:, i])
-    got.update(new); I = sorted(i for i, v in got.items() if v.max() >= 5); return R[I], P[I], np.stack([got[i] for i in I], 1)
+    got.update(new); C = more['culvert']
+    for i in np.flatnonzero(C.any(0)): got[at[i]] = np.maximum(got[at[i]], C[:, i])
+    I = sorted(i for i, v in got.items() if v.max() >= 5); return R[I], P[I], np.stack([got[i] for i in I], 1)
 
 
 def ranking(storm, F):
