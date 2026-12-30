@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-30T07:29:20Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-30T07:59:23Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2279,6 +2279,11 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | prerain_peak1_collect | collect_scores | completed | 2878061 | 1 / 0 | 2026-12-30T02:57:21Z | 2026-12-30T04:58:25Z |  |
 | small_rain2 | site_readout | completed | 2878542 | 1 / 0 | 2026-12-30T04:58:26Z | 2026-12-30T05:28:47Z |  |
 | open_spin1_list | site_readout | completed | 2878816 | 1 / 0 | 2026-12-30T05:58:59Z | 2026-12-30T06:29:15Z |  |
-| open_spin1_runs | run_inlets | running | 2878999 | 0 / 0 | 2026-12-30T06:59:07Z |  |  |
+| open_spin1_runs | run_inlets | running | 2878999 | 2 / 4 | 2026-12-30T06:59:07Z |  |  |
 | open_spin1_segpd | segpd_dump | pending | 2879000 | 0 / 0 | 2026-12-30T06:59:07Z |  |  |
 | open_spin1_collect | collect_scores | pending | 2879001 | 0 / 0 | 2026-12-30T06:59:07Z |  |  |
+| fcd3_forecast_d3_2026123006 | forecast_d3 | submitted | 2879180 |  /  | 2026-12-30T07:59:23Z |  |  |
+| fcd3_forecast_d3_2026123006_post0 | forecast_d3 | submitted | 2879181 |  /  | 2026-12-30T07:59:23Z |  |  |
+| fcd3_forecast_d3_2026123006_post | forecast_d3 | submitted | 2879182 |  /  | 2026-12-30T07:59:23Z |  |  |
+| wet_loss28_solve | run_storm | submitted | 2879183 |  /  | 2026-12-30T07:59:23Z |  |  |
+| wet_loss28_post | run_storm | submitted | 2879184 |  /  | 2026-12-30T07:59:23Z |  |  |

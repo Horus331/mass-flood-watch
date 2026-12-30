@@ -83091,10 +83091,10 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 7,
-    "done": 0,
-    "failed": 0,
-    "elapsed": "00:29:47"
+    "tasks": 11,
+    "done": 2,
+    "failed": 4,
+    "elapsed": "00:51:26"
    }
   },
   "open_spin1_segpd": {
@@ -83145,8 +83145,164 @@
     "failed": 0,
     "elapsed": "00:00:00"
    }
+  },
+  "fcd3_forecast_d3_2026123006": {
+   "status": "submitted",
+   "slurm_id": "2879180",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-30T06Z",
+    "MEMBERS": "2026-12-30T06Z,2026-12-30T00Z,2026-12-29T18Z,2026-12-29T12Z,2026-12-30T05Z,2026-12-30T04Z,2026-12-30T03Z,2026-12-30T02Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-30T07:59:23Z",
+    "FORCE": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-7",
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00"
+   },
+   "after": [],
+   "at": "2026-12-30T07:59:23Z",
+   "error": null
+  },
+  "fcd3_forecast_d3_2026123006_post0": {
+   "status": "submitted",
+   "slurm_id": "2879181",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-30T06Z",
+    "MEMBERS": "2026-12-30T06Z,2026-12-30T00Z,2026-12-29T18Z,2026-12-29T12Z,2026-12-30T05Z,2026-12-30T04Z,2026-12-30T03Z,2026-12-30T02Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-30T07:59:23Z",
+    "FORCE": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "array": "0",
+    "partition": "short",
+    "mem": "112G",
+    "time": "02:30:00"
+   },
+   "after": [
+    "fcd3_forecast_d3_2026123006@0"
+   ],
+   "at": "2026-12-30T07:59:23Z",
+   "error": null
+  },
+  "fcd3_forecast_d3_2026123006_post": {
+   "status": "submitted",
+   "slurm_id": "2879182",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-30T06Z",
+    "MEMBERS": "2026-12-30T06Z,2026-12-30T00Z,2026-12-29T18Z,2026-12-29T12Z,2026-12-30T05Z,2026-12-30T04Z,2026-12-30T03Z,2026-12-30T02Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-30T07:59:23Z",
+    "FORCE": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "array": "1-7",
+    "partition": "short",
+    "mem": "112G",
+    "time": "02:30:00"
+   },
+   "after": [
+    "fcd3_forecast_d3_2026123006"
+   ],
+   "at": "2026-12-30T07:59:23Z",
+   "error": null
+  },
+  "wet_loss28_solve": {
+   "status": "submitted",
+   "slurm_id": "2879183",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "STORM": "dec2026_28",
+    "HOURS": "60",
+    "NAME": "d10_dec2026_28_wetloss",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "III",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "0",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "LF_BASEFLOW_WATER": "0",
+    "LF_PHASE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "LF_SAVEINT": "300",
+    "LF_COMPACT": "1",
+    "PROTO_FRAME_PNG": "0",
+    "SEGDUMP": "1",
+    "STAGE": "solve",
+    "GAUGE_OUT": "1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "06:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "open_spin1_runs"
+   ],
+   "at": "2026-12-30T07:59:23Z",
+   "error": null
+  },
+  "wet_loss28_post": {
+   "status": "submitted",
+   "slurm_id": "2879184",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "STORM": "dec2026_28",
+    "HOURS": "60",
+    "NAME": "d10_dec2026_28_wetloss",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "III",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "0",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "LF_BASEFLOW_WATER": "0",
+    "LF_PHASE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "LF_SAVEINT": "300",
+    "LF_COMPACT": "1",
+    "PROTO_FRAME_PNG": "0",
+    "SEGDUMP": "1",
+    "STAGE": "post",
+    "GAUGE_OUT": "1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "06:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "wet_loss28_solve"
+   ],
+   "at": "2026-12-30T07:59:23Z",
+   "error": null
   }
  },
- "updated": "2026-12-30T07:29:20Z",
+ "updated": "2026-12-30T07:59:23Z",
  "paused": false
 }
