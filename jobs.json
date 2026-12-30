@@ -54463,6 +54463,20 @@
     "prerain_peak1_repost"
    ],
    "why": "PRERAIN_PEAK1: bring score_v2.json and segpd.json to docs/proto/events_open/rcpeak_v1"
+  },
+  {
+   "id": "small_rain2",
+   "kind": "site_readout",
+   "env": {
+    "NAMES": "small_rain2",
+    "SCRIPT": "small_rain1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "02:00:00",
+    "mem": "24G"
+   },
+   "why": "SMALL_RAIN1 rerun on the deployed depth, crossings after the onset only (BACKLOG 30 Dec); read only"
   }
  ],
  "cancel": [
