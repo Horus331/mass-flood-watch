@@ -54345,6 +54345,82 @@
     "mem": "24G"
    },
    "why": "ISSUE_WIRE1 case 18Z (mark: likely falls to 2 or fewer); read only"
+  },
+  {
+   "id": "level_old1_d10_28_solve",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "STORM": "dec2026_28",
+    "HOURS": "60",
+    "NAME": "d10_dec2026_28_radar_gq",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "LF_BASEFLOW_WATER": "0",
+    "LF_PHASE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "LF_SAVEINT": "300",
+    "LF_COMPACT": "1",
+    "PROTO_FRAME_PNG": "0",
+    "SEGDUMP": "1",
+    "STAGE": "solve",
+    "GAUGE_OUT": "1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "06:00:00",
+    "mem": "160G"
+   },
+   "after": [],
+   "why": "LEVEL_OLD1 (28 Dec PREREG Op note 66): D10_28 re-run with the same settings plus gauge flow and rise output; gauges only, no reports read"
+  },
+  {
+   "id": "level_old1_d10_28_post",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "STORM": "dec2026_28",
+    "HOURS": "60",
+    "NAME": "d10_dec2026_28_radar_gq",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "LF_BASEFLOW_WATER": "0",
+    "LF_PHASE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "LF_SAVEINT": "300",
+    "LF_COMPACT": "1",
+    "PROTO_FRAME_PNG": "0",
+    "SEGDUMP": "1",
+    "STAGE": "post",
+    "GAUGE_OUT": "1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "06:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "level_old1_d10_28_solve"
+   ],
+   "why": "LEVEL_OLD1 (28 Dec PREREG Op note 66): D10_28 re-run with the same settings plus gauge flow and rise output; gauges only, no reports read"
   }
  ],
  "cancel": [
