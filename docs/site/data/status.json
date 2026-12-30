@@ -1,13 +1,16 @@
 {
- "made": "2026-12-30T04:32Z",
+ "made": "2026-12-30T04:47Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-30T04:32Z",
+ "last_condition": "2026-12-30T04:47Z",
  "reasons": [
+  "Flood Warning until 2026-12-30T19:00Z (Franklin, Holliston, Medfield, Medway, ...)",
+  "Flood Warning until 2026-12-31T03:00Z (Bellingham, Blackstone)",
+  "Flood Warning until 2026-12-30T19:00Z (Acton, Berlin, Bolton, Hudson, ...)",
   "Flood Warning until 2026-12-30T06:00Z (Franklin, Holliston, Medfield, Medway, ...)",
   "Flood Warning until 2026-12-30T05:30Z (Framingham, Natick, Sudbury, Wayland)",
   "Flood Warning until 2026-12-31T04:00Z (Bellingham, Blackstone)",
@@ -20,9 +23,53 @@
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-30T04:32Z",
+   "last": "2026-12-30T04:47Z",
    "next": "real time (checked every run)",
    "alerts": [
+    {
+     "event": "Flood Warning",
+     "sent": "2026-12-30T04:37Z",
+     "start": "2026-12-30T04:37Z",
+     "end": "2026-12-30T19:00Z",
+     "towns": [
+      "Franklin",
+      "Holliston",
+      "Medfield",
+      "Medway",
+      "Millis",
+      "Natick",
+      "Sherborn"
+     ]
+    },
+    {
+     "event": "Flood Warning",
+     "sent": "2026-12-30T04:33Z",
+     "start": "2026-12-30T04:33Z",
+     "end": "2026-12-31T03:00Z",
+     "towns": [
+      "Bellingham",
+      "Blackstone"
+     ]
+    },
+    {
+     "event": "Flood Warning",
+     "sent": "2026-12-30T04:25Z",
+     "start": "2026-12-30T04:25Z",
+     "end": "2026-12-30T19:00Z",
+     "towns": [
+      "Acton",
+      "Berlin",
+      "Bolton",
+      "Hudson",
+      "Marlborough",
+      "Maynard",
+      "Stow",
+      "Sudbury",
+      "Wayland",
+      "Framingham",
+      "Natick"
+     ]
+    },
     {
      "event": "Flood Warning",
      "sent": "2026-12-29T17:52Z",
@@ -125,7 +172,7 @@
    "ahead": [
     {
      "event": "Flood Warning",
-     "sent": "2026-12-29T17:20Z",
+     "sent": "2026-12-30T04:25Z",
      "start": "2026-12-30T06:00Z",
      "end": "2027-01-01T14:00Z",
      "towns": [
@@ -138,20 +185,20 @@
       "Pepperell",
       "Shirley"
      ],
-     "vtec": "/O.EXT.KBOX.FL.W.0045.261230T0600Z-270101T1400Z/"
+     "vtec": "/O.CON.KBOX.FL.W.0045.261230T0600Z-270101T1400Z/"
     }
    ]
   },
   "radar": {
-   "last": "2026-12-30T04:28Z",
-   "next": "2026-12-30T04:30Z",
+   "last": "2026-12-30T04:44Z",
+   "next": "2026-12-30T04:46Z",
    "product": "MRMS RadarOnly QPE 1 h",
    "max_1h_mm": 0.0
   },
   "hrrr": {
-   "last": "2026-12-30T02:00Z",
-   "next": "2026-12-30T03:50Z",
-   "cycle": "2026-12-30 02Z",
+   "last": "2026-12-30T03:00Z",
+   "next": "2026-12-30T04:50Z",
+   "cycle": "2026-12-30 03Z",
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
