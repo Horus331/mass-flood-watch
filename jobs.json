@@ -54435,6 +54435,34 @@
     "mem": "24G"
    },
    "why": "SMALL_RAIN1 (BACKLOG, method fixed 30 Dec): roads closed on little rain in the 62 kept open-storm runs; counts only, read only"
+  },
+  {
+   "id": "prerain_peak1_repost",
+   "kind": "repost_plan",
+   "env": {
+    "PLAN": "proto/turing/plans/open_base_v1_rcpeak.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "12:00:00"
+   },
+   "why": "PRERAIN_PEAK1 (28 Dec PREREG Op note 67): re-post the kept open_base_v1 runs with PROTO_RC_PEAK=after_onset; CPU, no new solve"
+  },
+  {
+   "id": "prerain_peak1_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_base_v1_rcpeak.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "prerain_peak1_repost"
+   ],
+   "why": "PRERAIN_PEAK1: bring score_v2.json and segpd.json to docs/proto/events_open/rcpeak_v1"
   }
  ],
  "cancel": [
