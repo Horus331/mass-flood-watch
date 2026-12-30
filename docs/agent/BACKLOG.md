@@ -337,6 +337,8 @@ Blocked on data (needs someone outside; Mo's call to contact):
 
 Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before starting.
 
+- **SECOND_RECORD0 (closed 30 Dec 20Z):** the rebuild found big bridges with a second, unsized record in crossings_d1.json. No live or shadow step here reads crossings_d1.json (only the off D1 culvert-size study, proto/culvert_sizes_d1.py). The live files (w9 notches, prototype, cascade, impacts) read crossings_all.json, which has the same 33,643 rows, so the second records are there too. They are not treated as small culverts: the only capacity step, prototype culvert_probability, skips any row without a size, and it is off live (PROTO_CULVERT_RULE unset in every workflow and slurm file); w9 opens every crossing to the lowest nearby ground with no size (LF_BREACH_SIZED unset). A second record only adds a second notch beside the bridge. Nothing to change.
+
 ## Watch every run
 - **Nowcast method:** flag any `pysteps_error` in docs/site/data nowcast.json (failing since 14 Dec; fix after the storm is scored).
 - **Archive health:** read docs/proto/live/archive_health.json. Flag it in the hand-off when `yesterday_complete` is false, when
