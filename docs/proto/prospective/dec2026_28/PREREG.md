@@ -1009,3 +1009,19 @@ Operations note 74 (30 Dec 12:50Z; open storms only; no held-out storm and no 24
 - Not registered, descriptive only: rcpeak_v1 for 51 storms plus lp for 11: 9/40, red-line 1/40, flags 94.
 - The 28 Dec storm archive's automatic files (obs/lsr.csv, per-box matches, score.json; commit 835280a1e) exist and stay unopened; read 1 of
   that storm comes from the fresh pull (Op note 72).
+
+Operations note 75 (30 Dec 13:51Z; shadow District run and gauges only, no flood report read): WET_LOSS28 read (docs/proto/turing/d10_dec2026_28_wetloss).
+- Mark (a), model storm peak / (measured peak minus base at 27 Dec 18Z): with docs/proto/obs/gauges_dec2026_28.json as saved at 02:00Z on 30 Dec:
+  Fitchburg 1.24, Squannacook 2.19, Maynard 3.01, Ashland 1.65, Millbury 0.98, Northbridge 1.35: 4 of 6 in 0.5 to 2, NOT met.
+- That file stops the Squannacook record at 14Z on 29 Dec while still rising (the fault that excluded Leominster). The hourly gauge copies
+  saved in the repo before this run landed (from 04:54Z on 30 Dec) hold its later readings: peak 45.3 m3/s at 01Z on 30 Dec, so ratio 1.57;
+  Maynard's peak there is 48.7 m3/s, ratio 2.84, still out. Completed record (docs/proto/obs/gauges_dec2026_28_v2.json, same merge rule):
+  5 of 6 in 0.5 to 2: MET. Order of discovery: the autopilot found the late Squannacook reading after seeing the fail, and it is confirmed
+  here from copies saved before the run's result existed. Decision: the completed record is the measured peak the mark asks for, so (a) is
+  MET; the saved-file fail is stated beside it, and the 0.5 to 2 band and 5 of 6 are not moved. Leominster, reported not judged: 1.20.
+- (b) roads at P >= 0.5: 384 of 45,099 (0.85 %); all 12 of D10_28 kept; 41 in Worcester, 1 highway, 85 over 30 cm for more than 24 h
+  (autopilot's breakdown; total and the 12 reproduced here). Overlap with the rebuild's 28 Dec list: not computed yet (different road ids).
+  This is a sensitivity to soak-in settings, not a truth and not a 3 % result; no tuning on this storm; VOL1's 'no more volume tweaks' stands.
+- MassDOT repeat sites, a lead only (looked after the run, sites not storm-dated): the run's report has 8 of 30 with a flagged road within
+  150 m (D10_28: 0). Autopilot's midpoint check at equal list lengths is too few to tell lists apart.
+- Correction to the caveat of Op notes 64, 65 and 71: 12 roads is the dry end and 384 the wet end of the same engine on the same rain.
