@@ -82752,8 +82752,162 @@
     "elapsed": "00:00:11"
    },
    "finished": "2026-12-29T23:26:18Z"
+  },
+  "fcd3_forecast_d3_2026123000": {
+   "status": "submitted",
+   "slurm_id": "2877602",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-30T00Z",
+    "MEMBERS": "2026-12-30T00Z,2026-12-29T18Z,2026-12-29T12Z,2026-12-29T06Z,2026-12-29T23Z,2026-12-29T22Z,2026-12-29T21Z,2026-12-29T20Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-30T01:56:58Z",
+    "FORCE": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-7",
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00"
+   },
+   "after": [],
+   "at": "2026-12-30T01:56:58Z",
+   "error": null
+  },
+  "fcd3_forecast_d3_2026123000_post0": {
+   "status": "submitted",
+   "slurm_id": "2877603",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-30T00Z",
+    "MEMBERS": "2026-12-30T00Z,2026-12-29T18Z,2026-12-29T12Z,2026-12-29T06Z,2026-12-29T23Z,2026-12-29T22Z,2026-12-29T21Z,2026-12-29T20Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-30T01:56:58Z",
+    "FORCE": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "array": "0",
+    "partition": "short",
+    "mem": "112G",
+    "time": "02:30:00"
+   },
+   "after": [
+    "fcd3_forecast_d3_2026123000@0"
+   ],
+   "at": "2026-12-30T01:56:58Z",
+   "error": null
+  },
+  "fcd3_forecast_d3_2026123000_post": {
+   "status": "submitted",
+   "slurm_id": "2877604",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-30T00Z",
+    "MEMBERS": "2026-12-30T00Z,2026-12-29T18Z,2026-12-29T12Z,2026-12-29T06Z,2026-12-29T23Z,2026-12-29T22Z,2026-12-29T21Z,2026-12-29T20Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-30T01:56:58Z",
+    "FORCE": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "array": "1-7",
+    "partition": "short",
+    "mem": "112G",
+    "time": "02:30:00"
+   },
+   "after": [
+    "fcd3_forecast_d3_2026123000"
+   ],
+   "at": "2026-12-30T01:56:58Z",
+   "error": null
+  },
+  "level_old1_d10_28_solve": {
+   "status": "submitted",
+   "slurm_id": "2877605",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "STORM": "dec2026_28",
+    "HOURS": "60",
+    "NAME": "d10_dec2026_28_radar_gq",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "LF_BASEFLOW_WATER": "0",
+    "LF_PHASE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "LF_SAVEINT": "300",
+    "LF_COMPACT": "1",
+    "PROTO_FRAME_PNG": "0",
+    "SEGDUMP": "1",
+    "STAGE": "solve",
+    "GAUGE_OUT": "1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "06:00:00",
+    "mem": "160G"
+   },
+   "after": [],
+   "at": "2026-12-30T01:56:58Z",
+   "error": null
+  },
+  "level_old1_d10_28_post": {
+   "status": "submitted",
+   "slurm_id": "2877606",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "STORM": "dec2026_28",
+    "HOURS": "60",
+    "NAME": "d10_dec2026_28_radar_gq",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "II",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "2",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "LF_BASEFLOW_WATER": "0",
+    "LF_PHASE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "LF_SAVEINT": "300",
+    "LF_COMPACT": "1",
+    "PROTO_FRAME_PNG": "0",
+    "SEGDUMP": "1",
+    "STAGE": "post",
+    "GAUGE_OUT": "1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "06:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "level_old1_d10_28_solve"
+   ],
+   "at": "2026-12-30T01:56:58Z",
+   "error": null
   }
  },
- "updated": "2026-12-29T23:26:18Z",
+ "updated": "2026-12-30T01:56:58Z",
  "paused": false
 }
