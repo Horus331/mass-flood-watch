@@ -83524,7 +83524,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "01:03:12"
+    "elapsed": "01:33:44"
    }
   },
   "open_spin1c_wait": {
@@ -83601,8 +83601,74 @@
     "elapsed": "00:00:17"
    },
    "finished": "2026-12-30T11:30:07Z"
+  },
+  "lead_peak1_lp_repost": {
+   "status": "submitted",
+   "slurm_id": "2879686",
+   "kind": "repost_plan",
+   "env": {
+    "PLAN": "proto/turing/plans/open_spin1_lp.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "06:00:00"
+   },
+   "after": [],
+   "at": "2026-12-30T12:00:39Z",
+   "error": null
+  },
+  "lead_peak1_lp_collect": {
+   "status": "submitted",
+   "slurm_id": "2879687",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_spin1_lp.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "lead_peak1_lp_repost"
+   ],
+   "at": "2026-12-30T12:00:39Z",
+   "error": null
+  },
+  "lead_peak1_lprain_repost": {
+   "status": "submitted",
+   "slurm_id": "2879688",
+   "kind": "repost_plan",
+   "env": {
+    "PLAN": "proto/turing/plans/open_spin1_lprain.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "06:00:00"
+   },
+   "after": [],
+   "at": "2026-12-30T12:00:39Z",
+   "error": null
+  },
+  "lead_peak1_lprain_collect": {
+   "status": "submitted",
+   "slurm_id": "2879689",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_spin1_lprain.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "lead_peak1_lprain_repost"
+   ],
+   "at": "2026-12-30T12:00:39Z",
+   "error": null
   }
  },
- "updated": "2026-12-30T11:30:07Z",
+ "updated": "2026-12-30T12:00:39Z",
  "paused": false
 }
