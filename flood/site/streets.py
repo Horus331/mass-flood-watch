@@ -153,7 +153,7 @@ def main(storm_bin, hours, out, part='0/1', made='site_dec28d'):
 def together(folder, out, side=4500):
     """The windows of a storm in few files: those with their middle in the same 4.5 km stand one behind the other."""
     folder, out = Path(folder), Path(out); W = json.loads((folder / 'windows.json').read_text()); K = [k for k in range(len(W)) if (folder / f'p_{k}.bin').exists()]; key = lambda k: (int((W[k][0] + W[k][2] / 2) // side), int((W[k][1] + W[k][3] / 2) // side)); cells = sorted({key(k) for k in K}); spots = []
-    for f in out.glob('[pv]_*.bin'): f.unlink()
+    for f in out.glob('v_*.bin' if out.resolve() == folder.resolve() else '[pv]_*.bin'): f.unlink()
     for c, q in enumerate(cells):
         body, at = [], 0
         for k in K:
