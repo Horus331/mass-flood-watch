@@ -151,3 +151,11 @@ All three met: it goes into the second version, and into the website's next stor
 Small known danger: in a cloudburst (Leominster, 11 Sep 2023, 40 mm shed in an hour) the ground cannot carry six hours' water away underneath, and streets would stay too dry. The building storms show that.
 
 30 Dec 06:45Z, the storm of 28 December 2026 on measured rain (repaired rivers, no soil store), against gauges up to 7:50 PM on the 29th: six rivers with no dam above, all between 0.71 and 1.28 times the measured peak, middle 1.16; the Blackstone at Millbury 82 against 65 m3/s (113 on forecast rain). Behind dams two of five within half to twice. One storm, a wet and even one; it does not undo the check above.
+
+30 Dec 07:25Z, all 44 runs in, read once: PASSED, the first time that a version meets all three marks at the twelve gauges.
+| the same 44 runs, storms not read before with a repaired engine | braked engine (second version) | repaired, with the soil store | mark |
+|---|---|---|---|
+| highest flow within half to twice | 61 % | 77 % | 70 % |
+| hour near enough | 59 % | 73 % | 70 % |
+| middle of model / river | 0.85 | 0.98 | 0.75 to 1.33 |
+So it goes in (experiments/stored.yaml), and into the website's next storms. What it does not say: the middle half of the runs still spreads from 0.62 to 1.51 times; 1 May 2023 is far too low at most gauges, as it always was; only storms that raised the river are in it, and none with cold rain; the gauges and storms are old friends of the earlier versions, only this version had not been read on them.
