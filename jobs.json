@@ -54616,6 +54616,130 @@
     "wet_loss28_solve"
    ],
    "why": "WET_LOSS28 (28 Dec PREREG Op note 71): D10_28 with no 2 mm/h loss and AMC III, gauge output; diagnosis only, no reports read"
+  },
+  {
+   "id": "open_spin1b_runs",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/open_spin1_v1.json",
+    "PIN": "cc20a788f61bc4c1a0ac02c82d818f6baac86d35",
+    "MRMS_REFRESH": "1",
+    "SKIP_DONE": "1"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-3"
+   },
+   "why": "OPEN_SPIN1: the 4 pre-Oct-2020 storms again under pin cc20a788f (7c1aee21 + staged-rain reader only)"
+  },
+  {
+   "id": "open_spin1b_segpd",
+   "kind": "segpd_dump",
+   "env": {
+    "PLAN": "proto/turing/plans/open_spin1_v1.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "03:00:00"
+   },
+   "after": [
+    "open_spin1b_runs"
+   ],
+   "why": "OPEN_SPIN1: per-segment depth, all 11"
+  },
+  {
+   "id": "open_spin1b_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_spin1_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "open_spin1b_segpd"
+   ],
+   "why": "OPEN_SPIN1: bring the 11 to docs/proto/events_open/spin1_v1"
+  },
+  {
+   "id": "wet_loss28b_solve",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "STORM": "dec2026_28",
+    "HOURS": "60",
+    "NAME": "d10_dec2026_28_wetloss",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "III",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "0",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "LF_BASEFLOW_WATER": "0",
+    "LF_PHASE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "LF_SAVEINT": "300",
+    "LF_COMPACT": "1",
+    "PROTO_FRAME_PNG": "0",
+    "SEGDUMP": "1",
+    "STAGE": "solve",
+    "GAUGE_OUT": "1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "06:00:00",
+    "mem": "160G"
+   },
+   "after": [],
+   "why": "WET_LOSS28 (28 Dec PREREG Op note 71): D10_28 with no 2 mm/h loss and AMC III, gauge output; diagnosis only, no reports read"
+  },
+  {
+   "id": "wet_loss28b_post",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "128000,856000,206000,946000",
+    "RES": "20",
+    "STORM": "dec2026_28",
+    "HOURS": "60",
+    "NAME": "d10_dec2026_28_wetloss",
+    "LF_LOSS": "cn",
+    "LF_CN_AMC": "III",
+    "LF_CN_SCALE": "0.88",
+    "LF_PARITY": "1",
+    "LF_INFIL_MMH": "0",
+    "LF_QOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "LF_BASEFLOW_WATER": "0",
+    "LF_PHASE": "1",
+    "PROTO_RES_CONSISTENT": "1",
+    "PROTO_RC_START_H": "rain",
+    "LF_SAVEINT": "300",
+    "LF_COMPACT": "1",
+    "PROTO_FRAME_PNG": "0",
+    "SEGDUMP": "1",
+    "STAGE": "post",
+    "GAUGE_OUT": "1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "06:00:00",
+    "mem": "160G"
+   },
+   "after": [
+    "wet_loss28b_solve"
+   ],
+   "why": "WET_LOSS28 (28 Dec PREREG Op note 71): D10_28 with no 2 mm/h loss and AMC III, gauge output; diagnosis only, no reports read"
   }
  ],
  "cancel": [
