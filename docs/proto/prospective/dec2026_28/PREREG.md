@@ -932,3 +932,7 @@ Operations note 70 (30 Dec 05:53Z; open storms only; no held-out storm, no 24 / 
   (ii) fails, stop and look at the dry-control onset floor in BACKLOG. PRERAIN_PEAK1 stays off.
 - Caveat beside 26.8 %: the held-out plans (loso_v1, inflow_v1, inflow_v2, vol1_v1) have no lead-in either. How many of the 23 start in rain
   was not counted, because those storms stay sealed until the rebuild's sealed look; the caveat stands without a number.
+- OPEN_SPIN1 list landed (06:51Z check): 62 of 73 storms with a kept run; 15 reach 1 mm by hour 3; 11 re-run (proto/turing/plans/open_spin1_v1.json:
+  ev20150531, ev20160729, ev20180302, ev20190606, ev20230501, ev20230702, ev20231218, ev20240501, ev20250306, ev20250515, ev20260415);
+  4 skipped as re-run in a2 / a3 (ev20180814, ev20201201, ev20210527, ev20250510). Those 4 also start in rain, so (iii) is reported with
+  '4 of 15 cold starts not mended' beside it; no second list and no new threshold. Storms that reach 1 mm only in hour 4 are not added.
