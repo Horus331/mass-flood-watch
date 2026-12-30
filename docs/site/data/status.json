@@ -1,12 +1,12 @@
 {
- "made": "2026-12-30T14:13Z",
+ "made": "2026-12-30T14:28Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-30T14:13Z",
+ "last_condition": "2026-12-30T14:28Z",
  "reasons": [
   "Flood Warning until 2026-12-31T02:15Z (Acton, Berlin, Bolton, Hudson, ...)",
   "Flood Warning until 2026-12-30T19:00Z (Franklin, Holliston, Medfield, Medway, ...)",
@@ -22,7 +22,7 @@
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-30T14:13Z",
+   "last": "2026-12-30T14:28Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -175,27 +175,27 @@
    "ahead": []
   },
   "radar": {
-   "last": "2026-12-30T14:10Z",
-   "next": "2026-12-30T14:12Z",
+   "last": "2026-12-30T14:26Z",
+   "next": "2026-12-30T14:28Z",
    "product": "MRMS RadarOnly QPE 1 h",
-   "max_1h_mm": 0.7
+   "max_1h_mm": 0.9
   },
   "hrrr": {
-   "last": "2026-12-30T12:00Z",
-   "next": "2026-12-30T13:50Z",
-   "cycle": "2026-12-30 12Z",
+   "last": "2026-12-30T13:00Z",
+   "next": "2026-12-30T14:50Z",
+   "cycle": "2026-12-30 13Z",
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
-   "last": "2026-12-30T07:54Z",
-   "issued": "2026-12-30T06:00Z",
+   "last": "2026-12-30T14:21Z",
+   "issued": "2026-12-30T12:00Z",
    "next": "every 6 h (HRRR 00/06/12/18Z cycles, ~4 h later)",
    "state": "quiet",
-   "headline": "No road closures expected in District 3 in the next 48 h; an NWS Flood Warning runs Wed 1 AM to Fri 9 AM, past the end of this forecast (Fri 1 AM)",
+   "headline": "No road closures expected in District 3 in the next 48 h; an NWS Flood Warning runs Wed 1 AM to Fri 9 AM, past the end of this forecast (Fri 7 AM)",
    "gate": false,
    "valid": [
-    "2026-12-30T06:00Z",
-    "2027-01-01T06:00Z"
+    "2026-12-30T12:00Z",
+    "2027-01-01T12:00Z"
    ]
   },
   "live_feeds": {
