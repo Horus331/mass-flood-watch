@@ -1920,6 +1920,12 @@ def main():
             open(f'{wd}/run.weir', 'w').write(lf_dams_weirfile(D_)); extra.append('weirfile run.weir')
             if is_cuda: log('WARNING: LF_DAMS weirs are read by the CPU solver (fp_flow.cpp); the CUDA acceleration solver may ignore them')
         extra += D_.get('par', [])
+    if os.environ.get('LF_START_FROM'):     # START_POOL1 (30 Dec 2026, opt-in, default off): start from the water of another run's LAST saved frame
+        sp_ = os.environ['LF_START_FROM']; sp_ = sp_ if os.path.isabs(sp_) else os.path.join(os.environ.get('LF_WORK', ''), sp_)   # (frames_cm.npz, same box and grid)
+        Fz = np.load(sp_); A_ = Fz['depth_cm'][-1].astype(np.float32) / 100.0
+        if A_.shape != (ny, nx): raise SystemExit(f'LF_START_FROM: frame grid {A_.shape} is not this run grid {(ny, nx)}')
+        write_asc(f'{wd}/start.wd', A_, x0, y0, RES); start = 'start.wd'
+        log(f'LF_START_FROM: start water from the last frame of {sp_} (hour {float(Fz["hours"][-1]):.1f}), {int((A_ >= 0.30).sum()):,} cells at 30 cm or more')
     for k_ in ('theta', 'cfl'):     # LF_THETA / LF_CFL: solver damping on its own (de Almeida et al. 2012); after LF_DAMS's so an explicit value wins
         if os.environ.get('LF_' + k_.upper()): extra.append(f"{k_} {os.environ['LF_' + k_.upper()]}")
     if DOM and start: write_asc(f'{wd}/start.wd', np.where(MSK, np.nan_to_num(read_asc(f'{wd}/start.wd')[0]), 0.0), x0, y0, RES)   # no water on wall cells
