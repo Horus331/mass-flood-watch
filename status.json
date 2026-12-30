@@ -82754,7 +82754,7 @@
    "finished": "2026-12-29T23:26:18Z"
   },
   "fcd3_forecast_d3_2026123000": {
-   "status": "submitted",
+   "status": "running",
    "slurm_id": "2877602",
    "kind": "forecast_d3",
    "env": {
@@ -82775,10 +82775,17 @@
    },
    "after": [],
    "at": "2026-12-30T01:56:58Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 7,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:26:31"
+   }
   },
   "fcd3_forecast_d3_2026123000_post0": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2877603",
    "kind": "forecast_d3",
    "env": {
@@ -82800,10 +82807,17 @@
     "fcd3_forecast_d3_2026123000@0"
    ],
    "at": "2026-12-30T01:56:58Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   },
   "fcd3_forecast_d3_2026123000_post": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2877604",
    "kind": "forecast_d3",
    "env": {
@@ -82825,10 +82839,17 @@
     "fcd3_forecast_d3_2026123000"
    ],
    "at": "2026-12-30T01:56:58Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   },
   "level_old1_d10_28_solve": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2877605",
    "kind": "run_storm",
    "env": {
@@ -82865,10 +82886,17 @@
    },
    "after": [],
    "at": "2026-12-30T01:56:58Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   },
   "level_old1_d10_28_post": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2877606",
    "kind": "run_storm",
    "env": {
@@ -82905,9 +82933,33 @@
     "level_old1_d10_28_solve"
    ],
    "at": "2026-12-30T01:56:58Z",
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
+  },
+  "small_rain1": {
+   "status": "submitted",
+   "slurm_id": "2877810",
+   "kind": "site_readout",
+   "env": {
+    "NAMES": "small_rain1",
+    "SCRIPT": "small_rain1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "02:00:00",
+    "mem": "24G"
+   },
+   "after": [],
+   "at": "2026-12-30T02:27:24Z",
    "error": null
   }
  },
- "updated": "2026-12-30T01:56:58Z",
+ "updated": "2026-12-30T02:27:24Z",
  "paused": false
 }
