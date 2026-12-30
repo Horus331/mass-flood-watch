@@ -54477,6 +54477,20 @@
     "mem": "24G"
    },
    "why": "SMALL_RAIN1 rerun on the deployed depth, crossings after the onset only (BACKLOG 30 Dec); read only"
+  },
+  {
+   "id": "open_spin1_list",
+   "kind": "site_readout",
+   "env": {
+    "NAMES": "open_spin1_list",
+    "SCRIPT": "open_spin1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "00:30:00",
+    "mem": "8G"
+   },
+   "why": "OPEN_SPIN1 (a): box-mean rain of the first hours of each kept open_base_v1 run; rain only"
   }
  ],
  "cancel": [
