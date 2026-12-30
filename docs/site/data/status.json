@@ -1,18 +1,17 @@
 {
- "made": "2026-12-30T05:18Z",
+ "made": "2026-12-30T05:33Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-30T05:18Z",
+ "last_condition": "2026-12-30T05:33Z",
  "reasons": [
   "Flood Warning until 2026-12-30T19:00Z (Franklin, Holliston, Medfield, Medway, ...)",
   "Flood Warning until 2026-12-31T03:00Z (Bellingham, Blackstone)",
   "Flood Warning until 2026-12-30T19:00Z (Acton, Berlin, Bolton, Hudson, ...)",
   "Flood Warning until 2026-12-30T06:00Z (Franklin, Holliston, Medfield, Medway, ...)",
-  "Flood Warning until 2026-12-30T05:30Z (Framingham, Natick, Sudbury, Wayland)",
   "Flood Warning until 2026-12-31T04:00Z (Bellingham, Blackstone)",
   "Flood Warning until 2026-12-31T02:00Z (Bellingham, Blackstone)",
   "Flood Warning until 2027-01-01T01:30Z (Ayer, Dunstable, Groton, Harvard, ...)",
@@ -23,7 +22,7 @@
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-30T05:18Z",
+   "last": "2026-12-30T05:33Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -88,18 +87,6 @@
       "Bolton",
       "Hudson",
       "Marlborough"
-     ]
-    },
-    {
-     "event": "Flood Warning",
-     "sent": "2026-12-29T17:20Z",
-     "start": "2026-12-29T17:20Z",
-     "end": "2026-12-30T05:30Z",
-     "towns": [
-      "Framingham",
-      "Natick",
-      "Sudbury",
-      "Wayland"
      ]
     },
     {
@@ -190,15 +177,15 @@
    ]
   },
   "radar": {
-   "last": "2026-12-30T05:14Z",
-   "next": "2026-12-30T05:16Z",
+   "last": "2026-12-30T05:30Z",
+   "next": "2026-12-30T05:32Z",
    "product": "MRMS RadarOnly QPE 1 h",
    "max_1h_mm": 0.0
   },
   "hrrr": {
-   "last": "2026-12-30T03:00Z",
-   "next": "2026-12-30T04:50Z",
-   "cycle": "2026-12-30 03Z",
+   "last": "2026-12-30T04:00Z",
+   "next": "2026-12-30T05:50Z",
+   "cycle": "2026-12-30 04Z",
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
