@@ -1,6 +1,6 @@
 """Street views: the water once more on 2 m squares with the buildings as walls, in windows around every piece of street that closes, in every town of the District.
 python -m flood.site.streets <storm.bin> <hours folder> <out> [part of parts, e.g. 0/4] [the list the run was made from] -> s_<storm>/p_<k>.bin and, with part 0, windows.json; once all parts are in one folder:
-python -m flood.site.streets together <folder of the storm> <out folder> -> v_<k>.bin (the windows of 4.5 km, one behind the other) and spots.json (x, y, width, height, number of the v file, start, length)
+python -m flood.site.streets together <folder of the storm> <out folder> -> v_<k>.bin (the windows of a block of 9 km, one behind the other) and spots.json (x, y, width, height, number of the v file, start, length)
 The town run gives the ground, the rain that stays on top, and exactly the water that crosses the edge of a window in every hour (hours_*.npz: east, north). 100 m of room lie around what is shown.
 p_<k>.bin: x0, y0, minute of every frame; depth [y, x, frame] pack.code bytes, ground [y, x] in steps of `step` cm (NONE outside the basin), and the closed pieces of every frame as in storm.py."""
 import json, os, sys, time
@@ -155,8 +155,8 @@ def main(storm_bin, hours, out, part='0/1', made='site_dec28d'):
             except Exception as e: import traceback; traceback.print_exc(); print('LOST window', k, repr(e)[:200], flush=True)
 
 
-def together(folder, out, side=4500):
-    """The windows of a storm in few files: those with their middle in the same 4.5 km stand one behind the other."""
+def together(folder, out, side=9000):
+    """The windows of a storm in few files: those with their middle in the same block of 9 km stand one behind the other."""
     folder, out = Path(folder), Path(out); W = json.loads((folder / 'windows.json').read_text()); K = [k for k in range(len(W)) if (folder / f'p_{k}.bin').exists()]; key = lambda k: (int((W[k][0] + W[k][2] / 2) // side), int((W[k][1] + W[k][3] / 2) // side)); cells = sorted({key(k) for k in K}); spots = []
     for f in out.glob('v_*.bin' if out.resolve() == folder.resolve() else '[pv]_*.bin'): f.unlink()
     for c, q in enumerate(cells):
