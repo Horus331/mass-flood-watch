@@ -1,12 +1,12 @@
 {
- "made": "2026-12-30T00:13Z",
+ "made": "2026-12-30T00:28Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-30T00:13Z",
+ "last_condition": "2026-12-30T00:28Z",
  "reasons": [
   "Flood Warning until 2026-12-30T06:00Z (Franklin, Holliston, Medfield, Medway, ...)",
   "Flood Warning until 2026-12-30T05:30Z (Framingham, Natick, Sudbury, Wayland)",
@@ -23,7 +23,7 @@
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-30T00:13Z",
+   "last": "2026-12-30T00:28Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -213,8 +213,8 @@
    ]
   },
   "radar": {
-   "last": "2026-12-30T00:10Z",
-   "next": "2026-12-30T00:12Z",
+   "last": "2026-12-30T00:24Z",
+   "next": "2026-12-30T00:26Z",
    "product": "MRMS RadarOnly QPE 1 h",
    "max_1h_mm": 0.0
   },
@@ -237,21 +237,21 @@
    ]
   },
   "live_feeds": {
-   "last": "2026-12-29T23:22Z",
-   "next": "2026-12-30T00:22Z",
+   "last": "2026-12-30T00:18Z",
+   "next": "2026-12-30T01:18Z",
    "feeds": {
     "rain": "ok",
     "nowcast": "ok",
     "flash": "ok",
     "nwm": "ok",
-    "snow": "failed",
+    "snow": "ok",
     "validation": "ok",
     "workzones": "ok"
    }
   },
   "usgs_gauges": {
-   "last": "2026-12-29T23:28Z",
-   "next": "2026-12-30T00:28Z",
+   "last": "2026-12-30T00:19Z",
+   "next": "2026-12-30T01:19Z",
    "gauges": 37,
    "note": "USGS updates every ~15 min; this site reads them hourly (live feeds)"
   }
