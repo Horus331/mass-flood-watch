@@ -82754,7 +82754,7 @@
    "finished": "2026-12-29T23:26:18Z"
   },
   "fcd3_forecast_d3_2026123000": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2877602",
    "kind": "forecast_d3",
    "env": {
@@ -82777,15 +82777,16 @@
    "at": "2026-12-30T01:56:58Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 8,
-    "done": 3,
+    "done": 8,
     "failed": 0,
-    "elapsed": "00:52:42"
-   }
+    "elapsed": "00:58:32"
+   },
+   "finished": "2026-12-30T03:27:34Z"
   },
   "fcd3_forecast_d3_2026123000_post0": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2877603",
    "kind": "forecast_d3",
    "env": {
@@ -82809,12 +82810,13 @@
    "at": "2026-12-30T01:56:58Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:05:38"
-   }
+    "elapsed": "00:31:33"
+   },
+   "finished": "2026-12-30T03:27:34Z"
   },
   "fcd3_forecast_d3_2026123000_post": {
    "status": "running",
@@ -82842,14 +82844,14 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 3,
-    "done": 0,
+    "tasks": 7,
+    "done": 2,
     "failed": 0,
-    "elapsed": "00:05:38"
+    "elapsed": "00:28:33"
    }
   },
   "level_old1_d10_28_solve": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2877605",
    "kind": "run_storm",
    "env": {
@@ -82888,11 +82890,11 @@
    "at": "2026-12-30T01:56:58Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "RUNNING",
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:18:48"
    }
   },
   "level_old1_d10_28_post": {
@@ -82968,7 +82970,7 @@
    "finished": "2026-12-30T02:57:21Z"
   },
   "prerain_peak1_repost": {
-   "status": "submitted",
+   "status": "running",
    "slurm_id": "2878060",
    "kind": "repost_plan",
    "env": {
@@ -82980,10 +82982,17 @@
    },
    "after": [],
    "at": "2026-12-30T02:57:21Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:29:50"
+   }
   },
   "prerain_peak1_collect": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2878061",
    "kind": "collect_scores",
    "env": {
@@ -82998,9 +83007,16 @@
     "prerain_peak1_repost"
    ],
    "at": "2026-12-30T02:57:21Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   }
  },
- "updated": "2026-12-30T02:57:21Z",
+ "updated": "2026-12-30T03:27:34Z",
  "paused": false
 }
