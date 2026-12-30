@@ -855,3 +855,16 @@ Operations note 65 (29 Dec 20:49Z; shadow District run only, no flood report rea
 - How to read it: in 3 of 7 cycles B equals A by rule, so the median hides the four where it acts; that is a reason for a new test on a new
   storm (RAIN_SOFAR2), not for changing this verdict. The 'keeps' figure is weak: the 8 roads closed in both measured-rain runs are 8 of the 10
   and 8 of the 12 truths; without them the truths are 2, 4 and 1 roads. Truth is the model on measured rain, not floods.
+
+Operations note 66 (30 Dec 01:55Z; shadow District run only, gauges only, no flood report read): LEVEL_OLD1, written before any value is read.
+- Question (autopilot lead, from the rebuild's 29 Dec finding): does the District run with D10 settings (LISFLOOD-FP 8.2, default theta 1.0)
+  raise river levels more than its own flow explains? Diagnosis only: no live change, no 3 % claim.
+- D10_28 kept no flow past the gauges (no gauge file for this storm existed at its run), so it is re-run with the same settings and inputs,
+  NAME d10_dec2026_28_radar_gq, with GAUGE_OUT=1 (proto/turing/run_storm.slurm) and docs/proto/obs/gauges_dec2026_28.json, built by
+  proto/level_old1.py from the saved gauge copies (hourly maxima). Same settings give the same flood; if its 12 roads differ, that is noted.
+- Gauges: Fitchburg 01094400, Leominster 01094500, Squannacook 01096000, Maynard 01097000, Ashland 01097480, Millbury 01109730,
+  Northbridge 01110500 (all inside the box).
+- Rating: height fitted as a quadratic in ln(flow) on each gauge's own hourly (flow, height) pairs. Rating rise = H(Qb + Qm) - H(Qb), with Qb
+  the observed flow at 27 Dec 18Z and Qm the model peak flow past the gauge. Difference = model rise (proto/score.py) - rating rise.
+- Marks: at least 5 gauges with both values; |median difference| 0.5 m or less; no |difference| over 1.0 m. Reported beside, not marked:
+  H(Qm) - H(Qm at start) where both flows lie inside the pairs, and flows above the largest observed pair.

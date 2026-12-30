@@ -35,6 +35,10 @@ if [ "${SEGDUMP:-0}" = 1 ]; then   # light post-processing for test runs (DISTRI
   python proto/forecast_ens.py proto --run-dir "$OUT" --out results/$NAME --storm $STORM --dump results/$NAME/seg.json | tail -5
   cp $OUT/meta.json results/$NAME/flood_meta.json 2>/dev/null || true
   python proto/turing/h30_dump.py results/$NAME || true   # hours over 30 cm per segment (docs/proto/duration/PREREG.md stage 2)
+  if [ "${GAUGE_OUT:-0}" = 1 ]; then   # LEVEL_OLD1 (28 Dec PREREG Op note 66): gauge rise (score.py) and model flow past each gauge (xings.json gauges only)
+    python proto/score.py --run-dir "$OUT" --storm $STORM --out results/$NAME/score.json | tail -5 || true
+    python -c "import json,sys; d=json.load(open(sys.argv[1])); json.dump(dict(gauges=d.get('gauges', [])), open(sys.argv[2], 'w'))" "$OUT/xings.json" results/$NAME/xings_gauges.json || true
+  fi
   [ "${PUBLISH:-1}" = "1" ] && PUBLISH_SLIM=1 bash proto/turing/publish.sh "$NAME" || true
   exit 0
 fi
