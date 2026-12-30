@@ -913,3 +913,22 @@ Operations note 69 (30 Dec 04:56Z; open storms only, no flood report of 24 or 28
   2.1 cm over 62 storms (1.0 with the switch), under 5 cm in 58; 33 % of the 3 % list at 5 cm or more (20 %); official 3 % hits with 5 cm or
   more on their own road 4 of 11 (3 of 9); official sites with under 1 cm on their own road 27 of 40 (29). In small storms the 3 % list is
   mostly a ranking of a thin film, and most misses are roads with no water, not roads ranked too low.
+
+Operations note 70 (30 Dec 05:53Z; open storms only; no held-out storm, no 24 / 28 Dec flood report read): SMALL_RAIN1 rerun and OPEN_SPIN1.
+- SMALL_RAIN1 rerun (docs/proto/turing/small_rain2, deployed depth, crossings after the onset only): 100 closures, 0 sure, 10 estimated under
+  15 mm = 10 %: INCONCLUSIVE by the registered rule. All 10 are Framingham roads in ev20150531 (5) and ev20180302 (5), crossing 1.0 to 4.0 h
+  into runs whose onset is 0.5 and 1.0 h; the same five roads (Route 9 x2, Salem End Road, Knight Road, Little Tree Lane) cross at the
+  same hours in other storms (autopilot's reading of the v1 rows; SPINUP_D3.md named them start-up water on 20 Dec). PRERAIN_PEAK1 cannot
+  catch them because the pulse comes after an early onset.
+- Root: the open-storm plans have no lead-in, while the live forecast has run 12 h on measured rain since 8 Nov (w9 applies LF_SPINUP_H to
+  HRRR cycles only). So 'at the deployed settings' in PREREG_OPEN1 does not hold on this point.
+- OPEN_SPIN1 (proto/open_spin1.py): (a) list, fixed before reading: every open_base_v1 storm with a kept run whose cumulative box-mean rain
+  reaches 1 mm by hour 3 (rainstats hourly_mean, Turing readout); storms re-run in a2 / a3 are listed and not re-run. (b) Re-run with
+  T0 = t0 - 12 h and HOURS + 12, same box, same pin 7c1aee21, everything else unchanged; rain before Oct 2020 re-staged for the added hours.
+  (c) Reported apart as 'cold start mended', beside base_v1, never in its place.
+- Checks: (i) radar rain present for the 12 added hours (no missing hours in the run's meta); (ii) roads 52428, 52497, 46437, 20776 and
+  27813 no longer cross 30 cm within 4 h of the ORIGINAL t0 on under 15 mm of local rain; (iii) official 3 % rate over all 62 with these
+  storms swapped in, red-line rate and flagged share beside; no gain claimed, a loss is acceptable, under 5 points may be noise; (iv) if
+  (ii) fails, stop and look at the dry-control onset floor in BACKLOG. PRERAIN_PEAK1 stays off.
+- Caveat beside 26.8 %: the held-out plans (loso_v1, inflow_v1, inflow_v2, vol1_v1) have no lead-in either. How many of the 23 start in rain
+  was not counted, because those storms stay sealed until the rebuild's sealed look; the caveat stands without a number.
