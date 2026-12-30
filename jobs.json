@@ -54491,6 +54491,53 @@
     "mem": "8G"
    },
    "why": "OPEN_SPIN1 (a): box-mean rain of the first hours of each kept open_base_v1 run; rain only"
+  },
+  {
+   "id": "open_spin1_runs",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/open_spin1_v1.json",
+    "PIN": "7c1aee215f017f6c5fa49aff0446d9f59e77e59d",
+    "MRMS_REFRESH": "1"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-10%6"
+   },
+   "why": "OPEN_SPIN1 (28 Dec PREREG Op note 70): 11 open storms re-run with a 12 h lead-in, same box and pin"
+  },
+  {
+   "id": "open_spin1_segpd",
+   "kind": "segpd_dump",
+   "env": {
+    "PLAN": "proto/turing/plans/open_spin1_v1.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "03:00:00"
+   },
+   "after": [
+    "open_spin1_runs"
+   ],
+   "why": "OPEN_SPIN1: per-segment depth for the checks"
+  },
+  {
+   "id": "open_spin1_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_spin1_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "open_spin1_segpd"
+   ],
+   "why": "OPEN_SPIN1: bring score_v2.json, segpd.json and flood_meta.json to docs/proto/events_open/spin1_v1"
   }
  ],
  "cancel": [
