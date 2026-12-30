@@ -55037,6 +55037,66 @@
     "start_pool1_arm1b_solve"
    ],
    "why": "START_POOL1 arm 1b (docs/proto/calib/START_POOL1.md): zero-rain box with today's live LF_BASEFLOW_WATER=0"
+  },
+  {
+   "id": "score_start0_runs",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/open_bw0_v1.json",
+    "PIN": "45adfa29a4dd9640a78c921b92afa4a55fe95db6",
+    "MRMS_REFRESH": "1"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-14%8"
+   },
+   "why": "SCORE_START0 (28 Dec PREREG Op note 76): 15 open storms with LF_BASEFLOW_WATER=0"
+  },
+  {
+   "id": "score_start0_wait",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_bw0_v1.json",
+    "WAIT_H": "10"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "12:00:00"
+   },
+   "why": "SCORE_START0: wait for all 15, publish"
+  },
+  {
+   "id": "score_start0_segpd",
+   "kind": "segpd_dump",
+   "env": {
+    "PLAN": "proto/turing/plans/open_bw0_v1.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "03:00:00"
+   },
+   "after": [
+    "score_start0_wait"
+   ],
+   "why": "SCORE_START0: segpd"
+  },
+  {
+   "id": "score_start0_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_bw0_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "score_start0_segpd"
+   ],
+   "why": "SCORE_START0: publish with segpd"
   }
  ],
  "cancel": [
