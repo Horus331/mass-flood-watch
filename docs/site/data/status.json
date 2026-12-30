@@ -1,19 +1,18 @@
 {
- "made": "2026-12-30T02:00Z",
+ "made": "2026-12-30T02:14Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-30T02:00Z",
+ "last_condition": "2026-12-30T02:14Z",
  "reasons": [
   "Flood Warning until 2026-12-30T06:00Z (Franklin, Holliston, Medfield, Medway, ...)",
   "Flood Warning until 2026-12-30T05:30Z (Framingham, Natick, Sudbury, Wayland)",
   "Flood Warning until 2026-12-30T03:00Z (Auburn, Blackstone, Douglas, Grafton, ...)",
   "Flood Warning until 2026-12-31T02:00Z (Bellingham, Blackstone, Ashby, Fitchburg, ...)",
   "Flood Warning until 2026-12-30T03:00Z (Ashby, Fitchburg, Lancaster, Leominster, ...)",
-  "Flood Warning until 2026-12-30T02:00Z (Ayer, Groton, Lunenburg, Pepperell, ...)",
   "Flood Warning until 2026-12-30T21:36Z (Bellingham, Blackstone)",
   "Flood Warning until 2026-12-30T03:00Z (Ashby, Fitchburg, Lancaster, Leominster, ...)",
   "Flood Warning until 2026-12-31T04:48Z (Bellingham, Blackstone)",
@@ -23,7 +22,7 @@
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-30T02:00Z",
+   "last": "2026-12-30T02:14Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -114,20 +113,6 @@
     },
     {
      "event": "Flood Warning",
-     "sent": "2026-12-29T03:45Z",
-     "start": "2026-12-29T11:32Z",
-     "end": "2026-12-30T02:00Z",
-     "towns": [
-      "Ayer",
-      "Groton",
-      "Lunenburg",
-      "Pepperell",
-      "Shirley",
-      "Townsend"
-     ]
-    },
-    {
-     "event": "Flood Warning",
      "sent": "2026-12-29T03:39Z",
      "start": "2026-12-29T07:30Z",
      "end": "2026-12-30T21:36Z",
@@ -211,8 +196,8 @@
    ]
   },
   "radar": {
-   "last": "2026-12-30T01:56Z",
-   "next": "2026-12-30T01:58Z",
+   "last": "2026-12-30T02:12Z",
+   "next": "2026-12-30T02:14Z",
    "product": "MRMS RadarOnly QPE 1 h",
    "max_1h_mm": 0.0
   },
@@ -235,8 +220,8 @@
    ]
   },
   "live_feeds": {
-   "last": "2026-12-30T01:14Z",
-   "next": "2026-12-30T02:14Z",
+   "last": "2026-12-30T02:05Z",
+   "next": "2026-12-30T03:05Z",
    "feeds": {
     "rain": "ok",
     "nowcast": "ok",
@@ -248,8 +233,8 @@
    }
   },
   "usgs_gauges": {
-   "last": "2026-12-30T01:15Z",
-   "next": "2026-12-30T02:15Z",
+   "last": "2026-12-30T02:06Z",
+   "next": "2026-12-30T03:06Z",
    "gauges": 37,
    "note": "USGS updates every ~15 min; this site reads them hourly (live feeds)"
   }
