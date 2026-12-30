@@ -1026,3 +1026,23 @@ Operations note 93 (30 Dec 02:55Z; before the first reading): the frozen Distric
 peak is taken over the whole run, so a start-up pulse that drained before the onset may be counted (28 Dec PREREG Op note 67, PRERAIN_PEAK1).
 The lists stay frozen and are scored as written at 31 Dec 03Z; any listed road whose depth came only before the onset is reported beside,
 not removed.
+
+Operations note 94 (30 Dec 10:52Z; before the first reading; no flood report opened; scorer and collection only, no list change):
+- READ1_FRESH1: the labels file proto/data/labels_arc20261224_auto.csv and archive obs/lsr.csv were written once, in cfca52fd1 (26 Dec 14:10Z),
+  before LABEL_WORDS1 (6f6f51d6d, 27 Dec 23:55Z, Op note 83) and about 11 h after the rule window closed, so its MassDOT and SeeClickFix rows
+  went through the old word rule and the 5-day wait of rule 9 catches no late report; the follow-up will not collect again by itself.
+  Read 1 is therefore taken from one fresh pair: at or after 31 Dec 03Z, labels_window.yml for arc20261224, t0 2026-12-24T00:00Z,
+  t1 2026-12-26T03:00Z, out proto/data/labels_arc20261224_read1_auto.csv (with its _lsr_raw side file), scored with collect --labels and
+  --raw-lsr, not from the 26 Dec file plus the gap file. The old files stay untouched, kept only for the old-rule / new-rule count of Op
+  note 83, which applies both word rules to the same fresh MassDOT and SeeClickFix text (old against new files also differ by date).
+  Checks: the run log says ok for LSR, MassDOT and SeeClickFix (else rerun); every row inside the window after collect; 73-town filter
+  applied; no MassDOT EventId twice; rows added and lost against the old files stated by source.
+- FWD_SCORER1, done before reading (proto/forward_score.py, selftest passes, frozen hashes unchanged): list (e) added to storm 24 (Op note 82,
+  the 28 Dec file); every list also cut at D10's 820 positive roads (Op notes 80 / 81: c, d, e and D10, e's full order by peak depth inside
+  the roster, ties by lowest id); share of roster road length printed for every list (Op notes 73 / 82; c 6.5 %, d 5.6 %, e 6.3 % at 1,353).
+  Still to add before or at read 1: D10 at 3 % with the tie rule of Op note 80, deep-at-onset roads (Op note 81: 10 in the 24 Dec 06Z issue
+  run; 3 in the 00Z ranking run, 46662, 52217, 52247; both stated), the 42,828-road reading (Op note 79), the red-line rate, and D2's public-box
+  and shadow lists. Under 5 precise places the reading is counts only anyway.
+- GRID150: the scorer's road grid was padded by 30 m, so the 150 m Storm Events reading missed roads across a 200 m cell edge. Fixed (padded
+  by 150 m); near() now equals a brute-force search at 30 and 150 m on 1,000 points (in the selftest); 30 m results unchanged.
+

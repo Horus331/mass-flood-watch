@@ -35,7 +35,11 @@ STORMS = {
                full={'c': 'docs/proto/turing/rankdump_2026122806/rank_all.json', 'c_sens_00z': 'docs/proto/turing/rankdump_2026122800/rank_all.json',
                      'd': 'docs/proto/prospective/dec2026_28/STATIC_FULL_RANK.csv', 'f': 'docs/proto/turing/rankdump_2026122406/rank_all.json'}),
     '24': dict(lists={'c': f'{A24}/top3pct.csv', 'd': 'docs/proto/prospective/dec2026_24/STATIC_TOP3.csv',
+                      'e': f'{F28}/controls/list_e_map10_top3.csv',      # FWD_SCORER1 (30 Dec): 24 Dec Op note 82, the same file as 28 Dec
                       'a': f'{A24}/freeze/list_a_upto_2026122400.csv', 'b': (f'{A24}/CRITICAL.csv', 'b')},
+               cut=820,                                                   # 24 Dec Op notes 80 / 81: D10's positive count, the common list size
+               full_cut={'c': 'docs/proto/turing/rankdump_2026122400/rank_all.json', 'd': 'docs/proto/prospective/dec2026_28/STATIC_FULL_RANK.csv',
+                         'e': ('map10', 'docs/proto/design/roads_10yr.csv'), 'D10': 'docs/proto/turing/rankdump_d10/rank_all.json'},
                # the 24 Dec ranking run is 2026122400 (FREEZE_USED.json); its full dump is queued (RANKDUMP24); until it lands, no c_traffic
                full={'c': 'docs/proto/turing/rankdump_2026122400/rank_all.json', 'd': 'docs/proto/prospective/dec2026_28/STATIC_FULL_RANK.csv'}),
 }
@@ -62,12 +66,13 @@ class Net:
         self.ids = set(self.seg.tolist()); self.grid = {}
         x0 = np.minimum(self.ax, self.bx); x1 = np.maximum(self.ax, self.bx); y0 = np.minimum(self.ay, self.by); y1 = np.maximum(self.ay, self.by)
         for i in range(len(self.seg)):
-            for gx in range(int((x0[i] - MATCH_M) // CELL), int((x1[i] + MATCH_M) // CELL) + 1):
-                for gy in range(int((y0[i] - MATCH_M) // CELL), int((y1[i] + MATCH_M) // CELL) + 1):
+            for gx in range(int((x0[i] - PLACE_M) // CELL), int((x1[i] + PLACE_M) // CELL) + 1):     # GRID150 (30 Dec): pad by the largest radius
+                for gy in range(int((y0[i] - PLACE_M) // CELL), int((y1[i] + PLACE_M) // CELL) + 1):    # used (PLACE_M), not MATCH_M
                     self.grid.setdefault((gx, gy), []).append(i)
 
     def near(self, x, y, r=MATCH_M):
-        """Segment ids with a line within r metres of (x, y)."""
+        """Segment ids with a line within r metres of (x, y); r up to PLACE_M (the grid is padded by PLACE_M)."""
+        assert r <= PLACE_M, r
         I = self.grid.get((int(x // CELL), int(y // CELL)))
         if not I: return set()
         I = np.asarray(I); ax, ay, bx, by = self.ax[I], self.ay[I], self.bx[I], self.by[I]
@@ -254,7 +259,25 @@ def build_lists(storm, L):
         G = json.load(open(TG))['groups']
         for k, p in C['full'].items():
             if os.path.exists(os.path.join(ROOT, p)): extra[k + '_traffic'] = traffic_list(read_full(p), G)
+    # FWD_SCORER1 (30 Dec; 24 Dec Op notes 80 / 81): every list also cut at one common size (D10's roads scoring above 0)
+    if C.get('cut'):
+        ro = set(roster() or L)
+        for k, p in C.get('full_cut', {}).items():
+            if isinstance(p, tuple):     # list (e)'s full order: roads_10yr.csv by peak_depth_m inside the roster, ties by lowest id (Op note 82)
+                R_ = [r for r in csv.DictReader(open(os.path.join(ROOT, p[1]))) if int(r['segment']) in ro]
+                order = [int(r['segment']) for r in sorted(R_, key=lambda r: (-float(r['peak_depth_m'] or 0), int(r['segment'])))]
+            elif os.path.exists(os.path.join(ROOT, p)): order = read_full(p)
+            else: continue
+            if k == 'D10' and p.endswith('.json'):      # D10: only roads scoring above 0 (the 820), no tie fill
+                D = json.load(open(os.path.join(ROOT, p))); pos = {int(r[0]) for r in D['rows'] if (r[1] or 0) > 0}; order = [s_ for s_ in order if s_ in pos]
+            extra[f"{k}_cut{C['cut']}"] = order[:C['cut']]
     lists.update(extra); return lists
+
+
+def len_shares(lists, L, roster_ids):
+    """LEN_BUDGET1 / FWD_SCORER1: share of the roster's road length each list flags (Pts lists: None)."""
+    tot = sum(L.get(i, 0) for i in roster_ids) or 1.0
+    return {k: (None if isinstance(v, Pts) else round(sum(L.get(i, 0) for i in set(v)) / tot, 4)) for k, v in lists.items()}
 
 
 SRC = dict(LSR='lsr', StormEvents='stormevents', MassDOT='massdot', SeeClickFix='crowd')
@@ -355,6 +378,7 @@ def cmd_score(a):
     out = dict(made=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), storm=a.storm, window=[t0, t1], reports_file=a.reports,
                **score(net, rep, lists, ro))
     out['sensitivity_with_town_points'] = score(net, rep, lists, ro, chance_n=0, include_town=True)    # town-level points scored where reported
+    out['length_share'] = len_shares(lists, L, ro)
     json.dump(out, open(a.out, 'w'), indent=1); print(json.dumps({k: v for k, v in out.items() if k != 'lists'}, indent=1))
     for k, v in out['lists'].items(): print(k, v)
 
@@ -362,6 +386,17 @@ def cmd_score(a):
 def selftest():
     net = Net(); L = lengths(); ro = roster() or sorted(L); R = set(ro); tr = ll2xy(); inv = __import__('pyproj').Transformer.from_crs(26986, 4326, always_xy=True)
     assert len(net.ids) == 45148 and R <= net.ids and len(net.ids - R) == 49, (len(net.ids), len(R), len(net.ids - R))
+    # GRID150 (30 Dec): near() equals a brute-force search over every piece at 30 and 150 m, 1,000 points up to 100 m off a road
+    def brute(x, y, r):
+        dx, dy = net.bx - net.ax, net.by - net.ay; L2 = dx * dx + dy * dy
+        t = np.where(L2 > 0, ((x - net.ax) * dx + (y - net.ay) * dy) / np.where(L2 > 0, L2, 1), 0).clip(0, 1)
+        return set(net.seg[np.hypot(net.ax + t * dx - x, net.ay + t * dy - y) <= r].tolist())
+    rb = np.random.default_rng(11); nb = 0
+    for i in rb.choice(len(net.seg), 1000, replace=False):
+        u = rb.random(); ang = rb.random() * 2 * math.pi; dd = rb.random() * 100
+        x = net.ax[i] + u * (net.bx[i] - net.ax[i]) + dd * math.cos(ang); y = net.ay[i] + u * (net.by[i] - net.ay[i]) + dd * math.sin(ang)
+        for r_ in (MATCH_M, PLACE_M): nb += net.near(x, y, r_) != brute(x, y, r_)
+    assert nb == 0, f'GRID150: near() differs from brute force at {nb} of 2000'
     # 29 / 31 m from a road's own piece, away from other roads: found at 29, not at 31
     rng = np.random.default_rng(3); ok = bad = 0
     for i in rng.choice(len(net.seg), 400, replace=False):

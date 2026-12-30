@@ -969,3 +969,8 @@ Operations note 71 (30 Dec 07:52Z; shadow District run and gauges only, no flood
   ev20150531 and ev20180302 (no rain added) on their own line. This also removes water that stood at t0 from real earlier rain, so it is
   a bound, not a better score; not a mend for 26.8 %; no gain claimed. All official places among the 11 sit in three storms (10 of 40,
   3 base hits), so (iii) can move only between -3 and +7 hits.
+
+Operations note 72 (30 Dec 10:52Z; before any 28 Dec report is read): READ1_FRESH1 applies here too. At its own read 1, labels_window.yml is
+dispatched afresh over the full rule window (28 Dec 06Z - 29 Dec 21Z, Op note 61) and the reading is taken from that one fresh pair, with the
+checks of 24 Dec Op note 94. The scorer changes of 24 Dec Op note 94 (GRID150, length shares) apply to this storm as well.
+
