@@ -54962,6 +54962,81 @@
     "start_pool1_arm1_solve"
    ],
    "why": "START_POOL1 arm 1 post"
+  },
+  {
+   "id": "start_pool1_arm1b_solve",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "192000,892000,212000,912000",
+    "RES": "20",
+    "STORM": "ev20150531",
+    "HOURS": "24",
+    "NAME": "start_pool1_arm1b",
+    "LF_RAIN_SCALE": "0",
+    "LF_ALLOW_DRY": "1",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "LF_PHASE": "1",
+    "LF_BASEFLOW_WATER": "0",
+    "PROTO_RES_CONSISTENT": "0",
+    "LF_SAVEINT": "300",
+    "PROTO_FRAME_PNG": "0",
+    "SEGDUMP": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "02:00:00",
+    "mem": "64G"
+   },
+   "why": "START_POOL1 arm 1b (docs/proto/calib/START_POOL1.md): zero-rain box with today's live LF_BASEFLOW_WATER=0"
+  },
+  {
+   "id": "start_pool1_arm1b_post",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "192000,892000,212000,912000",
+    "RES": "20",
+    "STORM": "ev20150531",
+    "HOURS": "24",
+    "NAME": "start_pool1_arm1b",
+    "LF_RAIN_SCALE": "0",
+    "LF_ALLOW_DRY": "1",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "LF_PHASE": "1",
+    "LF_BASEFLOW_WATER": "0",
+    "PROTO_RES_CONSISTENT": "0",
+    "LF_SAVEINT": "300",
+    "PROTO_FRAME_PNG": "0",
+    "SEGDUMP": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "02:00:00",
+    "mem": "64G"
+   },
+   "after": [
+    "start_pool1_arm1b_solve"
+   ],
+   "why": "START_POOL1 arm 1b (docs/proto/calib/START_POOL1.md): zero-rain box with today's live LF_BASEFLOW_WATER=0"
   }
  ],
  "cancel": [
