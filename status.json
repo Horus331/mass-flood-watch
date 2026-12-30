@@ -83092,9 +83092,9 @@
    "slurm": {
     "state": "RUNNING",
     "tasks": 11,
-    "done": 2,
+    "done": 5,
     "failed": 4,
-    "elapsed": "00:51:26"
+    "elapsed": "00:56:29"
    }
   },
   "open_spin1_segpd": {
@@ -83147,7 +83147,7 @@
    }
   },
   "fcd3_forecast_d3_2026123006": {
-   "status": "submitted",
+   "status": "running",
    "slurm_id": "2879180",
    "kind": "forecast_d3",
    "env": {
@@ -83168,10 +83168,17 @@
    },
    "after": [],
    "at": "2026-12-30T07:59:23Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 4,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:22:51"
+   }
   },
   "fcd3_forecast_d3_2026123006_post0": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2879181",
    "kind": "forecast_d3",
    "env": {
@@ -83193,10 +83200,17 @@
     "fcd3_forecast_d3_2026123006@0"
    ],
    "at": "2026-12-30T07:59:23Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   },
   "fcd3_forecast_d3_2026123006_post": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2879182",
    "kind": "forecast_d3",
    "env": {
@@ -83218,10 +83232,17 @@
     "fcd3_forecast_d3_2026123006"
    ],
    "at": "2026-12-30T07:59:23Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   },
   "wet_loss28_solve": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2879183",
    "kind": "run_storm",
    "env": {
@@ -83260,10 +83281,17 @@
     "open_spin1_runs"
    ],
    "at": "2026-12-30T07:59:23Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   },
   "wet_loss28_post": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2879184",
    "kind": "run_storm",
    "env": {
@@ -83300,9 +83328,16 @@
     "wet_loss28_solve"
    ],
    "at": "2026-12-30T07:59:23Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   }
  },
- "updated": "2026-12-30T07:59:23Z",
+ "updated": "2026-12-30T08:29:39Z",
  "paused": false
 }
