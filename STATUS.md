@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-30T17:31:52Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-30T18:02:25Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2306,5 +2306,5 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | issuewin1_post | forecast_d3 | completed | 2879951 | 8 / 0 | 2026-12-30T14:00:46Z | 2026-12-30T17:31:51Z |  |
 | start_pool1_arm1_solve | run_storm | completed | 2880350 | 1 / 0 | 2026-12-30T15:00:42Z | 2026-12-30T16:31:16Z |  |
 | start_pool1_arm1_post | run_storm | completed | 2880351 | 1 / 0 | 2026-12-30T15:00:42Z | 2026-12-30T17:01:34Z |  |
-| start_pool1_arm1b_solve | run_storm | running | 2880935 | 0 / 0 | 2026-12-30T17:01:34Z |  |  |
-| start_pool1_arm1b_post | run_storm | pending | 2880936 | 0 / 0 | 2026-12-30T17:01:34Z |  |  |
+| start_pool1_arm1b_solve | run_storm | completed | 2880935 | 1 / 0 | 2026-12-30T17:01:34Z | 2026-12-30T18:02:25Z |  |
+| start_pool1_arm1b_post | run_storm | completed | 2880936 | 1 / 0 | 2026-12-30T17:01:34Z | 2026-12-30T18:02:25Z |  |
