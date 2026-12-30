@@ -89,10 +89,19 @@ def stats(R):
     return dict(max1h=m1, max6h=m6, max24h=m24, total=R.sum(0), t6=a6, t24=a24)
 
 
-def evaluate(init, H, R, gate, force=False):
-    """Gate decision + summary from hourly HRRR rain R (H, n points of the gate window)."""
+def evaluate(init, H, R, gate, force=False, fallen=None):
+    """Gate decision + summary from hourly HRRR rain R (H, n points of the gate window).
+    fallen (BOX_FALLEN1, opt-in, shadow only; default None): measured hourly rain of up to 24 h before the issue time on the same points.
+    It is used ONLY to place the boxes (score on fallen + forecast rain); the gate decision, the number of boxes, the reported box and town
+    figures and everything else are those of the forecast rain alone.  None or all zero -> exactly the live rule."""
     import pandas as pd
+    nmax_ = None
+    if fallen is not None and np.any(np.asarray(fallen) > 0):
+        live_ = evaluate(init, H, R, gate, force); nmax_ = len(live_['boxes'])
+        if not nmax_: return live_
+        Sp = stats(np.concatenate([np.asarray(fallen, np.float32), R]))
     init = pd.Timestamp(init); S = stats(R); ins = gate.inside
+    if nmax_ is None: Sp = S
     def iso(h): return (init + pd.Timedelta(hours=int(h))).strftime('%Y-%m-%dT%H:%MZ')
     towns = []; raw = {}
     for (n, lab, _), idx in zip(gate.towns, gate.town_pts):
@@ -107,13 +116,13 @@ def evaluate(init, H, R, gate, force=False):
     water = (not hit) and float(S['total'][ins].max()) >= WATER_MM
     trig = bool(hit) or force or water
     # boxes: greedy on the exceedance score over points inside District 3
-    score = np.where(ins, np.maximum(S['max6h'] / GATE_6H_MM, S['max24h'] / GATE_24H_MM), 0.0)
+    score = np.where(ins, np.maximum(Sp['max6h'] / GATE_6H_MM, Sp['max24h'] / GATE_24H_MM), 0.0)
     boxes, left = [], score >= (1.0 if hit else 0.0)
     if trig:
         if not hit:      # forced with no exceedance: one box on the wettest point (forecast total)
-            score = np.where(ins, S['total'] + 1e-3 * S['max6h'], -1.0); left = ins.copy()
+            score = np.where(ins, Sp['total'] + 1e-3 * Sp['max6h'], -1.0); left = ins.copy()
         x0d, y0d, x1d, y1d = BOX_PLACE; half = BOX_KM * 500.0
-        while left.any() and len(boxes) < (MAX_BOXES if hit else 1):
+        while left.any() and len(boxes) < (nmax_ if nmax_ is not None else (MAX_BOXES if hit else 1)):
             k = int(np.argmax(np.where(left, score, -1)))
             cx = min(max(round(gate.X[k] / 1000) * 1000, x0d + half), x1d - half); cy = min(max(round(gate.Y[k] / 1000) * 1000, y0d + half), y1d - half)
             b = [cx - half, cy - half, cx + half, cy + half]
@@ -128,7 +137,7 @@ def evaluate(init, H, R, gate, force=False):
                               max6h_window=[iso(S['t6'][k]), iso(S['t6'][k] + min(6, H))], towns=tw))
             left &= ~(cov | (np.hypot(gate.X - gate.X[k], gate.Y - gate.Y[k]) < half + 5000))   # always retire the peak itself, even when the box was clamped away from it
     if trig and not boxes:   # the trigger fired from points outside District 3 (a town's points reach past the district): one box on the wettest point inside
-        k = int(np.argmax(np.where(ins, np.maximum(S['max6h'] / GATE_6H_MM, S['max24h'] / GATE_24H_MM), -1.0))); x0d, y0d, x1d, y1d = BOX_PLACE; half = BOX_KM * 500.0
+        k = int(np.argmax(np.where(ins, np.maximum(Sp['max6h'] / GATE_6H_MM, Sp['max24h'] / GATE_24H_MM), -1.0))); x0d, y0d, x1d, y1d = BOX_PLACE; half = BOX_KM * 500.0
         cx = min(max(round(gate.X[k] / 1000) * 1000, x0d + half), x1d - half); cy = min(max(round(gate.Y[k] / 1000) * 1000, y0d + half), y1d - half)
         b = [cx - half, cy - half, cx + half, cy + half]; inb = (gate.X >= b[0]) & (gate.X < b[2]) & (gate.Y >= b[1]) & (gate.Y < b[3])
         boxes.append(dict(id='b1', box=[int(v) for v in b], center_lonlat=[round(float(gate.lon.ravel()[k]), 3), round(float(gate.lat.ravel()[k]), 3)],
@@ -136,6 +145,8 @@ def evaluate(init, H, R, gate, force=False):
                           max24h_mm=round(float(S['max24h'][inb & ins].max()), 1) if (inb & ins).any() else 0.0,
                           max6h_window=[iso(S['t6'][k]), iso(S['t6'][k] + min(6, H))],
                           towns=sorted({n.title() for (n, _, _), idx in zip(gate.towns, gate.town_pts) if inb[idx].any()}), fallback=True))
+    if nmax_ is not None:
+        for b_ in boxes: b_['placed_on'] = 'measured rain of the 24 h before issue + forecast (BOX_FALLEN1, shadow)'
     k6 = int(np.argmax(np.where(ins, S['max6h'], -1)))
     d3 = dict(max1h_mm=round(float(S['max1h'][ins].max()), 1), max6h_mm=round(float(S['max6h'][ins].max()), 1), max24h_mm=round(float(S['max24h'][ins].max()), 1),
               max_total_mm=round(float(S['total'][ins].max()), 1), mean_total_mm=round(float(S['total'][ins].mean()), 1),
@@ -671,6 +682,15 @@ def selftest():
     X2, Y2 = Transformer.from_crs(4326, 26986, always_xy=True).transform(P2[:, 0], P2[:, 1]); g2.X, g2.Y = np.asarray(X2), np.asarray(Y2)
     R2 = np.zeros((H, len(P2)), np.float32); w2 = int(np.argmin((P2[:, 0] + 71.36) ** 2 + (P2[:, 1] - 42.36) ** 2)); R2[20:26, w2] = 6.0
     b2 = evaluate('2026-10-22T12', H, R2, g2)['boxes'][0]['box']; assert g2.X[w2] > D3_BOX[2] and b2[0] <= g2.X[w2] < b2[2] and b2[2] <= BOX_PLACE[2], (b2, g2.X[w2])
+    # BOX_FALLEN1 (shadow): no or zero measured rain -> the live result exactly; measured rain elsewhere moves the box, not the gate or the count
+    import json as _j
+    E0 = evaluate('2026-10-22T12', H, R, g); assert _j.dumps(evaluate('2026-10-22T12', H, R, g, fallen=None)) == _j.dumps(E0)
+    assert _j.dumps(evaluate('2026-10-22T12', H, R, g, fallen=np.zeros((24, len(P)), np.float32))) == _j.dumps(E0)
+    v = g.town_pts[0][0]; Fm = np.zeros((24, len(P)), np.float32); Fm[:, v] = 3.0                 # 72 mm already fell at another point
+    E1 = evaluate('2026-10-22T12', H, R, g, fallen=Fm)
+    assert E1['trigger'] == E0['trigger'] and E1['towns'] == E0['towns'] and len(E1['boxes']) == len(E0['boxes']) and E1['district'] == E0['district']
+    b1 = E1['boxes'][0]['box']; assert b1[0] <= g.X[v] < b1[2] and b1[1] <= g.Y[v] < b1[3] and 'placed_on' in E1['boxes'][0], (b1, g.X[v], g.Y[v])
+    assert not evaluate('2026-10-22T12', H, np.zeros_like(R), g, fallen=Fm)['trigger']            # rain that already fell never fires the gate
     m, i = running_max(np.array([[1.0], [5.0], [5.0], [0.0]]), 2); assert m[0] == 10 and i[0] == 1
     # onset: reached -> that frame (unchanged); never reached with a series -> last frame, so start-up spill is not a forecast closure
     assert onset_frame([0, 0.6, 0.6, 2], 0.5) == 4 and onset_frame([], 0.5) == 0 and onset_frame([None, None], 0.5) == 0

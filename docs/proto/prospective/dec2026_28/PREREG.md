@@ -884,3 +884,12 @@ Operations note 67 (30 Dec 02:55Z; open storms only, no flood report of 24 or 28
   flagged share beside. A small loss is expected and no gain is claimed. The 23 held-out storms are not rescored now.
 - Caveat on the frozen lists: the 24 and 28 Dec District lists rank by peak minus the depth at the onset, so they may carry the same hole.
   They stay frozen and are scored as written; any road on them that closed only before the rain is reported beside, not removed.
+
+Operations note 68 (30 Dec 03:54Z; forecast gate files and radar rain only, no flood report read): BOX_FALLEN1 replay, written before running.
+- forecast.evaluate() takes an optional fallen array (measured hourly rain of the 24 h before issue) used only to place the boxes; gate,
+  box count, reported figures and everything else stay on the forecast rain. Default None; selftest: None or zeros give the live result
+  exactly, and rain that already fell never fires the gate. Not wired into forecast.yml, forecast_kofn.py or forecast_d3.slurm.
+- Replay (proto/box_fallen1.py): all 56 archived gate cycles that fired, plus Sept 2023 Leominster 11 Sep 12Z and 18Z; issue member only.
+- Checks: (a) no measured rain -> identical boxes; (b) box mean of measured + forecast rain never lower than with the live boxes, and higher in
+  at least half of the cycles issued after onset (District-mean measured rain of the 24 h 1 mm or more); (c) same box and job count in every
+  cycle; (d) the Sept 2023 Leominster core stays boxed; (e) nothing tuned. Coverage only; no 3 % rate is computed and no gain is claimed.
