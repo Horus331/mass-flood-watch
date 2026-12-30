@@ -1,0 +1,180 @@
+{
+ "id": "open_spin1_lprain",
+ "about": "LEAD_PEAK1 (28 Dec PREREG Op notes 71 / 73): kept open_spin1_v1 runs re-posted with PROTO_RC_START_H=rain and PROTO_RC_PEAK=after_onset; no new solve; descriptive",
+ "results_root": "open_spin1_lprain",
+ "dest": "docs/proto/events_open/spin1_lprain",
+ "common": {
+  "RES": "20",
+  "LF_PARITY": "1",
+  "LF_LOSS": "cn",
+  "LF_CN_SCALE": "0.88",
+  "LF_INFIL_MMH": "2",
+  "LF_CN_AMC": "II",
+  "LF_QOUT": "1",
+  "LF_VOUT": "1",
+  "LF_NOTCH_FIX": "1",
+  "LF_CHAN_ENFORCE": "1",
+  "LF_PHASE": "1",
+  "PROTO_RES_CONSISTENT": "1",
+  "PROTO_RC_START_H": "rain",
+  "PROTO_RC_PEAK": "after_onset"
+ },
+ "tasks": [
+  {
+   "name": "spin1_ev20150531_base",
+   "storm": "ev20150531",
+   "arm": "base",
+   "role": "open set (A, warm); OPEN_SPIN1 12 h lead-in",
+   "env": {
+    "BOX": "192000,892000,212000,912000",
+    "HOURS": "45",
+    "STORM": "ev20150531",
+    "T0": "2015-05-30T19:00Z"
+   }
+  },
+  {
+   "name": "spin1_ev20160729_base",
+   "storm": "ev20160729",
+   "arm": "base",
+   "role": "open set (A, warm); OPEN_SPIN1 12 h lead-in",
+   "env": {
+    "BOX": "162000,872000,182000,892000",
+    "HOURS": "36",
+    "STORM": "ev20160729",
+    "T0": "2016-07-29T00:00Z"
+   }
+  },
+  {
+   "name": "spin1_ev20180302_base",
+   "storm": "ev20180302",
+   "arm": "base",
+   "role": "open set (A, cold); OPEN_SPIN1 12 h lead-in",
+   "env": {
+    "BOX": "190000,887000,210000,907000",
+    "HOURS": "36",
+    "STORM": "ev20180302",
+    "T0": "2018-03-01T18:00Z"
+   }
+  },
+  {
+   "name": "spin1_ev20190606_base",
+   "storm": "ev20190606",
+   "arm": "base",
+   "role": "open set (B+, warm); OPEN_SPIN1 12 h lead-in",
+   "env": {
+    "BOX": "158000,907000,178000,927000",
+    "HOURS": "56",
+    "STORM": "ev20190606",
+    "T0": "2019-06-05T13:00Z"
+   }
+  },
+  {
+   "name": "spin1_ev20230501_base",
+   "storm": "ev20230501",
+   "arm": "base",
+   "role": "open set (B+, warm); OPEN_SPIN1 12 h lead-in",
+   "env": {
+    "BOX": "159000,908000,179000,928000",
+    "HOURS": "60",
+    "STORM": "ev20230501",
+    "T0": "2023-04-30T12:00Z"
+   }
+  },
+  {
+   "name": "spin1_ev20230702_base",
+   "storm": "ev20230702",
+   "arm": "base",
+   "role": "open set (B+, warm); OPEN_SPIN1 12 h lead-in",
+   "env": {
+    "BOX": "156000,908000,176000,928000",
+    "HOURS": "52",
+    "STORM": "ev20230702",
+    "T0": "2023-07-01T19:00Z"
+   }
+  },
+  {
+   "name": "spin1_ev20231218_base",
+   "storm": "ev20231218",
+   "arm": "base",
+   "role": "open set (B+, cold); OPEN_SPIN1 12 h lead-in",
+   "env": {
+    "BOX": "160000,911000,180000,931000",
+    "HOURS": "60",
+    "STORM": "ev20231218",
+    "T0": "2023-12-17T12:00Z"
+   }
+  },
+  {
+   "name": "spin1_ev20240501_base",
+   "storm": "ev20240501",
+   "arm": "base",
+   "role": "open set (B+, warm); OPEN_SPIN1 12 h lead-in",
+   "env": {
+    "BOX": "158000,905000,178000,925000",
+    "HOURS": "52",
+    "STORM": "ev20240501",
+    "T0": "2024-04-30T13:00Z"
+   }
+  },
+  {
+   "name": "spin1_ev20250306_base",
+   "storm": "ev20250306",
+   "arm": "base",
+   "role": "open set (B+, cold); OPEN_SPIN1 12 h lead-in",
+   "env": {
+    "BOX": "156000,905000,176000,925000",
+    "HOURS": "42",
+    "STORM": "ev20250306",
+    "T0": "2025-03-05T11:00Z"
+   }
+  },
+  {
+   "name": "spin1_ev20250515_base",
+   "storm": "ev20250515",
+   "arm": "base",
+   "role": "open set (B+, warm); OPEN_SPIN1 12 h lead-in",
+   "env": {
+    "BOX": "158000,870000,178000,890000",
+    "HOURS": "50",
+    "STORM": "ev20250515",
+    "T0": "2025-05-14T19:00Z"
+   }
+  },
+  {
+   "name": "spin1_ev20260415_base",
+   "storm": "ev20260415",
+   "arm": "base",
+   "role": "open set (B+, cold); OPEN_SPIN1 12 h lead-in",
+   "env": {
+    "BOX": "156000,911000,176000,931000",
+    "HOURS": "60",
+    "STORM": "ev20260415",
+    "T0": "2026-04-14T12:00Z"
+   }
+  }
+ ],
+ "listed": [
+  "ev20150531",
+  "ev20160729",
+  "ev20180302",
+  "ev20180814",
+  "ev20190606",
+  "ev20201201",
+  "ev20210527",
+  "ev20230501",
+  "ev20230702",
+  "ev20231218",
+  "ev20240501",
+  "ev20250306",
+  "ev20250510",
+  "ev20250515",
+  "ev20260415"
+ ],
+ "skipped_a2_a3": [
+  "ev20180814",
+  "ev20201201",
+  "ev20210527",
+  "ev20250510"
+ ],
+ "source_root": "open_spin1_v1"
+}

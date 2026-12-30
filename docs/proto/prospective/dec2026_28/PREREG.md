@@ -979,3 +979,20 @@ checks of 24 Dec Op note 94. The scorer changes of 24 Dec Op note 94 (GRID150, l
   45501 45502 46341 46350 46356 52428 52497) stay at 30 cm or more in each storm; expected 5 or fewer in each; (b) if more than 5 stay in
   either, the water is not only a pre-onset pulse: stop and go to START_POOL1; (c) a second re-post with PROTO_RC_START_H=rain plus
   after_onset, labelled descriptive (what a live run would use).
+
+Operations note 73 (30 Dec 11:52Z; open storms only, no held-out storm, no 24 / 28 Dec report read): OPEN_SPIN1 read at 11 of 11 (collected 11:22Z).
+- (i) PASS: no missing rain hour in any of the 11; 12 h added in all.
+- (iii), as registered (base_v1 with the 11 swapped in, 62 storms): official 3 % rate 11/40 = 27.5 % -> 9/40 = 22.5 % (exactly 5.0 points);
+  red-line 2/40 unchanged; flags 130 -> 169 of 291,105; crowd 3 % 16.6 -> 14.2 of 195. 4 of 15 cold starts not mended (the a2 / a3 storms).
+  The two lost hits are hairline: EV20150531-004 (2.9 cm, rank 198 of 214 -> 3.7 cm, rank 229) and EV20160729-002 (0.8 cm, rank 181 of 202
+  -> 0.2 cm, rank 615) (autopilot's ranks; hit counts reproduced here); no physics is read into them.
+- Main finding: the lead-in did not remove the start-up water; it kept more. Closures 5 -> 23 (ev20150531) and 5 -> 25 (ev20180302); 20 of
+  them are the same roads in both storms, all 20 within 4 cm of each other, though neither storm had rain in the added 12 h. Likely cause
+  (code read, not run): the start snapshot is taken at rain onset, now about 12 h in, but the peak over the whole run (PROTO_RC_PEAK=all), so
+  the pulse from channels starting a third full rises and drains before the onset and is kept: PRERAIN_PEAK1's fault, moved into these storms.
+- (ii) cannot be read from the saved files (no crossing times). Its wording could pass on a technicality, because the pulse now crosses
+  before the original t0. Beside it: closure depths of the five watch roads (52428, 52497, 46437, 20776, 27813) are still 31, 31, 26, 49, 38 cm
+  (ev20150531) and 32, 32, 27, 49, 39 cm (ev20180302). (iv) therefore applies: look at the start state itself (START_POOL1).
+- Not registered, descriptive only: rcpeak_v1 for 51 storms plus spin1 for 11 gives 7 of 40 (17.5 %), 141 flags; 27.5 % rests on 4 fragile hits.
+- Public ensemble (code read): forecast.yml calls forecast_kofn.py ensemble without --issue, so the issue-hour rule guards only the District
+  shadow run; a pulse after an early onset in the lead-in could pass the public rise rule. No proven public case; counts-only replay listed.
