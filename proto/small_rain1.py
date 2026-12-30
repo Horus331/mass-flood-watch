@@ -96,6 +96,59 @@ def turing(name):
     open(os.path.join(R, 'small_rain1.md'), 'w').write('\n'.join(L) + '\n'); print('\n'.join(L[:8]))
 
 
+def turing2(name):
+    """SMALL_RAIN1 rerun (30 Dec, after PRERAIN_PEAK1): closed roads = deployed closure depth 30 cm or more in the PROTO_RC_PEAK=after_onset
+    re-post (segpd.json of open_base_v1_rcpeak), so only water that came after the rain onset counts.  Crossing hour = first 30-min frame at
+    or after the onset frame (the prototype's rule: box-mean rain since the start first reaches 1 mm, not before 0.5 h) where the road's
+    highest non-water point stands 30 cm above its onset depth.  Rain: local storm total at those points (sure) and total x box-mean share by
+    the crossing hour (estimate), as in v1.  Same decision rule."""
+    sys.path.insert(0, os.path.join(ROOT, 'sim')); from infra import impacts as IM
+    S = json.load(open(os.path.join(ROOT, 'docs', 'graph_segments.json'))); town = S['props']['town']; road = S['props']['road']
+    P = json.load(open(os.path.join(ROOT, 'proto', 'turing', 'plans', 'open_base_v1.json'))); root = os.path.join(os.environ['LF_WORK'], P['results_root'])
+    rc = os.path.join(os.environ['LF_WORK'], 'open_base_v1_rcpeak'); rows, storms, R = [], [], os.path.join('results', name); os.makedirs(R, exist_ok=True)
+    for t in P['tasks']:
+        if t['storm'] in LOCKED: continue
+        out = os.path.join(root, f"work_{t['name']}", f"run_{t['storm']}_proto_{t['name']}", 'out'); sp = os.path.join(rc, t['name'], 'segpd.json')
+        need = [os.path.join(out, f) for f in ('meta.json', 'frames_cm.npz', 'rainstats.npz', 'watermask.npy')] + [sp]
+        if not all(os.path.exists(f) for f in need): storms.append(dict(storm=t['storm'], skip='no kept run or no re-post')); continue
+        g = json.load(open(sp)); closed = {int(s_) for s_, d_ in zip(g['segment'], g['depth']) if d_ >= 0.30}
+        meta = json.load(open(os.path.join(out, 'meta.json'))); F = np.load(os.path.join(out, 'frames_cm.npz')); DC = F['depth_cm']; hrs = np.asarray(F['hours'], float)
+        RS = np.load(os.path.join(out, 'rainstats.npz')); WM = np.load(os.path.join(out, 'watermask.npy')).astype(bool); hm = np.asarray(RS['hourly_mean'], float)
+        k_ = np.nonzero(np.cumsum(np.nan_to_num(hm)) >= 1.0)[0]; h_on = max(0.5, float(k_[0])) if len(k_) else float('inf')
+        j = np.nonzero(hrs >= h_on - 1e-6)[0]; k0 = int(j[0]) if len(j) else len(hrs) - 1
+        cum = np.cumsum(hm); tot_all = cum[-1] if len(cum) and cum[-1] > 0 else 1.0
+        p90 = float(np.percentile(RS['total'], 90)); pk = float(RS['hourly_max'].max()) if 'hourly_max' in RS else None
+        ordinary = p90 <= 35.0 and (pk is None or pk <= 10.0)
+        n_ = 0
+        if closed:
+            Pt = IM.road_points(S, meta); r = Pt['r'].astype(int); c = Pt['c'].astype(int); ny, nx = WM.shape
+            ok = (r >= 0) & (r < ny) & (c >= 0) & (c < nx); ok[ok] &= ~WM[r[ok], c[ok]]; sg = Pt['seg'].astype(int)
+            for s_ in closed:
+                m = ok & (sg == s_)
+                if not m.any(): continue
+                rr, cc = r[m], c[m]; base = DC[k0][rr, cc].astype(np.float32); kk = None
+                for k in range(k0, len(DC)):
+                    if (DC[k][rr, cc].astype(np.float32) - base).max() >= 30: kk = k; break
+                if kk is None: continue
+                at = (DC[kk][rr, cc].astype(np.float32) - base) >= 30; tot = float(RS['total'][rr, cc][at].max()); t30 = float(hrs[kk])
+                f = float(cum[min(len(cum) - 1, max(0, int(np.ceil(t30)) - 1))] / tot_all) if t30 > 0 else 0.0
+                rows.append(dict(storm=t['storm'], seg=s_, road=road[s_], town=town[s_], ordinary=ordinary, t30_h=round(t30, 2), onset_h=round(float(hrs[k0]), 2),
+                                 total_mm=round(tot, 1), est_mm=round(tot * f, 1), sure=tot < 15.0, est=tot * f < 15.0)); n_ += 1
+        storms.append(dict(storm=t['storm'], closed=len(closed), crossed_after_onset=n_, box_p90_mm=round(p90, 1), peak_hour_max_mm=None if pk is None else round(pk, 1), ordinary=ordinary))
+    def pool(rs):
+        n = len(rs); a = sum(x['sure'] for x in rs); b = sum(x['est'] for x in rs)
+        return dict(closed=n, sure=a, est=b, sure_pct=round(100 * a / n, 1) if n else None, est_pct=round(100 * b / n, 1) if n else None, decision=decide(n, a, b))
+    wor = [x for x in rows if (x['town'] or '').upper() == 'WORCESTER']
+    res = dict(rule='SMALL_RAIN1 rerun on the deployed depth, crossings after the onset only (proto/small_rain1.py turing2)', all=pool(rows),
+               ordinary_storms=pool([x for x in rows if x['ordinary']]), worcester=pool(wor), outside_worcester=pool([x for x in rows if x not in wor]),
+               storms=storms, roads=sorted(rows, key=lambda x: x['est_mm']))
+    json.dump(res, open(os.path.join(R, 'small_rain1.json'), 'w'), indent=1)
+    L = ['# SMALL_RAIN1 rerun: deployed depth, crossings after the rain onset (open storms)', '', f"All: {res['all']}", f"Ordinary storms: {res['ordinary_storms']}",
+         f"Worcester: {res['worcester']}", f"Outside Worcester: {res['outside_worcester']}", '', '| road | town | storm | crossing h | onset h | local total mm | estimate mm |', '|---|---|---|---|---|---|---|']
+    L += [f"| {x['road']} | {x['town']} | {x['storm']} | {x['t30_h']} | {x['onset_h']} | {x['total_mm']} | {x['est_mm']} |" for x in res['roads'][:40]]
+    open(os.path.join(R, 'small_rain1.md'), 'w').write('\n'.join(L) + '\n'); print('\n'.join(L[:7]))
+
+
 def selftest():
     H = np.zeros((4, 4), np.float32); H[1, 1] = 0.5; H[2, 2] = 0.2; H[3, 3] = 0.9
     T = np.full((4, 4), np.nan, np.float32); T[1, 1] = 3.0; T[3, 3] = 10.0
@@ -110,4 +163,5 @@ def selftest():
 
 if __name__ == '__main__':
     a = sys.argv[1:] or ['selftest']
-    turing(a[1] if len(a) > 1 else 'small_rain1') if a[0] == 'turing' else selftest()
+    if a[0] == 'turing': (turing2 if (a[1] if len(a) > 1 else '') == 'small_rain2' else turing)(a[1] if len(a) > 1 else 'small_rain1')
+    else: selftest()

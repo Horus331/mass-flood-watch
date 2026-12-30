@@ -898,3 +898,18 @@ Operations note 68 (30 Dec 03:54Z; forecast gate files and radar rain only, no f
   box in both Sept 2023 cycles, so the arm loses nothing there; (e) nothing tuned. Boxes moved in 10 cycles, gains 0.2 to 8.0 mm of box mean.
   The live replay matches the archived issue boxes in 24 of 56 cycles; the others predate EAST_BOX1 (27 Dec, boxes may reach x 224 km) and
   the 77-town list (29 Dec), which the replay uses. The option stays in forecast.evaluate, off; nothing live changed.
+
+Operations note 69 (30 Dec 04:56Z; open storms only, no flood report of 24 or 28 Dec and no held-out storm read): PRERAIN_PEAK1 result.
+- Re-post landed (docs/proto/events_open/rcpeak_v1, the same 62 storms; the 11 FAILED are runs that were never kept). proto/prerain_peak1.py
+  eval, rerun here with the label files: (a) ordinary-storm closures 10 -> 0, PASS; (b) no road rises over 1 cm (5,543 fall), PASS;
+  (c) official 3 % rate 11/40 = 27.5 % -> 9/40 = 22.5 %, a fall of exactly 5.0 points. The mark was 'less than 5 points', so (c) is NOT MET.
+  Beside: red-line 2/40 both; flags 130 -> 102 of 291,105; crowd 3 % 16.6 -> 15.4 of 195.
+- Decision as written: PROTO_RC_PEAK stays off as the scoring default; the mark is not moved.
+- Correction to Op note 67: the two lost official hits are not Route 9 Framingham (both red-line hits stay). They are EV20261130-003 and
+  EV20261130-004 (Nov 30 storm), whose road depth goes from 6.2 and 2.9 cm to 0: both rested on water that was there before the rain.
+  So some 3 % hits on open storms rest on pre-rain water; the 23 held-out storms were not checked. Using the switch would need a new
+  pre-registered decision, not a re-reading of this one.
+- CUT_DEPTH1 (descriptive, now printed beside every open-storm 3 % rate by proto/events_open_report.py): depth at the 3 % cut, median
+  2.1 cm over 62 storms (1.0 with the switch), under 5 cm in 58; 33 % of the 3 % list at 5 cm or more (20 %); official 3 % hits with 5 cm or
+  more on their own road 4 of 11 (3 of 9); official sites with under 1 cm on their own road 27 of 40 (29). In small storms the 3 % list is
+  mostly a ranking of a thin film, and most misses are roads with no water, not roads ranked too low.
