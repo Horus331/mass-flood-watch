@@ -1,0 +1,23 @@
+name: Data collection (branch only, one step per push)
+# Runs the command in proto/datacol/RUN.txt when that file changes on the data-collection branch, and commits the small results there. Never on main.
+on:
+  push:
+    branches: [claude/project-thread-vz69px]
+    paths: [proto/datacol/RUN.txt]
+permissions:
+  contents: write
+jobs:
+  run:
+    if: github.ref == 'refs/heads/claude/project-thread-vz69px'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "proto/datacol\ndocs/proto/datacol\ndocs/proto/events\n", sparse-checkout-cone-mode: false}
+      - run: pip install -q requests pyproj shapely pandas pyarrow pypdf openpyxl
+      - run: |
+          mkdir -p docs/proto/datacol/_logs; set +e
+          n=0; while IFS= read -r c; do [ -z "$c" ] && continue; n=$((n+1)); ( echo "\$ $c"; timeout 3000 bash -c "$c" 2>&1; echo "exit $?" ) > docs/proto/datacol/_logs/step$n.log & done < proto/datacol/RUN.txt; wait
+          git config user.name 'github-actions'; git config user.email 'actions@github.com'
+          git add docs/proto/datacol; git commit -qm "data collection: results" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
