@@ -1,0 +1,59 @@
+$ bash proto/datacol/test_logger2.sh
++ D=docs/proto/datacol/logger_test
++ rm -rf docs/proto/datacol/logger_test/now docs/proto/datacol/logger_test/mar2010
++ mkdir -p docs/proto/datacol/logger_test
++ FLOOD_OUT=docs/proto/datacol/logger_test/mar2010
++ FLOOD_NOW=2010-03-16T16:00+00:00
++ python proto/flood_sources_log.py
++ wait
++ FLOOD_OUT=docs/proto/datacol/logger_test/now
++ python proto/flood_sources_log.py
+nws ok rows 0 new 0
+riverroad ok rows 8 new 8
+mbta ok rows 0 new 0
+cocorahs ok rows 6 new 6
+new 14
++ FLOOD_OUT=docs/proto/datacol/logger_test/now
++ python proto/flood_sources_log.py
+nws ok rows 0 new 0
+riverroad ok rows 8 new 0
+mbta ok rows 0 new 0
+new 0
+nws ok rows 0 new 0
+riverroad ok rows 14 new 14
+mbta ok rows 0 new 0
+cocorahs ok rows 2 new 2
+new 16
++ FLOOD_OUT=docs/proto/datacol/logger_test/mar2010
++ FLOOD_NOW=2010-03-20T16:00+00:00
++ python proto/flood_sources_log.py
+nws ok rows 0 new 0
+riverroad ok rows 14 new 0
+mbta ok rows 0 new 0
+cocorahs ok rows 0 new 0
+new 0
++ cut -c1-330
++ grep riverroad docs/proto/datacol/logger_test/aug2021/2021-08.jsonl docs/proto/datacol/logger_test/mar2010/2010-03.jsonl docs/proto/datacol/logger_test/now/2026-12.jsonl docs/proto/datacol/logger_test/sep2023/2023-09.jsonl
+docs/proto/datacol/logger_test/mar2010/2010-03.jsonl:{"logged": "2010-03-16T16:00Z", "source": "riverroad", "t": "2010-03-15T22:45Z", "last": "2010-03-16T08:00Z", "town": "PEPPERELL", "road": "Route 119", "place": "road name", "at": "near Route 111", "text": "USGS 01096500 at or above 12 ft; NWS says this road floods from there"
+docs/proto/datacol/logger_test/mar2010/2010-03.jsonl:{"logged": "2010-03-16T16:00Z", "source": "riverroad", "t": "2010-03-15T13:30Z", "last": "2010-03-16T15:00Z", "town": "MEDFIELD", "road": "Route 109", "place": "road name", "at": "Medfield and Millis town line", "text": "USGS 01103500 at or above 6 ft; NWS says this road flood
+docs/proto/datacol/logger_test/mar2010/2010-03.jsonl:{"logged": "2010-03-16T16:00Z", "source": "riverroad", "t": "2010-03-16T03:00Z", "last": "2010-03-16T15:00Z", "town": "MEDWAY", "road": "Shaw Street", "place": "road name", "at": "", "text": "USGS 01103500 at or above 7 ft; NWS says this road floods from there", "peak_ft": 7.2
+docs/proto/datacol/logger_test/mar2010/2010-03.jsonl:{"logged": "2010-03-16T16:00Z", "source": "riverroad", "t": "2010-03-16T03:00Z", "last": "2010-03-16T15:00Z", "town": "MEDWAY", "road": "Charles River Road", "place": "road name", "at": "", "text": "USGS 01103500 at or above 7 ft; NWS says this road floods from there", "peak_f
+docs/proto/datacol/logger_test/mar2010/2010-03.jsonl:{"logged": "2010-03-16T16:00Z", "source": "riverroad", "t": "2010-03-16T03:00Z", "last": "2010-03-16T15:00Z", "town": "MEDFIELD", "road": "Causeway Street", "place": "road name", "at": "", "text": "USGS 01103500 at or above 7 ft; NWS says this road floods from there", "peak_ft
+docs/proto/datacol/logger_test/mar2010/2010-03.jsonl:{"logged": "2010-03-16T16:00Z", "source": "riverroad", "t": "2010-02-26T00:30Z", "last": "2010-02-28T12:15Z", "town": "WAYLAND", "road": "Shore Drive", "place": "road name", "at": "near Stonebridge Road", "text": "USGS 01098530 at or above 10 ft; NWS says this road floods from
+docs/proto/datacol/logger_test/mar2010/2010-03.jsonl:{"logged": "2010-03-16T16:00Z", "source": "riverroad", "t": "2010-03-14T10:45Z", "last": "2010-03-16T15:00Z", "town": "WAYLAND", "road": "Shore Drive", "place": "road name", "at": "near Stonebridge Road", "text": "USGS 01098530 at or above 10 ft; NWS says this road floods from
+docs/proto/datacol/logger_test/mar2010/2010-03.jsonl:{"logged": "2010-03-16T16:00Z", "source": "riverroad", "t": "2010-02-26T00:30Z", "last": "2010-02-28T12:15Z", "town": "WAYLAND", "road": "Pelham Island Road", "place": "road name", "at": "near Heards Pond", "text": "USGS 01098530 at or above 10 ft; NWS says this road floods fr
+docs/proto/datacol/logger_test/mar2010/2010-03.jsonl:{"logged": "2010-03-16T16:00Z", "source": "riverroad", "t": "2010-03-14T10:45Z", "last": "2010-03-16T15:00Z", "town": "WAYLAND", "road": "Pelham Island Road", "place": "road name", "at": "near Heards Pond", "text": "USGS 01098530 at or above 10 ft; NWS says this road floods fr
+docs/proto/datacol/logger_test/mar2010/2010-03.jsonl:{"logged": "2010-03-16T16:00Z", "source": "riverroad", "t": "2010-02-26T04:15Z", "last": "2010-02-26T05:45Z", "town": "WAYLAND", "road": "River Road", "place": "road name", "at": "", "text": "USGS 01098530 at or above 11 ft; NWS says this road floods from there", "peak_ft": 11
+docs/proto/datacol/logger_test/mar2010/2010-03.jsonl:{"logged": "2010-03-16T16:00Z", "source": "riverroad", "t": "2010-03-14T14:30Z", "last": "2010-03-16T15:00Z", "town": "WAYLAND", "road": "River Road", "place": "road name", "at": "", "text": "USGS 01098530 at or above 11 ft; NWS says this road floods from there", "peak_ft": 12
+docs/proto/datacol/logger_test/mar2010/2010-03.jsonl:{"logged": "2010-03-16T16:00Z", "source": "riverroad", "t": "2010-02-26T04:15Z", "last": "2010-02-26T05:45Z", "town": "WAYLAND", "road": "Route 20", "place": "road name", "at": "at Route 27", "text": "USGS 01098530 at or above 11 ft; NWS says this road floods from there", "pea
+docs/proto/datacol/logger_test/mar2010/2010-03.jsonl:{"logged": "2010-03-16T16:00Z", "source": "riverroad", "t": "2010-03-14T14:30Z", "last": "2010-03-16T15:00Z", "town": "WAYLAND", "road": "Route 20", "place": "road name", "at": "at Route 27", "text": "USGS 01098530 at or above 11 ft; NWS says this road floods from there", "pea
+docs/proto/datacol/logger_test/mar2010/2010-03.jsonl:{"logged": "2010-03-16T16:00Z", "source": "riverroad", "t": "2010-03-15T16:45Z", "last": "2010-03-16T15:00Z", "town": "WAYLAND", "road": "Old Sudbury Road", "place": "road name", "at": "Route 27", "text": "USGS 01098530 at or above 12.5 ft; NWS says this road floods from there
+docs/proto/datacol/logger_test/now/2026-12.jsonl:{"logged": "2026-12-31T11:51Z", "source": "riverroad", "t": "2026-12-29T01:00Z", "last": "2026-12-31T10:45Z", "town": "MEDFIELD", "road": "Route 109", "place": "road name", "at": "Medfield and Millis town line", "text": "USGS 01103500 at or above 6 ft; NWS says this road floods fr
+docs/proto/datacol/logger_test/now/2026-12.jsonl:{"logged": "2026-12-31T11:51Z", "source": "riverroad", "t": "2026-12-31T05:45Z", "last": "2026-12-31T10:45Z", "town": "MEDWAY", "road": "Shaw Street", "place": "road name", "at": "", "text": "USGS 01103500 at or above 7 ft; NWS says this road floods from there", "peak_ft": 7.07, "
+docs/proto/datacol/logger_test/now/2026-12.jsonl:{"logged": "2026-12-31T11:51Z", "source": "riverroad", "t": "2026-12-31T05:45Z", "last": "2026-12-31T10:45Z", "town": "MEDWAY", "road": "Charles River Road", "place": "road name", "at": "", "text": "USGS 01103500 at or above 7 ft; NWS says this road floods from there", "peak_ft": 
+docs/proto/datacol/logger_test/now/2026-12.jsonl:{"logged": "2026-12-31T11:51Z", "source": "riverroad", "t": "2026-12-31T05:45Z", "last": "2026-12-31T10:45Z", "town": "MEDFIELD", "road": "Causeway Street", "place": "road name", "at": "", "text": "USGS 01103500 at or above 7 ft; NWS says this road floods from there", "peak_ft": 7
+docs/proto/datacol/logger_test/now/2026-12.jsonl:{"logged": "2026-12-31T11:51Z", "source": "riverroad", "t": "2026-12-28T20:15Z", "last": "2026-12-31T10:15Z", "town": "WAYLAND", "road": "Shore Drive", "place": "road name", "at": "near Stonebridge Road", "text": "USGS 01098530 at or above 10 ft; NWS says this road floods from the
+docs/proto/datacol/logger_test/now/2026-12.jsonl:{"logged": "2026-12-31T11:51Z", "source": "riverroad", "t": "2026-12-28T20:15Z", "last": "2026-12-31T10:15Z", "town": "WAYLAND", "road": "Pelham Island Road", "place": "road name", "at": "near Heards Pond", "text": "USGS 01098530 at or above 10 ft; NWS says this road floods from t
+docs/proto/datacol/logger_test/now/2026-12.jsonl:{"logged": "2026-12-31T11:51Z", "source": "riverroad", "t": "2026-12-28T23:15Z", "last": "2026-12-31T10:15Z", "town": "WAYLAND", "road": "River Road", "place": "road name", "at": "", "text": "USGS 01098530 at or above 11 ft; NWS says this road floods from there", "peak_ft": 12.48,
+docs/proto/datacol/logger_test/now/2026-12.jsonl:{"logged": "2026-12-31T11:51Z", "source": "riverroad", "t": "2026-12-28T23:15Z", "last": "2026-12-31T10:15Z", "town": "WAYLAND", "road": "Route 20", "place": "road name", "at": "at Route 27", "text": "USGS 01098530 at or above 11 ft; NWS says this road floods from there", "peak_ft
+exit 0
