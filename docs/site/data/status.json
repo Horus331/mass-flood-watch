@@ -1,12 +1,12 @@
 {
- "made": "2026-12-31T05:24Z",
+ "made": "2026-12-31T05:43Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-31T05:24Z",
+ "last_condition": "2026-12-31T05:43Z",
  "reasons": [
   "Flood Warning until 2026-12-31T18:00Z (Franklin, Holliston, Medfield, Medway, ...)",
   "Flood Warning until 2026-12-31T18:00Z (Franklin, Holliston, Medfield, Medway, ...)",
@@ -19,7 +19,7 @@
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-31T05:24Z",
+   "last": "2026-12-31T05:43Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -47,8 +47,8 @@
       "Framingham",
       "Sudbury",
       "Wayland",
-      "Acton",
-      "Berlin"
+      "Ayer",
+      "Dunstable"
      ]
     },
     {
@@ -150,15 +150,15 @@
    "ahead": []
   },
   "radar": {
-   "last": "2026-12-31T05:22Z",
-   "next": "2026-12-31T05:24Z",
+   "last": "2026-12-31T05:40Z",
+   "next": "2026-12-31T05:42Z",
    "product": "MRMS RadarOnly QPE 1 h",
    "max_1h_mm": 0.0
   },
   "hrrr": {
-   "last": "2026-12-31T03:00Z",
-   "next": "2026-12-31T04:50Z",
-   "cycle": "2026-12-31 03Z",
+   "last": "2026-12-31T04:00Z",
+   "next": "2026-12-31T05:50Z",
+   "cycle": "2026-12-31 04Z",
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
@@ -174,8 +174,8 @@
    ]
   },
   "live_feeds": {
-   "last": "2026-12-31T04:37Z",
-   "next": "2026-12-31T05:37Z",
+   "last": "2026-12-31T05:33Z",
+   "next": "2026-12-31T06:33Z",
    "feeds": {
     "rain": "ok",
     "nowcast": "ok",
@@ -187,8 +187,8 @@
    }
   },
   "usgs_gauges": {
-   "last": "2026-12-31T04:38Z",
-   "next": "2026-12-31T05:38Z",
+   "last": "2026-12-31T05:33Z",
+   "next": "2026-12-31T06:33Z",
    "gauges": 36,
    "note": "USGS updates every ~15 min; this site reads them hourly (live feeds)"
   }
