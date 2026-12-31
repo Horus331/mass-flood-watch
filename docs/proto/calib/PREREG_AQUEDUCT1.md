@@ -26,3 +26,15 @@ d. The 15 practice storms, v2 with today's settings: 3 % rate, red-line rate and
    the 3 % rate is noise; no gain claimed.
 e. Live only after a, b and d pass, with a CHANGELOG entry. Also check crossings whose upstream area was read from the area grid beside a
    dropped line (culvert sizing) and finegrid_nest entries.
+
+## Step a result (channels.yml run 52897483678, 31 Dec 03:58Z; uploaded to data/channels30_v2, data/channels30 untouched)
+- 41 ftype 428 lines dropped statewide, 145.0 km. In and near District 3 they include the named Cosgrove Aqueduct (318 km2) and
+  unnamed 428 lines at 318, 377 and 507 km2 (fcode 42803), the Quabbin Aqueduct (area 0), and a 1,347 km2 piece (1.4 km). This
+  confirms the autopilot's reading that aqueduct lines carry large drainage areas (its 20-feature count was for its own box).
+- Marks: area unchanged at every cell off the dropped lines (0 changed): holds. Every changed cell on a dropped line: does NOT hold as
+  written, 5,968 changed cells of which 53 lie off the rasterised lines; the likely reason is the bankfull water buffer the build draws
+  around lines wider than a cell (the 1,347 and 507 km2 pieces), not checked cell by cell.
+- Also seen: the rule drops a few short 428 pieces that carry river names outside District 3 (Housatonic River 0.13 km, Little River
+  0.25 km, Middle Branch Westfield River 0.07 km; probably pipes or siphons at dams). Inside District 3 runs they change nothing, but
+  before any live use the rule must keep named river pieces so no river is cut.
+- Step b queued (aqueduct1_b: START_POOL1 arm 1 set-up, start water on, LF_CHANNELS=channels30_v2).
