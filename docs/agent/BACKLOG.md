@@ -351,6 +351,8 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
 
 - **ISSUE_WINDOW1 public-box replay (done 30 Dec 23:58Z, forecast.yml run 52806812063, publish off, prefix issuewin_pub):** 16 Dec 06Z replayed with today's public settings (4 boxes x 8 members, all finished): 0 likely, 2 possible, both in box b1; the single-run status line had 2 at P >= 0.5. The old public case had the Framingham start-up roads as likely, so with today's settings that case no longer shows: the 21 Dec start-water change mended it without ISSUE_WINDOW1 (read with 28 Dec Op note 78: the change also empties big rivers). Which 2 roads are 'possible' is not in the job log, and the member files can't be downloaded from this session; check them on the next read that can open the artifacts. Switch stays off; switching it on is Mo's decision.
 
+- **AQUEDUCT1 (31 Dec 04Z, first in Calibration; found by the autopilot, partly checked):** the channel grid burns buried water-supply aqueducts (NHD ftype 428) in as open rivers; 8 of the 20 false Framingham roads sit beside one at the exact start depth for 377 km2. Plan and marks: docs/proto/calib/PREREG_AQUEDUCT1.md (v2 grid without them, zero-rain run, practice storms, live only after a, b, d pass).
+
 ## Watch every run
 - **Nowcast method:** flag any `pysteps_error` in docs/site/data nowcast.json (failing since 14 Dec; fix after the storm is scored).
 - **Archive health:** read docs/proto/live/archive_health.json. Flag it in the hand-off when `yesterday_complete` is false, when

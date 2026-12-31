@@ -1,0 +1,28 @@
+# AQUEDUCT1: buried water-supply aqueducts burnt in as open rivers (shadow first)
+
+Written 31 Dec 2026 04:05Z, before any v2 grid is built or run. Held-out 26.8 % (33/123) is not touched until a to d pass.
+
+## Finding (the autopilot's, partly checked here)
+- Checked in the code: sim/channels_grid.py rasterises every NHDPlus HR flowline into chan / area / width / depth / water; ftype is used
+  only for 558 (lake paths). ftype 428 (pipeline) is never dropped.
+- Checked in our own readout (docs/proto/turing/river_base1_step0c): 8 of the 20 Framingham roads (300, 302, 15393, 28034, 33711, 45459,
+  45501, 46356) have class (c) start water within 100 m at exactly 0.318 m, the code's start depth 0.3 x 0.30 x A^0.213 at A = 377 km2.
+- Not checked from here (the USGS service and the flowline file can't be reached from this session): that 20 ftype 428 features lie in
+  the District box, 8 of them over 50 km2 (318, 377, 507 km2), about 84 km, along the Cosgrove / Wachusett / Hultman / Weston aqueduct
+  routes. The v2 build below prints them, so it checks this.
+- Not explained: Ash Street 25330 / 25331 (Clinton) are about 1.7 km from the Cosgrove line (autopilot's measure).
+
+## Steps and marks (fixed now)
+a. New grid channels30_v2 beside the old one (nothing deleted): drop ftype 428 lines with area over 50 km2 or area 0; keep the small 428
+   pieces (0.1 to 5.6 km2), which may be piped brooks. The build prints each dropped feature (name, fcode, area, length). Marks: every
+   changed cell lies on a dropped line; area at cells not on a dropped line is unchanged (count any that change, e.g. where a dropped line
+   crosses a river, and list them).
+b. Zero-rain run, Framingham box, START_POOL1 arm 1 set-up (start water ON, LF_BASEFLOW_WATER=1) with v2. Pass: 5 or fewer of the 20
+   roads close. 10 or more: the aqueduct is not the source. 6 to 9: partial, report.
+c. If b passes, RIVER_BASE1 Amendment 2's (d)-only arm is not needed (its marks stay as written if it was queued); RIVER_BASE1 step 2
+   starts from full rivers with v2; b is also run on the Clinton box.
+d. The 15 practice storms, v2 with today's settings: 3 % rate, red-line rate and share flagged beside bw0_v1. Mark: share of roads within
+   60 m of the dropped lines inside each run's top 3 % at or below 9 % (the autopilot counts 18 % in bw0_v1, 2 storms). Under 5 points on
+   the 3 % rate is noise; no gain claimed.
+e. Live only after a, b and d pass, with a CHANGELOG entry. Also check crossings whose upstream area was read from the area grid beside a
+   dropped line (culvert sizing) and finegrid_nest entries.

@@ -1,5 +1,9 @@
 name: Channel and water grids 30 m to Hugging Face (run by hand)
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      drop428: {description: 'AQUEDUCT1: leave out ftype 428 aqueducts (area > 50 km2 or 0)', type: boolean, default: false}
+      out: {description: 'HF folder under data/ (channels30 = the live grid)', default: 'channels30'}
 jobs:
   channels:
     runs-on: ubuntu-latest
@@ -12,4 +16,9 @@ jobs:
       - run: pip install -q requests numpy shapely rasterio pyproj huggingface_hub
       - env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-        run: python sim/channels_grid.py
+          CHAN_DROP428: ${{ inputs.drop428 && '1' || '0' }}
+          CHAN_OUT: ${{ inputs.out }}
+        run: |
+          [[ "$CHAN_OUT" =~ ^channels30(_v[0-9]+)?$ ]] || { echo "bad out"; exit 2; }
+          [ "$CHAN_DROP428" = 1 ] && [ "$CHAN_OUT" = channels30 ] && { echo "AQUEDUCT1: a test grid never overwrites the live channels30"; exit 2; }
+          python sim/channels_grid.py

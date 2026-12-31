@@ -34,10 +34,16 @@ def bankfull_w(A):
     return 2.70 * A ** 0.352 * ((A / 500.0) ** 0.15 if A > 500 else 1.0)
 chan_shapes, water_shapes, area_shapes = [], [], []
 nlake = 0
+# AQUEDUCT1 (opt-in, docs/proto/calib/PREREG_AQUEDUCT1.md): CHAN_DROP428=1 leaves out ftype 428 (pipeline) lines with area over 50 km2 or
+# area 0 (buried water-supply aqueducts), keeps small 428 pieces; CHAN_OUT names the output folder (default channels30, unchanged)
+DROP428 = os.environ.get('CHAN_DROP428', '0') == '1'; OUTN = os.environ.get('CHAN_OUT', 'channels30'); dropped = []
 for f in feats:
     try: g = shp_transform(to_m, shape(f['geometry']))
     except Exception: continue
     pr = f['properties']; A = float(pr.get(ka) or 0) if ka else 0.0; ft = int(pr.get(kf) or 0) if kf else 0
+    if DROP428 and ft == 428 and (A > 50 or A <= 0):
+        dropped.append((g, dict(name=pr.get(keys.get('gnis_name', 'gnis_name')), fcode=pr.get(keys.get('fcode', 'fcode')), area_km2=round(A, 1), length_km=round(g.length / 1000, 2))))
+        continue
     chan_shapes.append((g, 1)); area_shapes.append((g, A))
     W = bankfull_w(A)
     if ft == 558: nlake += 1
@@ -51,12 +57,25 @@ A_ = np.maximum(area, 0.01); width = np.where(chan, 2.70 * A_ ** 0.352 * np.wher
 depth = np.where(chan, 0.30 * np.maximum(area, 0.01) ** 0.213, 0).astype(np.float16)
 log(f'channel cells {chan.sum():,} ({chan.mean() * 100:.2f}%), water cells {water.sum():,} ({water.mean() * 100:.2f}%), max area {area.max():.0f} km2')
 os.makedirs('out', exist_ok=True)
+extra = {}
+if DROP428:
+    for g_, d_ in dropped: log('AQUEDUCT1 dropped', json.dumps(d_))
+    log('AQUEDUCT1:', len(dropped), 'lines dropped,', round(sum(d_['length_km'] for _, d_ in dropped), 1), 'km')
+    try:        # marks a: every changed cell on a dropped line; area unchanged off the dropped lines
+        on = features.rasterize([(g_, 1) for g_, _ in dropped], out_shape=(ny, nx), transform=tr, default_value=1, all_touched=True, dtype='uint8').astype(bool) if dropped else np.zeros((ny, nx), bool)
+        V1 = np.load(hf_hub_download(REPO, 'data/channels30/channels30.npz', repo_type='dataset'))
+        ch = (V1['chan'] != chan) | (V1['water'] != water) | (V1['area'] != area)
+        off = ch & ~on; arear = (V1['area'] != area) & ~on
+        extra = dict(aqueduct1=dict(dropped=[d_ for _, d_ in dropped], changed_cells=int(ch.sum()), changed_off_dropped_lines=int(off.sum()),
+                                    area_changed_off_dropped_lines=int(arear.sum()), dropped_line_cells=int(on.sum())))
+        log('AQUEDUCT1 marks:', json.dumps({k: v for k, v in extra['aqueduct1'].items() if k != 'dropped'}))
+    except Exception as e: log('AQUEDUCT1 compare failed:', repr(e)[:200])
 np.savez_compressed('out/channels30.npz', chan=chan, water=water, area=area, width=width, depth=depth)
-json.dump(dict(box=BOX, res_m=RES, crs='EPSG:26986', shape=[ny, nx], flowlines=len(feats), lake_paths=nlake, chan_cells=int(chan.sum()), water_cells=int(water.sum()),
+json.dump(dict(**extra, box=BOX, res_m=RES, crs='EPSG:26986', shape=[ny, nx], flowlines=len(feats), lake_paths=nlake, chan_cells=int(chan.sum()), water_cells=int(water.sum()),
                source='NHDPlus HR flowlines via USGS hydro service; bankfull geometry Bieger et al. 2015', made=time.strftime('%Y-%m-%d')), open('out/channels30_meta.json', 'w'), indent=1)
 if os.environ.get('HF_TOKEN'):
     from huggingface_hub import HfApi
     api = HfApi(token=os.environ['HF_TOKEN'])
     for f in ('channels30.npz', 'channels30_meta.json'):
-        api.upload_file(path_or_fileobj=f'out/{f}', path_in_repo=f'data/channels30/{f}', repo_id=REPO, repo_type='dataset')
-    log('uploaded data/channels30/')
+        api.upload_file(path_or_fileobj=f'out/{f}', path_in_repo=f'data/{OUTN}/{f}', repo_id=REPO, repo_type='dataset')
+    log(f'uploaded data/{OUTN}/')
