@@ -39,3 +39,7 @@ First reading, 31 Dec 12:25Z, ordinary rain on the Worcester basin, roads with 3
 
 ## The gauges once more (written 31 Dec 12:34Z, before the runs start)
 experiments/next.yaml, the same 44 runs at the same twelve gauges as the version that passed (77 %, 73 %, 0.98). The same three marks: highest flow within half to twice in 70 %, hour near enough in 70 %, middle of model / river 0.75 to 1.33. Nothing is read before all are in. Not met: the version stays out of the page and of any list. Met: the District is computed with it.
+
+Second reading, 31 Dec 13:15Z, Worcester basin. Roads with 30 cm or more away from rivers, without the mends and with them / within 300 m of the main tunnels: 11 April 2024 136 and 48 / 108 and 24; ordinary rain 101 and 33 / 79 and 17; August 2021 255 and 141 / 193 and 95.
+1. Ordinary storms, both together: 81 of 237, 34.2 %. Mark a third: NOT met, by two roads. 2. Near the tunnel 41 of 187, 22 %: met. 3. Emptying: six hours after the ordinary rain 30 % still hold 30 cm (mark one in five): NOT met; seven hours after August 2021 21 %. 4. August 2021 keeps 55 %: met. 5. The river: April 27.6 and 34.1 m3/s (+24 %), 2 hours earlier: met; ordinary rain 10.8 and 21.8, August 2021 37.4 and 65.0: NOT met. The water that stood in the streets now reaches the river. Which of the two rivers is right only a gauge can say.
+So by its marks the package is NOT passed as it stands, though it takes away two of three false closures. The gauge runs decide whether the higher river is the true one.
