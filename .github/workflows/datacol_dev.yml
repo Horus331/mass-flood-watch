@@ -1,5 +1,5 @@
-name: Data collection (branch only, one step per push)
-# Runs the command in proto/datacol/RUN.txt when that file changes on the data-collection branch, and commits the small results there. Never on main.
+name: Data collection (branch only, one job per line of RUN.txt)
+# Each line of proto/datacol/RUN.txt is "name command"; every job commits its own small results to the data-collection branch. Never on main.
 on:
   push:
     branches: [claude/project-thread-vz69px]
@@ -7,17 +7,28 @@ on:
 permissions:
   contents: write
 jobs:
-  run:
+  plan:
     if: github.ref == 'refs/heads/claude/project-thread-vz69px'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    outputs: {m: "${{ steps.m.outputs.m }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "proto/datacol\n", sparse-checkout-cone-mode: false}
+      - id: m
+        run: echo "m=$(python3 -c "import json;print(json.dumps([dict(n=l.split(' ',1)[0],c=l.strip().split(' ',1)[1]) for l in open('proto/datacol/RUN.txt') if l.strip()]))")" >> $GITHUB_OUTPUT
+  run:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy: {fail-fast: false, matrix: {s: "${{ fromJson(needs.plan.outputs.m) }}"}}
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: "proto/datacol\ndocs/proto/datacol\ndocs/proto/events\n", sparse-checkout-cone-mode: false}
       - run: pip install -q requests pyproj shapely pandas pyarrow pypdf openpyxl
-      - run: |
+      - env: {N: "${{ matrix.s.n }}", C: "${{ matrix.s.c }}"}
+        run: |
           mkdir -p docs/proto/datacol/_logs; set +e
-          n=0; while IFS= read -r c; do [ -z "$c" ] && continue; n=$((n+1)); ( echo "\$ $c"; timeout 3000 bash -c "$c" 2>&1; echo "exit $?" ) > docs/proto/datacol/_logs/step$n.log & done < proto/datacol/RUN.txt; wait
+          ( echo "\$ $C"; timeout 2400 bash -c "$C" 2>&1; echo "exit $?" ) | tr -d '\000' > docs/proto/datacol/_logs/$N.log
           git config user.name 'github-actions'; git config user.email 'actions@github.com'
-          git add docs/proto/datacol; git commit -qm "data collection: results" || exit 0
-          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+          git add docs/proto/datacol; git commit -qm "data collection: $N" || exit 0
+          for i in 1 2 3 4 5 6; do git pull --rebase -q && git push -q && break; sleep $((RANDOM % 6 + 2)); done

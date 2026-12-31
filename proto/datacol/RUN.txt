@@ -1,7 +1,11 @@
-python -u proto/datacol/c_fema.py
-python -u proto/datacol/c_groundsource.py
-python -u proto/datacol/c_mbta.py
-python -u proto/datacol/c_cocorahs.py
-python -u proto/datacol/c_nwps.py
-python -u proto/datacol/c_nwstext.py
-python -u proto/datacol/c_misc_probe.py
+fema python -u proto/datacol/c_fema.py
+groundsource python -u proto/datacol/c_groundsource.py
+mbta python -u proto/datacol/c_mbta.py
+cocorahs python -u proto/datacol/c_cocorahs.py
+nwps python -u proto/datacol/c_nwps.py
+ffs python -u proto/datacol/c_nwstext.py FFSBOX 2001 2027
+fls1 python -u proto/datacol/c_nwstext.py FLSBOX 2001 2014
+fls2 python -u proto/datacol/c_nwstext.py FLSBOX 2014 2027
+ffw python -u proto/datacol/c_nwstext.py FFWBOX 2001 2027
+flw python -u proto/datacol/c_nwstext.py FLWBOX 2001 2027
+misc python -u proto/datacol/c_misc_probe.py
