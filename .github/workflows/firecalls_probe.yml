@@ -1,0 +1,45 @@
+name: Fire water calls - probe sources and terms
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-jy9qog]
+    paths: ['.github/workflows/firecalls_probe.yml']
+permissions: { contents: read }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: FEMA pages (status, terms, file links)
+        run: |
+          for u in https://www.fema.gov/about/openfema/terms-conditions https://www.fema.gov/about/openfema/data-sets/fema-usfa-nfirs-annual-data https://www.usfa.fema.gov/nfirs/access-data/; do
+            f=p$((++n)).html; echo "== $u"; curl -sL -m 60 -o $f -w '%{http_code} %{size_download}\n' "$u"; done
+          grep -ohiE 'href="[^"]*(\.zip|\.gpkg|nfirs)[^"]*"' p2.html p3.html | sort -u | head -150
+          python3 - <<'P'
+          import re,html
+          t=open('p1.html',errors='ignore').read(); t=re.sub(r'(?s)<(script|style).*?</\1>','',t); t=html.unescape(re.sub(r'<[^>]+>',' ',t)); t=re.sub(r'\s+',' ',t)
+          i=t.find('Terms and Conditions'); print(t[i:i+9000])
+          P
+      - name: Head of each file link
+        run: |
+          grep -ohiE 'href="[^"]*(\.zip|\.gpkg)[^"]*"' p2.html p3.html | sed 's/^href="//I;s/"$//' | sort -u | grep -iE '20(1[4-9]|2[0-9])' > l.txt; wc -l l.txt
+          while read -r u; do case "$u" in /*) u="https://www.fema.gov$u";; esac; u=$(echo "$u" | sed 's/ /%20/g'); echo "$(curl -sIL -m 30 -w '%{http_code}' -o h.txt "$u") $(grep -i '^content-length' h.txt | tail -1 | tr -d '\r') $u"; done < l.txt
+      - name: Worcester item, licence, fields
+        run: |
+          python3 - <<'P'
+          import json,urllib.request,urllib.parse
+          def g(u):
+              try: return json.load(urllib.request.urlopen(u,timeout=60))
+              except Exception as e: return {'err':str(e)}
+          d=g('https://www.arcgis.com/sharing/rest/search?f=json&num=20&q='+urllib.parse.quote('title:"Fire Incidents" Worcester'))
+          for r in d.get('results',[]):
+              print(r['id'],r['title'],r['owner'],r['type'],r.get('url')); print('  LICENCE:',r.get('licenseInfo')); print('  ACCESS:',r.get('accessInformation')); print('  DESC:',(r.get('description') or '')[:1500])
+              if r.get('url') and r['type']=='Feature Service':
+                  for s in ('/0',''):
+                      f=g(r['url'].rstrip('/')+s+'?f=json')
+                      if f.get('fields'): print('  FIELDS',[(x['name'],x['type']) for x in f['fields']]); break
+          for t in ('U.S. Fire Department Responses',):
+              for r in g('https://www.arcgis.com/sharing/rest/search?f=json&num=20&q='+urllib.parse.quote('title:"%s"'%t)).get('results',[]):
+                  print(r['id'],r['title'],r['owner'],r['type'],r.get('url'),'LICENCE:',r.get('licenseInfo'),(r.get('description') or '')[:700])
+          P
+          curl -sL -m 60 -o w.html -w '%{http_code}\n' https://opendata.worcesterma.gov/; grep -oiE '[^"<>]{0,200}(terms of use|disclaimer|license)[^"<>]{0,300}' w.html | head -10
