@@ -21,7 +21,7 @@ jobs:
           if [ "$B" = rivers ]; then python3 -c "
           import glob, numpy as np, os, sys; Q = {}
           for f in sorted(glob.glob('got_*/*/chain_*.npz') + glob.glob('got_*/*/*/chain_*.npz')): z = np.load(f); Q.update({k: z[k] for k in z.files})
-          os.makedirs('flood/results/peek', exist_ok=True); np.savez_compressed(f'flood/results/peek/rivers_{sys.argv[1]}.npz', **Q); print(len(Q))" "$S"; continue; fi      # every basin's flow at its way out
+          os.makedirs('flood/results/peek', exist_ok=True); np.savez_compressed(f'flood/results/peek/rivers_{sys.argv[1]}{sys.argv[2]}.npz', **Q); print(len(Q))" "$S" "${L#site}"; continue; fi      # every basin's flow at its way out
           python3 - "$(find got_* -name "hours_${B}_$S.npz" | tail -1)" $W "flood/results/peek/${B}_${S}_$(echo $W | cut -d" " -f1).npz" <<'P'
           import numpy as np, sys; from pathlib import Path
           z = np.load(sys.argv[1]); a, b, c, d = map(float, sys.argv[2:6]); x, y = z['box'][:2]; r = slice(max(int(b - y) // 20, 0), int(d - y) // 20); q = slice(max(int(a - x) // 20, 0), int(c - x) // 20)

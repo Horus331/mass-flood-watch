@@ -165,6 +165,11 @@ def flowing(tray, warm_h=24, brook_ha=25):
 def none(tray): return dict(inflow=[], closed_edge=np.zeros(tray['grid']['s'].shape[:2], bool))
 
 
+def before(basin, storm):
+    """m3/s that leave this basin before the storm: the land above gives the measured flow per km2, but the land behind Wachusett ends in the lake; the Nashua gets what the dam lets out (prep/release.py; nothing where that is not known)."""
+    b = json.loads((ROOT / 'flood/data/base_flow.json').read_text())[storm]; W = json.loads((ROOT / 'flood/data/release.json').read_text()); below = W['place'] in places.order([basin]); return b * (places.km2(basin) - W['km2'] * below) + W['m3s'].get(storm, 0.) * below
+
+
 @piece('inflow.from_above', needs=['storm', 'place', 'grid', 'box', 'street_m'], gives=['inflow', 'closed_edge'])
 def from_above(tray, folder='work/outflow', open_low_m=0, steady=False):
     """What the river basins just above this one sent down in the same storm. Each comes in at the lowest square along the shared border (run places in the order of places.order).
@@ -175,7 +180,7 @@ def from_above(tray, folder='work/outflow', open_low_m=0, steady=False):
     edge = lambda out: on & binary_dilation(np.pad(out, 1, constant_values=True), np.ones((3, 3)))[1:-1, 1:-1]; shut = edge(~on) & ~edge(~on & ~up)
     if open_low_m and at:
         Z = tray['street_m']; ny, nx = on.shape; k = tray['grid']['k']; Z = Z[:ny * k, :nx * k]; beyond = np.where(on, np.inf, np.where(np.isfinite(Z), Z, np.inf).reshape(ny, k, nx, k).min((1, 3))); y, x = np.indices(on.shape); far = np.min([np.hypot(y - r, x - c) for _, r, c in at], 0) * tray['grid']['dx'] > open_low_m; shut &= ~(far & (minimum_filter(beyond, 3) < low - .05))
-    if steady: b = json.loads((ROOT / 'flood/data/base_flow.json').read_text())[tray['storm']]; got = [(y, x, np.maximum(q, b * places.km2(a))) for (y, x, q), (a, _, _) in zip(got, at)]
+    if steady: got = [(y, x, np.maximum(q, before(a, tray['storm']))) for (y, x, q), (a, _, _) in zip(got, at)]
     return dict(inflow=got, closed_edge=shut)
 
 
