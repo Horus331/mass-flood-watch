@@ -1,0 +1,46 @@
+$ python -u proto/datacol/c_cocorahs.py 2013 2017
+4665 failed []
+('Daily', 2013, '-') 4791
+('Daily', 2013, 'Minor') 44
+('Daily', 2013, 'No') 365
+('Daily', 2013, 'No flooding occurred') 39
+('Daily', 2013, 'Unusual') 2
+('Daily', 2014, '-') 5633
+('Daily', 2014, 'Minor') 19
+('Daily', 2014, 'No') 675
+('Daily', 2014, 'No flooding occurred') 206
+('Daily', 2014, 'Unusual') 1
+('Daily', 2015, '-') 7751
+('Daily', 2015, 'Minor') 42
+('Daily', 2015, 'No') 905
+('Daily', 2015, 'Unusual') 1
+('Daily', 2016, '-') 12459
+('Daily', 2016, 'Minor') 57
+('Daily', 2016, 'No') 2042
+('Daily', 2016, 'No flooding occurred') 191
+('Daily', 2016, 'Severe') 1
+('Daily', 2016, 'Unusual') 3
+('SigWx', 2013, '-') 4
+('SigWx', 2013, 'Minor') 5
+('SigWx', 2013, 'No') 3
+('SigWx', 2014, '-') 1
+('SigWx', 2014, 'Minor') 3
+('SigWx', 2014, 'No') 2
+('SigWx', 2015, '-') 8
+('SigWx', 2015, 'Minor') 2
+('SigWx', 2015, 'No') 6
+('SigWx', 2016, '-') 11
+('SigWx', 2016, 'Minor') 10
+('SigWx', 2016, 'No') 10
+('SigWx', 2016, 'Unusual') 1
+['Daily', '2013-07-02', '08:00 AM', 'MA-WR-22', 'Fitchburg 2.0 NNE', '42.6167144775391', '-71.8010025024414', '1.55', 'Unusual', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Long-lasting torrential rain lead to widespread urban and street flooding from a tornado warned storm here.']
+['Daily', '2014-05-28', '07:00 AM', 'MA-MD-37', 'Framingham 0.8 W', '42.306557', '-71.454025', '1.02', '', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Heavy rain and thunderstorm around 22.00 last night flash flood warning']
+['Daily', '2014-08-13', '06:00 AM', 'MA-WR-8', 'Fitchburg 1.6 SSW', '42.566737', '-71.821695', '0.11', '', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Raining-Heavy at times with possible flooding']
+['Daily', '2015-01-27', '09:00 AM', 'MA-MD-36', 'Townsend 2.6 S', '42.631702', '-71.701508', '0.82', '', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Collection container was overflowing. I should have packed it down half way through the storm']
+['Daily', '2015-06-02', '06:30 AM', 'MA-MD-47', 'West Townsend 0.5 W', '42.676239', '-71.749832', '1.80', '', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Steady rain no ponding or flooding noticed.']
+['Daily', '2016-09-24', '06:30 AM', 'MA-MD-47', 'West Townsend 0.5 W', '42.676239', '-71.749832', '0.79', 'No', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Soaking late afternoon/evening shower. No flooding but my 1 acre swamp which has been dry since June has standing water in the very center.']
+['Daily', '2016-10-22', '09:15 AM', 'MA-WR-18', 'Northborough 0.6 SSE', '42.303674', '-71.646224', '3.28', 'Severe', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', '']
+['Daily', '2016-10-22', '06:30 AM', 'MA-MD-47', 'West Townsend 0.5 W', '42.676239', '-71.749832', '2.77', 'Unusual', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Afternoon and evening rain. Heavy blinding downpours between 6 and 8 pm with lightning and thunder. Heavy road ponding.']
+['Daily', '2016-11-16', '07:00 AM', 'MA-NF-1', 'Norwood 1.3 NW', '42.19738', '-71.2152672', '1.36', '', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Rain from late morning into the evening heaviest during the evening rush hour. Minor street flooding due to clogged storm drains.']
+['Daily', '2016-12-25', '07:00 AM', 'MA-NF-1', 'Norwood 1.3 NW', '42.19738', '-71.2152672', '0.40', '', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Merry Christmas! Rain began late yesterday mirning and ended in mid afternoon. Rapid clearing followed in time for Christmas Eve. Light frost this mirning with icing from leftover standing water.']
+exit 0
