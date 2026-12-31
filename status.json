@@ -85277,7 +85277,7 @@
    "finished": "2026-12-31T12:42:15Z"
   },
   "fcd3_forecast_d3_2026123112": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2888094",
    "kind": "forecast_d3",
    "env": {
@@ -85300,12 +85300,13 @@
    "at": "2026-12-31T14:12:43Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 8,
-    "done": 5,
+    "done": 8,
     "failed": 0,
     "elapsed": "00:57:20"
-   }
+   },
+   "finished": "2026-12-31T16:13:22Z"
   },
   "fcd3_forecast_d3_2026123112_post0": {
    "status": "completed",
@@ -85366,8 +85367,8 @@
    "error": null,
    "slurm": {
     "state": "RUNNING",
-    "tasks": 5,
-    "done": 1,
+    "tasks": 7,
+    "done": 6,
     "failed": 0,
     "elapsed": "00:28:52"
    }
@@ -85400,8 +85401,90 @@
     "elapsed": "00:00:12"
    },
    "finished": "2026-12-31T15:43:07Z"
+  },
+  "bs1_cc_c1": {
+   "status": "submitted",
+   "slurm_id": "2888459",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "175000,898000,195000,918000",
+    "RES": "20",
+    "STORM": "ev20150531",
+    "HOURS": "24",
+    "NAME": "aqueduct1_c1",
+    "LF_RAIN_SCALE": "0",
+    "LF_ALLOW_DRY": "1",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "LF_PHASE": "1",
+    "LF_BASEFLOW_WATER": "1",
+    "PROTO_RES_CONSISTENT": "0",
+    "LF_SAVEINT": "300",
+    "PROTO_FRAME_PNG": "0",
+    "SEGDUMP": "1",
+    "STAGE": "post",
+    "LF_CHANNELS": "channels30_v2",
+    "POST_AS": "bs1_cc_c1",
+    "PROTO_CHAN_CREST": "1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "02:00:00",
+    "mem": "64G"
+   },
+   "after": [],
+   "at": "2026-12-31T16:13:22Z",
+   "error": null
+  },
+  "bs1_cc_b": {
+   "status": "submitted",
+   "slurm_id": "2888460",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "192000,892000,212000,912000",
+    "RES": "20",
+    "STORM": "ev20150531",
+    "HOURS": "24",
+    "NAME": "aqueduct1_b",
+    "LF_RAIN_SCALE": "0",
+    "LF_ALLOW_DRY": "1",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "LF_PHASE": "1",
+    "LF_BASEFLOW_WATER": "1",
+    "PROTO_RES_CONSISTENT": "0",
+    "LF_SAVEINT": "300",
+    "PROTO_FRAME_PNG": "0",
+    "SEGDUMP": "1",
+    "STAGE": "post",
+    "LF_CHANNELS": "channels30_v2",
+    "POST_AS": "bs1_cc_b",
+    "PROTO_CHAN_CREST": "1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "02:00:00",
+    "mem": "64G"
+   },
+   "after": [],
+   "at": "2026-12-31T16:13:23Z",
+   "error": null
   }
  },
- "updated": "2026-12-31T15:43:07Z",
+ "updated": "2026-12-31T16:13:23Z",
  "paused": false
 }
