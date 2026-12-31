@@ -1,11 +1,8 @@
 fema python -u proto/datacol/c_fema.py
-groundsource python -u proto/datacol/c_groundsource.py
-mbta python -u proto/datacol/c_mbta.py
-cocorahs python -u proto/datacol/c_cocorahs.py
-nwps python -u proto/datacol/c_nwps.py
-ffs python -u proto/datacol/c_nwstext.py FFSBOX 2001 2027
-fls1 python -u proto/datacol/c_nwstext.py FLSBOX 2001 2014
-fls2 python -u proto/datacol/c_nwstext.py FLSBOX 2014 2027
-ffw python -u proto/datacol/c_nwstext.py FFWBOX 2001 2027
-flw python -u proto/datacol/c_nwstext.py FLWBOX 2001 2027
-misc python -u proto/datacol/c_misc_probe.py
+coco09 python -u proto/datacol/c_cocorahs.py 2009 2013
+coco13 python -u proto/datacol/c_cocorahs.py 2013 2017
+coco17 python -u proto/datacol/c_cocorahs.py 2017 2020
+coco20 python -u proto/datacol/c_cocorahs.py 2020 2023
+coco23 python -u proto/datacol/c_cocorahs.py 2023 2027
+sewage python -u proto/datacol/c_sewage.py
+gdelt python -u proto/datacol/c_gdelt.py

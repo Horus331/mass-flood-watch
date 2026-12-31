@@ -16,6 +16,7 @@ def pull(ver, ent, flt, sel=None, cap=60000):
         if len(a) < 10000: break
         time.sleep(2)
     return rows
+import sys
 C = ['dateOfLoss', 'nfipCommunityName', 'nfipRatedCommunityNumber', 'countyCode', 'censusGeoid', 'reportedZipCode', 'latitude', 'longitude', 'causeOfDamage', 'waterDepth', 'floodWaterDuration', 'exteriorWaterDepth', 'interiorWaterDepth', 'floodEvent', 'eventDesignationNumber', 'buildingDamageAmount', 'ratedFloodZone', 'floodZoneCurrent', 'floodCharacteristicsIndicator']
 def save(name, rows):
     if not rows: print(name, 'none'); return
@@ -27,3 +28,14 @@ for c in ('25027', '25017', '25021'): R += pull('v3', 'NfipClaims', f"countyCode
 save('nfip_claims_v3_3counties', R)
 import collections; print(collections.Counter(r['dateOfLoss'][:10] for r in R).most_common(25))
 r = requests.get('https://www.fema.gov/api/open/v2/IndividualsAndHouseholdsProgramValidRegistrations', params={'$filter': "damagedStateAbbreviation eq 'MA'", '$top': 1}, headers=UA, timeout=100); print(r.status_code, r.text[:3500])
+# Individual Assistance: counts per block group and disaster only (never a household row)
+if r.ok:
+    S = ['disasterNumber', 'declarationDate', 'incidentTypeCode', 'damagedCity', 'damagedZipCode', 'censusGeoid', 'censusYear', 'fips', 'floodDamage', 'waterLevel', 'floodDamageAmount']
+    k0 = r.json()['IndividualsAndHouseholdsProgramValidRegistrations'][0]; S = [s for s in S if s in k0]; print('fields', list(k0)); A = {}
+    for c in ('25027', '25017', '25021'):
+        for x in pull('v2', 'IndividualsAndHouseholdsProgramValidRegistrations', f"fips eq '{c}'", S, cap=400000):
+            k = tuple(x.get(s) for s in ('disasterNumber', 'declarationDate', 'incidentTypeCode', 'fips', 'damagedCity', 'damagedZipCode', 'censusGeoid', 'censusYear')); a = A.setdefault(k, [0, 0, 0]); a[0] += 1; a[1] += str(x.get('floodDamage')).lower() in ('true', '1'); a[2] += (float(x.get('waterLevel') or 0) > 0)
+    save('ia_by_blockgroup', [dict(zip(('disaster', 'declared', 'type', 'county', 'city', 'zip', 'geoid', 'geoid_year'), k), registrations=v[0], flood_damage=v[1], water_level_gt0=v[2]) for k, v in A.items()])
+    t = {}
+    for k, v in A.items(): u = t.setdefault((k[0], k[1][:10], k[2]), [0, 0, 0]); u[0] += v[0]; u[1] += v[1]; u[2] += v[2]
+    [print(a, b) for a, b in sorted(t.items())]
