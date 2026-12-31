@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-31T16:43:16Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-31T17:13:35Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2354,3 +2354,9 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | aqueduct1_xing20b | site_readout | completed | 2888255 | 1 / 0 | 2026-12-31T15:12:57Z | 2026-12-31T15:43:07Z |  |
 | bs1_cc_c1 | run_storm | completed | 2888459 | 1 / 0 | 2026-12-31T16:13:22Z | 2026-12-31T16:43:16Z |  |
 | bs1_cc_b | run_storm | completed | 2888460 | 1 / 0 | 2026-12-31T16:13:23Z | 2026-12-31T16:43:16Z |  |
+| bs1_open_bw0_v1_cc_repost | repost_plan | submitted | 2888614 |  /  | 2026-12-31T17:13:35Z |  |  |
+| bs1_open_bw0_v1_cc_collect | collect_scores | submitted | 2888615 |  /  | 2026-12-31T17:13:35Z |  |  |
+| bs1_open_aq1_d2_cc_repost | repost_plan | submitted | 2888616 |  /  | 2026-12-31T17:13:35Z |  |  |
+| bs1_open_aq1_d2_cc_collect | collect_scores | submitted | 2888617 |  /  | 2026-12-31T17:13:35Z |  |  |
+| bs1_open_base_v1_cc_repost | repost_plan | submitted | 2888618 |  /  | 2026-12-31T17:13:35Z |  |  |
+| bs1_open_base_v1_cc_collect | collect_scores | submitted | 2888619 |  /  | 2026-12-31T17:13:35Z |  |  |

@@ -85500,8 +85500,107 @@
     "elapsed": "00:00:52"
    },
    "finished": "2026-12-31T16:43:16Z"
+  },
+  "bs1_open_bw0_v1_cc_repost": {
+   "status": "submitted",
+   "slurm_id": "2888614",
+   "kind": "repost_plan",
+   "env": {
+    "PLAN": "proto/turing/plans/open_bw0_v1_cc.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "03:00:00"
+   },
+   "after": [],
+   "at": "2026-12-31T17:13:35Z",
+   "error": null
+  },
+  "bs1_open_bw0_v1_cc_collect": {
+   "status": "submitted",
+   "slurm_id": "2888615",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_bw0_v1_cc.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "bs1_open_bw0_v1_cc_repost"
+   ],
+   "at": "2026-12-31T17:13:35Z",
+   "error": null
+  },
+  "bs1_open_aq1_d2_cc_repost": {
+   "status": "submitted",
+   "slurm_id": "2888616",
+   "kind": "repost_plan",
+   "env": {
+    "PLAN": "proto/turing/plans/open_aq1_d2_cc.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "03:00:00"
+   },
+   "after": [],
+   "at": "2026-12-31T17:13:35Z",
+   "error": null
+  },
+  "bs1_open_aq1_d2_cc_collect": {
+   "status": "submitted",
+   "slurm_id": "2888617",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_aq1_d2_cc.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "bs1_open_aq1_d2_cc_repost"
+   ],
+   "at": "2026-12-31T17:13:35Z",
+   "error": null
+  },
+  "bs1_open_base_v1_cc_repost": {
+   "status": "submitted",
+   "slurm_id": "2888618",
+   "kind": "repost_plan",
+   "env": {
+    "PLAN": "proto/turing/plans/open_base_v1_cc.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "12:00:00"
+   },
+   "after": [],
+   "at": "2026-12-31T17:13:35Z",
+   "error": null
+  },
+  "bs1_open_base_v1_cc_collect": {
+   "status": "submitted",
+   "slurm_id": "2888619",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_base_v1_cc.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "bs1_open_base_v1_cc_repost"
+   ],
+   "at": "2026-12-31T17:13:35Z",
+   "error": null
   }
  },
- "updated": "2026-12-31T16:43:16Z",
+ "updated": "2026-12-31T17:13:35Z",
  "paused": false
 }
