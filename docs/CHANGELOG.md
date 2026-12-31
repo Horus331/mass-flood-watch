@@ -4,6 +4,8 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 
 ## 2026-12-31
 
+- Keeper: the flood sources logger (flood_sources_log.yml) is restarted when no run has started for 32 min, as GitHub's own schedule for it started none in its first hours. Logging only.
+
 - Live map: a data credit line in the map corner names MassDOT as the provider of its road and road-event data (as MassDOT's developer licence asks), NOAA, NWS and USGS, and Open-Meteo for the week rain table (CC BY 4.0), with a link to all sources; the sources page says the same. Display only.
 
 - Live site: NWS river warnings that run 'until further notice' now say so, instead of showing the time their message expires as the end (31 Dec: the Sudbury and Charles warnings showed as ending at 1 PM). A warning that NWS updated now shows one end time, its newest, on both the forecast and the outlook, with minutes when they are not on the hour. Display only; no model or score change. Mo approved the change on 31 Dec. Details: docs/proto/forecast/WARN_END1.md.
