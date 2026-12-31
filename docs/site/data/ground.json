@@ -1,5 +1,5 @@
 {
- "made": "2026-12-30T21:55Z",
+ "made": "2026-12-31T01:51Z",
  "made_by": "proto/ground_state.py",
  "area": "MassDOT District 3",
  "wetness": {
@@ -16,20 +16,13 @@
  },
  "frost": {
   "state": "thawed",
-  "cfgi": 0.0,
+  "cfgi": 1.1,
   "frozen_at": 83.0,
   "thawed_below": 56.0,
   "snow_cm": 0.0,
-  "t_mean_c": 1.4,
-  "last_day": "2026-12-29",
+  "t_mean_c": -1.1,
+  "last_day": "2026-12-30",
   "last_30": [
-   [
-    "2026-11-30",
-    7.5,
-    0.0,
-    0.0,
-    false
-   ],
    [
     "2026-12-01",
     1.9,
@@ -232,9 +225,16 @@
     0.0,
     0.0,
     false
+   ],
+   [
+    "2026-12-30",
+    -1.1,
+    0.0,
+    1.1,
+    false
    ]
   ],
-  "read_at": "2026-12-30T21:55Z",
+  "read_at": "2026-12-31T01:51Z",
   "source": "NWS daily climate report, Worcester (KORH), via Iowa Environmental Mesonet; CFGI after Molnau & Bissell (1983)",
   "snodas": {
    "date": "2026-12-30",
@@ -246,32 +246,32 @@
  },
  "soil": {
   "state": "wet",
-  "soilsat_top": 0.7241,
+  "soilsat_top": 0.7209,
   "stats": {
-   "source": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20261230/analysis_assim/nwm.t20z.analysis_assim.land.tm00.conus.nc",
-   "valid": "2026-12-30T20:00Z",
-   "mb": 136.3,
-   "mean": 0.7241,
+   "source": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20261231/analysis_assim/nwm.t00z.analysis_assim.land.tm00.conus.nc",
+   "valid": "2026-12-31T00:00Z",
+   "mb": 134.7,
+   "mean": 0.7209,
    "n_cells": 6534,
-   "p5": 0.596,
-   "p10": 0.613,
-   "p25": 0.669,
-   "p50": 0.716,
-   "p75": 0.779,
-   "p90": 0.837,
-   "p95": 0.88
+   "p5": 0.591,
+   "p10": 0.609,
+   "p25": 0.666,
+   "p50": 0.713,
+   "p75": 0.775,
+   "p90": 0.834,
+   "p95": 0.875
   },
-  "valid_utc": "2026-12-30T20:00Z",
+  "valid_utc": "2026-12-31T00:00Z",
   "source": "NOAA National Water Model v3 operational analysis (analysis_assim, land, tm00): SOILSAT_TOP, fraction of saturation of the top 40 cm of soil, 1 km, District 3 mean",
-  "percentile": 96.8,
+  "percentile": 96.5,
   "clim_n": 1375,
   "clim_pcts": {
-   "p5": 0.6229,
-   "p10": 0.6302,
-   "p25": 0.6438,
+   "p5": 0.6228,
+   "p10": 0.63,
+   "p25": 0.643,
    "p50": 0.6609,
-   "p75": 0.6789,
-   "p90": 0.6992,
+   "p75": 0.6787,
+   "p90": 0.6991,
    "p95": 0.713
   },
   "clim_source": "NWM v3.0 retrospective (AWS noaa-nwm-retrospective-3-0-pds, CONUS/zarr/ldasout.zarr), SOIL_M layers 1-2 (0.1 / 0.3 m) / operational porosity per cell (= SOILSAT_TOP scale), daily mean of the 3-hourly District 3 box mean (lat (41.98, 42.75), lon (-72.25, -71.25)), 1979-02-01..2023-02-01, +-15 days of the date",
