@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-31T18:13:40Z",
- "job": "2888763",
- "host": "compute-2-02.int.turing.wpi.edu",
+ "updated": "2026-12-31T18:43:39Z",
+ "job": "2888816",
+ "host": "compute-2-03.int.turing.wpi.edu",
  "chained": true,
- "next_tick": "2888816",
+ "next_tick": "2888979",
  "cluster_tz": "+0000",
  "reservations": [
   {
@@ -54,22 +54,6 @@
  ],
  "my_jobs": [
   {
-   "id": "2888360",
-   "name": "mfw_guard",
-   "state": "PENDING",
-   "reason": "BeginTime",
-   "partition": "short",
-   "start": "2026-12-31T18:42:58"
-  },
-  {
-   "id": "2888816",
-   "name": "flood_queue",
-   "state": "PENDING",
-   "reason": "Dependency",
-   "partition": "short",
-   "start": "2026-12-31T18:43:25"
-  },
-  {
    "id": "2888822",
    "name": "q_bs1b_open_base_v1_cc_collect",
    "state": "PENDING",
@@ -78,54 +62,38 @@
    "start": "N/A"
   },
   {
-   "id": "2888821",
-   "name": "q_bs1b_open_base_v1_cc_repost",
+   "id": "2888978",
+   "name": "mfw_guard",
    "state": "PENDING",
-   "reason": "Priority",
+   "reason": "BeginTime",
    "partition": "short",
-   "start": "N/A"
+   "start": "2026-12-31T21:43:02"
   },
   {
-   "id": "2888820",
-   "name": "q_bs1b_open_aq1_d2_cc_collect",
-   "state": "PENDING",
-   "reason": "Dependency",
-   "partition": "short",
-   "start": "N/A"
-  },
-  {
-   "id": "2888819",
-   "name": "q_bs1b_open_aq1_d2_cc_repost",
-   "state": "PENDING",
-   "reason": "Priority",
-   "partition": "short",
-   "start": "N/A"
-  },
-  {
-   "id": "2888818",
-   "name": "q_bs1b_open_bw0_v1_cc_collect",
+   "id": "2888979",
+   "name": "flood_queue",
    "state": "PENDING",
    "reason": "Dependency",
    "partition": "short",
-   "start": "N/A"
+   "start": "2026-12-31T19:13:31"
   },
   {
-   "id": "2888817",
-   "name": "q_bs1b_open_bw0_v1_cc_repost",
-   "state": "PENDING",
-   "reason": "Priority",
-   "partition": "short",
-   "start": "N/A"
-  },
-  {
-   "id": "2888763",
+   "id": "2888816",
    "name": "flood_queue",
    "state": "RUNNING",
    "reason": "None",
    "partition": "short",
-   "start": "2026-12-31T18:13:24"
+   "start": "2026-12-31T18:43:30"
+  },
+  {
+   "id": "2888821",
+   "name": "q_bs1b_open_base_v1_cc_repost",
+   "state": "RUNNING",
+   "reason": "None",
+   "partition": "short",
+   "start": "2026-12-31T18:13:54"
   }
  ],
- "short_pending": 166,
- "short_running": 113
+ "short_pending": 153,
+ "short_running": 189
 }

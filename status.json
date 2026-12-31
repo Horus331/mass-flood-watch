@@ -85661,7 +85661,7 @@
    ]
   },
   "bs1b_open_bw0_v1_cc_repost": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2888817",
    "kind": "repost_plan",
    "env": {
@@ -85673,10 +85673,18 @@
    },
    "after": [],
    "at": "2026-12-31T18:13:39Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:26:17"
+   },
+   "finished": "2026-12-31T18:43:39Z"
   },
   "bs1b_open_bw0_v1_cc_collect": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2888818",
    "kind": "collect_scores",
    "env": {
@@ -85691,10 +85699,18 @@
     "bs1b_open_bw0_v1_cc_repost"
    ],
    "at": "2026-12-31T18:13:39Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:20"
+   },
+   "finished": "2026-12-31T18:43:39Z"
   },
   "bs1b_open_aq1_d2_cc_repost": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2888819",
    "kind": "repost_plan",
    "env": {
@@ -85706,10 +85722,18 @@
    },
    "after": [],
    "at": "2026-12-31T18:13:39Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:26:20"
+   },
+   "finished": "2026-12-31T18:43:39Z"
   },
   "bs1b_open_aq1_d2_cc_collect": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2888820",
    "kind": "collect_scores",
    "env": {
@@ -85725,10 +85749,18 @@
     "bs1b_open_bw0_v1_cc_collect"
    ],
    "at": "2026-12-31T18:13:39Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:08"
+   },
+   "finished": "2026-12-31T18:43:39Z"
   },
   "bs1b_open_base_v1_cc_repost": {
-   "status": "submitted",
+   "status": "running",
    "slurm_id": "2888821",
    "kind": "repost_plan",
    "env": {
@@ -85740,10 +85772,17 @@
    },
    "after": [],
    "at": "2026-12-31T18:13:39Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "RUNNING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:29:45"
+   }
   },
   "bs1b_open_base_v1_cc_collect": {
-   "status": "submitted",
+   "status": "pending",
    "slurm_id": "2888822",
    "kind": "collect_scores",
    "env": {
@@ -85759,9 +85798,16 @@
     "bs1b_open_aq1_d2_cc_collect"
    ],
    "at": "2026-12-31T18:13:39Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "PENDING",
+    "tasks": 1,
+    "done": 0,
+    "failed": 0,
+    "elapsed": "00:00:00"
+   }
   }
  },
- "updated": "2026-12-31T18:13:39Z",
+ "updated": "2026-12-31T18:43:39Z",
  "paused": false
 }

@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-31T18:13:39Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-31T18:43:39Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2360,9 +2360,9 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | bs1_open_aq1_d2_cc_collect | collect_scores | failed | 2888617 | 0 / 1 | 2026-12-31T17:13:35Z | 2026-12-31T17:43:26Z | log: logs/bs1_open_aq1_d2_cc_collect.txt |
 | bs1_open_base_v1_cc_repost | repost_plan | completed | 2888618 | 1 / 0 | 2026-12-31T17:13:35Z | 2026-12-31T17:43:26Z |  |
 | bs1_open_base_v1_cc_collect | collect_scores | failed | 2888619 | 0 / 1 | 2026-12-31T17:13:35Z | 2026-12-31T17:43:26Z | log: logs/bs1_open_base_v1_cc_collect.txt |
-| bs1b_open_bw0_v1_cc_repost | repost_plan | submitted | 2888817 |  /  | 2026-12-31T18:13:39Z |  |  |
-| bs1b_open_bw0_v1_cc_collect | collect_scores | submitted | 2888818 |  /  | 2026-12-31T18:13:39Z |  |  |
-| bs1b_open_aq1_d2_cc_repost | repost_plan | submitted | 2888819 |  /  | 2026-12-31T18:13:39Z |  |  |
-| bs1b_open_aq1_d2_cc_collect | collect_scores | submitted | 2888820 |  /  | 2026-12-31T18:13:39Z |  |  |
-| bs1b_open_base_v1_cc_repost | repost_plan | submitted | 2888821 |  /  | 2026-12-31T18:13:39Z |  |  |
-| bs1b_open_base_v1_cc_collect | collect_scores | submitted | 2888822 |  /  | 2026-12-31T18:13:39Z |  |  |
+| bs1b_open_bw0_v1_cc_repost | repost_plan | completed | 2888817 | 1 / 0 | 2026-12-31T18:13:39Z | 2026-12-31T18:43:39Z |  |
+| bs1b_open_bw0_v1_cc_collect | collect_scores | completed | 2888818 | 1 / 0 | 2026-12-31T18:13:39Z | 2026-12-31T18:43:39Z |  |
+| bs1b_open_aq1_d2_cc_repost | repost_plan | completed | 2888819 | 1 / 0 | 2026-12-31T18:13:39Z | 2026-12-31T18:43:39Z |  |
+| bs1b_open_aq1_d2_cc_collect | collect_scores | completed | 2888820 | 1 / 0 | 2026-12-31T18:13:39Z | 2026-12-31T18:43:39Z |  |
+| bs1b_open_base_v1_cc_repost | repost_plan | running | 2888821 | 0 / 0 | 2026-12-31T18:13:39Z |  |  |
+| bs1b_open_base_v1_cc_collect | collect_scores | pending | 2888822 | 0 / 0 | 2026-12-31T18:13:39Z |  |  |
