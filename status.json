@@ -85275,8 +85275,89 @@
     "elapsed": "00:00:28"
    },
    "finished": "2026-12-31T12:42:15Z"
+  },
+  "fcd3_forecast_d3_2026123112": {
+   "status": "submitted",
+   "slurm_id": "2888094",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-31T12Z",
+    "MEMBERS": "2026-12-31T12Z,2026-12-31T06Z,2026-12-31T00Z,2026-12-30T18Z,2026-12-31T11Z,2026-12-31T10Z,2026-12-31T09Z,2026-12-31T08Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-31T14:12:43Z",
+    "FORCE": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-7",
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00"
+   },
+   "after": [],
+   "at": "2026-12-31T14:12:43Z",
+   "error": null
+  },
+  "fcd3_forecast_d3_2026123112_post0": {
+   "status": "submitted",
+   "slurm_id": "2888095",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-31T12Z",
+    "MEMBERS": "2026-12-31T12Z,2026-12-31T06Z,2026-12-31T00Z,2026-12-30T18Z,2026-12-31T11Z,2026-12-31T10Z,2026-12-31T09Z,2026-12-31T08Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-31T14:12:43Z",
+    "FORCE": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "array": "0",
+    "partition": "short",
+    "mem": "112G",
+    "time": "02:30:00"
+   },
+   "after": [
+    "fcd3_forecast_d3_2026123112@0"
+   ],
+   "at": "2026-12-31T14:12:43Z",
+   "error": null
+  },
+  "fcd3_forecast_d3_2026123112_post": {
+   "status": "submitted",
+   "slurm_id": "2888096",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-31T12Z",
+    "MEMBERS": "2026-12-31T12Z,2026-12-31T06Z,2026-12-31T00Z,2026-12-30T18Z,2026-12-31T11Z,2026-12-31T10Z,2026-12-31T09Z,2026-12-31T08Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-31T14:12:43Z",
+    "FORCE": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "array": "1-7",
+    "partition": "short",
+    "mem": "112G",
+    "time": "02:30:00"
+   },
+   "after": [
+    "fcd3_forecast_d3_2026123112"
+   ],
+   "at": "2026-12-31T14:12:43Z",
+   "error": null
+  },
+  "aqueduct1_xing20": {
+   "status": "rejected",
+   "why": [
+    "env key 'MODE' not listed for kind"
+   ],
+   "at": "2026-12-31T14:12:43Z"
   }
  },
- "updated": "2026-12-31T12:42:15Z",
+ "updated": "2026-12-31T14:12:43Z",
  "paused": false
 }
