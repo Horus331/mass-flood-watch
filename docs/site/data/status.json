@@ -1,24 +1,24 @@
 {
- "made": "2026-12-31T18:33Z",
+ "made": "2026-12-31T18:49Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-31T18:33Z",
+ "last_condition": "2026-12-31T18:49Z",
  "reasons": [
   "Flood Warning until further notice (Franklin, Holliston, Medfield, Medway, ...)",
+  "Flood Warning until 2027-01-02T00:00Z (Acton, Berlin, Bolton, Hudson, ...)",
   "Flood Warning until 2027-01-03T00:00Z (Framingham, Natick, Sudbury, Wayland)",
   "Flood Warning until 2027-01-01T14:00Z (Ayer, Dunstable, Groton, Harvard, ...)",
-  "Flood Warning until 2027-01-02T00:00Z (Acton, Berlin, Bolton, Hudson, ...)",
   "Flood Watch from 2027-01-01T12:00Z until further notice (Acton)",
   "Flood Warning (river) from 2027-01-01T00:00Z until further notice (Acton)",
   "Flood Warning (river) from 2027-01-01T12:00Z until further notice (Acton)"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-31T18:33Z",
+   "last": "2026-12-31T18:49Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -38,6 +38,24 @@
      "open_ended": true,
      "expires": "2027-01-01T12:00Z",
      "vtec": "/O.CON.KBOX.FL.W.0034.000000T0000Z-000000T0000Z/"
+    },
+    {
+     "event": "Flood Warning",
+     "sent": "2026-12-31T16:11Z",
+     "start": "2026-12-31T16:11Z",
+     "end": "2027-01-02T00:00Z",
+     "towns": [
+      "Acton",
+      "Berlin",
+      "Bolton",
+      "Hudson",
+      "Marlborough",
+      "Maynard",
+      "Stow",
+      "Sudbury",
+      "Wayland"
+     ],
+     "vtec": "/O.EXT.KBOX.FL.W.0044.000000T0000Z-270102T0000Z/"
     },
     {
      "event": "Flood Warning",
@@ -68,24 +86,6 @@
       "Shirley"
      ],
      "vtec": "/O.EXT.KBOX.FL.W.0045.000000T0000Z-270101T1400Z/"
-    },
-    {
-     "event": "Flood Warning",
-     "sent": "2026-12-31T16:11Z",
-     "start": "2026-12-31T16:11Z",
-     "end": "2027-01-02T00:00Z",
-     "towns": [
-      "Acton",
-      "Berlin",
-      "Bolton",
-      "Hudson",
-      "Marlborough",
-      "Maynard",
-      "Stow",
-      "Sudbury",
-      "Wayland"
-     ],
-     "vtec": "/O.EXT.KBOX.FL.W.0044.000000T0000Z-270102T0000Z/"
     },
     {
      "event": "Flood Watch",
@@ -128,8 +128,8 @@
    ]
   },
   "radar": {
-   "last": "2026-12-31T18:30Z",
-   "next": "2026-12-31T18:32Z",
+   "last": "2026-12-31T18:46Z",
+   "next": "2026-12-31T18:48Z",
    "product": "MRMS RadarOnly QPE 1 h",
    "max_1h_mm": 0.0
   },
