@@ -353,6 +353,8 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
 
 - **AQUEDUCT1 (31 Dec 04Z, first in Calibration; found by the autopilot, partly checked):** the channel grid burns buried water-supply aqueducts (NHD ftype 428) in as open rivers; 8 of the 20 false Framingham roads sit beside one at the exact start depth for 377 km2. Plan and marks: docs/proto/calib/PREREG_AQUEDUCT1.md (v2 grid without them, zero-rain run, practice storms, live only after a, b, d pass).
 
+- **Reading, low priority:** arXiv 2612.35553 (Shanghai, ten typhoons, no pipe model, drainage as a spatial capacity field; the autopilot reports the abstract gives a pooled RMSE of 0.052 m on observed street flooding; not read here). Read before the next drainage design step; quote it as is.
+
 ## Watch every run
 - **Nowcast method:** flag any `pysteps_error` in docs/site/data nowcast.json (failing since 14 Dec; fix after the storm is scored).
 - **Archive health:** read docs/proto/live/archive_health.json. Flag it in the hand-off when `yesterday_complete` is false, when

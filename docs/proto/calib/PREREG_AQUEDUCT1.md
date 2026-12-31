@@ -38,3 +38,13 @@ e. Live only after a, b and d pass, with a CHANGELOG entry. Also check crossings
   0.25 km, Middle Branch Westfield River 0.07 km; probably pipes or siphons at dams). Inside District 3 runs they change nothing, but
   before any live use the rule must keep named river pieces so no river is cut.
 - Step b queued (aqueduct1_b: START_POOL1 arm 1 set-up, start water on, LF_CHANNELS=channels30_v2).
+
+## Amendment 1 (31 Dec 05:00Z, before step b lands and before any step d run)
+- Step b is read as written; the roads that still close are listed with their distance to a dropped line. Only 8 of the 20 lie within
+  100 m of one (river_base1_step0c), so a partial result (6 to 9) is possible and is written as partial.
+- Step d as written uses today's settings (LF_BASEFLOW_WATER=0, rivers over 50 km2 start empty), so it only tests the dry ditches.
+  A second arm d2 is added: v2 grid with start water ON (LF_BASEFLOW_WATER=1). Marks for d2, fixed now: the Framingham false roads
+  close in 5 or fewer places in the practice storms where they closed before; the practice 3 % score is no more than 1 place below
+  11 of 40; red-line rate and share of roads flagged printed beside; river flow at the gauges printed (gauge output on), reported, not a
+  pass mark (steady river flow is probably still missing). Under 5 points is noise; no gain claimed; held-out 26.8 % untouched.
+- Before any live use: keep ftype 428 pieces that carry a river name, and check the 53 off-line changed cells one by one.
