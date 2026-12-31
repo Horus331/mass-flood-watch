@@ -5,6 +5,7 @@ No model use here: clogging enters only under P2 (SWMM_PLAN Amendment 2).
     python proto/ms4_fetch.py --out docs/proto/obs/ms4
 """
 import argparse, gzip, io, json, os, re, time
+from blank_contacts import blank      # e-mails and phone numbers are blanked before anything is saved here
 
 # the 77 District 3 towns (proto/forecast.py d3_towns; Acton, Ayer, Medfield, Millbury added 29 Dec 2026, listed here so the fetch needs no model imports)
 D3 = ['ACTON', 'ASHBURNHAM', 'ASHBY', 'ASHLAND', 'AUBURN', 'AYER', 'BELLINGHAM', 'BERLIN', 'BLACKSTONE', 'BOLTON', 'BOXBOROUGH', 'BOYLSTON', 'BROOKFIELD', 'CHARLTON', 'CLINTON', 'DOUGLAS', 'DUDLEY', 'DUNSTABLE', 'EAST BROOKFIELD', 'FITCHBURG', 'FRAMINGHAM', 'FRANKLIN', 'GARDNER', 'GRAFTON', 'GROTON', 'HARVARD', 'HOLDEN', 'HOLLISTON', 'HOPEDALE', 'HOPKINTON', 'HUBBARDSTON', 'HUDSON', 'LANCASTER', 'LEICESTER', 'LEOMINSTER', 'LITTLETON', 'LUNENBURG', 'MARLBOROUGH', 'MAYNARD', 'MEDFIELD', 'MEDWAY', 'MENDON', 'MILFORD', 'MILLBURY', 'MILLIS', 'MILLVILLE', 'NATICK', 'NORTH BROOKFIELD', 'NORTHBOROUGH', 'NORTHBRIDGE', 'OAKHAM', 'OXFORD', 'PAXTON', 'PEPPERELL', 'PRINCETON', 'RUTLAND', 'SHERBORN', 'SHIRLEY', 'SHREWSBURY', 'SOUTHBOROUGH', 'SOUTHBRIDGE', 'SPENCER', 'STERLING', 'STOW', 'STURBRIDGE', 'SUDBURY', 'SUTTON', 'TOWNSEND', 'UPTON', 'UXBRIDGE', 'WAYLAND', 'WEBSTER', 'WEST BOYLSTON', 'WESTBOROUGH', 'WESTFORD', 'WESTMINSTER', 'WORCESTER']
@@ -72,9 +73,9 @@ def main():
             u, b = hit
             fields = {}
             try:
-                R = PdfReader(io.BytesIO(b)); txt = '\n'.join((p.extract_text() or '') for p in R.pages)
+                R = PdfReader(io.BytesIO(b)); txt = blank('\n'.join((p.extract_text() or '') for p in R.pages))
                 try:   # fillable EPA template: answers sit in form fields, not in the page text
-                    fields = {k: str(v.get('/V')) for k, v in (R.get_fields() or {}).items() if v.get('/V') not in (None, '', '/Off')}
+                    fields = {k: blank(str(v.get('/V'))) for k, v in (R.get_fields() or {}).items() if v.get('/V') not in (None, '', '/Off')}
                 except Exception as e:
                     print('form fields failed', town, y, repr(e)[:80])
             except Exception as e:
