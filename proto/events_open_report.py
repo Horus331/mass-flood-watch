@@ -9,7 +9,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'proto', 'runoff')); import g5_eval as G5
 SETS = [('base_v1', 'first runs (Amendment 1: 69 storms from Oct 2014)'), ('a2_v1', 'Amendment 2 reruns (re-set windows)'),
         ('rcpeak_v1', 'base_v1 re-posted with PROTO_RC_PEAK=after_onset (PRERAIN_PEAK1, shadow; not the scoring default)'),
-        ('bw0_v1', 'SCORE_START0: the 15 storms that start in rain, re-run with LF_BASEFLOW_WATER=0 (pin 45adfa29; only these 15)')]
+        ('bw0_v1', 'SCORE_START0: the 15 storms that start in rain, re-run with LF_BASEFLOW_WATER=0 (pin 45adfa29; only these 15)'),
+        ('aq1_d_v1', 'AQUEDUCT1 step d: the same 15 with channels30_v3 (no buried aqueducts), LF_BASEFLOW_WATER=0 (pin 9f506ce3)'),
+        ('aq1_d2_v1', 'AQUEDUCT1 step d2: the same 15 with channels30_v3 and start water on (pin 9f506ce3)')]
 
 
 def one(dest):

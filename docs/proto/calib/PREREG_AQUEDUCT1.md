@@ -99,3 +99,26 @@ e. Live only after a, b and d pass, with a CHANGELOG entry. Also check crossings
 - Clinton box, no rain, live grid channels30, LF_BASEFLOW_WATER=1, all else as c1. If 3 or 4 of the 4 roads close too, river start water
   is the cause and the grid change is cleared of it; 0 or 1, the new grid is the cause; 2, partial. Ash Street printed.
 - d2 report adds: these 4 roads, and the count of roads closed at frame 1 or 2 in each storm.
+
+## Step c2 result (aqueduct1_c2, landed 09:46Z; reproduced from seg.json)
+- By its fixed marks: RIVER START WATER IS THE CAUSE of the 4 riverside closures, and the v3 grid is cleared of them: all 4 (50340, 45406,
+  834, 46146) are at P >= 0.5 in c2 too (1.00, 0.998, 0.998, 1.00). Ash Street stays open (25330 P 0.079, 25331 0.001).
+- Counts at P >= 0.5 of 4,460 roads: c0 0, c1 4, c2 27. c1's 4 are a subset of c2's 27; the other 23 (347, 368, 2828, 18658, 27680,
+  29604, 30447, 33183, 46162, 47188, 47190, 47199, 48130, 48133, 48136, 48137, 49594, 49596, 52039, 52057, 52104, 52109, 52581) clear with
+  the v3 grid, as in Framingham. Step c still fails as written; no live start water. Limits: one box, no rain, 20 m.
+
+## Step d result (aq1_d_v1, 15 of 15; v3 grid with today's setting LF_BASEFLOW_WATER=0)
+- With the 15 swapped into base_v1: official 3 % rate 11/40 = 27.5 % (bw0_v1 the same), red-line 1/40 (the same), flags 121 of 291,105
+  (the same), crowd 16.4 of 195 (bw0_v1 15.8). Every storm's official numbers equal bw0_v1's. No gain claimed. The near-line share mark
+  (roads within 60 m of the dropped lines inside the top 3 %, at or below 9 %) is not computed yet: the dropped line geometry has to be
+  read on Turing.
+- River flow (gauge files now in the pin; docs/proto/events_open/aq1_d_v1/gauges_peak.json): at 16 gauge-storms the modelled peak flow is a
+  median 6 % of the measured peak (0.0 to 9.4 m3/s against 1.2 to 58.6). These boxes take no river inflow from upstream and start the
+  rivers empty, so this is expected to be low; it says the rivers carry almost no flow in these runs. Reported, not a mark.
+
+## BRIDGE_START1 step 0 marks (written 31 Dec 10:05Z, no solver run)
+- For 50340, 45406, 46146 and 834 in c1's first frame: the road points over 30 cm, whether each point's 20 m cell is a channel cell,
+  the start level against the lidar road crest, and the distance to the NBI bridge. If the wet points are channel cells under a bridge
+  deck, the mend is in the road reading (deck height at NBI crossings; no channel-cell water read on deck points), not in the start water.
+- Marks for that mend, if made: 0 of the 4 close in c1 with no rain; no road without a bridge within 60 m changes in one saved storm;
+  Route 117's low ground away from the deck is read as it is (it may really flood). No 3 % gain claimed; 26.8 % untouched.

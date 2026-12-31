@@ -192,3 +192,31 @@ Nothing is tuned on these numbers. Changes under 5 points are possible noise.
 | ev20250515 | 0 | 0 / 0 / 0 | 3 / 0 / 1 |
 | ev20260415 | 0 | 0 / 0 / 0 | 3 / 0 / 0 |
 
+## aq1_d_v1: AQUEDUCT1 step d: the same 15 with channels30_v3 (no buried aqueducts), LF_BASEFLOW_WATER=0 (pin 9f506ce3)
+
+- 15 storms with a score (collected 2026-12-31T09:51Z).
+- Official: 13 sites; red-line 0/13 = 0.0%; 3 % rate 4/13 = 30.8%.
+- Crowd: 56 sites; red-line 0/56 = 0.0%; 3 % rate 5/56 = 9.3%.
+- Red-line flags 1 of 61656 segments in the boxes (0.00%).
+- Beside the 3 % rate (CUT_DEPTH1): depth at the 3 % cut, median 1.0 cm over 15 storms (under 5 cm in 14); 23% of the 3 % list at 5 cm or more; official 3 % hits with 5 cm or more on their road 1 of 4; official sites with under 1 cm on their road 10 of 13.
+
+| storm | flags | official sites / red-line / 3 % | crowd sites / red-line / 3 % |
+|---|---|---|---|
+| ev20150531 | 0 | 4 / 0 / 2 | 0 / 0 / 0 |
+| ev20160729 | 0 | 1 / 0 / 1 | 1 / 0 / 0 |
+| ev20180302 | 0 | 5 / 0 / 0 | 1 / 0 / 1 |
+| ev20180814 | 0 | 3 / 0 / 1 | 0 / 0 / 0 |
+| ev20190606 | 0 | 0 / 0 / 0 | 3 / 0 / 0 |
+| ev20201201 | 0 | 0 / 0 / 0 | 2 / 0 / 1 |
+| ev20210527 | 0 | 0 / 0 / 0 | 4 / 0 / 0 |
+| ev20230501 | 0 | 0 / 0 / 0 | 11 / 0 / 1 |
+| ev20230702 | 0 | 0 / 0 / 0 | 3 / 0 / 0 |
+| ev20231218 | 1 | 0 / 0 / 0 | 15 / 0 / 1 |
+| ev20240501 | 0 | 0 / 0 / 0 | 3 / 0 / 0 |
+| ev20250306 | 0 | 0 / 0 / 0 | 4 / 0 / 0 |
+| ev20250510 | 0 | 0 / 0 / 0 | 3 / 0 / 0 |
+| ev20250515 | 0 | 0 / 0 / 0 | 3 / 0 / 1 |
+| ev20260415 | 0 | 0 / 0 / 0 | 3 / 0 / 0 |
+
+## aq1_d2_v1: not collected yet
+
