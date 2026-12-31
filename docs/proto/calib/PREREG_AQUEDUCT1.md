@@ -166,3 +166,12 @@ e. Live only after a, b and d pass, with a CHANGELOG entry. Also check crossings
   level, counts only if the water surface reaches the lidar height of the road itself at that point. Pass: 0 of the 4 close in c1 with
   no rain; no road point off a channel or its level neighbours changes in one saved storm; Route 117 may still close when water reaches
   its own surface. Caveat: 'dry and higher within 45 m' is from 20 m cells, not a surveyed deck. No 3 % gain claimed; 26.8 % untouched.
+
+## Near-line share (step d mark; aqueduct1_near60, proto/aqueduct1_near.py; road lines with all pieces)
+- 2,510 channel cells in District 3 are in channels30 and not in v3; 227 roads lie within 60 m of them, 1,796 in a 300-1500 m ring.
+  Over the 15 practice storms (266 near road-storms, 2,318 ring road-storms), share inside each run's top 3 %:
+  base_v1 42.1 % (ring 4.1 %), bw0_v1 21.1 % (4.7 %), d 15.4 % (4.9 %), d2 15.0 % (4.9 %). Saved: aqueduct1_near60/share.json.
+- The step d mark (9 % or less) FAILS: the v3 grid halves the near-line share again, but those roads are still about 3 times as likely
+  to be in the top 3 % as roads farther away. Possible reasons, not tested: real low ground along the aqueduct routes; or the road-stream
+  crossings file (docs/network/crossings_all.json) was built from flowlines that include the aqueducts, so notches are still cut where
+  roads cross an aqueduct line (w9 opens a notch at every crossing). v3 stays off live. No gain: d and d2 are 11/40.

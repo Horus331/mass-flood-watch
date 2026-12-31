@@ -358,6 +358,9 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
 
 - **WARN_END1 [LIVE 31 Dec ~10:30Z on Mo's yes; checks pass; docs/proto/forecast/WARN_END1.md; also mends WARN_TWO_TIMES1] (31 Dec 07Z, display; found by the autopilot from code and today's data, not run here; do together with WARN_TWO_TIMES1; a change to the public text needs Mo's yes):** storm_archive.py and outlook.py take `ends or expires`; for an NWS river warning with no end ('until further notice'), `expires` is only when the message runs out, so the outlook shows it ending early, and a Flood Watch can show an end before its start. Proposed: keep `ends` as given, mark a null end open-ended with `expires` stored apart, keep the alert while it is in the feed or until a CAN/EXP, with a 6 h hold after `expires`, and say 'until further notice'. Checks to write before the change: the five alerts of outlook.json 03:58Z replayed (2 keep their ends, 3 open-ended); the Acton watch shows on 1 Jan; no alert ends before it starts; a CAN alert disappears at once; selftests pass.
 
+- **AQUEDUCT1 near-line share (31 Dec 13Z):** the d mark fails (15.4 % in the top 3 % against 9 %; 42 % at base, ring 5 %). Next check: count crossings in crossings_all.json that sit on a dropped aqueduct line (their notches are still cut with v3).
+- **STORM_CLOCK1 (autopilot, 31 Dec 13Z; rebuild task):** a max(hour, 24 h) trigger did not hold on independent answers; do not build it into the live forecast. Atlas 14 2-year 24 h / 1 h ratio over District 3: 2.84 (29.1 and 82.5 mm), from data/atlas14/na14_d3_pds.npz.
+
 ## Watch every run
 - **Nowcast method:** flag any `pysteps_error` in docs/site/data nowcast.json (failing since 14 Dec; fix after the storm is scored).
 - **Archive health:** read docs/proto/live/archive_health.json. Flag it in the hand-off when `yesterday_complete` is false, when
