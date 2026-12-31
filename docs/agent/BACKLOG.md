@@ -349,6 +349,8 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
 - **RIVER_BASE1 (31 Dec 00Z, Calibration, shadow):** RIVER_EMPTY1 cause checked in the code: LF_BASEFLOW_WATER=0 empties every water-mask cell (lakes, wide rivers, channels over 50 km2), not lakes only (28 Dec Op note 78). Plan with checks written first: docs/proto/calib/PREREG_RIVER_BASE1.md (count, lake-only option, steady edge flow with gauges, then open storms).
 - **ROW_MIX1 (31 Dec 00Z):** rule for MassDOT rows logged before the 25 Dec parser fix, written before read 1 (24 Dec Op note 95).
 
+- **ISSUE_WINDOW1 public-box replay (done 30 Dec 23:58Z, forecast.yml run 52806812063, publish off, prefix issuewin_pub):** 16 Dec 06Z replayed with today's public settings (4 boxes x 8 members, all finished): 0 likely, 2 possible, both in box b1; the single-run status line had 2 at P >= 0.5. The old public case had the Framingham start-up roads as likely, so with today's settings that case no longer shows: the 21 Dec start-water change mended it without ISSUE_WINDOW1 (read with 28 Dec Op note 78: the change also empties big rivers). Which 2 roads are 'possible' is not in the job log, and the member files can't be downloaded from this session; check them on the next read that can open the artifacts. Switch stays off; switching it on is Mo's decision.
+
 ## Watch every run
 - **Nowcast method:** flag any `pysteps_error` in docs/site/data nowcast.json (failing since 14 Dec; fix after the storm is scored).
 - **Archive health:** read docs/proto/live/archive_health.json. Flag it in the hand-off when `yesterday_complete` is false, when
