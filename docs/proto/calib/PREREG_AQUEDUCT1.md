@@ -122,3 +122,18 @@ e. Live only after a, b and d pass, with a CHANGELOG entry. Also check crossings
   deck, the mend is in the road reading (deck height at NBI crossings; no channel-cell water read on deck points), not in the start water.
 - Marks for that mend, if made: 0 of the 4 close in c1 with no rain; no road without a bridge within 60 m changes in one saved storm;
   Route 117's low ground away from the deck is read as it is (it may really flood). No 3 % gain claimed; 26.8 % untouched.
+
+## ROAD_LINES1 correction (31 Dec 11:05Z, found by the autopilot, reproduced)
+- docs/site/data/forecast_d3/network.json holds 160,887 pieces for 45,148 roads (26,374 roads have more than one piece). road_lines() in
+  proto/river_base1.py kept only the last piece of each id, so BRIDGE_START1 step 0 (bridge_start1_step0) and RIVER_BASE1 step 0c
+  (river_base1_step0c, the per-road table of Amendment 2) saw only part of most roads (50340: 1 of 14 pieces; 45406: 1 of 6; 46146: 1 of
+  9; 834 has 1 piece and is whole). Their per-road results are withdrawn until rerun. Not affected: seg.json closures and the b, c0, c1,
+  c2 counts (they do not use road_lines), and the class totals of step 0b (whole-box counts).
+- Mend: all pieces kept per id; the distance is the smallest over the pieces, never joining one piece's end to the next one's start.
+  Marks checked before the rerun: (1) the box of each of the 4 roads equals the box in docs/graph_segments.json (0 m off for all four);
+  (2) nearest NBI bridge to the whole line: 50340 8 m (Route 117 over the Nashua), 45406 4 m (Bolton Rd over the Nashua), 46146 3 m
+  (Boundary St over the Assabet), 834 200 m (Grove St); the autopilot's 36 and 31 m were to road points, not lines; (3) selftest: one
+  piece gives the same result as before, and a gap between pieces is not bridged. Reruns queued: bridge_start1_step0b, river_base1_step0d.
+- Lead for the mend (the autopilot, read on 834 in the first readout, which is whole): 4 of its 6 wet cells are channel cells at
+  107.33 m with the ground beside the road at 112 to 120 m, i.e. the river under a crossing read as road water; its nearest NBI bridge
+  is 200 m away, so a mend must also use height (road crest several metres above a channel cell), not only NBI points.

@@ -21,14 +21,15 @@ def turing(name):
     br = [dict(zip(C, r)) for r in X['rows'] if r[C.index('nbi_id')] and r[C.index('lon')] is not None]
     bx, by = tr.transform([b['lon'] for b in br], [b['lat'] for b in br]); bx, by = np.asarray(bx), np.asarray(by)
     R = {}
-    for sid, (lx, ly) in RB.road_lines(ROADS4).items():
-        c0, c1 = max(0, int((lx.min() - 30 - x0) // res)), min(nx, int((lx.max() + 30 - x0) // res) + 1)
-        r0, r1 = max(0, int((y1 - ly.max() - 30) // res)), min(ny, int((y1 - ly.min() + 30) // res) + 1)
+    for sid, pcs in RB.road_lines(ROADS4).items():
+        bx0, by0, bx1, by1 = RB.bbox(pcs)
+        c0, c1 = max(0, int((bx0 - 30 - x0) // res)), min(nx, int((bx1 + 30 - x0) // res) + 1)
+        r0, r1 = max(0, int((y1 - by1 - 30) // res)), min(ny, int((y1 - by0 + 30) // res) + 1)
         rows = []
         for r in range(r0, r1):
             for c in range(c0, c1):
                 x, y = x0 + (c + 0.5) * res, y1 - (r + 0.5) * res
-                if RB.dist_to_line(np.array([x]), np.array([y]), lx, ly)[0] > 30: continue
+                if RB.dist_to_pieces(np.array([x]), np.array([y]), pcs)[0] > 30: continue
                 d = np.hypot(bx - x, by - y); j = int(np.argmin(d)) if len(d) else None
                 rows.append(dict(x=x, y=y, start_m=round(float(np.nan_to_num(st[r, c])), 3), ground_m=round(float(Z[r, c]), 2), peak_m=round(float(H[r, c]), 3),
                                  channel=bool(np.nan_to_num(st[r, c]) > 0), bridge_m=round(float(d[j]), 0) if j is not None else None,

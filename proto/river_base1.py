@@ -65,14 +65,25 @@ ROADS20 = [297, 300, 302, 13823, 15393, 15405, 16329, 20776, 27813, 28034, 30342
 
 
 def road_lines(ids, path=None):
-    """network.json lines (cumulative lon/lat steps / 1e5) -> {id: (x, y) arrays in EPSG:26986}."""
+    """network.json lines (cumulative lon/lat steps / 1e5) -> {id: [(x, y) arrays in EPSG:26986], one per piece}.  ROAD_LINES1 (31 Dec):
+    an id can have many pieces (26,374 of 45,148 roads); all are kept (the first version kept only the last piece of each id)."""
     from pyproj import Transformer
     N = json.load(open(path or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'docs', 'site', 'data', 'forecast_d3', 'network.json')))
     tr = Transformer.from_crs(4326, 26986, always_xy=True); want = set(ids); out = {}
     for sid, g in zip(N['id'], N['g']):
         if int(sid) not in want: continue
-        v = np.asarray(g, np.int64); x, y = tr.transform(np.cumsum(v[0::2]) / 1e5, np.cumsum(v[1::2]) / 1e5); out[int(sid)] = (np.atleast_1d(x), np.atleast_1d(y))
+        v = np.asarray(g, np.int64); x, y = tr.transform(np.cumsum(v[0::2]) / 1e5, np.cumsum(v[1::2]) / 1e5)
+        out.setdefault(int(sid), []).append((np.atleast_1d(x), np.atleast_1d(y)))
     return out
+
+
+def dist_to_pieces(px, py, pieces):
+    """ROAD_LINES1: the smallest distance over all pieces; the end of one piece is never joined to the start of the next."""
+    return np.min([dist_to_line(px, py, lx, ly) for lx, ly in pieces], axis=0)
+
+
+def bbox(pieces):
+    return (min(lx.min() for lx, _ in pieces), min(ly.min() for _, ly in pieces), max(lx.max() for lx, _ in pieces), max(ly.max() for _, ly in pieces))
 
 
 def dist_to_line(px, py, lx, ly):
@@ -91,12 +102,14 @@ def per_road(st1, st0, area, lake, areas, x0, y1, res, lines, r_m=100.0):
     cls = np.full(rem.shape, '', object); cls[rem & lake] = 'a'; cls[rem & areas & ~lake] = 'b'
     cls[rem & ~lake & ~areas & (area > 50)] = 'c'; cls[rem & (cls == '') & (area > 5)] = 'd_over_5km2'; cls[rem & (cls == '')] = 'd_5km2_or_less'
     out = {}
-    for sid, (lx, ly) in lines.items():
-        c0, c1 = max(0, int((lx.min() - r_m - x0) // res)), int((lx.max() + r_m - x0) // res) + 1
-        r0, r1 = max(0, int((y1 - ly.max() - r_m) // res)), int((y1 - ly.min() + r_m) // res) + 1
+    for sid, pcs in lines.items():
+        if isinstance(pcs, tuple): pcs = [pcs]
+        bx0, by0, bx1, by1 = bbox(pcs)
+        c0, c1 = max(0, int((bx0 - r_m - x0) // res)), int((bx1 + r_m - x0) // res) + 1
+        r0, r1 = max(0, int((y1 - by1 - r_m) // res)), int((y1 - by0 + r_m) // res) + 1
         rr, cc = np.meshgrid(np.arange(r0, min(r1, rem.shape[0])), np.arange(c0, min(c1, rem.shape[1])), indexing='ij')
         if rr.size == 0: out[sid] = dict(outside_box=True); continue
-        m = rem[rr, cc] & (dist_to_line(x0 + (cc + 0.5) * res, y1 - (rr + 0.5) * res, lx, ly) <= r_m)
+        m = rem[rr, cc] & (dist_to_pieces(x0 + (cc + 0.5) * res, y1 - (rr + 0.5) * res, pcs) <= r_m)
         R = dict(max_start_m=round(float(s1[rr, cc][m].max()), 3) if m.any() else 0.0)
         for k in ('a', 'b', 'c', 'd_over_5km2', 'd_5km2_or_less'):
             q = m & (cls[rr, cc] == k); R[k] = dict(cells=int(q.sum()), m3=round(float(s1[rr, cc][q].sum() * res * res), 0))
@@ -139,6 +152,10 @@ def selftest():
     ar = np.full((10, 10), 3.0, np.float32); z = np.zeros((10, 10), bool)
     pr = per_road(st1b, st0b, ar, z, z, 0.0, 200.0, 20.0, {1: (np.array([90.0, 130.0]), np.array([90.0, 90.0]))}, r_m=30.0)
     assert pr[1]['d_5km2_or_less']['cells'] == 1 and pr[1]['max_start_m'] == 0.3, pr
+    two = per_road(st1b, st0b, ar, z, z, 0.0, 200.0, 20.0, {1: [(np.array([90.0, 130.0]), np.array([90.0, 90.0])), (np.array([0.0, 20.0]), np.array([190.0, 190.0]))]}, r_m=30.0)
+    assert two[1]['d_5km2_or_less']['cells'] == 2, two                       # ROAD_LINES1: both pieces count
+    gap = dist_to_pieces(np.array([60.0]), np.array([140.0]), [(np.array([0.0, 20.0]), np.array([190.0, 190.0])), (np.array([90.0, 130.0]), np.array([90.0, 90.0]))])
+    assert abs(gap[0] - min(np.hypot(40, 50), np.hypot(30, 50))) < 1e-6, gap   # no segment joins one piece's end to the next one's start
     print('selftest ok')
 
 

@@ -1,6 +1,7 @@
 # Backlog
 
 ## The queue (one ranked list; at most 3 in progress; set 20 Dec 2026, Mo agreed on a call)
+- **ROAD_LINES1 (31 Dec 11Z, top; found by the autopilot, reproduced, mended):** proto/river_base1.py road_lines() kept only the last piece of a road id (58 % of roads have several); BRIDGE_START1 step 0 and RIVER_BASE1 step 0c per-road tables withdrawn and rerun (PREREG_AQUEDUCT1.md, ROAD_LINES1 correction). Any other script that builds road lines from network.json by id should be checked the same way.
 
 Work the top of the list. An item moves into "in progress" only when one of the three finishes or is blocked. Missing data stays on
 the list so it is never forgotten. Updated by the thread at least daily, with AUTOPILOT_LOG.md.
