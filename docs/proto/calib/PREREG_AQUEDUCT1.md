@@ -205,3 +205,13 @@ e. Live only after a, b and d pass, with a CHANGELOG entry. Also check crossings
   (103 ids, fixed now). Not live. It rides with the next practice batch as its own arm (no separate batch), apart from any other change.
 - Extra mark, fixed before any run: roads whose only crossing is a lead one at 4 or fewer of 99 road-storms in the top 3 %. The Amendment 2
   marks stand; the failed 9 % mark stays failed.
+
+## BRIDGE_START1 road-height mend, code (31 Dec 16:40Z)
+- Opt-in PROTO_CHAN_CREST=1 in proto/prototype.py (default off; post-processing only, no solver change): a road point on a cell that
+  touches a water / channel / carved cell and stands at most PROTO_CHAN_LEVEL_M (default 1.0 m) above the lowest such neighbour reads
+  depth above the road's own 10 m lidar crest (z_raw_max10), as Interstates already do. Points on water / channel cells stay dropped.
+  Selftest of chan_level_cells passes. Every other road point is read as before by construction.
+- Re-reads queued on Turing, no new solve (run_storm POST_AS opt-in): bs1_cc_c1 (Clinton no-rain, the c1 run) and bs1_cc_b (Framingham
+  no-rain, the b run). Marks as fixed above: 0 of the 4 (50340, 45406, 834, 46146) close in c1; Ash Street open; Framingham 0 of 20;
+  no practice storm before these pass. Known risk, written now: the documented culvert failures sit beside channels, so the practice
+  batch may lose sites; that is what its arm will show. No 3 % gain claimed; 26.8 % untouched.
