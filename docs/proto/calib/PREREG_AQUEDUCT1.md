@@ -175,3 +175,7 @@ e. Live only after a, b and d pass, with a CHANGELOG entry. Also check crossings
   to be in the top 3 % as roads farther away. Possible reasons, not tested: real low ground along the aqueduct routes; or the road-stream
   crossings file (docs/network/crossings_all.json) was built from flowlines that include the aqueducts, so notches are still cut where
   roads cross an aqueduct line (w9 opens a notch at every crossing). v3 stays off live. No gain: d and d2 are 11/40.
+- First look at the crossings lead (31 Dec 13:10Z): docs/network/crossings_all.json holds at least 95 road crossings named on an
+  aqueduct (Quabbin 64, Springfield 17, Cosgrove 10, Wild Cat 3, plus 1 'Aqueduct Trail'); crossings on the unnamed 377 / 507 km2
+  aqueduct lines can't be picked out by name (their drainage area field is empty). w9 opens a notch at each, so v3 alone still leaves
+  these cuts. Next: list the crossings within 20 m of a dropped line (from the grid difference) and run b once more without them.
