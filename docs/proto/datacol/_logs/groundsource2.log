@@ -1,0 +1,90 @@
+$ python -u proto/datacol/c_groundsource.py v2
+md5 abd508a8a061b2947a8754c1bde613f4 expected abd508a8a061b2947a8754c1bde613f4
+uuid: string
+flood_start_date: string
+flood_end_date: string
+geometry: binary
+  -- field metadata --
+  ARROW:extension:name: 'geoarrow.wkb'
+  ARROW:extension:metadata: '{"crs": {"$schema": "https://proj.org/schema' + 1498
+area_km2: double
+english_location_name: string
+location_type: string
+earliest_publish_date: string
+latest_publish_date: string
+-- schema metadata --
+pandas: '{"index_columns": [], "column_indexes": [], "columns": [{"name":' + 1222
+geo: '{"primary_column": "geometry", "columns": {"geometry": {"encoding":' + 1408 795880
+226
+                                        uuid flood_start_date flood_end_date     area_km2 english_location_name location_type earliest_publish_date latest_publish_date                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   wkt         lon         lat
+count                                    226              226            226   226.000000                   226           226                   226                 226                                                                                                                                                                                           
+                                        uuid flood_start_date flood_end_date   area_km2                english_location_name      location_type earliest_publish_date latest_publish_date        lon        lat
+486947  0331d329-82de-5c2f-8c41-62fd4a5c6c62       2023-09-11     2023-09-12   0.028622                     North Leominster  POINT_OF_INTEREST            2023-09-12          2023-09-13 -71.739171  42.538682
+258112  be911b7f-b14c-5e0f-8530-433e3e0fa2ef       2015-12-05     2015-12-06   0.028626                   Carlisle Town Hall  CRITICAL_FACILITY            2015-12-06          2015-12-07 -71.351273  42.529384
+309085  d44375a6-9c20-5da3-b4e1-211148b62d31       2023-09-08     2023-09-13   0.028630                         Barrett Park               PARK            2023-09-12          2026-01-18 -71.776110  42.521257
+109412  a92abb68-d4e6-58e7-9a6a-ea5b0c7e8256       2023-09-11     2023-09-12   0.028636                    Meadowbrook Acres  POINT_OF_INTEREST            2023-09-11          2023-09-13 -71.751930  42.508793
+584427  7997d2aa-395a-5941-bef5-6d923c781580       2024-04-14     2024-04-15   0.028654                         North Bridge  POINT_OF_INTEREST            2024-04-14          2024-04-15 -71.350621  42.469038
+622174  6f6a593b-0395-5505-a8af-c44d4309a4d9       2024-09-22     2024-09-23   0.028657                          South Acton  POINT_OF_INTEREST            2024-09-23          2024-09-23 -71.457723  42.460461
+584438  7ea64348-fb8f-5252-84a0-f0aa58ec70a1       2024-04-14     2024-04-15   0.028660  Minute Man National Historical Park  POINT_OF_INTEREST            2024-04-14          2024-04-15 -71.301392  42.454333
+58272   67b43f3c-383a-5ec1-89d5-72ee3ffe6a6e       2024-12-04     2024-12-04   0.028681                  Wellington Crossing  POINT_OF_INTEREST            2024-12-04          2024-12-04 -71.222411  42.409067
+634135  3f1d7c55-3c5f-5f5d-9041-beeed72fc96e       2010-03-13     2010-03-15   0.028687                  Belmont High School  CRITICAL_FACILITY            2010-03-15          2010-03-16 -71.167221  42.394469
+589889  42fbff93-503c-5813-aaee-f6f3c7675398       2010-03-29     2010-04-01   0.028718                           Saxonville        SUBLOCALITY            2010-03-31          2010-04-01 -71.399505  42.326484
+660150  efd10a9a-4c5f-5c9f-88c4-a3a93dfdc2b1       2020-06-28     2020-06-29   0.028780      Norwood Hospital Emergency Room  CRITICAL_FACILITY            2020-06-28          2020-09-04 -71.201865  42.188602
+231087  62df12eb-8615-559d-8c99-ca1f135d8f75       2017-03-31     2017-03-31   0.028786                        South Grafton        SUBLOCALITY            2017-03-31          2017-03-31 -71.678258  42.173650
+93473   9168f83b-ca2c-58fd-bc96-0d912494a63f       2023-09-08     2023-09-08   0.028813                      Ayamama - Alida  POINT_OF_INTEREST            2023-09-08          2023-09-08 -71.869094  42.113467
+93472   2377827d-2859-58d4-84a2-a93aaf7d822a       2009-09-08     2009-09-10   0.028813                      Ayamama - Alida  POINT_OF_INTEREST            2009-09-09          2022-06-15 -71.869094  42.113467
+289675  227316e8-15c2-5a88-bb02-e77c8d72234b       2025-05-22     2025-05-23   0.045196                        Barrows Court              ROUTE            2025-05-23          2025-05-24 -71.200012  41.951456
+784301  3e2fb3f3-7bd1-5dc7-a142-38f838535ffc       2020-08-05     2020-08-05   3.547862                      South Lancaster        SUBLOCALITY            2020-08-05          2020-08-07 -71.691840  42.437382
+782268  d4531ae8-cdb1-5ed9-96d1-8d50fca5fe9f       2018-03-01     2018-03-03  10.645033                            Watertown           LOCALITY            2018-03-02          2018-03-03 -71.177273  42.369979
+358813  41b62d42-db99-5937-b162-e0d5a82562f1       2017-07-12     2017-07-12  14.285174                            Arlington           LOCALITY            2017-07-12          2017-07-13 -71.163717  42.418717
+358814  bb23f5e2-2dbe-57b6-8b0d-73ca1a84be97       2023-08-08     2023-08-08  14.285174                            Arlington           LOCALITY            2023-08-16          2023-08-16 -71.163717  42.418717
+368572  f41eac4c-aaad-57ee-969e-fb770956dd59       2010-03-14     2010-03-16  16.369239                           Winchester           LOCALITY            2010-03-15          2010-03-18 -71.146333  42.451787
+770978  4a642247-08eb-5b4f-8ca8-5631e6b6cd31       2023-08-08     2023-08-08  17.822397                            Brookline           LOCALITY            2023-08-08          2023-08-08 -71.140978  42.324276
+372384  90622496-09c6-5ddc-a97e-53e0d0d4f8c7       2017-10-30     2017-10-30  18.355045                            Cambridge           LOCALITY            2017-10-30          2017-10-30 -71.118639  42.375812
+372385  e8d2493f-8d26-5c70-8c16-defd8932fead       2018-08-12     2018-08-12  18.355045                            Cambridge           LOCALITY            2018-08-12          2018-08-13 -71.118639  42.375812
+784186  0ddb1e5f-c138-59fd-9630-1cd231f1acd4       2017-09-06     2017-09-06  19.416648                             Lawrence           LOCALITY            2017-09-06          2017-09-06 -71.162626  42.700479
+784187  8648f748-ca3a-5fb0-a4cd-063ceb314cf8       2019-07-11     2019-07-11  19.416648                             Lawrence           LOCALITY            2019-07-11          2019-07-12 -71.162626  42.700479
+784188  8b07b62b-4f04-5e77-b7a1-da3debf8d257       2020-07-23     2020-07-23  19.416648                             Lawrence           LOCALITY            2020-07-23          2020-07-23 -71.162626  42.700479
+784189  25900612-754c-5dca-8b98-2c138ac2d53a       2022-10-17     2022-10-18  19.416648                             Lawrence           LOCALITY            2022-10-18          2022-10-18 -71.162626  42.700479
+784185  2386a4fe-ca4f-5ecd-863d-0f42c515196f       2006-05-12     2006-05-17  19.416648                             Lawrence           LOCALITY            2006-05-16          2006-05-17 -71.162626  42.700479
+784192  db7971c7-b3fb-57ce-b4a2-d1a075b364b9       2025-08-13     2025-08-13  19.416648                             Lawrence           LOCALITY            2025-08-13          2025-08-18 -71.162626  42.700479
+784190  b15538ce-a794-57ec-831d-7402d69014fe       2023-08-08     2023-08-09  19.416648                             Lawrence           LOCALITY            2023-08-08          2023-09-12 -71.162626  42.700479
+784191  e4ab8276-3faa-5b7b-a073-b60a3254ea71       2023-08-18     2023-08-18  19.416648                             Lawrence           LOCALITY            2023-08-18          2023-08-19 -71.162626  42.700479
+368583  60dc6126-61aa-5a75-a1c8-3aa56d54d199       2023-12-17     2023-12-18  27.112082                            Wellesley           LOCALITY            2023-12-18          2023-12-18 -71.285333  42.304219
+368581  66d4f0f7-1513-5f6e-ad2e-fa865be91bbb       2023-07-21     2023-07-21  27.112082                            Wellesley           LOCALITY            2023-07-21          2023-07-22 -71.285333  42.304219
+368582  210715d5-cf90-55c7-b6db-3b5b6ec44760       2023-08-08     2023-08-08  27.112082                            Wellesley           LOCALITY            2023-08-08          2023-08-10 -71.285333  42.304219
+368577  92b8da1a-f5a2-56ce-965b-ae4e1cfadb5e       2024-01-10     2024-01-10  27.242051                              Norwood           LOCALITY            2024-01-10          2024-01-11 -71.194699  42.186092
+368578  01921a28-5fee-54b9-bbb0-086fb4311a12       2025-07-10     2025-07-10  27.242051                              Norwood           LOCALITY            2025-07-10          2025-07-10 -71.194699  42.186092
+368576  44e1ce6d-aa12-5563-82a2-e7e64804feb4       2020-06-28     2020-06-29  27.242051                              Norwood           LOCALITY            2020-06-28          2021-11-30 -71.194699  42.186092
+415186  6f3ab118-0a7c-5a0e-bb9f-c3adbd1f06e0       2025-07-10     2025-07-10  27.638597                               Dedham           LOCALITY            2025-07-10          2025-07-10 -71.177686  42.246653
+415185  74c2f00f-28c6-5148-afd6-b52e1a5ce361       2021-07-24     2021-07-24  27.638597                               Dedham           LOCALITY            2021-07-24          2021-07-24 -71.177686  42.246653
+782312  c609b47a-a801-5616-9178-cc5ea238e2bd       2017-08-02     2017-08-02  30.241833                               Medway           LOCALITY            2017-08-02          2017-08-03 -71.429144  42.153531
+368573  0a1312c5-50a2-57ea-913b-5dd086b13f1f       2017-08-02     2017-08-02  32.868852                              Needham           LOCALITY            2017-08-02          2017-08-03 -71.241039  42.281335
+368574  159f1c3e-0431-51ed-bb83-be23fac47714       2021-07-09     2021-07-09  32.868852                              Needham           LOCALITY            2021-07-10          2021-07-13 -71.241039  42.281335
+368575  bddcc2a7-5841-5747-9cea-e0e72107808a       2023-08-08     2023-08-08  32.868852                              Needham           LOCALITY            2023-08-08          2023-08-11 -71.241039  42.281335
+368952  c360c5fd-4037-54a4-864b-7e669a314600       2021-09-01     2021-09-02  33.813414                              Holland           LOCALITY            2021-09-02          2021-09-02 -72.165885  42.060126
+752474  22730536-561b-5582-b53a-86dd87467cac       2010-03-14     2010-03-16  35.709096                              Waltham           LOCALITY            2010-03-16          2010-03-18 -71.242229  42.389002
+752478  0b738729-b490-54ff-a7f7-73a1756ec463       2021-09-01     2021-09-02  35.709096                              Waltham           LOCALITY            2021-09-01          2021-09-03 -71.242229  42.389002
+752476  f43bdea9-20fa-5598-bfd5-d0878c0b88d9       2017-07-12     2017-07-12  35.709096                              Waltham           LOCALITY            2017-07-12          2017-07-13 -71.242229  42.389002
+752477  00114456-c750-5d72-8e6a-b127918da5b5       2018-09-17     2018-09-18  35.709096                              Waltham           LOCALITY            2018-09-18          2018-09-18 -71.242229  42.389002
+752479  c4bee74e-d9a5-5994-9b99-134c6de3aef7       2025-05-22     2025-05-23  35.709096                              Waltham           LOCALITY            2025-05-23          2025-05-23 -71.242229  42.389002
+752475  d33b3660-4149-5669-8272-74a00be358b6       2015-09-30     2015-09-30  35.709096                              Waltham           LOCALITY            2015-09-30          2015-09-30 -71.242229  42.389002
+782252  ce4c1aa2-cbf2-5909-909f-8fc46c9fa262       2023-07-21     2023-07-21  37.340415                               Lowell           LOCALITY            2023-07-21          2023-07-22 -71.321816  42.638946
+368960  3e8d7c48-7be4-59e2-9c62-16e82b4ede53       2023-12-20     2023-12-21  37.917265                             Medfield           LOCALITY            2023-12-20          2023-12-21 -71.305030  42.184620
+784306  97cb6ae5-a971-538a-a6ae-5b33da7444c9       2024-01-09     2024-01-10  40.225381                         Southborough           LOCALITY            2024-01-10          2024-01-10 -71.529600  42.301086
+782269  c76dbb0a-61f7-5f2c-a303-2312ad72eb4d       2023-12-20     2023-12-20  41.054857                              Wayland           LOCALITY            2023-12-20          2023-12-20 -71.359329  42.358474
+782256  0e3707cf-62cc-5f73-8350-a42aa380fcb3       2015-08-15     2015-08-15  41.193611                               Natick           LOCALITY            2015-08-16          2015-08-16 -71.349710  42.284643
+782257  a50bed11-14b7-582c-8c05-2ea26405cd38       2023-08-08     2023-08-08  41.193611                               Natick           LOCALITY            2023-08-08          2023-08-11 -71.349710  42.284643
+782353  1e334087-286e-5a5f-b467-5790c6a8cf90       2025-07-10     2025-07-10  42.602161                            Stoughton           LOCALITY            2025-07-10          2025-07-10 -71.101931  42.119235
+782264  ef2c2649-6912-5c93-bbf7-d1275a85eea4       2017-08-02     2017-08-02  46.611497                                 Stow           LOCALITY            2017-08-02          2017-08-03 -71.511476  42.429826
+784297  bde17d88-3599-5213-9bdd-e3d2eb7b9041       2021-09-01     2021-09-02  46.703598                          Northbridge           LOCALITY            2021-09-02          2021-09-03 -71.654782  42.130019
+784298  af5e9345-bb4b-5c8d-bdc5-117ec71ce49c       2024-01-08     2024-01-08  46.703598                          Northbridge           LOCALITY            2024-01-11          2024-01-11 -71.654782  42.130019
+Traceback (most recent call last):
+  File "/home/runner/work/mass-flood-watch/mass-flood-watch/proto/datacol/c_groundsource.py", line 19, in <module>
+    print((K.area_km2 < 1).sum(), (K.area_km2 < 5).sum(), 'by year', K.start_date.astype(str).str[:4].value_counts().sort_index().to_dict())
+                                                                     ^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/pandas/core/generic.py", line 6434, in __getattr__
+    return object.__getattribute__(self, name)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AttributeError: 'DataFrame' object has no attribute 'start_date'
+exit 1
