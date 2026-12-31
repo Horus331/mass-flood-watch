@@ -32,6 +32,14 @@ def pieces(S):
     return np.array([(k, h, a, b - 1, kind, min(int(d[h, a:b].max()), 9999)) for k, (_, _, d) in enumerate(S) for h in range(len(d)) for kind, l in ((1, 15), (2, 30)) for a, b in runs(whole(d[h] >= l)) if b - a >= 3], 'i4').reshape(-1, 6)
 
 
+def over(d):
+    """The road's water in every hour: the depth that at least 6 m of a stretch have (three points in a row). A single deep point does not close a road; a piece of `pieces` does, also where it bridges a short gap. d: cm [hour, point]"""
+    from scipy.ndimage import binary_closing
+    m = np.lib.stride_tricks.sliding_window_view(d, 3, axis=1).min(2).max(1)
+    for h in np.flatnonzero((m < 30) & ((d >= 30).sum(1) > 1)): m[h] = 30 if any(b - a >= 3 for a, b in runs(binary_closing(np.pad(d[h] >= 30, 6), np.ones(6))[6:-6])) else m[h]
+    return m
+
+
 def rain_grid(storm):
     """The storm's rain on a 1 km net in map metres."""
     from pyproj import Transformer; from scipy.ndimage import map_coordinates
@@ -91,9 +99,9 @@ def main(folder, storm, out, rank, reports=None, first=0, last=None, windows=Non
     last = len(np.load(core.HERE / f'data/storms/{storm}.npz')['rain']) - 1 if last is None else last; F = sorted(Path(folder).glob(f'hours_*_{storm}.npz')); out = Path(out) / f's_{storm}'; out.mkdir(parents=True, exist_ok=True); size, dry = water(F, storm, out, first, last); print(len(F), 'basins, water', round(size / 1e6, 1), 'MB, squares without a run', dry); S = []
     for f in F: b = f.stem.split('_')[1]; S += spans(*finer(np.load(f), b, sorted(Path(windows).glob(f'q_{b}_*.npz')) if windows else []))
     _, _, R = base.roads(); TT = [t['n'] for t in base.towns()[0] if t['d3']]; S = [s for s in S if (R['town'][s[0]] or '').title() in TT]; P = pieces(S); ids = sorted({s[0] for s in S}); at = {r: k for k, r in enumerate(ids)}; own = np.array([at[s[0]] for s in S]); H = len(S[0][2]); cm = np.zeros((len(ids), H), 'i4')
-    for k, s in zip(own, S): cm[k] = np.maximum(cm[k], s[2].max(1))
+    for k, s in zip(own, S): cm[k] = np.maximum(cm[k], over(s[2]))
     best = {}
-    for k, (r, p, d) in enumerate(S): q = d.max(0); a = int(q.argmax()); best[r] = max(best.get(r, (0,)), (int(q[a]), round(float(p[a, 0])), round(float(p[a, 1]))))
+    for k, (r, p, d) in enumerate(S): q = np.lib.stride_tricks.sliding_window_view(d, 3, axis=1).min(2).max(0); q[q.argmax()] = max(q.max(), over(d).max()); a = int(q.argmax()) + 1; best[r] = max(best.get(r, (-1,)), (int(q[a - 1]), round(float(p[a, 0])), round(float(p[a, 1]))))
     closed = {r for r in ids if cm[at[r]].max() >= 30}; order = [r for r in (json.loads(Path(rank).read_text()) if Path(rank).exists() else ranking(storm, F)) if r in closed]; place = {r: k + 1 for k, r in enumerate(order)}; rain, edge, corner, t0 = rain_grid(storm); names = sorted({R['name'][r] for r in ids}); na = {n: k for k, n in enumerate(names)}; n, xy = base.chain([s[1] for s in S], corner[0], corner[1]); inside = base_mask(corner, rain.shape[1:]); L = json.loads(Path(reports).read_text()) if reports else []
     about = dict(id=storm, first=first, last=last, t0=t0, hours=len(rain), corner=corner, side=1000, net=rain.shape[1:], deep=len(closed), towns=TT, names=names, dry=dry, reports=L, **say)
     print('storm', pack.write(out / 'storm.bin', about=about, rain=pack.steps(np.round(rain * 10).astype('u2'), 2), edge=(edge * 255).astype('u1'), heavy=np.round(rain[:, inside].max(1) * 10).astype('u2'), road=np.array(ids, 'i4'), name=np.array([na[R['name'][r]] for r in ids], 'u2'), town=np.array([TT.index((R['town'][r] or '').title()) for r in ids], 'u1'), cls=np.array([R['cls'][r] for r in ids], 'u1'), cars=np.array([R['cars'][r] for r in ids], 'i4'), rank=np.array([place.get(r, 0) for r in ids], 'u2'), spot=np.array([best[r][1:] for r in ids], 'i4'), cm=pack.steps(np.minimum(cm, 9999).astype('u2'), 1), span_road=own.astype('u2'), span_n=n, span_xy=xy, piece=P.astype('i4')), len(ids), 'roads', len(closed), 'closed', len(P), 'pieces')
