@@ -33,3 +33,25 @@ Written 31 Dec 2026 00:05Z, before any run. Nothing live changes. Held-out 26.8 
 - Split, cells and m3: (a) inside a 'lakes' polygon, (b) inside an 'areas' polygon and not (a), (c) over 50 km2 outside (a) and (b),
   (d) the rest. Same two finished start.wd files, no model run. Step 1's LF_BASEFLOW_WATER=lake uses mask (a).
 - Clinton: no finished pair of zero-rain runs exists there; its count comes with step 1's runs. Step 1 marks unchanged.
+
+## Step 0 result (Amendment 1 split; readout river_base1_step0b, 31 Dec 02:07Z; Framingham box only)
+| class | cells | m3 | mean start depth |
+|---|---|---|---|
+| (a) in a lake polygon | 6,114 | 294,504 | 0.12 m |
+| (b) in a river-area polygon | 4,250 | 507,444 | 0.30 m |
+| (c) channel over 50 km2 outside (a), (b) | 5,484 | 663,951 | 0.30 m |
+| (d) the rest | 8,513 | 69,486 | 0.02 m |
+| all | 24,361 | 1,535,385 | |
+Lakes hold 19 % of the removed water, rivers ((b) + (c)) 76 %, (d) 4.5 %.
+
+## Amendment 2 (31 Dec 03:00Z, written before the per-road count and before any (d)-only run)
+- The autopilot (NEAR_WATER1, its own measure, not reproduced yet) finds none of the 20 Framingham roads within 60 m of a lake polygon,
+  and 14 of them (300, 302, 13823, 15393, 20776, 27813, 28034, 33711, 45459, 45502, 46341, 46350, 46356, 52428) 428 m or more from
+  every lake, river area and mapped river line in docs/water.json; in arm 1 two roads about 1.2 km from mapped water pass 30 cm at
+  0.1 h. Its inference: the source is class (d) (small channel cells, probably ftype 558 paths along brooks) or water let down from
+  upstream ponds. So step 1 (lake-only) is expected to fail its mark; the mark stays as written.
+- (i) No model run: for each of the 20 roads, the removed start water within 100 m by class a to d, the largest start depth there, and
+  (d) split at 5 km2 drainage.
+- (ii) One more zero-rain arm on the same box (START_POOL1 arm 1 set-up), start water removed on (d) only. Marks, fixed now: (d)-only
+  leaves 4 or fewer of the 14 closed -> small paths are the source, and lakes and rivers may keep their water for step 2; 10 or more
+  still closed -> not (d); 5 to 9 -> partial, report counts. Shadow only; no 3 % claim; held-out 26.8 % untouched.
