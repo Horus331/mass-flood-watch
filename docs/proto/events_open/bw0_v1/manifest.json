@@ -1,7 +1,7 @@
 {
  "plan": "proto/turing/plans/open_bw0_v1.json",
  "dest": "docs/proto/events_open/bw0_v1",
- "collected_utc": "2026-12-30T21:35Z",
+ "collected_utc": "2026-12-31T00:15Z",
  "tasks": {
   "bw0_ev20150531_base": {
    "storm": "ev20150531",
@@ -42,9 +42,13 @@
   "bw0_ev20180814_base": {
    "storm": "ev20180814",
    "arm": "base",
-   "status": "failed: w9",
+   "status": "done",
    "files": [
-    "FAILED"
+    "score_v2.json",
+    "points.json",
+    "flood_meta.json",
+    "w9_tail.txt",
+    "segpd.json"
    ]
   },
   "bw0_ev20190606_base": {
