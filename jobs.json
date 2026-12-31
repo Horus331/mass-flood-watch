@@ -55812,6 +55812,92 @@
     "bs1_open_base_v1_cc_repost"
    ],
    "why": "BRIDGE_START1 mend arm: bring open_base_v1_cc scores to main"
+  },
+  {
+   "id": "bs1b_open_bw0_v1_cc_repost",
+   "kind": "repost_plan",
+   "env": {
+    "PLAN": "proto/turing/plans/open_bw0_v1_cc.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "03:00:00"
+   },
+   "why": "BRIDGE_START1 mend arm (requeued after the plan KEY mend): re-post open_bw0_v1_cc with PROTO_CHAN_CREST=1; CPU, no new solve"
+  },
+  {
+   "id": "bs1b_open_bw0_v1_cc_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_bw0_v1_cc.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "bs1b_open_bw0_v1_cc_repost"
+   ],
+   "why": "BRIDGE_START1 mend arm: bring open_bw0_v1_cc scores to main (collects one after another)"
+  },
+  {
+   "id": "bs1b_open_aq1_d2_cc_repost",
+   "kind": "repost_plan",
+   "env": {
+    "PLAN": "proto/turing/plans/open_aq1_d2_cc.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "03:00:00"
+   },
+   "why": "BRIDGE_START1 mend arm (requeued after the plan KEY mend): re-post open_aq1_d2_cc with PROTO_CHAN_CREST=1; CPU, no new solve"
+  },
+  {
+   "id": "bs1b_open_aq1_d2_cc_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_aq1_d2_cc.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "bs1b_open_aq1_d2_cc_repost",
+    "bs1b_open_bw0_v1_cc_collect"
+   ],
+   "why": "BRIDGE_START1 mend arm: bring open_aq1_d2_cc scores to main (collects one after another)"
+  },
+  {
+   "id": "bs1b_open_base_v1_cc_repost",
+   "kind": "repost_plan",
+   "env": {
+    "PLAN": "proto/turing/plans/open_base_v1_cc.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "12:00:00"
+   },
+   "why": "BRIDGE_START1 mend arm (requeued after the plan KEY mend): re-post open_base_v1_cc with PROTO_CHAN_CREST=1; CPU, no new solve"
+  },
+  {
+   "id": "bs1b_open_base_v1_cc_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_base_v1_cc.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "bs1b_open_base_v1_cc_repost",
+    "bs1b_open_aq1_d2_cc_collect"
+   ],
+   "why": "BRIDGE_START1 mend arm: bring open_base_v1_cc scores to main (collects one after another)"
   }
  ],
  "cancel": [
