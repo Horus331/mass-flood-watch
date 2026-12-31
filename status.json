@@ -85659,8 +85659,109 @@
    "why": [
     "log: logs/bs1_open_base_v1_cc_collect.txt"
    ]
+  },
+  "bs1b_open_bw0_v1_cc_repost": {
+   "status": "submitted",
+   "slurm_id": "2888817",
+   "kind": "repost_plan",
+   "env": {
+    "PLAN": "proto/turing/plans/open_bw0_v1_cc.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "03:00:00"
+   },
+   "after": [],
+   "at": "2026-12-31T18:13:39Z",
+   "error": null
+  },
+  "bs1b_open_bw0_v1_cc_collect": {
+   "status": "submitted",
+   "slurm_id": "2888818",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_bw0_v1_cc.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "bs1b_open_bw0_v1_cc_repost"
+   ],
+   "at": "2026-12-31T18:13:39Z",
+   "error": null
+  },
+  "bs1b_open_aq1_d2_cc_repost": {
+   "status": "submitted",
+   "slurm_id": "2888819",
+   "kind": "repost_plan",
+   "env": {
+    "PLAN": "proto/turing/plans/open_aq1_d2_cc.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "03:00:00"
+   },
+   "after": [],
+   "at": "2026-12-31T18:13:39Z",
+   "error": null
+  },
+  "bs1b_open_aq1_d2_cc_collect": {
+   "status": "submitted",
+   "slurm_id": "2888820",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_aq1_d2_cc.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "bs1b_open_aq1_d2_cc_repost",
+    "bs1b_open_bw0_v1_cc_collect"
+   ],
+   "at": "2026-12-31T18:13:39Z",
+   "error": null
+  },
+  "bs1b_open_base_v1_cc_repost": {
+   "status": "submitted",
+   "slurm_id": "2888821",
+   "kind": "repost_plan",
+   "env": {
+    "PLAN": "proto/turing/plans/open_base_v1_cc.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "12:00:00"
+   },
+   "after": [],
+   "at": "2026-12-31T18:13:39Z",
+   "error": null
+  },
+  "bs1b_open_base_v1_cc_collect": {
+   "status": "submitted",
+   "slurm_id": "2888822",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_base_v1_cc.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "bs1b_open_base_v1_cc_repost",
+    "bs1b_open_aq1_d2_cc_collect"
+   ],
+   "at": "2026-12-31T18:13:39Z",
+   "error": null
   }
  },
- "updated": "2026-12-31T17:43:26Z",
+ "updated": "2026-12-31T18:13:39Z",
  "paused": false
 }
