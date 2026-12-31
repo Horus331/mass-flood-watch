@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-31T16:13:23Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-31T16:43:16Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2349,8 +2349,8 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | aqueduct1_near60 | site_readout | completed | 2887712 | 1 / 0 | 2026-12-31T12:12:03Z | 2026-12-31T12:42:15Z |  |
 | fcd3_forecast_d3_2026123112 | forecast_d3 | completed | 2888094 | 8 / 0 | 2026-12-31T14:12:43Z | 2026-12-31T16:13:22Z |  |
 | fcd3_forecast_d3_2026123112_post0 | forecast_d3 | completed | 2888095 | 1 / 0 | 2026-12-31T14:12:43Z | 2026-12-31T15:43:07Z |  |
-| fcd3_forecast_d3_2026123112_post | forecast_d3 | running | 2888096 | 6 / 0 | 2026-12-31T14:12:43Z |  |  |
+| fcd3_forecast_d3_2026123112_post | forecast_d3 | completed | 2888096 | 7 / 0 | 2026-12-31T14:12:43Z | 2026-12-31T16:43:16Z |  |
 | aqueduct1_xing20 |  | rejected |  |  /  | 2026-12-31T14:12:43Z |  | env key 'MODE' not listed for kind |
 | aqueduct1_xing20b | site_readout | completed | 2888255 | 1 / 0 | 2026-12-31T15:12:57Z | 2026-12-31T15:43:07Z |  |
-| bs1_cc_c1 | run_storm | submitted | 2888459 |  /  | 2026-12-31T16:13:22Z |  |  |
-| bs1_cc_b | run_storm | submitted | 2888460 |  /  | 2026-12-31T16:13:23Z |  |  |
+| bs1_cc_c1 | run_storm | completed | 2888459 | 1 / 0 | 2026-12-31T16:13:22Z | 2026-12-31T16:43:16Z |  |
+| bs1_cc_b | run_storm | completed | 2888460 | 1 / 0 | 2026-12-31T16:13:23Z | 2026-12-31T16:43:16Z |  |
