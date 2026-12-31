@@ -1,0 +1,19 @@
+name: Fire water calls - national fire files, Massachusetts water calls by year
+on:
+  push:
+    branches: [claude/project-thread-jy9qog]
+    paths: ['.github/workflows/firecalls_nfirs.yml']
+permissions: { contents: write }
+jobs:
+  year:
+    strategy: { fail-fast: false, max-parallel: 6, matrix: { y: [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025] } }
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: proto/firecalls }
+      - run: |
+          mkdir -p /tmp/dl && cd /tmp/dl; df -h / | cat
+          curl -sSfL --retry 4 -o y.zip https://fema.gov/about/reports-and-data/openfema/nfirs/nfirs_pdr_${{ matrix.y }}_gpkg.zip; unzip -q y.zip -d x; rm y.zip; ls -laR x
+      - run: g=$(find /tmp/dl/x -iname '*.gpkg' | head -1); python3 -I proto/firecalls/nfirs_extract.py "$g" ${{ matrix.y }} /tmp/out
+      - run: bash proto/firecalls/box_push.sh nfirs_${{ matrix.y }} /tmp/out
