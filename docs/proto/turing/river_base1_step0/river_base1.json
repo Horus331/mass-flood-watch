@@ -1,0 +1,22 @@
+{
+ "rule": "RIVER_BASE1 step 0 (proto/river_base1.py)",
+ "box": [
+  192000.0,
+  892000.0,
+  212000.0,
+  912000.0
+ ],
+ "res_m": 20.0,
+ "arms": {
+  "with_water": "run_ev20150531_proto_start_pool1_arm1",
+  "without": "run_ev20150531_proto_start_pool1_arm1b"
+ },
+ "lake_polygons": "not used: no NHDPlus HR waterbody layer on this path; cells 50 km2 or less are lakes, ponds or wide-water buffers",
+ "removed": 24361,
+ "area_over_50km2": 11864,
+ "area_50km2_or_less": 12497,
+ "of_which_wider_than_cell": 0,
+ "channel_cells_with_water": 54523,
+ "removed_volume_m3": 1535385.0,
+ "removed_volume_over_50km2_m3": 1419870.0
+}
