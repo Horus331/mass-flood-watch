@@ -11,6 +11,7 @@ Window = t0 .. t0 + hours + 24 h (UTC).  Locked storms (PROTOCOL.md §2) are nev
 """
 import os, sys, re, csv, json, time, datetime as dt
 import requests
+from blank_contacts import blank      # e-mails and phone numbers are blanked before saving
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, 'docs', 'proto', 'obs', 'round3'); os.makedirs(OUT, exist_ok=True)
@@ -59,7 +60,7 @@ def compact(i):
     rt = i.get('request_type') or {}; md = i.get('media') or {}
     return dict(id=i.get('id'), created_at=i.get('created_at'), acknowledged_at=i.get('acknowledged_at'), closed_at=i.get('closed_at'),
                 status=i.get('status'), lat=i.get('lat'), lng=i.get('lng'), address=i.get('address'), summary=i.get('summary'),
-                description=(i.get('description') or '')[:600], request_type=rt.get('title'), request_type_id=rt.get('id'),
+                description=blank(i.get('description') or '')[:600], request_type=rt.get('title'), request_type_id=rt.get('id'),
                 organization=rt.get('organization'), html_url=i.get('html_url'),
                 photo=bool(md.get('image_full') or md.get('image_square_100x100') or md.get('representative_image_url')),
                 reporter_kind=((i.get('reporter') or {}).get('role') or (i.get('reporter') or {}).get('civic_points') and 'citizen'))
