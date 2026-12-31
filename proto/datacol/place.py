@@ -97,7 +97,7 @@ for f in sorted(os.listdir(f'{D}/nwstext')):
                 if k in SEEN: continue
                 SEEN.add(k); add('NWS statement', d, tn, x, y[0] if y else None, y[1] if y else None, ('named road' if y[2] < 1500 else 'named long road') if y else 'town only', 'reported to the weather service', s, 'https://mesonet.agron.iastate.edu/wx/afos/', r['issued_local'][:11])
 # 3 rain observers
-for f in sorted(os.listdir(f'{D}/cocorahs')):
+for f in sorted(x for x in os.listdir(f'{D}/cocorahs') if x.startswith('cocorahs_')):
     for r in csv.DictReader(gzip.open(f'{D}/cocorahs/{f}', 'rt')):
         a = re.sub(r'(?i)^(no|none|no flooding occurred)$', 'none', r['flooding']).lower(); n = r['notes']; rn = float(r['rain_in']) if re.match(r'^[\d.]+$', r['rain_in']) else 0; w = bool(re.search(r'(?i)(road|street|route|rt|highway|driveway|underpass|intersection)[^.]{0,40}(flood|closed|under ?water|impass|wash)|(flood|under ?water|impass|washed out)[^.]{0,40}(road|street|route|highway|underpass|intersection)', n)) and not re.search(r'(?i)\bno (street |road |visible |significant |signs of )?flood', n)
         if a in ('', 'none') and not w and not (a == 'none' and rn >= 1): continue

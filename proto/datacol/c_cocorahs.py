@@ -1,4 +1,5 @@
 """CoCoRaHS rain observers (CC BY 4.0, credit CoCoRaHS): the 'Flooding' answer (No / Minor / Moderate / Severe) and flood words in the notes, District 3 counties, all years.
+WARNING: days with a blank answer are not saved here, and people who rarely answer do so mostly when it floods: compare within one observer (daily_rain_*.csv.gz has every day's rain).
 'No' is an observer saying nothing flooded around them that day: the only open source with a stated negative. It speaks for the area round the observer, not for one road."""
 import requests, time, sys, os, io, csv, re, gzip, datetime as dt, collections, concurrent.futures as cf
 sys.path.insert(0, os.path.dirname(__file__)); from scrub import scrub
