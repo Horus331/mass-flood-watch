@@ -73,10 +73,10 @@ jobs:
         env: {GH_TOKEN: "${{ github.token }}", RUNS: "${{ needs.storm.outputs.run }}", LIST: "${{ needs.storm.outputs.list }}", S: "${{ needs.storm.outputs.storm }}"}
       - run: |
           R=flood/site/rank/${S}_reports.json; [ -f $R ] || R=
-          mkdir -p streets/s_$S; if [ -n "$USUAL" ]; then read r l <<< "$USUAL"; mkdir -p usual; gh run download $r -R "$GITHUB_REPOSITORY" -p "$l *" -D gotu; find gotu -name 'hours_*.npz' -exec mv -f -t usual {} +; cp flood/site/corner/ordinary/hours_*.npz usual/ 2>/dev/null || true; ls usual | wc -l; MORE="$MORE usual=usual"; fi
+          mkdir -p streets/s_$S; if [ -n "$USUAL" ]; then read r l <<< "$USUAL"; mkdir -p usual; gh run download $r -R "$GITHUB_REPOSITORY" -p "$l *" -D gotu; find gotu \( -name 'hours_*.npz' -o -name 'points_*.npz' \) -exec mv -f -t usual {} +; cp flood/site/corner/ordinary/*.npz usual/ 2>/dev/null || true; ls usual | wc -l; MORE="$MORE usual=usual"; fi
           python -m flood.site.storm hours $S out flood/site/rank/$S.json $R windows=streets/s_$S $MORE
-          if [ -n "$USUAL" ]; then C=$(python -c "from flood.site import pack; import sys; print(*pack.read('out/s_$S/storm.bin')['about']['corner'])"); python -m flood.site.trust streets/s_$S $S usual $C; fi
+          if [ -n "$USUAL" ]; then C=$(python -c "from flood.site import pack; import sys; print(*pack.read('out/s_$S/storm.bin')['about']['corner'])"); python -m flood.site.trust streets/s_$S $S usual $C; python -m flood.checks.closed_check usual; fi
           rm -rf "flood/site/page/data/s_$S"; mkdir -p flood/site/page/data flood/site/deep; cp -r out/* flood/site/page/data/; [ ! -f streets/s_$S/windows.json ] || python -m flood.site.streets together streets/s_$S flood/site/page/data/s_$S; cp pack/deep/* flood/site/deep/; du -sh flood/site/page/data/*
           git config user.name mfw-bot && git config user.email mfw-bot@users.noreply.github.com
-          git add -A flood/site && git commit -qm "Website files of a storm" && for k in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep 6; done; exit 1
+          { [ ! -f flood/results/closed_check.json ] || git add flood/results/closed_check.json; } && git add -A flood/site && git commit -qm "Website files of a storm" && for k in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep 6; done; exit 1
         env: {S: "${{ needs.storm.outputs.storm }}", MORE: "${{ needs.storm.outputs.more }}", USUAL: "${{ needs.storm.outputs.usual }}", GH_TOKEN: "${{ github.token }}"}
