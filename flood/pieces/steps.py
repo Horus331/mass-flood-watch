@@ -38,10 +38,10 @@ def _entries(place, low, D, x0, y0):
     return got, up
 
 
-def _flood_dams(ground, street, x0, y0):
-    """The Army Corps dams whose pool lies in this basin. The outlet is cut open as a path for the brooks; where the foot lies in the next basin, the ground around the dam is added. -> ground, dams"""
+def _flood_dams(ground, street, x0, y0, state=False):
+    """The Army Corps dams (state: those of the Commonwealth instead) whose pool lies in this basin. The outlet is cut open as a path for the brooks; where the foot lies in the next basin, the ground around the dam is added. -> ground, dams"""
     from shapely.geometry import MultiPoint, mapping
-    ny, nx = ground.shape; at = lambda q: (int((q[1] - y0) // 2), int((q[0] - x0) // 2)); on = lambda q: 0 <= at(q)[0] < ny and 0 <= at(q)[1] < nx and np.isfinite(ground[at(q)]); D = [d for d in json.loads((ROOT / 'flood/data/flood_dams.json').read_text())['dams'] if on(d['pool'])]
+    ny, nx = ground.shape; at = lambda q: (int((q[1] - y0) // 2), int((q[0] - x0) // 2)); on = lambda q: 0 <= at(q)[0] < ny and 0 <= at(q)[1] < nx and np.isfinite(ground[at(q)]); D = [d for d in json.loads((ROOT / 'flood/data/flood_dams.json').read_text())['dams'] if (d.get('owner') == 'State') == state and on(d['pool'])]
     for d in D:
         a, b = np.array(d['pool']), np.array(d['foot'])
         if not on(b):
@@ -73,9 +73,9 @@ def culverts_and_beds(tray, side=20, brook_ha=25, dig=True, city=30., city_deepe
     """Mapped crossings and hidden culverts are cut open. Brooks and rivers get a bed that runs down all the way, as wide and deep as a Massachusetts river of that size (terrain.channel).
     Where more than `city` per cent within 250 m is paved, a brook counts as built; it can be made `city_deeper` times as deep and at least `city_depth_m` deep (experiments/built.yaml), and smoother (fine_inside). Street sags get a drain.
     pond_m: ponds and lakes are this deep, start full, and keep their level behind their dam (0: they count as flat ground, and brooks are dug through them).
-    flood_dams: the dams of the Army Corps hold water back and let out only so much (data/flood_dams.json, rules/second.md): true, the most they ever do; storm, what they do in the first 60 hours of a storm.
+    flood_dams: the dams of the Army Corps hold water back and let out only so much (data/flood_dams.json, rules/second.md): true, the most they ever do; storm, what they do in the first 60 hours of a storm; state, only the small ones of the Commonwealth above Maynard, with a fixed outlet (rules/when.md).
     tunnels: brooks that a town's own map shows in a tunnel run there, below the streets (data/tunnels.npz, rules/sealed.md). city_hollows: where more than `city` per cent is paved, every closed hollow has a drain, not only one whose lowest spot is on a road; a pond keeps its water. far: metres that a drain may run where nothing lower lies within 400 m (0: such a hollow has none)."""
-    x0, y0, w, h = tray['box']; k = side // 2; Z, _ = T.openings(tray['street_m'].copy(), x0, y0); road = T.roads(x0, y0, w // 2, h // 2); ground, dams = _flood_dams(tray['ground_m'].copy(), tray['street_m'], x0, y0) if flood_dams else (tray['ground_m'], []); Z, _ = T.hidden_culverts(np.where(np.isfinite(ground), np.minimum(Z, ground) if dams else Z, np.nan), road)
+    x0, y0, w, h = tray['box']; k = side // 2; Z, _ = T.openings(tray['street_m'].copy(), x0, y0); road = T.roads(x0, y0, w // 2, h // 2); ground, dams = _flood_dams(tray['ground_m'].copy(), tray['street_m'], x0, y0, flood_dams == 'state') if flood_dams else (tray['ground_m'], []); Z, _ = T.hidden_culverts(np.where(np.isfinite(ground), np.minimum(Z, ground) if dams else Z, np.nan), road)
     pipe = None
     if tunnels: Z, pipe = T.tunnels(np.where(np.isfinite(Z), Z, np.nan), x0, y0, k)
     ny, nx = Z.shape[0] // k, Z.shape[1] // k; low = np.where(np.isfinite(Z[:ny * k, :nx * k]), Z[:ny * k, :nx * k], np.inf).reshape(ny, k, nx, k).min((1, 3)); come = [(y, x, places.km2(a) * 1e6) for a, y, x in _entries(tray['place'], low, side, x0, y0)[0]]
