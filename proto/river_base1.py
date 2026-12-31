@@ -22,6 +22,35 @@ def read_asc(p):
     return a, hdr
 
 
+def water_masks(x0, y1, nx, ny, res, path=None):
+    """docs/water.json 'lakes' and 'areas' polygons rasterised on the run grid (Amendment 1): returns (lake, areas) bool arrays."""
+    from pyproj import Transformer
+    W = json.load(open(path or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'docs', 'water.json')))
+    from matplotlib.path import Path
+    OX, OY, Q = -73.6, 41.1, 100000.0; tr = Transformer.from_crs(4326, 26986, always_xy=True); out = []
+    for k in ('lakes', 'areas'):
+        M = np.zeros((ny, nx), bool)
+        for a in W.get(k, []):
+            if len(a) < 6: continue
+            v = np.asarray(a, np.int64); x, y = tr.transform(OX + np.cumsum(v[0::2]) / Q, OY + np.cumsum(v[1::2]) / Q); x, y = np.asarray(x), np.asarray(y)
+            c0, c1 = max(0, int((x.min() - x0) // res)), min(nx, int((x.max() - x0) // res) + 1)
+            r0, r1 = max(0, int((y1 - y.max()) // res)), min(ny, int((y1 - y.min()) // res) + 1)
+            if c0 >= c1 or r0 >= r1: continue
+            cc, rr = np.meshgrid(np.arange(c0, c1), np.arange(r0, r1))
+            inside = Path(np.c_[x, y]).contains_points(np.c_[x0 + (cc.ravel() + 0.5) * res, y1 - (rr.ravel() + 0.5) * res]).reshape(cc.shape)
+            M[r0:r1, c0:c1] ^= inside      # even-odd: a ring inside a ring (an island) toggles back, as the map draws it
+        out.append(M)
+    return out
+
+
+def split4(st1, st0, area, lake, areas, res):
+    """Amendment 1: (a) in a lake polygon, (b) in a river-area polygon not (a), (c) over 50 km2 outside both, (d) the rest; cells and m3."""
+    s1 = np.nan_to_num(st1); rem = (s1 > 0) & (np.nan_to_num(st0) <= 0)
+    a = rem & lake; b = rem & areas & ~lake; c = rem & ~lake & ~areas & (area > 50); d = rem & ~a & ~b & ~c
+    return {k: dict(cells=int(m.sum()), m3=round(float(s1[m].sum() * res * res), 0), mean_start_m=round(float(s1[m].mean()), 3) if m.any() else None)
+            for k, m in (('a_lake', a), ('b_river_area', b), ('c_channel_over_50km2', c), ('d_rest', d))}
+
+
 def split(st1, st0, area, width, res):
     """Cells with start water in the 'with' arm and none in the 'without' arm, by drainage area and by modelled channel width."""
     rem = (np.nan_to_num(st1) > 0) & (np.nan_to_num(st0) <= 0)
@@ -46,6 +75,10 @@ def turing(name):
     out = dict(rule='RIVER_BASE1 step 0 (proto/river_base1.py)', box=[x0, y0, x0 + nx * res, y1], res_m=res, arms=ARMS,
                lake_polygons='not used: no NHDPlus HR waterbody layer on this path; cells 50 km2 or less are lakes, ponds or wide-water buffers',
                **split(st1, st0, area, width, res))
+    try:
+        lake, areas = water_masks(x0, y1, nx, ny, res); out['amendment1'] = split4(st1, st0, area, lake, areas, res)
+        out['lake_polygons'] = 'docs/water.json lakes / areas (stand-in for NHDPlus HR waterbodies; Amendment 1)'
+    except Exception as e: out['amendment1_error'] = repr(e)[:200]
     R = os.path.join('results', name); os.makedirs(R, exist_ok=True); json.dump(out, open(os.path.join(R, 'river_base1.json'), 'w'), indent=1)
     print(json.dumps(out))
 
@@ -56,6 +89,8 @@ def selftest():
     s = split(st1, st0, area, width, 20.0)
     assert s['removed'] == 2 and s['area_over_50km2'] == 1 and s['area_50km2_or_less'] == 1 and s['of_which_wider_than_cell'] == 1, s
     assert s['channel_cells_with_water'] == 4 and s['removed_volume_m3'] == round(0.5 * 400, 0), s
+    q = split4(st1, st0, area, np.array([[1, 0, 0], [0, 0, 0]], bool), np.zeros((2, 3), bool), 20.0)
+    assert q['a_lake']['cells'] == 1 and q['d_rest']['cells'] == 1 and q['c_channel_over_50km2']['cells'] == 0, q
     print('selftest ok')
 
 
