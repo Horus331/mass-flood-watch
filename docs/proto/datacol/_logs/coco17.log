@@ -1,0 +1,94 @@
+$ python -u proto/datacol/c_cocorahs.py 2017 2020
+12958 failed []
+('Daily', 2017, '-') 16495
+('Daily', 2017, 'Minor') 87
+('Daily', 2017, 'No') 841
+('Daily', 2017, 'No flooding occurred') 2457
+('Daily', 2017, 'None') 159
+('Daily', 2017, 'Unusual') 7
+('Daily', 2018, '-') 17197
+('Daily', 2018, 'Minor') 92
+('Daily', 2018, 'No') 772
+('Daily', 2018, 'No flooding occurred') 2792
+('Daily', 2018, 'None') 260
+('Daily', 2018, 'Unusual') 24
+('Daily', 2019, '-') 18329
+('Daily', 2019, 'Minor') 118
+('Daily', 2019, 'No') 859
+('Daily', 2019, 'No flooding occurred') 3713
+('Daily', 2019, 'None') 567
+('Daily', 2019, 'Severe') 2
+('Daily', 2019, 'Unusual') 18
+('SigWx', 2017, '-') 30
+('SigWx', 2017, 'Minor') 5
+('SigWx', 2017, 'No') 21
+('SigWx', 2017, 'Unusual') 3
+('SigWx', 2018, '-') 31
+('SigWx', 2018, 'Minor') 14
+('SigWx', 2018, 'No') 19
+('SigWx', 2018, 'Unusual') 6
+('SigWx', 2019, '-') 9
+('SigWx', 2019, 'Minor') 10
+('SigWx', 2019, 'No') 9
+('SigWx', 2019, 'Unusual') 4
+['Daily', '2017-01-04', '07:00 AM', 'MA-MD-51', 'Maynard 0.7 ESE', '42.4202766418457', '-71.4448471069336', '0.90', 'Minor', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Current temperature 32.5°F. All snow not in piles is melted. Minor flooding during rain last night due to ground being frozen snowmelt and rain. Ground is squishy this morning.']
+['Daily', '2017-01-03', '07:00 AM', 'MA-MD-42', 'Holliston 0.8 S', '42.1882', '-71.4339', '0.05', '', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Light rain overnight more on the way. Ground is frozen so water is ponding on yards.']
+['Daily', '2017-02-25', '07:00 AM', 'MA-WR-53', 'Clinton 0.2 E', '42.41922', '-71.68134', '0.00', 'Minor', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Clear sky. Snow has all but melted. Minimal standing water on North-East side of the house yesterday. Mostly drained this morning.']
+['Daily', '2017-02-10', '08:00 AM', 'MA-MD-62', 'Chelmsford 1.2 E', '42.597167', '-71.344931', '0.63', '', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Lots of blowing fluffy snow. Hard to get a reasonable depth measurement. Collected around 3:30pm yesterday to make sure the gauge didn\'t overflow. That melted down to 0.53" and this morning\'s collection added 0.10".']
+['Daily', '2017-04-20', '07:00 AM', 'MA-WR-42', 'Northborough 2.3 N', '42.3453503429254', '-71.6439056396484', '0.09', 'No', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Only one pool of standing water in vernal wetland :-( . No precip at 7:00 am.']
+['Daily', '2017-04-19', '07:00 AM', 'MA-WR-42', 'Northborough 2.3 N', '42.3453503429254', '-71.6439056396484', '0.00', 'No', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Almost no standing water left in vernal wetland. That means this locality is very dry. Will be interesting to see the effects of the precip this week.']
+['Daily', '2017-04-16', '07:00 AM', 'MA-WR-42', 'Northborough 2.3 N', '42.3453503429254', '-71.6439056396484', '0.01', 'No', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Vernal wetland still has some standing water.']
+['Daily', '2017-04-10', '07:00 AM', 'MA-WR-42', 'Northborough 2.3 N', '42.3453503429254', '-71.6439056396484', '0.00', 'No', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Skies cloudless no wind overnight low temp +46F some standing water remains in vernal wetland lawns and gardens quite dry fully workable for early planting.']
+['Daily', '2017-04-09', '07:00 AM', 'MA-WR-42', 'Northborough 2.3 N', '42.3453503429254', '-71.6439056396484', '0.00', 'No', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Skies cloudless no wind overnight low temp +34F some standing water remains in vernal wetland peepers observed since 7 April !']
+['Daily', '2017-04-07', '08:48 AM', 'MA-WR-58', 'Lunenburg 0.6 NE', '42.601804', '-71.716538', '1.04', '', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Significant storm after 8 am yesterday. Local groundwater ponding is significant and streams are high but not flood.']
+['Daily', '2017-04-07', '07:00 AM', 'MA-WR-42', 'Northborough 2.3 N', '42.3453503429254', '-71.6439056396484', '1.08', 'No', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'No flooding but vernal wetland *finally* has some standing water unusual to be this late in the season.']
+['Daily', '2017-04-06', '06:00 AM', 'MA-WR-8', 'Fitchburg 1.6 SSW', '42.566737', '-71.821695', 'T', '', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Soaking rain-Flood Watch for area']
+['Daily', '2017-04-07', '07:00 AM', 'MA-NF-1', 'Norwood 1.3 NW', '42.19738', '-71.2152672', '1.13', '', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Rain yesterday was heavy from late morning into the afternoon. Showers and thunderstorms in the evening then lighter showers which ended around midnight. No flooding observed..']
+['Daily', '2017-05-14', '07:00 AM', 'MA-WR-32', 'Auburn 1.9 ESE', '42.1888198852539', '-71.8000793457031', '1.48', '', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Start:5:00 PM Heaviest(observed) 9-11:00 PM but not intense enough to warrant flood report. Still drizzling at 7:00 AM.']
+['Daily', '2017-05-14', '07:00 AM', 'MA-WR-42', 'Northborough 2.3 N', '42.3453503429254', '-71.6439056396484', '1.21', 'No', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Vernal wetland again has some standing water.']
+['Daily', '2017-05-06', '07:00 AM', 'MA-WR-32', 'Auburn 1.9 ESE', '42.1888198852539', '-71.8000793457031', '1.22', '', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', '0.53 by 3:00 then some heavy downpours but not sustained enough for a flood report. on & off after 7']
+['Daily', '2017-07-13', '01:21 PM', 'MA-WR-58', 'Lunenburg 0.6 NE', '42.601804', '-71.716538', '0.20', 'No flooding occurred', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'flash flooding to North and South of Lunenburg']
+['Daily', '2017-07-19', '07:00 AM', 'MA-NF-1', 'Norwood 1.3 NW', '42.19738', '-71.2152672', '0.76', '', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Most of this fell during a quick 30-minute downpour yesterday roughly between 5:30 and pm. Some minor street flooding observed. This was very localized as no rain fell in South Norwood near the Walpole line less than 2 miles away!']
+['Daily', '2017-08-28', '07:00 AM', 'MA-MD-12', 'Acton 1.3 SW', '42.467455', '-71.481997', '0.00', '', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Another beautiful early autumn morning. Clear Temp 51.6F DP 50F RH 95% pressure 30.30" rising slowly. Our thoughts are with the folks dealing with the rain and floods in Texas.']
+['Daily', '2017-08-03', '07:00 AM', 'MA-NF-1', 'Norwood 1.3 NW', '42.19738', '-71.2152672', '0.89', 'Minor', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Showers/thunderstorms late yesterday afternoon into the evening with occasional downpours. Typical minor street flooding.']
+['Daily', '2017-10-30', '06:00 AM', 'MA-WR-8', 'Fitchburg 1.6 SSW', '42.566737', '-71.821695', '3.63', 'Minor', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'scattered street flooding']
+['Daily', '2017-10-30', '06:30 AM', 'MA-MD-51', 'Maynard 0.7 ESE', '42.4202766418457', '-71.4448471069336', '3.08', '', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Temp 62.0°F. Lots of rain overnight. 3.08 inches in gauge. No flooding observed.']
+['Daily', '2018-02-12', '07:00 AM', 'MA-MD-12', 'Acton 1.3 SW', '42.467455', '-71.481997', '0.83', '', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Rain ended overnight. At obs overcast with a few ice patches remaining and ponding due to the frozen ground. Temp 40.5F RH 88%. Light W wind Pressure 30.10" rising rapidly.']
+['Daily', '2018-02-11', '07:00 AM', 'MA-MD-51', 'Maynard 0.7 ESE', '42.4202766418457', '-71.4448471069336', '0.43', 'Minor', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Temp 40.3°F. Just icy patches left and minor flooding since the ground is still frozen.']
+['Daily', '2018-02-08', '07:00 AM', 'MA-MD-51', 'Maynard 0.7 ESE', '42.4202766418457', '-71.4448471069336', '0.74', 'Minor', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Temp 21.6°F. Snow too frozen for me to get cylinder through to cut a core. 1/8 inch of icing on tree branches. Low areas of yard are slightly flooded.']
+['Daily', '2018-02-02', '07:00 AM', 'MA-MD-51', 'Maynard 0.7 ESE', '42.4202766418457', '-71.4448471069336', '0.30', 'Minor', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Temp 31.3°F. Very slushy 0.1 inches of snow/slush on ground. Only a T on snowboard. Standing water in many parts of the yard.']
+['Daily', '2018-03-28', '08:00 AM', 'MA-MD-62', 'Chelmsford 1.2 E', '42.597167', '-71.344931', '0.01', '', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Ground was wet this morning standing water on the roof of the car. I think it was legit rain over night.']
+['Daily', '2018-04-17', '07:00 AM', 'MA-WR-68', 'Oxford 0.9 SSW', '42.103727', '-71.879391', '1.71', 'Minor', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Flood warnings were in effect.']
+['Daily', '2018-06-25', '07:00 AM', 'MA-MD-51', 'Maynard 0.7 ESE', '42.4202766418457', '-71.4448471069336', '1.50', 'No', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Temp 63.6°F. Heaviest rain fell between 12:30 AM and 1:30 AM. No flooding observed.']
+['Daily', '2018-07-07', '07:00 AM', 'MA-NF-1', 'Norwood 1.3 NW', '42.19738', '-71.2152672', '0.55', 'Minor', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Brief downpour around 1030 am then most of the rain fell during thunderstorms with frequent lightning and downpours between 1130 am and pm. Only minor street flooding occurred.']
+['Daily', '2018-08-24', '08:00 AM', 'MA-MD-62', 'Chelmsford 1.2 E', '42.597167', '-71.344931', '0.00', '', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', "heavy dew on plastic and metal objects. There was actually some water in the bottom of the gauge but I'm pretty sure it was just condensation. No water on the driveway or street."]
+['Daily', '2018-08-09', '07:00 AM', 'MA-MD-51', 'Maynard 0.7 ESE', '42.4202766418457', '-71.4448471069336', '1.54', 'Minor', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', "Temp 72.7°F. Heavy rain during thunderstorm last night. Found out that the weather station tipping gauge apparently doesn't work anymore (it recorded 0.0 inches of rain!). Near constant lightning made it impossible to figure out how fast rain was falling though it was spilling out of the tops of the gutters (which are clean) because it couldn't go down the downspouts fast enough. Minor flooding in the back yard low spots that resolved quickly once rainfall stopped."]
+['Daily', '2018-09-26', '08:55 AM', 'MA-WR-58', 'Lunenburg 0.6 NE', '42.601804', '-71.716538', '1.48', 'No flooding occurred', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'minor flooding in low lying areas remains']
+['Daily', '2018-09-26', '08:00 AM', 'MA-MD-62', 'Chelmsford 1.2 E', '42.597167', '-71.344931', '0.99', 'None', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'nothing overflowed into the outer tube. lots of fog condensation on the outside of all windows']
+['Daily', '2018-09-19', '06:30 AM', 'MA-MD-47', 'West Townsend 0.5 W', '42.676239', '-71.749832', '3.87', 'Unusual', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Significant weather report already submitted for major rainfall and unusually flooding in the backyard. Adding today\'s and yesterday\'s report gives a storm total of 5.17" It is drizzling at reporting time.']
+['Daily', '2018-09-19', '07:00 AM', 'MA-NF-1', 'Norwood 1.3 NW', '42.19738', '-71.2152672', '3.11', '', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Remnants of Florence. Storm total was 3.19 inches. The 24-hour total of 3.11 inches was the highest measured since October 23 2014 when 4.05 inches of rain fell. Most of the rain fell in showers and thunderstorms from late morning through mid afternoon. Significant street flooding occurred in Norwood Center and on Route 1 South near the rotary where flooding was up to one foot in depth. Dense fog formed around sunset. Cloudy this morning with drizzle.']
+['Daily', '2018-09-07', '07:00 AM', 'MA-NF-1', 'Norwood 1.3 NW', '42.19738', '-71.2152672', '0.93', '', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Thunderstorms late yesterday afternoon between 4:30 and 6 PM. Report of a downed tree on Route 1-A near Willett Parkway and minor street flooding.']
+['Daily', '2018-10-12', '08:00 AM', 'MA-WR-58', 'Lunenburg 0.6 NE', '42.601804', '-71.716538', '1.16', 'Minor', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'heavy rain for approx 1 hr -significant street flooding with drainage overflow (possibly due to leaf blockage)']
+['Daily', '2018-10-29', '09:15 AM', 'MA-NF-11', 'Millis 2.0 SW', '42.1460207', '-71.3793556', '0.81', '', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', '44.0F low. Heavy rain rapidly clearing out. Mild flooding.']
+['Daily', '2018-11-06', '07:00 AM', 'MA-WR-54', 'Barre 1.4 NNE', '42.440822', '-72.095911', '0.44', '', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Rain fell mostly after dark. Ground is saturated with some ponding.']
+['Daily', '2018-11-03', '07:00 AM', 'MA-MD-51', 'Maynard 0.7 ESE', '42.4202766418457', '-71.4448471069336', '2.05', 'Minor', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Temp 54.5°F. Raining. Minor flooding in yard (ponded up water in low spots). Not sure if rain total is completely accurate as there was a leaf at the bottom of the funnel that could have blocked water entry into the cylinder. Have removed funnel and inner cylinder for the rest of this storm event.']
+['Daily', '2018-11-10', '06:30 AM', 'MA-NF-31', 'Stoughton 1.2 E', '42.1152', '-71.0762', '1.83', 'Minor', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'flooded at edge if yard typically only see this in early spring']
+['Daily', '2018-12-21', '07:00 AM', 'MA-MD-51', 'Maynard 0.7 ESE', '42.4202766418457', '-71.4448471069336', '0.20', 'Minor', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', "Temp 45.4°F. Raining. Ponding of water in low spots even though it hasn't rained that much. I guess the ground is still frozen."]
+['Daily', '2019-01-25', '08:00 AM', 'MA-WR-58', 'Lunenburg 0.6 NE', '42.601804', '-71.716538', '1.50', 'Unusual', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'frozen standing water and significant ponding on lawns and fields.. some snow at margins']
+['Daily', '2019-01-24', '08:00 AM', 'MA-WR-58', 'Lunenburg 0.6 NE', '42.601804', '-71.716538', '0.33', 'Unusual', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'heavy rain and melt over frozen ground.. lots of standing water under snow']
+['Daily', '2019-01-03', '08:00 AM', 'MA-WR-22', 'Fitchburg 2.0 NNE', '42.6167144775391', '-71.8010025024414', '0.04', 'Severe', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', '']
+['Daily', '2019-01-25', '08:00 AM', 'MA-MD-62', 'Chelmsford 1.2 E', '42.597167', '-71.344931', '1.18', '', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Gauge froze solid with the small inner cylinder still in it. :( Will update once everything thaws out. Just from eyeballing the overflow in the outer cylinder it looks like an inch & a quarter.']
+['Daily', '2019-01-24', '07:00 AM', 'MA-MD-51', 'Maynard 0.7 ESE', '42.4202766418457', '-71.4448471069336', '0.03', 'Minor', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Temp 52.5°F. Light rain falling. Some flooding already in the yard with the melting snow.']
+['Daily', '2019-01-25', '07:00 AM', 'MA-NF-1', 'Norwood 1.3 NW', '42.19738', '-71.2152672', '1.06', '', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Windy and rainy. Heaviest rain fell in the afternoon and evening. Minor street flooding. High was 56F. Clear this morning. 30F.']
+['Daily', '2019-02-13', '07:00 AM', 'MA-WR-42', 'Northborough 2.3 N', '42.3453503429254', '-71.6439056396484', '1.35', 'No', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'No precip at 7:00 am 13 Feb 2019. "Flooding" -- None but lawn and undisturbed paved surfaces are saturated with a bottom layer of water. New snowfall: Snowboard had 3.0" with no detectable water-saturation surrounding undisturbed lawn areas had 2.6" heavily saturated.']
+['Daily', '2019-02-05', '08:00 AM', 'MA-WR-58', 'Lunenburg 0.6 NE', '42.601804', '-71.716538', '0.00', 'Unusual', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'heavy melt runoff flooding']
+['Daily', '2019-02-16', '07:00 AM', 'MA-NF-1', 'Norwood 1.3 NW', '42.19738', '-71.2152672', '0.04', '', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Showers from late morning into early afternoon. Only plowed piles of snow remain. Ground is saturated with areas of standing water from snowmelt. Partly cloudy and 34F this morning.']
+['Daily', '2019-03-04', '07:00 AM', 'MA-WR-68', 'Oxford 0.9 SSW', '42.103727', '-71.879391', '1.10', '', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Melted snow overflowed the gauge. Snow began after 8pm and measurement taken at 7am.']
+['Daily', '2019-03-04', '06:30 AM', 'MA-MD-88', 'Wayland 2.1 SSE', '42.336699', '-71.357148', '0.93', '', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Poor catch. Snow overflowed from gauge and I was not abler to measure all of the precipitation that fell. Still snowing at observation time.']
+['Daily', '2019-03-04', '07:00 AM', 'MA-MD-107', 'Framingham 1.7 E', '42.305168', '-71.404718', '1.15', '', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'Gauge overflowed with snow. I took score sample from snowboard and melted it for liquid measurement.']
+['Daily', '2019-03-04', '07:00 AM', 'MA-MD-52', 'Lexington 0.6 SW', '42.43983', '-71.240478', '0.90', '', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'May have lost some of the catch due to overflow']
+['Daily', '2019-04-23', '07:28 AM', 'MA-WR-58', 'Lunenburg 0.6 NE', '42.601804', '-71.716538', '1.21', 'Minor', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'minor low areal flooding']
+['Daily', '2019-04-15', '01:38 PM', 'MA-WR-58', 'Lunenburg 0.6 NE', '42.601804', '-71.716538', '1.48', 'No flooding occurred', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'am thunderstorms... apparent low level flooding and street runoff']
+['Daily', '2019-04-23', '07:00 AM', 'MA-MD-107', 'Framingham 1.7 E', '42.305168', '-71.404718', '2.25', '', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'A bit spilled as I was loading the overflow into the rainfall gauge.']
+['Daily', '2019-04-23', '08:00 AM', 'MA-MD-62', 'Chelmsford 1.2 E', '42.597167', '-71.344931', '1.62', 'Unusual', '1/1/0001 12:00 AM', '1/1/0001 12:00 AM', '', '', 'flooding was more than normal around 11:30pm']
+exit 0
