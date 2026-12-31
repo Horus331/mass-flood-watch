@@ -1061,3 +1061,14 @@ Operations note 76 (30 Dec 18:53Z; open storms only; no held-out storm and no 24
   this setting (CHANGELOG 21 Dec, DEM_CREST3_RESULT, START_POOL1, Op notes 76-77, the w9 log line), read 'water-mask cells: lakes, wide
   rivers and channels over 50 km2'. The results stand as measured (the 20 Framingham roads and Ash Street clear with the setting); which
   cells made them is not known yet. Test plan: docs/proto/calib/PREREG_RIVER_BASE1.md.
+
+- **Op note 79 (31 Dec 01:05Z, SCORE_START0 final, 15 of 15; closes Op note 77's open range):** ev20180814 landed 00:15Z (3 sites,
+  1 hit at 3 %, 0 flags, the same as base_v1). With the 15 swapped into base_v1: official 3 % rate 11/40 = 27.5 % (base 27.5 %),
+  red-line 1/40 (base 2/40; the lost one was start-up water in ev20150531), flags 121 of 291,105 (base 130), crowd 15.8 of 195 (base 16.6).
+  The 15 alone: official 4/13, red-line 0/13, 1 flag. CUT_DEPTH1: median depth at the 3 % cut 1.0 cm, under 5 cm in 14 of 15 storms;
+  10 of 13 official sites have under 1 cm on their own road. Verdict: (a) holds, (b) no change (11/40 against 11/40), no gain claimed;
+  (c) cannot be read (no gauges in these boxes). Not "all checks passed". Rain caveat: ev20180814 was re-run on rain staged from the
+  dynamical.org copy (box mean 18.9 mm, max 47.3 mm in the stage report) where base_v1 read IEM (w9 log: mean 17 mm, max 31 mm), so its
+  hit is not a pure setting comparison; the other 14 storms read the same rain in both runs. Also read with Op note 78: the setting
+  empties river channels over 50 km2 as well as lakes. Held-out 26.8 % untouched. (The storm's folder still holds the FAILED marker of
+  the first attempt beside the new files; the new files are the result.)
