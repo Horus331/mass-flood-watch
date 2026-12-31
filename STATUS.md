@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-31T09:10:09Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-31T09:40:16Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2330,16 +2330,16 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | aqueduct1_c1_post | run_storm | completed | 2885957 | 1 / 0 | 2026-12-31T06:08:49Z | 2026-12-31T07:39:20Z |  |
 | aqueduct1_c0_solve | run_storm | completed | 2885958 | 1 / 0 | 2026-12-31T06:08:49Z | 2026-12-31T07:09:18Z |  |
 | aqueduct1_c0_post | run_storm | completed | 2885959 | 1 / 0 | 2026-12-31T06:08:49Z | 2026-12-31T07:39:20Z |  |
-| aq1_d_runs | run_inlets | pending | 2886367 | 14 / 0 | 2026-12-31T07:09:18Z |  |  |
+| aq1_d_runs | run_inlets | running | 2886367 | 14 / 0 | 2026-12-31T07:09:18Z |  |  |
 | aq1_d_wait | collect_scores | running | 2886368 | 0 / 0 | 2026-12-31T07:09:18Z |  |  |
 | aq1_d_segpd | segpd_dump | pending | 2886369 | 0 / 0 | 2026-12-31T07:09:18Z |  |  |
 | aq1_d_collect | collect_scores | pending | 2886370 | 0 / 0 | 2026-12-31T07:09:18Z |  |  |
-| aq1_d2_runs | run_inlets | pending | 2886371 | 3 / 0 | 2026-12-31T07:09:18Z |  |  |
+| aq1_d2_runs | run_inlets | running | 2886371 | 4 / 0 | 2026-12-31T07:09:18Z |  |  |
 | aq1_d2_wait | collect_scores | running | 2886372 | 0 / 0 | 2026-12-31T07:09:18Z |  |  |
 | aq1_d2_segpd | segpd_dump | pending | 2886373 | 0 / 0 | 2026-12-31T07:09:18Z |  |  |
 | aq1_d2_collect | collect_scores | pending | 2886374 | 0 / 0 | 2026-12-31T07:09:18Z |  |  |
-| fcd3_forecast_d3_2026123106 | forecast_d3 | running | 2886703 | 0 / 0 | 2026-12-31T08:09:41Z |  |  |
-| fcd3_forecast_d3_2026123106_post0 | forecast_d3 | pending | 2886704 | 0 / 0 | 2026-12-31T08:09:41Z |  |  |
+| fcd3_forecast_d3_2026123106 | forecast_d3 | running | 2886703 | 2 / 0 | 2026-12-31T08:09:41Z |  |  |
+| fcd3_forecast_d3_2026123106_post0 | forecast_d3 | running | 2886704 | 0 / 0 | 2026-12-31T08:09:41Z |  |  |
 | fcd3_forecast_d3_2026123106_post | forecast_d3 | pending | 2886705 | 0 / 0 | 2026-12-31T08:09:41Z |  |  |
-| aqueduct1_c2_solve | run_storm | running | 2886706 | 0 / 0 | 2026-12-31T08:09:41Z |  |  |
-| aqueduct1_c2_post | run_storm | pending | 2886707 | 0 / 0 | 2026-12-31T08:09:41Z |  |  |
+| aqueduct1_c2_solve | run_storm | completed | 2886706 | 1 / 0 | 2026-12-31T08:09:41Z | 2026-12-31T09:40:16Z |  |
+| aqueduct1_c2_post | run_storm | running | 2886707 | 0 / 0 | 2026-12-31T08:09:41Z |  |  |
