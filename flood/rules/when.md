@@ -15,3 +15,8 @@ The same score for three lists that need no model: the heaviest hour of rain at 
 
 ## What is tried against it
 The water that the model puts on a road in ordinary rain (rules/closed.md) says nothing about a storm. So: points that hold 15 cm or more in ordinary rain are left out, and the road's water is what the other points hold. Same score, same marks. It is computed once, with the ordinary rain as it was run, no number is chosen by the result. The open reports have been read 23 times before; this counts as looks 24 and 25 and proves nothing by itself: what passes goes into the next sealed test.
+
+## Result, 31 Dec 11:58Z (look 24)
+A first run gave the model 80 of 100 and was wrong: each storm was computed only where its rain or its reports were, and a road that was not computed counted as dry. Now a storm is a comparison for a road only if the road was computed in it, for every list alike (18 other storms in the middle).
+Open storms, 89 places: model water 57.8, whole storm's rain 56.3, heaviest 24 hours 56.0, heaviest hour 51.3. Model minus the best rain list +1.5 (-9.4 to +11.9). Mark 2: LEVEL WITH RAIN. Both are close to a coin. The two building storms: 96.6 against 99.8, both storms far above the others in everything.
+So for WHEN, the model adds nothing to the rain yet, as the sealed look said. The try without ordinary water follows once that run is in.
