@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-31T07:09:18Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-31T07:39:21Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2327,14 +2327,14 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | aqueduct1_b_solve | run_storm | completed | 2885233 | 1 / 0 | 2026-12-31T04:07:56Z | 2026-12-31T05:08:25Z |  |
 | aqueduct1_b_post | run_storm | completed | 2885234 | 1 / 0 | 2026-12-31T04:07:56Z | 2026-12-31T05:38:33Z |  |
 | aqueduct1_c1_solve | run_storm | completed | 2885956 | 1 / 0 | 2026-12-31T06:08:49Z | 2026-12-31T07:09:18Z |  |
-| aqueduct1_c1_post | run_storm | running | 2885957 | 0 / 0 | 2026-12-31T06:08:49Z |  |  |
+| aqueduct1_c1_post | run_storm | completed | 2885957 | 1 / 0 | 2026-12-31T06:08:49Z | 2026-12-31T07:39:20Z |  |
 | aqueduct1_c0_solve | run_storm | completed | 2885958 | 1 / 0 | 2026-12-31T06:08:49Z | 2026-12-31T07:09:18Z |  |
-| aqueduct1_c0_post | run_storm | running | 2885959 | 0 / 0 | 2026-12-31T06:08:49Z |  |  |
-| aq1_d_runs | run_inlets | submitted | 2886367 |  /  | 2026-12-31T07:09:18Z |  |  |
-| aq1_d_wait | collect_scores | submitted | 2886368 |  /  | 2026-12-31T07:09:18Z |  |  |
-| aq1_d_segpd | segpd_dump | submitted | 2886369 |  /  | 2026-12-31T07:09:18Z |  |  |
-| aq1_d_collect | collect_scores | submitted | 2886370 |  /  | 2026-12-31T07:09:18Z |  |  |
-| aq1_d2_runs | run_inlets | submitted | 2886371 |  /  | 2026-12-31T07:09:18Z |  |  |
-| aq1_d2_wait | collect_scores | submitted | 2886372 |  /  | 2026-12-31T07:09:18Z |  |  |
-| aq1_d2_segpd | segpd_dump | submitted | 2886373 |  /  | 2026-12-31T07:09:18Z |  |  |
-| aq1_d2_collect | collect_scores | submitted | 2886374 |  /  | 2026-12-31T07:09:18Z |  |  |
+| aqueduct1_c0_post | run_storm | completed | 2885959 | 1 / 0 | 2026-12-31T06:08:49Z | 2026-12-31T07:39:20Z |  |
+| aq1_d_runs | run_inlets | running | 2886367 | 4 / 0 | 2026-12-31T07:09:18Z |  |  |
+| aq1_d_wait | collect_scores | running | 2886368 | 0 / 0 | 2026-12-31T07:09:18Z |  |  |
+| aq1_d_segpd | segpd_dump | pending | 2886369 | 0 / 0 | 2026-12-31T07:09:18Z |  |  |
+| aq1_d_collect | collect_scores | pending | 2886370 | 0 / 0 | 2026-12-31T07:09:18Z |  |  |
+| aq1_d2_runs | run_inlets | running | 2886371 | 0 / 0 | 2026-12-31T07:09:18Z |  |  |
+| aq1_d2_wait | collect_scores | running | 2886372 | 0 / 0 | 2026-12-31T07:09:18Z |  |  |
+| aq1_d2_segpd | segpd_dump | pending | 2886373 | 0 / 0 | 2026-12-31T07:09:18Z |  |  |
+| aq1_d2_collect | collect_scores | pending | 2886374 | 0 / 0 | 2026-12-31T07:09:18Z |  |  |
