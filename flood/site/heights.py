@@ -151,4 +151,13 @@ def again(z, name):
     cm = np.round(np.where(over, np.maximum(new, run), new)).astype(int); keep = cm.max(0) >= 5; same = np.abs(run - was)[:, J >= 0]; return R[N][keep], P[N][keep], cm[:, keep], dict(points=len(N), same=float((same <= 2).mean()) if same.size else 1., over=int(over.any(0).sum()), culvert=np.where(over, np.round(run), 0).astype(int)[:, keep], false=dict(zip(near(R[N][false.any(0)], P[N][false.any(0)]), np.round(new[:, false.any(0)]).astype(int).T)))
 
 
-if __name__ == '__main__': make()
+def beside(road, a, b, height):
+    """A piece of a street that the street map draws in the river beside it: its points between a and b stand at `height`, as the lidar shows the road 4 m away. Rare: of 57 closed roads near a mapped river in two storms, one was clearly so (checked 31 Dec 2026)."""
+    z = dict(np.load(FILE)); R, P, g, h, _ = load(); a, b = np.array(a, float), np.array(b, float); t = b - a; n = np.hypot(*t); u = (P - a) @ t / n; I = np.flatnonzero((R == road) & (u >= -1) & (u <= n + 1) & (np.abs((P - a) @ np.array([-t[1], t[0]]) / n) < 12))
+    z['lift'][I] = np.maximum(z['lift'][I], np.round((height - g[I]) * 100).clip(0, 65535)); np.savez_compressed(FILE, **z); load.cache_clear(); return len(I)
+
+
+BESIDE = [(456, (269715, 4718480), (269815, 4718404), 138.)]      # Boulder Drive in Fitchburg, along the North Nashua
+
+
+if __name__ == '__main__': make(); print([beside(*q) for q in BESIDE])
