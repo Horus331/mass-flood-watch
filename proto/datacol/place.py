@@ -68,12 +68,18 @@ def add(src, d, tn, road, lon, lat, acc, ev, text, url, t=''):
     kp, kd = novelty(lon, lat, d) if lon and acc in ('street point', 'named road') else (None, None); rn = rain(d)
     rows.append(dict(source=src, date=d.isoformat(), time=t, town=tn, road=road or '', lon=round(lon, 5) if lon else '', lat=round(lat, 5) if lat else '', accuracy=acc, evidence=ev, rain_event_in=rn, storm_role=role(d), storm_known=any(a <= d <= b for a, b in STORMD), place_known='' if kp is None else kp, place_and_day_known='' if kd is None else kd, text=scrub(text)[:400], url=url))
 # 1 news archive
-V = f'{D}/groundsource/groundsource_d3_v2.csv.gz'; V = V if os.path.exists(V) else f'{D}/groundsource/groundsource_d3_v1.csv.gz'
+V = f'{D}/groundsource/groundsource_d3_v1.csv.gz'
 for r in csv.DictReader(gzip.open(V, 'rt')):
     a = float(r['area_km2']); lon, lat = float(r['lon']), float(r['lat']); tn = town(lon, lat)
     if not tn: continue
     d = d8(r['start_date']); rd = box_road(r['wkt']) if a < .1 else ''
     add('news archive (Groundsource)', d, tn, rd, lon, lat, 'street point' if rd else 'map pin' if a < .1 else 'neighbourhood' if a < 5 else 'town or larger', 'news story, read by a machine', f'area {a:.3f} km2; {r["start_date"]} to {r["end_date"]}', 'https://doi.org/10.5281/zenodo.18647054')
+# second edition (Nov 2026): stricter, with place names, but no street in District 3. 'Ayamama' is a stream in Istanbul that the archive put in Oxford
+N2 = f'{D}/groundsource/groundsource_d3_v2.csv.gz'
+for r in csv.DictReader(gzip.open(N2, 'rt')) if os.path.exists(N2) else []:
+    tn = town(float(r['lon']), float(r['lat']))
+    if tn and 'Ayamama' not in r['english_location_name'] and r['location_type'] != 'ADMIN_AREA2':
+        add('news archive, second edition', d8(r['flood_start_date']), tn, '', float(r['lon']), float(r['lat']), 'town or larger' if r['location_type'] == 'LOCALITY' else 'named place', 'news story, read by a machine', f"{r['english_location_name']}; {r['flood_start_date']} to {r['flood_end_date']}", 'https://doi.org/10.5281/zenodo.24553440')
 # 2 weather service statements
 MON = {m: i + 1 for i, m in enumerate('JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split())}; BAD = re.compile(r'(?i)please report|turn around|do not drive|expected to begin|should |if you|or the roadway may|never |will (cause|result|likely)|may (occur|become|result)|possible|forecast|is expected|are expected|likely|potential'); SEEN = set()
 for f in sorted(os.listdir(f'{D}/nwstext')):
@@ -138,6 +144,15 @@ nd = sorted({r['date'] for r in rows if not r['storm_known'] and float(r['rain_e
 for d in map(d8, nd):
     if gr and (d - gr[-1][-1]).days <= 1: gr[-1].append(d)
     else: gr.append([d])
-strong = {r['date'] for r in rows if r['source'] in ('FEMA flood insurance claim', 'NWS statement', 'MBTA track flooding')}; g2 = [x for x in gr if any(str(d) in strong for d in x)]
+strong = {r['date'] for r in rows if r['source'] in ('FEMA flood insurance claim', 'NWS statement', 'MBTA track flooding', 'news archive, second edition')}; g2 = [x for x in gr if any(str(d) in strong for d in x)]
 Z['TOTAL'] = dict(storms_new_with_claim_or_agency_report=len(g2), storms_new_with_claim_or_agency_report_since_2002=sum(x[0].year >= 2002 for x in g2), storms_new_news_only=len(gr) - len(g2), street_places_new_by_role={k: distinct([r for r in pl if not r['place_known'] and r['storm_role'] == k]) for k in sorted({r['storm_role'] for r in pl})}, street_records_rain_day=len(pl), street_places=distinct(pl), street_places_never_seen=distinct([r for r in pl if not r['place_known']]), street_records_known_same_day=sum(bool(r['place_and_day_known']) for r in pl), storms_not_in_database=len(gr), storms_not_in_database_since_2002=sum(x[0].year >= 2002 for x in gr), new_storm_days=[str(x[0]) for x in gr][-80:])
 json.dump(Z, open(f'{OUT}/summary.json', 'w'), indent=1); print(json.dumps(Z, indent=1))
+
+# are the machine-read street points real? compare with random streets of the same towns
+if '--check' in sys.argv:
+    rg = np.random.default_rng(1); P = {(r['town'], r['road']): r for r in pl if r['source'].startswith('news')}.values(); BY = collections.defaultdict(list)
+    for i, t in enumerate(g['props']['town']): BY[t.upper()].append(i)
+    hit = np.mean([r['place_known'] for r in P]); ch = []
+    for r in P:
+        for i in rg.choice(BY[r['town']], 200): q = S[i].interpolate(.5, normalized=True) if S[i].geom_type == 'LineString' else S[i]; ch.append(bool((np.hypot(*(OX - [q.x, q.y]).T) <= 150).any()))
+    print('street places', len(P), 'near an older report', round(hit, 3), 'random streets of the same towns', round(float(np.mean(ch)), 3))
