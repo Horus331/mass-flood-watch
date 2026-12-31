@@ -1,0 +1,195 @@
+$ bash proto/datacol/test_logger.sh
++ D=docs/proto/datacol/logger_test
++ rm -rf docs/proto/datacol/logger_test
++ mkdir -p docs/proto/datacol/logger_test
++ python proto/flood_sources_log.py selftest
+flood_sources_log selftest ok
++ FLOOD_OUT=docs/proto/datacol/logger_test/sep2023
++ FLOOD_NOW=2023-09-12T06:00+00:00
++ python proto/flood_sources_log.py
+nws ok rows 1 new 1
+riverroad ok rows 0 new 0
+mbta ok rows 0 new 0
+cocorahs ok rows 21 new 21
+new 22
++ FLOOD_OUT=docs/proto/datacol/logger_test/sep2023
++ FLOOD_NOW=2023-09-12T06:30+00:00
++ python proto/flood_sources_log.py
+nws ok rows 1 new 0
+riverroad ok rows 0 new 0
+mbta ok rows 0 new 0
+new 0
++ FLOOD_OUT=docs/proto/datacol/logger_test/aug2021
++ FLOOD_NOW=2021-08-20T16:00+00:00
++ python proto/flood_sources_log.py
+nws ok rows 2 new 2
+riverroad ok rows 0 new 0
+mbta ok rows 0 new 0
+cocorahs ok rows 21 new 21
+new 23
++ FLOOD_OUT=docs/proto/datacol/logger_test/mar2010
++ FLOOD_NOW=2010-03-16T16:00+00:00
++ python proto/flood_sources_log.py
+nws ok rows 0 new 0
+riverroad ok rows 10 new 10
+mbta ok rows 0 new 0
+cocorahs ok rows 2 new 2
+new 12
++ cat docs/proto/datacol/logger_test/sep2023/2023-09.jsonl
++ cut -c1-600
++ head -30
+{"logged": "2023-09-12T06:00Z", "source": "nws", "t": "2023-09-11T23:22Z", "town": "LEOMINSTER", "road": "", "text": "At 722 PM EDT, emergency management reported thunderstorms producing heavy rain in Leominster, roadways being washed out and flood waters entering homes and business.", "evidence": "reported to NWS", "place": "town", "url": "https://mesonet.agron.iastate.edu/wx/afos/", "product": "WGUS51"}
+{"logged": "2023-09-12T06:00Z", "source": "cocorahs", "t": "2023-09-12T05:30 local", "town": "AYER", "road": "", "lat": 42.5561, "lon": -71.5824, "answer": "none", "rain_in": "2.35", "text": "", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
+{"logged": "2023-09-12T06:00Z", "source": "cocorahs", "t": "2023-09-12T06:00 local", "town": "WEST BOYLSTON", "road": "", "lat": 42.3451, "lon": -71.7834, "answer": "none", "rain_in": "1.82", "text": "", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
+{"logged": "2023-09-12T06:00Z", "source": "cocorahs", "t": "2023-09-12T06:00 local", "town": "FITCHBURG", "road": "", "lat": 42.5667, "lon": -71.8217, "answer": "minor", "rain_in": "3.68", "text": "", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
+{"logged": "2023-09-12T06:00Z", "source": "cocorahs", "t": "2023-09-12T06:48 local", "town": "LUNENBURG", "road": "", "lat": 42.6018, "lon": -71.7165, "answer": "none", "rain_in": "1.30", "text": "heavy rain and hours of thunderstorms", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
+{"logged": "2023-09-12T06:00Z", "source": "cocorahs", "t": "2023-09-12T06:49 local", "town": "WESTMINSTER", "road": "", "lat": 42.5451, "lon": -71.9103, "answer": "extreme", "rain_in": "3.72", "text": "Completely overcast still air misty everything soggy and dripping 65.7F 99% RH. Heavy rain yesterday afternoon and evening with thunder and lightning. Many roads more flooded than I ever remember.", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
+{"logged": "2023-09-12T06:00Z", "source": "cocorahs", "t": "2023-09-12T07:00 local", "town": "GROTON", "road": "", "lat": 42.6327, "lon": -71.6461, "answer": "minor", "rain_in": "3.47", "text": "Cloudy 66F", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
+{"logged": "2023-09-12T06:00Z", "source": "cocorahs", "t": "2023-09-12T07:00 local", "town": "LEICESTER", "road": "", "lat": 42.2374, "lon": -71.9461, "answer": "none", "rain_in": "3.47", "text": "measured at 0700 temp 64 DP 64 light fog with drizzle calm winds yesterday's high temp was 77 prior to the training of thunderstorms beginning at 5pm. we picked up 2.4\" of rain in an hour. The combination of yesterday's heavy rain and Sundays heavy rain resulted in flooding of the yards and raising the ponds level to just below flood stage.", "place": "observer (surroundings)", "evidence": "observer
+{"logged": "2023-09-12T06:00Z", "source": "cocorahs", "t": "2023-09-12T08:00 local", "town": "FITCHBURG", "road": "", "lat": 42.6167, "lon": -71.801, "answer": "none", "rain_in": "3.94", "text": "", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
+{"logged": "2023-09-12T06:00Z", "source": "cocorahs", "t": "2023-09-11T06:15 local", "town": "GROTON", "road": "", "lat": 42.6327, "lon": -71.6461, "answer": "minor", "rain_in": "1.25", "text": "Cloudy Sprinkles 67F", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
+{"logged": "2023-09-12T06:00Z", "source": "cocorahs", "t": "2023-09-11T06:30 local", "town": "AYER", "road": "", "lat": 42.5561, "lon": -71.5824, "answer": "none", "rain_in": "2.14", "text": "", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
+{"logged": "2023-09-12T06:00Z", "source": "cocorahs", "t": "2023-09-11T07:00 local", "town": "LITTLETON", "road": "", "lat": 42.5309, "lon": -71.4883, "answer": "none", "rain_in": "1.03", "text": "", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
+{"logged": "2023-09-12T06:00Z", "source": "cocorahs", "t": "2023-09-11T07:00 local", "town": "MAYNARD", "road": "", "lat": 42.4203, "lon": -71.4448, "answer": "minor", "rain_in": "1.00", "text": "Temp 68.0\u00b0F.", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
+{"logged": "2023-09-12T06:00Z", "source": "cocorahs", "t": "2023-09-11T07:00 local", "town": "LEICESTER", "road": "", "lat": 42.2374, "lon": -71.9461, "answer": "none", "rain_in": "1.45", "text": "measured at 0700 temp 66 DP 66 moderate fog calm winds yesterday's high temp was 77 with a thunderstorm at 1pm that dropped 1.20\" of rainfall in an hour.", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
+{"logged": "2023-09-12T06:00Z", "source": "cocorahs", "t": "2023-09-11T18:31 local", "town": "LUNENBURG", "road": "", "lat": 42.6018, "lon": -71.7165, "answer": "none", "rain_in": "1.53", "text": "heavy downpours significant flooding", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
+{"logged": "2023-09-12T06:00Z", "source": "cocorahs", "t": "2023-09-09T06:00 local", "town": "FITCHBURG", "road": "", "lat": 42.5667, "lon": -71.8217, "answer": "minor", "rain_in": "0.57", "text": "", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
+{"logged": "2023-09-12T06:00Z", "source": "cocorahs", "t": "2023-09-09T06:30 local", "town": "GROTON", "road": "", "lat": 42.6327, "lon": -71.6461, "answer": "minor", "rain_in": "0.74", "text": "Cloudy 66F Very intense t-storm @ 2:30 Friday no local damage", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
+{"logged": "2023-09-12T06:00Z", "source": "cocorahs", "t": "2023-09-09T06:42 local", "town": "WESTMINSTER", "road": "", "lat": 42.5451, "lon": -71.9103, "answer": "minor", "rain_in": "0.52", "text": "Overcast breezy grass soggy 67.3F 99% RH. Rain yesterday evening started 7:13 then got very heavy at 7:15. Thunder grumbling around for hours before and after.", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
+{"logged": "2023-09-12T06:00Z", "source": "cocorahs", "t": "2023-09-09T07:00 local", "town": "LITTLETON", "road": "", "lat": 42.5309, "lon": -71.4883, "answer": "none", "rain_in": "1.29", "text": "", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
+{"logged": "2023-09-12T06:00Z", "source": "cocorahs", "t": "2023-09-11T22:00 local", "town": "HARVARD", "road": "", "lat": 42.4689, "lon": -71.5836, "answer": "minor", "rain_in": "NA", "text": "", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
+{"logged": "2023-09-12T06:00Z", "source": "cocorahs", "t": "2023-09-10T14:48 local", "town": "ACTON", "road": "", "lat": 42.4675, "lon": -71.482, "answer": "minor", "rain_in": "NA", "text": "", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
+{"logged": "2023-09-12T06:00Z", "source": "cocorahs", "t": "2023-09-10T15:05 local", "town": "LITTLETON", "road": "", "lat": 42.5717, "lon": -71.4991, "answer": "minor", "rain_in": "2.37", "text": "", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
++ cat docs/proto/datacol/logger_test/aug2021/2021-08.jsonl
++ cut -c1-500
++ head -25
+{"logged": "2021-08-20T16:00Z", "source": "nws", "t": "2021-08-19T16:07Z", "town": "WORCESTER", "road": "", "text": "Please continue to heed remaining road closures, especially in the Worcester area as multiple roads are closed or impassable due to high water.", "evidence": "reported to NWS", "place": "town", "url": "https://mesonet.agron.iastate.edu/wx/afos/", "product": "WGUS71"}
+{"logged": "2021-08-20T16:00Z", "source": "nws", "t": "2021-08-19T14:33Z", "town": "WORCESTER", "road": "", "text": "At 1033 AM EDT, emergency management in the city of Worcester reported numerous roads with high water or are impassable from excessive rains.", "evidence": "reported to NWS", "place": "town", "url": "https://mesonet.agron.iastate.edu/wx/afos/", "product": "WGUS71"}
+{"logged": "2021-08-20T16:00Z", "source": "cocorahs", "t": "2021-08-20T05:40 local", "town": "AYER", "road": "", "lat": 42.5561, "lon": -71.5824, "answer": "none", "rain_in": "1.51", "text": "", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
+{"logged": "2021-08-20T16:00Z", "source": "cocorahs", "t": "2021-08-20T06:00 local", "town": "FITCHBURG", "road": "", "lat": 42.5667, "lon": -71.8217, "answer": "minor", "rain_in": "1.70", "text": "Lot of \"FRED\" yesterday", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
+{"logged": "2021-08-20T16:00Z", "source": "cocorahs", "t": "2021-08-20T06:00 local", "town": "LEICESTER", "road": "", "lat": 42.2374, "lon": -71.9461, "answer": "minor", "rain_in": "3.38", "text": "measured at 0600 temp 69 DP 69 overcast with fog and drizzle. Wind is steady around 10-15 mph from the N. 2.25\" fell in an hour from 0930 to 1030 yesterday's high temp was 77", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
+{"logged": "2021-08-20T16:00Z", "source": "cocorahs", "t": "2021-08-20T06:02 local", "town": "LEICESTER", "road": "", "lat": 42.2308, "lon": -71.8608, "answer": "none", "rain_in": "3.27", "text": "Cloudy & Humid", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
+{"logged": "2021-08-20T16:00Z", "source": "cocorahs", "t": "2021-08-20T06:30 local", "town": "TOWNSEND", "road": "", "lat": 42.6762, "lon": -71.7498, "answer": "none", "rain_in": "2.04", "text": "Heavy daytime and overnight rains continue at reporting time.", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
+{"logged": "2021-08-20T16:00Z", "source": "cocorahs", "t": "2021-08-20T06:30 local", "town": "MILLIS", "road": "", "lat": 42.1797, "lon": -71.333, "answer": "none", "rain_in": "1.11", "text": "", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
+{"logged": "2021-08-20T16:00Z", "source": "cocorahs", "t": "2021-08-20T06:57 local", "town": "WESTMINSTER", "road": "", "lat": 42.5451, "lon": -71.9103, "answer": "minor", "rain_in": "1.50", "text": "Completely overcast breezy light rain 69F 94% RH. There was 0.99\" of rain in the gauge as of 7:30pm last night.", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
+{"logged": "2021-08-20T16:00Z", "source": "cocorahs", "t": "2021-08-20T07:00 local", "town": "LITTLETON", "road": "", "lat": 42.5309, "lon": -71.4883, "answer": "none", "rain_in": "1.53", "text": "", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
+{"logged": "2021-08-20T16:00Z", "source": "cocorahs", "t": "2021-08-20T07:00 local", "town": "MAYNARD", "road": "", "lat": 42.4203, "lon": -71.4448, "answer": "unusual", "rain_in": "2.75", "text": "Temp 70.9\u00b0F. Started raining around 6:30 AM yesterday and the main batch ended around noon. The rain came down heavily and there was flooding (large pools in back yard flooding on street drainage basin across the street was full to overflowing which I've only seen during snowmelt and rain in the 
+{"logged": "2021-08-20T16:00Z", "source": "cocorahs", "t": "2021-08-20T07:00 local", "town": "WORCESTER", "road": "", "lat": 42.2664, "lon": -71.8277, "answer": "none", "rain_in": "3.35", "text": "street flooding in usual low areas", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
+{"logged": "2021-08-20T16:00Z", "source": "cocorahs", "t": "2021-08-20T07:00 local", "town": "WEST BOYLSTON", "road": "", "lat": 42.3451, "lon": -71.7834, "answer": "none", "rain_in": "4.41", "text": "", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
+{"logged": "2021-08-20T16:00Z", "source": "cocorahs", "t": "2021-08-20T07:00 local", "town": "MILFORD", "road": "", "lat": 42.179, "lon": -71.5339, "answer": "none", "rain_in": "3.71", "text": "Huckleberry brook cause damage to Windsor road due to rapid erosion and the road beginning to collapse.", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
+{"logged": "2021-08-20T16:00Z", "source": "cocorahs", "t": "2021-08-20T07:30 local", "town": "HOLDEN", "road": "", "lat": 42.3335, "lon": -71.8517, "answer": "none", "rain_in": "3.33", "text": "All courtesy of the reminents of Fred.", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
+{"logged": "2021-08-20T16:00Z", "source": "cocorahs", "t": "2021-08-20T08:00 local", "town": "LUNENBURG", "road": "", "lat": 42.6018, "lon": -71.7165, "answer": "none", "rain_in": "2.00", "text": "1.86 yesterday pm + 0.24 overnight", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
+{"logged": "2021-08-20T16:00Z", "source": "cocorahs", "t": "2021-08-20T08:00 local", "town": "NATICK", "road": "", "lat": 42.3087, "lon": -71.3358, "answer": "none", "rain_in": "3.08", "text": "3.16 in storm total.", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
+{"logged": "2021-08-20T16:00Z", "source": "cocorahs", "t": "2021-08-20T08:00 local", "town": "FITCHBURG", "road": "", "lat": 42.6167, "lon": -71.801, "answer": "none", "rain_in": "1.52", "text": "", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
+{"logged": "2021-08-20T16:00Z", "source": "cocorahs", "t": "2021-08-19T18:00 local", "town": "LEOMINSTER", "road": "", "lat": 42.5653, "lon": -71.7382, "answer": "unusual", "rain_in": "2.10", "text": "", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
+{"logged": "2021-08-20T16:00Z", "source": "cocorahs", "t": "2021-08-19T11:15 local", "town": "UPTON", "road": "", "lat": 42.178, "lon": -71.6009, "answer": "unusual", "rain_in": "3.08", "text": "", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
+{"logged": "2021-08-20T16:00Z", "source": "cocorahs", "t": "2021-08-19T12:00 local", "town": "MAYNARD", "road": "", "lat": 42.4203, "lon": -71.4448, "answer": "unusual", "rain_in": "2.60", "text": "", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
+{"logged": "2021-08-20T16:00Z", "source": "cocorahs", "t": "2021-08-19T09:44 local", "town": "LEICESTER", "road": "", "lat": 42.2374, "lon": -71.9461, "answer": "minor", "rain_in": "2.20", "text": "", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
+{"logged": "2021-08-20T16:00Z", "source": "cocorahs", "t": "2021-08-19T10:43 local", "town": "BERLIN", "road": "", "lat": 42.3775, "lon": -71.6583, "answer": "minor", "rain_in": "NA", "text": "", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
++ cut -c1-300 docs/proto/datacol/logger_test/mar2010/2010-03.jsonl
++ head -20
+{"logged": "2010-03-16T16:00Z", "source": "riverroad", "t": "2010-03-15T22:45Z", "last": "2010-03-16T08:00Z", "town": "PEPPERELL", "road": "Route 119", "place": "road name", "at": "near Route 111", "text": "USGS 01096500 at or above 12 ft; NWS says this road floods from there", "peak_ft": 14.06, "ev
+{"logged": "2010-03-16T16:00Z", "source": "riverroad", "t": "2010-03-15T13:30Z", "last": "2010-03-16T15:00Z", "town": "MEDFIELD", "road": "Route 109", "place": "road name", "at": "Medfield and Millis town line", "text": "USGS 01103500 at or above 6 ft; NWS says this road floods from there", "peak_ft
+{"logged": "2010-03-16T16:00Z", "source": "riverroad", "t": "2010-03-16T03:00Z", "last": "2010-03-16T15:00Z", "town": "MEDWAY", "road": "Shaw Street", "place": "road name", "at": "", "text": "USGS 01103500 at or above 7 ft; NWS says this road floods from there", "peak_ft": 7.23, "evidence": "inferre
+{"logged": "2010-03-16T16:00Z", "source": "riverroad", "t": "2010-03-16T03:00Z", "last": "2010-03-16T15:00Z", "town": "MEDWAY", "road": "Charles River Road", "place": "road name", "at": "", "text": "USGS 01103500 at or above 7 ft; NWS says this road floods from there", "peak_ft": 7.23, "evidence": "
+{"logged": "2010-03-16T16:00Z", "source": "riverroad", "t": "2010-03-16T03:00Z", "last": "2010-03-16T15:00Z", "town": "MEDFIELD", "road": "Causeway Street", "place": "road name", "at": "", "text": "USGS 01103500 at or above 7 ft; NWS says this road floods from there", "peak_ft": 7.23, "evidence": "i
+{"logged": "2010-03-16T16:00Z", "source": "riverroad", "t": "2010-03-14T15:00Z", "last": "2010-03-16T15:00Z", "town": "WAYLAND", "road": "Shore Drive", "place": "road name", "at": "near Stonebridge Road", "text": "USGS 01098530 at or above 10 ft; NWS says this road floods from there", "peak_ft": 12.
+{"logged": "2010-03-16T16:00Z", "source": "riverroad", "t": "2010-03-14T15:00Z", "last": "2010-03-16T15:00Z", "town": "WAYLAND", "road": "Pelham Island Road", "place": "road name", "at": "near Heards Pond", "text": "USGS 01098530 at or above 10 ft; NWS says this road floods from there", "peak_ft": 1
+{"logged": "2010-03-16T16:00Z", "source": "riverroad", "t": "2010-03-14T15:00Z", "last": "2010-03-16T15:00Z", "town": "WAYLAND", "road": "River Road", "place": "road name", "at": "", "text": "USGS 01098530 at or above 11 ft; NWS says this road floods from there", "peak_ft": 12.88, "evidence": "infer
+{"logged": "2010-03-16T16:00Z", "source": "riverroad", "t": "2010-03-14T15:00Z", "last": "2010-03-16T15:00Z", "town": "WAYLAND", "road": "Route 20", "place": "road name", "at": "at Route 27", "text": "USGS 01098530 at or above 11 ft; NWS says this road floods from there", "peak_ft": 12.88, "evidence
+{"logged": "2010-03-16T16:00Z", "source": "riverroad", "t": "2010-03-15T16:45Z", "last": "2010-03-16T15:00Z", "town": "WAYLAND", "road": "Old Sudbury Road", "place": "road name", "at": "Route 27", "text": "USGS 01098530 at or above 12.5 ft; NWS says this road floods from there", "peak_ft": 12.88, "e
+{"logged": "2010-03-16T16:00Z", "source": "cocorahs", "t": "2010-03-14T06:00 local", "town": "OAKHAM", "road": "", "lat": 42.31, "lon": -72.01, "answer": "minor", "rain_in": "2.26", "text": "", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
+{"logged": "2010-03-16T16:00Z", "source": "cocorahs", "t": "2010-03-14T07:00 local", "town": "MILFORD", "road": "", "lat": 42.179, "lon": -71.5339, "answer": "minor", "rain_in": "3.27", "text": "", "place": "observer (surroundings)", "evidence": "observer", "url": "https://www.cocorahs.org/"}
++ ls -laR docs/proto/datacol/logger_test
+docs/proto/datacol/logger_test:
+total 20
+drwxr-xr-x  5 runner runner 4096 Dec 31 11:40 .
+drwxr-xr-x 11 runner runner 4096 Dec 31 11:36 ..
+drwxr-xr-x  3 runner runner 4096 Dec 31 11:40 aug2021
+drwxr-xr-x  3 runner runner 4096 Dec 31 11:41 mar2010
+drwxr-xr-x  3 runner runner 4096 Dec 31 11:37 sep2023
+
+docs/proto/datacol/logger_test/aug2021:
+total 28
+drwxr-xr-x 3 runner runner 4096 Dec 31 11:40 .
+drwxr-xr-x 5 runner runner 4096 Dec 31 11:40 ..
+-rw-r--r-- 1 runner runner 8095 Dec 31 11:40 2021-08.jsonl
+drwxr-xr-x 4 runner runner 4096 Dec 31 11:40 raw
+-rw-r--r-- 1 runner runner 1452 Dec 31 11:40 seen.json
+-rw-r--r-- 1 runner runner  301 Dec 31 11:40 status.json
+
+docs/proto/datacol/logger_test/aug2021/raw:
+total 16
+drwxr-xr-x 4 runner runner 4096 Dec 31 11:40 .
+drwxr-xr-x 3 runner runner 4096 Dec 31 11:40 ..
+drwxr-xr-x 2 runner runner 4096 Dec 31 11:40 cocorahs
+drwxr-xr-x 2 runner runner 4096 Dec 31 11:40 nws
+
+docs/proto/datacol/logger_test/aug2021/raw/cocorahs:
+total 12
+drwxr-xr-x 2 runner runner 4096 Dec 31 11:40 .
+drwxr-xr-x 4 runner runner 4096 Dec 31 11:40 ..
+-rw-r--r-- 1 runner runner 1984 Dec 31 11:40 2021-08.jsonl.gz
+
+docs/proto/datacol/logger_test/aug2021/raw/nws:
+total 12
+drwxr-xr-x 2 runner runner 4096 Dec 31 11:40 .
+drwxr-xr-x 4 runner runner 4096 Dec 31 11:40 ..
+-rw-r--r-- 1 runner runner 2979 Dec 31 11:40 2021-08.jsonl.gz
+
+docs/proto/datacol/logger_test/mar2010:
+total 28
+drwxr-xr-x 3 runner runner 4096 Dec 31 11:41 .
+drwxr-xr-x 5 runner runner 4096 Dec 31 11:40 ..
+-rw-r--r-- 1 runner runner 4614 Dec 31 11:41 2010-03.jsonl
+drwxr-xr-x 4 runner runner 4096 Dec 31 11:41 raw
+-rw-r--r-- 1 runner runner  803 Dec 31 11:41 seen.json
+-rw-r--r-- 1 runner runner  301 Dec 31 11:41 status.json
+
+docs/proto/datacol/logger_test/mar2010/raw:
+total 16
+drwxr-xr-x 4 runner runner 4096 Dec 31 11:41 .
+drwxr-xr-x 3 runner runner 4096 Dec 31 11:41 ..
+drwxr-xr-x 2 runner runner 4096 Dec 31 11:41 cocorahs
+drwxr-xr-x 2 runner runner 4096 Dec 31 11:41 riverroad
+
+docs/proto/datacol/logger_test/mar2010/raw/cocorahs:
+total 12
+drwxr-xr-x 2 runner runner 4096 Dec 31 11:41 .
+drwxr-xr-x 4 runner runner 4096 Dec 31 11:41 ..
+-rw-r--r-- 1 runner runner  413 Dec 31 11:41 2010-03.jsonl.gz
+
+docs/proto/datacol/logger_test/mar2010/raw/riverroad:
+total 12
+drwxr-xr-x 2 runner runner 4096 Dec 31 11:41 .
+drwxr-xr-x 4 runner runner 4096 Dec 31 11:41 ..
+-rw-r--r-- 1 runner runner  174 Dec 31 11:41 2010-03.jsonl.gz
+
+docs/proto/datacol/logger_test/sep2023:
+total 28
+drwxr-xr-x 3 runner runner 4096 Dec 31 11:37 .
+drwxr-xr-x 5 runner runner 4096 Dec 31 11:40 ..
+-rw-r--r-- 1 runner runner 7646 Dec 31 11:37 2023-09.jsonl
+drwxr-xr-x 4 runner runner 4096 Dec 31 11:37 raw
+-rw-r--r-- 1 runner runner 1408 Dec 31 11:37 seen.json
+-rw-r--r-- 1 runner runner  301 Dec 31 11:37 status.json
+
+docs/proto/datacol/logger_test/sep2023/raw:
+total 16
+drwxr-xr-x 4 runner runner 4096 Dec 31 11:37 .
+drwxr-xr-x 3 runner runner 4096 Dec 31 11:37 ..
+drwxr-xr-x 2 runner runner 4096 Dec 31 11:37 cocorahs
+drwxr-xr-x 2 runner runner 4096 Dec 31 11:37 nws
+
+docs/proto/datacol/logger_test/sep2023/raw/cocorahs:
+total 12
+drwxr-xr-x 2 runner runner 4096 Dec 31 11:37 .
+drwxr-xr-x 4 runner runner 4096 Dec 31 11:37 ..
+-rw-r--r-- 1 runner runner 1748 Dec 31 11:37 2023-09.jsonl.gz
+
+docs/proto/datacol/logger_test/sep2023/raw/nws:
+total 12
+drwxr-xr-x 2 runner runner 4096 Dec 31 11:37 .
+drwxr-xr-x 4 runner runner 4096 Dec 31 11:37 ..
+-rw-r--r-- 1 runner runner 3311 Dec 31 11:37 2023-09.jsonl.gz
+exit 0
