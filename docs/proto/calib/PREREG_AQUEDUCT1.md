@@ -230,3 +230,11 @@ e. Live only after a, b and d pass, with a CHANGELOG entry. Also check crossings
   roads flagged; no official place held at 3 % is lost through this rule alone; if the median crest offset on covered points is over
   0.5 m, compare with a road-line height (rebuild branch, road_heights.npz) before any further step. The d2 arm is read the same way
   against d2 (11 of 40, red-line 1, 122 flags) and for roads 161 and 26359 (ev20180302). No 3 % gain claimed; not live; 26.8 % untouched.
+
+## BRIDGE_START1 practice arm, first read (31 Dec 19:10Z; cc_base_v1 still running)
+- The 15 start-in-rain storms: official 3 % hits 4.0 to 2.4 (live setting, cc_bw0_v1) and 4.0 to 2.2 (cc_d2_v1); flags 1 to 0 and 2 to 0;
+  crowd 4.6 to 6.8 and 6.4 to 6.2. With base_v1 unchanged that is 9.4 of 40 against the mark of 11: the mark FAILS unless cc_base_v1 gains
+  1.6 hits on the other storms. Lost through the rule: EV20150531-003 (a wrong pin, LABEL_AUDIT1) and EV20150531-004 Bent Road (road only
+  on the frozen key). The autopilot adds: the rule replaces about two thirds of the 3 % list, mostly with roads under 1 cm.
+- Recorded as failing; off; no more runs on it once cc_base_v1 is read. Note for any later try: the crest only for the closure chance,
+  the ranking left on the old depth, with new marks.
