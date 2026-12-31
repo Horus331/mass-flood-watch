@@ -61,6 +61,49 @@ def split(st1, st0, area, width, res):
                 removed_volume_over_50km2_m3=round(float(np.nan_to_num(st1)[big].sum() * res * res), 0))
 
 
+ROADS20 = [297, 300, 302, 13823, 15393, 15405, 16329, 20776, 27813, 28034, 30342, 33711, 45459, 45501, 45502, 46341, 46350, 46356, 52428, 52497]
+
+
+def road_lines(ids, path=None):
+    """network.json lines (cumulative lon/lat steps / 1e5) -> {id: (x, y) arrays in EPSG:26986}."""
+    from pyproj import Transformer
+    N = json.load(open(path or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'docs', 'site', 'data', 'forecast_d3', 'network.json')))
+    tr = Transformer.from_crs(4326, 26986, always_xy=True); want = set(ids); out = {}
+    for sid, g in zip(N['id'], N['g']):
+        if int(sid) not in want: continue
+        v = np.asarray(g, np.int64); x, y = tr.transform(np.cumsum(v[0::2]) / 1e5, np.cumsum(v[1::2]) / 1e5); out[int(sid)] = (np.atleast_1d(x), np.atleast_1d(y))
+    return out
+
+
+def dist_to_line(px, py, lx, ly):
+    if len(lx) == 1: return np.hypot(px - lx[0], py - ly[0])
+    d = np.full(px.shape, np.inf)
+    for i in range(len(lx) - 1):
+        ax, ay, bx, by = lx[i], ly[i], lx[i + 1], ly[i + 1]; dx, dy = bx - ax, by - ay; L2 = dx * dx + dy * dy
+        t = np.clip(((px - ax) * dx + (py - ay) * dy) / L2, 0, 1) if L2 > 0 else 0.0
+        d = np.minimum(d, np.hypot(ax + t * dx - px, ay + t * dy - py))
+    return d
+
+
+def per_road(st1, st0, area, lake, areas, x0, y1, res, lines, r_m=100.0):
+    """Amendment 2 (i): per road, removed start water within r_m by class a-d ((d) split at 5 km2) and the largest start depth there."""
+    s1 = np.nan_to_num(st1); rem = (s1 > 0) & (np.nan_to_num(st0) <= 0)
+    cls = np.full(rem.shape, '', object); cls[rem & lake] = 'a'; cls[rem & areas & ~lake] = 'b'
+    cls[rem & ~lake & ~areas & (area > 50)] = 'c'; cls[rem & (cls == '') & (area > 5)] = 'd_over_5km2'; cls[rem & (cls == '')] = 'd_5km2_or_less'
+    out = {}
+    for sid, (lx, ly) in lines.items():
+        c0, c1 = max(0, int((lx.min() - r_m - x0) // res)), int((lx.max() + r_m - x0) // res) + 1
+        r0, r1 = max(0, int((y1 - ly.max() - r_m) // res)), int((y1 - ly.min() + r_m) // res) + 1
+        rr, cc = np.meshgrid(np.arange(r0, min(r1, rem.shape[0])), np.arange(c0, min(c1, rem.shape[1])), indexing='ij')
+        if rr.size == 0: out[sid] = dict(outside_box=True); continue
+        m = rem[rr, cc] & (dist_to_line(x0 + (cc + 0.5) * res, y1 - (rr + 0.5) * res, lx, ly) <= r_m)
+        R = dict(max_start_m=round(float(s1[rr, cc][m].max()), 3) if m.any() else 0.0)
+        for k in ('a', 'b', 'c', 'd_over_5km2', 'd_5km2_or_less'):
+            q = m & (cls[rr, cc] == k); R[k] = dict(cells=int(q.sum()), m3=round(float(s1[rr, cc][q].sum() * res * res), 0))
+        out[sid] = R
+    return out
+
+
 def turing(name):
     from huggingface_hub import hf_hub_download
     W = os.environ['LF_WORK']; REPO = 'mohabeldokla/mass-flood-watch-tiles'; TOK = os.environ.get('HF_TOKEN')
@@ -77,6 +120,7 @@ def turing(name):
                **split(st1, st0, area, width, res))
     try:
         lake, areas = water_masks(x0, y1, nx, ny, res); out['amendment1'] = split4(st1, st0, area, lake, areas, res)
+        out['amendment2_roads'] = per_road(st1, st0, area, lake, areas, x0, y1, res, road_lines(ROADS20))
         out['lake_polygons'] = 'docs/water.json lakes / areas (stand-in for NHDPlus HR waterbodies; Amendment 1)'
     except Exception as e: out['amendment1_error'] = repr(e)[:200]
     R = os.path.join('results', name); os.makedirs(R, exist_ok=True); json.dump(out, open(os.path.join(R, 'river_base1.json'), 'w'), indent=1)
@@ -91,6 +135,10 @@ def selftest():
     assert s['channel_cells_with_water'] == 4 and s['removed_volume_m3'] == round(0.5 * 400, 0), s
     q = split4(st1, st0, area, np.array([[1, 0, 0], [0, 0, 0]], bool), np.zeros((2, 3), bool), 20.0)
     assert q['a_lake']['cells'] == 1 and q['d_rest']['cells'] == 1 and q['c_channel_over_50km2']['cells'] == 0, q
+    st1b = np.zeros((10, 10), np.float32); st1b[5, 5] = 0.3; st1b[0, 0] = 0.3; st0b = np.zeros((10, 10), np.float32)
+    ar = np.full((10, 10), 3.0, np.float32); z = np.zeros((10, 10), bool)
+    pr = per_road(st1b, st0b, ar, z, z, 0.0, 200.0, 20.0, {1: (np.array([90.0, 130.0]), np.array([90.0, 90.0]))}, r_m=30.0)
+    assert pr[1]['d_5km2_or_less']['cells'] == 1 and pr[1]['max_start_m'] == 0.3, pr
     print('selftest ok')
 
 
