@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-31T12:12:03Z",
- "job": "2887581",
- "host": "compute-2-01.int.turing.wpi.edu",
+ "updated": "2026-12-31T12:42:15Z",
+ "job": "2887711",
+ "host": "compute-2-03.int.turing.wpi.edu",
  "chained": true,
- "next_tick": "2887711",
+ "next_tick": "2887783",
  "cluster_tz": "+0000",
  "reservations": [
   {
@@ -59,33 +59,25 @@
    "state": "PENDING",
    "reason": "BeginTime",
    "partition": "short",
-   "start": "2026-12-31T12:42:13"
+   "start": "N/A"
   },
   {
-   "id": "2887711",
+   "id": "2887783",
    "name": "flood_queue",
    "state": "PENDING",
    "reason": "Dependency",
    "partition": "short",
-   "start": "2026-12-31T12:41:47"
+   "start": "2026-12-31T13:12:06"
   },
   {
-   "id": "2887712",
-   "name": "q_aqueduct1_near60",
-   "state": "PENDING",
-   "reason": "Priority",
-   "partition": "short",
-   "start": "N/A"
-  },
-  {
-   "id": "2887581",
+   "id": "2887711",
    "name": "flood_queue",
    "state": "RUNNING",
    "reason": "None",
    "partition": "short",
-   "start": "2026-12-31T12:11:47"
+   "start": "2026-12-31T12:42:05"
   }
  ],
- "short_pending": 176,
- "short_running": 293
+ "short_pending": 159,
+ "short_running": 229
 }
