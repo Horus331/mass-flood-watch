@@ -1,0 +1,94 @@
+$ bash proto/datacol/test_logger2.sh
++ D=docs/proto/datacol/logger_test
++ rm -rf docs/proto/datacol/logger_test
++ mkdir -p docs/proto/datacol/logger_test
++ for x in sep2023=2023-09-12T06:00 aug2021=2021-08-20T16:00 jun2024=2024-06-27T04:00 mar2010=2010-03-16T16:00
++ for x in sep2023=2023-09-12T06:00 aug2021=2021-08-20T16:00 jun2024=2024-06-27T04:00 mar2010=2010-03-16T16:00
++ FLOOD_OUT=docs/proto/datacol/logger_test/sep2023
++ FLOOD_NOW=2023-09-12T06:00+00:00
++ python proto/flood_sources_log.py
++ for x in sep2023=2023-09-12T06:00 aug2021=2021-08-20T16:00 jun2024=2024-06-27T04:00 mar2010=2010-03-16T16:00
++ FLOOD_OUT=docs/proto/datacol/logger_test/aug2021
++ for x in sep2023=2023-09-12T06:00 aug2021=2021-08-20T16:00 jun2024=2024-06-27T04:00 mar2010=2010-03-16T16:00
++ FLOOD_NOW=2021-08-20T16:00+00:00
++ python proto/flood_sources_log.py
++ FLOOD_OUT=docs/proto/datacol/logger_test/jun2024
++ FLOOD_NOW=2024-06-27T04:00+00:00
++ python proto/flood_sources_log.py
++ wait
++ FLOOD_OUT=docs/proto/datacol/logger_test/mar2010
++ FLOOD_NOW=2010-03-16T16:00+00:00
++ python proto/flood_sources_log.py
+nws ok rows 2 new 2
+riverroad ok rows 0 new 0
+mbta ok rows 0 new 0
+cocorahs ok rows 21 new 21
+new 23
+nws ok rows 2 new 2
+riverroad ok rows 0 new 0
+mbta ok rows 0 new 0
+cocorahs ok rows 4 new 4
+new 6
+nws ok rows 1 new 1
+riverroad ok rows 0 new 0
+mbta ok rows 0 new 0
+cocorahs ok rows 21 new 21
+new 22
+nws ok rows 1 new 1
+riverroad ok rows 14 new 14
+mbta ok rows 0 new 0
+cocorahs ok rows 2 new 2
+new 17
++ FLOOD_OUT=docs/proto/datacol/logger_test/now
++ python proto/flood_sources_log.py
+nws ok rows 0 new 0
+riverroad ok rows 8 new 8
+mbta ok rows 0 new 0
+cocorahs ok rows 6 new 6
+new 14
+
+real	0m31.226s
+user	0m0.901s
+sys	0m0.055s
++ FLOOD_OUT=docs/proto/datacol/logger_test/now
++ python proto/flood_sources_log.py
+nws ok rows 0 new 0
+riverroad ok rows 8 new 0
+mbta ok rows 0 new 0
+new 0
+
+real	0m58.461s
+user	0m0.736s
+sys	0m0.052s
++ cat docs/proto/datacol/logger_test/aug2021/2021-08.jsonl docs/proto/datacol/logger_test/jun2024/2024-06.jsonl docs/proto/datacol/logger_test/mar2010/2010-03.jsonl docs/proto/datacol/logger_test/now/2026-12.jsonl docs/proto/datacol/logger_test/sep2023/2023-09.jsonl
++ grep -E '"(nws|riverroad|mbta)"'
++ cut -c1-360
+{"logged": "2021-08-20T16:00Z", "source": "nws", "t": "2021-08-19T16:07Z", "town": "WORCESTER", "road": "", "text": "Please continue to heed remaining road closures, especially in the Worcester area as multiple roads are closed or impassable due to high water.", "evidence": "reported to NWS", "place": "town", "url": "https://mesonet.agron.iastate.edu/wx/afos
+{"logged": "2021-08-20T16:00Z", "source": "nws", "t": "2021-08-19T14:33Z", "town": "WORCESTER", "road": "", "text": "At 1033 AM EDT, emergency management in the city of Worcester reported numerous roads with high water or are impassable from excessive rains.", "evidence": "reported to NWS", "place": "town", "url": "https://mesonet.agron.iastate.edu/wx/afos/"
+{"logged": "2024-06-27T04:00Z", "source": "nws", "t": "2024-06-27T01:26Z", "town": "NATICK", "road": "Route 9", "text": "A trained spotter reported that the portion of Route 9 was flooded up to one foot in Natick.", "evidence": "reported to NWS", "place": "road name", "url": "https://mesonet.agron.iastate.edu/wx/afos/", "product": "WGUS71"}
+{"logged": "2024-06-27T04:00Z", "source": "nws", "t": "2024-06-27T00:47Z", "town": "WORCESTER", "road": "Route 20 / Grafton Street", "text": "At 847 PM EDT, Doppler radar indicated thunderstorms producing heavy rain Significant flooding has been reported in the vicinity of Route 20 and Grafton Street in Worcester.", "evidence": "reported to NWS", "place": "r
+{"logged": "2010-03-16T16:00Z", "source": "nws", "t": "2010-03-16T13:46Z", "town": "MEDWAY", "road": "", "text": "SOME RIVERS AND STREAMS STILL IN MODERATE OR MAJOR FLOOD INCLUDE THE PARKER RIVER AT BYFIELD THE IPSWICH RIVER AT IPSWICH THE IPSWICH RIVER AT MIDDLETON THE SAUGUS RIVER AT SAUGUS THE ABERJONA RIVER AT WINCHESTER THE CHARLES RIVER AT WALTHAM THE 
+{"logged": "2010-03-16T16:00Z", "source": "riverroad", "t": "2010-03-15T22:45Z", "last": "2010-03-16T08:00Z", "town": "PEPPERELL", "road": "Route 119", "place": "road name", "at": "near Route 111", "text": "USGS 01096500 at or above 12 ft; NWS says this road floods from there", "peak_ft": 14.06, "evidence": "inferred from river height", "url": "https://water
+{"logged": "2010-03-16T16:00Z", "source": "riverroad", "t": "2010-03-15T13:30Z", "last": "2010-03-16T15:00Z", "town": "MEDFIELD", "road": "Route 109", "place": "road name", "at": "Medfield and Millis town line", "text": "USGS 01103500 at or above 6 ft; NWS says this road floods from there", "peak_ft": 7.23, "evidence": "inferred from river height", "url": "h
+{"logged": "2010-03-16T16:00Z", "source": "riverroad", "t": "2010-03-16T03:00Z", "last": "2010-03-16T15:00Z", "town": "MEDWAY", "road": "Shaw Street", "place": "road name", "at": "", "text": "USGS 01103500 at or above 7 ft; NWS says this road floods from there", "peak_ft": 7.23, "evidence": "inferred from river height", "url": "https://waterdata.usgs.gov/mon
+{"logged": "2010-03-16T16:00Z", "source": "riverroad", "t": "2010-03-16T03:00Z", "last": "2010-03-16T15:00Z", "town": "MEDWAY", "road": "Charles River Road", "place": "road name", "at": "", "text": "USGS 01103500 at or above 7 ft; NWS says this road floods from there", "peak_ft": 7.23, "evidence": "inferred from river height", "url": "https://waterdata.usgs.
+{"logged": "2010-03-16T16:00Z", "source": "riverroad", "t": "2010-03-16T03:00Z", "last": "2010-03-16T15:00Z", "town": "MEDFIELD", "road": "Causeway Street", "place": "road name", "at": "", "text": "USGS 01103500 at or above 7 ft; NWS says this road floods from there", "peak_ft": 7.23, "evidence": "inferred from river height", "url": "https://waterdata.usgs.g
+{"logged": "2010-03-16T16:00Z", "source": "riverroad", "t": "2010-02-26T00:30Z", "last": "2010-02-28T12:15Z", "town": "WAYLAND", "road": "Shore Drive", "place": "road name", "at": "near Stonebridge Road", "text": "USGS 01098530 at or above 10 ft; NWS says this road floods from there", "peak_ft": 11.09, "evidence": "inferred from river height", "url": "https:
+{"logged": "2010-03-16T16:00Z", "source": "riverroad", "t": "2010-03-14T10:45Z", "last": "2010-03-16T15:00Z", "town": "WAYLAND", "road": "Shore Drive", "place": "road name", "at": "near Stonebridge Road", "text": "USGS 01098530 at or above 10 ft; NWS says this road floods from there", "peak_ft": 12.88, "evidence": "inferred from river height", "url": "https:
+{"logged": "2010-03-16T16:00Z", "source": "riverroad", "t": "2010-02-26T00:30Z", "last": "2010-02-28T12:15Z", "town": "WAYLAND", "road": "Pelham Island Road", "place": "road name", "at": "near Heards Pond", "text": "USGS 01098530 at or above 10 ft; NWS says this road floods from there", "peak_ft": 11.09, "evidence": "inferred from river height", "url": "http
+{"logged": "2010-03-16T16:00Z", "source": "riverroad", "t": "2010-03-14T10:45Z", "last": "2010-03-16T15:00Z", "town": "WAYLAND", "road": "Pelham Island Road", "place": "road name", "at": "near Heards Pond", "text": "USGS 01098530 at or above 10 ft; NWS says this road floods from there", "peak_ft": 12.88, "evidence": "inferred from river height", "url": "http
+{"logged": "2010-03-16T16:00Z", "source": "riverroad", "t": "2010-02-26T04:15Z", "last": "2010-02-26T05:45Z", "town": "WAYLAND", "road": "River Road", "place": "road name", "at": "", "text": "USGS 01098530 at or above 11 ft; NWS says this road floods from there", "peak_ft": 11.09, "evidence": "inferred from river height", "url": "https://waterdata.usgs.gov/m
+{"logged": "2010-03-16T16:00Z", "source": "riverroad", "t": "2010-03-14T14:30Z", "last": "2010-03-16T15:00Z", "town": "WAYLAND", "road": "River Road", "place": "road name", "at": "", "text": "USGS 01098530 at or above 11 ft; NWS says this road floods from there", "peak_ft": 12.88, "evidence": "inferred from river height", "url": "https://waterdata.usgs.gov/m
+{"logged": "2010-03-16T16:00Z", "source": "riverroad", "t": "2010-02-26T04:15Z", "last": "2010-02-26T05:45Z", "town": "WAYLAND", "road": "Route 20", "place": "road name", "at": "at Route 27", "text": "USGS 01098530 at or above 11 ft; NWS says this road floods from there", "peak_ft": 11.09, "evidence": "inferred from river height", "url": "https://waterdata.u
+{"logged": "2010-03-16T16:00Z", "source": "riverroad", "t": "2010-03-14T14:30Z", "last": "2010-03-16T15:00Z", "town": "WAYLAND", "road": "Route 20", "place": "road name", "at": "at Route 27", "text": "USGS 01098530 at or above 11 ft; NWS says this road floods from there", "peak_ft": 12.88, "evidence": "inferred from river height", "url": "https://waterdata.u
+{"logged": "2010-03-16T16:00Z", "source": "riverroad", "t": "2010-03-15T16:45Z", "last": "2010-03-16T15:00Z", "town": "WAYLAND", "road": "Old Sudbury Road", "place": "road name", "at": "Route 27", "text": "USGS 01098530 at or above 12.5 ft; NWS says this road floods from there", "peak_ft": 12.88, "evidence": "inferred from river height", "url": "https://wate
+{"logged": "2026-12-31T11:58Z", "source": "riverroad", "t": "2026-12-29T01:00Z", "last": "2026-12-31T10:45Z", "town": "MEDFIELD", "road": "Route 109", "place": "road name", "at": "Medfield and Millis town line", "text": "USGS 01103500 at or above 6 ft; NWS says this road floods from there", "peak_ft": 7.07, "evidence": "inferred from river height", "url": "h
+{"logged": "2026-12-31T11:58Z", "source": "riverroad", "t": "2026-12-31T05:45Z", "last": "2026-12-31T10:45Z", "town": "MEDWAY", "road": "Shaw Street", "place": "road name", "at": "", "text": "USGS 01103500 at or above 7 ft; NWS says this road floods from there", "peak_ft": 7.07, "evidence": "inferred from river height", "url": "https://waterdata.usgs.gov/mon
+{"logged": "2026-12-31T11:58Z", "source": "riverroad", "t": "2026-12-31T05:45Z", "last": "2026-12-31T10:45Z", "town": "MEDWAY", "road": "Charles River Road", "place": "road name", "at": "", "text": "USGS 01103500 at or above 7 ft; NWS says this road floods from there", "peak_ft": 7.07, "evidence": "inferred from river height", "url": "https://waterdata.usgs.
+{"logged": "2026-12-31T11:58Z", "source": "riverroad", "t": "2026-12-31T05:45Z", "last": "2026-12-31T10:45Z", "town": "MEDFIELD", "road": "Causeway Street", "place": "road name", "at": "", "text": "USGS 01103500 at or above 7 ft; NWS says this road floods from there", "peak_ft": 7.07, "evidence": "inferred from river height", "url": "https://waterdata.usgs.g
+{"logged": "2026-12-31T11:58Z", "source": "riverroad", "t": "2026-12-28T20:15Z", "last": "2026-12-31T10:15Z", "town": "WAYLAND", "road": "Shore Drive", "place": "road name", "at": "near Stonebridge Road", "text": "USGS 01098530 at or above 10 ft; NWS says this road floods from there", "peak_ft": 12.48, "evidence": "inferred from river height", "url": "https:
+{"logged": "2026-12-31T11:58Z", "source": "riverroad", "t": "2026-12-28T20:15Z", "last": "2026-12-31T10:15Z", "town": "WAYLAND", "road": "Pelham Island Road", "place": "road name", "at": "near Heards Pond", "text": "USGS 01098530 at or above 10 ft; NWS says this road floods from there", "peak_ft": 12.48, "evidence": "inferred from river height", "url": "http
+{"logged": "2026-12-31T11:58Z", "source": "riverroad", "t": "2026-12-28T23:15Z", "last": "2026-12-31T10:15Z", "town": "WAYLAND", "road": "River Road", "place": "road name", "at": "", "text": "USGS 01098530 at or above 11 ft; NWS says this road floods from there", "peak_ft": 12.48, "evidence": "inferred from river height", "url": "https://waterdata.usgs.gov/m
+{"logged": "2026-12-31T11:58Z", "source": "riverroad", "t": "2026-12-28T23:15Z", "last": "2026-12-31T10:15Z", "town": "WAYLAND", "road": "Route 20", "place": "road name", "at": "at Route 27", "text": "USGS 01098530 at or above 11 ft; NWS says this road floods from there", "peak_ft": 12.48, "evidence": "inferred from river height", "url": "https://waterdata.u
+{"logged": "2023-09-12T06:00Z", "source": "nws", "t": "2023-09-11T23:22Z", "town": "LEOMINSTER", "road": "", "text": "At 722 PM EDT, emergency management reported thunderstorms producing heavy rain in Leominster, roadways being washed out and flood waters entering homes and business.", "evidence": "reported to NWS", "place": "town", "url": "https://mesonet.a
+exit 0
