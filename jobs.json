@@ -55401,6 +55401,126 @@
     "aqueduct1_c0_solve"
    ],
    "why": "AQUEDUCT1 step c (aqueduct1_c0) post"
+  },
+  {
+   "id": "aq1_d_runs",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/open_aq1_d.json",
+    "PIN": "9f506ce3f6b4228e5405ead704b76353f7daad9a",
+    "MRMS_REFRESH": "1"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-14%8"
+   },
+   "why": "AQUEDUCT1 aq1_d (PREREG_AQUEDUCT1.md)"
+  },
+  {
+   "id": "aq1_d_wait",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_aq1_d.json",
+    "WAIT_H": "10"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "12:00:00"
+   },
+   "why": "AQUEDUCT1 aq1_d: wait, publish"
+  },
+  {
+   "id": "aq1_d_segpd",
+   "kind": "segpd_dump",
+   "env": {
+    "PLAN": "proto/turing/plans/open_aq1_d.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "03:00:00"
+   },
+   "after": [
+    "aq1_d_wait"
+   ],
+   "why": "AQUEDUCT1 aq1_d: segpd"
+  },
+  {
+   "id": "aq1_d_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_aq1_d.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "aq1_d_segpd"
+   ],
+   "why": "AQUEDUCT1 aq1_d: publish with segpd"
+  },
+  {
+   "id": "aq1_d2_runs",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/open_aq1_d2.json",
+    "PIN": "9f506ce3f6b4228e5405ead704b76353f7daad9a",
+    "MRMS_REFRESH": "1"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-14%8"
+   },
+   "why": "AQUEDUCT1 aq1_d2 (PREREG_AQUEDUCT1.md)"
+  },
+  {
+   "id": "aq1_d2_wait",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_aq1_d2.json",
+    "WAIT_H": "10"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "12:00:00"
+   },
+   "why": "AQUEDUCT1 aq1_d2: wait, publish"
+  },
+  {
+   "id": "aq1_d2_segpd",
+   "kind": "segpd_dump",
+   "env": {
+    "PLAN": "proto/turing/plans/open_aq1_d2.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "03:00:00"
+   },
+   "after": [
+    "aq1_d2_wait"
+   ],
+   "why": "AQUEDUCT1 aq1_d2: segpd"
+  },
+  {
+   "id": "aq1_d2_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_aq1_d2.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "aq1_d2_segpd"
+   ],
+   "why": "AQUEDUCT1 aq1_d2: publish with segpd"
   }
  ],
  "cancel": [
