@@ -130,8 +130,8 @@ def coco_rows(text, T, kind):
         a = re.sub(r'(?i)^(no|none|no flooding occurred)$', 'none', f).lower() or 'not answered'
         loc = dt.datetime.strptime(d['ObservationDate'] + ' ' + d['ObservationTime'], '%Y-%m-%d %I:%M %p')
         if a == 'none' and float(d['TotalPrecipAmt'] or 0 if d['TotalPrecipAmt'] not in ('NA', 'T') else 0) < 1.0 and not re.search(r'(?i)flood', n): continue     # a "no" says something only after real rain
-        R.append(dict(t=loc.strftime('%Y-%m-%dT%H:%M local'), town=tn, road=' / '.join(dict.fromkeys(ROAD.findall(n)))[:120], lat=round(float(d['Latitude']), 4), lon=round(float(d['Longitude']), 4), answer=a, rain_in=d['TotalPrecipAmt'], text=scrub(n)[:500], place='observer (surroundings)', evidence='observer', url='https://www.cocorahs.org/', key=f"{kind}|{d['StationNumber']}|{d['ObservationDate']}|{a}"))
-        raw.append({k: scrub(x) for k, x in d.items() if k not in ('EntryDateTime',)})
+        R.append(dict(t=loc.strftime('%Y-%m-%dT%H:%M local'), town=tn, road=' / '.join(dict.fromkeys(ROAD.findall(n)))[:120], lat=round(float(d['Latitude']), 3), lon=round(float(d['Longitude']), 3), answer=a, rain_in=d['TotalPrecipAmt'], text=scrub(n)[:500], place='observer (surroundings)', evidence='observer', url='https://www.cocorahs.org/', key=f"{kind}|{d['StationNumber']}|{d['ObservationDate']}|{a}"))
+        raw.append({k: x[:6 if k == 'Latitude' else 7] if k in ('Latitude', 'Longitude') else scrub(x) for k, x in d.items() if k not in ('EntryDateTime',)})   # about 100 m: a gauge stands in someone's garden
     return R, raw
 
 
