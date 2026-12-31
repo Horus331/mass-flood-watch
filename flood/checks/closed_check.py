@@ -22,7 +22,13 @@ def closed(road, cm):
     on = cm >= 30; ok = on[2:] & on[1:-1] & on[:-2] & (road[2:] == road[:-2]); return set(road[2:][ok].tolist())
 
 
-def closures(folder, U):
+def joined(road, deep, u, least=15):
+    """[point] True where the water can't be believed: `least` cm or more in ordinary rain, or in one unbroken stretch of `deep` points with such a point (rule 1b)"""
+    if not len(road): return np.zeros(0, bool)
+    no = u >= least; on = deep | no; new = np.r_[True, (np.diff(road) != 0) | (on[1:] != on[:-1])]; part = np.cumsum(new) - 1; return on & (np.bincount(part, no & on)[part] > 0) | no
+
+
+def closures(folder, U, together=False):
     """-> {storm: (closed roads, closed roads that the rule still believes)}; basins without an ordinary run are left out"""
     out = collections.defaultdict(lambda: (set(), set()))
     for f in sorted(Path(folder).glob('points_*.npz')):
@@ -31,12 +37,15 @@ def closures(folder, U):
         u = np.zeros(len(z['road']), int); u[U[b][0]] = U[b][1]
         for s in z.files:
             if s == 'road' or s.endswith('_brooks'): continue
-            d = z[s].astype(int); out[s][0].update(closed(z['road'], d)); out[s][1].update(closed(z['road'], np.where(u >= 15, 0, d)))
+            d = z[s].astype(int); out[s][0].update(closed(z['road'], d)); out[s][1].update(closed(z['road'], np.where(joined(z['road'], d >= 30, u) if together else u >= 15, 0, d)))
     return out
 
 
-def main(folder, name='ordinary25'):
-    U = small(folder, name); R = core.HERE / 'results'; rows, say = {}, []
+def main(folder=None, name='ordinary25'):
+    """folder None: from the small file"""
+    if folder: U = small(folder, name)
+    else: q = np.load(KEY); U = {k: q[k] for k in q.files}
+    R = core.HERE / 'results'; rows, say = {}, []
     for part, key in (('tuning_stored', 'tuning'), ('open_stored', 'open')):
         t = F.truth(key); C = closures(R / part, U); S = [s for s in t['storms'] if s in C]; T = {'sep2023': [s for s in S if s == 'sep2023'], 'other storms': [s for s in S if s != 'sep2023']}
         for n, S in T.items():

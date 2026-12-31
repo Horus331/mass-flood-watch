@@ -22,3 +22,12 @@ The sealed storms, their frozen ranking and the look of 5 to 7 January don't use
 
 ## Added 31 Dec, 11:27Z, before the ordinary rain was read: footpaths are no roads
 34 of the first 150 closed "roads" of December 28 are rail trails, towpaths and footpaths (data/footpaths.json, 672 pieces, already left out of the sealed scores). No car closes there. They leave the lists, the counts and the red; the map draws them as thin lines.
+
+## First count, 31 Dec 12:52Z (results/closed_check.json)
+September 2023: of 19 reported places that the model closes 1 turns 'not sure' (5 %), of 363 closed roads without a report 39 %. Marks 1 and 2 met. The other building storm, August 2021: 1 of 21, and 24 %. The 39 open storms: 5 of only 10 reported places (50 %), and 67 % of 2,712 closed roads without a report: marks 1 and 2 NOT met there. All together 14 % and 59 %, both met. In plain words: in cloudbursts the rule keeps the true floods and drops the false ones; in the smaller storms the model closes hardly any reported road (10 of 90), and half of those few were already wet in ordinary rain.
+December 28: 804 closed roads on the page become 647, 82 of them 'not sure', the footpaths gone. Still far too many for a rain that comes about once a year.
+
+## Rule 1b, written 12:58Z before it was counted
+Looked at one by one, Martin Luther King Jr Boulevard in Worcester still closes: its deepest points stand in water in ordinary rain and are dropped, but the storm makes the same false pool larger, and the points beside it count. So: a stretch of 30 cm or more that runs on without a gap from points that stand in water in ordinary rain is the same water, and is 'not sure' as a whole. Same marks, counted for the same three groups. It stays only if mark 1 holds wherever it held before.
+Counted 31 Dec 13:00Z: Rule 1b is NOT taken. September 2023 stays at 1 of 19, but August 2021 loses 10 of its 21 found places, the open storms 9 of 10, all together 40 %. It throws away true floods. What it teaches: the places that really flooded in August 2021 are often the ones where the model already holds water in ordinary rain. It has the right place and lets it flood far too easily. That is a fault of WHEN, and no rule on the page can mend it; the next version of the water has to (rules/when.md).
+So the page keeps rules 1 and 2, and says plainly that it still marks more roads than really close.
