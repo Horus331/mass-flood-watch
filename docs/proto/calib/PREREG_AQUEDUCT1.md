@@ -48,3 +48,26 @@ e. Live only after a, b and d pass, with a CHANGELOG entry. Also check crossings
   11 of 40; red-line rate and share of roads flagged printed beside; river flow at the gauges printed (gauge output on), reported, not a
   pass mark (steady river flow is probably still missing). Under 5 points is noise; no gain claimed; held-out 26.8 % untouched.
 - Before any live use: keep ftype 428 pieces that carry a river name, and check the 53 off-line changed cells one by one.
+
+## Step b result (aqueduct1_b, landed 31 Dec ~05:30Z; reproduced from docs/proto/turing/aqueduct1_b/seg.json)
+- PASSES: 0 of the 20 Framingham roads close (mark: 5 or fewer); highest P on the 20 is 0.012 (0.999 in START_POOL1 arm 1). In the
+  whole box 0 of 7,144 roads are at P >= 0.5 (61 in arm 1); the highest anywhere is 0.248 (segment 45475, Landham Road, Sudbury).
+- Start water was on (the autopilot reads 1.040 million m3 in the box at hour 24, against 0.233 in arm 1b). So the 12 roads farther
+  than 100 m from a dropped line cleared too; inferred, not traced: their water came off the aqueduct ditches. RIVER_BASE1 Amendment 2's
+  (d)-only arm is not needed. Limits: one box, no rain, 20 m.
+
+## Step c marks (31 Dec 06:00Z, fixed before the runs)
+- Clinton box 175000,898000,195000,918000 (Ash Street 25330 / 25331 near its centre; the Wachusett Reservoir in it), zero rain, START_POOL1
+  arm 1 set-up. Run c1: v2 grid, start water on. Run c0: live grid (channels30), LF_BASEFLOW_WATER=0 (today's setting).
+- Pass: Ash Street 25330 and 25331 stay under P 0.5 in c1, and no road in the box is at P >= 0.5 in c1 that is under 0.5 in c0. If Ash
+  Street closes in c1, it has its own cause and start water stays off there.
+
+## Before steps d and d2
+- Rebuild the grid as channels30_v3: drop ftype 428 only where it carries no river name (keep Housatonic, Little River, Middle Branch
+  Westfield and any other named river piece), and list the 53 off-line changed cells one by one, so the practice runs use the final grid.
+- d and d2 on one pin, gauge output on; d2 is compared with open_base_v1 as well as bw0_v1 (d2 differs from open_base_v1 by the grid only).
+
+## For step e (live use)
+- Readers that name data/channels30 directly and ignore LF_CHANNELS (autopilot's list, not traced): proto/damage.py, sim/colab/lf_inflow.py,
+  proto/edge_inflow.py, proto/hand2.py, proto/depth/sgc2_step0.py, sim/colab/w4_flood_gpu.py. Any the forecast or a scored list uses must
+  read the same grid before v2 or v3 goes live.
