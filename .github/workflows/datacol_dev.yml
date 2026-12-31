@@ -23,7 +23,7 @@ jobs:
     strategy: {fail-fast: false, matrix: {s: "${{ fromJson(needs.plan.outputs.m) }}"}}
     steps:
       - uses: actions/checkout@v4
-        with: {sparse-checkout: "proto/datacol\ndocs/proto/datacol\ndocs/proto/events\n", sparse-checkout-cone-mode: false}
+        with: {sparse-checkout: "proto/datacol\ndocs/proto/datacol\ndocs/proto/events\nproto/flood_sources_log.py\ndocs/major.json\ndocs/data.json\ndocs/towns.json\n", sparse-checkout-cone-mode: false}
       - run: pip install -q requests pyproj shapely pandas pyarrow pypdf openpyxl
       - env: {N: "${{ matrix.s.n }}", C: "${{ matrix.s.c }}"}
         run: |

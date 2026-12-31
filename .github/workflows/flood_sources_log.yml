@@ -1,0 +1,20 @@
+name: Flood sources log (NWS reports, river-road thresholds, MBTA track flooding, CoCoRaHS observers)
+# FLOOD_SOURCES1: open sources only, terms in proto/flood_sources_log.py. Writes only docs/proto/obs/flood_sources/; nothing here feeds the model or the site.
+on:
+  schedule: [{cron: '4,34 * * * *'}]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: {group: flood_sources_log, cancel-in-progress: false}
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "proto/flood_sources_log.py\ndocs/major.json\ndocs/data.json\ndocs/towns.json\ndocs/proto/obs/flood_sources\n", sparse-checkout-cone-mode: false}
+      - run: pip install -q requests numpy && python proto/flood_sources_log.py selftest && python proto/flood_sources_log.py
+      - run: |
+          git config user.name 'github-actions'; git config user.email 'actions@github.com'
+          git add docs/proto/obs/flood_sources && git commit -qm "Flood sources log" || exit 0
+          for i in 1 2 3; do { git pull --rebase -X theirs -q || { git rebase --abort; false; }; } && git push -q && break; sleep 7; done
