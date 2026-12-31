@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-31T21:44:26Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-31T22:14:48Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2368,5 +2368,5 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | bs1b_open_base_v1_cc_collect | collect_scores | failed | 2888822 | 0 / 1 | 2026-12-31T18:13:39Z | 2026-12-31T20:14:00Z |  |
 | fcd3_forecast_d3_2026123118 | forecast_d3 | completed | 2889585 | 8 / 0 | 2026-12-31T20:14:00Z | 2026-12-31T21:14:15Z |  |
 | fcd3_forecast_d3_2026123118_post0 | forecast_d3 | completed | 2889586 | 1 / 0 | 2026-12-31T20:14:00Z | 2026-12-31T21:44:26Z |  |
-| fcd3_forecast_d3_2026123118_post | forecast_d3 | running | 2889587 | 5 / 0 | 2026-12-31T20:14:00Z |  |  |
+| fcd3_forecast_d3_2026123118_post | forecast_d3 | completed | 2889587 | 7 / 0 | 2026-12-31T20:14:00Z | 2026-12-31T22:14:47Z |  |
 | bs1c_open_base_v1_cc_collect | collect_scores | completed | 2890033 | 1 / 0 | 2026-12-31T21:14:16Z | 2026-12-31T21:44:26Z |  |
