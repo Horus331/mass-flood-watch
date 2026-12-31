@@ -71,3 +71,17 @@ e. Live only after a, b and d pass, with a CHANGELOG entry. Also check crossings
 - Readers that name data/channels30 directly and ignore LF_CHANNELS (autopilot's list, not traced): proto/damage.py, sim/colab/lf_inflow.py,
   proto/edge_inflow.py, proto/hand2.py, proto/depth/sgc2_step0.py, sim/colab/w4_flood_gpu.py. Any the forecast or a scored list uses must
   read the same grid before v2 or v3 goes live.
+
+## v3 grid and the d / d2 runs (31 Dec 07:05Z, before any d run)
+- channels30_v3 (channels.yml run 52911656867): 37 ftype 428 lines dropped, 144.4 km; named river pieces kept (the named lines dropped are
+  the Cosgrove, Quabbin, Springfield and Wild Cat aqueducts). The 53 changed cells off the dropped lines are listed in the build log: all
+  53 are cells that were open water and are not any more, with no channel and no area change, i.e. the bankfull water buffer of the
+  dropped wide lines. Area unchanged at every cell off the lines.
+- Why the earlier runs printed no gauge flow: the gauge files (docs/proto/obs/gauges_<storm>.json, added 18 Dec) are not in pin
+  45adfa29. New pin 9f506ce3 = 45adfa29 plus the LF_CHANNELS opt-in (3 lines of w9) plus the 15 storms' gauge files (data only); kept
+  reachable from main by a merge that changes no file.
+- Plans: proto/turing/plans/open_aq1_d.json (v3, LF_BASEFLOW_WATER=0) and open_aq1_d2.json (v3, LF_BASEFLOW_WATER=1), the 15 storms of
+  open_bw0_v1, all else unchanged; results docs/proto/events_open/aq1_d_v1 and aq1_d2_v1. Marks as written in steps d and Amendment 1.
+- No edge inflow is used in these runs (none in the plans). Before any run with inflow (RIVER_BASE1 step 2), lf_inflow.py and
+  edge_inflow.py must read the same grid (the autopilot finds the aqueduct areas, 377 and 507 km2, in two District edge entries), and
+  docs/proto/depth/inflow_prep (built 21 Dec, before EDGE1) is rebuilt with EDGE1 and v3 before any use.

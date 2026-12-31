@@ -1,0 +1,190 @@
+{
+ "id": "open_aq1_d2",
+ "about": "AQUEDUCT1 step d2 (Amendment 1): channels30_v3 with start water on (LF_BASEFLOW_WATER=1); differs from open_base_v1 by the grid only",
+ "results_root": "open_aq1_d2",
+ "dest": "docs/proto/events_open/aq1_d2_v1",
+ "common": {
+  "RES": "20",
+  "LF_PARITY": "1",
+  "LF_LOSS": "cn",
+  "LF_CN_SCALE": "0.88",
+  "LF_INFIL_MMH": "2",
+  "LF_CN_AMC": "II",
+  "LF_QOUT": "1",
+  "LF_VOUT": "1",
+  "LF_NOTCH_FIX": "1",
+  "LF_CHAN_ENFORCE": "1",
+  "LF_PHASE": "1",
+  "PROTO_RES_CONSISTENT": "1",
+  "PROTO_RC_START_H": "rain",
+  "LF_BASEFLOW_WATER": "1",
+  "LF_CHANNELS": "channels30_v3"
+ },
+ "tasks": [
+  {
+   "name": "aq1_d2_ev20150531_base",
+   "storm": "ev20150531",
+   "arm": "base",
+   "role": "open set (A, warm)",
+   "env": {
+    "BOX": "192000,892000,212000,912000",
+    "HOURS": "33",
+    "STORM": "ev20150531"
+   }
+  },
+  {
+   "name": "aq1_d2_ev20160729_base",
+   "storm": "ev20160729",
+   "arm": "base",
+   "role": "open set (A, warm)",
+   "env": {
+    "BOX": "162000,872000,182000,892000",
+    "HOURS": "24",
+    "STORM": "ev20160729"
+   }
+  },
+  {
+   "name": "aq1_d2_ev20180302_base",
+   "storm": "ev20180302",
+   "arm": "base",
+   "role": "open set (A, cold)",
+   "env": {
+    "BOX": "190000,887000,210000,907000",
+    "HOURS": "24",
+    "STORM": "ev20180302"
+   }
+  },
+  {
+   "name": "aq1_d2_ev20180814_base",
+   "storm": "ev20180814",
+   "arm": "base",
+   "role": "open set (A, warm)",
+   "env": {
+    "BOX": "160000,902000,180000,922000",
+    "HOURS": "24",
+    "STORM": "ev20180814"
+   }
+  },
+  {
+   "name": "aq1_d2_ev20190606_base",
+   "storm": "ev20190606",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "158000,907000,178000,927000",
+    "HOURS": "44",
+    "STORM": "ev20190606"
+   }
+  },
+  {
+   "name": "aq1_d2_ev20201201_base",
+   "storm": "ev20201201",
+   "arm": "base",
+   "role": "open set (B+, cold)",
+   "env": {
+    "BOX": "155000,906000,175000,926000",
+    "HOURS": "46",
+    "STORM": "ev20201201"
+   }
+  },
+  {
+   "name": "aq1_d2_ev20210527_base",
+   "storm": "ev20210527",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "156000,909000,176000,929000",
+    "HOURS": "33",
+    "STORM": "ev20210527"
+   }
+  },
+  {
+   "name": "aq1_d2_ev20230501_base",
+   "storm": "ev20230501",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "159000,908000,179000,928000",
+    "HOURS": "48",
+    "STORM": "ev20230501"
+   }
+  },
+  {
+   "name": "aq1_d2_ev20230702_base",
+   "storm": "ev20230702",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "156000,908000,176000,928000",
+    "HOURS": "40",
+    "STORM": "ev20230702"
+   }
+  },
+  {
+   "name": "aq1_d2_ev20231218_base",
+   "storm": "ev20231218",
+   "arm": "base",
+   "role": "open set (B+, cold)",
+   "env": {
+    "BOX": "160000,911000,180000,931000",
+    "HOURS": "48",
+    "STORM": "ev20231218"
+   }
+  },
+  {
+   "name": "aq1_d2_ev20240501_base",
+   "storm": "ev20240501",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "158000,905000,178000,925000",
+    "HOURS": "40",
+    "STORM": "ev20240501"
+   }
+  },
+  {
+   "name": "aq1_d2_ev20250306_base",
+   "storm": "ev20250306",
+   "arm": "base",
+   "role": "open set (B+, cold)",
+   "env": {
+    "BOX": "156000,905000,176000,925000",
+    "HOURS": "30",
+    "STORM": "ev20250306"
+   }
+  },
+  {
+   "name": "aq1_d2_ev20250510_base",
+   "storm": "ev20250510",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "157000,908000,177000,928000",
+    "HOURS": "38",
+    "STORM": "ev20250510"
+   }
+  },
+  {
+   "name": "aq1_d2_ev20250515_base",
+   "storm": "ev20250515",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "158000,870000,178000,890000",
+    "HOURS": "38",
+    "STORM": "ev20250515"
+   }
+  },
+  {
+   "name": "aq1_d2_ev20260415_base",
+   "storm": "ev20260415",
+   "arm": "base",
+   "role": "open set (B+, cold)",
+   "env": {
+    "BOX": "156000,911000,176000,931000",
+    "HOURS": "48",
+    "STORM": "ev20260415"
+   }
+  }
+ ]
+}
