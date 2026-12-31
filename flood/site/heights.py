@@ -157,7 +157,32 @@ def beside(road, a, b, height):
     z['lift'][I] = np.maximum(z['lift'][I], np.round((height - g[I]) * 100).clip(0, 65535)); np.savez_compressed(FILE, **z); load.cache_clear(); return len(I)
 
 
+def _on_lake(a):
+    (i, j), k, p = a
+    try: Z = T.mosaic(i * 800 - 200, j * 800 - 200, 600, 600, whole=True)
+    except Exception: return []
+    return k[T.ponds(Z)[((p[:, 1] - j * 800 + 200) // 2).astype(int), ((p[:, 0] - i * 800 + 200) // 2).astype(int)]].tolist()
+
+
+def lake_points(most=3):
+    """Road points where the lidar saw the water of a pond or lake: a bridge or causeway whose height is not in the ground, or a road that the map draws a few metres into the water."""
+    from multiprocessing import Pool; import shapely; from flood.site import base
+    R, P, *_ = load(); _, dec = base.towns(); W = json.loads((places.ROOT / 'docs/water.json').read_text()); L = np.array([g if g.is_valid else g.buffer(0) for r in W['lakes'] + W['areas'] if len(q := dec(r, 0)) > 3 for g in [shapely.Polygon(q)]])
+    near = np.unique(shapely.STRtree(shapely.buffer(L[shapely.area(L) > 5000], 15)).query(shapely.points(P), predicate='within')[0]); tile, own = np.unique((P[near] // 800).astype(int), axis=0, return_inverse=True); own = own.ravel(); o = np.argsort(own, kind='stable')
+    with Pool(most) as p: return np.array(sorted(v for r in p.imap_unordered(_on_lake, [(tuple(tile[own[c[0]]].tolist()), near[c], P[near[c]]) for c in np.split(o, np.flatnonzero(np.diff(own[o])) + 1)], chunksize=8) for v in r), int)
+
+
+def over_lakes(I, clear=2., gap=6):
+    """A road was above the water on the day of the survey, so at these points it stands at least `clear` m over it; the exact height is not known. Short pieces of shore between two of them (up to `gap` points) and the feet of the bridge go with it. Found 31 Dec 2026: Route 30 in Southborough, 12 in West Boylston and 225 in Groton closed on their bridges."""
+    from scipy.ndimage import binary_closing
+    z = dict(np.load(FILE)); R, P, g, h, s = load(); on = np.zeros(len(R), bool); on[I] = True; h = h.copy(); C = np.r_[np.flatnonzero(np.r_[True, (np.diff(R) != 0) | (np.hypot(*np.diff(P, axis=0).T) > 5)]), len(R)]
+    for a, b in zip(C, C[1:]):
+        if not on[a:b].any(): continue
+        m = binary_closing(np.pad(on[a:b], gap), np.ones(gap + 1))[gap:-gap]; w = np.interp(np.arange(b - a), np.flatnonzero(on[a:b]), g[a:b][on[a:b]]); h[a:b] = np.where(m, np.maximum(h[a:b], w + clear), h[a:b])
+    h = all_feet(P, C, g, h); lift = np.round((h - g) * 100).clip(0, 65535).astype('u2'); n = int((lift > z['lift'].astype(int) + 4).sum()); z['lift'] = np.maximum(z['lift'], lift); np.savez_compressed(FILE, **z); load.cache_clear(); return n
+
+
 BESIDE = [(456, (269715, 4718480), (269815, 4718404), 138.)]      # Boulder Drive in Fitchburg, along the North Nashua
 
 
-if __name__ == '__main__': make(); print([beside(*q) for q in BESIDE])
+if __name__ == '__main__': make(); print([beside(*q) for q in BESIDE], over_lakes(lake_points()))
