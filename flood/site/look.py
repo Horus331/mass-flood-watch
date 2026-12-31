@@ -12,6 +12,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 
 
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 8123), functools.partial(Quiet, directory=str(HERE / 'page'))); threading.Thread(target=srv.serve_forever, daemon=True).start(); log = []
+if '# with tend.json' in (HERE / 'look.txt').read_text(): (HERE / 'page/data/tend.json').write_bytes((HERE / 'tend/tend.json').read_bytes())      # the list waits outside the page until it is wanted there
 with sync_playwright() as p:
     b = p.chromium.launch(channel='chrome', args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
     for line in (HERE / 'look.txt').read_text().splitlines():

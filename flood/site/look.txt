@@ -1,10 +1,5 @@
 # name | width x height x sharpness | address | script ;; script
-town_worcester_center | 1440x960x1 | ev20261228w-269300-4682300-3500-1300 | [...spots.values()].filter(e => e.b).length + ' street views here'
-town_natick | 1440x960x1 | ev20261228w-304100-4685600-3500-1300 | [...spots.values()].filter(e => e.b).length + ' street views here'
-near_worcester_center | 1440x960x1 | ev20261228w-269300-4682300-900-1300 | [...spots.values()].filter(e => e.b).length + ' street views here'
-near_natick | 1440x960x1 | ev20261228w-304100-4685600-900-1300 | [...spots.values()].filter(e => e.b).length + ' street views here'
-near_marlborough | 1440x960x1 | ev20261228w-289600-4691200-900-1300 | [...spots.values()].filter(e => e.b).length + ' street views here'
-town_leominster | 1440x960x1 | ev20261228w-273400-4711000-3500-1300 | [...spots.values()].filter(e => e.b).length + ' street views here'
-phone_natick | 402x874x2 | ev20261228w-304100-4685600-1200-1300 | [...spots.values()].filter(e => e.b).length + ' street views here'
-# again
-# rim of the lakes
+# with tend.json
+tend_district | 1440x960x1 | ev20261228w | document.querySelector('[data-k=tend]').click()
+tend_worcester | 1440x960x1 | ev20261228w-269300-4682300-3500-1300 | document.querySelector('[data-k=tend]').click()
+tend_phone | 402x874x2 | ev20261228w-304100-4685600-1200-1300 | document.querySelector('[data-k=tend]').click() ;; document.querySelector('#key').click()

@@ -2,7 +2,7 @@
    Order of the sheets: land (hills, ponds, streets), wet (rain and water, on the graphics card), over (houses, closed roads, names), fall (the arrows of running water).
    Places are metres in UTM 19N. View: x, y the middle of the map, s pixels per metre. */
 'use strict';
-const $ = s => document.querySelector(s), DATA = 'data/', INK = '#16202B', RED = '#C8102E', SHUT = '#E05A6E', RISKY = '#F3B7BF', OLD = '#66727E';
+const $ = s => document.querySelector(s), DATA = 'data/', INK = '#16202B', RED = '#C8102E', TENDS = '#0E7C6B', SHUT = '#E05A6E', RISKY = '#F3B7BF', OLD = '#66727E';
 const RAIN = [[.5, '#ECE6FA'], [1, '#D3C3F2'], [2.5, '#B697E6'], [5, '#976AD6'], [7.5, '#FFD400'], [10, '#FFA800'], [15, '#FF7A00'], [25, '#E04A00'], [50, '#8E2600']];
 const WORDS = ['Light', 'Light', 'Moderate', 'Moderate', 'Heavy', 'Heavy', 'Very heavy', 'Very heavy', 'Extreme'];
 const CM = Float32Array.from({length: 256}, (_, c) => c <= 40 ? 3 * c : 120 + 6 * (c - 40));      // pack.py
@@ -38,7 +38,7 @@ function unslope(a, w) {
 function lines(n, xy, q) { let at = 0; return Array.from(n, k => { const p = new Float32Array(k * 2); let x = 0, y = 0; for (let i = 0; i < k; i++) { x += xy[at++]; y += xy[at++]; p[2 * i] = x / q; p[2 * i + 1] = y / q; } return p; }); }
 
 /* ---------- state ---------- */
-const V = {x: 275000, y: 4694000, s: .009}, S = {storm: null, t: 0, play: false, pick: null, top: 150, on: {rain: true, water: true, roads: true}, up: false};
+const V = {x: 275000, y: 4694000, s: .009}, S = {storm: null, t: 0, play: false, pick: null, top: 150, on: {rain: true, water: true, roads: true, tend: false}, up: false};
 let OVER, LIST, NAMES, W = 0, H = 0, DPR = 1;
 const wide = () => W / V.s, isTown = () => wide() < (phone() ? 9000 : 15000), isStreet = () => V.s > .9;
 const X = x => (x - V.x) * V.s + mid()[0], Y = y => mid()[1] - (y - V.y) * V.s;
@@ -198,11 +198,18 @@ function drawOver() {
       at(0, 0, tall ? '#E9E3D9' : '#D9D0C4', 1); c.strokeStyle = tall ? '#A99D8C' : '#B9AD9D'; c.lineWidth = (tall ? .9 : .7 * up) / V.s; c.stroke(q); }); }
   }
   c.setTransform(DPR, 0, 0, DPR, 0, 0); if (!town) { c.save(); metres(c, A.x0, A.y0); c.strokeStyle = '#FFF'; c.lineWidth = 5 / V.s; c.stroke(OVER.p.out); c.strokeStyle = INK; c.lineWidth = 2 / V.s; c.stroke(OVER.p.out); c.restore(); }
+  if (st && S.on.tend && TEND?.[st.id]) tendRoads(c, st, town);
   if (st && S.on.roads) town ? townRoads(c, st) : districtRoads(c, st);
   if (st && town && V.s > .1) for (const [x, y] of reports(c, st)) taken.push([X(x) - 11, Y(y) - 11, X(x) + 11, Y(y) + 11]);
   if (st && S.on.roads && layer().fine && V.s > .75 && !phone()) tags(c, layer(), taken);
   if (town && OVER.gapIn()) { c.save(); metres(c, A.x0, A.y0); c.clip(OVER.p.gap); c.setTransform(DPR, 0, 0, DPR, 0, 0); c.strokeStyle = 'rgba(82,96,110,.45)'; c.lineWidth = 1.2; c.beginPath(); for (let i = -H; i < W; i += 11) { c.moveTo(i, H); c.lineTo(i + H, 0); } c.stroke(); c.restore(); }      // no water was computed here
   if (town) V.s > .16 ? streetNames(c, taken) : placeNames(c, taken); else placeNames(c, taken);
+}
+/* the first 3 % of the tested ranking: roads that tend to flood, whatever the storm (tend.json; without the file the page has no such button) */
+let TEND = null;
+function tendRoads(c, st, town) {
+  const T = TEND[st.id]; if (!T.path) { const p = T.path = new Path2D(); for (const r of T) for (const q of r[3]) { let x = q[0] - 270000, y = q[1] - 4690000; p.moveTo(x, y); for (let i = 2; i < q.length; i += 2) p.lineTo(x += q[i], y += q[i + 1]); } }
+  c.save(); metres(c, 270000, 4690000); c.lineCap = c.lineJoin = 'round'; for (const [col, w] of town ? [['#FFF', 5.4], [TENDS, 3]] : [[TENDS, 1.3]]) { c.strokeStyle = col; c.lineWidth = w / V.s; c.stroke(T.path); } c.restore();
 }
 function districtRoads(c, st) {
   const first = [], dot = new Path2D(); for (let r = 0; r < st.road.length; r++) { if (st.most[r] < 30 || st.isOld(r)) continue; const x = X(st.spot[2 * r]), y = Y(st.spot[2 * r + 1]); if (x < -9 || y < -9 || x > W + 9 || y > H + 9) continue; if (st.rank[r] && st.rank[r] <= S.top) first.push(r); else { dot.moveTo(x + 1.6, y); dot.arc(x, y, 1.6, 0, 7); } S.hits.push([x, y, r, st, 0]); }
@@ -383,7 +390,7 @@ function furniture() {
   const nowE = $('#now'); nowE.hidden = !town || mm < .5; if (!nowE.hidden) { const j = rainClass(mm), lim = [...RAIN.map(r => r[0]), 100]; nowE.style.left = (j + clamp((mm - lim[j]) / (lim[j + 1] - lim[j]), 0, 1)) / 9 * 100 + '%'; }
   const L = [10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000].filter(m => m * V.s < (phone() ? 90 : 130)).pop() || 10; $('#scale i').style.width = L * V.s + 'px'; $('#scale span').textContent = L >= 1000 ? L / 1000 + ' km' : L + ' m';
   const lost = town && inView().filter(([i, j]) => st.dry.has(i + '_' + j) || water.get(i + '_' + j)?.lost).length, waiting = town && inView().some(([i, j]) => !land.get(i + '_' + j)?.b && !land.get(i + '_' + j)?.lost), n = $('#note'), s = !gl ? 'This browser cannot draw the water. Roads and rain figures still work.' : waiting ? 'Loading this place' : lost || town && OVER.gapIn() ? 'The water has not been computed in the hatched part of this view.' : ''; n.hidden = !s; n.textContent = s;
-  $('#layers').querySelectorAll('button').forEach(b => { const k = b.dataset.k; b.setAttribute('aria-pressed', S.on[k] && (k !== 'water' || town)); b.hidden = k === 'rain' && town; });
+  $('#layers').querySelectorAll('button').forEach(b => { const k = b.dataset.k; b.setAttribute('aria-pressed', S.on[k] && (k !== 'water' || town)); b.hidden = k === 'rain' && town; }); $('#tendkey').hidden = !(S.on.tend && TEND?.[S.storm?.id]); const under = $('#key').offsetTop + $('#key').offsetHeight + 14; $('#layers').style.top = phone() ? '' : under + 'px'; $('#zoom').style.top = phone() ? '' : under + 48 + 'px';
 }
 let due = 0, full = 0;
 function draw() { if (!due) due = requestAnimationFrame(() => { due = 0; drawLand(); drawWet(); drawOver(); furniture(); }); }
@@ -435,8 +442,8 @@ async function fromLink() { const a = location.hash.slice(1).split('-'), id = a[
 
 async function start() {
   $('#rainkey').innerHTML = '<div id="now" hidden></div>' + RAIN.map(r => `<i style="background:${r[1]}"></i>`).join('') + RAIN.map(r => `<em>${String(r[0]).replace(/^0/, '')}</em>`).join('').replace('.5<', '0.5<') + ['.02', '.04', '.1', '.2', '.3', '.4', '.6', '1', '2 in/h'].map(t => `<u>${t}</u>`).join('') + [['Light', 2], ['Moderate', 2], ['Heavy', 2], ['Very heavy', 2], ['Extreme', 1]].map(([t, n]) => `<s style="grid-column:span ${n}">${t}</s>`).join('');
-  $('#layers').innerHTML = [['rain', 'Rain', '#6A35B0'], ['water', 'Water', '#3480DE'], ['roads', 'Closed roads', RED]].map(([k, t, c]) => `<button data-k="${k}" aria-pressed="true" style="--c:${c}"><i></i>${t}</button>`).join(''); const g = document.createElement('div'); g.id = 'grip'; document.body.append(g);
-  size(); startGL(); let drains; [LIST, OVER, drains] = await Promise.all([fetch(DATA + 'storms.json').then(r => r.json()), unpack(DATA + 'map/over.bin'), fetch(DATA + 'drains.json').then(r => r.json()).catch(() => null)]); OVER.drains = drains; const A = OVER.about, L = k => OVER[k] ? lines(OVER[k + '_n'], OVER[k], 1) : [], gap = L('gap'), town = L('town'), out = L('out'); OVER.p = {lakes: pathOf(L('lakes'), true), rivers: pathOf(L('rivers')), big: pathOf(L('big')), mid: pathOf(L('mid')), town: pathOf(town, true), out: pathOf(out, true), gap: pathOf(gap, true)}; OVER.gapIn = () => gap.some(p => { let b = [1e9, 1e9, -1e9, -1e9]; for (let i = 0; i < p.length; i += 2) b = [Math.min(b[0], p[i]), Math.min(b[1], p[i + 1]), Math.max(b[2], p[i]), Math.max(b[3], p[i + 1])]; return sees([b[0] + A.x0, b[1] + A.y0, b[2] + A.x0, b[3] + A.y0], 0); }); const o = OVER.p.outside = new Path2D(); o.rect(-1e6, -1e6, 3e6, 3e6); o.addPath(OVER.p.out);
+  $('#layers').innerHTML = [['rain', 'Rain', '#6A35B0'], ['water', 'Water', '#3480DE'], ['roads', 'Closed roads', RED], ...(TEND ? [['tend', 'Tend to flood', TENDS]] : [])].map(([k, t, c]) => `<button data-k="${k}" aria-pressed="${S.on[k]}" style="--c:${c}"><i></i>${t}</button>`).join(''); const g = document.createElement('div'); g.id = 'grip'; document.body.append(g);
+  size(); startGL(); let drains; [LIST, OVER, drains, TEND] = await Promise.all([fetch(DATA + 'storms.json').then(r => r.json()), unpack(DATA + 'map/over.bin'), fetch(DATA + 'drains.json').then(r => r.json()).catch(() => null), fetch(DATA + 'tend.json').then(r => r.ok ? r.json() : null).catch(() => null)]); OVER.drains = drains; const A = OVER.about, L = k => OVER[k] ? lines(OVER[k + '_n'], OVER[k], 1) : [], gap = L('gap'), town = L('town'), out = L('out'); OVER.p = {lakes: pathOf(L('lakes'), true), rivers: pathOf(L('rivers')), big: pathOf(L('big')), mid: pathOf(L('mid')), town: pathOf(town, true), out: pathOf(out, true), gap: pathOf(gap, true)}; OVER.gapIn = () => gap.some(p => { let b = [1e9, 1e9, -1e9, -1e9]; for (let i = 0; i < p.length; i += 2) b = [Math.min(b[0], p[i]), Math.min(b[1], p[i + 1]), Math.max(b[2], p[i]), Math.max(b[3], p[i + 1])]; return sees([b[0] + A.x0, b[1] + A.y0, b[2] + A.x0, b[3] + A.y0], 0); }); const o = OVER.p.outside = new Path2D(); o.rect(-1e6, -1e6, 3e6, 3e6); o.addPath(OVER.p.out);
   OVER.box = [1e9, 1e9, -1e9, -1e9]; for (let i = 0; i < out[0].length; i += 2) { const x = out[0][i] + A.x0, y = out[0][i + 1] + A.y0; OVER.box = [Math.min(OVER.box[0], x), Math.min(OVER.box[1], y), Math.max(OVER.box[2], x), Math.max(OVER.box[3], y)]; }
   OVER.inTown = (n, x, y) => { x -= A.x0; y -= A.y0; let on = false; town.forEach((p, k) => { if (A.towns[A.town_of[k]].n !== n) return; for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) if (p[i + 1] > y !== p[j + 1] > y && x < (p[j] - p[i]) * (y - p[i + 1]) / (p[j + 1] - p[i + 1]) + p[i]) on = !on; }); return on; };
   hands(); if (!await fromLink()) { await openStorm(LIST[0].id); home(0); } document.fonts?.ready.then(() => moved()); requestAnimationFrame(tick); window.ready = true;
