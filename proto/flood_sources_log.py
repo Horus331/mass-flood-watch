@@ -68,7 +68,7 @@ def town_at(T, lon, lat):
 SEEN_W = re.compile(r'(?i)\b(report(ed|s|ing)?\b(?! observed)|(is|are|was|were|has been|have been|being) (closed|impassable|flooded|washed out|under ?water|stranded|stuck)|street flooding (was|is|were) |overflowed its banks|rescue[sd]?|water rescues)\b')
 WET = re.compile(r'(?i)flood|under ?water|impassable|washed out|washout|high water|submerged|stranded')
 # sentences that name a town and water but report nothing: warnings lifted, river stage talk, standing advice, what a river WOULD do at some height
-BOILER = re.compile(r'(?i)turn around|do not drive|never |please report|if you|most flood deaths|should |expected to begin|caution|cancell?ed|expire|affecting |alternate routes|flood ?waters inundate|will (be|become|remain|cause|result|begin)|gau?ge|flood stage|bankfull|at (stages?|\d+(\.\d+)?) (feet|ft|near)|receded|no longer|flooding has ended|(warning|advisory|statement) (for|has|remains)|for the [a-z ]+ river')
+BOILER = re.compile(r'(?i)turn around|do not drive|never |please report|if you|most flood deaths|should |expected to begin|caution|cancell?ed|expire|affecting |alternate routes|flood ?waters inundate|will (be|become|remain|cause|result|begin)|gau?ge|flood stage|bankfull|at (stages?|\d+(\.\d+)?) (feet|ft|near)|receded|no longer|flooding has ended|in (minor|moderate|major) flood\b|(warning|advisory|statement) (for|has|remains)|for the [a-z ]+ river')
 AWAY = re.compile(r'(?i)connecticut|\bct\b|hartford|new britain|rhode island|\bri\b|pawcatuck|new hampshire|\bnh\b|vermont')      # Berlin, Franklin, Hopkinton, Hudson and others exist there too
 def reported(s, T):
     """The District 3 towns that this sentence says HAVE flooding (not may, not will, not a county)."""

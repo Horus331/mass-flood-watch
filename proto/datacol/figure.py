@@ -21,7 +21,7 @@ for r in R:
     if r['source'].startswith('river'): riv[k] = (float(r['lon']), float(r['lat']))
 for d, c, m, s in ((road, '#f47230', 'o', 52), (riv, '#00b894', 'D', 56)):
     if d: ax.scatter(*zip(*d.values()), s=s, c=c, marker=m, ec='white', lw=1.2, zorder=5)
-OFF = {'LEOMINSTER': (-.02, .012), 'FITCHBURG': (0, .02), 'WORCESTER': (0, .003), 'FRAMINGHAM': (-.005, .02), 'WESTFORD': (.012, -.01), 'WEBSTER': (0, .012), 'MARLBOROUGH': (0, .014)}
+OFF = {'WAYLAND': (.005, .022), 'MEDFIELD': (0, -.018), 'LEOMINSTER': (-.02, .012), 'FITCHBURG': (0, .02), 'WORCESTER': (0, .003), 'FRAMINGHAM': (-.005, .02), 'WESTFORD': (.012, -.01), 'WEBSTER': (0, .012), 'MARLBOROUGH': (0, .014)}
 for n in ('WORCESTER', 'LEOMINSTER', 'FITCHBURG', 'FRAMINGHAM', 'WAYLAND', 'PEPPERELL', 'TOWNSEND', 'WEBSTER', 'STURBRIDGE', 'GARDNER', 'HOLLISTON', 'FRANKLIN', 'MARLBOROUGH', 'MILFORD', 'WESTFORD', 'MEDFIELD', 'NORTHBRIDGE', 'BARRE', 'SPENCER'):
     if n in T: q = np.asarray(max(T[n], key=len)); x, y = (q.min(0) + q.max(0)) / 2; dx, dy = OFF.get(n, (0, 0)); ax.text(x + dx, y + dy, n.title(), ha='center', va='center', fontsize=8.5, color='white' if col(len(new[n])) == C[4] else INK, zorder=6, path_effects=[__import__('matplotlib.patheffects', fromlist=['x']).withStroke(linewidth=2, foreground=col(len(new[n])), alpha=.8)])
 ax.autoscale_view(); ax.set_aspect(1 / np.cos(np.radians(42.3))); ax.axis('off')
