@@ -230,14 +230,15 @@ def score(net, reports, lists, roster_ids, chance_n=20000, include_town=False, m
 def _score(net, reports, lists, roster_ids, chance_n=20000, include_town=False, cls=None, C=None, r_m=MATCH_M):
     """cls: SRC_CHANCE1 class reading (a report on a road of that class is a hit only if a LISTED road of that class is within r_m);
     the plain reading is kept beside it as report_hits_plain / place_hits_plain. r_m: match distance (150 m sensitivity for Storm Events)."""
-    tr = ll2xy(); R = set(roster_ids); loc = []; town_only = []
+    tr = ll2xy(); R = set(roster_ids); loc = []; town_only = []; road_only = []
     for r in reports:
         if r.get('source') == 'crowd': continue
         if r.get('cq') == 'town' and not include_town: town_only.append(r['id']); continue      # placed only at a town point, no road: not a located report
+        if r.get('cq') == 'road_only': road_only.append(r['id']); continue      # ROW_MIX1 (24 Dec Op note 95): place not trusted, listed only
         x, y = tr.transform(float(r['lon']), float(r['lat'])); nb = net.near(x, y, r_m) & R
         loc.append(dict(r, x=x, y=y, near=sorted(nb), on_roster=bool(nb)))
     P = places([(q['x'], q['y']) for q in loc]); sets = {k: (v if isinstance(v, Pts) else set(v)) for k, v in lists.items()}
-    out = dict(reports=len(loc), places=len(P), off_roster=sum(not q['on_roster'] for q in loc), town_only=town_only, match_m=r_m, lists={})
+    out = dict(reports=len(loc), places=len(P), off_roster=sum(not q['on_roster'] for q in loc), town_only=town_only, road_only=road_only, match_m=r_m, lists={})
     for k, S in sets.items():
         hp = [S.hit(q['x'], q['y'], r_m) if isinstance(S, Pts) else bool(set(q['near']) & S) for q in loc]
         hr = hp if (cls is None or isinstance(S, Pts)) else [bool({i for i in q['near'] if C.get(i) == cls} & S) for q in loc]
