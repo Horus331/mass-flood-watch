@@ -85815,7 +85815,7 @@
    "log_checked": true
   },
   "fcd3_forecast_d3_2026123118": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2889585",
    "kind": "forecast_d3",
    "env": {
@@ -85838,15 +85838,16 @@
    "at": "2026-12-31T20:14:00Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 8,
-    "done": 0,
+    "done": 8,
     "failed": 0,
-    "elapsed": "00:30:01"
-   }
+    "elapsed": "00:58:38"
+   },
+   "finished": "2026-12-31T21:14:15Z"
   },
   "fcd3_forecast_d3_2026123118_post0": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2889586",
    "kind": "forecast_d3",
    "env": {
@@ -85870,15 +85871,15 @@
    "at": "2026-12-31T20:14:00Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "RUNNING",
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:11:09"
    }
   },
   "fcd3_forecast_d3_2026123118_post": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2889587",
    "kind": "forecast_d3",
    "env": {
@@ -85902,14 +85903,30 @@
    "at": "2026-12-31T20:14:00Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
-    "tasks": 1,
+    "state": "RUNNING",
+    "tasks": 7,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:11:40"
    }
+  },
+  "bs1c_open_base_v1_cc_collect": {
+   "status": "submitted",
+   "slurm_id": "2890033",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_base_v1_cc.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [],
+   "at": "2026-12-31T21:14:16Z",
+   "error": null
   }
  },
- "updated": "2026-12-31T20:44:03Z",
+ "updated": "2026-12-31T21:14:16Z",
  "paused": false
 }
