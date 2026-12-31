@@ -84601,7 +84601,7 @@
    "finished": "2026-12-31T05:38:33Z"
   },
   "aqueduct1_c1_solve": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2885956",
    "kind": "run_storm",
    "env": {
@@ -84641,15 +84641,16 @@
    "at": "2026-12-31T06:08:49Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:07:11"
-   }
+    "elapsed": "00:23:39"
+   },
+   "finished": "2026-12-31T07:09:18Z"
   },
   "aqueduct1_c1_post": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2885957",
    "kind": "run_storm",
    "env": {
@@ -84689,15 +84690,15 @@
    "at": "2026-12-31T06:08:49Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "RUNNING",
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:10:34"
    }
   },
   "aqueduct1_c0_solve": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2885958",
    "kind": "run_storm",
    "env": {
@@ -84736,15 +84737,16 @@
    "at": "2026-12-31T06:08:49Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "00:05:40"
-   }
+    "elapsed": "00:23:27"
+   },
+   "finished": "2026-12-31T07:09:18Z"
   },
   "aqueduct1_c0_post": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2885959",
    "kind": "run_storm",
    "env": {
@@ -84783,14 +84785,154 @@
    "at": "2026-12-31T06:08:49Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "RUNNING",
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:12:05"
    }
+  },
+  "aq1_d_runs": {
+   "status": "submitted",
+   "slurm_id": "2886367",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/open_aq1_d.json",
+    "PIN": "9f506ce3f6b4228e5405ead704b76353f7daad9a",
+    "MRMS_REFRESH": "1"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-14%8"
+   },
+   "after": [],
+   "at": "2026-12-31T07:09:18Z",
+   "error": null
+  },
+  "aq1_d_wait": {
+   "status": "submitted",
+   "slurm_id": "2886368",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_aq1_d.json",
+    "WAIT_H": "10"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "12:00:00"
+   },
+   "after": [],
+   "at": "2026-12-31T07:09:18Z",
+   "error": null
+  },
+  "aq1_d_segpd": {
+   "status": "submitted",
+   "slurm_id": "2886369",
+   "kind": "segpd_dump",
+   "env": {
+    "PLAN": "proto/turing/plans/open_aq1_d.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "03:00:00"
+   },
+   "after": [
+    "aq1_d_wait"
+   ],
+   "at": "2026-12-31T07:09:18Z",
+   "error": null
+  },
+  "aq1_d_collect": {
+   "status": "submitted",
+   "slurm_id": "2886370",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_aq1_d.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "aq1_d_segpd"
+   ],
+   "at": "2026-12-31T07:09:18Z",
+   "error": null
+  },
+  "aq1_d2_runs": {
+   "status": "submitted",
+   "slurm_id": "2886371",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/open_aq1_d2.json",
+    "PIN": "9f506ce3f6b4228e5405ead704b76353f7daad9a",
+    "MRMS_REFRESH": "1"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-14%8"
+   },
+   "after": [],
+   "at": "2026-12-31T07:09:18Z",
+   "error": null
+  },
+  "aq1_d2_wait": {
+   "status": "submitted",
+   "slurm_id": "2886372",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_aq1_d2.json",
+    "WAIT_H": "10"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "12:00:00"
+   },
+   "after": [],
+   "at": "2026-12-31T07:09:18Z",
+   "error": null
+  },
+  "aq1_d2_segpd": {
+   "status": "submitted",
+   "slurm_id": "2886373",
+   "kind": "segpd_dump",
+   "env": {
+    "PLAN": "proto/turing/plans/open_aq1_d2.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "03:00:00"
+   },
+   "after": [
+    "aq1_d2_wait"
+   ],
+   "at": "2026-12-31T07:09:18Z",
+   "error": null
+  },
+  "aq1_d2_collect": {
+   "status": "submitted",
+   "slurm_id": "2886374",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_aq1_d2.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "aq1_d2_segpd"
+   ],
+   "at": "2026-12-31T07:09:18Z",
+   "error": null
   }
  },
- "updated": "2026-12-31T06:39:01Z",
+ "updated": "2026-12-31T07:09:18Z",
  "paused": false
 }
