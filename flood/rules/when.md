@@ -20,3 +20,13 @@ The water that the model puts on a road in ordinary rain (rules/closed.md) says 
 A first run gave the model 80 of 100 and was wrong: each storm was computed only where its rain or its reports were, and a road that was not computed counted as dry. Now a storm is a comparison for a road only if the road was computed in it, for every list alike (18 other storms in the middle).
 Open storms, 89 places: model water 57.8, whole storm's rain 56.3, heaviest 24 hours 56.0, heaviest hour 51.3. Model minus the best rain list +1.5 (-9.4 to +11.9). Mark 2: LEVEL WITH RAIN. Both are close to a coin. The two building storms: 96.6 against 99.8, both storms far above the others in everything.
 So for WHEN, the model adds nothing to the rain yet, as the sealed look said. The try without ordinary water follows once that run is in.
+
+## City drains, tried again because the tunnels had a wall in them (written 31 Dec 11:58Z, before the mended run gave a result)
+The package of 29 Dec (rules/sealed.md: tunnels, a drain in every closed hollow of a city, a pipe as large as the hollow's paved land asks for) failed its marks. Looked at today in ordinary rain, the water stood 2.4 to 3.4 m higher on one side of a square's corner than on the other, inside the same tunnel: the mapped line was cut into the 2 m ground as single cells that touched only at their corners, and the flow passes sides, not corners. So every tunnel was dammed in several places (Shrewsbury Street, Quinsigamond Avenue, West Boylston Drive). Mended in terrain.tunnels, test_tunnels.py fails without the mend. No accepted version used tunnels, so no result changes.
+The same five marks as on 29 Dec, on the Worcester basin, now with the soil store (stored_alone against city_next): the ordinary rain of rules/closed.md and 11 April 2024 (45 mm), and August 2021 for mark 4.
+1. Ordinary rain: roads with 30 cm or more away from open beds fall to a third or less, both together.
+2. Within 300 m of the Mill Brook tunnel to a quarter or less.
+3. Twelve hours after the last hour with 1 mm, at most one in ten of the roads at the top still holds 30 cm. (The ordinary rain is followed for 7 hours after its end only; there the mark is one in five.)
+4. August 2021: at least a third of such roads remain.
+5. The river leaving the basin: highest flow within 25 %, hour within 3.
+If it passes, the whole District is computed with it for the next version, and the gauges and heights are checked again before anything reaches the page.

@@ -1,9 +1,15 @@
-"""A mapped tunnel is cut at its own width and depth, and the brook takes it instead of the street above."""
+"""A mapped tunnel has no wall inside it, however its line runs over the squares."""
 import numpy as np
+from flood import water
 from flood.pieces import terrain as T
 
 
-def test_brook_runs_in_its_tunnel(tmp_path, monkeypatch):
-    (tmp_path / 'flood/data').mkdir(parents=True); monkeypatch.setattr(T, 'ROOT', tmp_path); x = np.arange(100, 1500, 5.); np.savez(tmp_path / 'flood/data/tunnels.npz', n=[len(x)], xy=np.stack([x, np.full(len(x), 250.)], 1), floor=16 - .002 * x, width=np.full(len(x), 5.5))
-    y, x_ = np.indices((250, 800)) * 2 + 1; Z = (20 - .002 * x_ + .01 * np.abs(y - 270)).astype('f4'); cut, wide = T.tunnels(Z, 0, 0); assert np.isclose(Z - cut, 4 + .01 * 80, atol=.6).any() and (cut[:, 60:700] < Z[:, 60:700] - 1).any(0).all() and ((cut < Z - 1).sum(0)[60:700] <= 4).all() and wide.max() == 5.5
-    G, _, brook = T.brook_beds(cut, dig=True, brook_m2=2e4, tunnel=wide); assert brook[12, 10:70].all() and not brook[13:, 20:70].any(); assert ((G < Z - 3).sum(0)[200:600] <= 5).all()      # no wider than the tunnel
+def test_no_wall_in_a_tunnel(monkeypatch, tmp_path):
+    for turn in (0., .3, .785, 1.1, 1.57):
+        s = np.arange(0, 301, 5.); P = np.c_[50 + s * np.cos(turn), 50 + s * np.sin(turn)]; (tmp_path / 'flood/data').mkdir(parents=True, exist_ok=True); np.savez(tmp_path / 'flood/data/tunnels.npz', n=[len(s)], xy=P, floor=np.full(len(s), 5., 'f4'), width=np.full(len(s), 1.5, 'f4')); monkeypatch.setattr(T, 'ROOT', tmp_path)
+        Z, _ = T.tunnels(np.full((220, 220), 10., 'f4'), 0, 0); G = water.prepare(Z, k=10); ny, nx = G['s'].shape[:2]; seen, todo = {(2, 2)}, [(2, 2)]
+        while todo:
+            r, c = todo.pop()
+            for q, e in (((r, c + 1), G['zx'][r, c, 0] if c < nx - 1 else 99), ((r, c - 1), G['zx'][r, c - 1, 0] if c else 99), ((r + 1, c), G['zy'][r, c, 0] if r < ny - 1 else 99), ((r - 1, c), G['zy'][r - 1, c, 0] if r else 99)):
+                if e < 5.5 and q not in seen: seen.add(q); todo.append(q)
+        assert (int(P[-1][1] // 20), int(P[-1][0] // 20)) in seen, turn

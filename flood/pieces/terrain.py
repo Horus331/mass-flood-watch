@@ -301,10 +301,12 @@ def tunnels(Z, x0, y0, k=10, res=2):
     for a, b in zip(at, at[1:]):
         L = P[a:b]
         if L[:, 0].max() < x0 or L[:, 1].max() < y0 or L[:, 0].min() > x0 + Z.shape[1] * res or L[:, 1].min() > y0 + Z.shape[0] * res: continue
-        s = np.arange(b - a); t = np.arange(0, b - a - 1 + 1e-6, .2); x, y, h, v = (np.interp(t, s, u) for u in (L[:, 0], L[:, 1], low[a:b], w[a:b]))
+        s = np.arange(b - a); t = np.arange(0, b - a - 1 + 1e-6, .2); x, y, h, v = (np.interp(t, s, u) for u in (L[:, 0], L[:, 1], low[a:b], w[a:b])); was = None
         for x_, y_, h_, v_ in zip((x - x0) / res, (y - y0) / res, h, v):
             r, c = int(y_), int(x_)
-            if not (2 <= r < Z.shape[0] - 3 and 2 <= c < Z.shape[1] - 3): continue
+            if not (2 <= r < Z.shape[0] - 3 and 2 <= c < Z.shape[1] - 3): was = None; continue
+            if was and was[0] != r and was[1] != c: Z[was[0], c] = min(Z[was[0], c], h_)      # a step over a corner would be a wall inside the tunnel
+            was = r, c
             m = max(v_ / 2 / res, .5); i, j = np.mgrid[r - 2:r + 3, c - 2:c + 3]; on = np.hypot(i + .5 - y_, j + .5 - x_) <= m; on[2, 2] = True; o = Z[r - 2:r + 3, c - 2:c + 3]; o[on & (o > h_)] = h_
             if r // k < wide.shape[0] and c // k < wide.shape[1]: wide[r // k, c // k] = max(wide[r // k, c // k], v_)
     return Z, wide
