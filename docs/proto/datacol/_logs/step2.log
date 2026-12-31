@@ -1,0 +1,302 @@
+$ python -u proto/datacol/probe1.py
+
+== robots www.fema.gov 200 
+ #
+# robots.txt
+#
+# This file is to prevent the crawling and indexing of certain parts
+# of your site by web crawlers and spiders run by sites like Yahoo!
+# and Google. By telling these "robots" where not to go on your site,
+# you save bandwidth and server resources.
+#
+# This file will be ignored unless it is at the root of your host:
+# Used:    http://example.com/robots.txt
+# Ignored: http://example.com/site/robots.txt
+#
+# For more information about the robots.txt standard, see:
+# http://www.robotstxt.org/robotstxt.html
+
+User-agent: *
+crawl-delay: 60
+Allow: /core/*.css$
+Allow: /core/*.css?
+Allow: /core/*.js$
+Allow: /core/*.js?
+Allow: /core/*.avif
+Allow: /core/*.gif
+Allow: /core/*.jpg
+Allow: /core/*.jpeg
+Allow: /core/*.png
+Allow: /core/*.svg
+Allow: /core/*.webp
+Allow: /profiles/*.css$
+Allow: /profiles/*.css?
+Allow: /profiles/*.js$
+Allow: /profiles/*.js?
+Allow: /profiles/*.avif
+Allow: /pro
+
+== robots zenodo.org 200 
+ User-agent: *
+Disallow: /search
+Disallow: /api
+Disallow: /administration
+Disallow: /account
+Disallow: /uploads
+Disallow: /me
+Disallow: /login
+Disallow: /logout
+Disallow: /records/*/preview
+Allow: /api/records/*/files
+Disallow: /api/records/*/files-archive
+Crawl-delay: 10
+
+
+== robots eeaonline.eea.state.ma.us 404 
+ 
+
+== robots www.mass.gov 403 
+ 
+
+== robots api-v3.mbta.com 404 
+ 
+
+== robots performancedata.mbta.com 403 
+ 
+
+== robots www.cocorahs.org 200 
+ ï»¿User-agent: *
+Disallow: /admin/
+Disallow: /viewdata/
+
+== robots data.cocorahs.org 404 
+ 
+
+== robots therta.com 200 
+ User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+Crawl-delay: 10
+
+Sitemap: https://therta.com/wp-sitemap.xml
+
+== robots www.mwrta.com 200 
+ User-agent: *
+Disallow: /application/attributes
+Disallow: /application/authentication
+Disallow: /application/bootstrap
+Disallow: /application/config
+Disallow: /application/controllers
+Disallow: /application/elements
+Disallow: /application/helpers
+Disallow: /application/jobs
+Disallow: /application/languages
+Disallow: /application/mail
+Disallow: /application/models
+Disallow: /application/page_types
+Disallow: /application/single_pages
+Disallow: /application/tools
+Disallow: /application/views
+
+
+== robots www.mrta.us 202 
+ 
+
+== robots www.dudleyma.gov 200 
+ user-agent: Baiduspider
+Disallow: /
+User-agent: Yandex
+Disallow: /
+User-agent: *
+Disallow: /activedit
+Disallow: /admin
+Disallow: /common/admin/
+Disallow: /OJA
+Disallow: /support
+Disallow: /currenteventsview.asp
+Disallow: /search.asp
+Disallow: /currenteventsview.aspx
+Disallow: /search.aspx
+Disallow: /currentevents.aspx
+Disallow: /Support
+Disallow: /CurrentEventsView.asp
+Disallow: /Search.asp
+Disallow: /CurrentEventsView.aspx
+Disallow: /Search.aspx
+Disallow: /Search
+Disallow: /CurrentEvents.aspx
+Disallow: /Currentevents.aspx
+Disallow: /map.aspx
+Disallow: /map.asp
+Disallow: /Map.aspx
+Disallow: /Map.asp
+Sitemap: /sitemap.xml
+Disallow: /RSS.aspx
+# added 2026-10-20 by Add-RobotsRules
+Disallow: /rss.aspx
+Disallow: /error.aspx
+Disallow: /Error.aspx
+Disallow: /404.aspx
+Disallow: /common/modules/icalendar/
+Disallow: /common/modules/debug/
+Disallow: /publiclogin.
+
+== robots seeclickfix.com 200 
+ User-agent: Baiduspider
+Disallow: /
+
+User-agent: yisouspider
+Disallow: /
+
+User-Agent: ClaudeBot/1.0
+Disallow: /
+
+User-agent: *
+Crawl-delay: 15
+Disallow: /sitemap.xml
+Disallow: /sitemap/*.xml
+Disallow: /*.xml$
+Disallow: /*.xml?
+Disallow: /*.kml$
+Disallow: /*.kml?
+Disallow: /*.rss$
+Disallow: /*.rss?
+Disallow: /*.json$
+Disallow: /*.json?
+Disallow: /watchers/*
+Disallow: /users/*
+Disallow: /issues
+Disallow: /issues/*
+
+
+== robots dev.seeclickfix.com 404 
+ 
+
+== robots mping.ou.edu 404 
+ 
+
+== robots events.massdot.evbg.net 404 
+ 
+
+== robots mesonet.agron.iastate.edu 200 
+ # Robots file for IEM
+User-agent: *
+Disallow: /usage/
+Disallow: /tmp/
+Disallow: /archive/nexrad/
+Disallow: /archive/raw/
+
+
+== robots apps.impact.dot.state.ma.us SSLError 
+ 
+
+== robots icejam.sec.usace.army.mil 404 
+ 
+
+== robots www.mass511.com 200 
+ User-agent: *
+Disallow: /images/
+
+Sitemap: https://mass511.com/sitemap.xml
+
+== robots mhd.public.ms2soft.com 403 
+ 
+
+== robots api.gdeltproject.org 404 
+ 
+
+== robots massdot-swzm.com 200 
+ (html)
+
+## https://www.fema.gov/about/openfema/terms-conditions 200 text/html; charset=utf-8 144200 
+ OpenFEMA Terms and Conditions | FEMA.gov Skip to main content An official website of the United States government Here’s how you know Here’s how you know Languages English Español Français Kreyòl Tiếng Việt 简体中文 한국어 Official websites use .gov A .gov website belongs to an official government organization in the United States. Secure .gov websites use HTTPS A lock ( Lock A locked padlock ) or https:// means you’ve safely connected to the .gov website. Share sensitive information only on official, secure websites. . Apply for Assistance Toggle Menu Disasters &amp; Assistance Current Disasters Confederated Tribes of the Colville Reservation Wildfires Confederated Tribes and Bands of the Yakama Nation Wildfires Florida Hurricane Isaias Florida Severe Storms and Flooding (October) Florida Severe Storms and Flooding (November) Pueblo of Zuni Severe Storms Texas Severe Storms Washington Wildfires Wildfire Actions All Disaster Declarations Assistance After a Disaster Businesses Community and Faith-Based Leaders Governments and Private Non-Profits Individuals and Families Tools to Recover Disaster Multimedia Toolkit Download the FEMA App FEMA in Your Language Common Rumors Disaster-Related FAQ Replacing Vital Documents Save Your Family Treasures Volunteer &amp; Donate General Disaster Information Search Your Location How a Disaster Gets Declared Declarations for Tribal Nations Disaster Authorities Historic Disasters Grants FEMA Grants Preparedness Grants Hazard Mitigation Assistance Grants Resilience Grants Continuing Training Grants Program Emergency Food and Shelter Program Policy &amp; Guidance Procurement &amp; Contracting Buy America Preference 2 CFR Policy Updates Tools Authorized Equipment List Benefit-Cost Analysis Environmental &amp; Historic Preservation Guidance FEMA Grants Outcomes (FEMA GO) Grants Management Technical Assistance Non-Disaster Grants Management System Floods &amp; Maps Flood Insurance Find an Insurance Form Work with National Flood Insurance NFIP’s Pricing Approach Insurance Outreach Publications Rules and Legislation Flood Insurance Advocate Floodplain Management Manage Floodplain Risk Get Financial Help Community Assistance Program for States Community Rating System Floodplains &amp; Wildlife Conservation Intergovernmental Collaboration Training Flood Maps Flood Data Viewers &amp; Geospatial Data Change Your Flood Zone Designation Risk MAP Products and Tools Guidance &amp; Reports Cooperating Technical Partners Know Your Risk Homeowners, Renters or Business Owners Community Officials Engineers, Surveyors or Architects Real Estate, Lending or Insurance Professionals State, Local, Tribal or Territorial Governments Emergency Management National Preparedness Training &amp; Education National Incident Management System (NIMS) National Planning Frameworks National Preparedness Goal Continuity Resource Toolkit Exercises Risk Management Hazard Mitigation Planning Building Science Earthquake Risk Hurricane, Wind &amp; Water Surge Hazards Hazardous Response Capabilities Tools for Practitioners Integrated Public Alert &amp; Warning System (IPAWS) Planning Guides Community Lifelines Environmental Planning &amp; Historic Preservation Recovery Resources Case Study Library PrepTalks Resilience Analysis &amp; Planning Tool Strategic Foresight 2050 Individuals &amp; Communities Preparedness Activities &amp; Research Faith-Based &amp; Volunteer Partnership Resources Youth &amp; Emergency Planning Community Emergency Response Team (CERT) Activities to Reduce Risk for Your Home About About Us How FEMA Works Offices &amp; Leadership Regions, States &amp; Territories Tribal Affairs Administrator&#039;s Corner How to Pay FEMA History of FEMA Contact Us Your Civil Rights Newsroom Blog Events Fact Sheets FEMA Mobile Products Newsletters Press Releases Podcast Social Media Reports &amp; Data Annual Reports Disaster Relief Fund Reports FEMA Guidance Documents Glossary OpenFEMA FEMA in Action FIFA World Cup 2026™ We Remember: 9/11 Work With Us Careers Benefits Career Paths How to Apply Recruitment Events FEMA Employee Resources Business and Organizations Doing Business with FEMA National Business Emergency Operations Center Partnerships Emergency Manager Exchange Federal Agency Mission Assignments Resilient Nation Partnership Network Apply for Assistance Languages English Español Français Kreyòl Tiếng Việt 简体中文 한국어 Reports &amp; Data OpenFEMA OpenFEMA Terms and Conditions Data Sets Frequently Asked Questions Changelog API Documentation Open Government Other FEMA Data Sources Annual Reports Disaster Relief Fund Reports FEMA Guidance Documents Glossary OpenFEMA Terms and Conditions English Terms &amp; Conditions FEMA offers some of its public data in machine readable format via an Application Programming Interface (API).&nbsp; This service is offered subject to your acceptance of the terms and conditions contained herein as well as the FEMA Privacy Policy . Summary Respect the OpenFEMA API and content on this website. Use the Site in a lawful manner. Do not modify the Site or attempt to use it to publish or transmit malicious software or content. FEMA shall not be liable for any damages resulting from the use of this website, API services, or content. Do not attempt to reidentify the individuals whose data may be aggregated. We may suspend your access to this website if we feel you have not complied with these terms and conditions. Scope All of the content, documentation, code and related materials made available to you through the API are subject to these terms. Access to or use of the API services or its content constitutes acceptance of these terms. Secondary Use Data accessed through FEMA’s API does not include controls over its end use. However, as the data owner, FEMA retains version control.&nbsp; Once the data has been downloaded from the API, FEMA cannot verify the quality and/or timeliness of any analysis conducted using data retrieved. Reidentification By accessing OpenFEMA datasets, yo
+
+## https://www.fema.gov/about/reports-and-data/openfema/terms-conditions 404 text/html 660233 
+ FEMA.gov | Federal Emergency Management Agency - FEMA.gov is experiencing technical difficulties Skip to main content An official website of the United States government Hereâs how you know Hereâs how you know Languages Enter Search Term(s): Page Not Found Weâre sorry, we canât find the page you're looking for. The site administrator may have removed it, changed its location, or made it otherwise unavailable. If you typed the URL directly, check your spelling and capitalization. Our URLs look like this:Â fema.gov/about Visit our homepage for helpful tools and resources, or contact us and weâll point you in the right direction. Search FEMA.gov Search Disasters &amp; Assistance Grants Floods &amp; Maps Emergency Management About Work With Us Facebook Instagram Twitter YouTube LinkedIn Newsletter Contact FEMA FEMA.gov An official website of the U.S. Department of Homeland Security Accessibility Accountability Careers Civil Rights Contact Us FOIA Glossary No FEAR Act Plug-Ins Privacy Report Disaster Fraud Website Information DHS.gov USA.gov Inspector General Back to top
+
+## https://www.fema.gov/api/open/v3/NfipClaims?$top=2&$filter=state%20eq%20%27MA%27 200 application/json; charset=utf-8 5229 
+ {"metadata": {"skip":0,"select":null,"rundate":"2026-12-31T11:14:46.559Z","top":2,"filter":"state eq 'MA'","format":"json","metadata":true,"orderby":"","entityname":"NfipClaims","version":"v3","url":"/api/open/v3/NfipClaims?$top=2&$filter=state%20eq%20%27MA%27","count":0}, "NfipClaims": [{"agricultureStructureIndicator":false,"asOfDate":"2026-11-16T00:00:00.000Z","basementEnclosureCrawlspaceType":2,"policyCount":1,"crsClassCode":null,"dateOfLoss":"1978-01-10T00:00:00.000Z","elevatedBuildingIndicator":false,"elevationCertificateIndicator":null,"elevationDifference":null,"baseFloodElevation":null,"ratedFloodZone":null,"houseWorship":false,"locationOfContents":null,"lowestAdjacentGrade":null,"lowestFloorElevation":null,"numberOfFloorsInTheInsuredBuilding":3,"nonProfitIndicator":false,"obstructionType":null,"occupancyType":4,"originalConstructionDate":"1492-10-12T00:00:00.000Z","originalNBDate":"1977-09-04T00:00:00.000Z","amountPaidOnBuildingClaim":1215.38,"amountPaidOnContentsClaim":0,"amountPaidOnIncreasedCostOfComplianceClaim":0,"postFIRMConstructionIndicator":false,"rateMethod":null,"smallBusinessIndicatorBuilding":false,"totalBuildingInsuranceCoverage":25000,"totalContentsInsuranceCoverage":0,"yearOfLoss":1978,"primaryResidenceIndicator":false,"buildingDamageAmount":1500,"buildingDeductibleCode":null,"netBuildingPaymentAmount":1215.38,"buildingPropertyValue":500000,"causeOfDamage":"4","condominiumCoverageTypeCode":null,"contentsDamageAmount":null,"contentsDeductibleCode":null,"netContentsPaymentAmount":0,"contentsPropertyValue":null,"disasterAssistanceCoverageRequired":null,"eventDesignationNumber":null,"ficoNumber":null,"floodCharacteristicsIndicator":null,"floodWaterDuration":0,"floodproofedIndicator":false,"floodEvent":null,"iccCoverage":null,"netIccPaymentAmount":0,"nfipRatedCommunityNumber":"250349","nfipCommunityNumberCurrent":null,"nfipCommunityName":"WORCESTER, CITY OF","nonPaymentReasonContents":null,"nonPaymentReasonBuilding":null,"numberOfUnits":1,"buildingReplacementCost":0,"contentsReplacementCost":null,"replacementCostBasis":"R","stateOwnedIndicator":false,"waterDepth":0,"floodZoneCurrent":null,"buildingDescriptionCode":null,"rentalPropertyIndicator":false,"state":"MA","reportedCity":"Currently Unavailable","reportedZipCode":"","countyCode":"25027","censusGeoid":"250277292002","latitude":42.4,"longitude":-71.8,"foundationType":"0","openDate":"1978-08-18T00:00:00.000Z","mostRecentRecoveryDate":null,"exteriorWaterDepth":null,"interiorWaterDepth":null,"mostRecentPaymentDate":"1979-08-14T00:00:00.000Z","preFirmIndicator":false,"totalSalvageRecovery":null,"totalBldgClaimPmtRecovery":null,"totalContentsClaimPmtRecovery":null,"totalIccClaimPmtRecovery":null,"totalSubrogationRecovery":null,"id":9196992},{"agricultureStructureIndicator":false,"asOfDate":"2026-11-16T00:00:00.000Z","basementEnclosureCrawlspaceType":4,"policyCount":1,"crsClassCode":null,"dateOfLoss":"1978-01-09T00:00:00.000Z","elevatedBuildingIndicator":false,"elevationCertificateIndicator":null,"elevationDifference":null,"baseFloodElevation":null,"ratedFloodZone":null,"houseWorship":false,"locationOfContents":null,"lowestAdjacentGrade":null,"lowestFloorElevation":null,"numberOfFloorsInTheInsuredBuilding":2,"nonProfitIndicator":false,"obstructionType":null,"occupancyType":1,"originalConstructionDate":"1492-10-12T00:00:00.000Z","originalNBDate":"1977-07-15T00:00:00.000Z","amountPaidOnBuildingClaim":575.96,"amountPaidOnContentsClaim":0,"amountPaidOnIncreasedCostOfComplianceClaim":0,"postFIRMConstructionIndicator":false,"rateMethod":null,"smallBusinessIndicatorBuilding":false,"totalBuildingInsuranceCoverage":25000,"totalContentsInsuranceCoverage":3000,"yearOfLoss":1978,"primaryResidenceIndicator":false,"buildingDamageAmount":850,"buildingDeductibleCode":null,"netBuildingPaymentAmount":575.96,"buildingPropertyValue":34500,"causeOfDamage":"1","condominiumCoverageTypeCode":null,"contentsDamageAmount":null,"contentsDeductibleCode":null,"netContentsPaymentAmount":0,"contentsPropertyValue":null,"disasterAssistanceCoverageRequired":null,"eventDesignationNumber":null,"ficoNumber":null,"floodCharacteristicsIndicator":null,"floodWaterDuration":0,"floodproofedIndicator":false,"floodEvent":null,"iccCoverage":null,"netIccPaymentAmount":0,"nfipRatedCommunityNumber":"250052","nfipCommunityNumberCurrent":null,"nfipCommunityName":"DIGHTON, TOWN OF","nonPaymentReasonContents":"97","nonPaymentReasonBuilding":null,"numberOfUnits":1,"buildingReplacementCost":0,"contentsReplacementCost":null,"replacementCostBasis":"A","stateOwnedIndicator":false,"waterDepth":1,"floodZoneCurrent":null,"buildingDescriptionCode":null,"rentalPropertyIndicator":false,"state":"MA","reportedCity":"Currently Unavailable","reportedZipCode":"","countyCode":"25005","censusGeoid":"250056121002","latitude":41.9,"longitude":-71.1,"foundationType":"0","openDate":"1978-06-13T00:00:00.000Z","mostRecentRecoveryDate":null,"exteriorWaterDepth":null,"interiorWaterDepth":null,"mostRecentPaymentDate":
+
+## https://www.fema.gov/openfema-data-page/nfip-claims-v3 404 text/html 660233 
+ FEMA.gov | Federal Emergency Management Agency - FEMA.gov is experiencing technical difficulties Skip to main content An official website of the United States government Hereâs how you know Hereâs how you know Languages Enter Search Term(s): Page Not Found Weâre sorry, we canât find the page you're looking for. The site administrator may have removed it, changed its location, or made it otherwise unavailable. If you typed the URL directly, check your spelling and capitalization. Our URLs look like this:Â fema.gov/about Visit our homepage for helpful tools and resources, or contact us and weâll point you in the right direction. Search FEMA.gov Search Disasters &amp; Assistance Grants Floods &amp; Maps Emergency Management About Work With Us Facebook Instagram Twitter YouTube LinkedIn Newsletter Contact FEMA FEMA.gov An official website of the U.S. Department of Homeland Security Accessibility Accountability Careers Civil Rights Contact Us FOIA Glossary No FEAR Act Plug-Ins Privacy Report Disaster Fraud Website Information DHS.gov USA.gov Inspector General Back to top
+
+## https://www.fema.gov/api/open/v1/IndividualAssistanceMultipleLossFloodProperties?$top=2&$filter=state%20eq%20%27MA%27 400 application/json; charset=utf-8 245 
+ {"error":[{"name":"OData Query Parser Error","code":"OF_OQP_002","type":"$filter criteria error","message":"Field \"state\" not found in the model path IndividualAssistanceMultipleLossFloodProperties.  Please check that the fields are valid."}]}
+
+## https://api.mbta.com/alerts?page[limit]=2 -> robots:ConnectionError
+
+## https://api-v3.mbta.com/alerts?page[limit]=2 200 application/vnd.api+json; charset=utf-8 69275 
+ {"data":[{"attributes":{"active_period":[{"end":null,"start":"2025-09-27T03:00:00-04:00"}],"banner":null,"cause":"UNKNOWN_CAUSE","closed_timestamp":null,"created_at":"2026-03-20T23:20:55-04:00","description":"Please see station personnel or use a station call box to request assistance.","duration_certainty":"UNKNOWN","effect":"STATION_ISSUE","header":"The platform at Jackson Square is undergoing renovations to improve safety and accessibility. Sections of the platform are unlevel, which may make it difficult for some riders to board and exit trains.","image":null,"image_alternative_text":null,"informed_entity":[{"stop":"70006","route":"Orange","route_type":1,"activities":["BOARD"]},{"stop":"70007","route":"Orange","route_type":1,"activities":["BOARD"]},{"stop":"place-jaksn","route":"Orange","route_type":1,"activities":["BOARD"]}],"last_push_notification_timestamp":null,"lifecycle":"ONGOING","reminder_times":null,"service_effect":"Station issue at Jackson Square","severity":1,"short_header":"","timeframe":"ongoing","updated_at":"2026-07-21T20:49:43-04:00","url":"http://www.mbta.com/JacksonSquare"},"id":"1001814","links":{"self":"/alerts/1001814"},"type":"alert"},{"attributes":{"active_period":[{"end":null,"start":"2026-11-20T10:22:40-05:00"}],"banner":null,"cause":"UNKNOWN_CAUSE","closed_timestamp":null,"created_at":"2026-11-20T10:22:40-05:00","description":null,"duration_certainty":"UNKNOWN","effect":"BIKE_ISSUE","header":"The west bike cage at Alewife will be closed due to maintenance beginning Monday, December 14. Bikers may use the east bike cage. ","image":null,"image_alternative_text":null,"informed_entity":[{"stop":"14112","route":"350","route_type":3,"activities":["BRINGING_BIKE","STORE_BIKE"],"facility":"bike-alfcl-west"},{"stop":"14118","route":"350","route_type":3,"activities":["BRINGING_BIKE","STORE_BIKE"],"facility":"bike-alfcl-west"},{"stop":"14120","route":"350","route_type":3,"activities":["BRINGING_BIKE","STORE_BIKE"],"facility":"bike-alfcl-west"},{"stop":"14121","route":"350","route_type":3,"activities":["BRINGING_BIKE","STORE_BIKE"],"facility":"bike-alfcl-west"},{"stop":"14122","route":"350","route_type":3,"activities":["BRINGING_BIKE","STORE_BIKE"],"facility":"bike-alfcl-west"},{"stop":"14123","route":"350","route_type":3,"activities":["BRINGING_BIKE","STORE_BIKE"],"facility":"bike-alfcl-west"},{"stop":"70061","route":"350","route_type":3,"activities":["BRINGING_BIKE","STORE_BIKE"],"facility":"bike-alfcl-west"},{"stop":"9070061","route":
+
+## https://performancedata.mbta.com/ -> robots:403
+
+## https://www.cocorahs.org/content.aspx?page=datausagepolicy 200 text/html; charset=utf-8 12769 
+ CoCoRaHS - Community Collaborative Rain, Hail &amp; Snow Network --> &nbsp; &nbsp; Home | Countries | States | View Data | Maps My Data Entry | Login CoCoRaHS Data Usage Policy Main Menu Home About Us Join CoCoRaHS Contact Us Donate Resources FAQ / Help Training --> Education Training Slide-Shows Videos Condition Monitoring Drought Impacts --> Evapotranspiration Soil Moisture NCEI Normals Volunteer Coordinators Hail Pad Distribution/Drop-off Help Needed Printable Forms The Catch The Squall Line Publications CoCoRaHS Blog Web Groups State Newsletters Master Gardener Guide State Climate Series Rain Gauge Rally WxTalk Webinars Sponsors Links CoCoRaHS Store &nbsp; &nbsp; CoCoRaHS is a non-profit, community-based organization encouraging volunteer participation in the measurement and reporting of precipitation (rain, hail and snow). Our mission is to collect and display accurate high-quality precipitation data while providing educational opportunities and experiences for volunteers. The data gathered by volunteer observers through the CoCoRaHS network is freely available to governments, academic institutions and the private sector as well as participants and the general public for the purposes of promoting learning, enhancing scientific knowledge and protecting life and property. CoCoRaHS data are made available to the public via the web site ( www.cocorahs.org ). In addition, we ask that everyone who uses CoCoRaHS data to please acknowledge its source when displaying it. Unless otherwise noted, all CoCoRaHS content and data are released under a Creative Commons Attribution 4.0 License . Since CoCoRaHS is a non-profit network supported by donations and grants, the ongoing sustainability of the network depends upon support through both direct and in-kind donations. As we work cooperatively and collaboratively with many organizations, we hope that those using CoCoRaHS data will support the organization by giving back in ways that will benefit and enhance its existence and help continue its ability to provide educational opportunities and critical and timely information on precipitation throughout the country. Disclaimer: The data are provided "as is", and in no event shall the providers be liable for any damage or loss due to missing data or misinterpretation of its content. For questions or comments concerning this web page please contact info@cocorahs.org . Unless otherwise noted, all content on the CoCoRaHS website is released under a Creative Commons Attribution 4.0 License . Privacy Policy &nbsp;&nbsp; Data Usage Policy Copyright &copy; 1998-2025, Colorado Climate Center, All rights reserved.
+
+## https://data.cocorahs.org/ 200 text/html; charset=utf-8 1238 
+ CoCoRaHS: Data Export &nbsp; If you have any questions about how to access CoCoRaHS data or need help with the data export, please contact us as info@cocorahs.org .
+
+## https://dev.seeclickfix.com/ 200 text/html; charset=utf-8 16896 
+ SeeClickFix API v2 Overview SeeClickFix.com Support SeeClickFix API v2 Overview Use of the API documented here is subject to the terms of our Data License below. This describes the resources that make up the official SeeClickFix API v2. If you have any problems or requests please contact Developer Support . SeeClickFix provides an open311 compatible API at http://seeclickfix.com/open311 . SeeClickFix also provides an organizational API based on the public API described here for its partners. For recommendations on which API to use, please see this page . Coordinate System Testing URL Format Data Format Responses Parameters Pagination Blank Fiel ... here for its partners. For recommendations on which API to use, please see this page . Coordinate System Testing URL Format Data Format Responses Parameters Pagination Blank Fields Time Formats Error Responses HTTP Redirects HTTP Verbs User Agent Required Conditional requests Geography Locales Data License Coordinate System All coordinates are assumed to be WSG84. Geographic objects are represented as GeoJSON . Testing Testing can be done on the test.seeclickfix.com subdomain. This subdomain has data replicated from production. SSL (https) is available on test.seeclickfix.com. URL Format URLs follow the following format https://seeclickfix.com/api/v2/&lt; RESOURCE &gt; Data Format All data is sent and received as JSON. Responses Responses follow one of two patterns: singular and collection . si ... translated based on the given locale. Objects created will record the locale they were created in and notices based on these objects will be delivered with the proper locale. i.e. if an issue is created with the “es” locale, all email to the creator will be delivered with Spanish translations. Data License SeeClickFix data sources, including XML, RSS, KML and JSON, are licensed under a Creative Commons Attribution-Noncommercial-Share Alike 3.0 United States License. Attribution should be to seeclickfix.com. Persons or organizations wishing to reuse large portions (ie., more than occasional queries ) of data are required to contact us first at [email&#160;protected] . We are very interested in working with researchers and/or agencies to ensure that this data is put to good use! API Rate Limits T ... cale they were created in and notices based on these objects will be delivered with the proper locale. i.e. if an issue is created with the “es” locale, all email to the creator will be delivered with Spanish translations. Data License SeeClickFix data sources, including XML, RSS, KML and JSON, are licensed under a Creative Commons Attribution-Noncommercial-Share Alike 3.0 United States License. Attribution should be to seeclickfix.com. Persons or organizations wishing to reuse large portions (ie., more than occasional queries ) of data are required to contact us first at [email&#160;protected] . We are very interested in working with researchers and/or agencies to ensure that this data is put to good use! API Rate Limits The rate limit allows for up to 20 requests per minute. Rate limit is sub
+
+## https://seeclickfix.com/terms_of_use 403 text/html; charset=utf-8 1415 
+ Just a moment... Checking your browser... This may take a few seconds.
+
+## https://mping.ou.edu/static/mping/access.html 200 text/html 3729 
+ --> mPING mPING View Reports Access Documentation mPING Access Overview mPING is a citizen science project that collects geotagged, time stamped reports of weather conditions near the surface. These observations are used by NOAA and NSSL scientist and NWS forecasters to develop better analyses of current conditions and better forecasts of future conditions. But the project has also been designed to display these reports to anyone that wants to see them, whether you are a meteorologist, storm tracker, weather fanatic or just happen to be looking up at the sky. Your observations can be submitted using the free mPING mobile application found on both the iTunes App Store and the Google Play Store . Reports can be viewed within the app and reports are always available to be viewed at mping.ou.edu . If you would like further access to our entire database of archived reports we offer that as well. Additionally, you are invited to use the mPING API to include the ability to both submit and view mPING reports within your own third-party apps. You may find the full API specification at https://mping.ou.edu/api . Access APPLY FOR ACCESS NOW!
+
+## https://www.westminster-ma.gov/police-department/pages/police-log 404 text/html; charset=utf-8 84982 
+ Custom404 • Westminster, MA • CivicEngage Skip to Main Content Create a Website Account - Manage notification subscriptions, save form progress and more. &nbsp;&nbsp; Website Sign In --> Your Government Services Bylaws How Do I Search Home Custom404 We&apos;re sorry, but there is not a web page matching your entry.&nbsp; You entered: https://www.westminster-ma.gov/police-department/pages/police-log Return to the home page --> Permits &amp; Licenses Employment Online Payments Maps &amp; Property Info Trash &amp; Recycling Agendas &amp; Minutes Contact Us Town of Westminster 11 South Street Westminster MA 01473 Send us an Email Hours Monday 7:00 am &ndash; 7:00 pm Tuesday - Thursday 7:30 am &ndash; 4:30 pm Friday - CLOSED Helpful Links Procurement Volunteering Farmers Market Doing Business in Westminster Popular Topics MBTA Communities Master Plan 40B PFAS in Westminster Site Links Home Site Map Accessibility Copyright Notices Privacy Policy Government Websites by CivicPlus&reg; --> Loading Loading Do Not Show Again Close Arrow Left Arrow Right [] Slideshow Left Arrow Slideshow Right Arrow
+
+## https://www.holdenma.gov/node/15091 404 text/html; charset=utf-8 86407 
+ Custom404 • Holden, MA • CivicEngage Skip to Main Content Create a Website Account - Manage notification subscriptions, save form progress and more. &nbsp;&nbsp; Website Sign In --> About Holden Government Residents Businesses AMI Water Meter Project How Do I... Search Home Custom404 We&apos;re sorry, but there is not a web page matching your entry.&nbsp; You entered: https://www.holdenma.gov/node/15091 Return to the home page --> Forms &amp; Documents Light Department Pay Bills Online Public Records Online Permitting Agendas &amp; Minutes Contact Us Town of Holden 1204 Main Street Holden, MA 01520 Phone: 508-210-5500 Quick Links Employment Opportunities Road Closures and Traffic Delays Trash Complaint Department Directory Help at Home /QuickLinks.aspx Quick Links Home Site Map Contact Us Accessibility Copyright Notices /QuickLinks.aspx Government Websites by CivicPlus&reg; --> Loading Loading Do Not Show Again Close Arrow Left Arrow Right [] Slideshow Left Arrow Slideshow Right Arrow
+
+## https://www.dudleyma.gov/Archive.aspx?ADID=93 200 application/pdf 312575 
+ %PDF-1.7
+
+4 0 obj
+(Identity)
+endobj
+5 0 obj
+(Adobe)
+endobj
+8 0 obj
+<<
+/Filter /FlateDecode
+/Length 60762
+/Type /Stream
+>>
+stream
+x��|TU�7�;�ޙLI25S2��I&e2�HȄ��B$�(,D�PWQ@�^@�^	�
+*�{�Uw�]DWŶ�ڒy���L���<����������{�=��g�bDdP(2t�Ց��Ğ;F�����Æ�f�!f��H>cD�����q1�P�sǍ�8y]��\b��D4�m�ĢRK����X�m�бM��cs��YD��f/���S�=+����$��s��I�c%jx�(i���.����OD�/����\��B����a=���Q����1Ӊ.zqޜ���x�2���W�C��1�׿�uּ�K�v�CO�^�D?.X4{f��O.'z�_�p������b�C�[8g�LՁ����������\8粢��$:�#
+�,^�dio�&�$���9���c/��t�\�����9����o5Z�Ͻ�f���;��&��V�I¥V����{nD��Ӕ��z���^H��(�%�E4��b�r��%iTw�ʰ�;V�3�ɬRII�V�T�����>:�A� �Ic|!_���ǽ��Hs#Ģ�(f�Rn�OJi���G�����h7F�eJ�,L��,D�� ��г���wh?3ӛ�1����f���Y�]2�TZFwQm�3����5�<چ�D�hM�sfS#ͦ��Z�������Z
+cƥ��.]�<A�i/v�F�z�-G�t�� ��]o���f��݄1&�eX��i"V:�6a^,u�_-�Z��g6���ְEb�-l7��}���B�4�nB�F��Jz�>d�,H�x��t�}�缆�b/�d�0��i����~�����l��;��'�Y�$J%�L���2�xn�bi�HE�f5�g(�ʺ� ��7��̼MG��h]��o�� ^*;�Mf����r	�䣗�9y�4����\+�]���ݗ��+'r!���<`�	�x��Ex�,�]��O8���\t�FE?bf�SIb�$2��0pu;���\@$���0�v	z�蘠�F��?��D�Ϗ��AH����S�R��m`�[���ڍ>��g��1��Qs	,�0uI_>�{�w��O`�vp�^�*���q|&p��}�L�l�;����fp\#-�T��DF?������1NO.I���4���穏~G�ѷ�!�spǷ��6\Fo�>N���f�n�A�l���b�i*Sh8�B�h�d ���$͆a�/b�SA�at�E�z�s'/C�%�x��G�����)��M�H�a�;��bvQ ��Ly�d���Tp��]�]���Ҋ��H�Sy1�zd�I����s����G����)�����0��'��SY�P�|�8w�^B�_$��ap�5R�|9=�^o����^���c�@�yl	h���Ak\	�ˠ�C?�_�z���i#�|%z��?�����7G�F�b���ϯ��Xy.�o�+Ś|ž���]
+
+## https://mesonet.agron.iastate.edu/disclaimer.php 200 text/html; charset=UTF-8 31469 
+ IEM :: Disclaimer Skip to main content Primary navigation contact us disclaimer apps Iowa State University Iowa Environmental Mesonet contact us disclaimer apps Home resources Iowa Atmospheric Observatory Iowa Environmental Mesonet CoCoRaHS Daily Erosion Project Weather.IM Project Apps Application Index Automated Data Plotting Climodat Climodat Monitor IEM Explorer Hourly Precip Interactive Radar Pest Maps + Forecasting Sortable Currents Time Machine Wind Roses Areas Ag Weather/Climate Info Archive Mainpage Climate Mainpage Current Mainpage Drought GIS Mainpage NWS Mainpage Severe Weather Mainpage Datasets Daily Climatology Daily Observations Dataset Documentation IEM Reanalysis Model Output Statistics NEXRAD Mosaic PIREP - Pilot Reports Roads Mainpage RADAR &amp; Satellite Rainfall Data Sounding Archive Soil Moisture Satellite Info Info Mainpage Daily Features Links News Presentations Referenced By Station Data and Metadata Quality Control Variables Networks Network Tables ASOS/AWOS Airports CoCoRaHS - Citizen Science DCP/HADS/SHEF - Hydrological NWS COOP - Daily Climate ISU Soil Moisture NLAE Flux RWIS - Roadway Weather SCAN - NRCS Soil Climate Other US Climate Reference NWS Data NWS Mainpage Local Storm Report App IEM Cow (SBW Verification) IEM Raccoon (SBW Powerpoints) River Summary Satellite Data Search for Warnings Special Weather Statement (SPS) Search SPC Convective Outlook / MCD Search SPC Watches Text Archives Mainpage Text Listing by WFO/Center/Product Text by Product ID VTEC Browser Services API Mainpage CGI / Bulk Data Gibson Ridge Placefiles iembot JSON Webservices LDM Max CSV OGC Webservices RadMap API RADAR Services Webcams Webcam mainpage Build your own lapses Cool lapses IEM Webcam Viewer ISU Campus Webcams Recent lapses Still images Home Iowa Atmospheric Observatory Iowa Environmental Mesonet CoCoRaHS Daily Erosion Project Weather.IM Project Apps Application Index Automated Data Plotting Climodat Climodat Monitor IEM Explorer Hourly Precip Interactive Radar Pest Maps + Forecasting Sortable Currents Time Machine Wind Roses Areas Ag Weather/Climate Info Archive Mainpage Climate Mainpage Current Mainpage Drought GIS Mainpage NWS Mainpage Severe Weather Mainpage Datasets Daily Climatology Daily Observations Dataset Documentation IEM Reanalysis Model Output Statistics NEXRAD Mosaic PIREP - Pilot Reports Roads Mainpage RADAR &amp; Satellite Rainfall Data Sounding Archive Soil Moisture Satellite Info Info Mainpage Daily Features Links News Presentations Referenced By Station Data and Metadata Quality Control Variables Networks Network Tables ASOS/AWOS Airports CoCoRaHS - Citizen Science DCP/HADS/SHEF - Hydrological NWS COOP - Daily Climate ISU Soil Moisture NLAE Flux RWIS - Roadway Weather SCAN - NRCS Soil Climate Other US Climate Reference NWS Data NWS Mainpage Local Storm Report App IEM Cow (SBW Verification) IEM Raccoon (SBW Powerpoints) River Summary Satellite Data Search for Warnings Special Weather Statement (SPS) Search SPC Con
+
+## https://apps.impact.dot.state.ma.us/cdp/home -> robots:SSLError
+
+## https://icejam.sec.usace.army.mil/ 200 text/html;charset=utf-8 21141 
+ Home CRREL Ice Jam Database Log In Home Map View Search Terminology Help Contact Us Login Request Account -BETA Plot of 1 Ice Jams in Water Year 2027 , by state, as of 31-DEC-2026 . Introduction The Ice Jam Database is maintained by the Ice Engineering Group at CRREL and currently consists of over 18,000 records from across the US. Additional information about the Ice Jam Database and related Ice Engineering Group activities can be found here Accessing the Ice Jam Database Ice Jam Clearinghouse contains several tools for accessing information about both historic and current ice jams, and related information about the processes involved in the formation of an ice jam. --> Ice-related vocabulary can be found under the Terminology tab. Summary reports and maps grouped by state, district, date, etc. can be found under the Summaries tab. The IJDb can be searched through the Text Query or Map View and Query tabs in the upper-right corner of the page. The Ice Jam Database application is organized into several components, including: Home The "Home" tab contains general information about the CRREL Ice Engineering Group and the Ice Jam Database, Bulletins and Surveys. Additional information and links are also available at the upper left of the application from all pages. Text Query The "Text Query" tab contains a tool to obtain information about current and historic ice jams from the Ice Jam Database. Database results can be customized by selecting records that meet the selected location, date, and content criteria. Map View and Query The "Map View and Query" tab provides a mechanism for querying the Ice Jam Database using an interactive map. The map interface also includes map utilities for measuring area and distance. IWRSS pilot Integrated Water Resources Science and Services (IWRSS) Joint NOAA/USACE/USGS Pilot: Ice Jam Database Ice Engineering Research Group Cold Regions Research and Engineering Laboratory 72 Lyme Road Hanover, NH 03755-1290 --> --> Funding for This Site 
+
+## https://eeaonline.eea.state.ma.us/portal/dep/cso-data-portal/ 200 text/html 2900 
+ CSO Data Portal -->
+
+## https://therta.com/developers/ 404 text/html; charset=UTF-8 60 
+ 404 Not Found. We can not find the page you are looking for.
+
+## https://www.mwrta.com/ 200 text/html; charset=UTF-8 33296 
+ Home :: MWRTA Click Here for Schedules About Advisory Board FAQ Consumer Feedback Office Hours Public Notice/Administrative Events Photo and Video Gallery Careers Open Checkbook Routes and Services Fixed Routes Commuter Shuttles CATCH Connect Senior and Disabled Fares Training Programs Transitions Travel Training Information Contact Holiday Schedule Advertiser Information Related Links Policies MWRTA Performance Metrics/Transit Plan Framingham MBTA/MWRTA Station MWRTA Newsletter Survey Network Redesign Senior and Disabled Contact About Routes and Services Fares Training Programs Information Se
+
+## https://www.mrta.us/ 202 text/html; charset=UTF-8 0 
+ 
+
+## https://mhd.public.ms2soft.com/tcds/tsearch.asp?loc=mhd -> robots:403
+
+## https://zenodo.org/api/records/18647054 -> robots:200
+
+## https://www.mass.gov/terms-of-use -> robots:403
+
+## https://www.mass.gov/massgov-terms-of-use-policy -> robots:403
+exit 0
