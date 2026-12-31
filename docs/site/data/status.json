@@ -1,24 +1,24 @@
 {
- "made": "2026-12-31T18:18Z",
+ "made": "2026-12-31T18:33Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-31T18:18Z",
+ "last_condition": "2026-12-31T18:33Z",
  "reasons": [
   "Flood Warning until further notice (Franklin, Holliston, Medfield, Medway, ...)",
-  "Flood Warning until 2027-01-02T00:00Z (Acton, Berlin, Bolton, Hudson, ...)",
-  "Flood Warning until 2027-01-01T14:00Z (Ayer, Dunstable, Groton, Harvard, ...)",
   "Flood Warning until 2027-01-03T00:00Z (Framingham, Natick, Sudbury, Wayland)",
+  "Flood Warning until 2027-01-01T14:00Z (Ayer, Dunstable, Groton, Harvard, ...)",
+  "Flood Warning until 2027-01-02T00:00Z (Acton, Berlin, Bolton, Hudson, ...)",
   "Flood Watch from 2027-01-01T12:00Z until further notice (Acton)",
   "Flood Warning (river) from 2027-01-01T00:00Z until further notice (Acton)",
   "Flood Warning (river) from 2027-01-01T12:00Z until further notice (Acton)"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-31T18:18Z",
+   "last": "2026-12-31T18:33Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -43,19 +43,14 @@
      "event": "Flood Warning",
      "sent": "2026-12-31T16:11Z",
      "start": "2026-12-31T16:11Z",
-     "end": "2027-01-02T00:00Z",
+     "end": "2027-01-03T00:00Z",
      "towns": [
-      "Acton",
-      "Berlin",
-      "Bolton",
-      "Hudson",
-      "Marlborough",
-      "Maynard",
-      "Stow",
+      "Framingham",
+      "Natick",
       "Sudbury",
       "Wayland"
      ],
-     "vtec": "/O.EXT.KBOX.FL.W.0044.000000T0000Z-270102T0000Z/"
+     "vtec": "/O.EXT.KBOX.FL.W.0036.000000T0000Z-270103T0000Z/"
     },
     {
      "event": "Flood Warning",
@@ -78,14 +73,19 @@
      "event": "Flood Warning",
      "sent": "2026-12-31T16:11Z",
      "start": "2026-12-31T16:11Z",
-     "end": "2027-01-03T00:00Z",
+     "end": "2027-01-02T00:00Z",
      "towns": [
-      "Framingham",
-      "Natick",
+      "Acton",
+      "Berlin",
+      "Bolton",
+      "Hudson",
+      "Marlborough",
+      "Maynard",
+      "Stow",
       "Sudbury",
       "Wayland"
      ],
-     "vtec": "/O.EXT.KBOX.FL.W.0036.000000T0000Z-270103T0000Z/"
+     "vtec": "/O.EXT.KBOX.FL.W.0044.000000T0000Z-270102T0000Z/"
     },
     {
      "event": "Flood Watch",
@@ -128,15 +128,15 @@
    ]
   },
   "radar": {
-   "last": "2026-12-31T18:14Z",
-   "next": "2026-12-31T18:16Z",
+   "last": "2026-12-31T18:30Z",
+   "next": "2026-12-31T18:32Z",
    "product": "MRMS RadarOnly QPE 1 h",
    "max_1h_mm": 0.0
   },
   "hrrr": {
-   "last": "2026-12-31T16:00Z",
-   "next": "2026-12-31T17:50Z",
-   "cycle": "2026-12-31 16Z",
+   "last": "2026-12-31T17:00Z",
+   "next": "2026-12-31T18:50Z",
+   "cycle": "2026-12-31 17Z",
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
@@ -152,8 +152,8 @@
    ]
   },
   "live_feeds": {
-   "last": "2026-12-31T17:27Z",
-   "next": "2026-12-31T18:27Z",
+   "last": "2026-12-31T18:23Z",
+   "next": "2026-12-31T19:23Z",
    "feeds": {
     "rain": "ok",
     "nowcast": "ok",
@@ -165,8 +165,8 @@
    }
   },
   "usgs_gauges": {
-   "last": "2026-12-31T17:27Z",
-   "next": "2026-12-31T18:27Z",
+   "last": "2026-12-31T18:24Z",
+   "next": "2026-12-31T19:24Z",
    "gauges": 36,
    "note": "USGS updates every ~15 min; this site reads them hourly (live feeds)"
   }
