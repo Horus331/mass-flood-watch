@@ -55652,6 +55652,82 @@
     "NAMES": "aqueduct1_xing20b"
    },
    "why": "AQUEDUCT1 step f (requeued with MODE listed)"
+  },
+  {
+   "id": "bs1_cc_c1",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "175000,898000,195000,918000",
+    "RES": "20",
+    "STORM": "ev20150531",
+    "HOURS": "24",
+    "NAME": "aqueduct1_c1",
+    "LF_RAIN_SCALE": "0",
+    "LF_ALLOW_DRY": "1",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "LF_PHASE": "1",
+    "LF_BASEFLOW_WATER": "1",
+    "PROTO_RES_CONSISTENT": "0",
+    "LF_SAVEINT": "300",
+    "PROTO_FRAME_PNG": "0",
+    "SEGDUMP": "1",
+    "STAGE": "post",
+    "LF_CHANNELS": "channels30_v2",
+    "POST_AS": "bs1_cc_c1",
+    "PROTO_CHAN_CREST": "1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "02:00:00",
+    "mem": "64G"
+   },
+   "why": "BRIDGE_START1 road-height mend: aqueduct1_c1 kept run re-read with PROTO_CHAN_CREST=1 (PREREG_AQUEDUCT1 marks)"
+  },
+  {
+   "id": "bs1_cc_b",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "192000,892000,212000,912000",
+    "RES": "20",
+    "STORM": "ev20150531",
+    "HOURS": "24",
+    "NAME": "aqueduct1_b",
+    "LF_RAIN_SCALE": "0",
+    "LF_ALLOW_DRY": "1",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "LF_PHASE": "1",
+    "LF_BASEFLOW_WATER": "1",
+    "PROTO_RES_CONSISTENT": "0",
+    "LF_SAVEINT": "300",
+    "PROTO_FRAME_PNG": "0",
+    "SEGDUMP": "1",
+    "STAGE": "post",
+    "LF_CHANNELS": "channels30_v2",
+    "POST_AS": "bs1_cc_b",
+    "PROTO_CHAN_CREST": "1"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "02:00:00",
+    "mem": "64G"
+   },
+   "why": "BRIDGE_START1 road-height mend: aqueduct1_b kept run re-read with PROTO_CHAN_CREST=1 (PREREG_AQUEDUCT1 marks)"
   }
  ],
  "cancel": [
