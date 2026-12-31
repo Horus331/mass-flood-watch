@@ -179,3 +179,16 @@ e. Live only after a, b and d pass, with a CHANGELOG entry. Also check crossings
   aqueduct (Quabbin 64, Springfield 17, Cosgrove 10, Wild Cat 3, plus 1 'Aqueduct Trail'); crossings on the unnamed 377 / 507 km2
   aqueduct lines can't be picked out by name (their drainage area field is empty). w9 opens a notch at each, so v3 alone still leaves
   these cuts. Next: list the crossings within 20 m of a dropped line (from the grid difference) and run b once more without them.
+
+## Amendment 2 (31 Dec 14:10Z): control by crossing class, and the crossings lead
+- The autopilot's 14:00Z read sets a fairer control: roads near the dropped lines have more stream crossings. With the ring's own top 3 %
+  rate per crossing class (aqueduct-named, named stream, unnamed or unknown, none) one expects 30.0 of 266 near road-storms (11.3 %);
+  d has 41 (15.4 %), d2 40, bw0 56 (expected 28.7). About 11 road-storms are left unexplained in d (27 in bw0). Post hoc and small;
+  roads repeat across storms. The 9 % mark stays FAILED as written; it is not moved.
+- Step f (read only, Turing job aqueduct1_xing20): list the District 3 crossings within 20 m of a dropped cell, with the distance to the
+  nearest channel kept in v3 and the stream class (proto/aqueduct1_near.py crossings). The lead = unnamed, aqueduct-named or unnamed-less
+  crossings more than 60 m from any kept channel.
+- Marks, fixed now, for any later run that removes the lead crossings' notches (none queued; it needs its own opt-in first):
+  no named-stream crossing removed; the Clinton and Framingham no-rain boxes keep 0 new closures; the near-line share is compared with
+  the ring by class (the expected count above), not with a flat 9 %; the practice set keeps 11 of 40 or better, red-line 1 of 40 or
+  better, 122 or fewer roads flagged. No 3 % gain is claimed from it; the 26.8 % held-out number is untouched.

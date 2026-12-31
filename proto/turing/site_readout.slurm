@@ -21,5 +21,5 @@ case "${SCRIPT:-marlborough_sites}" in marlborough_sites|site_diag|site_diag_raw
 if [ "${SCRIPT}" = site_diag_raw ]; then python proto/site_diag.py rawrain ${NAMES//,/ }      # radar rain at the sites (MRMS, network)
 elif [ "${SCRIPT}" = site_diag_cells ]; then python proto/site_diag.py cells                   # inputs at the site cells (NAMES=miss_cells)
 elif [ "${SCRIPT}" = culvert_d1 ]; then python proto/culvert_sizes_d1.py turing ${NAMES//,/ }        # D1 overtopping layer, v1 and d1 sizes (PREREG_D1.md)
-else python proto/${SCRIPT:-marlborough_sites}.py turing ${NAMES//,/ }; fi
+else python proto/${SCRIPT:-marlborough_sites}.py ${MODE:-turing} ${NAMES//,/ }; fi     # MODE (opt-in): another subcommand of the same script, e.g. aqueduct1_near crossings
 PUBLISH_SLIM=1 bash proto/turing/publish.sh ${NAMES//,/ }
