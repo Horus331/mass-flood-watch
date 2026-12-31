@@ -19,7 +19,9 @@ def without(folders, U, least=15):
     out = collections.defaultdict(dict)
     for d in folders:
         for f in sorted(Path(d).glob('points_*.npz')):
-            z = np.load(f); b = f.stem.split('_')[1]; u = np.zeros(len(z['road']), int); u[U[b][0] if b in U else []] = U[b][1] if b in U else 0; road = z['road']; cut = np.flatnonzero(np.r_[True, np.diff(road) != 0])
+            z = np.load(f); b = f.stem.split('_')[1]
+            if not len(z['road']): continue
+            u = np.zeros(len(z['road']), int); u[U[b][0] if b in U else []] = U[b][1] if b in U else 0; road = z['road']; cut = np.flatnonzero(np.r_[True, np.diff(road) != 0])
             for s in z.files:
                 if s == 'road' or s.endswith('_brooks'): continue
                 v = np.maximum.reduceat(np.where(u >= least, 0, z[s].astype(int)), cut)
