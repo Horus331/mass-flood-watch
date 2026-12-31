@@ -1,0 +1,16 @@
+name: Fire water calls - Worcester list and rain
+on:
+  push:
+    branches: [claude/project-thread-jy9qog]
+    paths: ['.github/workflows/firecalls_side.yml']
+permissions: { contents: write }
+jobs:
+  side:
+    strategy: { fail-fast: false, matrix: { what: [worcester, rain] } }
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: proto/firecalls }
+      - run: python3 proto/firecalls/side_fetch.py ${{ matrix.what }} /tmp/out
+      - run: bash proto/firecalls/box_push.sh side_${{ matrix.what }} /tmp/out
