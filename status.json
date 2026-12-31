@@ -84897,7 +84897,7 @@
    "finished": "2026-12-31T10:10:35Z"
   },
   "aq1_d2_runs": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2886371",
    "kind": "run_inlets",
    "env": {
@@ -84915,15 +84915,16 @@
    "at": "2026-12-31T07:09:18Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 15,
-    "done": 13,
+    "done": 15,
     "failed": 0,
-    "elapsed": "00:50:31"
-   }
+    "elapsed": "01:07:27"
+   },
+   "finished": "2026-12-31T11:41:45Z"
   },
   "aq1_d2_wait": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2886372",
    "kind": "collect_scores",
    "env": {
@@ -84938,15 +84939,16 @@
    "at": "2026-12-31T07:09:18Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 1,
-    "done": 0,
+    "done": 1,
     "failed": 0,
-    "elapsed": "04:01:48"
-   }
+    "elapsed": "04:31:29"
+   },
+   "finished": "2026-12-31T11:41:45Z"
   },
   "aq1_d2_segpd": {
-   "status": "pending",
+   "status": "running",
    "slurm_id": "2886373",
    "kind": "segpd_dump",
    "env": {
@@ -84962,11 +84964,11 @@
    "at": "2026-12-31T07:09:18Z",
    "error": null,
    "slurm": {
-    "state": "PENDING",
+    "state": "RUNNING",
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "00:00:00"
+    "elapsed": "00:00:17"
    }
   },
   "aq1_d2_collect": {
@@ -85210,7 +85212,7 @@
    "finished": "2026-12-31T10:40:46Z"
   },
   "bridge_start1_step0b": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2887370",
    "kind": "site_readout",
    "env": {
@@ -85220,10 +85222,18 @@
    "sbatch": {},
    "after": [],
    "at": "2026-12-31T11:11:14Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:08"
+   },
+   "finished": "2026-12-31T11:41:46Z"
   },
   "river_base1_step0d": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2887371",
    "kind": "site_readout",
    "env": {
@@ -85233,9 +85243,17 @@
    "sbatch": {},
    "after": [],
    "at": "2026-12-31T11:11:14Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:17"
+   },
+   "finished": "2026-12-31T11:41:46Z"
   }
  },
- "updated": "2026-12-31T11:11:14Z",
+ "updated": "2026-12-31T11:41:46Z",
  "paused": false
 }

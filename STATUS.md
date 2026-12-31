@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-31T11:11:14Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-31T11:41:46Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2334,9 +2334,9 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | aq1_d_wait | collect_scores | completed | 2886368 | 1 / 0 | 2026-12-31T07:09:18Z | 2026-12-31T10:10:35Z |  |
 | aq1_d_segpd | segpd_dump | completed | 2886369 | 1 / 0 | 2026-12-31T07:09:18Z | 2026-12-31T10:10:35Z |  |
 | aq1_d_collect | collect_scores | completed | 2886370 | 1 / 0 | 2026-12-31T07:09:18Z | 2026-12-31T10:10:35Z |  |
-| aq1_d2_runs | run_inlets | running | 2886371 | 13 / 0 | 2026-12-31T07:09:18Z |  |  |
-| aq1_d2_wait | collect_scores | running | 2886372 | 0 / 0 | 2026-12-31T07:09:18Z |  |  |
-| aq1_d2_segpd | segpd_dump | pending | 2886373 | 0 / 0 | 2026-12-31T07:09:18Z |  |  |
+| aq1_d2_runs | run_inlets | completed | 2886371 | 15 / 0 | 2026-12-31T07:09:18Z | 2026-12-31T11:41:45Z |  |
+| aq1_d2_wait | collect_scores | completed | 2886372 | 1 / 0 | 2026-12-31T07:09:18Z | 2026-12-31T11:41:45Z |  |
+| aq1_d2_segpd | segpd_dump | running | 2886373 | 0 / 0 | 2026-12-31T07:09:18Z |  |  |
 | aq1_d2_collect | collect_scores | pending | 2886374 | 0 / 0 | 2026-12-31T07:09:18Z |  |  |
 | fcd3_forecast_d3_2026123106 | forecast_d3 | completed | 2886703 | 8 / 0 | 2026-12-31T08:09:41Z | 2026-12-31T10:40:46Z |  |
 | fcd3_forecast_d3_2026123106_post0 | forecast_d3 | completed | 2886704 | 1 / 0 | 2026-12-31T08:09:41Z | 2026-12-31T10:10:35Z |  |
@@ -2344,5 +2344,5 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | aqueduct1_c2_solve | run_storm | completed | 2886706 | 1 / 0 | 2026-12-31T08:09:41Z | 2026-12-31T09:40:16Z |  |
 | aqueduct1_c2_post | run_storm | completed | 2886707 | 1 / 0 | 2026-12-31T08:09:41Z | 2026-12-31T10:10:35Z |  |
 | bridge_start1_step0 | site_readout | completed | 2887089 | 1 / 0 | 2026-12-31T10:10:35Z | 2026-12-31T10:40:46Z |  |
-| bridge_start1_step0b | site_readout | submitted | 2887370 |  /  | 2026-12-31T11:11:14Z |  |  |
-| river_base1_step0d | site_readout | submitted | 2887371 |  /  | 2026-12-31T11:11:14Z |  |  |
+| bridge_start1_step0b | site_readout | completed | 2887370 | 1 / 0 | 2026-12-31T11:11:14Z | 2026-12-31T11:41:46Z |  |
+| river_base1_step0d | site_readout | completed | 2887371 | 1 / 0 | 2026-12-31T11:11:14Z | 2026-12-31T11:41:46Z |  |
