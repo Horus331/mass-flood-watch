@@ -175,15 +175,72 @@ def lake_points(most=3):
 def over_lakes(I, clear=2., gap=6):
     """A road was above the water on the day of the survey, so at these points it stands at least `clear` m over it; the exact height is not known. Short pieces of shore between two of them (up to `gap` points) and the feet of the bridge go with it. Found 31 Dec 2026: Route 30 in Southborough, 12 in West Boylston and 225 in Groton closed on their bridges."""
     from scipy.ndimage import binary_closing
-    z = dict(np.load(FILE)); R, P, g, h, s = load(); on = np.zeros(len(R), bool); on[I] = True; h = h.copy(); C = np.r_[np.flatnonzero(np.r_[True, (np.diff(R) != 0) | (np.hypot(*np.diff(P, axis=0).T) > 5)]), len(R)]
+    R, P, g, h, _ = load(); on = np.zeros(len(R), bool); on[I] = True; h = h.copy(); C = chains(R, P)
     for a, b in zip(C, C[1:]):
         if not on[a:b].any(): continue
         m = binary_closing(np.pad(on[a:b], gap), np.ones(gap + 1))[gap:-gap]; w = np.interp(np.arange(b - a), np.flatnonzero(on[a:b]), g[a:b][on[a:b]]); h[a:b] = np.where(m, np.maximum(h[a:b], w + clear), h[a:b])
-    h = all_feet(P, C, g, h); lift = np.round((h - g) * 100).clip(0, 65535).astype('u2'); n = int((lift > z['lift'].astype(int) + 4).sum()); z['lift'] = np.maximum(z['lift'], lift); np.savez_compressed(FILE, **z); load.cache_clear(); return n
+    return _raise(all_feet(P, C, g, h))
+
+
+def _on_river(a, least=600.):
+    from scipy.ndimage import label, maximum_filter, minimum_filter
+    (i, j), k, p = a
+    try: Z = np.nan_to_num(T.mosaic(i * 800 - 200, j * 800 - 200, 600, 600, whole=True), nan=-999.)
+    except Exception: return []
+    L, n = label(maximum_filter(Z, 3) - minimum_filter(Z, 3) <= .021); big = np.bincount(L.ravel()) * 4 >= least; big[0] = False
+    return k[maximum_filter(big[L], 3)[((p[:, 1] - j * 800 + 200) // 2).astype(int), ((p[:, 0] - i * 800 + 200) // 2).astype(int)]].tolist()
+
+
+def river_points(most=3, near=35.):
+    """Road points where the lidar saw the water of a river: flat to 2 cm over 600 m2 or more, which no street is, by a river of the state map. A bridge that is missing from the ground, or a road that the map draws into the river beside it."""
+    from multiprocessing import Pool; from scipy.spatial import cKDTree; from shapely.geometry import LineString; from flood.site import base
+    R, P, *_ = load(); _, dec = base.towns(); L = [q for r in json.loads((places.ROOT / 'docs/water.json').read_text())['rivers'] if len(q := dec(r, 1)) > 1]; D = cKDTree(np.concatenate([np.array([LineString(q).interpolate(t).coords[0] for t in np.arange(0, LineString(q).length, 5)]) for q in L]))
+    k = np.flatnonzero(D.query(P, distance_upper_bound=near)[0] < near); tile, own = np.unique((P[k] // 800).astype(int), axis=0, return_inverse=True); own = own.ravel(); o = np.argsort(own, kind='stable')
+    with Pool(most) as p: return np.array(sorted(v for r in p.imap_unordered(_on_river, [(tuple(tile[own[c[0]]].tolist()), k[c], P[k[c]]) for c in np.split(o, np.flatnonzero(np.diff(own[o])) + 1)], chunksize=8) for v in r), int)
+
+
+def chains(R, P): return np.r_[np.flatnonzero(np.r_[True, (np.diff(R) != 0) | (np.hypot(*np.diff(P, axis=0).T) > 5)]), len(R)]
+
+
+def _raise(h):
+    """h: the road's new height at every point; the file keeps the higher of old and new. -> points raised"""
+    z = dict(np.load(FILE)); g = load()[2]; lift = np.round((h - g) * 100).clip(0, 65535).astype('u2'); n = int((lift > z['lift'].astype(int) + 4).sum()); z['lift'] = np.maximum(z['lift'], lift); np.savez_compressed(FILE, **z); load.cache_clear(); return n
+
+
+def over_rivers(I, reach=20, gap=6, least=.5):
+    """At these points the road runs from bank to bank: on the line between the highest road point within 40 m on either side, at least half a metre above the river of the survey day. Found 31 Dec 2026: a road along the Sudbury River in Framingham, fourth in a forecast."""
+    from scipy.ndimage import binary_closing
+    R, P, g, h, _ = load(); on = np.zeros(len(R), bool); on[I] = True; on &= h - g < 1; h = h.astype(float); C = chains(R, P)
+    for a, b in zip(C, C[1:]):
+        if not on[a:b].any(): continue
+        m = binary_closing(np.pad(on[a:b], gap), np.ones(gap + 1))[gap:-gap]; e = np.flatnonzero(np.diff(np.r_[False, m, False].astype(int)))
+        for u, v in zip(a + e[::2], a + e[1::2]):
+            w = g[u:v].max() + least; lo, hi = h[max(a, u - reach):u], h[v:min(b, v + reach)]; lo = lo.max() if len(lo) else w; hi = hi.max() if len(hi) else w; h[u:v] = np.maximum(h[u:v], np.maximum(np.linspace(lo, hi, v - u), w))
+    return _raise(all_feet(P, C, g, h))
+
+
+def cuts(e, over=3, drop=1.2, wide=30, deep=1.5):
+    """-> [(first, last)] rims of short cuts: the road falls 1.2 m or more within 6 m and climbs as steeply again within 60 m. No street does that: a brook or a path passes there and the bridge is missing from the ground."""
+    n = len(e); d = e[over:] - e[:-over]; down, up = np.flatnonzero((d <= -drop) & (d > -40)), np.flatnonzero((d >= drop) & (d < 40)); got = []; end = -1
+    for a in down:
+        if a <= end: continue
+        while a > 0 and .1 < e[a - 1] - e[a] < 5: a -= 1
+        for b in up[(up > a) & (up + over <= a + wide + 2 * over)] + over:
+            while b < n - 1 and .1 < e[b + 1] - e[b] < 5: b += 1
+            line = np.linspace(e[a], e[b], b - a + 1)
+            if (e[a:b + 1] <= line + .5).all() and (line - e[a:b + 1]).max() >= deep and abs(e[b] - e[a]) <= .12 * 2 * (b - a) + .5: got.append((a, b)); end = b; break
+    return got
+
+
+def over_cuts():
+    R, P, g, h, _ = load(); h = h.astype(float); C = chains(R, P)
+    for a, b in zip(C, C[1:]):
+        for u, v in cuts(h[a:b]) if b - a > 8 else []: h[a + u:a + v + 1] = np.maximum(h[a + u:a + v + 1], np.linspace(h[a + u], h[a + v], v - u + 1))
+    return _raise(h)
 
 
 BESIDE = [(456, (269715, 4718480), (269815, 4718404), 138.),      # Boulder Drive in Fitchburg, along the North Nashua
           (49078, (269957, 4678843), (269895, 4678874), 129.1)]      # Blackstone River Road in Worcester: a slanted bridge, its two banks 40 m apart and uneven
 
 
-if __name__ == '__main__': make(); print([beside(*q) for q in BESIDE], over_lakes(lake_points()))
+if __name__ == '__main__': make(); print([beside(*q) for q in BESIDE], over_lakes(lake_points()), over_rivers(river_points()), over_cuts())
