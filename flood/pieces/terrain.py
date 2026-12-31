@@ -185,13 +185,14 @@ def _lower(Z, lab, r, c, w):
     return o
 
 
-def street_drains(Z, road, k, res=2, reach=400, deep=.1):
+def street_drains(Z, road, k, res=2, reach=400, deep=.1, far=0):
     """Every hollow whose bottom is on a road has a storm drain. It comes out at the nearest lower ground that is not itself a hollow. -> [from y, from x, to y, to x] in squares of k x k, bottom squares"""
     lab, bottom, dp, vol = _dips(Z, .02); nx = Z.shape[1]; w = int(reach / res); out = []; at = []
     for q in np.nonzero(dp > deep)[0]:
         r, c = divmod(bottom[q], nx)
         if not road[r, c]: continue
         y, x = _lower(Z, lab, r, c, w)
+        if y < 0 and far: y, x = _lower(Z, lab, r, c, int(far / res))
         if y < 0: continue
         f = (r // k, c // k, y // k, x // k)
         if f[:2] != f[2:]: out.append(f); at.append((r, c))
@@ -274,6 +275,14 @@ def _bed(Z, low, at, to, A, order, brook, wide, deep, pond):
                     if (y - y0) ** 2 + (x - x0) ** 2 <= e * e and Z[y, x] > low[i]: cut |= Z[y, x] > low[i] + .1; Z[y, x] = low[i]
         n += cut
     return n
+
+
+def open_beds(G, brooks):
+    """The passage between two squares is read strip by strip, from the lowest spot of one side to the lowest of the other. Where a strip holds a second low spot, away from the bed, the bank between the two counted as a wall across a bed that is really open: about one step in a hundred, up to several metres high, each a dam that sends the brook into the street. Here the passage of a brook to the next square on its way down is as low as its bed, over the width of the bed."""
+    s = G['s'][..., 0]; low = np.where(s < 9000, s, np.nan).astype('f4'); ny, nx = low.shape; to, A, _ = _downhill(low, np.where(np.isfinite(low), float(G['dx'] ** 2), 0.), False); zx, zy = G['zx'].copy(), G['zy'].copy(); n = np.maximum((channel(A / 1e6)[0] / G['res']).astype(int), 1).clip(1, G['k']); shut = 0
+    for i in np.flatnonzero(brooks.ravel() & (to >= 0)):
+        (r, c), (a, b) = divmod(i, nx), divmod(to[i], nx); e = zx[r, min(b, c)] if a == r else zy[min(a, r), b]; sill = max(low[r, c], low[a, b]); shut += e[0] > sill + .3; e[:n[i]] = np.minimum(e[:n[i]], sill)
+    print('walls across brooks opened:', int(shut)); return dict(G, zx=zx, zy=zy)
 
 
 def ponds(Z, least_ha=1., res=2):

@@ -30,3 +30,7 @@ The same five marks as on 29 Dec, on the Worcester basin, now with the soil stor
 4. August 2021: at least a third of such roads remain.
 5. The river leaving the basin: highest flow within 25 %, hour within 3.
 If it passes, the whole District is computed with it for the next version, and the gauges and heights are checked again before anything reaches the page.
+
+## Walls across the brooks (found 31 Dec 12:08Z, in the version that passed too)
+The passage from square to square is read strip by strip, from the lowest spot of one side to the lowest of the other. Where a strip holds a second low spot beside the bed, the bank between them counts as a wall across a bed that is open. In the version that passed (stored): Worcester basin 113 of 8,724 brook steps have such a wall of 0.3 m or more, 50 of 1 m or more, the highest 3.5 m; basin 010700050201 56 and 8. Each is a dam that no one built: the brook backs up behind it and stands in the street, in ordinary rain as well. It explains water that stands before the rain and never leaves.
+Mend: grid.fine_inside open_beds (terrain.open_beds, test_open_beds.py). Tried in ordinary rain on the Worcester basin alone and together with the city drains (drains now run as far as 1,500 m where nothing lower lies within 400 m). Marks as above. If roads closed by ordinary rain fall to a third or less, the version is computed for the 12 gauges first (rules/rivers.md, same marks), because a brook without dams sends its water down faster.

@@ -69,34 +69,35 @@ def _city_ground(Z, built, k):
 
 
 @piece('openings.culverts_and_beds', needs=['street_m', 'ground_m', 'box', 'place'], gives=['ground_m', 'sags', 'brooks', 'built', 'standing_m', 'flood_dams'])
-def culverts_and_beds(tray, side=20, brook_ha=25, dig=True, city=30., city_deeper=1., city_depth_m=0., pond_m=0., flood_dams=False, tunnels=False, city_hollows=False):
+def culverts_and_beds(tray, side=20, brook_ha=25, dig=True, city=30., city_deeper=1., city_depth_m=0., pond_m=0., flood_dams=False, tunnels=False, city_hollows=False, far=0):
     """Mapped crossings and hidden culverts are cut open. Brooks and rivers get a bed that runs down all the way, as wide and deep as a Massachusetts river of that size (terrain.channel).
     Where more than `city` per cent within 250 m is paved, a brook counts as built; it can be made `city_deeper` times as deep and at least `city_depth_m` deep (experiments/built.yaml), and smoother (fine_inside). Street sags get a drain.
     pond_m: ponds and lakes are this deep, start full, and keep their level behind their dam (0: they count as flat ground, and brooks are dug through them).
     flood_dams: the dams of the Army Corps hold water back and let out only so much (data/flood_dams.json, rules/second.md): true, the most they ever do; storm, what they do in the first 60 hours of a storm.
-    tunnels: brooks that a town's own map shows in a tunnel run there, below the streets (data/tunnels.npz, rules/sealed.md). city_hollows: where more than `city` per cent is paved, every closed hollow has a drain, not only one whose lowest spot is on a road; a pond keeps its water."""
+    tunnels: brooks that a town's own map shows in a tunnel run there, below the streets (data/tunnels.npz, rules/sealed.md). city_hollows: where more than `city` per cent is paved, every closed hollow has a drain, not only one whose lowest spot is on a road; a pond keeps its water. far: metres that a drain may run where nothing lower lies within 400 m (0: such a hollow has none)."""
     x0, y0, w, h = tray['box']; k = side // 2; Z, _ = T.openings(tray['street_m'].copy(), x0, y0); road = T.roads(x0, y0, w // 2, h // 2); ground, dams = _flood_dams(tray['ground_m'].copy(), tray['street_m'], x0, y0) if flood_dams else (tray['ground_m'], []); Z, _ = T.hidden_culverts(np.where(np.isfinite(ground), np.minimum(Z, ground) if dams else Z, np.nan), road)
     pipe = None
     if tunnels: Z, pipe = T.tunnels(np.where(np.isfinite(Z), Z, np.nan), x0, y0, k)
     ny, nx = Z.shape[0] // k, Z.shape[1] // k; low = np.where(np.isfinite(Z[:ny * k, :nx * k]), Z[:ny * k, :nx * k], np.inf).reshape(ny, k, nx, k).min((1, 3)); come = [(y, x, places.km2(a) * 1e6) for a, y, x in _entries(tray['place'], low, side, x0, y0)[0]]
     r, c = np.indices((ny, nx)); built = _land((x0 + (c + .5) * side).ravel(), (y0 + (r + .5) * side).ravel())[1].reshape(ny, nx) > city
     inner = binary_erosion(np.isfinite(low), np.ones((3, 3)), 2); wet = (T.ponds(Z) if pond_m else np.zeros(Z.shape, bool))[:ny * k, :nx * k].reshape(ny, k, nx, k) & inner[:, None, :, None]      # not at the rim, where water leaves the model
-    Z, _, brooks = T.brook_beds(Z, k, brook_m2=brook_ha * 1e4, dig=dig, comes_in=come, deeper=np.where(built, city_deeper, 1.), least=np.where(built, city_depth_m, 0.), pond=wet.mean((1, 3)) > .5 if pond_m else None, tunnel=pipe); dams = _walls(Z, dams, x0, y0, k, 'storm_m3s' if flood_dams == 'storm' else 'most_m3s'); sags = T.street_drains(Z, road | _city_ground(Z, built, k) if city_hollows else road, k)[0]
+    Z, _, brooks = T.brook_beds(Z, k, brook_m2=brook_ha * 1e4, dig=dig, comes_in=come, deeper=np.where(built, city_deeper, 1.), least=np.where(built, city_depth_m, 0.), pond=wet.mean((1, 3)) > .5 if pond_m else None, tunnel=pipe); dams = _walls(Z, dams, x0, y0, k, 'storm_m3s' if flood_dams == 'storm' else 'most_m3s'); sags = T.street_drains(Z, road | _city_ground(Z, built, k) if city_hollows else road, k, far=far)[0]
     if pond_m: w = wet.reshape(ny * k, nx * k); q = Z[:ny * k, :nx * k]; shore = maximum_filter(np.where(w, q, -999.), 7); shore = np.maximum(shore, np.repeat(np.repeat(np.where(wet, q.reshape(ny, k, nx, k), -999.).max((1, 3)), k, 0), k, 1)); q[:] = np.where(np.isfinite(q), np.maximum(q, shore), q)      # nothing within 6 m of a pond, or in the same square, lies below its water: a dam inside a square would not hold
     Z[:ny * k, :nx * k] -= (wet * pond_m).reshape(ny * k, nx * k); still = (wet * pond_m).mean((1, 3)).astype('f4')
     return dict(ground_m=Z, sags=sags[still[sags[:, 0], sags[:, 1]] == 0], brooks=brooks, built=built, standing_m=still, flood_dams=dams)      # no street drain empties a pond
 
 
 @piece('grid.fine_inside', needs=['ground_m', 'street_m', 'brooks', 'built', 'box'], gives=['grid'])
-def fine_inside(tray, side=20, rough=.08, rough_brook=.04, rough_built=.04, rough_paved=None, rough_woods=None, whole_river=False):
+def fine_inside(tray, side=20, rough=.08, rough_brook=.04, rough_built=.04, rough_paved=None, rough_woods=None, whole_river=False, open_beds=False):
     """Squares of `side` m that keep the 2 m heights inside. Roughness (Manning): land, squares with a brook or river in them, and built channels in towns.
     rough_paved: roughness of paving; a square's own is the mean by its paved share. rough_woods: open land, where thin water creeps through litter and roots; less and less of it up to 30 per cent paved within 250 m.
-    whole_river: a river wider than one square is as smooth in all of its squares as in the middle one (left out: only the row of squares its path takes, as in every run up to 29 December 2026; rules/rivers.md)."""
+    whole_river: a river wider than one square is as smooth in all of its squares as in the middle one (left out: only the row of squares its path takes, as in every run up to 29 December 2026; rules/rivers.md).
+    open_beds: no wall between two squares of a brook (terrain.open_beds; every run up to 31 December 2026 had some)."""
     ny, nx = tray['brooks'].shape; x0, y0 = tray['box'][:2]; r, c = np.indices((ny, nx))
     if rough_woods: near = _land((x0 + (c + .5) * side).ravel(), (y0 + (r + .5) * side).ravel())[1].reshape(ny, nx); rough = rough_woods + (rough - rough_woods) * np.clip(near / 30, 0, 1)
     if rough_paved: p = _land((x0 + (c + .5) * side).ravel(), (y0 + (r + .5) * side).ravel())[0].reshape(ny, nx); rough = rough + (rough_paved - rough) * p
     river = tray['brooks'] | T.river_squares(tray['ground_m'], tray['street_m'], tray['brooks'], side // 2) if whole_river else tray['brooks']
-    return dict(grid=water.prepare(tray['ground_m'], k=side // 2, rough=np.where(river, np.where(tray['built'], rough_built, rough_brook), rough)))
+    G = water.prepare(tray['ground_m'], k=side // 2, rough=np.where(river, np.where(tray['built'], rough_built, rough_brook), rough)); return dict(grid=T.open_beds(G, tray['brooks']) if open_beds else G)
 
 
 @piece('surface.paving_and_soil', needs=['grid', 'box'], gives=['joined_share', 'paved_near', 'soil_group'])
