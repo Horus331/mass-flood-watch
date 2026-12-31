@@ -36,12 +36,13 @@ chan_shapes, water_shapes, area_shapes = [], [], []
 nlake = 0
 # AQUEDUCT1 (opt-in, docs/proto/calib/PREREG_AQUEDUCT1.md): CHAN_DROP428=1 leaves out ftype 428 (pipeline) lines with area over 50 km2 or
 # area 0 (buried water-supply aqueducts), keeps small 428 pieces; CHAN_OUT names the output folder (default channels30, unchanged)
-DROP428 = os.environ.get('CHAN_DROP428', '0') == '1'; OUTN = os.environ.get('CHAN_OUT', 'channels30'); dropped = []
+DROP428 = os.environ.get('CHAN_DROP428', '0') == '1'; KEEPN = os.environ.get('CHAN_KEEP_NAMED', '0') == '1'; OUTN = os.environ.get('CHAN_OUT', 'channels30'); dropped = []
 for f in feats:
     try: g = shp_transform(to_m, shape(f['geometry']))
     except Exception: continue
     pr = f['properties']; A = float(pr.get(ka) or 0) if ka else 0.0; ft = int(pr.get(kf) or 0) if kf else 0
-    if DROP428 and ft == 428 and (A > 50 or A <= 0):
+    nm_ = pr.get(keys.get('gnis_name', 'gnis_name')) or ''
+    if DROP428 and ft == 428 and (A > 50 or A <= 0) and not (KEEPN and nm_ and 'aqueduct' not in nm_.lower()):
         dropped.append((g, dict(name=pr.get(keys.get('gnis_name', 'gnis_name')), fcode=pr.get(keys.get('fcode', 'fcode')), area_km2=round(A, 1), length_km=round(g.length / 1000, 2))))
         continue
     chan_shapes.append((g, 1)); area_shapes.append((g, A))
@@ -66,6 +67,10 @@ if DROP428:
         V1 = np.load(hf_hub_download(REPO, 'data/channels30/channels30.npz', repo_type='dataset'))
         ch = (V1['chan'] != chan) | (V1['water'] != water) | (V1['area'] != area)
         off = ch & ~on; arear = (V1['area'] != area) & ~on
+        rr_, cc_ = np.nonzero(off)
+        for r_, c_ in list(zip(rr_.tolist(), cc_.tolist()))[:200]:
+            log('AQUEDUCT1 off-line cell', json.dumps(dict(x=x0 + (c_ + 0.5) * RES, y=y1 - (r_ + 0.5) * RES, chan=[bool(V1['chan'][r_, c_]), bool(chan[r_, c_])],
+                                                          water=[bool(V1['water'][r_, c_]), bool(water[r_, c_])], area=[float(V1['area'][r_, c_]), float(area[r_, c_])])))
         extra = dict(aqueduct1=dict(dropped=[d_ for _, d_ in dropped], changed_cells=int(ch.sum()), changed_off_dropped_lines=int(off.sum()),
                                     area_changed_off_dropped_lines=int(arear.sum()), dropped_line_cells=int(on.sum())))
         log('AQUEDUCT1 marks:', json.dumps({k: v for k, v in extra['aqueduct1'].items() if k != 'dropped'}))

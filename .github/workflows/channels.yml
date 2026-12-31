@@ -4,6 +4,7 @@ on:
     inputs:
       drop428: {description: 'AQUEDUCT1: leave out ftype 428 aqueducts (area > 50 km2 or 0)', type: boolean, default: false}
       out: {description: 'HF folder under data/ (channels30 = the live grid)', default: 'channels30'}
+      keep_named: {description: 'AQUEDUCT1 v3: keep 428 pieces that carry a river name', type: boolean, default: false}
 jobs:
   channels:
     runs-on: ubuntu-latest
@@ -18,6 +19,7 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           CHAN_DROP428: ${{ inputs.drop428 && '1' || '0' }}
           CHAN_OUT: ${{ inputs.out }}
+          CHAN_KEEP_NAMED: ${{ inputs.keep_named && '1' || '0' }}
         run: |
           [[ "$CHAN_OUT" =~ ^channels30(_v[0-9]+)?$ ]] || { echo "bad out"; exit 2; }
           [ "$CHAN_DROP428" = 1 ] && [ "$CHAN_OUT" = channels30 ] && { echo "AQUEDUCT1: a test grid never overwrites the live channels30"; exit 2; }
