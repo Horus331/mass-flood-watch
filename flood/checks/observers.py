@@ -12,7 +12,7 @@ NEAR, DEEP = 1000, 15
 def answers(path, storms):
     """{(lon, lat): {storm: yes?}}; a day belongs to a storm when it lies between the storm's first day and the day after its last (an observer reads the gauge in the morning)"""
     span = {}
-    for s in storms: z = np.load(core.HERE / f'data/storms/{s}.npz'); a = np.datetime64(str(z['t0'])[:13]); span[s] = (a.astype('M8[D]'), (a + np.timedelta64(len(z['rain']), 'h')).astype('M8[D]') + 1)
+    for s in storms: z = np.load(core.HERE / f'data/storms/{s}.npz'); a = np.datetime64(str(z['t0'])[:13]); span[s] = (a.astype('M8[D]'), (a + np.timedelta64(len(z['rain']), 'h')).astype('M8[D]') + np.timedelta64(1, 'D'))
     out = collections.defaultdict(dict)
     for x in csv.DictReader(gzip.open(path, 'rt')):
         if not x['evidence'].startswith('observer: flooding'): continue
