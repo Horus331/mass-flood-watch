@@ -84361,8 +84361,95 @@
     "elapsed": "00:00:10"
    },
    "finished": "2026-12-31T01:36:20Z"
+  },
+  "fcd3_forecast_d3_2026123100": {
+   "status": "submitted",
+   "slurm_id": "2884386",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-31T00Z",
+    "MEMBERS": "2026-12-31T00Z,2026-12-30T18Z,2026-12-30T12Z,2026-12-30T06Z,2026-12-30T23Z,2026-12-30T22Z,2026-12-30T21Z,2026-12-30T20Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-31T02:06:43Z",
+    "FORCE": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "array": "0-7",
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "03:00:00"
+   },
+   "after": [],
+   "at": "2026-12-31T02:06:43Z",
+   "error": null
+  },
+  "fcd3_forecast_d3_2026123100_post0": {
+   "status": "submitted",
+   "slurm_id": "2884387",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-31T00Z",
+    "MEMBERS": "2026-12-31T00Z,2026-12-30T18Z,2026-12-30T12Z,2026-12-30T06Z,2026-12-30T23Z,2026-12-30T22Z,2026-12-30T21Z,2026-12-30T20Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-31T02:06:43Z",
+    "FORCE": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "array": "0",
+    "partition": "short",
+    "mem": "112G",
+    "time": "02:30:00"
+   },
+   "after": [
+    "fcd3_forecast_d3_2026123100@0"
+   ],
+   "at": "2026-12-31T02:06:43Z",
+   "error": null
+  },
+  "fcd3_forecast_d3_2026123100_post": {
+   "status": "submitted",
+   "slurm_id": "2884388",
+   "kind": "forecast_d3",
+   "env": {
+    "CYCLE": "2026-12-31T00Z",
+    "MEMBERS": "2026-12-31T00Z,2026-12-30T18Z,2026-12-30T12Z,2026-12-30T06Z,2026-12-30T23Z,2026-12-30T22Z,2026-12-30T21Z,2026-12-30T20Z",
+    "HOURS": "48",
+    "PFX": "forecast_d3",
+    "REQ_AT": "2026-12-31T02:06:43Z",
+    "FORCE": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "array": "1-7",
+    "partition": "short",
+    "mem": "112G",
+    "time": "02:30:00"
+   },
+   "after": [
+    "fcd3_forecast_d3_2026123100"
+   ],
+   "at": "2026-12-31T02:06:43Z",
+   "error": null
+  },
+  "river_base1_step0b": {
+   "status": "submitted",
+   "slurm_id": "2884389",
+   "kind": "site_readout",
+   "env": {
+    "SCRIPT": "river_base1",
+    "NAMES": "river_base1_step0b"
+   },
+   "sbatch": {},
+   "after": [],
+   "at": "2026-12-31T02:06:43Z",
+   "error": null
   }
  },
- "updated": "2026-12-31T01:36:21Z",
+ "updated": "2026-12-31T02:06:43Z",
  "paused": false
 }
