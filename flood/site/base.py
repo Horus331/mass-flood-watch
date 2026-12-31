@@ -48,6 +48,12 @@ def outline():
 
 
 @functools.lru_cache(1)
+@functools.lru_cache(1)
+def paths():
+    """rail trails, towpaths and footpaths among the road pieces: no car closes there"""
+    return set(json.loads((ROOT / 'flood/data/footpaths.json').read_text())['roads'])
+
+
 def roads():
     """-> parts [(road, line in metres)], and for each road: town, class (2 highway, 1 numbered, 0 local), cars a day, length, name"""
     g = json.loads((ROOT / 'docs/graph_segments.json').read_text())['props']; own, L = [], []
@@ -148,7 +154,7 @@ def block(a):
     H = core.HERE / 'data/buildings/district.npz'; hs = np.load(H) if H.exists() else {}; hn, hx = (hs[f'n_{i}_{j}'], hs[f'xy_{i}_{j}'].reshape(-1, 2)) if f'n_{i}_{j}' in hs else (np.zeros(0, 'u2'), np.zeros((0, 2), 'i4'))
     small = lambda A: A.astype('i2') if len(A) == 0 or np.abs(A).max() < 32767 else A; hx = hx.copy()
     if len(hn): st = np.cumsum(np.r_[0, hn[:-1].astype(int)]); f0 = hx[st].copy(); hx[st[1:]] -= f0[:-1]      # the first point of a ring counts from the first point of the ring before
-    size = pack.write(Path(out) / f'b_{i}_{j}.bin', hills=pack.picture(hills4(x0, y0), 58), low=pack.slopes(low), ground8=pack.slopes(rel), pond=np.packbits(bp), road=np.array(ids, 'i4'), cls=np.array([R['cls'][k] for k in ids], 'u1'), cars=np.array([R['cars'][k] for k in ids], 'i4'), name=np.array([at[R['name'][k]] for k in ids], 'u2'), names=names, road_n=n, road_xy=xy, house_n=hn, house_xy=hx.astype('i4'))
+    size = pack.write(Path(out) / f'b_{i}_{j}.bin', hills=pack.picture(hills4(x0, y0), 58), low=pack.slopes(low), ground8=pack.slopes(rel), pond=np.packbits(bp), road=np.array(ids, 'i4'), cls=np.array([5 if k in paths() else R['cls'][k] for k in ids], 'u1'), cars=np.array([R['cars'][k] for k in ids], 'i4'), name=np.array([at[R['name'][k]] for k in ids], 'u2'), names=names, road_n=n, road_xy=xy, house_n=hn, house_xy=hx.astype('i4'))
     return b, size
 
 

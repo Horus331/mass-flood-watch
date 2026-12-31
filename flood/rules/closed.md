@@ -19,3 +19,6 @@ Street drains empty a street within hours; the model lets low streets drain at a
 3. The biggest twenty closures left on December 28 are looked at by hand. If more than five of the twenty can't be true, the rule is not enough, and the page says so until the next one.
 
 The sealed storms, their frozen ranking and the look of 5 to 7 January don't use any of this. It is a rule of the page.
+
+## Added 31 Dec, 11:27Z, before the ordinary rain was read: footpaths are no roads
+34 of the first 150 closed "roads" of December 28 are rail trails, towpaths and footpaths (data/footpaths.json, 672 pieces, already left out of the sealed scores). No car closes there. They leave the lists, the counts and the red; the map draws them as thin lines.

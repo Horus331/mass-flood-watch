@@ -168,7 +168,7 @@ const clean = c => { c.setTransform(DPR, 0, 0, DPR, 0, 0); c.clearRect(0, 0, W, 
 const metres = (c, x0, y0) => c.setTransform(DPR * V.s, 0, 0, -DPR * V.s, DPR * X(x0), DPR * Y(y0));
 const pathOf = (ps, close) => { const q = new Path2D(); for (const p of ps) { q.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) q.lineTo(p[i], p[i + 1]); if (close) q.closePath(); } return q; };
 /* a street is as wide as it is: named street, numbered road, one side of a highway, then small ways without a name and ramps */
-const WIDE = [8, 11, 13, 4.5, 6], KIND = (cls, name) => cls ? cls : /^ramp/i.test(name) ? 4 : !name || name === 'Unnamed road' ? 3 : 0, wideOf = (L, r) => WIDE[KIND(L.cls[r], L.nameOf(r))], ORDER = [3, 4, 0, 1, 2];
+const WIDE = [8, 11, 13, 4.5, 6, 2.6], KIND = (cls, name) => cls ? cls : /^ramp/i.test(name) ? 4 : !name || name === 'Unnamed road' ? 3 : 0, wideOf = (L, r) => WIDE[KIND(L.cls[r], L.nameOf(r))], ORDER = [5, 3, 4, 0, 1, 2];
 function drawLand() {
   const c = cLand, A = OVER.about; clean(c); c.fillStyle = '#F1F0EB'; c.fillRect(0, 0, W, H); c.imageSmoothingQuality = 'high';
   c.drawImage(OVER.hills, X(A.x0), Y(A.y1), (A.x1 - A.x0) * V.s, (A.y1 - A.y0) * V.s); const near = isTown() ? inView(60) : [], B = [];
@@ -177,8 +177,8 @@ function drawLand() {
   if (!isTown()) return; const least = 1.1 / V.s, casing = 2 / V.s;
   /* all edges first, then all white: streets that meet run into one another as they do on the ground. Highways keep their edge above the streets they cross */
   const show = ORDER.filter(k => k !== 3 || V.s > .35);
-  for (const L of [show.filter(k => k !== 2), [2]]) { for (const k of L) for (const b of B) { metres(c, b.x0, b.y0); c.strokeStyle = k === 3 ? '#DDDFE0' : k === 2 ? '#AEB6BD' : '#CBD0D4'; c.lineWidth = Math.max(WIDE[k], least * (k === 3 ? .6 : k ? 1.6 : 1)) + casing * (k === 3 ? .6 : .8); c.stroke(b.street[k]); }
-    for (const k of L) for (const b of B) { metres(c, b.x0, b.y0); c.strokeStyle = '#FFF'; c.lineWidth = Math.max(WIDE[k], least * (k === 3 ? .6 : k ? 1.6 : 1)); c.stroke(b.street[k]); } }
+  for (const L of [show.filter(k => k !== 2), [2]]) { for (const k of L) for (const b of B) { metres(c, b.x0, b.y0); c.strokeStyle = k === 3 || k === 5 ? '#DDDFE0' : k === 2 ? '#AEB6BD' : '#CBD0D4'; c.lineWidth = Math.max(WIDE[k], least * (k === 3 || k === 5 ? .6 : k ? 1.6 : 1)) + casing * (k === 3 || k === 5 ? .6 : .8); c.stroke(b.street[k]); }
+    for (const k of L) for (const b of B) { metres(c, b.x0, b.y0); c.strokeStyle = '#FFF'; c.lineWidth = Math.max(WIDE[k], least * (k === 3 || k === 5 ? .6 : k ? 1.6 : 1)); c.stroke(b.street[k]); } }
 }
 
 /* ---------- houses, closed roads, reports, names ---------- */

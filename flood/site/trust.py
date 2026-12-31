@@ -47,11 +47,13 @@ def believe(storm, folder, R, P, cm):
 
 def recut(path, storm, folder, corner):
     """One street view: its pieces by both rules, and the depth that is told of a road"""
-    from flood.site.storm import near, runs
+    from flood.site import base; from flood.site.storm import near, runs
     q = pack.read(path); n = q['span_n'].astype(int)
     if not len(n): return 0, 0
     P = np.concatenate([np.cumsum(a, 0) for a in np.split(q['span_xy'].astype(float), np.cumsum(n)[:-1])]) / 10 + corner; R = np.repeat(q['span_road'], n); U = usual(str(folder))[0]; no = np.array([U.get(k, 0) >= WET for k in near(R, P)], bool); T = last_hour(storm, P) * 60; at = np.cumsum(np.r_[0, n]); out = []; cm = np.zeros((len(n), len(q['minute'])), int)
+    foot = base.paths()
     for k, h, a, b, kind, deep in q['piece'].astype(int).tolist():
+        if int(q['span_road'][k]) in foot: continue
         s = np.s_[at[k] + a:at[k] + b + 1]; live = q['minute'][h] <= T[s]
         for new, on in ((kind, live & ~no[s]), *(((3, live & no[s]),) if kind == 2 else ())):
             for u, v in runs(on):
