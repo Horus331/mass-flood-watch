@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-31T08:40:02Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-31T09:10:09Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2338,8 +2338,8 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | aq1_d2_wait | collect_scores | running | 2886372 | 0 / 0 | 2026-12-31T07:09:18Z |  |  |
 | aq1_d2_segpd | segpd_dump | pending | 2886373 | 0 / 0 | 2026-12-31T07:09:18Z |  |  |
 | aq1_d2_collect | collect_scores | pending | 2886374 | 0 / 0 | 2026-12-31T07:09:18Z |  |  |
-| fcd3_forecast_d3_2026123106 | forecast_d3 | pending | 2886703 | 0 / 0 | 2026-12-31T08:09:41Z |  |  |
+| fcd3_forecast_d3_2026123106 | forecast_d3 | running | 2886703 | 0 / 0 | 2026-12-31T08:09:41Z |  |  |
 | fcd3_forecast_d3_2026123106_post0 | forecast_d3 | pending | 2886704 | 0 / 0 | 2026-12-31T08:09:41Z |  |  |
 | fcd3_forecast_d3_2026123106_post | forecast_d3 | pending | 2886705 | 0 / 0 | 2026-12-31T08:09:41Z |  |  |
-| aqueduct1_c2_solve | run_storm | pending | 2886706 | 0 / 0 | 2026-12-31T08:09:41Z |  |  |
+| aqueduct1_c2_solve | run_storm | running | 2886706 | 0 / 0 | 2026-12-31T08:09:41Z |  |  |
 | aqueduct1_c2_post | run_storm | pending | 2886707 | 0 / 0 | 2026-12-31T08:09:41Z |  |  |
