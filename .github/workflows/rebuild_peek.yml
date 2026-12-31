@@ -1,5 +1,5 @@
 name: rebuild-peek
-# Cuts a small window out of the big hour files of a finished run, to look at a river or a street closely. Runs only when flood/site/peek.txt changes on the rebuild branch. Last line: storm | run numbers | list name | basin (or rivers: the flow out of every basin) | west south east north (UTM 19N, m)
+# (all lines under '# now' in peek.txt are cut) Cuts a small window out of the big hour files of a finished run, to look at a river or a street closely. Runs only when flood/site/peek.txt changes on the rebuild branch. A line: storm | run numbers | list name | basin (or rivers: the flow out of every basin) | west south east north (UTM 19N, m)
 on:
   push:
     branches: [claude/mfw-rebuild-m4iag0]
@@ -14,18 +14,20 @@ jobs:
         with: {sparse-checkout: "flood/site\nflood/checks\nflood/data\n", fetch-depth: 1}
       - run: pip install -q numpy pyproj
       - run: |
-          IFS='|' read -r S RUNS L B W <<< "$(grep -v '^#' flood/site/peek.txt | tail -1 | tr -s ' ')"; S=$(echo $S); L=$(echo $L); B=$(echo $B)
-          for r in $RUNS; do gh run download $r -R "$GITHUB_REPOSITORY" -p "$L *" -D got_$r; done
-          mkdir -p flood/results/peek; if [ "$B" = gauges ]; then python3 -m flood.checks.gauge_rise take . "$S" $W "flood/results/peek/gauges_$S${L#site}.npz"; exit; fi      # the level at every river gauge; the window is then the gauge file, such as ev20261228
+          mkdir -p flood/results/peek; sed -n '/^# now/,$p' flood/site/peek.txt | grep -v '^#' | tr -s ' ' > now.txt
+          while IFS='|' read -r S RUNS L B W <&3; do S=$(echo $S); L=$(echo $L); B=$(echo $B)
+          for r in $RUNS; do [ -d got_$r ] || gh run download $r -R "$GITHUB_REPOSITORY" -p "$L *" -D got_$r; done
+          if [ "$B" = gauges ]; then python3 -m flood.checks.gauge_rise take . "$S" $W "flood/results/peek/gauges_$S${L#site}.npz"; continue; fi      # the level at every river gauge; the window is then the gauge file, such as ev20261228
           if [ "$B" = rivers ]; then python3 -c "
           import glob, numpy as np, os, sys; Q = {}
           for f in sorted(glob.glob('got_*/*/chain_*.npz') + glob.glob('got_*/*/*/chain_*.npz')): z = np.load(f); Q.update({k: z[k] for k in z.files})
-          os.makedirs('flood/results/peek', exist_ok=True); np.savez_compressed(f'flood/results/peek/rivers_{sys.argv[1]}.npz', **Q); print(len(Q))" "$S"; exit; fi      # every basin's flow at its way out
-          python3 - "$(find got_* -name "hours_${B}_$S.npz" | tail -1)" $W "flood/results/peek/${B}_$S.npz" <<'P'
+          os.makedirs('flood/results/peek', exist_ok=True); np.savez_compressed(f'flood/results/peek/rivers_{sys.argv[1]}.npz', **Q); print(len(Q))" "$S"; continue; fi      # every basin's flow at its way out
+          python3 - "$(find got_* -name "hours_${B}_$S.npz" | tail -1)" $W "flood/results/peek/${B}_${S}_$(echo $W | cut -d" " -f1).npz" <<'P'
           import numpy as np, sys; from pathlib import Path
           z = np.load(sys.argv[1]); a, b, c, d = map(float, sys.argv[2:6]); x, y = z['box'][:2]; r = slice(max(int(b - y) // 20, 0), int(d - y) // 20); q = slice(max(int(a - x) // 20, 0), int(c - x) // 20)
           Path(sys.argv[6]).parent.mkdir(parents=True, exist_ok=True); np.savez_compressed(sys.argv[6], depth=z['depth'][:, r, q], east=z['east'][:, r, q], north=z['north'][:, r, q], low=z['low'][r, q], box=[x + q.start * 20, y + r.start * 20])
           P
+          done 3< now.txt
         env: {GH_TOKEN: "${{ github.token }}"}
       - run: |
           git config user.name mfw-bot && git config user.email mfw-bot@users.noreply.github.com
