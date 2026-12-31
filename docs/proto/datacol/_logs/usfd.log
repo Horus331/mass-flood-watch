@@ -1,0 +1,51 @@
+$ pip install -q openpyxl pandas && python -u proto/datacol/c_usfd.py
+United States Flood Database {'id': 'cc-by-4.0'} v1.1
+GFM_events.csv 6875382 md5:d4d267d164adf3259d0985d3ce5af9c7
+GFM_events.csv unreadable Error tokenizing data. C error: Expected 1 fields in line 13876, saw 3
+
+attribution_table.xlsx 10773 md5:95b7e29f06c561a6c6a85adf7febc8fe
+
+## attribution_table.xlsx 6 ['Database abbrevation', 'Database name', 'Availability', 'version', 'Accessed date', 'Access url', 'reference'] None None
+cyberFlood_1104.csv 250968 md5:64b328962871c862c4255f4b23b1366d
+
+## cyberFlood_1104.csv 2712 ['Unnamed: 0', 'ID', 'Year', 'Month', 'Day', 'Duration (days)', 'fatality', 'Severity', 'Cause', 'Lat ', 'Long', 'Country code', 'Continent Code', 'Unnamed: 12', 'Unnamed: 13', 'Unnamed: 14', 'Unnamed: 15', 'datetime', 'Country', 'Causes'] Lat  Long
+in District 3 0
+Empty DataFrame
+Columns: [Unnamed: 0, ID, Year, Month, Day, Duration (days), fatality, Severity, Cause, Lat , Long, Country code, Continent Code, Unnamed: 12, Unnamed: 13, Unnamed: 14, Unnamed: 15, datetime, Country, Causes, town]
+Index: []
+DFO.xlsx 492765 md5:6a013c72059842a82fecf3653af9f0f5
+
+## DFO.xlsx 4968 ['ID', 'GlideNumber', 'Country', 'OtherCountry', 'long', 'lat', 'Area', 'Began', 'Ended', 'Validation', 'Dead', 'Displaced', 'MainCause', 'Severity'] lat long
+in District 3 1
+        ID GlideNumber Country OtherCountry    long      lat     Area      Began      Ended Validation  Dead  Displaced        MainCause  Severity    town
+4648  4651         NaN     USA          NaN -71.585  42.3869  5095.45 2018-07-17 2018-07-19  FloodList     0          0  Torrential Rain       1.5  BERLIN
+emdat_public_2020_11_01_query_uid-MSWGVQ.xlsx 2591893 md5:3e451a1de65148dbd0bd6a98f12bab11
+
+## emdat_public_2020_11_01_query_uid-MSWGVQ.xlsx 15564 ['Dis No', 'Year', 'Seq', 'Disaster Group', 'Disaster Subgroup', 'Disaster Type', 'Disaster Subtype', 'Disaster Subsubtype', 'Event Name', 'Entry Criteria', 'Country', 'ISO', 'Region', 'Continent', 'Location', 'Origin', 'Associated Dis', 'Associated Dis2', 'OFDA Response', 'Appeal', 'Declaration', 'Aid Contribution', 'Dis Mag Value', 'Dis Mag Scale', 'Latitude', 'Longitude', 'Local Time', 'River Basin', 'Start Year', 'Start Month'] Latitude Longitude
+in District 3 0
+Empty DataFrame
+Columns: [Dis No, Year, Seq, Disaster Group, Disaster Subgroup, Disaster Type, Disaster Subtype, Disaster Subsubtype, Event Name, Entry Criteria, Country, ISO, Region, Continent, Location, Origin, Associated Dis, Associated Dis2, OFDA Response, Appeal, Declaration, Aid Contribution, Dis Mag Value, Dis Mag Scale, Latitude, Longitude, Local Time, River Basin, Start Year, Start Month, Start Day, End Year, End Month, End Day, Total Deaths, No Injured, No Affected, No Homeless, Total Affected, Reconstruction Costs ('000 US$), Insured Damages ('000 US$), Total Damages ('000 US$), CPI, town]
+Index: []
+extracted_events_NOAA.csv 149547666 md5:b18f1d7849abb225ce1069d9629e9478
+
+## extracted_events_NOAA.csv 144314 ['Unnamed: 0', 'BEGIN_YEARMONTH', 'BEGIN_DAY', 'BEGIN_TIME', 'END_YEARMONTH', 'END_DAY', 'END_TIME', 'EPISODE_ID', 'EVENT_ID', 'STATE', 'STATE_FIPS', 'YEAR', 'MONTH_NAME', 'EVENT_TYPE', 'CZ_TYPE', 'CZ_FIPS', 'CZ_NAME', 'WFO', 'BEGIN_DATE_TIME', 'CZ_TIMEZONE', 'END_DATE_TIME', 'INJURIES_DIRECT', 'INJURIES_INDIRECT', 'DEATHS_DIRECT', 'DEATHS_INDIRECT', 'DAMAGE_PROPERTY', 'DAMAGE_CROPS', 'SOURCE', 'MAGNITUDE', 'MAGNITUDE_TYPE'] None None
+FEDB_1118.csv 146183166 md5:e3f246b49f1a800d0e04074869a748e5
+
+## FEDB_1118.csv 542092 ['Unnamed: 0', 'STCD', 'StartTimeP', 'EndTimeP', 'StartTimeF', 'EndTimeF', 'Perc', 'Peak', 'RunoffCoef', 'IBF', 'Vp', 'Vb', 'Vt', 'Pmean', 'ETr', 'ELs', 'VarTr', 'VarLs', 'EQ', 'Q2', 'CovTrLs', 'Category', 'geometry'] None None
+mPing_1030.csv 616588 md5:1697bd8e0566c615218f4a8c158d0949
+
+## mPing_1030.csv 5000 ['Unnamed: 0', 'id', 'obtime', 'category', 'description', 'description_id', 'lon', 'lat'] lat lon
+in District 3 6
+      Unnamed: 0      id                obtime category                                                  description  description_id        lon        lat         town
+646          646  301253  2013-08-28T14:30:00Z    Flood  Street/road flooding; Street/road closed; Vehicles stranded              41 -71.870986  42.083368       OXFORD
+981          981  483833  2014-03-02T00:29:00Z    Flood     River/Creek overflowing; Cropland/Yard/Basement Flooding              40 -71.501960  42.077520       MENDON
+1383        1383  570385  2014-05-25T17:51:00Z    Flood     River/Creek overflowing; Cropland/Yard/Basement Flooding              40 -71.917620  42.244360    LEICESTER
+2179        2179  802072  2015-03-26T20:53:00Z    Flood     River/Creek overflowing; Cropland/Yard/Basement Flooding              40 -71.536153  42.351667  MARLBOROUGH
+2782        2782  869910  2015-06-09T21:58:00Z    Flood     River/Creek overflowing; Cropland/Yard/Basement Flooding              40 -71.723680  42.264370   SHREWSBURY
+2783        2783  869911  2015-06-09T21:59:00Z    Flood     River/Creek overflowing; Cropland/Yard/Basement Flooding              40 -71.724100  42.264320   SHREWSBURY
+USFD_v1.1.csv 253135683 md5:f91b3447c900c39fd0a5bf44dc8edf11
+
+## USFD_v1.1.csv 698507 ['ID', 'DATE_BEGIN', 'DATE_END', 'DURATION', 'LON', 'LAT', 'COUNTRY', 'STATE', 'LOCATION', 'AREA', 'FATALITY', 'DAMAGE', 'SEVERITY', 'SOURCE', 'CAUSE', 'SOURCE_DB', 'SOURCE_ID', 'DESCRIPTION', 'slope', 'dem', 'LULC', 'DISTANT_RIVER', 'CONT_AREA', 'DEPTH', 'year', 'geometry'] LAT LON
+in District 3 2005
+          ID    DATE_BEGIN      DATE_END  DURATION        LON        LAT                   COUNTRY          STATE            LOCATION  AREA  FATALITY     DAMAGE  SEVERITY                SOURCE CAUSE          SOURCE_DB SOURCE_ID                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         
+exit 0
