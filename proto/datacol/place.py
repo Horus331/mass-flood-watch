@@ -60,7 +60,7 @@ def role(d):
 RAIN = [(d8(r['start']), d8(r['end']), float(r['max_total_in'])) for r in csv.DictReader(open('docs/proto/events/rain_events.csv'))]
 rain = lambda d: max([x for a, b, x in RAIN if a - one <= d <= b + one], default=0)
 OLD = [r for r in csv.DictReader(gzip.open('docs/proto/events/reports.csv.gz', 'rt')) if r['lon'] and r['coord_quality'] in ('exact', 'point', 'approx', 'segment')]
-OX = np.array([[float(r['lon']) * KX, float(r['lat']) * KY] for r in OLD]); OD = np.array([d8(r['t_utc']).toordinal() for r in OLD]); STORMD = [(d8(s['start_utc']) - one, d8(s['end_utc']) + one) for s in ST_]
+OX = np.array([[float(r['lon']) * KX, float(r['lat']) * KY] for r in OLD]); OD = np.array([d8(r['t_utc']).toordinal() for r in OLD]); STORMD = [(d8(s['start_utc']) - one, d8(s['end_utc']) + one) for s in ST_] + [(a - one, b + one) for a, b, _ in W]          # the storm list and the catalogue
 def novelty(lon, lat, d):
     q = np.hypot(*(OX - [lon * KX, lat * KY]).T) <= 150; return (bool(q.any()), bool((q & (abs(OD - d.toordinal()) <= 1)).any()))
 rows = []
