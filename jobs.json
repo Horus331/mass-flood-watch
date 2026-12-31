@@ -55521,6 +55521,81 @@
     "aq1_d2_segpd"
    ],
    "why": "AQUEDUCT1 aq1_d2: publish with segpd"
+  },
+  {
+   "id": "aqueduct1_c2_solve",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "175000,898000,195000,918000",
+    "RES": "20",
+    "STORM": "ev20150531",
+    "HOURS": "24",
+    "NAME": "aqueduct1_c2",
+    "LF_RAIN_SCALE": "0",
+    "LF_ALLOW_DRY": "1",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "LF_PHASE": "1",
+    "LF_BASEFLOW_WATER": "1",
+    "PROTO_RES_CONSISTENT": "0",
+    "LF_SAVEINT": "300",
+    "PROTO_FRAME_PNG": "0",
+    "SEGDUMP": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "02:00:00",
+    "mem": "64G"
+   },
+   "why": "AQUEDUCT1 step c2 control (solve): Clinton box, live grid, start water on"
+  },
+  {
+   "id": "aqueduct1_c2_post",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "175000,898000,195000,918000",
+    "RES": "20",
+    "STORM": "ev20150531",
+    "HOURS": "24",
+    "NAME": "aqueduct1_c2",
+    "LF_RAIN_SCALE": "0",
+    "LF_ALLOW_DRY": "1",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "LF_PHASE": "1",
+    "LF_BASEFLOW_WATER": "1",
+    "PROTO_RES_CONSISTENT": "0",
+    "LF_SAVEINT": "300",
+    "PROTO_FRAME_PNG": "0",
+    "SEGDUMP": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "02:00:00",
+    "mem": "64G"
+   },
+   "after": [
+    "aqueduct1_c2_solve"
+   ],
+   "why": "AQUEDUCT1 step c2 control (post): Clinton box, live grid, start water on"
   }
  ],
  "cancel": [
