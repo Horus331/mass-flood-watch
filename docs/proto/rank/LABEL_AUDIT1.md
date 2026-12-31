@@ -29,13 +29,21 @@ no held-out, sealed or frozen-38 label file is read. No label file is changed. S
 Checked from code and file names only, no label contents: the 123 sites are the published labels (98) plus 25 written-record sites from
 proto/data/audit_<storm>.csv (docs/proto/audit/DATA_REASSESS.md). proto/labels_audit.py builds those from the event database's sites.csv,
 which proto/events_build.py writes, through the same load_lsr rule. So part of the held-out key may hold non-flood NWS reports too.
-LABELS_OPEN_AUDIT.md already fixes what happens: the same frozen rule is applied to the held-out labels by script inside the one 5-7 Jan
-run, beside 33 / 123 on the old key, with no held-out score looked at before. Nothing is done to it here.
+Correction (31 Dec 20:05Z, from the autopilot's 20:00Z note): that check has already been done. The rebuild read the 23 sealed storms
+once, on 31 Dec 11:12Z, on both keys (rebuild branch, flood/results/sealed_look.json and flood/rules/sealed.md). As the autopilot reports
+it, not re-opened here: the old model gives 26.8 % on the old key of 123 and about 36 % on the clean key of 69 places read by two blind
+readers. 26.8 % stays the registered number for the old key, with the clean number beside it. Nothing there is opened or scored again.
 
 ## Still to do (fixed now)
-1. The 4 unreviewed rows go to two blind readers with the existing tool (proto/rank/place_tool.py), text only, no scores in view.
+1. The 4 unreviewed rows: the rebuild's blind readers already placed them (its open_clean key), so their answers are used, no new reading.
 2. The NWS type rule goes into proto/events_build.py as an opt-in for any new key (the old key stays reproducible).
 3. Storm tiers and the frozen 38 were picked with the same event database. Before anything is ever scored on the 38, the same text rule
    is applied to their labels by a blind reader, with no scores in view. Not done now.
-4. Every practice result from here is shown on both keys. No 3 % gain or loss is claimed from the key change; 26.8 % stands as the
-   registered number until the 5-7 Jan run reports both.
+4. Every practice result from here is shown on both keys, and split by reporter (official vs city-app reports), because one total mixes
+   two different things. No 3 % gain or loss is claimed from the key change; 26.8 % stays the registered number on the old key.
+
+## Which key is quoted (31 Dec 20:05Z)
+The rebuild also re-read the open key (flood/truth/open_clean.json, 53 places in 33 storms). Its rule keeps city-app reports (311) as
+places; this file's frozen A1a sends SeeClickFix-linked rows to crowd. Both are kept for now and always named: 'frozen A1-A2 practice key'
+for this file, 'rebuild open_clean' for the other. The autopilot adds (KEY_MIX1, after the fact): on open_clean 38 of 53 places are
+city-app reports, 35 of them in Fitchburg and Worcester; the old model finds 5.2 of those 38 and 3 of the 15 official ones at 3 %.
