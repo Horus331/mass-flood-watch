@@ -1,0 +1,39 @@
+$ python -u proto/datacol/c_misc_probe.py
+
+## https://eeaonline.eea.state.ma.us/portal/dep/cso-data-portal/ 200 text/html 2900
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1" name="viewport">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+ 
+https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js 89476 [] []
+https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js 21257 [] ['http://opensource.org/licenses/MIT).']
+//maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js 48944 [] ['https://getbootstrap.com)', 'https://github.com/twbs/bootstrap/blob/master/LICENSE)', 'https://github.com/twbs/bootstrap/graphs/contributors)', 'https://popper.js.org)']
+//eeaonline.eea.state.ma.us/eea/cdn/v4/js/vendor-generated.js 337337 [] ['http://momentjs.com/guides/#/warnings/add-inverted-param/', 'http://momentjs.com/guides/#/warnings/define-locale/', 'http://momentjs.com/guides/#/warnings/dst-shifted/', 'http://momentjs.com/guides/#/warnings/js-date/', 'http://momentjs.com/guides/#/warnings/min-max/', 'http://momentjs.com/guides/#/warnings/zone/', 'http://www.w3.org/TR/SVG11/feature#Image']
+//eeaonline.eea.state.ma.us/eea/cdn/v4/js/index-generated.js 56124 [] ['http://www.w3.org/2000/svg']
+runtime.7b63b9fd40098a2e8207.js 1485 [] []
+polyfills.73d68fdf43d4c41216c1.js 33644 [] []
+main.324f8c104c6da2136b73.js 868370 [] ['http://www.w3.org/1998/MathML/', 'http://www.w3.org/1999/xhtml', 'http://www.w3.org/1999/xlink', 'http://www.w3.org/2000/svg', 'http://www.w3.org/2000/xmlns/', 'http://www.w3.org/XML/1998/namespace', 'https://eeadev.eea.state.ma.us/eea/cdn/v4/img/stateseal.png', 'https://g.co/ng/security#xss)', 'https://www.mass.gov/orgs/massachusetts-department-of-environmental-protection', 'https://www.mass.gov/privacypolicy']
+.. nction(){return s});const s=i()},Mu5v:function(t,e,n){"use strict";n.d(e,"a",function(){return s});var i=n("fXoL");let s=(()=>{class t{constructor(){}getIncidentSteps(){return[{label:"1. Incident Information",properties:this.getBasicIncidentProperties()},{label:"2. Supporting Documents",properties:this.getSupportingDocumentProperties()}]}getBasicIncidentProperties(){return[[{key:"incidentNumber",label:"Report
+.. is.buildQuery(t);return s+="pageNumber="+e+"&",s+="pageSize="+n+"&",null!=i&&(s+="&orderBy="+i.name+" "+i.direction),this.Get(`${this.apiUrl}Incident/GetIncidentsBySearchFields/?`+s).pipe(Object(h.a)(t=>t))}getAllChildIncidents(t,e,n,i){let s="";return s+="id="+t+"&",s+="pageNumber="+e+"&",s+="pageSize="+n+"&",null!=i&&(s+="&orderBy="+i.name+" "+i.direction),this.Get(`${this.apiUrl}Incident/GetChildIncidentsB
+.. bject(h.a)(t=>t))}downloadDocument(t,e){return this._http.get(`${this.apiUrl}Attachment/Download/${t}/${e}`,{responseType:"blob",observe:"response"})}exportToExcel(t,e){let n=this.buildQuery(t);return null!=e&&(n+="&orderBy="+e.name+" "+e.direction),this._http.get(`${this.apiUrl}Incident/GetIncidentsForExcel/?`+n,{responseType:"blob"})}getDocumentsByIncident(t,e,n,i){let s="";return s+="id="+t+"&",s+="pag
+.. esponse"})}exportToExcel(t,e){let n=this.buildQuery(t);return null!=e&&(n+="&orderBy="+e.name+" "+e.direction),this._http.get(`${this.apiUrl}Incident/GetIncidentsForExcel/?`+n,{responseType:"blob"})}getDocumentsByIncident(t,e,n,i){let s="";return s+="id="+t+"&",s+="pageNumber="+e+"&",s+="pageSize="+n+"&",null!=i&&(s+="&orderBy="+i.name+" "+i.direction),this.Get(`${this.apiUrl}Attachment/GetActiveAttachments?`
+.. t].get("incidentId").value])}sort(t){t.toggleDirection(),this.customSortingService.clearPreviousSorting(t,this.sortableColumns),this.incidentSearch()}exportToExcel(){this.SpinnerService.show();var t=new l;let e=[];this.route.queryParamMap.subscribe(n=>{e=n.params.queryString.split(","),e.forEach(e=>{e.length>0&&(t[e.split(":")[0]]=e.split(":")[1],this.searchCriteria+=e.split(":")[0].replace(/([a-z])([A-Z]
+.. s.customSortingService.getSortableColumn(this.sortableColumns);"permiteeName"==(null==i?void 0:i.name)&&(i.name="permitteeName"),this.incidentService.exportToExcel(t,i).subscribe(t=>{var e=new Blob([t],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});n("Iab2")(e,"Incidents.xlsx"),this.SpinnerService.hide()},t=>{this.SpinnerService.hide(),this.errorFromServer=!0,this.ShowMessage(
+
+## https://icejam.sec.usace.army.mil/ords/icejam_pub/ 404 text/html; charset=iso-8859-1 12
+Client error
+
+## https://api.gdeltproject.org/api/v2/doc/doc?query=%28flooded+OR+flooding%29+%28Worcester+OR+Leominster+OR+Fitchburg+OR+Framingham+OR+Marlborough+OR+Milford+OR+Webster%29+sourcecountry%3AUS&mode=artlist&format=json&maxrecords=20&timespan=7d 429 None 444
+Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic users should switch to our ngrams dataset: https://blog.gdeltproject.org/using-the-new-web-ngrams-dataset-to-find-relevant-coverage/. For trend analysis, please see our daily newsletter briefings: https://blog.gdeltproject.org/announcing-our-new-daily-todays-trends-on-capitol-hill-todays-media-trends-newsletter-briefings/.
+
+
+
+## https://www.fema.gov/api/open/v1/IpawsArchivedAlerts?%24top=1&%24orderby=sent+desc 200 application/json; charset=utf-8 21689
+{"metadata": {"skip":0,"select":null,"rundate":"2026-12-31T11:28:08.953Z","top":1,"filter":"","format":"json","metadata":true,"orderby":"sent DESC","entityname":"IpawsArchivedAlerts","version":"v1","url":"/api/open/v1/IpawsArchivedAlerts?%24top=1&%24orderby=sent+desc","count":0}, "IpawsArchivedAlerts": [{"originalMessage":"<alert xmlns=\"urn:oasis:names:tc:emergency:cap:1.2\"><identifier>urn:oid:2.49.0.1.840.0.fd1e068f0f695bdc4fe439253239c1af3d0d3af9.001.1.IPAWS</identifier><sender>w-nws.webmaster@noaa.gov</sender><sent>2026-12-30T02:30:00-08:00</sent><status>Actual</status><msgType>Update</msgType><source>211803 v2.3.0</source><scope>Public</scope><code>IPAWSv1.0</code><references>w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.e5bcc6298ed39b39cb37999ac4923615d7310fc3.001.1.IPAWS,2026-12-29T23:48:00-08:00</references><info><language>en-US</language><category>Met</category><event>Flash Flood Warning</event><responseType>Avoid</responseType><urgency>Immediate</urgency><severity>Severe</severity><certainty>Likely</certainty><eventCode><valueName>SAME</valueName><value>FFW</value></eventCode><eventCode><valueName>NationalWeatherService</valueName><value>FFW</value></eventCode><effective>2026-12-30T02:30:00-08:00</effective><onset>2026-12-30T02:30:00-08:00</onset><expires>2026-12-30T04:45:00-08:00</expires><senderName>NWS San Francisco CA</senderName><headline>Flash Flood Warning issued December 30 at 2:30AM PST until December 30 at 4:45AM PST by NWS San Francisco CA</headline><d
+
+## https://www.fema.gov/api/open/v1/IndividualAssistanceMultipleLossFloodProperties?%24top=1 200 application/json; charset=utf-8 831
+{"metadata": {"skip":0,"select":null,"rundate":"2026-12-31T11:28:09.305Z","top":1,"filter":"","format":"json","metadata":true,"orderby":"","entityname":"IndividualAssistanceMultipleLossFloodProperties","version":"v1","url":"/api/open/v1/IndividualAssistanceMultipleLossFloodProperties?%24top=1","count":0}, "IndividualAssistanceMultipleLossFloodProperties": [{"disasterNumber":1239,"declarationDate":"1998-08-26T00:00:00.000Z","fipsStateCode":"48","fipsCountyCode":"465","placeCode":"99465","region":6,"stateAbbreviation":"TX","county":"Val Verde County","city":"DEL RIO","damagedZipCode":"78840","highRiskPropertyType":"RL","residenceType":"H","floodInsurance":false,"destroyed":false,"foundationType":null,"waterLevel":10,"highWaterLocation":"B","floodDamage":false,"numberOfLosses":2,"latitude":0,"longitude":0,"id":224327321}]}
+exit 0

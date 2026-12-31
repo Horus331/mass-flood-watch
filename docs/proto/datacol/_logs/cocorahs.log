@@ -1,0 +1,40 @@
+$ python -u proto/datacol/c_cocorahs.py
+
+## https://data.cocorahs.org/export/exportreports.aspx?ReportType=Daily&dtf=1&Format=CSV&State=MA&ReportDateType=reportdate&StartDate=9%2F11%2F2023&EndDate=9%2F12%2F2023&TimesInGMT=False&responsefields=all 200 text/csv; charset=utf-8 138958
+ObservationDate,ObservationTime,EntryDateTime,StationNumber,StationName,Latitude,Longitude,TotalPrecipAmt,NewSnowDepth,NewSnowSWE,TotalSnowDepth,TotalSnowSWE,DateTimeStamp,PrecipBegan,PrecipEnded,PrecipMinLasted,HeavyPrecipBegan,HeavyPrecipEnded,HeavyPrecipMinLasted,PrecipDurationAccuracy,HasAdditionalData,Flooding,Notes
+
+2023-09-12, 04:30 AM, 2023-09-12 03:51 AM, MA-ES-20, Haverhill 0.7 N, 42.794490814209, -71.0860595703125, 0.90, NA, NA, NA, NA, 2023-09-12 07:51 AM, 1/1/0001 12:00 AM, 1/1/0001 12:00 AM, , 1/1/0001 12:00 AM, 1/1/0001 12:00 AM, , , False, , 
+2023-09-12, 04:30 AM, 2023-09-12 05:15 AM, MA-BR-61, Mansfield 2.4 ENE, 42.03591, -71.17473, 1.29, 0.0, 0.00, 0.0, 0.00, 2023-09-12 09:14 AM, 1/1/0001 12:00 AM, 1/1/0001 12:00 AM, , 1/1/0001 12:00 AM, 1/1/0001 12:00 AM, , , True, Minor, Steady rain  downpours at times  from early afternoon through 8:30PM. as of 6:00PM  .72" additional .56” as of 8:30PM additional .01" as of 4:30AM
+2023-09-12, 04:55 AM, 2023-09-12 05:00 AM, MA-ES-48, Andover 0.6 E, 42.6565953, -71.130485, 0.49, 0.0, NA, 0.0, NA, 2023-09-12 09:00 AM, 1/1/0001 12:00 AM, 1/1/0001 12:00 AM, , 1/1/0001 12:00 AM, 1/1/0001 12:00 AM, , , False, No, Light mist falling at observation time.
+2023-09-12, 05:00 AM, 2023-09-12 05:17 AM, MA-BA-46, East Falmouth 0.2 ESE, 41.57692, -70.55556, 0.05, NA, NA, NA, NA, 2023-09-12 09:16 AM, 1/1/0001 12:00 AM, 1/1/0001 12:00 AM, , 1/1/0001 12:00 AM, 1/1/0001 12:00 AM, , , False, , 
+2023-09-12, 05:00 AM, 2023-09-12 05:20 AM, 
+
+## https://data.cocorahs.org/export/exportreports.aspx?ReportType=SigWx&dtf=1&Format=CSV&State=MA&ReportDateType=reportdate&StartDate=9%2F11%2F2023&EndDate=9%2F12%2F2023&TimesInGMT=False&responsefields=all 200 text/csv; charset=utf-8 624
+ObservationDate,ObservationTime,EntryDateTime,StationNumber,StationName,Latitude,Longitude,TotalPrecipAmt,NewSnowDepth,TotalSnowDepth,DateTimeStamp,Flooding,PrecipDurationAmt,PrecipDurationMin
+2023-09-11, 05:18 PM, 2023-09-11 05:20 PM, MA-BR-23, Attleboro 0.9 ENE, 41.935833, -71.280556, 3.58, 0.0, 0.0, 2023-09-11 09:20 PM,,3.58,0
+2023-09-11, 10:00 PM, 2023-09-11 10:06 PM, MA-WR-55, Harvard 2.1 S, 42.468917, -71.5836097, NA, NA, NA, 2023-09-12 02:05 AM,Minor,0.77,0
+2023-09-11, 09:15 PM, 2023-09-11 09:17 PM, MA-PL-22, East Bridgewater 0.3 WSW, 42.03202, -70.954795, 3.20, 0.0, 0.0, 2023-09-12 01:17 AM,Minor,2.80,30
+
+
+## https://data.cocorahs.org/export/exportreports.aspx?ReportType=SignificantWeather&dtf=1&Format=CSV&State=MA&ReportDateType=reportdate&StartDate=9%2F11%2F2023&EndDate=9%2F12%2F2023&TimesInGMT=False&responsefields=all 200 text/csv; charset=utf-8 138958
+ObservationDate,ObservationTime,EntryDateTime,StationNumber,StationName,Latitude,Longitude,TotalPrecipAmt,NewSnowDepth,NewSnowSWE,TotalSnowDepth,TotalSnowSWE,DateTimeStamp,PrecipBegan,PrecipEnded,PrecipMinLasted,HeavyPrecipBegan,HeavyPrecipEnded,HeavyPrecipMinLasted,PrecipDurationAccuracy,HasAdditionalData,Flooding,Notes
+
+2023-09-12, 04:30 AM, 2023-09-12 03:51 AM, MA-ES-20, Haverhill 0.7 N, 42.794490814209, -71.0860595703125, 0.90, NA, NA, NA, NA, 2023-09-12 07:51 AM, 1/1/0001 12:00 AM, 1/1/0001 12:00 AM, , 1/1/0001 12:00 AM, 1/1/0001 12:00 AM, , , False, , 
+2023-09-12, 04:30 AM, 2023-09-12 05:15 AM, MA-BR-61, Mansfield 2.4 ENE, 42.03591, -71.17473, 1.29, 0.0, 0.00, 0.0, 0.00, 2023-09-12 09:14 AM, 1/1/0001 12:00 AM, 1/1/0001 12:00 AM, , 1/1/0001 12:00 AM, 1/1/0001 12:00 AM, , , True, Minor, Steady rain  downpours at times  from early afternoon through 8:30PM. as of 6:00PM  .72" additional .56” as of 8:30PM additional .01" as of 4:30AM
+2023-09-12, 04:55 AM, 2023-09-12 05:00 AM, MA-ES-48, Andover 0.6 E, 42.6565953, -71.130485, 0.49, 0.0, NA, 0.0, NA, 2023-09-12 09:00 AM, 1/1/0001 12:00 AM, 1/1/0001 12:00 AM, , 1/1/0001 12:00 AM, 1/1/0001 12:00 AM, , , False, No, Light mist falling at observation time.
+2023-09-12, 05:00 AM, 2023-09-12 05:17 AM, MA-BA-46, East Falmouth 0.2 ESE, 41.57692, -70.55556, 0.05, NA, NA, NA, NA, 2023-09-12 09:16 AM, 1/1/0001 12:00 AM, 1/1/0001 12:00 AM, , 1/1/0001 12:00 AM, 1/1/0001 12:00 AM, , , False, , 
+2023-09-12, 05:00 AM, 2023-09-12 05:20 AM, 
+
+## https://data.cocorahs.org/export/exportreports.aspx?ReportType=IntensePrecip&dtf=1&Format=CSV&State=MA&ReportDateType=reportdate&StartDate=9%2F11%2F2023&EndDate=9%2F12%2F2023&TimesInGMT=False&responsefields=all 200 text/csv; charset=utf-8 138958
+ObservationDate,ObservationTime,EntryDateTime,StationNumber,StationName,Latitude,Longitude,TotalPrecipAmt,NewSnowDepth,NewSnowSWE,TotalSnowDepth,TotalSnowSWE,DateTimeStamp,PrecipBegan,PrecipEnded,PrecipMinLasted,HeavyPrecipBegan,HeavyPrecipEnded,HeavyPrecipMinLasted,PrecipDurationAccuracy,HasAdditionalData,Flooding,Notes
+
+2023-09-12, 04:30 AM, 2023-09-12 03:51 AM, MA-ES-20, Haverhill 0.7 N, 42.794490814209, -71.0860595703125, 0.90, NA, NA, NA, NA, 2023-09-12 07:51 AM, 1/1/0001 12:00 AM, 1/1/0001 12:00 AM, , 1/1/0001 12:00 AM, 1/1/0001 12:00 AM, , , False, , 
+2023-09-12, 04:30 AM, 2023-09-12 05:15 AM, MA-BR-61, Mansfield 2.4 ENE, 42.03591, -71.17473, 1.29, 0.0, 0.00, 0.0, 0.00, 2023-09-12 09:14 AM, 1/1/0001 12:00 AM, 1/1/0001 12:00 AM, , 1/1/0001 12:00 AM, 1/1/0001 12:00 AM, , , True, Minor, Steady rain  downpours at times  from early afternoon through 8:30PM. as of 6:00PM  .72" additional .56” as of 8:30PM additional .01" as of 4:30AM
+2023-09-12, 04:55 AM, 2023-09-12 05:00 AM, MA-ES-48, Andover 0.6 E, 42.6565953, -71.130485, 0.49, 0.0, NA, 0.0, NA, 2023-09-12 09:00 AM, 1/1/0001 12:00 AM, 1/1/0001 12:00 AM, , 1/1/0001 12:00 AM, 1/1/0001 12:00 AM, , , False, No, Light mist falling at observation time.
+2023-09-12, 05:00 AM, 2023-09-12 05:17 AM, MA-BA-46, East Falmouth 0.2 ESE, 41.57692, -70.55556, 0.05, NA, NA, NA, NA, 2023-09-12 09:16 AM, 1/1/0001 12:00 AM, 1/1/0001 12:00 AM, , 1/1/0001 12:00 AM, 1/1/0001 12:00 AM, , , False, , 
+2023-09-12, 05:00 AM, 2023-09-12 05:20 AM, 
+
+## https://data.cocorahs.org/export/exportreports.aspx?ReportType=Hail&dtf=1&Format=CSV&State=MA&ReportDateType=reportdate&StartDate=9%2F11%2F2023&EndDate=9%2F12%2F2023&TimesInGMT=False&responsefields=all 200 text/csv; charset=utf-8 344
+ObservationDate,ObservationTime,EntryDateTime,StationNumber,StationName,Latitude,Longitude,SmallestSize,AverageSize,LargestSize,DurationMinutes,DurationAccuracy,Timing,StoneConsistency,MoreRainThanHail,HailStarted,LargestHailStarted,MoreRainThanHail,Damage,AngleOfImpact,NumberOfStonesOnPad,DistanceBtwnStonesOnPad,DepthOnGround,DateTimeStamp
+
+exit 0
