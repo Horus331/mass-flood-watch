@@ -368,6 +368,9 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
 
 - **RIVERROAD note (31 Dec 22Z, autopilot):** Shore Drive, Wayland: our only piece of that name is 58 m with lowest ground 39.48 m, above the highest Saxonville level (37.26 m NAVD88); don't match that NWS row to it by name.
 
+- **WATCH_STALE1 (31 Dec 23Z, autopilot; needs Mo's yes, public text):** the Acton Flood Watch (sent 03:30Z, message ran out 18:00Z, not renewed) is still shown during the 6 h hold beside the Acton Flood Warning that very likely replaced it (inferred; NWS not reachable from here). Proposal: an open-ended watch past its run-out, not renewed, is dropped once a warning for the same towns is in force; otherwise kept and marked 'not renewed'. It drops by itself at 00Z under today's rule.
+- **STEADY_RES1 note (autopilot, sent to the rebuild):** if an old-model run ever uses start water or inflow by area, land behind Wachusett must not count: the Nashua at Clinton carried 3.0 m3/s before the 28 Dec storm against about 20 by area.
+
 ## Watch every run
 - **Nowcast method:** flag any `pysteps_error` in docs/site/data nowcast.json (failing since 14 Dec; fix after the storm is scored).
 - **Archive health:** read docs/proto/live/archive_health.json. Flag it in the hand-off when `yesterday_complete` is false, when

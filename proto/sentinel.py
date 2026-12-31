@@ -73,7 +73,7 @@ def warnings_ahead(alerts, now):
         if a.get('event') not in WARN or vtec_action(a.get('vtec')) in ('CAN', 'EXP'): continue
         s0, e0, se = pt(a.get('start')), pt(a.get('end')), pt(a.get('sent'))
         if not s0 or s0 <= now + dt.timedelta(minutes=5) or (e0 and e0 < now) or (se and se > now + dt.timedelta(minutes=5)): continue
-        k = (a.get('event'), a.get('start'))
+        k = vtec_key(a) or (a.get('event'), a.get('start'))       # WARN_END1: an update that moves the onset (EXT) is the same warning
         if k not in out: out[k] = dict(a, towns=list(a.get('towns') or []))
         else:
             b = out[k]; tw = b['towns'] + [t for t in (a.get('towns') or []) if t not in b['towns']]
@@ -276,6 +276,10 @@ def selftest():
     assert warnings_ahead([dict(RW, vtec='/O.CAN.KBOX.FL.W.0031.261227T0000Z-261227T0600Z/')], t1) == []        # cancelled
     assert warnings_ahead([dict(RW, end='2026-12-25T10:00Z')], t1) == []                                     # over
     assert warnings_ahead([dict(RW, event='Flood Watch')], t1) == []                                         # watches stay in in_force
+    # WARN_END1 (31 Dec): an EXT update that moves the onset of the same VTEC warning is one warning ahead, newest sent, all towns
+    U1 = dict(RW, vtec='/O.NEW.KBOX.FL.W.0049.270101T1200Z-000000T0000Z/', sent='2026-12-24T14:47Z', towns=['Acton'])
+    U2 = dict(U1, vtec='/O.EXT.KBOX.FL.W.0049.270101T0000Z-000000T0000Z/', sent='2026-12-24T16:11Z', start=RW['start'], towns=['Acton', 'Concord'])
+    Ah2 = warnings_ahead([U1, U2], t1); assert len(Ah2) == 1 and Ah2[0]['sent'] == U2['sent'] and Ah2[0]['towns'] == ['Acton', 'Concord'], Ah2
     # WARN_END1 (31 Dec 2026): an open-ended warning stays until its message expires + 6 h; a CAN drops it at once; one VTEC warning = one alert
     OE = dict(event='Flood Warning', sent='2026-12-31T03:25Z', start='2026-12-31T03:25Z', end='2026-12-31T18:00Z', expires='2026-12-31T18:00Z', open_ended=True,
               towns=['Framingham'], vtec='/O.EXT.KBOX.FL.W.0044.000000T0000Z-000000T0000Z/')

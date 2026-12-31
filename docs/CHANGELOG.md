@@ -4,6 +4,8 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 
 ## 2026-12-31
 
+- Live river warnings: a warning whose update moved its start time (the Acton warning, renewed 16:11Z) was listed twice among the warnings ahead; updates of one warning now count as one, the newest (part of the 'until further notice' fix). Replay on today's alerts: same towns, no warning lost.
+
 - Keeper: the flood sources logger (flood_sources_log.yml) is restarted when no run has started for 32 min, as GitHub's own schedule for it started none in its first hours. Logging only.
 
 - Live map: a data credit line in the map corner names MassDOT as the provider of its road and road-event data (as MassDOT's developer licence asks), NOAA, NWS and USGS, and Open-Meteo for the week rain table (CC BY 4.0), with a link to all sources; the sources page says the same. Display only.
