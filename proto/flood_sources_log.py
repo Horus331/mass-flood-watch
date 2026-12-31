@@ -65,9 +65,16 @@ def town_at(T, lon, lat):
     return None
 
 
-SEEN_W = re.compile(r'(?i)\b(report(ed|s|ing)\b(?! observed)|(is|are|was|were|has been|have been) (closed|impassable|flooded|washed out|under ?water|stranded)|occurr(ed|ing)|observed|rescue[sd]?|water rescues)\b')
+SEEN_W = re.compile(r'(?i)\b(report(ed|s|ing)?\b(?! observed)|(is|are|was|were|has been|have been|being) (closed|impassable|flooded|washed out|under ?water|stranded|stuck)|street flooding (was|is|were) |overflowed its banks|rescue[sd]?|water rescues)\b')
 WET = re.compile(r'(?i)flood|under ?water|impassable|washed out|washout|high water|submerged|stranded')
-BOILER = re.compile(r'(?i)turn around|do not drive|never |please report|if you|most flood deaths|should |expected to begin|caution')
+# sentences that name a town and water but report nothing: warnings lifted, river stage talk, standing advice, what a river WOULD do at some height
+BOILER = re.compile(r'(?i)turn around|do not drive|never |please report|if you|most flood deaths|should |expected to begin|caution|cancell?ed|expire|affecting |alternate routes|flood ?waters inundate|will (be|become|remain|cause|result|begin)|gau?ge|flood stage|bankfull|at (stages?|\d+(\.\d+)?) (feet|ft|near)|receded|no longer|flooding has ended|(warning|advisory|statement) (for|has|remains)|for the [a-z ]+ river')
+AWAY = re.compile(r'(?i)connecticut|\bct\b|hartford|new britain|rhode island|\bri\b|pawcatuck|new hampshire|\bnh\b|vermont')      # Berlin, Franklin, Hopkinton, Hudson and others exist there too
+def reported(s, T):
+    """The District 3 towns that this sentence says HAVE flooding (not may, not will, not a county)."""
+    if not (30 < len(s) < 900 and WET.search(s) and SEEN_W.search(s)) or BOILER.search(s) or (AWAY.search(s) and not re.search(r'\bMA\b|Massachusetts', s, re.I)): return []
+    q = s.title() if s.isupper() else s
+    return [n for n in T if re.search(r'(?<!North )(?<!West )(?<!East )(?<!South )(?<!New )\b' + n.title() + r'\b(?! (Street|St|Road|Rd|Ave|Avenue|Dam|River|Brook)\b)(?![^.]{0,60}\bCount(y|ies)\b)', q) or (n.count(' ') and n.title() in q)]
 def nws_rows(text, T):
     out = []
     for b in re.split(r'\x01|\n(?=\d{3}\s*\n[A-Z]{4}\d\d K)', text):
@@ -78,8 +85,7 @@ def nws_rows(text, T):
             if (t - dt.timedelta(d)).day == int(h[2]): t -= dt.timedelta(d); break
         body = re.sub(r'\s+', ' ', b)
         for s in re.split(r'(?<=[a-z\)A-Z]\.)\s+|\.\.\.\s*(?=[A-Z])|\* ', body):
-            if not (30 < len(s) < 900 and WET.search(s) and SEEN_W.search(s)) or BOILER.search(s): continue
-            tn = [n for n in T if re.search(r'(?<!North )(?<!West )(?<!East )(?<!South )\b' + n.title() + r'\b(?! (County|Street|St|Road|Rd|Ave|Avenue)\b)', s) or (n.count(' ') and n.title() in s)]
+            tn = reported(s, T)
             for n in tn: out.append(dict(t=Z(t), town=n, road=' / '.join(dict.fromkeys(ROAD.findall(s)))[:120], text=scrub(s)[:500], evidence='reported to NWS', place='town' if not ROAD.search(s) else 'road name', url='https://mesonet.agron.iastate.edu/wx/afos/', product=h[1]))
     return out
 
@@ -183,6 +189,8 @@ def selftest():
     T = towns(); assert town_at(T, -71.80, 42.27) == 'WORCESTER' and town_at(T, -71.06, 42.36) is None
     x = '\x01\n123 \nWGUS51 KBOX %s2322\nFFWBOX\n* At 722 PM EDT, emergency management reported heavy rain in Leominster, with Main Street flooded and impassable. Please report observed flooding to police. Worcester County was reported flooded in spots.\n' % NOW.strftime('%d')
     r = nws_rows(x, T); assert [a['town'] for a in r] == ['LEOMINSTER'] and r[0]['road'] == 'Main Street', r
+    for no in ('Floodwaters inundate a portion of Route 119 in Pepperell, and roads are flooded.', 'The Flood Warning for the Assabet River At Maynard has been cancelled, flooding was reported.', 'Flooding was reported in Franklin and Hampshire Counties this afternoon by spotters.', 'SIGNIFICANT URBAN FLOODING HAS BEEN REPORTED IN BERLIN AND WEST HARTFORD WHERE CARS WERE STRANDED.'): assert not reported(no, T), no
+    for yes, n in (('A trained spotter reported that the portion of Route 9 was flooded up to one foot in Natick.', 'NATICK'), ('Reports of several roads in Worcester are closed due to flooding.', 'WORCESTER')): assert reported(yes, T) == [n], yes
     h = {'01098530': [(NOW - dt.timedelta(hours=3), 9.9), (NOW - dt.timedelta(hours=2), 10.4), (NOW, 9.8)]}; r = river_rows(h); assert {a['road'] for a in r} == {'Shore Drive', 'Pelham Island Road'} and r[0]['t'] == Z(NOW - dt.timedelta(hours=2)), r
     hd = 'ObservationDate,ObservationTime,StationNumber,StationName,Latitude,Longitude,TotalPrecipAmt,A,B,C,Flooding,Notes\n\n'
     r, w = coco_rows(hd + '2026-12-28, 07:00 AM, MA-WR-1, X, 42.27, -71.80, 2.10, , , , Minor, 95 Park Avenue flooded, call 508-555-1212\n2026-12-28, 07:00 AM, MA-WR-2, X, 42.27, -71.80, 0.20, , , , No, \n2026-12-28, 07:00 AM, MA-WR-3, X, 42.27, -71.80, 2.0, , , , No flooding occurred, \n', T, 'Daily')

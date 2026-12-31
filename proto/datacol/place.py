@@ -2,7 +2,7 @@
 Offline. Reads docs/proto/datacol/*, docs/proto/events/*; writes docs/proto/datacol/placed/. Opens no model output and changes no label file."""
 import json, os, re, csv, gzip, sys, collections, datetime as dt, numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(ROOT); sys.path.insert(0, 'proto'); sys.path.insert(0, 'proto/datacol')
-from flood_sources_log import towns, ROAD, scrub
+from flood_sources_log import towns, ROAD, scrub, reported
 from scrub import ST
 from shapely.geometry import Point, Polygon, LineString
 from shapely.strtree import STRtree
@@ -81,19 +81,16 @@ for r in csv.DictReader(gzip.open(N2, 'rt')) if os.path.exists(N2) else []:
     if tn and 'Ayamama' not in r['english_location_name'] and r['location_type'] != 'ADMIN_AREA2':
         add('news archive, second edition', d8(r['flood_start_date']), tn, '', float(r['lon']), float(r['lat']), 'town or larger' if r['location_type'] == 'LOCALITY' else 'named place', 'news story, read by a machine', f"{r['english_location_name']}; {r['flood_start_date']} to {r['flood_end_date']}", 'https://doi.org/10.5281/zenodo.24553440')
 # 2 weather service statements
-MON = {m: i + 1 for i, m in enumerate('JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split())}; BAD = re.compile(r'(?i)please report|turn around|do not drive|expected to begin|should |if you|or the roadway may|never |will (cause|result|likely)|may (occur|become|result)|possible|forecast|is expected|are expected|likely|potential'); SEEN = set()
+MON = {m: i + 1 for i, m in enumerate('JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split())}; SEEN = set()
 for f in sorted(os.listdir(f'{D}/nwstext')):
     if not f.startswith('sent_'): continue
     for r in csv.DictReader(gzip.open(f'{D}/nwstext/{f}', 'rt')):
         s = r['sentence']; m = re.search(r'(\w{3}) (\d+) (\d{4})$', r['issued_local'])
-        if not m or BAD.search(s) or not re.search(r'(?i)report|closed|impassable|stranded|has been|have been|washed out|rescue|were flooded|was flooded|occurring', s): continue
+        if not m: continue
         try: d = dt.date(int(m[3]), MON[m[1].upper()], int(m[2]))
         except (KeyError, ValueError): continue
         q = s.title() if s.isupper() else s
-        for tn in T:
-            N = tn.title()
-            if not re.search(r'(?<!North )(?<!West )(?<!East )(?<!South )(?<!New )\b' + N + r'\b(?! (County|Street|St|Road|Rd|Ave|Avenue|Dam|River)\b)', q): continue
-            if re.search(N + r',? (Ct|Connecticut|Ri|Rhode|Nh|New Hampshire)\b', q): continue
+        for tn in reported(s, T):
             hit = [(x, named_road(tn, x)) for x in dict.fromkeys(ROAD.findall(q))]; hit = [(x, y) for x, y in hit if y]
             for x, y in hit or [('', None)]:
                 k = (d, tn, x)
