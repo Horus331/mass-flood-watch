@@ -1,17 +1,18 @@
 $ python -u proto/datacol/c_sewage.py
-['assets/config/appconfig.json']
-https://eeaonline.eea.state.ma.us/portal/dep/cso-data-portal/assets/config/appconfig.json 200 {
-    "AppConfig": {
-        "production": true,
-        "Name": "Local",
-        "Version": "1.0.0.0",
-        "LocalStorageLogEnabled": false,
-	"digital_accessibility_url": "https://www.mass.gov/info-details/commonwealth-of-massachusetts-executive-department-digital-accessibility-statement",
-        "API_ENDPOINT": "https://eeaonline.eea.state.ma.us/dep/CSOAPI/api/",
-        "portal_url": "https://eeaonline.eea.state.ma.us/portal"
-    }
-}
-api https://eeaonline.eea.state.ma.us/dep/CSOAPI/api/
-om&&(e+="VolumeOfDischargeFrom="+t.volumeOfDischargeFrom+"&"),null!=t.volumeOfDischargeTo&&(e+="VolumeOfDischargeTo="+t.volumeOfDischargeTo+"&"),null!=t.rainfallDataFrom&&(e+="RainfallDataFrom="+t.rainfallDataFrom+"&"),null!=t.rainfallDataTo&&(e+="RainfallDataTo="+t.rainfallDataTo+"&"),e}getHeaders(){return(new u.c).append("Content-Type","multipart/form-data")}}return t.\u0275fac=function(e){return new(e||t)(c.Wb(u.a))},t.\u0275prov=c.Ib({token:t,factory:t.\u0275fac,providedIn:"root"}),t})();var g=n("JqCM"),m=n("nTAb"),b=n("jXmW");let _=(()=>{class t{constructor(){}getSortableColumn(t){return t.find(t=>null!=t.direction)}clearPreviousSorting(t,e){e.filter(e=>e!=t).forEach(t=>t.direction=null)}}return t.\u0275fac=function(e){return new(e||t)},t.\u0275prov=c.Ib({token:t,factory:t.\u0275fac,providedIn:"root"}),t})();var y=n("K3ix");const v=function(t,e){return{"pull-left":t,"float-left":e}},w=function(t,e){return{"pull-right":t,"float-right":e}},C=function(t,e){return{disabled:t,currentPage:e}};function O(t,e){if(1&t){const t=c.Tb();c.Sb(0,"li",11),c.Sb(1,"a",12),c.Zb("click",function(e){return c.vc(t),c.dc().selectPage(1,e)}),c.Ob(2,13),c.Rb(),c.Rb()}if(2&t){const t=c.dc(),e=c.sc(13);c.Eb("disabled",t.noPrevious()||t.disabled),c.Ab(2),c.jc("ngTemplateOutlet",t.customFirstTemplate||e)("ngTemplateOutletContext",c.nc(4,C,t.noPrevious()||t.disabled,t.page))}}function x(t,e){if(1&t){const t=c.Tb();c.Sb(0,"li",14),c.Sb(1,"a",12),c.Zb("click",function(e){c.vc(t);const n=c.dc();return n.selectPage(n.page-1,e)}),c.Ob(2,13),c.Rb(),c.Rb()}if(2&t){const t=c.dc(),e=c.sc(11);c.Eb("disabled",t.noPrevious()||t.disabled),c.Ab(2),c.jc("ngTemplateOutlet",t.customPreviousTemplate||e)("ngTemplateOutletContext",c.nc(4,C,t.noPrevious()||t.disabled,t.page))}}const M=function(t,e,n){return{disabled:t,$implicit:e,currentPage:n}};function k(t,e){if(1&t){const t=c.Tb();c.Sb(0,"li",15),c.Sb(1,"a",1
-https://eeaonline.eea.state.ma.us/dep/CSOAPI/api/Incident/GetIncidentsBySearchFields/?Municipality=FITCHBURG&pageNumber=1&pageSize=3 500 {"StatusCode":500,"Message":"Internal Server Error."}
+
+## https://eeaonline.eea.state.ma.us/dep/CSOAPI/api/Metadata/GetMetadataForIncident 500 application/json 53 {"StatusCode":500,"Message":"Internal Server Error."}
+
+## https://eeaonline.eea.state.ma.us/dep/CSOAPI/api/Incident/GetIncidentsBySearchFields/?IncidentFromDate=01/01/2026&IncidentToDate=12/31/2026&pageNumber=1&pageSize=10&&orderBy=incidentDate%20desc 500 application/json 53 {"StatusCode":500,"Message":"Internal Server Error."}
+
+## https://eeaonline.eea.state.ma.us/dep/CSOAPI/api/Incident/GetIncidentsBySearchFields/?IncidentFromDate=2026-12-01&IncidentToDate=2026-12-31&pageNumber=1&pageSize=10& 500 application/json 53 {"StatusCode":500,"Message":"Internal Server Error."}
+
+## https://eeaonline.eea.state.ma.us/dep/CSOAPI/api/Incident/GetIncidentsBySearchFields/?Municipality=Fitchburg&pageNumber=1&pageSize=10& 500 application/json 53 {"StatusCode":500,"Message":"Internal Server Error."}
+
+## https://eeaonline.eea.state.ma.us/dep/CSOAPI/api/Incident/GetIncidentsBySearchFields/?pageNumber=1&pageSize=10& 500 application/json 53 {"StatusCode":500,"Message":"Internal Server Error."}
+
+## https://eeaonline.eea.state.ma.us/dep/CSOAPI/api/Incident/GetIncidentsBySearchFields/?EventType=1&pageNumber=1&pageSize=10& 500 application/json 53 {"StatusCode":500,"Message":"Internal Server Error."}
+
+## https://eeaonline.eea.state.ma.us/dep/CSOAPI/api/Incident/GetIncidentsForExcel/?Municipality=FITCHBURG& 500 application/json 53 {"StatusCode":500,"Message":"Internal Server Error."}
+
+## https://eeaonline.eea.state.ma.us/dep/CSOAPI/api/Incident/GetIncidentsForExcel/?IncidentFromDate=01/01/2022&IncidentToDate=12/31/2026& 500 application/json 53 {"StatusCode":500,"Message":"Internal Server Error."}
 exit 0
