@@ -1,6 +1,6 @@
 # When the page may call a road closed
 
-Written 31 Dec 2026, 10:55Z, before the run of ordinary rain exists and before any count with these rules.
+Written 31 Dec 2026, 10:41Z, before the run of ordinary rain exists and before any count with these rules.
 
 Why: on 31 Dec Mo looked at the new map and said that the places it marks as closed make no sense. He is right. December 28 brought 67 mm in a day, a rain that comes about once a year. No such day closes 804 roads. Quinsigamond Avenue, Lamartine Street and Shrewsbury Street in Worcester are closed on the page before the storm has begun.
 
