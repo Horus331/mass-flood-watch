@@ -192,3 +192,16 @@ e. Live only after a, b and d pass, with a CHANGELOG entry. Also check crossings
   no named-stream crossing removed; the Clinton and Framingham no-rain boxes keep 0 new closures; the near-line share is compared with
   the ring by class (the expected count above), not with a flat 9 %; the practice set keeps 11 of 40 or better, red-line 1 of 40 or
   better, 122 or fewer roads flagged. No 3 % gain is claimed from it; the 26.8 % held-out number is untouched.
+
+## Step f result and Amendment 3 (31 Dec 16:05Z)
+- aqueduct1_xing20b: 127 District 3 crossings lie within 20 m of a dropped cell; 103 are the lead (over 60 m from any channel kept in v3):
+  78 with no stream name, 25 named as aqueducts, no named brook. All 103 are from the USGS crossings list (no NAACC survey, no drainage
+  area). Read as roads passing over the buried aqueduct, not stream crossings (inferred).
+- The autopilot's 16:00Z read (aq1_d_v1, 15 storms, post hoc): near roads with a lead crossing 23 of 130 road-storms in the top 3 % (9.0
+  expected from the ring by class); near roads without one 18 of 136 (13.3 expected); roads whose only crossing is a lead one 12 of 99,
+  against 1.3 % for ring roads with no crossing. Nine distinct roads, nearly all from ev20150531 and ev20180302; depths 1-12 cm, P at most
+  0.04: ranking places, not closures. About 14 of 1,850 top 3 % places; no 3 % gain expected.
+- Opt-in LF_XING_SKIP=<json> (sim/colab/w9_lisflood.py): no notch at the listed crossings. List: docs/proto/calib/aqueduct1_lead_xings.json
+  (103 ids, fixed now). Not live. It rides with the next practice batch as its own arm (no separate batch), apart from any other change.
+- Extra mark, fixed before any run: roads whose only crossing is a lead one at 4 or fewer of 99 road-storms in the top 3 %. The Amendment 2
+  marks stand; the failed 9 % mark stays failed.

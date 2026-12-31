@@ -361,6 +361,8 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
 - **AQUEDUCT1 near-line share (31 Dec 13Z):** the d mark fails (15.4 % in the top 3 % against 9 %; 42 % at base, ring 5 %). Next check: count crossings in crossings_all.json that sit on a dropped aqueduct line (their notches are still cut with v3).
 - **STORM_CLOCK1 (autopilot, 31 Dec 13Z; rebuild task):** a max(hour, 24 h) trigger did not hold on independent answers; do not build it into the live forecast. Atlas 14 2-year 24 h / 1 h ratio over District 3: 2.84 (29.1 and 82.5 mm), from data/atlas14/na14_d3_pds.npz.
 
+- **AQUEDUCT1 step f arm (31 Dec 16Z):** carry LF_XING_SKIP=docs/proto/calib/aqueduct1_lead_xings.json (103 crossings over the buried aqueduct) as its own arm in the next practice batch; marks in PREREG_AQUEDUCT1 Amendment 3.
+
 ## Watch every run
 - **Nowcast method:** flag any `pysteps_error` in docs/site/data nowcast.json (failing since 14 Dec; fix after the storm is scored).
 - **Archive health:** read docs/proto/live/archive_health.json. Flag it in the hand-off when `yesterday_complete` is false, when

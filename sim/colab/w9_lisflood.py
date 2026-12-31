@@ -1461,6 +1461,9 @@ def build_inputs(BOX, RES, S, TOK):
             from pyproj import Transformer
             tf = Transformer.from_crs(4326, 26986, always_xy=True)
             rows_x = [dict(zip(C, r_)) for r_ in XJ['rows'] if r_[il] is not None]
+            if os.environ.get('LF_XING_SKIP'):     # opt-in (AQUEDUCT1 Amendment 3): no notch at the listed crossings (road over a buried aqueduct)
+                _sk = set(json.load(open(os.environ['LF_XING_SKIP']))['ids']); _n0 = len(rows_x); rows_x = [r_ for r_ in rows_x if r_['id'] not in _sk]
+                log(f"LF_XING_SKIP: {_n0 - len(rows_x)} crossings left without a notch ({os.environ['LF_XING_SKIP']})")
             xx, yy = tf.transform([r_['lon'] for r_ in rows_x], [r_['lat'] for r_ in rows_x])
             kw = int(math.ceil(float(os.environ.get('LF_BREACH_M', '40')) / RES))
             NFIX = os.environ.get('LF_NOTCH_FIX', '0') == '1'     # opt-in: notches read the un-notched DEM and are joined to their outlet (open_crossings)
