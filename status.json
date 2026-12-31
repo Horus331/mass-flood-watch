@@ -84917,9 +84917,9 @@
    "slurm": {
     "state": "RUNNING",
     "tasks": 15,
-    "done": 8,
+    "done": 13,
     "failed": 0,
-    "elapsed": "00:33:32"
+    "elapsed": "00:50:31"
    }
   },
   "aq1_d2_wait": {
@@ -84942,7 +84942,7 @@
     "tasks": 1,
     "done": 0,
     "failed": 0,
-    "elapsed": "03:31:20"
+    "elapsed": "04:01:48"
    }
   },
   "aq1_d2_segpd": {
@@ -85060,7 +85060,7 @@
    "finished": "2026-12-31T10:10:35Z"
   },
   "fcd3_forecast_d3_2026123106_post": {
-   "status": "running",
+   "status": "completed",
    "slurm_id": "2886705",
    "kind": "forecast_d3",
    "env": {
@@ -85084,12 +85084,13 @@
    "at": "2026-12-31T08:09:41Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "COMPLETED",
     "tasks": 7,
-    "done": 4,
+    "done": 7,
     "failed": 0,
-    "elapsed": "00:25:38"
-   }
+    "elapsed": "00:32:49"
+   },
+   "finished": "2026-12-31T11:11:14Z"
   },
   "aqueduct1_c2_solve": {
    "status": "completed",
@@ -85207,8 +85208,34 @@
     "elapsed": "00:00:17"
    },
    "finished": "2026-12-31T10:40:46Z"
+  },
+  "bridge_start1_step0b": {
+   "status": "submitted",
+   "slurm_id": "2887370",
+   "kind": "site_readout",
+   "env": {
+    "SCRIPT": "bridge_start1",
+    "NAMES": "bridge_start1_step0b"
+   },
+   "sbatch": {},
+   "after": [],
+   "at": "2026-12-31T11:11:14Z",
+   "error": null
+  },
+  "river_base1_step0d": {
+   "status": "submitted",
+   "slurm_id": "2887371",
+   "kind": "site_readout",
+   "env": {
+    "SCRIPT": "river_base1",
+    "NAMES": "river_base1_step0d"
+   },
+   "sbatch": {},
+   "after": [],
+   "at": "2026-12-31T11:11:14Z",
+   "error": null
   }
  },
- "updated": "2026-12-31T10:40:46Z",
+ "updated": "2026-12-31T11:11:14Z",
  "paused": false
 }
