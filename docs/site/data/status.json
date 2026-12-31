@@ -1,60 +1,41 @@
 {
- "made": "2026-12-31T10:02Z",
+ "made": "2026-12-31T10:16Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-31T10:02Z",
+ "last_condition": "2026-12-31T10:16Z",
  "reasons": [
-  "Flood Warning until 2026-12-31T18:00Z (Franklin, Holliston, Medfield, Medway, ...)",
-  "Flood Warning until 2026-12-31T18:00Z (Franklin, Holliston, Medfield, Medway, ...)",
+  "Flood Warning until further notice (Franklin, Holliston, Medfield, Medway, ...)",
+  "Flood Warning until further notice (Framingham, Natick, Sudbury, Wayland)",
   "Flood Warning until 2027-01-01T12:00Z (Acton, Berlin, Bolton, Hudson, ...)",
-  "Flood Warning until 2027-01-01T14:00Z (Ayer, Dunstable, Groton, Harvard, ...)",
-  "Flood Warning until 2027-01-01T14:00Z (Ayer, Dunstable, Groton, Harvard, ...)",
-  "Flood Warning until 2027-01-01T01:30Z (Ayer, Dunstable, Groton, Harvard, ...)",
-  "Flood Watch from 2027-01-01T12:00Z until 2026-12-31T18:00Z (Acton)"
+  "Flood Warning until 2027-01-01T16:30Z (Ayer, Dunstable, Groton, Harvard, ...)",
+  "Flood Watch from 2027-01-01T12:00Z until further notice (Acton)"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-31T10:02Z",
+   "last": "2026-12-31T10:16Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
      "event": "Flood Watch",
      "sent": "2026-12-31T03:30Z",
      "start": "2027-01-01T12:00Z",
-     "end": "2026-12-31T18:00Z",
+     "end": null,
      "towns": [
       "Acton"
-     ]
+     ],
+     "open_ended": true,
+     "expires": "2026-12-31T18:00Z",
+     "vtec": "/O.NEW.KBOX.FL.A.0001.270101T1200Z-000000T0000Z/"
     },
     {
      "event": "Flood Warning",
      "sent": "2026-12-31T03:25Z",
      "start": "2026-12-31T03:25Z",
-     "end": "2026-12-31T18:00Z",
-     "towns": [
-      "Franklin",
-      "Holliston",
-      "Medfield",
-      "Medway",
-      "Millis",
-      "Natick",
-      "Sherborn",
-      "Framingham",
-      "Sudbury",
-      "Wayland",
-      "Acton",
-      "Berlin"
-     ]
-    },
-    {
-     "event": "Flood Warning",
-     "sent": "2026-12-31T02:25Z",
-     "start": "2026-12-31T02:25Z",
-     "end": "2026-12-31T18:00Z",
+     "end": null,
      "towns": [
       "Franklin",
       "Holliston",
@@ -63,12 +44,30 @@
       "Millis",
       "Natick",
       "Sherborn"
-     ]
+     ],
+     "open_ended": true,
+     "expires": "2026-12-31T18:00Z",
+     "vtec": "/O.CON.KBOX.FL.W.0034.000000T0000Z-000000T0000Z/"
     },
     {
      "event": "Flood Warning",
-     "sent": "2026-12-30T16:27Z",
-     "start": "2026-12-30T16:27Z",
+     "sent": "2026-12-31T03:25Z",
+     "start": "2026-12-31T03:25Z",
+     "end": null,
+     "towns": [
+      "Framingham",
+      "Natick",
+      "Sudbury",
+      "Wayland"
+     ],
+     "open_ended": true,
+     "expires": "2026-12-31T18:00Z",
+     "vtec": "/O.CON.KBOX.FL.W.0036.000000T0000Z-000000T0000Z/"
+    },
+    {
+     "event": "Flood Warning",
+     "sent": "2026-12-31T03:25Z",
+     "start": "2026-12-31T03:25Z",
      "end": "2027-01-01T12:00Z",
      "towns": [
       "Acton",
@@ -79,17 +78,15 @@
       "Maynard",
       "Stow",
       "Sudbury",
-      "Wayland",
-      "Ayer",
-      "Dunstable",
-      "Groton"
-     ]
+      "Wayland"
+     ],
+     "vtec": "/O.CON.KBOX.FL.W.0044.000000T0000Z-270101T1200Z/"
     },
     {
      "event": "Flood Warning",
-     "sent": "2026-12-30T14:12Z",
-     "start": "2026-12-30T14:12Z",
-     "end": "2027-01-01T14:00Z",
+     "sent": "2026-12-31T03:25Z",
+     "start": "2026-12-31T03:25Z",
+     "end": "2027-01-01T16:30Z",
      "towns": [
       "Ayer",
       "Dunstable",
@@ -99,46 +96,15 @@
       "Lunenburg",
       "Pepperell",
       "Shirley"
-     ]
-    },
-    {
-     "event": "Flood Warning",
-     "sent": "2026-12-30T04:25Z",
-     "start": "2026-12-30T06:00Z",
-     "end": "2027-01-01T14:00Z",
-     "towns": [
-      "Ayer",
-      "Dunstable",
-      "Groton",
-      "Harvard",
-      "Lancaster",
-      "Lunenburg",
-      "Pepperell",
-      "Shirley"
-     ]
-    },
-    {
-     "event": "Flood Warning",
-     "sent": "2026-12-29T12:48Z",
-     "start": "2026-12-30T03:25Z",
-     "end": "2027-01-01T01:30Z",
-     "towns": [
-      "Ayer",
-      "Dunstable",
-      "Groton",
-      "Harvard",
-      "Lancaster",
-      "Lunenburg",
-      "Pepperell",
-      "Shirley"
-     ]
+     ],
+     "vtec": "/O.CON.KBOX.FL.W.0045.000000T0000Z-270101T1630Z/"
     }
    ],
    "ahead": []
   },
   "radar": {
-   "last": "2026-12-31T10:00Z",
-   "next": "2026-12-31T10:02Z",
+   "last": "2026-12-31T10:14Z",
+   "next": "2026-12-31T10:16Z",
    "product": "MRMS RadarOnly QPE 1 h",
    "max_1h_mm": 0.0
   },
