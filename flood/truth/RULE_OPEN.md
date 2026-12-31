@@ -21,7 +21,7 @@ city app 38: ranking 11, without water 10, longest 9, length x log cars 4, lengt
 So the lead of the ranking over length x cars sits wholly in the city-app places. People report small streets in two cities; officials report main roads. On the official places the traffic list is level or ahead (-7 of 100, -33 to +21).
 With the top 3 % taken inside each town, so that choosing the two cities wins nothing: ranking 18 to 19 of 53, length x log cars 18, without water 16, longest 16, length x cars 13, old model 9, chance 4. Ranking minus length x cars +9 (-4 to +23), minus length x log cars 0 (-14 to +13).
 What the old key lost and length x cars had found, 18 hits: 7 crash reports, 4 real floods on long roads that can't be pinned, 7 wind, snow or second copies of a place, some badly pinned. Crash reports follow cars. So the reading made the key better, but it did not show that the traffic list is weak.
-Verdict: on the open storms the ranking and the best simple list are LEVEL. The sealed look of this morning (69 places, all from official or written reports) stays the only fair comparison: 48 against 39, in front and not settled.
+Verdict: on the open storms the ranking and the best simple list are LEVEL. The sealed look of this morning (69 places, all from official or written reports) stays the only untouched one: 48 against 39, in front and not settled. [21:20Z: not the only comparison there is; see 'All official reports side by side'.]
 
 ## For the 38 frozen storms and any new key (written before any of them is read or scored)
 1. Same reading: two blind readers, text only, crossings where the text says, an exact point over 500 m from its crossing moves.
@@ -29,3 +29,20 @@ Verdict: on the open storms the ranking and the best simple list are LEVEL. The 
 3. Every table is printed four ways: all; official and written reports; city-app reports; top 3 % inside each town. A list is called better only if it is ahead in all four and the range of 'all' is above 0.
 4. One flooded stretch in one storm is one place. The same place in several storms is also shown once, by the mean of its storms.
 5. Beside length x cars stand length x log cars and longest roads; the ranking is compared with the best of them.
+
+## All official reports side by side (31 Dec 21:20Z, asked by the hourly check; checks/official_pool.py, results/official_pool.json; look 4 at 'more', 31 at the open places)
+Three keys with no storm in common: truth/more.json (53 points and short streets, 29 storms), the official places of open_clean (15), the sealed look (69, from its published table, not opened). Hits in the top 3 %, all roads / similar traffic / by length. The final weights saw the reports of more.json, so there the ranking is read with weights from the two building storms alone.
+ranking (ten-year water): 29 / 23 / 18, 9 / 7 / 6, 33 / 22 / 22; together 71 / 52 / 46 of 137
+the same without water: 18 / 10 / 8, 6 / 4 / 2, 29 / 14 / 14; together 53 / 28 / 24
+length x cars: 29 / 14 / 4, 10 / 4 / 2, 27 / 15 / 4; together 66 / 33 / 10
+length x log cars 55 / 20 / 18, busiest 46 / 15 / 10, longest 40 / 21 / 7, chance 18 / 17 / 18.
+Paired range on the two keys that can be opened (68 places, 43 storms): ranking minus length x cars -1.5 of 100 on all roads (-13 to +10), +18 among roads of similar traffic (+2 to +33), +27 by length (+14 to +39); ranking minus the same without water +21 (+10 to +32), +24, +21.
+In plain words: if every road counts as one, the ranking finds no more official floods than a list of long busy roads. Among roads that carry about the same cars it finds clearly more, and it does so because of the water. So the water knows something that traffic does not; and length and traffic know who gets reported.
+Limits: drains and heaviest hour were chosen partly on more.json; the open and more places were read before; the sealed share has no paired range here.
+
+## The 38 frozen storms: what they can answer (written 21:25Z, nothing of them read; replaces point 3 above for them)
+By the spread seen so far a lead over a list needs about 260 places to be settled if it is 10 points; the 38 storms may give 20 to 60. So:
+a. One main question: does the water help? Gain in log chance per report, ranking against the same without water, 95 % range with storms drawn again above 0. The lead over the best simple list is shown and decides nothing.
+b. A group with under 10 places is shown and does not count.
+c. After the blind reading a script prints the number of places, and nothing else. Under 70 places nothing is scored: new storms from 1 January 2027 on are added, read by the same rule, until there are 70.
+d. All roads, similar traffic and by length are always printed together, with length x cars, length x log cars, longest and busiest beside.
