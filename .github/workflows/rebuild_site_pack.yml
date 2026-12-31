@@ -1,6 +1,6 @@
 name: rebuild-site-pack
 # Makes the website's files of one storm from a finished run of rebuild_site.yml: rain, water and closed roads (flood/site/storm.py), then the street views (flood/site/streets.py). Runs only when flood/site/pack_go.txt changes on the rebuild branch.
-# pack_go.txt, last line: storm | run numbers | list name | machines for the street views (0: none) | not used any more: every closed street gets its view | more settings for storm.py | a packing whose street views are taken again
+# pack_go.txt, last line (8th field: run number and list name of the ordinary rain, for rules/closed.md): storm | run numbers | list name | machines for the street views (0: none) | not used any more: every closed street gets its view | more settings for storm.py | a packing whose street views are taken again
 on:
   push:
     branches: [claude/mfw-rebuild-m4iag0]
@@ -11,7 +11,7 @@ jobs:
   storm:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    outputs: {parts: "${{ steps.a.outputs.parts }}", n: "${{ steps.a.outputs.n }}", storm: "${{ steps.a.outputs.storm }}", most: "${{ steps.a.outputs.most }}", run: "${{ steps.a.outputs.run }}", list: "${{ steps.a.outputs.list }}", more: "${{ steps.a.outputs.more }}", old: "${{ steps.a.outputs.old }}"}
+    outputs: {parts: "${{ steps.a.outputs.parts }}", n: "${{ steps.a.outputs.n }}", storm: "${{ steps.a.outputs.storm }}", most: "${{ steps.a.outputs.most }}", run: "${{ steps.a.outputs.run }}", list: "${{ steps.a.outputs.list }}", more: "${{ steps.a.outputs.more }}", old: "${{ steps.a.outputs.old }}", usual: "${{ steps.a.outputs.usual }}"}
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: "flood\ndocs/network\ndocs/proto/depth\n", fetch-depth: 1}
@@ -21,7 +21,7 @@ jobs:
           python3 - <<'P' >> "$GITHUB_OUTPUT"
           import json, re
           a = [x.strip() for x in [l for l in open('flood/site/pack_go.txt').read().splitlines() if l.strip() and l[0] != '#'][-1].split('|')]; assert re.fullmatch('[a-z0-9]+', a[0]) and re.fullmatch('[0-9 ]+', a[1]) and re.fullmatch('[a-z0-9_]+', a[2])
-          print(f'storm={a[0]}\nrun={a[1]}\nlist={a[2]}\nn={int(a[3])}\nmost={int(a[4])}\nparts={json.dumps(list(range(int(a[3]))))}\nmore={a[5] if len(a) > 5 else ""}\nold={int(a[6]) if len(a) > 6 else ""}')
+          print(f'storm={a[0]}\nrun={a[1]}\nlist={a[2]}\nn={int(a[3])}\nmost={int(a[4])}\nparts={json.dumps(list(range(int(a[3]))))}\nmore={a[5] if len(a) > 5 else ""}\nold={int(a[6]) if len(a) > 6 and a[6] else ""}\nusual={re.sub("[^a-z0-9_ ]", "", a[7]) if len(a) > 7 else ""}')
           P
       - run: |
           mkdir -p hours; for r in $RUNS; do gh run download $r -R "$GITHUB_REPOSITORY" -p "$LIST *" -D got_$r; find got_$r -name 'hours_*.npz' -exec mv -f -t hours {} +; done; cp flood/site/corner/hours_*_$S.npz hours/ 2>/dev/null || true; ls hours | wc -l
@@ -73,8 +73,10 @@ jobs:
         env: {GH_TOKEN: "${{ github.token }}", RUNS: "${{ needs.storm.outputs.run }}", LIST: "${{ needs.storm.outputs.list }}", S: "${{ needs.storm.outputs.storm }}"}
       - run: |
           R=flood/site/rank/${S}_reports.json; [ -f $R ] || R=
-          mkdir -p streets/s_$S; python -m flood.site.storm hours $S out flood/site/rank/$S.json $R windows=streets/s_$S $MORE
+          mkdir -p streets/s_$S; if [ -n "$USUAL" ]; then read r l <<< "$USUAL"; mkdir -p usual; gh run download $r -R "$GITHUB_REPOSITORY" -p "$l *" -D gotu; find gotu -name 'hours_*.npz' -exec mv -f -t usual {} +; cp flood/site/corner/ordinary/hours_*.npz usual/ 2>/dev/null || true; ls usual | wc -l; MORE="$MORE usual=usual"; fi
+          python -m flood.site.storm hours $S out flood/site/rank/$S.json $R windows=streets/s_$S $MORE
+          if [ -n "$USUAL" ]; then C=$(python -c "from flood.site import pack; import sys; print(*pack.read('out/s_$S/storm.bin')['about']['corner'])"); python -m flood.site.trust streets/s_$S $S usual $C; fi
           rm -rf "flood/site/page/data/s_$S"; mkdir -p flood/site/page/data flood/site/deep; cp -r out/* flood/site/page/data/; [ ! -f streets/s_$S/windows.json ] || python -m flood.site.streets together streets/s_$S flood/site/page/data/s_$S; cp pack/deep/* flood/site/deep/; du -sh flood/site/page/data/*
           git config user.name mfw-bot && git config user.email mfw-bot@users.noreply.github.com
           git add -A flood/site && git commit -qm "Website files of a storm" && for k in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep 6; done; exit 1
-        env: {S: "${{ needs.storm.outputs.storm }}", MORE: "${{ needs.storm.outputs.more }}"}
+        env: {S: "${{ needs.storm.outputs.storm }}", MORE: "${{ needs.storm.outputs.more }}", USUAL: "${{ needs.storm.outputs.usual }}", GH_TOKEN: "${{ github.token }}"}

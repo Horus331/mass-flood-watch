@@ -15,28 +15,36 @@ def runs(on):
     e = np.flatnonzero(np.diff(np.r_[False, on, False].astype(int))); return zip(e[::2], e[1::2])
 
 
-def spans(road, xy, cm, least=15):
-    """Stretches of road that ever get `least` cm: [(road, points, cm [hour, point])]; points lie 2 m apart, a jump starts a new stretch."""
-    out = []; cut = np.flatnonzero(np.r_[True, np.diff(road) != 0, True])
+def spans(road, xy, cm, least=15, unsure=None):
+    """Stretches of road that ever get `least` cm: [(road, points, cm [hour, point], [point] True where the water can't be believed)]; points lie 2 m apart, a jump starts a new stretch."""
+    out = []; cut = np.flatnonzero(np.r_[True, np.diff(road) != 0, True]); unsure = np.zeros(len(road), bool) if unsure is None else unsure
     for a, b in zip(cut, cut[1:]):
         p, d = xy[a:b], cm[:, a:b]; jump = np.r_[True, np.hypot(*np.diff(p, axis=0).T) > STEP]; hot = d.max(0) >= least
         for u, v in runs(hot):
-            c = [u] + [t for t in range(u + 1, v) if jump[t]] + [v]; out += [(int(road[a]), p[s:t], d[:, s:t]) for s, t in zip(c, c[1:]) if t - s >= 3]
+            c = [u] + [t for t in range(u + 1, v) if jump[t]] + [v]; out += [(int(road[a]), p[s:t], d[:, s:t], unsure[a + s:a + t]) for s, t in zip(c, c[1:]) if t - s >= 3]
     return out
 
 
+def _whole(on):
+    """a gap of up to 10 m inside a piece counts to it"""
+    from scipy.ndimage import binary_closing
+    return binary_closing(np.pad(on, 6), np.ones(6))[6:-6] if on.any() else on
+
+
 def pieces(S):
-    """-> [stretch, hour, first point, last point, kind, deepest]: kind 2 is 30 cm or more, 1 is 15 cm or more. At least 6 m long; a gap of up to 10 m inside a piece counts to it."""
-    from scipy.ndimage import binary_closing
-    whole = lambda on: binary_closing(np.pad(on, 6), np.ones(6))[6:-6] if on.any() else on
-    return np.array([(k, h, a, b - 1, kind, min(int(d[h, a:b].max()), 9999)) for k, (_, _, d) in enumerate(S) for h in range(len(d)) for kind, l in ((1, 15), (2, 30)) for a, b in runs(whole(d[h] >= l)) if b - a >= 3], 'i4').reshape(-1, 6)
+    """-> [stretch, hour, first point, last point, kind, deepest]: kind 2 is 30 cm or more, 1 is 15 cm or more, 3 is 30 cm or more where the model floods the road in ordinary rain too (rules/closed.md). At least 6 m long; a gap of up to 10 m inside a piece counts to it."""
+    out = []
+    for k, (_, _, d, *no) in enumerate(S):
+        no = no[0] if no else np.zeros(d.shape[1], bool)
+        for h in range(len(d)):
+            for kind, on in ((1, _whole(d[h] >= 15) & ~no), (2, _whole(d[h] >= 30) & ~no), (3, _whole(d[h] >= 30) & no)): out += [(k, h, a, b - 1, kind, min(int(d[h, a:b].max()), 9999)) for a, b in runs(on) if b - a >= 3]
+    return np.array(out, 'i4').reshape(-1, 6)
 
 
-def over(d):
-    """The road's water in every hour: the depth that at least 6 m of a stretch have (three points in a row). A single deep point does not close a road; a piece of `pieces` does, also where it bridges a short gap. d: cm [hour, point]"""
-    from scipy.ndimage import binary_closing
-    m = np.lib.stride_tricks.sliding_window_view(d, 3, axis=1).min(2).max(1)
-    for h in np.flatnonzero((m < 30) & ((d >= 30).sum(1) > 1)): m[h] = 30 if any(b - a >= 3 for a, b in runs(binary_closing(np.pad(d[h] >= 30, 6), np.ones(6))[6:-6])) else m[h]
+def over(d, no=None):
+    """The road's water in every hour: the depth that at least 6 m of a stretch have (three points in a row). A single deep point does not close a road; a piece of `pieces` does, also where it bridges a short gap. d: cm [hour, point]; no: points that can't be believed"""
+    no = np.zeros(d.shape[1], bool) if no is None else no; t = np.where(no, 0, d); m = np.lib.stride_tricks.sliding_window_view(t, 3, axis=1).min(2).max(1)
+    for h in np.flatnonzero((m < 30) & ((d >= 30).sum(1) > 1)): m[h] = 30 if any(b - a >= 3 for a, b in runs(_whole(d[h] >= 30) & ~no)) else m[h]
     return m
 
 
@@ -47,11 +55,12 @@ def rain_grid(storm):
     ny0, nx0 = z['rain'].shape[1:]; edge = np.clip(np.minimum.reduce([i, j, ny0 - 1 - i, nx0 - 1 - j]) / 7, 0, 1); R = np.stack([map_coordinates(r / 100., [i, j], order=1, mode='nearest') for r in z['rain']]); return R, edge, (x0, y0), str(z['t0'])
 
 
-def water(F, storm, out, first, last):
+def water(F, storm, out, first, last, calm=None):
     H = None; files = [(f, np.load(f)) for f in F]; box = {f: z['box'] for f, z in files}; tot = 0
     A = {b: None for b in base.BLOCKS}
     for f, z in files:
-        on = np.isfinite(z['low']); D = pack.code(z['depth'][np.r_[0, first + 1:last + 2]]); X, Y, w, h = box[f]; ny, nx = on.shape; H = len(D)
+        on = np.isfinite(z['low']); D = z['depth'][np.r_[0, first + 1:last + 2]].copy(); D[0] = np.maximum(D[0], (calm or {}).get(f.stem.split('_')[1], 0)); D = pack.code(D);      # what stands there in ordinary rain counts as water of every day
+        X, Y, w, h = box[f]; ny, nx = on.shape; H = len(D)
         for b in A:
             c0, r0 = int(X - b[0] * 9000) // 20 + 1, int(Y - b[1] * 9000) // 20 + 1; r1, r2, c1, c2 = max(r0, 0), min(r0 + ny, M), max(c0, 0), min(c0 + nx, M)
             if r2 <= r1 or c2 <= c1: continue
@@ -94,16 +103,18 @@ def ranking(storm, F):
     n = len(places._roads()); v = rank.second(storm, m, list(range(n))); return sorted(v, key=lambda r: -v[r])[:3000]
 
 
-def main(folder, storm, out, rank, reports=None, first=0, last=None, windows=None, **say):
-    """first, last: the hours of the storm the page shows; windows: folder with the q files of the street views"""
-    last = len(np.load(core.HERE / f'data/storms/{storm}.npz')['rain']) - 1 if last is None else last; F = sorted(Path(folder).glob(f'hours_*_{storm}.npz')); out = Path(out) / f's_{storm}'; out.mkdir(parents=True, exist_ok=True); size, dry = water(F, storm, out, first, last); print(len(F), 'basins, water', round(size / 1e6, 1), 'MB, squares without a run', dry); S = []
-    for f in F: b = f.stem.split('_')[1]; S += spans(*finer(np.load(f), b, sorted(Path(windows).glob(f'q_{b}_*.npz')) if windows else []))
+def main(folder, storm, out, rank, reports=None, first=0, last=None, windows=None, usual=None, **say):
+    """first, last: the hours of the storm the page shows; windows: folder with the q files of the street views; usual: hours folder of the ordinary rain (trust.py)"""
+    from flood.site import trust
+    last = len(np.load(core.HERE / f'data/storms/{storm}.npz')['rain']) - 1 if last is None else last; F = sorted(Path(folder).glob(f'hours_*_{storm}.npz')); out = Path(out) / f's_{storm}'; out.mkdir(parents=True, exist_ok=True); size, dry = water(F, storm, out, first, last, trust.usual(usual)[1] if usual else None); print(len(F), 'basins, water', round(size / 1e6, 1), 'MB, squares without a run', dry); S = []
+    for f in F:
+        b = f.stem.split('_')[1]; r, p, d = finer(np.load(f), b, sorted(Path(windows).glob(f'q_{b}_*.npz')) if windows else []); d, no = trust.believe(storm, usual, r, p, d) if usual and len(r) else (d, None); S += spans(r, p, d, unsure=no)
     _, _, R = base.roads(); TT = [t['n'] for t in base.towns()[0] if t['d3']]; S = [s for s in S if (R['town'][s[0]] or '').title() in TT]; P = pieces(S); ids = sorted({s[0] for s in S}); at = {r: k for k, r in enumerate(ids)}; own = np.array([at[s[0]] for s in S]); H = len(S[0][2]); cm = np.zeros((len(ids), H), 'i4')
-    for k, s in zip(own, S): cm[k] = np.maximum(cm[k], over(s[2]))
+    for k, s in zip(own, S): cm[k] = np.maximum(cm[k], over(s[2], s[3]))
     best = {}
-    for k, (r, p, d) in enumerate(S): q = np.lib.stride_tricks.sliding_window_view(d, 3, axis=1).min(2).max(0); q[q.argmax()] = max(q.max(), over(d).max()); a = int(q.argmax()) + 1; best[r] = max(best.get(r, (-1,)), (int(q[a - 1]), round(float(p[a, 0])), round(float(p[a, 1]))))
+    for k, (r, p, d, no) in enumerate(S): d = np.where(no, 0, d); q = np.lib.stride_tricks.sliding_window_view(d, 3, axis=1).min(2).max(0); q[q.argmax()] = max(q.max(), over(d).max()); a = int(q.argmax()) + 1; best[r] = max(best.get(r, (-1,)), (int(q[a - 1]), round(float(p[a, 0])), round(float(p[a, 1]))))
     closed = {r for r in ids if cm[at[r]].max() >= 30}; order = [r for r in (json.loads(Path(rank).read_text()) if Path(rank).exists() else ranking(storm, F)) if r in closed]; place = {r: k + 1 for k, r in enumerate(order)}; rain, edge, corner, t0 = rain_grid(storm); names = sorted({R['name'][r] for r in ids}); na = {n: k for k, n in enumerate(names)}; n, xy = base.chain([s[1] for s in S], corner[0], corner[1]); inside = base_mask(corner, rain.shape[1:]); L = json.loads(Path(reports).read_text()) if reports else []
-    about = dict(id=storm, first=first, last=last, t0=t0, hours=len(rain), corner=corner, side=1000, net=rain.shape[1:], deep=len(closed), towns=TT, names=names, dry=dry, reports=L, **say)
+    sure = set(P[P[:, 4] == 2][:, 0].tolist()); unsure = sorted({S[k][0] for k in P[P[:, 4] == 3][:, 0].tolist()} - {S[k][0] for k in sure}); print('not sure', len(unsure)); about = dict(id=storm, **(dict(unsure=unsure) if usual else {}), first=first, last=last, t0=t0, hours=len(rain), corner=corner, side=1000, net=rain.shape[1:], deep=len(closed), towns=TT, names=names, dry=dry, reports=L, **say)
     print('storm', pack.write(out / 'storm.bin', about=about, rain=pack.steps(np.round(rain * 10).astype('u2'), 2), edge=(edge * 255).astype('u1'), heavy=np.round(rain[:, inside].max(1) * 10).astype('u2'), road=np.array(ids, 'i4'), name=np.array([na[R['name'][r]] for r in ids], 'u2'), town=np.array([TT.index((R['town'][r] or '').title()) for r in ids], 'u1'), cls=np.array([R['cls'][r] for r in ids], 'u1'), cars=np.array([R['cars'][r] for r in ids], 'i4'), rank=np.array([place.get(r, 0) for r in ids], 'u2'), spot=np.array([best[r][1:] for r in ids], 'i4'), cm=pack.steps(np.minimum(cm, 9999).astype('u2'), 1), span_road=own.astype('u2'), span_n=n, span_xy=xy, piece=P.astype('i4')), len(ids), 'roads', len(closed), 'closed', len(P), 'pieces')
 
 
