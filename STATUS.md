@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-31T04:07:56Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-31T04:38:14Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2321,8 +2321,8 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | river_base1_step0 | site_readout | completed | 2883593 | 1 / 0 | 2026-12-31T01:06:04Z | 2026-12-31T01:36:20Z |  |
 | fcd3_forecast_d3_2026123100 | forecast_d3 | completed | 2884386 | 8 / 0 | 2026-12-31T02:06:43Z | 2026-12-31T04:07:56Z |  |
 | fcd3_forecast_d3_2026123100_post0 | forecast_d3 | completed | 2884387 | 1 / 0 | 2026-12-31T02:06:43Z | 2026-12-31T03:37:41Z |  |
-| fcd3_forecast_d3_2026123100_post | forecast_d3 | running | 2884388 | 3 / 0 | 2026-12-31T02:06:43Z |  |  |
+| fcd3_forecast_d3_2026123100_post | forecast_d3 | running | 2884388 | 6 / 0 | 2026-12-31T02:06:43Z |  |  |
 | river_base1_step0b | site_readout | completed | 2884389 | 1 / 0 | 2026-12-31T02:06:43Z | 2026-12-31T02:37:04Z |  |
 | river_base1_step0c | site_readout | completed | 2884902 | 1 / 0 | 2026-12-31T03:07:27Z | 2026-12-31T03:37:41Z |  |
-| aqueduct1_b_solve | run_storm | submitted | 2885233 |  /  | 2026-12-31T04:07:56Z |  |  |
-| aqueduct1_b_post | run_storm | submitted | 2885234 |  /  | 2026-12-31T04:07:56Z |  |  |
+| aqueduct1_b_solve | run_storm | running | 2885233 | 0 / 0 | 2026-12-31T04:07:56Z |  |  |
+| aqueduct1_b_post | run_storm | pending | 2885234 | 0 / 0 | 2026-12-31T04:07:56Z |  |  |
