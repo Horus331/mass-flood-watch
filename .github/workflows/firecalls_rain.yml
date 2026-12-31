@@ -1,0 +1,16 @@
+name: Fire water calls - hourly radar rain at the calls
+on:
+  push:
+    branches: [claude/project-thread-jy9qog]
+    paths: ['proto/firecalls/rain_points*.csv.gz']
+permissions: { contents: write }
+jobs:
+  part:
+    strategy: { fail-fast: false, matrix: { p: [0, 1, 2, 3] } }
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: proto/firecalls }
+      - run: f=$(ls proto/firecalls/rain_points*.csv.gz | tail -1); echo $f; echo "n=$(basename $f .csv.gz)" >> $GITHUB_ENV; python3 -I proto/firecalls/stage4_points.py $f ${{ matrix.p }} 4 /tmp/out
+      - run: bash proto/firecalls/box_push.sh ${n}_${{ matrix.p }} /tmp/out
