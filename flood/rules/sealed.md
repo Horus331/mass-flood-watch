@@ -162,3 +162,12 @@ What follows, written before the answer:
 - YES for list A only: the two models together help; the old model stays in every run for the site.
 - NO or WORSE: the water does not choose the roads any more. The site's list is made without it, from the best list that needs no water, and the plan is changed today. The water is kept for what it has passed: how high rivers stand, and where water lies on a street.
 - "Not shown": it is treated as NO for the site until something shows otherwise. The next step is then not more physics of the same kind but the false closings of point 4 (rules/closed.md), and more placed reports, because 69 spots can't settle a gain of 5 points.
+
+## The answer (31 Dec 2026, 11:10Z, the one look; full numbers in results/sealed_look.json)
+Clean key, 21 of the 23 storms have a placed report, 69 places, top 3 % of roads. Of every 100 reported places each list finds (all roads / roads of similar traffic / of similar length):
+new ranking 48 / 32 / 30; the same without water 42 / 20 / 20; length x log cars 41 / 20 / 14; length x cars 39 / 22 / 6; old model 36 / 26 / 25; busiest roads 32 / 16 / 6; chance 12 / 10 / 10. Old key, 123 places, all roads: new ranking 36.6, old model 26.8, length x cars 35.8, busiest roads 25.2.
+1. Is the ranking worth using? IN FRONT BUT NOT SETTLED: +7.2 points over the best list without water (-6.7 to +21.1), +10.1 at similar traffic (-4.4 to +22.7).
+2. Does the water help? YES: gain per report +0.40 (+0.15 to +0.65); the new model alone +0.37 (+0.12 to +0.61). At similar traffic +11.6 points (+2.8 to +20.6).
+3. New or old? CAN'T TELL: +5.8 points (-3.7 to +13.9) at similar traffic, +5.8 (-2.6 to +14.8) by length.
+4. The storm's own water is no better than the fixed water of a ten-year storm (47.8 and 47.8; old key 36.6 and 38.2; places 0.688 and 0.694). So the water tells which roads flood, not yet which storm floods them.
+By the rule above: the water stays in the ranking, and the ranking goes to the site after a go-ahead. Nothing was changed after the look. The keys stay closed from here on.
