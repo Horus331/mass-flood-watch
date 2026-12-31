@@ -184,7 +184,11 @@ def alerts_live(lookback_h=6.5, now=None):
             geom = unary_union(parts)
         hit, towns, rp = _d3_hit(geom)
         if not hit: continue
+        # WARN_END1 (31 Dec 2026): 'ends' is null for a river warning 'until further notice'; 'expires' is then only when the message runs out.
+        # 'end' keeps its old meaning (ends or expires) for the archive; ends / expires / open_ended are kept apart for the live display.
         rows.append(dict(id=p.get('id') or f.get('id'), event=p.get('event'), source='api.weather.gov', sent=iso(utc(p.get('sent'))), start=iso(t0), end=iso(t1),
+                         ends=iso(utc(p.get('ends'))) if p.get('ends') else None, expires=iso(utc(p.get('expires'))) if p.get('expires') else None,
+                         open_ended=not p.get('ends'),
                          area=p.get('areaDesc'), towns=towns, point=rp, polygon=bool(g), headline=(p.get('headline') or '')[:200],
                          vtec=((p.get('parameters') or {}).get('VTEC') or [''])[0], geometry=geom.simplify(0.002).__geo_interface__))
     return dict(source='api.weather.gov/alerts', query=used, window=[iso(w0), iso(now)], events=list(ALERT_EVENTS), n_ma=len(feats), alerts=rows)

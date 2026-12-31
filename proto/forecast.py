@@ -270,19 +270,24 @@ def watch_clause(out, sentinel):
         v0, v1 = (pd.Timestamp(t) for t in out['valid'])
         nws = (sentinel.get('sources') or {}).get('nws') or {}
         al = [a for a in (nws.get('alerts') or []) + (nws.get('ahead') or [])      # RIVER_AHEAD1: warnings sent ahead of their onset too
-              if a.get('event') in ('Flood Watch', 'Flash Flood Watch', 'Flood Warning', 'Flash Flood Warning') and a.get('start') and a.get('end')]
-        al = [a for a in al if pd.Timestamp(a['end']) > v0]
+              if a.get('event') in ('Flood Watch', 'Flash Flood Watch', 'Flood Warning', 'Flash Flood Warning') and a.get('start') and (a.get('end') or a.get('open_ended'))]
+        # WARN_END1 (31 Dec 2026): an open-ended warning ('until further notice') has no end; it runs past any forecast window
+        END = lambda a: pd.Timestamp(a['end']) if a.get('end') else pd.Timestamp.max.tz_localize('UTC')
+        al = [a for a in al if END(a) > v0]
         if not al: return ''
         # STORM_TAIL2 addendum: warnings before watches; among those starting within 6 h of the forecast start, the one that ends last (a short
         # areal warning must not hide a river warning running two days); else, as before, the one that starts first
         pool = [a for a in al if 'Warning' in a['event']] or al
         near = [a for a in pool if pd.Timestamp(a['start']) <= v0 + pd.Timedelta(hours=6)]
-        a = max(near, key=lambda a: pd.Timestamp(a['end'])) if near else min(pool, key=lambda a: pd.Timestamp(a['start']))
-        t0, t1 = pd.Timestamp(a['start']), pd.Timestamp(a['end'])
-        out['nws_clause_until'] = t1.tz_convert('UTC').strftime('%Y-%m-%dT%H:%MZ') if t1.tzinfo else t1.strftime('%Y-%m-%dT%H:%MZ')   # HEADLINE_EXPIRE1: the page drops the clause after this
+        a = max(near, key=END) if near else min(pool, key=lambda a: pd.Timestamp(a['start']))
+        t0 = pd.Timestamp(a['start']); opened = not a.get('end')
+        t1 = pd.Timestamp(a.get('expires')) + pd.Timedelta(hours=6) if opened and a.get('expires') else (pd.Timestamp.max.tz_localize('UTC') if opened else pd.Timestamp(a['end']))
+        if opened and a.get('expires'): t1 = t1.tz_localize('UTC') if t1.tzinfo is None else t1
+        out['nws_clause_until'] = (t1.tz_convert('UTC').strftime('%Y-%m-%dT%H:%MZ') if t1.tzinfo else t1.strftime('%Y-%m-%dT%H:%MZ')) if not (opened and not a.get('expires')) else None   # HEADLINE_EXPIRE1
         if '.FL.W.' in str(a.get('vtec') or ''): a = dict(a, event='river Flood Warning' + (f" ({', '.join(a['towns'][:3])})" if a.get('towns') else ''))
-        loc = lambda t: t.tz_convert('America/New_York').strftime('%a %-I %p').replace(' 0', ' ')
+        loc = lambda t: t.tz_convert('America/New_York').strftime('%a %-I:%M %p' if t.minute else '%a %-I %p').replace(' 0', ' ')   # WARN_END1: minutes when not :00
         if t0 >= v1: return f"; an NWS {a['event']} starts {loc(t0)}, after the end of this forecast ({loc(v1)})"
+        if opened: return f"; an NWS {a['event']} is in force from {loc(t0)} until further notice"
         if t1 > v1: return f"; an NWS {a['event']} runs {loc(t0)} to {loc(t1)}, past the end of this forecast ({loc(v1)})"
         return f"; an NWS {a['event']} is in force {loc(t0)} to {loc(t1)}"
     except Exception as e:

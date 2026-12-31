@@ -4,6 +4,8 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 
 ## 2026-12-31
 
+- Live site: NWS river warnings that run 'until further notice' now say so, instead of showing the time their message expires as the end (31 Dec: the Sudbury and Charles warnings showed as ending at 1 PM). A warning that NWS updated now shows one end time, its newest, on both the forecast and the outlook, with minutes when they are not on the hour. Display only; no model or score change. Mo approved the change on 31 Dec. Details: docs/proto/forecast/WARN_END1.md.
+
 - Dec 24 storm test, reading 1 (scoring only): a fresh pull of reports found no official flood report on a District 3 road in the window, only 4 SeeClickFix posts, so the test reads as counts only. Nothing live changes.
 
 ## 2026-12-30

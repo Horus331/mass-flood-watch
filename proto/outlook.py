@@ -440,7 +440,9 @@ def fetch_alerts(now):
         ev = p.get('event') or ''
         rows.append(dict(event=ev, flood=any(w in ev.lower() for w in FLOOD_WORDS), severity=p.get('severity'), urgency=p.get('urgency'),
                          headline=(p.get('headline') or '')[:240], onset=iso(parse_utc(p.get('onset') or p.get('effective'))),
-                         ends=iso(parse_utc(p.get('ends') or p.get('expires'))), sent=iso(parse_utc(p.get('sent'))), towns_n=len(towns), towns=towns[:15],
+                         ends=iso(parse_utc(p.get('ends'))) if p.get('ends') else None, expires=iso(parse_utc(p.get('expires'))) if p.get('expires') else None,
+                         open_ended=not p.get('ends'),      # WARN_END1 (31 Dec 2026): no end from NWS = 'until further notice', not the message's expiry
+                         sent=iso(parse_utc(p.get('sent'))), towns_n=len(towns), towns=towns[:15],
                          id=p.get('id') or f.get('id')))
     rows.sort(key=lambda a: (not a['flood'], a['onset'] or ''))
     return dict(ok=True, source='api.weather.gov/alerts/active?area=MA (touching a District 3 town)', fetched=iso(now), n_ma=len(feats), alerts=rows)
@@ -675,7 +677,7 @@ def build(raw, status=None, workflow=None, prev=None, now=None):
             if to_local(a_ + (b_ - a_) / 2).date() == d: er = dict(day=x['day'], category=x['category'], level=x['level'], valid=x['valid'], towns=x.get('towns', [])[:20])
         day['ero'] = er
         # alerts in force during the day
-        acts = [x for x in al.get('alerts') or [] if (parse_utc(x.get('onset')) or now) < e and (parse_utc(x.get('ends')) or e) > s]
+        acts = alerts_in(al.get('alerts') or [], s, e, now)
         day['alerts'] = sorted({x['event'] for x in acts})
         floodal = [x for x in acts if x['flood']]
         # HRRR flood-model window
@@ -774,9 +776,7 @@ def build(raw, status=None, workflow=None, prev=None, now=None):
         if len(storms) > 1: headline += f" ({len(storms)} rain spells this week)"
     ao = [x for x in days if x.get('alert_only')]
     if ao and R is not None:   # ALERT_SPAN1 (25 Dec 2026): alert-only days are named in the headline, never folded into a storm
-        ends = [parse_utc(x.get('ends')) for x in al.get('alerts') or [] if x.get('flood') and 'warning' in x['event'].lower() and x.get('ends')]
-        ends = [e for e in ends if e]; ev = sorted({e for x in ao for e in x['alerts']})
-        tail = f"; NWS {' and '.join(ev[:2])} in force" + (f" to {to_local(max(ends)):%a %-I %p}" if ends else '')
+        tail = alert_tail(al.get('alerts') or [], sorted({e for x in ao for e in x['alerts']}))
         headline += tail
     if not storms and (R is not None or any(d['ero'] for d in days)):
         hu = [x for x in days if x.get('ecmwf_note')] + [x for x in extended if x['heads_up']]
@@ -835,7 +835,39 @@ def cmd_run(a):
     return cmd_build(argparse.Namespace(raw=None, status=a.status, prev=a.prev, workflow=a.workflow, out=a.out, now=a.now), raw=raw)
 
 
+def alerts_in(alerts, s, e, now):
+    """Alerts in force at some time in [s, e): onset before e and end after s; an open-ended one (WARN_END1, no end from NWS) has no end."""
+    return [x for x in alerts if (parse_utc(x.get('onset')) or now) < e and (parse_utc(x.get('ends')) or e) > s]
+
+
+def alert_tail(alerts, ev):
+    """ALERT_SPAN1 headline tail.  WARN_END1 (31 Dec 2026): when any flood warning is open-ended the warnings run 'until further notice';
+    otherwise the latest end of all flood warnings, with minutes when they are not :00."""
+    fw_ = [x for x in alerts if x.get('flood') and 'warning' in x['event'].lower()]
+    ends = [e for e in (parse_utc(x.get('ends')) for x in fw_ if x.get('ends')) if e]
+    lt = lambda t: f"{t:%a %-I:%M %p}" if t.minute else f"{t:%a %-I %p}"
+    return f"; NWS {' and '.join(ev[:2])} in force" + (' until further notice' if any(x.get('open_ended') for x in fw_) else f" to {lt(to_local(max(ends)))}" if ends else '')
+
+
+def selftest_warn_end1():
+    """WARN_END1 checks (docs/proto/forecast/WARN_END1.md): the five flood alerts of outlook.json 31 Dec 03:58Z, open-ended where NWS gave no end."""
+    now = parse_utc('2026-12-31T04:00Z')
+    A = [dict(event='Flood Warning', flood=True, onset='2026-12-30T16:24Z', ends=None, expires='2026-12-31T04:30Z', open_ended=True),
+         dict(event='Flood Warning', flood=True, onset='2026-12-30T16:27Z', ends='2027-01-01T12:00Z', open_ended=False),
+         dict(event='Flood Warning', flood=True, onset='2026-12-30T16:27Z', ends='2027-01-01T16:30Z', open_ended=False),
+         dict(event='Flood Warning', flood=True, onset='2026-12-30T20:38Z', ends=None, expires='2026-12-31T08:45Z', open_ended=True),
+         dict(event='Flood Watch', flood=True, onset='2027-01-01T12:00Z', ends=None, expires='2026-12-31T18:00Z', open_ended=True)]
+    assert sum(1 for a in A if a['ends']) == 2 and sum(a['open_ended'] for a in A) == 3
+    for a in A: assert not a['ends'] or parse_utc(a['ends']) >= parse_utc(a['onset']), a            # (3) no end before start
+    d1 = alerts_in(A, parse_utc('2027-01-01T05:00Z'), parse_utc('2027-01-02T05:00Z'), now)          # (2) the watch shows on 1 Jan
+    assert any(x['event'] == 'Flood Watch' for x in d1), d1
+    assert alert_tail(A, ['Flood Warning']) == '; NWS Flood Warning in force until further notice'
+    B = [a for a in A if not a['open_ended']]
+    assert alert_tail(B, ['Flood Warning']) == '; NWS Flood Warning in force to Fri 11:30 AM', alert_tail(B, ['Flood Warning'])
+
+
 def selftest():
+    selftest_warn_end1()
     # OUTLOOK_SEAM1: a doubled day is dropped, a normal one kept, partial and small days left alone
     assert hourly2_guard(dict(mean_mm=84.5), 55.9, False)[0] is None and hourly2_guard(dict(mean_mm=57.0), 55.9, False)[0] is not None
     assert hourly2_guard(dict(mean_mm=10.6), 8.0, False)[0] is not None and hourly2_guard(dict(mean_mm=9.0), 3.0, False)[0] is None and hourly2_guard(dict(mean_mm=6.0), 3.0, False)[0] is not None

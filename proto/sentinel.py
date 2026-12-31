@@ -51,9 +51,10 @@ def src_nws(now):
     import storm_archive as SA
     A = SA.alerts_live(48.0, now)     # SENTINEL_WATCH1: look back 48 h so a watch sent ahead of its onset is fetched (in_force decides what counts)
     if A.get('query') is None and not A.get('alerts'): raise RuntimeError('api.weather.gov unreachable')
-    return dict(last=iso(now), next='real time (checked every run)', alerts=[dict(event=a['event'], sent=a.get('sent'), start=a['start'], end=a['end'], towns=a['towns'][:12])
-                                                                             for a in in_force(A['alerts'], now)],
-                ahead=[dict(event=a['event'], sent=a.get('sent'), start=a['start'], end=a['end'], towns=a['towns'][:12], vtec=a.get('vtec', ''))
+    return dict(last=iso(now), next='real time (checked every run)', alerts=[dict(event=a['event'], sent=a.get('sent'), start=a['start'], end=None if a.get('open_ended') else a['end'],
+                                                                                  towns=a['towns'][:12], **open_fields(a)) for a in in_force(A['alerts'], now)],
+                ahead=[dict(event=a['event'], sent=a.get('sent'), start=a['start'], end=None if a.get('open_ended') else a['end'], towns=a['towns'][:12], vtec=a.get('vtec', ''),
+                            **({'open_ended': True, 'expires': a.get('expires') or a.get('end')} if a.get('open_ended') else {}))
                        for a in warnings_ahead(A['alerts'], now)])
 
 
@@ -81,19 +82,42 @@ def warnings_ahead(alerts, now):
     return list(out.values())
 
 
+HOLD_OPEN_H = 6       # WARN_END1: an open-ended warning is kept this long after its message expires, so a late re-issue leaves no gap
+
+
+def open_fields(a):
+    """WARN_END1: the fields that mark an alert NWS gave with no end ('until further notice')."""
+    return dict(open_ended=True, expires=a.get('expires') or a.get('end'), vtec=a.get('vtec', '')) if a.get('open_ended') else ({'vtec': a['vtec']} if a.get('vtec') else {})
+
+
+def end_eff(a):
+    """WARN_END1: when an alert stops counting: its end; for an open-ended one, its message's expiry plus HOLD_OPEN_H (None: no end known)."""
+    if a.get('open_ended'):
+        e = pt(a.get('expires') or a.get('end'))
+        return e + dt.timedelta(hours=HOLD_OPEN_H) if e else None
+    return pt(a.get('end'))
+
+
+def vtec_key(a):
+    """WARN_END1: one key per NWS warning across its updates: office, phenomenon, significance and event number from the VTEC string."""
+    p = str(a.get('vtec') or '').strip('/').split('.')
+    return ('vtec',) + tuple(p[2:6]) if len(p) >= 6 else None
+
+
 def in_force(alerts, now):
     """Alerts that count now: not ended, and started (warnings, advisories) or, for a watch, sent (SENTINEL_WATCH1: a watch is issued ahead
     of its onset so the ensemble can be pre-staged; counting it only from onset hid it until the rain began)."""
     out = []
     for a in alerts:
-        if (pt(a.get('end')) or now) < now: continue
+        if vtec_action(a.get('vtec')) in ('CAN', 'EXP'): continue           # WARN_END1: a cancelled or expired warning goes at once
+        if (end_eff(a) or now) < now: continue
         started = (pt(a.get('start')) or now) <= now + dt.timedelta(minutes=5)
         sent_ok = a.get('event') in AHEAD and (pt(a.get('sent')) or pt(a.get('start')) or now) <= now + dt.timedelta(minutes=5)
         if started or sent_ok: out.append(a)
     # an updated watch comes as a new alert beside the old one: per event and onset keep the newest (its end), with all towns
     best = {}
     for a in out:
-        k = (a.get('event'), a.get('start'))
+        k = vtec_key(a) or (a.get('event'), a.get('start'))        # WARN_END1 / WARN_TWO_TIMES1: updates of one VTEC warning are one alert
         if k not in best: best[k] = dict(a, towns=list(a.get('towns') or []))
         else:
             b = best[k]; tw = b['towns'] + [t for t in (a.get('towns') or []) if t not in b['towns']]
@@ -142,10 +166,10 @@ def decide(S, now):
     R = {'ACTIVE': [], 'WATCH': []}
     for a in (S.get('nws') or {}).get('alerts', []):
         ahead = a['event'] in AHEAD and (pt(a.get('start')) or now) > now
-        (R['ACTIVE'] if a['event'] in WARN else R['WATCH']).append(f"{a['event']} {'from ' + str(a['start']) + ' ' if ahead else ''}until {a['end']} ({', '.join(a['towns'][:4])}{', ...' if len(a['towns']) > 4 else ''})")
+        (R['ACTIVE'] if a['event'] in WARN else R['WATCH']).append(f"{a['event']} {'from ' + str(a['start']) + ' ' if ahead else ''}{'until ' + str(a['end']) if a.get('end') else 'until further notice'} ({', '.join(a['towns'][:4])}{', ...' if len(a['towns']) > 4 else ''})")
     for a in (S.get('nws') or {}).get('ahead', []):   # RIVER_AHEAD1: a warning sent ahead of its onset is a WATCH until it starts
         kind = ' (river)' if '.FL.W.' in str(a.get('vtec') or '') else ''
-        R['WATCH'].append(f"{a['event']}{kind} from {a['start']} until {a['end']} ({', '.join(a['towns'][:4])}{', ...' if len(a['towns']) > 4 else ''})")
+        R['WATCH'].append(f"{a['event']}{kind} from {a['start']} {'until ' + str(a['end']) if a.get('end') else 'until further notice'} ({', '.join(a['towns'][:4])}{', ...' if len(a['towns']) > 4 else ''})")
     m = (S.get('radar') or {}).get('max_1h_mm')
     if m is not None:
         if m >= RAIN_ACTIVE: R['ACTIVE'].append(f'radar 1 h rain {m:g} mm >= {RAIN_ACTIVE:g}')
@@ -177,7 +201,7 @@ def nws_hold(prev, now, hold_h=12):
     if not t0 or (now - t0).total_seconds() > hold_h * 3600: return None
     allA = list(P.get('alerts') or []) + list(P.get('ahead') or [])
     if not allA and P.get('error'): return None
-    keep = lambda L: [dict(event=x['event'], sent=x.get('sent'), start=x['start'], end=x['end'], towns=(x.get('towns') or [])[:12], **({'vtec': x['vtec']} if x.get('vtec') else {})) for x in L]
+    keep = lambda L: [dict(event=x['event'], sent=x.get('sent'), start=x['start'], end=x['end'], towns=(x.get('towns') or [])[:12], **({'vtec': x['vtec']} if x.get('vtec') else {}), **({'open_ended': True, 'expires': x.get('expires')} if x.get('open_ended') else {})) for x in L]
     return dict(last=P.get('last'), held_from=iso(t0), alerts=keep(in_force(allA, now)), ahead=keep(warnings_ahead(allA, now)))
 
 
@@ -252,6 +276,17 @@ def selftest():
     assert warnings_ahead([dict(RW, vtec='/O.CAN.KBOX.FL.W.0031.261227T0000Z-261227T0600Z/')], t1) == []        # cancelled
     assert warnings_ahead([dict(RW, end='2026-12-25T10:00Z')], t1) == []                                     # over
     assert warnings_ahead([dict(RW, event='Flood Watch')], t1) == []                                         # watches stay in in_force
+    # WARN_END1 (31 Dec 2026): an open-ended warning stays until its message expires + 6 h; a CAN drops it at once; one VTEC warning = one alert
+    OE = dict(event='Flood Warning', sent='2026-12-31T03:25Z', start='2026-12-31T03:25Z', end='2026-12-31T18:00Z', expires='2026-12-31T18:00Z', open_ended=True,
+              towns=['Framingham'], vtec='/O.EXT.KBOX.FL.W.0044.000000T0000Z-000000T0000Z/')
+    assert len(in_force([OE], dt.datetime(2026, 12, 31, 19, 0))) == 1 and in_force([OE], dt.datetime(2027, 1, 1, 0, 30)) == []
+    assert in_force([dict(OE, vtec='/O.CAN.KBOX.FL.W.0044.000000T0000Z-000000T0000Z/')], dt.datetime(2026, 12, 31, 9, 0)) == []
+    OW = dict(event='Flood Watch', sent='2026-12-31T02:00Z', start='2027-01-01T12:00Z', end='2026-12-31T18:00Z', expires='2026-12-31T18:00Z', open_ended=True, towns=['Acton'])
+    assert len(in_force([OW], dt.datetime(2026, 12, 31, 19, 0))) == 1                                   # (2) still counted at 31 Dec 19:00Z
+    old_ = dict(OE, sent='2026-12-30T20:38Z', start='2026-12-30T20:38Z', end='2026-12-31T08:45Z', expires='2026-12-31T08:45Z')
+    U2 = in_force([old_, OE], dt.datetime(2026, 12, 31, 8, 0)); assert len(U2) == 1 and U2[0]['sent'] == '2026-12-31T03:25Z', U2
+    st_, rs_ = decide(dict(nws=dict(alerts=[dict(OE, end=None)]), radar=dict(max_1h_mm=0), forecast=dict(gate=False)), dt.datetime(2026, 12, 31, 9, 0))
+    assert st_ == 'ACTIVE' and 'until further notice' in rs_[0], rs_
     # NWS_HOLD1: an outage keeps the last good read's warnings for 12 h, re-judged at the new time
     FR = dict(event='Flood Warning', sent='2026-12-28T03:01Z', start='2026-12-29T02:43Z', end='2026-12-30T00:00Z', towns=['Fitchburg'], vtec='/O.NEW.KBOX.FL.W.0039.x/')
     FW = dict(event='Flood Watch', sent='2026-12-27T20:00Z', start='2026-12-28T11:00Z', end='2026-12-29T12:00Z', towns=['Worcester'])
