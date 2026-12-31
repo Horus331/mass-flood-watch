@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-31T19:44:00Z",
- "job": "2889243",
- "host": "compute-2-08.int.turing.wpi.edu",
+ "updated": "2026-12-31T20:14:01Z",
+ "job": "2889453",
+ "host": "compute-2-05.int.turing.wpi.edu",
  "chained": true,
- "next_tick": "2889453",
+ "next_tick": "2889581",
  "cluster_tz": "+0000",
  "reservations": [
   {
@@ -54,14 +54,6 @@
  ],
  "my_jobs": [
   {
-   "id": "2888822",
-   "name": "q_bs1b_open_base_v1_cc_collect",
-   "state": "PENDING",
-   "reason": "Dependency",
-   "partition": "short",
-   "start": "N/A"
-  },
-  {
    "id": "2888978",
    "name": "mfw_guard",
    "state": "PENDING",
@@ -70,30 +62,150 @@
    "start": "2026-12-31T21:43:02"
   },
   {
-   "id": "2889453",
+   "id": "2889581",
    "name": "flood_queue",
    "state": "PENDING",
    "reason": "Dependency",
    "partition": "short",
-   "start": "2026-12-31T20:13:42"
+   "start": "2026-12-31T20:43:47"
   },
   {
-   "id": "2889243",
+   "id": "2889587_7",
+   "name": "q_fcd3_forecast_d3_2026123118_post",
+   "state": "PENDING",
+   "reason": "Dependency",
+   "partition": "short",
+   "start": "N/A"
+  },
+  {
+   "id": "2889587_6",
+   "name": "q_fcd3_forecast_d3_2026123118_post",
+   "state": "PENDING",
+   "reason": "Dependency",
+   "partition": "short",
+   "start": "N/A"
+  },
+  {
+   "id": "2889587_5",
+   "name": "q_fcd3_forecast_d3_2026123118_post",
+   "state": "PENDING",
+   "reason": "Dependency",
+   "partition": "short",
+   "start": "N/A"
+  },
+  {
+   "id": "2889587_4",
+   "name": "q_fcd3_forecast_d3_2026123118_post",
+   "state": "PENDING",
+   "reason": "Dependency",
+   "partition": "short",
+   "start": "N/A"
+  },
+  {
+   "id": "2889587_3",
+   "name": "q_fcd3_forecast_d3_2026123118_post",
+   "state": "PENDING",
+   "reason": "Dependency",
+   "partition": "short",
+   "start": "N/A"
+  },
+  {
+   "id": "2889587_2",
+   "name": "q_fcd3_forecast_d3_2026123118_post",
+   "state": "PENDING",
+   "reason": "Dependency",
+   "partition": "short",
+   "start": "N/A"
+  },
+  {
+   "id": "2889587_1",
+   "name": "q_fcd3_forecast_d3_2026123118_post",
+   "state": "PENDING",
+   "reason": "Dependency",
+   "partition": "short",
+   "start": "N/A"
+  },
+  {
+   "id": "2889586_[0]",
+   "name": "q_fcd3_forecast_d3_2026123118_post0",
+   "state": "PENDING",
+   "reason": "Dependency",
+   "partition": "short",
+   "start": "N/A"
+  },
+  {
+   "id": "2889453",
    "name": "flood_queue",
    "state": "RUNNING",
    "reason": "None",
    "partition": "short",
-   "start": "2026-12-31T19:43:41"
+   "start": "2026-12-31T20:13:46"
   },
   {
-   "id": "2888821",
-   "name": "q_bs1b_open_base_v1_cc_repost",
+   "id": "2889585_0",
+   "name": "q_fcd3_forecast_d3_2026123118",
    "state": "RUNNING",
-   "reason": "None",
+   "reason": "Prolog",
    "partition": "short",
-   "start": "2026-12-31T18:13:54"
+   "start": "2026-12-31T20:14:01"
+  },
+  {
+   "id": "2889585_1",
+   "name": "q_fcd3_forecast_d3_2026123118",
+   "state": "RUNNING",
+   "reason": "Prolog",
+   "partition": "short",
+   "start": "2026-12-31T20:14:01"
+  },
+  {
+   "id": "2889585_2",
+   "name": "q_fcd3_forecast_d3_2026123118",
+   "state": "RUNNING",
+   "reason": "Prolog",
+   "partition": "short",
+   "start": "2026-12-31T20:14:01"
+  },
+  {
+   "id": "2889585_3",
+   "name": "q_fcd3_forecast_d3_2026123118",
+   "state": "RUNNING",
+   "reason": "Prolog",
+   "partition": "short",
+   "start": "2026-12-31T20:14:01"
+  },
+  {
+   "id": "2889585_4",
+   "name": "q_fcd3_forecast_d3_2026123118",
+   "state": "RUNNING",
+   "reason": "Prolog",
+   "partition": "short",
+   "start": "2026-12-31T20:14:01"
+  },
+  {
+   "id": "2889585_5",
+   "name": "q_fcd3_forecast_d3_2026123118",
+   "state": "RUNNING",
+   "reason": "Prolog",
+   "partition": "short",
+   "start": "2026-12-31T20:14:01"
+  },
+  {
+   "id": "2889585_6",
+   "name": "q_fcd3_forecast_d3_2026123118",
+   "state": "RUNNING",
+   "reason": "Prolog",
+   "partition": "short",
+   "start": "2026-12-31T20:14:01"
+  },
+  {
+   "id": "2889585_7",
+   "name": "q_fcd3_forecast_d3_2026123118",
+   "state": "RUNNING",
+   "reason": "Prolog",
+   "partition": "short",
+   "start": "2026-12-31T20:14:01"
   }
  ],
- "short_pending": 145,
- "short_running": 145
+ "short_pending": 147,
+ "short_running": 110
 }

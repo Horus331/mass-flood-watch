@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-31T19:44:00Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-31T20:14:00Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2364,5 +2364,8 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | bs1b_open_bw0_v1_cc_collect | collect_scores | completed | 2888818 | 1 / 0 | 2026-12-31T18:13:39Z | 2026-12-31T18:43:39Z |  |
 | bs1b_open_aq1_d2_cc_repost | repost_plan | completed | 2888819 | 1 / 0 | 2026-12-31T18:13:39Z | 2026-12-31T18:43:39Z |  |
 | bs1b_open_aq1_d2_cc_collect | collect_scores | completed | 2888820 | 1 / 0 | 2026-12-31T18:13:39Z | 2026-12-31T18:43:39Z |  |
-| bs1b_open_base_v1_cc_repost | repost_plan | running | 2888821 | 0 / 0 | 2026-12-31T18:13:39Z |  |  |
-| bs1b_open_base_v1_cc_collect | collect_scores | pending | 2888822 | 0 / 0 | 2026-12-31T18:13:39Z |  |  |
+| bs1b_open_base_v1_cc_repost | repost_plan | failed | 2888821 | 0 / 1 | 2026-12-31T18:13:39Z | 2026-12-31T20:14:00Z | log: logs/bs1b_open_base_v1_cc_repost.txt |
+| bs1b_open_base_v1_cc_collect | collect_scores | failed | 2888822 | 0 / 1 | 2026-12-31T18:13:39Z | 2026-12-31T20:14:00Z |  |
+| fcd3_forecast_d3_2026123118 | forecast_d3 | submitted | 2889585 |  /  | 2026-12-31T20:14:00Z |  |  |
+| fcd3_forecast_d3_2026123118_post0 | forecast_d3 | submitted | 2889586 |  /  | 2026-12-31T20:14:00Z |  |  |
+| fcd3_forecast_d3_2026123118_post | forecast_d3 | submitted | 2889587 |  /  | 2026-12-31T20:14:00Z |  |  |
