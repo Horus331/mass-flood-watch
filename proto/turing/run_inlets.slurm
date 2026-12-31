@@ -26,7 +26,7 @@ mkdir -p $BASEWORK
 ) 9>$BASEWORK/code_$PIN.lock
 cd $CODE; echo "code $(git rev-parse HEAD) in $CODE"
 unset LF_INLETS LF_INLETS_CLOG LF_INLETS_D LF_INLETS_LEAF LF_INLETS_NETCAP LF_DRAINS LF_DRAIN_DESIGN LF_EXE LF_EXE_CUDA
-source <(cd $REPO && python proto/turing/inlets_plan.py env $PLAN $IDX)     # the plan is read from the queue checkout (main): a plan made after PIN still runs at PIN
+E_=$(cd $REPO && python proto/turing/inlets_plan.py env $PLAN $IDX) || { echo "plan env failed for task $IDX"; exit 2; }; eval "$E_"     # the plan is read from the queue checkout (main): a plan made after PIN still runs at PIN
 [[ "${NAME:-}" =~ ^[a-z0-9_]{3,80}$ && "${RESULTS_ROOT:-}" =~ ^[A-Za-z0-9_]+$ && -n "${STORM:-}" ]] || { echo "plan task $IDX not readable"; exit 2; }
 R=$BASEWORK/$RESULTS_ROOT/$NAME
 # SKIP_DONE=1 (22 Dec 2026): re-run only the tasks of a plan that did not finish (a finished task keeps its result; nothing is deleted)

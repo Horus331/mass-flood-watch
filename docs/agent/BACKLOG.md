@@ -363,6 +363,8 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
 
 - **AQUEDUCT1 step f arm (31 Dec 16Z):** carry LF_XING_SKIP=docs/proto/calib/aqueduct1_lead_xings.json (103 crossings over the buried aqueduct) as its own arm in the next practice batch; marks in PREREG_AQUEDUCT1 Amendment 3.
 
+- **PLAN_ENV1 (31 Dec 18Z, found by the autopilot):** a plan that fails inlets_plan.py check() was swallowed by eval/source <(...). Mended in repost_plan.slurm (stops non-zero, job fails if any task FAILED) and run_inlets.slurm; still to mend the same pattern in design_storm, hist_storm, run_plan_display, run_plan_gpu, score_plan. collect_scores swallows a failed pull (|| true): queue collects one after another until the pull is locked. Look for a stray FAILED at the top of LF_WORK (don't clear anything else).
+
 ## Watch every run
 - **Nowcast method:** flag any `pysteps_error` in docs/site/data nowcast.json (failing since 14 Dec; fix after the storm is scored).
 - **Archive health:** read docs/proto/live/archive_health.json. Flag it in the hand-off when `yesterday_complete` is false, when
