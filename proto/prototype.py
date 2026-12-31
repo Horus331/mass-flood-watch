@@ -166,6 +166,20 @@ LABEL_GROUPS = {'all': None, 'flood_closure': ('flooded', 'closed', 'impassable'
                 'culvert_washout': ('culvert_failure', 'washout', 'sinkhole', 'bridge_damage'), 'other_damage': ('other_damage',)}
 
 
+
+def chan_level_cells(WM, Z, tol=1.0):
+    """BRIDGE_START1 road-height mend (opt-in PROTO_CHAN_CREST=1; docs/proto/calib/PREREG_AQUEDUCT1.md): cells that touch (8 neighbours) a
+    water / channel / carved cell (watermask.npy) and whose model ground is at most `tol` m above the lowest such neighbour.  Road points
+    there read depth above the road's own 10 m lidar crest (z_raw_max10), as Interstates already do, so river water spilling onto the
+    20 m bank cell under or beside a road is not read as water on the road.  Points on WM cells are already dropped."""
+    WM = np.asarray(WM, bool); Z = np.asarray(Z, np.float32); ny, nx = WM.shape
+    BIG = np.float32(1e9); zw = np.where(WM, Z, BIG); low = np.full((ny, nx), BIG, np.float32)
+    P = np.pad(zw, 1, constant_values=BIG)
+    for dr in (-1, 0, 1):
+        for dc in (-1, 0, 1):
+            if dr or dc: low = np.minimum(low, P[1 + dr:1 + dr + ny, 1 + dc:1 + dc + nx])
+    return (~WM) & (low < BIG) & (Z - low <= tol)
+
 def phi(x):
     return 0.5 * (1.0 + np.vectorize(math.erf)(x / math.sqrt(2.0)))
 
@@ -619,6 +633,7 @@ def run(run_dir, out, segments, crossings, reports, facilities, repeat_csv, top=
     ZRf = load_npz(os.path.join(run_dir, 'z_raw.npz')); shp = tuple(meta['shape'])
     ZC_ = (ZRf['z_raw_max10'] if 'z_raw_max10' in ZRf else ZRf['z_raw']).astype(np.float32) if ZRf is not None and ZRf['z_raw'].shape == shp else None
     bridges_on = os.environ.get('PROTO_BRIDGES', '1') == '1' and ZC_ is not None and R['Z'] is not None
+    CHAN_CREST = os.environ.get('PROTO_CHAN_CREST', '0') == '1'; CHAN_LEVEL_M = float(os.environ.get('PROTO_CHAN_LEVEL_M', '1.0'))
     geo = dict(rule='on' if bridges_on else 'off (PROTO_BRIDGES=0 or no z_raw.npz)', deck_gap_m=DECK_GAP_M, deck_radius_m=DECK_RADIUS_M, deck_nbi_m=DECK_NBI_M)
     roads_ = S['props']['road']; cls_all = np.asarray(props['cls'])
     import re as _re                                            # Interstates: class 2 named I-nn (MA class 2 is exactly the Interstates)
@@ -659,6 +674,10 @@ def run(run_dir, out, segments, crossings, reports, facilities, repeat_csv, top=
                 geo.update(deck_points_dropped=int((_cache['deck'] & keep_).sum()), deck_segments=int(len(np.unique(P_['seg'][_cache['deck'] & keep_]))))
             keep_ &= ~_cache['deck']
             dz_ = np.where(interstate[P_['seg']], np.maximum(ZC_[P_['r'], P_['c']] - R['Z'][P_['r'], P_['c']], 0.0), 0.0).astype(np.float32)
+            if CHAN_CREST and WM is not None and WM.shape == shp:     # opt-in BRIDGE_START1 road-height mend (PREREG_AQUEDUCT1.md): points beside a channel at its level
+                lev_ = chan_level_cells(WM, R['Z'], CHAN_LEVEL_M)[P_['r'], P_['c']]
+                dz_ = np.where(lev_, np.maximum(ZC_[P_['r'], P_['c']] - R['Z'][P_['r'], P_['c']], 0.0), dz_).astype(np.float32)
+                geo['chan_crest'] = dict(rule=f'points on cells next to water / channel cells and within {CHAN_LEVEL_M} m of their ground read water above the 10 m crest', points=int((lev_ & keep_).sum()))
         P_ = {k: v[keep_] for k, v in P_.items()}
         if dz_ is not None: P_['dz'] = dz_[keep_]
         return P_

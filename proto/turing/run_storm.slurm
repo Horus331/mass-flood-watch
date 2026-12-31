@@ -27,9 +27,12 @@ echo "== net check"; for u in https://huggingface.co https://noaa-mrms-pds.s3.am
 export LF_STAGE=${STAGE:-}
 # LF_DRAINNET with the SWMM engine (SWMM_PLAN.md option b): PySWMM as in drainnet_dev.slurm
 [ "${LF_DRAINNET_ENGINE:-}" = swmm ] && { python -c "import pyswmm" 2>/dev/null || pip install -q pyswmm==2.2.0; python -c "import pyswmm; print('pyswmm', pyswmm.__version__)"; }
-time python sim/colab/w9_lisflood.py
+# POST_AS=<name> (opt-in, with STAGE=post): re-read a KEPT run (NAME) with other post settings (e.g. PROTO_CHAN_CREST) into results/<POST_AS>; the run itself is not redone or changed
+[ -n "${POST_AS:-}" ] && { [[ "$POST_AS" =~ ^[A-Za-z0-9_]+$ && "${STAGE:-}" = post ]] || { echo "POST_AS needs STAGE=post and a plain name"; exit 2; }; }
+[ -n "${POST_AS:-}" ] || time python sim/colab/w9_lisflood.py
 [ "${STAGE:-}" = solve ] && { echo "solve stage done; post-process with STAGE=post"; exit 0; }
 OUT=$(ls -d $LF_WORK/run_${STORM}_proto_${NAME}/out)
+[ -n "${POST_AS:-}" ] && { [ -f $OUT/meta.json ] || { echo "POST_AS: no kept run $OUT"; exit 2; }; NAME=$POST_AS; }      # results and publish under the new name
 mkdir -p results/$NAME
 if [ "${SEGDUMP:-0}" = 1 ]; then   # light post-processing for test runs (DISTRICT_MAP_PREREG.md): closures + per-segment P and strict label matches only
   python proto/forecast_ens.py proto --run-dir "$OUT" --out results/$NAME --storm $STORM --dump results/$NAME/seg.json | tail -5
