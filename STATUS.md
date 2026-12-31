@@ -1,6 +1,6 @@
 # Turing queue status
 
-Updated 2026-12-31T14:12:43Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
+Updated 2026-12-31T14:42:49Z by `proto/turing/queue_runner.py` on Turing. Requests: `jobs.json` on this branch.
 
 | request | kind | status | Slurm job | tasks done / failed | submitted | finished | note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2347,7 +2347,7 @@ sbatch: error: Batch job submission failed: Job violates accounting/QOS polic |
 | bridge_start1_step0b | site_readout | completed | 2887370 | 1 / 0 | 2026-12-31T11:11:14Z | 2026-12-31T11:41:46Z |  |
 | river_base1_step0d | site_readout | completed | 2887371 | 1 / 0 | 2026-12-31T11:11:14Z | 2026-12-31T11:41:46Z |  |
 | aqueduct1_near60 | site_readout | completed | 2887712 | 1 / 0 | 2026-12-31T12:12:03Z | 2026-12-31T12:42:15Z |  |
-| fcd3_forecast_d3_2026123112 | forecast_d3 | submitted | 2888094 |  /  | 2026-12-31T14:12:43Z |  |  |
-| fcd3_forecast_d3_2026123112_post0 | forecast_d3 | submitted | 2888095 |  /  | 2026-12-31T14:12:43Z |  |  |
-| fcd3_forecast_d3_2026123112_post | forecast_d3 | submitted | 2888096 |  /  | 2026-12-31T14:12:43Z |  |  |
+| fcd3_forecast_d3_2026123112 | forecast_d3 | running | 2888094 | 0 / 0 | 2026-12-31T14:12:43Z |  |  |
+| fcd3_forecast_d3_2026123112_post0 | forecast_d3 | pending | 2888095 | 0 / 0 | 2026-12-31T14:12:43Z |  |  |
+| fcd3_forecast_d3_2026123112_post | forecast_d3 | pending | 2888096 | 0 / 0 | 2026-12-31T14:12:43Z |  |  |
 | aqueduct1_xing20 |  | rejected |  |  /  | 2026-12-31T14:12:43Z |  | env key 'MODE' not listed for kind |
