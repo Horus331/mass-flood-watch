@@ -1382,7 +1382,8 @@ def build_inputs(BOX, RES, S, TOK):
     SGC = os.environ.get('LF_SGC', '0') == '1'
     if os.environ.get('LF_CHAN', 'vol') != 'none':
         try:
-            CH = hf_grid('channels30/channels30.npz', 'channels30/channels30_meta.json', ['chan', 'water', 'width', 'depth'])
+            _CHD = os.environ.get('LF_CHANNELS', 'channels30')     # AQUEDUCT1 (opt-in): channels30_v3 = no buried aqueducts
+            CH = hf_grid(f'{_CHD}/channels30.npz', f'{_CHD}/channels30_meta.json', ['chan', 'water', 'width', 'depth'])
             water |= CH['water'].astype(bool); chan = CH['chan'].astype(bool) & ~sea
             CW = np.where(chan, CH['width'].astype(np.float32), 0); CD = np.where(chan, CH['depth'].astype(np.float32), 0)
             if FINE and os.environ.get('LF_FINE_CHAN'):   # P1 fine grids (PREREG Amendment 1): the 30 m channel raster is ~30 m wide at 1 m; take the
@@ -1781,8 +1782,8 @@ def main():
                 INFLOW = lf_inflow.from_prep(json.load(open(pp_)), BOX, RES, I['Z'], I['chan'], log=log)
             elif os.environ.get('LF_INFLOW_SCOPE', 'gauges') == 'edge':   # opt-in (docs/proto/inflow/PREREG.md): every river entering the box, not only gauged ones
                 from huggingface_hub import hf_hub_download as hfd_
-                D_ = np.load(hfd_(REPO, 'data/channels30/channels30.npz', repo_type='dataset', token=TOK))
-                M_ = json.load(open(hfd_(REPO, 'data/channels30/channels30_meta.json', repo_type='dataset', token=TOK)))
+                D_ = np.load(hfd_(REPO, f"data/{os.environ.get('LF_CHANNELS', 'channels30')}/channels30.npz", repo_type='dataset', token=TOK))
+                M_ = json.load(open(hfd_(REPO, f"data/{os.environ.get('LF_CHANNELS', 'channels30')}/channels30_meta.json", repo_type='dataset', token=TOK)))
                 GE_ = lf_inflow.grid_entries(D_['area'], D_['chan'], M_['box'], M_['res_m'], BOX, float(os.environ.get('LF_INFLOW_MIN_KM2', '10')))
                 log(f'LF_INFLOW_SCOPE=edge: {len(GE_)} rivers enter the box (channel grid, >= {os.environ.get("LF_INFLOW_MIN_KM2", "10")} km2): '
                     + ', '.join(f"{g['edge']} {g['up_km2_grid']:.0f}" for g in GE_[:12]))
