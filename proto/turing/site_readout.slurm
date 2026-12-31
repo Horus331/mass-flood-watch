@@ -17,7 +17,7 @@
 set -eo pipefail
 source proto/turing/env.sh
 [[ "${NAMES:-}" =~ ^[A-Za-z0-9_]+(,[A-Za-z0-9_]+)*$ ]] || { echo "NAMES must be a comma list of result folder names"; exit 2; }
-case "${SCRIPT:-marlborough_sites}" in marlborough_sites|site_diag|site_diag_raw|site_diag_cells|culvert_d1|noonset_check|top3pct_dec2026|kofn_dump|dry_cycle|rank_dump|small_rain1|open_spin1) ;; *) echo "SCRIPT must be marlborough_sites, site_diag, site_diag_raw, site_diag_cells, culvert_d1, noonset_check, top3pct_dec2026 or kofn_dump"; exit 2;; esac
+case "${SCRIPT:-marlborough_sites}" in marlborough_sites|site_diag|site_diag_raw|site_diag_cells|culvert_d1|noonset_check|top3pct_dec2026|kofn_dump|dry_cycle|rank_dump|small_rain1|open_spin1|river_base1) ;; *) echo "SCRIPT must be marlborough_sites, site_diag, site_diag_raw, site_diag_cells, culvert_d1, noonset_check, top3pct_dec2026 or kofn_dump"; exit 2;; esac
 if [ "${SCRIPT}" = site_diag_raw ]; then python proto/site_diag.py rawrain ${NAMES//,/ }      # radar rain at the sites (MRMS, network)
 elif [ "${SCRIPT}" = site_diag_cells ]; then python proto/site_diag.py cells                   # inputs at the site cells (NAMES=miss_cells)
 elif [ "${SCRIPT}" = culvert_d1 ]; then python proto/culvert_sizes_d1.py turing ${NAMES//,/ }        # D1 overtopping layer, v1 and d1 sizes (PREREG_D1.md)
