@@ -17,11 +17,11 @@ source proto/turing/env.sh >/dev/null 2>&1 || true
 [[ "${PLAN:-}" =~ ^proto/turing/plans/[A-Za-z0-9_]+\.json$ ]] || { echo "PLAN must be proto/turing/plans/<name>.json"; exit 2; }
 N=$(python -c "import json,sys; print(len(json.load(open(sys.argv[1]))['tasks']))" $PLAN)
 SRC=$(python -c "import json,sys,re; s=json.load(open(sys.argv[1]))['source_root']; assert re.fullmatch(r'[A-Za-z0-9_]+', s); print(s)" $PLAN)
-NFAIL=$(mktemp); export NFAIL
+NFAIL=$(mktemp); NKEPT=$(mktemp); export NFAIL NKEPT      # no_kept_run (old gap, nothing to re-post) is listed but does not fail the job
 for i in $(seq 0 $((N - 1))); do
   ( E=$(python proto/turing/inlets_plan.py env $PLAN $i) || { echo "plan env failed for task $i: nothing re-posted"; exit 3; }; eval "$E"      # a plan error stops the job, non-zero (31 Dec)
     R=$LF_WORK/$RESULTS_ROOT/$NAME; OUT=$LF_WORK/$SRC/work_$NAME/run_${STORM}_proto_${NAME}/out; mkdir -p $R; rm -f $R/DONE $R/FAILED
-    fail() { echo "$1" > $R/FAILED; echo "$NAME FAILED: $1"; echo "$NAME" >> $NFAIL; exit 0; }
+    fail() { echo "$1" > $R/FAILED; echo "$NAME FAILED: $1"; if [ "$1" = no_kept_run ]; then echo "$NAME" >> $NKEPT; else echo "$NAME ($1)" >> $NFAIL; fi; exit 0; }
     [ -f $OUT/meta.json ] || fail no_kept_run
     F=$R/full; mkdir -p $F
     python proto/prototype.py --run-dir "$OUT" --storm $STORM --out $F > $R/prototype_log.txt 2>&1 || fail prototype
@@ -41,5 +41,6 @@ PY
     echo ok > $R/DONE; echo "$NAME ok" )
 done
 echo "re-posted $N tasks of $PLAN"
+[ -s $NKEPT ] && echo "$(wc -l < $NKEPT) task(s) had no kept run (not counted as failures): $(paste -sd, $NKEPT)"
 [ -s $NFAIL ] && { echo "$(wc -l < $NFAIL) task(s) FAILED: $(paste -sd, $NFAIL)"; exit 1; }      # the queue then shows failed, not completed
 echo "all $N tasks re-posted"
