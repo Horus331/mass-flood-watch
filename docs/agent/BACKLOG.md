@@ -1,6 +1,7 @@
 # Backlog
 
 ## The queue (one ranked list; at most 3 in progress; set 20 Dec 2026, Mo agreed on a call)
+- **LABEL_AUDIT1 (31 Dec 19Z, top):** practice key re-read with the frozen LABELS_OPEN_AUDIT rules: official 11 / 40 at 3 % becomes 2 / 14 (red-line 1 to 0); docs/proto/rank/LABEL_AUDIT1.md. Next: 4 unreviewed rows to two blind readers; opt-in NWS type rule in events_build.py; show every practice result on both keys. Held-out key gets the rule inside the 5-7 Jan run, as fixed on 25 Dec.
 - **ROAD_LINES1 (31 Dec 11Z, top; found by the autopilot, reproduced, mended):** proto/river_base1.py road_lines() kept only the last piece of a road id (58 % of roads have several); BRIDGE_START1 step 0 and RIVER_BASE1 step 0c per-road tables withdrawn and rerun (PREREG_AQUEDUCT1.md, ROAD_LINES1 correction). Any other script that builds road lines from network.json by id should be checked the same way.
 
 Work the top of the list. An item moves into "in progress" only when one of the three finishes or is blocked. Missing data stays on
