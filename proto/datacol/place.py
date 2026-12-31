@@ -127,6 +127,10 @@ if os.path.exists(p):
         if not re.search('CR-(Worcester|Fitchburg|Franklin)', r['routes']) or not w[:4].startswith('20'): continue
         for tn in [n for n in T if re.search(r'(?<!to )(?<!from )\b' + n.title() + r'\b(?! Line)', t) and re.search(r'(?i)flood[^.]{0,60}' + n + '|' + n + r'[^.]{0,40}flood', t)]:
             if (w[:10], tn) not in s6: s6.add((w[:10], tn)); add('MBTA track flooding', d8(w), tn, '', None, None, 'rail line in town', 'reported by the railway', t, 'https://performancedata.mbta.com/', w[11:16])
+# 7 weather app reports (mPING part of the US Flood Database, CC BY 4.0), 2012 to 2018; the phone's position, which may be beside the water, not in it
+p = f'{D}/usfd/mPing_1030_csv.csv.gz'
+for r in csv.DictReader(gzip.open(p, 'rt')) if os.path.exists(p) else []:
+    st = 'Street' in r['description']; add('weather app (mPING)', d8(r['obtime']), r['town'], near_road(float(r['lon']), float(r['lat']))[0] if st else '', round(float(r['lon']), 3), round(float(r['lat']), 3), 'street point' if st else 'phone position', 'reported by a person on an app', r['description'], 'https://doi.org/10.5281/zenodo.7545697', r['obtime'][11:16])
 rows.sort(key=lambda r: (r['date'], r['source'])); json.dump(None, open('/dev/null', 'w'))
 with gzip.open(f'{OUT}/new_records.csv.gz', 'wt', newline='') as f: w = csv.DictWriter(f, list(rows[0])); w.writeheader(); w.writerows(rows)
 # counts
