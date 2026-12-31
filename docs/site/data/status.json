@@ -1,16 +1,16 @@
 {
- "made": "2026-12-31T21:07Z",
+ "made": "2026-12-31T21:22Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-31T21:07Z",
+ "last_condition": "2026-12-31T21:22Z",
  "reasons": [
   "Flood Warning until further notice (Franklin, Holliston, Medfield, Medway, ...)",
-  "Flood Warning until 2027-01-03T00:00Z (Framingham, Natick, Sudbury, Wayland)",
   "Flood Warning until 2027-01-02T00:00Z (Acton, Berlin, Bolton, Hudson, ...)",
+  "Flood Warning until 2027-01-03T00:00Z (Framingham, Natick, Sudbury, Wayland)",
   "Flood Warning until 2027-01-01T14:00Z (Ayer, Dunstable, Groton, Harvard, ...)",
   "Flood Watch from 2027-01-01T12:00Z until further notice (Acton)",
   "Flood Warning (river) from 2027-01-01T00:00Z until further notice (Acton)",
@@ -18,7 +18,7 @@
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-31T21:07Z",
+   "last": "2026-12-31T21:22Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -43,19 +43,6 @@
      "event": "Flood Warning",
      "sent": "2026-12-31T16:11Z",
      "start": "2026-12-31T16:11Z",
-     "end": "2027-01-03T00:00Z",
-     "towns": [
-      "Framingham",
-      "Natick",
-      "Sudbury",
-      "Wayland"
-     ],
-     "vtec": "/O.EXT.KBOX.FL.W.0036.000000T0000Z-270103T0000Z/"
-    },
-    {
-     "event": "Flood Warning",
-     "sent": "2026-12-31T16:11Z",
-     "start": "2026-12-31T16:11Z",
      "end": "2027-01-02T00:00Z",
      "towns": [
       "Acton",
@@ -69,6 +56,19 @@
       "Wayland"
      ],
      "vtec": "/O.EXT.KBOX.FL.W.0044.000000T0000Z-270102T0000Z/"
+    },
+    {
+     "event": "Flood Warning",
+     "sent": "2026-12-31T16:11Z",
+     "start": "2026-12-31T16:11Z",
+     "end": "2027-01-03T00:00Z",
+     "towns": [
+      "Framingham",
+      "Natick",
+      "Sudbury",
+      "Wayland"
+     ],
+     "vtec": "/O.EXT.KBOX.FL.W.0036.000000T0000Z-270103T0000Z/"
     },
     {
      "event": "Flood Warning",
@@ -128,8 +128,8 @@
    ]
   },
   "radar": {
-   "last": "2026-12-31T21:04Z",
-   "next": "2026-12-31T21:06Z",
+   "last": "2026-12-31T21:18Z",
+   "next": "2026-12-31T21:20Z",
    "product": "MRMS RadarOnly QPE 1 h",
    "max_1h_mm": 0.0
   },
@@ -152,8 +152,8 @@
    ]
   },
   "live_feeds": {
-   "last": "2026-12-31T20:16Z",
-   "next": "2026-12-31T21:16Z",
+   "last": "2026-12-31T21:12Z",
+   "next": "2026-12-31T22:12Z",
    "feeds": {
     "rain": "ok",
     "nowcast": "ok",
@@ -165,8 +165,8 @@
    }
   },
   "usgs_gauges": {
-   "last": "2026-12-31T20:17Z",
-   "next": "2026-12-31T21:17Z",
+   "last": "2026-12-31T21:13Z",
+   "next": "2026-12-31T22:13Z",
    "gauges": 37,
    "note": "USGS updates every ~15 min; this site reads them hourly (live feeds)"
   }
