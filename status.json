@@ -84258,10 +84258,65 @@
     "tasks": 7,
     "done": 6,
     "failed": 0,
-    "elapsed": "00:27:57"
+    "elapsed": "00:30:27"
    }
+  },
+  "score_start0_r18": {
+   "status": "submitted",
+   "slurm_id": "2882989",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/open_bw0_v1.json",
+    "PIN": "45adfa29a4dd9640a78c921b92afa4a55fe95db6",
+    "MRMS_REFRESH": "1",
+    "SKIP_DONE": "1"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "04:00:00",
+    "mem": "64G",
+    "array": "3"
+   },
+   "after": [],
+   "at": "2026-12-31T00:05:33Z",
+   "error": null
+  },
+  "score_start0_r18_segpd": {
+   "status": "submitted",
+   "slurm_id": "2882990",
+   "kind": "segpd_dump",
+   "env": {
+    "PLAN": "proto/turing/plans/open_bw0_v1.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "03:00:00"
+   },
+   "after": [
+    "score_start0_r18"
+   ],
+   "at": "2026-12-31T00:05:33Z",
+   "error": null
+  },
+  "score_start0_r18_collect": {
+   "status": "submitted",
+   "slurm_id": "2882991",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_bw0_v1.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "score_start0_r18_segpd"
+   ],
+   "at": "2026-12-31T00:05:33Z",
+   "error": null
   }
  },
- "updated": "2026-12-30T23:35:13Z",
+ "updated": "2026-12-31T00:05:33Z",
  "paused": false
 }
