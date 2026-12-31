@@ -25,6 +25,7 @@ for i in $(seq 0 $((N - 1))); do
     F=$R/full; mkdir -p $F
     python proto/prototype.py --run-dir "$OUT" --storm $STORM --out $F > $R/prototype_log.txt 2>&1 || fail prototype
     cp $OUT/meta.json $F/flood_meta.json
+    python -c "import json,sys; d=json.load(open(sys.argv[1])); 'chan_crest' in d and json.dump(d['chan_crest'], open(sys.argv[2], 'w'))" $F/summary.json $R/chan_crest.json || true   # PROTO_CHAN_CREST readout
     LBL=$( (ls proto/data/labels_${STORM}_*.csv proto/data/labels_${STORM}_*.geojson 2>/dev/null || true) | paste -sd, -)
     [ -n "$LBL" ] && { python -c "import sys; sys.path.insert(0, 'proto'); import closure_ml as C; C.extract('$OUT', '$STORM', '$LBL'.split(','), out_dir='$F')" | tail -2 || fail closure_ml; }
     python proto/score_v2.py --run $F --storm $STORM --out $R/score_v2.json | tail -3 || fail score_v2

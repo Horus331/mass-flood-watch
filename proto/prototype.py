@@ -678,6 +678,8 @@ def run(run_dir, out, segments, crossings, reports, facilities, repeat_csv, top=
                 lev_ = chan_level_cells(WM, R['Z'], CHAN_LEVEL_M)[P_['r'], P_['c']]
                 dz_ = np.where(lev_, np.maximum(ZC_[P_['r'], P_['c']] - R['Z'][P_['r'], P_['c']], 0.0), dz_).astype(np.float32)
                 geo['chan_crest'] = dict(rule=f'points on cells next to water / channel cells and within {CHAN_LEVEL_M} m of their ground read water above the 10 m crest', points=int((lev_ & keep_).sum()))
+                _dzc = (ZC_[P_['r'], P_['c']] - R['Z'][P_['r'], P_['c']])[lev_ & keep_]
+                if len(_dzc): geo['chan_crest'].update(dz_median_m=round(float(np.median(_dzc)), 2), dz_p90_m=round(float(np.percentile(_dzc, 90)), 2), dz_over_05m=int((_dzc > 0.5).sum()))
         P_ = {k: v[keep_] for k, v in P_.items()}
         if dz_ is not None: P_['dz'] = dz_[keep_]
         return P_
@@ -1009,6 +1011,7 @@ def run(run_dir, out, segments, crossings, reports, facilities, repeat_csv, top=
         try:
             import damage as DMG; summ['damage'] = DMG.run_layer(run_dir, out)
         except Exception as e_: summ['damage'] = dict(error=repr(e_)[:200])
+    if 'chan_crest' in geo: summ['chan_crest'] = geo['chan_crest']      # PROTO_CHAN_CREST readout (BRIDGE_START1)
     json.dump(summ, open(os.path.join(out, 'summary.json'), 'w'), indent=1)
     write_map(os.path.join(out, 'map.html'), out, meta, np.where(WM, 0, H) if WM is not None else H, summ)
     write_figure(os.path.join(out, 'figure.png'), meta, H, S, keep)

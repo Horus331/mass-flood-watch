@@ -215,3 +215,18 @@ e. Live only after a, b and d pass, with a CHANGELOG entry. Also check crossings
   no-rain, the b run). Marks as fixed above: 0 of the 4 (50340, 45406, 834, 46146) close in c1; Ash Street open; Framingham 0 of 20;
   no practice storm before these pass. Known risk, written now: the documented culvert failures sit beside channels, so the practice
   batch may lose sites; that is what its arm will show. No 3 % gain claimed; 26.8 % untouched.
+
+## BRIDGE_START1 mend: no-rain re-reads (31 Dec 17:05Z) and the practice arm marks
+- bs1_cc_c1 (Clinton no-rain, c1 run re-read): roads at P >= 0.5 go from 4 to 0 (50340, 45406, 834, 46146); P lowered on 314 roads,
+  raised on none (reproduced from seg.json; the autopilot read the same). bs1_cc_b (Framingham no-rain): 0 of 7,144 before and after, so
+  that box could not fail. The written marks pass, with two limits the autopilot raised: the mend covers 13 % of the Clinton road points
+  and 17 % of Framingham's (far wider than 4 roads), and a dry run can't show whether it hides real floods. Code read, not tested: it
+  counts ponds and carved cells as well as channels, uses a 1.0 m level tolerance, and the 10 m crest may be a bank, not the road.
+- Practice arm, re-posts of kept runs, no solve: cc_base_v1 (open_base_v1, live setting), cc_bw0_v1 (the 15 start-in-rain storms, live
+  setting), cc_d2_v1 (aq1_d2). Scored like the 11 / 40 practice number: base storms from cc_base_v1, the 15 swapped from cc_bw0_v1.
+  prototype.py, score_v2.py and segpd_dump.py differ from the pins only by opt-ins that are off here, so the parents need no re-post.
+  Each storm also writes chan_crest.json (covered points, median and 90th percentile of the 10 m crest above the 20 m ground).
+- Marks, fixed before reading: the live-setting arm keeps 11 of 40 official or better and red-line 1 of 40 or better, with 121 or fewer
+  roads flagged; no official place held at 3 % is lost through this rule alone; if the median crest offset on covered points is over
+  0.5 m, compare with a road-line height (rebuild branch, road_heights.npz) before any further step. The d2 arm is read the same way
+  against d2 (11 of 40, red-line 1, 122 flags) and for roads 161 and 26359 (ev20180302). No 3 % gain claimed; not live; 26.8 % untouched.
