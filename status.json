@@ -84342,7 +84342,7 @@
    "finished": "2026-12-31T00:35:55Z"
   },
   "river_base1_step0": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2883593",
    "kind": "site_readout",
    "env": {
@@ -84352,9 +84352,17 @@
    "sbatch": {},
    "after": [],
    "at": "2026-12-31T01:06:04Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:10"
+   },
+   "finished": "2026-12-31T01:36:20Z"
   }
  },
- "updated": "2026-12-31T01:06:04Z",
+ "updated": "2026-12-31T01:36:21Z",
  "paused": false
 }
