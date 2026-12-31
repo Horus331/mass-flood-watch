@@ -55605,6 +55605,24 @@
     "NAMES": "bridge_start1_step0"
    },
    "why": "BRIDGE_START1 step 0 (PREREG_AQUEDUCT1.md)"
+  },
+  {
+   "id": "bridge_start1_step0b",
+   "kind": "site_readout",
+   "env": {
+    "SCRIPT": "bridge_start1",
+    "NAMES": "bridge_start1_step0b"
+   },
+   "why": "BRIDGE_START1 step 0 rerun after ROAD_LINES1"
+  },
+  {
+   "id": "river_base1_step0d",
+   "kind": "site_readout",
+   "env": {
+    "SCRIPT": "river_base1",
+    "NAMES": "river_base1_step0d"
+   },
+   "why": "RIVER_BASE1 step 0c per-road table rerun after ROAD_LINES1"
   }
  ],
  "cancel": [
