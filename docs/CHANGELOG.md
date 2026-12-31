@@ -2,6 +2,10 @@
 
 Newest first. Model changes, live-system changes and evaluation results that change what the site says.
 
+## 2026-12-31
+
+- Dec 24 storm test, reading 1 (scoring only): a fresh pull of reports found no official flood report on a District 3 road in the window, only 4 SeeClickFix posts, so the test reads as counts only. Nothing live changes.
+
 ## 2026-12-30
 
 - Correction (31 Dec 00Z): the 21 Dec start-water setting (LF_BASEFLOW_WATER=0) removes start water not only on lakes and reservoirs but on every water-mask cell, which includes wide rivers and channels draining more than 50 km2. The results measured with it stand; a test of a lake-only version is planned (docs/proto/calib/PREREG_RIVER_BASE1.md). Nothing live changes.

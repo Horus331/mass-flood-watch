@@ -1056,3 +1056,17 @@ Operations note 94 (30 Dec 10:52Z; before the first reading; no flood report ope
   it prints the share of polls in the window, up to 25 Dec 07:56Z, that dropped events (the autopilot counts 69 of 77; the read
   recounts it from the poll log), so that zero MassDOT rows is not read as zero closures. The read uses the fresh pull's _lsr_raw side
   file and checks that LSR, MassDOT and SeeClickFix each say ok in the run log (Op note 94).
+
+- **Op note 96 (31 Dec 03:10Z, READ 1, counts only):** fresh pull at 03:00Z (labels_window.yml run 52890473756, out
+  proto/data/labels_arc20261224_read1_auto.csv and its _lsr_raw side file); the run log says ok for LSR, MassDOT and SeeClickFix.
+  Scorer selftest passes. Collect over the rule window 24 Dec 00Z to 26 Dec 03Z (73-town filter): 4 rows, all SeeClickFix (crowd,
+  descriptive only), every row inside the window. LSR: 22 Massachusetts rows in the raw file, 11 flood-type, none in a District 3 town
+  (Newton, Rowe, Westfield, New Bedford, Rehoboth, Attleborough, Westport, Holbrook, and 3 coastal). MassDOT: 0 flood rows, so no EventId
+  twice and ROW_MIX1 moves 0 rows; beside it, 69 of 77 polls in the window up to the 25 Dec parser fix dropped events
+  (EVENTS_FEED1_loss.json), so zero MassDOT rows is not zero closures. Storm Events: not in this pull. Score
+  (docs/proto/prospective/dec2026_24/read1_score.json): 0 located official reports, 0 places, so every list reads 0 hits and the reading is
+  counts only, as expected. Comparators printed: length shares c 6.5 %, d 5.6 %, e 6.3 %, at the 820 cut c 4.0 %, d 3.2 %, e 3.9 %, D10 4.1 %.
+  Against the old files: the 26 Dec file held 3 SeeClickFix rows and the gap file 1; the fresh file holds 7 SeeClickFix rows (3 of them
+  after the window), nothing lost; no LSR or MassDOT row in either. The old-rule / new-rule word count of Op note 83 is not done here: the
+  label file keeps only rows that pass a rule, so the old rule needs the raw SeeClickFix text; owed. RAIN_SPLIT1 cannot be read on 0
+  reports. The frozen lists, rules and marks are unchanged.
