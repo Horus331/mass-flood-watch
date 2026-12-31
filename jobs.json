@@ -55898,6 +55898,19 @@
     "bs1b_open_aq1_d2_cc_collect"
    ],
    "why": "BRIDGE_START1 mend arm: bring open_base_v1_cc scores to main (collects one after another)"
+  },
+  {
+   "id": "bs1c_open_base_v1_cc_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_base_v1_cc.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "why": "BRIDGE_START1 arm: collect the 62 re-posted base storms (the first collect was blocked by the re-post's exit)"
   }
  ],
  "cancel": [
