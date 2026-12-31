@@ -141,6 +141,9 @@ def load_lsr():
             if not t: continue
             kind = (x.get('TYPETEXT') or '').upper(); txt = x.get('REMARK') or ''
             flood = 'FLOOD' in kind or ('RAIN' not in kind)
+            if os.environ.get('EVENTS_NWS_FLOOD_ONLY', '0') == '1':      # opt-in (LABEL_AUDIT1, 31 Dec 2026): only FLOOD / FLASH FLOOD types are flood
+                flood = bool(re.match(r'\s*(FLASH FLOOD|FLOOD)\b', kind))      # reports; rain reports stay rain totals; wind, snow and other types are left out
+                if not flood and 'RAIN' not in kind: continue
             R.append(dict(src='NWS LSR', t=t, date_only=False, lon=float(x['LON']), lat=float(x['LAT']), town=(x.get('CITY') or '').upper(),
                           text=f"{kind}: {txt}".strip(), kind='rain_total' if not flood else 'nws_flood', loc='town',
                           url=f"https://mesonet.agron.iastate.edu/lsr/#BOX/{x['VALID']}/{x['VALID']}", ref=x['VALID'], mag=x.get('MAG')))

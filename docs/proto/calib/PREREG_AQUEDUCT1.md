@@ -238,3 +238,10 @@ e. Live only after a, b and d pass, with a CHANGELOG entry. Also check crossings
   on the frozen key). The autopilot adds: the rule replaces about two thirds of the 3 % list, mostly with roads under 1 cm.
 - Recorded as failing; off; no more runs on it once cc_base_v1 is read. Note for any later try: the crest only for the closure chance,
   the ranking left on the old depth, with new marks.
+
+## BRIDGE_START1 closed (31 Dec 22:10Z)
+- Full arm (cc_base_v1, 62 storms, with cc_bw0_v1 for the 15; reproduced with score_v2's own hits): old key official 11.0 to 5.8 of 40,
+  red-line 1 to 0, flags 121 to 14; crowd 15.8 to 25.2 of 195 (not a registered measure). The mark (11 of 40 or better) FAILS.
+- On the frozen A1-A2 key (LABEL_AUDIT1): 1 to 2 of 7 official places. The one gain is Route 9 at Route 126 (ev20150929), whose roads
+  hold less water with the rule (17 to 10 cm) and rise only because the rule empties the top 3 % list of other roads; not better physics.
+- BRIDGE_START1 is closed and off. No more runs and no variant. 26.8 % untouched.

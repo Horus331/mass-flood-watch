@@ -47,3 +47,14 @@ The rebuild also re-read the open key (flood/truth/open_clean.json, 53 places in
 places; this file's frozen A1a sends SeeClickFix-linked rows to crowd. Both are kept for now and always named: 'frozen A1-A2 practice key'
 for this file, 'rebuild open_clean' for the other. The autopilot adds (KEY_MIX1, after the fact): on open_clean 38 of 53 places are
 city-app reports, 35 of them in Fitchburg and Worcester; the old model finds 5.2 of those 38 and 3 of the 15 official ones at 3 %.
+
+## Steps 1 and 2 done (31 Dec 22:10Z)
+- Step 1: the 4 rows the frozen readers never saw take the rebuild readers' answer (open_clean, place kind only, saved in
+  label_audit1/rebuild_readers_4.json): EV20150531-001 and EV20221222-003 are road only, EV20180814-003 and EV20240109-004 are not in that
+  key. All 4 leave the point key. Rows moved to the same crossing in one storm now count as one place, as the key builder does.
+- Frozen A1-A2 practice key, final: 7 official places in the practice storms; the old model finds 1 of 7 at 3 % (EV20160729-002), red-line
+  0. The old key gave 11 of 40 and 1. Too few places for any rate: the practice set can no longer judge a change on official places alone.
+- Step 2: opt-in EVENTS_NWS_FLOOD_ONLY=1 in proto/events_build.py load_lsr: only FLOOD / FLASH FLOOD types become flood reports, rain
+  reports stay rain totals, every other type is left out. Default unchanged, so the old key stays reproducible.
+- What follows: practice results are shown on the old key, the frozen key and the rebuild's open_clean (53 places, official and city-app
+  apart), with length x cars and the two fair scores beside (OFFICIAL_POOL1, from the rebuild).

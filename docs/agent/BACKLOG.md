@@ -1,7 +1,7 @@
 # Backlog
 
 ## The queue (one ranked list; at most 3 in progress; set 20 Dec 2026, Mo agreed on a call)
-- **LABEL_AUDIT1 (31 Dec 19Z, top):** practice key re-read with the frozen LABELS_OPEN_AUDIT rules: official 11 / 40 at 3 % becomes 2 / 14 (red-line 1 to 0); docs/proto/rank/LABEL_AUDIT1.md. Next: take the rebuild readers' answers for the 4 unreviewed rows; opt-in NWS type rule in events_build.py; show every practice result on both keys and by reporter. The held-out check was already done by the rebuild (31 Dec 11:12Z, both keys); nothing there is opened again.
+- **LABEL_AUDIT1 (31 Dec 19Z, top):** practice key re-read with the frozen LABELS_OPEN_AUDIT rules: official 11 / 40 at 3 % becomes 2 / 14 (red-line 1 to 0); docs/proto/rank/LABEL_AUDIT1.md. Steps 1-2 done 22:10Z (frozen key: 1 of 7 official places). Next: every practice result on the old key, the frozen key and open_clean, by reporter, with length x cars and the two fair scores. The held-out check was already done by the rebuild (31 Dec 11:12Z, both keys); nothing there is opened again.
 - **ROAD_LINES1 (31 Dec 11Z, top; found by the autopilot, reproduced, mended):** proto/river_base1.py road_lines() kept only the last piece of a road id (58 % of roads have several); BRIDGE_START1 step 0 and RIVER_BASE1 step 0c per-road tables withdrawn and rerun (PREREG_AQUEDUCT1.md, ROAD_LINES1 correction). Any other script that builds road lines from network.json by id should be checked the same way.
 
 Work the top of the list. An item moves into "in progress" only when one of the three finishes or is blocked. Missing data stays on
@@ -365,6 +365,8 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
 - **AQUEDUCT1 step f arm (31 Dec 16Z):** carry LF_XING_SKIP=docs/proto/calib/aqueduct1_lead_xings.json (103 crossings over the buried aqueduct) as its own arm in the next practice batch; marks in PREREG_AQUEDUCT1 Amendment 3.
 
 - **PLAN_ENV1 (31 Dec 18Z, found by the autopilot):** a plan that fails inlets_plan.py check() was swallowed by eval/source <(...). Mended in repost_plan.slurm (stops non-zero, job fails if any task FAILED) and run_inlets.slurm; still to mend the same pattern in design_storm, hist_storm, run_plan_display, run_plan_gpu, score_plan. collect_scores swallows a failed pull (|| true): queue collects one after another until the pull is locked. Look for a stray FAILED at the top of LF_WORK (don't clear anything else).
+
+- **RIVERROAD note (31 Dec 22Z, autopilot):** Shore Drive, Wayland: our only piece of that name is 58 m with lowest ground 39.48 m, above the highest Saxonville level (37.26 m NAVD88); don't match that NWS row to it by name.
 
 ## Watch every run
 - **Nowcast method:** flag any `pysteps_error` in docs/site/data nowcast.json (failing since 14 Dec; fix after the storm is scored).
