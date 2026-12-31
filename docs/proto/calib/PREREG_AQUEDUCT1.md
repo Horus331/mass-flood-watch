@@ -137,3 +137,32 @@ e. Live only after a, b and d pass, with a CHANGELOG entry. Also check crossings
 - Lead for the mend (the autopilot, read on 834 in the first readout, which is whole): 4 of its 6 wet cells are channel cells at
   107.33 m with the ground beside the road at 112 to 120 m, i.e. the river under a crossing read as road water; its nearest NBI bridge
   is 200 m away, so a mend must also use height (road crest several metres above a channel cell), not only NBI points.
+
+## Step d2 result (aq1_d2_v1, 15 of 15, landed 11:42Z; v3 grid, start water on; reproduced)
+- With the 15 swapped into base_v1: official 3 % rate 11/40 = 27.5 % (unchanged; bw0_v1 and d the same), red-line 1/40, flags 122 of
+  291,105 (d 121), crowd 17.6 of 195 (d 16.4, bw0_v1 15.8). No gain. Recorded as: no gain, no live start water, unless the near-line
+  share (still owed) changes that.
+- River peaks at 16 gauge-storms: median 20 % of measured (d 6 %), best 71 %. Start water helps river flow, but the rivers are still far
+  too low; these boxes take no upstream inflow.
+- The autopilot reports two roads at P 1.00 in d2 and not in d, both Framingham, ev20180302: 161 (unnamed) and 26359 Queens Way. Their
+  closing frame, channel cells and road height are owed (need the run folders on Turing), as are the frame 1-2 counts per storm.
+
+## Per-road table after ROAD_LINES1 (river_base1_step0d, replaces step0c's)
+- Class (c) start water within 100 m at 0.318 m (the start depth at 377 km2): 300 (93 cells), 302 (48), 15393 (16), 16329 (22, 0.307 m),
+  28034 (15), 33711 (112), 45459 (77), 45501 (25), 45502 (1), 46341 (41), 46356 (27): 11 of the 17 roads found in network.json, not 8.
+  None near: 13823, 20776, 27813, 46350, 52428, 52497. (3 of the 20 ids are not in network.json.)
+
+## BRIDGE_START1 step 0 result after ROAD_LINES1 (bridge_start1_step0b, landed 11:11Z)
+| road | cells within 30 m | wet (>= 30 cm) | wet on channel cells | wet within 60 m of an NBI bridge | highest ground on the road |
+|---|---|---|---|---|---|
+| 50340 Route 117 | 225 | 41 | 39 | 10 | 84.13 m |
+| 45406 Water St | 95 | 9 | 5 | 9 | 92.63 m |
+| 46146 Boundary St | 140 | 8 | 6 | 8 | 78.58 m |
+| 834 | 19 | 6 | 4 | 0 | 119.95 m |
+- So a mend at NBI bridge points alone can't work: on Route 117, 31 of the 41 wet cells are away from the bridge (a channel beside
+  the road). The autopilot adds, not reproduced here: at every one of the 64 wet cells another cell of the same road within 45 m is dry
+  and stands 0.9 to 12.1 m above that water.
+- Mend to test (road reading, not the solver), marks fixed now before any code: a road point on a channel cell, or on a cell at channel
+  level, counts only if the water surface reaches the lidar height of the road itself at that point. Pass: 0 of the 4 close in c1 with
+  no rain; no road point off a channel or its level neighbours changes in one saved storm; Route 117 may still close when water reaches
+  its own surface. Caveat: 'dry and higher within 45 m' is from 20 m cells, not a surveyed deck. No 3 % gain claimed; 26.8 % untouched.
