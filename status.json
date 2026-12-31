@@ -85502,7 +85502,7 @@
    "finished": "2026-12-31T16:43:16Z"
   },
   "bs1_open_bw0_v1_cc_repost": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2888614",
    "kind": "repost_plan",
    "env": {
@@ -85514,10 +85514,18 @@
    },
    "after": [],
    "at": "2026-12-31T17:13:35Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:06"
+   },
+   "finished": "2026-12-31T17:43:26Z"
   },
   "bs1_open_bw0_v1_cc_collect": {
-   "status": "submitted",
+   "status": "failed",
    "slurm_id": "2888615",
    "kind": "collect_scores",
    "env": {
@@ -85532,10 +85540,22 @@
     "bs1_open_bw0_v1_cc_repost"
    ],
    "at": "2026-12-31T17:13:35Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "FAILED",
+    "tasks": 1,
+    "done": 0,
+    "failed": 1,
+    "elapsed": "00:00:03"
+   },
+   "finished": "2026-12-31T17:43:26Z",
+   "log_checked": true,
+   "why": [
+    "log: logs/bs1_open_bw0_v1_cc_collect.txt"
+   ]
   },
   "bs1_open_aq1_d2_cc_repost": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2888616",
    "kind": "repost_plan",
    "env": {
@@ -85547,10 +85567,18 @@
    },
    "after": [],
    "at": "2026-12-31T17:13:35Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:04"
+   },
+   "finished": "2026-12-31T17:43:26Z"
   },
   "bs1_open_aq1_d2_cc_collect": {
-   "status": "submitted",
+   "status": "failed",
    "slurm_id": "2888617",
    "kind": "collect_scores",
    "env": {
@@ -85565,10 +85593,22 @@
     "bs1_open_aq1_d2_cc_repost"
    ],
    "at": "2026-12-31T17:13:35Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "FAILED",
+    "tasks": 1,
+    "done": 0,
+    "failed": 1,
+    "elapsed": "00:00:03"
+   },
+   "finished": "2026-12-31T17:43:26Z",
+   "log_checked": true,
+   "why": [
+    "log: logs/bs1_open_aq1_d2_cc_collect.txt"
+   ]
   },
   "bs1_open_base_v1_cc_repost": {
-   "status": "submitted",
+   "status": "completed",
    "slurm_id": "2888618",
    "kind": "repost_plan",
    "env": {
@@ -85580,10 +85620,18 @@
    },
    "after": [],
    "at": "2026-12-31T17:13:35Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "COMPLETED",
+    "tasks": 1,
+    "done": 1,
+    "failed": 0,
+    "elapsed": "00:00:06"
+   },
+   "finished": "2026-12-31T17:43:26Z"
   },
   "bs1_open_base_v1_cc_collect": {
-   "status": "submitted",
+   "status": "failed",
    "slurm_id": "2888619",
    "kind": "collect_scores",
    "env": {
@@ -85598,9 +85646,21 @@
     "bs1_open_base_v1_cc_repost"
    ],
    "at": "2026-12-31T17:13:35Z",
-   "error": null
+   "error": null,
+   "slurm": {
+    "state": "FAILED",
+    "tasks": 1,
+    "done": 0,
+    "failed": 1,
+    "elapsed": "00:00:03"
+   },
+   "finished": "2026-12-31T17:43:26Z",
+   "log_checked": true,
+   "why": [
+    "log: logs/bs1_open_base_v1_cc_collect.txt"
+   ]
   }
  },
- "updated": "2026-12-31T17:13:35Z",
+ "updated": "2026-12-31T17:43:26Z",
  "paused": false
 }
