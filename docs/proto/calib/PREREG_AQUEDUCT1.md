@@ -85,3 +85,17 @@ e. Live only after a, b and d pass, with a CHANGELOG entry. Also check crossings
 - No edge inflow is used in these runs (none in the plans). Before any run with inflow (RIVER_BASE1 step 2), lf_inflow.py and
   edge_inflow.py must read the same grid (the autopilot finds the aqueduct areas, 377 and 507 km2, in two District edge entries), and
   docs/proto/depth/inflow_prep (built 21 Dec, before EDGE1) is rebuilt with EDGE1 and v3 before any use.
+
+## Step c result (aqueduct1_c0 07:22Z, aqueduct1_c1 07:24Z; reproduced from seg.json): FAILS as written
+- First half holds: Ash Street stays open in c1 (25330 P 0.079, 25331 P 0.001).
+- Second half fails: 4 roads are at P >= 0.5 in c1 and under 0.5 in c0 (c0 has 0 of 4,460): 50340 Route 117 Lancaster (P 1.00),
+  45406 Water Street Clinton (0.998), 834 unnamed Clinton (0.998), 46146 Boundary Street Marlborough (0.571). The autopilot reads that
+  all four pass 30 cm within 0.5 h, with no rain. The mark is not moved. No live use of start water.
+- Lead (the autopilot's, inferred, BRIDGE_START1): the river's own start water read on the road beside a bridge (an NBI bridge within
+  8, 36 and 31 m of 50340, 45406 and 46146; 834 has a pedestrian crossing at 69 m); 50340, 45406, 46146 are CHRONIC8 roads. c1 and c0
+  differ in both grid and start water, so c alone can't say which did it.
+
+## Step c2 (control) marks, fixed 31 Dec 08:05Z before it runs
+- Clinton box, no rain, live grid channels30, LF_BASEFLOW_WATER=1, all else as c1. If 3 or 4 of the 4 roads close too, river start water
+  is the cause and the grid change is cleared of it; 0 or 1, the new grid is the cause; 2, partial. Ash Street printed.
+- d2 report adds: these 4 roads, and the count of roads closed at frame 1 or 2 in each storm.
