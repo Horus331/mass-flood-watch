@@ -7,6 +7,7 @@ name: Keeper (re-runs the live feeds and the forecast when GitHub's schedule ski
 #                    scheduled runs, so this check lives here; without it every quiet cycle was rerun 4-5 times)
 #   sentinel.yml     no run started in the last 14 min (storm state, every ~10 min on its own schedule)
 #   events_log.yml   no run started in the last 20 min
+#   flood_sources_log.yml  no run started in the last 32 min (31 Dec 2026: GitHub's own schedule started none in its first hour)
 #   refresh.yml      no run started in the last 6 h 10 min
 #   archive_followup.yml  no run started in the last 13 h (its twice-a-day schedule was 7 h late on 8 Nov; its plan job exits when nothing is due)
 #   turing_watch.yml  no run started in the last 2 h 5 min (hourly Turing health line, 17 Dec)
@@ -51,7 +52,7 @@ jobs:
           # one keeper at a time
           other = [r for r in runs('keeper.yml') if r['status'] == 'in_progress' and r['databaseId'] != me]
           if other: print('another keeper is running; exit'); raise SystemExit
-          RULES = [('sentinel.yml', 14, []), ('storm_watch.yml', 62, []), ('live_feeds.yml', 55, []), ('forecast.yml', 60, []), ('events_log.yml', 20, []), ('refresh.yml', 370, []), ('archive_followup.yml', 780, []), ('turing_watch.yml', 125, [])]
+          RULES = [('sentinel.yml', 14, []), ('storm_watch.yml', 62, []), ('live_feeds.yml', 55, []), ('forecast.yml', 60, []), ('events_log.yml', 20, []), ('flood_sources_log.yml', 32, []), ('refresh.yml', 370, []), ('archive_followup.yml', 780, []), ('turing_watch.yml', 125, [])]
           def cycle_published():
               # same rule as forecast.yml 'due': the 48 h HRRR cycle is on AWS ~1 h 45 min after issue
               now = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=1, minutes=45)

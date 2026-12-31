@@ -162,3 +162,13 @@ if '--check' in sys.argv:
     for r in P:
         for i in rg.choice(BY[r['town']], 200): q = S[i].interpolate(.5, normalized=True) if S[i].geom_type == 'LineString' else S[i]; ch.append(bool((np.hypot(*(OX - [q.x, q.y]).T) <= 150).any()))
     print('street places', len(P), 'near an older report', round(hit, 3), 'random streets of the same towns', round(float(np.mean(ch)), 3))
+# observers with at least one yes and one no to "Flooding?" outside the test storms: their daily rain is saved in full (c_cocorahs_rain.py), so earlier wet days can be counted
+if '--stations' in sys.argv:
+    Y = collections.defaultdict(set)
+    for f in sorted(os.listdir(f'{D}/cocorahs')):
+        if not re.match(r'cocorahs_\d{4}\.csv\.gz$', f): continue
+        for r in csv.DictReader(gzip.open(f'{D}/cocorahs/{f}', 'rt')):
+            if role(d8(r['date'])) in TEST: continue                              # answers on test-storm days are neither read nor used
+            a = r['flooding'].strip().lower()
+            if a and town(float(r['lon']), float(r['lat'])): Y[r['station']].add('no' if re.match(r'(no|none|no flooding occurred)$', a) else 'yes')
+    ok = sorted(k for k, v in Y.items() if len(v) == 2); json.dump(ok, open(f'{D}/cocorahs/stations_yes_and_no.json', 'w')); print('stations with an answer', len(Y), 'with a yes and a no', len(ok))
