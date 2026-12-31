@@ -108,8 +108,8 @@ if os.path.exists(f'{D}/fema/nfip_claims_v3_3counties.csv.gz'):
     K = collections.Counter()
     for r in csv.DictReader(gzip.open(f'{D}/fema/nfip_claims_v3_3counties.csv.gz', 'rt')):
         tn = re.sub(r',.*|\s+(TOWN|CITY) OF.*', '', r['nfipCommunityName'].upper()).strip(); tn = {'NORTHBOROUGH': 'NORTHBOROUGH', 'MARLBORO': 'MARLBOROUGH', 'WESTBORO': 'WESTBOROUGH', 'NORTHBORO': 'NORTHBOROUGH', 'SOUTHBORO': 'SOUTHBOROUGH', 'FOXBORO': 'FOXBOROUGH'}.get(tn, tn)
-        if tn in T: K[r['dateOfLoss'][:10], tn, r['censusGeoid']] += 1
-    for (d, tn, bg), n in sorted(K.items()): add('FEMA flood insurance claim', d8(d), tn, '', None, None, 'census block group', 'a flooded building, paid or claimed', f'{n} claim(s), block group {bg}', 'https://www.fema.gov/openfema-data-page/nfip-claims-v3')
+        if tn in T and r['causeOfDamage'] not in ('1', '3', '7', '8', '9'): K[r['dateOfLoss'][:10], tn, r['censusGeoid'], {'2': 'river or lake overflow', '4': 'rain or snowmelt pooling'}.get(r['causeOfDamage'], 'cause not given')] += 1     # tidal, erosion and landslide codes out
+    for (d, tn, bg, cz), n in sorted(K.items()): add('FEMA flood insurance claim', d8(d), tn, '', None, None, 'census block group', 'a flooded building, paid or claimed', f'{n} claim(s), {cz}, block group {bg}', 'https://www.fema.gov/openfema-data-page/nfip-claims-v3')
 # 5 rivers at the height where the NWS says a named road floods
 p = f'{D}/riverroads/river_road_floods.csv'
 if os.path.exists(p):
@@ -129,7 +129,9 @@ p = f'{D}/usfd/mPing_1030_csv.csv.gz'
 for r in csv.DictReader(gzip.open(p, 'rt')) if os.path.exists(p) else []:
     st = 'Street' in r['description']; add('weather app (mPING)', d8(r['obtime']), r['town'], near_road(float(r['lon']), float(r['lat']))[0] if st else '', round(float(r['lon']), 3), round(float(r['lat']), 3), 'street point' if st else 'phone position', 'reported by a person on an app', r['description'], 'https://doi.org/10.5281/zenodo.7545697', r['obtime'][11:16])
 rows.sort(key=lambda r: (r['date'], r['source'])); json.dump(None, open('/dev/null', 'w'))
-with gzip.open(f'{OUT}/new_records.csv.gz', 'wt', newline='') as f: w = csv.DictWriter(f, list(rows[0])); w.writeheader(); w.writerows(rows)
+TEST = ('held-out 23', 'frozen final 38', 'locked', 'Dec 2026 live test')          # kept in a file of their own: not to be opened for building or tuning
+for fn, q in (('new_records.csv.gz', [r for r in rows if r['storm_role'] not in TEST]), ('TEST_STORMS_do_not_open.csv.gz', [r for r in rows if r['storm_role'] in TEST])):
+    with gzip.open(f'{OUT}/{fn}', 'wt', newline='') as f: w = csv.DictWriter(f, list(rows[0])); w.writeheader(); w.writerows(q)
 # counts
 Z = {}
 for s in dict.fromkeys(r['source'] for r in rows):
@@ -146,7 +148,10 @@ for d in map(d8, nd):
     if gr and (d - gr[-1][-1]).days <= 1: gr[-1].append(d)
     else: gr.append([d])
 strong = {r['date'] for r in rows if r['source'] in ('FEMA flood insurance claim', 'NWS statement', 'MBTA track flooding', 'news archive, second edition')}; g2 = [x for x in gr if any(str(d) in strong for d in x)]
-Z['TOTAL'] = dict(storms_new_with_claim_or_agency_report=len(g2), storms_new_with_claim_or_agency_report_since_2002=sum(x[0].year >= 2002 for x in g2), storms_new_news_only=len(gr) - len(g2), street_places_new_by_role={k: distinct([r for r in pl if not r['place_known'] and r['storm_role'] == k]) for k in sorted({r['storm_role'] for r in pl})}, street_records_rain_day=len(pl), street_places=distinct(pl), street_places_never_seen=distinct([r for r in pl if not r['place_known']]), street_records_known_same_day=sum(bool(r['place_and_day_known']) for r in pl), storms_not_in_database=len(gr), storms_not_in_database_since_2002=sum(x[0].year >= 2002 for x in gr), new_storm_days=[str(x[0]) for x in gr][-80:])
+cz = collections.defaultdict(set)
+for r in rows:
+    if r['source'].startswith('FEMA') and not r['storm_known']: cz[r['date']].add(r['text'].split(', ')[1])
+Z['TOTAL'] = dict(storms_new_since_2002_with_rain_pooling_claim=sum(any('rain or snowmelt pooling' in cz[str(d)] for d in x) for x in gr if x[0].year >= 2002), storms_new_since_2002_with_river_claim_only=sum(any('river or lake overflow' in cz[str(d)] for d in x) and not any('rain or snowmelt pooling' in cz[str(d)] for d in x) for x in gr if x[0].year >= 2002), storms_new_with_claim_or_agency_report=len(g2), storms_new_with_claim_or_agency_report_since_2002=sum(x[0].year >= 2002 for x in g2), storms_new_news_only=len(gr) - len(g2), street_places_new_by_role={k: distinct([r for r in pl if not r['place_known'] and r['storm_role'] == k]) for k in sorted({r['storm_role'] for r in pl})}, street_leads_in_test_storms=len({(r['town'], r['road']) for r in pl if not r['place_known'] and r['storm_role'] in TEST}), street_leads_open=len({(r['town'], r['road']) for r in pl if not r['place_known'] and r['storm_role'] not in TEST}), street_records_rain_day=len(pl), street_places=distinct(pl), street_places_never_seen=distinct([r for r in pl if not r['place_known']]), street_records_known_same_day=sum(bool(r['place_and_day_known']) for r in pl), storms_not_in_database=len(gr), storms_not_in_database_since_2002=sum(x[0].year >= 2002 for x in gr), new_storm_days=[str(x[0]) for x in gr][-80:])
 json.dump(Z, open(f'{OUT}/summary.json', 'w'), indent=1); print(json.dumps(Z, indent=1))
 
 # are the machine-read street points real? compare with random streets of the same towns

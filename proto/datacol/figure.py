@@ -13,7 +13,7 @@ C = ['#efefef', '#cce3fd', '#9dc8f7', '#519ced', '#1b64be']; B = [(0, 0), (1, 2)
 plt.rcParams['font.family'] = 'DejaVu Sans'; f, ax = plt.subplots(figsize=(11, 9), dpi=150)
 for n, rs in T.items():
     for q in rs: ax.add_patch(P(np.asarray(q), closed=True, fc=col(len(new[n])), ec='white', lw=1))
-road = {}; riv = {}; shut = {}      # shut: storms kept for testing, counted but not drawn
+SHUT = __import__('json').load(open('docs/proto/datacol/placed/summary.json'))['TOTAL']['street_leads_in_test_storms']; road = {}; riv = {}; shut = {}      # shut: storms kept for testing, counted but not drawn
 for r in R:
     if not r['lon']: continue
     k = (r['town'], r['road'])
@@ -27,7 +27,7 @@ for n in ('WORCESTER', 'LEOMINSTER', 'FITCHBURG', 'FRAMINGHAM', 'WAYLAND', 'PEPP
 ax.autoscale_view(); ax.set_aspect(1 / np.cos(np.radians(42.3))); ax.axis('off')
 H = [Patch(fc=c, ec='#cccccc', label=l) for c, l in zip(C, ('none', '1 to 2', '3 to 5', '6 to 10', '11 or more'))]
 l1 = ax.legend(handles=H, title='Flood days we did not have, since 2002', loc='upper left', bbox_to_anchor=(0, 0), ncol=5, frameon=False, fontsize=9.5, title_fontsize=10, alignment='left'); ax.add_artist(l1)
-K = [Line2D([], [], marker='o', ls='', ms=8, mfc='#f47230', mec='white', label=f'Street named in the news, by the weather service or by an app user, new to us ({len(road)}).\n{len(shut)} more fall in storms kept for testing and are not drawn')]
+K = [Line2D([], [], marker='o', ls='', ms=8, mfc='#f47230', mec='white', label=f'Street named in the news, by the weather service or by an app user, new to us ({len(road)}).\n{SHUT} more fall in storms kept for testing and are not drawn')]
 if riv: K.append(Line2D([], [], marker='D', ls='', ms=8, mfc='#00b894', mec='white', label=f'Road known to flood at a set river height ({len(riv)}), dates worked out from the gauge'))
 ax.legend(handles=K, loc='upper left', bbox_to_anchor=(0, -.075), frameon=False, fontsize=9.5, alignment='left')
 f.suptitle('Many new flood days, still few proven streets', x=.125, y=.955, ha='left', fontsize=17, color=INK, weight='bold')

@@ -1,21 +1,21 @@
 {
  "FEMA flood insurance claim": {
-  "records": 1053,
+  "records": 922,
   "says_no_flood": 0,
-  "first": "1978-01-09",
+  "first": "1978-01-10",
   "last": "2026-09-18",
-  "towns": 67,
+  "towns": 64,
   "on_a_street": 0,
-  "on_a_rain_day": 667,
+  "on_a_rain_day": 661,
   "accuracy": {
-   "census block group": 1053
+   "census block group": 922
   },
   "roles": {
-   "open": 783,
-   "frozen final 38": 217,
-   "locked": 17,
+   "open": 640,
+   "frozen final 38": 223,
+   "locked": 20,
    "held-out 23": 17,
-   "development": 19
+   "development": 22
   }
  },
  "NWS statement": {
@@ -154,8 +154,10 @@
   }
  },
  "TOTAL": {
-  "storms_new_with_claim_or_agency_report": 93,
-  "storms_new_with_claim_or_agency_report_since_2002": 59,
+  "storms_new_since_2002_with_rain_pooling_claim": 34,
+  "storms_new_since_2002_with_river_claim_only": 6,
+  "storms_new_with_claim_or_agency_report": 90,
+  "storms_new_with_claim_or_agency_report_since_2002": 55,
   "storms_new_news_only": 24,
   "street_places_new_by_role": {
    "development": 11,
@@ -163,31 +165,33 @@
    "locked": 11,
    "open": 10
   },
+  "street_leads_in_test_storms": 24,
+  "street_leads_open": 22,
   "street_records_rain_day": 75,
   "street_places": 57,
   "street_places_never_seen": 40,
   "street_records_known_same_day": 11,
-  "storms_not_in_database": 117,
-  "storms_not_in_database_since_2002": 83,
+  "storms_not_in_database": 114,
+  "storms_not_in_database_since_2002": 79,
   "new_storm_days": [
+   "2001-08-03",
+   "2002-10-12",
+   "2002-12-14",
+   "2002-12-19",
    "2003-03-28",
    "2003-09-23",
-   "2003-12-12",
    "2003-12-18",
-   "2004-02-06",
    "2004-04-13",
    "2004-05-31",
    "2004-06-24",
    "2004-07-24",
    "2004-07-26",
-   "2004-12-10",
    "2005-01-14",
    "2005-04-01",
    "2005-10-17",
    "2005-10-27",
    "2006-01-19",
    "2006-08-18",
-   "2007-04-20",
    "2007-05-21",
    "2008-02-06",
    "2008-03-04",
