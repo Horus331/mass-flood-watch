@@ -1,0 +1,200 @@
+{
+ "FEMA flood insurance claim": {
+  "records": 1053,
+  "says_no_flood": 0,
+  "first": "1978-01-09",
+  "last": "2026-09-18",
+  "towns": 67,
+  "on_a_street": 0,
+  "on_a_rain_day": 667,
+  "accuracy": {
+   "census block group": 1053
+  },
+  "roles": {
+   "open": 783,
+   "frozen final 38": 217,
+   "locked": 17,
+   "held-out 23": 17,
+   "development": 19
+  }
+ },
+ "NWS statement": {
+  "records": 139,
+  "says_no_flood": 0,
+  "first": "2001-09-25",
+  "last": "2024-06-26",
+  "towns": 34,
+  "on_a_street": 5,
+  "on_a_rain_day": 125,
+  "accuracy": {
+   "named long road": 10,
+   "town only": 124,
+   "named road": 5
+  },
+  "roles": {
+   "open": 89,
+   "frozen final 38": 20,
+   "locked": 3,
+   "held-out 23": 25,
+   "development": 2
+  }
+ },
+ "news archive (Groundsource)": {
+  "records": 399,
+  "says_no_flood": 0,
+  "first": "2004-04-01",
+  "last": "2025-12-12",
+  "towns": 58,
+  "on_a_street": 73,
+  "on_a_rain_day": 351,
+  "accuracy": {
+   "town or larger": 190,
+   "neighbourhood": 93,
+   "map pin": 43,
+   "street point": 73
+  },
+  "roles": {
+   "open": 189,
+   "frozen final 38": 18,
+   "locked": 47,
+   "held-out 23": 95,
+   "development": 50
+  }
+ },
+ "rain observer (CoCoRaHS)": {
+  "records": 2501,
+  "says_no_flood": 1315,
+  "first": "2009-04-04",
+  "last": "2026-12-29",
+  "towns": 49,
+  "on_a_street": 0,
+  "on_a_rain_day": 1072,
+  "accuracy": {
+   "observer surroundings": 1186
+  },
+  "roles": {
+   "open": 977,
+   "frozen final 38": 65,
+   "locked": 22,
+   "held-out 23": 96,
+   "development": 18,
+   "Dec 2026 live test": 8
+  }
+ },
+ "MBTA track flooding": {
+  "records": 12,
+  "says_no_flood": 0,
+  "first": "2021-07-09",
+  "last": "2023-12-18",
+  "towns": 6,
+  "on_a_street": 0,
+  "on_a_rain_day": 12,
+  "accuracy": {
+   "rail line in town": 12
+  },
+  "roles": {
+   "held-out 23": 3,
+   "development": 7,
+   "open": 2
+  }
+ },
+ "TOTAL": {
+  "storms_new_with_claim_or_agency_report": 103,
+  "storms_new_with_claim_or_agency_report_since_2002": 69,
+  "storms_new_news_only": 22,
+  "street_places_new_by_role": {
+   "development": 11,
+   "held-out 23": 13,
+   "locked": 11,
+   "open": 9
+  },
+  "street_records_rain_day": 74,
+  "street_places": 56,
+  "street_places_never_seen": 39,
+  "street_records_known_same_day": 11,
+  "storms_not_in_database": 125,
+  "storms_not_in_database_since_2002": 91,
+  "new_storm_days": [
+   "2004-06-24",
+   "2004-07-24",
+   "2004-07-26",
+   "2004-12-10",
+   "2005-01-14",
+   "2005-03-30",
+   "2005-04-01",
+   "2005-10-17",
+   "2005-10-27",
+   "2006-01-19",
+   "2006-08-18",
+   "2007-04-20",
+   "2007-05-21",
+   "2008-02-06",
+   "2008-03-04",
+   "2008-07-24",
+   "2008-07-31",
+   "2008-08-04",
+   "2008-09-12",
+   "2008-09-14",
+   "2008-12-14",
+   "2008-12-16",
+   "2008-12-27",
+   "2009-03-09",
+   "2009-07-10",
+   "2009-11-21",
+   "2010-01-25",
+   "2010-03-12",
+   "2010-03-25",
+   "2010-04-08",
+   "2010-07-10",
+   "2011-01-11",
+   "2011-02-04",
+   "2011-02-27",
+   "2011-03-10",
+   "2011-05-18",
+   "2011-09-05",
+   "2011-09-27",
+   "2011-09-29",
+   "2011-10-30",
+   "2011-12-08",
+   "2012-08-04",
+   "2012-08-12",
+   "2013-05-27",
+   "2013-07-13",
+   "2013-11-27",
+   "2014-05-27",
+   "2014-10-16",
+   "2015-08-15",
+   "2016-08-06",
+   "2016-10-21",
+   "2016-11-30",
+   "2017-03-14",
+   "2017-03-30",
+   "2018-07-16",
+   "2018-08-07",
+   "2018-09-13",
+   "2018-11-21",
+   "2018-11-25",
+   "2018-11-29",
+   "2019-06-14",
+   "2019-10-31",
+   "2020-02-15",
+   "2020-02-25",
+   "2020-08-04",
+   "2020-08-23",
+   "2020-12-27",
+   "2021-02-02",
+   "2021-02-08",
+   "2021-07-07",
+   "2022-02-22",
+   "2022-02-27",
+   "2023-01-12",
+   "2023-01-14",
+   "2023-12-09",
+   "2024-01-15",
+   "2024-03-09",
+   "2024-05-21",
+   "2024-07-10",
+   "2024-09-21"
+  ]
+ }
+}
