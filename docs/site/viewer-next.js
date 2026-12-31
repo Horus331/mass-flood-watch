@@ -2106,7 +2106,7 @@
     $('forecastCard').hidden = false;   // no replay: the layer panel keeps only the background choice and the coverage key
     try {   // WEBGL_MSG1 (25 Dec 2026): without WebGL the map throws; the forecast card must still be filled by the caller
       map = new maplibregl.Map({ container: 'map', bounds: D3_BOUNDS, fitBoundsOptions: { padding: framePadding() }, attributionControl: false, dragRotate: false, style: baseStyle() });
-      map.addControl(new maplibregl.AttributionControl({ compact: true })); keepCanvasFitted();
+      map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: 'Data: <a href="https://www.mass.gov/orgs/massachusetts-department-of-transportation">MassDOT</a> (roads, structures, road events, work zones), NOAA and NWS (rain, alerts, flood stages), USGS (elevation, streams, river gauges); weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0). <a href="about-2026-11.html#data">All sources</a>' }));   // DATA_CREDIT1 (31 Dec 2026): MassDOT developer licence 4.1, Open-Meteo CC BY 4.0 keepCanvasFitted();
       if (params.get('debug') === '1') window.__mfwMap = map;   // screenshot checks (forecast view too)
       var at = document.querySelector('.maplibregl-ctrl-attrib'); if (at && small()) at.classList.remove('maplibregl-compact-show');
       map.once('style.load', function () { addCoverage(); addReportLayers(); addStreets(); applyTheme(); styleReady(); });
