@@ -17,7 +17,7 @@ road = {}; riv = {}; shut = {}      # shut: storms kept for testing, counted but
 for r in R:
     if not r['lon']: continue
     k = (r['town'], r['road'])
-    if r['source'].startswith(('news', 'NWS')) and r['accuracy'] in ('street point', 'named road') and float(r['rain_event_in']) >= 1 and r['place_known'] == 'False': (road if r['storm_role'] in ('open', 'development') else shut)[k] = (float(r['lon']), float(r['lat']))
+    if r['source'].startswith(('news', 'NWS', 'weather app')) and r['accuracy'] in ('street point', 'named road') and float(r['rain_event_in']) >= 1 and r['place_known'] == 'False': (road if r['storm_role'] in ('open', 'development') else shut)[k] = (float(r['lon']), float(r['lat']))
     if r['source'].startswith('river'): riv[k] = (float(r['lon']), float(r['lat']))
 for d, c, m, s in ((road, '#f47230', 'o', 52), (riv, '#00b894', 'D', 56)):
     if d: ax.scatter(*zip(*d.values()), s=s, c=c, marker=m, ec='white', lw=1.2, zorder=5)
@@ -27,9 +27,9 @@ for n in ('WORCESTER', 'LEOMINSTER', 'FITCHBURG', 'FRAMINGHAM', 'WAYLAND', 'PEPP
 ax.autoscale_view(); ax.set_aspect(1 / np.cos(np.radians(42.3))); ax.axis('off')
 H = [Patch(fc=c, ec='#cccccc', label=l) for c, l in zip(C, ('none', '1 to 2', '3 to 5', '6 to 10', '11 or more'))]
 l1 = ax.legend(handles=H, title='Flood days we did not have, since 2002', loc='upper left', bbox_to_anchor=(0, 0), ncol=5, frameon=False, fontsize=9.5, title_fontsize=10, alignment='left'); ax.add_artist(l1)
-K = [Line2D([], [], marker='o', ls='', ms=8, mfc='#f47230', mec='white', label=f'Street named in the news or by the weather service, new to us ({len(road)}).\n{len(shut)} more fall in storms kept for testing and are not drawn')]
+K = [Line2D([], [], marker='o', ls='', ms=8, mfc='#f47230', mec='white', label=f'Street named in the news, by the weather service or by an app user, new to us ({len(road)}).\n{len(shut)} more fall in storms kept for testing and are not drawn')]
 if riv: K.append(Line2D([], [], marker='D', ls='', ms=8, mfc='#00b894', mec='white', label=f'Road known to flood at a set river height ({len(riv)}), dates worked out from the gauge'))
 ax.legend(handles=K, loc='upper left', bbox_to_anchor=(0, -.075), frameon=False, fontsize=9.5, alignment='left')
 f.suptitle('Many new flood days, still few proven streets', x=.125, y=.955, ha='left', fontsize=17, color=INK, weight='bold')
-f.text(.125, .905, 'MassDOT District 3. Shade: days with at least 1 inch of rain and a flood claim, news story, rail alert or weather statement.\nNews streets were read by a machine and still need checking.', ha='left', va='center', fontsize=10, color=MUT)
+f.text(.125, .905, 'MassDOT District 3. Shade: days with at least 1 inch of rain and a flood claim, news story, rail alert, app report or weather statement.\nNews streets were read by a machine and still need checking.', ha='left', va='center', fontsize=10, color=MUT)
 o = sys.argv[1]; f.savefig(o, bbox_inches='tight', facecolor='white'); print(o, len(road), len(riv), sorted(((len(v), k) for k, v in new.items()), reverse=True)[:8], sum(1 for n in T if new[n]))

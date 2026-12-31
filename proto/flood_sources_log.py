@@ -94,18 +94,25 @@ def nws(T):
 
 
 def riverroad(T):
-    s = sorted({r[0] for r in ROADS}); j = http('https://waterservices.usgs.gov/nwis/iv/', format='json', sites=','.join(s), parameterCd='00065', startDT=Z(NOW - dt.timedelta(2)), endDT=Z(NOW)).json(); H = {}
+    s = sorted({r[0] for r in ROADS}); j = http('https://waterservices.usgs.gov/nwis/iv/', format='json', sites=','.join(s), parameterCd='00065', startDT=Z(NOW - dt.timedelta(30)), endDT=Z(NOW)).json(); H = {}
     for t in j['value']['timeSeries']:
         c = t['sourceInfo']['siteCode'][0]['value']; H.setdefault(c, []).extend((dt.datetime.fromisoformat(p['dateTime']).astimezone(UTC), float(p['value'])) for v in t['values'] for p in v['value'] if float(p['value']) > -999)
     if not H: raise RuntimeError('no gauge answered')
-    return river_rows(H), [dict(site=c, latest=[Z(max(h)[0]), max(h)[1]], highest_48h=max(x for _, x in h)) for c, h in H.items() if any(r[0] == c and max(x for _, x in h) >= r[1] for r in ROADS)]
+    return river_rows(H), [dict(site=c, latest=[Z(max(h)[0]), max(h)[1]], highest_30d=max(x for _, x in h)) for c, h in H.items() if any(r[0] == c and max(x for _, x in h) >= r[1] for r in ROADS)]
 
 
 def river_rows(H):
+    """One row per road and high-water spell (30 days read; spells less than 12 h apart are one). `last` and `peak_ft` are as of the moment of logging."""
     out = []
     for g, th, town, road, place in ROADS:
-        w = [t for t, x in sorted(H.get(g, [])) if x >= th]
-        if w: out.append(dict(t=Z(w[0]), last=Z(w[-1]), town=town, road=road, place='road name', at=place, text=f'USGS {g} at or above {th} ft; NWS says this road floods from there', peak_ft=max(x for _, x in H[g]), evidence='inferred from river height', url=f'https://waterdata.usgs.gov/monitoring-location/{g}/', key=f'{g}|{road}|{w[0]:%Y-%m-%d}'))
+        h = sorted(H.get(g, [])); sp = []
+        for t, x in h:
+            if x < th: continue
+            if sp and t - sp[-1][1] <= dt.timedelta(hours=12): sp[-1][1] = t; sp[-1][2] = max(sp[-1][2], x)
+            else: sp.append([t, t, x])
+        for a, b, pk in sp:
+            if a == h[0][0]: continue                                    # already high when the 30 days begin: logged when it started
+            out.append(dict(t=Z(a), last=Z(b), town=town, road=road, place='road name', at=place, text=f'USGS {g} at or above {th} ft; NWS says this road floods from there', peak_ft=pk, evidence='inferred from river height', url=f'https://waterdata.usgs.gov/monitoring-location/{g}/', key=f'{g}|{road}|{a:%Y-%m-%d}'))
     return out
 
 
