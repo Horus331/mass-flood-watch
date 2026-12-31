@@ -152,7 +152,7 @@ def again(z, name):
 
 
 def beside(road, a, b, height):
-    """A piece of a street that the street map draws in the river beside it: its points between a and b stand at `height`, as the lidar shows the road 4 m away. Rare: of 57 closed roads near a mapped river in two storms, one was clearly so (checked 31 Dec 2026)."""
+    """A piece of a street that the street map draws in the river beside it: its points between a and b stand at `height`, as the lidar shows the road 4 m away. Rare: of 57 closed roads near a mapped river in two storms, one was clearly so (checked 31 Dec 2026). Also for a slanted bridge that long_gaps misses."""
     z = dict(np.load(FILE)); R, P, g, h, _ = load(); a, b = np.array(a, float), np.array(b, float); t = b - a; n = np.hypot(*t); u = (P - a) @ t / n; I = np.flatnonzero((R == road) & (u >= -1) & (u <= n + 1) & (np.abs((P - a) @ np.array([-t[1], t[0]]) / n) < 12))
     z['lift'][I] = np.maximum(z['lift'][I], np.round((height - g[I]) * 100).clip(0, 65535)); np.savez_compressed(FILE, **z); load.cache_clear(); return len(I)
 
@@ -182,7 +182,8 @@ def over_lakes(I, clear=2., gap=6):
     h = all_feet(P, C, g, h); lift = np.round((h - g) * 100).clip(0, 65535).astype('u2'); n = int((lift > z['lift'].astype(int) + 4).sum()); z['lift'] = np.maximum(z['lift'], lift); np.savez_compressed(FILE, **z); load.cache_clear(); return n
 
 
-BESIDE = [(456, (269715, 4718480), (269815, 4718404), 138.)]      # Boulder Drive in Fitchburg, along the North Nashua
+BESIDE = [(456, (269715, 4718480), (269815, 4718404), 138.),      # Boulder Drive in Fitchburg, along the North Nashua
+          (49078, (269957, 4678843), (269895, 4678874), 129.1)]      # Blackstone River Road in Worcester: a slanted bridge, its two banks 40 m apart and uneven
 
 
 if __name__ == '__main__': make(); print([beside(*q) for q in BESIDE], over_lakes(lake_points()))
