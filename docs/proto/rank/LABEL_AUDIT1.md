@@ -58,3 +58,19 @@ city-app reports, 35 of them in Fitchburg and Worcester; the old model finds 5.2
   reports stay rain totals, every other type is left out. Default unchanged, so the old key stays reproducible.
 - What follows: practice results are shown on the old key, the frozen key and the rebuild's open_clean (53 places, official and city-app
   apart), with length x cars and the two fair scores beside (OFFICIAL_POOL1, from the rebuild).
+
+## Practice results on three keys, by reporter (KEY_COMPARE1, 1 Jan 00:20Z; proto/key_compare1.py, label_audit1/key_compare1.json)
+Old model (base_v1, the 15 start-in-rain storms from bw0_v1, 62 storms), places hit at 3 % (yes / no), beside the plain list length x cars:
+
+| key | reporter | places | old model | length x cars |
+|---|---|---|---|---|
+| old | official | 40 | 11 | 16 |
+| old | crowd | 195 | 13 | 24 |
+| frozen A1-A2 | official | 7 | 1 | 5 |
+| rebuild open_clean | official | 15 | 3 | 10 |
+| rebuild open_clean | city app | 38 | 4 | 1 |
+
+- On official places the plain list of long, busy roads beats the old model on every key. The old model is ahead only on city-app
+  reports on the clean key (4 against 1), nearly all in Fitchburg and Worcester. Matches the rebuild's own reading (3 of 15 official).
+- The rebuild's two fair scores (similar traffic, by length) are defined there (traffic_groups.json) and are not recomputed here.
+- Post hoc, small counts, roads repeat across storms. No score changes; 26.8 % stays the registered number on the old key.
