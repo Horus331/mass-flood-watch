@@ -1,0 +1,34 @@
+{
+ "town": "clinton",
+ "downloaded_utc": "2026-12-25",
+ "access": "public PDF map on the town website, plain download, no sign-in",
+ "source": "https://www.clintonma.gov/DocumentCenter/View/1730/Clinton-Illicit-Discharge-Detection-and-Elimination-Plan-IDDE",
+ "page": 42,
+ "map_date": "2018 plan",
+ "map_by": "Comprehensive Environmental Inc.",
+ "how": "vector lines read from the PDF and placed by proto/pipes_pdf_register.py; no sizes, materials or inverts; for planning use only",
+ "check": {
+  "method": "fitted to road lines on the sheet",
+  "map_scale": 6498,
+  "left_out_roads_median_error_m": 2.8,
+  "left_out_roads_p90_error_m": 5.1,
+  "corner_method_differs_by_m": 0.3,
+  "pipe_km": 52.4,
+  "pipes": 1989,
+  "pipe_to_road_median_m": 3.9,
+  "catch_basins": 1319,
+  "basin_to_road_median_m": 5.1
+ },
+ "layers": [
+  {
+   "file": "pdf_drain_pipe.geojson",
+   "what": "drain pipes, geometry only",
+   "count_fetched": 1989
+  },
+  {
+   "file": "pdf_catch_basin.geojson",
+   "what": "catch basins, position only",
+   "count_fetched": 1319
+  }
+ ]
+}

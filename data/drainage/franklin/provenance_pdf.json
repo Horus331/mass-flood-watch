@@ -1,0 +1,31 @@
+{
+ "town": "franklin",
+ "downloaded_utc": "2026-12-25",
+ "access": "public PDF map on the town website, plain download, no sign-in",
+ "source": "https://franklinma.gov/DocumentCenter/View/10014/Stormwater-Management--Plan-Updates-2026-PDF",
+ "page": 101,
+ "map_date": "June 2026",
+ "map_by": "EDR",
+ "how": "vector lines read from the PDF and placed by proto/pipes_pdf_register.py; no sizes, materials or inverts; for planning use only",
+ "check": {
+  "method": "corner coordinates stored in the PDF",
+  "map_scale": 35608,
+  "pipe_km": 290.4,
+  "pipes": 13553,
+  "pipe_to_road_median_m": 5.2,
+  "catch_basins": 7957,
+  "basin_to_road_median_m": 6.2
+ },
+ "layers": [
+  {
+   "file": "pdf_drain_pipe.geojson",
+   "what": "drain pipes, geometry only",
+   "count_fetched": 13553
+  },
+  {
+   "file": "pdf_catch_basin.geojson",
+   "what": "catch basins, position only",
+   "count_fetched": 7957
+  }
+ ]
+}

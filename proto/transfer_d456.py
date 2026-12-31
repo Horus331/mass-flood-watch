@@ -12,6 +12,7 @@ Network steps run on GitHub Actions (.github/workflows/transfer_d456.yml; the sa
 
 Nothing here changes the model: w9_lisflood.py, prototype.py and closure_ml.py are imported or called unchanged.
 """
+from blank_contacts import blank
 import os, sys, re, csv, io, json, math, time, zipfile, argparse, datetime as dt
 import numpy as np
 
@@ -270,7 +271,7 @@ def scf_issues(params, max_pages=25):
         for i in I:
             rt = i.get('request_type') or {}
             out.append(dict(id=i.get('id'), created_at=i.get('created_at'), closed_at=i.get('closed_at'), status=i.get('status'), lat=i.get('lat'),
-                            lng=i.get('lng'), address=i.get('address'), summary=i.get('summary'), description=(i.get('description') or '')[:800],
+                            lng=i.get('lng'), address=i.get('address'), summary=i.get('summary'), description=blank(i.get('description') or '')[:800],      # e-mails and phone numbers are blanked
                             request_type=rt.get('title'), organization=rt.get('organization'), html_url=i.get('html_url')))
         pg = (J.get('metadata') or {}).get('pagination') or {}
         if not pg.get('next_page') or not I: break

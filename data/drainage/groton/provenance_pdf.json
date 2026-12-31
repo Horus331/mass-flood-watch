@@ -1,0 +1,26 @@
+{
+ "town": "groton",
+ "downloaded_utc": "2026-12-25",
+ "access": "public PDF map on the town website, plain download, no sign-in",
+ "source": "https://portal.grotonma.gov/storage/Earth_Removal_Stormwater_Advisory_Committee/Municipal_Storm_Drain_System_Map.pdf",
+ "page": 1,
+ "map_date": "2013",
+ "map_by": "Applied Geographics",
+ "how": "vector lines read from the PDF and placed by proto/pipes_pdf_register.py; no sizes, materials or inverts; for planning use only",
+ "check": {
+  "method": "fitted to road lines on the sheet",
+  "map_scale": 16800,
+  "left_out_roads_median_error_m": 4.3,
+  "left_out_roads_p90_error_m": 154.3,
+  "corner_method_differs_by_m": 5.7,
+  "catch_basins": 1367,
+  "basin_to_road_median_m": 5.5
+ },
+ "layers": [
+  {
+   "file": "pdf_catch_basin.geojson",
+   "what": "catch basins, position only",
+   "count_fetched": 1367
+  }
+ ]
+}

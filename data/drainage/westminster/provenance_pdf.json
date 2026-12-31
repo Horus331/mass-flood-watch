@@ -1,0 +1,33 @@
+{
+ "town": "westminster",
+ "downloaded_utc": "2026-12-25",
+ "access": "public PDF map on the town website, plain download, no sign-in",
+ "source": "https://westminster-ma.gov/DocumentCenter/View/1078/Illicit-Discharge-Detection-and-Elimination-Plan-PDF",
+ "page": 148,
+ "map_date": "2021 plan",
+ "map_by": "Comprehensive Environmental Inc.",
+ "how": "vector lines read from the PDF and placed by proto/pipes_pdf_register.py; no sizes, materials or inverts; for planning use only",
+ "check": {
+  "method": "fitted to road lines on the sheet",
+  "map_scale": 16999,
+  "left_out_roads_median_error_m": 2.9,
+  "left_out_roads_p90_error_m": 5.5,
+  "pipe_km": 21.5,
+  "pipes": 434,
+  "pipe_to_road_median_m": 7.6,
+  "catch_basins": 497,
+  "basin_to_road_median_m": 7.9
+ },
+ "layers": [
+  {
+   "file": "pdf_drain_pipe.geojson",
+   "what": "drain pipes, geometry only",
+   "count_fetched": 434
+  },
+  {
+   "file": "pdf_catch_basin.geojson",
+   "what": "catch basins, position only",
+   "count_fetched": 497
+  }
+ ]
+}

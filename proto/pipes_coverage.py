@@ -54,9 +54,12 @@ class Grid:
         return False
 
 pipes, inlets, held_towns = Grid(), Grid(), collections.defaultdict(lambda: {'pipe_km': 0.0, 'inlets': 0})
-SKIP = ('culvert', 'crossing', 'open_drain', 'open_drainage', 'outfall', 'basin_', 'detention', 'vulnerab', 'naacc', 'headwall')
-for town in sorted(os.listdir(os.path.join(R, 'data/drainage'))):
-    d = os.path.join(R, 'data/drainage', town)
+SKIP = ('culvert', 'crossing', 'open_drain', 'open_drainage', 'outfall', 'basin_', 'detention', 'vulnerab', 'naacc', 'headwall', 'swale')
+# PIPES_PRIVATE = a folder of town layers that may be used but not republished (Townsend, Clinton). Its towns replace the public ones; only the shares below are written out
+PRIV = os.environ.get('PIPES_PRIVATE', ''); PT = set(os.listdir(PRIV)) if PRIV else set()
+if not PT: print('PIPES_PRIVATE is not set: Townsend and Clinton are counted without their private layers')
+for town in sorted(set(os.listdir(os.path.join(R, 'data/drainage'))) | PT):
+    d = os.path.join(PRIV if town in PT else os.path.join(R, 'data/drainage'), town)
     if not os.path.isdir(d): continue
     for fn in sorted(os.listdir(d)):
         if not (fn.endswith('.geojson') or fn.endswith('.geojson.gz')): continue
@@ -65,6 +68,8 @@ for town in sorted(os.listdir(os.path.join(R, 'data/drainage'))):
         except Exception as e: print('skip', town, fn, e); continue
         for f in fc.get('features', []):
             g = f.get('geometry')
+            pr = f.get('properties') or {}
+            if pr.get('Type') in ('Stream', 'Swale', 'Culvert') or pr.get('LINETYPE') in ('Swale/Ditch', 'Underdrain', 'Other') or pr.get('CULVERT') in ('Yes', 'Y') or str(pr.get('STATUS') or pr.get('status')).upper() in ('ABANDONED', 'REMOVED', 'PROPOSED') or pr.get('TYPE') == 'CULVERT' or pr.get('EQ_Pipe_Type') in ('Estimated Stormwater Flowline', 'Stormwater Ditch'): continue      # Southborough and MassDOT keep these in the pipe layer
             ls = lines_of(g)
             if ls and not any(s in low for s in SKIP):
                 for l in ls:
@@ -72,7 +77,7 @@ for town in sorted(os.listdir(os.path.join(R, 'data/drainage'))):
                     if len(xy) < 2: continue
                     held_towns[town]['pipe_km'] += sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(xy, xy[1:])) / 1000
                     for x, y in densify(xy): pipes.add(x, y)
-            if ('catch' in low or 'cb_inlet' in low or low.split('_', 1)[-1].startswith('cb')) and points_of(g):
+            if ('catch' in low or 'cb_inlet' in low or low.split('_', 1)[-1].startswith('cb') or low == '2_inlet.geojson' or 'catch' in str((f.get('properties') or {}).get('Type')).lower() or pr.get('STRUCTURE_') in ('CB', 'DCB', 'LCB')) and points_of(g):
                 for lon, lat in points_of(g):
                     x, y = T.transform(lon, lat); inlets.add(x, y); held_towns[town]['inlets'] += 1
 
@@ -84,6 +89,8 @@ for t in plan['tasks']:
     if t.get('arm') == 'base' and t['storm'] in HELD:
         boxes[t['name'].replace('inf1_', '').replace('_20m_base', '')] = [float(v) for v in t['env']['BOX'].split(',')]
 
+# lines read live from a public map that states no licence: only which roads have one near is kept (proto/pipes_nashua.py)
+nash = os.path.join(R, 'docs/proto/drains/PIPE_NASHUA.json'); NEAR = {i for v in json.load(open(nash))['near_segments'].values() for i in v} if os.path.exists(nash) else set()
 tot = collections.Counter(); town_c = collections.defaultdict(collections.Counter); box_c = collections.defaultdict(collections.Counter)
 for i, parts in enumerate(G['geo']):
     xy = []
@@ -93,19 +100,20 @@ for i, parts in enumerate(G['geo']):
         xy.append([T.transform(a / 1e5, b / 1e5) for a, b in pts])
     L = float(P['len'][i] or 0)
     dense = [q for l in xy for q in densify(l)]
-    hp = any(pipes.near(*q) for q in dense); hi = any(inlets.near(*q) for q in dense)
+    hc = any(pipes.near(*q) for q in dense); hp = hc or i in NEAR; hi = any(inlets.near(*q) for q in dense)
+    on = sum(pipes.near(*q) for q in dense) / len(dense) if hc else 0.0      # the part of the road itself that lies within 30 m, not the whole road once touched
     mid = dense[len(dense) // 2]
     for c in (tot, town_c[P['town'][i]]):
-        c['km'] += L / 1000; c['pipe_km'] += hp * L / 1000; c['inlet_km'] += hi * L / 1000
+        c['km'] += L / 1000; c['pipe_km'] += hp * L / 1000; c['inlet_km'] += hi * L / 1000; c['copied_km'] += hc * L / 1000; c['along_km'] += on * L / 1000
     for name, (x0, y0, x1, y1) in boxes.items():
         if x0 <= mid[0] <= x1 and y0 <= mid[1] <= y1:
             box_c[name]['km'] += L / 1000; box_c[name]['pipe_km'] += hp * L / 1000; box_c[name]['inlet_km'] += hi * L / 1000
 
 share = lambda c, k: round(c[k] / c['km'], 3) if c['km'] else 0.0
-out = {'district3': {'road_km': round(tot['km']), 'near_pipe': share(tot, 'pipe_km'), 'near_inlet': share(tot, 'inlet_km'),
+out = {'district3': {'road_km': round(tot['km']), 'near_pipe': share(tot, 'pipe_km'), 'near_inlet': share(tot, 'inlet_km'), 'near_pipe_held_as_lines': share(tot, 'copied_km'), 'along_pipe': share(tot, 'along_km'),
                      'towns_in_graph': len(town_c), 'towns_half_mapped': sum(1 for c in town_c.values() if c['km'] and c['pipe_km'] / c['km'] >= 0.5)},
        'bar': {'district_near_pipe': 0.5, 'every_heldout_box_near_pipe': 0.5},
-       'towns': {t: {'road_km': round(c['km']), 'near_pipe': share(c, 'pipe_km'), 'near_inlet': share(c, 'inlet_km')}
+       'towns': {t: {'road_km': round(c['km']), 'near_pipe': share(c, 'pipe_km'), 'along_pipe': share(c, 'along_km'), 'near_inlet': share(c, 'inlet_km')}
                  for t, c in sorted(town_c.items()) if t and c['km'] >= 5 and (c['pipe_km'] + c['inlet_km']) / c['km'] >= 0.05},
        'boxes': {b: {'road_km': round(c['km']), 'near_pipe': share(c, 'pipe_km'), 'near_inlet': share(c, 'inlet_km')}
                  for b, c in sorted(box_c.items())},
@@ -114,7 +122,8 @@ out['bar_met'] = out['district3']['near_pipe'] >= 0.5 and all(v['near_pipe'] >= 
 os.makedirs(os.path.join(R, 'docs/proto/drains'), exist_ok=True)
 json.dump(out, open(os.path.join(R, 'docs/proto/drains/PIPE_COVERAGE.json'), 'w'), indent=1)
 d3 = out['district3']
-md = ['# How much of District 3 has mapped storm drains (14 Dec 2026)', '',
+notes = open(os.path.join(R, 'docs/proto/drains/PIPE_COVERAGE_NOTES.md')).read().strip()
+md = ['# How much of District 3 has mapped storm drains (first count 14 Dec 2026, updated 25 Dec 2026)', '', notes, '', '## Now', '',
       f"Roads in the model: {d3['road_km']} km in {d3['towns_in_graph']} towns (District 3 and the edges of its boxes). Towns with "
       f"at least half their road length near a mapped pipe: {d3['towns_half_mapped']}.", '',
       f"- Road length within 30 m of a mapped pipe: **{d3['near_pipe']:.1%}**",

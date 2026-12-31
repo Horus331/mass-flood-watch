@@ -1,0 +1,31 @@
+{
+ "town": "sudbury",
+ "downloaded_utc": "2026-12-26",
+ "access": "public PDF map on the town website, plain download, no sign-in",
+ "source": "https://sudbury.ma.us/pcd/wp-content/uploads/sites/326/2022/04/Sudbury-PY5-SWMP-Update-230724.pdf?version=932be0703abfb68bfe2626fd246e57c0",
+ "page": 36,
+ "map_date": "June 2023",
+ "map_by": "Woodard & Curran",
+ "how": "vector lines read from the PDF and placed by proto/pipes_pdf_register.py; no sizes, materials or inverts; for planning use only",
+ "check": {
+  "method": "corner coordinates stored in the PDF",
+  "map_scale": 38248,
+  "pipe_km": 92.7,
+  "pipes": 2111,
+  "pipe_to_road_median_m": 4.9,
+  "catch_basins": 3159,
+  "basin_to_road_median_m": 5.5
+ },
+ "layers": [
+  {
+   "file": "pdf_drain_pipe.geojson",
+   "what": "drain pipes, geometry only",
+   "count_fetched": 2111
+  },
+  {
+   "file": "pdf_catch_basin.geojson",
+   "what": "catch basins, position only",
+   "count_fetched": 3159
+  }
+ ]
+}

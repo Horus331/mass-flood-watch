@@ -1,0 +1,34 @@
+{
+ "town": "blackstone",
+ "downloaded_utc": "2026-12-26",
+ "access": "public PDF map on the town website, plain download, no sign-in",
+ "source": "https://www.townofblackstone.org/DocumentCenter/View/1966/Stormwater-Management-Plan---September-2024-6",
+ "page": 374,
+ "map_date": "2022 map, September 2024 plan",
+ "map_by": "Weston & Sampson",
+ "how": "vector lines read from the PDF and placed by proto/pipes_pdf_register.py; no sizes, materials or inverts; for planning use only",
+ "check": {
+  "method": "fitted to road lines on the sheet",
+  "map_scale": 10499,
+  "left_out_roads_median_error_m": 2.6,
+  "left_out_roads_p90_error_m": 4.9,
+  "corner_method_differs_by_m": 0.3,
+  "pipe_km": 12.3,
+  "pipes": 188,
+  "pipe_to_road_median_m": 4.9,
+  "catch_basins": 608,
+  "basin_to_road_median_m": 4.7
+ },
+ "layers": [
+  {
+   "file": "pdf_drain_pipe.geojson",
+   "what": "drain pipes, geometry only",
+   "count_fetched": 188
+  },
+  {
+   "file": "pdf_catch_basin.geojson",
+   "what": "catch basins, position only",
+   "count_fetched": 608
+  }
+ ]
+}

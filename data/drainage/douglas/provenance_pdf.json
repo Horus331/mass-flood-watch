@@ -1,0 +1,33 @@
+{
+ "town": "douglas",
+ "downloaded_utc": "2026-12-25",
+ "access": "public PDF map on the town website, plain download, no sign-in",
+ "source": "https://douglas-ma.gov/DocumentCenter/View/1659/Douglas-IDDE-Plan-final",
+ "page": 41,
+ "map_date": "2019 plan",
+ "map_by": "Comprehensive Environmental Inc.",
+ "how": "vector lines read from the PDF and placed by proto/pipes_pdf_register.py; no sizes, materials or inverts; for planning use only",
+ "check": {
+  "method": "fitted to road lines on the sheet",
+  "map_scale": 14600,
+  "left_out_roads_median_error_m": 2.8,
+  "left_out_roads_p90_error_m": 6.2,
+  "pipe_km": 14.4,
+  "pipes": 584,
+  "pipe_to_road_median_m": 4.6,
+  "catch_basins": 473,
+  "basin_to_road_median_m": 5.0
+ },
+ "layers": [
+  {
+   "file": "pdf_drain_pipe.geojson",
+   "what": "drain pipes, geometry only",
+   "count_fetched": 584
+  },
+  {
+   "file": "pdf_catch_basin.geojson",
+   "what": "catch basins, position only",
+   "count_fetched": 473
+  }
+ ]
+}

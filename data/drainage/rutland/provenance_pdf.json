@@ -1,0 +1,32 @@
+{
+ "town": "rutland",
+ "downloaded_utc": "2026-12-25",
+ "access": "public PDF map, plain download, no sign-in",
+ "source": "https://www.epa.gov/system/files/documents/2025-12/rutland-sms4gp-noi-2018.pdf",
+ "page": 24,
+ "map_date": "September 2018",
+ "map_by": "Weston & Sampson",
+ "how": "read by colour from the map picture by proto/pipes_pdf_raster.py; no sizes, materials or inverts; for planning use only",
+ "check": {
+  "method": "read by colour from the picture, placed by corner coordinates stored in the PDF",
+  "metres_per_pixel": 2.02,
+  "catch_basins": 362,
+  "basin_to_road_median_m": 5.0,
+  "manholes": 33,
+  "pipes": 197,
+  "pipe_km": 7.2,
+  "share_of_pipe_colour_drawn": 0.96
+ },
+ "layers": [
+  {
+   "file": "pdf_catch_basin.geojson",
+   "what": "catch basins, position only",
+   "count_fetched": 362
+  },
+  {
+   "file": "pdf_drain_pipe.geojson",
+   "what": "drain pipes, geometry only",
+   "count_fetched": 197
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "town": "boylston",
+ "downloaded_utc": "2026-12-26",
+ "access": "public PDF map on the town website, plain download, no sign-in",
+ "source": "https://boylston-ma.gov/Documents/Government/Stormwater Committee/Boylston_Stormwater_Management_Program_2026.pdf",
+ "page": 364,
+ "map_date": "January 2026, town data of 2025",
+ "map_by": "Tighe & Bond",
+ "how": "vector lines read from the PDF and placed by proto/pipes_pdf_register.py; no sizes, materials or inverts; for planning use only",
+ "check": {
+  "method": "fitted to road lines on the sheet",
+  "map_scale": 16504,
+  "left_out_roads_median_error_m": 12.4,
+  "left_out_roads_p90_error_m": 23.0,
+  "pipe_km": 17.0,
+  "pipes": 675,
+  "pipe_to_road_median_m": 4.7,
+  "catch_basins": 546,
+  "basin_to_road_median_m": 5.3
+ },
+ "layers": [
+  {
+   "file": "pdf_drain_pipe.geojson",
+   "what": "drain pipes, geometry only",
+   "count_fetched": 675
+  },
+  {
+   "file": "pdf_catch_basin.geojson",
+   "what": "catch basins, position only",
+   "count_fetched": 546
+  }
+ ]
+}

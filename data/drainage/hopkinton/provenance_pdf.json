@@ -1,0 +1,31 @@
+{
+ "town": "hopkinton",
+ "downloaded_utc": "2026-12-25",
+ "access": "public PDF map on the town website, plain download, no sign-in",
+ "source": "https://www.epa.gov/system/files/documents/2025-12/hopkinton-sms4gp-noi-2018.pdf",
+ "page": 27,
+ "map_date": "September 2018",
+ "map_by": "Weston & Sampson",
+ "how": "vector lines read from the PDF and placed by proto/pipes_pdf_register.py; no sizes, materials or inverts; for planning use only",
+ "check": {
+  "method": "corner coordinates stored in the PDF",
+  "map_scale": 12000,
+  "pipe_km": 89.3,
+  "pipes": 3456,
+  "pipe_to_road_median_m": 4.8,
+  "catch_basins": 3125,
+  "basin_to_road_median_m": 4.9
+ },
+ "layers": [
+  {
+   "file": "pdf_drain_pipe.geojson",
+   "what": "drain pipes, geometry only",
+   "count_fetched": 3456
+  },
+  {
+   "file": "pdf_catch_basin.geojson",
+   "what": "catch basins, position only",
+   "count_fetched": 3125
+  }
+ ]
+}
