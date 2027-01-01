@@ -1,0 +1,18 @@
+name: rebuild-usgs-more
+# River flow of the larger gauges (flood/jobs/usgs_more.py). Runs only when this file or the script changes on the rebuild branch.
+on:
+  push:
+    branches: [claude/mfw-rebuild-m4iag0]
+    paths: [.github/workflows/rebuild_usgs_more.yml, flood/jobs/usgs_more.py]
+permissions: {contents: write}
+jobs:
+  more:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: flood, fetch-depth: 1}
+      - run: pip install -q numpy && python -m flood.jobs.usgs_more 01103500
+      - run: |
+          git config user.name mfw-bot && git config user.email mfw-bot@users.noreply.github.com
+          git add --sparse flood/data/usgs_more.npz && git commit -m "River flow of the larger gauges" && git pull --rebase && git push
