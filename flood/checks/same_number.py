@@ -48,15 +48,18 @@ def unjudged(s, V, T, N, name):
 def main(august, september, rain, joined='site_c_aug2021'):
     join = json.loads((core.HERE / f'experiments/{joined}.json').read_text()).get('join', []); name = lambda b: next((g[-1] for g in join if b in g), b)
     low = {b for g in join for b in g[:-1]}      # computed together with the basin below, under its name
-    T = F.truth('tuning')['storms']; N = places.road_names(); foot = base.paths(); U = {'page': usual('dec28_stored'), 'next': usual('dec28_next'), 'new': usual(rain)}; won, lost, n = [], [], {'page': 0, 'new': 0}; by = collections.defaultdict(lambda: [0, 0, 0])
+    T = F.truth('tuning')['storms']; N = places.road_names(); foot = base.paths(); U = {'page': usual('dec28_stored'), 'next': usual('dec28_next'), 'new': usual(rain)}; won, lost, n, drawn = [], [], {'page': 0, 'new': 0}, {'page': [0, 0, []], 'new': [0, 0, []]}; by = collections.defaultdict(lambda: [0, 0, 0])
     for s, f in (('aug2021', august), ('sep2023', september)):
         V = dict(page=depths('tuning_stored', s, U['page'], foot), next=depths('tuning_next', s, U['next'], foot), new=depths(f, s, U['new'], foot)); Bp, Bc, P, C = set(V['page']), set(V['new']), whole(V['page']), whole(V['new']); assert Bp - Bc <= low and Bc <= Bp, f'{s}: not the same basins, {sorted(Bp ^ Bc)}'
         first = lambda D, k: sorted(D, key=lambda r: (-D[r], r))[:k]; k = sum(c >= 30 for c in P.values()); own = sum(c >= 30 for c in C.values()); A, B = set(first(P, k)), first(C, k); edge = C[B[-1]]; B = set(B)
         print(f'{s}: page {k} closed roads, the new one closes {own}; its {k} deepest go down to {edge} cm, {len(A & B)} of them are the page\'s')
+        for v, D in (('page', P), ('new', C)):      # beside the mark: as the map draws it, each at its own 30 cm
+            shut = {r for r, c in D.items() if c >= 30}; hit = [x for x in T[s]['sites'] if shut & set(KEY.get(x['id'], x['roads']))]; drawn[v][0] += len(hit); drawn[v][1] += len(shut); drawn[v][2] += [SAYS[s, x['id']] for x in hit]
         for x in T[s]['sites']:
             q = KEY.get(x['id'], x['roads']); a, b = bool(A & set(q)), bool(B & set(q)); n['page'] += a; n['new'] += b; t = by[s, SAYS[s, x['id']]]; t[0] += 1; t[1] += a; t[2] += b
             if a != b: (won if b else lost).append((s, max(V['page'], key=lambda g: max(V['page'][g].get(r, -1) for r in q)), x['id'] + ' ' + SAYS[s, x['id']], ' / '.join(sorted({N[r] or '?' for r in q})), max(P.get(r, 0) for r in q), max(C.get(r, 0) for r in q)))
         unjudged(s, V, T[s], N, name)
+    print('as the map draws them, at 30 cm:', {v: f'{a} places on {b} closed roads, {t.count("water")} of them with water' for v, (a, b, t) in drawn.items()})
     p = luck(len(won), len(lost)); ok = bool(p >= .05 and n['new'] >= .9 * n['page'])
     for w, L in (('won', won), ('lost', lost)): print(w, len(L)); [print('  ', *x[:4], f'| page {x[4]} cm, new {x[5]} cm') for x in L]; print('   by basin', dict(collections.Counter(x[1] for x in L)))
     print(f'places: page {n["page"]}, new {n["new"]} (at least {.9 * n["page"]:.1f} needed); chance of so many lost by luck {p:.3f} (fails under 0.05). Mark (4) {"MET" if ok else "NOT met"}')

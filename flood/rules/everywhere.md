@@ -173,3 +173,12 @@ Marks: wet points within 4 cm at 99.5 % or more: .9985, .9990, .9983, .9967 MET 
 
 ## Heavy hours, third rule (go on until the fine water has topped): Blackstone places 2 and 3, READ 22:56Z
 Place 2: squares with 15 cm .999 found, .0004 false; 11 of 11 closed roads. Place 3: .997 and .002; 3 of 3. Both PASS. The hardest case (Assabet, 28 December) is still running. Its first-rule run (only the heavy hours) has road points .57 found, .34 false: FAIL, and is kept as ..._heavy_only.json. The second rule's Assabet run was stopped: that rule is out already.
+
+## The ladders on the last two storms: READ 1 Jan 2027 23:56Z (run 53190795889, old maps with the false ponds; the hourly check has the same numbers)
+Worcester, July 2021: the town-run ladder meets all marks, the first storm where it does: .94/.13 at 15 cm, .95/.13 at 30 cm, .80 of what the town run misses, 368 of 393 closed roads with 33 false ones (the one 10-year map 381 with 38, the town run alone 309). The 3 h ladder passes there too. Leominster, December 2023: none passes; town-run ladder .75/.22, .67/.19, .64, 21 of 24 closed roads with 6 false (4 allowed), town run alone .31/.30 and .23/.36.
+By the rule (every named storm) no way passes, and the live forecast stays on the town run.
+
+## A middle storm in the ladder, written 1 Jan 2027 23:58Z, before any such run (lead from the hourly check)
+Between 25 mm and the 10-year storm the ladder reads a straight line, and hollows fill early and then rise slowly, so it reads too little water in middling storms. Every storm read so far is seen, so whatever they show about it proves nothing.
+Trial: ONE more designed storm, design5mid: 78 mm in 24 hours in the shape of design10, on the ground with the ways out kept open. Only after the 2 m runs of Leominster have judged that ground, and not if they fail it. Same town-run ladder (ordinary25, design5mid, design10, design500, all four made on the mended ground), same marks as for the ladders above: found .80 or more and false .20 or less at 15 and at 30 cm, .60 of the points that the town run misses, false closings no more than the one 10-year map's.
+Read on storms that no ladder has read: ev20240109 in Worcester and in Leominster, sep2018 in Leominster (a sealed storm: water against water only, its flood reports stay shut); all three have to pass. If one fails, the ladder is closed for the live forecast and is not tried in another shape.
