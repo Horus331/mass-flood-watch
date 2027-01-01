@@ -9,3 +9,9 @@ def test_land_behind_the_reservoir_gives_only_what_the_dam_lets_out():
 
 def test_free_rivers_keep_their_land():
     b = before('010900010604', 'ev20261228w') / places.km2('010900010604'); assert abs(b - .0701) < 1e-4
+
+
+def test_a_storm_without_a_known_release_stops_the_run():
+    import pytest
+    with pytest.raises(KeyError): before('010700040203', 'mar2010a')
+    assert before('010900010604', 'mar2010a') > 0      # a river that does not come from the reservoir runs as ever

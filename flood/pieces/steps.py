@@ -175,9 +175,16 @@ def flowing(tray, warm_h=24, brook_ha=25):
 def none(tray): return dict(inflow=[], closed_edge=np.zeros(tray['grid']['s'].shape[:2], bool))
 
 
+def release(storm):
+    """m3/s that Wachusett Reservoir let out just before this storm (prep/release.py). A storm without a value stops the run: with 0 the Nashua would silently lose a river."""
+    W = json.loads((ROOT / 'flood/data/release.json').read_text())
+    if storm not in W['m3s']: raise KeyError(f'no release of Wachusett Reservoir known for {storm} (flood/data/release.json)')
+    return W['m3s'][storm]
+
+
 def before(basin, storm):
-    """m3/s that leave this basin before the storm: the land above gives the measured flow per km2, but the land behind Wachusett ends in the lake; the Nashua gets what the dam lets out (prep/release.py; nothing where that is not known)."""
-    b = json.loads((ROOT / 'flood/data/base_flow.json').read_text())[storm]; W = json.loads((ROOT / 'flood/data/release.json').read_text()); below = W['place'] in places.order([basin]); return b * (places.km2(basin) - W['km2'] * below) + W['m3s'].get(storm, 0.) * below
+    """m3/s that leave this basin before the storm: the land above gives the measured flow per km2, but the land behind Wachusett ends in the lake; the Nashua gets what the dam lets out (release)."""
+    b = json.loads((ROOT / 'flood/data/base_flow.json').read_text())[storm]; W = json.loads((ROOT / 'flood/data/release.json').read_text()); below = W['place'] in places.order([basin]); return b * (places.km2(basin) - W['km2'] * below) + (release(storm) if below else 0.)
 
 
 @piece('inflow.from_above', needs=['storm', 'place', 'grid', 'box', 'street_m'], gives=['inflow', 'closed_edge'])
@@ -202,7 +209,7 @@ def moving(tray, sag_drain_m3s=.03, fast=3., outlet_m=0, fill=0.):
     g = tray['grid']; _, on, _, _, _ = _squares(g); D = g['dx']; rim = on & binary_dilation(~np.pad(on, 1))[1:-1, 1:-1] & ~tray['closed_edge']; mm = 3.6e6 / D ** 2; w = tray['water_in_mm'].astype('f4'); base, early = tray['river_start']; quiet = np.array(base * mm, 'f4'); w += quiet
     for y, x, q in tray['inflow']: n = min(len(q), len(w)); w[:n, y, x] += (np.asarray(q[:n]) * mm).astype('f4'); quiet[y, x] += q[0] * mm
     at, room = tray['street_pipes']; dam = np.array(tray['flood_dams'], float); still = tray['standing_m']
-    if np.isnan(dam).any(): dam[np.isnan(dam[:, 4]), 4] = json.loads((ROOT / 'flood/data/release.json').read_text())['m3s'].get(tray['storm'], 0.)      # a lake nobody lets down during the storm
+    if np.isnan(dam).any(): dam[np.isnan(dam[:, 4]), 4] = release(tray['storm'])      # a lake nobody lets down during the storm
     if fill and early:
         come = quiet[on].sum() / mm; come = min(come, before(tray['place'], tray['storm'])) if len(tray['place']) == 12 else come; still = np.array(still, float); edge_ = np.where(rim, 1e7, 0).astype('f4'); ways = np.r_[tray['sags'], dam[:, :4].astype(int)]; most = np.r_[np.full(len(tray['sags']), sag_drain_m3s), dam[:, 4]]
         for day in range(4):
