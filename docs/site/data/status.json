@@ -1,22 +1,22 @@
 {
- "made": "2027-01-01T01:26Z",
+ "made": "2027-01-01T01:41Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2027-01-01T01:26Z",
+ "last_condition": "2027-01-01T01:41Z",
  "reasons": [
   "Flood Warning until further notice (Franklin, Holliston, Medfield, Medway, ...)",
   "Flood Warning until further notice (Acton)",
-  "Flood Warning until 2027-01-02T00:00Z (Acton, Berlin, Bolton, Hudson, ...)",
+  "Flood Warning until 2027-01-03T00:00Z (Framingham, Natick, Sudbury, Wayland)",
   "Flood Warning until 2027-01-01T14:00Z (Ayer, Dunstable, Groton, Harvard, ...)",
-  "Flood Warning until 2027-01-03T00:00Z (Framingham, Natick, Sudbury, Wayland)"
+  "Flood Warning until 2027-01-02T00:00Z (Acton, Berlin, Bolton, Hudson, ...)"
  ],
  "sources": {
   "nws": {
-   "last": "2027-01-01T01:26Z",
+   "last": "2027-01-01T01:41Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -53,19 +53,14 @@
      "event": "Flood Warning",
      "sent": "2026-12-31T16:11Z",
      "start": "2026-12-31T16:11Z",
-     "end": "2027-01-02T00:00Z",
+     "end": "2027-01-03T00:00Z",
      "towns": [
-      "Acton",
-      "Berlin",
-      "Bolton",
-      "Hudson",
-      "Marlborough",
-      "Maynard",
-      "Stow",
+      "Framingham",
+      "Natick",
       "Sudbury",
       "Wayland"
      ],
-     "vtec": "/O.EXT.KBOX.FL.W.0044.000000T0000Z-270102T0000Z/"
+     "vtec": "/O.EXT.KBOX.FL.W.0036.000000T0000Z-270103T0000Z/"
     },
     {
      "event": "Flood Warning",
@@ -88,21 +83,26 @@
      "event": "Flood Warning",
      "sent": "2026-12-31T16:11Z",
      "start": "2026-12-31T16:11Z",
-     "end": "2027-01-03T00:00Z",
+     "end": "2027-01-02T00:00Z",
      "towns": [
-      "Framingham",
-      "Natick",
+      "Acton",
+      "Berlin",
+      "Bolton",
+      "Hudson",
+      "Marlborough",
+      "Maynard",
+      "Stow",
       "Sudbury",
       "Wayland"
      ],
-     "vtec": "/O.EXT.KBOX.FL.W.0036.000000T0000Z-270103T0000Z/"
+     "vtec": "/O.EXT.KBOX.FL.W.0044.000000T0000Z-270102T0000Z/"
     }
    ],
    "ahead": []
   },
   "radar": {
-   "last": "2027-01-01T01:22Z",
-   "next": "2027-01-01T01:24Z",
+   "last": "2027-01-01T01:38Z",
+   "next": "2027-01-01T01:40Z",
    "product": "MRMS RadarOnly QPE 1 h",
    "max_1h_mm": 0.0
   },
