@@ -392,6 +392,8 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
 
 - **REPEAT_KEY1 (1 Jan 13Z; closed on its marks):** practice keys against same-basin, same-kind, same-length roads for a 15 cm hollow: checked official places 11 of 15 against 5.7 expected (p 0.003), city app 17 of 38 against 12.7 (p 0.09), old key official 17 / 14.0, crowd 47 / 57.0. MassDOT's repeat list (the autopilot: no more hollows than ordinary roads) is a guard, shown apart from storm reports wherever the old model is scored. LABEL_AUDIT1.md.
 
+- **SPEED_CAP_OLD (1 Jan 14Z, autopilot; CLOSED by code read):** the old model's solver (LISFLOOD-FP 8.2 local-inertial 'acceleration', sim/colab/w9_lisflood.py write_par: 'fpfric 0.08', 'acceleration', no routing / Froude / speed keyword) and its fine windows hold no speed or wave-speed cap; nothing to test.
+
 ## Watch every run
 - **Nowcast method:** flag any `pysteps_error` in docs/site/data nowcast.json (failing since 14 Dec; fix after the storm is scored).
 - **Archive health:** read docs/proto/live/archive_health.json. Flag it in the hand-off when `yesterday_complete` is false, when
