@@ -406,6 +406,8 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
 
 - **PACK_JOIN1 / FINE_WINDOW1 (1 Jan 19Z, pointers; the rebuild owns them):** the packed version C trial leaves out the roads of seven upper joined basins (its 329 closed roads on 28 Dec is false); the heavy-hours short cut for the fine map ends before the river tops in 37 of 57 basins on 28 Dec. Version C missed its river-top mark (1.41 against 1.33).
 
+- **VERSION_C_MARK4 / EASY_RUNG1 (1 Jan 20Z, pointers; the rebuild owns them):** version C mark (4), August half only: C 18 places, page 21, next 18 at 310 roads (building storm, no verdict). Sep 2021 in Worcester does not test the stored-map ladders (the 10-year map alone finds 0.997 of the wet road points there); the heavy-hours cut failed on the lower Blackstone.
+
 ## Watch every run
 - **Nowcast method:** flag any `pysteps_error` in docs/site/data nowcast.json (failing since 14 Dec; fix after the storm is scored).
 - **Archive health:** read docs/proto/live/archive_health.json. Flag it in the hand-off when `yesterday_complete` is false, when
