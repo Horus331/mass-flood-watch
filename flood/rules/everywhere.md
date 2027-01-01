@@ -24,3 +24,15 @@ Water on a road as on the page: deepest at a point, never deeper than its level 
 - 3 m IS ENOUGH when against 2 m the order of the roads is 0.90 or more, 80 % or more of the wet points are found and 20 % or less are false, in both areas and both storms. Then 3 m is taken, because it costs about a third. Otherwise 2 m.
 - GOOD FOR THE MAP, whatever the first mark says, when it does not find fewer, no repeat place is lost, the water adds up to 1 %, and in ordinary rain it closes no more roads than the town run does in the same area. The last is tried only when the others hold.
 Both areas and storms helped to build the model, so nothing here is proof of skill in a new storm.
+
+## A quicker and truer engine for the fine squares: 12:56Z, before any run of the trial was read
+flood/steps.c: the same equations as plain.c, but every block of 31 x 31 squares takes steps as long as its own water allows (1, 2, 4 or 8 times the shortest). Measured on 2.4 x 2.4 km of Worcester, 3 m squares, 30 mm an hour for half an hour on wet ground, against plain.c with steps a third as long (.15):
+| Engine, length of a step | mean difference | 99.9 % of squares within | same squares over 15 cm | over 30 cm |
+|---|---|---|---|---|
+| plain.c, .5 (the street views of the page) | 1.15 mm | 23 cm | 98.0 % | 96.7 % |
+| plain.c, .7 | 3.0 mm | 48 cm | 95.8 % | 89.8 % |
+| steps.c, .5 | 0.40 mm | 1.3 cm | 98.8 % | 99.0 % |
+| steps.c, .7 | 0.44 mm | 1.4 cm | 98.7 % | 98.9 % |
+| steps.c, .9 | 4.2 mm | 72 cm | 91.2 % | 82.6 % |
+So steps.c at .7 is nearer to the truth than what the page uses, and about twice as quick. The trial runs with it. Found beside it: the street views of today's page hold short-lived peaks that are not water (up to 2 m on one square in a thousand, 3 % of the squares over 30 cm); the next page gets the new engine.
+In the same piece of Worcester with the real storm (2.4 x 2.4 km, hours 3 to 6) the new engine took 22 s where the old took 58 s, and 65 roads close, not 73: 8 closings were such peaks. First run of the trial stopped before it reached the fine squares, and started again with the new engine.

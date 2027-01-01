@@ -46,7 +46,7 @@ def run(tray, z, res, x0, y0, wide, high, hours=None, over=None, say=print):
     for h in range(h0, h1 + 1):
         rain = up(w[h - 1]); fall = np.where(ok, rain, 0).astype('f4'); np.add.at(fall, (iy[lost], ix[lost]), np.maximum(rain[lost], 0))
         for k in range(60 // STEP):
-            f = (k + .5) * STEP / 60 - .5; o = min(max(h + (1 if f > 0 else -1), 0), H - 1); Q = q_[h] * (1 - abs(f)) + q_[o] * abs(f); O = water.run_fine(Z, res, [fall + up(Q) * put], STEP / 60, rough=rough, sink=sink, start=V, fast=3., cfl=.5, hold=deep(h if f > 0 else h - 1)); V = O['left'].astype('f4'); top = np.maximum(top, O['depth']); steps += O['steps']
+            f = (k + .5) * STEP / 60 - .5; o = min(max(h + (1 if f > 0 else -1), 0), H - 1); Q = q_[h] * (1 - abs(f)) + q_[o] * abs(f); O = water.run_fine(Z, res, [fall + up(Q) * put], STEP / 60, rough=rough, sink=sink, start=V, fast=3., cfl=.7, own=True, hold=deep(h if f > 0 else h - 1)); V = O['left'].astype('f4'); top = np.maximum(top, O['depth']); steps += O['steps']
         last.append(np.clip(np.round(V * 100), 0, 65535).astype('u2')); say('hour', h, round(float(w[h - 1].mean()), 1), 'mm,', steps, 'steps', round(time.time() - t1), 's', flush=True)
     return dict(G=G, ok=ok, top=top, last=np.stack(last), X0=X0, Y0=Y0, S=S, hours=(h0, h1), seconds=time.time() - t1, steps=steps, dep=dep, low=low, up=up)
 
