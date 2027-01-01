@@ -235,7 +235,7 @@ On 28 December the rivers were still going down from the 24th, by 24 % a day in 
 A base flow that falls in the model as well is an option for later, off until tried: marks as proposed by that check (28 December: storm water by hour 44 at the 14 gauges, both above their falling base, middle ratio 0.75 to 1.33; the rise no worse; closures in August 2021 and September 2023 changed by 1 % or less). It comes after the joined basins and the two dam questions.
 For the eight Assabet storms: of the three with Medway over 5 mm only July 2021 was itself inside 0.34 to 0.60 (measured 0.20, 0.41, 0.63). The middle of three rests on one storm; that is said beside the result.
 
-## All basins with six groups joined, read (site_dec28_joined, 28 December on next.yaml, 1 Jan 2027 07:02Z)
+## All basins with six groups joined, read (site_dec28_joined, 28 December on next.yaml, 1 Jan 2027 06:58Z)
 - Rise at the 14 gauges 0.37 m off on average, middle 1.23: MET (0.33 and 1.23 before; 13 without Barre Plains 0.30 and 1.14, as before).
 - Millbury 1.17 times the measured: MET.
 - The Charles out of 010900010701: flow on 30 Dec 13Z 48 m3/s, asked 45 to 80: MET (86 before). Storm water by hour 44 7.5 mm, asked 3.6 to 7.2: NOT met. Without the mended start the river begins with 10 m3/s in place of 34, and filling up counts as storm water; with it the same basins gave 6.0.
@@ -243,7 +243,7 @@ For the eight Assabet storms: of the three with Medway over 5 mm only July 2021 
 - What it does to the rivers' tops: Charles 86 to 48 m3/s at Natick, Nashua at the end 163 to 146, Blackstone at the state line 264 to 243, Sudbury 45 to 33; Assabet 60 to 68, a little worse: its fault is the dams.
 So three of four, and the fourth fails on the start that was not in this run. Joined basins alone do not go on by themselves.
 
-## Version C (written 1 Jan 2027 07:05Z, before any run of it)
+## Version C (written 1 Jan 2027 06:59Z, before any run of it)
 Each mend failed one mark that another mend would have met: joined basins without the start, the start without the dam of Saxonville, three dams without the other six. None of them holds a number that was chosen to fit: a river that jumps ten kilometres, a river that begins empty, and dams that are not there are faults of the map. So they go into one version and are judged together, on evidence that none of them has seen.
 next_c.yaml = next.yaml with: the six joined groups; every river comes in with its water before the storm and the beds fill until 95 % leaves (full_start2); nine state dams above Maynard; Wachusett behind its dam.
 First test: the Assabet at Maynard, eight storms never read there. The three marks of 01:00Z as they stand, for the run with the dams: highest flow 0.75 to 1.33 times the measured in the middle of eight; over the three big storms mm by hour 44 over Medway's 0.34 to 0.60 and the top 7 to 19 hours after Medway's. The run without the dams beside it. The condition I had set, that site_dec28_joined passes all its marks first, was not met; it was there to save machine hours, and I take it back here in the open, before the runs.
