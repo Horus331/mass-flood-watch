@@ -1,9 +1,9 @@
 {
- "updated": "2027-01-01T09:17:22Z",
- "job": "2893190",
+ "updated": "2027-01-01T09:47:28Z",
+ "job": "2893253",
  "host": "compute-2-07.int.turing.wpi.edu",
  "chained": true,
- "next_tick": "2893253",
+ "next_tick": "2893320",
  "cluster_tz": "+0000",
  "reservations": [
   {
@@ -54,15 +54,7 @@
  ],
  "my_jobs": [
   {
-   "id": "2892643",
-   "name": "mfw_guard",
-   "state": "PENDING",
-   "reason": "BeginTime",
-   "partition": "short",
-   "start": "2027-01-01T09:44:03"
-  },
-  {
-   "id": "2892883_[3-7]",
+   "id": "2892883_[4-7]",
    "name": "q_fcd3_forecast_d3_2027010106",
    "state": "PENDING",
    "reason": "Priority",
@@ -118,20 +110,36 @@
    "start": "N/A"
   },
   {
-   "id": "2892885_1",
-   "name": "q_fcd3_forecast_d3_2027010106_post",
+   "id": "2893302",
+   "name": "mfw_guard",
    "state": "PENDING",
-   "reason": "Dependency",
+   "reason": "BeginTime",
    "partition": "short",
-   "start": "N/A"
+   "start": "2027-01-01T12:44:21"
   },
   {
-   "id": "2893253",
+   "id": "2893320",
    "name": "flood_queue",
    "state": "PENDING",
    "reason": "Dependency",
    "partition": "short",
-   "start": "2027-01-01T09:47:16"
+   "start": "2027-01-01T10:17:22"
+  },
+  {
+   "id": "2892885_1",
+   "name": "q_fcd3_forecast_d3_2027010106_post",
+   "state": "RUNNING",
+   "reason": "None",
+   "partition": "short",
+   "start": "2027-01-01T09:43:20"
+  },
+  {
+   "id": "2892883_3",
+   "name": "q_fcd3_forecast_d3_2027010106",
+   "state": "RUNNING",
+   "reason": "None",
+   "partition": "short",
+   "start": "2027-01-01T09:43:20"
   },
   {
    "id": "2892883_2",
@@ -142,22 +150,14 @@
    "start": "2027-01-01T09:11:43"
   },
   {
-   "id": "2892883_1",
-   "name": "q_fcd3_forecast_d3_2027010106",
-   "state": "RUNNING",
-   "reason": "None",
-   "partition": "short",
-   "start": "2027-01-01T08:36:05"
-  },
-  {
-   "id": "2893190",
+   "id": "2893253",
    "name": "flood_queue",
    "state": "RUNNING",
    "reason": "None",
    "partition": "short",
-   "start": "2027-01-01T09:17:14"
+   "start": "2027-01-01T09:47:22"
   }
  ],
- "short_pending": 111,
- "short_running": 124
+ "short_pending": 117,
+ "short_running": 127
 }
