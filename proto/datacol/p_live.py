@@ -71,4 +71,24 @@ def worcester():
                 g = requests.get(f"{B}/{s}/FeatureServer/{l['id']}/query", params=dict(f='json', where='1=1', groupByFieldsForStatistics=f, outStatistics=json.dumps([dict(statisticType='count', onStatisticField=i['objectIdField'], outStatisticFieldName='n')])), headers=UA, timeout=90).json(); print(sorted([(a['attributes']['n'], a['attributes'][f]) for a in g.get('features', []) if re.search('(?i)flood|water|wash|basin|drain|manhole|sewer|sink', str(a['attributes'][f]))], reverse=True)[:40])
     r = requests.get('https://www.arcgis.com/sharing/rest/search', params=dict(f='json', q='owner:* "CSRS" Worcester', num=20), headers=UA, timeout=60).json()
     for i in r.get('results', []): print(i['title'], i['owner'], i['url'], re.sub('<[^>]+>', ' ', i.get('licenseInfo') or '')[:900])
+def layers():
+    for u in ('https://services1.arcgis.com/j8dqo2DJE7mVUBU1/arcgis/rest/services/Flood_Watch_2.0_Flooding/FeatureServer', 'https://services3.arcgis.com/9eghs4bJoZAGYedu/arcgis/rest/services/Road_Closures_Locations/FeatureServer'):
+        m = requests.get(u + '?f=json', headers=UA, timeout=60).json(); print('\n##', u.split('/')[-2], {k: m.get(k) for k in ('description', 'copyrightText', 'capabilities', 'serviceItemId')}); i = requests.get(f"https://www.arcgis.com/sharing/rest/content/items/{m.get('serviceItemId')}?f=json", headers=UA, timeout=60).json(); print({k: re.sub('<[^>]+>', ' ', str(i.get(k)))[:1500] for k in ('title', 'snippet', 'description', 'licenseInfo', 'accessInformation', 'access', 'tags', 'created', 'modified')})
+        for l in m.get('layers', []) + m.get('tables', []):
+            d = requests.get(f"{u}/{l['id']}?f=json", headers=UA, timeout=60).json(); print(l, d.get('geometryType'), d.get('editingInfo'), d.get('hasAttachments')); print([(f['name'], f['type'][13:], [c['name'] for c in (f.get('domain') or {}).get('codedValues', [])][:12]) for f in d['fields']])
+            n = requests.get(f"{u}/{l['id']}/query", params=dict(f='json', where='1=1', returnCountOnly='true'), headers=UA, timeout=60).json(); print('rows', n)
+            safe = [f['name'] for f in d['fields'] if not re.search('(?i)name|mail|phone|contact|creator|editor|address|comment|descr|note|detail', f['name'])]; q = requests.get(f"{u}/{l['id']}/query", params=dict(f='json', where='1=1', outFields=','.join(safe), resultRecordCount=2000, returnGeometry='true', outSR=4326), headers=UA, timeout=60).json(); F = q.get('features', []); print(len(F), [x['attributes'] for x in F[:3] + F[-3:]])
+            for f in d['fields']:
+                if f['name'] in safe and 'Date' in f['type']: v = sorted(x['attributes'][f['name']] for x in F if x['attributes'].get(f['name'])); print(f['name'], len(v), [time.strftime('%Y-%m-%d', time.gmtime(a / 1000)) for a in (v[:1] + v[-1:])], collections.Counter(time.strftime('%Y', time.gmtime(a / 1000)) for a in v))
+    W = {}
+    for t in sorted(T):
+        for k in ('flooding', 'flood', '"road closures"', '"street closures"', '"work orders"', 'closures'):
+            r = requests.get('https://www.arcgis.com/sharing/rest/search', params=dict(f='json', q=f'{t.title()} {k} (type:"Feature Service" OR type:"Map Service") modified:[1735689600000 TO 1800000000000]', num=50, sortField='modified', sortOrder='desc'), headers=UA, timeout=60); time.sleep(.25)
+            for i in r.json().get('results', []):
+                x = i['title'] + ' ' + i['owner'] + ' ' + (i.get('snippet') or '') + ' '.join(i.get('tags') or [])
+                if re.search(rf'(?i)\b{t}', x) and re.search(r'(?i)\bMA\b|massachusetts|worcester|framingham|' + t, x): W[i['id']] = (time.strftime('%Y-%m-%d', time.gmtime(i['modified'] / 1000)), t, i['title'], i['owner'], i['url'], i.get('extent'))
+    print(len(W)); [print(*v, sep=' | ') for v in sorted(W.values(), key=lambda a: a[:2], reverse=True)]
+def madis():
+    u = 'https://madis-data.ncep.noaa.gov/madisPublic/cgi-bin/madisXmlPublicDir?rdr=&time=0&minbck=-119&minfwd=0&recwin=3&dfltrsel=1&state=MA&latll=41.95&lonll=-72.40&latur=42.80&lonur=-71.20&stanam=&stasel=0&pvdrsel=0&varsel=1&qctype=0&qcsel=1&xml=5&csvmiss=0&nvars=PCP1H&nvars=PCPRATE&nvars=PCP24H&nvars=SOILM&nvars=LAT&nvars=LON'; r = get(u, timeout=120); L = [[c.strip() for c in l.split(',')] for l in r.text.splitlines() if re.match(r'\s*(<[^>]+>)*\s*\w+\s*,\d\d/', l)]; print(r.text[600:900]); print(len(L), L[:4]); S = collections.defaultdict(list); [S[l[0]].append(l) for l in L]; print('stations', len(S), collections.Counter(v[0][3] for v in S.values())); print(sorted(S))
+    N = {x[0]: x for x in json.load(open(f'{O}/nws_stations.json'))}; k = [s for s in S if s in N]; print('of these in District 3', len(k), 'towns', len({N[s][6] for s in k}), sorted({N[s][6] for s in k})); j = requests.get('https://madis.ncep.noaa.gov/madis_restrictions.shtml', headers=UA, timeout=60).text; print(re.sub(r'\s+', ' ', re.sub('<[^>]+>', ' ', j))[1500:6000])
 globals()[sys.argv[1]]()
