@@ -1,5 +1,4 @@
 question: How does the Assabet run at Maynard over eight storms not used there before, with nine of the ten state dams (rules/when.md, 1 January 2027)?
-base: next_c
+base: next_c_dams
 change:
   runoff: {use: store, slow_h: 6, town: 30, after: to80}
-  openings: {use: culverts_and_beds, tunnels: true, city_hollows: true, far: 1500, flood_dams: state+lake}
