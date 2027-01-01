@@ -15,5 +15,6 @@ for n, P in T.items():
 print(y, len(names), 'towns, cells', min(map(len, C)), max(map(len, C)), q.shape, q.chunks, dict(q.attrs).get('units'))
 x = q[:, i[0]:i[1], j[0]:j[1]].astype('f4'); x[x < -3e4] = 0; x = x * float(q.attrs.get('scale_factor', 1)) + float(q.attrs.get('add_offset', 0)); x = np.maximum(x, 0)
 m = np.stack([x[:, [a for a, _ in c], [o for _, o in c]].mean(1) for c in C], 1); w = np.stack([x[:, [a for a, _ in c], [o for _, o in c]].max(1) for c in C], 1)
+import os; os.makedirs('docs/proto/datacol/rain3', exist_ok=True)
 np.savez_compressed(f'docs/proto/datacol/rain3/aorc_{y}.npz', mean=np.round(m * 100).astype('u2'), most=np.round(w * 100).astype('u2'), towns=np.array(names), t0=f'{y}-01-01T00')
 print('year total mm', m.sum(0).mean().round(), 'wettest hour', w.max().round(1))
