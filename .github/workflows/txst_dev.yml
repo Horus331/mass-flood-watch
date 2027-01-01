@@ -7,7 +7,7 @@ on:
 permissions:
   contents: write
   actions: read
-concurrency: {group: txst, cancel-in-progress: false}
+concurrency: {group: txst, cancel-in-progress: true}
 jobs:
   look:
     if: github.ref == 'refs/heads/claude/project-thread-0b9lyo'
@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: "proto/txst\n", sparse-checkout-cone-mode: false}
-      - run: pip install -q numpy pandas matplotlib rasterio geopandas pyproj shapely scipy openpyxl h5py
+      - run: python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q numpy pandas matplotlib rasterio geopandas pyproj shapely scipy openpyxl h5py
       - id: old
         run: echo "run=$(sed -n 's/^from_run //p' proto/txst/RUN.txt)" >> $GITHUB_OUTPUT
       - if: steps.old.outputs.run != ''
@@ -25,7 +25,7 @@ jobs:
       - run: |
           mkdir -p proto/txst/out /tmp/txst/zip; set +e
           S=$(sed -n 's/^script //p' proto/txst/RUN.txt)
-          ( timeout 4800 python3 -I "$PWD/proto/txst/$S" /tmp/txst "$PWD/proto/txst/out" 2>&1; echo "exit $?" ) | tr -d '\000' > proto/txst/out/$S.log
+          ( timeout 4800 /tmp/venv/bin/python -I "$PWD/proto/txst/$S" /tmp/txst "$PWD/proto/txst/out" 2>&1; echo "exit $?" ) | tr -d '\000' > proto/txst/out/$S.log
           tail -5 proto/txst/out/$S.log
       - if: steps.old.outputs.run == ''
         uses: actions/upload-artifact@v4
