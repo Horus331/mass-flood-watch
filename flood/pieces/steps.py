@@ -187,16 +187,22 @@ def before(basin, storm):
     b = json.loads((ROOT / 'flood/data/base_flow.json').read_text())[storm]; W = json.loads((ROOT / 'flood/data/release.json').read_text()); below = W['place'] in places.order([basin]); return b * (places.km2(basin) - W['km2'] * below) + (release(storm) if below else 0.)
 
 
+def border(tray, open_low_m=0):
+    """-> where the rivers from the basins above come in [(basin, row, column)], and True where the edge towards them is closed (from_above)"""
+    low, on, _, _, _ = _squares(tray['grid']); at, up = _entries(tray['place'], low, tray['grid']['dx'], *tray['box'][:2])
+    edge = lambda out: on & binary_dilation(np.pad(out, 1, constant_values=True), np.ones((3, 3)))[1:-1, 1:-1]; shut = edge(~on) & ~edge(~on & ~up)
+    if open_low_m and at:
+        Z = tray['street_m']; ny, nx = on.shape; k = tray['grid']['k']; Z = Z[:ny * k, :nx * k]; beyond = np.where(on, np.inf, np.where(np.isfinite(Z), Z, np.inf).reshape(ny, k, nx, k).min((1, 3))); y, x = np.indices(on.shape); far = np.min([np.hypot(y - r, x - c) for _, r, c in at], 0) * tray['grid']['dx'] > open_low_m; shut &= ~(far & (minimum_filter(beyond, 3) < low - .05))
+    return at, shut
+
+
 @piece('inflow.from_above', needs=['storm', 'place', 'grid', 'box', 'street_m'], gives=['inflow', 'closed_edge'])
 def from_above(tray, folder='work/outflow', open_low_m=0, steady=False):
     """What the river basins just above this one sent down in the same storm. Each comes in at the lowest square along the shared border (run places in the order of places.order).
     Along the border with a basin above, the edge is closed: a river that has just come in must not fall out again there.
     open_low_m: further than this from where a river comes in, the edge is open wherever the ground beyond it lies lower: a highway cut that crosses the line keeps no pool behind it (0: closed all along, as in every run up to 29 December 2026).
     steady: a river never brings less than the land above it gave before the storm (prep/base_flow.py). After one day of filling a river that has come through four basins still held a third of its water (the Charles at Natick, 28 December 2026: 12 m3/s, measured 34)."""
-    low, on, _, _, _ = _squares(tray['grid']); at, up = _entries(tray['place'], low, tray['grid']['dx'], *tray['box'][:2]); got = [(y, x, np.load(Path(folder, f'{a}_{tray["storm"]}.npz'))['m3s']) for a, y, x in at]
-    edge = lambda out: on & binary_dilation(np.pad(out, 1, constant_values=True), np.ones((3, 3)))[1:-1, 1:-1]; shut = edge(~on) & ~edge(~on & ~up)
-    if open_low_m and at:
-        Z = tray['street_m']; ny, nx = on.shape; k = tray['grid']['k']; Z = Z[:ny * k, :nx * k]; beyond = np.where(on, np.inf, np.where(np.isfinite(Z), Z, np.inf).reshape(ny, k, nx, k).min((1, 3))); y, x = np.indices(on.shape); far = np.min([np.hypot(y - r, x - c) for _, r, c in at], 0) * tray['grid']['dx'] > open_low_m; shut &= ~(far & (minimum_filter(beyond, 3) < low - .05))
+    at, shut = border(tray, open_low_m); got = [(y, x, np.load(Path(folder, f'{a}_{tray["storm"]}.npz'))['m3s']) for a, y, x in at]
     if steady: got = [(y, x, np.maximum(q, before(a, tray['storm']))) for (y, x, q), (a, _, _) in zip(got, at)]
     return dict(inflow=got, closed_edge=shut)
 

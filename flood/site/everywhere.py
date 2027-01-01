@@ -6,6 +6,7 @@ import json, sys, time
 import numpy as np
 from scipy.ndimage import binary_dilation, distance_transform_edt
 from flood import water
+from flood.pieces import steps as P_
 from flood.pieces.steps import _kept
 from flood.site import heights, storm as st
 from flood.site.streets import before_water, culverts, houses
@@ -35,18 +36,26 @@ def run(tray, z, res, x0, y0, wide, high, hours=None, over=None, say=print):
     if b < ny: come[:, -1] -= N[:, b - 1, c:d]
     rim = np.zeros(low.shape, bool); rim[[0, -1]] = rim[:, [0, -1]] = True; inn = (come.sum(0) > 0) & rim & np.isfinite(low)
     Z = np.where(wall | ~land, np.nan, G); edge = np.zeros(G.shape, bool); edge[[0, -1]] = edge[:, [0, -1]] = True; Z[edge & up(inn)] = np.nan; ok = np.isfinite(Z)      # nothing leaves where water comes in
-    i, cc, n = lowest(Z, cell, np.flatnonzero(inn), 60, res); put = np.zeros(G.size, 'f4'); put[i] = 3.6e6 / res ** 2 / n[cc]; put = put.reshape(G.shape)      # river water enters in the lowest 60 m2 of a town square
-    P, cap = tray['street_pipes']; take = {}
-    for s in tray['sags']: take[int(s[0]), int(s[1])] = .03
-    if len(P):
-        big = np.asarray(cap); big = big.max(0) if big.ndim > 1 else big
-        for s, m in zip(np.asarray(P), big): take[int(s[0]), int(s[1])] = take.get((int(s[0]), int(s[1])), 0) + float(m)
-    take = {(u - a) * (d - c) + v - c: m for (u, v), m in take.items() if a <= u < b and c <= v < d and m > 0}; i, cc, n = lowest(Z, cell, np.array(sorted(take), int), 16, res); sink = np.zeros(G.size, 'f4'); sink[i] = [take[int(k)] * 3.6e6 / res ** 2 / n[k] for k in cc]; sink = sink.reshape(G.shape)
-    w = tray['water_in_mm'][:, a:b, c:d]; _, (iy, ix) = distance_transform_edt(~ok, return_indices=True); lost = ~ok & land; rough = up(g['rough'][S]).astype('f4'); deep = lambda h: np.where(ok & (up(dep[h]) > .02), np.maximum(up(dep[h] + np.nan_to_num(low)) - np.nan_to_num(G, nan=9e9), 0), 0).astype('f4'); h0, h1 = hours or (1, H - 1); V = deep(h0 - 1); top = V.copy(); last = []; steps = 0; q_ = np.maximum(come, 0) * inn; say('ready after', round(time.time() - t0), 's;', round(ok.sum() / 1e6, 1), 'million squares of', res, 'm,', len(take), 'drains, hours', h0, 'to', h1, flush=True); t1 = time.time()
+    # drains and pipes: [row, column from, row, column to] and the most each takes, m3/s. What they take here comes out at their end ten minutes later, as in the town run, if that end lies in the rectangle
+    P, cap = tray['street_pipes']; cap = np.asarray(cap, float); cap = cap.max(0) if cap.ndim > 1 and len(cap) else cap.ravel()[:len(P)]; dam = np.array(tray['flood_dams'], float).reshape(-1, 5); dam[np.isnan(dam[:, 4]), 4] = P_.release(tray['storm']) if np.isnan(dam[:, 4]).any() else 0
+    ways = np.r_[np.c_[tray['sags'].reshape(-1, 4), np.full(len(tray['sags']), .03)], np.c_[np.asarray(P, float).reshape(-1, 4), cap], dam]; here = lambda y, x: (y >= a) & (y < b) & (x >= c) & (x < d); ways = ways[here(ways[:, 0], ways[:, 1]) & (ways[:, 4] > 0)]; into = here(ways[:, 2], ways[:, 3]); num = lambda y, x: ((y - a) * (d - c) + x - c).astype(int); src, dst = num(ways[:, 0], ways[:, 1]), np.where(into, num(ways[:, 2], ways[:, 3]), 0); M = (b - a) * (d - c); most = np.bincount(src, ways[:, 4], M)
+    i, cc, n = lowest(Z, cell, np.flatnonzero(most), 16, res); inlet = i, cc, 3.6e6 / res ** 2 / n[cc]; foot = np.full(M, -1); f_, fc, _ = lowest(Z, cell, np.unique(np.r_[src, dst[into]]), 1, res); foot[fc] = f_
+    def drains(V):
+        """What every drain may take now, mm/h: nothing while the water at its end stands higher."""
+        L = np.where(ok, np.nan_to_num(G) + V, 0).ravel(); shut = into & (foot[src] >= 0) & (foot[dst] >= 0) & (L[foot[dst]] > L[foot[src]]); t = np.bincount(src, ways[:, 4] * ~shut, M); k = np.zeros(G.size, 'f4'); k[inlet[0]] = t[inlet[1]] * inlet[2]; k[leave.ravel()] = 1e7; return k.reshape(G.shape), ways[:, 4] * ~shut / np.maximum(t[src], 1e-9)
+    # water that comes from elsewhere, m3/s in every town square and hour: over the rim, from the basins above, the quiet flow of the brooks, and the town's pipes, which the town run rains on the square where a brook starts
+    more = np.maximum(come, 0) * inn; E_, N_ = (np.pad(v, ((0, 0), (1, 0), (1, 0))) for v in (E, N))
+    at, shut_ = P_.border(tray, 300); on_ = np.isfinite(z['low']); leave = up((on_ & binary_dilation(~np.pad(on_, 1))[1:-1, 1:-1] & ~shut_)[S]) & ok      # as in the town run, water that reaches the line of the basin leaves it, except towards a basin above
+    for _, u, v in at:
+        if here(u, v): more[:, u - a, v - c] += np.maximum(E_[:, u + 1, v + 1] - E_[:, u + 1, v] + N_[:, u + 1, v + 1] - N_[:, u, v + 1], 0); say('a river comes in at', bx + v * D, by + u * D, round(float(more[:, u - a, v - c].max()), 1), 'm3/s', flush=True)
+    quiet = P_.flowing(tray)['river_start'][0][S]; more += np.nan_to_num(quiet)[None].astype('f4'); _, _, flat, _, _ = P_._squares(g); own = np.zeros((len(tray['paved_mm']), g['s'].shape[0] * g['s'].shape[1]), 'f4'); own[:, flat] = tray['paved_mm'] + tray['soil_mm']; own = own.reshape(-1, *g['s'].shape[:2])[:, a:b, c:d]; W_ = tray['water_in_mm'][:, a:b, c:d]; w = np.minimum(W_, own); piped = W_ - w; n_ = min(H - 1, len(piped)); more[1:n_ + 1] += piped[:n_] * D * D / 3.6e6
+    gets = (more.max(0) > 0).ravel(); gets[dst[into]] = True; i, cc, n = lowest(Z, cell, np.flatnonzero(gets), 60, res); put = np.zeros(G.size, 'f4'); put[i] = 3.6e6 / res ** 2 / n[cc]; put = put.reshape(G.shape); none = np.ones(M, bool); none[np.unique(cc)] = False      # it enters in the lowest 60 m2 of a town square
+    say('into squares all under roofs, lost:', round(float((more.reshape(H, -1)[:, none]).sum() / max(more.sum(), 1e-9)), 4), flush=True); back = np.zeros((b - a, d - c), 'f4')
+    _, (iy, ix) = distance_transform_edt(~ok, return_indices=True); lost = ~ok & land; rough = up(g['rough'][S]).astype('f4'); deep = lambda h: np.where(ok & (up(dep[h]) > .02), np.maximum(up(dep[h] + np.nan_to_num(low)) - np.nan_to_num(G, nan=9e9), 0), 0).astype('f4'); h0, h1 = hours or (1, H - 1); V = deep(h0 - 1); top = V.copy(); last = []; steps = 0; q_ = more; say('ready after', round(time.time() - t0), 's;', round(ok.sum() / 1e6, 1), 'million squares of', res, 'm,', len(ways), 'drains, hours', h0, 'to', h1, flush=True); t1 = time.time()
     for h in range(h0, h1 + 1):
         rain = up(w[h - 1]); fall = np.where(ok, rain, 0).astype('f4'); np.add.at(fall, (iy[lost], ix[lost]), np.maximum(rain[lost], 0))
         for k in range(60 // STEP):
-            f = (k + .5) * STEP / 60 - .5; o = min(max(h + (1 if f > 0 else -1), 0), H - 1); Q = q_[h] * (1 - abs(f)) + q_[o] * abs(f); O = water.run_fine(Z, res, [fall + up(Q) * put], STEP / 60, rough=rough, sink=sink, start=V, fast=3., cfl=.7, own=True, hold=deep(h if f > 0 else h - 1)); V = O['left'].astype('f4'); top = np.maximum(top, O['depth']); steps += O['steps']
+            f = (k + .5) * STEP / 60 - .5; o = min(max(h + (1 if f > 0 else -1), 0), H - 1); Q = q_[h] * (1 - abs(f)) + q_[o] * abs(f); sink, part = drains(V); O = water.run_fine(Z, res, [fall + up(Q + back) * put], STEP / 60, rough=rough, sink=sink, start=V, fast=3., cfl=.7, own=True, hold=deep(h if f > 0 else h - 1)); V = O['left'].astype('f4'); top = np.maximum(top, O['depth']); steps += O['steps']; got = np.bincount(cell, (O['taken'] * ~leave).ravel().astype(float), M) * res ** 2 / (STEP * 60); back = (np.bincount(dst[into], (got[src] * part)[into], M)).reshape(b - a, d - c).astype('f4')
         last.append(np.clip(np.round(V * 100), 0, 65535).astype('u2')); say('hour', h, round(float(w[h - 1].mean()), 1), 'mm,', steps, 'steps', round(time.time() - t1), 's', flush=True)
     return dict(G=G, ok=ok, top=top, last=np.stack(last), X0=X0, Y0=Y0, S=S, hours=(h0, h1), seconds=time.time() - t1, steps=steps, dep=dep, low=low, up=up)
 
@@ -69,7 +78,7 @@ def main(name, s, hours, out, res, x0, y0, wide, high, first=0, last=0, conf='st
 def small(path, out):
     """What the score and the pictures need, without the hours: depths in steps of pack.code."""
     from flood.site import pack
-    z = np.load(path); np.savez_compressed(out, **{k: z[k] for k in ('road', 'xy', 'cm', 'cm20', 'about', 'dry')}, top=pack.code(z['top'].astype(float), 3), top20=pack.code(z['top20'].astype(float), 3))
+    z = np.load(path); np.savez_compressed(out, **{k: z[k] for k in ('road', 'xy', 'cm', 'cm20', 'about', 'dry')}, outside=z['ground'] < 0, top=pack.code(z['top'].astype(float), 3), top20=pack.code(z['top20'].astype(float), 3))
 
 
 if __name__ == '__main__': small(*sys.argv[2:]) if sys.argv[1] == 'small' else main(*sys.argv[1:])

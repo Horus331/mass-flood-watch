@@ -25,7 +25,7 @@ def sign(won, lost): n = won + lost; return sum(comb(n, k) for k in range(won, n
 
 
 def main(path, folder=None):
-    D = Path(folder) if folder else ROOT; Z = {tuple(f.stem.split('_')): {k: v for k, v in np.load(f).items() if k not in ('top', 'top20', 'dry')} for f in sorted(D.glob('*.npz'))}; out = {}; T = F.truth('tuning')['storms']; N = places.road_names(); tally = {}
+    D = Path(folder) if folder else ROOT; Z = {tuple(f.stem.split('_')): {k: v for k, v in np.load(f).items() if k not in ('top', 'top20', 'dry', 'outside')} for f in sorted(D.glob('*.npz'))}; out = {}; T = F.truth('tuning')['storms']; N = places.road_names(); tally = {}
     for (b, s, r), z in Z.items():
         mine = inside(z['road']); m = np.isin(z['road'], list(mine)); road, xy = z['road'][m], z['xy'][m]; ways = {'20 m': z['cm20'][m], r.replace('m', ' m'): z['cm'][m]}; about = json.loads(str(z['about'])); print(f'\n{AREAS[b][0]}, {s}, {r}: {len(mine)} roads, {about["squares"] / 1e6:.1f} million squares, {about["seconds"] / 60:.0f} min for {about["hours"][1] - about["hours"][0] + 1} hours'); J = out[f'{b}_{s}_{r}'] = dict(about=about, roads=len(mine)); L = {w: {c: by_road(road, v, c) for c in (5, 15, 30)} for w, v in ways.items()}; shut = {w: {k for k, n in v[30].items() if n >= 6} for w, v in L.items()}
         for w, v in ways.items(): J[w] = dict(wet=len(L[w][15]), closed=len(shut[w]), km15=sum(L[w][15].values()) / 1e3, km30=sum(L[w][30].values()) / 1e3); print(f'  {w}: {len(L[w][15])} roads with 15 cm ({100 * len(L[w][15]) / len(mine):.0f} %), {len(shut[w])} closed, {J[w]["km15"]:.1f} km over 15 cm, {J[w]["km30"]:.1f} km over 30 cm')
