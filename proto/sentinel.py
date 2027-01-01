@@ -64,12 +64,33 @@ def vtec_action(v):
     return p[1] if len(p) > 1 else ''
 
 
+
+def supersede(alerts):
+    """WARN_AHEAD2 (1 Jan 2027): per VTEC warning and town, only the newest sent message counts, BEFORE any skip, so a cancel (CAN / EXP)
+    or an update that moves the onset (EXT) retires the older message for the towns it names.  A tie in sent time keeps both rows (the
+    CAN / EXP skip then removes only the cancelled one); alerts without VTEC pass unchanged; a message left with no town is dropped."""
+    newest = {}
+    for a in alerts:
+        k = vtec_key(a)
+        if not k: continue
+        for t in (a.get('towns') or []) or ['']:
+            newest[(k, t)] = max(newest.get((k, t), ''), a.get('sent') or '')
+    out = []
+    for a in alerts:
+        k = vtec_key(a)
+        if not k: out.append(a); continue
+        tw = [t for t in (a.get('towns') or []) if (a.get('sent') or '') >= newest[(k, t)]]
+        if a.get('towns') and not tw: continue
+        if not a.get('towns') and (a.get('sent') or '') < newest[(k, '')]: continue
+        out.append(dict(a, towns=tw) if a.get('towns') else a)
+    return out
+
 def warnings_ahead(alerts, now):
     """RIVER_AHEAD1 (25 Dec 2026): Flood / Flash Flood Warnings already sent whose onset is still in the future (river warnings are often
     sent a day ahead).  They never count as ACTIVE before onset; decide() makes them WATCH and names them.  Cancelled or expired ones
     (VTEC CAN / EXP) are left out; per event and onset the newest is kept, with all towns."""
     out = {}
-    for a in alerts:
+    for a in supersede(alerts):
         if a.get('event') not in WARN or vtec_action(a.get('vtec')) in ('CAN', 'EXP'): continue
         s0, e0, se = pt(a.get('start')), pt(a.get('end')), pt(a.get('sent'))
         if not s0 or s0 <= now + dt.timedelta(minutes=5) or (e0 and e0 < now) or (se and se > now + dt.timedelta(minutes=5)): continue
@@ -108,7 +129,7 @@ def in_force(alerts, now):
     """Alerts that count now: not ended, and started (warnings, advisories) or, for a watch, sent (SENTINEL_WATCH1: a watch is issued ahead
     of its onset so the ensemble can be pre-staged; counting it only from onset hid it until the rain began)."""
     out = []
-    for a in alerts:
+    for a in supersede(alerts):
         if vtec_action(a.get('vtec')) in ('CAN', 'EXP'): continue           # WARN_END1: a cancelled or expired warning goes at once
         if (end_eff(a) or now) < now: continue
         started = (pt(a.get('start')) or now) <= now + dt.timedelta(minutes=5)
@@ -280,6 +301,20 @@ def selftest():
     U1 = dict(RW, vtec='/O.NEW.KBOX.FL.W.0049.270101T1200Z-000000T0000Z/', sent='2026-12-24T14:47Z', towns=['Acton'])
     U2 = dict(U1, vtec='/O.EXT.KBOX.FL.W.0049.270101T0000Z-000000T0000Z/', sent='2026-12-24T16:11Z', start=RW['start'], towns=['Acton', 'Concord'])
     Ah2 = warnings_ahead([U1, U2], t1); assert len(Ah2) == 1 and Ah2[0]['sent'] == U2['sent'] and Ah2[0]['towns'] == ['Acton', 'Concord'], Ah2
+    # WARN_AHEAD2 (1 Jan 2027): newest message per VTEC warning and town counts, before any skip
+    tA = dt.datetime(2027, 1, 1, 0, 40)
+    N1 = dict(event='Flood Warning', sent='2026-12-31T14:47Z', start='2027-01-01T12:00Z', end='2027-01-02T12:00Z', towns=['Acton'], vtec='/O.NEW.KBOX.FL.W.0049.270101T1200Z-000000T0000Z/')
+    E1 = dict(N1, sent='2026-12-31T16:11Z', start='2027-01-01T00:00Z', vtec='/O.EXT.KBOX.FL.W.0049.270101T0000Z-000000T0000Z/')
+    assert warnings_ahead([N1, E1], tA) == [] and [a['sent'] for a in in_force([N1, E1], tA)] == [E1['sent']]          # onset moved earlier, now passed
+    P1 = dict(N1, start='2026-12-31T20:00Z', towns=['Acton', 'Stow'], vtec='/O.NEW.KBOX.FL.W.0050.261231T2000Z-270102T1200Z/')
+    C1 = dict(P1, sent='2026-12-31T22:00Z', towns=['Acton'], vtec='/O.CAN.KBOX.FL.W.0050.000000T0000Z-270102T1200Z/')
+    assert [a['towns'] for a in in_force([P1, C1], tA)] == [['Stow']]                                                 # partial cancel
+    C2 = dict(C1, towns=['Acton', 'Stow']); assert in_force([P1, C2], tA) == [] and warnings_ahead([P1, C2], tA) == []  # full cancel
+    L1 = dict(P1, sent='2026-12-31T23:00Z', start='2027-01-02T00:00Z', vtec='/O.EXT.KBOX.FL.W.0050.270102T0000Z-270102T1200Z/')
+    assert in_force([P1, L1], tA) == [] and len(warnings_ahead([P1, L1], tA)) == 1                                  # onset moved later: ahead only
+    T1 = dict(P1, sent=C1['sent'], towns=['Acton'], vtec='/O.CON.KBOX.FL.W.0050.000000T0000Z-270102T1200Z/')
+    assert [a['vtec'] for a in in_force([C1, T1], tA)] == [T1['vtec']]                                              # tie CAN / CON keeps CON
+    assert len(in_force([dict(event='Flash Flood Warning', start='2026-12-31T20:00Z', end='2027-01-01T06:00Z', towns=['Worcester'])], tA)) == 1   # no VTEC: unchanged
     # WARN_END1 (31 Dec 2026): an open-ended warning stays until its message expires + 6 h; a CAN drops it at once; one VTEC warning = one alert
     OE = dict(event='Flood Warning', sent='2026-12-31T03:25Z', start='2026-12-31T03:25Z', end='2026-12-31T18:00Z', expires='2026-12-31T18:00Z', open_ended=True,
               towns=['Framingham'], vtec='/O.EXT.KBOX.FL.W.0044.000000T0000Z-000000T0000Z/')

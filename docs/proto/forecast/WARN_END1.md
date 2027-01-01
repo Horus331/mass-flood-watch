@@ -22,3 +22,16 @@ outlook, forecast and storm_archive pass. Cases kept: docs/proto/forecast/warn_e
 Also mended by the same change (WARN_TWO_TIMES1): the forecast headline showed the Ayer-area river warning ending 'Fri 9 AM' from
 its first message while the outlook showed 'Fri 11 AM' from the update; one VTEC warning now counts once, at its newest end, and
 11:30 shows as 11:30.
+
+## WARN_AHEAD2 (1 Jan 2027 01:05Z; found by the autopilot, reproduced)
+- Fault: warnings_ahead() and in_force() skipped a message (onset passed, or CAN / EXP) before comparing versions, so an older message of
+  the same VTEC warning could stay: at 00:40Z the Acton warning 0049 was listed in force (the 16:11Z EXT, onset moved to 00Z) and again
+  ahead from 12Z (the superseded 14:47Z NEW). A partial cancel would have left the cancelled towns in force until the old end.
+- Mend: supersede() at the top of both (nws_hold calls both): per VTEC key and town, only the newest sent message counts; a tie keeps both
+  rows so the CAN / EXP skip removes only the cancelled one; alerts without VTEC pass unchanged.
+- Checks (selftest): onset moved earlier and passed -> in force only; partial cancel -> Stow only; full cancel -> nothing; onset moved
+  later -> ahead only; tie CAN / CON -> CON; no VTEC -> unchanged. Replay of 167 status versions since 30 Dec 00:40Z with the old and new
+  code: 3 differ (00:10, 00:25, 00:40Z today), each only by losing the superseded Acton line ahead; no town in force changes.
+- The outlook reads api.weather.gov/alerts/active directly (no look-back) and the forecast line reads status.json, so both follow. Still
+  to check on a live case: whether the active feed itself can list a superseded message beside its update.
+- The Acton Flood Watch left status.json after 00:00Z as the 6 h hold says (00:40Z status: five warnings, no watch).

@@ -2,6 +2,10 @@
 
 Newest first. Model changes, live-system changes and evaluation results that change what the site says.
 
+## 2027-01-01
+
+- Live river warnings (WARN_AHEAD2): for each warning and town only the newest NWS message counts now, before any other check. An update that moved a warning's start no longer leaves the older message listed as a second warning ahead (Acton, 00:10-00:40Z today), and a cancel for some towns now takes those towns out at once. Replay of the last 48 h of status: only the repeated Acton line goes. Removes wrong lines only; no new text.
+
 ## 2026-12-31
 
 - Live river warnings: a warning whose update moved its start time (the Acton warning, renewed 16:11Z) was listed twice among the warnings ahead; updates of one warning now count as one, the newest (part of the 'until further notice' fix). Replay on today's alerts: same towns, no warning lost.
