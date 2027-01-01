@@ -67,3 +67,8 @@ Decided before any score with 5: the fine run gets the town run's 5 m/s, because
 
 ## Ponds and lakes (seen in the picture, 15:30Z)
 The straight line down the middle of Coes Pond is the brook's bed, cut 61 cm deep into the flat lake surface of the laser map so that the brook runs on; the change to paler blue is the 15 cm step on water that lies 5 to 20 cm above that surface. No seam, no start level. But a pond is not a flood: mapped lakes and ponds get one flat grey-blue of their own on every map; water beyond their shore is drawn as water.
+
+## Looked at beside the marks, 1 Jan 2027 15:45Z (1.8 x 1.8 km of downtown Worcester, August 2021, hours 4 to 7, 5 m/s; decides nothing)
+Against 2 m squares, road points: 3 m squares find 97 % of those over 15 cm and 99 % of those over 30 cm, with 7 and 8 % false; the town run 80 and 77 %, with 10 and 8 % false. Taking the lowest ground instead of the mean where a brook's bed is cut makes 3 m worse (87 and 84 %), so the mean stays.
+Downtown Worcester in ordinary rain is a fault of the version, not of the squares: in its basin 103 roads close in the version of the page, 40 in next.yaml with the tunnels and city drains (rules above in when.md, 1 January 01:58Z), at the price of 14 reported places closed in place of 19, which at equal numbers of roads is no loss. So no District map at 3 m is built on the page's version: it waits for version C to be read, and is built on C if C passes.
+The stored map for the live forecast is set to zero where the town run is dry; what share of the places that the town run misses it still finds is given beside its marks (the hourly check found 39 % on the first files).
