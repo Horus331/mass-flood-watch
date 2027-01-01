@@ -1,5 +1,5 @@
 {
-"about": "Flood-control dams of the Army Corps. pool and foot: ends of the outlet; wall: the crest, both m in EPSG:26919 (UTM 19N), read by eye off the lidar. most_m3s: what the dam lets out at most = the flow that the gauge below it passed in only 1 hour of 1000 in 2014 to 2021, per km2, times the land above; without a gauge, the middle of the other four (0.128 m3/s per km2). crest_m: middle height of the crest. storm_m3s: the same way, from the highest flow in the first 60 hours of storms of 40 mm or more in 2014 to 2021, the middle of 45 or so storms at each gauge (0.030, 0.031, 0.042, 0.060 m3/s per km2; 0.0365 without a gauge). Dams with owner State: flood-control dams of the Commonwealth above Maynard, that nobody works during a storm: a fixed low outlet and an open spillway. Room = most storage minus normal storage of the National Inventory of Dams (docs/network/dams_ma.json on main, 22 October 2026), which counts some room above the spillway; most_m3s: the steady flow that lets 85 % of that room out in 10 days, the slowest that the design rule of the Soil Conservation Service allows (TR-60, section 6; taken from the hourly check, not read in the original). Wall and outlet read by eye off the lidar",
+"about": "Flood-control dams of the Army Corps. pool and foot: ends of the outlet; wall: the crest, both m in EPSG:26919 (UTM 19N), read by eye off the lidar. most_m3s: what the dam lets out at most = the flow that the gauge below it passed in only 1 hour of 1000 in 2014 to 2021, per km2, times the land above; without a gauge, the middle of the other four (0.128 m3/s per km2). crest_m: middle height of the crest. storm_m3s: the same way, from the highest flow in the first 60 hours of storms of 40 mm or more in 2014 to 2021, the middle of 45 or so storms at each gauge (0.030, 0.031, 0.042, 0.060 m3/s per km2; 0.0365 without a gauge). Dams with owner State: flood-control dams of the Commonwealth above Maynard, that nobody works during a storm: a fixed low outlet and an open spillway (nine of the ten; the second wall of the Delaney pool, East Bolton, stands inside that pool and is left out). Room = most storage minus normal storage of the National Inventory of Dams (docs/network/dams_ma.json on main, 22 October 2026), which counts some room above the spillway; most_m3s: the steady flow that lets 85 % of that room out in 10 days, the slowest that the design rule of the Soil Conservation Service allows (TR-60, section 6; taken from the hourly check, not read in the original). Wall and outlet read by eye off the lidar",
 "dams": [
 {
 "name": "Barre Falls Dam",
@@ -453,6 +453,212 @@
 "room_m3": 4385021,
 "crest_m": 75.2,
 "most_m3s": 4.31
+},
+{
+"name": "Rawson Hill Brook Dam",
+"nid": "MA00681",
+"owner": "State",
+"pool": [
+277030,
+4688585
+],
+"foot": [
+277100,
+4688600
+],
+"wall": [
+[
+277058,
+4688672
+],
+[
+277058,
+4688600
+],
+[
+277060,
+4688530
+]
+],
+"km2": 3.6,
+"room_m3": 544458,
+"crest_m": 167.0,
+"most_m3s": 0.54
+},
+{
+"name": "Brewer Brook Dam",
+"nid": "MA01230",
+"owner": "State",
+"pool": [
+283400,
+4694345
+],
+"foot": [
+283388,
+4694245
+],
+"wall": [
+[
+283350,
+4694312
+],
+[
+283400,
+4694293
+],
+[
+283445,
+4694275
+]
+],
+"km2": 3.0,
+"room_m3": 442819,
+"crest_m": 80.8,
+"most_m3s": 0.44
+},
+{
+"name": "Barefoot Brook Dam",
+"nid": "MA00994",
+"owner": "State",
+"pool": [
+283795,
+4691955
+],
+"foot": [
+283850,
+4692015
+],
+"wall": [
+[
+283780,
+4692010
+],
+[
+283815,
+4691978
+],
+[
+283850,
+4691945
+]
+],
+"km2": 2.5,
+"room_m3": 260881,
+"crest_m": 71.3,
+"most_m3s": 0.26
+},
+{
+"name": "Cold Harbor Brook Dam",
+"nid": "MA00996",
+"owner": "State",
+"pool": [
+280445,
+4687575
+],
+"foot": [
+280530,
+4687515
+],
+"wall": [
+[
+280280,
+4687310
+],
+[
+280380,
+4687420
+],
+[
+280485,
+4687530
+],
+[
+280487,
+4687600
+],
+[
+280500,
+4687640
+]
+],
+"km2": 15.8,
+"room_m3": 2707489,
+"crest_m": 98.3,
+"most_m3s": 2.66
+},
+{
+"name": "Hop Brook Dam",
+"nid": "MA00998",
+"owner": "State",
+"pool": [
+280330,
+4686060
+],
+"foot": [
+280400,
+4685995
+],
+"wall": [
+[
+280270,
+4685970
+],
+[
+280320,
+4686000
+],
+[
+280368,
+4686030
+],
+[
+280400,
+4686145
+]
+],
+"km2": 12.7,
+"room_m3": 2378149,
+"crest_m": 95.3,
+"most_m3s": 2.34
+},
+{
+"name": "George H. Nichols Multipurpose Dam",
+"nid": "MA01000",
+"owner": "State",
+"pool": [
+282600,
+4682770
+],
+"foot": [
+282645,
+4682850
+],
+"wall": [
+[
+282350,
+4682838
+],
+[
+282500,
+4682832
+],
+[
+282600,
+4682800
+],
+[
+282700,
+4682740
+],
+[
+282790,
+4682650
+]
+],
+"km2": 17.9,
+"room_m3": 5834360,
+"crest_m": 97.2,
+"most_m3s": 5.74
 }
 ]
 }
