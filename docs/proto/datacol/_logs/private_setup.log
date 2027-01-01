@@ -1,0 +1,33 @@
+Traceback (most recent call last):
+  File "/home/runner/.local/lib/python3.14/site-packages/huggingface_hub/utils/_http.py", line 880, in hf_raise_for_status
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/runner/.local/lib/python3.14/site-packages/httpx2/_models.py", line 843, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx2.HTTPStatusError: Client error '403 Forbidden' for url 'https://huggingface.co/api/repos/create'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/work/mass-flood-watch/mass-flood-watch/m/proto/private_store.py", line 439, in <module>
+    a = ap.parse_args(); sys.exit({'on': cmd_on, 'off': cmd_off, 'seal': cmd_seal, 'scan': cmd_scan, 'seed': cmd_seed, 'import': cmd_import, 'apply': cmd_apply, 'selftest': cmd_selftest}[a.cmd](a))
+                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/runner/work/mass-flood-watch/mass-flood-watch/m/proto/private_store.py", line 329, in cmd_import
+    HfApi(token=token()).create_repo(PRIV, repo_type='dataset', private=True, exist_ok=True); S = Remote(); P = prints(); blobs, ent, live = {}, {}, {}
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/home/runner/.local/lib/python3.14/site-packages/huggingface_hub/hf_api.py", line 5011, in create_repo
+    raise err
+  File "/home/runner/.local/lib/python3.14/site-packages/huggingface_hub/hf_api.py", line 4995, in create_repo
+    hf_raise_for_status(r)
+    ~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/huggingface_hub/utils/_http.py", line 987, in hf_raise_for_status
+    raise _format(HfHubHTTPError, message, response) from e
+huggingface_hub.errors.HfHubHTTPError: (Request ID: Root=1-6b379775-4b74a7982a3890702f5a18d4;99751ab5-c989-4fe6-a665-2462b232e324)
+
+403 Forbidden: You don't have the rights to create a dataset under the namespace "mohabeldokla".
+Cannot access content at: https://huggingface.co/api/repos/create.
+Make sure your token has the correct permissions.
+exit 1
