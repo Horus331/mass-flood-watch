@@ -701,7 +701,7 @@ def build(raw, status=None, workflow=None, prev=None, now=None):
         if heavy:
             why = ([f"{len(day['towns_over'])} town{'s' if len(day['towns_over']) != 1 else ''} over the flood-model threshold"] if day['towns_over'] else []) + \
                   ([f"WPC {er['category']} risk of excessive rain"] if el >= 2 else []) + list(dict.fromkeys(x['event'] for x in floodal if 'watch' in x['event'].lower() or 'warning' in x['event'].lower()))[:2]
-            if not day['towns_over'] and el < 2 and tmx < LIGHT_MM:   # ALERT_BADGE1 (25 Dec 2026): flagged by an NWS alert alone, no rain expected
+            if alert_only_day(day['towns_over'], el, tmx, floodal):   # ALERT_BADGE1 (25 Dec 2026) / OPEN_SPAN1: flagged by an NWS alert alone
                 ev = list(dict.fromkeys(x['event'] for x in floodal if 'watch' in x['event'].lower() or 'warning' in x['event'].lower()))
                 lev, verdict, det = 3, f"NWS {' and '.join(ev[:2])} in force, little or no rain expected", '; '.join(why) + '.'
                 day['alert_only'] = True   # ALERT_SPAN1: such a day does not join or extend a storm
@@ -835,6 +835,17 @@ def cmd_run(a):
     return cmd_build(argparse.Namespace(raw=None, status=a.status, prev=a.prev, workflow=a.workflow, out=a.out, now=a.now), raw=raw)
 
 
+
+def alert_only_day(towns_over, el, tmx, floodal):
+    """ALERT_BADGE1 (25 Dec 2026): a day flagged by an NWS alert alone, with no town over the gate and WPC level under 2, is shown as the
+    alert and does not join a storm when it has little rain (under LIGHT_MM).  OPEN_SPAN1 (1 Jan 2027): an open-ended river Flood Warning
+    now runs through all 7 days (WARN_END1), so when the day's only flood alerts are river Flood Warnings (no watch, no Flash Flood
+    Warning), the alert-only rule holds up to RAIN_MM: a river already in flood is no storm on a day of light rain."""
+    if towns_over or el >= 2: return False
+    if tmx < LIGHT_MM: return True
+    river_only = bool(floodal) and all(x['event'].lower() == 'flood warning' for x in floodal)
+    return river_only and tmx < RAIN_MM
+
 def alerts_in(alerts, s, e, now):
     """Alerts in force at some time in [s, e): onset before e and end after s; an open-ended one (WARN_END1, no end from NWS) has no end."""
     return [x for x in alerts if (parse_utc(x.get('onset')) or now) < e and (parse_utc(x.get('ends')) or e) > s]
@@ -868,6 +879,10 @@ def selftest_warn_end1():
 
 def selftest():
     selftest_warn_end1()
+    FW, FFW, FA = dict(event='Flood Warning'), dict(event='Flash Flood Warning'), dict(event='Flood Watch')     # OPEN_SPAN1
+    assert alert_only_day([], 0, 2.1, [FW]) and alert_only_day([], 0, 0.5, [FA]) and not alert_only_day([], 0, 12.0, [FW])
+    assert not alert_only_day([], 0, 2.1, [FW, FA]) and not alert_only_day([], 0, 2.1, [FFW]) and not alert_only_day(['Worcester'], 0, 2.1, [FW])
+    assert not alert_only_day([], 2, 2.1, [FW])
     # OUTLOOK_SEAM1: a doubled day is dropped, a normal one kept, partial and small days left alone
     assert hourly2_guard(dict(mean_mm=84.5), 55.9, False)[0] is None and hourly2_guard(dict(mean_mm=57.0), 55.9, False)[0] is not None
     assert hourly2_guard(dict(mean_mm=10.6), 8.0, False)[0] is not None and hourly2_guard(dict(mean_mm=9.0), 3.0, False)[0] is None and hourly2_guard(dict(mean_mm=6.0), 3.0, False)[0] is not None

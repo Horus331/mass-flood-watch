@@ -35,3 +35,12 @@ its first message while the outlook showed 'Fri 11 AM' from the update; one VTEC
 - The outlook reads api.weather.gov/alerts/active directly (no look-back) and the forecast line reads status.json, so both follow. Still
   to check on a live case: whether the active feed itself can list a superseded message beside its update.
 - The Acton Flood Watch left status.json after 00:00Z as the 6 h hold says (00:40Z status: five warnings, no watch).
+
+## OPEN_SPAN1 (1 Jan 2027 09:10Z; found by the autopilot, reproduced by code read and replay)
+- The 07:54Z outlook showed Thu 7 Jan as a storm on 2.1 mm: alerts_in() lets an open-ended river warning run through all 7 days, and 2.1 mm is
+  just over LIGHT_MM, so the ALERT_BADGE1 alert-only branch was skipped. Mend: alert_only_day(): a day whose only flood alerts are river Flood
+  Warnings stays alert-only up to RAIN_MM (10 mm); watches, Flash Flood Warnings, towns over the gate and WPC level 2+ unchanged. Selftests
+  pass (2.1 mm river warning -> alert only; 12 mm -> storm; with a watch or a flash flood warning -> unchanged). Replay of 60 saved outlooks
+  since 24 Dec: 3 days change (25 Dec 5.3 mm, 29 Dec 5.1 mm, 7 Jan 2.1 mm), each a river warning alone.
+- Open question for Mo (public display, not changed): should an open-ended river warning be shown on days 3 to 7 at all, or only while the
+  NWS message itself is valid?

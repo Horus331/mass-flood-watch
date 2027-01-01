@@ -4,6 +4,8 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 
 ## 2027-01-01
 
+- Live outlook (OPEN_SPAN1): since warnings can run 'until further notice', a river Flood Warning reached day 7 and a day with 2.1 mm was shown as a storm ('Heavy rain possible'). A day whose only flood alert is a river Flood Warning now counts as the alert alone, not a storm, up to 10 mm of rain (the same rule that already held under 2 mm). Watches and Flash Flood Warnings are unchanged. Replay of 60 outlooks since 24 Dec: 3 days change, all under 10 mm with a river warning alone. No new text.
+
 - Live river warnings (WARN_AHEAD2): for each warning and town only the newest NWS message counts now, before any other check. An update that moved a warning's start no longer leaves the older message listed as a second warning ahead (Acton, 00:10-00:40Z today), and a cancel for some towns now takes those towns out at once. Replay of the last 48 h of status: only the repeated Acton line goes. Removes wrong lines only; no new text.
 
 ## 2026-12-31
