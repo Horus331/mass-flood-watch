@@ -1,0 +1,60 @@
+name: rebuild-fine
+# The fine water of whole storms (flood/site/fine_run.py, rules/everywhere.md). Starts only when flood/site/fine_go.txt changes on the rebuild branch.
+# fine_go.txt: line 1 a note with "at once: 12"; then one line per storm: list of the hours run | storm | run numbers of the hours files (a later one replaces an earlier one) | in how many parts | which parts ("all", or "0 3 7-9")
+# The rectangles stay with the run as "fine <list> <part>"; "fine-blocks <list>" holds the 9 km blocks for the page. Nothing is written to the repository.
+on:
+  push:
+    branches: [claude/mfw-rebuild-m4iag0]
+    paths: [flood/site/fine_go.txt]
+permissions: {contents: read, actions: read}
+concurrency: {group: "rebuild-fine-${{ github.sha }}"}
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs: {all: "${{ steps.a.outputs.all }}", most: "${{ steps.a.outputs.most }}", storms: "${{ steps.a.outputs.storms }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: flood/site, fetch-depth: 1}
+      - id: a
+        run: |
+          python3 - <<'P' >> "$GITHUB_OUTPUT"
+          import json, re
+          t = open('flood/site/fine_go.txt').read().splitlines(); L = [[x.strip() for x in l.split('|')] for l in t[1:] if l.strip() and l[0] != '#']; assert L and all(re.fullmatch('site_[a-z0-9_]+', l[0]) and re.fullmatch('[a-z0-9]+', l[1]) and re.fullmatch('[0-9 ]+', l[2]) and re.fullmatch('[0-9]+', l[3]) and re.fullmatch('all|[0-9 -]+', l[4]) for l in L)
+          def parts(l): return range(int(l[3])) if l[4] == 'all' else [i for q in l[4].split() for i in range(int(q.split('-')[0]), int(q.split('-')[-1]) + 1)]
+          A = [dict(list=l[0], storm=l[1], runs=' '.join(l[2].split()), part=f'{i}/{int(l[3])}', name=f'{l[0]} {i}') for l in L for i in parts(l)]; assert len(A) <= 250
+          print('most=' + str(min(int(re.search(r'at once: (\d+)', t[0])[1]), 14))); print('all=' + json.dumps(A)); print('storms=' + json.dumps([dict(list=l[0]) for l in L if l[4] == 'all']))
+          P
+  part:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    strategy: {fail-fast: false, max-parallel: "${{ fromJSON(needs.list.outputs.most) }}", matrix: {what: "${{ fromJSON(needs.list.outputs.all) }}"}}
+    env: {L: "${{ matrix.what.list }}", S: "${{ matrix.what.storm }}", RUNS: "${{ matrix.what.runs }}", P: "${{ matrix.what.part }}", FLOOD_WORK: /tmp/work, PYTHONUNBUFFERED: "1", GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "flood\ndocs/network\ndocs/proto/depth\n", fetch-depth: 1}
+      - run: pip install -q numpy scipy numba shapely pyproj rasterio affine pyyaml zstandard
+      - run: |      # the town run of this part's basins and no other
+          mkdir -p hours; python -c "
+          import sys; from flood.site import fine_run as F; k, n = map(int, sys.argv[3].split('/')); print(*sorted({b for b, _, _ in F.parts(sys.argv[1], sys.argv[2], n)[0][k]}), sep='\n')" "$L" "$S" "$P" > basins.txt; cat basins.txt
+          for r in $RUNS; do gh run download $r -R "$GITHUB_REPOSITORY" -p "$L *" -D got; while read -r b; do find got -name "hours_${b}_$S.npz" -exec mv -f -t hours {} +; done < basins.txt; rm -rf got; done; ls -la hours; test "$(ls hours | wc -l)" = "$(wc -l < basins.txt)"
+      - run: python -m flood.site.fine_run "$L" "$S" hours out "$P"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "fine ${{ matrix.what.name }}", path: out, if-no-files-found: ignore, compression-level: 0}
+  join:
+    needs: [list, part]
+    if: needs.part.result == 'success' && needs.list.outputs.storms != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: {fail-fast: false, matrix: {what: "${{ fromJSON(needs.list.outputs.storms) }}"}}
+    env: {L: "${{ matrix.what.list }}", GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "flood\ndocs/network\n", fetch-depth: 1}
+      - run: pip install -q numpy scipy shapely pyproj pyyaml zstandard
+      - uses: actions/download-artifact@v4
+        with: {pattern: "fine ${{ matrix.what.list }} *", path: small, merge-multiple: true}
+      - run: python -m flood.site.rects join small blocks "$L"
+      - uses: actions/upload-artifact@v4
+        with: {name: "fine-blocks ${{ matrix.what.list }}", path: blocks, compression-level: 0}
