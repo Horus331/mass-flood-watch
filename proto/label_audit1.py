@@ -29,11 +29,17 @@ def a1(r):
 
 
 def runs(swap, base='base_v1'):
+    """{storm: run folder}: every storm of the named base set, and for the storms of the named swap set the swap's run instead (the 15
+    start-in-rain storms). REF_CHECK1 (1 Jan 2027): named sets only, never the newest or the last folder; a storm twice in one set stops it."""
     out = {}
     for d in (base, swap):
+        seen = set()
         for t in sorted(os.listdir(os.path.join(EO, d))):
             p = os.path.join(EO, d, t, 'score_v2.json')
-            if os.path.exists(p): out[json.load(open(p))['storm']] = os.path.join(EO, d, t)   # the swap set overrides base for its storms
+            if not os.path.exists(p): continue
+            st = json.load(open(p))['storm']
+            if st in seen: raise SystemExit(f'{d}: storm {st} appears twice; name the run to use')
+            seen.add(st); out[st] = os.path.join(EO, d, t)
     return out
 
 

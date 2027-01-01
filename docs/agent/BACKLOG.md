@@ -410,6 +410,8 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
 
 - **POND_3M1 (1 Jan 21Z, pointer; the rebuild owns it):** in Worcester 3 m squares make ponds that 2 m squares don't (95 of 112 differing 60 m blocks; I-290 / Route 122A ramps, Wade Street); 3 m against 2 m meets its mark in the first of four cells. Blackstone's second heavy-hours try not passed (95.6 % of 98 %).
 
+- **REF_MAP1 / LADDER_500 / PASSAGES1 (1 Jan 22Z, pointers; the rebuild owns them):** the stored-map check's reference map changes silently when the 500-year map is added; no ladder passes with it (reading by the town run steadiest); ordinary rain in Worcester closes 88 roads, 95 allowed. REF_CHECK1 for the old model's scripts: done (docs/proto/rank/REF_CHECK1.md).
+
 ## Watch every run
 - **Nowcast method:** flag any `pysteps_error` in docs/site/data nowcast.json (failing since 14 Dec; fix after the storm is scored).
 - **Archive health:** read docs/proto/live/archive_health.json. Flag it in the hand-off when `yesterday_complete` is false, when
