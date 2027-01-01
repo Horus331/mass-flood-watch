@@ -719,6 +719,8 @@ def local_naive(s):
 
 def lab_scf(S, w0, w1):
     """SeeClickFix 311 issues created in the window (+24 h) inside the storm boxes, flood-like text, in a District 3 town."""
+    from paused import PAUSED
+    if 'seeclickfix' in PAUSED: return [], dict(ok=False, paused=PAUSED['seeclickfix'])      # proto/paused.py
     out, n = [], 0; seen = set(); meta = dict(ok=False)
     for b in S['boxes']:
         lo0, la0, lo1, la1 = box_lonlat(b['box']); page = 1
@@ -752,9 +754,11 @@ def lab_scf(S, w0, w1):
 def cmd_labels(a):
     S = find_storm(a.root, a.storm); w0, w1 = storm_window(S); odir = os.path.join(S['_dir'], 'obs'); os.makedirs(odir, exist_ok=True)
     rows, meta = [], {}
+    path = os.path.join(a.labels_dir, f"labels_{S['id']}_auto.csv")
     for name, fn in (('LSR', lab_lsr), ('StormEvents', lab_stormevents), ('MassDOT', lab_massdot), ('SeeClickFix', lab_scf)):
         try: R, M = fn(S, w0, w1)
         except Exception as e: R, M = [], dict(ok=False, error=repr(e)[:200])
+        if M.get('paused') and os.path.exists(path): R = [dict(x) for x in csv.DictReader(open(path, newline='', encoding='utf-8')) if x['source'] == name]; M['kept'] = len(R)      # paused: the rows stored before stay
         raw = M.pop('raw', None)
         if name == 'LSR' and raw: write_csv(os.path.join(odir, 'lsr.csv'), raw, list(raw[0].keys()))
         if name == 'StormEvents' and raw: write_csv(os.path.join(odir, 'stormevents.csv'), raw, list(SE_COLS))
@@ -767,7 +771,7 @@ def cmd_labels(a):
         seen.add(k); keep.append(r)
     pref = S['id'].upper()
     for i, r in enumerate(keep): r['id'] = f'{pref}-{i + 1:03d}'
-    path = os.path.join(a.labels_dir, f"labels_{S['id']}_auto.csv"); write_csv(path, keep, COLS)
+    write_csv(path, keep, COLS)
     # gauges for proto/score.py (USGS, the union of the boxes)
     try:
         import obs_fetch as OF
