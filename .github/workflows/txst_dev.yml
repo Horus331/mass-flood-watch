@@ -1,0 +1,36 @@
+name: Texas State open data, a look inside (branch only)
+# Reads the public Zenodo record 25303848 (Momin, Cho, Cho, Das 2026, CC BY 4.0) and commits small summaries to this branch. Never on main. Their code is read, never run.
+on:
+  push:
+    branches: [claude/project-thread-0b9lyo]
+    paths: [proto/txst/RUN.txt]
+permissions:
+  contents: write
+  actions: read
+concurrency: {group: txst, cancel-in-progress: false}
+jobs:
+  look:
+    if: github.ref == 'refs/heads/claude/project-thread-0b9lyo'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "proto/txst\n", sparse-checkout-cone-mode: false}
+      - run: pip install -q numpy pandas matplotlib rasterio geopandas pyproj shapely scipy openpyxl h5py
+      - id: old
+        run: echo "run=$(sed -n 's/^from_run //p' proto/txst/RUN.txt)" >> $GITHUB_OUTPUT
+      - if: steps.old.outputs.run != ''
+        uses: actions/download-artifact@v4
+        with: {name: txst-zip, path: /tmp/txst/zip, run-id: "${{ steps.old.outputs.run }}", github-token: "${{ github.token }}"}
+      - run: |
+          mkdir -p proto/txst/out /tmp/txst/zip; set +e
+          S=$(sed -n 's/^script //p' proto/txst/RUN.txt)
+          ( timeout 4800 python3 -I "$PWD/proto/txst/$S" /tmp/txst "$PWD/proto/txst/out" 2>&1; echo "exit $?" ) | tr -d '\000' > proto/txst/out/$S.log
+          tail -5 proto/txst/out/$S.log
+      - if: steps.old.outputs.run == ''
+        uses: actions/upload-artifact@v4
+        with: {name: txst-zip, path: /tmp/txst/zip, retention-days: 3, compression-level: 0}
+      - run: |
+          git config user.name 'github-actions'; git config user.email 'actions@github.com'
+          git add proto/txst/out; git commit -qm "Texas State open data: results" || exit 0
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 4; done
