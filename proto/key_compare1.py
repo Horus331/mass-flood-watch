@@ -43,12 +43,14 @@ def main(oc_path):
     TG = {int(r): i for i, g_ in enumerate(json.load(open(os.path.join(OUT, 'traffic_groups_rebuild.json')))['groups']) for r in g_}
     OC = json.load(open(oc_path))['storms']
     rows = {r['id']: r for r in csv.DictReader(open(os.path.join(OUT, 'rows.csv')))}
-    T = {}
+    T = {}; OV = []
     def add(key, who, segs, tops):
         t = T.setdefault(key, {}).setdefault(who, dict(places=0, **{f'{l} / {kd}': 0.0 for l in ('model', 'length_x_cars') for kd in KINDS}))
         t['places'] += 1
         for kd in KINDS:
             t[f'model / {kd}'] += hit(segs, tops[kd][0]); t[f'length_x_cars / {kd}'] += hit(segs, tops[kd][1])
+        a_, b_ = hit(segs, tops['all roads'][0]), hit(segs, tops['all roads'][1])      # gained / lost against the plain list (all roads)
+        t['both'] = t.get('both', 0.0) + min(a_, b_); t['model only'] = t.get('model only', 0.0) + max(0.0, a_ - b_); t['list only'] = t.get('list only', 0.0) + max(0.0, b_ - a_)
     for storm, D in sorted(LA.runs('bw0_v1').items()):
         g = json.load(open(os.path.join(D, 'segpd.json'))); sc = json.load(open(os.path.join(D, 'score_v2.json'))); b = sc['domains']['box']
         n = b['n_segments']; k = int(round(0.03 * n))
@@ -57,6 +59,8 @@ def main(oc_path):
         if not len(uni): uni = seg                                    # sparse segpd: rank the plain list inside the same universe as written
         km = dict(zip(seg.tolist(), key.tolist()))
         tops = {kind: (topset(seg, np.asarray([km.get(int(x), 0.0) for x in seg]), kind), topset(seg, lxc[seg], kind)) for kind in KINDS}
+        A_, B_ = tops['all roads']; sa = sum(A_.values()); ov = sum(min(A_[r], B_.get(r, 0.0)) for r in A_)
+        OV.append((sa, ov))                                            # overlap of the two top 3 % lists, roads
         top_m, top_l = tops['all roads']
         cls = {r['id']: r.get('src_class') for f in sc['label_files'] for r in csv.DictReader(open(os.path.join(LA.LAB, f)))}
         for s in b['sites']:                                          # old key
@@ -79,7 +83,7 @@ def main(oc_path):
             segs = set(int(v) for v in x.get('roads') or [])
             add('open_clean', x.get('who') or 'crowd', segs, tops)
     out = {kk: {w: {a: (round(b, 1) if isinstance(b, float) else b) for a, b in v.items()} for w, v in d.items()} for kk, d in T.items()}
-    json.dump(dict(rule=__doc__.split('\n')[0], storms=len(LA.runs('bw0_v1')), open_clean_note='rebuild open_clean, two blind readers, 31 Dec', result=out),
+    json.dump(dict(rule=__doc__.split('\n')[0], list_overlap=dict(top_roads=round(sum(a for a, _ in OV)), shared=round(sum(b for _, b in OV)), share=round(sum(b for _, b in OV) / max(sum(a for a, _ in OV), 1), 3)), storms=len(LA.runs('bw0_v1')), open_clean_note='rebuild open_clean, two blind readers, 31 Dec', result=out),
               open(os.path.join(OUT, 'key_compare1.json'), 'w'), indent=1)
     print(json.dumps(out, indent=1))
 

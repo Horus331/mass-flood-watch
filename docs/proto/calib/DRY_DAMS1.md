@@ -13,3 +13,4 @@ Answer from the code (sim/colab/w9_lisflood.py, sim/colab/lf_dams.py):
 - So the default old model does not hold storm water at these dams (inferred). Maynard's modelled peaks are not comparable with the
   measured ones as a plain basin: from now on Maynard (USGS 01097000, Assabet) is marked 'below flood dams' in every gauge comparison
   of the old model. No run, no gain claimed; 26.8 % untouched.
+- 1 Jan 03Z (autopilot): the French River at Webster rose to 7.74 ft without rain, likely flood-control dam releases upstream (inferred). Webster is also marked 'below flood dams' in the old model's gauge comparisons.

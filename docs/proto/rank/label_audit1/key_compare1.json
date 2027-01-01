@@ -1,5 +1,10 @@
 {
  "rule": "KEY_COMPARE1 (1 Jan 2027, LABEL_AUDIT1 step 4): the old model's practice runs (base_v1, the 15 start-in-rain storms from bw0_v1) read on",
+ "list_overlap": {
+  "top_roads": 8738,
+  "shared": 484,
+  "share": 0.055
+ },
  "storms": 62,
  "open_clean_note": "rebuild open_clean, two blind readers, 31 Dec",
  "result": {
@@ -11,7 +16,10 @@
     "model / by length": 6.6,
     "length_x_cars / all roads": 16.0,
     "length_x_cars / similar traffic": 7.2,
-    "length_x_cars / by length": 5.0
+    "length_x_cars / by length": 5.0,
+    "both": 6.0,
+    "model only": 5.0,
+    "list only": 10.0
    },
    "crowd": {
     "places": 195,
@@ -20,7 +28,10 @@
     "model / by length": 6.2,
     "length_x_cars / all roads": 24.0,
     "length_x_cars / similar traffic": 31.0,
-    "length_x_cars / by length": 6.0
+    "length_x_cars / by length": 6.0,
+    "both": 4.0,
+    "model only": 9.4,
+    "list only": 20.0
    }
   },
   "frozen": {
@@ -31,7 +42,10 @@
     "model / by length": 0.0,
     "length_x_cars / all roads": 5.0,
     "length_x_cars / similar traffic": 2.0,
-    "length_x_cars / by length": 0.0
+    "length_x_cars / by length": 0.0,
+    "both": 1.0,
+    "model only": 0.0,
+    "list only": 4.0
    }
   },
   "open_clean": {
@@ -42,7 +56,10 @@
     "model / by length": 2.0,
     "length_x_cars / all roads": 10.0,
     "length_x_cars / similar traffic": 4.0,
-    "length_x_cars / by length": 2.0
+    "length_x_cars / by length": 2.0,
+    "both": 3.0,
+    "model only": 0.4,
+    "list only": 7.0
    },
    "crowd": {
     "places": 38,
@@ -51,7 +68,10 @@
     "model / by length": 2.2,
     "length_x_cars / all roads": 1.0,
     "length_x_cars / similar traffic": 10.0,
-    "length_x_cars / by length": 0.0
+    "length_x_cars / by length": 0.0,
+    "both": 0.0,
+    "model only": 4.2,
+    "list only": 1.0
    }
   }
  }

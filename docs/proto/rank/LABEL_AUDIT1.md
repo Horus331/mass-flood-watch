@@ -92,3 +92,15 @@ road length). Ties broken at random five times and averaged, so the 'all roads' 
   clear skill over traffic and length on official floods. The rebuild reports its own ranking +18 among similar traffic and +27 by length
   over length x cars on its official keys; that is where the water helps, not in the old model.
 - Post hoc, small counts, universes differ slightly from the rebuild's. No score changes; 26.8 % stays the registered number.
+
+## Gained, lost and overlap (1 Jan 03:05Z; same script, all-roads column)
+| key | reporter | places | both | old model only | length x cars only |
+|---|---|---|---|---|---|
+| old | official | 40 | 6.0 | 5.0 | 10.0 |
+| old | crowd | 195 | 4.0 | 9.4 | 20.0 |
+| frozen A1-A2 | official | 7 | 1.0 | 0.0 | 4.0 |
+| rebuild open_clean | official | 15 | 3.0 | 0.4 | 7.0 |
+| rebuild open_clean | city app | 38 | 0.0 | 4.2 | 1.0 |
+- The two top 3 % lists share only 484 of 8,738 roads (5.5 %) over the 62 storms, yet on the old key 6 of the old model's 11 official
+  hits are also in the plain list. On the clean keys almost every official place the old model finds, the plain list finds too; its own
+  finds are city-app reports. No verdict changes.
