@@ -13,7 +13,7 @@ def grab(u):
 if w == 'asos':
     H, M = [], []
     for y in range(2014, 2027):
-        x = grab(f'{I}/asos.py?station=ORH&data=p01m&data=tmpc&year1={y}&month1=1&day1=1&year2={y + 1}&month2=1&day2=1&tz=Etc%2FUTC&format=onlycomma&latlon=no&missing=empty&trace=0&report_type=3&report_type=4'); q = [r for r in csv.reader(io.StringIO(x))][1:]; H += [r[1:4] for r in q if len(r) > 3]; print(y, 'hourly', len(q), flush=True)
+        x = grab(f'{I}/asos.py?station=ORH&data=p01m&data=tmpc&year1={y}&month1=1&day1=1&year2={y + 1}&month2=1&day2=1&tz=Etc%2FUTC&format=onlycomma&latlon=no&missing=empty&trace=empty&report_type=3&report_type=4'); q = [r for r in csv.reader(io.StringIO(x))][1:]; H += [r[1:4] for r in q if len(r) > 3]; print(y, 'hourly', len(q), flush=True)
         n = 0
         for a, b in ((f'{y}-01-01', f'{y}-07-01'), (f'{y}-07-01', f'{y + 1}-01-01')):
             x = grab(f'{I}/asos1min.py?station=ORH&vars=precip&sts={a}T00:00Z&ets={b}T00:00Z&sample=1min&what=download&delim=comma&tz=UTC'); q = [r for r in csv.reader(io.StringIO(x))]; 
