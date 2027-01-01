@@ -215,6 +215,14 @@ def top_cut(win_obs, win_end, gap_h=3.0, tol=0.02):
     t_last, v_last = win_obs[-1]; v_max = max(v for _, v in win_obs)
     return (win_end - t_last).total_seconds() > gap_h * 3600 and v_last >= v_max - tol * max(abs(v_max), 1e-6)
 
+
+def top_and_rise_ratio(start, obs_top, model_top):
+    """RISE_RATIO1 (1 Jan 2027): where a river already runs high, top over top flatters a model; print rise over rise beside it.
+    -> (model_top / obs_top, (model_top - start) / (obs_top - start)); None where a denominator is not positive."""
+    tr = model_top / obs_top if obs_top > 0 else None
+    rr = (model_top - start) / (obs_top - start) if obs_top - start > 0 else None
+    return (round(tr, 2) if tr is not None else None, round(rr, 2) if rr is not None else None)
+
 def selftest():
     ok = True
     def check(name, cond, det=''):
@@ -232,6 +240,7 @@ def selftest():
     W1 = [(t0 + dt.timedelta(hours=h), 0.1 * h) for h in range(0, 11)]; W2 = W1 + [(t0 + dt.timedelta(hours=h), 1.0 - 0.05 * (h - 10)) for h in range(11, 24)]
     check('top cut: record stops at 10 h while rising', top_cut(W1, t0 + dt.timedelta(hours=24)))
     check('top cut: full record is not cut', not top_cut(W2, t0 + dt.timedelta(hours=24)))
+    check('rise ratio: start 15, measured top 20, model top 26 -> 1.30 and 2.20', top_and_rise_ratio(15, 20, 26) == (1.3, 2.2), top_and_rise_ratio(15, 20, 26))
     check('interval 8.5-23 h', T['obs_peak_interval_utc'] == [zfmt(t0 + dt.timedelta(hours=8.5)), zfmt(t0 + dt.timedelta(hours=23))], T['obs_peak_interval_utc'])
     check('model peak (8 h) before the interval -> -0.5 h', abs(T['peak_timing_error_interval_h'] + 0.5) < 1e-6, T['peak_timing_error_interval_h'])
     check('rise50 error ~ -1 h', T['rise50_error_h'] is not None and abs(T['rise50_error_h'] + 1.0) < 0.3, T['rise50_error_h'])

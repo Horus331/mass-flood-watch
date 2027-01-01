@@ -245,3 +245,6 @@ e. Live only after a, b and d pass, with a CHANGELOG entry. Also check crossings
 - On the frozen A1-A2 key (LABEL_AUDIT1): 1 to 2 of 7 official places. The one gain is Route 9 at Route 126 (ev20150929), whose roads
   hold less water with the rule (17 to 10 cm) and rise only because the rule empties the top 3 % list of other roads; not better physics.
 - BRIDGE_START1 is closed and off. No more runs and no variant. 26.8 % untouched.
+- Note (1 Jan 08:05Z, RISE_RATIO1): the river figures above (modelled peaks a median 6 % / 20 % of measured) are top over top in flow.
+  Where a river already ran high before the rain this flatters the model; later flow readouts print rise over rise beside it
+  (proto/score.py top_and_rise_ratio).
