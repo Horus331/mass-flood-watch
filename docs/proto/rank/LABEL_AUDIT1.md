@@ -134,3 +134,18 @@ The old model's fixed 10-year design map (DESIGN1, roads_10yr.csv; unlisted road
   old key official +5.0 (-4.5 to +15.4; map only 5, storm only 3); clean key official +17.3 (-2.5 to +41.3; 3 against 0.4); old key crowd
   +2.9 (-1.9 to +7.6; 15.6 against 10.0); city app +7.4 (-9.1 to +19.6; 6.0 against 3.2). Every range includes 0: can't tell. The map is
   never behind, but nothing in the ranking changes on this.
+
+## Ranges for every row (1 Jan 21:05Z; key_compare1.json 'model minus list per100'; 95 % range redrawing whole storms)
+Old model minus length x cars, per 100 places: all roads / similar traffic / by length. A row counts as different only when its range
+leaves out 0 (marks proposed by the autopilot 21:00Z and used here).
+
+| key | reporter | all roads | similar traffic | by length |
+|---|---|---|---|---|
+| old | official | -12.5 (-32.4 to +5.3) | 0.0 (-14.9 to +14.1) | +4.0 (-11.4 to +16.9) |
+| old | crowd | **-5.4 (-10.7 to -0.6)** | **-9.2 (-15.2 to -2.9)** | +0.1 (-2.5 to +2.8) |
+| frozen A1-A2 | official | **-57.1 (-85.7 to -28.6)** | -17.1 (-66.7 to +26.7) | 0.0 |
+| rebuild open_clean | official | **-44.0 (-68.8 to -18.6)** | -1.3 (-41.3 to +32.1) | 0.0 (-26.7 to +28.6) |
+| rebuild open_clean | city app | +8.4 (-2.5 to +22.5) | -12.6 (-25.0 to +1.1) | +5.8 (0.0 to +15.2) |
+- Different (bold): on all roads the plain list is ahead of the old model on the two checked official keys and on the old crowd rows.
+  Among similar traffic and by length no official row can be told apart: the old model is level with traffic there, not ahead.
+- Nothing live changes; no held-out storm opened; 26.8 % stays the registered number. LABEL_AUDIT1 step 4 is done.

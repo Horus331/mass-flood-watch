@@ -1,7 +1,7 @@
 # Backlog
 
 ## The queue (one ranked list; at most 3 in progress; set 20 Dec 2026, Mo agreed on a call)
-- **LABEL_AUDIT1 (31 Dec 19Z, top):** practice key re-read with the frozen LABELS_OPEN_AUDIT rules: official 11 / 40 at 3 % becomes 2 / 14 (red-line 1 to 0); docs/proto/rank/LABEL_AUDIT1.md. Steps 1-2 done 22:10Z (frozen key: 1 of 7 official places). Next: every practice result on the old key, the frozen key and open_clean, by reporter, with length x cars and the two fair scores. The held-out check was already done by the rebuild (31 Dec 11:12Z, both keys); nothing there is opened again.
+- **LABEL_AUDIT1 (31 Dec 19Z, top):** practice key re-read with the frozen LABELS_OPEN_AUDIT rules: official 11 / 40 at 3 % becomes 2 / 14 (red-line 1 to 0); docs/proto/rank/LABEL_AUDIT1.md. Steps 1-2 done 22:10Z (frozen key: 1 of 7 official places). Step 4 done 1 Jan 21:05Z: three keys by reporter, fair scores, won / lost and storm-redraw ranges (list ahead on all roads on the checked official keys; level on the fair scores). The held-out check was already done by the rebuild (31 Dec 11:12Z, both keys); nothing there is opened again.
 - **ROAD_LINES1 (31 Dec 11Z, top; found by the autopilot, reproduced, mended):** proto/river_base1.py road_lines() kept only the last piece of a road id (58 % of roads have several); BRIDGE_START1 step 0 and RIVER_BASE1 step 0c per-road tables withdrawn and rerun (PREREG_AQUEDUCT1.md, ROAD_LINES1 correction). Any other script that builds road lines from network.json by id should be checked the same way.
 
 Work the top of the list. An item moves into "in progress" only when one of the three finishes or is blocked. Missing data stays on
@@ -407,6 +407,8 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
 - **PACK_JOIN1 / FINE_WINDOW1 (1 Jan 19Z, pointers; the rebuild owns them):** the packed version C trial leaves out the roads of seven upper joined basins (its 329 closed roads on 28 Dec is false); the heavy-hours short cut for the fine map ends before the river tops in 37 of 57 basins on 28 Dec. Version C missed its river-top mark (1.41 against 1.33).
 
 - **VERSION_C_MARK4 / EASY_RUNG1 (1 Jan 20Z, pointers; the rebuild owns them):** version C mark (4), August half only: C 18 places, page 21, next 18 at 310 roads (building storm, no verdict). Sep 2021 in Worcester does not test the stored-map ladders (the 10-year map alone finds 0.997 of the wet road points there); the heavy-hours cut failed on the lower Blackstone.
+
+- **POND_3M1 (1 Jan 21Z, pointer; the rebuild owns it):** in Worcester 3 m squares make ponds that 2 m squares don't (95 of 112 differing 60 m blocks; I-290 / Route 122A ramps, Wade Street); 3 m against 2 m meets its mark in the first of four cells. Blackstone's second heavy-hours try not passed (95.6 % of 98 %).
 
 ## Watch every run
 - **Nowcast method:** flag any `pysteps_error` in docs/site/data nowcast.json (failing since 14 Dec; fix after the storm is scored).

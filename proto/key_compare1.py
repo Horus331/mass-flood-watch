@@ -43,15 +43,18 @@ def main(oc_path):
     TG = {int(r): i for i, g_ in enumerate(json.load(open(os.path.join(OUT, 'traffic_groups_rebuild.json')))['groups']) for r in g_}
     OC = json.load(open(oc_path))['storms']
     rows = {r['id']: r for r in csv.DictReader(open(os.path.join(OUT, 'rows.csv')))}
-    T = {}; OV = []
+    T = {}; OV = []; PS = {}; CUR = [None]
     def add(key, who, segs, tops):
         t = T.setdefault(key, {}).setdefault(who, dict(places=0, **{f'{l} / {kd}': 0.0 for l in ('model', 'length_x_cars') for kd in KINDS}))
         t['places'] += 1
+        z = PS.setdefault(f'{key} / {who}', {}).setdefault(CUR[0], {kd: [0, 0.0] for kd in KINDS})
+        for kd in KINDS: z[kd][0] += 1; z[kd][1] += hit(segs, tops[kd][0]) - hit(segs, tops[kd][1])
         for kd in KINDS:
             t[f'model / {kd}'] += hit(segs, tops[kd][0]); t[f'length_x_cars / {kd}'] += hit(segs, tops[kd][1])
         a_, b_ = hit(segs, tops['all roads'][0]), hit(segs, tops['all roads'][1])      # gained / lost against the plain list (all roads)
         t['both'] = t.get('both', 0.0) + min(a_, b_); t['model only'] = t.get('model only', 0.0) + max(0.0, a_ - b_); t['list only'] = t.get('list only', 0.0) + max(0.0, b_ - a_)
     for storm, D in sorted(LA.runs('bw0_v1').items()):
+        CUR[0] = storm
         g = json.load(open(os.path.join(D, 'segpd.json'))); sc = json.load(open(os.path.join(D, 'score_v2.json'))); b = sc['domains']['box']
         n = b['n_segments']; k = int(round(0.03 * n))
         seg = np.asarray(g['segment'], int); key = SV.rank_key(g['p'], np.asarray(g['depth'], float)); top_m = set(seg[np.argsort(-key, kind='mergesort')[:k]].tolist())
@@ -82,6 +85,13 @@ def main(oc_path):
         for x in [x for x in (OC.get(storm) or {}).get('sites', []) if x.get('kind') in ('point', 'street')]:   # rebuild open_clean (road-only places are scored by road there)
             segs = set(int(v) for v in x.get('roads') or [])
             add('open_clean', x.get('who') or 'crowd', segs, tops)
+    rng = np.random.default_rng(0)
+    for kk, d in PS.items():                                   # 95 % range of (old model - length x cars) per 100 places, redrawing whole storms
+        k0, w0 = kk.split(' / '); S_ = list(d); i = rng.integers(0, len(S_), (5000, len(S_)))
+        for kd in KINDS:
+            a = np.array([d[s_][kd][1] for s_ in S_]); n_ = np.array([d[s_][kd][0] for s_ in S_])
+            lo, hi = np.percentile(100 * a[i].sum(1) / np.maximum(n_[i].sum(1), 1), [2.5, 97.5])
+            T[k0][w0][f'model minus list per100 / {kd}'] = [round(100 * a.sum() / n_.sum(), 1), round(float(lo), 1), round(float(hi), 1)]
     out = {kk: {w: {a: (round(b, 1) if isinstance(b, float) else b) for a, b in v.items()} for w, v in d.items()} for kk, d in T.items()}
     json.dump(dict(rule=__doc__.split('\n')[0], list_overlap=dict(top_roads=round(sum(a for a, _ in OV)), shared=round(sum(b for _, b in OV)), share=round(sum(b for _, b in OV) / max(sum(a for a, _ in OV), 1), 3)), storms=len(LA.runs('bw0_v1')), open_clean_note='rebuild open_clean, two blind readers, 31 Dec', result=out),
               open(os.path.join(OUT, 'key_compare1.json'), 'w'), indent=1)
