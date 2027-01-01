@@ -383,6 +383,8 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
 - **GAPS1 (1 Jan 07Z, autopilot lead; done in proto/score.py):** a gauge record cut before its top (stops over 3 h before the window ends while at its highest) now gives no rise, no rise error and no falling-base rise (obs_top_cut, counted in gauges_top_cut; selftest). 28 Dec: North Nashua at Leominster is cut after hour 22, Squannacook and Ashland have holes; leave Leominster out of any 28 Dec sum or maximum. Other nanmax / nansum uses are display (live_feeds) or grids, not gauge checks.
 - **DATA_SCOUT (1 Jan 07Z, autopilot):** USGS New England is adding up to 18 streamgages, one rain gage and 10 groundwater gages in Massachusetts. Next, on Actions: list active USGS sites in the District box (OGC API, discharge, gage height, groundwater level) against our 36 and report the new ones; groundwater logged only, no model change. Rhode Island flood sensors: low priority.
 
+- **CORPS_HOLD1 (1 Jan 10Z, autopilot; low priority, belongs in the rebuild first):** below Barre Falls Dam a river that keeps its pre-storm flow fits the measured 48 h top far better than a free one (42 big rises 2014-2025: middle 0.88 against 4.75; within half to twice 62 % against 26 %), November to May only (June to October 8 storms, 0.31). Not for East Brimfield, Westville or Webster. Beside DAM_FEED1; no build in the old model.
+
 ## Watch every run
 - **Nowcast method:** flag any `pysteps_error` in docs/site/data nowcast.json (failing since 14 Dec; fix after the storm is scored).
 - **Archive health:** read docs/proto/live/archive_health.json. Flag it in the hand-off when `yesterday_complete` is false, when
