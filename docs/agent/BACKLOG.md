@@ -402,7 +402,9 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
 
 - **LADDER_HOURS1 / STAGE_LADDER1 (1 Jan 18Z, pointers; the rebuild owns them):** a stored-map ladder read by 3 h rain takes the 10-year storm and Aug 2021 in Worcester for the same storm (225 false closed roads); read by the town run's own water within 300 m: 47, marks not all met.
 - **DRY_CALL1 (1 Jan 18Z, autopilot):** two Worcester 'Flooding Condition on Street' calls today at one place (42.26729, -71.82521; 12:51Z and 15:45Z) with no rain. Keep them out of any scoring key as a rain flood until the cause is known (a main break or drain fault would fit; not checked).
-- **WOONSOCKET_RISE1 (1 Jan 18Z, autopilot):** Blackstone at Woonsocket rose 320 cfs (+0.32 ft) in 3 h without rain while Uxbridge upstream fell; regulation in between suspected, not checked. Keep those hours out of gauge checks, as on 31 Dec.
+- **WOONSOCKET_RISE1 (1 Jan 18Z, autopilot):** Blackstone at Woonsocket rose 320 cfs (+0.32 ft) in 3 h without rain while Uxbridge upstream fell; regulation in between suspected, not checked. Keep those hours out of gauge checks, as on 31 Dec. Second look (19Z): 3,170 to 4,450 cfs in the 16Z hour, 2,400 at 17:30Z; 31 Dec 2,600 to 3,990 between 18Z and 21Z; Uxbridge fell steadily. Fits regulation upstream, not proven.
+
+- **PACK_JOIN1 / FINE_WINDOW1 (1 Jan 19Z, pointers; the rebuild owns them):** the packed version C trial leaves out the roads of seven upper joined basins (its 329 closed roads on 28 Dec is false); the heavy-hours short cut for the fine map ends before the river tops in 37 of 57 basins on 28 Dec. Version C missed its river-top mark (1.41 against 1.33).
 
 ## Watch every run
 - **Nowcast method:** flag any `pysteps_error` in docs/site/data nowcast.json (failing since 14 Dec; fix after the storm is scored).
