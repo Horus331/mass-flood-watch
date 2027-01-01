@@ -778,13 +778,11 @@ def feed_validation(now=None):
                                                                   'category and a short summary only', 'massdot': 'MassDOT Highway Division roadway events feed '
                                                                   '(https://www.mass.gov/info-details/highway-data-for-developers)'})
     recs, ok = [], 0
-    from paused import PAUSED
     for name, fn in (('massdot', massdot_events), ('seeclickfix', scf_issues)):
-        if name in PAUSED: out['sources'][name] = dict(state='paused', why=PAUSED[name]); continue      # proto/paused.py
         try:
             R, n = fn(); recs += R; ok += 1; out['sources'][name] = dict(state='ok', fetched=n, kept=len(R))
         except Exception as e: out['sources'][name] = dict(state='failed', error=repr(e)[:240]); log('  validation', name, repr(e)[:200])
-    if not ok: raise RuntimeError('no validation source answered: ' + json.dumps(out['sources'])[:400])
+    if not ok: raise RuntimeError('both validation sources failed: ' + json.dumps(out['sources'])[:400])
     out['new_archived'] = append_archive(recs, 'validation'); cut = now - dt.timedelta(hours=48); recent = []
     p = os.path.join(ARCH, f'{now:%Y-%m}.jsonl')
     if os.path.exists(p):

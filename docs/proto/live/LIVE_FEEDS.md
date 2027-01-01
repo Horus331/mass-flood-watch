@@ -121,7 +121,7 @@ index still uses the KORH snow depth, unchanged.
 - *MassDOT.* The feed covers current events only. Events are kept when they fall inside a District 3 town and either match flood words or
   are full closures. `proto/events_logger.py` already logs the whole feed every 15 min (`docs/proto/obs/massdot_events/`), so if a quiet
   hour skips a commit, nothing is lost.
-- *SeeClickFix.* **Paused since 1 Jan 2027 on Mo's word, until SeeClickFix gives permission.** The switch is the one line in `proto/paused.py`: take it out to start reading again. Stored rows stay. `proto/scf_fetch.py` runs by hand only and must not be run while the pause stands. Issues are licensed CC BY-NC-SA 4.0. Only the id, time, location, category and a 120-character summary are stored
+- *SeeClickFix.* Issues are licensed CC BY-NC-SA 4.0. Only the id, time, location, category and a 120-character summary are stored
   (attribution is in `validation.json`). The 24 h query window spans the 3 h commit cadence.
 - *Deduplication.* Records are deduplicated by `id` across this month's and last month's archive files.
 
