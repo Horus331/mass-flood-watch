@@ -1,21 +1,21 @@
 {
- "made": "2027-01-01T11:55Z",
+ "made": "2027-01-01T12:10Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2027-01-01T11:55Z",
+ "last_condition": "2027-01-01T12:10Z",
  "reasons": [
   "Flood Warning until further notice (Acton)",
-  "Flood Warning until 2027-01-02T00:00Z (Acton, Berlin, Bolton, Hudson, ...)",
   "Flood Warning until further notice (Franklin, Holliston, Medfield, Medway, ...)",
+  "Flood Warning until 2027-01-02T00:00Z (Acton, Berlin, Bolton, Hudson, ...)",
   "Flood Warning until 2027-01-03T00:00Z (Framingham, Natick, Sudbury, Wayland)"
  ],
  "sources": {
   "nws": {
-   "last": "2027-01-01T11:55Z",
+   "last": "2027-01-01T12:10Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -29,24 +29,6 @@
      "open_ended": true,
      "expires": "2027-01-01T18:00Z",
      "vtec": "/O.CON.KBOX.FL.W.0049.000000T0000Z-000000T0000Z/"
-    },
-    {
-     "event": "Flood Warning",
-     "sent": "2027-01-01T08:22Z",
-     "start": "2027-01-01T08:22Z",
-     "end": "2027-01-02T00:00Z",
-     "towns": [
-      "Acton",
-      "Berlin",
-      "Bolton",
-      "Hudson",
-      "Marlborough",
-      "Maynard",
-      "Stow",
-      "Sudbury",
-      "Wayland"
-     ],
-     "vtec": "/O.CON.KBOX.FL.W.0044.000000T0000Z-270102T0000Z/"
     },
     {
      "event": "Flood Warning",
@@ -70,6 +52,24 @@
      "event": "Flood Warning",
      "sent": "2027-01-01T08:22Z",
      "start": "2027-01-01T08:22Z",
+     "end": "2027-01-02T00:00Z",
+     "towns": [
+      "Acton",
+      "Berlin",
+      "Bolton",
+      "Hudson",
+      "Marlborough",
+      "Maynard",
+      "Stow",
+      "Sudbury",
+      "Wayland"
+     ],
+     "vtec": "/O.CON.KBOX.FL.W.0044.000000T0000Z-270102T0000Z/"
+    },
+    {
+     "event": "Flood Warning",
+     "sent": "2027-01-01T08:22Z",
+     "start": "2027-01-01T08:22Z",
      "end": "2027-01-03T00:00Z",
      "towns": [
       "Framingham",
@@ -83,8 +83,8 @@
    "ahead": []
   },
   "radar": {
-   "last": "2027-01-01T11:52Z",
-   "next": "2027-01-01T11:54Z",
+   "last": "2027-01-01T12:06Z",
+   "next": "2027-01-01T12:08Z",
    "product": "MRMS RadarOnly QPE 1 h",
    "max_1h_mm": 0.0
   },
