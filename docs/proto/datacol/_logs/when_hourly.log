@@ -1,4 +1,6 @@
 $ python -u proto/datacol/c_when_hourly.py
-(422, 258, '[{\'type\': \'string_pattern_mismatch\', \'loc\': (\'query\', \'trace\'), \'msg\': "String should match pattern \'^(0.0001|null|empty|T)$\'", \'input\': \'0\', \'ctx\': {\'pattern\': \'^(0.0001|null|empty|T)$\'}, \'url\': \'https://errors.pydantic.dev/2.14/v/string_pattern_mismatch\'}]') 3.5007550716400146
-0 [] []
+(200, 4764015, 'station,valid,p01m,tmpc\nORH,2014-01-01 00:54,0.00,-7.22\nORH,2014-01-01 01:54,0.00,-7.22\nORH,2014-01-01 02:54,0.00,-7.22\nORH,2014-01-01 03:54,0.00,-7.22\nORH,2014-01-01 04:54,0.00,-7.78\nORH,2014-01-01 05:54,0.00,-8.33\nORH,2014-01-01 06:54,0.00,-8.89\nORH,2014-01-01 07:54,0.00,-8.89\nORH,2014-01-01 08:54') 11.537357091903687
+152285 [['2014-01-01 00:54', '0.00', '-7.22']] [['2026-12-31 23:54', '0.00', '0.00']]
+minute (200, 100822, 'station,station_name,valid(UTC),precip\nORH,Worcester,2024-07-01 00:00,0.0\nORH,Worcester,2024-07-01 00:01,0.0\nORH,Worcester,2024-07-01 00:02,0.0\nORH,Worcester,2024-07-01 00:03,0.0\nORH,Worcester,2024-07-01 00:04,0.0\nORH,Worcester,2024-07-01 00:05,0.0\nORH,Worcester,2024-07-01 00:06,0.0\nORH,Worcester,20') 0.4
+dam (200, 137506, 'station,utc_valid,HPIRGZZ,HTIRGZZ,PCIRGZZ,PPHRGZZ\nHVDM3,2024-07-01 00:00:00,5.79,1.4,44.55,0.0\nHVDM3,2024-07-01 00:15:00,5.78,1.4,44.55,\nHVDM3,2024-07-01 00:30:00,5.78,1.4,44.55,\nHVDM3,2024-07-01 00:45:00,5.78,1.4,44.55,\nHVDM3,2024-07-01 01:00:00,5.78,1.4,44.55,0.0\nHVDM3,2024-07-01 01:15:00,5.76,1.4') 1.1
 exit 0
