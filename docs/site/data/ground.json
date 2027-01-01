@@ -1,5 +1,5 @@
 {
- "made": "2027-01-01T13:52Z",
+ "made": "2027-01-01T19:53Z",
  "made_by": "proto/ground_state.py",
  "area": "MassDOT District 3",
  "wetness": {
@@ -8,8 +8,8 @@
   "p5_mm": 69.6,
   "p5_max_mm": 122.1,
   "window_utc": [
-   "2026-12-26T12:00Z",
-   "2026-12-31T12:00Z"
+   "2026-12-27T12:00Z",
+   "2027-01-01T12:00Z"
   ],
   "season": "dormant",
   "source": "NOAA MRMS MultiSensor QPE 24H Pass2, District 3 mean; NRCS NEH-4 table 4.2 classes"
@@ -238,36 +238,36 @@
   "source": "NWS daily climate report, Worcester (KORH), via Iowa Environmental Mesonet; CFGI after Molnau & Bissell (1983)",
   "note": "Fetch failed this cycle; this is the last good reading, 2026-12-31T14:35Z.",
   "carried": true,
-  "age_h": 23.3,
+  "age_h": 29.3,
   "error": "<HTTPError 403: 'Forbidden'>",
   "snodas": {
-   "date": "2026-12-31",
-   "depth_cm_mean": 0.01,
-   "depth_cm_max": 0.6,
+   "date": "2027-01-01",
+   "depth_cm_mean": 0.0,
+   "depth_cm_max": 0.0,
    "swe_mm_mean": 0.0,
    "source": "NOHRSC SNODAS daily (06 UTC), masked CONUS 30 arc-s, via NSIDC G02158 (https://nsidc.org/data/g02158)"
   }
  },
  "soil": {
   "state": "wet",
-  "soilsat_top": 0.698,
+  "soilsat_top": 0.6951,
   "stats": {
-   "source": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t12z.analysis_assim.land.tm00.conus.nc",
-   "valid": "2027-01-01T12:00Z",
-   "mb": 131.0,
-   "mean": 0.698,
+   "source": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t18z.analysis_assim.land.tm00.conus.nc",
+   "valid": "2027-01-01T18:00Z",
+   "mb": 134.1,
+   "mean": 0.6951,
    "n_cells": 6534,
-   "p5": 0.558,
-   "p10": 0.574,
-   "p25": 0.645,
-   "p50": 0.693,
-   "p75": 0.754,
-   "p90": 0.811,
-   "p95": 0.852
+   "p5": 0.555,
+   "p10": 0.57,
+   "p25": 0.641,
+   "p50": 0.69,
+   "p75": 0.751,
+   "p90": 0.808,
+   "p95": 0.849
   },
-  "valid_utc": "2027-01-01T12:00Z",
+  "valid_utc": "2027-01-01T18:00Z",
   "source": "NOAA National Water Model v3 operational analysis (analysis_assim, land, tm00): SOILSAT_TOP, fraction of saturation of the top 40 cm of soil, 1 km, District 3 mean",
-  "percentile": 89.5,
+  "percentile": 87.8,
   "clim_n": 1375,
   "clim_pcts": {
    "p5": 0.6226,
