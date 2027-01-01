@@ -1,0 +1,4 @@
+$ python -u proto/datacol/c_when_hourly.py
+(422, 258, '[{\'type\': \'string_pattern_mismatch\', \'loc\': (\'query\', \'trace\'), \'msg\': "String should match pattern \'^(0.0001|null|empty|T)$\'", \'input\': \'0\', \'ctx\': {\'pattern\': \'^(0.0001|null|empty|T)$\'}, \'url\': \'https://errors.pydantic.dev/2.14/v/string_pattern_mismatch\'}]') 3.5007550716400146
+0 [] []
+exit 0
