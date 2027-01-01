@@ -97,3 +97,4 @@ The two storms first chosen say little about reading BETWEEN two maps: August 20
 
 ## Joined basins and the rectangles (17:05Z)
 Version C computes six groups of basins as one. The rectangles are now cut from the same groups (the "join" of the run's own list): 58 basins, 370 rectangles, the same 5,219 km2; cut one by one, a river on the border of two basins would leave the land there again.
+The mended reading was tried on the files with 3 m/s: applied to a fine run itself it gives the page's own depth at 99.97 % of the road points (within 4 cm). It decides nothing there.
