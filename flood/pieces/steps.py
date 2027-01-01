@@ -195,12 +195,20 @@ def from_above(tray, folder='work/outflow', open_low_m=0, steady=False):
 
 
 @piece('water.moving', needs=['grid', 'box', 'water_in_mm', 'street_pipes', 'sags', 'flood_dams', 'inflow', 'closed_edge', 'standing_m', 'river_start'], gives=['level_m', 'flow_m3s', 'outflow'])
-def moving(tray, sag_drain_m3s=.03, fast=3., outlet_m=0):
+def moving(tray, sag_drain_m3s=.03, fast=3., outlet_m=0, fill=0.):
     """Shallow water hour by hour (water.py). Water that reaches the rim of the basin leaves it, except along a closed edge.
-    outlet_m: count as outflow only what leaves within so many metres of the lowest square of the rim, as a river gauge there would (0: all of it)."""
+    outlet_m: count as outflow only what leaves within so many metres of the lowest square of the rim, as a river gauge there would (0: all of it).
+    fill: the beds fill day by day until this share of the water that comes in leaves again, four days at most, and the storm starts from there (0: one fixed day, as in every run up to 1 January 2027)."""
     g = tray['grid']; _, on, _, _, _ = _squares(g); D = g['dx']; rim = on & binary_dilation(~np.pad(on, 1))[1:-1, 1:-1] & ~tray['closed_edge']; mm = 3.6e6 / D ** 2; w = tray['water_in_mm'].astype('f4'); base, early = tray['river_start']; quiet = np.array(base * mm, 'f4'); w += quiet
     for y, x, q in tray['inflow']: n = min(len(q), len(w)); w[:n, y, x] += (np.asarray(q[:n]) * mm).astype('f4'); quiet[y, x] += q[0] * mm
-    at, room = tray['street_pipes']; dam = tray['flood_dams']; w = np.concatenate([np.repeat(quiet[None], early, 0), w]); room = np.pad(room, ((early, 0), (0, 0))); still = tray['standing_m']; ry, rx = np.nonzero(rim); low = np.argmin(g['s'][ry, rx, 0]); Y, X = np.indices(on.shape); here = np.hypot(Y - ry[low], X - rx[low]) * D <= outlet_m if outlet_m else np.ones(on.shape, bool)
+    at, room = tray['street_pipes']; dam = tray['flood_dams']; still = tray['standing_m']
+    if fill and early:
+        come = quiet[on].sum() / mm; still = np.array(still, float); edge_ = np.where(rim, 1e7, 0).astype('f4'); ways = np.r_[tray['sags'], dam[:, :4].astype(int)]; most = np.r_[np.full(len(tray['sags']), sag_drain_m3s), dam[:, 4]]
+        for day in range(4):
+            o = water.run(g, np.repeat(quiet[None], early, 0), early, sink=edge_, pipes=ways, pipe_m3s=most[None], fast=fast, start=still); still = o['left']; print(f'filled {early * (day + 1)} h: {o["out_m3s"][-1]:.1f} of {come:.1f} m3/s leave', flush=True)
+            if o['out_m3s'][-1] >= fill * come: break
+        early = 1
+    w = np.concatenate([np.repeat(quiet[None], early, 0), w]); room = np.pad(room, ((early, 0), (0, 0))); ry, rx = np.nonzero(rim); low = np.argmin(g['s'][ry, rx, 0]); Y, X = np.indices(on.shape); here = np.hypot(Y - ry[low], X - rx[low]) * D <= outlet_m if outlet_m else np.ones(on.shape, bool)
     o = water.run(g, w, len(w), sink=np.where(rim, 1e7, 0).astype('f4'), pipes=np.r_[tray['sags'], at, dam[:, :4].astype(int)], pipe_m3s=np.c_[np.full((len(w), len(tray['sags'])), sag_drain_m3s), room, np.tile(dam[:, 4], (len(w), 1))], fast=fast, start=still if still.any() else None, counts=here.astype('f4')); y, x = np.unravel_index(o['taken'].argmax(), on.shape)
     return dict(level_m=o['top'], flow_m3s=o['flow_m3s'], outflow=dict(x=tray['box'][0] + (x + .5) * D, y=tray['box'][1] + (y + .5) * D, m3s=o['out_m3s'][early:], elsewhere=float(o['taken'][~here].sum() / max(o['taken'].sum(), 1e-9))))
 
