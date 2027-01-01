@@ -15,13 +15,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {path: b, sparse-checkout: "proto/datacol\ndocs/proto/datacol\n", sparse-checkout-cone-mode: false}
-      - name: is the private papers repository in reach from here (says set or not set, private or not; prints nothing else)
-        env: {T: "${{ secrets.PAPERS_TOKEN }}"}
+      - run: pip install -q huggingface_hub
+      - name: what the existing storage token may do (kinds of permission only, no names, no values)
+        env: {HF_TOKEN: "${{ secrets.HF_TOKEN }}"}
         run: |
           L=b/docs/proto/datacol/_logs/private_reach.log
-          if [ -z "$T" ]; then echo "PAPERS_TOKEN: not set" > $L; else
-            echo "PAPERS_TOKEN: set" > $L
-            curl -s -o r.json -w "repo: %{http_code}\n" -H "Authorization: Bearer $T" https://api.github.com/repos/Horus331/mass-flood-watch-papers >> $L
-            python3 -c "import json; r=json.load(open('r.json')); print('private:', r.get('private'), 'permissions:', r.get('permissions'))" >> $L; fi
+          python3 - > $L <<'EOF'
+          import os
+          from huggingface_hub import HfApi
+          w = HfApi(token=os.environ['HF_TOKEN']).whoami(); t = w['auth']['accessToken']; f = t.get('fineGrained') or {}
+          print('role:', t.get('role')); print('global:', f.get('global'))
+          for s in f.get('scoped') or []: print('scope:', s['entity'].get('type'), sorted(s.get('permissions') or []))
+          EOF
           cat $L; cd b; git config user.name 'github-actions'; git config user.email 'actions@github.com'; git add docs/proto/datacol; git commit -qm "private store: reach check"
           for i in 1 2 3 4 5 6; do git pull --rebase -q && git push -q && break; sleep 4; done
