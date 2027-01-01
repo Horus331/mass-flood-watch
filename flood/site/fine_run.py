@@ -13,7 +13,7 @@ COST = 4 / 3600      # machine hours for a km2 and an hour of storm (Worcester, 
 
 def heavy(rain, much=2.5, some=1.):
     """mm in every hour -> first and last hour of the hours file to run fine: from the hour before the first 1 mm to three hours after the last 2.5 mm; at least the six wettest hours. Hour h of the file is rain[h - 1]."""
-    H = len(rain); k, w = np.flatnonzero(rain >= much), np.flatnonzero(rain >= some); c = np.convolve(rain, np.ones(6), 'valid'); a = int(c.argmax()); a, b = (min(a, w[0] - 1), max(a + 5, k[-1] + 3)) if len(k) else (a, a + 5); return max(a, 0) + 1, min(b, H - 1) + 1
+    H = len(rain); k, w = np.flatnonzero(rain >= much), np.flatnonzero(rain >= some); c = np.convolve(rain, np.ones(6), 'valid'); a = int(c.argmax()); a, b = (min(a, w[0] - 1), max(a + 5, k[-1] + 3)) if len(k) else (a, a + 5); return int(max(a, 0)) + 1, int(min(b, H - 1)) + 1
 
 
 def after(o, V_end, ok):
