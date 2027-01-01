@@ -1,4 +1,4 @@
-name: Flood sources log (NWS reports, river-road thresholds, MBTA track flooding, CoCoRaHS observers)
+name: Flood sources log (NWS reports, river-road heights, MBTA track flooding, CoCoRaHS observers, Worcester calls)
 # FLOOD_SOURCES1: open sources only, terms in proto/flood_sources_log.py. Writes only docs/proto/obs/flood_sources/; nothing here feeds the model or the site.
 on:
   schedule: [{cron: '4,34 * * * *'}]
