@@ -1,5 +1,5 @@
 name: rebuild-peek
-# (all lines under '# now' in peek.txt are cut) Cuts a small window out of the big hour files of a finished run, to look at a river or a street closely. Runs only when flood/site/peek.txt changes on the rebuild branch. A line: storm | run numbers | list name | basin (or rivers: the flow out of every basin; leaks: what leaves over every rim; gauges) | west south east north (UTM 19N, m)
+# (all lines under '# now' in peek.txt are cut) Cuts a small window out of the big hour files of a finished run, to look at a river or a street closely. Runs only when flood/site/peek.txt changes on the rebuild branch. A line: storm | run numbers | list name | basin (or rivers: the flow out of every basin; leaks: what leaves over every rim; gauges; points: the water on every road point, into results/<list without site_>) | west south east north (UTM 19N, m)
 on:
   push:
     branches: [claude/mfw-rebuild-m4iag0]
@@ -18,6 +18,7 @@ jobs:
           while IFS='|' read -r S RUNS L B W <&3; do S=$(echo $S); L=$(echo $L); B=$(echo $B)
           for r in $RUNS; do [ -d "got_${r}_$L" ] || gh run download $r -R "$GITHUB_REPOSITORY" -p "$L *" -D "got_${r}_$L"; done
           rm -rf only; mkdir only; for r in $RUNS; do cp -rl "got_${r}_$L" only/; done      # this line's runs and no others
+          if [ "$B" = points ]; then mkdir -p "flood/results/${L#site_}"; find only -name 'points_*.npz' -exec cp -f -t "flood/results/${L#site_}" {} +; ls "flood/results/${L#site_}" | wc -l; continue; fi      # the water on every road point, as it is
           if [ "$B" = gauges ]; then python3 -m flood.checks.gauge_rise take only "$S" $W "flood/results/peek/gauges_$S${L#site}.npz"; continue; fi      # the level at every river gauge; the window is then the gauge file, such as ev20261228
           if [ "$B" = leaks ]; then python3 -m flood.checks.leaks take only "$S" "flood/results/peek/leaks_$S${L#site}.npz"; continue; fi      # what leaves over the rim of every basin, square by square
           if [ "$B" = rivers ]; then python3 -c "
@@ -33,4 +34,4 @@ jobs:
         env: {GH_TOKEN: "${{ github.token }}"}
       - run: |
           git config user.name mfw-bot && git config user.email mfw-bot@users.noreply.github.com
-          git add --sparse flood/results/peek && git commit -m "A window of the hour files" && git pull --rebase && git push
+          git add --sparse flood/results && git commit -m "A window of the hour files" && git pull --rebase && git push

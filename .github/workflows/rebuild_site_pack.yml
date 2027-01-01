@@ -1,6 +1,6 @@
 name: rebuild-site-pack
 # Makes the website's files of one storm from a finished run of rebuild_site.yml: rain, water and closed roads (flood/site/storm.py), then the street views (flood/site/streets.py). Runs only when flood/site/pack_go.txt changes on the rebuild branch.
-# pack_go.txt, last line (9th field: a name; then nothing of the page changes, the storm file goes to results/trial/<name>.bin. 8th field: run number and list name of the ordinary rain, for rules/closed.md): storm | run numbers | list name | machines for the street views (0: none) | not used any more: every closed street gets its view | more settings for storm.py | a packing whose street views are taken again
+# pack_go.txt, last line (9th field: a name; then nothing of the page changes, the storm file goes to results/trial/<name>.bin. 8th field: run numbers and list name of the ordinary rain, for rules/closed.md): storm | run numbers | list name | machines for the street views (0: none) | not used any more: every closed street gets its view | more settings for storm.py | a packing whose street views are taken again
 on:
   push:
     branches: [claude/mfw-rebuild-m4iag0]
@@ -73,7 +73,7 @@ jobs:
         env: {GH_TOKEN: "${{ github.token }}", RUNS: "${{ needs.storm.outputs.run }}", LIST: "${{ needs.storm.outputs.list }}", S: "${{ needs.storm.outputs.storm }}"}
       - run: |
           R=flood/site/rank/${S}_reports.json; [ -f $R ] || R=
-          mkdir -p streets/s_$S; if [ -n "$USUAL" ]; then read r l <<< "$USUAL"; mkdir -p usual; gh run download $r -R "$GITHUB_REPOSITORY" -p "$l *" -D gotu; find gotu \( -name 'hours_*.npz' -o -name 'points_*.npz' \) -exec mv -f -t usual {} +; cp flood/site/corner/ordinary/*.npz usual/ 2>/dev/null || true; ls usual | wc -l; MORE="$MORE usual=usual"; fi
+          mkdir -p streets/s_$S; if [ -n "$USUAL" ]; then l=${USUAL##* }; mkdir -p usual; for r in ${USUAL% *}; do gh run download $r -R "$GITHUB_REPOSITORY" -p "$l *" -D gotu/$r; done; find gotu \( -name 'hours_*.npz' -o -name 'points_*.npz' \) -exec mv -f -t usual {} +; cp flood/site/corner/ordinary/*.npz usual/ 2>/dev/null || true; ls usual | wc -l; MORE="$MORE usual=usual"; fi
           if [ -n "$TRIAL" ]; then      # a version that is only being judged: its files go beside the page, never into it
             python -m flood.site.storm hours $S out flood/site/rank/$S.json $R $MORE; mkdir -p flood/results/trial; cp out/s_$S/storm.bin "flood/results/trial/$TRIAL.bin"
             python -c "import sys; from pathlib import Path; from flood.checks import closed_check as C; C.KEY = Path('flood/results/trial/' + sys.argv[1] + '_usual.npz'); print(len(C.small('usual')))" "$TRIAL"
