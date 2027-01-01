@@ -1,5 +1,5 @@
 name: rebuild-peek
-# (all lines under '# now' in peek.txt are cut) Cuts a small window out of the big hour files of a finished run, to look at a river or a street closely. Runs only when flood/site/peek.txt changes on the rebuild branch. A line: storm | run numbers | list name | basin (or rivers: the flow out of every basin) | west south east north (UTM 19N, m)
+# (all lines under '# now' in peek.txt are cut) Cuts a small window out of the big hour files of a finished run, to look at a river or a street closely. Runs only when flood/site/peek.txt changes on the rebuild branch. A line: storm | run numbers | list name | basin (or rivers: the flow out of every basin; leaks: what leaves over every rim; gauges) | west south east north (UTM 19N, m)
 on:
   push:
     branches: [claude/mfw-rebuild-m4iag0]
@@ -19,6 +19,7 @@ jobs:
           for r in $RUNS; do [ -d got_$r ] || gh run download $r -R "$GITHUB_REPOSITORY" -p "$L *" -D got_$r; done
           rm -rf only; mkdir only; for r in $RUNS; do cp -rl got_$r only/; done      # this line's runs and no others
           if [ "$B" = gauges ]; then python3 -m flood.checks.gauge_rise take only "$S" $W "flood/results/peek/gauges_$S${L#site}.npz"; continue; fi      # the level at every river gauge; the window is then the gauge file, such as ev20261228
+          if [ "$B" = leaks ]; then python3 -m flood.checks.leaks take only "$S" "flood/results/peek/leaks_$S${L#site}.npz"; continue; fi      # what leaves over the rim of every basin, square by square
           if [ "$B" = rivers ]; then python3 -c "
           import glob, numpy as np, os, sys; Q = {}
           for f in sorted(glob.glob('only/*/*/chain_*.npz') + glob.glob('only/*/*/*/chain_*.npz')): z = np.load(f); Q.update({k: z[k] for k in z.files})
