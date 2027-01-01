@@ -8,7 +8,7 @@ from flood.checks.next_storms import ordinary
 from flood.checks.piece_by_piece import deepest
 from flood.site import base
 
-R = core.HERE / 'results'; KEY = {'AUDIT-aug2021-004': [27449]}      # Lamartine Street, tied by mistake to two highway ramps (rules/when.md, 1 January 2027)
+R = core.HERE / 'results'; WORDS = json.loads((core.HERE / 'truth/water_or_damage.json').read_text()); KEY = WORDS['pins']; SAYS = {(s, i): g for s, G in WORDS['storms'].items() for g, I in G.items() for i in I}      # rules/water_or_damage.md: three pins moved to the road that the record names, and what its words say
 
 
 def luck(won, lost): n = won + lost; return sum(comb(n, k) for k in range(lost, n + 1)) / 2 ** n if n else 1.      # the chance of at least so many lost, if each could as well have gone the other way
@@ -48,18 +48,19 @@ def unjudged(s, V, T, N, name):
 def main(august, september, rain, joined='site_c_aug2021'):
     join = json.loads((core.HERE / f'experiments/{joined}.json').read_text()).get('join', []); name = lambda b: next((g[-1] for g in join if b in g), b)
     low = {b for g in join for b in g[:-1]}      # computed together with the basin below, under its name
-    T = F.truth('tuning')['storms']; N = places.road_names(); foot = base.paths(); U = {'page': usual('dec28_stored'), 'next': usual('dec28_next'), 'new': usual(rain)}; won, lost, n = [], [], {'page': 0, 'new': 0}
+    T = F.truth('tuning')['storms']; N = places.road_names(); foot = base.paths(); U = {'page': usual('dec28_stored'), 'next': usual('dec28_next'), 'new': usual(rain)}; won, lost, n = [], [], {'page': 0, 'new': 0}; by = collections.defaultdict(lambda: [0, 0, 0])
     for s, f in (('aug2021', august), ('sep2023', september)):
         V = dict(page=depths('tuning_stored', s, U['page'], foot), next=depths('tuning_next', s, U['next'], foot), new=depths(f, s, U['new'], foot)); Bp, Bc, P, C = set(V['page']), set(V['new']), whole(V['page']), whole(V['new']); assert Bp - Bc <= low and Bc <= Bp, f'{s}: not the same basins, {sorted(Bp ^ Bc)}'
         first = lambda D, k: sorted(D, key=lambda r: (-D[r], r))[:k]; k = sum(c >= 30 for c in P.values()); own = sum(c >= 30 for c in C.values()); A, B = set(first(P, k)), first(C, k); edge = C[B[-1]]; B = set(B)
         print(f'{s}: page {k} closed roads, the new one closes {own}; its {k} deepest go down to {edge} cm, {len(A & B)} of them are the page\'s')
         for x in T[s]['sites']:
-            q = KEY.get(x['id'], x['roads']); a, b = bool(A & set(q)), bool(B & set(q)); n['page'] += a; n['new'] += b
-            if a != b: (won if b else lost).append((s, max(V['page'], key=lambda g: max(V['page'][g].get(r, -1) for r in q)), x['id'], ' / '.join(sorted({N[r] or '?' for r in q})), max(P.get(r, 0) for r in q), max(C.get(r, 0) for r in q)))
+            q = KEY.get(x['id'], x['roads']); a, b = bool(A & set(q)), bool(B & set(q)); n['page'] += a; n['new'] += b; t = by[s, SAYS[s, x['id']]]; t[0] += 1; t[1] += a; t[2] += b
+            if a != b: (won if b else lost).append((s, max(V['page'], key=lambda g: max(V['page'][g].get(r, -1) for r in q)), x['id'] + ' ' + SAYS[s, x['id']], ' / '.join(sorted({N[r] or '?' for r in q})), max(P.get(r, 0) for r in q), max(C.get(r, 0) for r in q)))
         unjudged(s, V, T[s], N, name)
     p = luck(len(won), len(lost)); ok = bool(p >= .05 and n['new'] >= .9 * n['page'])
     for w, L in (('won', won), ('lost', lost)): print(w, len(L)); [print('  ', *x[:4], f'| page {x[4]} cm, new {x[5]} cm') for x in L]; print('   by basin', dict(collections.Counter(x[1] for x in L)))
     print(f'places: page {n["page"]}, new {n["new"]} (at least {.9 * n["page"]:.1f} needed); chance of so many lost by luck {p:.3f} (fails under 0.05). Mark (4) {"MET" if ok else "NOT met"}')
+    print('beside the mark, by what the record says [places, page, new]:', *[f'{s} {g} {v}' for (s, g), v in sorted(by.items())], '| water, both storms', [sum(v[i] for (_, g), v in by.items() if g == 'water') for i in range(3)], '| all else', [sum(v[i] for (_, g), v in by.items() if g != 'water') for i in range(3)], sep='\n   ')
     (R / 'same_number.json').write_text(json.dumps(dict(folders=[august, september, rain], places=n, won=won, lost=lost, chance=round(p, 4), met=ok), indent=0)); return ok
 
 
