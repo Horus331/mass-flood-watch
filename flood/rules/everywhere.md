@@ -98,3 +98,20 @@ The two storms first chosen say little about reading BETWEEN two maps: August 20
 ## Joined basins and the rectangles (17:05Z)
 Version C computes six groups of basins as one. The rectangles are now cut from the same groups (the "join" of the run's own list): 58 basins, 370 rectangles, the same 5,219 km2; cut one by one, a river on the border of two basins would leave the land there again.
 The mended reading was tried on the files with 3 m/s: applied to a fine run itself it gives the page's own depth at 99.97 % of the road points (within 4 cm). It decides nothing there.
+
+## The trial with 5 m/s, both areas: READ 1 Jan 2027 17:55Z (run 53158894337; the hourly check has the same numbers)
+| | town run, 20 m | 3 m squares |
+|---|---|---|
+| Worcester, Aug 2021: of 35 places with water, among the first 212 roads | 22 | 24 |
+| Leominster, Sep 2023: of 7 places with water, among the first 45 roads | 5 | 7 |
+| closed roads, Worcester / Leominster | 212 / 45 | 233 / 71 |
+| of them without a report | 185 / 34 | 205 / 50 |
+| ordinary rain, Worcester, closed | 85 | 95 |
+| 10-year storm, closed, Worcester / Leominster | 357 / 18 | 453 / 27 |
+Mark FINDS MORE: 5 won, 1 lost, 10.9 %: CAN'T TELL. Mark GOOD FOR THE MAP: fails on ordinary rain (95 against 85), which is the version's fault downtown; it is asked again on version C's water. Repeat places: none lost; May Street and Pleasant/Adams Streets get wetter (14 to 24 and 8 to 18 cm in the 10-year storm), South Street and Route 12 stay dry. Whether 3 m is enough waits for the 2 m run.
+
+## Ladders by other measures, written 1 Jan 2027 17:56Z, before the September 2021, August 2021 (Leominster) and 500-year runs exist
+Found by the hourly check on August 2021 in Worcester: in the square that storm and the 10-year storm have the same most rain in three hours (64 mm) and not at all the same rain in a day (76 and 124 mm), so the ladder by three hours gives far too much water there (half of what it calls wet is dry). Two more ways are tried beside it and named now:
+- ladder by 24 hours: the same, with the most rain in 24 hours on end (or the whole storm where it is shorter);
+- ladder by the town run (STAGE): the weight between two maps is where the live town run's mean depth over 300 m x 300 m lies between those of the two maps (0 to 1); where the two differ by less than 0.5 cm the rain of 24 hours decides.
+Marks unchanged: at the road points 80 % found and 20 % false at 15 and at 30 cm, 60 % of what the town run misses, no more false closings than the one stored map. August 2021 and ordinary rain in Worcester, and September 2023 from the 10-year storm in Leominster, have been seen with these ways: they count for nothing. Judged ONLY on September 2021 in Worcester and August 2021 in Leominster, and on September 2023 in Leominster once the 500-year map is there (seen before without it; said beside it). If several ways pass, the one with the fewest false closings; if none passes, the live forecast stays on the town run and that is told.
