@@ -15,3 +15,5 @@ Written Jan 1, 2027, before any daily count of calls was read by this work. Seen
 **Limits known before.** One city, calls and not measured water, and the time is the time of the call. A pass says the feeds help to tell the storm, in Worcester. It says nothing about which street.
 
 **Added before the first run, after seeing only the download log.** The airport's minute rain has gaps (most in late 2025). On a day where the minutes add up to under half of the hourly rain, the 15 minute value counts as missing and is filled from the hourly peak with the usual ratio.
+
+**Correction, Jan 1, 2027.** The pass does not hold when storms are cut whole instead of at midnight: 24 h rain 72, 3 h 70, formula 68 (RAIN3_RULES.md, rain3/).
