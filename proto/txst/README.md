@@ -1,0 +1,1 @@
+Small summaries of public data by Texas State University: Momin, Cho, Cho, Das (2026), Zenodo, doi 10.5281/zenodo.25303848, v1.0, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Tables copied as they are, depth maps averaged to 30 m or cut to small windows by us. Branch only; nothing here feeds the model.
