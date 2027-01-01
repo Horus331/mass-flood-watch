@@ -20,7 +20,7 @@ def main():
     for r in csv.DictReader(open(os.path.join(ROOT, 'docs', 'proto', 'design', 'roads_10yr.csv'))):
         dz[int(r['segment'])] = float(SV.rank_key(np.array([float(r['p_close'])]), np.array([float(r['peak_depth_m'])]))[0])
     OC = json.load(open(os.path.join(OUT, 'open_clean_rebuild.json')))['storms']
-    T, per = {}, {}
+    T, per, PS = {}, {}, {}
     for storm, D in sorted(LA.runs('bw0_v1').items()):
         g = json.load(open(os.path.join(D, 'segpd.json'))); sc = json.load(open(os.path.join(D, 'score_v2.json')))
         seg = np.asarray(g['segment'], int); key = SV.rank_key(g['p'], np.asarray(g['depth'], float))
@@ -39,9 +39,14 @@ def main():
             t = T.setdefault(f'{k} / {who}', dict(places=0, storm=0.0, design=0.0, length_x_cars=0.0, storm_only=0.0, design_only=0.0))
             t['places'] += 1; t['storm_only'] += max(0.0, h['storm'] - h['design']); t['design_only'] += max(0.0, h['design'] - h['storm'])
             for m in h: t[m] += h[m]
+            z = PS.setdefault(f'{k} / {who}', {}).setdefault(storm, [0, 0.0]); z[0] += 1; z[1] += h['design'] - h['storm']
             if k == 'open_clean':
                 q = per.setdefault(storm, dict(places=0, storm=0.0, design=0.0)); q['places'] += 1; q['storm'] += h['storm']; q['design'] += h['design']
-    R = {k: {a: (round(b, 1) if isinstance(b, float) else b) for a, b in v.items()} for k, v in T.items()}
+    rng = np.random.default_rng(0)
+    for k, d in PS.items():                                   # 95 % range of (map - storm) per 100 places, redrawing whole storms
+        S_ = list(d); a = np.array([d[s][1] for s in S_]); n = np.array([d[s][0] for s in S_]); i = rng.integers(0, len(S_), (5000, len(S_)))
+        lo, hi = np.percentile(100 * a[i].sum(1) / np.maximum(n[i].sum(1), 1), [2.5, 97.5]); T[k]['map_minus_storm_per100'] = [round(100 * a.sum() / n.sum(), 1), round(float(lo), 1), round(float(hi), 1)]
+    R = {k: {a: (round(b, 1) if isinstance(b, float) else b) for a, b in v.items()} for k, v in T.items()}  # noqa
     P2 = {s: {a: (round(b, 1) if isinstance(b, float) else b) for a, b in v.items()} for s, v in per.items()}
     json.dump(dict(rule=__doc__.split('\n')[0], design_listed_segments=len(dz), result=R, open_clean_by_storm=P2), open(os.path.join(OUT, 'design_vs_storm1.json'), 'w'), indent=1)
     print(json.dumps(R, indent=1)); print({s: v for s, v in P2.items() if v['storm'] != v['design']})

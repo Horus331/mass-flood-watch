@@ -130,3 +130,7 @@ The old model's fixed 10-year design map (DESIGN1, roads_10yr.csv; unlisted road
 | rebuild open_clean | city app | 38 | 4.2 | 7.0 | 1.0 | 3.2 | 6.0 |
 - The storm's own rain does not help the old model: its fixed map finds more places than its storm runs on every key. In the rebuild the
   storm run beats its fixed map on Sep 2023 (13 won, 3 lost). Descriptive; nothing changes on the live site; 26.8 % untouched.
+- Won / lost and a range (1 Jan 17:05Z, same script; 95 % range redrawing whole storms): fixed map minus storm run, per 100 places:
+  old key official +5.0 (-4.5 to +15.4; map only 5, storm only 3); clean key official +17.3 (-2.5 to +41.3; 3 against 0.4); old key crowd
+  +2.9 (-1.9 to +7.6; 15.6 against 10.0); city app +7.4 (-9.1 to +19.6; 6.0 against 3.2). Every range includes 0: can't tell. The map is
+  never behind, but nothing in the ranking changes on this.
