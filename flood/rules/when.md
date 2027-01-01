@@ -313,7 +313,7 @@ The river without them meets all three marks, but say it with its limits: only 3
 ### Version C, mark (5), ordinary rain: READ 1 Jan 2027 17:02Z (run 53121882551, the Assabet of 53150042710, second step 53161977307)
 62 roads under 30 cm with 62 allowed: PASSED, with nothing to spare. The page's version has 125, next.yaml 56. Worcester 44, Framingham 12, six elsewhere; the six more than next are two nameless roads and Larch in Worcester, one in Framingham, one in Harvard and Champeaux Road in Sturbridge. (The corner at the north-east, basin 010700061206, runs on its own and is added when the page is packed.)
 
-### Version C, marks (1) to (3), 28 December: READ 1 Jan 2027 18:45Z (runs 53121882551, 53150042710, 53169263252; the second step is in)
+### Version C, marks (1) to (3), 28 December: READ 1 Jan 2027 18:20Z (runs 53121882551, 53150042710, 53169263252; the second step is in)
 | mark | asked | next.yaml | C | |
 |---|---|---|---|---|
 | (1) rise at 14 gauges, mean error / middle | 0.50 m / 0.75 to 1.33 | 0.33 / 1.23 | 0.26 / 1.12 | PASSED |
