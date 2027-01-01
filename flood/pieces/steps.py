@@ -128,10 +128,10 @@ def store(tray, folder='storms', slow_h=0, town=0, under_mmh=None, after=False):
     slow_h: hours that soil water takes on its way through the ground before it comes out (a store that empties with this time constant).
     town: where this per cent or more within 250 m is paved, soil water runs off on top at once, as it does from short lawns between streets; below it, a share in proportion.
     under_mmh: the ground can carry no more than this per hour; what the soil sheds above it runs off on top at once.
-    after: go on for the 24 hours after the storm (prep/storm_after.py), for checks against river gauges."""
+    after: go on for the 24 hours after the storm (prep/storm_after.py), for checks against river gauges; to80: to hour 80 (prep/storm_to80.py)."""
     from pyproj import Transformer
     _, _, _, x, y = _squares(tray['grid']); D = tray['grid']['dx']; x0, y0 = tray['box'][:2]; z = np.load(ROOT / f'flood/data/{folder}/{tray["storm"]}.npz'); lo, la = Transformer.from_crs(T.CRS, 4326, always_xy=True).transform(x0 + (x + .5) * D, y0 + (y + .5) * D); i = np.abs(z['lat'][:, None] - la).argmin(0); j = np.abs(z['lon'][:, None] - lo).argmin(0)
-    more = [np.load(f)] if after and (f := ROOT / f'flood/data/after/{tray["storm"]}.npz').exists() else []; all_ = lambda n: np.concatenate([z[n], *(m[n] for m in more)])
+    more = [np.load(f)] if after and (f := ROOT / f'flood/data/{"to80" if after == "to80" else "after"}/{tray["storm"]}.npz').exists() else []; all_ = lambda n: np.concatenate([z[n], *(m[n] for m in more)])
     soil = all_('soil')[:, tray['soil_group'], i, j] / 100.; k = np.exp(-1 / slow_h) if slow_h else 0; q = np.clip(tray['paved_near'] / town, 0, 1) if town else 0; under = (1 - q) * (np.minimum(soil, under_mmh) if under_mmh else soil); soil = soil - under + lfilter([1 - k], [1, -k], under, axis=0) if slow_h else soil
     return dict(rain_mm=float(z['rain'].sum(0)[i, j].mean() / 100), paved_mm=all_('paved')[:, i, j] / 100., soil_mm=soil)
 
