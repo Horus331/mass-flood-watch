@@ -17,12 +17,13 @@ jobs:
           mkdir -p flood/results/peek; sed -n '/^# now/,$p' flood/site/peek.txt | grep -v '^#' | tr -s ' ' > now.txt
           while IFS='|' read -r S RUNS L B W <&3; do S=$(echo $S); L=$(echo $L); B=$(echo $B)
           for r in $RUNS; do [ -d got_$r ] || gh run download $r -R "$GITHUB_REPOSITORY" -p "$L *" -D got_$r; done
-          if [ "$B" = gauges ]; then python3 -m flood.checks.gauge_rise take . "$S" $W "flood/results/peek/gauges_$S${L#site}.npz"; continue; fi      # the level at every river gauge; the window is then the gauge file, such as ev20261228
+          rm -rf only; mkdir only; for r in $RUNS; do cp -rl got_$r only/; done      # this line's runs and no others
+          if [ "$B" = gauges ]; then python3 -m flood.checks.gauge_rise take only "$S" $W "flood/results/peek/gauges_$S${L#site}.npz"; continue; fi      # the level at every river gauge; the window is then the gauge file, such as ev20261228
           if [ "$B" = rivers ]; then python3 -c "
           import glob, numpy as np, os, sys; Q = {}
-          for f in sorted(glob.glob('got_*/*/chain_*.npz') + glob.glob('got_*/*/*/chain_*.npz')): z = np.load(f); Q.update({k: z[k] for k in z.files})
+          for f in sorted(glob.glob('only/*/*/chain_*.npz') + glob.glob('only/*/*/*/chain_*.npz')): z = np.load(f); Q.update({k: z[k] for k in z.files})
           os.makedirs('flood/results/peek', exist_ok=True); np.savez_compressed(f'flood/results/peek/rivers_{sys.argv[1]}{sys.argv[2]}.npz', **Q); print(len(Q))" "$S" "${L#site}"; continue; fi      # every basin's flow at its way out
-          python3 - "$(find got_* -name "hours_${B}_$S.npz" | tail -1)" $W "flood/results/peek/${B}_${S}_$(echo $W | cut -d" " -f1).npz" <<'P'
+          python3 - "$(find only -name "hours_${B}_$S.npz" | tail -1)" $W "flood/results/peek/${B}_${S}_$(echo $W | cut -d" " -f1).npz" <<'P'
           import numpy as np, sys; from pathlib import Path
           z = np.load(sys.argv[1]); a, b, c, d = map(float, sys.argv[2:6]); x, y = z['box'][:2]; r = slice(max(int(b - y) // 20, 0), int(d - y) // 20); q = slice(max(int(a - x) // 20, 0), int(c - x) // 20)
           Path(sys.argv[6]).parent.mkdir(parents=True, exist_ok=True); np.savez_compressed(sys.argv[6], depth=z['depth'][:, r, q], east=z['east'][:, r, q], north=z['north'][:, r, q], low=z['low'][r, q], box=[x + q.start * 20, y + r.start * 20])
