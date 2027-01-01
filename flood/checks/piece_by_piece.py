@@ -17,7 +17,8 @@ def deepest(road, cm):      # deepest water that three points in a row have, per
 
 def main():
     X = F.truth('tuning')['storms']['aug2021']; N = places.road_names(); foot = base.paths(); told = {r for x in X['sites'] for r in x['roads']}; V = {}
-    for v, f, job in (('page', 'tuning_stored', True), ('open beds', 'aug_beds', False), ('+ tunnels', 'aug_tunnels', False), ('+ hollow drains', 'aug_hollows', False), ('+ larger pipe (next)', 'tuning_next', True)):
+    for v, f, job in (('page', 'tuning_stored', True), ('open beds', 'aug_beds', False), ('+ tunnels', 'aug_tunnels', False), ('+ hollow drains', 'aug_hollows', False), ('+ larger pipe (next)', 'tuning_next', True), ('covered', 'cov_worcester', False)):
+        if not (R / f).is_dir(): continue
         C, D, dry, O = set(), {}, set(), 0
         for b in B:
             fs = [q for q in sorted((R / f).glob(f'points_{b}*.npz')) if 'aug2021' in np.load(q).files]; z = np.load(fs[0]); road = z['road']; u = np.zeros(len(road), int)
