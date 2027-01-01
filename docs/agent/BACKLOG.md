@@ -394,6 +394,8 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
 
 - **SPEED_CAP_OLD (1 Jan 14Z, autopilot; CLOSED by code read):** the old model's solver (LISFLOOD-FP 8.2 local-inertial 'acceleration', sim/colab/w9_lisflood.py write_par: 'fpfric 0.08', 'acceleration', no routing / Froude / speed keyword) and its fine windows hold no speed or wave-speed cap; nothing to test.
 
+- **STORED_BLIND1 / ORDINARY_GUARD1 (1 Jan 15Z, pointers only; work is the rebuild's):** a stored fine map moved by the 20 m run zeroes the places the 20 m run misses; in Worcester ordinary rain the 3 m run closes about 99 roads against 90 at 20 m. If a stored fine map ever feeds the public forecast, show what it finds among the roads the coarse run misses, not only the overall share.
+
 ## Watch every run
 - **Nowcast method:** flag any `pysteps_error` in docs/site/data nowcast.json (failing since 14 Dec; fix after the storm is scored).
 - **Archive health:** read docs/proto/live/archive_health.json. Flag it in the hand-off when `yesterday_complete` is false, when
