@@ -13,3 +13,5 @@ Written Jan 1, 2027, before any daily count of calls was read by this work. Seen
 **Pass mark, for the formula (7).** All three: at least 3 points above list (0); the lower end of the 95 % range of the gain, drawing whole months again 10,000 times, is above 0; and the gain is above 0 in both halves (2015 to 2020, 2021 to 2026). If it fails any one, it does not pass and nothing goes into the model. The single lists are told beside it, with no claim.
 
 **Limits known before.** One city, calls and not measured water, and the time is the time of the call. A pass says the feeds help to tell the storm, in Worcester. It says nothing about which street.
+
+**Added before the first run, after seeing only the download log.** The airport's minute rain has gaps (most in late 2025). On a day where the minutes add up to under half of the hourly rain, the 15 minute value counts as missing and is filled from the hourly peak with the usual ratio.

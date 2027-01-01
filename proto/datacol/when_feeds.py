@@ -46,7 +46,7 @@ def main():
         if c24[w].max() >= 10:
             if shut(d): out += 1
             else:
-                m15 = M[a * 4:(a + 24) * 4].max(); t = np.mean(temp[d]) if temp[d] else 10; X.append([c24[w].max(), m15 if have[f'{d:%Y-%m}'] else np.nan, H[w].max(), c3[w].max(), gw(d), q(d), pond(d), float(t < 0)]); Y.append(calls[d]); K.append(d)
+                m15 = M[a * 4:(a + 24) * 4].max(); t = np.mean(temp[d]) if temp[d] else 10; X.append([c24[w].max(), m15 if M[a * 4:(a + 24) * 4].sum() > .5 * H[w].sum() else np.nan, H[w].max(), c3[w].max(), gw(d), q(d), pond(d), float(t < 0)]); Y.append(calls[d]); K.append(d)
         d += one
     X, Y = np.array(X), np.array(Y); print('wet days', len(Y) + out, 'kept shut', out, 'left', len(Y), 'with 2 calls or more', (Y >= 2).sum(), 'one', (Y == 1).sum(), 'none', (Y == 0).sum(), 'missing per feed', np.isnan(X).sum(0).tolist())
     k = Y != 1; X, K, y = X[k], [d for d, z in zip(K, k) if z], (Y[k] >= 2).astype(float); med = np.nanmedian(X, 0); G = np.where(np.isnan(X), [0, 0, 0, 0, 0, 0, 0, 0], X); G[:, 1] = np.where(np.isnan(X[:, 1]), X[:, 2] * np.nanmedian(X[:, 1] / np.maximum(X[:, 2], .1)), X[:, 1]); yr = np.array([d.year for d in K]); mo = np.array([d.year * 12 + d.month for d in K])
