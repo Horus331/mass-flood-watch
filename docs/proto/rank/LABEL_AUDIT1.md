@@ -118,3 +118,15 @@ same kind (numbered or not) and length within a third, none in a key; one-sided 
 - Mark (1) does not hold (the checked official places sit in hollows about twice as often as their controls, p 0.003; city-app places only
   weakly, p 0.09), so the item closes with these numbers and MEASURE.md is not changed. On the old key neither reporter shows it, which
   fits its many non-flood rows. The headline measure does not change.
+
+## DESIGN_VS_STORM1 (1 Jan 16:10Z; proto/design_vs_storm1.py, label_audit1/design_vs_storm1.json; descriptive, no mark)
+The old model's fixed 10-year design map (DESIGN1, roads_10yr.csv; unlisted roads dry) against its own storm runs, top 3 % per storm:
+
+| key | reporter | places | storm run | fixed 10-year map | length x cars | storm only | map only |
+|---|---|---|---|---|---|---|---|
+| old | official | 40 | 11.0 | 13.0 | 16.0 | 3.0 | 5.0 |
+| old | crowd | 195 | 13.4 | 19.0 | 24.0 | 10.0 | 15.6 |
+| rebuild open_clean | official | 15 | 3.4 | 6.0 | 10.0 | 0.4 | 3.0 |
+| rebuild open_clean | city app | 38 | 4.2 | 7.0 | 1.0 | 3.2 | 6.0 |
+- The storm's own rain does not help the old model: its fixed map finds more places than its storm runs on every key. In the rebuild the
+  storm run beats its fixed map on Sep 2023 (13 won, 3 lost). Descriptive; nothing changes on the live site; 26.8 % untouched.

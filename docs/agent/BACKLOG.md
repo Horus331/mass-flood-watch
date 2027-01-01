@@ -396,6 +396,8 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
 
 - **STORED_BLIND1 / ORDINARY_GUARD1 (1 Jan 15Z, pointers only; work is the rebuild's):** a stored fine map moved by the 20 m run zeroes the places the 20 m run misses; in Worcester ordinary rain the 3 m run closes about 99 roads against 90 at 20 m. If a stored fine map ever feeds the public forecast, show what it finds among the roads the coarse run misses, not only the overall share.
 
+- **USUAL_WATER1 / STORED_LADDER1 (1 Jan 16Z, pointers; the rebuild owns them):** in the Worcester trial square, roads its 20 m run closes in ordinary rain hold 16 of 35 water places, those closed only in Aug 2021 hold 5 (wrong as warnings, right as low streets); a live fine map read between two or three stored storms.
+
 ## Watch every run
 - **Nowcast method:** flag any `pysteps_error` in docs/site/data nowcast.json (failing since 14 Dec; fix after the storm is scored).
 - **Archive health:** read docs/proto/live/archive_health.json. Flag it in the hand-off when `yesterday_complete` is false, when
