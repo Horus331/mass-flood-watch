@@ -19,13 +19,13 @@ def take(folder, storm, gauges, out, near=100):
             ok = (np.hypot((X + .5) * 20 + x0 - x, (Y + .5) * 20 + y0 - y) <= near) & np.isfinite(low)
             if not ok.any(): continue
             i = np.where(ok, flow, -1).argmax(); r, c = np.unravel_index(i, low.shape)
-            if flow[r, c] > best.get(g, (0,))[0]: best[g] = (float(flow[r, c]), low[r, c] + dep[:, r, c] / 100.)
-    np.savez_compressed(out, **{g: v[1].astype('f4') for g, v in best.items()}, **{f'most_{g}': v[0] for g, v in best.items()}); print(len(best), 'gauges')
+            if flow[r, c] > best.get(g, (0,))[0]: best[g] = (float(flow[r, c]), low[r, c] + dep[:, r, c] / 100., np.hypot(z['east'][:, r, c].astype(float), z['north'][:, r, c].astype(float)))
+    np.savez_compressed(out, **{g: v[1].astype('f4') for g, v in best.items()}, **{f'most_{g}': v[0] for g, v in best.items()}, **{f'flow_{g}': v[2].astype('f4') for g, v in best.items()}); print(len(best), 'gauges')
 
 
 def judge(file, gauges, begin=None):
     m, q = np.load(file), np.load(D / f'usgs_{gauges}.npz'); names = json.loads((D / 'usgs_basins.json').read_text()); k = int((np.datetime64(begin, 'h') - np.datetime64(str(q['t0'])[:13], 'h')) / np.timedelta64(1, 'h')) if begin else 0; out = []
-    for g in [x for x in m.files if x[:5] != 'most_' and 'high_' + x in q.files]:
+    for g in [x for x in m.files if x[:5] not in ('most_', 'flow_') and 'high_' + x in q.files]:
         R = q['high_' + g].astype(float)[max(k - 1, 0):]; M = m[g].astype(float); n = min(len(M), len(R)); M, R = M[:n], R[:n]      # both from the hour before the storm on
         if n < 20 or not np.isfinite(R[:3]).any() or np.isfinite(R).mean() < .8: continue
         out.append((g, float(np.nanmax(R) - R[np.isfinite(R)][0]), float(M.max() - M[0]), g in HELD))
