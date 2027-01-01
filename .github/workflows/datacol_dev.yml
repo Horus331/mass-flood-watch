@@ -24,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: "proto/datacol\ndocs/proto/datacol\ndocs/proto/events\nproto/flood_sources_log.py\ndocs/major.json\ndocs/data.json\ndocs/towns.json\n", sparse-checkout-cone-mode: false}
-      - run: pip install -q requests pyproj shapely pandas pyarrow pypdf openpyxl
+      - run: pip install -q requests pyproj shapely pandas pyarrow pypdf openpyxl zarr s3fs
       - env: {N: "${{ matrix.s.n }}", C: "${{ matrix.s.c }}"}
         run: |
           mkdir -p docs/proto/datacol/_logs; set +e
