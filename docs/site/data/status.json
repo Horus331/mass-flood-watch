@@ -1,58 +1,41 @@
 {
- "made": "2027-01-01T19:25Z",
+ "made": "2027-01-01T19:40Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2027-01-01T19:25Z",
+ "last_condition": "2027-01-01T19:40Z",
  "reasons": [
-  "Flood Warning until further notice (Acton)",
-  "Flood Warning until further notice (Franklin, Holliston, Medfield, Medway, ...)",
-  "Flood Warning until 2027-01-02T00:00Z (Acton, Berlin, Bolton, Hudson, ...)",
-  "Flood Warning until 2027-01-03T00:00Z (Framingham, Natick, Sudbury, Wayland)"
+  "Flood Warning until 2027-01-03T00:00Z (Framingham, Natick, Sudbury, Wayland)",
+  "Flood Warning until 2027-01-02T03:52Z (Acton, Berlin, Bolton, Hudson, ...)",
+  "Flood Warning until 2027-01-04T12:00Z (Acton)",
+  "Flood Warning until further notice (Franklin, Holliston, Medfield, Medway, ...)"
  ],
  "sources": {
   "nws": {
-   "last": "2027-01-01T19:25Z",
+   "last": "2027-01-01T19:40Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
      "event": "Flood Warning",
-     "sent": "2027-01-01T08:22Z",
-     "start": "2027-01-01T08:22Z",
-     "end": null,
+     "sent": "2027-01-01T19:25Z",
+     "start": "2027-01-01T19:25Z",
+     "end": "2027-01-03T00:00Z",
      "towns": [
-      "Acton"
-     ],
-     "open_ended": true,
-     "expires": "2027-01-01T18:00Z",
-     "vtec": "/O.CON.KBOX.FL.W.0049.000000T0000Z-000000T0000Z/"
-    },
-    {
-     "event": "Flood Warning",
-     "sent": "2027-01-01T08:22Z",
-     "start": "2027-01-01T08:22Z",
-     "end": null,
-     "towns": [
-      "Franklin",
-      "Holliston",
-      "Medfield",
-      "Medway",
-      "Millis",
+      "Framingham",
       "Natick",
-      "Sherborn"
+      "Sudbury",
+      "Wayland"
      ],
-     "open_ended": true,
-     "expires": "2027-01-01T18:00Z",
-     "vtec": "/O.CON.KBOX.FL.W.0034.000000T0000Z-000000T0000Z/"
+     "vtec": "/O.CON.KBOX.FL.W.0036.000000T0000Z-270103T0000Z/"
     },
     {
      "event": "Flood Warning",
-     "sent": "2027-01-01T08:22Z",
-     "start": "2027-01-01T08:22Z",
-     "end": "2027-01-02T00:00Z",
+     "sent": "2027-01-01T19:25Z",
+     "start": "2027-01-01T19:25Z",
+     "end": "2027-01-02T03:52Z",
      "towns": [
       "Acton",
       "Berlin",
@@ -64,27 +47,42 @@
       "Sudbury",
       "Wayland"
      ],
-     "vtec": "/O.CON.KBOX.FL.W.0044.000000T0000Z-270102T0000Z/"
+     "vtec": "/O.EXT.KBOX.FL.W.0044.000000T0000Z-270102T0352Z/"
     },
     {
      "event": "Flood Warning",
-     "sent": "2027-01-01T08:22Z",
-     "start": "2027-01-01T08:22Z",
-     "end": "2027-01-03T00:00Z",
+     "sent": "2027-01-01T19:25Z",
+     "start": "2027-01-01T19:25Z",
+     "end": "2027-01-04T12:00Z",
      "towns": [
-      "Framingham",
-      "Natick",
-      "Sudbury",
-      "Wayland"
+      "Acton"
      ],
-     "vtec": "/O.CON.KBOX.FL.W.0036.000000T0000Z-270103T0000Z/"
+     "vtec": "/O.EXT.KBOX.FL.W.0049.000000T0000Z-270104T1200Z/"
+    },
+    {
+     "event": "Flood Warning",
+     "sent": "2027-01-01T19:25Z",
+     "start": "2027-01-01T19:25Z",
+     "end": null,
+     "towns": [
+      "Franklin",
+      "Holliston",
+      "Medfield",
+      "Medway",
+      "Millis",
+      "Natick",
+      "Sherborn"
+     ],
+     "open_ended": true,
+     "expires": "2027-01-02T11:00Z",
+     "vtec": "/O.CON.KBOX.FL.W.0034.000000T0000Z-000000T0000Z/"
     }
    ],
    "ahead": []
   },
   "radar": {
-   "last": "2027-01-01T19:22Z",
-   "next": "2027-01-01T19:24Z",
+   "last": "2027-01-01T19:36Z",
+   "next": "2027-01-01T19:38Z",
    "product": "MRMS RadarOnly QPE 1 h",
    "max_1h_mm": 0.0
   },
