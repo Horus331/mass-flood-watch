@@ -298,3 +298,14 @@ The lead is WRONG: the drains are not why the places stay dry. Of the 33 places,
 4 of the 25 also lie within 100 m of a brook and less than 1.5 m above its bed (Spencer Route 31, Holden Route 31, Westminster Route 140, Natick Route 9 west of Oak Street): there the river's height may be the cause.
 What the 2 m ground can't show: a curb of 15 cm, a lane that floods 5 to 10 cm deep because a grate is blocked (MassDOT itself writes "capacity" for 11 of the places), and a pin that is a few hundred metres off. The fine squares over a whole area (rules/everywhere.md) are the first test of this: water that runs past and piles up needs no hollow.
 
+## The Assabet at Maynard over eight storms read, 1 Jan 2027 14:11Z (checks/maynard_dams.py, run 53104190529)
+| | mark | without the nine state dams | with them |
+|---|---|---|---|
+| highest flow, middle of eight | 0.75 to 1.33 | 0.97 | 0.80 |
+| inside the mark, of eight | beside | 3 | 3 |
+| three big storms: mm by hour 44 over Medway's | 0.34 to 0.60 | 0.49 | 0.37 |
+| three big storms: top after Medway's | 7 to 19 h | 12 h | 4 h: NOT met |
+| rise over measured rise, middle | beside | 0.81 | 0.68 |
+| nearer the measured top | beside | 6 of 8 | 2 of 8 |
+The dams FAIL: they bring the top 8 hours too early after Medway's and are farther from the measured top in 6 of 8 storms. By the rule version C goes on without them: next_c.yaml now has the lake dam only, and the one river system that holds them (010700050204 with all above) runs again for the four storms; nothing else of C has such a dam.
+The river without them meets all three marks, but say it with its limits: only 3 of 8 tops lie inside, two summer storms come out 1.6 and 1.9 times too high and three winter or dry ones 0.6 to 0.7, and the top comes 11 to 17 hours too early in every storm but two. The middle is right, single storms are not.
