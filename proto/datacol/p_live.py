@@ -28,8 +28,6 @@ def nws():
         if not r.ok: continue
         p = r.json()['properties']; g = {k: (p.get(k) or {}).get('value') for k in ('precipitationLastHour', 'precipitationLast3Hours', 'precipitationLast6Hours', 'temperature')}; now += 1; rain.append((x[0], x[1], x[2], t, p['timestamp'], g))
     print('answer', now, 'with a rain value', sum(any(v is not None for k, v in r[5].items() if k != 'temperature') for r in rain))
-    for r in rain: print(r)
-    json.dump([(*x, t) for x, t in D], open(f'{O}/nws_stations.json', 'w'))
 def usgs():
     for c, n in (('00045', 'rain'), ('72019', 'well depth'), ('72020', 'well level'), ('00065', 'river height'), ('00060', 'flow'), ('00054', 'reservoir storage'), ('62614', 'lake level'), ('62615', 'lake level 88'), ('72374', 'soil'), ('74207', 'soil moisture')):
         r = requests.get('https://api.waterdata.usgs.gov/ogcapi/v0/collections/latest-continuous/items', params=dict(f='json', bbox=','.join(map(str, BOX)), parameter_code=c, limit=500), headers=UA, timeout=60)
@@ -89,6 +87,21 @@ def layers():
                 if re.search(rf'(?i)\b{t}', x) and re.search(r'(?i)\bMA\b|massachusetts|worcester|framingham|' + t, x): W[i['id']] = (time.strftime('%Y-%m-%d', time.gmtime(i['modified'] / 1000)), t, i['title'], i['owner'], i['url'], i.get('extent'))
     print(len(W)); [print(*v, sep=' | ') for v in sorted(W.values(), key=lambda a: a[:2], reverse=True)]
 def madis():
-    u = 'https://madis-data.ncep.noaa.gov/madisPublic/cgi-bin/madisXmlPublicDir?rdr=&time=0&minbck=-119&minfwd=0&recwin=3&dfltrsel=1&state=MA&latll=41.95&lonll=-72.40&latur=42.80&lonur=-71.20&stanam=&stasel=0&pvdrsel=0&varsel=1&qctype=0&qcsel=1&xml=5&csvmiss=0&nvars=PCP1H&nvars=PCPRATE&nvars=PCP24H&nvars=SOILM&nvars=LAT&nvars=LON'; r = get(u, timeout=120); L = [[c.strip() for c in l.split(',')] for l in r.text.splitlines() if re.match(r'\s*(<[^>]+>)*\s*\w+\s*,\d\d/', l)]; print(r.text[600:900]); print(len(L), L[:4]); S = collections.defaultdict(list); [S[l[0]].append(l) for l in L]; print('stations', len(S), collections.Counter(v[0][3] for v in S.values())); print(sorted(S))
+    u = 'https://madis-data.ncep.noaa.gov/madisPublic/cgi-bin/madisXmlPublicDir?rdr=&time=0&minbck=-119&minfwd=0&recwin=3&dfltrsel=1&state=MA&latll=41.95&lonll=-72.40&latur=42.80&lonur=-71.20&stanam=&stasel=0&pvdrsel=0&varsel=1&qctype=0&qcsel=1&xml=5&csvmiss=0&nvars=PCP1H&nvars=PCPRATE&nvars=PCP24H&nvars=SOILM&nvars=LAT&nvars=LON'; r = get(u, timeout=120); L = [[c.strip() for c in l.split(',')] for l in r.text.splitlines() if re.match(r'\s*(<[^>]+>)*\s*\w+\s*,\d\d/', l)]; print(r.text[600:900]); print(len(L), L[:4]); S = collections.defaultdict(list); [S[l[0]].append(l) for l in L]; print('stations', len(S), collections.Counter(v[0][3] for v in S.values()))
     N = {x[0]: x for x in json.load(open(f'{O}/nws_stations.json'))}; k = [s for s in S if s in N]; print('of these in District 3', len(k), 'towns', len({N[s][6] for s in k}), sorted({N[s][6] for s in k})); j = requests.get('https://madis.ncep.noaa.gov/madis_restrictions.shtml', headers=UA, timeout=60).text; print(re.sub(r'\s+', ' ', re.sub('<[^>]+>', ' ', j))[1500:6000])
+def more():
+    for u in ('https://services7.arcgis.com/tx9Uvjgzus1Kx8xQ/arcgis/rest/services/FITCHBURGMA_FLOWMETERS/FeatureServer', 'https://services1.arcgis.com/j8dqo2DJE7mVUBU1/arcgis/rest/services/Worcester_Flood_Watch_2.0_Pins_Public/FeatureServer'):
+        m = requests.get(u + '?f=json', headers=UA, timeout=60).json(); i = requests.get(f"https://www.arcgis.com/sharing/rest/content/items/{m.get('serviceItemId')}?f=json", headers=UA, timeout=60).json(); print('\n##', {k: re.sub('<[^>]+>', ' ', str(i.get(k)))[:900] for k in ('title', 'snippet', 'description', 'licenseInfo', 'modified')})
+        for l in m.get('layers', []) + m.get('tables', []):
+            d = requests.get(f"{u}/{l['id']}?f=json", headers=UA, timeout=60).json(); print(l['name'], d.get('geometryType'), d.get('editingInfo'), [(f['name'], f['type'][13:]) for f in d['fields']]); print(requests.get(f"{u}/{l['id']}/query", params=dict(f='json', where='1=1', returnCountOnly='true'), headers=UA, timeout=60).json())
+            if 'FLOWMETERS' in u: print(requests.get(f"{u}/{l['id']}/query", params=dict(f='json', where='1=1', outFields='*', resultRecordCount=3, returnGeometry='false'), headers=UA, timeout=60).text[-1500:])
+def rainy():
+    """how many public stations in District 3 report rain, and how often: towns and counts only, no station names"""
+    u = 'https://madis-data.ncep.noaa.gov/madisPublic/cgi-bin/madisXmlPublicDir?rdr=&time=0&minbck=-119&minfwd=0&recwin=3&dfltrsel=1&state=MA&latll=41.95&lonll=-72.40&latur=42.80&lonur=-71.20&stanam=&stasel=0&pvdrsel=0&varsel=1&qctype=0&qcsel=1&xml=5&csvmiss=0&nvars=PCP1H&nvars=PCPRATE&nvars=PCP24H&nvars=LAT&nvars=LON'; S = {}; c = collections.Counter()
+    for l in get(u, timeout=120).text.splitlines():
+        v = [x.strip() for x in l.split(',')]
+        if len(v) < 15 or not re.match(r'\d\d/\d\d/\d{4}', v[1]): continue
+        t = town_at(T, float(v[13]), float(v[11])); c[v[0]] += 1
+        if t: S[v[0]] = (v[3], t, float(v[5]) > -1, float(v[7]) > -1, float(v[9]) > -1)
+    g = lambda q: (len(q), 'towns', len({x[1] for x in q}), collections.Counter(x[0] for x in q)); print('stations in District 3', g(list(S.values()))); print('hourly rain', g([x for x in S.values() if x[2]]), 'rate', g([x for x in S.values() if x[3]]), '24 h', g([x for x in S.values() if x[4]])); print('reports per station in 2 hours', collections.Counter(c.values())); print('towns with a rain value', sorted({x[1] for x in S.values() if x[2]}))
 globals()[sys.argv[1]]()
