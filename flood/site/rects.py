@@ -1,6 +1,8 @@
 """The District in rectangles for the fine water (rules/everywhere.md, how pieces meet).
-python -m flood.site.rects [side of a core, m] [overlap beyond a core, m]  -> how many rectangles, their land and what they cost"""
-import sys
+python -m flood.site.rects [side of a core, m] [overlap beyond a core, m]  -> how many rectangles, their land and what they cost
+python -m flood.site.rects join <folder of small files of everywhere.py> <out folder>  -> one file for 9 x 9 km of the page: fine_<west>_<south>.bin with top (pack.code), since and until (hours with 15 cm, 255 never), south row first; and have: where a rectangle was computed"""
+import json, sys
+from pathlib import Path
 import numpy as np
 import shapely
 from pyproj import Transformer
@@ -28,6 +30,23 @@ def cut(basin, land, side=6000, over=180):
 def all_of(side=6000, over=180): land = base.outline(); return {b: r for b in places.names() if (r := cut(b, land, side, over))}
 
 
-if __name__ == '__main__':
+def join(folder, out, side=9000, res=3, over=180):
+    """Each core from its own rectangle; where two basins share a town square on their line, the deeper water."""
+    from flood.site import pack
+    n = side // res; B = {}; land = base.outline(); known = {}; new = lambda: dict(top=np.zeros((n, n), 'u1'), since=np.full((n, n), 255, 'u1'), until=np.full((n, n), 255, 'u1'), have=np.zeros((n, n), 'u1'))
+    for f in sorted(Path(folder).glob('*.npz')):
+        z = np.load(f); a = json.loads(str(z['about'])); assert a['res'] == res and a['x0'] % res == a['y0'] % res == 0; cores = known.setdefault(a['basin'], cut(a['basin'], land, over=over)); h, w = z['top'].shape
+        cx, cy = a['x0'] + w * res / 2, a['y0'] + h * res / 2; core = next(c[5] for c in cores if c[5][0] <= cx < c[5][2] and c[5][1] <= cy < c[5][3]); i0, j0, i1, j1 = (int(round(v)) for v in ((max(core[1], a['y0']) - a['y0']) / res, (max(core[0], a['x0']) - a['x0']) / res, min((core[3] - a['y0']) / res, h), min((core[2] - a['x0']) / res, w)))
+        y, x = int(a['y0']) // res + i0, int(a['x0']) // res + j0; P = {k: z[k][i0:i1, j0:j1] for k in ('top', 'since', 'until')}; ok = ~z['outside'][i0:i1, j0:j1]; H, W = ok.shape
+        for v in range(y // n, (y + H - 1) // n + 1):
+            for u in range(x // n, (x + W - 1) // n + 1):
+                r0, r1, q0, q1 = max(y, v * n), min(y + H, v * n + n), max(x, u * n), min(x + W, u * n + n); S, D = np.s_[r0 - y:r1 - y, q0 - x:q1 - x], np.s_[r0 - v * n:r1 - v * n, q0 - u * n:q1 - u * n]; b = B.setdefault((u, v), new()); take = ok[S] & ((b['have'][D] == 0) | (P['top'][S] > b['top'][D]))
+                for k in P: b[k][D] = np.where(take, P[k][S], b[k][D])
+                b['have'][D] |= ok[S]
+    size = sum(pack.write(Path(out) / f'fine_{u * side}_{v * side}.bin', **b) for (u, v), b in B.items()); print(len(B), 'blocks,', round(size / 1e6, 2), 'MB'); return B
+
+
+if __name__ == '__main__' and sys.argv[1:2] == ['join']: join(*sys.argv[2:4])
+elif __name__ == '__main__':
     side, over = [int(v) for v in sys.argv[1:]] + [6000, 180][len(sys.argv) - 1:]; A = all_of(side, over); R = [r for v in A.values() for r in v]; own, run = sum(r[4] for r in R), np.array([r[6] for r in R])
     print(len(A), 'basins,', len(R), 'rectangles,', round(own), 'km2 of the District,', round(run.sum()), 'km2 computed; the largest', round(run.max(), 1), 'km2, the middle one', round(float(np.median(run)), 1))
