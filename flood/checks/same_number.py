@@ -30,10 +30,11 @@ def depths(folder, storm, U, foot):
     return {r: c for r, c in D.items() if r not in foot}, B
 
 
-def main(august, september, rain):
+def main(august, september, rain, joined='site_c_aug2021'):
+    low = {b for g in json.loads((core.HERE / f'experiments/{joined}.json').read_text()).get('join', []) for b in g[:-1]}      # computed together with the basin below, under its name
     T = F.truth('tuning')['storms']; N = places.road_names(); foot = base.paths(); U = {'page': ordinary('dec28_stored'), 'new': usual(rain)}; won, lost, n = [], [], {'page': 0, 'new': 0}
     for s, f in (('aug2021', august), ('sep2023', september)):
-        (P, Bp), (C, Bc) = depths('tuning_stored', s, U['page'], foot), depths(f, s, U['new'], foot); assert Bp == Bc, f'{s}: not the same basins, {sorted(Bp ^ Bc)}'
+        (P, Bp), (C, Bc) = depths('tuning_stored', s, U['page'], foot), depths(f, s, U['new'], foot); assert Bp - Bc <= low and Bc <= Bp, f'{s}: not the same basins, {sorted(Bp ^ Bc)}'
         first = lambda D, k: sorted(D, key=lambda r: (-D[r], r))[:k]; k = sum(c >= 30 for c in P.values()); own = sum(c >= 30 for c in C.values()); A, B = set(first(P, k)), first(C, k); edge = C[B[-1]]; B = set(B)
         print(f'{s}: page {k} closed roads, the new one closes {own}; its {k} deepest go down to {edge} cm, {len(A & B)} of them are the page\'s')
         for x in T[s]['sites']:
