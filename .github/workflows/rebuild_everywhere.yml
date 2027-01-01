@@ -1,7 +1,7 @@
 name: rebuild-everywhere
 # Fine water over whole rectangles (flood/site/everywhere.py, rules/everywhere.md). Starts only when flood/site/everywhere.txt changes on the rebuild branch.
-# everywhere.txt: line 1 a note with "at once: 5"; then one line per area and storm: basin | storm | squares, e.g. "3 2" | west south width height | number of an earlier run that holds the town run (0 or left out: it is made here) | nothing travels faster, m/s (left out: 3; any other goes to results/everywhere<number>/)
-# First the town run of the basin and all above it, water kept by the hour, then the fine squares; the roads and the deepest water go to flood/results/everywhere/, everything else stays with the run.
+# everywhere.txt: line 1 a note with "at once: 5"; then one line per area and storm: basin | storm | squares, e.g. "3 2" | west south width height | number of an earlier run that holds the town run (0 or left out: it is made here) | nothing travels faster, m/s (left out: 3)
+# First the town run of the basin and all above it, water kept by the hour, then the fine squares; the roads and the deepest water go to flood/results/everywhere_ways/ (everywhere5/: before the narrow ways out were kept open), everything else stays with the run.
 on:
   push:
     branches: [claude/mfw-rebuild-m4iag0]
@@ -37,7 +37,7 @@ jobs:
           if [ "$old" != 0 ]; then gh run download $old -R "$GITHUB_REPOSITORY" -p "area $b $s *" -D got; find got -name "hours_${b}_$s.npz" -exec mv -t out {} +; ls -la out; test -f "out/hours_${b}_$s.npz"; exit 0; fi
           python -c "import json, sys; json.dump(dict(experiment='experiments/stored.yaml', jobs=[[[sys.argv[1]], [sys.argv[2]]]]), open('/tmp/one.json', 'w')); from flood.jobs import hours_run; hours_run.main('/tmp/one.json', 0, 'run')" "$b" "$s"; mv "run/send/hours_${b}_$s.npz" out/; du -sh out
       - run: |
-          read b s r x y w h old fast <<< "$WHAT"; git config user.name mfw-bot; git config user.email mfw-bot@users.noreply.github.com; d=flood/results/everywhere; [ "$fast" = 3 ] || d=$d$fast; mkdir -p $d
+          read b s r x y w h old fast <<< "$WHAT"; git config user.name mfw-bot; git config user.email mfw-bot@users.noreply.github.com; d=flood/results/everywhere_ways; mkdir -p $d
           for q in ${r//,/ }; do f="${b}_${s}_${q}m.npz"; python -m flood.site.everywhere $b $s out "out/$f" $q $x $y $w $h 0 0 stored $fast; python -m flood.site.everywhere small "out/$f" "$d/$f"
             git add $d; git commit -qm "Fine water over a whole area: one piece"; for k in 1 2 3 4 5 6 7 8; do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 15 + 3)); done; done
       - uses: actions/upload-artifact@v4

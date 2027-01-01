@@ -18,3 +18,7 @@ def test_later_water_moves_with_the_town_run():
 def test_runs_on_until_the_river_has_topped():
     """Where most water tops after the rain, the fine hours go on to it; a place that tops early keeps its hours; dry ground too."""
     d = np.zeros((21, 10, 10), 'u2'); d[1:, :, :5] = 40; d[1:, :, 5:] = (np.minimum(np.arange(1, 21), 15) * 10)[:, None, None]; z = dict(depth=d, box=[0, 0, 200, 200]); assert F.until(z, (0, 0, 200, 200), (1, 6)) == (1, 15) and F.until(z, (0, 0, 100, 200), (1, 6)) == (1, 6) and F.until(dict(z, depth=d * 0), (0, 0, 200, 200), (1, 6)) == (1, 6)
+
+
+def test_goes_on_while_the_fine_river_rises():
+    a = np.full((10, 10), .5); b = a.copy(); b[0, :3] += .02; assert F.rising(a, b) and not F.rising(a, a) and not F.rising(a, a - .1); b = a.copy(); b[0, 0] += .02; assert not F.rising(a, b)

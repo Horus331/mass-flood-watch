@@ -26,10 +26,15 @@ def lowest(Z, cell, want, area, res):
     i = np.flatnonzero(np.isin(cell, want) & np.isfinite(Z.ravel())); i = i[np.lexsort((Z.ravel()[i], cell[i]))]; c = cell[i]; first = np.searchsorted(c, c); k = np.arange(len(c)) - first < max(1, round(area / res ** 2)); i, c = i[k], c[k]; return i, c, np.bincount(c, minlength=int(cell.max()) + 1)
 
 
-def run(tray, z, res, x0, y0, wide, high, hours=None, over=None, say=print, fast=3.):
+def run(tray, z, res, x0, y0, wide, high, hours=None, over=None, say=print, fast=3., on=None, ways=True):
+    """on(depth an hour ago, depth now): True while it has to go on beyond the last of `hours`. ways: ways out that are narrower than a square stay open (passages.py)"""
     t0 = time.time(); g = tray['grid']; bx, by = tray['box'][:2]; ny, nx = g['s'].shape[:2]; a, c = int(y0 - by) // D, int(x0 - bx) // D; b, d = min(a + high // D, ny), min(c + wide // D, nx); p, q = -a, -c; a, c = max(a, 0), max(c, 0); a += p % 3 if p > 0 else 0; c += q % 3 if q > 0 else 0; S = np.s_[a:b, c:d]; F = np.s_[a * 10:b * 10, c * 10:d * 10]; X0, Y0 = bx + c * D, by + a * D
     G, street = squares(tray['ground_m'][F].astype('f4'), res), squares(tray['street_m'][F].astype('f4'), res); h_, w_ = G.shape; r = ((np.arange(h_) + .5) * res // D).astype(int); q = ((np.arange(w_) + .5) * res // D).astype(int); up = lambda A: A[..., r[:, None], q[None]]; cell = (r[:, None] * (d - c) + q[None]).ravel(); land = np.isfinite(G)
-    bed = binary_dilation(np.nan_to_num(street - G) > .4); wall = (houses(X0, Y0, w_ * res, h_ * res, res) > .5) & ~bed & land; low = z['low'][S]; dep = z['depth'][:, a:b, c:d].astype('f4') / 100; E, N = z['east'].astype('f4'), z['north'].astype('f4'); H = len(dep)
+    bed = binary_dilation(np.nan_to_num(street - G) > .4); wall = (houses(X0, Y0, w_ * res, h_ * res, res) > .5) & ~bed & land; 
+    if ways and res > 2:
+        from flood.site import passages
+        g2, s2 = tray['ground_m'][F].astype('f4'), tray['street_m'][F].astype('f4'); w2 = (houses(X0, Y0, g2.shape[1] * 2, g2.shape[0] * 2, 2) > .5) & ~binary_dilation(np.nan_to_num(s2 - g2) > .4); K, cut = passages.keep(np.where(w2, np.nan, g2), np.where(wall | ~land, np.nan, G), res); cut &= land; G = np.where(cut, K, G).astype('f4'); wall &= ~cut; say('ways out kept open:', int(cut.sum()), 'squares', round(time.time() - t0), 's', flush=True)
+    low = z['low'][S]; dep = z['depth'][:, a:b, c:d].astype('f4') / 100; E, N = z['east'].astype('f4'), z['north'].astype('f4'); H = len(dep)
     come = np.zeros((H, b - a, d - c), 'f4')      # what crosses the rim, m3/s into the rectangle
     if c > 0: come[:, :, 0] += E[:, a:b, c - 1]
     if d < nx: come[:, :, -1] -= E[:, a:b, d - 1]
@@ -53,12 +58,14 @@ def run(tray, z, res, x0, y0, wide, high, hours=None, over=None, say=print, fast
     gets = (more.max(0) > 0).ravel(); gets[dst[into]] = True; i, cc, n = lowest(Z, cell, np.flatnonzero(gets), 60, res); put = np.zeros(G.size, 'f4'); put[i] = 3.6e6 / res ** 2 / n[cc]; put = put.reshape(G.shape); none = np.ones(M, bool); none[np.unique(cc)] = False      # it enters in the lowest 60 m2 of a town square
     say('into squares all under roofs, lost:', round(float((more.reshape(H, -1)[:, none]).sum() / max(more.sum(), 1e-9)), 4), flush=True); back = np.zeros((b - a, d - c), 'f4')
     _, (iy, ix) = distance_transform_edt(~ok, return_indices=True); lost = ~ok & land; rough = up(g['rough'][S]).astype('f4'); deep = lambda h: np.where(ok & (up(dep[h]) > .02), np.maximum(up(dep[h] + np.nan_to_num(low)) - np.nan_to_num(G, nan=9e9), 0), 0).astype('f4'); h0, h1 = hours or (1, H - 1); V = deep(h0 - 1); top = V.copy(); last = []; steps = 0; q_ = more; say('ready after', round(time.time() - t0), 's;', round(ok.sum() / 1e6, 1), 'million squares of', res, 'm,', len(ways), 'drains, hours', h0, 'to', h1, flush=True); t1 = time.time()
-    for h in range(h0, h1 + 1):
+    h = h0 - 1
+    while h < h1 or (on is not None and h < H - 1 and on(before, V)):
+        h += 1; before = V
         rain = up(w[h - 1]); fall = np.where(ok, rain, 0).astype('f4'); np.add.at(fall, (iy[lost], ix[lost]), np.maximum(rain[lost], 0))
         for k in range(60 // STEP):
             f = (k + .5) * STEP / 60 - .5; o = min(max(h + (1 if f > 0 else -1), 0), H - 1); Q = q_[h] * (1 - abs(f)) + q_[o] * abs(f); sink, part = drains(V); O = water.run_fine(Z, res, [fall + up(Q + back) * put], STEP / 60, rough=rough, sink=sink, start=V, fast=fast, cfl=.7, own=True, hold=deep(h if f > 0 else h - 1)); V = O['left'].astype('f4'); top = np.maximum(top, O['depth']); steps += O['steps']; got = np.bincount(cell, (O['taken'] * ~leave).ravel().astype(float), M) * res ** 2 / (STEP * 60); back = (np.bincount(dst[into], (got[src] * part)[into], M)).reshape(b - a, d - c).astype('f4')
         last.append(np.clip(np.round(V * 100), 0, 65535).astype('u2')); say('hour', h, round(float(w[h - 1].mean()), 1), 'mm,', steps, 'steps', round(time.time() - t1), 's', flush=True)
-    return dict(G=G, ok=ok, top=top, last=np.stack(last), X0=X0, Y0=Y0, S=S, hours=(h0, h1), seconds=time.time() - t1, steps=steps, dep=dep, low=low, up=up)
+    return dict(G=G, ok=ok, top=top, last=np.stack(last), X0=X0, Y0=Y0, S=S, hours=(h0, h), seconds=time.time() - t1, steps=steps, dep=dep, low=low, up=up)
 
 
 def on_roads(o, tray, res, over):

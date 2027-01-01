@@ -24,6 +24,11 @@ def until(z, rect, h, near_cm=5, left=.02):
     first = (d >= d.max(0) - near_cm).argmax(0) + 1; n = np.sort(first)[min(int(np.ceil((1 - left) * len(first))) - 1, len(first) - 1)]; return h[0], int(max(h[1], n))
 
 
+def rising(before, now, share=.02, cm=1.):
+    """True while 2 % or more of the fine squares over 15 cm have risen by 1 cm or more within the hour: the fine river tops a little after the town run's."""
+    wet = now >= .15; return bool(((now - before)[wet] >= cm / 100).sum() >= share * max(wet.sum(), 1))
+
+
 def after(o, V_end, ok):
     """Deepest water of the whole storm from that of the hours run fine: o from everywhere.run, V_end the depth at the end of its last hour."""
     h1 = o['hours'][1]; dep, low = o['dep'], np.nan_to_num(o['low']); rest = dep[h1:].max(0); now = dep[h1]; rise = o['up'](np.maximum(rest - now, 0)); G = np.nan_to_num(o['G'], nan=9e9); over = np.maximum(o['up'](rest + low) - G, 0)      # level of the town run later, less the fine ground
@@ -62,30 +67,30 @@ def main(list_file, storm, hours, out, part, plan=None):
     if lost: (Path(out) / f'lost_{k}.json').write_text(json.dumps(lost)); raise SystemExit(f'{len(lost)} rectangles lost')
 
 
-def save(f, b, storm, conf, tray, z, over, r, hrs, res=3, fast=5.):
-    o = V.run(tray, z, res, *r[:4], tuple(hrs), over, say=lambda *a, **k: None, fast=fast); ok = o['ok']; o['top'] = after(o, o['last'][-1] / 100., ok); h0, h1 = o['hours']; o['hours'] = (1, len(o['dep']) - 1); R, P, cm, cm20 = V.on_roads(o, tray, res, over); H = len(o['dep'])
+def save(f, b, storm, conf, tray, z, over, r, hrs, res=3, fast=5., raw=False):
+    o = V.run(tray, z, res, *r[:4], tuple(hrs), over, say=lambda *a, **k: None, fast=fast, on=rising); ok = o['ok']; o['top'] = after(o, o['last'][-1] / 100., ok); h0, h1 = o['hours']; o['hours'] = (1, len(o['dep']) - 1); R, P, cm, cm20 = V.on_roads(o, tray, res, over); H = len(o['dep'])
     wet = o['last'] >= 15; some = wet.any(0); since, until = (np.where(some, v + h0, 255).astype('u1') for v in (wet.argmax(0), len(wet) - 1 - wet[::-1].argmax(0))); deep = o['up'](np.nan_to_num(o['low'])) - np.nan_to_num(o['G'], nan=9e9)
     for h in range(h1 + 1, H): t = ok & (np.where(o['last'][-1] > 0, o['last'][-1] / 100. + o['up'](o['dep'][h] - o['dep'][h1]), np.where(o['up'](o['dep'][h]) > .02, o['up'](o['dep'][h]) + deep, 0)) >= .15); since = np.where(t & (since == 255), h, since).astype('u1'); until = np.where(t, h, until).astype('u1')      # later hours by the town run
     lev = np.where(o['dep'][1:].max(0) > .02, (o['dep'][1:] + np.nan_to_num(o['low'])).max(0), -999.); top20 = np.where(np.isfinite(o['G']), np.maximum(o['up'](lev) - np.nan_to_num(o['G'], nan=9e9), 0), 0); tmp = f.with_suffix('.part.npz')
-    np.savez_compressed(tmp, top=pack.code(o['top'] * 100, 3), top20=pack.code(top20 * 100, 3), since=since, until=until, road=R.astype('i4'), xy=P, cm=cm, cm20=cm20, dry=~ok, outside=~np.isfinite(o['G']), about=json.dumps(dict(basin=b, storm=storm, res=res, x0=float(o['X0']), y0=float(o['Y0']), hours=[h0, h1], of=H - 1, seconds=round(o['seconds']), experiment=conf, fast=fast))); tmp.rename(f)
+    np.savez_compressed(tmp, **(dict(cm_top=np.round(o['top'] * 1000).clip(0, 65535).astype('u2')) if raw else {}), top=pack.code(o['top'] * 100, 3), top20=pack.code(top20 * 100, 3), since=since, until=until, road=R.astype('i4'), xy=P, cm=cm, cm20=cm20, dry=~ok, outside=~np.isfinite(o['G']), about=json.dumps(dict(basin=b, storm=storm, res=res, x0=float(o['X0']), y0=float(o['Y0']), hours=[h0, h1], of=H - 1, seconds=round(o['seconds']), experiment=conf, fast=fast))); tmp.rename(f)
 
 
 def compare(a, b):
     """Two files of save(), all hours and heavy hours, by the marks of rules/everywhere.md."""
-    A, B = np.load(a), np.load(b); ok = ~A['dry']; C = pack.CM; x, y = C[A['top']][ok], C[B['top']][ok]; out = {}
+    A, B = np.load(a), np.load(b); ok = ~A['dry']; C = pack.CM; x, y = (z['cm_top'][ok] / 10. if 'cm_top' in z.files else C[z['top']][ok] for z in (A, B)); out = {}      # in tenths of a centimetre where they were kept: the steps of the page are 3 and 6 cm
     for n, p, q in (('squares', x, y), ('road points', A['cm'], B['cm'])):
         for c in (15, 30): t, u = p >= c, q >= c; out[f'{n} {c} cm'] = dict(found=float((t & u).sum() / max(t.sum(), 1)), false=float((u & ~t).sum() / max(u.sum(), 1)), all_hours=int(t.sum()))
     shut = lambda v: set(A['road'][v >= 30].tolist()); p, q = shut(A['cm']), shut(B['cm']); d = (y - x)[(x >= 15) | (y >= 15)]; return out | dict(closed_all_hours=len(p), closed=len(q), same=len(p & q), middle_difference_cm=float(np.median(d)) if len(d) else 0., nine_in_ten_within_cm=float(np.percentile(np.abs(d), 90)) if len(d) else 0.)
 
 
-def trial(list_file, storm, hours, out, basin):
-    """The rectangle of a basin where most water of the town run tops after the heavy hours: run both ways and compared. -> <out>/try_<basin>_<storm>.json"""
+def trial(list_file, storm, hours, out, basin, place=1):
+    """The rectangle of a basin where most water of the town run tops after the heavy hours (place 2: the second in that order): run both ways and compared. -> <out>/try_<basin>_<storm>.json"""
     R = rects.all_of(list_file)[basin]; z = dict(np.load(f'{hours}/hours_{basin}_{storm}.npz').items()); bx, by = z['box'][:2]; top = z['depth'][1:].max(0).astype(float); worst = []
     for r in R:
         h = heavy(rain_of(storm, r)); S = np.s_[max(int(r[1] - by) // 20, 0):int(r[1] + r[3] - by) // 20, max(int(r[0] - bx) // 20, 0):int(r[0] + r[2] - bx) // 20]; worst.append(int(((top[S] >= 30) & (z['depth'][1:h[1] + 1].max(0)[S] < top[S] - 15)).sum()))
-    r = R[int(np.argmax(worst))]; h = until(z, r, heavy(rain_of(storm, r))); conf = Path(json.loads((core.HERE / f'experiments/{list_file}.json').read_text())['experiment']).stem; tray = V.before_water(basin, storm, conf); over = V.culverts(z, basin); Path(out).mkdir(parents=True, exist_ok=True); F = []
-    for n, w in (('heavy', h), ('all', (1, len(z['depth']) - 1))): f = Path(out) / f'{n}.npz'; save(f, basin, storm, conf, tray, z, over, r, w); F.append(f); print(n, w, json.loads(str(np.load(f)['about']))['seconds'], 's', flush=True)
-    J = dict(basin=basin, storm=storm, rectangle=[int(v) for v in r[:4]], km2=r[6], hours=list(h), squares_that_top_later=max(worst), of=worst, seconds=[json.loads(str(np.load(f)['about']))['seconds'] for f in F]) | compare(F[1], F[0]); (Path(out) / f'try_{basin}_{storm}.json').write_text(json.dumps(J, indent=0)); print(json.dumps(J))
+    place = int(place); r = R[int(np.argsort(worst)[-place])]; h = until(z, r, heavy(rain_of(storm, r))); conf = Path(json.loads((core.HERE / f'experiments/{list_file}.json').read_text())['experiment']).stem; tray = V.before_water(basin, storm, conf); over = V.culverts(z, basin); Path(out).mkdir(parents=True, exist_ok=True); F = []
+    for n, w in (('heavy', h), ('all', (1, len(z['depth']) - 1))): f = Path(out) / f'{n}.npz'; save(f, basin, storm, conf, tray, z, over, r, w, raw=True); F.append(f); print(n, w, json.loads(str(np.load(f)['about']))['seconds'], 's', flush=True)
+    J = dict(basin=basin, storm=storm, rectangle=[int(v) for v in r[:4]], km2=r[6], hours=json.loads(str(np.load(F[0])['about']))['hours'], planned=list(h), squares_that_top_later=sorted(worst)[-place], of=worst, seconds=[json.loads(str(np.load(f)['about']))['seconds'] for f in F]) | compare(F[1], F[0]); (Path(out) / f'try_{basin}_{storm}_{place}.json').write_text(json.dumps(J, indent=0)); print(json.dumps(J))
 
 
 if __name__ == '__main__' and sys.argv[1] == 'windows': windows(*sys.argv[2:])
