@@ -170,12 +170,13 @@ def score(run_dir, obs_path, windows=None):
         win_obs = [(t, v) for t, v in st if t0 <= t <= win_end]
         if not win_obs: continue
         o_t, o_v = max(win_obs, key=lambda a: a[1]); pre_level = float(np.median(pre)); o_rise = o_v - pre_level
+        cut = top_cut(sorted(win_obs), win_end)      # GAPS1: a record cut before its top gives no rise
         # BASE_FALL1 (1 Jan 2027, descriptive, beside obs_rise_m): a river still falling from an earlier storm hides part of the new rise
         # against a flat pre-storm level; here the base falls on with the slope of the 24 h before t0 (only when falling), floored at the
         # lowest level seen, and the rise is the highest stage above that base.
         p24 = [(t, v) for t, v in st if t0 - dt.timedelta(hours=24) <= t <= t0]
         rise_fb = None
-        if len(p24) >= 4:
+        if len(p24) >= 4 and not cut:
             xs = np.array([(t - t0).total_seconds() / 3600.0 for t, _ in p24]); ys = np.array([v for _, v in p24]); sl = float(np.polyfit(xs, ys, 1)[0])
             if sl < 0:
                 lo = min(v for _, v in st if t0 - dt.timedelta(hours=24) <= t <= win_end)
@@ -186,7 +187,7 @@ def score(run_dir, obs_path, windows=None):
             wse_m = float(zw[i] + ms.max())
             wse = dict(obs_peak_wse_m=round(g['datum_ft'] * 0.3048 + o_v, 2), model_peak_wse_m=round(wse_m, 2), wse_error_m=round(wse_m - (g['datum_ft'] * 0.3048 + o_v), 2))
         out.append(dict(site=g['site'], name=g['name'], drain_km2=round((g.get('drain_mi2') or 0) * 2.59, 1), obs_rise_m=round(o_rise, 2), **({'obs_rise_fallbase_m': round(rise_fb, 2)} if rise_fb is not None else {}), model_rise_m=round(m_rise, 2),
-                        rise_error_m=round(m_rise - o_rise, 2), obs_peak_utc=zfmt(o_t), model_peak_utc=zfmt(m_tpk),
+                        rise_error_m=None if cut else round(m_rise - o_rise, 2), **({'obs_top_cut': True} if cut else {}), obs_peak_utc=zfmt(o_t), model_peak_utc=zfmt(m_tpk),
                         timing_error_h=round((m_tpk - o_t).total_seconds() / 3600, 1), obs_peak_q_m3s=round(q[1] * 0.0283168, 1) if q else None, **(wse or {}),
                         **timing(t0, hrs_g, ms, st, pre_level, o_rise, win_end)))
     if D is not None:
@@ -195,16 +196,24 @@ def score(run_dir, obs_path, windows=None):
                                 **{f'{k}_{f}': v[f] for k, v in WIN.items() for f in ('depth_cm', 'z', 'wm') if v[f] is not None}, hours=hours)
         except Exception as e: print('windows not saved', e)
     m = lambda key, nd=1: round(float(np.mean(np.abs(v))), nd) if (v := [o[key] for o in out if o.get(key) is not None]) else None
-    errs = [o['rise_error_m'] for o in out]
+    errs = [o['rise_error_m'] for o in out if o.get('rise_error_m') is not None]
     return dict(run=meta.get('run'), gauges=out, mean_abs_rise_error_m=m('rise_error_m', 2),
                 mean_rise_bias_m=round(float(np.mean(errs)), 2) if errs else None,
                 mean_abs_timing_error_h=m('timing_error_robust_h'), mean_abs_peak_timing_error_h=m('timing_error_h'),
                 mean_abs_peak_timing_error_interval_h=m('peak_timing_error_interval_h'), mean_abs_rise50_error_h=m('rise50_error_h'),
-                mean_abs_centroid_error_h=m('centroid_error_h'), gauges_gap_flagged=sum(1 for o in out if o['gap_flag']),
+                mean_abs_centroid_error_h=m('centroid_error_h'), gauges_gap_flagged=sum(1 for o in out if o['gap_flag']), gauges_top_cut=sum(1 for o in out if o.get('obs_top_cut')),
                 timing_note='mean_abs_timing_error_h = mean |timing_error_robust_h| (rising-limb 50 % time; peak interval when no crossing); '
                             'raw peak-time mean in mean_abs_peak_timing_error_h (until 22 Oct 2026 mean_abs_timing_error_h held that)',
                 mean_abs_wse_error_m=m('wse_error_m', 2))
 
+
+
+def top_cut(win_obs, win_end, gap_h=3.0, tol=0.02):
+    """GAPS1 (1 Jan 2027): True when the observed record stops more than gap_h before the window ends while its last value is (within tol
+    of) the window's highest, i.e. the record was cut before its top. The rise, its error and the falling-base rise are then unknown."""
+    if not win_obs: return True
+    t_last, v_last = win_obs[-1]; v_max = max(v for _, v in win_obs)
+    return (win_end - t_last).total_seconds() > gap_h * 3600 and v_last >= v_max - tol * max(abs(v_max), 1e-6)
 
 def selftest():
     ok = True
@@ -219,6 +228,10 @@ def selftest():
     ms = 2.0 * np.exp(-((hours - 8.0) / 3.0) ** 2); ms = ms - ms[0]
     T = timing(t0, hours, ms, st, 0.0, 2.1, t0 + dt.timedelta(hours=24))
     check('gap flagged', T['gap_flag'] and len(T['obs_gaps']) == 2, T['obs_gaps'])
+    # GAPS1: a record cut before its top (still rising at its last value, hours before the window ends) returns no rise; a full one does
+    W1 = [(t0 + dt.timedelta(hours=h), 0.1 * h) for h in range(0, 11)]; W2 = W1 + [(t0 + dt.timedelta(hours=h), 1.0 - 0.05 * (h - 10)) for h in range(11, 24)]
+    check('top cut: record stops at 10 h while rising', top_cut(W1, t0 + dt.timedelta(hours=24)))
+    check('top cut: full record is not cut', not top_cut(W2, t0 + dt.timedelta(hours=24)))
     check('interval 8.5-23 h', T['obs_peak_interval_utc'] == [zfmt(t0 + dt.timedelta(hours=8.5)), zfmt(t0 + dt.timedelta(hours=23))], T['obs_peak_interval_utc'])
     check('model peak (8 h) before the interval -> -0.5 h', abs(T['peak_timing_error_interval_h'] + 0.5) < 1e-6, T['peak_timing_error_interval_h'])
     check('rise50 error ~ -1 h', T['rise50_error_h'] is not None and abs(T['rise50_error_h'] + 1.0) < 0.3, T['rise50_error_h'])

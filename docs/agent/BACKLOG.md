@@ -380,6 +380,9 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
 - **BASE_FALL1 (1 Jan 06Z, autopilot lead):** the old model's gauge check (proto/score.py) compares peak stage rise against the 12 h pre-storm median (a flat base), not storm volume. Added a descriptive obs_rise_fallbase_m beside it (base falls on with the 24 h slope when falling); no re-tuning. Read it on the next scored storm; aug2021 and sep2023 should barely move.
 - **GAUGE_HISTORY1 (1 Jan 06Z):** proto/gauge_history1.py rebuilds a gauge's hourly record from the git history of live/gauges.json; 01096500 East Pepperell: 767 hours, 30 Nov 07Z to 1 Jan 05Z, no gap (docs/proto/obs/gauge_history/01096500.csv). Its 2014-2025 hours belong in the rebuild's USGS fetch (suggested there by the autopilot).
 
+- **GAPS1 (1 Jan 07Z, autopilot lead; done in proto/score.py):** a gauge record cut before its top (stops over 3 h before the window ends while at its highest) now gives no rise, no rise error and no falling-base rise (obs_top_cut, counted in gauges_top_cut; selftest). 28 Dec: North Nashua at Leominster is cut after hour 22, Squannacook and Ashland have holes; leave Leominster out of any 28 Dec sum or maximum. Other nanmax / nansum uses are display (live_feeds) or grids, not gauge checks.
+- **DATA_SCOUT (1 Jan 07Z, autopilot):** USGS New England is adding up to 18 streamgages, one rain gage and 10 groundwater gages in Massachusetts. Next, on Actions: list active USGS sites in the District box (OGC API, discharge, gage height, groundwater level) against our 36 and report the new ones; groundwater logged only, no model change. Rhode Island flood sensors: low priority.
+
 ## Watch every run
 - **Nowcast method:** flag any `pysteps_error` in docs/site/data nowcast.json (failing since 14 Dec; fix after the storm is scored).
 - **Archive health:** read docs/proto/live/archive_health.json. Flag it in the hand-off when `yesterday_complete` is false, when
