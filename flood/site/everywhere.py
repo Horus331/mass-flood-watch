@@ -26,7 +26,7 @@ def lowest(Z, cell, want, area, res):
 
 
 def run(tray, z, res, x0, y0, wide, high, hours=None, over=None, say=print, fast=3.):
-    t0 = time.time(); g = tray['grid']; bx, by = tray['box'][:2]; ny, nx = g['s'].shape[:2]; a, c = int(y0 - by) // D, int(x0 - bx) // D; b, d = min(a + high // D, ny), min(c + wide // D, nx); a, c = max(a, 0), max(c, 0); S = np.s_[a:b, c:d]; F = np.s_[a * 10:b * 10, c * 10:d * 10]; X0, Y0 = bx + c * D, by + a * D
+    t0 = time.time(); g = tray['grid']; bx, by = tray['box'][:2]; ny, nx = g['s'].shape[:2]; a, c = int(y0 - by) // D, int(x0 - bx) // D; b, d = min(a + high // D, ny), min(c + wide // D, nx); p, q = -a, -c; a, c = max(a, 0), max(c, 0); a += p % 3 if p > 0 else 0; c += q % 3 if q > 0 else 0; S = np.s_[a:b, c:d]; F = np.s_[a * 10:b * 10, c * 10:d * 10]; X0, Y0 = bx + c * D, by + a * D
     G, street = squares(tray['ground_m'][F].astype('f4'), res), squares(tray['street_m'][F].astype('f4'), res); h_, w_ = G.shape; r = ((np.arange(h_) + .5) * res // D).astype(int); q = ((np.arange(w_) + .5) * res // D).astype(int); up = lambda A: A[..., r[:, None], q[None]]; cell = (r[:, None] * (d - c) + q[None]).ravel(); land = np.isfinite(G)
     bed = binary_dilation(np.nan_to_num(street - G) > .4); wall = (houses(X0, Y0, w_ * res, h_ * res, res) > .5) & ~bed & land; low = z['low'][S]; dep = z['depth'][:, a:b, c:d].astype('f4') / 100; E, N = z['east'].astype('f4'), z['north'].astype('f4'); H = len(dep)
     come = np.zeros((H, b - a, d - c), 'f4')      # what crosses the rim, m3/s into the rectangle
