@@ -18,3 +18,13 @@ def test_the_town_run_finds_its_own_rung():
     g = np.random.default_rng(2); a20 = np.where(g.random((120, 120)) > .5, 40., 0); b20 = a20 * 2 + 5; M = [(a20 + 3, a20), (b20 + 9, b20)]; z = 0 * a20
     assert np.allclose(S.stage(M, a20, z), 1, atol=1e-3) and np.allclose(S.stage(M, b20, z), 2, atol=1e-3) and S.stage(M, z, z).max() < 1e-3
     N = [(z + 30, z), (z + 60, z)]; r = S.rank([z + 17, z + 63], z + 40); assert np.allclose(S.stage(N, z, r), r, atol=1e-5) and np.allclose(r, 1.5)
+
+
+def test_the_reference_stays_the_ten_year_map(tmp_path, monkeypatch):
+    """Two or three maps in the ladder: the one stored map it is measured against is the 10-year map in both."""
+    import json
+    from flood import core; from flood.site import pack
+    g = np.random.default_rng(3); h = 99; a = json.dumps(dict(x0=0., y0=0., res=3)); xy = np.array([[6. + 3 * i, 150.] for i in range(90)]); d = tmp_path / 'results/x'; d.mkdir(parents=True); (tmp_path / 'results/everywhere_roads').mkdir(); base = g.integers(0, 60, (h, h)).astype(float)
+    for s, k in (('ordinary25', .3), ('design10', 1.), ('design500', 2.5), ('live', .9)): top = pack.code(base * k, 3); cm = S.CM[top][50, 2:92].astype(int); np.savez(d / f'b_{s}_3m.npz', top=top, top20=top, dry=np.zeros((h, h), bool), about=a, xy=xy, cm=cm, cm20=cm, road=np.arange(90) // 9)
+    np.savez(tmp_path / 'results/everywhere_roads/b_3m.npz', road=np.arange(90) // 9, xy=xy, rise=np.where(np.arange(9) == 4, 0, 32767)[None].repeat(90, 0).astype('i2')); monkeypatch.setattr(core, 'HERE', tmp_path); monkeypatch.setattr(S, 'most_rain', lambda s, x, y, hours=3: np.full(np.shape(x), dict(ordinary25=17., design10=63., design500=128., live=55.)[s]))
+    two, three = (S.main('b', n, 'live', '3m', 'results/x') for n in ('ordinary25,design10', 'ordinary25,design10,design500')); assert two['closed, stored map moved'] == three['closed, stored map moved'] and 'closed, design500 moved' in three

@@ -5,7 +5,7 @@ import numpy as np
 from flood import core
 from flood.site import pack
 
-CM = np.asarray(pack.CM, float)
+CM = np.asarray(pack.CM, float); REF = 'design10'      # the one stored map that every ladder is measured against
 
 
 def moved(stored, live20):
@@ -50,8 +50,9 @@ def on_road(M, R, a, run=None):
 
 
 def main(basin, stored, live, res='3m', folder='results/everywhere'):
-    """stored: one storm, or several with commas from little to much rain (then the ladder is tried beside the one map, the last named)"""
-    names = stored.split(','); Z = {s: np.load(core.HERE / folder / f'{basin}_{s}_{res}.npz') for s in (*names, live)}; A, B = Z[names[-1]], Z[live]; a = json.loads(str(B['about'])); assert all(json.loads(str(z['about']))[k] == a[k] for z in Z.values() for k in ('x0', 'y0', 'res')); T, W = CM[B['top']], CM[B['top20']]; ways = [('stored map moved', moved(A, B['top20']))]; out = {}
+    """stored: one storm, or several with commas from little to much rain: then the ladders are tried beside the one map. That one is always REF, whatever the ladder holds, so that the mark on false closings doesn't move with it."""
+    names = stored.split(','); Z = {s: np.load(core.HERE / folder / f'{basin}_{s}_{res}.npz') for s in (*names, live)}; ref = REF if REF in names else names[-1]; A, B = Z[ref], Z[live]; a = json.loads(str(B['about'])); assert all(json.loads(str(z['about']))[k] == a[k] for z in Z.values() for k in ('x0', 'y0', 'res')); T, W = CM[B['top']], CM[B['top20']]; ways = [('stored map moved', moved(A, B['top20']))]; out = {}; print('the one stored map:', ref)
+    if names[-1] != ref: ways.append((names[-1] + ' moved', moved(Z[names[-1]], B['top20'])))
     if len(names) > 1:
         h, w = T.shape; n = 33; X, Y = a['x0'] + (np.arange(0, w + n, n)) * a['res'], a['y0'] + (np.arange(0, h + n, n)) * a['res']; M = [(CM[Z[s]['top']], CM[Z[s]['top20']]) for s in names]      # rain every 99 m
         full = lambda s, hours: np.repeat(np.repeat(most_rain(s, *np.meshgrid(X[:-1] + n * a['res'] / 2, Y[:-1] + n * a['res'] / 2), hours), n, 0), n, 1)[:h, :w]
