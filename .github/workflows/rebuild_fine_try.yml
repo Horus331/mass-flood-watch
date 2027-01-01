@@ -1,0 +1,41 @@
+name: rebuild-fine-try
+# One river rectangle run fine in all hours and in the heavy hours only (flood/site/fine_run.py try, rules/everywhere.md). Starts only when flood/site/fine_try.txt changes on the rebuild branch.
+# fine_try.txt: line 1 a note; then: list of the hours run | storm | run numbers of the hours files | basin
+on:
+  push:
+    branches: [claude/mfw-rebuild-m4iag0]
+    paths: [flood/site/fine_try.txt]
+permissions: {contents: write, actions: read}
+concurrency: {group: "rebuild-fine-try-${{ github.sha }}"}
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs: {all: "${{ steps.a.outputs.all }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: flood/site, fetch-depth: 1}
+      - id: a
+        run: |
+          python3 - <<'P' >> "$GITHUB_OUTPUT"
+          import json, re
+          L = [[x.strip() for x in l.split('|')] for l in open('flood/site/fine_try.txt').read().splitlines()[1:] if l.strip() and l[0] != '#']; assert L and all(re.fullmatch('site_[a-z0-9_]+', l[0]) and re.fullmatch('[a-z0-9]+', l[1]) and re.fullmatch('[0-9 ]+', l[2]) and re.fullmatch('[0-9]{12}', l[3]) for l in L)
+          print('all=' + json.dumps([dict(list=l[0], storm=l[1], runs=' '.join(l[2].split()), basin=l[3]) for l in L]))
+          P
+  one:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    strategy: {fail-fast: false, max-parallel: 2, matrix: {what: "${{ fromJSON(needs.list.outputs.all) }}"}}
+    env: {L: "${{ matrix.what.list }}", S: "${{ matrix.what.storm }}", RUNS: "${{ matrix.what.runs }}", B: "${{ matrix.what.basin }}", FLOOD_WORK: /tmp/work, PYTHONUNBUFFERED: "1", GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "flood\ndocs/network\ndocs/proto/depth\n", fetch-depth: 1}
+      - run: pip install -q numpy scipy numba shapely pyproj rasterio affine pyyaml zstandard
+      - run: |
+          mkdir -p hours; for r in $RUNS; do gh run download $r -R "$GITHUB_REPOSITORY" -p "$L *" -D got; find got -name "hours_${B}_$S.npz" -exec mv -f -t hours {} +; rm -rf got; done; ls -la hours
+          python -m flood.site.fine_run try "$L" "$S" hours out "$B"
+      - run: |
+          git config user.name mfw-bot; git config user.email mfw-bot@users.noreply.github.com; mkdir -p flood/results/fine_try; cp out/try_*.json flood/results/fine_try/; git add flood/results/fine_try; git commit -qm "Heavy hours against all hours on a river"; for k in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && exit 0; sleep $((RANDOM % 15 + 3)); done; exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "fine-try ${{ matrix.what.basin }} ${{ matrix.what.storm }}", path: out, if-no-files-found: ignore}
