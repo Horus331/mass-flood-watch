@@ -412,6 +412,8 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
 
 - **REF_MAP1 / LADDER_500 / PASSAGES1 (1 Jan 22Z, pointers; the rebuild owns them):** the stored-map check's reference map changes silently when the 500-year map is added; no ladder passes with it (reading by the town run steadiest); ordinary rain in Worcester closes 88 roads, 95 allowed. REF_CHECK1 for the old model's scripts: done (docs/proto/rank/REF_CHECK1.md).
 
+- **PASSAGES1 / BESIDE_STALE1 / FINE_HOURS (1 Jan 23Z, pointers; the rebuild owns them):** narrow ways out on 3 m squares met the Worcester marks, Leominster at 2 m is the judge; the saved ground beside road points was not remade with the cut ground (mend before any ladder is read); two Blackstone rectangles passed the fine-hours rule, the Assabet file is not yet the third rule. Old model's version of the stale-helper check: HELPER_AGE1 done (docs/proto/rank/HELPER_AGE1.md); a DESIGN_VS_STORM1 re-run on roads_10yr_v3.csv would need its own check first.
+
 ## Watch every run
 - **Nowcast method:** flag any `pysteps_error` in docs/site/data nowcast.json (failing since 14 Dec; fix after the storm is scored).
 - **Archive health:** read docs/proto/live/archive_health.json. Flag it in the hand-off when `yesterday_complete` is false, when
