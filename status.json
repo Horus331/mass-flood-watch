@@ -86198,7 +86198,7 @@
    "finished": "2027-01-01T15:48:13Z"
   },
   "fcd3_forecast_d3_2027010112_post": {
-   "status": "running",
+   "status": "failed",
    "slurm_id": "2894598",
    "kind": "forecast_d3",
    "env": {
@@ -86222,14 +86222,19 @@
    "at": "2027-01-01T13:47:59Z",
    "error": null,
    "slurm": {
-    "state": "RUNNING",
+    "state": "FAILED",
     "tasks": 7,
-    "done": 5,
-    "failed": 0,
+    "done": 6,
+    "failed": 1,
     "elapsed": "00:30:41"
-   }
+   },
+   "finished": "2027-01-01T16:18:43Z",
+   "log_checked": true,
+   "why": [
+    "log: logs/fcd3_forecast_d3_2027010112_post.txt"
+   ]
   }
  },
- "updated": "2027-01-01T15:48:13Z",
+ "updated": "2027-01-01T16:19:13Z",
  "paused": false
 }
