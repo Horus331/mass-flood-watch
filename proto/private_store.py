@@ -213,7 +213,9 @@ class Remote:
 
 
 class Local:
-    def __init__(self, d): self.d = d; self.m = json.loads(read(os.path.join(d, 'manifest.json')))
+    def __init__(self, d): self.d, m = d, os.path.join(d, 'manifest.json'); self.m = json.loads(read(m)) if os.path.exists(m) else dict(files={})
+
+    def get(self, p): q = os.path.join(self.d, p); return read(q) if os.path.exists(q) else None
     def files(self, only=None): return lambda p: read(os.path.join(self.d, 'files', p))
 
     def commit(self, blobs, entries, msg):
@@ -319,14 +321,15 @@ def cmd_seal(a=None):
     if ent and S: S.commit(blobs, ent, f'{len(blobs)} files, {os.environ.get("GITHUB_WORKFLOW", "by hand")[:60]}')
     write_public(pub); hide(list(pub), False)
     if ent and not S: raise SystemExit(f'{len(ent)} files held new SeeClickFix records and no private place is in reach: taken out of the tree, NOT stored')
-    if ent: public_list(ent)
+    if ent: public_list(ent); git('add', '--', PUBLIC_LIST)
     log(f'sealed: {len(pub)} files public, {len(blobs)} stored, {len(ent)} list rows changed'); return 0
 
 
 def cmd_import(a):
     """First move (1 Jan 2027): every tracked file with SeeClickFix records -> the private dataset, then read back and compared."""
-    from huggingface_hub import HfApi
-    HfApi(token=token()).create_repo(PRIV, repo_type='dataset', private=True, exist_ok=True); S = Remote(); P = prints(); blobs, ent, live = {}, {}, {}
+    if a.local: os.makedirs(a.local, exist_ok=True); S = Local(a.local)
+    else: S = Remote()
+    P = prints(); blobs, ent, live = {}, {}, {}
     for p in git('ls-files').decode().splitlines():
         if not p.endswith(EXT): continue
         b = read(os.path.join(ROOT, p)); t, n = strip(p, b, P)
@@ -342,13 +345,14 @@ def cmd_import(a):
     for i in range(0, len(K), 200):
         last = i + 200 >= len(K); S.commit({k: blobs[k] for k in K[i:i + 200]}, ent if last else {}, f'first move, {i + 1} to {min(i + 200, len(K))} of {len(K)}')
     if not K: S.commit({}, ent, 'list only')
-    S = Remote(); get = S.files(); bad = [p for p, e in ent.items() if sha(get(p)) != e['full'] or S.m['files'].get(p) != e]
+    S = Local(a.local) if a.local else Remote(); get = S.files(); bad = [p for p, e in ent.items() if sha(get(p)) != e['full'] or S.m['files'].get(p) != e]
     rows = lambda p, b: len(list(rows_of(p, b))) if p.endswith(('.csv', '.csv.gz')) else b.count(b'\n')
     cnt = [p for p in ent if rows(p, get(p)) != rows(p, read(os.path.join(ROOT, p)))]
     log(f'read back: {len(ent)} files, {len(bad)} checksums differ, {len(cnt)} row counts differ, {sum(e["records"] for e in ent.values() if e["public"])} records in mixed files, {sum(1 for e in ent.values() if not e["public"])} whole files')
-    import requests
-    for u in (f'https://huggingface.co/api/datasets/{PRIV}', f'https://huggingface.co/datasets/{PRIV}/resolve/main/manifest.json'): log('without a token:', requests.get(u, timeout=60).status_code)
-    log('private flag:', S.a.repo_info(PRIV, repo_type='dataset').private)
+    if not a.local:
+        import requests
+        for u in (f'https://huggingface.co/api/datasets/{PRIV}', f'https://huggingface.co/datasets/{PRIV}/resolve/main/manifest.json'): log('without a token:', requests.get(u, timeout=60).status_code)
+        log('private flag:', S.a.repo_info(PRIV, repo_type='dataset').private)
     if bad or cnt: return 1
     with open(a.out, 'w') as f: json.dump(dict(last_public_commit=git('rev-parse', 'HEAD').decode().strip(), files=dict(sorted(ent.items()))), f, indent=0)
     return 0
@@ -433,7 +437,7 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest='cmd', required=True)
     for c in ('on', 'off', 'scan', 'selftest'): sp.add_parser(c)
     s = sp.add_parser('seal'); s.add_argument('paths', nargs='*'); s.add_argument('--all', action='store_true')
-    s = sp.add_parser('import'); s.add_argument('--out', default='private_data.json')
+    s = sp.add_parser('import'); s.add_argument('--out', default='private_data.json'); s.add_argument('--local', help='a private folder instead of the dataset')
     s = sp.add_parser('apply'); s.add_argument('--list', required=True)
     s = sp.add_parser('seed'); s.add_argument('--commit'); s.add_argument('--dir')
     a = ap.parse_args(); sys.exit({'on': cmd_on, 'off': cmd_off, 'seal': cmd_seal, 'scan': cmd_scan, 'seed': cmd_seed, 'import': cmd_import, 'apply': cmd_apply, 'selftest': cmd_selftest}[a.cmd](a))
