@@ -1,23 +1,23 @@
 {
- "made": "2026-12-31T23:54Z",
+ "made": "2027-01-01T00:10Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2026-12-31T23:54Z",
+ "last_condition": "2027-01-01T00:10Z",
  "reasons": [
   "Flood Warning until further notice (Franklin, Holliston, Medfield, Medway, ...)",
-  "Flood Warning until 2027-01-03T00:00Z (Framingham, Natick, Sudbury, Wayland)",
+  "Flood Warning until further notice (Acton)",
   "Flood Warning until 2027-01-02T00:00Z (Acton, Berlin, Bolton, Hudson, ...)",
   "Flood Warning until 2027-01-01T14:00Z (Ayer, Dunstable, Groton, Harvard, ...)",
-  "Flood Watch from 2027-01-01T12:00Z until further notice (Acton)",
-  "Flood Warning (river) from 2027-01-01T00:00Z until further notice (Acton)"
+  "Flood Warning until 2027-01-03T00:00Z (Framingham, Natick, Sudbury, Wayland)",
+  "Flood Warning (river) from 2027-01-01T12:00Z until further notice (Acton)"
  ],
  "sources": {
   "nws": {
-   "last": "2026-12-31T23:54Z",
+   "last": "2027-01-01T00:10Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -41,15 +41,14 @@
     {
      "event": "Flood Warning",
      "sent": "2026-12-31T16:11Z",
-     "start": "2026-12-31T16:11Z",
-     "end": "2027-01-03T00:00Z",
+     "start": "2027-01-01T00:00Z",
+     "end": null,
      "towns": [
-      "Framingham",
-      "Natick",
-      "Sudbury",
-      "Wayland"
+      "Acton"
      ],
-     "vtec": "/O.EXT.KBOX.FL.W.0036.000000T0000Z-270103T0000Z/"
+     "open_ended": true,
+     "expires": "2027-01-01T12:00Z",
+     "vtec": "/O.EXT.KBOX.FL.W.0049.270101T0000Z-000000T0000Z/"
     },
     {
      "event": "Flood Warning",
@@ -87,36 +86,37 @@
      "vtec": "/O.EXT.KBOX.FL.W.0045.000000T0000Z-270101T1400Z/"
     },
     {
-     "event": "Flood Watch",
-     "sent": "2026-12-31T03:30Z",
-     "start": "2027-01-01T12:00Z",
-     "end": null,
+     "event": "Flood Warning",
+     "sent": "2026-12-31T16:11Z",
+     "start": "2026-12-31T16:11Z",
+     "end": "2027-01-03T00:00Z",
      "towns": [
-      "Acton"
+      "Framingham",
+      "Natick",
+      "Sudbury",
+      "Wayland"
      ],
-     "open_ended": true,
-     "expires": "2026-12-31T18:00Z",
-     "vtec": "/O.NEW.KBOX.FL.A.0001.270101T1200Z-000000T0000Z/"
+     "vtec": "/O.EXT.KBOX.FL.W.0036.000000T0000Z-270103T0000Z/"
     }
    ],
    "ahead": [
     {
      "event": "Flood Warning",
-     "sent": "2026-12-31T16:11Z",
-     "start": "2027-01-01T00:00Z",
+     "sent": "2026-12-31T14:47Z",
+     "start": "2027-01-01T12:00Z",
      "end": null,
      "towns": [
       "Acton"
      ],
-     "vtec": "/O.EXT.KBOX.FL.W.0049.270101T0000Z-000000T0000Z/",
+     "vtec": "/O.NEW.KBOX.FL.W.0049.270101T1200Z-000000T0000Z/",
      "open_ended": true,
-     "expires": "2027-01-01T12:00Z"
+     "expires": "2027-01-01T03:00Z"
     }
    ]
   },
   "radar": {
-   "last": "2026-12-31T23:50Z",
-   "next": "2026-12-31T23:52Z",
+   "last": "2027-01-01T00:06Z",
+   "next": "2027-01-01T00:08Z",
    "product": "MRMS RadarOnly QPE 1 h",
    "max_1h_mm": 0.0
   },
