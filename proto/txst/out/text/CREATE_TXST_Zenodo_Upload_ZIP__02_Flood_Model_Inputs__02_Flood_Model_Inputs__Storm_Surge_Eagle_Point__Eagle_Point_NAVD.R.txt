@@ -1,0 +1,82 @@
+# Load necessary libraries
+library(httr)
+library(jsonlite)
+library(dplyr)
+
+# Define the NOAA API parameters
+station_id <- "8771013"  # Eagle Point, TX
+base_url <- "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter"
+
+# Function to fetch NOAA hourly water level data in MLLW
+fetch_year_data <- function(year) {
+  start_date <- paste0(year, "0101")
+  end_date <- paste0(year, "1231")
+  
+  params <- list(
+    begin_date = start_date,
+    end_date = end_date,
+    station = station_id,
+    product = "hourly_height",
+    datum = "MLLW",  # Fetching in MLLW
+    units = "metric",
+    time_zone = "gmt",
+    format = "json"
+  )
+  
+  response <- GET(base_url, query = params)
+  
+  if (status_code(response) == 200) {
+    data <- fromJSON(content(response, "text", encoding = "UTF-8"))
+    if ("data" %in% names(data) && length(data$data) > 0) {
+      return(data$data)
+    } else {
+      print(paste("No data available for", year))
+      return(NULL)
+    }
+  } else {
+    print(paste("Error:", status_code(response)))
+    return(NULL)
+  }
+}
+
+# Fetch data from 1972 to 2025
+all_data <- list()
+for (year in 1972:2025) {
+  print(paste("Fetching data for:", year))
+  year_data <- fetch_year_data(year)
+  if (!is.null(year_data)) {
+    all_data <- bind_rows(all_data, year_data)
+  }
+}
+
+# Convert list to data frame
+water_level_data <- bind_rows(all_data)
+
+# Add column names
+colnames(water_level_data) <- c("DateTime", "WaterLevel_MLLW", "Sigma", "Flags")
+
+# Add location details (Latitude and Longitude for Eagle Point)
+water_level_data$Longitude <- -94.8720
+water_level_data$Latitude <- 29.3744
+
+# Select only required columns
+final_data <- water_level_data[, c("Longitude", "Latitude", "WaterLevel_MLLW")]
+
+# Save data in CSV format for VDatum processing
+write.csv(final_data, "Eagle_Point_WL_MLLW_1972_2025.csv", row.names = FALSE)
+
+print("Step 1: Data successfully fetched in MLLW and saved for VDatum conversion.")
+
+# 🚀 INSTRUCTIONS:
+# 1️⃣ Open NOAA VDatum software (Download from https://vdatum.noaa.gov/download.php)
+# 2️⃣ Load 'Eagle_Point_WL_MLLW_1972_2025.csv' in VDatum.
+# 3️⃣ Select conversion: From "MLLW" → To "NAVD88"
+# 4️⃣ Run conversion and save the output as 'Eagle_Point_WL_NAVD88_1972_2025.csv'
+
+# Step 2: Load the NAVD88-converted data back into R
+navd88_data <- read.csv("Eagle_Point_WL_NAVD88_1972_2025.csv")
+
+# Step 3: Save the final NAVD88 dataset
+write.csv(navd88_data, "Final_Eagle_Point_WL_1972_2025_NAVD88.csv", row.names = FALSE)
+
+print("Step 2: NAVD88 conversion complete! Data saved as 'Final_Eagle_Point_WL_1972_2025_NAVD88.csv'.")

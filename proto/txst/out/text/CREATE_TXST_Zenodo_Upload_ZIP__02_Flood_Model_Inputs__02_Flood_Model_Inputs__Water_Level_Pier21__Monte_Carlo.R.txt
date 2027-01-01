@@ -1,0 +1,147 @@
+# Load necessary libraries
+library(fExtremes)   # For GEV distribution
+library(evd)         # For Gumbel distribution (provides qgumbel function)
+library(lmom)        # For Log-Pearson Type III distribution
+library(readxl)      # For reading Excel files
+library(ggplot2)     # For creating plots
+
+# setwd("path/to/this/folder")  # set to the folder containing this script and its data
+# Load the data
+data <- read_excel("yearly_max_water_level.xlsx")
+
+# Extract the yearly maximum water levels
+yearly_max <- data$Yearly_Max
+
+# Function to compute PPCC for a specified distribution and plot the probability plot
+do_ppcc <- function(data, distribution) {
+  theoretical_quantiles <- NULL
+  
+  # Generate theoretical quantiles based on the distribution
+  if (distribution == "gumbel") {
+    theoretical_quantiles <- evd::qgumbel(ppoints(length(data)), loc = mean(data), scale = sd(data))
+  } else if (distribution == "gev") {
+    gev_fit <- tryCatch({
+      fExtremes::gevFit(data)
+    }, error = function(e) {
+      stop("Error in fitting GEV distribution: ", e$message)
+    })
+    
+    params <- gev_fit@fit$par.ests  # Extract parameters
+    print(params)  # Print parameters for debugging
+    
+    # Ensure parameters are valid
+    if (any(is.na(params)) || is.null(params["beta"]) || params["beta"] <= 0) {
+      stop("Invalid or missing parameters for GEV distribution")
+    }
+    theoretical_quantiles <- evd::qgev(ppoints(length(data)), loc = params["mu"], 
+                                       scale = params["beta"], 
+                                       shape = params["xi"])
+  } else if (distribution == "log-pearson") {
+    log_data <- log(data)  # Log-transform the data
+    lmoments <- lmom::samlmu(log_data)  # Compute L-moments
+    params <- lmom::pelpe3(lmoments)  # Estimate parameters for Log-Pearson III
+    theoretical_quantiles <- lmom::quape3(ppoints(length(data)), para = params)  # Corrected function
+  } else {
+    stop("Unsupported distribution")
+  }
+  
+  # Create probability plot
+  plot_data <- data.frame(
+    Observed = sort(data),
+    Theoretical = sort(theoretical_quantiles)
+  )
+  p <- ggplot(plot_data, aes(x = Theoretical, y = Observed)) +
+    geom_point(color = "blue") +
+    geom_abline(slope = 1, intercept = 0, linetype = "dashed", color = "red") +
+    labs(title = paste("Probability Plot for", distribution, "Distribution"),
+         x = "Theoretical Quantiles",
+         y = "Observed Data") +
+    theme_minimal()
+  print(p)
+  
+  # Compute correlation coefficient
+  correlation <- cor(sort(data), sort(theoretical_quantiles))
+  return(correlation)
+}
+
+# Monte Carlo Test for Critical PPCC Value
+monte_carlo_ppcc <- function(data, distribution, num_simulations = 10000, alpha = 0.05) {
+  library(lmomco)  # Load the lmomco package for Log-Pearson III support
+  simulated_ppcc <- numeric(num_simulations)
+  sample_size <- length(data)
+  
+  for (i in 1:num_simulations) {
+    if (distribution == "gumbel") {
+      simulated_data <- evd::rgumbel(sample_size, loc = mean(data), scale = sd(data))
+      theoretical_quantiles <- evd::qgumbel(ppoints(sample_size), loc = mean(data), scale = sd(data))
+    } else if (distribution == "gev") {
+      gev_fit <- fExtremes::gevFit(data)
+      params <- gev_fit@fit$par.ests
+      simulated_data <- evd::rgev(sample_size, loc = params["mu"], scale = params["beta"], shape = params["xi"])
+      theoretical_quantiles <- evd::qgev(ppoints(sample_size), loc = params["mu"], scale = params["beta"], shape = params["xi"])
+    } else if (distribution == "log-pearson") {
+      log_data <- log(data)
+      lmoments <- lmom::samlmu(log_data)
+      params <- lmom::pelpe3(lmoments)
+      para_lp3 <- lmomco::vec2par(c(params[1], params[2], params[3]), type = "pe3")
+      simulated_data <- lmomco::rlmomco(sample_size, para_lp3)
+      theoretical_quantiles <- lmomco::qlmomco(ppoints(sample_size), para_lp3)
+    } else {
+      stop("Unsupported distribution")
+    }
+    
+    # Compute PPCC for the simulated dataset
+    simulated_ppcc[i] <- cor(sort(simulated_data), sort(theoretical_quantiles))
+  }
+  
+  # Calculate critical PPCC value
+  critical_value <- quantile(simulated_ppcc, probs = alpha)
+  return(critical_value)
+}
+
+# Perform PPCC tests separately and plot
+ppcc_gumbel <- do_ppcc(yearly_max, "gumbel")
+critical_gumbel <- monte_carlo_ppcc(yearly_max, "gumbel", num_simulations = 10000, alpha = 0.05)
+cat("PPCC for Gumbel Distribution:", ppcc_gumbel, "\n")
+cat("Critical PPCC for Gumbel Distribution:", critical_gumbel, "\n")
+
+ppcc_gev <- do_ppcc(yearly_max, "gev")
+critical_gev <- monte_carlo_ppcc(yearly_max, "gev", num_simulations = 10000, alpha = 0.05)
+cat("PPCC for GEV Distribution:", ppcc_gev, "\n")
+cat("Critical PPCC for GEV Distribution:", critical_gev, "\n")
+
+ppcc_log_pearson <- do_ppcc(yearly_max, "log-pearson")
+critical_log_pearson <- monte_carlo_ppcc(yearly_max, "log-pearson", num_simulations = 10000, alpha = 0.05)
+cat("PPCC for Log-Pearson III Distribution:", ppcc_log_pearson, "\n")
+cat("Critical PPCC for Log-Pearson III Distribution:", critical_log_pearson, "\n")
+
+
+# Reshape the data for ggplot (long format)
+results_long <- tidyr::pivot_longer(
+  results,
+  cols = c("Observed_PPCC", "Critical_PPCC"),
+  names_to = "Type",
+  values_to = "PPCC_Value"
+)
+
+# Create a comparative bar chart
+ggplot(results_long, aes(x = Distribution, y = PPCC_Value, fill = Type)) +
+  geom_bar(stat = "identity", position = position_dodge(width = 0.7), width = 0.6) +
+  geom_text(aes(label = round(PPCC_Value, 3)), 
+            position = position_dodge(width = 0.7), vjust = -0.5, size = 3.5) +
+  scale_fill_manual(
+    name = "Type",
+    labels = c("Critical", "Observed"),
+    values = c("Critical_PPCC" = "red", "Observed_PPCC" = "blue")
+  ) +
+  labs(
+    title = "Observed vs Critical PPCC Values for Each Distribution",
+    x = "Distribution",
+    y = "Coefficient of Correlation"
+  ) +
+  theme_minimal()
+
+
+
+
+

@@ -1,0 +1,40 @@
+# Load necessary libraries
+if (!require("ggplot2")) install.packages("ggplot2", dependencies = TRUE)
+
+library(ggplot2)
+
+# --- Step 1: Define Hydrograph Parameters ---
+total_duration <- 24  # Total duration of the hydrograph (hours)
+time_to_peak <- 12    # Time to peak in hours (set at 50% of total time)
+peak_water_level <- 2.0971  # Peak water level in meters
+sigma <- 4  # Standard deviation controls the spread of the bell curve (try 3, 4, 5 to see the effect)
+
+# --- Step 2: Create Time Vector ---
+time <- seq(0, total_duration, by = 0.1)  # Time in hours (0 to total_duration, step of 0.1 hour)
+
+# --- Step 3: Create Bell-Shaped Hydrograph Using Gaussian Function ---
+stage <- peak_water_level * exp(-((time - time_to_peak)^2) / (2 * sigma^2))
+
+# --- Step 4: Create a Data Frame for Plotting ---
+hydrograph_data <- data.frame(
+  Time = time,
+  Water_Level = stage
+)
+
+# --- Step 5: Plot the Hydrograph ---
+ggplot(hydrograph_data, aes(x = Time, y = Water_Level)) +
+  geom_line(color = "blue", linewidth = 1.2) + 
+  geom_point(data = hydrograph_data[which.max(hydrograph_data$Water_Level), ], 
+             aes(x = Time, y = Water_Level), color = "red", size = 3) +
+  labs(title = "Stage Hydrograph (Peak = 2.0971 m)", 
+       x = "Time (Hours)", 
+       y = "Water Level (m)") +
+  theme_minimal() +
+  geom_hline(yintercept = 2.0971, linetype = "dashed", color = "red") +
+  annotate("text", x = time_to_peak, y = 2.2, label = "Peak = 2.0971 m", color = "red") +
+  theme(
+    plot.title = element_text(size = 16, face = "bold", hjust = 0.5),
+    axis.title.x = element_text(size = 14),
+    axis.title.y = element_text(size = 14)
+  )
+

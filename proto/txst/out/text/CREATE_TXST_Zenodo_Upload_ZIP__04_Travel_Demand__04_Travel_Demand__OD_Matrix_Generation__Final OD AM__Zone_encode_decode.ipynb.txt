@@ -1,0 +1,163 @@
+
+### [0] code
+"""
+Zone Encoding / Decoding Table
+================================
+Reads VISUM_Matrix_AM_Peak_Dual_Index_Sorted.xlsx and produces
+Zone_Encoding_Decoding.xlsx with the full VISUM code <-> GEOID mapping.
+"""
+
+import pandas as pd
+from openpyxl import load_workbook
+from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
+from openpyxl.utils import get_column_letter
+
+# ── 1. Load the source file ───────────────────────────────────────────────────
+SOURCE_FILE = 'VISUM_Matrix_AM_Peak_Dual_Index_Sorted.xlsx'
+OUTPUT_FILE = 'Zone_Encoding_Decoding.xlsx'
+
+df = pd.read_excel(SOURCE_FILE, header=0)
+
+# Column names: 'Unnamed: 0', 'VISUM_Dest', then encoded integers 1, 2, 3, ...
+encoded_cols = [c for c in df.columns if c not in ['Unnamed: 0', 'VISUM_Dest']]
+
+# ── 2. Extract lookup from row 0 (GEOID_Dest header row) ─────────────────────
+# Row 0 maps each encoded zone number (column header) -> GEOID
+dest_row = df.iloc[0]
+lookup = {int(col): int(dest_row[col]) for col in encoded_cols}
+
+# Verify: origin side (rows 2+) must match identically
+data_rows = df.iloc[2:]
+for _, row in data_rows.iterrows():
+    enc   = int(row['Unnamed: 0'])
+    geoid = int(row['VISUM_Dest'])
+    assert lookup[enc] == geoid, f"Mismatch at encoded zone {enc}"
+
+print(f"Lookup verified: {len(lookup)} zones, origin == destination encodings.")
+
+# ── 3. Build the encoding/decoding DataFrame ──────────────────────────────────
+encoding_df = pd.DataFrame({
+    'Encoded_Zone':  list(lookup.keys()),
+    'GEOID':         list(lookup.values()),
+})
+encoding_df = encoding_df.sort_values('Encoded_Zone').reset_index(drop=True)
+
+# Also add reverse lookup columns for readability
+encoding_df.insert(0, 'Row_Number', encoding_df.index + 1)
+
+print(encoding_df.head(10).to_string(index=False))
+print(f"\nTotal zones: {len(encoding_df)}")
+
+# ── 4. Write to Excel with formatting ─────────────────────────────────────────
+encoding_df.to_excel(OUTPUT_FILE, index=False, sheet_name='Encoding_Decoding')
+
+wb = load_workbook(OUTPUT_FILE)
+ws = wb['Encoding_Decoding']
+
+# ── Styles ────────────────────────────────────────────────────────────────────
+header_fill   = PatternFill('solid', start_color='1F4E79', end_color='1F4E79')
+alt_fill      = PatternFill('solid', start_color='D6E4F0', end_color='D6E4F0')
+white_fill    = PatternFill('solid', start_color='FFFFFF', end_color='FFFFFF')
+header_font   = Font(name='Arial', bold=True, color='FFFFFF', size=11)
+body_font     = Font(name='Arial', size=10)
+center_align  = Alignment(horizontal='center', vertical='center')
+left_align    = Alignment(horizontal='left',   vertical='center')
+thin_border   = Border(
+    left   = Side(style='thin', color='BFBFBF'),
+    right  = Side(style='thin', color='BFBFBF'),
+    top    = Side(style='thin', color='BFBFBF'),
+    bottom = Side(style='thin', color='BFBFBF'),
+)
+
+# ── Header row ────────────────────────────────────────────────────────────────
+header_labels = {
+    'A1': '#',
+    'B1': 'Encoded Zone (VISUM Code)',
+    'C1': 'GEOID (Census Block Group)',
+}
+for cell_ref, label in header_labels.items():
+    cell = ws[cell_ref]
+    cell.value      = label
+    cell.font       = header_font
+    cell.fill       = header_fill
+    cell.alignment  = center_align
+    cell.border     = thin_border
+
+# ── Data rows ─────────────────────────────────────────────────────────────────
+for row_idx in range(2, len(encoding_df) + 2):
+    fill = alt_fill if row_idx % 2 == 0 else white_fill
+    for col_idx in range(1, 4):
+        cell            = ws.cell(row=row_idx, column=col_idx)
+        cell.font       = body_font
+        cell.fill       = fill
+        cell.border     = thin_border
+        cell.alignment  = center_align
+
+# ── Column widths ─────────────────────────────────────────────────────────────
+ws.column_dimensions['A'].width = 8
+ws.column_dimensions['B'].width = 28
+ws.column_dimensions['C'].width = 32
+
+# ── Freeze header row ─────────────────────────────────────────────────────────
+ws.freeze_panes = 'A2'
+
+# ── Add a second sheet: Reverse Lookup (GEOID -> Encoded) ─────────────────────
+ws2 = wb.create_sheet('Reverse_Lookup')
+
+reverse_df = encoding_df[['GEOID', 'Encoded_Zone']].copy()
+reverse_df = reverse_df.sort_values('GEOID').reset_index(drop=True)
+reverse_df.insert(0, 'Row_Number', reverse_df.index + 1)
+
+# Write headers
+rev_labels = {
+    'A1': '#',
+    'B1': 'GEOID (Census Block Group)',
+    'C1': 'Encoded Zone (VISUM Code)',
+}
+for cell_ref, label in rev_labels.items():
+    cell            = ws2[cell_ref]
+    cell.value      = label
+    cell.font       = header_font
+    cell.fill       = header_fill
+    cell.alignment  = center_align
+    cell.border     = thin_border
+
+# Write reverse data
+for i, row in reverse_df.iterrows():
+    r = i + 2
+    fill = alt_fill if r % 2 == 0 else white_fill
+    for col_idx, val in enumerate([row['Row_Number'], row['GEOID'], row['Encoded_Zone']], start=1):
+        cell            = ws2.cell(row=r, column=col_idx, value=val)
+        cell.font       = body_font
+        cell.fill       = fill
+        cell.border     = thin_border
+        cell.alignment  = center_align
+
+ws2.column_dimensions['A'].width = 8
+ws2.column_dimensions['B'].width = 32
+ws2.column_dimensions['C'].width = 28
+ws2.freeze_panes = 'A2'
+
+wb.save(OUTPUT_FILE)
+print(f"\nSaved: {OUTPUT_FILE}")
+print("  Sheet 1 — Encoding_Decoding : Encoded Zone -> GEOID  (sorted by encoded zone)")
+print("  Sheet 2 — Reverse_Lookup    : GEOID -> Encoded Zone  (sorted by GEOID)")
+--- output
+Lookup verified: 186 zones, origin == destination encodings.
+ Row_Number  Encoded_Zone        GEOID
+          1             1 481677235012
+          2             2 481677204001
+          3             3 481677256004
+          4             4 481677222004
+          5             7 481677228002
+          6             8 481677211001
+          7             9 481677241012
+          8            10 481677221004
+          9            11 481677253001
+         10            12 481677254001
+
+Total zones: 186
+
+Saved: Zone_Encoding_Decoding.xlsx
+  Sheet 1 — Encoding_Decoding : Encoded Zone -> GEOID  (sorted by encoded zone)
+  Sheet 2 — Reverse_Lookup    : GEOID -> Encoded Zone  (sorted by GEOID)

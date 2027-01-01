@@ -1,0 +1,558 @@
+
+### [0] code
+import pandas as pd
+import numpy as np
+
+# ==============================
+# 1. Load data
+# ==============================
+# Make sure this file is in your current working directory
+EXCEL_FILE = "Hurricane_Ike_Galveston_HWM.xlsx"
+SHEET_NAME = "Sheet1"    # change if needed
+
+df = pd.read_excel(EXCEL_FILE, sheet_name=SHEET_NAME)
+
+# Use the Observed and Simulated columns from your Excel
+obs = df["Observed"].to_numpy(dtype=float)
+sim = df["Simulated"].to_numpy(dtype=float)
+
+# Drop any NaNs just in case
+mask = ~np.isnan(obs) & ~np.isnan(sim)
+obs = obs[mask]
+sim = sim[mask]
+
+# ==============================
+# 2. Metric definitions
+#    (Moriasi 2007 + Moriasi et al. 2015)
+# ==============================
+
+def pearson_r_and_r2(obs, sim):
+    """Pearson correlation coefficient (r) and coefficient of determination (R²)."""
+    r = np.corrcoef(obs, sim)[0, 1]
+    return float(r), float(r**2)
+
+def slope_intercept(obs, sim):
+    """
+    Slope (b) and intercept (a) of regression line:
+        sim = a + b * obs
+    """
+    b, a = np.polyfit(obs, sim, 1)
+    return float(b), float(a)
+
+def nse(obs, sim):
+    """
+    Nash–Sutcliffe Efficiency (NSE)
+      NSE = 1 - sum( (obs - sim)^2 ) / sum( (obs - mean(obs))^2 )
+    """
+    num = np.sum((obs - sim)**2)
+    den = np.sum((obs - np.mean(obs))**2)
+    return float(1 - num/den)
+
+def index_of_agreement_d(obs, sim):
+    """
+    Willmott Index of Agreement (d)
+      d = 1 - sum( (obs - sim)^2 ) /
+              sum( (|sim - mean(obs)| + |obs - mean(obs)|)^2 )
+    """
+    mean_obs = np.mean(obs)
+    num = np.sum((obs - sim)**2)
+    den = np.sum((np.abs(sim - mean_obs) + np.abs(obs - mean_obs))**2)
+    return float(1 - num/den)
+
+def mse(obs, sim):
+    """Mean Squared Error."""
+    return float(np.mean((obs - sim)**2))
+
+def rmse(obs, sim):
+    """Root Mean Squared Error."""
+    return float(np.sqrt(mse(obs, sim)))
+
+def mae(obs, sim):
+    """Mean Absolute Error."""
+    return float(np.mean(np.abs(obs - sim)))
+
+def rsr(obs, sim):
+    """
+    RMSE–Standard Deviation Ratio (RSR)
+      RSR = RMSE / std(obs)
+    Using sample standard deviation (ddof=1) as in the papers.
+    """
+    return float(rmse(obs, sim) / np.std(obs, ddof=1))
+
+def pbias(obs, sim):
+    """
+    Percent Bias (PBIAS)
+      PBIAS = 100 * sum( obs - sim ) / sum( obs )
+    Positive -> underestimation; Negative -> overestimation
+    """
+    return float(100.0 * np.sum(obs - sim) / np.sum(obs))
+
+# ==============================
+# 3. Moriasi et al. (2015) performance classes
+#    for FLOW, watershed scale, daily/monthly/annual
+#    (Table 9 criteria)
+# ==============================
+
+def classify_r2_flow_watershed(r2):
+    """
+    R² classification for flow (watershed scale, D-M-A)
+    Very Good:      R² > 0.85
+    Good:        0.75 < R² ≤ 0.85
+    Satisfactory: 0.60 < R² ≤ 0.75
+    Not Satisfactory:   R² ≤ 0.60
+    """
+    if r2 > 0.85:
+        return "Very Good"
+    elif r2 > 0.75:
+        return "Good"
+    elif r2 > 0.60:
+        return "Satisfactory"
+    else:
+        return "Not Satisfactory"
+
+def classify_nse_flow_watershed(nse_val):
+    """
+    NSE classification for flow (watershed scale, D-M-A)
+    Very Good:      NSE > 0.80
+    Good:        0.70 < NSE ≤ 0.80
+    Satisfactory: 0.50 < NSE ≤ 0.70
+    Not Satisfactory:   NSE ≤ 0.50
+    """
+    if nse_val > 0.80:
+        return "Very Good"
+    elif nse_val > 0.70:
+        return "Good"
+    elif nse_val > 0.50:
+        return "Satisfactory"
+    else:
+        return "Not Satisfactory"
+
+def classify_pbias_flow_watershed(pbias_val):
+    """
+    PBIAS classification for flow (watershed scale, D-M-A)
+    Based on absolute PBIAS:
+    Very Good:      |PBIAS| < 5%
+    Good:        5 ≤ |PBIAS| < 10%
+    Satisfactory: 10 ≤ |PBIAS| < 15%
+    Not Satisfactory:   |PBIAS| ≥ 15%
+    """
+    ap = abs(pbias_val)
+    if ap < 5:
+        return "Very Good"
+    elif ap < 10:
+        return "Good"
+    elif ap < 15:
+        return "Satisfactory"
+    else:
+        return "Not Satisfactory"
+
+# ==============================
+# 4. Compute metrics
+# ==============================
+
+r, r2 = pearson_r_and_r2(obs, sim)
+slope, intercept = slope_intercept(obs, sim)
+nse_val = nse(obs, sim)
+d_val = index_of_agreement_d(obs, sim)
+mse_val = mse(obs, sim)
+rmse_val = rmse(obs, sim)
+mae_val = mae(obs, sim)
+rsr_val = rsr(obs, sim)
+pbias_val = pbias(obs, sim)
+
+# ==============================
+# 5. Print results
+# ==============================
+
+print("=== Performance Metrics (Moriasi 2007; Moriasi et al. 2015) ===")
+print(f"Number of points (n):          {len(obs)}")
+print()
+print("Standard regression statistics:")
+print(f"  Pearson r                    = {r:8.4f}")
+print(f"  Coefficient of determination R² = {r2:8.4f}")
+print(f"  Regression slope (sim vs obs)= {slope:8.4f}")
+print(f"  Regression intercept         = {intercept:8.4f}")
+print()
+print("Dimensionless statistics:")
+print(f"  Nash–Sutcliffe Efficiency NSE = {nse_val:8.4f}")
+print(f"  Index of Agreement d          = {d_val:8.4f}")
+print(f"  Percent Bias PBIAS (%)        = {pbias_val:8.4f}")
+print()
+print("Error index statistics:")
+print(f"  MSE                           = {mse_val:8.4f}")
+print(f"  RMSE                          = {rmse_val:8.4f}")
+print(f"  MAE                           = {mae_val:8.4f}")
+print(f"  RSR = RMSE / std(obs)         = {rsr_val:8.4f}")
+print()
+print("=== Moriasi et al. (2015) Classes: Flow, Watershed Scale, D-M-A ===")
+print(f"  R² class     : {classify_r2_flow_watershed(r2)}")
+print(f"  NSE class    : {classify_nse_flow_watershed(nse_val)}")
+print(f"  PBIAS class  : {classify_pbias_flow_watershed(pbias_val)}")
+print("  (Sign of PBIAS still indicates under/over-estimation.)")
+
+--- output
+=== Performance Metrics (Moriasi 2007; Moriasi et al. 2015) ===
+Number of points (n):          29
+
+Standard regression statistics:
+  Pearson r                    =   0.8076
+  Coefficient of determination R² =   0.6523
+  Regression slope (sim vs obs)=   0.8753
+  Regression intercept         =   0.1021
+
+Dimensionless statistics:
+  Nash–Sutcliffe Efficiency NSE =   0.5710
+  Index of Agreement d          =   0.8946
+  Percent Bias PBIAS (%)        =   5.0352
+
+Error index statistics:
+  MSE                           =   0.4092
+  RMSE                          =   0.6397
+  MAE                           =   0.4815
+  RSR = RMSE / std(obs)         =   0.6436
+
+=== Moriasi et al. (2015) Classes: Flow, Watershed Scale, D-M-A ===
+  R² class     : Satisfactory
+  NSE class    : Satisfactory
+  PBIAS class  : Good
+  (Sign of PBIAS still indicates under/over-estimation.)
+
+### [1] code
+import pandas as pd
+import numpy as np
+
+# ==============================
+# 1. Load data
+# ==============================
+EXCEL_FILE = "Hurricane_Ike_Galveston_HWM.xlsx"
+df = pd.read_excel(EXCEL_FILE)
+
+obs = df["Observed"].astype(float).to_numpy()
+sim = df["Simulated"].astype(float).to_numpy()
+
+mask = ~np.isnan(obs) & ~np.isnan(sim)
+obs = obs[mask]
+sim = sim[mask]
+
+
+# ==============================
+# 2. Classic NSE and d
+# ==============================
+def NSE(obs, sim):
+    return 1 - np.sum((obs - sim)**2) / np.sum((obs - np.mean(obs))**2)
+
+def d_index(obs, sim):
+    mean_obs = np.mean(obs)
+    num = np.sum((obs - sim)**2)
+    den = np.sum((np.abs(sim - mean_obs) + np.abs(obs - mean_obs))**2)
+    return 1 - num/den
+
+
+# ==============================
+# 3. Krause et al. (2005) Metrics
+# ==============================
+
+def NSE_log(obs, sim):
+    """
+    Log-transformed NSE to reduce extreme-value dominance.
+    Requires strictly positive values.
+    """
+    # Shift values if any obs/sim are <= 0
+    if np.any(obs <= 0) or np.any(sim <= 0):
+        shift = abs(min(np.min(obs), np.min(sim))) + 1e-6
+        obs2 = obs + shift
+        sim2 = sim + shift
+    else:
+        obs2 = obs.copy()
+        sim2 = sim.copy()
+
+    return 1 - np.sum((np.log(obs2) - np.log(sim2))**2) / \
+                np.sum((np.log(obs2) - np.mean(np.log(obs2)))**2)
+
+
+def NSE_rel(obs, sim):
+    """
+    Relative NSE (emphasizes low flows)
+    NSE_rel = 1 - sum( ((obs - sim)/obs)^2 ) / sum( ((obs - mean(obs))/obs)^2 )
+    """
+    # avoid division by zero → remove zero obs values
+    mask = obs != 0
+    obs2 = obs[mask]
+    sim2 = sim[mask]
+
+    num = np.sum(((obs2 - sim2) / obs2)**2)
+    den = np.sum(((obs2 - np.mean(obs2)) / obs2)**2)
+    return 1 - num/den
+
+
+def d_log(obs, sim):
+    """
+    Log-Index of Agreement (Krause et al. 2005)
+    """
+    if np.any(obs <= 0) or np.any(sim <= 0):
+        shift = abs(min(np.min(obs), np.min(sim))) + 1e-6
+        obs2 = obs + shift
+        sim2 = sim + shift
+    else:
+        obs2 = obs.copy()
+        sim2 = sim.copy()
+
+    mean_log = np.mean(np.log(obs2))
+
+    num = np.sum((np.log(obs2) - np.log(sim2))**2)
+    den = np.sum((np.abs(np.log(sim2) - mean_log) +
+                  np.abs(np.log(obs2) - mean_log))**2)
+
+    return 1 - num/den
+
+
+def d_rel(obs, sim):
+    """
+    Relative Index of Agreement
+    d_rel = 1 - sum( ((obs-sim)/obs)^2 ) /
+                sum( (|sim-mean(obs)|/obs + |obs-mean(obs)|/obs)^2 )
+    """
+    mask = obs != 0
+    obs2 = obs[mask]
+    sim2 = sim[mask]
+
+    mean_obs = np.mean(obs2)
+
+    num = np.sum(((obs2 - sim2) / obs2)**2)
+    den = np.sum(((np.abs(sim2 - mean_obs) / obs2) +
+                  (np.abs(obs2 - mean_obs) / obs2))**2)
+    return 1 - num/den
+
+
+# ==============================
+# 4. OPTIONAL — Bi-modal separation (Cho & Olivera 2009)
+# ==============================
+def split_bimodal(obs, sim, threshold=None):
+    """
+    Splits data into two groups based on threshold.
+    If threshold=None → use median of observed.
+    """
+    if threshold is None:
+        threshold = np.median(obs)
+
+    low_mask = obs <= threshold
+    high_mask = obs > threshold
+
+    return (obs[low_mask], sim[low_mask]), (obs[high_mask], sim[high_mask])
+
+
+# ==============================
+# 5. Compute all metrics
+# ==============================
+classic_nse = NSE(obs, sim)
+classic_d = d_index(obs, sim)
+
+log_nse = NSE_log(obs, sim)
+rel_nse = NSE_rel(obs, sim)
+
+log_d = d_log(obs, sim)
+rel_d = d_rel(obs, sim)
+
+# Bimodal example
+(low_obs, low_sim), (high_obs, high_sim) = split_bimodal(obs, sim)
+low_nse = NSE(low_obs, low_sim)
+high_nse = NSE(high_obs, high_sim)
+
+
+# ==============================
+# 6. Display results
+# ==============================
+print("\n========== CLASSIC METRICS ==========")
+print(f"NSE                    : {classic_nse: .4f}")
+print(f"Index of Agreement (d) : {classic_d: .4f}")
+
+print("\n========== KRAUSE et al. (2005) METRICS ==========")
+print(f"Log-NSE                : {log_nse: .4f}")
+print(f"Relative NSE           : {rel_nse: .4f}")
+print(f"Log-Index of Agreement : {log_d: .4f}")
+print(f"Relative d             : {rel_d: .4f}")
+
+print("\n========== BI-MODAL NSE (Cho & Olivera, 2009) ==========")
+print(f"NSE for LOW group      : {low_nse: .4f}")
+print(f"NSE for HIGH group     : {high_nse: .4f}")
+
+
+--- output
+
+========== CLASSIC METRICS ==========
+NSE                    :  0.5710
+Index of Agreement (d) :  0.8946
+
+========== KRAUSE et al. (2005) METRICS ==========
+Log-NSE                :  0.3986
+Relative NSE           :  0.5891
+Log-Index of Agreement :  0.8090
+Relative d             :  0.8023
+
+========== BI-MODAL NSE (Cho & Olivera, 2009) ==========
+NSE for LOW group      : -0.7348
+NSE for HIGH group     : -0.3489
+
+### [2] code
+import pandas as pd
+import numpy as np
+
+# ==============================
+# 1. Load your data
+# ==============================
+df = pd.read_excel("Hurricane_Ike_Galveston_HWM.xlsx")
+
+obs = df["Observed"].astype(float).to_numpy()
+sim = df["Simulated"].astype(float).to_numpy()
+
+mask = ~np.isnan(obs) & ~np.isnan(sim)
+obs = obs[mask]
+sim = sim[mask]
+
+# ==============================
+# 2. KGE (Gupta et al., 2009)
+# ==============================
+
+def KGE(obs, sim):
+    """
+    Kling-Gupta Efficiency (2009)
+    KGE = 1 - sqrt( (r-1)^2 + (β-1)^2 + (γ-1)^2 )
+    where:
+      r = Pearson correlation
+      β = mean(sim)/mean(obs)
+      γ = (cv_sim/cv_obs)
+    """
+    # Pearson correlation
+    r = np.corrcoef(obs, sim)[0, 1]
+
+    # Bias ratio
+    beta = np.mean(sim) / np.mean(obs)
+
+    # Variability ratio
+    cv_sim = np.std(sim, ddof=1) / np.mean(sim)
+    cv_obs = np.std(obs, ddof=1) / np.mean(obs)
+    gamma = cv_sim / cv_obs
+
+    # KGE formula
+    kge = 1 - np.sqrt((r - 1)**2 + (beta - 1)**2 + (gamma - 1)**2)
+
+    return float(kge), float(r), float(beta), float(gamma)
+
+kge, r, beta, gamma = KGE(obs, sim)
+
+print("\n========== KGE RESULTS ==========")
+print(f"Pearson r                : {r:.4f}")
+print(f"Bias ratio β             : {beta:.4f}")
+print(f"Variability ratio γ      : {gamma:.4f}")
+print(f"Kling–Gupta Efficiency   : {kge:.4f}")
+
+--- output
+
+========== KGE RESULTS ==========
+Pearson r                : 0.8076
+Bias ratio β             : 0.9496
+Variability ratio γ      : 1.1412
+Kling–Gupta Efficiency   : 0.7561
+
+### [3] code
+# ==============================
+# FINAL SUMMARY OF ALL PERFORMANCE INDICES
+# ==============================
+
+summary_lines = [
+    "===================================================",
+    "        COMPLETE MODEL PERFORMANCE SUMMARY",
+    "===================================================",
+
+    "\n--- Standard Regression Statistics ---",
+    f"Pearson Correlation Coefficient (r)      : {r:.4f}",
+    f"Coefficient of Determination (R²)        : {r2:.4f}",
+    f"Regression Slope                         : {slope:.4f}",
+    f"Regression Intercept                     : {intercept:.4f}",
+
+    "\n--- Error Statistics ---",
+    f"Mean Absolute Error (MAE)                : {mae_val:.4f}",
+    f"Mean Squared Error (MSE)                 : {mse_val:.4f}",
+    f"Root Mean Squared Error (RMSE)           : {rmse_val:.4f}",
+    f"RMSE-Standard Deviation Ratio (RSR)      : {rsr_val:.4f}",
+    f"Mean Bias Error (MBE)                    : {(sim - obs).mean():.4f}",
+
+    "\n--- Dimensionless Statistics ---",
+    f"Nash–Sutcliffe Efficiency (NSE)          : {nse_val:.4f}",
+    f"Index of Agreement (d)                   : {d_val:.4f}",
+    f"Percent Bias (PBIAS %)                   : {pbias_val:.4f}",
+
+    "\n--- Krause et al. (2005) Statistics ---",
+    f"Log-transformed NSE                      : {log_nse:.4f}",
+    f"Relative NSE                             : {rel_nse:.4f}",
+    f"Log-transformed Index of Agreement       : {log_d:.4f}",
+    f"Relative Index of Agreement              : {rel_d:.4f}",
+
+    "\n--- Bi-modal NSE Statistics ---",
+    f"NSE for LOW Flow Group                   : {low_nse:.4f}",
+    f"NSE for HIGH Flow Group                  : {high_nse:.4f}",
+
+    "\n--- Kling–Gupta Efficiency Statistics ---",
+    f"Kling–Gupta Efficiency (KGE)             : {kge:.4f}",
+    f"Bias Ratio (β)                           : {beta:.4f}",
+    f"Variability Ratio (γ)                    : {gamma:.4f}",
+
+    "\n--- Moriasi et al. (2015) Performance Classes ---",
+    f"R² Performance Class                     : {classify_r2_flow_watershed(r2)}",
+    f"NSE Performance Class                    : {classify_nse_flow_watershed(nse_val)}",
+    f"PBIAS Performance Class                  : {classify_pbias_flow_watershed(pbias_val)}",
+
+    "\n===================================================",
+    "              END OF SUMMARY",
+    "===================================================",
+]
+
+# ✅ Print line-by-line to avoid truncation
+for line in summary_lines:
+    print(line)
+--- output
+===================================================
+        COMPLETE MODEL PERFORMANCE SUMMARY
+===================================================
+
+--- Standard Regression Statistics ---
+Pearson Correlation Coefficient (r)      : 0.8076
+Coefficient of Determination (R²)        : 0.6523
+Regression Slope                         : 0.8753
+Regression Intercept                     : 0.1021
+
+--- Error Statistics ---
+Mean Absolute Error (MAE)                : 0.4815
+Mean Squared Error (MSE)                 : 0.4092
+Root Mean Squared Error (RMSE)           : 0.6397
+RMSE-Standard Deviation Ratio (RSR)      : 0.6436
+Mean Bias Error (MBE)                    : -0.0691
+
+--- Dimensionless Statistics ---
+Nash–Sutcliffe Efficiency (NSE)          : 0.5710
+Index of Agreement (d)                   : 0.8946
+Percent Bias (PBIAS %)                   : 5.0352
+
+--- Krause et al. (2005) Statistics ---
+Log-transformed NSE                      : 0.3986
+Relative NSE                             : 0.5891
+Log-transformed Index of Agreement       : 0.8090
+Relative Index of Agreement              : 0.8023
+
+--- Bi-modal NSE Statistics ---
+NSE for LOW Flow Group                   : -0.7348
+NSE for HIGH Flow Group                  : -0.3489
+
+--- Kling–Gupta Efficiency Statistics ---
+Kling–Gupta Efficiency (KGE)             : 0.7561
+Bias Ratio (β)                           : 0.9496
+Variability Ratio (γ)                    : 1.1412
+
+--- Moriasi et al. (2015) Performance Classes ---
+R² Performance Class                     : Satisfactory
+NSE Performance Class                    : Satisfactory
+PBIAS Performance Class                  : Good
+
+===================================================
+              END OF SUMMARY
+===================================================

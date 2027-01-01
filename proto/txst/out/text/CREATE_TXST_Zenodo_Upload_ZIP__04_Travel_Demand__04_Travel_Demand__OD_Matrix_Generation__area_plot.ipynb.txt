@@ -1,0 +1,130 @@
+
+### [0] code
+import pandas as pd
+import geopandas as gpd
+import matplotlib.pyplot as plt
+import matplotlib.patches as mpatches
+from matplotlib.colors import ListedColormap, BoundaryNorm
+
+# -----------------------
+# Inputs
+# -----------------------
+excel_path = r"Galveston_SLD_186_Areas.xlsx"
+bg_shp_path = r"GC_SLD.shp"
+out_png = "Galveston_BG_AreaType.png"
+
+# -----------------------
+# Read Area_Type table
+# -----------------------
+df = pd.read_excel(excel_path)
+
+df["GEOID10"] = df["GEOID10"].astype(str).str.strip().str.zfill(12)
+df["GEOID20"] = df["GEOID20"].astype(str).str.strip().str.zfill(12)
+
+join_key = "GEOID20"  # switch to "GEOID10" if your shapefile uses 2010 GEOIDs
+df = df[[join_key, "Area_Type"]].copy()
+
+# Labels you requested
+area_type_labels = {
+    1: "CBD",
+    2: "Urban",
+    3: "Urban Fringe",
+    4: "Suburban",
+    5: "Rural",
+}
+
+# -----------------------
+# Read Block Group shapefile
+# -----------------------
+gdf_bg = gpd.read_file(bg_shp_path)
+
+possible_id_fields = ["GEOID20", "GEOID10", "GEOID"]
+id_field = next((c for c in possible_id_fields if c in gdf_bg.columns), None)
+if id_field is None:
+    raise ValueError(f"Could not find a GEOID field. Columns: {list(gdf_bg.columns)}")
+
+gdf_bg[id_field] = gdf_bg[id_field].astype(str).str.strip().str.zfill(12)
+
+gdf = gdf_bg.merge(df, left_on=id_field, right_on=join_key, how="left")
+gdf["Area_Type"] = pd.to_numeric(gdf["Area_Type"], errors="coerce")
+
+# -----------------------
+# Color settings (more colorful)
+# -----------------------
+# 5 vivid colors (you can swap these if you want)
+colors = ["#e41a1c", "#377eb8", "#4daf4a", "#984ea3", "#ff7f00"]  # red, blue, green, purple, orange
+cmap = ListedColormap(colors)
+
+# Categories 1..5 -> 5 bins
+bounds = [0.5, 1.5, 2.5, 3.5, 4.5, 5.5]
+norm = BoundaryNorm(bounds, cmap.N)
+
+# -----------------------
+# Plot
+# -----------------------
+fig, ax = plt.subplots(1, 1, figsize=(11, 11), dpi=160)
+
+# Main plot (non-missing)
+gdf_non_missing = gdf[gdf["Area_Type"].notna()].copy()
+gdf_non_missing.plot(
+    column="Area_Type",
+    cmap=cmap,
+    norm=norm,
+    linewidth=0.25,
+    edgecolor="white",
+    ax=ax,
+)
+
+# Missing overlay
+gdf_missing = gdf[gdf["Area_Type"].isna()]
+if len(gdf_missing) > 0:
+    gdf_missing.plot(ax=ax, color="#d9d9d9", linewidth=0.25, edgecolor="white")
+
+# Title + clean axes
+ax.set_title("Galveston Block Groups by Area Type", fontsize=16, pad=12)
+ax.set_axis_off()
+
+# -----------------------
+# Manual legend (always shows) - bottom right
+# -----------------------
+handles = []
+for i, c in enumerate([1, 2, 3, 4, 5], start=0):
+    handles.append(mpatches.Patch(color=colors[i], label=f"{c} = {area_type_labels[c]}"))
+
+if len(gdf_missing) > 0:
+    handles.append(mpatches.Patch(color="#d9d9d9", label="Missing"))
+
+leg = ax.legend(
+    handles=handles,
+    title="Area Type",
+    loc="lower right",
+    frameon=True,
+    framealpha=0.95,
+    facecolor="white",
+    edgecolor="#333333",
+    fontsize=10,
+    title_fontsize=11,
+)
+
+plt.tight_layout()
+plt.savefig(out_png, dpi=300, bbox_inches="tight")
+plt.show()
+
+print("Saved:", out_png)
+print("Shapefile GEOID field used:", id_field)
+print("Area_Type counts:")
+print(gdf["Area_Type"].value_counts(dropna=False).sort_index())
+--- output
+<Figure size 1760x1760 with 1 Axes>
+--- output
+Saved: Galveston_BG_AreaType.png
+Shapefile GEOID field used: GEOID20
+Area_Type counts:
+Area_Type
+1.0      1
+2.0     18
+3.0     18
+4.0    122
+5.0     27
+NaN      8
+Name: count, dtype: int64

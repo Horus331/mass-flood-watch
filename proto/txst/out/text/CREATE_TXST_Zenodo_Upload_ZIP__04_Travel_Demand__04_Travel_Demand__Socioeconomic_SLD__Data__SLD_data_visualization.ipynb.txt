@@ -1,0 +1,96 @@
+
+### [0] code
+import geopandas as gpd
+import matplotlib.pyplot as plt
+import matplotlib.colors as mcolors
+### [1] code
+
+
+# Load the updated shapefile with merged CSV attributes
+shapefile_path = "Galveston_County_SLD.shp"
+gdf = gpd.read_file(shapefile_path)
+
+
+
+### [2] code
+# Ensure the 'SLC_score' column exists
+if "SLC_score" not in gdf.columns:
+    raise ValueError("Column 'SLC_score' not found in the shapefile. Check attribute table.")
+
+
+### [3] code
+
+
+# Convert CRS to Web Mercator (EPSG:3857) for basemap support
+gdf = gdf.to_crs(epsg=3857)
+
+# Create the figure
+fig, ax = plt.subplots(figsize=(14, 10))
+
+# Use "viridis" colormap for colorblind-friendly gradient (blue → green → yellow)
+cmap = plt.cm.viridis
+norm = mcolors.Normalize(vmin=gdf["SLC_score"].min(), vmax=gdf["SLC_score"].max())
+
+# Plot the choropleth map
+gdf.plot(column="SLC_score", cmap=cmap, linewidth=0.6, edgecolor="black", legend=False, ax=ax, norm=norm)
+
+ 
+
+# Add a single color bar
+sm = plt.cm.ScalarMappable(cmap=cmap, norm=norm)
+sm._A = []
+cbar = fig.colorbar(sm, ax=ax, fraction=0.03, pad=0.02)
+cbar.set_label("Social Vulnerability Score (SLC Score)", fontsize=12)
+
+# Title & Aesthetics
+ax.set_title("Social Vulnerability Map - Galveston County", fontsize=16, fontweight="bold")
+ax.axis("off")  # Hide axis for cleaner visualization
+
+# Show the plot
+plt.show()
+
+--- output
+<Figure size 1400x1000 with 2 Axes>
+### [4] code
+# Ensure the required columns exist
+for col in ["VMT_per_wo", "Com_VMT_Pe"]:
+    if col not in gdf.columns:
+        raise ValueError(f"Column '{col}' not found in the shapefile. Check attribute table.")
+### [5] code
+
+# Convert CRS to Web Mercator (EPSG:3857) for better visualization
+gdf = gdf.to_crs(epsg=3857)
+
+# Define function to plot VMT metrics
+def plot_vmt_metric(column, title, color_map):
+    fig, ax = plt.subplots(figsize=(14, 10))
+
+    # Normalize color scale
+    norm = mcolors.Normalize(vmin=gdf[column].min(), vmax=gdf[column].max())
+
+    # Plot the choropleth map
+    gdf.plot(column=column, cmap=color_map, linewidth=0.6, edgecolor="black", legend=False, ax=ax, norm=norm)
+
+    # Add a single color bar
+    sm = plt.cm.ScalarMappable(cmap=color_map, norm=norm)
+    sm._A = []
+    cbar = fig.colorbar(sm, ax=ax, fraction=0.03, pad=0.02)
+    cbar.set_label(f"{title}", fontsize=12)
+
+    # Title & Aesthetics
+    ax.set_title(f"{title}", fontsize=16, fontweight="bold")
+    ax.axis("off")  # Hide axis for cleaner visualization
+
+    # Show the plot
+    plt.show()
+
+# Plot VMT_per_wo (Vehicle Miles Traveled per Worker)
+plot_vmt_metric("VMT_per_wo", "Vehicle Miles Traveled per Worker (VMT_per_wo)", plt.cm.viridis)
+
+# Plot Com_VMT_Pe (Commuter Vehicle Miles Traveled per Person)
+plot_vmt_metric("Com_VMT_Pe", "Commuter Vehicle Miles Traveled per Person (Com_VMT_Pe)", plt.cm.plasma)
+
+--- output
+<Figure size 1400x1000 with 2 Axes>
+--- output
+<Figure size 1400x1000 with 2 Axes>

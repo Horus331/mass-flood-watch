@@ -1,0 +1,954 @@
+
+### [0] code
+# Cell 0: Imports
+import pandas as pd
+### [1] code
+# Cell 1: LOAD THE RAW DATA (Excel files)
+skim_xlsx = "skim_matrix_T0.xlsx"
+base_xlsx = "Galveston_SLD_extracted.xlsx"
+
+# If you don't know sheet names, uncomment these:
+# print("Skim sheets:", pd.ExcelFile(skim_xlsx).sheet_names)
+# print("Base sheets:", pd.ExcelFile(base_xlsx).sheet_names)
+
+df_skim = pd.read_excel(skim_xlsx, sheet_name=0)   # first sheet
+df_base = pd.read_excel(base_xlsx, sheet_name=0)   # first sheet
+
+print("Skim shape:", df_skim.shape)
+print("Base shape:", df_base.shape)
+df_skim.head(2)
+--- output
+Skim shape: (187, 188)
+Base shape: (194, 27)
+
+--- output
+     Unnamed: 0  VISUM_No_col             1             2             3  \
+0  VISUM_No_row           NaN  4.816772e+11  4.816772e+11  4.816773e+11   
+1             1  4.816772e+11  0.000000e+00  1.288521e+03  2.139344e+03   
+
+              4             7             8             9            10  ...  \
+0  4.816772e+11  4.816772e+11  4.816772e+11  4.816772e+11  4.816772e+11  ...   
+1  1.012793e+03  9.078464e+02  1.037218e+03  2.178967e+03  1.058997e+03  ...   
+
+            185           186           187           188           189  \
+0  4.816772e+11  4.816772e+11  4.816772e+11  4.816772e+11  4.816773e+11   
+1  2.241866e+03  1.224102e+03  5.367305e+02  8.027089e+02  2.875780e+03   
+
+            190           191           192           193           194  
+0  4.816772e+11  4.816772e+11  4.816772e+11  4.816772e+11  4.816772e+11  
+1  5.784404e+02  1.197990e+03  1.390755e+03  1.115160e+03  1.099756e+03  
+
+[2 rows x 188 columns]
+### [2] code
+# Cell 2: EXTRACT VALID ZONES FROM VISUM SKIM
+# Destination zones are in the first row (index 0) starting from 3rd column (index 2)
+
+valid_zones_raw = df_skim.iloc[0, 2:].values
+
+valid_zones = []
+for z in valid_zones_raw:
+    if pd.notna(z):
+        # Convert float-like to int->str to remove '.0'
+        clean_z = str(int(float(z)))
+        valid_zones.append(clean_z)
+
+print(f"Total valid zones found in VISUM Skim: {len(valid_zones)}")
+print("Example zones:", valid_zones[:10])
+--- output
+Total valid zones found in VISUM Skim: 186
+Example zones: ['481677235012', '481677204001', '481677256004', '481677222004', '481677228002', '481677211001', '481677241012', '481677221004', '481677253001', '481677254001']
+
+### [3] code
+# Cell 3: IDENTIFY THE MISSING ZONES
+# Ensure GEOID10 is string and cleaned
+
+df_base["GEOID10"] = df_base["GEOID10"].astype("string").str.strip()
+
+# If GEOID10 sometimes comes as '12345.0', clean it:
+df_base["GEOID10"] = df_base["GEOID10"].str.replace(r"\.0$", "", regex=True)
+
+missing_zones = df_base.loc[~df_base["GEOID10"].isin(valid_zones), "GEOID10"].tolist()
+
+print(f"Total zones in raw SLD base data: {len(df_base)}")
+print(f"Dropping the following {len(missing_zones)} missing block groups:")
+for z in missing_zones:
+    print(" -", z)
+--- output
+Total zones in raw SLD base data: 194
+Dropping the following 8 missing block groups:
+ - 481677239001
+ - 481677239003
+ - 481679900000
+ - 481677239004
+ - 481677239002
+ - 481677217005
+ - 481677221002
+ - 481677222001
+
+### [4] code
+# Cell 4: FILTER AND SAVE THE CLEAN DATASET (CSV + Excel)
+
+df_clean_base = df_base[df_base["GEOID10"].isin(valid_zones)].copy()
+
+print(f"\nFinal clean dataset contains: {len(df_clean_base)} zones.")
+
+out_csv  = "Galveston_SLD_186_Areas.csv"
+out_xlsx = "Galveston_SLD_186_Areas.xlsx"
+
+df_clean_base.to_csv(out_csv, index=False)
+df_clean_base.to_excel(out_xlsx, index=False, engine="openpyxl")
+
+print("Successfully saved:")
+print(" -", out_csv)
+print(" -", out_xlsx)
+
+df_clean_base.head(3)
+--- output
+
+Final clean dataset contains: 186 zones.
+Successfully saved:
+ - Galveston_SLD_186_Areas.csv
+ - Galveston_SLD_186_Areas.xlsx
+
+--- output
+        GEOID10       GEOID20     Ac_Total  TotPop    HH  P_WrkAge  AutoOwn0  \
+0  481677235012  481677235012   588.069831     575   219     0.610         5   
+1  481677204001  481677204001  2558.174656    5485  1710     0.589        38   
+2  481677256004  481677256004    49.177101    1130   495     0.602        42   
+
+    Pct_AO0  R_LowWageW  R_MedWageW  ...  E8_Ent  E8_Ed  E8_Hlth  E8_Pub  \
+0  0.022831          62          87  ...       6      0        0       0   
+1  0.022222         335         371  ...     179     40       91     110   
+2  0.084848          77         140  ...       0      0        8       0   
+
+   E_LowWageW  E_MedWageW  E_HiWageWk  E_PctLowWa  SLC_score  Area_Type  
+0          11           5           2    0.611111  80.847896          5  
+1         301         393         322    0.296260  76.844558          4  
+2           6           3           5    0.428571  92.981660          2  
+
+[3 rows x 27 columns]
+### [5] code
+# Cell 0: Imports
+import pandas as pd
+### [6] code
+# Cell 1: LOAD AND PREP DATA (Excel)
+# File contains the 186 active zones + Area_Type + socio-economic/employment columns
+in_xlsx = "Galveston_SLD_186_Areas.xlsx"
+
+# If you don't know the sheet name, uncomment:
+# print("Sheets:", pd.ExcelFile(in_xlsx).sheet_names)
+
+df = pd.read_excel(in_xlsx, sheet_name=0)
+
+print("Loaded:", in_xlsx)
+print("Shape:", df.shape)
+df.head(3)
+--- output
+Loaded: Galveston_SLD_186_Areas.xlsx
+Shape: (186, 27)
+
+--- output
+        GEOID10       GEOID20     Ac_Total  TotPop    HH  P_WrkAge  AutoOwn0  \
+0  481677235012  481677235012   588.069831     575   219     0.610         5   
+1  481677204001  481677204001  2558.174656    5485  1710     0.589        38   
+2  481677256004  481677256004    49.177101    1130   495     0.602        42   
+
+    Pct_AO0  R_LowWageW  R_MedWageW  ...  E8_Ent  E8_Ed  E8_Hlth  E8_Pub  \
+0  0.022831          62          87  ...       6      0        0       0   
+1  0.022222         335         371  ...     179     40       91     110   
+2  0.084848          77         140  ...       0      0        8       0   
+
+   E_LowWageW  E_MedWageW  E_HiWageWk  E_PctLowWa  SLC_score  Area_Type  
+0          11           5           2    0.611111  80.847896          5  
+1         301         393         322    0.296260  76.844558          4  
+2           6           3           5    0.428571  92.981660          2  
+
+[3 rows x 27 columns]
+### [7] code
+# Cell 2: Ensure necessary columns exist; fill NaNs with 0 to prevent math errors
+cols_to_fill = ["HH", "E8_Ret", "E8_off", "E8_Ind", "E8_Pub", "E8_Hlth", "E8_Ed"]
+for col in cols_to_fill:
+    if col in df.columns:
+        df[col] = df[col].fillna(0)
+
+# Make sure Area_Type is usable
+if "Area_Type" in df.columns:
+    df["Area_Type"] = pd.to_numeric(df["Area_Type"], errors="coerce")
+### [8] code
+# Cell 3: Define Raw Coefficients from Manual (Strictly ED-1 for Education)
+
+hbw_inc1 = {  # Table 4.9
+    1: {'HH': 0.0120, 'Ret': 0.0710, 'Off': 0.0680, 'Ind': 0.1140, 'Pub': 0.0480, 'Hlth': 0.0750, 'Ed': 0.1710},
+    2: {'HH': 0.0090, 'Ret': 0.1290, 'Off': 0.0700, 'Ind': 0.2070, 'Pub': 0.1010, 'Hlth': 0.1080, 'Ed': 0.1530},
+    3: {'HH': 0.0110, 'Ret': 0.1330, 'Off': 0.1080, 'Ind': 0.1610, 'Pub': 0.0590, 'Hlth': 0.0780, 'Ed': 0.1010},
+    4: {'HH': 0.0070, 'Ret': 0.1170, 'Off': 0.0560, 'Ind': 0.0770, 'Pub': 0.0160, 'Hlth': 0.0730, 'Ed': 0.0950},
+    5: {'HH': 0.0110, 'Ret': 0.1460, 'Off': 0.0470, 'Ind': 0.0510, 'Pub': 0.0300, 'Hlth': 0.0500, 'Ed': 0.0950}
+}
+
+hbw_inc2 = {  # Table 4.10
+    1: {'HH': 0.0200, 'Ret': 0.0970, 'Off': 0.0970, 'Ind': 0.2080, 'Pub': 0.3460, 'Hlth': 0.2300, 'Ed': 0.0890},
+    2: {'HH': 0.0270, 'Ret': 0.1440, 'Off': 0.0920, 'Ind': 0.4460, 'Pub': 0.2100, 'Hlth': 0.2590, 'Ed': 0.4010},
+    3: {'HH': 0.0160, 'Ret': 0.1570, 'Off': 0.2000, 'Ind': 0.2760, 'Pub': 0.1350, 'Hlth': 0.1170, 'Ed': 0.1990},
+    4: {'HH': 0.0070, 'Ret': 0.1800, 'Off': 0.1010, 'Ind': 0.1670, 'Pub': 0.0790, 'Hlth': 0.0800, 'Ed': 0.0960},
+    5: {'HH': 0.0220, 'Ret': 0.1450, 'Off': 0.1740, 'Ind': 0.0870, 'Pub': 0.0860, 'Hlth': 0.0730, 'Ed': 0.0750}
+}
+
+hbw_inc3 = {  # Table 4.11
+    1: {'HH': 0.1350, 'Ret': 0.1540, 'Off': 0.2710, 'Ind': 0.2330, 'Pub': 0.5970, 'Hlth': 0.5090, 'Ed': 0.3270},
+    2: {'HH': 0.2190, 'Ret': 0.2040, 'Off': 0.1640, 'Ind': 0.2650, 'Pub': 0.2320, 'Hlth': 0.2710, 'Ed': 0.1860},
+    3: {'HH': 0.2300, 'Ret': 0.2860, 'Off': 0.2890, 'Ind': 0.2420, 'Pub': 0.1560, 'Hlth': 0.3480, 'Ed': 0.3720},
+    4: {'HH': 0.2700, 'Ret': 0.2280, 'Off': 0.2960, 'Ind': 0.2790, 'Pub': 0.1710, 'Hlth': 0.2700, 'Ed': 0.1320},
+    5: {'HH': 0.2040, 'Ret': 0.2350, 'Off': 0.1390, 'Ind': 0.5380, 'Pub': 0.1370, 'Hlth': 0.5790, 'Ed': 0.3280}
+}
+
+hbw_inc4 = {  # Table 4.12
+    1: {'HH': 0.2620, 'Ret': 0.2820, 'Off': 0.3340, 'Ind': 0.2410, 'Pub': 0.4230, 'Hlth': 0.1800, 'Ed': 0.3270},
+    2: {'HH': 0.1190, 'Ret': 0.2570, 'Off': 0.2060, 'Ind': 0.3150, 'Pub': 0.2490, 'Hlth': 0.1910, 'Ed': 0.3030},
+    3: {'HH': 0.1610, 'Ret': 0.3080, 'Off': 0.1770, 'Ind': 0.3050, 'Pub': 0.1780, 'Hlth': 0.3390, 'Ed': 0.2580},
+    4: {'HH': 0.2930, 'Ret': 0.3000, 'Off': 0.2960, 'Ind': 0.2000, 'Pub': 0.1780, 'Hlth': 0.4340, 'Ed': 0.4330},
+    5: {'HH': 0.3200, 'Ret': 0.2720, 'Off': 0.3850, 'Ind': 0.2450, 'Pub': 0.1620, 'Hlth': 0.3890, 'Ed': 0.3280}
+}
+
+hbw_inc5 = {  # Table 4.13
+    1: {'HH': 0.2930, 'Ret': 0.7400, 'Off': 0.3240, 'Ind': 0.1900, 'Pub': 0.1790, 'Hlth': 0.3640, 'Ed': 0.3270},
+    2: {'HH': 0.2040, 'Ret': 0.4010, 'Off': 0.0720, 'Ind': 0.1870, 'Pub': 0.3180, 'Hlth': 0.4010, 'Ed': 0.3470},
+    3: {'HH': 0.1800, 'Ret': 0.6020, 'Off': 0.0760, 'Ind': 0.3380, 'Pub': 0.2590, 'Hlth': 0.3380, 'Ed': 0.1270},
+    4: {'HH': 0.2990, 'Ret': 0.4610, 'Off': 0.0570, 'Ind': 0.4510, 'Pub': 0.2050, 'Hlth': 0.3670, 'Ed': 0.2490},
+    5: {'HH': 0.2140, 'Ret': 0.2740, 'Off': 0.0920, 'Ind': 0.1750, 'Pub': 0.3290, 'Hlth': 0.1760, 'Ed': 0.3540}
+}
+### [9] code
+# Cell 4 (UPDATED): Calculate Combined HBW Rates Programmatically (STRICT SUM)
+hbw_composite_rates = {}
+for area in range(1, 6):
+    hbw_composite_rates[area] = {}
+    for var in ["HH", "Ret", "Off", "Ind", "Pub", "Hlth", "Ed"]:
+        # STRICT SUM (no weighting/averaging): add all 5 income-group coefficients
+        combined_val = (
+            hbw_inc1[area][var] +
+            hbw_inc2[area][var] +
+            hbw_inc3[area][var] +
+            hbw_inc4[area][var] +
+            hbw_inc5[area][var]
+        )
+        hbw_composite_rates[area][var] = round(combined_val, 4)
+
+hbw_composite_rates
+--- output
+{1: {'HH': 0.722,
+  'Ret': 1.344,
+  'Off': 1.094,
+  'Ind': 0.986,
+  'Pub': 1.593,
+  'Hlth': 1.358,
+  'Ed': 1.241},
+ 2: {'HH': 0.578,
+  'Ret': 1.135,
+  'Off': 0.604,
+  'Ind': 1.42,
+  'Pub': 1.11,
+  'Hlth': 1.23,
+  'Ed': 1.39},
+ 3: {'HH': 0.598,
+  'Ret': 1.486,
+  'Off': 0.85,
+  'Ind': 1.322,
+  'Pub': 0.787,
+  'Hlth': 1.22,
+  'Ed': 1.057},
+ 4: {'HH': 0.876,
+  'Ret': 1.286,
+  'Off': 0.806,
+  'Ind': 1.174,
+  'Pub': 0.649,
+  'Hlth': 1.224,
+  'Ed': 1.005},
+ 5: {'HH': 0.771,
+  'Ret': 1.072,
+  'Off': 0.837,
+  'Ind': 1.096,
+  'Pub': 0.744,
+  'Hlth': 1.267,
+  'Ed': 1.18}}
+### [10] code
+# Cell 5: Define HBNW rates (Retail, Ed-1, Other)
+hbnw_ret_rates = {1: 3.866, 2: 3.237, 3: 4.732, 4: 3.219, 5: 3.200}
+hbnw_ed1_rates = {1: 7.529, 2: 3.903, 3: 7.735, 4: 7.978, 5: 5.989}
+
+hbnw_oth_rates = {
+    1: {'HH': 0.4440, 'Off': 1.4320, 'Ind': 0.5060, 'Pub': 2.5930, 'Hlth': 4.1080},
+    2: {'HH': 0.4440, 'Off': 1.7340, 'Ind': 0.4770, 'Pub': 1.0890, 'Hlth': 1.9290},
+    3: {'HH': 0.4440, 'Off': 1.2160, 'Ind': 0.4420, 'Pub': 1.0890, 'Hlth': 5.9660},
+    4: {'HH': 0.4440, 'Off': 1.8070, 'Ind': 1.1910, 'Pub': 3.7830, 'Hlth': 3.4580},
+    5: {'HH': 0.4440, 'Off': 1.8570, 'Ind': 0.5960, 'Pub': 6.3370, 'Hlth': 3.4980}
+}
+### [11] code
+# Cell 6: Define NHB rates (Work-Based, Other)
+nhb_wb_rates = {
+    1: {'HH': 0.0581, 'Ret': 0.5570, 'Off': 0.6565, 'Ind': 0.3618, 'Pub': 0.2206, 'Hlth': 0.4249, 'Ed': 0.2890},
+    2: {'HH': 0.0923, 'Ret': 0.3214, 'Off': 0.7951, 'Ind': 0.4210, 'Pub': 0.1740, 'Hlth': 0.2138, 'Ed': 0.2236},
+    3: {'HH': 0.0891, 'Ret': 1.3949, 'Off': 0.4076, 'Ind': 0.1810, 'Pub': 0.1855, 'Hlth': 0.4961, 'Ed': 0.2651},
+    4: {'HH': 0.0886, 'Ret': 0.3000, 'Off': 0.5441, 'Ind': 0.3420, 'Pub': 0.3939, 'Hlth': 0.3745, 'Ed': 0.3857},
+    5: {'HH': 0.0880, 'Ret': 0.3979, 'Off': 0.3326, 'Ind': 0.4274, 'Pub': 0.2625, 'Hlth': 0.4010, 'Ed': 0.4511}
+}
+
+nhb_oth_rates = {
+    1: {'HH': 0.2309, 'Ret': 2.7190, 'Off': 0.1095, 'Ind': 0.1212, 'Pub': 0.5024, 'Hlth': 0.5111, 'Ed': 0.7640},
+    2: {'HH': 0.1967, 'Ret': 1.6456, 'Off': 0.2009, 'Ind': 0.1160, 'Pub': 0.2930, 'Hlth': 0.2202, 'Ed': 0.5664},
+    3: {'HH': 0.1999, 'Ret': 3.9691, 'Off': 0.2274, 'Ind': 0.2220, 'Pub': 0.2815, 'Hlth': 0.6259, 'Ed': 0.7879},
+    4: {'HH': 0.2004, 'Ret': 0.9650, 'Off': 0.3319, 'Ind': 0.4640, 'Pub': 0.6841, 'Hlth': 0.4665, 'Ed': 1.2003},
+    5: {'HH': 0.2010, 'Ret': 1.0701, 'Off': 0.4334, 'Ind': 0.4456, 'Pub': 0.4375, 'Hlth': 0.4490, 'Ed': 1.2129}
+}
+### [12] code
+# Cell 7: (Optional) quick column check before running
+required_cols = ["Area_Type", "HH", "E8_Ret", "E8_off", "E8_Ind", "E8_Pub", "E8_Hlth", "E8_Ed"]
+missing = [c for c in required_cols if c not in df.columns]
+print("Missing required columns:", missing)
+
+present = [c for c in required_cols if c in df.columns]
+df[present].head(3) if present else df.head(3)
+--- output
+Missing required columns: []
+
+--- output
+   Area_Type    HH  E8_Ret  E8_off  E8_Ind  E8_Pub  E8_Hlth  E8_Ed
+0          5   219       0       0       2       0        0      0
+1          4  1710     330      37      58     110       91     40
+2          2   495       0       6       0       0        8      0
+### [13] code
+# Cell 8: Calculation function (3 purposes, using dynamic HBW composite rates)
+def calculate_three_main_purposes(row):
+    atype = row["Area_Type"]
+
+    # 1) HBW (dynamic composite rates)
+    r_hbw = hbw_composite_rates.get(atype, hbw_composite_rates[4])
+    a_hbw = (
+        r_hbw["HH"]   * row["HH"] +
+        r_hbw["Ret"]  * row["E8_Ret"] +
+        r_hbw["Off"]  * row["E8_off"] +
+        r_hbw["Ind"]  * row["E8_Ind"] +
+        r_hbw["Pub"]  * row["E8_Pub"] +
+        r_hbw["Hlth"] * row["E8_Hlth"] +
+        r_hbw["Ed"]   * row["E8_Ed"]
+    )
+
+    # 2) HBNW (Retail + Ed1 + Other)
+    a_hbnw_ret = hbnw_ret_rates.get(atype, 3.219) * row["E8_Ret"]
+    a_hbnw_ed1 = hbnw_ed1_rates.get(atype, 7.978) * row["E8_Ed"]
+
+    r_hbnw_oth = hbnw_oth_rates.get(atype, hbnw_oth_rates[4])
+    a_hbnw_oth = (
+        r_hbnw_oth["HH"]   * row["HH"] +
+        r_hbnw_oth["Off"]  * row["E8_off"] +
+        r_hbnw_oth["Ind"]  * row["E8_Ind"] +
+        r_hbnw_oth["Pub"]  * row["E8_Pub"] +
+        r_hbnw_oth["Hlth"] * row["E8_Hlth"]
+    )
+
+    a_hbnw = a_hbnw_ret + a_hbnw_ed1 + a_hbnw_oth
+
+    # 3) NHB (Work-Based + Other)
+    r_nhb_wb = nhb_wb_rates.get(atype, nhb_wb_rates[4])
+    a_nhb_wb = (
+        r_nhb_wb["HH"]   * row["HH"] +
+        r_nhb_wb["Ret"]  * row["E8_Ret"] +
+        r_nhb_wb["Off"]  * row["E8_off"] +
+        r_nhb_wb["Ind"]  * row["E8_Ind"] +
+        r_nhb_wb["Pub"]  * row["E8_Pub"] +
+        r_nhb_wb["Hlth"] * row["E8_Hlth"] +
+        r_nhb_wb["Ed"]   * row["E8_Ed"]
+    )
+
+    r_nhb_oth = nhb_oth_rates.get(atype, nhb_oth_rates[4])
+    a_nhb_oth = (
+        r_nhb_oth["HH"]   * row["HH"] +
+        r_nhb_oth["Ret"]  * row["E8_Ret"] +
+        r_nhb_oth["Off"]  * row["E8_off"] +
+        r_nhb_oth["Ind"]  * row["E8_Ind"] +
+        r_nhb_oth["Pub"]  * row["E8_Pub"] +
+        r_nhb_oth["Hlth"] * row["E8_Hlth"] +
+        r_nhb_oth["Ed"]   * row["E8_Ed"]
+    )
+
+    a_nhb = a_nhb_wb + a_nhb_oth
+
+    return pd.Series([a_hbw, a_hbnw, a_nhb])
+### [14] code
+# Cell 9: Execution & output
+df[["A_HBW", "A_HBNW", "A_NHB"]] = df.apply(calculate_three_main_purposes, axis=1)
+df["A_Total"] = df["A_HBW"] + df["A_HBNW"] + df["A_NHB"]
+
+print("Preview of computed attractions:")
+df[["A_HBW", "A_HBNW", "A_NHB", "A_Total"]].head(5)
+--- output
+Preview of computed attractions:
+
+--- output
+      A_HBW    A_HBNW     A_NHB   A_Total
+0   171.041    98.428    65.037   334.506
+1  2243.228  3007.375  1249.351  6499.954
+2   299.574   245.616   152.503   697.693
+3   621.898   590.120   331.787  1543.805
+4   516.436   334.512   203.633  1054.581
+### [15] code
+# Cell 10: Save output to CSV + Excel
+out_csv = "Galveston_Attractions_Final_3_Purposes.csv"
+out_xlsx = "Galveston_Attractions_Final_3_Purposes.xlsx"
+
+df.to_csv(out_csv, index=False)
+df.to_excel(out_xlsx, index=False, engine="openpyxl")
+
+print("Trip Attractions successfully calculated and saved!")
+print(" -", out_csv)
+print(" -", out_xlsx)
+print("Final shape:", df.shape)
+--- output
+Trip Attractions successfully calculated and saved!
+ - Galveston_Attractions_Final_3_Purposes.csv
+ - Galveston_Attractions_Final_3_Purposes.xlsx
+Final shape: (186, 31)
+
+### [16] code
+# Cell 0: Imports
+import pandas as pd
+### [17] code
+# Cell 1: Load the dataset that contains your Attractions
+in_csv = "Galveston_Attractions_Final_3_Purposes.csv"
+df = pd.read_csv(in_csv)
+
+print("Loaded:", in_csv)
+print("Shape:", df.shape)
+df.head(3)
+--- output
+Loaded: Galveston_Attractions_Final_3_Purposes.csv
+Shape: (186, 31)
+
+--- output
+        GEOID10       GEOID20     Ac_Total  TotPop    HH  P_WrkAge  AutoOwn0  \
+0  481677235012  481677235012   588.069831     575   219     0.610         5   
+1  481677204001  481677204001  2558.174656    5485  1710     0.589        38   
+2  481677256004  481677256004    49.177101    1130   495     0.602        42   
+
+    Pct_AO0  R_LowWageW  R_MedWageW  ...  E_LowWageW  E_MedWageW  E_HiWageWk  \
+0  0.022831          62          87  ...          11           5           2   
+1  0.022222         335         371  ...         301         393         322   
+2  0.084848          77         140  ...           6           3           5   
+
+   E_PctLowWa  SLC_score  Area_Type     A_HBW    A_HBNW     A_NHB   A_Total  
+0    0.611111  80.847896          5   171.041    98.428    65.037   334.506  
+1    0.296260  76.844558          4  2243.228  3007.375  1249.351  6499.954  
+2    0.428571  92.981660          2   299.574   245.616   152.503   697.693  
+
+[3 rows x 31 columns]
+### [18] code
+# Cell 2: CALCULATE TRIP PRODUCTIONS 
+# Strictly using NCHRP Report 716 Parameters for < 500k pop
+
+# HBW Productions: 1.4 trips per household (NCHRP 716, pg. 41)
+df["P_HBW"] = 1.4 * df["HH"]
+
+# HBNW Productions: 5.1 trips per household (NCHRP 716, pg. 41)
+df["P_HBNW"] = 5.1 * df["HH"]
+
+# NHB Productions: 3.0 trips per household (NCHRP 716, pg. 41)
+df["P_NHB"] = 3.0 * df["HH"]
+### [19] code
+# Cell 3: TOTALS & OUTPUT
+
+# Total productions for QA/QC
+df["P_Total"] = df["P_HBW"] + df["P_HBNW"] + df["P_NHB"]
+
+# Save outputs
+out_csv = "Galveston_Trip_Generation_Complete.csv"
+out_xlsx = "Galveston_Trip_Generation_Complete.xlsx"
+
+df.to_csv(out_csv, index=False)
+df.to_excel(out_xlsx, index=False, engine="openpyxl")
+
+print("Saved:")
+print(" -", out_csv)
+print(" -", out_xlsx)
+print("Final shape:", df.shape)
+--- output
+Saved:
+ - Galveston_Trip_Generation_Complete.csv
+ - Galveston_Trip_Generation_Complete.xlsx
+Final shape: (186, 35)
+
+### [20] code
+# Cell 4: Quick preview of key columns
+preview_cols = ["GEOID10", "P_HBW", "A_HBW", "P_HBNW", "A_HBNW", "P_NHB", "A_NHB"]
+
+# Only show columns that exist (avoids errors if GEOID10 isn't present)
+preview_cols = [c for c in preview_cols if c in df.columns]
+
+print("Trip Ends Generated Successfully. Preview:")
+df[preview_cols].head()
+--- output
+Trip Ends Generated Successfully. Preview:
+
+--- output
+        GEOID10   P_HBW     A_HBW  P_HBNW    A_HBNW   P_NHB     A_NHB
+0  481677235012   306.6   171.041  1116.9    98.428   657.0    65.037
+1  481677204001  2394.0  2243.228  8721.0  3007.375  5130.0  1249.351
+2  481677256004   693.0   299.574  2524.5   245.616  1485.0   152.503
+3  481677222004   495.6   621.898  1805.4   590.120  1062.0   331.787
+4  481677228002   683.2   516.436  2488.8   334.512  1464.0   203.633
+### [21] code
+# Cell 0: Imports
+import pandas as pd
+### [22] code
+# Cell 1: Load the complete (unbalanced) Trip Generation dataset
+in_csv = "Galveston_Trip_Generation_Complete.csv"
+df = pd.read_csv(in_csv)
+
+print("Loaded:", in_csv)
+print("Shape:", df.shape)
+df.head(3)
+--- output
+Loaded: Galveston_Trip_Generation_Complete.csv
+Shape: (186, 35)
+
+--- output
+        GEOID10       GEOID20     Ac_Total  TotPop    HH  P_WrkAge  AutoOwn0  \
+0  481677235012  481677235012   588.069831     575   219     0.610         5   
+1  481677204001  481677204001  2558.174656    5485  1710     0.589        38   
+2  481677256004  481677256004    49.177101    1130   495     0.602        42   
+
+    Pct_AO0  R_LowWageW  R_MedWageW  ...  SLC_score  Area_Type     A_HBW  \
+0  0.022831          62          87  ...  80.847896          5   171.041   
+1  0.022222         335         371  ...  76.844558          4  2243.228   
+2  0.084848          77         140  ...  92.981660          2   299.574   
+
+     A_HBNW     A_NHB   A_Total   P_HBW  P_HBNW   P_NHB  P_Total  
+0    98.428    65.037   334.506   306.6  1116.9   657.0   2080.5  
+1  3007.375  1249.351  6499.954  2394.0  8721.0  5130.0  16245.0  
+2   245.616   152.503   697.693   693.0  2524.5  1485.0   4702.5  
+
+[3 rows x 35 columns]
+### [23] code
+# Cell 2: CALCULATE REGIONAL SUMS (control totals and raw attractions)
+
+# Productions (control totals)
+sum_p_hbw  = df["P_HBW"].sum()
+sum_p_hbnw = df["P_HBNW"].sum()
+sum_p_nhb  = df["P_NHB"].sum()
+
+# Raw attractions (to be scaled)
+sum_a_hbw  = df["A_HBW"].sum()
+sum_a_hbnw = df["A_HBNW"].sum()
+sum_a_nhb  = df["A_NHB"].sum()
+
+sum_p_hbw, sum_p_hbnw, sum_p_nhb, sum_a_hbw, sum_a_hbnw, sum_a_nhb
+--- output
+(np.float64(163976.4),
+ np.float64(597342.6),
+ np.float64(351378.0),
+ np.float64(181868.751),
+ np.float64(370464.578),
+ np.float64(123128.66500000001))
+### [24] code
+# Cell 3: CALCULATE BALANCING FACTORS
+factor_hbw  = sum_p_hbw  / sum_a_hbw
+factor_hbnw = sum_p_hbnw / sum_a_hbnw
+factor_nhb  = sum_p_nhb  / sum_a_nhb
+
+print(f"HBW Balancing Factor: {factor_hbw:.4f}")
+print(f"HBNW Balancing Factor: {factor_hbnw:.4f}")
+print(f"NHB Balancing Factor: {factor_nhb:.4f}\n")
+--- output
+HBW Balancing Factor: 0.9016
+HBNW Balancing Factor: 1.6124
+NHB Balancing Factor: 2.8537
+
+
+### [25] code
+# Cell 4: APPLY FACTORS TO CREATE BALANCED ATTRACTIONS
+df["A_HBW_Bal"]  = df["A_HBW"]  * factor_hbw
+df["A_HBNW_Bal"] = df["A_HBNW"] * factor_hbnw
+df["A_NHB_Bal"]  = df["A_NHB"]  * factor_nhb
+### [26] code
+# Cell 5: QA/QC VERIFICATION
+print("--- REGIONAL TOTALS VERIFICATION ---")
+print(f"HBW  Productions: {df['P_HBW'].sum():,.0f} | Balanced Attractions: {df['A_HBW_Bal'].sum():,.0f}")
+print(f"HBNW Productions: {df['P_HBNW'].sum():,.0f} | Balanced Attractions: {df['A_HBNW_Bal'].sum():,.0f}")
+print(f"NHB  Productions: {df['P_NHB'].sum():,.0f} | Balanced Attractions: {df['A_NHB_Bal'].sum():,.0f}")
+
+# Final balanced totals per block group
+df["A_Total_Bal"] = df["A_HBW_Bal"] + df["A_HBNW_Bal"] + df["A_NHB_Bal"]
+--- output
+--- REGIONAL TOTALS VERIFICATION ---
+HBW  Productions: 163,976 | Balanced Attractions: 163,976
+HBNW Productions: 597,343 | Balanced Attractions: 597,343
+NHB  Productions: 351,378 | Balanced Attractions: 351,378
+
+### [27] code
+# Cell 6: Keep only necessary columns + Save to CSV and Excel
+final_columns = [
+    "GEOID10", "Area_Type",
+    "P_HBW", "A_HBW_Bal",
+    "P_HBNW", "A_HBNW_Bal",
+    "P_NHB", "A_NHB_Bal",
+    "P_Total", "A_Total_Bal"
+]
+
+df_final = df[final_columns].copy()
+
+out_csv  = "Galveston_Balanced_Trip_Generation.csv"
+out_xlsx = "Galveston_Balanced_Trip_Generation.xlsx"
+
+df_final.to_csv(out_csv, index=False)
+df_final.to_excel(out_xlsx, index=False, engine="openpyxl")
+
+print("Saved:")
+print(" -", out_csv)
+print(" -", out_xlsx)
+print("Output shape:", df_final.shape)
+
+df_final.head(5)
+--- output
+Saved:
+ - Galveston_Balanced_Trip_Generation.csv
+ - Galveston_Balanced_Trip_Generation.xlsx
+Output shape: (186, 10)
+
+--- output
+        GEOID10  Area_Type   P_HBW    A_HBW_Bal  P_HBNW   A_HBNW_Bal   P_NHB  \
+0  481677235012          5   306.6   154.213889  1116.9   158.706772   657.0   
+1  481677204001          4  2394.0  2022.537956  8721.0  4849.136215  5130.0   
+2  481677256004          2   693.0   270.101740  2524.5   396.034894  1485.0   
+3  481677222004          4   495.6   560.715322  1805.4   951.518272  1062.0   
+4  481677228002          4   683.2   465.628733  2488.8   539.372128  1464.0   
+
+     A_NHB_Bal  P_Total   A_Total_Bal  
+0   185.599113   2080.5    498.519774  
+1  3565.331076  16245.0  10437.005247  
+2   435.204906   4702.5   1101.341541  
+3   946.835999   3363.0   2459.069592  
+4   581.116966   4636.0   1586.117827  
+### [28] code
+# =========================================================
+# 0. IMPORTS + FILE NAMES (EXCEL)
+# =========================================================
+import pandas as pd
+import numpy as np
+
+SKIM_XLSX = "skim_matrix_T0.xlsx"
+PA_XLSX   = "Galveston_Balanced_Trip_Generation.xlsx"
+
+OUT_XLSX  = "Galveston_OD_Trips_Distributed.xlsx"
+OUT_CSV   = "Galveston_OD_Trips_Distributed.csv"  # optional
+### [29] code
+# =========================================================
+# 1. PARSE THE VISUM SKIM MATRIX (T0) FROM EXCEL
+#   - Row zone IDs: Row 2, from Col C
+#   - Column zone IDs: Col B, from Row 3
+#   - Data grid: starts Row 3, Col C
+# =========================================================
+import pandas as pd
+import numpy as np
+
+SKIM_XLSX = "skim_matrix_T0.xlsx"
+
+df_skim_raw = pd.read_excel(SKIM_XLSX, sheet_name=0, header=None)
+
+# Row zone IDs (Destinations across the top): Excel Row 2 => pandas row 1
+row_zone_ids_raw = df_skim_raw.iloc[1, 2:].values
+row_zone_ids = [str(int(float(z))) for z in row_zone_ids_raw if pd.notna(z)]
+
+# Column zone IDs (Origins down the left): Excel Col B, from Row 3 => pandas rows 2:, col 1
+col_zone_ids_raw = df_skim_raw.iloc[2:, 1].values
+col_zone_ids = [str(int(float(o))) for o in col_zone_ids_raw if pd.notna(o)]
+
+# Travel time grid: Excel Row 3+, Col C+ => pandas rows 2:, cols 2:
+times_grid = df_skim_raw.iloc[2:, 2:].values
+
+# --- Safety check before building DataFrame ---
+print("times_grid shape:", times_grid.shape)
+print("len(col_zone_ids):", len(col_zone_ids))
+print("len(row_zone_ids):", len(row_zone_ids))
+
+# If you have trailing blank rows/cols in Excel, trim to match IDs
+times_grid = times_grid[:len(col_zone_ids), :len(row_zone_ids)]
+
+df_matrix = pd.DataFrame(times_grid, index=col_zone_ids, columns=row_zone_ids)
+
+df_skim = df_matrix.unstack().reset_index()
+df_skim.columns = ["Destination", "Origin", "Travel_Time_Secs"]
+
+df_skim["Travel_Time_Secs"] = pd.to_numeric(df_skim["Travel_Time_Secs"], errors="coerce")
+df_skim["Travel_Time_Mins"] = df_skim["Travel_Time_Secs"] / 60.0
+df_skim.loc[df_skim["Travel_Time_Mins"] < 2.0, "Travel_Time_Mins"] = 2.0
+--- output
+times_grid shape: (186, 186)
+len(col_zone_ids): 186
+len(row_zone_ids): 186
+
+### [30] code
+# =========================================================
+# 2. LOAD BALANCED TRIP ENDS FROM EXCEL & MERGE
+# =========================================================
+print("Loading balanced Trip Generation data (Excel)...")
+
+df_pa = pd.read_excel(PA_XLSX, sheet_name=0)
+df_pa["GEOID10"] = df_pa["GEOID10"].astype(str).str.strip()
+
+# Merge Productions (Origin)
+df_model = df_skim.merge(
+    df_pa[["GEOID10", "P_HBW", "P_HBNW", "P_NHB"]],
+    left_on="Origin", right_on="GEOID10", how="inner"
+).drop(columns=["GEOID10"])
+
+# Merge Attractions (Destination)
+df_model = df_model.merge(
+    df_pa[["GEOID10", "A_HBW_Bal", "A_HBNW_Bal", "A_NHB_Bal"]],
+    left_on="Destination", right_on="GEOID10", how="inner"
+).drop(columns=["GEOID10"])
+--- output
+Loading balanced Trip Generation data (Excel)...
+
+### [31] code
+# =========================================================
+# 3. FRICTION FACTORS (Medium (a) MPO)
+# =========================================================
+print("Calculating Gamma Function Friction Factors...")
+
+t = df_model["Travel_Time_Mins"]
+
+df_model["F_HBW"]  = (t ** -0.020) * np.exp(-0.123 * t)
+df_model["F_HBNW"] = (t ** -1.285) * np.exp(-0.094 * t)
+df_model["F_NHB"]  = (t ** -1.332) * np.exp(-0.100 * t)
+--- output
+Calculating Gamma Function Friction Factors...
+
+### [32] code
+# =========================================================
+# 4. GRAVITY MODEL DISTRIBUTION
+# =========================================================
+print("Running Gravity Model Distribution...")
+
+purposes = [
+    ("HBW",  "P_HBW",  "A_HBW_Bal",  "F_HBW"),
+    ("HBNW", "P_HBNW", "A_HBNW_Bal", "F_HBNW"),
+    ("NHB",  "P_NHB",  "A_NHB_Bal",  "F_NHB"),
+]
+
+for purpose, p_col, a_col, f_col in purposes:
+    w_col   = f"{purpose}_Weight"
+    tot_col = f"{purpose}_Total_Weight"
+    pr_col  = f"{purpose}_Prob"
+    tr_col  = f"Trips_{purpose}"
+
+    # A) weight
+    df_model[w_col] = df_model[a_col] * df_model[f_col]
+
+    # B) denominator by origin
+    sum_weights = df_model.groupby("Origin")[w_col].sum().reset_index()
+    sum_weights.rename(columns={w_col: tot_col}, inplace=True)
+    df_model = df_model.merge(sum_weights, on="Origin", how="left")
+
+    # C) probability
+    df_model[pr_col] = np.where(df_model[tot_col] > 0, df_model[w_col] / df_model[tot_col], 0)
+
+    # D) trips
+    df_model[tr_col] = df_model[p_col] * df_model[pr_col]
+--- output
+Running Gravity Model Distribution...
+
+### [33] code
+# =========================================================
+# 5. CLEAN + SAVE OUTPUT AS EXCEL (AND OPTIONAL CSV)
+# =========================================================
+df_model["Trips_HBW"]  = df_model["Trips_HBW"].round(2)
+df_model["Trips_HBNW"] = df_model["Trips_HBNW"].round(2)
+df_model["Trips_NHB"]  = df_model["Trips_NHB"].round(2)
+
+final_columns = ["Origin", "Destination", "Travel_Time_Mins", "Trips_HBW", "Trips_HBNW", "Trips_NHB"]
+final_output = df_model[final_columns].sort_values(by=["Origin", "Destination"])
+
+# Save to Excel
+final_output.to_excel(OUT_XLSX, index=False, sheet_name="OD_Trips")
+
+# Optional CSV
+final_output.to_csv(OUT_CSV, index=False)
+
+print("\nSuccess! Saved to:")
+print(" -", OUT_XLSX)
+print(" -", OUT_CSV)
+--- output
+
+Success! Saved to:
+ - Galveston_OD_Trips_Distributed.xlsx
+ - Galveston_OD_Trips_Distributed.csv
+
+### [34] code
+import pandas as pd
+import numpy as np
+### [35] code
+# Load the distributed OD person trips generated by the Gravity Model
+df_od = pd.read_excel('Galveston_OD_Trips_Distributed_Medium_a.xlsx')
+### [36] code
+# =========================================================
+# 1. APPLY AUTO OCCUPANCY FACTORS
+# =========================================================
+# Your customized Auto Occupancy Factors (Persons per Vehicle)
+vor_hbw = 1.10
+vor_hbnw = 1.72
+vor_nhb = 1.66
+### [37] code
+# Divide person trips by vehicle occupancy rate to get Daily Vehicle Trips
+df_od['Veh_HBW']  = df_od['Trips_HBW'] / vor_hbw
+df_od['Veh_HBNW'] = df_od['Trips_HBNW'] / vor_hbnw
+df_od['Veh_NHB']  = df_od['Trips_NHB'] / vor_nhb
+### [38] code
+# =========================================================
+# 2. PIVOT INTO SQUARE PA MATRICES (Production -> Attraction)
+# =========================================================
+# USING PIVOT_TABLE INSTEAD OF PIVOT TO HANDLE ANY DUPLICATES SAFELY
+PA_HBW  = df_od.pivot_table(index='Origin', columns='Destination', values='Veh_HBW', aggfunc='sum').fillna(0)
+PA_HBNW = df_od.pivot_table(index='Origin', columns='Destination', values='Veh_HBNW', aggfunc='sum').fillna(0)
+PA_NHB  = df_od.pivot_table(index='Origin', columns='Destination', values='Veh_NHB', aggfunc='sum').fillna(0)
+### [39] code
+# =========================================================
+# 3. APPLY AM PEAK HOUR % AND DIRECTIONAL SPLITS (PA to OD)
+# =========================================================
+# HBW from home (P -> A) = 14.3%
+# HBW to home (A -> P) = 0.1%
+OD_HBW = (PA_HBW * 0.143) + (PA_HBW.T * 0.001)
+
+# HBNW from home (P -> A) = 7.0%
+# HBNW to home (A -> P) = 1.0%
+OD_HBNW = (PA_HBNW * 0.070) + (PA_HBNW.T * 0.010)
+
+# NHB = 4.9% (Maintained at 50/50 directional split)
+OD_NHB = (PA_NHB * 0.50 + PA_NHB.T * 0.50) * 0.049
+### [40] code
+# =========================================================
+# 4. SUM INTO THE FINAL MASTER MATRIX
+# =========================================================
+AM_Peak_Total = OD_HBW + OD_HBNW + OD_NHB
+AM_Peak_Total = AM_Peak_Total.round(2)
+### [41] code
+# Save the final Master Matrix
+output_file = 'VISUM_Matrix_AM_Peak_Updated.xlsx'
+AM_Peak_Total.to_excel(output_file)
+### [42] code
+print(f"Success! Final Master AM Peak Matrix saved to '{output_file}'")
+print(f"Matrix shape: {AM_Peak_Total.shape}")
+--- output
+Success! Final Master AM Peak Matrix saved to 'VISUM_Matrix_AM_Peak_Updated.xlsx'
+Matrix shape: (186, 186)
+
+### [43] code
+import pandas as pd
+### [44] code
+# =========================================================
+# 1. LOAD THE DATA AND CREATE THE MAPPING DICTIONARY
+# =========================================================
+df_skim = pd.read_excel('skim_matrix_T0.xlsx')
+df_am_peak = pd.read_excel('VISUM_Matrix_AM_Peak_Updated.xlsx')
+### [45] code
+# Extract VISUM Zones and GEOIDs from the Skim Matrix
+visum_zones = df_skim.columns[2:]
+geoid_codes = df_skim.iloc[0, 2:].values
+### [46] code
+# Clean up the GEOID codes
+geoid_clean = [str(int(float(g))) if pd.notna(g) else None for g in geoid_codes]
+
+# Create the dictionary: { '481677235012': '1', '481677204001': '2', ... }
+geo_to_visum = dict(zip(geoid_clean, visum_zones))
+### [47] code
+# =========================================================
+# 2. PREP THE AM PEAK MATRIX
+# =========================================================
+# Ensure Origin column is string type
+df_am_peak['Origin'] = df_am_peak['Origin'].astype(str)
+
+# Set the Origin column as the index so we just have the data grid left
+df_am_peak.set_index('Origin', inplace=True)
+### [48] code
+# =========================================================
+# 3. ADD THE NEW VISUM ROW (COLUMNS MULTI-INDEX)
+# =========================================================
+# Grab the existing Destination GEOIDs from the column headers
+col_geoids = df_am_peak.columns.astype(str)
+
+# Look up their corresponding VISUM Zones
+col_visum = [geo_to_visum.get(g, 'Unknown') for g in col_geoids]
+
+# Create a 2-tier column header (VISUM Zone on top, GEOID on bottom)
+df_am_peak.columns = pd.MultiIndex.from_arrays(
+    [col_visum, col_geoids],
+    names=['VISUM_Dest', 'GEOID_Dest']
+)
+### [49] code
+# =========================================================
+# 4. ADD THE NEW VISUM COLUMN (ROWS MULTI-INDEX)
+# =========================================================
+# Grab the existing Origin GEOIDs from the row index
+row_geoids = df_am_peak.index.astype(str)
+
+# Look up their corresponding VISUM Zones
+row_visum = [geo_to_visum.get(g, 'Unknown') for g in row_geoids]
+
+# Create a 2-tier row index (VISUM Zone on left, GEOID on right)
+df_am_peak.index = pd.MultiIndex.from_arrays(
+    [row_visum, row_geoids],
+    names=['VISUM_Origin', 'GEOID_Origin']
+)
+### [50] code
+# =========================================================
+# 5. SAVE THE DUAL-INDEX MATRIX
+# =========================================================
+output_filename = 'VISUM_Matrix_AM_Peak_Dual_Index.xlsx'
+df_am_peak.to_excel(output_filename)
+
+print(f"Success! Matrix saved as '{output_filename}'")
+--- output
+Success! Matrix saved as 'VISUM_Matrix_AM_Peak_Dual_Index.xlsx'
+
+### [51] code
+import pandas as pd
+### [52] code
+# =========================================================
+# 1. LOAD THE EXISTING DUAL-INDEX MATRIX
+# =========================================================
+# We use header=[0, 1] to tell pandas the first 2 rows are column headers
+# We use index_col=[0, 1] to tell pandas the first 2 columns are row headers
+file_name = 'VISUM_Matrix_AM_Peak_Dual_Index.xlsx'
+df = pd.read_excel(file_name, header=[0, 1], index_col=[0, 1])
+### [53] code
+# =========================================================
+# 2. CONVERT VISUM ZONES TO NUMBERS FOR PROPER SORTING
+# =========================================================
+# Extract and convert the row VISUM zones (Level 0) to true integers
+row_visum_int = pd.to_numeric(df.index.get_level_values(0), errors='coerce')
+row_geoid = df.index.get_level_values(1)
+
+# Re-apply the integer index to the rows
+df.index = pd.MultiIndex.from_arrays([row_visum_int, row_geoid], names=df.index.names)
+### [54] code
+# Extract and convert the column VISUM zones (Level 0) to true integers
+col_visum_int = pd.to_numeric(df.columns.get_level_values(0), errors='coerce')
+col_geoid = df.columns.get_level_values(1)
+
+# Re-apply the integer index to the columns
+df.columns = pd.MultiIndex.from_arrays([col_visum_int, col_geoid], names=df.columns.names)
+### [55] code
+# =========================================================
+# 3. SORT THE MATRIX
+# =========================================================
+# Sort the rows (Origins) in ascending order based on VISUM zone
+df.sort_index(axis=0, level=0, inplace=True)
+
+# Sort the columns (Destinations) in ascending order based on VISUM zone
+df.sort_index(axis=1, level=0, inplace=True)
+### [56] code
+# =========================================================
+# 4. SAVE THE SORTED RESULT
+# =========================================================
+output_filename = 'VISUM_Matrix_AM_Peak_Dual_Index_Sorted.xlsx'
+df.to_excel(output_filename)
+
+print(f"Success! The matrix was sorted numerically and saved as '{output_filename}'")
+--- output
+Success! The matrix was sorted numerically and saved as 'VISUM_Matrix_AM_Peak_Dual_Index_Sorted.xlsx'

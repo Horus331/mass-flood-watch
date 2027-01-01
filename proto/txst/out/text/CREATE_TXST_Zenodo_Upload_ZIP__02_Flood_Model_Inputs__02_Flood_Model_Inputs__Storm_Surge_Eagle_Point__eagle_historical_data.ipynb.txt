@@ -1,0 +1,412 @@
+
+### [0] code
+# %%
+import requests
+import pandas as pd
+from io import StringIO
+import os
+import time
+import matplotlib.pyplot as plt
+import matplotlib.dates as mdates
+
+SAVE_DIR    = os.getcwd()
+STATION_ID  = "8771013"    # Eagle Point, Galveston Bay
+BASE_URL    = "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter"
+
+START_YEAR  = 1993
+END_YEAR    = 2024
+
+# ---------------------------------------------------------------
+# DATUM OFFSET: MLLW → NAVD88 at Eagle Point (8771013)
+# Source : NOAA VDatum — https://vdatum.noaa.gov
+# Input  : Lat 29.4800, Lon -94.9170, MLLW → NAVD88
+# Value  : -0.085 m  (user verified)
+# NOTE   : Earlier VDatum run in this session returned -0.088 m
+#          Reconfirm at https://vdatum.noaa.gov before final use
+# ---------------------------------------------------------------
+MLLW_TO_NAVD88 = -0.085   # meters
+
+print(f"Save directory    : {SAVE_DIR}")
+print(f"Station           : Eagle Point {STATION_ID}")
+print(f"Download range    : {START_YEAR} – {END_YEAR}")
+print(f"Years to download : {END_YEAR - START_YEAR + 1}")
+print(f"MLLW→NAVD88 offset: {MLLW_TO_NAVD88} m")
+print(f"\nWARNING: Verify offset at https://vdatum.noaa.gov")
+### [1] code
+# %%
+def fetch_hourly_wl(year, station_id):
+    """
+    Fetch one year of hourly observed water level
+    from NOAA CO-OPS API.
+
+    Parameters
+    ----------
+    year       : int   4-digit year
+    station_id : str   7-digit NOAA station ID
+
+    Returns
+    -------
+    pd.DataFrame or None if request fails / no data
+    """
+    params = {
+        "begin_date" : f"{year}0101",
+        "end_date"   : f"{year}1231",
+        "station"    : station_id,
+        "product"    : "hourly_height",  # observed WL
+        "datum"      : "MLLW",           # NAVD88 unavailable for Eagle Point
+        "units"      : "metric",
+        "time_zone"  : "gmt",
+        "format"     : "csv"
+    }
+
+    try:
+        response = requests.get(BASE_URL, params=params, timeout=30)
+    except requests.exceptions.RequestException as e:
+        print(f"  [{year}] Connection error: {e}")
+        return None
+
+    if response.status_code != 200:
+        print(f"  [{year}] HTTP Error {response.status_code}")
+        return None
+
+    # Check for API-level error in response body
+    if "Error" in response.text or "error" in response.text[:200]:
+        print(f"  [{year}] API error: {response.text[:150].strip()}")
+        return None
+
+    # Empty response — station may not have data for this year
+    if len(response.text.strip()) == 0:
+        print(f"  [{year}] Empty response — no data available")
+        return None
+
+    try:
+        df = pd.read_csv(StringIO(response.text))
+        print(f"  [{year}] OK — {len(df):>5} rows")
+        return df
+    except Exception as e:
+        print(f"  [{year}] Parse error: {e}")
+        return None
+
+print("Fetch function defined.")
+### [2] code
+# %%
+SAVE_DIR   = os.getcwd()
+STATION_ID = "8771013"
+BASE_URL   = "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter"
+START_YEAR = 1993
+END_YEAR   = 2024
+
+# Re-define fetch function (self-contained)
+def fetch_hourly_wl(year, station_id):
+    params = {
+        "begin_date" : f"{year}0101",
+        "end_date"   : f"{year}1231",
+        "station"    : station_id,
+        "product"    : "hourly_height",
+        "datum"      : "MLLW",
+        "units"      : "metric",
+        "time_zone"  : "gmt",
+        "format"     : "csv"
+    }
+    try:
+        r = requests.get(BASE_URL, params=params, timeout=30)
+    except requests.exceptions.RequestException as e:
+        print(f"  [{year}] Connection error: {e}")
+        return None
+    if r.status_code != 200:
+        print(f"  [{year}] HTTP {r.status_code}")
+        return None
+    if "Error" in r.text or "error" in r.text[:200]:
+        print(f"  [{year}] API error: {r.text[:120].strip()}")
+        return None
+    if len(r.text.strip()) == 0:
+        print(f"  [{year}] No data")
+        return None
+    try:
+        df = pd.read_csv(StringIO(r.text))
+        print(f"  [{year}] OK — {len(df):>5} rows")
+        return df
+    except Exception as e:
+        print(f"  [{year}] Parse error: {e}")
+        return None
+
+# --- Download loop ---
+print(f"Downloading Eagle Point (8771013) hourly WL "
+      f"{START_YEAR}–{END_YEAR}...")
+print(f"Total API calls : {END_YEAR - START_YEAR + 1}")
+print(f"Estimated time  : ~{(END_YEAR - START_YEAR + 1) * 0.6:.0f} seconds\n")
+
+all_years   = []
+failed_years = []
+
+for year in range(START_YEAR, END_YEAR + 1):
+    df_yr = fetch_hourly_wl(year, STATION_ID)
+    if df_yr is not None and len(df_yr) > 0:
+        all_years.append(df_yr)
+    else:
+        failed_years.append(year)
+    time.sleep(0.5)   # polite delay — avoid hammering the API
+
+print(f"\nDownload complete.")
+print(f"Years with data   : {END_YEAR - START_YEAR + 1 - len(failed_years)}")
+print(f"Years with no data: {len(failed_years)}")
+if failed_years:
+    print(f"Failed years      : {failed_years}")
+### [3] code
+# %%
+SAVE_DIR       = os.getcwd()
+MLLW_TO_NAVD88 = -0.085
+
+# Re-download if needed (self-contained)
+STATION_ID = "8771013"
+BASE_URL   = "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter"
+START_YEAR = 1993
+END_YEAR   = 2024
+
+def fetch_hourly_wl(year, station_id):
+    params = {
+        "begin_date" : f"{year}0101",
+        "end_date"   : f"{year}1231",
+        "station"    : station_id,
+        "product"    : "hourly_height",
+        "datum"      : "MLLW",
+        "units"      : "metric",
+        "time_zone"  : "gmt",
+        "format"     : "csv"
+    }
+    try:
+        r = requests.get(BASE_URL, params=params, timeout=30)
+        if r.status_code == 200 and "Error" not in r.text[:200]:
+            df = pd.read_csv(StringIO(r.text))
+            return df
+    except Exception:
+        pass
+    return None
+
+# Check if we already have all_years from Snippet 3
+# If not, re-download
+try:
+    _ = all_years
+    print(f"Using existing download: {len(all_years)} year(s) of data")
+except NameError:
+    print("Re-downloading data...")
+    all_years = []
+    for year in range(START_YEAR, END_YEAR + 1):
+        df_yr = fetch_hourly_wl(year, STATION_ID)
+        if df_yr is not None:
+            all_years.append(df_yr)
+        time.sleep(0.5)
+
+# --- Combine all years ---
+df_raw = pd.concat(all_years, ignore_index=True)
+print(f"\nRaw combined shape : {df_raw.shape}")
+print(f"Raw columns        : {df_raw.columns.tolist()}")
+
+# --- Standardize column names ---
+# NOAA hourly_height columns: Date Time, Water Level, Sigma, O, F, R, L
+df_raw.columns = df_raw.columns.str.strip()
+
+rename_map = {}
+if "Date Time"    in df_raw.columns: rename_map["Date Time"]    = "Date_Time_GMT"
+if "Water Level"  in df_raw.columns: rename_map["Water Level"]  = "WaterLevel_MLLW_m"
+if "Sigma"        in df_raw.columns: rename_map["Sigma"]        = "Sigma"
+if " Date Time"   in df_raw.columns: rename_map[" Date Time"]   = "Date_Time_GMT"
+if " Water Level" in df_raw.columns: rename_map[" Water Level"] = "WaterLevel_MLLW_m"
+df_raw.rename(columns=rename_map, inplace=True)
+
+# --- Parse datetime ---
+df_raw["Date_Time_GMT"] = pd.to_datetime(
+    df_raw["Date_Time_GMT"], format="%Y-%m-%d %H:%M", errors="coerce"
+)
+
+# --- Convert water level to numeric ---
+df_raw["WaterLevel_MLLW_m"] = pd.to_numeric(
+    df_raw["WaterLevel_MLLW_m"], errors="coerce"
+)
+
+# --- Apply MLLW → NAVD88 conversion ---
+df_raw["WaterLevel_NAVD88_m"] = (
+    df_raw["WaterLevel_MLLW_m"] + MLLW_TO_NAVD88
+)
+
+# --- Remove duplicate timestamps (can happen at year boundaries) ---
+df_raw = df_raw.drop_duplicates(subset="Date_Time_GMT")
+df_raw = df_raw.sort_values("Date_Time_GMT").reset_index(drop=True)
+
+# --- Remove rows with bad datetime parse ---
+df_raw = df_raw.dropna(subset=["Date_Time_GMT"])
+
+# --- Data quality report ---
+print(f"\nCleaned shape      : {df_raw.shape}")
+print(f"Date range         : {df_raw['Date_Time_GMT'].min()} → "
+      f"{df_raw['Date_Time_GMT'].max()}")
+print(f"WL MLLW range      : {df_raw['WaterLevel_MLLW_m'].min():.3f} → "
+      f"{df_raw['WaterLevel_MLLW_m'].max():.3f} m")
+print(f"WL NAVD88 range    : {df_raw['WaterLevel_NAVD88_m'].min():.3f} → "
+      f"{df_raw['WaterLevel_NAVD88_m'].max():.3f} m")
+print(f"NaN count (MLLW)   : {df_raw['WaterLevel_MLLW_m'].isna().sum():,} "
+      f"({df_raw['WaterLevel_MLLW_m'].isna().mean()*100:.2f}%)")
+print(f"\nOffset applied     : {MLLW_TO_NAVD88} m (MLLW → NAVD88)")
+print(f"Verify offset at   : https://vdatum.noaa.gov")
+
+# --- Annual coverage check ---
+df_raw["Year"] = df_raw["Date_Time_GMT"].dt.year
+coverage = (
+    df_raw.groupby("Year")["WaterLevel_MLLW_m"]
+    .apply(lambda x: x.notna().sum() / (365.25 * 24) * 100)
+    .round(1)
+)
+print(f"\nAnnual data coverage (%):")
+print(coverage.to_string())
+
+low_cov = coverage[coverage < 80]
+if len(low_cov) > 0:
+    print(f"\nYears with <80% coverage (will be excluded from AMS):")
+    print(low_cov.to_string())
+### [4] code
+# %%
+SAVE_DIR       = os.getcwd()
+MLLW_TO_NAVD88 = -0.085
+
+# Keep only essential columns for output
+cols_keep = ["Date_Time_GMT", "WaterLevel_MLLW_m", "WaterLevel_NAVD88_m"]
+# Add Sigma if present for data quality reference
+if "Sigma" in df_raw.columns:
+    cols_keep.append("Sigma")
+
+df_out = df_raw[cols_keep].copy()
+
+# --- Save CSV ---
+out_csv = os.path.join(SAVE_DIR, "EaglePoint_WL_1993_2024.csv")
+df_out.to_csv(out_csv, index=False)
+print(f"CSV saved    : {out_csv}")
+
+# --- Save Excel with metadata ---
+out_xlsx = os.path.join(SAVE_DIR, "EaglePoint_WL_1993_2024.xlsx")
+with pd.ExcelWriter(out_xlsx, engine="openpyxl") as writer:
+
+    # Sheet 1: Water level data
+    df_out.to_excel(writer, sheet_name="WaterLevel", index=False)
+    ws = writer.sheets["WaterLevel"]
+    for col in ws.columns:
+        max_len = max(
+            (len(str(cell.value)) for cell in col if cell.value), default=10
+        )
+        ws.column_dimensions[col[0].column_letter].width = max_len + 4
+
+    # Sheet 2: Annual coverage
+    cov_df = coverage.reset_index()
+    cov_df.columns = ["Year", "Coverage_pct"]
+    cov_df["Flag"] = cov_df["Coverage_pct"].apply(
+        lambda x: "EXCLUDE <80%" if x < 80 else "OK"
+    )
+    cov_df.to_excel(writer, sheet_name="Annual_Coverage", index=False)
+
+    # Sheet 3: Metadata
+    meta = pd.DataFrame({
+        "Parameter": [
+            "Station ID",
+            "Station Name",
+            "Control Station",
+            "Product",
+            "Raw Datum",
+            "Converted Datum",
+            "MLLW to NAVD88 Offset (m)",
+            "Offset Source",
+            "Offset Coordinates",
+            "Units",
+            "Time Zone",
+            "Interval",
+            "Begin Year",
+            "End Year",
+            "Total Rows",
+            "Downloaded"
+        ],
+        "Value": [
+            "8771013",
+            "Eagle Point, Galveston Bay TX",
+            "8771450 Galveston Pier 21",
+            "Hourly Height (Observed WL)",
+            "MLLW",
+            "NAVD88 (converted)",
+            str(MLLW_TO_NAVD88),
+            "NOAA VDatum — https://vdatum.noaa.gov",
+            "Lat 29.4800 N, Lon 94.9170 W",
+            "metric (meters)",
+            "GMT",
+            "Hourly",
+            str(START_YEAR),
+            str(END_YEAR),
+            str(len(df_out)),
+            pd.Timestamp.now().strftime("%Y-%m-%d %H:%M")
+        ]
+    })
+    meta.to_excel(writer, sheet_name="Metadata", index=False)
+    ws3 = writer.sheets["Metadata"]
+    ws3.column_dimensions["A"].width = 30
+    ws3.column_dimensions["B"].width = 45
+
+print(f"Excel saved  : {out_xlsx}")
+print(f"\nSheets: WaterLevel | Annual_Coverage | Metadata")
+
+### [5] code
+# %%
+SAVE_DIR = os.getcwd()
+
+fig, axes = plt.subplots(3, 1, figsize=(16, 12))
+
+# Panel 1 — Full time series (NAVD88)
+axes[0].plot(df_raw["Date_Time_GMT"],
+             df_raw["WaterLevel_NAVD88_m"],
+             color="steelblue", linewidth=0.3, alpha=0.7)
+axes[0].axhline(0, color="gray", linestyle=":", linewidth=0.8)
+axes[0].axvline(pd.Timestamp("2008-09-13"), color="red",
+                linestyle="--", linewidth=1.2, label="Ike (Sep 13, 2008)")
+axes[0].set_title(
+    "Eagle Point (8771013) — Observed Water Level 1993–2024\n"
+    "NAVD88 | Metric | GMT",
+    fontsize=11
+)
+axes[0].set_ylabel("Water Level (m, NAVD88)")
+axes[0].legend(fontsize=9)
+axes[0].grid(True, linestyle=":", alpha=0.4)
+
+# Panel 2 — Annual maxima
+ann_max = (
+    df_raw[df_raw["WaterLevel_NAVD88_m"].notna()]
+    .groupby("Year")["WaterLevel_NAVD88_m"].max()
+)
+axes[1].bar(ann_max.index, ann_max.values,
+            color="steelblue", edgecolor="white", alpha=0.8)
+axes[1].axhline(ann_max.mean(), color="darkorange",
+                linestyle="--", linewidth=1.5,
+                label=f"Mean AMS = {ann_max.mean():.3f} m")
+axes[1].set_title("Annual Maximum Water Level (NAVD88)", fontsize=11)
+axes[1].set_ylabel("Water Level (m, NAVD88)")
+axes[1].legend(fontsize=9)
+axes[1].grid(True, axis="y", linestyle=":", alpha=0.4)
+
+# Panel 3 — Annual data coverage
+coverage = (
+    df_raw.groupby("Year")["WaterLevel_MLLW_m"]
+    .apply(lambda x: x.notna().sum() / (365.25 * 24) * 100)
+)
+bar_colors = ["tomato" if v < 80 else "steelblue" for v in coverage.values]
+axes[2].bar(coverage.index, coverage.values,
+            color=bar_colors, edgecolor="white", alpha=0.8)
+axes[2].axhline(80, color="red", linestyle="--",
+                linewidth=1.2, label="80% threshold")
+axes[2].set_title(
+    "Annual Data Coverage (%) — Red bars excluded from AMS analysis",
+    fontsize=11
+)
+axes[2].set_ylabel("Coverage (%)")
+axes[2].set_ylim([0, 110])
+axes[2].legend(fontsize=9)
+axes[2].grid(True, axis="y", linestyle=":", alpha=0.4)
+
+plt.tight_layout()
+out_png = os.path.join(SAVE_DIR, "EaglePoint_WL_1993_2024_Overview.png")
+plt.savefig(out_png, dpi=150, bbox_inches="tight")
+plt.show()
+print(f"Plot saved: {out_png}")

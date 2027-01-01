@@ -1,0 +1,406 @@
+
+### [0] markdown
+# 🌀 Hurricane Ike (2008) — Galveston Hourly Rainfall Analysis
+
+**Station:** Galveston Scholes International Airport (KGLS)  
+**Period:** September 8–15, 2008  
+**Source:** Iowa Environmental Mesonet (IEM) ASOS Archive  
+
+> Hurricane Ike made landfall **2:10 AM CDT on September 13, 2008** (07:10 UTC) near Galveston as a Category 2 storm with 110 mph winds.
+### [1] markdown
+## 📦 Cell 1 — Install Dependencies
+### [2] code
+# Run this cell once to install required libraries
+%pip install requests pandas openpyxl matplotlib seaborn
+### [3] markdown
+## 📚 Cell 2 — Imports & Configuration
+### [4] code
+import io
+import requests
+import pandas as pd
+import matplotlib.pyplot as plt
+import matplotlib.dates as mdates
+import seaborn as sns
+from pathlib import Path
+from openpyxl import Workbook
+from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
+from openpyxl.utils import get_column_letter
+
+# Output directory — files saved alongside this notebook
+HERE = Path().resolve()
+print(f"Output directory: {HERE}")
+### [5] markdown
+## 🌐 Cell 3 — Download Hourly Rainfall from IEM ASOS Archive
+### [6] code
+IEM_URL = "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py"
+
+IEM_PARAMS = {
+    "station":     "GLS",
+    "data":        "p01i",      # 1-hour precipitation (inches)
+    "year1":       "2008", "month1": "9", "day1":  "7",
+    "year2":       "2008", "month2": "9", "day2":  "16",
+    "tz":          "UTC",
+    "format":      "onlycomma",
+    "latlon":      "no",
+    "direct":      "no",
+    "report_type": ["1", "2"],  # METAR + SPECI
+}
+
+# Hours when the ASOS instrument was offline due to storm surge flooding
+OUTAGE_HOURS = {
+    "2008-09-13 07:00", "2008-09-13 08:00",
+    "2008-09-13 09:00", "2008-09-13 10:00",
+    "2008-09-13 11:00",
+}
+
+print("Downloading from Iowa Environmental Mesonet (IEM) …")
+resp = requests.get(IEM_URL, params=IEM_PARAMS, timeout=60)
+resp.raise_for_status()
+
+# Strip comment lines that start with '#'
+lines = [l for l in resp.text.splitlines() if not l.startswith("#") and l.strip()]
+if len(lines) < 2:
+    raise ValueError("IEM returned no data rows. Check station/date parameters.")
+
+print(f"Download successful. Raw lines received: {len(lines)}")
+### [7] markdown
+## 🔧 Cell 4 — Parse & Clean the Data
+### [8] code
+df = pd.read_csv(io.StringIO("\n".join(lines)))
+df.columns = [c.strip() for c in df.columns]
+df = df.rename(columns={"valid": "datetime_utc", "p01i": "precip_in"})
+
+# Parse timestamps
+df["datetime_utc"] = pd.to_datetime(df["datetime_utc"], utc=True).dt.tz_localize(None)
+
+# Clean missing/trace values
+df["precip_in"] = (
+    df["precip_in"]
+    .astype(str)
+    .str.replace("M", "", regex=False)          # 'M' = missing
+    .str.replace("T", "0.001", regex=False)     # 'T' = trace rainfall
+    .replace("", float("nan"))
+)
+df["precip_in"] = pd.to_numeric(df["precip_in"], errors="coerce")
+df["precip_mm"] = (df["precip_in"] * 25.4).round(2)
+
+# Filter to analysis window & sort
+mask = (df["datetime_utc"] >= "2008-09-08") & (df["datetime_utc"] < "2008-09-16")
+df = df[mask].sort_values("datetime_utc").reset_index(drop=True)
+
+# Add CDT column (UTC - 5 hours)
+df["datetime_cdt"] = df["datetime_utc"] - pd.Timedelta(hours=5)
+
+# Flag outage hours
+df["is_outage"] = df["datetime_utc"].dt.strftime("%Y-%m-%d %H:%M").isin(OUTAGE_HOURS)
+
+# Cumulative precipitation (skipping outage gaps)
+df["cumul_in"] = df["precip_in"].cumsum()
+
+print(f"Observations in window: {len(df)}")
+print(f"Observations with data: {df['precip_in'].count()}")
+print(f"Outage hours flagged  : {df['is_outage'].sum()}")
+df.head(10)
+### [9] markdown
+## 📊 Cell 5 — Quick Summary Statistics
+### [10] code
+valid = df.loc[~df["is_outage"], "precip_in"].dropna()
+
+peak_row = df.loc[df["precip_in"].idxmax()]
+
+print("=" * 45)
+print("  Hurricane Ike — Galveston KGLS Summary")
+print("=" * 45)
+print(f"  Storm total   : {valid.sum():.2f} in  ({valid.sum()*25.4:.1f} mm)")
+print(f"  Peak 1-hr     : {peak_row['precip_in']:.2f} in  @ {peak_row['datetime_utc']} UTC")
+print(f"  Avg hourly    : {valid.mean():.3f} in")
+print(f"  Observations  : {len(df)}  ({valid.count()} with data)")
+print(f"  Outage period : 5 hours (storm surge, Sep 13 07–11 UTC)")
+print("=" * 45)
+### [11] markdown
+## 📅 Cell 6 — Daily Totals
+### [12] code
+df["date"] = df["datetime_utc"].dt.date
+
+daily = (
+    df.dropna(subset=["precip_in"])
+    .groupby("date")
+    .agg(total_in=("precip_in", "sum"), n=("precip_in", "count"))
+    .reset_index()
+)
+daily["total_mm"] = (daily["total_in"] * 25.4).round(1)
+daily["total_in"] = daily["total_in"].round(2)
+
+notes = {
+    "2008-09-08": "Distant outer bands; Ike over Cuba / western Gulf",
+    "2008-09-09": "Ike strengthens; rainbands reaching Gulf Coast",
+    "2008-09-10": "Ike reaches Cat 4 briefly; outer bands intensify",
+    "2008-09-11": "Continuous rainbands; Ike weakens to Cat 2",
+    "2008-09-12": "Approach phase — heavy continuous rain begins",
+    "2008-09-13": "⚠ LANDFALL 2:10 AM CDT (07:10 UTC) Cat 2 · 110 mph",
+    "2008-09-14": "Rapid weakening inland; flooding in Galveston County",
+    "2008-09-15": "Tropical depression; dissipating over midwest",
+}
+daily["notes"] = daily["date"].astype(str).map(notes)
+
+print(daily.to_string(index=False))
+print(f"\nSTORM TOTAL: {daily['total_in'].sum():.2f} in  /  {daily['total_mm'].sum():.1f} mm")
+### [13] markdown
+## 📈 Cell 7 — Hourly Rainfall Bar Chart
+### [14] code
+fig, ax = plt.subplots(figsize=(16, 5))
+
+# Normal hours
+normal = df[~df["is_outage"]]
+ax.bar(normal["datetime_utc"], normal["precip_in"],
+       width=0.04, color="steelblue", alpha=0.85, label="Hourly precip (in)")
+
+# Outage hours — shaded region
+outage_start = pd.Timestamp("2008-09-13 07:00")
+outage_end   = pd.Timestamp("2008-09-13 12:00")
+ax.axvspan(outage_start, outage_end, alpha=0.25, color="orange",
+           label="Instrument outage (storm surge)")
+
+# Landfall marker
+landfall = pd.Timestamp("2008-09-13 07:10")
+ax.axvline(landfall, color="red", linewidth=1.8, linestyle="--", label="Landfall (07:10 UTC)")
+ax.text(landfall + pd.Timedelta(hours=1), ax.get_ylim()[1] * 0.9,
+        "Landfall", color="red", fontsize=9)
+
+ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %d"))
+ax.xaxis.set_major_locator(mdates.DayLocator())
+ax.set_xlabel("Date (UTC)", fontsize=11)
+ax.set_ylabel("Precipitation (inches)", fontsize=11)
+ax.set_title("Hurricane Ike (2008) — Hourly Rainfall at Galveston KGLS", fontsize=13, fontweight="bold")
+ax.legend(fontsize=9)
+ax.grid(axis="y", linestyle=":", alpha=0.5)
+
+plt.tight_layout()
+plt.savefig(HERE / "ike_hourly_rainfall.png", dpi=150, bbox_inches="tight")
+plt.show()
+print("Chart saved: ike_hourly_rainfall.png")
+### [15] markdown
+## 📈 Cell 8 — Cumulative Rainfall Chart
+### [16] code
+fig, ax = plt.subplots(figsize=(16, 4))
+
+ax.plot(df["datetime_utc"], df["cumul_in"],
+        color="navy", linewidth=2, label="Cumulative precip (in)")
+
+ax.axvspan(outage_start, outage_end, alpha=0.2, color="orange",
+           label="Instrument outage")
+ax.axvline(landfall, color="red", linewidth=1.8,
+           linestyle="--", label="Landfall")
+
+ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %d"))
+ax.xaxis.set_major_locator(mdates.DayLocator())
+ax.set_xlabel("Date (UTC)", fontsize=11)
+ax.set_ylabel("Cumulative Precipitation (in)", fontsize=11)
+ax.set_title("Hurricane Ike (2008) — Cumulative Rainfall at Galveston KGLS",
+             fontsize=13, fontweight="bold")
+ax.legend(fontsize=9)
+ax.grid(linestyle=":", alpha=0.5)
+
+plt.tight_layout()
+plt.savefig(HERE / "ike_cumulative_rainfall.png", dpi=150, bbox_inches="tight")
+plt.show()
+print("Chart saved: ike_cumulative_rainfall.png")
+### [17] markdown
+## 💾 Cell 9 — Save to CSV
+### [18] code
+csv_path = HERE / "ike_galveston_hourly_rainfall.csv"
+cols = ["datetime_utc", "datetime_cdt", "precip_in", "precip_mm", "cumul_in", "is_outage"]
+df[cols].to_csv(csv_path, index=False)
+print(f"CSV saved: {csv_path}")
+### [19] markdown
+## 💾 Cell 10 — Save to Formatted Excel Workbook
+### [20] code
+from openpyxl import Workbook
+from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
+from openpyxl.utils import get_column_letter
+
+NAVY   = "1F3864"; BLUE   = "2E75B6"; LTBLUE = "DCE9F5"
+WHITE  = "FFFFFF"; ORANGE = "C55A11"; YELLOW = "FFF2CC"
+
+def F(bold=False, color="000000", sz=10):
+    return Font(name="Arial", bold=bold, color=color, size=sz)
+def Fill(c):
+    return PatternFill("solid", start_color=c)
+def B():
+    s = Side(style="thin", color="CCCCCC")
+    return Border(left=s, right=s, top=s, bottom=s)
+
+ctr = Alignment(horizontal="center", vertical="center")
+lft = Alignment(horizontal="left",   vertical="center", wrap_text=True)
+
+
+def phase_label(dt):
+    s = dt.strftime("%Y-%m-%d %H:%M")
+    if s < "2008-09-12 00:00": return "Pre-storm outer bands"
+    if s < "2008-09-13 00:00": return "Approach — intensifying rainbands"
+    if s < "2008-09-13 07:10": return "Landfall approach (Cat 2 eyewall)"
+    if s < "2008-09-13 12:00": return "⚠ Instrument outage / storm surge"
+    if s < "2008-09-14 00:00": return "Post-landfall weakening"
+    return "Dissipating / post-storm"
+
+
+wb = Workbook()
+
+# ── Sheet 1: Hourly Data ────────────────────────────────────────────────────
+ws = wb.active
+ws.title = "Hourly Data"
+ws.sheet_view.showGridLines = False
+ws.freeze_panes = "A6"
+
+ws.merge_cells("A1:G1")
+ws["A1"] = "Hurricane Ike (2008) — Galveston Hourly Rainfall  |  KGLS ASOS"
+ws["A1"].font = Font(name="Arial", bold=True, size=15, color=NAVY)
+ws["A1"].alignment = lft
+ws.row_dimensions[1].height = 24
+
+ws.merge_cells("A2:G2")
+ws["A2"] = ("Station: Galveston Scholes International Airport (KGLS)  "
+            "|  Sep 8–15, 2008  |  Source: Iowa Environmental Mesonet ASOS Archive")
+ws["A2"].font = F(color="444444")
+ws["A2"].alignment = lft
+
+ws.merge_cells("A3:G3")
+ws["A3"] = ("Ike made landfall 2:10 AM CDT Sep 13 (07:10 UTC) near Galveston as Cat 2 (110 mph).  "
+            "ASOS instrument outage Sep 13 07:00–11:00 UTC due to storm surge.")
+ws["A3"].font = F(color=ORANGE, sz=9)
+ws["A3"].alignment = lft
+ws.row_dimensions[3].height = 26
+
+hdrs   = ["Date (UTC)", "Time (UTC)", "Date–Time (CDT)", "Precip (in)",
+          "Precip (mm)", "Cumul. Precip (in)", "Storm Phase"]
+widths = [14, 11, 22, 13, 13, 20, 30]
+for i, (h, w) in enumerate(zip(hdrs, widths), 1):
+    c = ws.cell(row=5, column=i, value=h)
+    c.font = F(bold=True, color=WHITE); c.fill = Fill(BLUE)
+    c.alignment = ctr; c.border = B()
+    ws.column_dimensions[get_column_letter(i)].width = w
+ws.row_dimensions[5].height = 18
+
+for ri, row in df.iterrows():
+    r = ri + 6
+    dt  = row["datetime_utc"]
+    cdt = row["datetime_cdt"]
+    is_out  = row["is_outage"]
+    missing = pd.isna(row["precip_in"])
+    alt = Fill(LTBLUE) if ri % 2 == 0 else Fill(WHITE)
+
+    pin  = "" if (is_out or missing) else round(row["precip_in"], 3)
+    pmm  = "" if (is_out or missing) else round(row["precip_mm"], 2)
+    cumul = "" if (is_out or missing) else round(row["cumul_in"], 3)
+
+    vals = [dt.strftime("%Y-%m-%d"), dt.strftime("%H:%M"),
+            cdt.strftime("%Y-%m-%d %H:%M"), pin, pmm, cumul,
+            phase_label(dt)]
+
+    surge_fill = Fill("FFF0E0")
+    for ci, v in enumerate(vals, 1):
+        c = ws.cell(row=r, column=ci, value=v)
+        c.font = F()
+        c.fill = surge_fill if is_out else alt
+        c.border = B()
+        c.alignment = ctr if ci < 7 else lft
+
+
+# ── Sheet 2: Daily Summary ──────────────────────────────────────────────────
+ws2 = wb.create_sheet("Daily Summary")
+ws2.sheet_view.showGridLines = False
+
+ws2.merge_cells("A1:E1")
+ws2["A1"] = "Hurricane Ike — Daily Rainfall Totals · Galveston KGLS"
+ws2["A1"].font = Font(name="Arial", bold=True, size=14, color=NAVY)
+ws2["A1"].alignment = lft
+ws2.row_dimensions[1].height = 22
+
+hdrs2 = ["Date (UTC)", "Total (in)", "Total (mm)", "# Obs", "Storm Phase / Notes"]
+wids2 = [16, 12, 12, 10, 52]
+for i, (h, w) in enumerate(zip(hdrs2, wids2), 1):
+    c = ws2.cell(row=3, column=i, value=h)
+    c.font = F(bold=True, color=WHITE); c.fill = Fill(NAVY)
+    c.alignment = ctr; c.border = B()
+    ws2.column_dimensions[get_column_letter(i)].width = w
+
+for i, row in daily.iterrows():
+    r = i + 4
+    alt = Fill(LTBLUE) if i % 2 == 0 else Fill(WHITE)
+    for ci, v in enumerate(
+        [str(row["date"]), row["total_in"], row["total_mm"], row["n"], row["notes"]], 1):
+        c = ws2.cell(row=r, column=ci, value=v)
+        c.font = F(); c.fill = alt; c.border = B()
+        c.alignment = ctr if ci < 5 else lft
+
+tr = len(daily) + 5
+for ci, v in enumerate(["TOTAL", daily["total_in"].sum().round(2),
+                         daily["total_mm"].sum().round(1), daily["n"].sum(), ""], 1):
+    c = ws2.cell(row=tr, column=ci, value=v)
+    c.font = F(bold=True); c.fill = Fill(YELLOW); c.border = B()
+    c.alignment = ctr
+
+
+# ── Sheet 3: Data Sources ───────────────────────────────────────────────────
+ws3 = wb.create_sheet("Data Sources")
+ws3.sheet_view.showGridLines = False
+for col, w in zip("ABC", [28, 72, 22]):
+    ws3.column_dimensions[col].width = w
+
+ws3.merge_cells("A1:C1")
+ws3["A1"] = "Hurricane Ike Rainfall — Data Sources & Manual Download Guide"
+ws3["A1"].font = Font(name="Arial", bold=True, size=13, color=NAVY)
+ws3["A1"].alignment = lft
+ws3.row_dimensions[1].height = 22
+
+for i, h in enumerate(["Source", "URL / Notes", "Access"], 1):
+    c = ws3.cell(row=3, column=i, value=h)
+    c.font = F(bold=True, color=WHITE); c.fill = Fill(BLUE)
+    c.alignment = ctr; c.border = B()
+
+src = [
+    ("IEM ASOS Archive (used here)",
+     "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py",
+     "Free, no login"),
+    ("IEM ASOS Browser UI",
+     "https://mesonet.agron.iastate.edu/request/download.phtml — TX_ASOS network, station GLS",
+     "Free, browser"),
+    ("NOAA NCEI LCD Search",
+     "https://www.ncei.noaa.gov/access/search/data-search/local-climatological-data",
+     "Free, browser"),
+    ("NWS Houston/Galveston – Ike",
+     "https://www.weather.gov/hgx/projects_ike08",
+     "Free, web"),
+    ("NHC Tropical Cyclone Report",
+     "https://www.nhc.noaa.gov/data/tcr/AL092008_Ike.pdf",
+     "Free PDF"),
+]
+
+for i, (s, u, a) in enumerate(src):
+    r = i + 4
+    alt = Fill(LTBLUE) if i % 2 == 0 else Fill(WHITE)
+    for ci, v in enumerate([s, u, a], 1):
+        c = ws3.cell(row=r, column=ci, value=v)
+        c.font = Font(name="Arial", size=9)
+        c.fill = alt; c.border = B()
+        c.alignment = Alignment(horizontal="left", vertical="top", wrap_text=True)
+    ws3.row_dimensions[r].height = 40
+
+
+excel_path = HERE / "ike_galveston_hourly_rainfall.xlsx"
+wb.save(excel_path)
+print(f"Excel workbook saved: {excel_path}")
+### [21] markdown
+## ✅ Cell 11 — Final Summary
+### [22] code
+print("=" * 50)
+print("  All outputs saved to:", HERE)
+print("=" * 50)
+print("  ike_galveston_hourly_rainfall.csv   — raw data")
+print("  ike_galveston_hourly_rainfall.xlsx  — formatted workbook")
+print("  ike_hourly_rainfall.png             — bar chart")
+print("  ike_cumulative_rainfall.png         — cumulative chart")
+print("=" * 50)
+print(f"  Storm total : {valid.sum():.2f} in  /  {valid.sum()*25.4:.1f} mm")
+print(f"  Peak 1-hr   : {peak_row['precip_in']:.2f} in  @ {peak_row['datetime_utc']} UTC")
+print("=" * 50)

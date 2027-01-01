@@ -1,0 +1,38 @@
+
+### [0] code
+import geopandas as gpd
+
+# Load shapefile
+gdf = gpd.read_file("Galveston_County_SLD.shp")
+
+# Print available columns
+print("🧾 Available columns:", gdf.columns)
+
+
+--- output
+🧾 Available columns: Index(['GEOID10', 'GEOID20', 'STATEFP', 'COUNTYFP', 'TRACTCE', 'BLKGRPCE',
+       'CSA', 'CSA_Name', 'CBSA', 'CBSA_Name',
+       ...
+       'VMT_per_wo', 'VMT_tot_mi', 'VMT_tot_ma', 'VMT_tot_av', 'GHG_per_wo',
+       'Annual_GHG', 'SLC_score', 'Shape_Leng', 'Shape_Area', 'geometry'],
+      dtype='object', length=182)
+
+### [1] code
+# Reproject to UTM Zone 15N
+gdf = gdf.to_crs(epsg=32615)
+
+# Compute centroids
+gdf["x"] = gdf.geometry.centroid.x
+gdf["y"] = gdf.geometry.centroid.y
+
+# Use correct column name for FIPS/GEOID
+correct_geo_column = "GEOID20"  # <- change this after checking output
+
+# Extract and save
+centroids_df = gdf[[correct_geo_column, "x", "y"]].copy()
+centroids_df.to_csv("tract_centroids_utm.csv", index=False)
+
+print("✅ Saved: tract_centroids_utm.csv")
+
+--- output
+✅ Saved: tract_centroids_utm.csv

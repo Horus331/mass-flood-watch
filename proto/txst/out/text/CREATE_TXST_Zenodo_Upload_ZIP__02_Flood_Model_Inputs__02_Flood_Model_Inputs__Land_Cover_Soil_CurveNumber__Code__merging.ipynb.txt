@@ -1,0 +1,25 @@
+
+### [0] code
+import pandas as pd
+
+
+
+### [1] code
+# Load the CSV files
+comp_table_path = "comp_table.csv"
+galveston_soil_table_path = "Galveston_Soil_table.csv"
+
+comp_table = pd.read_csv(comp_table_path)
+galveston_soil_table = pd.read_csv(galveston_soil_table_path)
+
+
+### [2] code
+# Merge the "hydgrp" feature from comp_table to galveston_soil_table based on "MUKEY"
+merged_data = galveston_soil_table.merge(comp_table[['MUKEY', 'hydgrp']], on='MUKEY', how='left')
+
+
+### [3] code
+# Save the merged data to a new file
+merged_file_path = "Galveston_Soil_table_merged.csv"
+merged_data.to_csv(merged_file_path, index=False)
+

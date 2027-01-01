@@ -1,0 +1,97 @@
+
+### [0] code
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+import statsmodels.api as sm
+from scipy.stats import pearsonr
+
+### [1] code
+# Load the water level datasets (Replace with actual file paths after re-upload)
+eagle_point_path = "Eagle_Point_WL_1993_2025_NAVD88.xlsx"
+pier21_path = "Pier21_WL_1972_2024.xlsx"
+# Read the Excel files
+eagle_point_data = pd.read_excel(eagle_point_path, sheet_name='Eagle_Point_WL_1993_2025_NAVD88')
+pier21_data = pd.read_excel(pier21_path, sheet_name='Pier21_WL_1972_2024')
+
+### [2] code
+# Standardize column names for easier processing
+eagle_point_data.rename(columns={'DateTime': 'Datetime', 'WaterLevel (m)': 'Water Level'}, inplace=True)
+pier21_data.rename(columns={'Date Time (GMT)': 'Datetime', 'Water Level (m)': 'Water Level'}, inplace=True)
+### [3] code
+# Convert datetime columns to datetime format
+eagle_point_data['Datetime'] = pd.to_datetime(eagle_point_data['Datetime'])
+pier21_data['Datetime'] = pd.to_datetime(pier21_data['Datetime'])
+### [4] code
+# Convert water level columns to numeric
+eagle_point_data['Water Level'] = pd.to_numeric(eagle_point_data['Water Level'], errors='coerce')
+pier21_data['Water Level'] = pd.to_numeric(pier21_data['Water Level'], errors='coerce')
+### [5] code
+# Resample to hourly intervals
+eagle_point_hourly = (
+    eagle_point_data.set_index('Datetime')
+    .resample('h')[['Water Level']]
+    .mean()
+    .reset_index()
+)
+
+pier21_hourly = (
+    pier21_data.set_index('Datetime')
+    .resample('h')[['Water Level']]
+    .mean()
+    .reset_index()
+)
+
+### [6] code
+# Align datasets based on common timestamps
+common_times = set(eagle_point_hourly['Datetime']).intersection(set(pier21_hourly['Datetime']))
+
+eagle_point_hourly = eagle_point_hourly[eagle_point_hourly['Datetime'].isin(common_times)]
+pier21_hourly = pier21_hourly[pier21_hourly['Datetime'].isin(common_times)]
+### [7] code
+# Merge datasets
+merged_df = pd.merge(pier21_hourly, eagle_point_hourly, on='Datetime', suffixes=('_Pier21', '_EaglePoint'))
+merged_df_cleaned = merged_df.dropna()
+### [8] code
+# Compute Pearson Correlation
+pearson_corr, _ = pearsonr(merged_df_cleaned['Water Level_Pier21'], merged_df_cleaned['Water Level_EaglePoint'])
+### [9] code
+# Scatter Plot
+plt.figure(figsize=(8, 6))
+sns.scatterplot(x=merged_df_cleaned['Water Level_EaglePoint'], y=merged_df_cleaned['Water Level_Pier21'])
+plt.xlabel('Eagle Point Water Level (m)')
+plt.ylabel('Pier 21 Water Level (m)')
+plt.title(f'Correlation between Eagle Point & Pier 21 (r = {pearson_corr:.2f})')
+plt.grid()
+plt.savefig('scatter_plot.png')
+plt.show()
+### [10] code
+# Regression Model
+X = merged_df_cleaned['Water Level_EaglePoint']
+y = merged_df_cleaned['Water Level_Pier21']
+X = sm.add_constant(X)
+model = sm.OLS(y, X).fit()
+### [11] code
+# Predict missing values
+missing_times = pd.date_range(start="2008-09-13 03:00:00", end="2008-09-13 09:00:00", freq="H")
+missing_eagle_point = eagle_point_hourly[eagle_point_hourly['Datetime'].isin(missing_times)]
+
+if not missing_eagle_point.empty:
+    missing_X = sm.add_constant(missing_eagle_point['Water Level'])
+    missing_eagle_point['Estimated_WL_Pier21'] = model.predict(missing_X)
+    
+    # Display the estimated missing values
+    from IPython.display import display
+    display(missing_eagle_point[['Datetime', 'Estimated_WL_Pier21']])
+
+### [12] code
+# Residual Analysis
+plt.figure(figsize=(8, 6))
+sns.histplot(model.resid, bins=30, kde=True)
+plt.xlabel("Residuals")
+plt.ylabel("Frequency")
+plt.title("Residual Analysis of Regression Model")
+plt.grid()
+plt.savefig('residual_analysis_plot.png')
+plt.show()

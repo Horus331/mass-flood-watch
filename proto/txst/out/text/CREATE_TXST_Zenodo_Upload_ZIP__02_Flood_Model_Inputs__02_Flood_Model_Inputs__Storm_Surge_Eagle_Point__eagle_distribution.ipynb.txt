@@ -1,0 +1,699 @@
+
+### [0] code
+# %%
+import pandas as pd
+import numpy as np
+import scipy.stats as stats
+import matplotlib.pyplot as plt
+import matplotlib.gridspec as gridspec
+import warnings
+import os
+from openpyxl import load_workbook
+
+warnings.filterwarnings("ignore")
+
+SAVE_DIR   = os.getcwd()
+FILE_P21   = os.path.join(SAVE_DIR, "Pier21_WL_1972_2024.xlsx")
+FILE_EP    = os.path.join(SAVE_DIR, "EaglePoint_WL_1993_2024.xlsx")
+
+RETURN_PERIODS = [2, 5, 10, 25, 50, 100, 200, 500]
+N_BOOTSTRAP    = 10_000
+CI_LEVEL       = 95
+RANDOM_SEED    = 42
+
+print(f"Pier 21 file exists    : {os.path.exists(FILE_P21)}")
+print(f"Eagle Point file exists: {os.path.exists(FILE_EP)}")
+print(f"Return periods         : {RETURN_PERIODS}")
+print(f"Bootstrap iterations   : {N_BOOTSTRAP:,}")
+### [1] code
+# %%
+SAVE_DIR = os.getcwd()
+FILE_P21 = os.path.join(SAVE_DIR, "Pier21_WL_1972_2024.xlsx")
+FILE_EP  = os.path.join(SAVE_DIR, "EaglePoint_WL_1993_2024.xlsx")
+
+# ---------------------------------------------------------------
+# PIER 21
+# ---------------------------------------------------------------
+df_p21 = pd.read_excel(FILE_P21)
+df_p21.columns = ["Date_Time_GMT", "WaterLevel_m"]
+df_p21["Year"]  = df_p21["Date_Time_GMT"].dt.year
+
+cov_p21 = df_p21.groupby("Year")["WaterLevel_m"].apply(
+    lambda x: x.notna().sum() / (365.25 * 24) * 100
+).round(1)
+
+# Exclude: 2024 (data ends Nov) + any year below 80% coverage
+exclude_p21  = [2024] + list(cov_p21[cov_p21 < 80].index)
+ams_p21_df   = (
+    df_p21[~df_p21["Year"].isin(exclude_p21)]
+    .groupby("Year")["WaterLevel_m"].max()
+    .dropna().reset_index()
+)
+ams_p21_df.columns = ["Year", "AnnualMax_m"]
+ams_p21    = ams_p21_df["AnnualMax_m"].values
+mean_p21   = ams_p21.mean()
+
+print("=" * 55)
+print("PIER 21 (8771450)")
+print("=" * 55)
+print(f"  Usable years    : {len(ams_p21)}  {int(ams_p21_df['Year'].min())}–{int(ams_p21_df['Year'].max())}")
+print(f"  Excluded years  : {exclude_p21}")
+print(f"  Mean AMS (index): {mean_p21:.4f} m  ← INDEX VALUE")
+print(f"  AMS range       : {ams_p21.min():.3f} – {ams_p21.max():.3f} m")
+
+# ---------------------------------------------------------------
+# EAGLE POINT
+# ---------------------------------------------------------------
+df_ep = pd.read_excel(FILE_EP)
+df_ep["Year"] = df_ep["Date_Time_GMT"].dt.year
+
+cov_ep = df_ep.groupby("Year")["WaterLevel_NAVD88_m"].apply(
+    lambda x: x.notna().sum() / (365.25 * 24) * 100
+).round(1)
+
+# Exclude only years below 80% coverage
+# 1993 has 33.7% — will be excluded automatically
+# 2024 has 100.2% — data is complete, include it
+exclude_ep = list(cov_ep[cov_ep < 80].index)
+ams_ep_df  = (
+    df_ep[~df_ep["Year"].isin(exclude_ep)]
+    .groupby("Year")["WaterLevel_NAVD88_m"].max()
+    .dropna().reset_index()
+)
+ams_ep_df.columns = ["Year", "AnnualMax_m"]
+ams_ep   = ams_ep_df["AnnualMax_m"].values
+mean_ep  = ams_ep.mean()
+
+print(f"\n{'=' * 55}")
+print("EAGLE POINT (8771013)")
+print("=" * 55)
+print(f"  Usable years    : {len(ams_ep)}  {int(ams_ep_df['Year'].min())}–{int(ams_ep_df['Year'].max())}")
+print(f"  Excluded years  : {exclude_ep}  (< 80% coverage)")
+print(f"  Mean AMS (index): {mean_ep:.4f} m  ← INDEX VALUE")
+print(f"  AMS range       : {ams_ep.min():.3f} – {ams_ep.max():.3f} m")
+
+print(f"\n{'=' * 55}")
+print("INDEX RATIO")
+print("=" * 55)
+index_ratio = mean_ep / mean_p21
+print(f"  EP mean / P21 mean : {mean_ep:.4f} / {mean_p21:.4f}")
+print(f"  Index ratio        : {index_ratio:.4f}")
+print(f"  Interpretation     : Eagle Point runs {(index_ratio-1)*100:.1f}% "
+      f"{'higher' if index_ratio > 1 else 'lower'} than Pier 21 on average")
+### [2] code
+# %%
+# ---------------------------------------------------------------
+# This is the core of the Index Flood Method
+#
+# We remove the station-specific scale from Pier 21's AMS by
+# dividing by its mean. The result is a DIMENSIONLESS series
+# centered on 1.0 that represents the REGIONAL GROWTH CURVE —
+# how extremes grow relative to the typical year, regardless
+# of which station you are at.
+#
+# Reference: Dalrymple (1960), USGS Water Supply Paper 1380
+#            Hosking & Wallis (1997), doi:10.1017/CBO9780511529443
+# ---------------------------------------------------------------
+
+SAVE_DIR = os.getcwd()
+FILE_P21 = os.path.join(SAVE_DIR, "Pier21_WL_1972_2024.xlsx")
+FILE_EP  = os.path.join(SAVE_DIR, "EaglePoint_WL_1993_2024.xlsx")
+
+# --- Re-load AMS (self-contained) ---
+df_p21 = pd.read_excel(FILE_P21)
+df_p21.columns = ["Date_Time_GMT", "WaterLevel_m"]
+df_p21["Year"] = df_p21["Date_Time_GMT"].dt.year
+cov_p21  = df_p21.groupby("Year")["WaterLevel_m"].apply(
+    lambda x: x.notna().sum() / (365.25*24)*100
+)
+exclude_p21 = [2024] + list(cov_p21[cov_p21 < 80].index)
+ams_p21 = (
+    df_p21[~df_p21["Year"].isin(exclude_p21)]
+    .groupby("Year")["WaterLevel_m"].max().dropna().values
+)
+mean_p21 = ams_p21.mean()
+
+df_ep = pd.read_excel(FILE_EP)
+df_ep["Year"] = df_ep["Date_Time_GMT"].dt.year
+cov_ep   = df_ep.groupby("Year")["WaterLevel_NAVD88_m"].apply(
+    lambda x: x.notna().sum() / (365.25*24)*100
+)
+exclude_ep = list(cov_ep[cov_ep < 80].index)
+ams_ep = (
+    df_ep[~df_ep["Year"].isin(exclude_ep)]
+    .groupby("Year")["WaterLevel_NAVD88_m"].max().dropna().values
+)
+mean_ep     = ams_ep.mean()
+index_ratio = mean_ep / mean_p21
+
+# --- Normalize Pier 21 AMS ---
+ams_p21_norm = ams_p21 / mean_p21
+
+print("Normalized Pier 21 AMS (dimensionless):")
+print(f"  Mean (should be 1.000) : {ams_p21_norm.mean():.4f}")
+print(f"  Std                    : {ams_p21_norm.std():.4f}")
+print(f"  Min                    : {ams_p21_norm.min():.4f}")
+print(f"  Max                    : {ams_p21_norm.max():.4f}")
+
+# --- Fit GEV to normalized series — REGIONAL GROWTH CURVE ---
+shape_rgc, loc_rgc, scale_rgc = stats.genextreme.fit(
+    ams_p21_norm, loc=np.mean(ams_p21_norm)
+)
+
+print(f"\n{'=' * 55}")
+print("Regional Growth Curve — GEV Parameters")
+print("(fitted to dimensionless normalized Pier 21 AMS)")
+print("=" * 55)
+print(f"  Shape (ξ)    : {shape_rgc:.4f}  "
+      f"({'heavy tail - Fréchet' if shape_rgc > 0 else 'bounded - Weibull'})")
+print(f"  Location (μ) : {loc_rgc:.4f}")
+print(f"  Scale (σ)    : {scale_rgc:.4f}")
+
+# KS test on normalized series
+ks_stat, ks_p = stats.kstest(
+    ams_p21_norm, "genextreme",
+    args=(shape_rgc, loc_rgc, scale_rgc)
+)
+print(f"\n  KS p-value   : {ks_p:.4f}  "
+      f"({'PASS' if ks_p > 0.05 else 'FAIL'})")
+
+# Growth factors for each return period
+print(f"\n{'Return Period':>15} {'Growth Factor':>16}")
+print("-" * 33)
+for T in [2, 5, 10, 25, 50, 100, 200, 500]:
+    gf = stats.genextreme.ppf(1-1/T, shape_rgc, loc_rgc, scale_rgc)
+    print(f"{T:>14}-yr {gf:>15.4f}×")
+
+print(f"\nGrowth factor × Eagle Point index ({mean_ep:.4f} m)")
+print("= Eagle Point return level for that period")
+### [3] code
+# %%
+SAVE_DIR       = os.getcwd()
+FILE_P21       = os.path.join(SAVE_DIR, "Pier21_WL_1972_2024.xlsx")
+FILE_EP        = os.path.join(SAVE_DIR, "EaglePoint_WL_1993_2024.xlsx")
+RETURN_PERIODS = [2, 5, 10, 25, 50, 100, 200, 500]
+
+# --- Re-load (self-contained) ---
+df_p21 = pd.read_excel(FILE_P21)
+df_p21.columns = ["Date_Time_GMT", "WaterLevel_m"]
+df_p21["Year"] = df_p21["Date_Time_GMT"].dt.year
+cov_p21  = df_p21.groupby("Year")["WaterLevel_m"].apply(
+    lambda x: x.notna().sum() / (365.25*24)*100
+)
+exclude_p21 = [2024] + list(cov_p21[cov_p21 < 80].index)
+ams_p21 = (
+    df_p21[~df_p21["Year"].isin(exclude_p21)]
+    .groupby("Year")["WaterLevel_m"].max().dropna().values
+)
+mean_p21 = ams_p21.mean()
+
+df_ep = pd.read_excel(FILE_EP)
+df_ep["Year"] = df_ep["Date_Time_GMT"].dt.year
+cov_ep   = df_ep.groupby("Year")["WaterLevel_NAVD88_m"].apply(
+    lambda x: x.notna().sum() / (365.25*24)*100
+)
+exclude_ep = list(cov_ep[cov_ep < 80].index)
+ams_ep = (
+    df_ep[~df_ep["Year"].isin(exclude_ep)]
+    .groupby("Year")["WaterLevel_NAVD88_m"].max().dropna().values
+)
+mean_ep     = ams_ep.mean()
+index_ratio = mean_ep / mean_p21
+
+ams_p21_norm = ams_p21 / mean_p21
+shape_rgc, loc_rgc, scale_rgc = stats.genextreme.fit(
+    ams_p21_norm, loc=np.mean(ams_p21_norm)
+)
+
+# Also fit GEV directly to Pier 21 for comparison
+shape_p21, loc_p21, scale_p21 = stats.genextreme.fit(
+    ams_p21, loc=np.mean(ams_p21)
+)
+
+# ---------------------------------------------------------------
+# INDEX FLOOD SCALING
+#
+# For each return period T:
+# 1. Get dimensionless growth factor from regional GEV
+# 2. Multiply by Eagle Point's own mean AMS
+# ---------------------------------------------------------------
+print("=" * 70)
+print("Index Flood Method — Eagle Point Return Levels")
+print(f"Index ratio (EP/P21) = {mean_ep:.4f} / {mean_p21:.4f} = {index_ratio:.4f}")
+print("=" * 70)
+print(f"\n{'T (yr)':>8} | {'Growth Factor':>14} | "
+      f"{'EP Index Flood (m)':>20} | {'P21 GEV (m)':>12} | {'Diff (m)':>10}")
+print("-" * 72)
+
+if_results = []
+for T in RETURN_PERIODS:
+    # Dimensionless growth factor from regional GEV
+    growth_factor = stats.genextreme.ppf(
+        1-1/T, shape_rgc, loc_rgc, scale_rgc
+    )
+    # Scale to Eagle Point
+    ep_level = growth_factor * mean_ep
+
+    # Pier 21 GEV for comparison
+    p21_level = stats.genextreme.ppf(
+        1-1/T, shape_p21, loc_p21, scale_p21
+    )
+
+    diff = ep_level - p21_level
+    print(f"{T:>8} | {growth_factor:>14.4f} | "
+          f"{ep_level:>20.3f} | {p21_level:>12.3f} | {diff:>+10.3f}")
+
+    if_results.append({
+        "Return_Period_yr"   : T,
+        "AnnualExceedProb_pct": round(100/T, 3),
+        "Growth_Factor"      : round(growth_factor, 4),
+        "EP_IndexFlood_m"    : round(ep_level, 3),
+        "P21_GEV_m"          : round(p21_level, 3),
+    })
+
+if_df = pd.DataFrame(if_results)
+print(f"\nEagle Point index value (mean AMS) : {mean_ep:.4f} m")
+print(f"Pier 21 index value (mean AMS)     : {mean_p21:.4f} m")
+print(f"Index ratio applied                : {index_ratio:.4f}")
+### [4] code
+# %%
+# ---------------------------------------------------------------
+# Bootstrap CI for Index Flood Method
+#
+# Uncertainty comes from TWO sources:
+# Source 1: Uncertainty in Pier 21 GEV fit (regional growth curve)
+#           → resample Pier 21 normalized AMS
+# Source 2: Uncertainty in Eagle Point mean AMS (index value)
+#           → resample Eagle Point AMS to get mean estimate
+#
+# Both sources are propagated simultaneously in each bootstrap
+# iteration, giving a combined CI.
+# ---------------------------------------------------------------
+
+SAVE_DIR       = os.getcwd()
+FILE_P21       = os.path.join(SAVE_DIR, "Pier21_WL_1972_2024.xlsx")
+FILE_EP        = os.path.join(SAVE_DIR, "EaglePoint_WL_1993_2024.xlsx")
+RETURN_PERIODS = [2, 5, 10, 25, 50, 100, 200, 500]
+N_BOOTSTRAP    = 10_000
+CI_LEVEL       = 95
+RANDOM_SEED    = 42
+
+np.random.seed(RANDOM_SEED)
+
+# Re-load
+df_p21 = pd.read_excel(FILE_P21)
+df_p21.columns = ["Date_Time_GMT", "WaterLevel_m"]
+df_p21["Year"] = df_p21["Date_Time_GMT"].dt.year
+cov_p21  = df_p21.groupby("Year")["WaterLevel_m"].apply(
+    lambda x: x.notna().sum() / (365.25*24)*100
+)
+exclude_p21 = [2024] + list(cov_p21[cov_p21 < 80].index)
+ams_p21 = (
+    df_p21[~df_p21["Year"].isin(exclude_p21)]
+    .groupby("Year")["WaterLevel_m"].max().dropna().values
+)
+mean_p21 = ams_p21.mean()
+
+df_ep = pd.read_excel(FILE_EP)
+df_ep["Year"] = df_ep["Date_Time_GMT"].dt.year
+cov_ep  = df_ep.groupby("Year")["WaterLevel_NAVD88_m"].apply(
+    lambda x: x.notna().sum() / (365.25*24)*100
+)
+exclude_ep = list(cov_ep[cov_ep < 80].index)
+ams_ep = (
+    df_ep[~df_ep["Year"].isin(exclude_ep)]
+    .groupby("Year")["WaterLevel_NAVD88_m"].max().dropna().values
+)
+mean_ep = ams_ep.mean()
+
+ams_p21_norm = ams_p21 / mean_p21
+n_p21        = len(ams_p21_norm)
+n_ep         = len(ams_ep)
+
+print(f"Running {N_BOOTSTRAP:,} bootstrap iterations...")
+print(f"Pier 21 sample size  : {n_p21}")
+print(f"Eagle Point sample size: {n_ep}")
+
+boot_if = np.zeros((N_BOOTSTRAP, len(RETURN_PERIODS)))
+
+for i in range(N_BOOTSTRAP):
+    # --- Source 1: Resample normalized Pier 21 AMS ---
+    s_norm = np.random.choice(ams_p21_norm, size=n_p21, replace=True)
+
+    # --- Source 2: Resample Eagle Point AMS to get boot mean ---
+    s_ep   = np.random.choice(ams_ep, size=n_ep, replace=True)
+    boot_mean_ep = s_ep.mean()
+
+    try:
+        # Fit regional GEV to bootstrap normalized sample
+        c, l, sc = stats.genextreme.fit(s_norm, loc=np.mean(s_norm))
+        for j, T in enumerate(RETURN_PERIODS):
+            gf = stats.genextreme.ppf(1-1/T, c, l, sc)
+            boot_if[i, j] = gf * boot_mean_ep
+    except Exception:
+        boot_if[i, :] = np.nan
+
+alpha = (100 - CI_LEVEL) / 2
+
+print(f"\n{CI_LEVEL}% Confidence Intervals — Index Flood Eagle Point:")
+print(f"\n{'T (yr)':>8} | {'Point Est (m)':>14} | {'CI Lower (m)':>13} | "
+      f"{'CI Upper (m)':>13} | {'CI Width (m)':>13}")
+print("-" * 70)
+
+shape_rgc, loc_rgc, scale_rgc = stats.genextreme.fit(
+    ams_p21_norm, loc=np.mean(ams_p21_norm)
+)
+
+ci_results = []
+for j, T in enumerate(RETURN_PERIODS):
+    gf      = stats.genextreme.ppf(1-1/T, shape_rgc, loc_rgc, scale_rgc)
+    pt_est  = gf * mean_ep
+    ci_lo   = np.nanpercentile(boot_if[:, j], alpha)
+    ci_hi   = np.nanpercentile(boot_if[:, j], 100-alpha)
+    ci_wid  = ci_hi - ci_lo
+    print(f"{T:>8} | {pt_est:>14.3f} | {ci_lo:>13.3f} | "
+          f"{ci_hi:>13.3f} | {ci_wid:>13.3f}")
+    ci_results.append({
+        "Return_Period_yr"    : T,
+        "AnnualExceedProb_pct": round(100/T, 3),
+        "EP_IndexFlood_m"     : round(pt_est, 3),
+        "CI_Lower_m"          : round(ci_lo, 3),
+        "CI_Upper_m"          : round(ci_hi, 3),
+        "CI_Width_m"          : round(ci_wid, 3),
+    })
+ci_df = pd.DataFrame(ci_results)
+### [5] code
+# %%
+SAVE_DIR       = os.getcwd()
+FILE_P21       = os.path.join(SAVE_DIR, "Pier21_WL_1972_2024.xlsx")
+FILE_EP        = os.path.join(SAVE_DIR, "EaglePoint_WL_1993_2024.xlsx")
+RETURN_PERIODS = [2, 5, 10, 25, 50, 100, 200, 500]
+N_BOOTSTRAP    = 10_000
+RANDOM_SEED    = 42
+
+np.random.seed(RANDOM_SEED)
+
+# Re-load all data
+df_p21 = pd.read_excel(FILE_P21)
+df_p21.columns = ["Date_Time_GMT", "WaterLevel_m"]
+df_p21["Year"] = df_p21["Date_Time_GMT"].dt.year
+cov_p21  = df_p21.groupby("Year")["WaterLevel_m"].apply(
+    lambda x: x.notna().sum() / (365.25*24)*100
+)
+exclude_p21 = [2024] + list(cov_p21[cov_p21 < 80].index)
+ams_p21_df  = (
+    df_p21[~df_p21["Year"].isin(exclude_p21)]
+    .groupby("Year")["WaterLevel_m"].max().dropna().reset_index()
+)
+ams_p21_df.columns = ["Year", "AnnualMax_m"]
+ams_p21  = ams_p21_df["AnnualMax_m"].values
+mean_p21 = ams_p21.mean()
+
+df_ep = pd.read_excel(FILE_EP)
+df_ep["Year"] = df_ep["Date_Time_GMT"].dt.year
+cov_ep   = df_ep.groupby("Year")["WaterLevel_NAVD88_m"].apply(
+    lambda x: x.notna().sum() / (365.25*24)*100
+)
+exclude_ep = list(cov_ep[cov_ep < 80].index)
+ams_ep_df  = (
+    df_ep[~df_ep["Year"].isin(exclude_ep)]
+    .groupby("Year")["WaterLevel_NAVD88_m"].max().dropna().reset_index()
+)
+ams_ep_df.columns = ["Year", "AnnualMax_m"]
+ams_ep   = ams_ep_df["AnnualMax_m"].values
+mean_ep  = ams_ep.mean()
+
+index_ratio  = mean_ep / mean_p21
+ams_p21_norm = ams_p21 / mean_p21
+n_p21        = len(ams_p21_norm)
+n_ep         = len(ams_ep)
+
+# Fit regional GEV and Pier 21 direct GEV
+shape_rgc, loc_rgc, scale_rgc = stats.genextreme.fit(
+    ams_p21_norm, loc=np.mean(ams_p21_norm)
+)
+shape_p21, loc_p21, scale_p21 = stats.genextreme.fit(
+    ams_p21, loc=np.mean(ams_p21)
+)
+# Standalone Eagle Point GEV for comparison
+shape_ep_sa, loc_ep_sa, scale_ep_sa = stats.genextreme.fit(
+    ams_ep, loc=np.mean(ams_ep)
+)
+
+# Bootstrap CI for Index Flood
+boot_if = np.zeros((N_BOOTSTRAP, 300))
+T_plot  = np.logspace(np.log10(1.01), np.log10(1000), 300)
+for i in range(N_BOOTSTRAP):
+    s_norm       = np.random.choice(ams_p21_norm, size=n_p21, replace=True)
+    boot_mean_ep = np.random.choice(ams_ep, size=n_ep, replace=True).mean()
+    try:
+        c, l, sc = stats.genextreme.fit(s_norm, loc=np.mean(s_norm))
+        gf = stats.genextreme.ppf(1-1/T_plot, c, l, sc)
+        boot_if[i, :] = gf * boot_mean_ep
+    except Exception:
+        boot_if[i, :] = np.nan
+
+ci_lo_curve = np.nanpercentile(boot_if, 2.5,  axis=0)
+ci_hi_curve = np.nanpercentile(boot_if, 97.5, axis=0)
+
+# Return period curves
+rgc_curve    = stats.genextreme.ppf(1-1/T_plot, shape_rgc, loc_rgc, scale_rgc) * mean_ep
+p21_curve    = stats.genextreme.ppf(1-1/T_plot, shape_p21, loc_p21, scale_p21)
+ep_sa_curve  = stats.genextreme.ppf(1-1/T_plot, shape_ep_sa, loc_ep_sa, scale_ep_sa)
+
+# Empirical plotting positions (Gringorten)
+def gringorten(n):
+    i = np.arange(1, n+1)
+    return 1.0 / ((i - 0.44) / (n + 0.12))
+
+rp_p21 = gringorten(len(ams_p21))
+rp_ep  = gringorten(len(ams_ep))
+
+# --- Plot ---
+fig = plt.figure(figsize=(16, 12))
+gs  = gridspec.GridSpec(2, 2, figure=fig)
+
+# Panel 1 — Main return period comparison
+ax1 = fig.add_subplot(gs[0, :])
+ax1.fill_between(T_plot, ci_lo_curve, ci_hi_curve,
+                 alpha=0.2, color="darkorange",
+                 label="Index Flood 95% CI")
+ax1.plot(T_plot, rgc_curve,   color="darkorange", lw=2.5,
+         label=f"EP — Index Flood Method (n={n_ep} + {n_p21})")
+ax1.plot(T_plot, ep_sa_curve, color="tomato",    lw=1.5,
+         linestyle="--",
+         label=f"EP — Standalone GEV (n={n_ep} only)")
+ax1.plot(T_plot, p21_curve,   color="steelblue", lw=1.5,
+         linestyle="-.",
+         label=f"Pier 21 — GEV (n={n_p21})")
+ax1.scatter(rp_ep,  np.sort(ams_ep),  color="darkorange",
+            s=30, zorder=5, alpha=0.8, label="EP empirical")
+ax1.scatter(rp_p21, np.sort(ams_p21), color="steelblue",
+            s=20, zorder=5, alpha=0.6, label="P21 empirical")
+ax1.axvline(100, color="red", linestyle=":", lw=1.2,
+            label="100-yr return period")
+ax1.set_xscale("log")
+ax1.set_xlabel("Return Period (years)", fontsize=11)
+ax1.set_ylabel("Water Level (m, NAVD88)", fontsize=11)
+ax1.set_title(
+    "Index Flood Method — Eagle Point (8771013) vs Pier 21 (8771450)\n"
+    "Galveston Bay | NAVD88 | Dalrymple (1960)",
+    fontsize=11
+)
+ax1.legend(fontsize=9, loc="upper left")
+ax1.grid(True, which="both", linestyle=":", alpha=0.5)
+ax1.set_xlim([1, 1000])
+
+# Panel 2 — Normalized (dimensionless) AMS
+ax2 = fig.add_subplot(gs[1, 0])
+rp_norm = gringorten(len(ams_p21_norm))
+T_norm  = np.logspace(np.log10(1.01), np.log10(500), 200)
+norm_curve = stats.genextreme.ppf(1-1/T_norm, shape_rgc, loc_rgc, scale_rgc)
+ax2.scatter(rp_norm, np.sort(ams_p21_norm),
+            color="steelblue", s=25, alpha=0.8, label="Normalized P21 AMS")
+ax2.plot(T_norm, norm_curve, color="steelblue", lw=2,
+         label="Regional GEV fit")
+ax2.axhline(1.0, color="gray", linestyle=":", lw=1,
+            label="Mean (index = 1.0)")
+ax2.set_xscale("log")
+ax2.set_xlabel("Return Period (years)")
+ax2.set_ylabel("Dimensionless Growth Factor")
+ax2.set_title("Regional Growth Curve\n(Normalized Pier 21 AMS)")
+ax2.legend(fontsize=9)
+ax2.grid(True, which="both", linestyle=":", alpha=0.5)
+
+# Panel 3 — Annual maxima both stations
+ax3 = fig.add_subplot(gs[1, 1])
+ax3.bar(ams_p21_df["Year"], ams_p21_df["AnnualMax_m"],
+        alpha=0.5, color="steelblue", label=f"Pier 21 (mean={mean_p21:.3f} m)")
+ax3.bar(ams_ep_df["Year"],  ams_ep_df["AnnualMax_m"],
+        alpha=0.6, color="darkorange",
+        label=f"Eagle Point (mean={mean_ep:.3f} m)")
+ax3.axhline(mean_p21, color="steelblue", linestyle="--", lw=1.2)
+ax3.axhline(mean_ep,  color="darkorange", linestyle="--", lw=1.2)
+ax3.set_xlabel("Year")
+ax3.set_ylabel("Annual Max Water Level (m, NAVD88)")
+ax3.set_title(f"Annual Maxima — Both Stations\nIndex Ratio = {index_ratio:.4f}")
+ax3.legend(fontsize=9)
+ax3.grid(True, axis="y", linestyle=":", alpha=0.4)
+
+plt.tight_layout()
+out_png = os.path.join(SAVE_DIR, "IndexFlood_EaglePoint_vs_Pier21.png")
+plt.savefig(out_png, dpi=150, bbox_inches="tight")
+plt.show()
+print(f"Plot saved: {out_png}")
+### [6] code
+# %%
+SAVE_DIR       = os.getcwd()
+FILE_P21       = os.path.join(SAVE_DIR, "Pier21_WL_1972_2024.xlsx")
+FILE_EP        = os.path.join(SAVE_DIR, "EaglePoint_WL_1993_2024.xlsx")
+RETURN_PERIODS = [2, 5, 10, 25, 50, 100, 200, 500]
+N_BOOTSTRAP    = 10_000
+CI_LEVEL       = 95
+RANDOM_SEED    = 42
+
+np.random.seed(RANDOM_SEED)
+
+# Re-load all data
+df_p21 = pd.read_excel(FILE_P21)
+df_p21.columns = ["Date_Time_GMT", "WaterLevel_m"]
+df_p21["Year"] = df_p21["Date_Time_GMT"].dt.year
+cov_p21  = df_p21.groupby("Year")["WaterLevel_m"].apply(
+    lambda x: x.notna().sum() / (365.25*24)*100
+)
+exclude_p21 = [2024] + list(cov_p21[cov_p21 < 80].index)
+ams_p21 = (
+    df_p21[~df_p21["Year"].isin(exclude_p21)]
+    .groupby("Year")["WaterLevel_m"].max().dropna().values
+)
+mean_p21 = ams_p21.mean()
+
+df_ep = pd.read_excel(FILE_EP)
+df_ep["Year"] = df_ep["Date_Time_GMT"].dt.year
+cov_ep   = df_ep.groupby("Year")["WaterLevel_NAVD88_m"].apply(
+    lambda x: x.notna().sum() / (365.25*24)*100
+)
+exclude_ep = list(cov_ep[cov_ep < 80].index)
+ams_ep = (
+    df_ep[~df_ep["Year"].isin(exclude_ep)]
+    .groupby("Year")["WaterLevel_NAVD88_m"].max().dropna().values
+)
+mean_ep     = ams_ep.mean()
+index_ratio = mean_ep / mean_p21
+ams_p21_norm = ams_p21 / mean_p21
+n_p21        = len(ams_p21_norm)
+n_ep         = len(ams_ep)
+
+shape_rgc, loc_rgc, scale_rgc = stats.genextreme.fit(
+    ams_p21_norm, loc=np.mean(ams_p21_norm)
+)
+shape_p21, loc_p21, scale_p21 = stats.genextreme.fit(
+    ams_p21, loc=np.mean(ams_p21)
+)
+shape_ep_sa, loc_ep_sa, scale_ep_sa = stats.genextreme.fit(
+    ams_ep, loc=np.mean(ams_ep)
+)
+
+# Bootstrap
+boot_if  = np.zeros((N_BOOTSTRAP, len(RETURN_PERIODS)))
+for i in range(N_BOOTSTRAP):
+    s_norm       = np.random.choice(ams_p21_norm, size=n_p21, replace=True)
+    boot_mean_ep = np.random.choice(ams_ep,       size=n_ep,  replace=True).mean()
+    try:
+        c, l, sc = stats.genextreme.fit(s_norm, loc=np.mean(s_norm))
+        for j, T in enumerate(RETURN_PERIODS):
+            gf = stats.genextreme.ppf(1-1/T, c, l, sc)
+            boot_if[i, j] = gf * boot_mean_ep
+    except Exception:
+        boot_if[i, :] = np.nan
+
+alpha = (100 - CI_LEVEL) / 2
+
+# Build results table
+rows = []
+for j, T in enumerate(RETURN_PERIODS):
+    gf      = stats.genextreme.ppf(1-1/T, shape_rgc, loc_rgc, scale_rgc)
+    if_est  = gf * mean_ep
+    sa_est  = stats.genextreme.ppf(1-1/T, shape_ep_sa, loc_ep_sa, scale_ep_sa)
+    p21_est = stats.genextreme.ppf(1-1/T, shape_p21, loc_p21, scale_p21)
+    ci_lo   = np.nanpercentile(boot_if[:, j], alpha)
+    ci_hi   = np.nanpercentile(boot_if[:, j], 100-alpha)
+    rows.append({
+        "Return_Period_yr"       : T,
+        "AnnualExceedProb_pct"   : round(100/T, 3),
+        "Growth_Factor"          : round(gf, 4),
+        "EP_IndexFlood_m"        : round(if_est, 3),
+        "EP_IndexFlood_CI_lo_m"  : round(ci_lo, 3),
+        "EP_IndexFlood_CI_hi_m"  : round(ci_hi, 3),
+        "EP_Standalone_GEV_m"    : round(sa_est, 3),
+        "P21_GEV_m"              : round(p21_est, 3),
+    })
+results_df = pd.DataFrame(rows)
+
+# Parameters table
+params_df = pd.DataFrame([
+    {"Station":"Pier 21",      "Series":"Raw AMS",
+     "Shape":round(shape_p21,4),  "Location":round(loc_p21,4),  "Scale":round(scale_p21,4),
+     "N_years":n_p21, "Mean_AMS":round(mean_p21,4)},
+    {"Station":"Regional GCurve","Series":"Normalized P21 AMS",
+     "Shape":round(shape_rgc,4),  "Location":round(loc_rgc,4),  "Scale":round(scale_rgc,4),
+     "N_years":n_p21, "Mean_AMS":1.0},
+    {"Station":"Eagle Point",  "Series":"Standalone GEV",
+     "Shape":round(shape_ep_sa,4),"Location":round(loc_ep_sa,4),"Scale":round(scale_ep_sa,4),
+     "N_years":n_ep, "Mean_AMS":round(mean_ep,4)},
+])
+
+# Index metadata
+meta_df = pd.DataFrame({
+    "Parameter": [
+        "Method",
+        "Reference",
+        "Pier 21 Station",
+        "Eagle Point Station",
+        "Pier 21 N years",
+        "Eagle Point N years",
+        "Pier 21 Mean AMS (m)",
+        "Eagle Point Mean AMS (m)",
+        "Index Ratio (EP/P21)",
+        "Regional GEV Shape",
+        "Bootstrap Iterations",
+        "Confidence Level"
+    ],
+    "Value": [
+        "Index Flood Method (Dalrymple, 1960)",
+        "Hosking & Wallis (1997), doi:10.1017/CBO9780511529443",
+        "8771450 Galveston Pier 21",
+        "8771013 Eagle Point Galveston Bay",
+        str(n_p21),
+        str(n_ep),
+        str(round(mean_p21, 4)),
+        str(round(mean_ep, 4)),
+        str(round(index_ratio, 4)),
+        str(round(shape_rgc, 4)),
+        str(N_BOOTSTRAP),
+        f"{CI_LEVEL}%"
+    ]
+})
+
+# Save
+out_xlsx = os.path.join(SAVE_DIR, "IndexFlood_EaglePoint_Results.xlsx")
+with pd.ExcelWriter(out_xlsx, engine="openpyxl") as writer:
+    results_df.to_excel(writer, sheet_name="Return_Levels",   index=False)
+    params_df.to_excel( writer, sheet_name="GEV_Parameters",  index=False)
+    meta_df.to_excel(   writer, sheet_name="Metadata",        index=False)
+    for sheet in writer.sheets.values():
+        for col in sheet.columns:
+            max_len = max(
+                (len(str(c.value)) for c in col if c.value), default=10
+            )
+            sheet.column_dimensions[col[0].column_letter].width = max_len + 4
+
+print(f"Saved: {out_xlsx}")
+r100 = results_df[results_df["Return_Period_yr"] == 100].iloc[0]
+print(f"\n100-year return level summary:")
+print(f"  Eagle Point (Index Flood) : {r100['EP_IndexFlood_m']:.3f} m  "
+      f"[{r100['EP_IndexFlood_CI_lo_m']:.3f}–{r100['EP_IndexFlood_CI_hi_m']:.3f}] 95% CI")
+print(f"  Eagle Point (Standalone)  : {r100['EP_Standalone_GEV_m']:.3f} m  "
+      f"(n={n_ep} only — less reliable)")
+print(f"  Pier 21 (GEV)             : {r100['P21_GEV_m']:.3f} m")
+print(f"  Index ratio applied       : {index_ratio:.4f}")

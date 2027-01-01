@@ -1,0 +1,35 @@
+
+### [0] code
+import pandas as pd
+
+
+
+### [1] code
+# Load the Excel file
+file_path = "Stage Hydrograph.xlsx"  # Update the path if needed
+xls = pd.ExcelFile(file_path)
+
+
+### [2] code
+# Load data from Sheet2
+df = pd.read_excel(xls, sheet_name="Sheet2")
+
+
+### [3] code
+# Apply linear interpolation to fill missing values
+df['IKE_WL (m)'] = df['IKE_WL (m)'].interpolate(method='linear')
+
+
+### [4] code
+# Save the updated data to a new Excel file
+df.to_excel("Stage_Hydrograph_Interpolated.xlsx", index=False)
+
+# Display first few rows to verify
+print(df.head())
+--- output
+       Time  IKE_WL (m)
+0  00:00:00    2.562000
+1  01:00:00    2.634000
+2  02:00:00    2.760000
+3  03:00:00    2.916000
+4  04:00:00    2.964167

@@ -1,0 +1,66 @@
+
+### [0] code
+import pandas as pd
+import math
+
+INPUT_FILE  = "Link_Depths_Speeds.xlsx"
+OUTPUT_FILE = "VISUM_Link_Attributes_Final.xlsx"
+
+df = pd.read_excel(INPUT_FILE, sheet_name="Link_Depths_Speeds")
+df = df[[c for c in df.columns if c is not None]]
+
+SCENARIOS = {
+    "Fld_D_S1": "S1",
+    "Fld_D_S2": "S2",
+    "Fld_D_S3": "S3",
+    "Fld_D_S4": "S4",
+    "Fld_D_S5": "S5",
+}
+
+# Convert flood depth columns to numeric (coerce non-numeric/blank entries to NaN)
+for depth_col in SCENARIOS:
+    df[depth_col] = pd.to_numeric(df[depth_col], errors="coerce")
+
+# SR at passability threshold (D = 0.30 m)
+# Pregnolato et al. (2017) DOI: 10.1016/j.trd.2017.06.020
+# Fereshtpour et al. (2023) DOI: 10.1016/j.trd.2023.103935
+# SR(%) = -1121.6(0.30)^2 + 689.84(0.30) - 8.5777 = 97.43%
+SR_AT_THRESHOLD = (-1121.6 * 0.30**2 + 689.84 * 0.30 - 8.5777) / 100.0
+
+def parse_speed(val):
+    if isinstance(val, str):
+        return float(val.replace("km/h", "").strip())
+    return float(val)
+
+df["V0PRT_num"] = df["V0PRT"].apply(parse_speed)
+
+def flooded_speed(v_base, D):
+    if D is None or D != D or D <= 0.01:
+        return v_base
+    if D >= 0.30:
+        return max(1, math.ceil(v_base * (1.0 - SR_AT_THRESHOLD)))
+    sr = -1121.6 * D**2 + 689.84 * D - 8.5777
+    sr = max(0.0, min(sr, 100.0))
+    return math.ceil(v_base * (1.0 - sr / 100.0))
+
+def flooded_capacity(cap_base, D):
+    if D is None or D != D or D <= 0.0:
+        return cap_base
+    if D >= 0.30:
+        return max(1, math.ceil(cap_base * (1.0 - SR_AT_THRESHOLD)))
+    if D >= 0.25:
+        return math.ceil(cap_base * 0.40)
+    if D >= 0.15:
+        return math.ceil(cap_base * 0.60)
+    if D >= 0.10:
+        return math.ceil(cap_base * 0.90)
+    return cap_base
+
+for depth_col, s in SCENARIOS.items():
+    depths = df[depth_col]
+    df[f"V0PRT_{s}"]  = [flooded_speed(v, d)    for v, d in zip(df["V0PRT_num"], depths)]
+    df[f"CAPPRT_{s}"] = [flooded_capacity(c, d) for c, d in zip(df["CAPPRT"],    depths)]
+
+df.drop(columns=["V0PRT_num"], inplace=True)
+
+df.to_excel(OUTPUT_FILE, sheet_name="Link_Depths_Speeds", index=False)

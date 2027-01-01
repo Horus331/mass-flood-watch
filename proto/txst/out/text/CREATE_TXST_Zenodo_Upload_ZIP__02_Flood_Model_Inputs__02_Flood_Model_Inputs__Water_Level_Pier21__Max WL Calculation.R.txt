@@ -1,0 +1,56 @@
+# Load necessary libraries
+library(readxl)
+library(dplyr)
+library(lubridate)
+library(openxlsx)
+
+# Set working directory (update the path if needed)
+# setwd("path/to/this/folder")  # set to the folder containing this script and its data
+# Set file path for the water level data
+file_path <- "Pier21_WL_1972_2024.xlsx"
+
+# Read the Excel file
+data <- read_excel(file_path, sheet = "Pier21_WL_1972_2024")
+
+# Convert 'Date Time (GMT)' to datetime format
+data$`Date Time (GMT)` <- as.POSIXct(data$`Date Time (GMT)`, format="%Y-%m-%d %H:%M:%S", tz="GMT")
+
+# Extract date, year, month, and day components
+data$Date <- as.Date(data$`Date Time (GMT)`)
+data$Year <- year(data$`Date Time (GMT)`)
+data$Month <- month(data$`Date Time (GMT)`)
+data$Day <- day(data$`Date Time (GMT)`)
+
+# --- Calculate Daily Maximum Water Level (Checking for NA First) ---
+daily_max <- data %>%
+  group_by(Date) %>%
+  summarise(Daily_Max = ifelse(all(is.na(`Water Level (m)`)), NA, max(`Water Level (m)`, na.rm = TRUE)))
+
+# --- Calculate Monthly Maximum Water Level (Checking for NA First) ---
+data$YearMonth <- format(data$`Date Time (GMT)`, "%Y-%m")
+monthly_max <- data %>%
+  group_by(YearMonth) %>%
+  summarise(Monthly_Max = ifelse(all(is.na(`Water Level (m)`)), NA, max(`Water Level (m)`, na.rm = TRUE)))
+
+# --- Calculate Yearly Maximum Water Level (Checking for NA First) ---
+yearly_max <- data %>%
+  group_by(Year) %>%
+  summarise(Yearly_Max = ifelse(all(is.na(`Water Level (m)`)), NA, max(`Water Level (m)`, na.rm = TRUE)))
+
+# Print the results
+print("Daily Maximum Water Levels")
+print(daily_max)
+
+print("Monthly Maximum Water Levels")
+print(monthly_max)
+
+print("Yearly Maximum Water Levels")
+print(yearly_max)
+
+# Export daily, monthly, and yearly maximum water levels to Excel files
+write.xlsx(daily_max, file = "daily_max_water_level.xlsx", overwrite = TRUE)
+write.xlsx(monthly_max, file = "monthly_max_water_level.xlsx", overwrite = TRUE)
+write.xlsx(yearly_max, file = "yearly_max_water_level.xlsx", overwrite = TRUE)
+
+# Print confirmation message
+print("Files have been saved as 'daily_max_water_level.xlsx', 'monthly_max_water_level.xlsx', and 'yearly_max_water_level.xlsx'.")

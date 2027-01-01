@@ -1,0 +1,353 @@
+
+### [0] code
+# =============================================================================
+# FINAL LINK-LEVEL FLOOD DEPTH EXTRACTION PIPELINE
+# Buffered VISUM road links (710) x six flood depth rasters. Produces a
+# robust, per-link depth statistic for each scenario, suitable as input to
+# the Pregnolato (2017) speed-reduction and Mamuyac et al. (2024)
+# capacity-reduction functions.
+#
+# Method: connected-component noise filtering + top-K-deepest-pixel mean
+# (K=20), followed by monotonicity enforcement across the compound
+# severity ladder.
+#
+# Validation history informing these choices:
+#   - Raw max: too sensitive to single-pixel noise.
+#   - MIN_CLUSTER_SIZE=4 confirmed to correctly reject single-pixel noise
+#     while preserving large genuine flood bodies.
+#   - P90/P95/P99: all produced physically impossible depth DECREASES at
+#     higher return periods for a subset of links (37/37, 26/37, 10/37
+#     respectively), due to percentile dilution as flood extent grows.
+#   - Top-K mean tested at K=5,10,15,20,25,30: anomaly count stayed in a
+#     narrow 6-8/37 band, with a stable core of links remaining negative at
+#     all K -- indicating a genuine scenario/raster discrepancy at those
+#     locations, not a K-tuning artifact. K=20 selected as a mid-range,
+#     non-extreme value.
+#   - Residual non-monotonic links addressed via explicit, disclosed
+#     monotonicity enforcement (cumulative max), not further statistic
+#     tuning, since the anomaly is not resolvable by choice of K.
+# =============================================================================
+
+import geopandas as gpd
+import rasterio
+from rasterio.mask import mask
+import numpy as np
+from scipy import ndimage
+import pandas as pd
+from pathlib import Path
+import os
+
+BASE_DIR   = Path(".")
+FLOOD_DIR  = BASE_DIR / "Flood Maps"
+ROADS_DIR  = BASE_DIR / "VISUM_Roads"
+
+ROAD_SHP      = ROADS_DIR / "VISUM_buffered.shp"
+LINK_ID_FIELD = "NO"
+
+SCENARIO_RASTERS = {
+    "5yr_compound.tif":  "5yr",
+    "10yr_surge.tif":    "10yr_SurgeOnly",
+    "10yr_rainfall.tif": "10yr_RainOnly",
+    "Depth_S1.tif":      "S1_10yr",
+    "Depth_S3.tif":      "S3_50yr",
+    "Depth_S5.tif":      "S5_100yr",
+}
+
+# Compound severity ladder -- monotonicity enforced across these four only.
+# Surge-only and rain-only are decomposition scenarios, not part of an
+# escalating-severity sequence, so they are excluded from this correction.
+COMPOUND_LADDER = ["5yr", "S1_10yr", "S3_50yr", "S5_100yr"]
+
+MIN_WET_DEPTH    = 0.02   # m; cells below this treated as dry/noise
+MIN_CLUSTER_SIZE = 4      # minimum connected pixel count to count as real inundation
+TOP_K            = 20     # number of deepest pixels averaged per link
+                           # (selected via sensitivity test across K=5-30)
+
+OUTPUT_XLSX = "outputs/tables/Link_Depth_Final.xlsx"
+OUTPUT_CSV  = "outputs/tables/Link_Depth_Final.csv"
+### [1] code
+roads = gpd.read_file(ROAD_SHP)
+print(f"Loaded {len(roads)} buffered link polygons, CRS = {roads.crs}")
+assert LINK_ID_FIELD in roads.columns, (
+    f"'{LINK_ID_FIELD}' not found in shapefile columns: {list(roads.columns)}"
+)
+
+if "BUFF_DIST" in roads.columns:
+    print(f"Buffer distance: uniform = {roads['BUFF_DIST'].nunique() == 1}, "
+          f"value(s) = {roads['BUFF_DIST'].unique()}")
+    # NOTE: uniform 3.5 m buffer confirmed in prior testing -- does not vary
+    # by NUMLANES/functional class. Documented as a limitation.
+--- output
+Loaded 710 buffered link polygons, CRS = EPSG:32615
+Buffer distance: uniform = True, value(s) = [3.5]
+
+### [2] code
+def extract_link_depth_topk(raster_src, geom, min_wet_depth, min_cluster_size, top_k):
+    """
+    Clips raster to a link's buffer polygon, filters out isolated noise
+    pixel clusters via connected-component labeling, and returns the mean
+    of the top_k deepest surviving pixels. This statistic is robust to
+    single-pixel noise (unlike raw max) and invariant to changes in wet-
+    pixel population size between scenarios (unlike a percentile).
+    """
+    try:
+        clipped, _ = mask(raster_src, [geom], crop=True, filled=True,
+                           nodata=raster_src.nodata)
+    except ValueError:
+        return {"depth_stat": 0.0, "max_depth_raw": 0.0,
+                "n_wet_raw": 0, "n_wet_filtered": 0, "n_clusters": 0}
+
+    arr = clipped[0].astype(float)
+    if raster_src.nodata is not None:
+        arr[arr == raster_src.nodata] = 0.0
+    arr[arr < 0] = 0.0
+
+    wet_mask = arr >= min_wet_depth
+    n_wet_raw = int(wet_mask.sum())
+    if n_wet_raw == 0:
+        return {"depth_stat": 0.0, "max_depth_raw": 0.0,
+                "n_wet_raw": 0, "n_wet_filtered": 0, "n_clusters": 0}
+
+    max_depth_raw = float(arr[wet_mask].max())
+
+    labeled, n_features = ndimage.label(wet_mask)
+    cluster_sizes = ndimage.sum(wet_mask, labeled, range(1, n_features + 1))
+    valid_labels = [i + 1 for i, size in enumerate(cluster_sizes) if size >= min_cluster_size]
+
+    if not valid_labels:
+        return {"depth_stat": 0.0, "max_depth_raw": max_depth_raw,
+                "n_wet_raw": n_wet_raw, "n_wet_filtered": 0, "n_clusters": n_features}
+
+    filtered_mask = np.isin(labeled, valid_labels)
+    wet_values = arr[filtered_mask]
+    n_wet_filtered = int(filtered_mask.sum())
+
+    k = min(top_k, n_wet_filtered)
+    top_k_values = np.sort(wet_values)[-k:]
+    depth_stat = float(top_k_values.mean())
+
+    return {"depth_stat": depth_stat, "max_depth_raw": max_depth_raw,
+            "n_wet_raw": n_wet_raw, "n_wet_filtered": n_wet_filtered,
+            "n_clusters": n_features}
+### [3] code
+results = roads[[LINK_ID_FIELD]].copy()
+
+for raster_file, scenario_label in SCENARIO_RASTERS.items():
+    raster_path = FLOOD_DIR / raster_file
+    assert raster_path.exists(), f"Raster not found: {raster_path}"
+
+    with rasterio.open(raster_path) as src:
+        if roads.crs != src.crs:
+            print(f"WARNING: reprojecting road layer from {roads.crs} to raster CRS "
+                  f"{src.crs} for scenario '{scenario_label}'")
+            roads_for_raster = roads.to_crs(src.crs)
+        else:
+            roads_for_raster = roads
+
+        depth_stats, max_raw_list = [], []
+        n_raw_list, n_filt_list, n_clust_list = [], [], []
+
+        for geom in roads_for_raster.geometry:
+            out = extract_link_depth_topk(src, geom, MIN_WET_DEPTH, MIN_CLUSTER_SIZE, TOP_K)
+            depth_stats.append(out["depth_stat"])
+            max_raw_list.append(out["max_depth_raw"])
+            n_raw_list.append(out["n_wet_raw"])
+            n_filt_list.append(out["n_wet_filtered"])
+            n_clust_list.append(out["n_clusters"])
+
+    results[f"Depth_{scenario_label}"]      = depth_stats
+    results[f"MaxDepthRaw_{scenario_label}"] = max_raw_list
+    results[f"nWetRaw_{scenario_label}"]     = n_raw_list
+    results[f"nWetFilt_{scenario_label}"]    = n_filt_list
+    results[f"nClusters_{scenario_label}"]   = n_clust_list
+
+    print(f"Completed: {scenario_label} ({raster_file})")
+
+# Preserve pre-correction values for the Section 6a validation check below
+extracted_snapshot = results.copy()
+--- output
+Completed: 5yr (5yr_compound.tif)
+Completed: 10yr_SurgeOnly (10yr_surge.tif)
+Completed: 10yr_RainOnly (10yr_rainfall.tif)
+Completed: S1_10yr (Depth_S1.tif)
+Completed: S3_50yr (Depth_S3.tif)
+Completed: S5_100yr (Depth_S5.tif)
+
+### [4] code
+ladder_cols = [f"Depth_{s}" for s in COMPOUND_LADDER]
+
+before_min_diff = (results[ladder_cols[-1]] - results[ladder_cols[0]]).min()
+n_nonmonotonic_before = (results[ladder_cols].diff(axis=1).iloc[:, 1:] < 0).any(axis=1).sum()
+
+results[ladder_cols] = results[ladder_cols].cummax(axis=1)
+
+after_min_diff = (results[ladder_cols[-1]] - results[ladder_cols[0]]).min()
+n_nonmonotonic_after = (results[ladder_cols].diff(axis=1).iloc[:, 1:] < 0).any(axis=1).sum()
+
+print(f"\nMonotonicity correction applied to compound ladder ({COMPOUND_LADDER}):")
+print(f"  Links non-monotonic before correction: {n_nonmonotonic_before}")
+print(f"  Links non-monotonic after correction:  {n_nonmonotonic_after}")
+print(f"  Min (S5 - 5yr) before: {before_min_diff:.3f} m, after: {after_min_diff:.3f} m")
+assert n_nonmonotonic_after == 0, "Monotonicity correction failed -- investigate"
+--- output
+
+Monotonicity correction applied to compound ladder (['5yr', 'S1_10yr', 'S3_50yr', 'S5_100yr']):
+  Links non-monotonic before correction: 91
+  Links non-monotonic after correction:  0
+  Min (S5 - 5yr) before: -0.152 m, after: 0.000 m
+
+### [5] code
+# --- 6a. Pre-correction check: raw extracted depth must never exceed its
+#         own scenario's raw max pixel value. Validates the extraction
+#         function itself, using the pre-correction snapshot -- since
+#         monotonicity enforcement can legitimately raise a corrected value
+#         above its OWN scenario's raw max by borrowing from a later, more
+#         severe scenario in the ladder. ---
+
+print("Pre-correction check (validates extraction logic, not the ladder):")
+for _, label in SCENARIO_RASTERS.items():
+    depth_col  = f"Depth_{label}"
+    maxraw_col = f"MaxDepthRaw_{label}"
+    exceed_count = (extracted_snapshot[depth_col] > extracted_snapshot[maxraw_col] + 1e-6).sum()
+    assert exceed_count == 0, f"Depth stat exceeds its own raw max in {label} -- extraction logic error"
+print("  Passed: all raw-extracted depth statistics <= their own scenario's raw max.\n")
+
+# --- 6b. Post-correction summary and checks ---
+
+for _, label in SCENARIO_RASTERS.items():
+    depth_col   = f"Depth_{label}"
+    n_filt_col  = f"nWetFilt_{label}"
+
+    n_flooded = (results[depth_col] > 0).sum()
+    low_pixel_support = ((results[n_filt_col] > 0) & (results[n_filt_col] < TOP_K)).sum()
+
+    print(f"{label}:")
+    print(f"  Links with nonzero depth: {n_flooded} / {len(results)}")
+    print(f"  Links with fewer than {TOP_K} filtered pixels: {low_pixel_support}")
+    print(f"  Depth stat summary:\n{results[depth_col].describe()}\n")
+
+# Depth must never be negative (still valid post-correction)
+for _, label in SCENARIO_RASTERS.items():
+    depth_col = f"Depth_{label}"
+    assert (results[depth_col] >= 0).all(), f"Negative depth in {depth_col}"
+print("Check passed: all post-correction depth statistics are non-negative.")
+
+# For the compound ladder: corrected depth may exceed that scenario's OWN
+# raw max (expected -- cummax borrows from a later, more severe scenario),
+# but must never exceed the raw max of the MOST SEVERE scenario observed
+# anywhere in the ladder -- i.e. the correction cannot invent a depth more
+# extreme than anything actually measured in any raster.
+overall_max_raw = results[[f"MaxDepthRaw_{s}" for s in COMPOUND_LADDER]].max(axis=1)
+for s in COMPOUND_LADDER:
+    depth_col = f"Depth_{s}"
+    assert (results[depth_col] <= overall_max_raw + 1e-6).all(), \
+        f"Corrected depth in {s} exceeds the max raw depth observed across the entire ladder -- investigate"
+print("Check passed: no corrected value exceeds the most severe raw-observed depth in the ladder.")
+
+# Final monotonicity re-check across the full 710-link set
+diffs = results[ladder_cols].diff(axis=1).iloc[:, 1:]
+assert (diffs >= -1e-9).all().all(), "Non-monotonic values remain after correction"
+print("Check passed: compound severity ladder is fully monotonic (5yr <= S1 <= S3 <= S5) "
+      "across all 710 links.")
+--- output
+Pre-correction check (validates extraction logic, not the ladder):
+  Passed: all raw-extracted depth statistics <= their own scenario's raw max.
+
+5yr:
+  Links with nonzero depth: 670 / 710
+  Links with fewer than 20 filtered pixels: 33
+  Depth stat summary:
+count    710.000000
+mean       0.663207
+std        0.753756
+min        0.000000
+25%        0.239970
+50%        0.455393
+75%        0.770424
+max        5.848231
+Name: Depth_5yr, dtype: float64
+
+10yr_SurgeOnly:
+  Links with nonzero depth: 52 / 710
+  Links with fewer than 20 filtered pixels: 12
+  Depth stat summary:
+count    710.000000
+mean       0.063459
+std        0.284187
+min        0.000000
+25%        0.000000
+50%        0.000000
+75%        0.000000
+max        3.758054
+Name: Depth_10yr_SurgeOnly, dtype: float64
+
+10yr_RainOnly:
+  Links with nonzero depth: 682 / 710
+  Links with fewer than 20 filtered pixels: 26
+  Depth stat summary:
+count    710.000000
+mean       0.729632
+std        0.804207
+min        0.000000
+25%        0.277775
+50%        0.495354
+75%        0.839848
+max        6.241408
+Name: Depth_10yr_RainOnly, dtype: float64
+
+S1_10yr:
+  Links with nonzero depth: 681 / 710
+  Links with fewer than 20 filtered pixels: 25
+  Depth stat summary:
+count    710.000000
+mean       0.734455
+std        0.809279
+min        0.000000
+25%        0.283809
+50%        0.498240
+75%        0.837303
+max        6.257953
+Name: Depth_S1_10yr, dtype: float64
+
+S3_50yr:
+  Links with nonzero depth: 691 / 710
+  Links with fewer than 20 filtered pixels: 19
+  Depth stat summary:
+count    710.000000
+mean       0.888314
+std        0.918663
+min        0.000000
+25%        0.379694
+50%        0.602683
+75%        1.046890
+max        7.262437
+Name: Depth_S3_50yr, dtype: float64
+
+S5_100yr:
+  Links with nonzero depth: 695 / 710
+  Links with fewer than 20 filtered pixels: 16
+  Depth stat summary:
+count    710.000000
+mean       0.970823
+std        0.969477
+min        0.000000
+25%        0.423586
+50%        0.665961
+75%        1.161900
+max        7.548017
+Name: Depth_S5_100yr, dtype: float64
+
+Check passed: all post-correction depth statistics are non-negative.
+Check passed: no corrected value exceeds the most severe raw-observed depth in the ladder.
+Check passed: compound severity ladder is fully monotonic (5yr <= S1 <= S3 <= S5) across all 710 links.
+
+### [6] code
+os.makedirs("outputs/tables", exist_ok=True)
+results.to_excel(OUTPUT_XLSX, index=False)
+results.to_csv(OUTPUT_CSV, index=False)
+print(f"\nSaved: {OUTPUT_XLSX}")
+print(f"Saved: {OUTPUT_CSV}")
+--- output
+
+Saved: outputs/tables/Link_Depth_Final.xlsx
+Saved: outputs/tables/Link_Depth_Final.csv

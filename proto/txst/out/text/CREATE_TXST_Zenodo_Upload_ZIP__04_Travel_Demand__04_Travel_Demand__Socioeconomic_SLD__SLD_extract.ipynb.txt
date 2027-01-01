@@ -1,0 +1,38 @@
+
+### [0] code
+import fiona
+import geopandas as gpd
+import os
+### [1] code
+# Path to your extracted GDB file (Modify if needed)
+gdb_path = "SmartLocationDatabase.gdb"
+### [2] code
+# List all available layers in the geodatabase
+layers = fiona.listlayers(gdb_path)
+print("Available layers in the geodatabase:")
+for layer in layers:
+    print(layer)
+### [3] code
+
+# Output directory for exported layers
+output_dir = "extracted_layers"
+os.makedirs(output_dir, exist_ok=True)
+### [4] code
+# Loop through each layer and export
+for layer in layers:
+    print(f"Extracting layer: {layer}...")
+    
+    # Read the layer into a GeoDataFrame
+    gdf = gpd.read_file(gdb_path, layer=layer)
+    
+    # Save as a shapefile
+    shapefile_path = os.path.join(output_dir, f"{layer}.shp")
+    gdf.to_file(shapefile_path)
+    
+    # Save as CSV (without geometry)
+    csv_path = os.path.join(output_dir, f"{layer}.csv")
+    gdf.drop(columns="geometry").to_csv(csv_path, index=False)
+
+    print(f"Layer '{layer}' saved as '{shapefile_path}' and '{csv_path}'.")
+
+print("Extraction complete!")

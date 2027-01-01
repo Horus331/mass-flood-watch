@@ -1,0 +1,387 @@
+
+### [0] code
+# %%
+import requests
+import pandas as pd
+from io import StringIO
+import os
+import matplotlib.pyplot as plt
+import matplotlib.dates as mdates
+
+SAVE_DIR   = os.getcwd()
+STATION_ID = "8771013"    # Eagle Point, Galveston Bay
+BASE_URL   = "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter"
+
+# Sept 12 gives pre-landfall baseline
+# Sept 13 is Ike landfall
+# Sept 14 gives post-surge recession
+BEGIN = "20080912"
+END   = "20080914"
+
+# ---------------------------------------------------------------
+# DATUM OFFSET: MLLW → NAVD88 at Eagle Point (8771013)
+# Source : NOAA VDatum — https://vdatum.noaa.gov
+# Coords : Lat 29.4800 N, Lon 94.9170 W
+# Value  : -0.085 m (user specified)
+# WARNING: Earlier VDatum run this session returned -0.088 m
+#          Reconfirm at https://vdatum.noaa.gov before
+#          using these predictions in surge residual analysis
+# ---------------------------------------------------------------
+MLLW_TO_NAVD88 = -0.085   # meters
+
+print(f"Save directory    : {SAVE_DIR}")
+print(f"Station           : Eagle Point {STATION_ID}")
+print(f"Date range        : {BEGIN} to {END}")
+print(f"MLLW→NAVD88 offset: {MLLW_TO_NAVD88} m")
+print(f"\nWARNING: Verify offset at https://vdatum.noaa.gov")
+### [1] code
+# %%
+def fetch_tide_predictions(begin_date, end_date,
+                           station_id, interval="h"):
+    """
+    Fetch hourly tide predictions from NOAA CO-OPS API.
+    Eagle Point only serves predictions in MLLW.
+    Falls back to hilo automatically if hourly fails.
+
+    Parameters
+    ----------
+    begin_date : str  'YYYYMMDD'
+    end_date   : str  'YYYYMMDD'
+    station_id : str  7-digit NOAA station ID
+    interval   : str  'h' hourly | 'hilo' fallback
+
+    Returns
+    -------
+    pd.DataFrame or None
+    """
+    params = {
+        "begin_date" : begin_date,
+        "end_date"   : end_date,
+        "station"    : station_id,
+        "product"    : "predictions",
+        "datum"      : "MLLW",
+        "units"      : "metric",
+        "time_zone"  : "gmt",
+        "interval"   : interval,
+        "format"     : "csv"
+    }
+
+    try:
+        response = requests.get(BASE_URL, params=params, timeout=30)
+    except requests.exceptions.RequestException as e:
+        print(f"Connection error: {e}")
+        return None
+
+    if response.status_code != 200:
+        print(f"HTTP Error {response.status_code}")
+        return None
+
+    if "Error" in response.text or "error" in response.text[:200]:
+        print(f"API error with interval='{interval}':\n{response.text[:300]}")
+        if interval == "h":
+            print("Retrying with interval='hilo'...")
+            return fetch_tide_predictions(
+                begin_date, end_date, station_id, interval="hilo"
+            )
+        return None
+
+    df = pd.read_csv(StringIO(response.text))
+    print(f"Fetched {len(df)} rows | datum=MLLW | interval='{interval}'")
+    return df
+
+print("Fetch function defined.")
+### [2] code
+# %%
+SAVE_DIR       = os.getcwd()
+STATION_ID     = "8771013"
+BASE_URL       = "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter"
+BEGIN          = "20080912"
+END            = "20080914"
+MLLW_TO_NAVD88 = -0.085
+
+def fetch_tide_predictions(begin_date, end_date, station_id, interval="h"):
+    params = {
+        "begin_date" : begin_date,
+        "end_date"   : end_date,
+        "station"    : station_id,
+        "product"    : "predictions",
+        "datum"      : "MLLW",
+        "units"      : "metric",
+        "time_zone"  : "gmt",
+        "interval"   : interval,
+        "format"     : "csv"
+    }
+    try:
+        r = requests.get(BASE_URL, params=params, timeout=30)
+    except requests.exceptions.RequestException as e:
+        print(f"Connection error: {e}")
+        return None
+    if r.status_code != 200:
+        print(f"HTTP Error {r.status_code}")
+        return None
+    if "Error" in r.text or "error" in r.text[:200]:
+        print(f"API error with interval='{interval}':\n{r.text[:300]}")
+        if interval == "h":
+            print("Retrying with interval='hilo'...")
+            return fetch_tide_predictions(
+                begin_date, end_date, station_id, interval="hilo"
+            )
+        return None
+    df = pd.read_csv(StringIO(r.text))
+    print(f"Fetched {len(df)} rows | datum=MLLW | interval='{interval}'")
+    return df
+
+# --- Download ---
+df_raw = fetch_tide_predictions(BEGIN, END, STATION_ID)
+
+if df_raw is not None:
+    df = df_raw.copy()
+
+    # Clean column names
+    df.columns = df.columns.str.strip()
+    print(f"Raw columns: {df.columns.tolist()}")
+
+    # Rename
+    rename_map = {}
+    if "Date Time"  in df.columns: rename_map["Date Time"]  = "Date_Time_GMT"
+    if "Prediction" in df.columns: rename_map["Prediction"] = "Tide_MLLW_m"
+    if "Type"       in df.columns: rename_map["Type"]       = "Tide_Type"
+    df.rename(columns=rename_map, inplace=True)
+
+    # Parse datetime
+    df["Date_Time_GMT"] = pd.to_datetime(
+        df["Date_Time_GMT"], format="%Y-%m-%d %H:%M"
+    )
+
+    # Convert to numeric
+    df["Tide_MLLW_m"] = pd.to_numeric(df["Tide_MLLW_m"], errors="coerce")
+
+    # Apply datum conversion — keep both columns for traceability
+    df["Tide_NAVD88_m"] = df["Tide_MLLW_m"] + MLLW_TO_NAVD88
+
+    # Validation
+    interval_type = "High/Low only" if "Tide_Type" in df.columns else "Hourly"
+    print(f"\nInterval type    : {interval_type}")
+    print(f"Rows             : {len(df)}  "
+          f"(expect 72 for 3 days hourly / fewer if hilo)")
+    print(f"Date range       : {df['Date_Time_GMT'].min()} → "
+          f"{df['Date_Time_GMT'].max()}")
+    print(f"Tide MLLW range  : {df['Tide_MLLW_m'].min():.3f} → "
+          f"{df['Tide_MLLW_m'].max():.3f} m")
+    print(f"Tide NAVD88 range: {df['Tide_NAVD88_m'].min():.3f} → "
+          f"{df['Tide_NAVD88_m'].max():.3f} m")
+    print(f"Offset applied   : {MLLW_TO_NAVD88} m")
+    print(df.to_string())
+### [3] code
+# %%
+SAVE_DIR       = os.getcwd()
+MLLW_TO_NAVD88 = -0.085
+
+# Re-fetch to be self-contained
+STATION_ID = "8771013"
+BASE_URL   = "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter"
+BEGIN      = "20080912"
+END        = "20080914"
+
+def fetch_tide_predictions(begin_date, end_date, station_id, interval="h"):
+    params = {
+        "begin_date" : begin_date, "end_date"   : end_date,
+        "station"    : station_id, "product"    : "predictions",
+        "datum"      : "MLLW",    "units"      : "metric",
+        "time_zone"  : "gmt",     "interval"   : interval,
+        "format"     : "csv"
+    }
+    try:
+        r = requests.get(BASE_URL, params=params, timeout=30)
+        if r.status_code == 200 and "Error" not in r.text[:200]:
+            return pd.read_csv(StringIO(r.text))
+    except Exception:
+        pass
+    return None
+
+df_raw = fetch_tide_predictions(BEGIN, END, STATION_ID)
+
+if df_raw is not None:
+    df = df_raw.copy()
+    df.columns = df.columns.str.strip()
+    rename_map = {}
+    if "Date Time"  in df.columns: rename_map["Date Time"]  = "Date_Time_GMT"
+    if "Prediction" in df.columns: rename_map["Prediction"] = "Tide_MLLW_m"
+    if "Type"       in df.columns: rename_map["Type"]       = "Tide_Type"
+    df.rename(columns=rename_map, inplace=True)
+    df["Date_Time_GMT"] = pd.to_datetime(
+        df["Date_Time_GMT"], format="%Y-%m-%d %H:%M"
+    )
+    df["Tide_MLLW_m"]   = pd.to_numeric(df["Tide_MLLW_m"], errors="coerce")
+    df["Tide_NAVD88_m"] = df["Tide_MLLW_m"] + MLLW_TO_NAVD88
+
+    # --- Save CSV ---
+    out_csv = os.path.join(
+        SAVE_DIR, "EaglePoint_TidePrediction_Sep12_14_2008.csv"
+    )
+    df.to_csv(out_csv, index=False)
+    print(f"CSV saved   : {out_csv}")
+
+    # --- Save Excel with metadata ---
+    out_xlsx = os.path.join(
+        SAVE_DIR, "EaglePoint_TidePrediction_Sep12_14_2008.xlsx"
+    )
+    with pd.ExcelWriter(out_xlsx, engine="openpyxl") as writer:
+
+        # Sheet 1: Predictions
+        df.to_excel(writer, sheet_name="Tide_Predictions", index=False)
+        ws = writer.sheets["Tide_Predictions"]
+        for col in ws.columns:
+            max_len = max(
+                (len(str(c.value)) for c in col if c.value), default=10
+            )
+            ws.column_dimensions[col[0].column_letter].width = max_len + 4
+
+        # Sheet 2: Metadata
+        meta = pd.DataFrame({
+            "Parameter": [
+                "Station ID",
+                "Station Name",
+                "Control Station",
+                "Product",
+                "Raw Datum",
+                "Converted Datum",
+                "MLLW to NAVD88 Offset (m)",
+                "Offset Source",
+                "Offset Coordinates",
+                "Units",
+                "Time Zone",
+                "Interval",
+                "Begin Date",
+                "End Date",
+                "Purpose",
+                "Downloaded"
+            ],
+            "Value": [
+                "8771013",
+                "Eagle Point, Galveston Bay TX",
+                "8771450 Galveston Pier 21",
+                "Tide Predictions (Astronomical)",
+                "MLLW",
+                "NAVD88 (converted)",
+                str(MLLW_TO_NAVD88),
+                "NOAA VDatum — https://vdatum.noaa.gov",
+                "Lat 29.4800 N, Lon 94.9170 W",
+                "metric (meters)",
+                "GMT",
+                "Hourly (or High/Low if subordinate fallback)",
+                "20080912",
+                "20080914",
+                "Hurricane Ike surge residual analysis",
+                pd.Timestamp.now().strftime("%Y-%m-%d %H:%M")
+            ]
+        })
+        meta.to_excel(writer, sheet_name="Metadata", index=False)
+        ws2 = writer.sheets["Metadata"]
+        ws2.column_dimensions["A"].width = 30
+        ws2.column_dimensions["B"].width = 50
+
+    print(f"Excel saved : {out_xlsx}")
+### [4] code
+# %%
+SAVE_DIR       = os.getcwd()
+MLLW_TO_NAVD88 = -0.085
+STATION_ID     = "8771013"
+BASE_URL       = "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter"
+BEGIN          = "20080912"
+END            = "20080914"
+
+def fetch_tide_predictions(begin_date, end_date, station_id, interval="h"):
+    params = {
+        "begin_date" : begin_date, "end_date"   : end_date,
+        "station"    : station_id, "product"    : "predictions",
+        "datum"      : "MLLW",    "units"      : "metric",
+        "time_zone"  : "gmt",     "interval"   : interval,
+        "format"     : "csv"
+    }
+    try:
+        r = requests.get(BASE_URL, params=params, timeout=30)
+        if r.status_code == 200 and "Error" not in r.text[:200]:
+            return pd.read_csv(StringIO(r.text))
+    except Exception:
+        pass
+    return None
+
+df_raw = fetch_tide_predictions(BEGIN, END, STATION_ID)
+
+if df_raw is not None:
+    df = df_raw.copy()
+    df.columns = df.columns.str.strip()
+    rename_map = {}
+    if "Date Time"  in df.columns: rename_map["Date Time"]  = "Date_Time_GMT"
+    if "Prediction" in df.columns: rename_map["Prediction"] = "Tide_MLLW_m"
+    if "Type"       in df.columns: rename_map["Type"]       = "Tide_Type"
+    df.rename(columns=rename_map, inplace=True)
+    df["Date_Time_GMT"] = pd.to_datetime(
+        df["Date_Time_GMT"], format="%Y-%m-%d %H:%M"
+    )
+    df["Tide_MLLW_m"]   = pd.to_numeric(df["Tide_MLLW_m"], errors="coerce")
+    df["Tide_NAVD88_m"] = df["Tide_MLLW_m"] + MLLW_TO_NAVD88
+
+    fig, axes = plt.subplots(2, 1, figsize=(14, 8), sharex=True)
+
+    # Panel 1 — MLLW raw
+    if "Tide_Type" in df.columns:
+        axes[0].scatter(df["Date_Time_GMT"], df["Tide_MLLW_m"],
+                        color="steelblue", s=40, zorder=5)
+        axes[0].plot(df["Date_Time_GMT"], df["Tide_MLLW_m"],
+                     color="steelblue", lw=1, linestyle="--", alpha=0.5)
+    else:
+        axes[0].plot(df["Date_Time_GMT"], df["Tide_MLLW_m"],
+                     color="steelblue", lw=2)
+    axes[0].axhline(0, color="gray", linestyle=":", lw=0.8, label="MLLW=0")
+    axes[0].set_title(
+        "Eagle Point (8771013) — Predicted Tide | MLLW (raw API)",
+        fontsize=10
+    )
+    axes[0].set_ylabel("Tide (m, MLLW)")
+    axes[0].legend(fontsize=9)
+    axes[0].grid(True, linestyle=":", alpha=0.5)
+
+    # Panel 2 — NAVD88 converted
+    if "Tide_Type" in df.columns:
+        axes[1].scatter(df["Date_Time_GMT"], df["Tide_NAVD88_m"],
+                        color="darkorange", s=40, zorder=5,
+                        label="Predicted Tide (NAVD88)")
+        axes[1].plot(df["Date_Time_GMT"], df["Tide_NAVD88_m"],
+                     color="darkorange", lw=1, linestyle="--", alpha=0.5)
+    else:
+        axes[1].plot(df["Date_Time_GMT"], df["Tide_NAVD88_m"],
+                     color="darkorange", lw=2,
+                     label="Predicted Tide (NAVD88)")
+    axes[1].axhline(0, color="gray", linestyle=":", lw=0.8, label="NAVD88=0")
+    axes[1].axvline(pd.Timestamp("2008-09-13 07:10"),
+                    color="red", linestyle="--", lw=1.5,
+                    label="Ike Landfall ~07:10 UTC Sep 13")
+    axes[1].set_title(
+        f"Eagle Point (8771013) — Predicted Tide | NAVD88\n"
+        f"Offset applied: {MLLW_TO_NAVD88} m "
+        f"(NOAA VDatum, 29.4800N 94.9170W)",
+        fontsize=10
+    )
+    axes[1].set_ylabel("Tide (m, NAVD88)")
+    axes[1].legend(fontsize=9)
+    axes[1].grid(True, linestyle=":", alpha=0.5)
+
+    axes[1].xaxis.set_major_formatter(mdates.DateFormatter("%b %d\n%H:%M"))
+    axes[1].xaxis.set_major_locator(mdates.HourLocator(interval=6))
+    axes[1].set_xlabel("Date/Time (GMT)")
+
+    fig.suptitle(
+        "Eagle Point (8771013) — Predicted Astronomical Tide\n"
+        "Sep 12–14 2008 | Hurricane Ike Window | NOAA CO-OPS",
+        fontsize=12
+    )
+    plt.tight_layout()
+
+    out_png = os.path.join(
+        SAVE_DIR, "EaglePoint_TidePrediction_Sep12_14_2008.png"
+    )
+    plt.savefig(out_png, dpi=150, bbox_inches="tight")
+    plt.show()
+    print(f"Plot saved: {out_png}")

@@ -1,0 +1,92 @@
+# Install and load necessary libraries
+if (!require("readxl")) install.packages("readxl", dependencies = TRUE)
+if (!require("extRemes")) install.packages("extRemes", dependencies = TRUE)
+if (!require("fitdistrplus")) install.packages("fitdistrplus", dependencies = TRUE)
+
+library(readxl)
+library(extRemes)
+library(fitdistrplus)
+library(MASS)
+library(survival)
+
+# setwd("path/to/this/folder")  # set to the folder containing this script and its data
+# --- Step 1: Load Yearly Maximum Water Level Data ---
+# Set file path (update this path as needed)
+file_path <- "yearly_max_water_level.xlsx"
+
+# Read the Excel file
+data <- read_excel(file_path, sheet = 1)
+
+# View first few rows of the data
+print(head(data))
+
+# Rename columns for simplicity (if necessary)
+colnames(data) <- c("Year", "Yearly_Max")
+
+# Remove any rows with NA in the Yearly_Max column
+data <- data[!is.na(data$Yearly_Max), ]
+
+# Extract only the water level values as a numeric vector
+yearly_max_values <- data$Yearly_Max
+
+# --- Step 2: Fit the GEV Distribution ---
+# Fit a Generalized Extreme Value (GEV) distribution
+gev_fit <- fevd(yearly_max_values, type = "GEV")
+
+# Display summary of GEV fit
+print(summary(gev_fit))
+
+# Calculate the 100-year return level for the GEV distribution
+gev_100_year_event <- return.level(gev_fit, return.period = 100)
+print(paste("The 100-year event water level using the GEV distribution is:", round(gev_100_year_event, 4), "meters"))
+return.level(gev_fit, return.period = 200)
+return.level(gev_fit, return.period = 500)
+
+
+
+# --- Step 3: Fit the Gumbel Distribution ---
+# Gumbel distribution is a special case of GEV with shape parameter = 0
+gumbel_fit <- fevd(yearly_max_values, type = "GEV", shape = 0)
+
+# Calculate the 100-year return level for the Gumbel distribution
+gumbel_100_year_event <- return.level(gumbel_fit, return.period = 100)
+print(paste("The 100-year event water level using the Gumbel distribution is:", round(gumbel_100_year_event, 4), "meters"))
+
+
+# --- Step 4: Fit the Log-Pearson Type III Distribution ---
+# Fit a Log-Pearson Type III distribution to the data
+# Since Log-Pearson III requires positive values, we shift the data if it contains negatives
+if (any(yearly_max_values <= 0)) {
+  shift_amount <- abs(min(yearly_max_values)) + 0.01
+  yearly_max_shifted <- yearly_max_values + shift_amount
+  lp3_fit <- fitdist(yearly_max_shifted, "lnorm")
+} else {
+  yearly_max_shifted <- yearly_max_values
+  lp3_fit <- fitdist(yearly_max_values, "lnorm")
+}
+
+# Extract Log-Pearson III parameters (meanlog, sdlog)
+lp3_params <- lp3_fit$estimate
+print("Log-Pearson Type III Parameters:")
+print(lp3_params)
+
+# Calculate the 100-year return level for Log-Pearson Type III
+# Use quantile function for Lognormal distribution
+lp3_100_year_event <- qlnorm(1 - 1/100, meanlog = lp3_params[1], sdlog = lp3_params[2])
+
+# If the data was shifted, reverse the shift
+if (exists("shift_amount")) {
+  lp3_100_year_event <- lp3_100_year_event - shift_amount
+}
+
+print(paste("The 100-year event water level using the Log-Pearson Type III distribution is:", round(lp3_100_year_event, 4), "meters"))
+
+
+# --- Step 5: Print Results for All Three Distributions ---
+cat("/n-------------------------------/n")
+cat("100-Year Event Water Levels for Each Distribution/n")
+cat("-------------------------------/n")
+cat(paste("GEV Distribution: ", round(gev_100_year_event, 4), "meters/n"))
+cat(paste("Gumbel Distribution: ", round(gumbel_100_year_event, 4), "meters/n"))
+cat(paste("Log-Pearson Type III Distribution: ", round(lp3_100_year_event, 4), "meters/n"))
+cat("-------------------------------/n")
