@@ -12,7 +12,7 @@ HELD = {'01172500': 'Barre Falls Dam', '01173000': 'Barre Falls Dam', '01123360'
 def take(folder, storm, gauges, out, near=100):
     from pyproj import Transformer
     q = np.load(D / f'usgs_{gauges}.npz'); to = Transformer.from_crs(4326, 26919, always_xy=True).transform; P = {k[3:]: to(*q[k]) for k in q.files if k[:3] == 'at_'}; best, net = {}, {}
-    for f in sorted(Path(folder).rglob(f'hours_*_{storm}.npz')):
+    for f in {f.name: f for f in sorted(Path(folder).rglob(f'hours_*_{storm}.npz'))}.values():      # of two runs of a basin the later one (folders are named by run number)
         z = np.load(f); x0, y0 = z['box'][:2]; low = z['low']; here = {g: p for g, p in P.items() if -near < p[0] - x0 < low.shape[1] * 20 + near and -near < p[1] - y0 < low.shape[0] * 20 + near}
         if not here: continue
         flow = np.hypot(np.abs(z['east']).max(0), np.abs(z['north']).max(0)); Y, X = np.indices(low.shape); dep = z['depth']

@@ -73,7 +73,7 @@ jobs:
         env: {GH_TOKEN: "${{ github.token }}", RUNS: "${{ needs.storm.outputs.run }}", LIST: "${{ needs.storm.outputs.list }}", S: "${{ needs.storm.outputs.storm }}"}
       - run: |
           R=flood/site/rank/${S}_reports.json; [ -f $R ] || R=
-          mkdir -p streets/s_$S; if [ -n "$USUAL" ]; then l=${USUAL##* }; mkdir -p usual; for r in ${USUAL% *}; do gh run download $r -R "$GITHUB_REPOSITORY" -p "$l *" -D gotu/$r; done; find gotu \( -name 'hours_*.npz' -o -name 'points_*.npz' \) -exec mv -f -t usual {} +; cp flood/site/corner/ordinary/*.npz usual/ 2>/dev/null || true; ls usual | wc -l; MORE="$MORE usual=usual"; fi
+          mkdir -p streets/s_$S; if [ -n "$USUAL" ]; then l=${USUAL##* }; mkdir -p usual; for r in ${USUAL% *}; do gh run download $r -R "$GITHUB_REPOSITORY" -p "$l *" -D gotu/$r; done; find gotu \( -name 'hours_*.npz' -o -name 'points_*.npz' \) | sort | while read -r f; do mv -f "$f" usual/; done; cp flood/site/corner/ordinary/*.npz usual/ 2>/dev/null || true; ls usual | wc -l; MORE="$MORE usual=usual"; fi
           if [ -n "$TRIAL" ]; then      # a version that is only being judged: its files go beside the page, never into it
             python -m flood.site.storm hours $S out flood/site/rank/$S.json $R $MORE; mkdir -p flood/results/trial; cp out/s_$S/storm.bin "flood/results/trial/$TRIAL.bin"
             python -c "import sys; from pathlib import Path; from flood.checks import closed_check as C; C.KEY = Path('flood/results/trial/' + sys.argv[1] + '_usual.npz'); print(len(C.small('usual')))" "$TRIAL"
