@@ -1,0 +1,156 @@
+{
+ "days": 664,
+ "flood": 120,
+ "shut": 105,
+ "well": "422341071464901",
+ "lists": {
+  "rain in 24 hours": {
+   "score": 70.1,
+   "gain": 0.0,
+   "low": 0.0,
+   "high": 0.0,
+   "halves": [
+    0.0,
+    0.0
+   ]
+  },
+  "most rain in 15 minutes": {
+   "score": 76.3,
+   "gain": 6.2,
+   "low": 1.1,
+   "high": 11.5,
+   "halves": [
+    9.0,
+    4.5
+   ]
+  },
+  "most rain in 1 hour": {
+   "score": 77.6,
+   "gain": 7.5,
+   "low": 2.6,
+   "high": 12.6,
+   "halves": [
+    10.6,
+    4.8
+   ]
+  },
+  "most rain in 3 hours": {
+   "score": 78.1,
+   "gain": 8.0,
+   "low": 3.5,
+   "high": 12.7,
+   "halves": [
+    12.0,
+    3.6
+   ]
+  },
+  "ground water before": {
+   "score": 45.0,
+   "gain": -25.1,
+   "low": -33.4,
+   "high": -16.7,
+   "halves": [
+    -28.3,
+    -22.6
+   ]
+  },
+  "river flow before": {
+   "score": 42.9,
+   "gain": -27.2,
+   "low": -35.4,
+   "high": -18.7,
+   "halves": [
+    -34.6,
+    -19.0
+   ]
+  },
+  "pond level before": {
+   "score": 45.8,
+   "gain": -24.3,
+   "low": -33.5,
+   "high": -15.1,
+   "halves": [
+    -28.0,
+    -20.0
+   ]
+  },
+  "formula, all feeds": {
+   "score": 77.8,
+   "gain": 7.7,
+   "low": 3.8,
+   "high": 11.6,
+   "halves": [
+    10.9,
+    5.3
+   ]
+  },
+  "formula, rain only": {
+   "score": 78.6,
+   "gain": 8.4,
+   "low": 4.9,
+   "high": 12.2,
+   "halves": [
+    11.3,
+    6.5
+   ]
+  },
+  "formula without 24 hour rain": {
+   "score": 75.0,
+   "gain": 4.9,
+   "low": -0.4,
+   "high": 10.5,
+   "halves": [
+    7.7,
+    3.1
+   ]
+  }
+ },
+ "passed": true,
+ "after_the_fact": {
+  "days above freezing": {
+   "flood": 113,
+   "days": 549,
+   "rain in 24 hours": 70.4,
+   "most rain in 15 minutes": 74.7,
+   "most rain in 3 hours": 76.8,
+   "formula, all feeds": 76.1,
+   "formula, rain only": 77.0
+  },
+  "May to October": {
+   "flood": 59,
+   "days": 291,
+   "rain in 24 hours": 70.0,
+   "most rain in 15 minutes": 73.7,
+   "most rain in 3 hours": 76.5,
+   "formula, all feeds": 75.8,
+   "formula, rain only": 77.4
+  },
+  "November to April": {
+   "flood": 61,
+   "days": 373,
+   "rain in 24 hours": 70.1,
+   "most rain in 15 minutes": 79.6,
+   "most rain in 3 hours": 80.0,
+   "formula, all feeds": 80.1,
+   "formula, rain only": 80.2
+  },
+  "days with good minute rain": {
+   "flood": 104,
+   "days": 426,
+   "rain in 24 hours": 70.1,
+   "most rain in 15 minutes": 72.0,
+   "most rain in 3 hours": 75.2,
+   "formula, all feeds": 73.9,
+   "formula, rain only": 74.6
+  }
+ },
+ "weights": {
+  "24 h": 0.52,
+  "1 h": 0.99,
+  "15 min": -0.04,
+  "ground water": 0.04,
+  "river": -0.11,
+  "pond": -0.1,
+  "freezing": -0.44
+ }
+}
