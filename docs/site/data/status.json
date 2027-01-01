@@ -1,23 +1,22 @@
 {
- "made": "2027-01-01T00:40Z",
+ "made": "2027-01-01T00:55Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2027-01-01T00:40Z",
+ "last_condition": "2027-01-01T00:55Z",
  "reasons": [
   "Flood Warning until further notice (Franklin, Holliston, Medfield, Medway, ...)",
   "Flood Warning until further notice (Acton)",
-  "Flood Warning until 2027-01-02T00:00Z (Acton, Berlin, Bolton, Hudson, ...)",
   "Flood Warning until 2027-01-03T00:00Z (Framingham, Natick, Sudbury, Wayland)",
   "Flood Warning until 2027-01-01T14:00Z (Ayer, Dunstable, Groton, Harvard, ...)",
-  "Flood Warning (river) from 2027-01-01T12:00Z until further notice (Acton)"
+  "Flood Warning until 2027-01-02T00:00Z (Acton, Berlin, Bolton, Hudson, ...)"
  ],
  "sources": {
   "nws": {
-   "last": "2027-01-01T00:40Z",
+   "last": "2027-01-01T00:55Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -54,24 +53,6 @@
      "event": "Flood Warning",
      "sent": "2026-12-31T16:11Z",
      "start": "2026-12-31T16:11Z",
-     "end": "2027-01-02T00:00Z",
-     "towns": [
-      "Acton",
-      "Berlin",
-      "Bolton",
-      "Hudson",
-      "Marlborough",
-      "Maynard",
-      "Stow",
-      "Sudbury",
-      "Wayland"
-     ],
-     "vtec": "/O.EXT.KBOX.FL.W.0044.000000T0000Z-270102T0000Z/"
-    },
-    {
-     "event": "Flood Warning",
-     "sent": "2026-12-31T16:11Z",
-     "start": "2026-12-31T16:11Z",
      "end": "2027-01-03T00:00Z",
      "towns": [
       "Framingham",
@@ -97,33 +78,38 @@
       "Shirley"
      ],
      "vtec": "/O.EXT.KBOX.FL.W.0045.000000T0000Z-270101T1400Z/"
-    }
-   ],
-   "ahead": [
+    },
     {
      "event": "Flood Warning",
-     "sent": "2026-12-31T14:47Z",
-     "start": "2027-01-01T12:00Z",
-     "end": null,
+     "sent": "2026-12-31T16:11Z",
+     "start": "2026-12-31T16:11Z",
+     "end": "2027-01-02T00:00Z",
      "towns": [
-      "Acton"
+      "Acton",
+      "Berlin",
+      "Bolton",
+      "Hudson",
+      "Marlborough",
+      "Maynard",
+      "Stow",
+      "Sudbury",
+      "Wayland"
      ],
-     "vtec": "/O.NEW.KBOX.FL.W.0049.270101T1200Z-000000T0000Z/",
-     "open_ended": true,
-     "expires": "2027-01-01T03:00Z"
+     "vtec": "/O.EXT.KBOX.FL.W.0044.000000T0000Z-270102T0000Z/"
     }
-   ]
+   ],
+   "ahead": []
   },
   "radar": {
-   "last": "2027-01-01T00:38Z",
-   "next": "2027-01-01T00:40Z",
+   "last": "2027-01-01T00:52Z",
+   "next": "2027-01-01T00:54Z",
    "product": "MRMS RadarOnly QPE 1 h",
    "max_1h_mm": 0.0
   },
   "hrrr": {
-   "last": "2026-12-31T22:00Z",
-   "next": "2026-12-31T23:50Z",
-   "cycle": "2026-12-31 22Z",
+   "last": "2026-12-31T23:00Z",
+   "next": "2027-01-01T00:50Z",
+   "cycle": "2026-12-31 23Z",
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
