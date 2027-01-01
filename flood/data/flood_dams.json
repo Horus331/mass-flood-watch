@@ -1,5 +1,5 @@
 {
-"about": "Flood-control dams of the Army Corps. pool and foot: ends of the outlet; wall: the crest, both m in EPSG:26919 (UTM 19N), read by eye off the lidar. most_m3s: what the dam lets out at most = the flow that the gauge below it passed in only 1 hour of 1000 in 2014 to 2021, per km2, times the land above; without a gauge, the middle of the other four (0.128 m3/s per km2). crest_m: middle height of the crest. storm_m3s: the same way, from the highest flow in the first 60 hours of storms of 40 mm or more in 2014 to 2021, the middle of 45 or so storms at each gauge (0.030, 0.031, 0.042, 0.060 m3/s per km2; 0.0365 without a gauge). Dams with owner State: flood-control dams of the Commonwealth above Maynard, that nobody works during a storm: a fixed low outlet and an open spillway (nine of the ten; the second wall of the Delaney pool, East Bolton, stands inside that pool and is left out). Room = most storage minus normal storage of the National Inventory of Dams (docs/network/dams_ma.json on main, 22 October 2026), which counts some room above the spillway; most_m3s: the steady flow that lets 85 % of that room out in 10 days, the slowest that the design rule of the Soil Conservation Service allows (TR-60, section 6; taken from the hourly check, not read in the original). Wall and outlet read by eye off the lidar",
+"about": "Flood-control dams of the Army Corps. pool and foot: ends of the outlet; wall: the crest, both m in EPSG:26919 (UTM 19N), read by eye off the lidar. most_m3s: what the dam lets out at most = the flow that the gauge below it passed in only 1 hour of 1000 in 2014 to 2021, per km2, times the land above; without a gauge, the middle of the other four (0.128 m3/s per km2). crest_m: middle height of the crest. storm_m3s: the same way, from the highest flow in the first 60 hours of storms of 40 mm or more in 2014 to 2021, the middle of 45 or so storms at each gauge (0.030, 0.031, 0.042, 0.060 m3/s per km2; 0.0365 without a gauge). Dams with owner State: flood-control dams of the Commonwealth above Maynard, that nobody works during a storm: a fixed low outlet and an open spillway (nine of the ten; the second wall of the Delaney pool, East Bolton, stands inside that pool and is left out). Room = most storage minus normal storage of the National Inventory of Dams (docs/network/dams_ma.json on main, 22 October 2026), which counts some room above the spillway; most_m3s: the steady flow that lets 85 % of that room out in 10 days, the slowest that the design rule of the Soil Conservation Service allows (TR-60, section 6; taken from the hourly check, not read in the original). Wall and outlet read by eye off the lidar. Wachusett Dam, owner Lake: a drinking water reservoir; its crest here is that of the weir beside the dam, as the lidar sees it. It lets out what the gauge at Clinton measured just before the storm (data/release.json); most_m3s is not used",
 "dams": [
 {
 "name": "Barre Falls Dam",
@@ -659,6 +659,48 @@
 "room_m3": 5834360,
 "crest_m": 97.2,
 "most_m3s": 5.74
+},
+{
+"name": "Wachusett Dam",
+"nid": "MA00886",
+"owner": "Lake",
+"pool": [
+278780,
+4698060
+],
+"foot": [
+278870,
+4698130
+],
+"wall": [
+[
+278550,
+4698212
+],
+[
+278640,
+4698206
+],
+[
+278715,
+4698200
+],
+[
+278785,
+4698095
+],
+[
+278855,
+4697990
+],
+[
+278875,
+4697960
+]
+],
+"km2": 284.9,
+"crest_m": 118.3,
+"most_m3s": 13.1
 }
 ]
 }

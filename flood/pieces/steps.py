@@ -38,10 +38,10 @@ def _entries(place, low, D, x0, y0):
     return got, up
 
 
-def _flood_dams(ground, street, x0, y0, state=False):
-    """The Army Corps dams (state: those of the Commonwealth instead) whose pool lies in this basin. The outlet is cut open as a path for the brooks; where the foot lies in the next basin, the ground around the dam is added. -> ground, dams"""
+def _flood_dams(ground, street, x0, y0, owners=('Corps',)):
+    """The dams of these owners whose pool lies in this basin. The outlet is cut open as a path for the brooks; where the foot lies in the next basin, the ground around the dam is added. -> ground, dams"""
     from shapely.geometry import MultiPoint, mapping
-    ny, nx = ground.shape; at = lambda q: (int((q[1] - y0) // 2), int((q[0] - x0) // 2)); on = lambda q: 0 <= at(q)[0] < ny and 0 <= at(q)[1] < nx and np.isfinite(ground[at(q)]); D = [d for d in json.loads((ROOT / 'flood/data/flood_dams.json').read_text())['dams'] if (d.get('owner') == 'State') == state and on(d['pool'])]
+    ny, nx = ground.shape; at = lambda q: (int((q[1] - y0) // 2), int((q[0] - x0) // 2)); on = lambda q: 0 <= at(q)[0] < ny and 0 <= at(q)[1] < nx and np.isfinite(ground[at(q)]); D = [d for d in json.loads((ROOT / 'flood/data/flood_dams.json').read_text())['dams'] if d.get('owner', 'Corps') in owners and on(d['pool'])]
     for d in D:
         a, b = np.array(d['pool']), np.array(d['foot'])
         if not on(b):
@@ -59,7 +59,7 @@ def _walls(Z, D, x0, y0, k, most='most_m3s'):
         W = np.array(d['wall'], float); s = np.r_[0, np.hypot(*np.diff(W, axis=0).T).cumsum()]; t = np.arange(0, s[-1], 2.); r, c = sq(np.stack([np.interp(t, s, W[:, i]) for i in (0, 1)], 1)); ok = (r >= 0) & (c >= 0) & (r < ny) & (c < nx); w = np.unique(np.stack([r[ok], c[ok]], 1), axis=0); H = float(d['crest_m']); wall = {tuple(q) for q in w.tolist()}
         for r, c in wall: q = Z[r * k:r * k + k, c * k:c * k + k]; q[:] = np.where(np.isfinite(q), np.maximum(q, H), q)
         a, b = np.array(d['pool']), np.array(d['foot']); r, c = sq(a + np.linspace(0, 1, 400)[:, None] * (b - a)); way = [q for q in dict.fromkeys(zip(r.tolist(), c.tolist())) if 0 <= q[0] < ny and 0 <= q[1] < nx and np.isfinite(Z[q[0] * k:q[0] * k + k, q[1] * k:q[1] * k + k]).any()]; hit = [i for i, q in enumerate(way) if q in wall]; assert hit, d['name'] + ': the outlet does not cross the wall'
-        assert hit[-1] + 1 < len(way), d['name'] + ': no land below the wall'; out.append([*way[max(hit[0] - 1, 0)], *way[-1], d[most]])
+        assert hit[-1] + 1 < len(way), d['name'] + ': no land below the wall'; out.append([*way[max(hit[0] - 1, 0)], *way[-1], np.nan if d.get('owner') == 'Lake' else d[most]])
     return np.array(out, float).reshape(-1, 5)
 
 
@@ -73,9 +73,9 @@ def culverts_and_beds(tray, side=20, brook_ha=25, dig=True, city=30., city_deepe
     """Mapped crossings and hidden culverts are cut open. Brooks and rivers get a bed that runs down all the way, as wide and deep as a Massachusetts river of that size (terrain.channel).
     Where more than `city` per cent within 250 m is paved, a brook counts as built; it can be made `city_deeper` times as deep and at least `city_depth_m` deep (experiments/built.yaml), and smoother (fine_inside). Street sags get a drain.
     pond_m: ponds and lakes are this deep, start full, and keep their level behind their dam (0: they count as flat ground, and brooks are dug through them).
-    flood_dams: the dams of the Army Corps hold water back and let out only so much (data/flood_dams.json, rules/second.md): true, the most they ever do; storm, what they do in the first 60 hours of a storm; state, only the small ones of the Commonwealth above Maynard, with a fixed outlet (rules/when.md).
+    flood_dams: the dams of the Army Corps hold water back and let out only so much (data/flood_dams.json, rules/second.md): true, the most they ever do; storm, what they do in the first 60 hours of a storm; state, only the small ones of the Commonwealth above Maynard, with a fixed outlet; lake, only Wachusett Reservoir, which goes on letting out what it let out before the storm (data/release.json); state+lake, both (rules/when.md).
     tunnels: brooks that a town's own map shows in a tunnel run there, below the streets (data/tunnels.npz, rules/sealed.md): true, as a cut that is open to the street; lid, covered: only drains and the brooks at its upper ends let water in, and it comes out where the tunnel ends; the tunnel itself is never too small (rules/when.md, 1 January 2027). city_hollows: where more than `city` per cent is paved, every closed hollow has a drain, not only one whose lowest spot is on a road; a pond keeps its water. far: metres that a drain may run where nothing lower lies within 400 m (0: such a hollow has none)."""
-    x0, y0, w, h = tray['box']; k = side // 2; Z, _ = T.openings(tray['street_m'].copy(), x0, y0); road = T.roads(x0, y0, w // 2, h // 2); ground, dams = _flood_dams(tray['ground_m'].copy(), tray['street_m'], x0, y0, flood_dams == 'state') if flood_dams else (tray['ground_m'], []); Z, _ = T.hidden_culverts(np.where(np.isfinite(ground), np.minimum(Z, ground) if dams else Z, np.nan), road)
+    x0, y0, w, h = tray['box']; k = side // 2; Z, _ = T.openings(tray['street_m'].copy(), x0, y0); road = T.roads(x0, y0, w // 2, h // 2); ground, dams = _flood_dams(tray['ground_m'].copy(), tray['street_m'], x0, y0, {'state': ('State',), 'lake': ('Lake',), 'state+lake': ('State', 'Lake')}.get(flood_dams, ('Corps',))) if flood_dams else (tray['ground_m'], []); Z, _ = T.hidden_culverts(np.where(np.isfinite(ground), np.minimum(Z, ground) if dams else Z, np.nan), road)
     pipe, over, lid = None, Z, None
     if tunnels: Z, pipe = T.tunnels(np.where(np.isfinite(Z), Z, np.nan), x0, y0, k)
     ny, nx = Z.shape[0] // k, Z.shape[1] // k; low = np.where(np.isfinite(Z[:ny * k, :nx * k]), Z[:ny * k, :nx * k], np.inf).reshape(ny, k, nx, k).min((1, 3)); come = [(y, x, places.km2(a) * 1e6) for a, y, x in _entries(tray['place'], low, side, x0, y0)[0]]
@@ -194,16 +194,17 @@ def from_above(tray, folder='work/outflow', open_low_m=0, steady=False):
     return dict(inflow=got, closed_edge=shut)
 
 
-@piece('water.moving', needs=['grid', 'box', 'water_in_mm', 'street_pipes', 'sags', 'flood_dams', 'inflow', 'closed_edge', 'standing_m', 'river_start'], gives=['level_m', 'flow_m3s', 'outflow'])
+@piece('water.moving', needs=['storm', 'place', 'grid', 'box', 'water_in_mm', 'street_pipes', 'sags', 'flood_dams', 'inflow', 'closed_edge', 'standing_m', 'river_start'], gives=['level_m', 'flow_m3s', 'outflow'])
 def moving(tray, sag_drain_m3s=.03, fast=3., outlet_m=0, fill=0.):
     """Shallow water hour by hour (water.py). Water that reaches the rim of the basin leaves it, except along a closed edge.
     outlet_m: count as outflow only what leaves within so many metres of the lowest square of the rim, as a river gauge there would (0: all of it).
     fill: the beds fill day by day until this share of the water that comes in leaves again, four days at most, and the storm starts from there (0: one fixed day, as in every run up to 1 January 2027)."""
     g = tray['grid']; _, on, _, _, _ = _squares(g); D = g['dx']; rim = on & binary_dilation(~np.pad(on, 1))[1:-1, 1:-1] & ~tray['closed_edge']; mm = 3.6e6 / D ** 2; w = tray['water_in_mm'].astype('f4'); base, early = tray['river_start']; quiet = np.array(base * mm, 'f4'); w += quiet
     for y, x, q in tray['inflow']: n = min(len(q), len(w)); w[:n, y, x] += (np.asarray(q[:n]) * mm).astype('f4'); quiet[y, x] += q[0] * mm
-    at, room = tray['street_pipes']; dam = tray['flood_dams']; still = tray['standing_m']
+    at, room = tray['street_pipes']; dam = np.array(tray['flood_dams'], float); still = tray['standing_m']
+    if np.isnan(dam).any(): dam[np.isnan(dam[:, 4]), 4] = json.loads((ROOT / 'flood/data/release.json').read_text())['m3s'].get(tray['storm'], 0.)      # a lake nobody lets down during the storm
     if fill and early:
-        come = quiet[on].sum() / mm; still = np.array(still, float); edge_ = np.where(rim, 1e7, 0).astype('f4'); ways = np.r_[tray['sags'], dam[:, :4].astype(int)]; most = np.r_[np.full(len(tray['sags']), sag_drain_m3s), dam[:, 4]]
+        come = quiet[on].sum() / mm; come = min(come, before(tray['place'], tray['storm'])) if len(tray['place']) == 12 else come; still = np.array(still, float); edge_ = np.where(rim, 1e7, 0).astype('f4'); ways = np.r_[tray['sags'], dam[:, :4].astype(int)]; most = np.r_[np.full(len(tray['sags']), sag_drain_m3s), dam[:, 4]]
         for day in range(4):
             o = water.run(g, np.repeat(quiet[None], early, 0), early, sink=edge_, pipes=ways, pipe_m3s=most[None], fast=fast, start=still); still = o['left']; print(f'filled {early * (day + 1)} h: {o["out_m3s"][-1]:.1f} of {come:.1f} m3/s leave', flush=True)
             if o['out_m3s'][-1] >= fill * come: break
