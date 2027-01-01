@@ -170,12 +170,22 @@ def score(run_dir, obs_path, windows=None):
         win_obs = [(t, v) for t, v in st if t0 <= t <= win_end]
         if not win_obs: continue
         o_t, o_v = max(win_obs, key=lambda a: a[1]); pre_level = float(np.median(pre)); o_rise = o_v - pre_level
+        # BASE_FALL1 (1 Jan 2027, descriptive, beside obs_rise_m): a river still falling from an earlier storm hides part of the new rise
+        # against a flat pre-storm level; here the base falls on with the slope of the 24 h before t0 (only when falling), floored at the
+        # lowest level seen, and the rise is the highest stage above that base.
+        p24 = [(t, v) for t, v in st if t0 - dt.timedelta(hours=24) <= t <= t0]
+        rise_fb = None
+        if len(p24) >= 4:
+            xs = np.array([(t - t0).total_seconds() / 3600.0 for t, _ in p24]); ys = np.array([v for _, v in p24]); sl = float(np.polyfit(xs, ys, 1)[0])
+            if sl < 0:
+                lo = min(v for _, v in st if t0 - dt.timedelta(hours=24) <= t <= win_end)
+                rise_fb = max(v - max(pre_level + sl * (t - t0).total_seconds() / 3600.0, lo) for t, v in win_obs)
         q = g.get('peak_q_cfs')
         wse = None
         if zw is not None and g.get('datum_ft') is not None and (g.get('vdatum') or '').upper().startswith('NAVD'):
             wse_m = float(zw[i] + ms.max())
             wse = dict(obs_peak_wse_m=round(g['datum_ft'] * 0.3048 + o_v, 2), model_peak_wse_m=round(wse_m, 2), wse_error_m=round(wse_m - (g['datum_ft'] * 0.3048 + o_v), 2))
-        out.append(dict(site=g['site'], name=g['name'], drain_km2=round((g.get('drain_mi2') or 0) * 2.59, 1), obs_rise_m=round(o_rise, 2), model_rise_m=round(m_rise, 2),
+        out.append(dict(site=g['site'], name=g['name'], drain_km2=round((g.get('drain_mi2') or 0) * 2.59, 1), obs_rise_m=round(o_rise, 2), **({'obs_rise_fallbase_m': round(rise_fb, 2)} if rise_fb is not None else {}), model_rise_m=round(m_rise, 2),
                         rise_error_m=round(m_rise - o_rise, 2), obs_peak_utc=zfmt(o_t), model_peak_utc=zfmt(m_tpk),
                         timing_error_h=round((m_tpk - o_t).total_seconds() / 3600, 1), obs_peak_q_m3s=round(q[1] * 0.0283168, 1) if q else None, **(wse or {}),
                         **timing(t0, hrs_g, ms, st, pre_level, o_rise, win_end)))

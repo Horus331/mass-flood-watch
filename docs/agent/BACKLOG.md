@@ -377,6 +377,9 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
 
 - **WACHUSETT1 (1 Jan 04Z, autopilot lead; code read):** the old model holds nothing back at Wachusett (no inflow cap, no reservoir outlet rule; kept ev20180123 run rises 3.3 times measured at 01095503). Mend with marks in docs/proto/calib/WACHUSETT1.md: cap the release at the measured flow in replays; in forecasts hold the latest measured Clinton flow through the run (corrected 05Z; a flat 13.1 m3/s was worse in 71 of 76 storms).
 
+- **BASE_FALL1 (1 Jan 06Z, autopilot lead):** the old model's gauge check (proto/score.py) compares peak stage rise against the 12 h pre-storm median (a flat base), not storm volume. Added a descriptive obs_rise_fallbase_m beside it (base falls on with the 24 h slope when falling); no re-tuning. Read it on the next scored storm; aug2021 and sep2023 should barely move.
+- **GAUGE_HISTORY1 (1 Jan 06Z):** proto/gauge_history1.py rebuilds a gauge's hourly record from the git history of live/gauges.json; 01096500 East Pepperell: 767 hours, 30 Nov 07Z to 1 Jan 05Z, no gap (docs/proto/obs/gauge_history/01096500.csv). Its 2014-2025 hours belong in the rebuild's USGS fetch (suggested there by the autopilot).
+
 ## Watch every run
 - **Nowcast method:** flag any `pysteps_error` in docs/site/data nowcast.json (failing since 14 Dec; fix after the storm is scored).
 - **Archive health:** read docs/proto/live/archive_health.json. Flag it in the hand-off when `yesterday_complete` is false, when
