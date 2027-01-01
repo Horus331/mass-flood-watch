@@ -1,6 +1,4 @@
-live_iem python -u proto/datacol/p_live.py iem
-live_nws python -u proto/datacol/p_live.py nws
-live_usgs python -u proto/datacol/p_live.py usgs
-live_misc python -u proto/datacol/p_live.py misc
-live_arcgis python -u proto/datacol/p_live.py arcgis
-live_worcester python -u proto/datacol/p_live.py worcester
+worcester python -u proto/datacol/c_worcester.py
+when_asos python -u proto/datacol/c_when_inputs.py asos
+when_dams python -u proto/datacol/c_when_inputs.py dams
+when_usgs python -u proto/datacol/c_when_inputs.py usgs
