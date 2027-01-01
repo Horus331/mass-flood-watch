@@ -1,6 +1,4 @@
-question: The next version with its rivers put right: real water before the storm, and the dams that hold the Assabet and the Nashua back (rules/when.md, 1 January 2027). Lists that use it also join the six groups of basins.
-base: next
+question: The next version with its rivers put right, real water before the storm (full_start2) and the dams that hold the Assabet and the Nashua back (rules/when.md, version C). Lists that use it also join the six groups of basins.
+base: full_start2
 change:
   openings: {use: culverts_and_beds, tunnels: true, city_hollows: true, far: 1500, flood_dams: state+lake}
-  inflow: {use: from_above, open_low_m: 300, steady: true}
-  water: {use: moving, fast: 5, fill: 0.95}
