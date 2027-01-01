@@ -400,6 +400,10 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
 
 - **ROAD_RULE1 / LADDER_FLOOR1 / LADDER_RAIN1 (1 Jan 17Z, pointers; the rebuild owns them):** the stored-map check counts water beside the road as on it; the stored-map ladder has no dry rung (0 mm gives the ordinary-rain closures); both trial storms sit at or above the top map, so reading between maps is untested (basin-mean rain hides 33 to 144 mm in Leominster, Sep 2023). First 5 m/s fine piece: Worcester Aug 2021 24 against 22 of 35, can't tell.
 
+- **LADDER_HOURS1 / STAGE_LADDER1 (1 Jan 18Z, pointers; the rebuild owns them):** a stored-map ladder read by 3 h rain takes the 10-year storm and Aug 2021 in Worcester for the same storm (225 false closed roads); read by the town run's own water within 300 m: 47, marks not all met.
+- **DRY_CALL1 (1 Jan 18Z, autopilot):** two Worcester 'Flooding Condition on Street' calls today at one place (42.26729, -71.82521; 12:51Z and 15:45Z) with no rain. Keep them out of any scoring key as a rain flood until the cause is known (a main break or drain fault would fit; not checked).
+- **WOONSOCKET_RISE1 (1 Jan 18Z, autopilot):** Blackstone at Woonsocket rose 320 cfs (+0.32 ft) in 3 h without rain while Uxbridge upstream fell; regulation in between suspected, not checked. Keep those hours out of gauge checks, as on 31 Dec.
+
 ## Watch every run
 - **Nowcast method:** flag any `pysteps_error` in docs/site/data nowcast.json (failing since 14 Dec; fix after the storm is scored).
 - **Archive health:** read docs/proto/live/archive_health.json. Flag it in the hand-off when `yesterday_complete` is false, when
