@@ -387,6 +387,9 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
 
 - **KEY_REACH1 (1 Jan 11Z, autopilot; unclaimed, Calibration):** a table of labelled places per basin across all open keys (old labels, frozen A1-A2, open_clean), counts only, no sealed key opened; ranks which basins most need reports for the data collection. Use the rebuild's basin map (flood/places, 74 basins) rather than a second one. Check: the two building storms give 141 places (55 Aug 2021, 86 Sep 2023), 99 in Worcester and Leominster; none in the Assabet, Sudbury, Charles, French and Quinebaug, lower Blackstone, lower Nashua.
 
+- **STORM_SPLIT1 (1 Jan 12Z, autopilot):** the gate's 24 h limit stays. The data task's '3 h or 1 h rain tells flood days better than 24 h in Worcester (78 vs 70)' comes mostly from cutting storms at midnight (300 of 544 quiet days are the day after a storm); storm by storm 24 h 73.3, 12 h 72.3, 6 h 70.6, 3 h 69.5, 1 h 64.2 of 100 pairs (111 flood storms, 227 quiet). After the fact, one city, one gauge; the data task is asked to reproduce it. No change to GATE.md.
+- **GATE_CALLS1 (low priority):** read the gate's limits (25 mm in 6 h, 40 mm in 24 h) against Worcester's calls storm by storm: by 24 h rain, 2+ calls came in 41 % of storms of 25-40 mm, 44 % at 40-60, 73 % over 60; how many the 6 h limit already catches is not counted. Write the rule first; building and sealed storms stay out.
+
 ## Watch every run
 - **Nowcast method:** flag any `pysteps_error` in docs/site/data nowcast.json (failing since 14 Dec; fix after the storm is scored).
 - **Archive health:** read docs/proto/live/archive_health.json. Flag it in the hand-off when `yesterday_complete` is false, when
