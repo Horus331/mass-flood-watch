@@ -1,7 +1,8 @@
 """The fine water of a whole storm, rectangle after rectangle (rects.py), for the map with water everywhere (rules/everywhere.md, only the heavy hours).
-python -m flood.site.fine_run <list of the hours run, such as site_c_dec28> <storm> <folder of hours files> <out folder> <part>/<parts>      parts as even as their cost allows
+python -m flood.site.fine_run windows <list of the hours run, such as site_c_dec28> <storm> <folder of hours files> <plan.json>      which hours every rectangle needs
+python -m flood.site.fine_run <list> <storm> <folder of hours files> <out folder> <part>/<parts> <plan.json>      parts as even as their cost allows
 python -m flood.site.fine_run plan <list> <storm> <parts>      what every part would cost
-Only the hours in which it rains hard are run on fine squares; what the rivers do afterwards is the fine water of the last of them, moved by the town run's own rise."""
+Fine squares run while it rains hard and on until the town run's water has topped in the rectangle; the little that rises later is the fine water of the last hour, moved by the town run's own rise."""
 import json, sys, time
 from pathlib import Path
 import numpy as np
@@ -16,6 +17,13 @@ def heavy(rain, much=2.5, some=1.):
     H = len(rain); k, w = np.flatnonzero(rain >= much), np.flatnonzero(rain >= some); c = np.convolve(rain, np.ones(6), 'valid'); a = int(c.argmax()); a, b = (min(a, w[0] - 1), max(a + 5, k[-1] + 3)) if len(k) else (a, a + 5); return int(max(a, 0)) + 1, int(min(b, H - 1)) + 1
 
 
+def until(z, rect, h, near_cm=5, left=.02):
+    """The last hour to run fine, from the town run itself: the first hour, not before the heavy ones end, from which on all but 2 % of the squares that ever hold 15 cm in the rectangle have come within 5 cm of their deepest water. A river tops hours after the rain; its water can't be had by a rise put on top (the Blackstone, rules/everywhere.md)."""
+    x, y = z['box'][:2]; a, b = max(int(rect[1] - y) // 20, 0), max(int(rect[0] - x) // 20, 0); d = z['depth'][1:, a:int(rect[1] + rect[3] - y) // 20, b:int(rect[0] + rect[2] - x) // 20].astype('i4'); d = d.reshape(len(d), -1); d = d[:, d.max(0) >= 15]
+    if not d.shape[1]: return h
+    first = (d >= d.max(0) - near_cm).argmax(0) + 1; n = np.sort(first)[min(int(np.ceil((1 - left) * len(first))) - 1, len(first) - 1)]; return h[0], int(max(h[1], n))
+
+
 def after(o, V_end, ok):
     """Deepest water of the whole storm from that of the hours run fine: o from everywhere.run, V_end the depth at the end of its last hour."""
     h1 = o['hours'][1]; dep, low = o['dep'], np.nan_to_num(o['low']); rest = dep[h1:].max(0); now = dep[h1]; rise = o['up'](np.maximum(rest - now, 0)); G = np.nan_to_num(o['G'], nan=9e9); over = np.maximum(o['up'](rest + low) - G, 0)      # level of the town run later, less the fine ground
@@ -28,13 +36,22 @@ def rain_of(storm, rect, z=None):
     z = z or np.load(core.HERE / f'data/storms/{storm}.npz'); x, y, w, h = rect[:4]; X, Y = np.meshgrid(np.linspace(x, x + w, 5), np.linspace(y, y + h, 5)); lon, lat = Transformer.from_crs(26919, 4326, always_xy=True).transform(X.ravel(), Y.ravel()); i, j = (np.abs(z[k][:, None] - v[None]).argmin(0) for k, v in (('lat', lat), ('lon', lon))); return z['rain'][:, i, j].mean(1) / 100
 
 
-def parts(list_file, storm, n):
+def windows(list_file, storm, hours, out):
+    """The hours to run fine of every rectangle, from the rain and the town run -> {basin west south: [first, last]}"""
+    W = {}; rain = {k: v for k, v in np.load(core.HERE / f'data/storms/{storm}.npz').items() if k in ('rain', 'lat', 'lon')}; cost = [0., 0., 0.]
+    for b, R in rects.all_of(list_file).items():
+        z = np.load(f'{hours}/hours_{b}_{storm}.npz'); z = {k: z[k] for k in ('depth', 'box')}
+        for r in R: h = heavy(rain_of(storm, r, rain)); u = until(z, r, h); W[f'{b} {r[0]} {r[1]}'] = list(u); cost = [c + r[6] * n * COST for c, n in zip(cost, (h[1] - h[0] + 1, u[1] - u[0] + 1, len(z['depth']) - 1))]
+    Path(out).write_text(json.dumps(W)); print(len(W), 'rectangles; machine hours: heavy hours only', round(cost[0]), ', until the town run has topped', round(cost[1]), ', all hours', round(cost[2])); return W
+
+
+def parts(list_file, storm, n, plan=None):
     """-> n lists of (basin, rectangle, (first hour, last hour)), even in cost; the rectangles of a basin stay together as far as that goes, since its ground is read once."""
-    z = {k: v for k, v in np.load(core.HERE / f'data/storms/{storm}.npz').items() if k in ('rain', 'lat', 'lon')}; J = [(b, r, heavy(rain_of(storm, r, z))) for b, R in rects.all_of(list_file).items() for r in R]; cost = np.array([r[6] * (h[1] - h[0] + 1) * COST + .03 for _, r, h in J]); at = np.minimum(((np.cumsum(cost) - cost / 2) / cost.sum() * n).astype(int), n - 1); return [[j for j, k in zip(J, at) if k == p] for p in range(n)], [float(cost[at == p].sum()) for p in range(n)]
+    z = {k: v for k, v in np.load(core.HERE / f'data/storms/{storm}.npz').items() if k in ('rain', 'lat', 'lon')}; W = json.loads(Path(plan).read_text()) if plan else {}; J = [(b, r, tuple(W.get(f'{b} {r[0]} {r[1]}') or heavy(rain_of(storm, r, z)))) for b, R in rects.all_of(list_file).items() for r in R]; cost = np.array([r[6] * (h[1] - h[0] + 1) * COST + .03 for _, r, h in J]); at = np.minimum(((np.cumsum(cost) - cost / 2) / cost.sum() * n).astype(int), n - 1); return [[j for j, k in zip(J, at) if k == p] for p in range(n)], [float(cost[at == p].sum()) for p in range(n)]
 
 
-def main(list_file, storm, hours, out, part):
-    k, n = (int(v) for v in part.split('/')); J = parts(list_file, storm, n)[0][k]; conf = Path(json.loads((core.HERE / f'experiments/{list_file}.json').read_text())['experiment']).stem; Path(out).mkdir(parents=True, exist_ok=True); now = None; lost = []
+def main(list_file, storm, hours, out, part, plan=None):
+    k, n = (int(v) for v in part.split('/')); J = parts(list_file, storm, n, plan)[0][k]; conf = Path(json.loads((core.HERE / f'experiments/{list_file}.json').read_text())['experiment']).stem; Path(out).mkdir(parents=True, exist_ok=True); now = None; lost = []
     for b, r, hrs in J:
         t = time.time(); f = Path(out) / f'{b}_{storm}_{r[0]}_{r[1]}.npz'
         if f.exists(): continue
@@ -66,11 +83,12 @@ def trial(list_file, storm, hours, out, basin):
     R = rects.all_of(list_file)[basin]; z = dict(np.load(f'{hours}/hours_{basin}_{storm}.npz').items()); bx, by = z['box'][:2]; top = z['depth'][1:].max(0).astype(float); worst = []
     for r in R:
         h = heavy(rain_of(storm, r)); S = np.s_[max(int(r[1] - by) // 20, 0):int(r[1] + r[3] - by) // 20, max(int(r[0] - bx) // 20, 0):int(r[0] + r[2] - bx) // 20]; worst.append(int(((top[S] >= 30) & (z['depth'][1:h[1] + 1].max(0)[S] < top[S] - 15)).sum()))
-    r = R[int(np.argmax(worst))]; h = heavy(rain_of(storm, r)); conf = Path(json.loads((core.HERE / f'experiments/{list_file}.json').read_text())['experiment']).stem; tray = V.before_water(basin, storm, conf); over = V.culverts(z, basin); Path(out).mkdir(parents=True, exist_ok=True); F = []
+    r = R[int(np.argmax(worst))]; h = until(z, r, heavy(rain_of(storm, r))); conf = Path(json.loads((core.HERE / f'experiments/{list_file}.json').read_text())['experiment']).stem; tray = V.before_water(basin, storm, conf); over = V.culverts(z, basin); Path(out).mkdir(parents=True, exist_ok=True); F = []
     for n, w in (('heavy', h), ('all', (1, len(z['depth']) - 1))): f = Path(out) / f'{n}.npz'; save(f, basin, storm, conf, tray, z, over, r, w); F.append(f); print(n, w, json.loads(str(np.load(f)['about']))['seconds'], 's', flush=True)
     J = dict(basin=basin, storm=storm, rectangle=[int(v) for v in r[:4]], km2=r[6], hours=list(h), squares_that_top_later=max(worst), of=worst, seconds=[json.loads(str(np.load(f)['about']))['seconds'] for f in F]) | compare(F[1], F[0]); (Path(out) / f'try_{basin}_{storm}.json').write_text(json.dumps(J, indent=0)); print(json.dumps(J))
 
 
-if __name__ == '__main__' and sys.argv[1] == 'try': trial(*sys.argv[2:])
+if __name__ == '__main__' and sys.argv[1] == 'windows': windows(*sys.argv[2:])
+elif __name__ == '__main__' and sys.argv[1] == 'try': trial(*sys.argv[2:])
 elif __name__ == '__main__' and sys.argv[1] == 'plan': J, c = parts(sys.argv[2], sys.argv[3], int(sys.argv[4])); print(len(sum(J, [])), 'rectangles,', round(sum(c)), 'machine hours; the parts', [round(v, 1) for v in c]); q = [h[1] - h[0] + 1 for p in J for _, _, h in p]; print('fine hours, least, middle, most:', min(q), int(np.median(q)), max(q))
 elif __name__ == '__main__': main(*sys.argv[1:])
