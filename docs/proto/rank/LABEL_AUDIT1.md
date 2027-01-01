@@ -74,3 +74,21 @@ Old model (base_v1, the 15 start-in-rain storms from bw0_v1, 62 storms), places 
   reports on the clean key (4 against 1), nearly all in Fitchburg and Worcester. Matches the rebuild's own reading (3 of 15 official).
 - The rebuild's two fair scores (similar traffic, by length) are defined there (traffic_groups.json) and are not recomputed here.
 - Post hoc, small counts, roads repeat across storms. No score changes; 26.8 % stays the registered number on the old key.
+
+## The two fair scores (1 Jan 01:30Z; same script, as the rebuild's flood/score.py hits(); traffic groups copied from the rebuild)
+Old model against length x cars, hits at 3 %: all roads / similar traffic (top 3 % inside each traffic group) / by length (top 3 % of
+road length). Ties broken at random five times and averaged, so the 'all roads' column can differ a little from the yes / no table above.
+
+| key | reporter | places | old model | length x cars |
+|---|---|---|---|---|
+| old | official | 40 | 11.0 / 7.2 / 6.6 | 16.0 / 7.2 / 5.0 |
+| old | crowd | 195 | 13.4 / 13.0 / 6.2 | 24.0 / 31.0 / 6.0 |
+| frozen A1-A2 | official | 7 | 1.0 / 0.8 / 0.0 | 5.0 / 2.0 / 0.0 |
+| rebuild open_clean | official | 15 | 3.4 / 3.8 / 2.0 | 10.0 / 4.0 / 2.0 |
+| rebuild open_clean | city app | 38 | 4.2 / 5.2 / 2.2 | 1.0 / 10.0 / 0.0 |
+
+- On the fair scores the old model is level with length x cars on official places (7.2 and 7.2 among similar traffic on the old key,
+  3.8 and 4.0 on open_clean; by length 6.6 against 5.0 and 2.0 against 2.0). It loses on all roads. So the old model's water adds no
+  clear skill over traffic and length on official floods. The rebuild reports its own ranking +18 among similar traffic and +27 by length
+  over length x cars on its official keys; that is where the water helps, not in the old model.
+- Post hoc, small counts, universes differ slightly from the rebuild's. No score changes; 26.8 % stays the registered number.

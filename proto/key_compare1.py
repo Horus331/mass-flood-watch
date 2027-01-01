@@ -3,7 +3,9 @@ three answer keys, official and city-app / crowd places apart, beside the plain 
 docs/graph_segments.json). Hit = any road of a place inside the run's top 3 % (yes / no; score_v2's tie shares are not used, so the old
 key's model count can differ slightly from 11.0). Keys: 'old' (score_v2 site matches), 'frozen' (LABEL_AUDIT1: A1-A2 rows, moved rows at
 their new roads, places merged), 'open_clean' (the rebuild's open key, flood/truth/open_clean.json at the commit saved beside the result).
-The rebuild's two fair scores (similar traffic, by length) are not computed here: their groups are defined there. Open storms only.
+Also the rebuild's two fair scores, as flood/score.py hits(): 'similar traffic' = the top 3 % taken inside each traffic group
+(label_audit1/traffic_groups_rebuild.json), 'by length' = the top 3 % of road length, not of road count (length from graph_segments.json).
+Ties broken at random five times and averaged, as there. Open storms only.
 
     python proto/key_compare1.py <open_clean.json>   -> docs/proto/rank/label_audit1/key_compare1.json
 """
@@ -14,27 +16,54 @@ import score_v2 as SV, label_audit1 as LA
 OUT = os.path.join(ROOT, 'docs', 'proto', 'rank', 'label_audit1')
 
 
+KINDS = ('all roads', 'similar traffic', 'by length'); SEEDS = 5; TG = LEN = None
+
+
+def topset(roads, v, kind):
+    """{road: share of the 5 random tie-breaks in which it is inside the top 3 %} (flood/score.py hits())"""
+    n = len(roads); G = np.array([TG.get(int(r), 0) for r in roads]) if kind == 'similar traffic' else np.zeros(n, int); acc = np.zeros(n)
+    for s_ in range(SEEDS):
+        top = np.zeros(n, bool); order = np.lexsort((np.random.default_rng(s_).random(n), -np.asarray(v, float)))
+        for g_ in np.unique(G):
+            q = order[G[order] == g_]
+            if kind == 'by length':
+                far = np.cumsum(LEN[roads[q]]); top[q[:max(1, int((far <= 0.03 * far[-1]).sum()))]] = True
+            else: top[q[:max(1, round(0.03 * len(q)))]] = True
+        acc += top
+    return dict(zip(np.asarray(roads).tolist(), (acc / SEEDS).tolist()))
+
+
+def hit(segs, top): return max((top.get(int(x), 0.0) for x in segs), default=0.0)
+
+
 def main(oc_path):
+    global TG, LEN
     G = json.load(open(os.path.join(ROOT, 'docs', 'graph_segments.json'))); P = G['props']
-    lxc = np.asarray(P['len'], float) * np.asarray([a or 0 for a in P['aadt']], float)
+    LEN = np.asarray(P['len'], float); lxc = LEN * np.asarray([a or 0 for a in P['aadt']], float)
+    TG = {int(r): i for i, g_ in enumerate(json.load(open(os.path.join(OUT, 'traffic_groups_rebuild.json')))['groups']) for r in g_}
     OC = json.load(open(oc_path))['storms']
     rows = {r['id']: r for r in csv.DictReader(open(os.path.join(OUT, 'rows.csv')))}
     T = {}
-    def add(key, who, h_m, h_l):
-        t = T.setdefault(key, {}).setdefault(who, [0, 0, 0]); t[0] += 1; t[1] += h_m; t[2] += h_l
+    def add(key, who, segs, tops):
+        t = T.setdefault(key, {}).setdefault(who, dict(places=0, **{f'{l} / {kd}': 0.0 for l in ('model', 'length_x_cars') for kd in KINDS}))
+        t['places'] += 1
+        for kd in KINDS:
+            t[f'model / {kd}'] += hit(segs, tops[kd][0]); t[f'length_x_cars / {kd}'] += hit(segs, tops[kd][1])
     for storm, D in sorted(LA.runs('bw0_v1').items()):
         g = json.load(open(os.path.join(D, 'segpd.json'))); sc = json.load(open(os.path.join(D, 'score_v2.json'))); b = sc['domains']['box']
         n = b['n_segments']; k = int(round(0.03 * n))
         seg = np.asarray(g['segment'], int); key = SV.rank_key(g['p'], np.asarray(g['depth'], float)); top_m = set(seg[np.argsort(-key, kind='mergesort')[:k]].tolist())
         uni = np.asarray(g.get('universe_segments') or [], int)
         if not len(uni): uni = seg                                    # sparse segpd: rank the plain list inside the same universe as written
-        top_l = set(uni[np.argsort(-lxc[uni], kind='mergesort')[:k]].tolist())
+        km = dict(zip(seg.tolist(), key.tolist()))
+        tops = {kind: (topset(seg, np.asarray([km.get(int(x), 0.0) for x in seg]), kind), topset(seg, lxc[seg], kind)) for kind in KINDS}
+        top_m, top_l = tops['all roads']
         cls = {r['id']: r.get('src_class') for f in sc['label_files'] for r in csv.DictReader(open(os.path.join(LA.LAB, f)))}
         for s in b['sites']:                                          # old key
             m = g['matches']; segs = set()
             for kk, v in m.items():
                 if kk.split(':')[-1] == s['id']: segs |= set(int(x) for x in v)
-            add('old', 'official' if cls.get(s['id']) == 'official' else 'crowd', float(bool(segs & top_m)), float(bool(segs & top_l)))
+            add('old', 'official' if cls.get(s['id']) == 'official' else 'crowd', segs, tops)
         pl = {}                                                       # frozen key: official places only (crowd as in the old key)
         for r in rows.values():
             if r['storm'] != storm or r['action'] == 'out': continue
@@ -45,11 +74,11 @@ def main(oc_path):
                 for k2, v in g['matches'].items():
                     if k2.split(':')[-1] == r['id']: segs |= set(int(x) for x in v)
             pl.setdefault(kk, set()).update(segs)
-        for segs in pl.values(): add('frozen', 'official', float(bool(segs & top_m)), float(bool(segs & top_l)))
+        for segs in pl.values(): add('frozen', 'official', segs, tops)
         for x in [x for x in (OC.get(storm) or {}).get('sites', []) if x.get('kind') in ('point', 'street')]:   # rebuild open_clean (road-only places are scored by road there)
             segs = set(int(v) for v in x.get('roads') or [])
-            add('open_clean', x.get('who') or 'crowd', float(bool(segs & top_m)), float(bool(segs & top_l)))
-    out = {kk: {w: dict(places=v[0], model=v[1], length_x_cars=v[2]) for w, v in d.items()} for kk, d in T.items()}
+            add('open_clean', x.get('who') or 'crowd', segs, tops)
+    out = {kk: {w: {a: (round(b, 1) if isinstance(b, float) else b) for a, b in v.items()} for w, v in d.items()} for kk, d in T.items()}
     json.dump(dict(rule=__doc__.split('\n')[0], storms=len(LA.runs('bw0_v1')), open_clean_note='rebuild open_clean, two blind readers, 31 Dec', result=out),
               open(os.path.join(OUT, 'key_compare1.json'), 'w'), indent=1)
     print(json.dumps(out, indent=1))
