@@ -104,3 +104,17 @@ road length). Ties broken at random five times and averaged, so the 'all roads' 
 - The two top 3 % lists share only 484 of 8,738 roads (5.5 %) over the 62 storms, yet on the old key 6 of the old model's 11 official
   hits are also in the plain list. On the clean keys almost every official place the old model finds, the plain list finds too; its own
   finds are city-app reports. No verdict changes.
+
+## REPEAT_KEY1 on the practice keys (1 Jan 13:10Z; proto/repeat_key1.py, label_audit1/repeat_key1.json; marks set by the autopilot before reading)
+Share of places whose longest road has a 15 cm hollow in the 2 m ground (the rebuild's dips), against 40 roads of the same HUC12 basin,
+same kind (numbered or not) and length within a third, none in a key; one-sided p from 10,000 draws.
+
+| key | reporter | places used | with a hollow | expected | p |
+|---|---|---|---|---|---|
+| old | official | 39 | 17 | 14.0 | 0.19 |
+| old | crowd | 181 | 47 | 57.0 | 0.96 |
+| rebuild open_clean | official | 15 | 11 | 5.7 | 0.003 |
+| rebuild open_clean | city app | 38 | 17 | 12.7 | 0.09 |
+- Mark (1) does not hold (the checked official places sit in hollows about twice as often as their controls, p 0.003; city-app places only
+  weakly, p 0.09), so the item closes with these numbers and MEASURE.md is not changed. On the old key neither reporter shows it, which
+  fits its many non-flood rows. The headline measure does not change.

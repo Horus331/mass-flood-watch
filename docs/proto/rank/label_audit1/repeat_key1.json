@@ -1,0 +1,35 @@
+{
+ "rule": "REPEAT_KEY1 (1 Jan 2027, from the autopilot; control for who reports what): do the places of the old model's practice keys sit on roads",
+ "hollow_m": 0.15,
+ "controls": 40,
+ "result": {
+  "old / official": {
+   "places": 40,
+   "used": 39,
+   "with_hollow": 17,
+   "expected": 14.0,
+   "p_one_sided": 0.192
+  },
+  "open_clean / official": {
+   "places": 15,
+   "used": 15,
+   "with_hollow": 11,
+   "expected": 5.7,
+   "p_one_sided": 0.003
+  },
+  "old / crowd": {
+   "places": 181,
+   "used": 181,
+   "with_hollow": 47,
+   "expected": 57.0,
+   "p_one_sided": 0.96
+  },
+  "open_clean / crowd": {
+   "places": 38,
+   "used": 38,
+   "with_hollow": 17,
+   "expected": 12.7,
+   "p_one_sided": 0.093
+  }
+ }
+}
