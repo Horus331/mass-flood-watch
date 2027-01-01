@@ -8,6 +8,7 @@ nws         Boston NWS warnings / statements that say a town HAS flooding      p
 riverroad   a named road the NWS says floods at gauge height X, X reached      public domain (NWS impact statements, USGS gauge heights). INFERRED, not seen
 mbta        track flooding alerts on the Worcester, Fitchburg, Franklin lines  MassDOT developer licence: use, reproduce, redistribute, credit MassDOT
 cocorahs    rain observers' answer to "Flooding?" (none / minor / severe)      CC BY 4.0, credit CoCoRaHS. About the observer's surroundings, not one road
+worcester   street-flooding calls to the City of Worcester, a day or two late     the city's page: may be freely distributed, credit the City of Worcester (read 1 Jan 2027)
 
 None of these is an answer key: rows are kept apart from every label file and nothing here feeds the model or the site.
     python proto/flood_sources_log.py            poll once          python proto/flood_sources_log.py selftest
@@ -100,9 +101,17 @@ def nws(T):
 
 
 def riverroad(T):
-    s = sorted({r[0] for r in ROADS}); j = http('https://waterservices.usgs.gov/nwis/iv/', format='json', sites=','.join(s), parameterCd='00065', startDT=Z(NOW - dt.timedelta(30)), endDT=Z(NOW)).json(); H = {}
-    for t in j['value']['timeSeries']:
-        c = t['sourceInfo']['siteCode'][0]['value']; H.setdefault(c, []).extend((dt.datetime.fromisoformat(p['dateTime']).astimezone(UTC), float(p['value'])) for v in t['values'] for p in v['value'] if float(p['value']) > -999)
+    H = {}                                                                # the old waterservices.usgs.gov is switched off in the first quarter of 2027: new service first
+    for c in sorted({r[0] for r in ROADS}):
+        try:
+            j = http('https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items', f='json', monitoring_location_id='USGS-' + c, parameter_code='00065', time=f"{Z(NOW - dt.timedelta(30)).replace('Z', ':00Z')}/{Z(NOW).replace('Z', ':00Z')}", limit=10000, skipGeometry='true').json()
+            H[c] = [(dt.datetime.fromisoformat(f['properties']['time']).astimezone(UTC), float(f['properties']['value'])) for f in j['features'] if f['properties'].get('value') not in (None, '') and float(f['properties']['value']) > -900]
+        except (RuntimeError, KeyError, ValueError) as e: print('usgs', c, str(e)[:120])
+        time.sleep(.3)
+    if not any(H.values()):
+        j = http('https://waterservices.usgs.gov/nwis/iv/', format='json', sites=','.join(sorted({r[0] for r in ROADS})), parameterCd='00065', startDT=Z(NOW - dt.timedelta(30)), endDT=Z(NOW)).json()
+        for t in j['value']['timeSeries']: H.setdefault(t['sourceInfo']['siteCode'][0]['value'], []).extend((dt.datetime.fromisoformat(p['dateTime']).astimezone(UTC), float(p['value'])) for v in t['values'] for p in v['value'] if float(p['value']) > -900)
+    H = {c: h for c, h in H.items() if h}
     if not H: raise RuntimeError('no gauge answered')
     return river_rows(H), [dict(site=c, latest=[Z(max(h)[0]), max(h)[1]], highest_30d=max(x for _, x in h)) for c, h in H.items() if any(r[0] == c and max(x for _, x in h) >= r[1] for r in ROADS)]
 
@@ -157,12 +166,29 @@ def cocorahs(T):
     return R, raw
 
 
-EVERY = dict(nws=0, riverroad=0, mbta=0, cocorahs=3)                 # hours between reads (observers report once a day)
+CALLS = {'Flooding Condition on Street': 'street flooded', 'Catch Basin Not Taking Water': 'drain not taking water', 'Manhole Full of Water/Water Coming out of Manhole': 'water out of a manhole', 'Washout On Street': 'street washed out'}
+def call_rows(items):
+    """Calls about a street only (none about a home); the source, closing notes and exact point stay out. About 100 m: a call can sit on someone's door."""
+    out = []
+    for a in items:
+        st = re.sub(r'^\s*\d+[A-Za-z]?\s+', '', a.get('Street') or '').strip().title(); d, h = str(a['Date_Logged'])[:10], str(a.get('Time_Logged') or '')[:5]
+        if a['Request_Type'] in CALLS and d >= '2027-01-01': out.append(dict(t=f'{d}T{h or "12:00"} local', town='WORCESTER', road=st, cross=(a.get('Intersecting_at') or '').strip().title(), text=CALLS[a['Request_Type']], evidence='called in to the city', place='road name', key=str(a['Service_Request_ID']), url='https://opendata.worcesterma.gov', credit='City of Worcester, MA'))
+    return out
+
+
+def worcester(T):
+    w = "Request_Type IN (" + ','.join(f"'{t}'" for t in CALLS) + f") AND Date_Logged >= DATE '{max(NOW - dt.timedelta(30), dt.datetime(2027, 1, 1, tzinfo=UTC)):%Y-%m-%d}'"
+    j = http('https://services1.arcgis.com/j8dqo2DJE7mVUBU1/arcgis/rest/services/CsrsWorkOrders_TEST/FeatureServer/0/query', f='json', where=w, outFields='Service_Request_ID,Date_Logged,Time_Logged,Street,Intersecting_at,Request_Type', orderByFields='ObjectId DESC', resultRecordCount=1000, returnGeometry='false').json()
+    if 'features' not in j: raise RuntimeError('worcester: ' + str(j.get('error'))[:150])
+    R = call_rows([f['attributes'] for f in j['features']]); return R, [{k: v for k, v in r.items() if k != 'url'} for r in R]
+
+
+EVERY = dict(nws=0, riverroad=0, mbta=0, cocorahs=3, worcester=6)                 # hours between reads (observers report once a day)
 def poll():
     os.makedirs(OUT, exist_ok=True); T = towns(); assert len(T) >= 70, len(T)
     P = lambda f: os.path.join(OUT, f); L = lambda f: json.load(open(P(f))) if os.path.exists(P(f)) else {}
     seen, st, n = L('seen.json'), L('status.json'), 0; before = json.dumps(st, sort_keys=True)
-    for name, fn in (('nws', nws), ('riverroad', riverroad), ('mbta', mbta), ('cocorahs', cocorahs)):
+    for name, fn in (('nws', nws), ('riverroad', riverroad), ('mbta', mbta), ('cocorahs', cocorahs), ('worcester', worcester)):
         s = st.setdefault(name, {}); lo = s.get('last_ok')
         if EVERY[name] and lo and NOW - dt.datetime.strptime(lo, '%Y-%m-%dT%H:%MZ').replace(tzinfo=UTC) < dt.timedelta(hours=EVERY[name]): continue
         try: rows, raw = fn(T)
@@ -195,6 +221,8 @@ def selftest():
     hd = 'ObservationDate,ObservationTime,StationNumber,StationName,Latitude,Longitude,TotalPrecipAmt,A,B,C,Flooding,Notes\n\n'
     r, w = coco_rows(hd + '2026-12-28, 07:00 AM, MA-WR-1, X, 42.27, -71.80, 2.10, , , , Minor, 95 Park Avenue flooded, call 508-555-1212\n2026-12-28, 07:00 AM, MA-WR-2, X, 42.27, -71.80, 0.20, , , , No, \n2026-12-28, 07:00 AM, MA-WR-3, X, 42.27, -71.80, 2.0, , , , No flooding occurred, \n', T, 'Daily')
     assert [a['answer'] for a in r] == ['minor', 'none'] and '95' not in r[0]['text'] and '508' not in json.dumps(w) and r[0]['road'] == 'Park Avenue', r
+    q = dict(Date_Logged='2027-07-10', Time_Logged='13:37:00', Street='12 PARK AVE', Intersecting_at=None, Request_Type='Flooding Condition on Street', Service_Request_ID=5); r = call_rows([q, dict(q, Request_Type='Water Flooding On Property'), dict(q, Date_Logged='2026-12-28')])
+    assert len(r) == 1 and r[0]['road'] == 'Park Ave' and r[0]['t'] == '2027-07-10T13:37 local', r
     print('flood_sources_log selftest ok')
 
 
