@@ -375,6 +375,8 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
 
 - **TRUNK_RATE1 check for the old model (1 Jan 02Z, code read):** no opt-in drain setting holds a constant rate above the Worcester 100-year hour (63 mm, Atlas 14). LF_DRAINS design fallback 43 mm/h x efficiency 0.5 = 21.5 mm/h on developed cells; LF_DRAIN_DESIGN_ROADS 25 mm/h; LF_INLETS is HEC-22 grate / curb capacity at 0.15 m ponding, clogged, capped by the conveyance network, not a rain rate. No limit to note.
 
+- **WACHUSETT1 (1 Jan 04Z, autopilot lead; code read):** the old model holds nothing back at Wachusett (no inflow cap, no reservoir outlet rule; kept ev20180123 run rises 3.3 times measured at 01095503). Mend with marks in docs/proto/calib/WACHUSETT1.md: cap the release at the measured flow in replays, 13.1 m3/s in forecasts.
+
 ## Watch every run
 - **Nowcast method:** flag any `pysteps_error` in docs/site/data nowcast.json (failing since 14 Dec; fix after the storm is scored).
 - **Archive health:** read docs/proto/live/archive_health.json. Flag it in the hand-off when `yesterday_complete` is false, when
