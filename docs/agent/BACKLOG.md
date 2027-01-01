@@ -385,6 +385,8 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
 
 - **CORPS_HOLD1 (1 Jan 10Z, autopilot; low priority, belongs in the rebuild first):** below Barre Falls Dam a river that keeps its pre-storm flow fits the measured 48 h top far better than a free one (42 big rises 2014-2025: middle 0.88 against 4.75; within half to twice 62 % against 26 %), November to May only (June to October 8 storms, 0.31). Not for East Brimfield, Westville or Webster. Beside DAM_FEED1; no build in the old model.
 
+- **KEY_REACH1 (1 Jan 11Z, autopilot; unclaimed, Calibration):** a table of labelled places per basin across all open keys (old labels, frozen A1-A2, open_clean), counts only, no sealed key opened; ranks which basins most need reports for the data collection. Use the rebuild's basin map (flood/places, 74 basins) rather than a second one. Check: the two building storms give 141 places (55 Aug 2021, 86 Sep 2023), 99 in Worcester and Leominster; none in the Assabet, Sudbury, Charles, French and Quinebaug, lower Blackstone, lower Nashua.
+
 ## Watch every run
 - **Nowcast method:** flag any `pysteps_error` in docs/site/data nowcast.json (failing since 14 Dec; fix after the storm is scored).
 - **Archive health:** read docs/proto/live/archive_health.json. Flag it in the hand-off when `yesterday_complete` is false, when
