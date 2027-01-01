@@ -1,5 +1,5 @@
 {
- "made": "2027-01-01T01:48Z",
+ "made": "2027-01-01T07:54Z",
  "made_by": "proto/ground_state.py",
  "area": "MassDOT District 3",
  "wetness": {
@@ -238,7 +238,7 @@
   "source": "NWS daily climate report, Worcester (KORH), via Iowa Environmental Mesonet; CFGI after Molnau & Bissell (1983)",
   "note": "Fetch failed this cycle; this is the last good reading, 2026-12-31T14:35Z.",
   "carried": true,
-  "age_h": 11.2,
+  "age_h": 17.3,
   "error": "<HTTPError 403: 'Forbidden'>",
   "snodas": {
    "date": "2026-12-31",
@@ -250,24 +250,24 @@
  },
  "soil": {
   "state": "wet",
-  "soilsat_top": 0.7037,
+  "soilsat_top": 0.7007,
   "stats": {
-   "source": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t00z.analysis_assim.land.tm00.conus.nc",
-   "valid": "2027-01-01T00:00Z",
-   "mb": 134.2,
-   "mean": 0.7037,
+   "source": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t06z.analysis_assim.land.tm00.conus.nc",
+   "valid": "2027-01-01T06:00Z",
+   "mb": 131.5,
+   "mean": 0.7007,
    "n_cells": 6534,
-   "p5": 0.566,
-   "p10": 0.582,
-   "p25": 0.651,
-   "p50": 0.698,
-   "p75": 0.76,
-   "p90": 0.816,
-   "p95": 0.858
+   "p5": 0.562,
+   "p10": 0.578,
+   "p25": 0.647,
+   "p50": 0.696,
+   "p75": 0.757,
+   "p90": 0.813,
+   "p95": 0.855
   },
-  "valid_utc": "2027-01-01T00:00Z",
+  "valid_utc": "2027-01-01T06:00Z",
   "source": "NOAA National Water Model v3 operational analysis (analysis_assim, land, tm00): SOILSAT_TOP, fraction of saturation of the top 40 cm of soil, 1 km, District 3 mean",
-  "percentile": 92.3,
+  "percentile": 90.9,
   "clim_n": 1375,
   "clim_pcts": {
    "p5": 0.6226,
