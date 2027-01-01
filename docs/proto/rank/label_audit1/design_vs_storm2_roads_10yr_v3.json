@@ -1,0 +1,51 @@
+{
+ "rule": "DESIGN_VS_STORM2 (2 Jan 2027, descriptive, report only, from the autopilot): DESIGN_VS_STORM1 compared the fixed 10-year design map and",
+ "map": "docs/proto/design/roads_10yr_v3.csv",
+ "closed_roads_summed": {
+  "storm": 121,
+  "map": 5224,
+  "roads": 291105
+ },
+ "result": {
+  "old / official": {
+   "places": 40,
+   "eq_storm": 11.0,
+   "eq_map": 13.0,
+   "eq_lxc": 16.0,
+   "own_storm": 1.0,
+   "own_storm_lxc": 1.0,
+   "own_map": 9.0,
+   "own_map_lxc": 8.0
+  },
+  "open_clean / official": {
+   "places": 15,
+   "eq_storm": 3.4,
+   "eq_map": 6.0,
+   "eq_lxc": 10.0,
+   "own_storm": 0.0,
+   "own_storm_lxc": 0.0,
+   "own_map": 3.0,
+   "own_map_lxc": 7.0
+  },
+  "old / crowd": {
+   "places": 195,
+   "eq_storm": 13.4,
+   "eq_map": 19.0,
+   "eq_lxc": 24.0,
+   "own_storm": 0.0,
+   "own_storm_lxc": 0.0,
+   "own_map": 8.0,
+   "own_map_lxc": 10.0
+  },
+  "open_clean / crowd": {
+   "places": 38,
+   "eq_storm": 4.2,
+   "eq_map": 7.0,
+   "eq_lxc": 1.0,
+   "own_storm": 0.0,
+   "own_storm_lxc": 0.0,
+   "own_map": 3.0,
+   "own_map_lxc": 0.0
+  }
+ }
+}

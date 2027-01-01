@@ -149,3 +149,19 @@ leaves out 0 (marks proposed by the autopilot 21:00Z and used here).
 - Different (bold): on all roads the plain list is ahead of the old model on the two checked official keys and on the old crowd rows.
   Among similar traffic and by length no official row can be told apart: the old model is level with traffic there, not ahead.
 - Nothing live changes; no held-out storm opened; 26.8 % stays the registered number. LABEL_AUDIT1 step 4 is done.
+
+## DESIGN_VS_STORM2 (2 Jan 2027 00:10Z, report only; proto/design_vs_storm2.py, design_vs_storm2.json)
+
+Layout written first: same count (top 3 %) and each one's own closed-road count, length x cars at each count. Practice storms, open only.
+Over 62 storms the storm runs close 121 roads in all; the 10-year map closes 5,122 of the same storms' roads (about 1.8 %).
+
+| key / reporter | places | 3 %: storm / map / L x C | own count: storm (121) / L x C | own count: map (5,122) / L x C |
+|---|---|---|---|---|
+| old / official | 40 | 11.0 / 13.0 / 16.0 | 1.0 / 1.0 | 9.0 / 8.0 |
+| open_clean / official | 15 | 3.4 / 6.0 / 10.0 | 0 / 0 | 3.0 / 7.0 |
+| old / crowd | 195 | 13.4 / 19.0 / 24.0 | 0 / 0 | 8.0 / 10.0 |
+| open_clean / city app | 38 | 4.2 / 7.0 / 1.0 | 0 / 0 | 3.0 / 0 |
+
+Reading: at their own counts the map is far ahead of the storm runs only because the storm runs close almost nothing; at the map's count
+length x cars finds about as many official places (8 vs 9, 7 vs 3). The rebuilt 10-year map (roads_10yr_v3.csv, HELPER_AGE1) gives the
+same map columns (13 / 9; 6 / 3; 19 / 8; 7 / 3). No mark; nothing changes.

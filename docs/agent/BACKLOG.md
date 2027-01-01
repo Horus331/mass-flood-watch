@@ -414,6 +414,8 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
 
 - **PASSAGES1 / BESIDE_STALE1 / FINE_HOURS (1 Jan 23Z, pointers; the rebuild owns them):** narrow ways out on 3 m squares met the Worcester marks, Leominster at 2 m is the judge; the saved ground beside road points was not remade with the cut ground (mend before any ladder is read); two Blackstone rectangles passed the fine-hours rule, the Assabet file is not yet the third rule. Old model's version of the stale-helper check: HELPER_AGE1 done (docs/proto/rank/HELPER_AGE1.md); a DESIGN_VS_STORM1 re-run on roads_10yr_v3.csv would need its own check first.
 
+- **LADDER_MID / MID_RUNG1 / VERSION_C_COUNTS (2 Jan 00Z, pointers; the rebuild owns them):** stored-map ladder meets Worcester jul2021, fails Leominster ev20231218; a straight line between the 25 mm and 10-year maps reads too little water in Leominster, one designed middle map proposed for unread storms; Version C mark 4 met at equal counts but quote its own 30 cm count too (32 on 354 vs 38 on 532). Old model: DESIGN_VS_STORM2 done (LABEL_AUDIT1.md).
+
 ## Watch every run
 - **Nowcast method:** flag any `pysteps_error` in docs/site/data nowcast.json (failing since 14 Dec; fix after the storm is scored).
 - **Archive health:** read docs/proto/live/archive_health.json. Flag it in the hand-off when `yesterday_complete` is false, when
