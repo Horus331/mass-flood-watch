@@ -1,4 +1,4 @@
-"""One river system for some storms, basin after basin from the top down, with rivers handed on. ARG file: {"experiment": "...yaml", "jobs": [[[basins wanted], [storms]], ...], "marks": csv}. The index picks the job.
+"""One river system for some storms, basin after basin from the top down, with rivers handed on. ARG file: {"experiment": "...yaml", "jobs": [[[basins wanted], [storms]], ...], "marks": csv, "join": [[basins computed as one, the last gives the name], ...]}. The index picks the job.
 -> send/marks_<index>.json: highest level near each surveyed mark (rules/marks2010.md), and send/chain_<index>.npz: water handed on by every basin; roads and points of each basin as in basin_run."""
 import csv, json, sys, time, traceback
 from pathlib import Path
@@ -12,7 +12,7 @@ from flood.pieces import terrain as T
 
 def main(arg, index, out, more=lambda p, s, tray, out: None):
     """more: a job of its own that also wants to see every basin (hours_run.py)"""
-    J = json.loads((core.HERE / arg).read_text()); want, storms = J['jobs'][index]; conf = core.settings(core.HERE / J['experiment']); O = Path(out, 'send'); O.mkdir(parents=True, exist_ok=True); t = time.time(); rows = []; sent = {}; points = keep_points(O)
+    J = json.loads((core.HERE / arg).read_text()); places.join(J.get('join', [])); want, storms = J['jobs'][index]; conf = core.settings(core.HERE / J['experiment']); O = Path(out, 'send'); O.mkdir(parents=True, exist_ok=True); t = time.time(); rows = []; sent = {}; points = keep_points(O)
     M = list(csv.DictReader(open(places.ROOT / J['marks']))) if J.get('marks') else []; to = Transformer.from_crs(4326, T.CRS, always_xy=True)
     def look(p, s, tray):
         points(p, s, tray); more(p, s, tray, O)

@@ -31,9 +31,27 @@ def gauge_land(name):
     to, back = (Transformer.from_crs(a, b, always_xy=True).transform for a, b in ((4326, T.CRS), (T.CRS, 4326))); return mapping(transform(back, transform(to, shape(g)).buffer(ROOM).simplify(2)))
 
 
+_JOINED = {}      # {last basin: all basins that are computed as one with it, itself included}
+
+
+def join(groups):
+    """Basins to be computed as one piece of land, under the name of the last of them. A border between two basins often runs along a river: computed apart, the river falls out of its basin there (rules/when.md, 1 January 2027). groups: [[basin, basin, ...]], the last one gives the name; [] takes all apart again."""
+    _JOINED.clear(); _JOINED.update({g[-1]: list(g) for g in groups}); km2.cache_clear()
+
+
+def _whole(name): return next((k for k, g in _JOINED.items() if name in g), name)
+
+
 def place(name):
     """(outline, roads) of a basin; one with no road of ours has an empty list. The number of a river gauge (8 digits) gives all the land above it, without roads."""
     if len(name) == 8: return gauge_land(name), np.array([], int)
+    if name in _JOINED:
+        from shapely.geometry import Polygon, mapping, shape; from shapely.ops import unary_union
+        P = [_place(n) for n in _JOINED[name]]; g = unary_union([shape(a).buffer(1e-6) for a, _ in P]); g = Polygon(g.exterior) if g.geom_type == 'Polygon' else g; return mapping(g), np.unique(np.concatenate([r for _, r in P])).astype(int)
+    return _place(name)
+
+
+def _place(name):
     if name in _basins(): return _basins()[name]
     F = json.loads((ROOT / 'docs/network/basins/wbd_hu12_d3.geojson').read_text())['features']; return next(f['geometry'] for f in F if f['properties']['huc'] == name), np.array([], int)
 
@@ -50,14 +68,18 @@ def _reach():
     i, b = STRtree([shape(f['geometry']).buffer(0) for f in F]).query(np.array(L), predicate='intersects'); n = np.array(n); return {F[k]['properties']['huc']: np.unique(n[i[b == k]]) for k in np.unique(b)}
 
 
-def touching(name): """Roads with any part in this basin."""; return _reach().get(name, np.array([], int)) if len(name) != 8 else np.array([], int)
+def touching(name):
+    """Roads with any part in this basin."""
+    return np.unique(np.concatenate([_reach().get(n, np.array([], int)) for n in _JOINED.get(name, [name])])).astype(int) if len(name) != 8 else np.array([], int)
 
 
 @functools.lru_cache(1)
 def _down(): return {f['properties']['huc']: f['properties']['tohuc'] for f in json.loads((ROOT / 'docs/network/basins/wbd_hu12_d3.geojson').read_text())['features']}
 
 
-def above(name): """The basins that drain straight into this one."""; return sorted(a for a, b in _down().items() if b == name)
+def above(name):
+    """The basins that drain straight into this one."""
+    own = _JOINED.get(name, [name]); return sorted({_whole(a) for a, b in _down().items() if b in own and a not in own})
 
 
 def order(wanted):
@@ -66,7 +88,7 @@ def order(wanted):
     def add(n):
         for a in above(n): add(a)
         if n not in out: out.append(n)
-    for n in sorted(wanted): add(n)
+    for n in sorted({_whole(n) for n in wanted}): add(n)
     return out
 
 
