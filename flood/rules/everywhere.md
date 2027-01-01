@@ -161,3 +161,15 @@ NOT PASSED: the ladder by the town run misses two marks by a hair (20.7 % false 
 
 ## The narrow ways out, first piece: Worcester in ordinary rain, READ 21:58Z
 88 closed roads (95 allowed, 95 before, town run 85): this mark is met. The others wait.
+
+## The narrow ways out, all first pieces: READ 1 Jan 2027 23:15Z (everywhere_ways, 3 m; the hourly check found the same)
+Worcester, August 2021, against 2 m: places (60 m blocks) where 3 m stands more than 10 cm higher: 95 before, 11 now (50 allowed) MET; road points with 15 cm found .92 to .93, false .08 to .02. Worcester, ordinary rain: 88 closed roads (95 allowed) MET. Leominster, September 2023: 70 closed, 7 of 7 places with water closed; its 2 m runs are still out, so 3 M IS ENOUGH waits for them.
+Reported places with water among as many roads as the town run closes: Worcester 23 of 35 (town run 22), Leominster 7 of 7 (5): won 4, lost 1, 18.8 %: CAN'T TELL. The fine squares are not shown to find more real floods.
+Beside it, closed roads that nobody reported: Worcester 197 against 185, Leominster 50 against 34.
+
+## The ground beside the roads (23:15Z)
+Files made with the ways out kept open were being read against the old ground. Now one function gives the ground to both (everywhere.ground), the mended ground lies in results/everywhere_roads_ways, every file says which ground it has, and the check stops where they differ.
+Marks: wet points within 4 cm at 99.5 % or more: .9985, .9990, .9983, .9967 MET (old ground: .884, .866, .942, .931). Closed roads within 5 % or 5 roads: 248 against 244 and 36 against 31 met; 106 against 98 and 92 against 84 NOT MET. Cause looked up: 15 of the 16 extra roads in those two have 29 cm in the run and read 30 or 31, because the small files keep depths in steps of 3 cm. From now on the small files keep whole centimetres too (top_cm) and the check uses them; files from before stay usable, with up to 9 % too many closed roads in every stored map read from them, the same for each map.
+
+## Heavy hours, third rule (go on until the fine water has topped): Blackstone places 2 and 3, READ 23:15Z
+Place 2: squares with 15 cm .999 found, .0004 false; 11 of 11 closed roads. Place 3: .997 and .002; 3 of 3. Both PASS. The hardest case (Assabet, 28 December) is still running. Its first-rule run (only the heavy hours) has road points .57 found, .34 false: FAIL, and is kept as ..._heavy_only.json. The second rule's Assabet run was stopped: that rule is out already.

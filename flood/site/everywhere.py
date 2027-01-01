@@ -101,7 +101,7 @@ def small(path, out):
     """What the score and the pictures need, without the hours: depths in steps of pack.code."""
     from flood.site import pack
     z = np.load(path); wet = z['last'] >= 15; n = len(wet); h0 = json.loads(str(z['about']))['hours'][0]; some = wet.any(0); since, until = (np.where(some, v + h0, 255).astype('u1') for v in (wet.argmax(0), n - 1 - wet[::-1].argmax(0)))      # the first and the last hour that ends with 15 cm
-    np.savez_compressed(out, since=since, until=until, **{k: z[k] for k in ('road', 'xy', 'cm', 'cm20', 'about', 'dry')}, outside=z['ground'] < 0, top=pack.code(z['top'].astype(float), 3), top20=pack.code(z['top20'].astype(float), 3))
+    np.savez_compressed(out, since=since, until=until, **{k: z[k] for k in ('road', 'xy', 'cm', 'cm20', 'about', 'dry')}, outside=z['ground'] < 0, top_cm=z['top'], top=pack.code(z['top'].astype(float), 3), top20=pack.code(z['top20'].astype(float), 3))
 
 
 if __name__ == '__main__': small(*sys.argv[2:]) if sys.argv[1] == 'small' else beside(*sys.argv[2:]) if sys.argv[1] == 'beside' else main(*sys.argv[1:])
