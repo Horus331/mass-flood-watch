@@ -1,24 +1,9 @@
 $ python -u proto/datacol/c_aorc_towns.py 2020
 2020 77 towns, cells 18 177 (8784, 4201, 8401) (144, 128, 256) kg/m^2
-Traceback (most recent call last):
-  File "/home/runner/work/mass-flood-watch/mass-flood-watch/proto/datacol/c_aorc_towns.py", line 18, in <module>
-    np.savez_compressed(f'docs/proto/datacol/rain3/aorc_{y}.npz', mean=np.round(m * 100).astype('u2'), most=np.round(w * 100).astype('u2'), towns=np.array(names), t0=f'{y}-01-01T00')
-    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/.local/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py", line 761, in savez_compressed
-    _savez(file, args, kwds, True, allow_pickle=allow_pickle)
-    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/.local/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py", line 787, in _savez
-    zipf = zipfile_factory(file, mode="w", compression=compression)
-  File "/home/runner/.local/lib/python3.14/site-packages/numpy/lib/_npyio_impl.py", line 112, in zipfile_factory
-    return zipfile.ZipFile(file, *args, **kwargs)
-           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.14/zipfile/__init__.py", line 1453, in __init__
-    self.fp = io.open(file, filemode)
-              ~~~~~~~^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: 'docs/proto/datacol/rain3/aorc_2020.npz'
+year total mm 1069.0 wettest hour 50.5
 Unclosed client session
-client_session: <aiohttp.client.ClientSession object at 0x7f431bcf4ad0>
+client_session: <aiohttp.client.ClientSession object at 0x7f020f5f8ad0>
 Unclosed connector
-connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x7f431bb94b50>, 352.904291263), (<aiohttp.client_proto.ResponseHandler object at 0x7f431bb7ca60>, 352.906339751), (<aiohttp.client_proto.ResponseHandler object at 0x7f431bb94e10>, 352.90837334), (<aiohttp.client_proto.ResponseHandler object at 0x7f431c986750>, 352.910225231), (<aiohttp.client_proto.ResponseHandler object at 0x7f431c986150>, 352.917546925), (<aiohttp.client_proto.ResponseHandler object at 0x7f431bb95390>, 352.921982912), (<aiohttp.client_proto.ResponseHandler object at 0x7f431bb7cd40>, 352.931430738), (<aiohttp.client_proto.ResponseHandler object at 0x7f431bebb890>, 352.934581589), (<aiohttp.client_proto.ResponseHandler object at 0x7f431bebba20>, 352.943383732), (<aiohttp.client_proto.ResponseHandler object at 0x7f431bb950d0>, 352.951934757)])']
-connector: <aiobotocore.httpsession._ProxySSLTCPConnector object at 0x7f431bcf4050>
-exit 1
+connections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x7f020f47ca60>, 38.586272316), (<aiohttp.client_proto.ResponseHandler object at 0x7f020f498e10>, 38.595853395), (<aiohttp.client_proto.ResponseHandler object at 0x7f020f499390>, 38.596361802), (<aiohttp.client_proto.ResponseHandler object at 0x7f020f7bfbb0>, 38.606834821), (<aiohttp.client_proto.ResponseHandler object at 0x7f020f8625d0>, 38.60780737), (<aiohttp.client_proto.ResponseHandler object at 0x7f020f861fd0>, 38.608644718), (<aiohttp.client_proto.ResponseHandler object at 0x7f020f7bfa20>, 38.613836286), (<aiohttp.client_proto.ResponseHandler object at 0x7f020f4990d0>, 38.64109412), (<aiohttp.client_proto.ResponseHandler object at 0x7f020f498b50>, 38.666292925), (<aiohttp.client_proto.ResponseHandler object at 0x7f020f47cbd0>, 38.676696229)])']
+connector: <aiobotocore.httpsession._ProxySSLTCPConnector object at 0x7f020f5f8050>
+exit 0
