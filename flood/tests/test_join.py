@@ -17,3 +17,9 @@ def test_joined_basins_are_one_piece_with_all_their_roads_and_land(joined):
 
 def test_apart_again_after(joined):
     n = len(P.touching(G[-1])); P.join([]); assert len(P.touching(G[-1])) < n and P.above(G[-1]) == G[:2]
+
+
+def test_a_reader_of_joined_files_knows_the_join():
+    """FLOOD_JOIN names the run's list: then a basin's points hold those of the basins joined with it, without any call."""
+    import os, subprocess, sys
+    q = "from flood import places; print(len(places.touching('010700050104')))"; n = [int(subprocess.run([sys.executable, '-c', q], env=os.environ | {'FLOOD_JOIN': v}, capture_output=True, text=True, check=True).stdout) for v in ('', 'site_dec28_next', 'site_c_dec28')]; assert n[0] == n[1] < n[2]

@@ -1,5 +1,5 @@
 """Where the model runs: small river basins (HUC12) and the roads in them."""
-import functools, json, numpy as np
+import functools, json, os, numpy as np
 from pathlib import Path
 from .pieces import terrain as T
 
@@ -120,3 +120,6 @@ def road_names():
     for r, i in zip(ours, d['of']):
         n = d['names'][i]; n = '' if n.lower().startswith('ramp') else n; number = r.startswith(('Route ', 'I-', 'US ')); out.append(f'{n} ({r})' if number and n and r.lower() not in n.lower() else r or n)
     return out
+
+
+if os.environ.get('FLOOD_JOIN'): join(json.loads((ROOT / f"flood/experiments/{os.environ['FLOOD_JOIN']}.json").read_text()).get('join', []))      # the name of a run's list: whoever reads its files knows its joined basins too (rebuild_site_pack.yml)

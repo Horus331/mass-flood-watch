@@ -30,11 +30,12 @@ jobs:
           ls hours | grep -c hours_; R=flood/site/rank/${S}_reports.json; [ -f $R ] || R=
           python -m flood.site.storm hours $S out flood/site/rank/$S.json $R $MORE
           mkdir -p deep && python -m flood.site.storm deepest deep/$S.npz hours
-        env: {S: "${{ steps.a.outputs.storm }}", MORE: "${{ steps.a.outputs.more }}"}
+        env: {S: "${{ steps.a.outputs.storm }}", MORE: "${{ steps.a.outputs.more }}", FLOOD_JOIN: "${{ steps.a.outputs.list }}"}      # FLOOD_JOIN: basins that the run computed as one
       - uses: actions/upload-artifact@v4
         with: {name: pack-storm, path: "out\ndeep"}
   streets:
     needs: storm
+    env: {FLOOD_JOIN: "${{ needs.storm.outputs.list }}"}
     runs-on: ubuntu-latest
     timeout-minutes: 340
     strategy: {fail-fast: false, matrix: {i: "${{ fromJSON(needs.storm.outputs.parts) }}"}}
@@ -56,6 +57,7 @@ jobs:
   join:      # the storm file once more, now with the closed pieces of the street views, and everything into the repo
     needs: [storm, streets]
     if: always() && needs.storm.result == 'success'
+    env: {FLOOD_JOIN: "${{ needs.storm.outputs.list }}"}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
