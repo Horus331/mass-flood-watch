@@ -312,3 +312,15 @@ The river without them meets all three marks, but say it with its limits: only 3
 
 ### Version C, mark (5), ordinary rain: READ 1 Jan 2027 17:02Z (run 53121882551, the Assabet of 53150042710, second step 53161977307)
 62 roads under 30 cm with 62 allowed: PASSED, with nothing to spare. The page's version has 125, next.yaml 56. Worcester 44, Framingham 12, six elsewhere; the six more than next are two nameless roads and Larch in Worcester, one in Framingham, one in Harvard and Champeaux Road in Sturbridge. (The corner at the north-east, basin 010700061206, runs on its own and is added when the page is packed.)
+
+### Version C, marks (1) to (3), 28 December: READ 1 Jan 2027 18:45Z (runs 53121882551, 53150042710, 53169263252; the second step is in)
+| mark | asked | next.yaml | C | |
+|---|---|---|---|---|
+| (1) rise at 14 gauges, mean error / middle | 0.50 m / 0.75 to 1.33 | 0.33 / 1.23 | 0.26 / 1.12 | PASSED |
+| (2) storm water by hour 44, middle of 13 gauges | 0.75 to 1.33 | 1.34 | 1.29 | passed |
+| (2) highest flow, middle of 13 gauges | 0.75 to 1.33 | 1.40 | 1.41 | NOT PASSED |
+| (3) highest flow at Millbury | 0.75 to 1.33 | 1.17 | 1.17 | PASSED |
+| (5) ordinary rain, roads under 30 cm | 62 at most | 56 | 62 | PASSED |
+So mark (2) fails on the highest flow, and C does NOT hold all its marks, whatever (4) will say. Inside 0.75 to 1.33 are 3 of 13 (next 4); without Maynard the middle is 1.38, without Maynard and Gates 1.35: no one gauge decides it. The mends of C (joined basins, Wachusett, filled start) moved the water of the day and the levels, not the tops: Saxonville 1.30 to 1.35, Maynard 1.58 to 1.69, Medway 1.40 to 1.41.
+Where it sits: the steep and the built-up rivers are right (Millbury 1.17, Quinapoxet 1.18, Stillwater 1.24), the slow ones with wide wet valleys are 1.7 to 2.1 times too high (Otter, Sevenmile, Nashoba, Maynard) and up to 11 hours early (Otter 32 against 43, Nashoba 28 against 39, Medway 30 against 37). Two small rivers in the north are too low (Millers 0.74, Priest 0.51). In other storms the same slow rivers were not too high (07:52Z), so it is this wet winter day and not the river beds alone.
+The mark stays as it was set. What follows from it is decided when (4) is read, and it is written here before it is done.
