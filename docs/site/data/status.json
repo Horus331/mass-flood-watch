@@ -1,12 +1,12 @@
 {
- "made": "2027-01-01T22:13Z",
+ "made": "2027-01-01T22:29Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2027-01-01T22:13Z",
+ "last_condition": "2027-01-01T22:29Z",
  "reasons": [
   "Flood Warning until 2027-01-03T00:00Z (Framingham, Natick, Sudbury, Wayland)",
   "Flood Warning until 2027-01-02T03:52Z (Acton, Berlin, Bolton, Hudson, ...)",
@@ -15,7 +15,7 @@
  ],
  "sources": {
   "nws": {
-   "last": "2027-01-01T22:13Z",
+   "last": "2027-01-01T22:29Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -81,15 +81,15 @@
    "ahead": []
   },
   "radar": {
-   "last": "2027-01-01T22:10Z",
-   "next": "2027-01-01T22:12Z",
+   "last": "2027-01-01T22:26Z",
+   "next": "2027-01-01T22:28Z",
    "product": "MRMS RadarOnly QPE 1 h",
    "max_1h_mm": 0.0
   },
   "hrrr": {
-   "last": "2027-01-01T20:00Z",
-   "next": "2027-01-01T21:50Z",
-   "cycle": "2027-01-01 20Z",
+   "last": "2027-01-01T21:00Z",
+   "next": "2027-01-01T22:50Z",
+   "cycle": "2027-01-01 21Z",
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
@@ -105,8 +105,8 @@
    ]
   },
   "live_feeds": {
-   "last": "2027-01-01T21:13Z",
-   "next": "2027-01-01T22:13Z",
+   "last": "2027-01-01T22:09Z",
+   "next": "2027-01-01T23:09Z",
    "feeds": {
     "rain": "ok",
     "nowcast": "ok",
@@ -118,8 +118,8 @@
    }
   },
   "usgs_gauges": {
-   "last": "2027-01-01T21:14Z",
-   "next": "2027-01-01T22:14Z",
+   "last": "2027-01-01T22:09Z",
+   "next": "2027-01-01T23:09Z",
    "gauges": 37,
    "note": "USGS updates every ~15 min; this site reads them hourly (live feeds)"
   }
