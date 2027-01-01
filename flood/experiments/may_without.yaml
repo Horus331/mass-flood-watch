@@ -1,4 +1,5 @@
-question: How does the Assabet run at Maynard over eight storms not used there before, without the state dams (rules/when.md, 1 January 2027)?
-base: next
+question: And without those dams, all else the same?
+base: next_c
 change:
+  openings: {use: culverts_and_beds, tunnels: true, city_hollows: true, far: 1500, flood_dams: lake}
   runoff: {use: store, slow_h: 6, town: 30, after: to80}
