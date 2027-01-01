@@ -1,0 +1,78 @@
+$ python -u proto/datacol/p_live.py usgs
+/home/runner/work/mass-flood-watch/mass-flood-watch/proto/datacol/p_live.py:37: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  F = r.json().get('features', []); D = [(f['properties'].get('monitoring_location_id'), f['properties'].get('value'), f['properties'].get('unit_of_measure'), f['properties'].get('time'), town_at(T, *f['geometry']['coordinates'][:2]) if f.get('geometry') else None) for f in F]; print('\n##', c, n, len(D), 'in D3', sum(bool(d[4]) for d in D), 'fresh 3 h', sum(d[3] > (dt.datetime.utcnow() - dt.timedelta(hours=3)).isoformat() for d in D if d[3]));
+
+## 00045 rain 12 in D3 5 fresh 3 h 9
+('USGS-422518071162501', '0.00', 'in', '2027-01-01T09:40:00+00:00', None)
+('USGS-01104430', '0.00', 'in', '2027-01-01T10:20:00+00:00', None)
+('USGS-01104480', '0.00', 'in', '2027-01-01T09:40:00+00:00', None)
+('USGS-422336072142100', '0.00', 'in', '2027-01-01T09:30:00+00:00', None)
+('USGS-423701071344800', '0.00', 'in', '2027-01-01T09:30:00+00:00', 'GROTON')
+('USGS-01111230', '0.00', 'in', '2015-10-01T04:15:00+00:00', 'MILLVILLE')
+('USGS-01095375', '0.00', 'in', '2027-01-01T09:30:00+00:00', 'HOLDEN')
+('USGS-421652071120601', '0.00', 'in', '2026-04-03T11:00:00+00:00', None)
+('USGS-422328072035300', '0.00', 'in', '2027-01-01T10:15:00+00:00', None)
+('USGS-422438071472701', '0.00', 'in', '2027-01-01T09:30:00+00:00', 'STERLING')
+('USGS-422025071154501', '0.00', 'in', '2016-09-22T03:50:00+00:00', None)
+('USGS-01095220', '0.00', 'in', '2027-01-01T09:30:00+00:00', 'STERLING')
+
+## 72019 well depth 33 in D3 14 fresh 3 h 20
+('USGS-422812071244401', '20.28', 'ft', '2027-01-01T09:30:00+00:00', 'ACTON')
+('USGS-420234071262401', '0.02', 'ft', '2027-01-01T09:30:00+00:00', 'FRANKLIN')
+('USGS-422650071213801', '7.96', 'ft', '2027-01-01T09:30:00+00:00', None)
+('USGS-420545071174001', '6.93', 'ft', '2018-09-10T15:45:00+00:00', None)
+('USGS-422058072085101', '17.04', 'ft', '2027-01-01T10:00:00+00:00', None)
+('USGS-424055071435301', '13.01', 'ft', '2018-08-06T17:30:00+00:00', 'TOWNSEND')
+('USGS-421851071312601', '1.96', 'ft', '2027-01-01T08:30:00+00:00', 'SOUTHBOROUGH')
+('USGS-422627071154002', '1.25', 'ft', '2027-01-01T09:30:00+00:00', None)
+('USGS-421410072081101', '20.67', 'ft', '2027-01-01T10:15:00+00:00', None)
+('USGS-421852071220501', '16.45', 'ft', '2018-09-04T14:45:00+00:00', 'WAYLAND')
+('USGS-420313071514201', '15.72', 'ft', '2021-01-28T17:30:00+00:00', 'WEBSTER')
+('USGS-422806071160301', None, 'ft', '2025-04-11T15:30:00+00:00', None)
+('USGS-422845071163102', None, 'ft', '2024-11-14T05:30:00+00:00', None)
+('USGS-422845071163101', None, 'ft', '2025-03-17T10:30:00+00:00', None)
+('USGS-422341071464901', '1.95', 'ft', '2027-01-01T10:15:00+00:00', 'WEST BOYLSTON')
+('USGS-420610071421402', '2.99', 'ft', '2024-02-15T18:00:00+00:00', 'NORTHBRIDGE')
+('USGS-422906072124301', '6.97', 'ft', '2027-01-01T10:00:00+00:00', None)
+('USGS-423257071243702', '10.23', 'ft', '2027-01-01T10:15:00+00:00', 'WESTFORD')
+('USGS-422520071483001', '12.77', 'ft', '2027-01-01T09:30:00+00:00', 'STERLING')
+('USGS-421410072081301', '19.16', 'ft', '2018-08-02T16:30:00+00:00', None)
+('USGS-423441072170701', '6.40', 'ft', '2027-01-01T10:00:00+00:00', None)
+('USGS-422248071362401', '16.50', 'ft', '2027-01-01T09:30:00+00:00', 'BERLIN')
+('USGS-421853071220501', '14.83', 'ft', '2027-01-01T07:00:00+00:00', 'WAYLAND')
+('USGS-422806071160302', None, 'ft', '2025-04-11T15:30:00+00:00', None)
+('USGS-424057072010301', '25.13', 'ft', '2027-01-01T10:20:00+00:00', None)
+('USGS-421438071165601', '31.64', 'ft', '2027-01-01T10:15:00+00:00', None)
+('USGS-424204072015201', '3.28', 'ft', '2027-01-01T10:15:00+00:00', None)
+('USGS-422805071480801', '1.42', 'ft', '2027-01-01T09:30:00+00:00', 'STERLING')
+('USGS-424055071435302', '12.83', 'ft', '2027-01-01T10:15:00+00:00', 'TOWNSEND')
+('USGS-423715072042801', '2.50', 'ft', '2027-01-01T10:00:00+00:00', None)
+('USGS-422808071160201', None, 'ft', '2025-04-11T15:30:00+00:00', None)
+('USGS-422845071163103', None, 'ft', '2024-11-14T06:30:00+00:00', None)
+('USGS-420544071173701', '4.48', 'ft', '2027-01-01T10:00:00+00:00', None)
+
+## 72020 well level 0 in D3 0 fresh 3 h 0
+
+
+## 00065 river height 71 in D3 24 fresh 3 h 64
+
+## 00060 flow 99 in D3 40 fresh 3 h 62
+
+## 00054 reservoir storage 0 in D3 0 fresh 3 h 0
+
+
+## 62614 lake level 0 in D3 0 fresh 3 h 0
+
+
+## 62615 lake level 88 1 in D3 0 fresh 3 h 1
+('USGS-420717071221301', '127.90', 'ft', '2027-01-01T10:15:00+00:00', None)
+
+## 72374 soil 0 in D3 0 fresh 3 h 0
+
+
+## 74207 soil moisture 0 in D3 0 fresh 3 h 0
+
+{'Date': 'Fri, 01 Jan 2027 10:31:48 GMT'}
+(200, 'application/json; charset=utf-8', 124396, '{"collections":[{"id":"latest-continuous","links":[{"type":"application/json","rel":"root","title":"The landing page of this server as JSON","href":"https://api.waterdata.usgs.gov/ogcapi/v1?f=json"},{"type":"text/html","rel":"root","title":"The landing page of this server as HTML","href":"https://ap')
+(404, 'application/json', 66, '{"detail":"Reference points for the provided state are not found"}')
+exit 0
