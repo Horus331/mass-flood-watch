@@ -1,0 +1,28 @@
+name: Private store setup (branch only, by PRIVATE_RUN.txt)
+# Copies the files that hold SeeClickFix reports from main to the private dataset and reads them back. Changes nothing on main.
+on:
+  push:
+    branches: [claude/project-thread-vz69px]
+    paths: [proto/datacol/PRIVATE_RUN.txt]
+permissions:
+  contents: write
+concurrency: {group: private-setup, cancel-in-progress: false}
+jobs:
+  setup:
+    if: github.ref == 'refs/heads/claude/project-thread-vz69px'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, path: m}
+      - uses: actions/checkout@v4
+        with: {path: b, sparse-checkout: "proto/private_store.py\nproto/datacol\ndocs/proto/datacol\n", sparse-checkout-cone-mode: false}
+      - run: pip install -q huggingface_hub requests
+      - name: copy, read back, compare
+        env: {HF_TOKEN: "${{ secrets.HF_TOKEN }}"}
+        run: |
+          cp b/proto/private_store.py m/proto/private_store.py; mkdir -p b/docs/proto/datacol/_logs; set +e
+          ( cd m && python -u proto/private_store.py $(head -1 ../b/proto/datacol/PRIVATE_RUN.txt | cut -d' ' -f1) --out ../b/docs/proto/datacol/private_data.json ) > b/docs/proto/datacol/_logs/private_setup.log 2>&1; S=$?
+          echo "exit $S" >> b/docs/proto/datacol/_logs/private_setup.log; tail -30 b/docs/proto/datacol/_logs/private_setup.log
+          cd b; git config user.name 'github-actions'; git config user.email 'actions@github.com'; git add docs/proto/datacol; git commit -qm "private store: log and list"
+          for i in 1 2 3 4 5 6; do git pull --rebase -q && git push -q && break; sleep 4; done; exit $S
