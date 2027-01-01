@@ -1,0 +1,145 @@
+{
+ "created": "2026-12-16T20:49:16.432346+00:00",
+ "modified": "2026-12-16T20:49:16.583620+00:00",
+ "id": 25303848,
+ "conceptrecid": "25303847",
+ "doi": "10.5281/zenodo.25303848",
+ "conceptdoi": "10.5281/zenodo.25303847",
+ "doi_url": "https://doi.org/10.5281/zenodo.25303848",
+ "metadata": {
+  "title": "Data and Code for: Assessing Roadway Network Risk to Compound Flooding in Gulf Coast of Texas: An Integrated Hydrodynamic and Machine Learning Approach",
+  "doi": "10.5281/zenodo.25303848",
+  "publication_date": "2026-12-16",
+  "description": "<p class=\"MsoNormal\">This dataset contains the data and code for the project \"Identification of Unprecedented Coastal Flooding Hotspots for Highway Network Durability and Community Resilience\" (Texas State University), funded by the CREATE University Transportation Center. It supports the study \"Assessing Roadway Network Risk to Compound Flooding in Gulf Coast of Texas: An Integrated Hydrodynamic and Machine Learning Approach\" (Journal of Flood Risk Management, in revision).</p>\n<p class=\"MsoNormal\"><strong>Study area: Galveston County, Texas.</strong></p>\n<p class=\"MsoNormal\"><strong>What we did:</strong></p>\n<p class=\"MsoNormal\">1. Built flood depth maps for Galveston County with HEC-HMS and HEC-RAS 2D, using NOAA Atlas 14 design rainfall and storm surge from NOAA tide gauges.</p>\n<p class=\"MsoNormal\">2. Extracted the flood depth on each road link and reduced its speed and capacity based on that depth.</p>\n<p class=\"MsoNormal\">3. Ran an AM peak traffic assignment in PTV Visum (186 zones) for each flood scenario.</p>\n<p class=\"MsoNormal\">4. Compared travel time, distance, and congestion with the no-flood case to find the roads and zones most affected.</p>\n<p class=\"MsoNormal\">Scenarios (7): no flood; compound rainfall and storm surge at 5-, 10-, 50-, and 100-year return periods; 10-year rainfall only; and 10-year storm surge only.</p>\n<p class=\"MsoNormal\"><strong>Contents (one .zip file per folder):</strong></p>\n<p class=\"MsoNormal\">- 01_Study_Area: county boundary, projection file, and study area maps</p>\n<p class=\"MsoNormal\">- 02_Flood_Model_Inputs: land cover, soil, and Curve Number grids; NOAA Atlas 14 design rainfall; Hurricane Ike rainfall; storm surge boundary conditions (HEC-DSS) and Pier 21 water level analysis, with R and Python code</p>\n<p class=\"MsoNormal\">- 03_Flood_Depth_on_Roads: six flood depth maps (GeoTIFF, 3 m), road shapefile, and code for link-level flood depth and reduced speed and capacity</p>\n<p class=\"MsoNormal\">- 04_Travel_Demand: EPA Smart Location Database data, trip generation and distribution, and the AM peak origin-destination matrix</p>\n<p class=\"MsoNormal\">- 05_VISUM_Traffic_Results: Visum version files for the 7 scenarios, link results, and zone-to-zone distance, travel time, and volume-to-capacity results</p>\n<p class=\"MsoNormal\">- 06_Validation_Hurricane_Ike: simulated Hurricane Ike flooding compared with observed high-water marks</p>\n<p class=\"MsoNormal\">Coordinate system: WGS 84 / UTM zone 15N (EPSG:32615). Software: Python 3 (Jupyter), R, HEC-HMS, HEC-RAS 6.6, PTV Visum (licence needed to open .ver files), and ArcGIS Pro or QGIS. See README.txt for details.</p>",
+  "access_right": "open",
+  "creators": [
+   {
+    "name": "Momin, Md Shah Mominul Islam",
+    "affiliation": "Texas State University",
+    "orcid": "0009-0001-6872-4756"
+   },
+   {
+    "name": "Cho, Eunsang",
+    "affiliation": "Texas State University",
+    "orcid": "0000-0003-1841-6939"
+   },
+   {
+    "name": "Cho, Eunsaem",
+    "affiliation": "NASA GSFC & University of Maryland College Park",
+    "orcid": "0000-0002-3121-7494"
+   },
+   {
+    "name": "Das, Subasish",
+    "affiliation": "Texas State University",
+    "orcid": "0000-0002-1671-2753"
+   }
+  ],
+  "keywords": [
+   "compound flooding",
+   "Roadway risk",
+   "HEC-RAS",
+   "Coastal resilience",
+   "Transportation infrastructure",
+   "Hurricane Ike",
+   "Galveston County",
+   "Community resilience"
+  ],
+  "version": "v1.0",
+  "language": "eng",
+  "resource_type": {
+   "title": "Dataset",
+   "type": "dataset"
+  },
+  "license": {
+   "id": "cc-by-4.0"
+  },
+  "grants": [
+   {
+    "code": "69A3552348330",
+    "internal_id": "02xfw2e90::69A3552348330",
+    "funder": {
+     "name": "United States Department of Transportation"
+    },
+    "title": "Coastal REsearch and Transportation Education (CREATE) University Transportation Center"
+   }
+  ],
+  "relations": {
+   "version": [
+    {
+     "index": 0,
+     "is_last": true,
+     "parent": {
+      "pid_type": "recid",
+      "pid_value": "25303847"
+     }
+    }
+   ]
+  }
+ },
+ "title": "Data and Code for: Assessing Roadway Network Risk to Compound Flooding in Gulf Coast of Texas: An Integrated Hydrodynamic and Machine Learning Approach",
+ "links": {
+  "self": "https://zenodo.org/api/records/25303848",
+  "self_html": "https://zenodo.org/records/25303848",
+  "preview_html": "https://zenodo.org/records/25303848?preview=1",
+  "doi": "https://doi.org/10.5281/zenodo.25303848",
+  "self_doi": "https://doi.org/10.5281/zenodo.25303848",
+  "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.25303848",
+  "reserve_doi": "https://zenodo.org/api/records/25303848/draft/pids/doi",
+  "parent": "https://zenodo.org/api/records/25303847",
+  "parent_html": "https://zenodo.org/records/25303847",
+  "parent_doi": "https://doi.org/10.5281/zenodo.25303847",
+  "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.25303847",
+  "self_iiif_manifest": "https://zenodo.org/api/iiif/record:25303848/manifest",
+  "self_iiif_sequence": "https://zenodo.org/api/iiif/record:25303848/sequence/default",
+  "files": "https://zenodo.org/api/records/25303848/files",
+  "media_files": "https://zenodo.org/api/records/25303848/media-files",
+  "latest": "https://zenodo.org/api/records/25303848/versions/latest",
+  "latest_html": "https://zenodo.org/records/25303848/latest",
+  "versions": "https://zenodo.org/api/records/25303848/versions",
+  "draft": "https://zenodo.org/api/records/25303848/draft",
+  "access_links": "https://zenodo.org/api/records/25303848/access/links",
+  "access_grants": "https://zenodo.org/api/records/25303848/access/grants",
+  "access_users": "https://zenodo.org/api/records/25303848/access/users",
+  "access_request": "https://zenodo.org/api/records/25303848/access/request",
+  "access": "https://zenodo.org/api/records/25303848/access",
+  "communities": "https://zenodo.org/api/records/25303848/communities",
+  "communities-suggestions": "https://zenodo.org/api/records/25303848/communities-suggestions",
+  "request_deletion": "https://zenodo.org/api/records/25303848/request-deletion",
+  "file_modification": "https://zenodo.org/api/records/25303848/file-modification",
+  "quota_increase": "https://zenodo.org/api/records/25303848/quota-increase",
+  "requests": "https://zenodo.org/api/records/25303848/requests"
+ },
+ "updated": "2026-12-16T20:49:16.583620+00:00",
+ "recid": "25303848",
+ "revision": 4,
+ "files": [
+  {
+   "id": "8158d351-c2ea-4b8a-89f4-1426e4a2d623",
+   "key": "CREATE_TXST_Zenodo_Upload_ZIP.zip",
+   "size": 1954328706,
+   "checksum": "md5:c0becda8aeb6873a940dcf2ca39fc718",
+   "links": {
+    "self": "https://zenodo.org/api/records/25303848/files/CREATE_TXST_Zenodo_Upload_ZIP.zip/content"
+   }
+  }
+ ],
+ "swh": {},
+ "owners": [
+  {
+   "id": "584732"
+  }
+ ],
+ "status": "published",
+ "stats": {
+  "downloads": 14,
+  "unique_downloads": 9,
+  "views": 21,
+  "unique_views": 20,
+  "version_downloads": 14,
+  "version_unique_downloads": 9,
+  "version_unique_views": 20,
+  "version_views": 21
+ },
+ "state": "done",
+ "submitted": true
+}
