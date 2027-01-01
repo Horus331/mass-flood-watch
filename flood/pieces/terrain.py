@@ -173,26 +173,26 @@ def hidden_culverts(Z, road, res=2, reach=150, near=60, big_ha=.5, deep=.3, pass
 
 
 @nb.njit(cache=True)
-def _lower(Z, lab, r, c, w):
-    """Nearest square at least 0.3 m lower that is not in a hollow."""
+def _lower(Z, lab, r, c, w, h):
+    """Nearest square at least 0.3 m lower than h that is not in a hollow."""
     ny, nx = Z.shape; best = w * w + 1; o = (-1, -1)
     for ring in range(1, w + 1):
         if ring * ring >= best: break
         for a in range(-ring, ring + 1):
             for b in range(-ring, ring + 1, 1 if abs(a) == ring else 2 * ring):
                 y, x = r + a, c + b; d = a * a + b * b
-                if d < best and 0 <= y < ny and 0 <= x < nx and lab[y, x] == 0 and Z[y, x] < Z[r, c] - .3: best = d; o = (y, x)
+                if d < best and 0 <= y < ny and 0 <= x < nx and lab[y, x] == 0 and Z[y, x] < h - .3: best = d; o = (y, x)
     return o
 
 
-def street_drains(Z, road, k, res=2, reach=400, deep=.1, far=0):
-    """Every hollow whose bottom is on a road has a storm drain. It comes out at the nearest lower ground that is not itself a hollow. -> [from y, from x, to y, to x] in squares of k x k, bottom squares"""
-    lab, bottom, dp, vol = _dips(Z, .02); nx = Z.shape[1]; w = int(reach / res); out = []; at = []
+def street_drains(Z, road, k, res=2, reach=400, deep=.1, far=0, under=None):
+    """Every hollow whose bottom is on a road has a storm drain. It comes out at the nearest lower ground that is not itself a hollow. under: the same ground with the tunnels cut in, which lie below the street: a drain may end in one. -> [from y, from x, to y, to x] in squares of k x k, bottom squares"""
+    lab, bottom, dp, vol = _dips(Z, .02); nx = Z.shape[1]; w = int(reach / res); out = []; at = []; U = Z if under is None else under; L = lab if under is None else np.where(under < Z, 0, lab).astype(lab.dtype)
     for q in np.nonzero(dp > deep)[0]:
         r, c = divmod(bottom[q], nx)
         if not road[r, c]: continue
-        y, x = _lower(Z, lab, r, c, w)
-        if y < 0 and far: y, x = _lower(Z, lab, r, c, int(far / res))
+        y, x = _lower(U, L, r, c, w, Z[r, c])
+        if y < 0 and far: y, x = _lower(U, L, r, c, int(far / res), Z[r, c])
         if y < 0: continue
         f = (r // k, c // k, y // k, x // k)
         if f[:2] != f[2:]: out.append(f); at.append((r, c))
@@ -330,6 +330,20 @@ def brook_beds(Z, k=10, res=2, brook_m2=.25e6, dig=False, comes_in=(), deeper=1.
     to, A, order = _downhill(low.astype('f4'), land, False); w, d = channel(A / 1e6) if dig else (np.zeros(A.size), np.zeros(A.size)); d = np.maximum(d * np.broadcast_to(deeper, (ny, nx)).ravel(), np.broadcast_to(least, (ny, nx)).ravel() * (d > 0)); still = np.zeros(A.size, bool) if pond is None else pond.ravel(); d[still] = 0
     if tunnel is not None: u = tunnel.ravel() > 0; w = np.where(u, tunnel.ravel(), w); d = np.where(u, 1e-3, d)      # no bed of its own inside a tunnel
     n = _bed(Z, low.astype('f4').ravel(), at.ravel(), to, A, order, brook_m2, w, d, still); return Z, n, (A >= brook_m2).reshape(ny, nx) & np.isfinite(low)
+
+
+def lidded(Z, k, tunnel, brook_m2=.25e6, comes_in=(), res=2, gap=300):
+    """Where the water of a covered tunnel goes in and comes out, from the ground with its bed cut in. gap: where its way leaves the mapped tunnel and is back in it within so many metres, it was covered all along: the squares of the way run beside the line of the map. -> [square] True where it is covered, lowest ground of every square, [square] the square where its water comes out (itself outside a tunnel), [(from, to)] the brooks that run into a tunnel and where they come out"""
+    ny, nx = tunnel.shape; low = np.where(np.isfinite(Z[:ny * k, :nx * k]), Z[:ny * k, :nx * k], np.inf).reshape(ny, k, nx, k); land = np.isfinite(low).sum((1, 3)) * float(res * res); low = low.min((1, 3)); low = np.where(np.isfinite(low), low, np.nan).astype('f4')
+    for y, x, m2 in comes_in: land[y, x] += m2
+    to, A, order = _downhill(low, land, False); u = tunnel.ravel() > 0; end = np.arange(u.size)
+    for i in np.flatnonzero(u & (to >= 0)):
+        way = []; j = to[i]
+        while j >= 0 and not u[j] and len(way) * k * res < gap: way.append(j); j = to[j]
+        if way and j >= 0 and u[j]: u[way] = True
+    for i in order[u[order]]:
+        if to[i] >= 0: end[i] = end[to[i]]      # order runs from the way out upwards
+    return u.reshape(ny, nx), low, end, [(i, end[i_]) for i in np.flatnonzero(~u & (to >= 0) & (A >= brook_m2)) for i_ in [to[i]] if u[i_] and end[i_] != i]
 
 
 @nb.njit(cache=True)

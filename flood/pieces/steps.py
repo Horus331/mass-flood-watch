@@ -68,23 +68,28 @@ def _city_ground(Z, built, k):
     on = np.zeros(Z.shape, bool); ny, nx = built.shape; on[:ny * k, :nx * k] = np.repeat(np.repeat(built, k, 0), k, 1); return on & ~T.ponds(Z)
 
 
-@piece('openings.culverts_and_beds', needs=['street_m', 'ground_m', 'box', 'place'], gives=['ground_m', 'sags', 'brooks', 'built', 'standing_m', 'flood_dams'])
+@piece('openings.culverts_and_beds', needs=['street_m', 'ground_m', 'box', 'place'], gives=['ground_m', 'sags', 'brooks', 'built', 'standing_m', 'flood_dams', 'lid'])
 def culverts_and_beds(tray, side=20, brook_ha=25, dig=True, city=30., city_deeper=1., city_depth_m=0., pond_m=0., flood_dams=False, tunnels=False, city_hollows=False, far=0):
     """Mapped crossings and hidden culverts are cut open. Brooks and rivers get a bed that runs down all the way, as wide and deep as a Massachusetts river of that size (terrain.channel).
     Where more than `city` per cent within 250 m is paved, a brook counts as built; it can be made `city_deeper` times as deep and at least `city_depth_m` deep (experiments/built.yaml), and smoother (fine_inside). Street sags get a drain.
     pond_m: ponds and lakes are this deep, start full, and keep their level behind their dam (0: they count as flat ground, and brooks are dug through them).
     flood_dams: the dams of the Army Corps hold water back and let out only so much (data/flood_dams.json, rules/second.md): true, the most they ever do; storm, what they do in the first 60 hours of a storm; state, only the small ones of the Commonwealth above Maynard, with a fixed outlet (rules/when.md).
-    tunnels: brooks that a town's own map shows in a tunnel run there, below the streets (data/tunnels.npz, rules/sealed.md). city_hollows: where more than `city` per cent is paved, every closed hollow has a drain, not only one whose lowest spot is on a road; a pond keeps its water. far: metres that a drain may run where nothing lower lies within 400 m (0: such a hollow has none)."""
+    tunnels: brooks that a town's own map shows in a tunnel run there, below the streets (data/tunnels.npz, rules/sealed.md): true, as a cut that is open to the street; lid, covered: only drains and the brooks at its upper ends let water in, and it comes out where the tunnel ends; the tunnel itself is never too small (rules/when.md, 1 January 2027). city_hollows: where more than `city` per cent is paved, every closed hollow has a drain, not only one whose lowest spot is on a road; a pond keeps its water. far: metres that a drain may run where nothing lower lies within 400 m (0: such a hollow has none)."""
     x0, y0, w, h = tray['box']; k = side // 2; Z, _ = T.openings(tray['street_m'].copy(), x0, y0); road = T.roads(x0, y0, w // 2, h // 2); ground, dams = _flood_dams(tray['ground_m'].copy(), tray['street_m'], x0, y0, flood_dams == 'state') if flood_dams else (tray['ground_m'], []); Z, _ = T.hidden_culverts(np.where(np.isfinite(ground), np.minimum(Z, ground) if dams else Z, np.nan), road)
-    pipe = None
+    pipe, over, lid = None, Z, None
     if tunnels: Z, pipe = T.tunnels(np.where(np.isfinite(Z), Z, np.nan), x0, y0, k)
     ny, nx = Z.shape[0] // k, Z.shape[1] // k; low = np.where(np.isfinite(Z[:ny * k, :nx * k]), Z[:ny * k, :nx * k], np.inf).reshape(ny, k, nx, k).min((1, 3)); come = [(y, x, places.km2(a) * 1e6) for a, y, x in _entries(tray['place'], low, side, x0, y0)[0]]
     r, c = np.indices((ny, nx)); built = _land((x0 + (c + .5) * side).ravel(), (y0 + (r + .5) * side).ravel())[1].reshape(ny, nx) > city
     inner = binary_erosion(np.isfinite(low), np.ones((3, 3)), 2); wet = (T.ponds(Z) if pond_m else np.zeros(Z.shape, bool))[:ny * k, :nx * k].reshape(ny, k, nx, k) & inner[:, None, :, None]      # not at the rim, where water leaves the model
-    Z, _, brooks = T.brook_beds(Z, k, brook_m2=brook_ha * 1e4, dig=dig, comes_in=come, deeper=np.where(built, city_deeper, 1.), least=np.where(built, city_depth_m, 0.), pond=wet.mean((1, 3)) > .5 if pond_m else None, tunnel=pipe); dams = _walls(Z, dams, x0, y0, k, 'storm_m3s' if flood_dams == 'storm' else 'most_m3s'); sags = T.street_drains(Z, road | _city_ground(Z, built, k) if city_hollows else road, k, far=far)[0]
+    Z, _, brooks = T.brook_beds(Z, k, brook_m2=brook_ha * 1e4, dig=dig, comes_in=come, deeper=np.where(built, city_deeper, 1.), least=np.where(built, city_depth_m, 0.), pond=wet.mean((1, 3)) > .5 if pond_m else None, tunnel=pipe); dams = _walls(Z, dams, x0, y0, k, 'storm_m3s' if flood_dams == 'storm' else 'most_m3s'); cut = None
+    if tunnels == 'lid':
+        cut = Z.copy(); below, low_, end, goes = T.lidded(cut, k, pipe, brook_ha * 1e4, come); covered = np.repeat(np.repeat(below, k, 0), k, 1); q = Z[:ny * k, :nx * k]; q[:] = np.where(covered, over[:ny * k, :nx * k], q); brooks = brooks & ~below; lid = (low_, end)      # the street above is whole again
+        if goes: dams = np.concatenate([dams, [[*divmod(int(a), nx), *divmod(int(b), nx), 500.] for a, b in goes]])
+    sags = T.street_drains(Z, road | _city_ground(Z, built, k) if city_hollows else road, k, far=far, under=cut)[0]
+    if lid: sags[:, 2], sags[:, 3] = np.divmod(lid[1][sags[:, 2] * nx + sags[:, 3]], nx); sags = sags[(sags[:, :2] != sags[:, 2:]).any(1)]
     if pond_m: w = wet.reshape(ny * k, nx * k); q = Z[:ny * k, :nx * k]; shore = maximum_filter(np.where(w, q, -999.), 7); shore = np.maximum(shore, np.repeat(np.repeat(np.where(wet, q.reshape(ny, k, nx, k), -999.).max((1, 3)), k, 0), k, 1)); q[:] = np.where(np.isfinite(q), np.maximum(q, shore), q)      # nothing within 6 m of a pond, or in the same square, lies below its water: a dam inside a square would not hold
     Z[:ny * k, :nx * k] -= (wet * pond_m).reshape(ny * k, nx * k); still = (wet * pond_m).mean((1, 3)).astype('f4')
-    return dict(ground_m=Z, sags=sags[still[sags[:, 0], sags[:, 1]] == 0], brooks=brooks, built=built, standing_m=still, flood_dams=dams)      # no street drain empties a pond
+    return dict(ground_m=Z, sags=sags[still[sags[:, 0], sags[:, 1]] == 0], brooks=brooks, built=built, standing_m=still, flood_dams=dams, lid=lid)      # no street drain empties a pond
 
 
 @piece('grid.fine_inside', needs=['ground_m', 'street_m', 'brooks', 'built', 'box'], gives=['grid'])
@@ -131,12 +136,17 @@ def store(tray, folder='storms', slow_h=0, town=0, under_mmh=None, after=False):
     return dict(rain_mm=float(z['rain'].sum(0)[i, j].mean() / 100), paved_mm=all_('paved')[:, i, j] / 100., soil_mm=soil)
 
 
-@piece('pipes.to_brook', needs=['grid', 'paved_mm', 'soil_mm', 'joined_share', 'pipe_mmh', 'standing_m', 'sags'], gives=['water_in_mm', 'street_pipes'])
+def _out(tray, low, on, brook_ha):
+    """[land square] where the pipes of each square come out: where its brook starts, and where that lies in a covered tunnel, at the end of the tunnel."""
+    lid = tray.get('lid'); out = T.outfalls(lid[0] if lid else low, on, tray['grid']['dx'], brook_m2=brook_ha * 1e4); return np.where(out >= 0, lid[1][out], out) if lid else out
+
+
+@piece('pipes.to_brook', needs=['grid', 'paved_mm', 'soil_mm', 'joined_share', 'pipe_mmh', 'standing_m', 'sags', 'lid'], gives=['water_in_mm', 'street_pipes'])
 def to_brook(tray, brook_ha=25, soil_under=0., take_standing=False, sag_trunk=False):
     """Joined paving drains to where a brook starts, as fast as the pipes allow. Inside an hour rain is uneven (exponential), so p x exp(-C / p) is above the rate C and stays on the street.
     take_standing: when the pipes have room left, they take in water that stands on the paving (left out: rules/squares.md). soil_under: share of the soil's water that walks through the ground and comes out where the brook starts, not on top of the square it left.
     sag_trunk: the pipe under a street hollow is as large as the paved land that drains to it asks for; what the inlets higher up leave free takes the water that stands in the hollow (rules/sealed.md, "A drain that fits the hollow")."""
-    low, on, flat, _, _ = _squares(tray['grid']); out = T.outfalls(low, on, tray['grid']['dx'], brook_m2=brook_ha * 1e4)[flat]; p, a = tray['paved_mm'], tray['joined_share']; over = np.where(p > 0, p * np.exp(-tray['pipe_mmh'] / np.maximum(p, 1e-6)), 0); w = np.zeros((len(p), on.size)); soil = tray['soil_mm'] * (1 - a); w[:, flat] = over * a + soil * (1 - soil_under)
+    low, on, flat, _, _ = _squares(tray['grid']); out = _out(tray, low, on, brook_ha)[flat]; p, a = tray['paved_mm'], tray['joined_share']; over = np.where(p > 0, p * np.exp(-tray['pipe_mmh'] / np.maximum(p, 1e-6)), 0); w = np.zeros((len(p), on.size)); soil = tray['soil_mm'] * (1 - a); w[:, flat] = over * a + soil * (1 - soil_under)
     for h in range(len(p)): np.add.at(w[h], out, (p[h] - over[h]) * a + soil[h] * soil_under)
     i = np.nonzero((a > .02) & (out != flat) & (tray['standing_m'].ravel()[flat] == 0) & take_standing)[0]; room = np.maximum(tray['pipe_mmh'][i] - (p - over)[:, i], 0) * a[i] * tray['grid']['dx'] ** 2 / 3.6e6
     ways = np.stack([*np.divmod(flat[i], on.shape[1]), *np.divmod(out[i], on.shape[1])], 1)
@@ -155,10 +165,10 @@ def _sag_trunks(tray, low, on, flat, out, p):
 def dry(tray): return dict(river_start=(np.zeros(tray['grid']['s'].shape[:2]), 0))
 
 
-@piece('start.flowing', needs=['storm', 'grid'], gives=['river_start'])
+@piece('start.flowing', needs=['storm', 'grid', 'lid'], gives=['river_start'])
 def flowing(tray, warm_h=24, brook_ha=25):
     """Rivers are not empty when a storm comes. Every square sends the flow measured just before the storm (prep/base_flow.py) to where its brook starts, all through the storm, and for warm_h hours before it so that the beds fill."""
-    low, on, flat, _, _ = _squares(tray['grid']); D = tray['grid']['dx']; b = json.loads((ROOT / 'flood/data/base_flow.json').read_text())[tray['storm']]; m = np.zeros(on.size); np.add.at(m, T.outfalls(low, on, D, brook_m2=brook_ha * 1e4)[flat], b * D * D / 1e6); return dict(river_start=(m.reshape(on.shape), warm_h))
+    low, on, flat, _, _ = _squares(tray['grid']); D = tray['grid']['dx']; b = json.loads((ROOT / 'flood/data/base_flow.json').read_text())[tray['storm']]; m = np.zeros(on.size); np.add.at(m, _out(tray, low, on, brook_ha)[flat], b * D * D / 1e6); return dict(river_start=(m.reshape(on.shape), warm_h))
 
 
 @piece('inflow.none', needs=['grid'], gives=['inflow', 'closed_edge'])

@@ -9,6 +9,7 @@ built:          {units: true where more than 30 per cent within 250 m is paved, 
 standing_m:     {units: 'water that stands in ponds and lakes before the storm, m over the square', on: [y, x], range: [0, 20]}
 sags:           {units: 'from and to square of every street sag drain'}
 flood_dams:     {units: 'one row per flood-control dam: square above it (row, column), square below it, the most it lets out in m3/s'}
+lid:            {units: 'covered tunnels: lowest ground of every square with the tunnels cut in, and the square where its water comes out; None where there is none'}
 grid:           {units: 'squares for the water step, with the 2 m heights kept inside (water.prepare)'}
 joined_share:   {units: share of the square that is paving joined to pipes, on: [square], range: [0, 1]}
 paved_near:     {units: paved per cent within 250 m, on: [square], range: [0, 100]}
