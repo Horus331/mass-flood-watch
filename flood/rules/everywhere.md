@@ -121,10 +121,10 @@ The storms of the page last 31, 55 and 54 hours: run fine in full they take some
 GOOD ENOUGH when against the run of all hours 98 % of the squares over 15 cm and of the road points over 30 cm are found with 2 % false or less. Tried on 2.4 x 1.5 km of Worcester in August 2021, where a brook goes on rising after the rain is weak elsewhere; then on one rectangle with a large river before the whole District.
 READ, 18:12Z, Worcester: 9 of 31 hours run fine, the rest by the town run. Squares over 15 cm found 99.6 %, false 1.6 %; road points over 30 cm found 99.6 %, false 0.0 %; the same 25 closed roads; the hour in which a square reaches 15 cm the same at 99.4 %, the hour it leaves within one hour at 84 %. PASSED here, in an eighth of the time (63 s against 507, with twice the cores). The rectangle with a large river is still to be tried, in the first parts of the District run.
 
-## Heavy hours only, the hardest case (written 1 Jan 2027 19:15Z, before the run)
+## Heavy hours only, the hardest case (written 1 Jan 2027 19:01Z, before the run)
 Worcester was an easy piece. The hourly check set the last fine hour beside the flow of version C at the end of every basin: on 28 December the river tops later in 37 of 57 basins, in 13 of them the flow then stands under 75 % of its top; the lower Blackstone in August 2021 stands at 18 %. There the fine map is mostly the town run's rise put on top. So two rivers are tried, all hours against heavy hours, by the marks as they stand (98 % found, 2 % false, squares over 15 cm and road points over 30 cm): the Blackstone with 010900030103 and 05 in August 2021 and the Assabet's lower part 010700050104 on 28 December, each in the rectangle where most of the town run's water tops after the fine hours. Both must pass. If one fails, the fine run goes on until the town run's water has topped in the rectangle, and where that costs too much those squares are shown as 20 m water and named so.
 
-## The ladders on a storm nobody had read, first of three: Leominster, August 2021, READ 1 Jan 2027 19:25Z (run 53176265928; from ordinary rain and the 10-year storm)
+## The ladders on a storm nobody had read, first of three: Leominster, August 2021, READ 1 Jan 2027 19:04Z (run 53176265928; from ordinary rain and the 10-year storm)
 Little water: 180 road points over 15 cm, 12 over 30 cm, 2 closed roads; the town run finds 11 % and 0 %.
 | | found / false, 15 cm | found / false, 30 cm | of what the town run misses | false closed |
 |---|---|---|---|---|
