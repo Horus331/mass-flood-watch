@@ -1,6 +1,7 @@
 """The water once more on fine squares with the buildings as walls, over a whole rectangle and not only where the town run closes a street (rules/everywhere.md).
 python -m flood.site.everywhere <basin> <storm> <folder of hours files> <out.npz> <squares, m: 2 or 3> <west south width height, m> [first and last hour of the hours file] [the experiment that made the hours files, stored] [nothing travels faster, m/s, 3]
 The town run gives the rain that stays on top and the water that crosses the edge of the rectangle in every hour; inside nothing of it is used but the level at the start.
+python -m flood.site.everywhere beside <basin> <squares> <west south width height> <out.npz>      the ground beside the road points, once for an area
 -> out.npz: top [y, x] deepest water of every square, cm; last, hourly frames (cm) every hour; top20 the same from the town run; ground, cm; road, xy, cm (deepest at every road point), cm20 (the town run at the same points and hours); about"""
 import json, sys, time
 import numpy as np
@@ -75,6 +76,15 @@ def main(name, s, hours, out, res, x0, y0, wide, high, first=0, last=0, conf='st
     np.savez_compressed(out, top=u2(o['top']), last=o['last'], top20=u2(top20), ground=np.where(np.isfinite(o['G']), np.round(np.nan_to_num(o['G']) * 100), -1).astype('i4'), dry=~o['ok'], road=R.astype('i4'), xy=P, cm=cm, cm20=cm20, about=json.dumps(dict(basin=name, storm=s, res=res, x0=float(o['X0']), y0=float(o['Y0']), hours=[h0, h1], seconds=round(o['seconds']), steps=o['steps'], squares=int(o['ok'].sum()), experiment=conf, fast=float(fast)))); print('roads with 30 cm:', len(set(R[cm >= 30].tolist())), 'fine,', len(set(R[cm20 >= 30].tolist())), 'town run')
 
 
+def beside(name, res, x0, y0, wide, high, out, conf='stored'):
+    """The ground beside every road point of a rectangle, for reading any map of water by the rule of on_roads: rise [point, 9 squares around it] = ground less road, cm; 32767 where the square counts for nothing (its middle over 4.5 m away, no ground, a roof)."""
+    res, x0, y0, wide, high = (int(v) for v in (res, x0, y0, wide, high)); tray = before_water(name, 'ordinary25', conf); g = tray['grid']; bx, by = tray['box'][:2]; r, c = int(y0 - by) // 2, int(x0 - bx) // 2; assert r >= 0 <= c; A = tray['ground_m'][r:r + high // 2, c:c + wide // 2].astype('f4'); G = squares(A, res); h, w = G.shape
+    K = _kept(tray); R, P = (v[K] for v in tray['road_points']); at = {k: n for n, k in enumerate(st.near(*(v[heights.of(name)] for v in heights.load()[:2])))}; e = heights.load()[3][heights.of(name)][[at[k] for k in st.near(R, P)]]; fx, fy = (P[:, 0] - x0) / res, (P[:, 1] - y0) / res; m = (fx > 3) & (fy > 3) & (fx < w - 3) & (fy < h - 3) & (e < 9000); R, P, e, fx, fy = (v[m] for v in (R, P, e, fx, fy)); iy, ix = fy.astype(int), fx.astype(int); rise = []
+    for dy in (-1, 0, 1):
+        for dx in (-1, 0, 1): v = G[iy + dy, ix + dx] - e; rise.append(np.where((np.hypot(iy + dy + .5 - fy, ix + dx + .5 - fx) * res <= 4.5) & np.isfinite(v), np.clip(np.round(np.nan_to_num(v) * 100), -32000, 32000), 32767).astype('i2'))
+    np.savez_compressed(out, road=R.astype('i4'), xy=P, rise=np.stack(rise, 1), about=json.dumps(dict(basin=name, res=res, x0=x0, y0=y0))); print(len(R), 'road points')
+
+
 def small(path, out):
     """What the score and the pictures need, without the hours: depths in steps of pack.code."""
     from flood.site import pack
@@ -82,4 +92,4 @@ def small(path, out):
     np.savez_compressed(out, since=since, until=until, **{k: z[k] for k in ('road', 'xy', 'cm', 'cm20', 'about', 'dry')}, outside=z['ground'] < 0, top=pack.code(z['top'].astype(float), 3), top20=pack.code(z['top20'].astype(float), 3))
 
 
-if __name__ == '__main__': small(*sys.argv[2:]) if sys.argv[1] == 'small' else main(*sys.argv[1:])
+if __name__ == '__main__': small(*sys.argv[2:]) if sys.argv[1] == 'small' else beside(*sys.argv[2:]) if sys.argv[1] == 'beside' else main(*sys.argv[1:])

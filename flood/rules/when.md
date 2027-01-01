@@ -309,3 +309,6 @@ What the 2 m ground can't show: a curb of 15 cm, a lane that floods 5 to 10 cm d
 | nearer the measured top | beside | 6 of 8 | 2 of 8 |
 The dams FAIL: they bring the top 8 hours too early after Medway's and are farther from the measured top in 6 of 8 storms. By the rule version C goes on without them: next_c.yaml now has the lake dam only, and the one river system that holds them (010700050204 with all above) runs again for the four storms; nothing else of C has such a dam.
 The river without them meets all three marks, but say it with its limits: only 3 of 8 tops lie inside, two summer storms come out 1.6 and 1.9 times too high and three winter or dry ones 0.6 to 0.7, and the top comes 11 to 17 hours too early in every storm but two. The middle is right, single storms are not.
+
+### Version C, mark (5), ordinary rain: READ 1 Jan 2027 17:02Z (run 53121882551, the Assabet of 53150042710, second step 53161977307)
+62 roads under 30 cm with 62 allowed: PASSED, with nothing to spare. The page's version has 125, next.yaml 56. Worcester 44, Framingham 12, six elsewhere; the six more than next are two nameless roads and Larch in Worcester, one in Framingham, one in Harvard and Champeaux Road in Sturbridge. (The corner at the north-east, basin 010700061206, runs on its own and is added when the page is packed.)
