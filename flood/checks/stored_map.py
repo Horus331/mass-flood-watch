@@ -20,6 +20,7 @@ def main(basin, stored, live, res='3m', folder='results/everywhere'):
         for c in (15, 30):
             t = f(T) >= c
             for w, M in (('stored map moved', P), ('town run', W)): p = f(M) >= c; out[f'{name}, {c} cm, {w}'] = v = dict(found=float((t & p).sum() / max(t.sum(), 1)), false=float((p & ~t).sum() / max(p.sum(), 1))); print(f'{name:11s} {c} cm  {w:17s} found {v["found"]:.2f}  false {v["false"]:.2f}')
+        t, w, p = f(T) >= 15, f(W) >= 15, f(P) >= 15; only = t & ~w; out[f'{name}, what the town run misses'] = float((only & p).sum() / max(only.sum(), 1)); print(f'{name:11s} of what the town run misses at 15 cm the stored map finds {out[f"{name}, what the town run misses"]:.2f} ({only.sum()})')
     return out
 
 

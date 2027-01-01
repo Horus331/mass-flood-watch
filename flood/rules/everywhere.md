@@ -60,3 +60,10 @@ Also tried for the replay of a past storm: the hours between, from the deepest f
 | ordinary rain: closed | 85 | 94 |
 Ordinary rain in Leominster closes 0 and 1 roads, so the low streets of downtown Worcester are a fault of that place in the town run (its tunnels are open brooks in this version; version C covers them), and finer squares don't mend it: the last mark (no more closed roads in ordinary rain) is missed there, 94 against 85.
 Cost again: the big storm took 64 minutes for 36 km2 and 31 hours, 3.4 s for a km2 and an hour, not 2.1 as in light rain. A 24-hour storm for the District: 60 to 100 machine hours, 5 to 7 hours on 14 machines.
+
+## The limit on speed (found by the hourly check, tried 1 Jan 2027 15:27Z)
+The fine squares ran with nothing faster than 3 m/s, as the street views do; the town run has 5. On a made-up steep brook the hourly check found 2.14 m of water with 3 m/s where 1.46 m belong. In 2.4 x 2.4 km of downtown Worcester (August 2021, hours 3 to 8) the wet ground stays the same (8.88 and 8.90 % over 30 cm) and deep water falls by 14 cm or more on a tenth of its squares, but 92 roads close, not 102 (town run 85): more than half of what the fine run closed beyond the town run there came from the limit.
+Decided before any score with 5: the fine run gets the town run's 5 m/s, because the two must be the same water, whatever the places say. Worcester (August 2021, ordinary rain) and Leominster (September 2023) run again with it, and the marks are read on those; the 24 against 22 with 3 m/s is told beside them.
+
+## Ponds and lakes (seen in the picture, 15:30Z)
+The straight line down the middle of Coes Pond is the brook's bed, cut 61 cm deep into the flat lake surface of the laser map so that the brook runs on; the change to paler blue is the 15 cm step on water that lies 5 to 20 cm above that surface. No seam, no start level. But a pond is not a flood: mapped lakes and ponds get one flat grey-blue of their own on every map; water beyond their shore is drawn as water.
