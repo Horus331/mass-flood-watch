@@ -13,10 +13,10 @@ def moved(stored, live20):
     a, b = CM[stored['top20']], CM[live20]; top = CM[stored['top']]; both = (a > 0) & (b > 0); return np.where(b <= 0, np.where(a > 0, 0, np.where(top < 15, top, 0)), np.where(both, np.maximum(top + b - a, 0), np.maximum(top, b)))
 
 
-def rain3(storm, x, y):
-    """Most rain in three hours on end at these places (UTM 19N), mm, read between the middles of the rain cells."""
+def most_rain(storm, x, y, hours=3):
+    """Most rain in so many hours on end (the whole storm where it is shorter) at these places (UTM 19N), mm, read between the middles of the rain cells."""
     from pyproj import Transformer; from scipy.interpolate import RegularGridInterpolator
-    z = np.load(core.HERE / f'data/storms/{storm}.npz'); q = z['rain'] / 100.; top = np.max([q[k] + q[k + 1] + q[k + 2] for k in range(len(q) - 2)], 0); lon, lat = Transformer.from_crs(26919, 4326, always_xy=True).transform(x, y)
+    z = np.load(core.HERE / f'data/storms/{storm}.npz'); q = z['rain'] / 100.; c = np.cumsum(np.r_[q[:1] * 0, q], 0); n = min(hours, len(q)); top = (c[n:] - c[:-n]).max(0); lon, lat = Transformer.from_crs(26919, 4326, always_xy=True).transform(x, y)
     return RegularGridInterpolator((z['lat'], z['lon']), top, bounds_error=False, fill_value=None)(np.stack([lat, lon], -1)).astype('f4')
 
 
@@ -26,6 +26,19 @@ def ladder(maps, rains, now, live20):
     for k in range(1, len(maps)):
         here = (now > rains[k - 1]) | (k == 1); w = np.clip((now - rains[k - 1]) / np.maximum(rains[k] - rains[k - 1], 1e-6), 0, 1); mix = lambda n: maps[k - 1][n] * (1 - w) + maps[k][n] * w; top, t20 = np.where(here, mix(0), top), np.where(here, mix(1), t20); wet = np.where(here, (live20 > 0) & (maps[k][1] > 0) & ((maps[k - 1][1] > 0) | (k == 1)), wet)
     return np.where(wet, np.maximum(top + live20 - t20, 0), np.maximum(top, live20))
+
+
+def stage(maps, live20, other, wide=101):
+    """The measure of STAGE (rules/everywhere.md, 17:56Z) as a "rain" for ladder(): each map stands at 0, 1, 2, ..., and today where the live town run's mean depth over 300 m lies between theirs. `other`: the same number from the rain of 24 hours, for where two maps differ by less than 0.5 cm."""
+    from scipy.ndimage import uniform_filter
+    f = lambda A: uniform_filter(A.astype('f4'), wide, mode='nearest'); M = [0 * live20, *[m[1] for m in maps]]; M = [f(A) for A in M]; L = f(live20); now = np.zeros(L.shape, 'f4')
+    for k in range(1, len(M)): d = M[k] - M[k - 1]; now += np.where(d >= .5, np.clip((L - M[k - 1]) / np.maximum(d, .5), 0, 1), np.clip(other - (k - 1), 0, 1))
+    return now
+
+
+def rank(rains, now):
+    """Today's rain as a number on the ladder: 0 at no rain, 1 at the rain of the first map, 2 at the second, and so on."""
+    R = [0 * now, *rains]; return sum(np.clip((now - R[k - 1]) / np.maximum(R[k] - R[k - 1], 1e-6), 0, 1) for k in range(1, len(R)))
 
 
 def on_road(M, R, a, run=None):
@@ -40,8 +53,10 @@ def main(basin, stored, live, res='3m', folder='results/everywhere'):
     """stored: one storm, or several with commas from little to much rain (then the ladder is tried beside the one map, the last named)"""
     names = stored.split(','); Z = {s: np.load(core.HERE / folder / f'{basin}_{s}_{res}.npz') for s in (*names, live)}; A, B = Z[names[-1]], Z[live]; a = json.loads(str(B['about'])); assert all(json.loads(str(z['about']))[k] == a[k] for z in Z.values() for k in ('x0', 'y0', 'res')); T, W = CM[B['top']], CM[B['top20']]; ways = [('stored map moved', moved(A, B['top20']))]; out = {}
     if len(names) > 1:
-        h, w = T.shape; n = 33; X, Y = a['x0'] + (np.arange(0, w + n, n)) * a['res'], a['y0'] + (np.arange(0, h + n, n)) * a['res']; full = lambda s: np.repeat(np.repeat(rain3(s, *np.meshgrid(X[:-1] + n * a['res'] / 2, Y[:-1] + n * a['res'] / 2)), n, 0), n, 1)[:h, :w]      # every 99 m
-        F = {s: full(s) for s in Z}; print('worst 3 hours in the rectangle, mm (least, middle, most):', {s: [round(float(v), 1) for v in np.percentile(q, (0, 50, 100))] for s, q in F.items()}); ways.append(('ladder by rain', ladder([(CM[Z[s]['top']], CM[Z[s]['top20']]) for s in names], [F[s] for s in names], F[live], W)))
+        h, w = T.shape; n = 33; X, Y = a['x0'] + (np.arange(0, w + n, n)) * a['res'], a['y0'] + (np.arange(0, h + n, n)) * a['res']; M = [(CM[Z[s]['top']], CM[Z[s]['top20']]) for s in names]      # rain every 99 m
+        full = lambda s, hours: np.repeat(np.repeat(most_rain(s, *np.meshgrid(X[:-1] + n * a['res'] / 2, Y[:-1] + n * a['res'] / 2), hours), n, 0), n, 1)[:h, :w]
+        for hours in (3, 24): F = {s: full(s, hours) for s in Z}; print(f'most rain in {hours} hours in the rectangle, mm (least, middle, most):', {s: [round(float(v), 1) for v in np.percentile(q, (0, 50, 100))] for s, q in F.items()}); ways.append((f'ladder, {hours} h rain', ladder(M, [F[s] for s in names], F[live], W)))
+        up = [np.full(W.shape, k + 1.) for k in range(len(names))]; ways.append(('ladder, town run', ladder(M, up, stage(M, W, rank([F[s] for s in names], F[live])), W)))
     ways.append(('town run', W)); ok = ~B['dry']; R = np.load(core.HERE / f'results/everywhere_roads/{basin}_{res}.npz'); k = {tuple(v): n for n, v in enumerate(np.round(B['xy'] * 10).astype(int).tolist())}; at = np.array([k[tuple(v)] for v in np.round(R['xy'] * 10).astype(int).tolist()]); cm, cm20 = B['cm'][at].astype(float), B['cm20'][at].astype(float)
     over = np.where(cm20 > on_road(W, R, a) + 4, cm20, 0)      # water of culverts that run over, known from the live town run
     print('the road rule on the fine run itself: within 4 cm at', round(float((np.abs(on_road(T, R, a, over) - cm) <= 4).mean()), 4), 'of the points')
