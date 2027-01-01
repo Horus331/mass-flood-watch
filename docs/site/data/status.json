@@ -1,22 +1,22 @@
 {
- "made": "2027-01-01T04:15Z",
+ "made": "2027-01-01T04:30Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2027-01-01T04:15Z",
+ "last_condition": "2027-01-01T04:30Z",
  "reasons": [
   "Flood Warning until further notice (Franklin, Holliston, Medfield, Medway, ...)",
   "Flood Warning until further notice (Acton)",
   "Flood Warning until 2027-01-03T00:00Z (Framingham, Natick, Sudbury, Wayland)",
-  "Flood Warning until 2027-01-02T00:00Z (Acton, Berlin, Bolton, Hudson, ...)",
-  "Flood Warning until 2027-01-01T14:00Z (Ayer, Dunstable, Groton, Harvard, ...)"
+  "Flood Warning until 2027-01-01T14:00Z (Ayer, Dunstable, Groton, Harvard, ...)",
+  "Flood Warning until 2027-01-02T00:00Z (Acton, Berlin, Bolton, Hudson, ...)"
  ],
  "sources": {
   "nws": {
-   "last": "2027-01-01T04:15Z",
+   "last": "2027-01-01T04:30Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -66,6 +66,23 @@
      "event": "Flood Warning",
      "sent": "2026-12-31T16:11Z",
      "start": "2026-12-31T16:11Z",
+     "end": "2027-01-01T14:00Z",
+     "towns": [
+      "Ayer",
+      "Dunstable",
+      "Groton",
+      "Harvard",
+      "Lancaster",
+      "Lunenburg",
+      "Pepperell",
+      "Shirley"
+     ],
+     "vtec": "/O.EXT.KBOX.FL.W.0045.000000T0000Z-270101T1400Z/"
+    },
+    {
+     "event": "Flood Warning",
+     "sent": "2026-12-31T16:11Z",
+     "start": "2026-12-31T16:11Z",
      "end": "2027-01-02T00:00Z",
      "towns": [
       "Acton",
@@ -79,37 +96,20 @@
       "Wayland"
      ],
      "vtec": "/O.EXT.KBOX.FL.W.0044.000000T0000Z-270102T0000Z/"
-    },
-    {
-     "event": "Flood Warning",
-     "sent": "2026-12-31T16:11Z",
-     "start": "2026-12-31T16:11Z",
-     "end": "2027-01-01T14:00Z",
-     "towns": [
-      "Ayer",
-      "Dunstable",
-      "Groton",
-      "Harvard",
-      "Lancaster",
-      "Lunenburg",
-      "Pepperell",
-      "Shirley"
-     ],
-     "vtec": "/O.EXT.KBOX.FL.W.0045.000000T0000Z-270101T1400Z/"
     }
    ],
    "ahead": []
   },
   "radar": {
-   "last": "2027-01-01T04:12Z",
-   "next": "2027-01-01T04:14Z",
+   "last": "2027-01-01T04:28Z",
+   "next": "2027-01-01T04:30Z",
    "product": "MRMS RadarOnly QPE 1 h",
    "max_1h_mm": 0.0
   },
   "hrrr": {
-   "last": "2027-01-01T02:00Z",
-   "next": "2027-01-01T03:50Z",
-   "cycle": "2027-01-01 02Z",
+   "last": "2027-01-01T03:00Z",
+   "next": "2027-01-01T04:50Z",
+   "cycle": "2027-01-01 03Z",
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
