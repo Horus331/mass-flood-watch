@@ -48,3 +48,15 @@ The nearest thing that still covers every street of every town by one rule: the 
 Tried on: August 2021 in Worcester and September 2023 in Leominster, each told from the 10-year storm of the same area, against the fine run of that storm itself. Ordinary rain the same, as the hard case.
 GOOD ENOUGH: at the road points, for 15 cm and for 30 cm, 80 % or more of the wet points found and 20 % or less false, in both areas (the marks of finest.md). Shown beside it: the same numbers for the town run as it is, which the page shows today. If it beats the town run but misses the marks, it is offered as that: better than today, not as good as the fine run.
 Also tried for the replay of a past storm: the hours between, from the deepest fine water and the town run's own rise and fall (the same rule with the storm's own town run), against the fine run's own hours.
+
+## First of the two areas read, 1 Jan 2027 15:20Z: Worcester, 3 m, August 2021 and ordinary rain
+| Worcester, 1,903 roads | town run, 20 m | 3 m |
+|---|---|---|
+| roads with 15 cm / closed | 365 / 212 | 418 / 245 |
+| water places with 15 cm, of 35 | 25 | 27 |
+| among the first 212 roads | 22 | 24 (3 won, 1 lost: can't tell) |
+| closed with no report | 185 | 218 |
+| ground over 2 cm / 15 cm / 30 cm | 9.1 / 6.4 / 3.7 % | 12.7 / 7.4 / 4.4 % |
+| ordinary rain: closed | 85 | 94 |
+Ordinary rain in Leominster closes 0 and 1 roads, so the low streets of downtown Worcester are a fault of that place in the town run (its tunnels are open brooks in this version; version C covers them), and finer squares don't mend it: the last mark (no more closed roads in ordinary rain) is missed there, 94 against 85.
+Cost again: the big storm took 64 minutes for 36 km2 and 31 hours, 3.4 s for a km2 and an hour, not 2.1 as in light rain. A 24-hour storm for the District: 60 to 100 machine hours, 5 to 7 hours on 14 machines.
