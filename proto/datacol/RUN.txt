@@ -1,4 +1,6 @@
-rain09 python -u proto/datacol/c_cocorahs_rain.py 2009 2014
-rain14 python -u proto/datacol/c_cocorahs_rain.py 2014 2019
-rain19 python -u proto/datacol/c_cocorahs_rain.py 2019 2023
-rain23 python -u proto/datacol/c_cocorahs_rain.py 2023 2027
+live_iem python -u proto/datacol/p_live.py iem
+live_nws python -u proto/datacol/p_live.py nws
+live_usgs python -u proto/datacol/p_live.py usgs
+live_misc python -u proto/datacol/p_live.py misc
+live_arcgis python -u proto/datacol/p_live.py arcgis
+live_worcester python -u proto/datacol/p_live.py worcester
