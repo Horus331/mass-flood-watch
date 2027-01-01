@@ -1,22 +1,22 @@
 {
- "made": "2027-01-01T01:41Z",
+ "made": "2027-01-01T01:57Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2027-01-01T01:41Z",
+ "last_condition": "2027-01-01T01:57Z",
  "reasons": [
   "Flood Warning until further notice (Franklin, Holliston, Medfield, Medway, ...)",
   "Flood Warning until further notice (Acton)",
-  "Flood Warning until 2027-01-03T00:00Z (Framingham, Natick, Sudbury, Wayland)",
+  "Flood Warning until 2027-01-02T00:00Z (Acton, Berlin, Bolton, Hudson, ...)",
   "Flood Warning until 2027-01-01T14:00Z (Ayer, Dunstable, Groton, Harvard, ...)",
-  "Flood Warning until 2027-01-02T00:00Z (Acton, Berlin, Bolton, Hudson, ...)"
+  "Flood Warning until 2027-01-03T00:00Z (Framingham, Natick, Sudbury, Wayland)"
  ],
  "sources": {
   "nws": {
-   "last": "2027-01-01T01:41Z",
+   "last": "2027-01-01T01:57Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -53,14 +53,19 @@
      "event": "Flood Warning",
      "sent": "2026-12-31T16:11Z",
      "start": "2026-12-31T16:11Z",
-     "end": "2027-01-03T00:00Z",
+     "end": "2027-01-02T00:00Z",
      "towns": [
-      "Framingham",
-      "Natick",
+      "Acton",
+      "Berlin",
+      "Bolton",
+      "Hudson",
+      "Marlborough",
+      "Maynard",
+      "Stow",
       "Sudbury",
       "Wayland"
      ],
-     "vtec": "/O.EXT.KBOX.FL.W.0036.000000T0000Z-270103T0000Z/"
+     "vtec": "/O.EXT.KBOX.FL.W.0044.000000T0000Z-270102T0000Z/"
     },
     {
      "event": "Flood Warning",
@@ -83,26 +88,21 @@
      "event": "Flood Warning",
      "sent": "2026-12-31T16:11Z",
      "start": "2026-12-31T16:11Z",
-     "end": "2027-01-02T00:00Z",
+     "end": "2027-01-03T00:00Z",
      "towns": [
-      "Acton",
-      "Berlin",
-      "Bolton",
-      "Hudson",
-      "Marlborough",
-      "Maynard",
-      "Stow",
+      "Framingham",
+      "Natick",
       "Sudbury",
       "Wayland"
      ],
-     "vtec": "/O.EXT.KBOX.FL.W.0044.000000T0000Z-270102T0000Z/"
+     "vtec": "/O.EXT.KBOX.FL.W.0036.000000T0000Z-270103T0000Z/"
     }
    ],
    "ahead": []
   },
   "radar": {
-   "last": "2027-01-01T01:38Z",
-   "next": "2027-01-01T01:40Z",
+   "last": "2027-01-01T01:54Z",
+   "next": "2027-01-01T01:56Z",
    "product": "MRMS RadarOnly QPE 1 h",
    "max_1h_mm": 0.0
   },
@@ -113,20 +113,20 @@
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
-   "last": "2026-12-31T19:54Z",
-   "issued": "2026-12-31T18:00Z",
+   "last": "2027-01-01T01:48Z",
+   "issued": "2027-01-01T00:00Z",
    "next": "every 6 h (HRRR 00/06/12/18Z cycles, ~4 h later)",
    "state": "quiet",
    "headline": "No road closures expected in District 3 in the next 48 h; an NWS river Flood Warning (Franklin, Holliston, Medfield) is in force from Thu 11:11 AM until further notice",
    "gate": false,
    "valid": [
-    "2026-12-31T18:00Z",
-    "2027-01-02T18:00Z"
+    "2027-01-01T00:00Z",
+    "2027-01-03T00:00Z"
    ]
   },
   "live_feeds": {
-   "last": "2027-01-01T00:51Z",
-   "next": "2027-01-01T01:51Z",
+   "last": "2027-01-01T01:47Z",
+   "next": "2027-01-01T02:47Z",
    "feeds": {
     "rain": "ok",
     "nowcast": "ok",
@@ -138,8 +138,8 @@
    }
   },
   "usgs_gauges": {
-   "last": "2027-01-01T00:52Z",
-   "next": "2027-01-01T01:52Z",
+   "last": "2027-01-01T01:47Z",
+   "next": "2027-01-01T02:47Z",
    "gauges": 36,
    "note": "USGS updates every ~15 min; this site reads them hourly (live feeds)"
   }
