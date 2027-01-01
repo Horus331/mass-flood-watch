@@ -16,7 +16,13 @@ modelled peak 14.5 h early. score.json holds rise and level, not the modelled pe
 the rise points the same way.
 
 Verdict: FAULT by both marks as far as they can be read (no cap in the finder; rise 3.3 times measured). Mend (backlog, not built):
-cap the release below Wachusett at the measured 01095503 flow in replays and at 13.1 m3/s in forecasts, with the reservoir surface held
+cap the release below Wachusett at the measured 01095503 flow in replays and, in forecasts, at the latest measured Clinton flow held through the run (see the correction below), with the reservoir surface held
 as storage (no spill below the crest). Marks before any run: 01095503 modelled peak flow within 1.33 times measured in the kept storms
 that reach it; no change of more than 5 cm at any road outside the Nashua below Clinton; Clinton and Framingham no-rain boxes keep 0
 closures. No live change; no gain claimed; 26.8 % untouched.
+
+## Correction (1 Jan 05:05Z, the autopilot's own test)
+The flat 13.1 m3/s forecast release is the wrong rule. Over 76 storms (2014-2026, the rebuild's hourly 01095503 files: flow in the first
+hour of the storm against the 48 h mean), holding the pre-storm release misses by 0.59 m3/s on average (median 0.22), a flat 13.1 by
+8.57; holding is nearer in 71 of 76 (24 of 27 storms with 40 mm or more, about 13 % too little water there). Highest hour in any of the
+76: 16.8 m3/s. Mend: replays use the measured flow; forecasts hold the latest measured Clinton flow through the run. Not built; marks as above.
