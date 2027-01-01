@@ -1,0 +1,75 @@
+"""The water once more on fine squares with the buildings as walls, over a whole rectangle and not only where the town run closes a street (rules/everywhere.md).
+python -m flood.site.everywhere <basin> <storm> <folder of hours files> <out.npz> <squares, m: 2 or 3> <west south width height, m> [first and last hour of the hours file] [the experiment that made the hours files, stored]
+The town run gives the rain that stays on top and the water that crosses the edge of the rectangle in every hour; inside nothing of it is used but the level at the start.
+-> out.npz: top [y, x] deepest water of every square, cm; last, hourly frames (cm) every hour; top20 the same from the town run; ground, cm; road, xy, cm (deepest at every road point), cm20 (the town run at the same points and hours); about"""
+import json, sys, time
+import numpy as np
+from scipy.ndimage import binary_dilation, distance_transform_edt
+from flood import water
+from flood.pieces.steps import _kept
+from flood.site import heights, storm as st
+from flood.site.streets import before_water, culverts, houses
+
+D, STEP = 20, 10      # the town run's squares, m; minutes between two frames of the edge
+
+
+def squares(A, res):
+    """Heights on squares of 2 m -> the mean height on squares of `res` metres (2 or 3); no ground where half of it has none."""
+    if res == 2: return A
+    n = A.shape[0] * 2 // res * res, A.shape[1] * 2 // res * res; B = np.repeat(np.repeat(A, 2, 0), 2, 1)[:n[0], :n[1]].reshape(n[0] // res, res, n[1] // res, res); k = np.isfinite(B).sum((1, 3)); return np.where(k * 2 > res * res, np.nansum(B, (1, 3)) / np.maximum(k, 1), np.nan).astype('f4')
+
+
+def lowest(Z, cell, want, area, res):
+    """The lowest squares of each town square `want` (numbers), `area` m2 of them -> index of the squares, number of the town square of each, how many it got."""
+    i = np.flatnonzero(np.isin(cell, want) & np.isfinite(Z.ravel())); i = i[np.lexsort((Z.ravel()[i], cell[i]))]; c = cell[i]; first = np.searchsorted(c, c); k = np.arange(len(c)) - first < max(1, round(area / res ** 2)); i, c = i[k], c[k]; return i, c, np.bincount(c, minlength=int(cell.max()) + 1)
+
+
+def run(tray, z, res, x0, y0, wide, high, hours=None, over=None, say=print):
+    t0 = time.time(); g = tray['grid']; bx, by = tray['box'][:2]; ny, nx = g['s'].shape[:2]; a, c = int(y0 - by) // D, int(x0 - bx) // D; b, d = min(a + high // D, ny), min(c + wide // D, nx); a, c = max(a, 0), max(c, 0); S = np.s_[a:b, c:d]; F = np.s_[a * 10:b * 10, c * 10:d * 10]; X0, Y0 = bx + c * D, by + a * D
+    G, street = squares(tray['ground_m'][F].astype('f4'), res), squares(tray['street_m'][F].astype('f4'), res); h_, w_ = G.shape; r = ((np.arange(h_) + .5) * res // D).astype(int); q = ((np.arange(w_) + .5) * res // D).astype(int); up = lambda A: A[..., r[:, None], q[None]]; cell = (r[:, None] * (d - c) + q[None]).ravel(); land = np.isfinite(G)
+    bed = binary_dilation(np.nan_to_num(street - G) > .4); wall = (houses(X0, Y0, w_ * res, h_ * res, res) > .5) & ~bed & land; low = z['low'][S]; dep = z['depth'][:, a:b, c:d].astype('f4') / 100; E, N = z['east'].astype('f4'), z['north'].astype('f4'); H = len(dep)
+    come = np.zeros((H, b - a, d - c), 'f4')      # what crosses the rim, m3/s into the rectangle
+    if c > 0: come[:, :, 0] += E[:, a:b, c - 1]
+    if d < nx: come[:, :, -1] -= E[:, a:b, d - 1]
+    if a > 0: come[:, 0] += N[:, a - 1, c:d]
+    if b < ny: come[:, -1] -= N[:, b - 1, c:d]
+    rim = np.zeros(low.shape, bool); rim[[0, -1]] = rim[:, [0, -1]] = True; inn = (come.sum(0) > 0) & rim & np.isfinite(low)
+    Z = np.where(wall | ~land, np.nan, G); edge = np.zeros(G.shape, bool); edge[[0, -1]] = edge[:, [0, -1]] = True; Z[edge & up(inn)] = np.nan; ok = np.isfinite(Z)      # nothing leaves where water comes in
+    i, cc, n = lowest(Z, cell, np.flatnonzero(inn), 60, res); put = np.zeros(G.size, 'f4'); put[i] = 3.6e6 / res ** 2 / n[cc]; put = put.reshape(G.shape)      # river water enters in the lowest 60 m2 of a town square
+    P, cap = tray['street_pipes']; take = {}
+    for s in tray['sags']: take[int(s[0]), int(s[1])] = .03
+    if len(P):
+        big = np.asarray(cap); big = big.max(0) if big.ndim > 1 else big
+        for s, m in zip(np.asarray(P), big): take[int(s[0]), int(s[1])] = take.get((int(s[0]), int(s[1])), 0) + float(m)
+    take = {(u - a) * (d - c) + v - c: m for (u, v), m in take.items() if a <= u < b and c <= v < d and m > 0}; i, cc, n = lowest(Z, cell, np.array(sorted(take), int), 16, res); sink = np.zeros(G.size, 'f4'); sink[i] = [take[int(k)] * 3.6e6 / res ** 2 / n[k] for k in cc]; sink = sink.reshape(G.shape)
+    w = tray['water_in_mm'][:, a:b, c:d]; _, (iy, ix) = distance_transform_edt(~ok, return_indices=True); lost = ~ok & land; rough = up(g['rough'][S]).astype('f4'); deep = lambda h: np.where(ok & (up(dep[h]) > .02), np.maximum(up(dep[h] + np.nan_to_num(low)) - np.nan_to_num(G, nan=9e9), 0), 0).astype('f4'); h0, h1 = hours or (1, H - 1); V = deep(h0 - 1); top = V.copy(); last = []; steps = 0; q_ = np.maximum(come, 0) * inn; say('ready after', round(time.time() - t0), 's;', round(ok.sum() / 1e6, 1), 'million squares of', res, 'm,', len(take), 'drains, hours', h0, 'to', h1, flush=True); t1 = time.time()
+    for h in range(h0, h1 + 1):
+        rain = up(w[h - 1]); fall = np.where(ok, rain, 0).astype('f4'); np.add.at(fall, (iy[lost], ix[lost]), np.maximum(rain[lost], 0))
+        for k in range(60 // STEP):
+            f = (k + .5) * STEP / 60 - .5; o = min(max(h + (1 if f > 0 else -1), 0), H - 1); Q = q_[h] * (1 - abs(f)) + q_[o] * abs(f); O = water.run_fine(Z, res, [fall + up(Q) * put], STEP / 60, rough=rough, sink=sink, start=V, fast=3., cfl=.5, hold=deep(h if f > 0 else h - 1)); V = O['left'].astype('f4'); top = np.maximum(top, O['depth']); steps += O['steps']
+        last.append(np.clip(np.round(V * 100), 0, 65535).astype('u2')); say('hour', h, round(float(w[h - 1].mean()), 1), 'mm,', steps, 'steps', round(time.time() - t1), 's', flush=True)
+    return dict(G=G, ok=ok, top=top, last=np.stack(last), X0=X0, Y0=Y0, S=S, hours=(h0, h1), seconds=time.time() - t1, steps=steps, dep=dep, low=low, up=up)
+
+
+def on_roads(o, tray, res, over):
+    """Water on the road points of the rectangle: beside the point (squares with their middle within 4.5 m), never deeper than the water there nor than its level stands above the road. The town run at the same points: its level above the road. Culverts that run over count in both."""
+    K = _kept(tray); R, P = (v[K] for v in tray['road_points']); at = {k: n for n, k in enumerate(st.near(*(v[heights.of(tray['place'])] for v in heights.load()[:2])))}; e = heights.load()[3][heights.of(tray['place'])][[at[k] for k in st.near(R, P)]]; h_, w_ = o['G'].shape; fx, fy = (P[:, 0] - o['X0']) / res, (P[:, 1] - o['Y0']) / res; m = (fx > 3) & (fy > 3) & (fx < w_ - 3) & (fy < h_ - 3) & (e < 9000); R, P, e, fx, fy = (v[m] for v in (R, P, e, fx, fy)); h0, h1 = o['hours']
+    run = np.array([int(over[k][h0:h1 + 1].max()) if k in over else 0 for k in st.near(R, P)], int); C = np.zeros(len(R)); L = o['top'] + np.nan_to_num(o['G']); iy, ix = fy.astype(int), fx.astype(int)
+    for dy in range(-3, 4):
+        for dx in range(-3, 4): j, i = np.clip(iy + dy, 0, h_ - 1), np.clip(ix + dx, 0, w_ - 1); t = o['top'][j, i]; near = np.hypot(j + .5 - fy, i + .5 - fx) * res <= 4.5; C = np.where(near & (t > .015), np.maximum(C, np.minimum(t, L[j, i] - e)), C)
+    T = (o['dep'][h0:h1 + 1] + np.nan_to_num(o['low'])).max(0); wet = o['dep'][h0:h1 + 1].max(0) > .015; r, q = (fy * res // D).astype(int), (fx * res // D).astype(int); return R, P, np.maximum(np.round(C * 100), run).astype('i4'), np.maximum(np.where(wet[r, q], np.round((T[r, q] - np.maximum(e, np.nan_to_num(o['low'])[r, q])) * 100), 0), run).astype('i4')
+
+
+def main(name, s, hours, out, res, x0, y0, wide, high, first=0, last=0, conf='stored'):
+    res = int(res); t = time.time(); z = dict(np.load(f'{hours}/hours_{name}_{s}.npz').items()); tray = before_water(name, s, conf); over = culverts(z, name); print('ground ready after', round(time.time() - t), 's', flush=True); o = run(tray, z, res, *(int(v) for v in (x0, y0, wide, high)), (int(first), int(last)) if int(last) else None, over)
+    R, P, cm, cm20 = on_roads(o, tray, res, over); h0, h1 = o['hours']; lev = np.where(o['dep'][h0:h1 + 1].max(0) > .02, (o['dep'][h0:h1 + 1] + np.nan_to_num(o['low'])).max(0), -999.); top20 = np.where(np.isfinite(o['G']), np.maximum(o['up'](lev) - np.nan_to_num(o['G'], nan=9e9), 0), 0); u2 = lambda A: np.clip(np.round(A * 100), 0, 65535).astype('u2')
+    np.savez_compressed(out, top=u2(o['top']), last=o['last'], top20=u2(top20), ground=np.where(np.isfinite(o['G']), np.round(np.nan_to_num(o['G']) * 100), -1).astype('i4'), dry=~o['ok'], road=R.astype('i4'), xy=P, cm=cm, cm20=cm20, about=json.dumps(dict(basin=name, storm=s, res=res, x0=float(o['X0']), y0=float(o['Y0']), hours=[h0, h1], seconds=round(o['seconds']), steps=o['steps'], squares=int(o['ok'].sum()), experiment=conf))); print('roads with 30 cm:', len(set(R[cm >= 30].tolist())), 'fine,', len(set(R[cm20 >= 30].tolist())), 'town run')
+
+
+def small(path, out):
+    """What the score and the pictures need, without the hours: depths in steps of pack.code."""
+    from flood.site import pack
+    z = np.load(path); np.savez_compressed(out, **{k: z[k] for k in ('road', 'xy', 'cm', 'cm20', 'about', 'dry')}, top=pack.code(z['top'].astype(float), 3), top20=pack.code(z['top20'].astype(float), 3))
+
+
+if __name__ == '__main__': small(*sys.argv[2:]) if sys.argv[1] == 'small' else main(*sys.argv[1:])

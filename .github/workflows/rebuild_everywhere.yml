@@ -1,0 +1,44 @@
+name: rebuild-everywhere
+# Fine water over whole rectangles (flood/site/everywhere.py, rules/everywhere.md). Starts only when flood/site/everywhere.txt changes on the rebuild branch.
+# everywhere.txt: line 1 a note with "at once: 5"; then one line per area and storm: basin | storm | squares, e.g. "3 2" | west south width height
+# First the town run of the basin and all above it, water kept by the hour, then the fine squares; the roads and the deepest water go to flood/results/everywhere/, everything else stays with the run.
+on:
+  push:
+    branches: [claude/mfw-rebuild-m4iag0]
+    paths: [flood/site/everywhere.txt]
+permissions: {contents: write, actions: read}
+concurrency: {group: "rebuild-everywhere-${{ github.sha }}"}
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs: {all: "${{ steps.a.outputs.all }}", most: "${{ steps.a.outputs.most }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: flood/site, fetch-depth: 1}
+      - id: a
+        run: |
+          python3 - <<'P' >> "$GITHUB_OUTPUT"
+          import json, re
+          t = open('flood/site/everywhere.txt').read().splitlines(); L = [[x.strip() for x in l.split('|')] for l in t[1:] if l.strip() and l[0] != '#']; assert all(re.fullmatch('[0-9]{12}', l[0]) and re.fullmatch('[a-z0-9]+', l[1]) and re.fullmatch('[23 ]+', l[2]) and re.fullmatch('[0-9 ]+', l[3]) for l in L)
+          print('most=' + str(min(int(re.search(r'at once: (\d+)', t[0])[1]), 14))); print('all=' + json.dumps([' '.join([l[0], l[1], l[2].replace(' ', ','), l[3]]) for l in L]))
+          P
+  area:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    strategy: {fail-fast: false, max-parallel: "${{ fromJSON(needs.list.outputs.most) }}", matrix: {what: "${{ fromJSON(needs.list.outputs.all) }}"}}
+    env: {WHAT: "${{ matrix.what }}", FLOOD_WORK: /tmp/work, PYTHONUNBUFFERED: "1"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "flood\ndocs/network\ndocs/proto/depth\n", fetch-depth: 1}
+      - run: pip install -q numpy scipy numba shapely pyproj rasterio affine pyyaml zstandard
+      - run: |      # the town run of the basin and of all above it
+          read b s r x y w h <<< "$WHAT"
+          python -c "import json, sys; json.dump(dict(experiment='experiments/stored.yaml', jobs=[[[sys.argv[1]], [sys.argv[2]]]]), open('/tmp/one.json', 'w')); from flood.jobs import hours_run; hours_run.main('/tmp/one.json', 0, 'run')" "$b" "$s"; mkdir -p out; mv "run/send/hours_${b}_$s.npz" out/; du -sh out
+      - run: |
+          read b s r x y w h <<< "$WHAT"; git config user.name mfw-bot; git config user.email mfw-bot@users.noreply.github.com; mkdir -p flood/results/everywhere
+          for q in ${r//,/ }; do f="${b}_${s}_${q}m.npz"; python -m flood.site.everywhere $b $s out "out/$f" $q $x $y $w $h; python -m flood.site.everywhere small "out/$f" "flood/results/everywhere/$f"
+            git add flood/results/everywhere; git commit -qm "Fine water over a whole area: one piece"; for k in 1 2 3 4 5 6 7 8; do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 15 + 3)); done; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "area ${{ matrix.what }}", path: out, if-no-files-found: ignore}
