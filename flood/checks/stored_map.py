@@ -36,6 +36,14 @@ def stage(maps, live20, other, wide=101):
     return now
 
 
+def flat(maps, live20, wide=101):
+    """Share of the squares where a step of stage() goes by rain: between the two maps that today lies between, under 0.5 cm of difference. Over wet ground only (live town run 1 cm or more over 300 m), since elsewhere it changes nothing."""
+    from scipy.ndimage import uniform_filter
+    f = lambda A: uniform_filter(A.astype('f4'), wide, mode='nearest'); M = [f(0 * live20), *[f(m[1]) for m in maps]]; L = f(live20); use = np.zeros(L.shape, bool)
+    for k in range(1, len(M)): use |= (M[k] - M[k - 1] < .5) & (L >= M[k - 1]) & ((L < M[k]) | (k == len(M) - 1))
+    return round(float(use[L >= 1].mean()), 4) if (L >= 1).any() else 0.
+
+
 def rank(rains, now):
     """Today's rain as a number on the ladder: 0 at no rain, 1 at the rain of the first map, 2 at the second, and so on."""
     R = [0 * now, *rains]; return sum(np.clip((now - R[k - 1]) / np.maximum(R[k] - R[k - 1], 1e-6), 0, 1) for k in range(1, len(R)))
@@ -57,8 +65,9 @@ def main(basin, stored, live, res='3m', folder='results/everywhere'):
         h, w = T.shape; n = 33; X, Y = a['x0'] + (np.arange(0, w + n, n)) * a['res'], a['y0'] + (np.arange(0, h + n, n)) * a['res']; M = [(CM[Z[s]['top']], CM[Z[s]['top20']]) for s in names]      # rain every 99 m
         full = lambda s, hours: np.repeat(np.repeat(most_rain(s, *np.meshgrid(X[:-1] + n * a['res'] / 2, Y[:-1] + n * a['res'] / 2), hours), n, 0), n, 1)[:h, :w]
         for hours in (3, 24): F = {s: full(s, hours) for s in Z}; print(f'most rain in {hours} hours in the rectangle, mm (least, middle, most):', {s: [round(float(v), 1) for v in np.percentile(q, (0, 50, 100))] for s, q in F.items()}); ways.append((f'ladder, {hours} h rain', ladder(M, [F[s] for s in names], F[live], W)))
-        up = [np.full(W.shape, k + 1.) for k in range(len(names))]; ways.append(('ladder, town run', ladder(M, up, stage(M, W, rank([F[s] for s in names], F[live])), W)))
-    if len(names) > 1: k = int(np.argmin([abs(np.median(F[s]) - np.median(F[live])) for s in names])); ways.append(('nearest map as is', CM[Z[names[k]]['top']])); print('nearest map by 24 hours of rain:', names[k])      # no reading at all: how much of a good number is the map's own
+        up = [np.full(W.shape, k + 1.) for k in range(len(names))]; ways.append(('ladder, town run', ladder(M, up, stage(M, W, rank([F[s] for s in names], F[live])), W))); out['by rain'] = flat(M, W); print('steps of the ladder read by rain, the maps being alike there:', out['by rain'])
+    ways += [(f'{s} as is', CM[Z[s]['top']]) for s in names]      # no reading at all: how much of a good number is a map's own. A storm that one of them meets alone judges nothing
+    mean = {s: float(CM[z['top20']][~z['dry']].mean()) for s, z in Z.items()}; print('the town run over the fine ground, mean cm:', {s: round(v, 2) for s, v in mean.items()}); out['mean'] = mean
     ways.append(('town run', W)); ok = ~B['dry']; cut = 'ways' in folder; R = np.load(core.HERE / f"results/everywhere_roads{'_ways' if cut else ''}/{basin}_{res}.npz"); made = lambda z, other: bool(json.loads(str(z['about'])).get('ways', other)); assert made(R, False) == cut and all(made(z, cut) == cut for z in Z.values()), 'the maps and the ground beside the roads were not made the same way'; k = {tuple(v): n for n, v in enumerate(np.round(B['xy'] * 10).astype(int).tolist())}; at = np.array([k[tuple(v)] for v in np.round(R['xy'] * 10).astype(int).tolist()]); cm, cm20 = B['cm'][at].astype(float), B['cm20'][at].astype(float)
     live_cm = B['top_cm'].astype(float) if 'top_cm' in B else T; exact = 'top_cm' in B      # older files hold depths in steps of 3 cm only, and a road with 29 cm then reads 30
     over = np.where(cm20 > on_road(W, R, a) + 4, cm20, 0)      # water of culverts that run over, known from the live town run
