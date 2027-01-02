@@ -8,3 +8,4 @@
 | Cold-season runoff (winter catalogue, 4 ground settings on Turing) | thread | 12 Dec | pre-registered: docs/proto/coldseason/PREREG.md |
 | No-rain members count start-up water (onset rule) | thread (plan from autopilot 09:44Z) | 13 Dec | checks queued (noonset_check_1); CHANGE_2026-12-13.md |
 | Statewide fast map plus 1 m boxes (Mo's pick 13 Dec) | thread | 13 Dec | docs/proto/statewide/PLAN.md; fastmap check and statewide_v1 queued |
+| ROAD_LINES1 sweep: other network.json road-line readers (top open BACKLOG item) | thread | 2 Jan | done 01:10Z: all keep every piece; nothing to mend |
