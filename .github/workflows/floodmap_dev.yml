@@ -1,0 +1,34 @@
+# Development runs of the forecast-to-map system (floodmap/) on its own branch. Started by a change to floodmap/ci/request.json:
+#   {"run": "floodmap/ci/probe.py", "args": "", "send": ["floodmap/static/test"]}   send = folders committed back to this branch
+name: floodmap dev
+on:
+  push:
+    branches: [claude/forecast-to-map-i5v5wa]
+    paths: [floodmap/ci/request.json]
+permissions: {contents: write}
+concurrency: {group: floodmap-dev, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy scipy pandas requests pygrib pyproj pillow huggingface_hub netCDF4 shapely pyyaml h5py matplotlib
+      - name: run
+        env: {HF_TOKEN: "${{ secrets.HF_TOKEN }}", EARTHDATA_TOKEN: "${{ secrets.EARTHDATA_TOKEN }}", PYTHONPATH: "."}
+        run: |
+          set -o pipefail
+          python - <<'P' > /tmp/cmd.sh
+          import json, re, shlex
+          r = json.load(open('floodmap/ci/request.json')); assert re.fullmatch(r'floodmap/[a-z_/]+\.py', r['run'])
+          print('python -u ' + r['run'] + ' ' + ' '.join(shlex.quote(a) for a in r.get('args', '').split()))
+          P
+          [ "$(python -c "import json;print(json.load(open('floodmap/ci/request.json')).get('solver',0))")" = 1 ] && sudo apt-get update -q >/dev/null && sudo apt-get install -y -q cmake libnetcdf-dev libnuma-dev >/dev/null
+          cat /tmp/cmd.sh; time bash /tmp/cmd.sh
+      - name: send results back to this branch
+        if: success()
+        run: |
+          P=$(python -c "import json;print(' '.join(json.load(open('floodmap/ci/request.json')).get('send',[])))"); [ -n "$P" ] || exit 0
+          git config user.name floodmap-bot; git config user.email floodmap-bot@users.noreply.github.com
+          git add $P; git diff --cached --quiet && exit 0; git commit -qm "floodmap dev run: $P"
+          for i in 1 2 3 4 5; do git push -q && exit 0; git pull -q --rebase; sleep $((i*3)); done; exit 1
