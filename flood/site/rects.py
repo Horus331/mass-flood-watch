@@ -1,6 +1,6 @@
 """The District in rectangles for the fine water (rules/everywhere.md, how pieces meet).
 python -m flood.site.rects <list of the hours run, such as site_c_dec28> [side of a core, m] [overlap beyond a core, m]  -> how many rectangles, their land and what they cost
-python -m flood.site.rects join <folder of small files of everywhere.py> <out folder> <the same list>  -> one file for 9 x 9 km of the page: fine_<west>_<south>.bin with top (pack.code), since and until (hours with 15 cm, 255 never), south row first; and have: where a rectangle was computed"""
+python -m flood.site.rects join <folder of small files of everywhere.py> <out folder> <the same list> [some: a trial, pieces may be missing]  -> one file for 9 x 9 km of the page: fine_<west>_<south>.bin with top (pack.code), since and until (hours with 15 cm, 255 never), south row first; and have: where a rectangle was computed"""
 import json, sys
 from pathlib import Path
 import numpy as np
@@ -35,6 +35,11 @@ def together(list_file):
 def all_of(list_file, side=6000, over=180): gone = together(list_file); land = base.outline(); return {b: r for b in places.names() if b not in gone and (r := cut(b, land, side, over))}
 
 
+def missing(folder, list_file):
+    """Rectangles of the list that have no file in the folder: a hole in the map that nobody would see."""
+    there = {tuple(f.stem.split('_')[i] for i in (0, -2, -1)) for f in Path(folder).glob('*.npz')}; return [(b, r[0], r[1]) for b, R in all_of(list_file).items() for r in R if (b, str(r[0]), str(r[1])) not in there]
+
+
 def join(folder, out, list_file, side=9000, res=3, over=180):
     """Each core from its own rectangle; where two basins share a town square on their line, the deeper water."""
     from flood.site import pack
@@ -51,7 +56,10 @@ def join(folder, out, list_file, side=9000, res=3, over=180):
     size = sum(pack.write(Path(out) / f'fine_{u * side}_{v * side}.bin', **b) for (u, v), b in B.items()); print(len(B), 'blocks,', round(size / 1e6, 2), 'MB'); return B
 
 
-if __name__ == '__main__' and sys.argv[1:2] == ['join']: join(*sys.argv[2:5])
+if __name__ == '__main__' and sys.argv[1:2] == ['join']:
+    gone = missing(sys.argv[2], sys.argv[4]); print(len(gone), 'rectangles missing', gone[:5])
+    if gone and sys.argv[5:] != ['some']: raise SystemExit('the map would have holes')
+    join(*sys.argv[2:5])
 elif __name__ == '__main__':
     side, over = [int(v) for v in sys.argv[2:]] + [6000, 180][len(sys.argv) - 2:]; A = all_of(sys.argv[1], side, over); R = [r for v in A.values() for r in v]; own, run = sum(r[4] for r in R), np.array([r[6] for r in R])
     print(len(A), 'basins,', len(R), 'rectangles,', round(own), 'km2 of the District,', round(run.sum()), 'km2 computed; the largest', round(run.max(), 1), 'km2, the middle one', round(float(np.median(run)), 1))

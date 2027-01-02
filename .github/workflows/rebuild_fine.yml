@@ -1,6 +1,6 @@
 name: rebuild-fine
 # The fine water of whole storms (flood/site/fine_run.py, rules/everywhere.md). Starts only when flood/site/fine_go.txt changes on the rebuild branch.
-# fine_go.txt: line 1 a note with "at once: 12"; then one line per storm: list of the hours run | storm | run numbers of the hours files (a later one replaces an earlier one) | in how many parts | which parts ("all", or "0 3 7-9")
+# fine_go.txt: line 1 a note with "at once: 12"; then one line per storm: list of the hours run | storm | run numbers of the hours files (a later one replaces an earlier one) | in how many parts | which parts ("all", or "0 3 7-9": a trial, joined with holes)
 # The rectangles stay with the run as "fine <list> <part>"; "fine-blocks <list>" holds the 9 km blocks for the page. Nothing is written to the repository.
 on:
   push:
@@ -22,7 +22,7 @@ jobs:
           t = open('flood/site/fine_go.txt').read().splitlines(); L = [[x.strip() for x in l.split('|')] for l in t[1:] if l.strip() and l[0] != '#']; assert L and all(re.fullmatch('site_[a-z0-9_]+', l[0]) and re.fullmatch('[a-z0-9]+', l[1]) and re.fullmatch('[0-9 ]+', l[2]) and re.fullmatch('[0-9]+', l[3]) and re.fullmatch('all|[0-9 -]+', l[4]) for l in L)
           def parts(l): return range(int(l[3])) if l[4] == 'all' else [i for q in l[4].split() for i in range(int(q.split('-')[0]), int(q.split('-')[-1]) + 1)]
           A = [dict(list=l[0], storm=l[1], runs=' '.join(l[2].split()), part=f'{i}/{int(l[3])}', name=f'{l[0]} {i}') for l in L for i in parts(l)]; assert len(A) <= 250
-          print('most=' + str(min(int(re.search(r'at once: (\d+)', t[0])[1]), 14))); print('all=' + json.dumps(A)); print('storms=' + json.dumps([dict(list=l[0]) for l in L if l[4] == 'all'])); print('plans=' + json.dumps([dict(list=l[0], storm=l[1], runs=' '.join(l[2].split())) for l in L]))
+          print('most=' + str(min(int(re.search(r'at once: (\d+)', t[0])[1]), 14))); print('all=' + json.dumps(A)); print('storms=' + json.dumps([dict(list=l[0], some='' if l[4] == 'all' else 'some') for l in L])); print('plans=' + json.dumps([dict(list=l[0], storm=l[1], runs=' '.join(l[2].split())) for l in L]))
           P
   windows:      # which hours every rectangle needs: the same plan for all parts
     needs: list
@@ -71,6 +71,6 @@ jobs:
       - run: pip install -q numpy scipy shapely pyproj pyyaml zstandard
       - uses: actions/download-artifact@v4
         with: {pattern: "fine ${{ matrix.what.list }} *", path: small, merge-multiple: true}
-      - run: python -m flood.site.rects join small blocks "$L"
+      - run: python -m flood.site.rects join small blocks "$L" ${{ matrix.what.some }}      # a whole storm with a rectangle missing stops here
       - uses: actions/upload-artifact@v4
         with: {name: "fine-blocks ${{ matrix.what.list }}", path: blocks, compression-level: 0}

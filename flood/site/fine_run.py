@@ -9,6 +9,7 @@ import numpy as np
 from flood import core
 from flood.site import everywhere as V, pack, rects
 
+LONG = 36      # hours: a longer storm runs fine in all its hours, since no rule for stopping early held on the slow rivers (rules/everywhere.md, the Assabet on 28 December)
 COST = 4 / 3600      # machine hours for a km2 and an hour of storm (Worcester, August 2021)
 
 
@@ -46,8 +47,8 @@ def windows(list_file, storm, hours, out):
     W = {}; rain = {k: v for k, v in np.load(core.HERE / f'data/storms/{storm}.npz').items() if k in ('rain', 'lat', 'lon')}; cost = [0., 0., 0.]
     for b, R in rects.all_of(list_file).items():
         z = np.load(f'{hours}/hours_{b}_{storm}.npz'); z = {k: z[k] for k in ('depth', 'box')}
-        for r in R: h = heavy(rain_of(storm, r, rain)); u = until(z, r, h); W[f'{b} {r[0]} {r[1]}'] = list(u); cost = [c + r[6] * n * COST for c, n in zip(cost, (h[1] - h[0] + 1, u[1] - u[0] + 1, len(z['depth']) - 1))]
-    Path(out).write_text(json.dumps(W)); print(len(W), 'rectangles; machine hours: heavy hours only', round(cost[0]), ', until the town run has topped', round(cost[1]), ', all hours', round(cost[2])); return W
+        for r in R: h = heavy(rain_of(storm, r, rain)); u = (1, len(z['depth']) - 1) if len(z['depth']) - 1 > LONG else until(z, r, h); W[f'{b} {r[0]} {r[1]}'] = list(u); cost = [c + r[6] * n * COST for c, n in zip(cost, (h[1] - h[0] + 1, u[1] - u[0] + 1, len(z['depth']) - 1))]
+    Path(out).write_text(json.dumps(W)); print(len(W), 'rectangles; machine hours: heavy hours only', round(cost[0]), ', as planned (all hours of a long storm, else until the town run has topped)', round(cost[1]), ', all hours', round(cost[2])); return W
 
 
 def parts(list_file, storm, n, plan=None):
