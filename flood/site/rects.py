@@ -97,7 +97,7 @@ def differ(new, old):
     for f in sorted(Path(new).glob('*.npz')):
         g = Path(old) / f.name
         if not g.exists(): print(f.name, 'is new'); continue
-        A, B = np.load(f), np.load(g); a, b = (pack.CM[z['top']] for z in (A, B)); d = np.abs(a - b); w = (a >= 15) | (b >= 15); print(f.name, 'squares', d.size, 'other water', int((d > 0).sum()), 'by more than 3 cm', int((d > 3).sum()), 'most', int(d.max()), 'cm; of', int(w.sum()), 'over 15 cm in one of them', int(((a >= 15) != (b >= 15)).sum()), 'in one only; other hours', {k: int((A[k] != B[k])[(a >= 15) & (b >= 15)].sum()) for k in ('since', 'until')}, 'road points', len(A['cm']), 'other', int((A['cm'] != B['cm']).sum()), 'most', int(np.abs(A['cm'] - B['cm']).max()), 'cm')
+        A, B = np.load(f), np.load(g); a, b = (pack.CM[z['top']] for z in (A, B)); d = np.abs(a - b); w = (a >= 15) | (b >= 15); print(f.name, 'squares', d.size, 'other water', int((d > 0).sum()), 'by more than 3 cm', int((d > 3).sum()), 'most', int(d.max()), 'cm; of', int(w.sum()), 'over 15 cm in one of them', int(((a >= 15) != (b >= 15)).sum()), 'in one only; other hours', {k: int((A[k] != B[k])[(a >= 15) & (b >= 15)].sum()) for k in ('since', 'until')}, 'road points', len(A['cm']), 'other', int((A['cm'] != B['cm']).sum()), 'most', int(np.abs(A['cm'] - B['cm']).max(initial=0)), 'cm')
 
 
 if __name__ == '__main__' and sys.argv[1:2] == ['join']:
