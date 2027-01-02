@@ -1,12 +1,12 @@
 {
- "made": "2027-01-02T13:45Z",
+ "made": "2027-01-02T14:00Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2027-01-02T13:45Z",
+ "last_condition": "2027-01-02T14:00Z",
  "reasons": [
   "Flood Warning until 2027-01-04T12:00Z (Acton)",
   "Flood Warning until further notice (Franklin, Holliston, Medfield, Medway, ...)",
@@ -14,7 +14,7 @@
  ],
  "sources": {
   "nws": {
-   "last": "2027-01-02T13:45Z",
+   "last": "2027-01-02T14:00Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -62,8 +62,8 @@
    "ahead": []
   },
   "radar": {
-   "last": "2027-01-02T13:42Z",
-   "next": "2027-01-02T13:44Z",
+   "last": "2027-01-02T13:58Z",
+   "next": "2027-01-02T14:00Z",
    "product": "MRMS RadarOnly QPE 1 h",
    "max_1h_mm": 0.4
   },
@@ -74,20 +74,20 @@
    "note": "newest cycle with 18 h out on AWS"
   },
   "forecast": {
-   "last": "2027-01-02T07:55Z",
-   "issued": "2027-01-02T06:00Z",
+   "last": "2027-01-02T13:52Z",
+   "issued": "2027-01-02T12:00Z",
    "next": "every 6 h (HRRR 00/06/12/18Z cycles, ~4 h later)",
    "state": "quiet",
-   "headline": "No road closures expected in District 3 in the next 48 h; an NWS river Flood Warning (Franklin, Holliston, Medfield) is in force from Fri 2:25 PM until further notice",
+   "headline": "No road closures expected in District 3 in the next 48 h; an NWS river Flood Warning (Franklin, Holliston, Medfield) is in force from Sat 4:57 AM until further notice",
    "gate": false,
    "valid": [
-    "2027-01-02T06:00Z",
-    "2027-01-04T06:00Z"
+    "2027-01-02T12:00Z",
+    "2027-01-04T12:00Z"
    ]
   },
   "live_feeds": {
-   "last": "2027-01-02T12:49Z",
-   "next": "2027-01-02T13:49Z",
+   "last": "2027-01-02T13:46Z",
+   "next": "2027-01-02T14:46Z",
    "feeds": {
     "rain": "ok",
     "nowcast": "ok",
@@ -99,8 +99,8 @@
    }
   },
   "usgs_gauges": {
-   "last": "2027-01-02T12:50Z",
-   "next": "2027-01-02T13:50Z",
+   "last": "2027-01-02T13:46Z",
+   "next": "2027-01-02T14:46Z",
    "gauges": 37,
    "note": "USGS updates every ~15 min; this site reads them hourly (live feeds)"
   }
