@@ -371,3 +371,14 @@ The gauge file of 28 December was fetched while the rivers were still up, with h
 | highest flow, middle | 1.35 (5 inside .75 to 1.33) | 1.30 (6) |
 | storm water by hour 44, middle | 1.22 (8) | 1.24 (7) |
 On 13 gauges it was 1.41 and 1.40. C still misses 1.33, so the verdict does not change, by less than I told Mo ("41 % too high" is 35 % on the fuller record). next.yaml would be inside, and the page's own version has no such file to compare. The slow valleys stay the trouble: Otter 2.08, Sevenmile 2.04, Gates 1.76, Nashoba 1.73, Maynard 1.69. From now on a storm's gauges are fetched again after five days before a mark on them is called final.
+
+## Opening the dry places one by one (written 2 Jan 2027 12:37Z, before any picture or number of this step was read)
+Mo saw no real difference between the town map and the fine one, so the 77-town fine map waits and the work goes to the known places the model leaves dry. All places of MassDOT's list that lie on a road of ours are opened, wet ones too, as a control. They stay a guard: what they teach may name a cause, but no number of the model is set on them.
+For each place, on the lidar as measured (1 m, no opening cut) in a window of 800 m, the same for 20 control points per place (a random point on a road of the same kind within 3 km, 400 m or more from any pin), what the road within 120 m of the pin can hold before it spills:
+1. our cut: 15 cm or more as measured, under 15 cm on the model's ground. Then the opening we cut at a mapped crossing empties it (an open pipe of any size, never blocked).
+2. pin: under 15 cm within 120 m, 15 cm or more on the same road within 400 m.
+3. river: under 1.5 m above a brook or river with 1 km2 or more within 100 m (from the earlier reading).
+4. shallow: 5 to 15 cm as measured. Lane water that a 15 cm mark can't count.
+5. road sag: the lowest point of the road's own line within 250 m each way lies within 120 m of the pin, at least 30 cm under both ends, yet water leaves sideways. Then a curb, wall, barrier or bank that the ground doesn't show must hold it.
+6. none of these: a slope. Water can only run past.
+A cause counts as real only if it is clearly more common at the places than at the controls (5 in 100 by drawing); otherwise it says how roads are here, not why these flood. Then every place is looked at on a picture, and what the picture shows is written beside the number, also where it disagrees.
