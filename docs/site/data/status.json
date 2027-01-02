@@ -1,49 +1,36 @@
 {
- "made": "2027-01-02T09:55Z",
+ "made": "2027-01-02T10:10Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2027-01-02T09:55Z",
+ "last_condition": "2027-01-02T10:10Z",
  "reasons": [
-  "Flood Warning until 2027-01-03T00:00Z (Framingham, Natick, Sudbury, Wayland)",
   "Flood Warning until 2027-01-04T12:00Z (Acton)",
-  "Flood Warning until further notice (Franklin, Holliston, Medfield, Medway, ...)"
+  "Flood Warning until further notice (Franklin, Holliston, Medfield, Medway, ...)",
+  "Flood Warning until 2027-01-03T00:00Z (Framingham, Natick, Sudbury, Wayland)"
  ],
  "sources": {
   "nws": {
-   "last": "2027-01-02T09:55Z",
+   "last": "2027-01-02T10:10Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
      "event": "Flood Warning",
-     "sent": "2027-01-01T19:25Z",
-     "start": "2027-01-01T19:25Z",
-     "end": "2027-01-03T00:00Z",
-     "towns": [
-      "Framingham",
-      "Natick",
-      "Sudbury",
-      "Wayland"
-     ],
-     "vtec": "/O.CON.KBOX.FL.W.0036.000000T0000Z-270103T0000Z/"
-    },
-    {
-     "event": "Flood Warning",
-     "sent": "2027-01-01T19:25Z",
-     "start": "2027-01-01T19:25Z",
+     "sent": "2027-01-02T09:57Z",
+     "start": "2027-01-02T09:57Z",
      "end": "2027-01-04T12:00Z",
      "towns": [
       "Acton"
      ],
-     "vtec": "/O.EXT.KBOX.FL.W.0049.000000T0000Z-270104T1200Z/"
+     "vtec": "/O.CON.KBOX.FL.W.0049.000000T0000Z-270104T1200Z/"
     },
     {
      "event": "Flood Warning",
-     "sent": "2027-01-01T19:25Z",
-     "start": "2027-01-01T19:25Z",
+     "sent": "2027-01-02T09:57Z",
+     "start": "2027-01-02T09:57Z",
      "end": null,
      "towns": [
       "Franklin",
@@ -55,15 +42,28 @@
       "Sherborn"
      ],
      "open_ended": true,
-     "expires": "2027-01-02T11:00Z",
+     "expires": "2027-01-02T18:00Z",
      "vtec": "/O.CON.KBOX.FL.W.0034.000000T0000Z-000000T0000Z/"
+    },
+    {
+     "event": "Flood Warning",
+     "sent": "2027-01-02T09:57Z",
+     "start": "2027-01-02T09:57Z",
+     "end": "2027-01-03T00:00Z",
+     "towns": [
+      "Framingham",
+      "Natick",
+      "Sudbury",
+      "Wayland"
+     ],
+     "vtec": "/O.CON.KBOX.FL.W.0036.000000T0000Z-270103T0000Z/"
     }
    ],
    "ahead": []
   },
   "radar": {
-   "last": "2027-01-02T09:52Z",
-   "next": "2027-01-02T09:54Z",
+   "last": "2027-01-02T10:06Z",
+   "next": "2027-01-02T10:08Z",
    "product": "MRMS RadarOnly QPE 1 h",
    "max_1h_mm": 0.0
   },
@@ -86,8 +86,8 @@
    ]
   },
   "live_feeds": {
-   "last": "2027-01-02T09:05Z",
-   "next": "2027-01-02T10:05Z",
+   "last": "2027-01-02T10:01Z",
+   "next": "2027-01-02T11:01Z",
    "feeds": {
     "rain": "ok",
     "nowcast": "ok",
@@ -99,8 +99,8 @@
    }
   },
   "usgs_gauges": {
-   "last": "2027-01-02T09:06Z",
-   "next": "2027-01-02T10:06Z",
+   "last": "2027-01-02T10:02Z",
+   "next": "2027-01-02T11:02Z",
    "gauges": 37,
    "note": "USGS updates every ~15 min; this site reads them hourly (live feeds)"
   }
