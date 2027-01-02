@@ -1089,3 +1089,8 @@ Operations note 76 (30 Dec 18:53Z; open storms only; no held-out storm and no 24
       length and similar-traffic cuts), the three off-roster points miss everywhere and the made-up file was not kept.
   Report form: prediction rate at 3 % of roads, the red-line rate (list b) and the share of roads flagged beside it; under 5 located
   places, counts only. One storm adopts nothing; 26.8 % (33 of 123) stays the headline.
+
+- **Op note 81 (2 Jan 2027 12:55Z, READ1_HOLD28; no report opened):** read 1 is HELD. At 3 Jan 21:00Z the fresh pull of Op note 80 (a) is
+  still dispatched, so the reports are saved while the sources hold them, but the file is not opened, counted or scored. Nothing of
+  Op notes 80 (b) and (c) changes. The read waits until Mo has reviewed the one-page test plan of version 1 (his rule of 2 Jan: first a
+  working version, then proof against the simplest baselines). The 24 Dec read 1 (31 Dec) stands as taken.
