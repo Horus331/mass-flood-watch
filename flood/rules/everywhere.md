@@ -207,3 +207,18 @@ If 2 m is chosen all the same: the piece of Leominster took 294 minutes for 36 k
 
 ## Which middle storm (2 Jan 2027, 02:55Z, no fine map made)
 Share of the way from ordinary rain to the 10-year storm by the town run's water over the fine ground (fine_cm; design10 for now from top20 of the mended 3 m files, 7.89 and 5.34 cm): Worcester mid50 .12, mid65 .22, mid78 .37; Leominster .05, .12, .25. The mean of mid78 is .31, the nearest to one half, but far from it. A fourth candidate, mid95, is added now, before any fine map, and the two design10 runs are measured with the same program; the rule stays (the one nearest one half by the mean of both areas).
+
+## Worcester, the 10-year storm, mended 3 m against 2 m: READ 2 Jan 2027 03:55Z (run 53199008675, 267 min against 63; the hourly check found the same)
+Order of the roads .96, road points found .91, false .03: MET. So three of the four cells are met and Leominster in the 10-year storm is missed (.888): "3 m IS ENOUGH" stays NOT MET. 2 m costs 2.3 to 4.2 times as long.
+Where the two differ most (from the hourly check, on the page's version, whose city brooks run in open trenches): 601 road points have 30 cm in one and under 10 cm in the other, 97 % of them within 75 m of water 2 m deep or more: the I-290 ramps and Southbridge Street against McKeon Road across the river, and the Mill Brook line at Foster, Front, Franklin and Grafton Streets. Its guess, a bed one square wide that carries less on 2 m squares, I looked up at Foster Street: the bed is as wide on both (12 m, 748 and 702 m2 within 1 m of its lowest ground), and the water stands about 0.6 m higher at 2 m. So not the cause there, and the cause is open. Neither counts as the truth along these trenches. Version C carries those brooks in tunnels; if 2 m is ever offered as the better map, the two are compared on C's water first.
+
+## The middle storm is mid95 (2 Jan 2027, 03:55Z, no fine map made)
+Share of the way by fine_cm, all from one program: Worcester 1.313 in ordinary rain, 5.318 for mid95, 7.918 for the 10-year storm: .61; Leominster .491, 2.953, 5.355: .51; mean .56. mid78 .31. By the written rule it is mid95.
+
+## What the test may open (written 2 Jan 2027, 03:58Z, before any fine map of it; found by the hourly check)
+By rain and runoff all five judging storms probably lie at or below mid95, so a pass would say nothing about the stretch from there to the 10-year storm. So:
+1. The town run alone measures the share of each: ev20240109, ev20240306 (both areas), sep2018 (Leominster, sealed: water only), and three more that no ladder has read: ev20080906 (both), ev20110908 and ev20110827 (Leominster). For Worcester also mid110, a designed storm of 110 mm.
+2. Every storm among these with a share between 0 and 1 judges; the marks are the ones written before.
+3. An area's upper stretch is open only if a storm there, at least .15 above mid95 and .15 below the 10-year storm, counts and passes. mid110 has the shape of the maps themselves: a pass on it alone opens nothing and is reported as weak; a miss closes.
+4. Without such a storm a pass opens the ladder in that area only up to mid95; above that the forecast stays on the town run.
+5. The fine maps themselves still wait for the choice of 3 m or 2 m.
