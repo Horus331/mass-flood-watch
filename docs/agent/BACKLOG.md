@@ -445,6 +445,8 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
 
 - **PEAK_HOUR1 / PAGE_WEIGHT1 (2 Jan 10Z, pointers; the rebuild owns them):** 5-8 % of the 3 m squares drawn with 15 cm have no hour kept (mend before any storm is computed); rough size 70-140 MB per storm for the District at 3 m.
 
+- **PUBLISH_ONCE1 [LIVE from the next submitted cycle, 2 Jan 11:10Z] (2 Jan 11Z, found by the autopilot):** the District forecast job published the same complete set once per member that finished during a publish (7 times on 2 Jan 06Z). Mended in forecast_d3.slurm with a PUBLISHED_ALL flag; checks (a)-(d) in docs/proto/forecast/PUBLISH_ONCE1.md, to read on the next three cycles.
+
 ## Watch every run
 - **Nowcast method:** flag any `pysteps_error` in docs/site/data nowcast.json (failing since 14 Dec; fix after the storm is scored).
 - **Archive health:** read docs/proto/live/archive_health.json. Flag it in the hand-off when `yesterday_complete` is false, when

@@ -15,3 +15,4 @@
 | CROSS_AREA1: MA Stream Crossing Project areas vs culvert areas | thread | 2 Jan | done 06:20Z: stopped at check (a), 10 crossings in District 3 |
 | GATE_CALLS1 | thread | 2 Jan | not run: needs the sealed storm dates (rebuild only) and a rain history; handed to the rebuild |
 | AQUEDUCT1 arm prepared (LF_XING_SKIP) | thread | 2 Jan | ready 08:15Z, not queued; rides with the next practice batch |
+| PUBLISH_ONCE1: publish the complete forecast set once | thread | 2 Jan | live 11:10Z; checks on the next three cycles |

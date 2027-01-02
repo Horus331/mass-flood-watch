@@ -41,7 +41,7 @@ IFS=, read -ra M <<< "$MEMBERS"; N=${#M[@]}; J=${SLURM_ARRAY_TASK_ID:-0}
 STAGE=${STAGE:-}; [[ "$STAGE" =~ ^(|solve|post)$ ]] || { echo "STAGE must be solve or post"; exit 2; }
 MEM=${M[$J]}; TAG=$(echo $CYCLE | tr -dc 0-9); FC=$LF_WORK/fcd3_${PFX}_$TAG; R=$FC/m$J; mkdir -p $FC
 now() { date -u +%Y-%m-%dT%H:%M:%SZ; }
-if [ "$STAGE" != post ]; then rm -rf $R; mkdir -p $R; echo "start=$(now)" > $R/times; echo "member=$MEM" >> $R/times; nvidia-smi || true; fi
+if [ "$STAGE" != post ]; then rm -rf $R; rm -f $FC/PUBLISHED_ALL; mkdir -p $R; echo "start=$(now)" > $R/times; echo "member=$MEM" >> $R/times; nvidia-smi || true; fi
 NAME=fcd3_${PFX}_${TAG}_m$J
 export LF_NO_UPLOAD=1 OMP_NUM_THREADS=${SLURM_NTASKS:-8} GIT_SHA=$(git rev-parse --short HEAD)
 export BOX=128000,856000,206000,946000 RES=20 STORM=forecast LF_RAIN=hrrr LF_HRRR_INIT=$MEM LF_HRRR_HOURS=$HOURS LF_ALLOW_DRY=1 LF_HRRR_NBHD=20,90
@@ -92,6 +92,7 @@ exec 9>$FC/pack.lock; flock 9
 NDONE=$( (ls -d $FC/m*/DONE $FC/m*/FAILED 2>/dev/null || true) | wc -l)   # ls exits 2 when one pattern matches nothing: under set -eo pipefail that ended every task
 if [ $J != 0 ] && [ $NDONE -lt $N ]; then echo "member $J done; $NDONE of $N finished, publishing later"; exit 0; fi
 if [ $J != 0 ] && [ ! -f $FC/m0/DONE ] && [ ! -f $FC/m0/FAILED ]; then echo "last member but the issue member is still running: it publishes"; exit 0; fi
+if [ -f $FC/PUBLISHED_ALL ]; then echo "member $J done; the complete set ($N of $N) is already published"; exit 0; fi   # PUBLISH_ONCE1 (2 Jan 2027): members that finished while another published the full set do not publish it again
 P=$FC/pack; mkdir -p $P
 python proto/forecast.py gate --init $CYCLE $( [ "${FORCE:-0}" = 1 ] && echo --force ) --out $P/gate.json --github-output $P/gate.env > $P/gate.txt 2>&1 || { tail $P/gate.txt; exit 1; }
 python - $P/gate.json "$MEMBERS" <<'PY'
@@ -109,7 +110,7 @@ if [ "$PUBLISH" = 0 ]; then   # test run (SPINUP_D3.md): only the k-of-n readout
   O=docs/proto/forecast/spinup; mkdir -p $REPO/$O; cp $P/kofn.json $REPO/$O/${PFX}_${TAG}_kofn.json
   for d in $FC/m*; do [ -f $d/times ] && { echo "[$(basename $d)]"; cat $d/times; grep -m20 -iE 'spin|mrms' $d/w9_solve.txt 2>/dev/null; }; done > $REPO/$O/${PFX}_${TAG}_times.txt
   cd $REPO; exec 8>"$HOME/.mfw_repo_git.lock"; flock -w 1800 8 || true
-  bash tools/commit_paths.sh "Forecast test $PFX $CYCLE: k-of-n readout (no site files)" $O/${PFX}_${TAG}_kofn.json $O/${PFX}_${TAG}_times.txt || true
+  if bash tools/commit_paths.sh "Forecast test $PFX $CYCLE: k-of-n readout (no site files)" $O/${PFX}_${TAG}_kofn.json $O/${PFX}_${TAG}_times.txt; then [ $NDONE -eq $N ] && touch $FC/PUBLISHED_ALL; fi
   exit 0
 fi
 JD=$(basename $(dirname $DIR)); RD=$(cat $FC/$JD/OUTDIR)
@@ -174,3 +175,4 @@ fi
 MSG="Forecast $PFX $CYCLE: whole District 3 at 20 m on Turing, shadow run ($(python -c "import json;s=json.load(open('docs/site/data/${PFX}_status.json'));print(s.get('likely_closed'), 'likely,', s.get('possible'), 'possible')"))"
 exec 8>"$HOME/.mfw_repo_git.lock"; flock -w 1800 8 || echo "git lock wait timed out"   # take turns with other jobs on this shared repository
 bash tools/commit_paths.sh "$MSG" $ADD
+if [ $NDONE -eq $N ]; then touch $FC/PUBLISHED_ALL; fi   # PUBLISH_ONCE1: set only after the last commit succeeded (set -e stops the job on a failed push, so the next member publishes)
