@@ -441,6 +441,8 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
 
 - **AQUEDUCT1 arm READY (2 Jan 08Z, not queued):** plans open_base_v1_xs / open_bw0_v1_xs and a 14-job draft (docs/proto/calib/aqueduct1_xs_jobs_draft.json) with two live-grid no-rain box pairs; marks in PREREG_AQUEDUCT1.md 'Arm ready'. Goes with the next practice batch. Pointers (rebuild's): JOIN_NUMBA1 (the fine-map join job lacks numba and would stop), FULL_JOIN1 (join rehearsal over 370 rectangles passed, 34 s, 4.2 GB, no road point lost), PARTS_60.
 
+- **GAUGE_BLANK1 (2 Jan 09Z, cause found, not mended; old lab page):** docs/live.json's 'gauges' are the 4 coastal NOAA tide gauges (refresh/live_refresh.py), not the 37 river gauges. In the empty runs every tide request came back as non-JSON (run log 2 Jan 06:36Z: JSONDecodeError for all 4), and the writer skips a failed gauge, so the list is empty: in effect 'not read'. Carrying the old values forward would show hours-old tide levels as current on docs/lab.html unless the page shows their time, which is new public text (Mo's yes). Left as is; a retry inside the same run is the safe mend if it recurs often. Pointer (rebuild's): HOUR_KEEP1 (keep a 30 cm span beside the 15 cm one in the fine storm files, or closing times at 3 m are lost). Literature lead only: HESS 30, 5097 (2026), rain-on-grid 5 m on one GPU.
+
 ## Watch every run
 - **Nowcast method:** flag any `pysteps_error` in docs/site/data nowcast.json (failing since 14 Dec; fix after the storm is scored).
 - **Archive health:** read docs/proto/live/archive_health.json. Flag it in the hand-off when `yesterday_complete` is false, when
