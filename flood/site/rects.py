@@ -70,10 +70,25 @@ def join(folder, out, list_file, side=9000, res=3, over=180):
     size = sum(pack.write(Path(out) / f'fine_{u * side}_{v * side}.bin', **b) for (u, v), b in B.items()); print(len(B), 'blocks,', round(size / 1e6, 2), 'MB'); return B
 
 
+def agree(folder, out, list_file, side=9000, res=3):
+    """Does the joined map hold what the pieces hold in their cores? Every square that has land there: the same water, or deeper where two basins share it. Prints the time of the pieces too."""
+    from flood.site import pack
+    together(list_file); land = base.outline(); n = side // res; B = {tuple(int(v) // side for v in f.stem.split('_')[1:]): pack.read(f) for f in Path(out).glob('fine_*.bin')}; same = less = more = gone = 0; sec = work = 0.
+    for f in sorted(Path(folder).glob('*.npz')):
+        z = np.load(f); a = json.loads(str(z['about'])); h, w = z['top'].shape; cores = cut(a['basin'], land); inside = lambda c: max(min(c[2], a['x0'] + w * res) - max(c[0], a['x0']), 0) * max(min(c[3], a['y0'] + h * res) - max(c[1], a['y0']), 0); c = max((q[5] for q in cores), key=inside)
+        y, x = np.nonzero(~z['outside']); X, Y = a['x0'] + (x + .5) * res, a['y0'] + (y + .5) * res; m = (X > c[0]) & (X < c[2]) & (Y > c[1]) & (Y < c[3]); y, x, X, Y = y[m], x[m], X[m], Y[m]; t = z['top'][y, x].astype(int); g = np.full(len(t), -1)
+        for k in {(int(u), int(v)) for u, v in zip(X[::997] // side, Y[::997] // side)} | {(int(u // side), int(v // side)) for u in (X.min(), X.max()) for v in (Y.min(), Y.max())}:
+            q = (X // side == k[0]) & (Y // side == k[1])
+            if k in B and q.any(): i, j = ((Y[q] - k[1] * side) // res).astype(int), ((X[q] - k[0] * side) // res).astype(int); g[q] = np.where(B[k]['have'][i, j] > 0, B[k]['top'][i, j].astype(int), -1)
+        same += int((g == t).sum()); more += int((g > t).sum()); less += int(((g < t) & (g >= 0)).sum()); gone += int((g < 0).sum()); sec += a['seconds']; work += (~z['outside']).sum() * res ** 2 / 1e6 * (a['hours'][1] - a['hours'][0] + 1)
+    print(f'squares in the cores: {same} the same, {more} deeper on a shared line, {less} shallower, {gone} missing; {sec / max(work, 1e-9):.2f} s for a km2 and an hour')
+    if less or gone: raise SystemExit('the map does not hold what the pieces hold')
+
+
 if __name__ == '__main__' and sys.argv[1:2] == ['join']:
     gone = missing(sys.argv[2], sys.argv[4]); print(len(gone), 'rectangles missing', gone[:5])
     if gone and sys.argv[5:] != ['some']: raise SystemExit('the map would have holes')
-    join(*sys.argv[2:5])
+    join(*sys.argv[2:5]); agree(*sys.argv[2:5])
 elif __name__ == '__main__':
     side, over = [int(v) for v in sys.argv[2:]] + [6000, 180][len(sys.argv) - 2:]; A = all_of(sys.argv[1], side, over); R = [r for v in A.values() for r in v]; own, run = sum(r[4] for r in R), np.array([r[6] for r in R])
     print(len(A), 'basins,', len(R), 'rectangles,', round(own), 'km2 of the District,', round(run.sum()), 'km2 computed; the largest', round(run.max(), 1), 'km2, the middle one', round(float(np.median(run)), 1))
