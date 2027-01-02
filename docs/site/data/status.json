@@ -1,20 +1,20 @@
 {
- "made": "2027-01-02T12:28Z",
+ "made": "2027-01-02T12:44Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2027-01-02T12:28Z",
+ "last_condition": "2027-01-02T12:44Z",
  "reasons": [
   "Flood Warning until 2027-01-04T12:00Z (Acton)",
-  "Flood Warning until 2027-01-03T00:00Z (Framingham, Natick, Sudbury, Wayland)",
-  "Flood Warning until further notice (Franklin, Holliston, Medfield, Medway, ...)"
+  "Flood Warning until further notice (Franklin, Holliston, Medfield, Medway, ...)",
+  "Flood Warning until 2027-01-03T00:00Z (Framingham, Natick, Sudbury, Wayland)"
  ],
  "sources": {
   "nws": {
-   "last": "2027-01-02T12:28Z",
+   "last": "2027-01-02T12:44Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -26,19 +26,6 @@
       "Acton"
      ],
      "vtec": "/O.CON.KBOX.FL.W.0049.000000T0000Z-270104T1200Z/"
-    },
-    {
-     "event": "Flood Warning",
-     "sent": "2027-01-02T09:57Z",
-     "start": "2027-01-02T09:57Z",
-     "end": "2027-01-03T00:00Z",
-     "towns": [
-      "Framingham",
-      "Natick",
-      "Sudbury",
-      "Wayland"
-     ],
-     "vtec": "/O.CON.KBOX.FL.W.0036.000000T0000Z-270103T0000Z/"
     },
     {
      "event": "Flood Warning",
@@ -57,13 +44,26 @@
      "open_ended": true,
      "expires": "2027-01-02T18:00Z",
      "vtec": "/O.CON.KBOX.FL.W.0034.000000T0000Z-000000T0000Z/"
+    },
+    {
+     "event": "Flood Warning",
+     "sent": "2027-01-02T09:57Z",
+     "start": "2027-01-02T09:57Z",
+     "end": "2027-01-03T00:00Z",
+     "towns": [
+      "Framingham",
+      "Natick",
+      "Sudbury",
+      "Wayland"
+     ],
+     "vtec": "/O.CON.KBOX.FL.W.0036.000000T0000Z-270103T0000Z/"
     }
    ],
    "ahead": []
   },
   "radar": {
-   "last": "2027-01-02T12:26Z",
-   "next": "2027-01-02T12:28Z",
+   "last": "2027-01-02T12:40Z",
+   "next": "2027-01-02T12:42Z",
    "product": "MRMS RadarOnly QPE 1 h",
    "max_1h_mm": 0.6
   },
