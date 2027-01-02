@@ -4,6 +4,7 @@ The town run gives the rain that stays on top and the water that crosses the edg
 python -m flood.site.everywhere beside <basin> <squares> <west south width height> <out.npz> [experiment, stored] [0: as before the narrow ways out were kept open]      the ground beside the road points, once for an area
 -> out.npz: top [y, x] deepest water of every square, cm; last, hourly frames (cm) every hour; top20 the same from the town run; ground, cm; road, xy, cm (deepest at every road point), cm20 (the town run at the same points and hours); about"""
 import json, sys, time
+from pathlib import Path
 import numpy as np
 from scipy.ndimage import binary_dilation, distance_transform_edt
 from flood import water
