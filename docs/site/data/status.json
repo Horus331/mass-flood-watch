@@ -1,21 +1,20 @@
 {
- "made": "2027-01-02T03:46Z",
+ "made": "2027-01-02T04:01Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2027-01-02T03:46Z",
+ "last_condition": "2027-01-02T04:01Z",
  "reasons": [
   "Flood Warning until 2027-01-03T00:00Z (Framingham, Natick, Sudbury, Wayland)",
-  "Flood Warning until 2027-01-02T03:52Z (Acton, Berlin, Bolton, Hudson, ...)",
   "Flood Warning until 2027-01-04T12:00Z (Acton)",
   "Flood Warning until further notice (Franklin, Holliston, Medfield, Medway, ...)"
  ],
  "sources": {
   "nws": {
-   "last": "2027-01-02T03:46Z",
+   "last": "2027-01-02T04:01Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -30,24 +29,6 @@
       "Wayland"
      ],
      "vtec": "/O.CON.KBOX.FL.W.0036.000000T0000Z-270103T0000Z/"
-    },
-    {
-     "event": "Flood Warning",
-     "sent": "2027-01-01T19:25Z",
-     "start": "2027-01-01T19:25Z",
-     "end": "2027-01-02T03:52Z",
-     "towns": [
-      "Acton",
-      "Berlin",
-      "Bolton",
-      "Hudson",
-      "Marlborough",
-      "Maynard",
-      "Stow",
-      "Sudbury",
-      "Wayland"
-     ],
-     "vtec": "/O.EXT.KBOX.FL.W.0044.000000T0000Z-270102T0352Z/"
     },
     {
      "event": "Flood Warning",
@@ -81,8 +62,8 @@
    "ahead": []
   },
   "radar": {
-   "last": "2027-01-02T03:42Z",
-   "next": "2027-01-02T03:44Z",
+   "last": "2027-01-02T03:58Z",
+   "next": "2027-01-02T04:00Z",
    "product": "MRMS RadarOnly QPE 1 h",
    "max_1h_mm": 0.0
   },
