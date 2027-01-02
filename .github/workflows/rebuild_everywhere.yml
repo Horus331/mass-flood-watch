@@ -19,7 +19,7 @@ jobs:
         run: |
           python3 - <<'P' >> "$GITHUB_OUTPUT"
           import json, re
-          t = open('flood/site/everywhere.txt').read().splitlines(); L = [[x.strip() for x in l.split('|')] for l in t[1:] if l.strip() and l[0] != '#']; assert all(re.fullmatch('[0-9]{12}', l[0]) and re.fullmatch('[a-z0-9]+', l[1]) and re.fullmatch('[23 ]+', l[2]) and re.fullmatch('[0-9 ]+', l[3]) for l in L)
+          t = open('flood/site/everywhere.txt').read().splitlines(); L = [[x.strip() for x in l.split('|')] for l in t[1:] if l.strip() and l[0] != '#']; assert all(re.fullmatch('[0-9]{12}', l[0]) and re.fullmatch('[a-z0-9]+', l[1]) and re.fullmatch('[023 ]+', l[2]) and re.fullmatch('[0-9 ]+', l[3]) for l in L)
           print('most=' + str(min(int(re.search(r'at once: (\d+)', t[0])[1]), 14))); print('all=' + json.dumps([' '.join([l[0], l[1], l[2].replace(' ', ','), l[3], str(int(l[4])) if len(l) > 4 and l[4] else '0', str(int(l[5])) if len(l) > 5 else '3']) for l in L]))
           P
   area:
@@ -38,6 +38,7 @@ jobs:
           python -c "import json, sys; json.dump(dict(experiment='experiments/stored.yaml', jobs=[[[sys.argv[1]], [sys.argv[2]]]]), open('/tmp/one.json', 'w')); from flood.jobs import hours_run; hours_run.main('/tmp/one.json', 0, 'run')" "$b" "$s"; mv "run/send/hours_${b}_$s.npz" out/; du -sh out
       - run: |
           read b s r x y w h old fast <<< "$WHAT"; git config user.name mfw-bot; git config user.email mfw-bot@users.noreply.github.com; d=flood/results/everywhere_ways; mkdir -p $d
+          if [ "$r" = 0 ]; then d=flood/results/town_depth; mkdir -p $d; python -m flood.site.everywhere town "out/hours_${b}_$s.npz" $x $y $w $h "$d/${b}_$s.json"; r=""; git add $d; git commit -qm "Mean depth of the town run: one storm"; for k in 1 2 3 4 5 6 7 8; do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 15 + 3)); done; fi      # only the town run
           for q in ${r//,/ }; do f="${b}_${s}_${q}m.npz"; python -m flood.site.everywhere $b $s out "out/$f" $q $x $y $w $h 0 0 stored $fast; python -m flood.site.everywhere small "out/$f" "$d/$f"
             git add $d; git commit -qm "Fine water over a whole area: one piece"; for k in 1 2 3 4 5 6 7 8; do git pull -q --rebase && git push -q && break; sleep $((RANDOM % 15 + 3)); done; done
       - uses: actions/upload-artifact@v4

@@ -16,7 +16,7 @@ def main():
             if not np.isfinite(v) and 0 <= h < len(q): v = float(q[h])
         if not np.isfinite(v): v = days.get(s, {}).get('flow', {}).get(G, np.nan); v = float(v) if v is not None else np.nan
         if np.isfinite(v): out[s] = round(v, 2)
-    usual = float(np.median(list(out.values()))); out |= {s: round(usual, 2) for s in ('design10', 'design500', 'ordinary25')}      # rain that belongs to no day: the middle of all storms
+    usual = float(np.median(list(out.values()))); out |= {s: round(usual, 2) for s in ('design10', 'design500', 'ordinary25', 'mid50', 'mid65', 'mid78')}      # rain that belongs to no day: the middle of all storms
     J = dict(gauge=G, place='010700040203', km2=json.loads((D / 'usgs_basins.json').read_text())[G]['km2'], m3s=out); (D / 'release.json').write_text(json.dumps(J, indent=0)); print(len(out), 'storms', J['km2'], 'km2', out.get('ev20261228w'), {k: out.get(k) for k in ('aug2021', 'sep2023')})
 
 

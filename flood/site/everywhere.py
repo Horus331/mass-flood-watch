@@ -104,4 +104,10 @@ def small(path, out):
     np.savez_compressed(out, since=since, until=until, **{k: z[k] for k in ('road', 'xy', 'cm', 'cm20', 'about', 'dry')}, outside=z['ground'] < 0, top_cm=z['top'], top=pack.code(z['top'].astype(float), 3), top20=pack.code(z['top20'].astype(float), 3))
 
 
-if __name__ == '__main__': small(*sys.argv[2:]) if sys.argv[1] == 'small' else beside(*sys.argv[2:]) if sys.argv[1] == 'beside' else main(*sys.argv[1:])
+def town(path, x0, y0, wide, high, out):
+    """How deep the town run alone stands in a rectangle: the deepest water of every 20 m square, mean over the land, cm. For choosing a middle storm (rules/everywhere.md)."""
+    z = np.load(path); x0, y0, wide, high = (int(v) for v in (x0, y0, wide, high)); a, c = int(y0 - z['box'][1]) // D, int(x0 - z['box'][0]) // D; assert a >= 0 <= c; S = np.s_[a:a + high // D, c:c + wide // D]; low = np.isfinite(z['low'][S]); d = z['depth'][(slice(None), *S)].max(0)[low]
+    J = dict(file=Path(path).stem, mean_cm=round(float(d.mean()), 3), over_15_cm=round(float((d >= 15).mean()), 4), squares=int(low.sum())); Path(out).write_text(json.dumps(J)); print(J)
+
+
+if __name__ == '__main__': town(*sys.argv[2:]) if sys.argv[1] == 'town' else small(*sys.argv[2:]) if sys.argv[1] == 'small' else beside(*sys.argv[2:]) if sys.argv[1] == 'beside' else main(*sys.argv[1:])
