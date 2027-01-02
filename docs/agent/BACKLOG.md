@@ -443,6 +443,8 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
 
 - **GAUGE_BLANK1 (2 Jan 09Z, cause found, not mended; old lab page):** docs/live.json's 'gauges' are the 4 coastal NOAA tide gauges (refresh/live_refresh.py), not the 37 river gauges. In the empty runs every tide request came back as non-JSON (run log 2 Jan 06:36Z: JSONDecodeError for all 4), and the writer skips a failed gauge, so the list is empty: in effect 'not read'. Carrying the old values forward would show hours-old tide levels as current on docs/lab.html unless the page shows their time, which is new public text (Mo's yes). Left as is; a retry inside the same run is the safe mend if it recurs often. Pointer (rebuild's): HOUR_KEEP1 (keep a 30 cm span beside the 15 cm one in the fine storm files, or closing times at 3 m are lost). Literature lead only: HESS 30, 5097 (2026), rain-on-grid 5 m on one GPU.
 
+- **PEAK_HOUR1 / PAGE_WEIGHT1 (2 Jan 10Z, pointers; the rebuild owns them):** 5-8 % of the 3 m squares drawn with 15 cm have no hour kept (mend before any storm is computed); rough size 70-140 MB per storm for the District at 3 m.
+
 ## Watch every run
 - **Nowcast method:** flag any `pysteps_error` in docs/site/data nowcast.json (failing since 14 Dec; fix after the storm is scored).
 - **Archive health:** read docs/proto/live/archive_health.json. Flag it in the hand-off when `yesterday_complete` is false, when
