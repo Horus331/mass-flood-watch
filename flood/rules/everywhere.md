@@ -196,3 +196,6 @@ For the middle storm (written before September 2023 at 2 m is read): the sentenc
 
 ## Heavy hours, third rule, the Assabet on 28 December: READ 2 Jan 2027 01:55Z (run 53199008684)
 Squares .998 and 1.000 found, road points over 15 cm .995, 7 of 7 closed roads; road points over 30 cm .972 of 107 where .98 was asked, three points short: NOT MET. All three places had to pass, so the third rule is out for storms like this one, and it saves nothing there (hours 4 to 54 of 54, 7,334 s against 7,662). No fourth rule. Long wet storms run all their hours. In short summer storms on the page (August 2021, where it passed in two places nobody had read) it may be used.
+
+## The time for the page's three storms (2 Jan 2027, 02:05Z)
+The 10 hours told to Mo are for a storm of 24 hours. His page's storms last 31, 55 and 54: in all hours some 800 machine hours, about 57 hours on 14 machines. The cut to heavy hours is out for the two long ones. Told to him the same day, before any answer.
