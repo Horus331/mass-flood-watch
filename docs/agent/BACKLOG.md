@@ -447,6 +447,8 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
 
 - **PUBLISH_ONCE1 [LIVE from the next submitted cycle, 2 Jan 11:10Z] (2 Jan 11Z, found by the autopilot):** the District forecast job published the same complete set once per member that finished during a publish (7 times on 2 Jan 06Z). Mended in forecast_d3.slurm with a PUBLISHED_ALL flag; checks (a)-(d) in docs/proto/forecast/PUBLISH_ONCE1.md, to read on the next three cycles.
 
+- **USGS_SWEEP1 (2 Jan 12Z, done; docs/proto/usgs/USGS_SWEEP1.md):** every direct call to the old USGS service listed as live, one-off or archive; the two live ones moved (river-road gauge heights now through usgs_api.py, same read both ways on 5 gauges; lf_inflow skips the old site service from 22 Feb). usgs_api.iv() form kept stable for the rebuild. Pointers (rebuild's): LIVE_LEAD1 (its forecast preparation stops when 1 mm or more fell in the 24 h before the cycle; mend rehearsed), LIVE_READY1 (sunlight file, the USGS service that shuts 22 Feb, about 3 h for the first step).
+
 ## Watch every run
 - **Nowcast method:** flag any `pysteps_error` in docs/site/data nowcast.json (failing since 14 Dec; fix after the storm is scored).
 - **Archive health:** read docs/proto/live/archive_health.json. Flag it in the hand-off when `yesterday_complete` is false, when

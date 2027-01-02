@@ -4,6 +4,7 @@ Newest first. Model changes, live-system changes and evaluation results that cha
 
 ## 2027-01-02
 
+- USGS_SWEEP1: the river-road gauge log now reads USGS through the shared reader (proto/usgs_api.py), and the model's inflow step stops asking the old USGS site service after it shuts on 22 Feb 2027. Same gauge values read both ways on all five gauges. docs/proto/usgs/USGS_SWEEP1.md.
 - PUBLISH_ONCE1 (Turing forecast job, operations only): the District 3 forecast publishes its complete set of members once, not once per member that finishes during a publish (2 Jan 06Z cycle: 7 publishes). Closures and headline unchanged. docs/proto/forecast/PUBLISH_ONCE1.md.
 - PLAN_ENV1 extended (Turing scripts, no live change): design_storm, hist_storm, run_plan_display, run_plan_gpu and score_plan stop a task when its plan cannot be read, as repost_plan and run_inlets already do.
 

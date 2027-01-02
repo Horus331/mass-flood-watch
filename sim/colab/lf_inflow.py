@@ -193,7 +193,9 @@ def site_areas(pts, log=print, pad=0.02):
     try:
         sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'proto')); import usgs_api as U
     except ImportError: return None
-    out = legacy_areas(list(pts), log)            # one request per 100 gauges (13 Dec 2026: the OGC bbox query pages through thousands
+    import datetime as _dt
+    out = legacy_areas(list(pts), log) if _dt.date.today() < U.LEGACY_OFF else None   # USGS_SWEEP1 (2 Jan 2027): the old site service only until it is switched off; then straight to OGC
+    # legacy_areas: one request per 100 gauges (13 Dec 2026: the OGC bbox query pages through thousands
     if out is not None: return out                # of locations and used up the shared hourly key quota)
     lo = [p[0] for p in pts.values()]; la = [p[1] for p in pts.values()]
     try: M = U.ogc_sites_meta(bbox=(min(lo) - pad, min(la) - pad, max(lo) + pad, max(la) + pad))
