@@ -435,6 +435,8 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
 
 - **LEO_UPPER1 / STRIP_N1 / HOLD_NEED1 (2 Jan 05Z, pointers; the rebuild owns them):** probably no real storm can judge the upper part of the live fine map (a scaled real storm proposed); smooth brook squares ruled out as the cause of high river tops (2-12 %); what the slow rivers would have to hold back on 28 Dec, 4 to 15 mm by river.
 
+- **CROSS_AREA1 (2 Jan 06Z, done, report only; docs/proto/culverts/CROSS_AREA1.md):** the MA Stream Crossing Project (ver. 2.0, CC0) has 1,428 crossings statewide but only 10 in the District 3 box, so check (a) (200 joins) fails and it stops; the 7 already joined agree with our areas (middle ratio 1.03). CULV_FIT1's two suspects are not in it. Pointers (rebuild's): NEAR_PICK1, ONE_MARK1, MOVED10_1; LEO_UPPER1 corrected: 8 Sept 2011 does land in Leominster's upper stretch (share .827).
+
 ## Watch every run
 - **Nowcast method:** flag any `pysteps_error` in docs/site/data nowcast.json (failing since 14 Dec; fix after the storm is scored).
 - **Archive health:** read docs/proto/live/archive_health.json. Flag it in the hand-off when `yesterday_complete` is false, when
