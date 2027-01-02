@@ -23,7 +23,9 @@ def reservations(txt):
         for tok in line.split():
             if '=' in tok:
                 k, v = tok.split('=', 1); kv[k] = v
-        out.append({k: kv.get(k) for k in ('ReservationName', 'StartTime', 'EndTime', 'Flags', 'NodeCnt', 'PartitionName', 'State')})
+        # publish only maintenance windows, and never the name: other people's reservations are not ours to show
+        if 'MAINT' in (kv.get('Flags') or '') or 'ALL_NODES' in (kv.get('Flags') or ''):
+            out.append({k: kv.get(k) for k in ('StartTime', 'EndTime', 'Flags')})
     return out
 
 def main():
