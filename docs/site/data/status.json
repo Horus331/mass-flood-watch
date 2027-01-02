@@ -1,20 +1,20 @@
 {
- "made": "2027-01-02T16:34Z",
+ "made": "2027-01-02T16:54Z",
  "made_by": "proto/sentinel.py",
  "doc": "docs/proto/live/SENTINEL.md",
  "state": "ACTIVE",
  "blind": false,
  "since": "2026-12-28T19:59Z",
  "raw_state": "ACTIVE",
- "last_condition": "2027-01-02T16:34Z",
+ "last_condition": "2027-01-02T16:54Z",
  "reasons": [
   "Flood Warning until 2027-01-04T12:00Z (Acton)",
-  "Flood Warning until 2027-01-03T00:00Z (Framingham, Natick, Sudbury, Wayland)",
-  "Flood Warning until further notice (Franklin, Holliston, Medfield, Medway, ...)"
+  "Flood Warning until further notice (Franklin, Holliston, Medfield, Medway, ...)",
+  "Flood Warning until 2027-01-03T00:00Z (Framingham, Natick, Sudbury, Wayland)"
  ],
  "sources": {
   "nws": {
-   "last": "2027-01-02T16:34Z",
+   "last": "2027-01-02T16:54Z",
    "next": "real time (checked every run)",
    "alerts": [
     {
@@ -26,19 +26,6 @@
       "Acton"
      ],
      "vtec": "/O.CON.KBOX.FL.W.0049.000000T0000Z-270104T1200Z/"
-    },
-    {
-     "event": "Flood Warning",
-     "sent": "2027-01-02T09:57Z",
-     "start": "2027-01-02T09:57Z",
-     "end": "2027-01-03T00:00Z",
-     "towns": [
-      "Framingham",
-      "Natick",
-      "Sudbury",
-      "Wayland"
-     ],
-     "vtec": "/O.CON.KBOX.FL.W.0036.000000T0000Z-270103T0000Z/"
     },
     {
      "event": "Flood Warning",
@@ -57,15 +44,28 @@
      "open_ended": true,
      "expires": "2027-01-02T18:00Z",
      "vtec": "/O.CON.KBOX.FL.W.0034.000000T0000Z-000000T0000Z/"
+    },
+    {
+     "event": "Flood Warning",
+     "sent": "2027-01-02T09:57Z",
+     "start": "2027-01-02T09:57Z",
+     "end": "2027-01-03T00:00Z",
+     "towns": [
+      "Framingham",
+      "Natick",
+      "Sudbury",
+      "Wayland"
+     ],
+     "vtec": "/O.CON.KBOX.FL.W.0036.000000T0000Z-270103T0000Z/"
     }
    ],
    "ahead": []
   },
   "radar": {
-   "last": "2027-01-02T16:30Z",
-   "next": "2027-01-02T16:32Z",
+   "last": "2027-01-02T16:50Z",
+   "next": "2027-01-02T16:52Z",
    "product": "MRMS RadarOnly QPE 1 h",
-   "max_1h_mm": 0.2
+   "max_1h_mm": 0.1
   },
   "hrrr": {
    "last": "2027-01-02T15:00Z",
@@ -86,8 +86,8 @@
    ]
   },
   "live_feeds": {
-   "last": "2027-01-02T15:37Z",
-   "next": "2027-01-02T16:37Z",
+   "last": "2027-01-02T16:34Z",
+   "next": "2027-01-02T17:34Z",
    "feeds": {
     "rain": "ok",
     "nowcast": "ok",
@@ -99,8 +99,8 @@
    }
   },
   "usgs_gauges": {
-   "last": "2027-01-02T15:37Z",
-   "next": "2027-01-02T16:37Z",
+   "last": "2027-01-02T16:35Z",
+   "next": "2027-01-02T17:35Z",
    "gauges": 37,
    "note": "USGS updates every ~15 min; this site reads them hourly (live feeds)"
   }
