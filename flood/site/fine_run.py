@@ -13,6 +13,16 @@ LONG = 36      # hours: a longer storm runs fine in all its hours, since no rule
 COST = 4 / 3600      # machine hours for a km2 and an hour of storm (Worcester, August 2021)
 
 
+CORNER = {'010700061206': 'open_edge_alone'}      # basins with a town run of their own, kept in site/corner (the Merrimack comes from far outside), and the experiment that made it
+
+
+def hours_file(hours, basin, storm):
+    """The town run of a basin: from the folder of the list's run, or the corner's own."""
+    F = [Path(hours) / f'hours_{basin}_{storm}.npz', *(core.HERE / 'site/corner' / d / f'hours_{basin}_{storm}.npz' for d in ('', 'ordinary') if basin in CORNER)]; f = next((f for f in F if f.exists()), None)
+    if f is None: raise FileNotFoundError(f'no town run of {basin} in {storm}: {F}')
+    return f
+
+
 def heavy(rain, much=2.5, some=1.):
     """mm in every hour -> first and last hour of the hours file to run fine: from the hour before the first 1 mm to three hours after the last 2.5 mm; at least the six wettest hours. Hour h of the file is rain[h - 1]."""
     H = len(rain); k, w = np.flatnonzero(rain >= much), np.flatnonzero(rain >= some); c = np.convolve(rain, np.ones(6), 'valid'); a = int(c.argmax()); a, b = (min(a, w[0] - 1), max(a + 5, k[-1] + 3)) if len(k) else (a, a + 5); return int(max(a, 0)) + 1, int(min(b, H - 1)) + 1
@@ -46,7 +56,7 @@ def windows(list_file, storm, hours, out):
     """The hours to run fine of every rectangle, from the rain and the town run -> {basin west south: [first, last]}"""
     W = {}; rain = {k: v for k, v in np.load(core.HERE / f'data/storms/{storm}.npz').items() if k in ('rain', 'lat', 'lon')}; cost = [0., 0., 0.]
     for b, R in rects.all_of(list_file).items():
-        z = np.load(f'{hours}/hours_{b}_{storm}.npz'); z = {k: z[k] for k in ('depth', 'box')}
+        z = np.load(hours_file(hours, b, storm)); z = {k: z[k] for k in ('depth', 'box')}
         for r in R: h = heavy(rain_of(storm, r, rain)); u = (1, len(z['depth']) - 1) if len(z['depth']) - 1 > LONG else until(z, r, h); W[f'{b} {r[0]} {r[1]}'] = list(u); cost = [c + r[6] * n * COST for c, n in zip(cost, (h[1] - h[0] + 1, u[1] - u[0] + 1, len(z['depth']) - 1))]
     Path(out).write_text(json.dumps(W)); print(len(W), 'rectangles; machine hours: heavy hours only', round(cost[0]), ', as planned (all hours of a long storm, else until the town run has topped)', round(cost[1]), ', all hours', round(cost[2])); return W
 
@@ -56,14 +66,19 @@ def parts(list_file, storm, n, plan=None):
     z = {k: v for k, v in np.load(core.HERE / f'data/storms/{storm}.npz').items() if k in ('rain', 'lat', 'lon')}; W = json.loads(Path(plan).read_text()) if plan else {}; J = [(b, r, tuple(W.get(f'{b} {r[0]} {r[1]}') or heavy(rain_of(storm, r, z)))) for b, R in rects.all_of(list_file).items() for r in R]; cost = np.array([r[6] * (h[1] - h[0] + 1) * COST + .03 for _, r, h in J]); at = np.minimum(((np.cumsum(cost) - cost / 2) / cost.sum() * n).astype(int), n - 1); return [[j for j, k in zip(J, at) if k == p] for p in range(n)], [float(cost[at == p].sum()) for p in range(n)]
 
 
+def ready(list_file, storm, hours, part, plan=None):
+    """Stops where a part lacks a town run."""
+    k, n = (int(v) for v in part.split('/')); print([hours_file(hours, b, storm).name for b in sorted({b for b, _, _ in parts(list_file, storm, n, plan)[0][k]})])
+
+
 def main(list_file, storm, hours, out, part, plan=None):
     k, n = (int(v) for v in part.split('/')); J = parts(list_file, storm, n, plan)[0][k]; conf = Path(json.loads((core.HERE / f'experiments/{list_file}.json').read_text())['experiment']).stem; Path(out).mkdir(parents=True, exist_ok=True); now = None; lost = []
     for b, r, hrs in J:
         t = time.time(); f = Path(out) / f'{b}_{storm}_{r[0]}_{r[1]}.npz'
         if f.exists(): continue
         try:
-            if now != b: z = dict(np.load(f'{hours}/hours_{b}_{storm}.npz').items()); tray = V.before_water(b, storm, conf); over = V.culverts(z, b); now = b
-            save(f, b, storm, conf, tray, z, over, r, hrs); print(f.name, hrs, round((time.time() - t) / 60, 1), 'min', flush=True)
+            if now != b: z = dict(np.load(hours_file(hours, b, storm)).items()); own = CORNER.get(b, conf); tray = V.before_water(b, storm, own); over = V.culverts(z, b); now = b
+            save(f, b, storm, own, tray, z, over, r, hrs); print(f.name, hrs, round((time.time() - t) / 60, 1), 'min', flush=True)
         except Exception as e: import traceback; traceback.print_exc(); lost.append([b, r[:4], repr(e)[:200]])      # one rectangle must not take the others with it; the job fails in the end and says so
     if lost: (Path(out) / f'lost_{k}.json').write_text(json.dumps(lost)); raise SystemExit(f'{len(lost)} rectangles lost')
 
@@ -95,6 +110,7 @@ def trial(list_file, storm, hours, out, basin, place=1):
 
 
 if __name__ == '__main__' and sys.argv[1] == 'windows': windows(*sys.argv[2:])
+elif __name__ == '__main__' and sys.argv[1] == 'ready': ready(*sys.argv[2:])
 elif __name__ == '__main__' and sys.argv[1] == 'try': trial(*sys.argv[2:])
 elif __name__ == '__main__' and sys.argv[1] == 'plan': J, c = parts(sys.argv[2], sys.argv[3], int(sys.argv[4])); print(len(sum(J, [])), 'rectangles,', round(sum(c)), 'machine hours; the parts', [round(v, 1) for v in c]); q = [h[1] - h[0] + 1 for p in J for _, _, h in p]; print('fine hours, least, middle, most:', min(q), int(np.median(q)), max(q))
 elif __name__ == '__main__': main(*sys.argv[1:])

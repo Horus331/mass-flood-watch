@@ -53,7 +53,7 @@ jobs:
       - run: |      # the town run of this part's basins and no other
           mkdir -p hours; python -c "
           import sys; from flood.site import fine_run as F; k, n = map(int, sys.argv[3].split('/')); print(*sorted({b for b, _, _ in F.parts(sys.argv[1], sys.argv[2], n, 'plan.json')[0][k]}), sep='\n')" "$L" "$S" "$P" > basins.txt; cat basins.txt
-          for r in $RUNS; do gh run download $r -R "$GITHUB_REPOSITORY" -p "$L *" -D got; while read -r b; do find got -name "hours_${b}_$S.npz" -exec mv -f -t hours {} +; done < basins.txt; rm -rf got; done; ls -la hours; test "$(ls hours | wc -l)" = "$(wc -l < basins.txt)"
+          for r in $RUNS; do gh run download $r -R "$GITHUB_REPOSITORY" -p "$L *" -D got; while read -r b; do find got -name "hours_${b}_$S.npz" -exec mv -f -t hours {} +; done < basins.txt; rm -rf got; done; ls -la hours; python -m flood.site.fine_run ready "$L" "$S" hours "$P" plan.json
       - run: python -m flood.site.fine_run "$L" "$S" hours out "$P" plan.json
       - uses: actions/upload-artifact@v4
         if: always()
