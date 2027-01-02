@@ -1,0 +1,2023 @@
+{
+ "service": "https://services.arcgis.com/v01gqwM5QqNysAAi/ArcGIS/rest/services/Massachusetts_Stream_Crossings_Project_Web_Map_Service/FeatureServer",
+ "description": "This Web Map Service (WMS) is hosted on the USGS StreamStats web application for Massachusetts. The primary purpose is to provide preliminary stream crossing designs and hydraulic models for Federal, State, and local government agencies and private organizations. These data will provide valuable information for improving aquatic organism passage and flood resiliency for replacement stream crossing projects that meet the Massachusetts River and Stream Crossing Standards within the Massachusetts Wetlands Protection Act.",
+ "layers": [
+  {
+   "id": 0,
+   "name": "Massachusetts_Stream_Crossing_Locations",
+   "geometry": "esriGeometryPoint",
+   "count": 1428,
+   "count_d3_box": 10,
+   "fields": [
+    [
+     "OBJECTID",
+     "OBJECTID",
+     "esriFieldTypeOID"
+    ],
+    [
+     "CrosCode",
+     "NAACC Code",
+     "esriFieldTypeString"
+    ],
+    [
+     "ROAD",
+     "Road",
+     "esriFieldTypeString"
+    ],
+    [
+     "STREAM",
+     "Stream Name",
+     "esriFieldTypeString"
+    ],
+    [
+     "TOWN",
+     "Town/City",
+     "esriFieldTypeString"
+    ],
+    [
+     "HUC8",
+     "HUC8 Watershed",
+     "esriFieldTypeString"
+    ],
+    [
+     "HUC12",
+     "HUC12 Watershed",
+     "esriFieldTypeString"
+    ],
+    [
+     "LAT",
+     "Latitude",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "LON",
+     "Longitude",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "DRNAREA",
+     "Drainage Area",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ELEV",
+     "Mean Basin Elevation",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "LC06STOR",
+     "Percent Storage from NLCD2006",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BSLDEM10M",
+     "Mean Basin Slope from 10m DEM",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PK10AEP",
+     "10-year Peakflow",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PK4AEP",
+     "25-year Peakflow",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PK2AEP",
+     "50-year Peakflow",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PK1AEP",
+     "100-year Peakflow",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PK02AEP",
+     "500-year Peakflow",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BFWDTH",
+     "Bankfull Width",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BFDPTH",
+     "Bankfull Mean Depth",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "HQCOWFISH",
+     "Coldwater Fisheries Resources",
+     "esriFieldTypeSmallInteger"
+    ],
+    [
+     "HQACEC",
+     "Areas of Critical Environmental Concerns",
+     "esriFieldTypeSmallInteger"
+    ],
+    [
+     "HQBIOMAP",
+     "BioMap",
+     "esriFieldTypeSmallInteger"
+    ],
+    [
+     "HQWSRIVER",
+     "Wild and Scenic Rivers",
+     "esriFieldTypeSmallInteger"
+    ],
+    [
+     "HQFISHRUN",
+     "Diadromous Fish Run",
+     "esriFieldTypeSmallInteger"
+    ],
+    [
+     "RCPLINK",
+     "Critical Linkages",
+     "esriFieldTypeSmallInteger"
+    ],
+    [
+     "RCPCWLINK",
+     "Coldwater Critical Linkages",
+     "esriFieldTypeSmallInteger"
+    ],
+    [
+     "HQSCORE",
+     "Habitat Quality Category",
+     "esriFieldTypeString"
+    ],
+    [
+     "RCPSCORE",
+     "Restoration Connectivity Potential Category",
+     "esriFieldTypeString"
+    ],
+    [
+     "HWYCLASS",
+     "Roadway Classification",
+     "esriFieldTypeSmallInteger"
+    ],
+    [
+     "HWYHDF",
+     "Hydraulic Design Flood",
+     "esriFieldTypeString"
+    ],
+    [
+     "BCSPN10YR",
+     "Box Culvert Span 10YR",
+     "esriFieldTypeInteger"
+    ],
+    [
+     "BCHGT10YR",
+     "Box Culvert Height 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCLEN10YR",
+     "Box Culvert Length 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCAREA10YR",
+     "Box Culvert Area 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCMAT10YR",
+     "Box Culvert Material 10YR",
+     "esriFieldTypeString"
+    ],
+    [
+     "BCUSIE10YR",
+     "Box Culvert Upstream Channel Invert Elevation 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCDSIE10YR",
+     "Box Culvert Downstream Channel Invert Elevation 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCORDE10YR",
+     "Box Culvert Original Road Deck Elevation 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCLCE10YR",
+     "Box Culvert Low Chord Elevation 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCPRDE10YR",
+     "Box Culvert Potential Road Deck Elevation 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCIWSE10YR",
+     "Box Culvert Inlet Water-Surface Elevation 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCIFBD10YR",
+     "Box Culvert Inlet Freeboard 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCAPPV10YR",
+     "Box Culvert Approach Cross-Section Velocity 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCOUTV10YR",
+     "Box Culvert Outlet Velocity 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCAPPD10YR",
+     "Box Culvert Approach Cross-Section Water Depth 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCOUTD10YR",
+     "Box Culvert Outlet Water Depth 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCTYPE10YR",
+     "Box Culvert Type 10YR",
+     "esriFieldTypeString"
+    ],
+    [
+     "BCEMBT10YR",
+     "Box Culvert Embedment 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCSUBT10YR",
+     "Box Culvert Substrate 10YR",
+     "esriFieldTypeString"
+    ],
+    [
+     "BCSPNR10YR",
+     "Box Culvert Span Ratio 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCOR10YR",
+     "Box Culvert Openness Ratio 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCVR10YR",
+     "Box Culvert Velocity Ratio 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCDR10YR",
+     "Box Culvert Water Depth Ratio 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACSPN10YR",
+     "Arch Culvert Span 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACHGT10YR",
+     "Arch Culvert Height 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACLEN10YR",
+     "Arch Culvert Length 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACAREA10YR",
+     "Arch Culvert Area 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACMAT10YR",
+     "Arch Culvert Material 10YR",
+     "esriFieldTypeString"
+    ],
+    [
+     "ACUSIE10YR",
+     "Arch Culvert Upstream Channel Invert Elevation 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACDSIE10YR",
+     "Arch Culvert Downstream Channel Invert Elevation 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACORDE10YR",
+     "Arch Culvert Original Road Deck Elevation 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACLCE10YR",
+     "Arch Culvert Low Chord Elevation 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACPRDE10YR",
+     "Arch Culvert Potential Road Deck Elevation 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACIWSE10YR",
+     "Arch Culvert Inlet Water-Surface Elevation 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACIFBD10YR",
+     "Arch Culvert Inlet Freeboard 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACAPPV10YR",
+     "Arch Culvert Approach Cross-Section Velocity 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACOUTV10YR",
+     "Arch Culvert Outlet Velocity 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACAPPD10YR",
+     "Arch Culvert Approach Cross-Section Water Depth 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACOUTD10YR",
+     "Arch Culvert Outlet Water Depth 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACTYPE10YR",
+     "Arch Culvert Type 10YR",
+     "esriFieldTypeString"
+    ],
+    [
+     "ACEMBT10YR",
+     "Arch Culvert Embedment 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACSUBT10YR",
+     "Arch Culvert Substrate 10YR",
+     "esriFieldTypeString"
+    ],
+    [
+     "ACSPNR10YR",
+     "Arch Culvert Span Ratio 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACOR10YR",
+     "Arch Culvert Openness Ratio 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACVR10YR",
+     "Arch Culvert Velocity Ratio 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACDR10YR",
+     "Arch Culvert Water Depth Ratio 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCDIAM10YR",
+     "Pipe Culvert Diameter 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCLEN10YR",
+     "Pipe Culvert Length 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCAREA10YR",
+     "Pipe Culvert Area 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCMAT10YR",
+     "Pipe Culvert Material 10YR",
+     "esriFieldTypeString"
+    ],
+    [
+     "PCUSIE10YR",
+     "Pipe Culvert Upstream Channel Invert Elevation 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCDSIE10YR",
+     "Pipe Culvert Downstream Channel Invert Elevation 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCORDE10YR",
+     "Pipe Culvert Original Road Deck Elevation 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCLCE10YR",
+     "Pipe Culvert Low Chord Elevation 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCPRDE10YR",
+     "Pipe Culvert Potential Road Deck Elevation 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCIWSE10YR",
+     "Pipe Culvert Inlet Water-Surface Elevation 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCIFBD10YR",
+     "Pipe Culvert Inlet Freeboard 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCAPPV10YR",
+     "Pipe Culvert Approach Cross-Section Velocity 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCOUTV10YR",
+     "Pipe Culvert Outlet Velocity 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCAPPD10YR",
+     "Pipe Culvert Approach Cross-Section Water Depth 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCOUTD10YR",
+     "Pipe Culvert Outlet Water Depth 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCTYPE10YR",
+     "Pipe Culvert Type 10YR",
+     "esriFieldTypeString"
+    ],
+    [
+     "PCEMBT10YR",
+     "Pipe Culvert Embedment 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCSUBT10YR",
+     "Pipe Culvert Substrate 10YR",
+     "esriFieldTypeString"
+    ],
+    [
+     "PCSPNR10YR",
+     "Pipe Culvert Span Ratio 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCOR10YR",
+     "Pipe Culvert Openness Ratio 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCVR10YR",
+     "Pipe Culvert Velocity Ratio 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCDR10YR",
+     "Pipe Culvert Water Depth Ratio 10YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCSPN25YR",
+     "Box Culvert Span 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCHGT25YR",
+     "Box Culvert Height 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCLEN25YR",
+     "Box Culvert Length 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCAREA25YR",
+     "Box Culvert Area 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCMAT25YR",
+     "Box Culvert Material 25YR",
+     "esriFieldTypeString"
+    ],
+    [
+     "BCUSIE25YR",
+     "Box Culvert Upstream Channel Invert Elevation 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCDSIE25YR",
+     "Box Culvert Downstream Channel Invert Elevation 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCORDE25YR",
+     "Box Culvert Original Road Deck Elevation 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCLCE25YR",
+     "Box Culvert Low Chord Elevation 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCPRDE25YR",
+     "Box Culvert Potential Road Deck Elevation 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCIWSE25YR",
+     "Box Culvert Inlet Water-Surface Elevation 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCIFBD25YR",
+     "Box Culvert Inlet Freeboard 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCAPPV25YR",
+     "Box Culvert Approach Cross-Section Velocity 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCOUTV25YR",
+     "Box Culvert Outlet Velocity 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCAPPD25YR",
+     "Box Culvert Approach Cross-Section Water Depth 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCOUTD25YR",
+     "Box Culvert Outlet Water Depth 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCTYPE25YR",
+     "Box Culvert Type 25YR",
+     "esriFieldTypeString"
+    ],
+    [
+     "BCEMBT25YR",
+     "Box Culvert Embedment 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCSUBT25YR",
+     "Box Culvert Substrate 25YR",
+     "esriFieldTypeString"
+    ],
+    [
+     "BCSPNR25YR",
+     "Box Culvert Span Ratio 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCOR25YR",
+     "Box Culvert Openness Ratio 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCVR25YR",
+     "Box Culvert Velocity Ratio 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCDR25YR",
+     "Box Culvert Water Depth Ratio 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACSPN25YR",
+     "Arch Culvert Span 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACHGT25YR",
+     "Arch Culvert Height 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACLEN25YR",
+     "Arch Culvert Length 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACAREA25YR",
+     "Arch Culvert Area 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACMAT25YR",
+     "Arch Culvert Material 25YR",
+     "esriFieldTypeString"
+    ],
+    [
+     "ACUSIE25YR",
+     "Arch Culvert Upstream Channel Invert Elevation 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACDSIE25YR",
+     "Arch Culvert Downstream Channel Invert Elevation 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACORDE25YR",
+     "Arch Culvert Original Road Deck Elevation 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACLCE25YR",
+     "Arch Culvert Low Chord Elevation 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACPRDE25YR",
+     "Arch Culvert Potential Road Deck Elevation 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACIWSE25YR",
+     "Arch Culvert Inlet Water-Surface Elevation 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACIFBD25YR",
+     "Arch Culvert Inlet Freeboard 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACAPPV25YR",
+     "Arch Culvert Approach Cross-Section Velocity 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACOUTV25YR",
+     "Arch Culvert Outlet Velocity 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACAPPD25YR",
+     "Arch Culvert Approach Cross-Section Water Depth 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACOUTD25YR",
+     "Arch Culvert Outlet Water Depth 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACTYPE25YR",
+     "Arch Culvert Type 25YR",
+     "esriFieldTypeString"
+    ],
+    [
+     "ACEMBT25YR",
+     "Arch Culvert Embedment 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACSUBT25YR",
+     "Arch Culvert Substrate 25YR",
+     "esriFieldTypeString"
+    ],
+    [
+     "ACSPNR25YR",
+     "Arch Culvert Span Ratio 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACOR25YR",
+     "Arch Culvert Openness Ratio 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACVR25YR",
+     "Arch Culvert Velocity Ratio 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACDR25YR",
+     "Arch Culvert Water Depth Ratio 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCDIAM25YR",
+     "Pipe Culvert Diameter 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCLEN25YR",
+     "Pipe Culvert Length 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCAREA25YR",
+     "Pipe Culvert Area 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCMAT25YR",
+     "Pipe Culvert Material 25YR",
+     "esriFieldTypeString"
+    ],
+    [
+     "PCUSIE25YR",
+     "Pipe Culvert Upstream Channel Invert Elevation 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCDSIE25YR",
+     "Pipe Culvert Downstream Channel Invert Elevation 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCORDE25YR",
+     "Pipe Culvert Original Road Deck Elevation 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCLCE25YR",
+     "Pipe Culvert Low Chord Elevation 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCPRDE25YR",
+     "Pipe Culvert Potential Road Deck Elevation 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCIWSE25YR",
+     "Pipe Culvert Inlet Water-Surface Elevation 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCIFBD25YR",
+     "Pipe Culvert Inlet Freeboard 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCAPPV25YR",
+     "Pipe Culvert Approach Cross-Section Velocity 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCOUTV25YR",
+     "Pipe Culvert Outlet Velocity 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCAPPD25YR",
+     "Pipe Culvert Approach Cross-Section Water Depth 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCOUTD25YR",
+     "Pipe Culvert Outlet Water Depth 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCTYPE25YR",
+     "Pipe Culvert Type 25YR",
+     "esriFieldTypeString"
+    ],
+    [
+     "PCEMBT25YR",
+     "Pipe Culvert Embedment 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCSUBT25YR",
+     "Pipe Culvert Substrate 25YR",
+     "esriFieldTypeString"
+    ],
+    [
+     "PCSPNR25YR",
+     "Pipe Culvert Span Ratio 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCOR25YR",
+     "Pipe Culvert Openness Ratio 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCVR25YR",
+     "Pipe Culvert Velocity Ratio 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCDR25YR",
+     "Pipe Culvert Water Depth Ratio 25YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCSPN50YR",
+     "Box Culvert Span 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCHGT50YR",
+     "Box Culvert Height 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCLEN50YR",
+     "Box Culvert Length 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCAREA50YR",
+     "Box Culvert Area 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCMAT50YR",
+     "Box Culvert Material 50YR",
+     "esriFieldTypeString"
+    ],
+    [
+     "BCUSIE50YR",
+     "Box Culvert Upstream Channel Invert Elevation 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCDSIE50YR",
+     "Box Culvert Downstream Channel Invert Elevation 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCORDE50YR",
+     "Box Culvert Original Road Deck Elevation 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCLCE50YR",
+     "Box Culvert Low Chord Elevation 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCPRDE50YR",
+     "Box Culvert Potential Road Deck Elevation 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCIWSE50YR",
+     "Box Culvert Inlet Water-Surface Elevation 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCIFBD50YR",
+     "Box Culvert Inlet Freeboard 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCAPPV50YR",
+     "Box Culvert Approach Cross-Section Velocity 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCOUTV50YR",
+     "Box Culvert Outlet Velocity 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCAPPD50YR",
+     "Box Culvert Approach Cross-Section Water Depth 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCOUTD50YR",
+     "Box Culvert Outlet Water Depth 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCTYPE50YR",
+     "Box Culvert Type 50YR",
+     "esriFieldTypeString"
+    ],
+    [
+     "BCEMBT50YR",
+     "Box Culvert Embedment 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCSUBT50YR",
+     "Box Culvert Substrate 50YR",
+     "esriFieldTypeString"
+    ],
+    [
+     "BCSPNR50YR",
+     "Box Culvert Span Ratio 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCOR50YR",
+     "Box Culvert Openness Ratio 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCVR50YR",
+     "Box Culvert Velocity Ratio 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCDR50YR",
+     "Box Culvert Water Depth Ratio 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACSPN50YR",
+     "Arch Culvert Span 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACHGT50YR",
+     "Arch Culvert Height 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACLEN50YR",
+     "Arch Culvert Length 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACAREA50YR",
+     "Arch Culvert Area 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACMAT50YR",
+     "Arch Culvert Material 50YR",
+     "esriFieldTypeString"
+    ],
+    [
+     "ACUSIE50YR",
+     "Arch Culvert Upstream Channel Invert Elevation 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACDSIE50YR",
+     "Arch Culvert Downstream Channel Invert Elevation 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACORDE50YR",
+     "Arch Culvert Original Road Deck Elevation 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACLCE50YR",
+     "Arch Culvert Low Chord Elevation 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACPRDE50YR",
+     "Arch Culvert Potential Road Deck Elevation 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACIWSE50YR",
+     "Arch Culvert Inlet Water-Surface Elevation 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACIFBD50YR",
+     "Arch Culvert Inlet Freeboard 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACAPPV50YR",
+     "Arch Culvert Approach Cross-Section Velocity 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACOUTV50YR",
+     "Arch Culvert Outlet Velocity 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACAPPD50YR",
+     "Arch Culvert Approach Cross-Section Water Depth 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACOUTD50YR",
+     "Arch Culvert Outlet Water Depth 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACTYPE50YR",
+     "Arch Culvert Type 50YR",
+     "esriFieldTypeString"
+    ],
+    [
+     "ACEMBT50YR",
+     "Arch Culvert Embedment 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACSUBT50YR",
+     "Arch Culvert Substrate 50YR",
+     "esriFieldTypeString"
+    ],
+    [
+     "ACSPNR50YR",
+     "Arch Culvert Span Ratio 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACOR50YR",
+     "Arch Culvert Openness Ratio 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACVR50YR",
+     "Arch Culvert Velocity Ratio 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACDR50YR",
+     "Arch Culvert Water Depth Ratio 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCDIAM50YR",
+     "Pipe Culvert Diameter 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCLEN50YR",
+     "Pipe Culvert Length 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCAREA50YR",
+     "Pipe Culvert Area 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCMAT50YR",
+     "Pipe Culvert Material 50YR",
+     "esriFieldTypeString"
+    ],
+    [
+     "PCUSIE50YR",
+     "Pipe Culvert Upstream Channel Invert Elevation 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCDSIE50YR",
+     "Pipe Culvert Downstream Channel Invert Elevation 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCORDE50YR",
+     "Pipe Culvert Original Road Deck Elevation 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCLCE50YR",
+     "Pipe Culvert Low Chord Elevation 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCPRDE50YR",
+     "Pipe Culvert Potential Road Deck Elevation 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCIWSE50YR",
+     "Pipe Culvert Inlet Water-Surface Elevation 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCIFBD50YR",
+     "Pipe Culvert Inlet Freeboard 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCAPPV50YR",
+     "Pipe Culvert Approach Cross-Section Velocity 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCOUTV50YR",
+     "Pipe Culvert Outlet Velocity 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCAPPD50YR",
+     "Pipe Culvert Approach Cross-Section Water Depth 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCOUTD50YR",
+     "Pipe Culvert Outlet Water Depth 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCTYPE50YR",
+     "Pipe Culvert Type 50YR",
+     "esriFieldTypeString"
+    ],
+    [
+     "PCEMBT50YR",
+     "Pipe Culvert Embedment 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCSUBT50YR",
+     "Pipe Culvert Substrate 50YR",
+     "esriFieldTypeString"
+    ],
+    [
+     "PCSPNR50YR",
+     "Pipe Culvert Span Ratio 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCOR50YR",
+     "Pipe Culvert Openness Ratio 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCVR50YR",
+     "Pipe Culvert Velocity Ratio 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCDR50YR",
+     "Pipe Culvert Water Depth Ratio 50YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCSPN1HYR",
+     "Box Culvert Span 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCHGT1HYR",
+     "Box Culvert Height 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCLEN1HYR",
+     "Box Culvert Length 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCAREA1HYR",
+     "Box Culvert Area 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCMAT1HYR",
+     "Box Culvert Material 100YR",
+     "esriFieldTypeString"
+    ],
+    [
+     "BCUSIE1HYR",
+     "Box Culvert Upstream Channel Invert Elevation 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCDSIE1HYR",
+     "Box Culvert Downstream Channel Invert Elevation 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCORDE1HYR",
+     "Box Culvert Original Road Deck Elevation 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCLCE1HYR",
+     "Box Culvert Low Chord Elevation 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCPRDE1HYR",
+     "Box Culvert Potential Road Deck Elevation 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCIWSE1HYR",
+     "Box Culvert Inlet Water-Surface Elevation 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCIFBD1HYR",
+     "Box Culvert Inlet Freeboard 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCAPPV1HYR",
+     "Box Culvert Approach Cross-Section Velocity 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCOUTV1HYR",
+     "Box Culvert Outlet Velocity 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCAPPD1HYR",
+     "Box Culvert Approach Cross-Section Water Depth 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCOUTD1HYR",
+     "Box Culvert Outlet Water Depth 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCTYPE1HYR",
+     "Box Culvert Type 100YR",
+     "esriFieldTypeString"
+    ],
+    [
+     "BCEMBT1HYR",
+     "Box Culvert Embedment 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCSUBT1HYR",
+     "Box Culvert Substrate 100YR",
+     "esriFieldTypeString"
+    ],
+    [
+     "BCSPNR1HYR",
+     "Box Culvert Span Ratio 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCOR1HYR",
+     "Box Culvert Openness Ratio 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCVR1HYR",
+     "Box Culvert Velocity Ratio 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCDR1HYR",
+     "Box Culvert Water Depth Ratio 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACSPN1HYR",
+     "Arch Culvert Span 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACHGT1HYR",
+     "Arch Culvert Height 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACLEN1HYR",
+     "Arch Culvert Length 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACAREA1HYR",
+     "Arch Culvert Area 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACMAT1HYR",
+     "Arch Culvert Material 100YR",
+     "esriFieldTypeString"
+    ],
+    [
+     "ACUSIE1HYR",
+     "Arch Culvert Upstream Channel Invert Elevation 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACDSIE1HYR",
+     "Arch Culvert Downstream Channel Invert Elevation 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACORDE1HYR",
+     "Arch Culvert Original Road Deck Elevation 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACLCE1HYR",
+     "Arch Culvert Low Chord Elevation 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACPRDE1HYR",
+     "Arch Culvert Potential Road Deck Elevation 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACIWSE1HYR",
+     "Arch Culvert Inlet Water-Surface Elevation 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACIFBD1HYR",
+     "Arch Culvert Inlet Freeboard 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACAPPV1HYR",
+     "Arch Culvert Approach Cross-Section Velocity 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACOUTV1HYR",
+     "Arch Culvert Outlet Velocity 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACAPPD1HYR",
+     "Arch Culvert Approach Cross-Section Water Depth 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACOUTD1HYR",
+     "Arch Culvert Outlet Water Depth 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACTYPE1HYR",
+     "Arch Culvert Type 100YR",
+     "esriFieldTypeString"
+    ],
+    [
+     "ACEMBT1HYR",
+     "Arch Culvert Embedment 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACSUBT1HYR",
+     "Arch Culvert Substrate 100YR",
+     "esriFieldTypeString"
+    ],
+    [
+     "ACSPNR1HYR",
+     "Arch Culvert Span Ratio 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACOR1HYR",
+     "Arch Culvert Openness Ratio 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACVR1HYR",
+     "Arch Culvert Velocity Ratio 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACDR1HYR",
+     "Arch Culvert Water Depth Ratio 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCDIAM1HYR",
+     "Pipe Culvert Diameter 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCLEN1HYR",
+     "Pipe Culvert Length 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCAREA1HYR",
+     "Pipe Culvert Area 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCMAT1HYR",
+     "Pipe Culvert Material 100YR",
+     "esriFieldTypeString"
+    ],
+    [
+     "PCUSIE1HYR",
+     "Pipe Culvert Upstream Channel Invert Elevation 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCDSIE1HYR",
+     "Pipe Culvert Downstream Channel Invert Elevation 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCORDE1HYR",
+     "Pipe Culvert Original Road Deck Elevation 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCLCE1HYR",
+     "Pipe Culvert Low Chord Elevation 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCPRDE1HYR",
+     "Pipe Culvert Potential Road Deck Elevation 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCIWSE1HYR",
+     "Pipe Culvert Inlet Water-Surface Elevation 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCIFBD1HYR",
+     "Pipe Culvert Inlet Freeboard 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCAPPV1HYR",
+     "Pipe Culvert Approach Cross-Section Velocity 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCOUTV1HYR",
+     "Pipe Culvert Outlet Velocity 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCAPPD1HYR",
+     "Pipe Culvert Approach Cross-Section Water Depth 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCOUTD1HYR",
+     "Pipe Culvert Outlet Water Depth 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCTYPE1HYR",
+     "Pipe Culvert Type 100YR",
+     "esriFieldTypeString"
+    ],
+    [
+     "PCEMBT1HYR",
+     "Pipe Culvert Embedment 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCSUBT1HYR",
+     "Pipe Culvert Substrate 100YR",
+     "esriFieldTypeString"
+    ],
+    [
+     "PCSPNR1HYR",
+     "Pipe Culvert Span Ratio 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCOR1HYR",
+     "Pipe Culvert Openness Ratio 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCVR1HYR",
+     "Pipe Culvert Velocity Ratio 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCDR1HYR",
+     "Pipe Culvert Water Depth Ratio 100YR",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCSPNSCS",
+     "Box Culvert Span SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCHGTSCS",
+     "Box Culvert Height SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCLENSCS",
+     "Box Culvert Length SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCAREASCS",
+     "Box Culvert Area SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCMATSCS",
+     "Box Culvert Material SCS",
+     "esriFieldTypeString"
+    ],
+    [
+     "BCUSIESCS",
+     "Box Culvert Upstream Channel Invert Elevation SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCDSIESCS",
+     "Box Culvert Downstream Channel Invert Elevation SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCORDESCS",
+     "Box Culvert Original Road Deck Elevation SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCLCESCS",
+     "Box Culvert Low Chord Elevation SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCPRDESCS",
+     "Box Culvert Potential Road Deck Elevation SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCIWSESCS",
+     "Box Culvert Inlet Water-Surface Elevation SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCIFBDSCS",
+     "Box Culvert Inlet Freeboard SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCAPPVSCS",
+     "Box Culvert Approach Cross-Section Velocity SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCOUTVSCS",
+     "Box Culvert Outlet Velocity SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCAPPDSCS",
+     "Box Culvert Approach Cross-Section Water Depth SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCOUTDSCS",
+     "Box Culvert Outlet Water Depth SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCTYPESCS",
+     "Box Culvert Type SCS",
+     "esriFieldTypeString"
+    ],
+    [
+     "BCEMBTSCS",
+     "Box Culvert Embedment SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCSUBTSCS",
+     "Box Culvert Substrate SCS",
+     "esriFieldTypeString"
+    ],
+    [
+     "BCSPNRSCS",
+     "Box Culvert Span Ratio SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCORSCS",
+     "Box Culvert Openness Ratio SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCVRSCS",
+     "Box Culvert Velocity Ratio SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "BCDRSCS",
+     "Box Culvert Water Depth Ratio SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACSPNSCS",
+     "Arch Culvert Span SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACHGTSCS",
+     "Arch Culvert Height SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACLENSCS",
+     "Arch Culvert Length SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACAREASCS",
+     "Arch Culvert Area SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACMATSCS",
+     "Arch Culvert Material SCS",
+     "esriFieldTypeString"
+    ],
+    [
+     "ACUSIESCS",
+     "Arch Culvert Upstream Channel Invert Elevation SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACDSIESCS",
+     "Arch Culvert Downstream Channel Invert Elevation SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACORDESCS",
+     "Arch Culvert Original Road Deck Elevation SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACLCESCS",
+     "Arch Culvert Low Chord Elevation SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACPRDESCS",
+     "Arch Culvert Potential Road Deck Elevation SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACIWSESCS",
+     "Arch Culvert Inlet Water-Surface Elevation SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACIFBDSCS",
+     "Arch Culvert Inlet Freeboard SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACAPPVSCS",
+     "Arch Culvert Approach Cross-Section Velocity SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACOUTVSCS",
+     "Arch Culvert Outlet Velocity SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACAPPDSCS",
+     "Arch Culvert Approach Cross-Section Water Depth SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACOUTDSCS",
+     "Arch Culvert Outlet Water Depth SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACTYPESCS",
+     "Arch Culvert Type SCS",
+     "esriFieldTypeString"
+    ],
+    [
+     "ACEMBTSCS",
+     "Arch Culvert Embedment SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACSUBTSCS",
+     "Arch Culvert Substrate SCS",
+     "esriFieldTypeString"
+    ],
+    [
+     "ACSPNRSCS",
+     "Arch Culvert Span Ratio SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACORSCS",
+     "Arch Culvert Openness Ratio SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACVRSCS",
+     "Arch Culvert Velocity Ratio SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "ACDRSCS",
+     "Arch Culvert Water Depth Ratio SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCDIAMSCS",
+     "Pipe Culvert Diameter SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCLENSCS",
+     "Pipe Culvert Length SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCAREASCS",
+     "Pipe Culvert Area SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCMATSCS",
+     "Pipe Culvert Material SCS",
+     "esriFieldTypeString"
+    ],
+    [
+     "PCUSIESCS",
+     "Pipe Culvert Upstream Channel Invert Elevation SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCDSIESCS",
+     "Pipe Culvert Downstream Channel Invert Elevation SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCORDESCS",
+     "Pipe Culvert Original Road Deck Elevation SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCLCESCS",
+     "Pipe Culvert Low Chord Elevation SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCPRDESCS",
+     "Pipe Culvert Potential Road Deck Elevation SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCIWSESCS",
+     "Pipe Culvert Inlet Water-Surface Elevation SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCIFBDSCS",
+     "Pipe Culvert Inlet Freeboard SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCAPPVSCS",
+     "Pipe Culvert Approach Cross-Section Velocity SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCOUTVSCS",
+     "Pipe Culvert Outlet Velocity SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCAPPDSCS",
+     "Pipe Culvert Approach Cross-Section Water Depth SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCOUTDSCS",
+     "Pipe Culvert Outlet Water Depth SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCTYPESCS",
+     "Pipe Culvert Type SCS",
+     "esriFieldTypeString"
+    ],
+    [
+     "PCEMBTSCS",
+     "Pipe Culvert Embedment SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCSUBTSCS",
+     "Pipe Culvert Substrate SCS",
+     "esriFieldTypeString"
+    ],
+    [
+     "PCSPNRSCS",
+     "Pipe Culvert Span Ratio SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCORSCS",
+     "Pipe Culvert Openness Ratio SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCVRSCS",
+     "Pipe Culvert Velocity Ratio SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "PCDRSCS",
+     "Pipe Culvert Water Depth Ratio SCS",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "LIDARDATE",
+     "Lidar Publication Date",
+     "esriFieldTypeString"
+    ],
+    [
+     "MODELVER",
+     "Massachusetts Stream Crossing Automated Model Software Version",
+     "esriFieldTypeString"
+    ],
+    [
+     "MODELDATE",
+     "Stream Crossing Automated Model Run Date",
+     "esriFieldTypeString"
+    ],
+    [
+     "NAACCDATE",
+     "NAACC Data Download Date",
+     "esriFieldTypeString"
+    ]
+   ]
+  },
+  {
+   "id": 1,
+   "name": "Massachusetts_Stream_Crossing_Watersheds",
+   "geometry": "esriGeometryPolygon",
+   "count": 1428,
+   "count_d3_box": 11,
+   "fields": [
+    [
+     "OBJECTID",
+     "OBJECTID",
+     "esriFieldTypeOID"
+    ],
+    [
+     "CrosCode",
+     "CrosCode",
+     "esriFieldTypeString"
+    ],
+    [
+     "DRNAREA",
+     "DRNAREA",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "Shape__Area",
+     "Shape__Area",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "Shape__Length",
+     "Shape__Length",
+     "esriFieldTypeDouble"
+    ]
+   ]
+  },
+  {
+   "id": 2,
+   "name": "Massachusetts_Stream_Crossing_Data_Dictionary",
+   "geometry": null,
+   "count": 374,
+   "count_d3_box": null,
+   "fields": [
+    [
+     "OBJECTID",
+     "ObjectID",
+     "esriFieldTypeOID"
+    ],
+    [
+     "Name",
+     "Name",
+     "esriFieldTypeString"
+    ],
+    [
+     "Code",
+     "Code",
+     "esriFieldTypeString"
+    ],
+    [
+     "Description",
+     "Description",
+     "esriFieldTypeString"
+    ],
+    [
+     "SCS_Standard",
+     "SCS_Standard",
+     "esriFieldTypeString"
+    ],
+    [
+     "Units",
+     "Units",
+     "esriFieldTypeString"
+    ],
+    [
+     "Measurement_Resolution",
+     "Measurement_Resolution",
+     "esriFieldTypeDouble"
+    ],
+    [
+     "Field_Type",
+     "Field_Type",
+     "esriFieldTypeString"
+    ],
+    [
+     "NoData_Values",
+     "NoData_Values",
+     "esriFieldTypeString"
+    ],
+    [
+     "NAACC_Field",
+     "NAACC_Field",
+     "esriFieldTypeString"
+    ],
+    [
+     "AEP_10_Design",
+     "AEP_10_Design",
+     "esriFieldTypeString"
+    ],
+    [
+     "AEP_04_Design",
+     "AEP_04_Design",
+     "esriFieldTypeString"
+    ],
+    [
+     "AEP_02_Design",
+     "AEP_02_Design",
+     "esriFieldTypeString"
+    ],
+    [
+     "AEP_01_Design",
+     "AEP_01_Design",
+     "esriFieldTypeString"
+    ],
+    [
+     "SCS_Culvert_Design",
+     "SCS_Culvert_Design",
+     "esriFieldTypeString"
+    ],
+    [
+     "In_Report",
+     "In_Report",
+     "esriFieldTypeString"
+    ],
+    [
+     "Groupings",
+     "Groupings",
+     "esriFieldTypeString"
+    ],
+    [
+     "Citation",
+     "Citation",
+     "esriFieldTypeString"
+    ]
+   ]
+  }
+ ]
+}
