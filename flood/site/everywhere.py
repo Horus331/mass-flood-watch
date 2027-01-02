@@ -105,10 +105,11 @@ def small(path, out):
     np.savez_compressed(out, since=since, until=until, **{k: z[k] for k in ('road', 'xy', 'cm', 'cm20', 'about', 'dry')}, outside=z['ground'] < 0, top_cm=z['top'], top=pack.code(z['top'].astype(float), 3), top20=pack.code(z['top20'].astype(float), 3))
 
 
-def town(path, x0, y0, wide, high, out):
-    """How deep the town run alone stands in a rectangle: the deepest water of every 20 m square, mean over the land, cm. For choosing a middle storm (rules/everywhere.md)."""
-    z = np.load(path); x0, y0, wide, high = (int(v) for v in (x0, y0, wide, high)); a, c = int(y0 - z['box'][1]) // D, int(x0 - z['box'][0]) // D; assert a >= 0 <= c; S = np.s_[a:a + high // D, c:c + wide // D]; low = np.isfinite(z['low'][S]); d = z['depth'][(slice(None), *S)].max(0)[low]
-    J = dict(file=Path(path).stem, mean_cm=round(float(d.mean()), 3), over_15_cm=round(float((d >= 15).mean()), 4), squares=int(low.sum())); Path(out).write_text(json.dumps(J)); print(J)
+def town(path, x0, y0, wide, high, out, conf='stored', res=3):
+    """How deep the town run alone stands in a rectangle, cm on average: over the lowest ground of its 20 m squares (mean_cm), and over the fine ground (fine_cm, as in top20 of the fine runs: what a ladder's steps go by). For choosing a middle storm (rules/everywhere.md)."""
+    z = np.load(path); name = Path(path).stem.split('_')[1]; x0, y0, wide, high = (int(v) for v in (x0, y0, wide, high)); a, c = int(y0 - z['box'][1]) // D, int(x0 - z['box'][0]) // D; assert a >= 0 <= c; S = np.s_[a:a + high // D, c:c + wide // D]; low = z['low'][S]; dep = z['depth'][(slice(None), *S)].astype('f4') / 100; on = np.isfinite(low); d = dep.max(0)[on] * 100
+    G, _ = ground(before_water(name, 'ordinary25', conf), np.s_[a * 10:(a + high // D) * 10, c * 10:(c + wide // D) * 10], x0, y0, res); r, q = (((np.arange(n) + .5) * res // D).astype(int) for n in G.shape); lev = np.where(dep.max(0) > .02, (dep + np.nan_to_num(low)).max(0), -999.); land = np.isfinite(G); t = np.maximum(lev[r[:, None], q[None]] - np.nan_to_num(G, nan=9e9), 0)[land] * 100
+    J = dict(file=Path(path).stem, mean_cm=round(float(d.mean()), 3), over_15_cm=round(float((d >= 15).mean()), 4), fine_cm=round(float(t.mean()), 3), fine_over_15_cm=round(float((t >= 15).mean()), 4), squares=int(on.sum())); Path(out).write_text(json.dumps(J)); print(J)
 
 
 if __name__ == '__main__': town(*sys.argv[2:]) if sys.argv[1] == 'town' else small(*sys.argv[2:]) if sys.argv[1] == 'small' else beside(*sys.argv[2:]) if sys.argv[1] == 'beside' else main(*sys.argv[1:])
