@@ -100,7 +100,23 @@ def nws(T):
     return R, raw
 
 
+def gauge_heights():
+    """USGS_SWEEP1 (2 Jan 2027): 30 days of gage height (00065) at the ROADS gauges through the shared reader proto/usgs_api.py (OGC API;
+    it falls back to the old WaterServices only until that is switched off on 22 Feb 2027).  {site: [(UTC datetime, ft), ...]}."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import usgs_api as U
+    G, used = U.iv(sites=sorted({r[0] for r in ROADS}), start=NOW - dt.timedelta(30), end=NOW, params=('00065',), meta=False)
+    print('usgs via usgs_api:', used, len(G), 'gauges')
+    return {c: [(dt.datetime.fromisoformat(t).astimezone(UTC), float(v)) for t, v in (g.get('series') or {}).get('00065', [])] for c, g in G.items()}
+
+
 def riverroad(T):
+    H = gauge_heights()
+    H = {c: h for c, h in H.items() if h}
+    if not H: raise RuntimeError('no gauge answered')
+    return river_rows(H), [dict(site=c, latest=[Z(max(h)[0]), max(h)[1]], highest_30d=max(x for _, x in h)) for c, h in H.items() if any(r[0] == c and max(x for _, x in h) >= r[1] for r in ROADS)]
+
+
+def _riverroad_direct_heights():   # USGS_SWEEP1: the pre-sweep read, kept only for the equivalence check (python proto/flood_sources_log.py usgscheck)
     H = {}                                                                # the old waterservices.usgs.gov is switched off in the first quarter of 2027: new service first
     for c in sorted({r[0] for r in ROADS}):
         try:
@@ -111,9 +127,7 @@ def riverroad(T):
     if not any(H.values()):
         j = http('https://waterservices.usgs.gov/nwis/iv/', format='json', sites=','.join(sorted({r[0] for r in ROADS})), parameterCd='00065', startDT=Z(NOW - dt.timedelta(30)), endDT=Z(NOW)).json()
         for t in j['value']['timeSeries']: H.setdefault(t['sourceInfo']['siteCode'][0]['value'], []).extend((dt.datetime.fromisoformat(p['dateTime']).astimezone(UTC), float(p['value'])) for v in t['values'] for p in v['value'] if float(p['value']) > -900)
-    H = {c: h for c, h in H.items() if h}
-    if not H: raise RuntimeError('no gauge answered')
-    return river_rows(H), [dict(site=c, latest=[Z(max(h)[0]), max(h)[1]], highest_30d=max(x for _, x in h)) for c, h in H.items() if any(r[0] == c and max(x for _, x in h) >= r[1] for r in ROADS)]
+    return {c: h for c, h in H.items() if h}
 
 
 def river_rows(H):
@@ -226,4 +240,16 @@ def selftest():
     print('flood_sources_log selftest ok')
 
 
-if __name__ == '__main__': selftest() if sys.argv[1:] == ['selftest'] else poll()
+def usgscheck():
+    """USGS_SWEEP1 check: the same 30 days of gage height read the old way (direct) and through usgs_api.py must agree per gauge
+    (same latest value and time, same highest value, point counts within 2 %).  Exits 1 on any difference."""
+    A, B = _riverroad_direct_heights(), {c: h for c, h in gauge_heights().items() if h}; bad = 0
+    for c in sorted(set(A) | set(B)):
+        a, b = sorted(A.get(c, [])), sorted(B.get(c, []))
+        ok = bool(a) and bool(b) and a[-1] == b[-1] and max(x for _, x in a) == max(x for _, x in b) and abs(len(a) - len(b)) <= 0.02 * max(len(a), 1)
+        bad += not ok
+        print(c, 'direct', len(a), a[-1] if a else None, max((x for _, x in a), default=None), '| usgs_api', len(b), b[-1] if b else None, max((x for _, x in b), default=None), 'OK' if ok else 'DIFF')
+    print('gauges', len(set(A) | set(B)), 'differ', bad); sys.exit(1 if bad else 0)
+
+
+if __name__ == '__main__': selftest() if sys.argv[1:] == ['selftest'] else usgscheck() if sys.argv[1:] == ['usgscheck'] else poll()

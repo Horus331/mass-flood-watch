@@ -1,0 +1,11 @@
+name: USGS_SWEEP1 check - river-road gauge heights read both ways (reads only; run by hand)
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  x:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests numpy && python -u proto/flood_sources_log.py usgscheck
