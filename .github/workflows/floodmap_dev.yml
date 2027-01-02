@@ -13,6 +13,7 @@ jobs:
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
+        with: {sparse-checkout: "floodmap\nsim/colab\nsim/infra\ntools/lisflood_src\ndocs/network\ndocs/proto/curbs\ndocs/proto/obs/smap"}   # the whole repository is 57,000 files
       - run: pip install -q numpy scipy pandas requests pygrib pyproj pillow huggingface_hub netCDF4 shapely pyyaml h5py matplotlib
       - name: run
         env: {HF_TOKEN: "${{ secrets.HF_TOKEN }}", EARTHDATA_TOKEN: "${{ secrets.EARTHDATA_TOKEN }}", PYTHONPATH: "."}

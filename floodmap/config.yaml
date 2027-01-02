@@ -1,0 +1,56 @@
+# Every setting of the forecast-to-map system, with its source. Nothing here was fitted to flood reports.
+version: fm1
+
+domains:                       # EPSG:26986 metres, x0 y0 x1 y1. run = simulated, show = put on the map (the edge strip is left out)
+  test: {name: "Leominster and Fitchburg test area", run: [168000, 908000, 188000, 928000], margin_m: 2000}
+  d3:   {name: "77 towns of MassDOT District 3", run: [140000, 852000, 226000, 954000], margin_m: 3000}
+res_m: 20                      # the ground resolution already used for whole-District runs on the cluster's graphics cards
+
+rain:
+  source: "NOAA HRRR, 3 km, hourly amounts, 00/06/12/18 UTC runs"
+  hours: 48                    # the longest HRRR forecast
+  spinup_h: 12                 # measured radar rain (MRMS, gauge corrected) before the forecast starts, so water already on the ground counts
+  spread: none                 # raw forecast rain; the older model's 20 km / 90th percentile spreading is not used
+  snow: {all_snow_c: 0.0, all_rain_c: 2.0}   # frozen share is kept out of the water, from the HRRR 2 m temperature (sim/colab/lf_phase.py)
+
+soil:
+  moisture: "NASA SMAP Level 4 (SPL4SMGP), root zone wetness, 9 km"   # how full the soil is at the start
+  moisture_max_age_days: 7     # older than this: the run stops instead of guessing
+  capacity: "USDA SSURGO saturated conductivity, porosity and suction by map unit"   # how fast and how much it can take
+  method: "Green-Ampt; room = effective porosity x (1 - wetness)"
+  k_factor: 0.5                # field conductivity is about half of saturated (Bouwer 1966; Rawls et al. 1993)
+  k_shallow_mmh: 0.6           # water table within 25 cm: the slowest soil group's rate (NEH-630 ch. 7)
+  wet_floor_shallow: 0.9       # water table within 25 cm: at least 90 % full
+  paved_store_mm: 2.0          # puddles and cracks on paving
+
+drains:
+  measured: "town and MassDOT pipe maps: full-pipe flow by Manning per street (floodmap/data/road_drains.csv, source = mapped)"
+  estimated: "other streets: median of the mapped streets with the same paved share within 250 m, times the share of such streets that have a pipe in the mapped towns"
+  mapped_towns: [Marlborough, Worcester, Leominster, Maynard, Fitchburg, Ashland, Gardner, Grafton, Mendon, Northborough, Littleton, Webster]  # at least a quarter of the road length has a sized pipe
+  inlet_cap_mmh: 100           # the most the street inlets take in (rules/drains.md)
+  clogging: 0.5                # HEC-22 section 4.4.6, grates in low points
+  reach_m: 60                  # paved land this close to a street drains to it
+
+buildings:
+  block_share: 0.5             # cells at least half covered by a roof are blocked
+  block_height_m: 3.0
+  roughness: 0.3               # Manning n of the built share of a cell (Syme 2008)
+roughness: {land: 0.08, paved: 0.03, water: 0.035}   # Manning n (Chow 1959; land is the mix of woods, yards and grass used before)
+channels: {grid: channels30_v3, start_share: 0.3, enforce_max_m: 10, breach_max_m: 4}
+start:
+  settle_h: 24                 # the start water runs off with no rain first; what is then left on dry land is removed
+
+solver: {name: "LISFLOOD-FP 8.2, local inertial", first_step_s: 1, save_every_s: 1800, mass_every_s: 300, boundary: "free outflow on all sides"}
+
+roads:
+  flooded_m: 0.10              # shown as flooded from here
+  closed_m: 0.30               # an ordinary car stops (Pregnolato et al. 2017)
+  piece_m: 80
+  bridge_skip_m: 30            # the ground map shows the river under a bridge, not its deck
+
+checks:                        # written 2 Jan 2027 before the first run of this system
+  balance_max_share: 0.01      # water the solver cannot account for, as a share of the rain that fell
+  balance_small_rain_mm: 5     # with less rain than this over the area, the limit is balance_small_mm instead
+  balance_small_mm: 0.05
+  dry_closed_roads: 0          # roads at closed_m or more in a run with no rain at all
+not_represented: ["frozen ground", "snow melt", "river flow entering from outside the area", "pipes giving water back at their outfalls", "dam gates"]
