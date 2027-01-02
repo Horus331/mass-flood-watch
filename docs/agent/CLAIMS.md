@@ -10,3 +10,4 @@
 | Statewide fast map plus 1 m boxes (Mo's pick 13 Dec) | thread | 13 Dec | docs/proto/statewide/PLAN.md; fastmap check and statewide_v1 queued |
 | ROAD_LINES1 sweep: other network.json road-line readers (top open BACKLOG item) | thread | 2 Jan | done 01:10Z: all keep every piece; nothing to mend |
 | NOPLACE1: shared-point check on Worcester flood calls | thread | 2 Jan | done 02:15Z, report only: rule not applied (catches real repeat addresses) |
+| PLAN_ENV1 in the other plan scripts (top open item needing no yes) | thread | 2 Jan | done 04:05Z |

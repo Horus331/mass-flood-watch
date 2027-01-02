@@ -2,6 +2,10 @@
 
 Newest first. Model changes, live-system changes and evaluation results that change what the site says.
 
+## 2027-01-02
+
+- PLAN_ENV1 extended (Turing scripts, no live change): design_storm, hist_storm, run_plan_display, run_plan_gpu and score_plan stop a task when its plan cannot be read, as repost_plan and run_inlets already do.
+
 ## 2027-01-01
 
 - Live outlook (OPEN_SPAN1): since warnings can run 'until further notice', a river Flood Warning reached day 7 and a day with 2.1 mm was shown as a storm ('Heavy rain possible'). A day whose only flood alert is a river Flood Warning now counts as the alert alone, not a storm, up to 10 mm of rain (the same rule that already held under 2 mm). Watches and Flash Flood Warnings are unchanged. Replay of 60 outlooks since 24 Dec: 3 days change, all under 10 mm with a river warning alone. No new text.

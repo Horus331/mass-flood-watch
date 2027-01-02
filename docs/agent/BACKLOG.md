@@ -431,6 +431,8 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
 
 - **JUDGE_3M1 / TWO_M_GAIN1 / FIT_6H1 / MID_HALF1 (2 Jan 03Z, pointers; the rebuild owns them):** mended 3 m meets the order mark in Leominster's second cell (0.93) but not the rule yet; 2 m and 3 m both find 30 of 42 water places on building storms. NOPLACE1 note from the autopilot: the 1 Jan point is 3 of 72 Worcester calls, all one day, so one real place called three times.
 
+- **PLAN_ENV1 for the other plan scripts (2 Jan 04Z, done):** design_storm, hist_storm, run_plan_display, run_plan_gpu and score_plan now stop a task when inlets_plan.py env fails (exit 2 / return 2, counted in NFAIL) instead of sourcing nothing and going on. Valid plans unchanged (env checked on design_v3 and open_base_v1_cc; a failing env stops in a shell test). Pointers: JUDGE_3M1 fourth cell met (Worcester 10-year), rule still fails on Leominster .888; UPPER_HALF1 (the ladder's judging storms sit at or below its middle map, so they can't test the upper half; mend proposed; rebuild owns it).
+
 ## Watch every run
 - **Nowcast method:** flag any `pysteps_error` in docs/site/data nowcast.json (failing since 14 Dec; fix after the storm is scored).
 - **Archive health:** read docs/proto/live/archive_health.json. Flag it in the hand-off when `yesterday_complete` is false, when

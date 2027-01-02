@@ -41,7 +41,7 @@ fi
 run_task() {   # one task in a subshell: its env cannot leak into the next one
   IDX=$1
   unset $(env | grep -oE '^LF_[A-Z0-9_]+' | grep -vE '^LF_WORK$') 2>/dev/null || true
-  source <(python proto/turing/inlets_plan.py env $PLAN $IDX)
+  E_=$(python proto/turing/inlets_plan.py env $PLAN $IDX) || { echo "plan env failed for task $IDX"; return 2; }; eval "$E_"     # PLAN_ENV1 (2 Jan 2027): a plan error stops this task instead of passing silently
   [[ "${NAME:-}" =~ ^[a-z0-9_]{3,80}$ && "${RESULTS_ROOT:-}" =~ ^[A-Za-z0-9_]+$ && -n "${STORM:-}" ]] || { echo "plan task $IDX not readable"; return 2; }
   R=$BASEWORK/$RESULTS_ROOT/$NAME; rm -rf $R; mkdir -p $R
   fail() { echo "$1" > $R/FAILED; echo "FAILED $NAME: $1"; exit 1; }

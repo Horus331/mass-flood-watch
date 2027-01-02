@@ -60,7 +60,7 @@ echo "plan $PLAN indices: $LIST"
 run_task() {   # one run in a subshell: its env cannot leak into the next one
   IDX=$1
   unset $(env | grep -oE '^LF_[A-Z0-9_]+' | grep -vE '^LF_WORK$') 2>/dev/null || true
-  source <(python proto/turing/inlets_plan.py env $PLAN $IDX)
+  E_=$(python proto/turing/inlets_plan.py env $PLAN $IDX) || { echo "plan env failed for task $IDX"; return 2; }; eval "$E_"     # PLAN_ENV1 (2 Jan 2027): a plan error stops this task instead of passing silently
   [[ "${NAME:-}" =~ ^[a-z0-9_]{3,80}$ && "${RESULTS_ROOT:-}" =~ ^[A-Za-z0-9_]+$ && "${STORM:-}" =~ ^[a-z0-9_]+$ ]] || { echo "plan task $IDX not readable"; return 2; }
   R=$BASEWORK/$RESULTS_ROOT/$NAME; RUN=run_${STORM}_proto_${NAME}; FINAL=$BASEWORK/$RUN
   if [ "${FORCE:-0}" != 1 ] && [ -f $R/DONE ] && [ -f $FINAL/out/meta.json ]; then echo "== task $IDX: $NAME already done, skipped"; return 0; fi   # FORCE=1: solve again (10 Dec 2026: the rain-bug reruns were skipped as done)
