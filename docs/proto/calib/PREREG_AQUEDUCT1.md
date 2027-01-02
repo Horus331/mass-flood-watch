@@ -248,3 +248,17 @@ e. Live only after a, b and d pass, with a CHANGELOG entry. Also check crossings
 - Note (1 Jan 08:05Z, RISE_RATIO1): the river figures above (modelled peaks a median 6 % / 20 % of measured) are top over top in flow.
   Where a river already ran high before the rain this flatters the model; later flow readouts print rise over rise beside it
   (proto/score.py top_and_rise_ratio).
+
+## Arm ready, not queued (2 Jan 2027 08:15Z)
+- Plans: proto/turing/plans/open_base_v1_xs.json (73 tasks) and open_bw0_v1_xs.json (15 tasks): each parent's settings exactly, plus
+  LF_XING_SKIP=docs/proto/calib/aqueduct1_lead_xings.json (103 ids, fixed 31 Dec). Results go to events_open/base_v1_xs and bw0_v1_xs;
+  scored like the 11 / 40 practice number (base storms from base_v1_xs, the 15 start-in-rain storms from bw0_v1_xs).
+- No-rain boxes on the live grid and live start-water setting: Clinton = aqueduct1_c0 (kept run) against aqueduct1_c0_xs; Framingham
+  has no live-grid no-rain run yet, so aqueduct1_blive (parent) and aqueduct1_blive_xs are both in the draft.
+- Queue entries: docs/proto/calib/aqueduct1_xs_jobs_draft.json (14 jobs). PIN is set at submission to a main commit that holds the
+  opt-in and the list. It goes with the next practice batch, as Amendment 3 says, not as a batch of its own.
+- Marks, as fixed on 31 Dec and unchanged: no named-stream crossing removed (the 103 hold none); the two no-rain boxes keep 0 new
+  closures (P >= 0.5) against their parents; the practice set keeps 11 of 40 official or better, red-line 1 of 40 or better, 122 or
+  fewer roads flagged; roads whose only crossing is a lead one at 4 or fewer of 99 road-storms in the top 3 %; the near-line share is
+  read against the ring by class, not a flat 9 %. Reported at 3 % of roads with the red-line rate and share flagged beside it. No 3 %
+  gain claimed; held-out 26.8 % (33 of 123) untouched.

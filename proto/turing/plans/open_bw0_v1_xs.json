@@ -1,0 +1,190 @@
+{
+ "id": "open_bw0_v1_xs",
+ "about": "AQUEDUCT1 Amendment 3 arm: open_bw0_v1 (15 start-in-rain storms) with LF_XING_SKIP, all else as the parent (docs/proto/calib/PREREG_AQUEDUCT1.md, \"Arm ready\"); prepared 2 Jan 2027, not queued",
+ "results_root": "open_bw0_v1_xs",
+ "dest": "docs/proto/events_open/bw0_v1_xs",
+ "common": {
+  "RES": "20",
+  "LF_PARITY": "1",
+  "LF_LOSS": "cn",
+  "LF_CN_SCALE": "0.88",
+  "LF_INFIL_MMH": "2",
+  "LF_CN_AMC": "II",
+  "LF_QOUT": "1",
+  "LF_VOUT": "1",
+  "LF_NOTCH_FIX": "1",
+  "LF_CHAN_ENFORCE": "1",
+  "LF_PHASE": "1",
+  "PROTO_RES_CONSISTENT": "1",
+  "PROTO_RC_START_H": "rain",
+  "LF_BASEFLOW_WATER": "0",
+  "LF_XING_SKIP": "docs/proto/calib/aqueduct1_lead_xings.json"
+ },
+ "tasks": [
+  {
+   "name": "bw0_ev20150531_base_xs",
+   "storm": "ev20150531",
+   "arm": "base",
+   "role": "open set (A, warm)",
+   "env": {
+    "BOX": "192000,892000,212000,912000",
+    "HOURS": "33",
+    "STORM": "ev20150531"
+   }
+  },
+  {
+   "name": "bw0_ev20160729_base_xs",
+   "storm": "ev20160729",
+   "arm": "base",
+   "role": "open set (A, warm)",
+   "env": {
+    "BOX": "162000,872000,182000,892000",
+    "HOURS": "24",
+    "STORM": "ev20160729"
+   }
+  },
+  {
+   "name": "bw0_ev20180302_base_xs",
+   "storm": "ev20180302",
+   "arm": "base",
+   "role": "open set (A, cold)",
+   "env": {
+    "BOX": "190000,887000,210000,907000",
+    "HOURS": "24",
+    "STORM": "ev20180302"
+   }
+  },
+  {
+   "name": "bw0_ev20180814_base_xs",
+   "storm": "ev20180814",
+   "arm": "base",
+   "role": "open set (A, warm)",
+   "env": {
+    "BOX": "160000,902000,180000,922000",
+    "HOURS": "24",
+    "STORM": "ev20180814"
+   }
+  },
+  {
+   "name": "bw0_ev20190606_base_xs",
+   "storm": "ev20190606",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "158000,907000,178000,927000",
+    "HOURS": "44",
+    "STORM": "ev20190606"
+   }
+  },
+  {
+   "name": "bw0_ev20201201_base_xs",
+   "storm": "ev20201201",
+   "arm": "base",
+   "role": "open set (B+, cold)",
+   "env": {
+    "BOX": "155000,906000,175000,926000",
+    "HOURS": "46",
+    "STORM": "ev20201201"
+   }
+  },
+  {
+   "name": "bw0_ev20210527_base_xs",
+   "storm": "ev20210527",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "156000,909000,176000,929000",
+    "HOURS": "33",
+    "STORM": "ev20210527"
+   }
+  },
+  {
+   "name": "bw0_ev20230501_base_xs",
+   "storm": "ev20230501",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "159000,908000,179000,928000",
+    "HOURS": "48",
+    "STORM": "ev20230501"
+   }
+  },
+  {
+   "name": "bw0_ev20230702_base_xs",
+   "storm": "ev20230702",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "156000,908000,176000,928000",
+    "HOURS": "40",
+    "STORM": "ev20230702"
+   }
+  },
+  {
+   "name": "bw0_ev20231218_base_xs",
+   "storm": "ev20231218",
+   "arm": "base",
+   "role": "open set (B+, cold)",
+   "env": {
+    "BOX": "160000,911000,180000,931000",
+    "HOURS": "48",
+    "STORM": "ev20231218"
+   }
+  },
+  {
+   "name": "bw0_ev20240501_base_xs",
+   "storm": "ev20240501",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "158000,905000,178000,925000",
+    "HOURS": "40",
+    "STORM": "ev20240501"
+   }
+  },
+  {
+   "name": "bw0_ev20250306_base_xs",
+   "storm": "ev20250306",
+   "arm": "base",
+   "role": "open set (B+, cold)",
+   "env": {
+    "BOX": "156000,905000,176000,925000",
+    "HOURS": "30",
+    "STORM": "ev20250306"
+   }
+  },
+  {
+   "name": "bw0_ev20250510_base_xs",
+   "storm": "ev20250510",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "157000,908000,177000,928000",
+    "HOURS": "38",
+    "STORM": "ev20250510"
+   }
+  },
+  {
+   "name": "bw0_ev20250515_base_xs",
+   "storm": "ev20250515",
+   "arm": "base",
+   "role": "open set (B+, warm)",
+   "env": {
+    "BOX": "158000,870000,178000,890000",
+    "HOURS": "38",
+    "STORM": "ev20250515"
+   }
+  },
+  {
+   "name": "bw0_ev20260415_base_xs",
+   "storm": "ev20260415",
+   "arm": "base",
+   "role": "open set (B+, cold)",
+   "env": {
+    "BOX": "156000,911000,176000,931000",
+    "HOURS": "48",
+    "STORM": "ev20260415"
+   }
+  }
+ ]
+}

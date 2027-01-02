@@ -439,6 +439,8 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
 
 - **RIM_ALIGN1 / OVERLAP_ROADS1 (2 Jan 07Z, pointers; the rebuild owns them):** 60 of 370 fine rectangles get a corner off the 3 m grid, so the District join would stop on its assert (one-line mend given); about 10 % of road points lie in two or more rectangles of a basin, read each from its own core.
 
+- **AQUEDUCT1 arm READY (2 Jan 08Z, not queued):** plans open_base_v1_xs / open_bw0_v1_xs and a 14-job draft (docs/proto/calib/aqueduct1_xs_jobs_draft.json) with two live-grid no-rain box pairs; marks in PREREG_AQUEDUCT1.md 'Arm ready'. Goes with the next practice batch. Pointers (rebuild's): JOIN_NUMBA1 (the fine-map join job lacks numba and would stop), FULL_JOIN1 (join rehearsal over 370 rectangles passed, 34 s, 4.2 GB, no road point lost), PARTS_60.
+
 ## Watch every run
 - **Nowcast method:** flag any `pysteps_error` in docs/site/data nowcast.json (failing since 14 Dec; fix after the storm is scored).
 - **Archive health:** read docs/proto/live/archive_health.json. Flag it in the hand-off when `yesterday_complete` is false, when

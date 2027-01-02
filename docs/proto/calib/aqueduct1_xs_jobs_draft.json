@@ -1,0 +1,354 @@
+{
+ "note": "Prepared 2 Jan 2027, NOT queued. Copy into turing-queue jobs.json with PIN set to a main commit that holds LF_XING_SKIP and the 103-id list. No-rain boxes on the live grid and live start-water setting: Clinton = aqueduct1_c0 (exists) against aqueduct1_c0_xs; Framingham = aqueduct1_blive (new parent) against aqueduct1_blive_xs.",
+ "jobs": [
+  {
+   "id": "base_xs_runs",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/open_base_v1_xs.json",
+    "PIN": "<commit on main at submission>",
+    "MRMS_REFRESH": "1"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-72%8"
+   },
+   "why": "AQUEDUCT1 arm (open_base_v1_xs)"
+  },
+  {
+   "id": "base_xs_wait",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_base_v1_xs.json",
+    "WAIT_H": "10"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "12:00:00"
+   },
+   "why": "AQUEDUCT1 arm open_base_v1_xs: wait, publish"
+  },
+  {
+   "id": "base_xs_segpd",
+   "kind": "segpd_dump",
+   "env": {
+    "PLAN": "proto/turing/plans/open_base_v1_xs.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "03:00:00"
+   },
+   "after": [
+    "base_xs_wait"
+   ],
+   "why": "AQUEDUCT1 arm open_base_v1_xs: segpd"
+  },
+  {
+   "id": "base_xs_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_base_v1_xs.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "base_xs_segpd"
+   ],
+   "why": "AQUEDUCT1 arm open_base_v1_xs: publish with segpd"
+  },
+  {
+   "id": "bw0_xs_runs",
+   "kind": "run_inlets",
+   "env": {
+    "PLAN": "proto/turing/plans/open_bw0_v1_xs.json",
+    "PIN": "<commit on main at submission>",
+    "MRMS_REFRESH": "1"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "08:00:00",
+    "mem": "64G",
+    "array": "0-14%8"
+   },
+   "why": "AQUEDUCT1 arm (open_bw0_v1_xs)"
+  },
+  {
+   "id": "bw0_xs_wait",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_bw0_v1_xs.json",
+    "WAIT_H": "10"
+   },
+   "sbatch": {
+    "partition": "long",
+    "time": "12:00:00"
+   },
+   "why": "AQUEDUCT1 arm open_bw0_v1_xs: wait, publish"
+  },
+  {
+   "id": "bw0_xs_segpd",
+   "kind": "segpd_dump",
+   "env": {
+    "PLAN": "proto/turing/plans/open_bw0_v1_xs.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "03:00:00"
+   },
+   "after": [
+    "bw0_xs_wait"
+   ],
+   "why": "AQUEDUCT1 arm open_bw0_v1_xs: segpd"
+  },
+  {
+   "id": "bw0_xs_collect",
+   "kind": "collect_scores",
+   "env": {
+    "PLAN": "proto/turing/plans/open_bw0_v1_xs.json",
+    "WAIT_H": "0"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "01:00:00"
+   },
+   "after": [
+    "bw0_xs_segpd"
+   ],
+   "why": "AQUEDUCT1 arm open_bw0_v1_xs: publish with segpd"
+  },
+  {
+   "id": "aqueduct1_c0_xs_solve",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "175000,898000,195000,918000",
+    "RES": "20",
+    "STORM": "ev20150531",
+    "HOURS": "24",
+    "NAME": "aqueduct1_c0_xs",
+    "LF_RAIN_SCALE": "0",
+    "LF_ALLOW_DRY": "1",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "LF_PHASE": "1",
+    "LF_BASEFLOW_WATER": "0",
+    "PROTO_RES_CONSISTENT": "0",
+    "LF_SAVEINT": "300",
+    "PROTO_FRAME_PNG": "0",
+    "SEGDUMP": "1",
+    "STAGE": "solve",
+    "LF_XING_SKIP": "docs/proto/calib/aqueduct1_lead_xings.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "02:00:00",
+    "mem": "64G"
+   },
+   "why": "AQUEDUCT1 arm no-rain box: aqueduct1_c0_xs (LF_XING_SKIP)"
+  },
+  {
+   "id": "aqueduct1_c0_xs_post",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "175000,898000,195000,918000",
+    "RES": "20",
+    "STORM": "ev20150531",
+    "HOURS": "24",
+    "NAME": "aqueduct1_c0_xs",
+    "LF_RAIN_SCALE": "0",
+    "LF_ALLOW_DRY": "1",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "LF_PHASE": "1",
+    "LF_BASEFLOW_WATER": "0",
+    "PROTO_RES_CONSISTENT": "0",
+    "LF_SAVEINT": "300",
+    "PROTO_FRAME_PNG": "0",
+    "SEGDUMP": "1",
+    "STAGE": "post",
+    "LF_XING_SKIP": "docs/proto/calib/aqueduct1_lead_xings.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "02:00:00",
+    "mem": "64G"
+   },
+   "after": [
+    "aqueduct1_c0_xs_solve"
+   ],
+   "why": "AQUEDUCT1 arm no-rain box: aqueduct1_c0_xs (LF_XING_SKIP)"
+  },
+  {
+   "id": "aqueduct1_blive_solve",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "192000,892000,212000,912000",
+    "RES": "20",
+    "STORM": "ev20150531",
+    "HOURS": "24",
+    "NAME": "aqueduct1_blive",
+    "LF_RAIN_SCALE": "0",
+    "LF_ALLOW_DRY": "1",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "LF_PHASE": "1",
+    "LF_BASEFLOW_WATER": "0",
+    "PROTO_RES_CONSISTENT": "0",
+    "LF_SAVEINT": "300",
+    "PROTO_FRAME_PNG": "0",
+    "SEGDUMP": "1",
+    "STAGE": "solve"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "02:00:00",
+    "mem": "64G"
+   },
+   "why": "AQUEDUCT1 arm no-rain box: aqueduct1_blive (parent, live grid)"
+  },
+  {
+   "id": "aqueduct1_blive_post",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "192000,892000,212000,912000",
+    "RES": "20",
+    "STORM": "ev20150531",
+    "HOURS": "24",
+    "NAME": "aqueduct1_blive",
+    "LF_RAIN_SCALE": "0",
+    "LF_ALLOW_DRY": "1",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "LF_PHASE": "1",
+    "LF_BASEFLOW_WATER": "0",
+    "PROTO_RES_CONSISTENT": "0",
+    "LF_SAVEINT": "300",
+    "PROTO_FRAME_PNG": "0",
+    "SEGDUMP": "1",
+    "STAGE": "post"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "02:00:00",
+    "mem": "64G"
+   },
+   "after": [
+    "aqueduct1_blive_solve"
+   ],
+   "why": "AQUEDUCT1 arm no-rain box: aqueduct1_blive (parent, live grid)"
+  },
+  {
+   "id": "aqueduct1_blive_xs_solve",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "192000,892000,212000,912000",
+    "RES": "20",
+    "STORM": "ev20150531",
+    "HOURS": "24",
+    "NAME": "aqueduct1_blive_xs",
+    "LF_RAIN_SCALE": "0",
+    "LF_ALLOW_DRY": "1",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "LF_PHASE": "1",
+    "LF_BASEFLOW_WATER": "0",
+    "PROTO_RES_CONSISTENT": "0",
+    "LF_SAVEINT": "300",
+    "PROTO_FRAME_PNG": "0",
+    "SEGDUMP": "1",
+    "STAGE": "solve",
+    "LF_XING_SKIP": "docs/proto/calib/aqueduct1_lead_xings.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "gres": "gpu:1",
+    "constraint": "A100|H100|H200",
+    "time": "02:00:00",
+    "mem": "64G"
+   },
+   "why": "AQUEDUCT1 arm no-rain box: aqueduct1_blive_xs (LF_XING_SKIP)"
+  },
+  {
+   "id": "aqueduct1_blive_xs_post",
+   "kind": "run_storm",
+   "env": {
+    "BOX": "192000,892000,212000,912000",
+    "RES": "20",
+    "STORM": "ev20150531",
+    "HOURS": "24",
+    "NAME": "aqueduct1_blive_xs",
+    "LF_RAIN_SCALE": "0",
+    "LF_ALLOW_DRY": "1",
+    "LF_PARITY": "1",
+    "LF_LOSS": "cn",
+    "LF_CN_SCALE": "0.88",
+    "LF_INFIL_MMH": "2",
+    "LF_CN_AMC": "II",
+    "LF_QOUT": "1",
+    "LF_VOUT": "1",
+    "LF_NOTCH_FIX": "1",
+    "LF_CHAN_ENFORCE": "1",
+    "LF_PHASE": "1",
+    "LF_BASEFLOW_WATER": "0",
+    "PROTO_RES_CONSISTENT": "0",
+    "LF_SAVEINT": "300",
+    "PROTO_FRAME_PNG": "0",
+    "SEGDUMP": "1",
+    "STAGE": "post",
+    "LF_XING_SKIP": "docs/proto/calib/aqueduct1_lead_xings.json"
+   },
+   "sbatch": {
+    "partition": "short",
+    "time": "02:00:00",
+    "mem": "64G"
+   },
+   "after": [
+    "aqueduct1_blive_xs_solve"
+   ],
+   "why": "AQUEDUCT1 arm no-rain box: aqueduct1_blive_xs (LF_XING_SKIP)"
+  }
+ ]
+}
