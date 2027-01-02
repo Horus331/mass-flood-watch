@@ -36,9 +36,14 @@ def ground(tray, F, X0, Y0, res, ways=True, say=print):
     return G, wall
 
 
+def first(x0, y0, bx, by):
+    """First row and column of the town run's box (south-west corner at bx, by) that a rectangle from x0, y0 computes. Where the rectangle begins outside the box it starts at the next square that lies a multiple of 60 m from its own corner, so that the fine squares of all rectangles stand on one grid."""
+    a, c = int(y0 - by) // D, int(x0 - bx) // D; return (a if a >= 0 else a % 3), (c if c >= 0 else c % 3)
+
+
 def run(tray, z, res, x0, y0, wide, high, hours=None, over=None, say=print, fast=3., on=None, ways=True):
     """on(depth an hour ago, depth now): True while it has to go on beyond the last of `hours`. ways: ways out that are narrower than a square stay open (passages.py)"""
-    t0 = time.time(); g = tray['grid']; bx, by = tray['box'][:2]; ny, nx = g['s'].shape[:2]; a, c = int(y0 - by) // D, int(x0 - bx) // D; b, d = min(a + high // D, ny), min(c + wide // D, nx); p, q = -a, -c; a, c = max(a, 0), max(c, 0); a += p % 3 if p > 0 else 0; c += q % 3 if q > 0 else 0; S = np.s_[a:b, c:d]; F = np.s_[a * 10:b * 10, c * 10:d * 10]; X0, Y0 = bx + c * D, by + a * D
+    t0 = time.time(); g = tray['grid']; bx, by = tray['box'][:2]; ny, nx = g['s'].shape[:2]; a, c = first(x0, y0, bx, by); b, d = min(int(y0 - by) // D + high // D, ny), min(int(x0 - bx) // D + wide // D, nx); S = np.s_[a:b, c:d]; F = np.s_[a * 10:b * 10, c * 10:d * 10]; X0, Y0 = bx + c * D, by + a * D
     G, wall = ground(tray, F, X0, Y0, res, ways, say); land = np.isfinite(G); h_, w_ = G.shape; r = ((np.arange(h_) + .5) * res // D).astype(int); q = ((np.arange(w_) + .5) * res // D).astype(int); up = lambda A: A[..., r[:, None], q[None]]; cell = (r[:, None] * (d - c) + q[None]).ravel()
     low = z['low'][S]; dep = z['depth'][:, a:b, c:d].astype('f4') / 100; E, N = z['east'].astype('f4'), z['north'].astype('f4'); H = len(dep)
     come = np.zeros((H, b - a, d - c), 'f4')      # what crosses the rim, m3/s into the rectangle

@@ -54,6 +54,8 @@ def rain_of(storm, rect, z=None):
 
 def windows(list_file, storm, hours, out):
     """The hours to run fine of every rectangle, from the rain and the town run -> {basin west south: [first, last]}"""
+    bad = rects.off_grid(list_file)
+    if bad: raise SystemExit(f'{len(bad)} rectangles off the 3 m grid, the map could not be joined: {bad[:5]}')
     W = {}; rain = {k: v for k, v in np.load(core.HERE / f'data/storms/{storm}.npz').items() if k in ('rain', 'lat', 'lon')}; cost = [0., 0., 0.]
     for b, R in rects.all_of(list_file).items():
         z = np.load(hours_file(hours, b, storm)); z = {k: z[k] for k in ('depth', 'box')}
