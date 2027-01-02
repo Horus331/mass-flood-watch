@@ -1072,3 +1072,20 @@ Operations note 76 (30 Dec 18:53Z; open storms only; no held-out storm and no 24
   hit is not a pure setting comparison; the other 14 storms read the same rain in both runs. Also read with Op note 78: the setting
   empties river channels over 50 km2 as well as lakes. Held-out 26.8 % untouched. (The storm's folder still holds the FAILED marker of
   the first attempt beside the new files; the new files are the result.)
+
+- **Op note 80 (2 Jan 2027 03:15Z, READ1_TIME28; written before any 28 Dec report is read; no report opened):** read 1 is taken at
+  3 Jan 2027 21:00Z (4 PM ET Sunday): the rule window ends 29 Dec 21Z (Op note 61), plus 5 days, counted as for 24 Dec (window end
+  26 Dec 03Z, read 31 Dec 03Z). The Sunday report at 8:23 AM ET comes before it and says the storm is not read yet. Worcester's calls
+  arrive 1 to 2 days late, so the 5 days cover them. Prepared now, so nothing is mended after reading:
+  (a) the fresh pull (Op note 72): labels_window.yml with storm arc20261228, t0 2026-12-28T06:00Z, t1 2026-12-29T21:00Z,
+      out proto/data/labels_arc20261228_read1_auto.csv; dispatched at read 1, not before; the run log must say ok for LSR, MassDOT and
+      SeeClickFix (24 Dec Op note 94).
+  (b) the scorer changes of 24 Dec Op note 94 (GRID150, length shares) are in proto/forward_score.py for both storms. The MassDOT row rule
+      of 24 Dec Op note 95 (ROW_MIX1, proto/row_mix1.py) is run for this storm too; every 28 Dec window row was logged after the
+      25 Dec 07:56Z parser fix, so it can move no row, and the read prints that count (expected 0).
+  (c) dry run done on open material: forward_score.py selftest and row_mix1.py selftest pass; the 24 Dec read 1 score is reproduced
+      exactly from its saved reports file (reports, places, counts-only flag and every list); and storm 28 was scored on six made-up points
+      (three on list c roads, three off the roster), no real report: every storm-28 list loads (c, c_sens_00z, d, e, f, a, b and their
+      length and similar-traffic cuts), the three off-roster points miss everywhere and the made-up file was not kept.
+  Report form: prediction rate at 3 % of roads, the red-line rate (list b) and the share of roads flagged beside it; under 5 located
+  places, counts only. One storm adopts nothing; 26.8 % (33 of 123) stays the headline.

@@ -15,6 +15,15 @@ In progress (3), this thread:
 Handed over 27 Dec: LEARN1 (learned ranking) goes to the rebuild task, one ranking and one sealed look (docs/proto/rank/LEARN1_HANDOVER.md).
 This thread does not open or score the 23 held-out storms.
 
+Refreshed 2 Jan 2027 03:15Z (the 27 Dec lines above are kept for the record):
+In progress (3), this thread:
+1. Live warnings and outlook: the four river Flood Warnings end or renew on the page as WARN_END1 / OPEN_SPAN1 intend (Assabet ends
+   2 Jan 03:52Z; Charles message 2 Jan 11Z; Framingham-Wayland 3 Jan 00Z; Acton 4 Jan 12Z).
+2. 28 Dec storm forward test: read 1 at 3 Jan 21:00Z, prepared (PREREG Op note 80). The 24 Dec test took read 1 on 31 Dec 03:10Z
+   (24 Dec Op note 96: 0 located official reports, counts only); read 2 when NCEI Storm Events publishes December.
+3. Old-model calibration audits from the autopilot, report only (LABEL_AUDIT1 follow-ons, REF_CHECK1, HELPER_AGE1, DESIGN_VS_STORM2,
+   NOPLACE1). Live site fixes that need Mo's yes stay listed below and are not started.
+
 Old list of 20 Dec (kept for the record):
 In progress (3) [20 Dec]:
 1. [FINISHED as a run; scoring is item 2 above] 24 Dec forward test: run it as pre-registered (shadow runs ahead of other Turing work from 22 Dec 12Z), then score.
@@ -419,6 +428,8 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
 - **MID_RUNG2 (2 Jan 01Z, pointer; the rebuild owns it):** a real storm as the middle stored map helps Worcester but adds false water in Leominster's small storm; the three storms named to judge the designed middle map sit within 12 mm of its rain, so a lower-stretch storm (ev20240306) was proposed. Sunday report line (from DESIGN_VS_STORM2): quote the old model by its 3 % order, never by its red roads alone.
 
 - **NOPLACE1 (2 Jan 02Z, report only; docs/proto/obs/NOPLACE1.md):** Worcester street-flood calls on a dry day sharing one point. Archive count: the 'same point 5+ times on 3+ days' rule catches 7 real repeat addresses and one likely default (455 Main St, Worcester = City Hall, 6 calls in 2023), so it is not applied. For the data collection work (holds the live SeeClickFix calls): count the 1 Jan point there, and use an address-based rule written first. Rebuild pointers: JUDGE_3M1 (mended 3 m .888 against the .90 order mark in Leominster), TOWN_MEASURE1 (middle storm picked by a different measure than its rule), Assabet third rule not met by three road points.
+
+- **JUDGE_3M1 / TWO_M_GAIN1 / FIT_6H1 / MID_HALF1 (2 Jan 03Z, pointers; the rebuild owns them):** mended 3 m meets the order mark in Leominster's second cell (0.93) but not the rule yet; 2 m and 3 m both find 30 of 42 water places on building storms. NOPLACE1 note from the autopilot: the 1 Jan point is 3 of 72 Worcester calls, all one day, so one real place called three times.
 
 ## Watch every run
 - **Nowcast method:** flag any `pysteps_error` in docs/site/data nowcast.json (failing since 14 Dec; fix after the storm is scored).
