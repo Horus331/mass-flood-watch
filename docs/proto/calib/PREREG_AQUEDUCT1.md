@@ -262,3 +262,6 @@ e. Live only after a, b and d pass, with a CHANGELOG entry. Also check crossings
   fewer roads flagged; roads whose only crossing is a lead one at 4 or fewer of 99 road-storms in the top 3 %; the near-line share is
   read against the ring by class, not a flat 9 %. Reported at 3 % of roads with the red-line rate and share flagged beside it. No 3 %
   gain claimed; held-out 26.8 % (33 of 123) untouched.
+
+## HELD (2 Jan 2027 12:55Z)
+- Mo's rule of 2 Jan (no new ideas or model improvements until a working version is proven against the simplest baselines): the arm is not queued. Plans and draft stay as they are; nothing deleted.
