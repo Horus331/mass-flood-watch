@@ -15,3 +15,11 @@ def test_a_storm_without_a_known_release_stops_the_run():
     import pytest
     with pytest.raises(KeyError): before('010700040203', 'mar2010a')
     assert before('010900010604', 'mar2010a') > 0      # a river that does not come from the reservoir runs as ever
+
+
+def test_the_release_is_in_cubic_metres_a_second():
+    """Where the hourly gauge lacks a storm the day before is taken, and that file is per km2 (18 storms had a release 285 times too small, found by the hourly check)."""
+    import json
+    from flood import core
+    J = json.loads((core.HERE / 'data/release.json').read_text()); D = json.loads((core.HERE / 'data/usgs_days.json').read_text()); day = lambda s: (D.get(s, {}).get('flow', {}).get(J['gauge']) or 0) * J['km2']
+    assert [s for s, v in J['m3s'].items() if v < .05 and day(s) >= .05] == [] and abs(J['m3s']['ev20110908'] - day('ev20110908')) < .01
