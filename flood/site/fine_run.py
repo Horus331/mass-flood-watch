@@ -90,18 +90,23 @@ def later_water(o, h, h1, ok):
     end = o['last'][-1] / 100.; G = np.nan_to_num(o['G'], nan=9e9); return np.where(ok, np.maximum(np.where(end > 0, end + o['up'](o['dep'][h] - o['dep'][h1]), np.where(o['up'](o['dep'][h]) > .02, o['up'](o['dep'][h]) + o['up'](np.nan_to_num(o['low'])) - G, 0)), 0), 0)
 
 
-def spans(last, h0, after=(), lines=(15, 30)):
-    """First and last hour that ends with 15 cm, and with 30 cm, on every square (255: never). last: [hour from h0 on, y, x] cm; after: (hour, depth in m) of the hours that follow."""
+def spans(last, h0, after=(), drawn=None, lines=(15, 30)):
+    """First and last hour that ends with 15 cm, and with 30 cm, on every square (255: never). last: [hour from h0 on, y, x] cm; after: (hour, depth in m) of the hours that follow.
+    drawn: the deepest water as the map draws it, cm. Where it shows 15 or 30 cm and no hour ends with that much (the top came inside an hour, or the step of 3 cm rounded it up), the square has its line in the one hour that ends deepest: a map by the hour would never show it otherwise."""
     S = {}
+    if drawn is not None:
+        most, peak = last.max(0).astype('f4'), (last.argmax(0) + h0).astype('u1')
+        for h, d in after: t = d * 100 > most; most, peak = np.where(t, d * 100, most), np.where(t, h, peak).astype('u1')
     for c in lines:
         wet = last >= c; some = wet.any(0); since, until = (np.where(some, v + h0, 255).astype('u1') for v in (wet.argmax(0), len(wet) - 1 - wet[::-1].argmax(0)))
         for h, d in after: t = d >= c / 100; since = np.where(t & (since == 255), h, since).astype('u1'); until = np.where(t, h, until).astype('u1')
+        if drawn is not None: t = (drawn >= c) & (since == 255); since, until = np.where(t, peak, since), np.where(t, peak, until)
         n = '' if c == 15 else str(c); S[f'since{n}'], S[f'until{n}'] = since, until
     return S
 
 
 def save(f, b, storm, conf, tray, z, over, r, hrs, res=3, fast=5., raw=False):
-    o = V.run(tray, z, res, *r[:4], tuple(hrs), over, say=lambda *a, **k: None, fast=fast, on=rising); ok = o['ok']; o['top'] = after(o, o['last'][-1] / 100., ok); h0, h1 = o['hours']; o['hours'] = (1, len(o['dep']) - 1); by = V.reader(o, tray, res); R, P, cm, cm20 = V.on_roads(o, tray, res, over, by); H = len(o['dep']); later = lambda h: later_water(o, h, h1, ok); S = spans(o['last'], h0, [(h, later(h)) for h in range(h1 + 1, H)])
+    o = V.run(tray, z, res, *r[:4], tuple(hrs), over, say=lambda *a, **k: None, fast=fast, on=rising); ok = o['ok']; o['top'] = after(o, o['last'][-1] / 100., ok); h0, h1 = o['hours']; o['hours'] = (1, len(o['dep']) - 1); by = V.reader(o, tray, res); R, P, cm, cm20 = V.on_roads(o, tray, res, over, by); H = len(o['dep']); later = lambda h: later_water(o, h, h1, ok); S = spans(o['last'], h0, [(h, later(h)) for h in range(h1 + 1, H)], pack.CM[pack.code(o['top'] * 100, 3)])
     at, hourly = V.road_hours(by, [None if h < h0 else (lambda h=h: o['last'][h - h0] / 100.) if h <= h1 else (lambda h=h: later(h)) for h in range(H)], cm, over)
     lev = np.where(o['dep'][1:].max(0) > .02, (o['dep'][1:] + np.nan_to_num(o['low'])).max(0), -999.); top20 = np.where(np.isfinite(o['G']), np.maximum(o['up'](lev) - np.nan_to_num(o['G'], nan=9e9), 0), 0); tmp = f.with_suffix('.part.npz')
     np.savez_compressed(tmp, **(dict(cm_top=np.round(o['top'] * 1000).clip(0, 65535).astype('u2')) if raw else {}), top=pack.code(o['top'] * 100, 3), top20=pack.code(top20 * 100, 3), **S, hour_at=at, hour_cm=hourly, road=R.astype('i4'), xy=P, cm=cm, cm20=cm20, dry=~ok, outside=~np.isfinite(o['G']), about=json.dumps(dict(basin=b, storm=storm, res=res, x0=float(o['X0']), y0=float(o['Y0']), hours=[h0, h1], of=H - 1, seconds=round(o['seconds']), experiment=conf, fast=fast, ways=True, rule='until the fine water has topped'))); tmp.rename(f)

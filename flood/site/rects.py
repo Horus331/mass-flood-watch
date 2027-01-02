@@ -91,10 +91,20 @@ def agree(folder, out, list_file, side=9000, res=3):
     if less or gone or wrong or late > same * 1e-4: raise SystemExit('the map does not hold what the pieces hold')
 
 
+def differ(new, old):
+    """The same rectangles computed twice: how far their deepest water and their hours differ."""
+    from flood.site import pack
+    for f in sorted(Path(new).glob('*.npz')):
+        g = Path(old) / f.name
+        if not g.exists(): print(f.name, 'is new'); continue
+        A, B = np.load(f), np.load(g); a, b = (pack.CM[z['top']] for z in (A, B)); d = np.abs(a - b); w = (a >= 15) | (b >= 15); print(f.name, 'squares', d.size, 'other water', int((d > 0).sum()), 'by more than 3 cm', int((d > 3).sum()), 'most', int(d.max()), 'cm; of', int(w.sum()), 'over 15 cm in one of them', int(((a >= 15) != (b >= 15)).sum()), 'in one only; other hours', {k: int((A[k] != B[k])[(a >= 15) & (b >= 15)].sum()) for k in ('since', 'until')}, 'road points', len(A['cm']), 'other', int((A['cm'] != B['cm']).sum()), 'most', int(np.abs(A['cm'] - B['cm']).max()), 'cm')
+
+
 if __name__ == '__main__' and sys.argv[1:2] == ['join']:
     gone = missing(sys.argv[2], sys.argv[4]); print(len(gone), 'rectangles missing', gone[:5])
     if gone and sys.argv[5:] != ['some']: raise SystemExit('the map would have holes')
     join(*sys.argv[2:5]); agree(*sys.argv[2:5])
+elif __name__ == '__main__' and sys.argv[1:2] == ['differ']: differ(*sys.argv[2:4])
 elif __name__ == '__main__':
     side, over = [int(v) for v in sys.argv[2:]] + [6000, 180][len(sys.argv) - 2:]; A = all_of(sys.argv[1], side, over); R = [r for v in A.values() for r in v]; own, run = sum(r[4] for r in R), np.array([r[6] for r in R])
     print(len(A), 'basins,', len(R), 'rectangles,', round(own), 'km2 of the District,', round(run.sum()), 'km2 computed; the largest', round(run.max(), 1), 'km2, the middle one', round(float(np.median(run)), 1))

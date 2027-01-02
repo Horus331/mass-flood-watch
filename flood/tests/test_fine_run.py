@@ -34,3 +34,9 @@ def test_water_on_the_road_by_the_hour():
     from flood.site import everywhere as V, pack, storm as st
     R, P = np.array([1, 1, 2, 3]), np.array([[0., 0], [9, 0], [30, 0], [60, 0]]); D = [np.array([.05, .1, .0, .02]), np.array([.29, .4, .0, .05]), np.array([.30, .2, .0, .0])]; by = dict(R=R, P=P, read=lambda f: f); key = list(st.near(R, P))[2]
     at, c = V.road_hours(by, [None, *[lambda d=d: d for d in D]], np.array([30, 38, 31, 5]), {key: np.array([0, 0, 31, 0])}); assert at.tolist() == [0, 1, 2]; q = pack.CM[c]; assert q.shape == (3, 4) and q[0].tolist() == [0, 0, 27, 30] and q[1].tolist()[1:] == [9, 39, 21] and q[2].tolist() == [0, 0, 30, 0]
+
+
+def test_a_square_drawn_with_15_or_30_cm_has_an_hour():
+    """The top came inside an hour, or rounding drew it deeper: the one hour that ends deepest. Squares with their own hours keep them, and the order holds."""
+    d = np.zeros((4, 1, 4), 'u2'); d[:, 0, 0] = [3, 14, 13, 0]; d[:, 0, 1] = [0, 20, 28, 20]; d[:, 0, 2] = [20, 40, 20, 0]; d[:, 0, 3] = [5, 5, 5, 5]
+    S = F.spans(d, 1, [(5, np.array([[.1, .1, .1, .145]]))], np.array([[18, 30, 42, 15]])); g = {k: v[0].tolist() for k, v in S.items()}; assert g == dict(since=[2, 2, 1, 5], until=[2, 4, 3, 5], since30=[255, 3, 2, 255], until30=[255, 3, 2, 255]) and S['since'].dtype == np.uint8
