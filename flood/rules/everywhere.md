@@ -197,5 +197,13 @@ For the middle storm (written before September 2023 at 2 m is read): the sentenc
 ## Heavy hours, third rule, the Assabet on 28 December: READ 2 Jan 2027 01:55Z (run 53199008684)
 Squares .998 and 1.000 found, road points over 15 cm .995, 7 of 7 closed roads; road points over 30 cm .972 of 107 where .98 was asked, three points short: NOT MET. All three places had to pass, so the third rule is out for storms like this one, and it saves nothing there (hours 4 to 54 of 54, 7,334 s against 7,662). No fourth rule. Long wet storms run all their hours. In short summer storms on the page (August 2021, where it passed in two places nobody had read) it may be used.
 
-## The time for the page's three storms (2 Jan 2027, 02:05Z)
+## The time for the page's three storms (2 Jan 2027, 02:00Z)
 The 10 hours told to Mo are for a storm of 24 hours. His page's storms last 31, 55 and 54: in all hours some 800 machine hours, about 57 hours on 14 machines. The cut to heavy hours is out for the two long ones. Told to him the same day, before any answer.
+
+## Leominster, September 2023, mended 3 m against 2 m: READ 2 Jan 2027 02:53Z (run 53199008675; the hourly check has the same numbers)
+Order of the roads .93, road points with 15 cm found .84, false .06: MET in this cell. Closed roads 69 at 2 m, 70 at 3 m. Of the four cells: Leominster in this storm met, Leominster in the 10-year storm missed (.888), Worcester in August 2021 met, Worcester in the 10-year storm still running. The rule asks for all, so "3 m IS ENOUGH" stays NOT MET, whatever the last one says.
+Reported places with water among as many roads as the town run closes: 2 m 24 of 35 in Worcester (old ground, but 2 m has no ground to mend) and 6 of 7 in Leominster, 3 m 23 and 7: 30 each of 42. So no gain is seen from 2 m in real floods; 42 places are too few to call them equal.
+If 2 m is chosen all the same: the piece of Leominster took 294 minutes for 36 km2 and 55 hours, and a machine may run 358. The long storms then need rectangles of half the size (rects, side) before any hours are promised.
+
+## Which middle storm (2 Jan 2027, 02:55Z, no fine map made)
+Share of the way from ordinary rain to the 10-year storm by the town run's water over the fine ground (fine_cm; design10 for now from top20 of the mended 3 m files, 7.89 and 5.34 cm): Worcester mid50 .12, mid65 .22, mid78 .37; Leominster .05, .12, .25. The mean of mid78 is .31, the nearest to one half, but far from it. A fourth candidate, mid95, is added now, before any fine map, and the two design10 runs are measured with the same program; the rule stays (the one nearest one half by the mean of both areas).
