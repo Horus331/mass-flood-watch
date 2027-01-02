@@ -418,6 +418,8 @@ Items the autopilot and the thread can pick up. Claim one in CLAIMS.md before st
 
 - **MID_RUNG2 (2 Jan 01Z, pointer; the rebuild owns it):** a real storm as the middle stored map helps Worcester but adds false water in Leominster's small storm; the three storms named to judge the designed middle map sit within 12 mm of its rain, so a lower-stretch storm (ev20240306) was proposed. Sunday report line (from DESIGN_VS_STORM2): quote the old model by its 3 % order, never by its red roads alone.
 
+- **NOPLACE1 (2 Jan 02Z, report only; docs/proto/obs/NOPLACE1.md):** Worcester street-flood calls on a dry day sharing one point. Archive count: the 'same point 5+ times on 3+ days' rule catches 7 real repeat addresses and one likely default (455 Main St, Worcester = City Hall, 6 calls in 2023), so it is not applied. For the data collection work (holds the live SeeClickFix calls): count the 1 Jan point there, and use an address-based rule written first. Rebuild pointers: JUDGE_3M1 (mended 3 m .888 against the .90 order mark in Leominster), TOWN_MEASURE1 (middle storm picked by a different measure than its rule), Assabet third rule not met by three road points.
+
 ## Watch every run
 - **Nowcast method:** flag any `pysteps_error` in docs/site/data nowcast.json (failing since 14 Dec; fix after the storm is scored).
 - **Archive health:** read docs/proto/live/archive_health.json. Flag it in the hand-off when `yesterday_complete` is false, when
