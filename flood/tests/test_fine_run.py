@@ -22,3 +22,15 @@ def test_runs_on_until_the_river_has_topped():
 
 def test_goes_on_while_the_fine_river_rises():
     a = np.full((10, 10), .5); b = a.copy(); b[0, :3] += .02; assert F.rising(a, b) and not F.rising(a, a) and not F.rising(a, a - .1); b = a.copy(); b[0, 0] += .02; assert not F.rising(a, b)
+
+
+def test_first_and_last_hour_with_15_and_30_cm():
+    d = np.zeros((4, 1, 3), 'u2'); d[:, 0, 0] = [10, 20, 40, 20]; d[:, 0, 1] = [0, 15, 0, 0]; S = F.spans(d, 3, [(7, np.array([[.31, 0., .2]])), (8, np.array([[.1, 0., 0.]]))]); g = {k: v[0].tolist() for k, v in S.items()}
+    assert g == dict(since=[4, 4, 7], until=[7, 4, 7], since30=[5, 255, 255], until30=[7, 255, 255])
+
+
+def test_water_on_the_road_by_the_hour():
+    """No hour deeper than the deepest water, dry points left out, 30 cm never by rounding; a culvert that runs over counts."""
+    from flood.site import everywhere as V, pack, storm as st
+    R, P = np.array([1, 1, 2, 3]), np.array([[0., 0], [9, 0], [30, 0], [60, 0]]); D = [np.array([.05, .1, .0, .02]), np.array([.29, .4, .0, .05]), np.array([.30, .2, .0, .0])]; by = dict(R=R, P=P, read=lambda f: f); key = list(st.near(R, P))[2]
+    at, c = V.road_hours(by, [None, *[lambda d=d: d for d in D]], np.array([30, 38, 31, 5]), {key: np.array([0, 0, 31, 0])}); assert at.tolist() == [0, 1, 2]; q = pack.CM[c]; assert q.shape == (3, 4) and q[0].tolist() == [0, 0, 27, 30] and q[1].tolist()[1:] == [9, 39, 21] and q[2].tolist() == [0, 0, 30, 0]

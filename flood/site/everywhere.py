@@ -79,13 +79,38 @@ def run(tray, z, res, x0, y0, wide, high, hours=None, over=None, say=print, fast
     return dict(G=G, ok=ok, top=top, last=np.stack(last), X0=X0, Y0=Y0, S=S, hours=(h0, h), seconds=time.time() - t1, steps=steps, dep=dep, low=low, up=up)
 
 
-def on_roads(o, tray, res, over):
-    """Water on the road points of the rectangle: beside the point (squares with their middle within 4.5 m), never deeper than the water there nor than its level stands above the road. The town run at the same points: its level above the road. Culverts that run over count in both."""
-    K = _kept(tray); R, P = (v[K] for v in tray['road_points']); at = {k: n for n, k in enumerate(st.near(*(v[heights.of(tray['place'])] for v in heights.load()[:2])))}; e = heights.load()[3][heights.of(tray['place'])][[at[k] for k in st.near(R, P)]]; h_, w_ = o['G'].shape; fx, fy = (P[:, 0] - o['X0']) / res, (P[:, 1] - o['Y0']) / res; m = (fx > 3) & (fy > 3) & (fx < w_ - 3) & (fy < h_ - 3) & (e < 9000); R, P, e, fx, fy = (v[m] for v in (R, P, e, fx, fy)); h0, h1 = o['hours']
-    run = np.array([int(over[k][h0:h1 + 1].max()) if k in over else 0 for k in st.near(R, P)], int); C = np.zeros(len(R)); L = o['top'] + np.nan_to_num(o['G']); iy, ix = fy.astype(int), fx.astype(int)
+def reader(o, tray, res):
+    """The road points of the rectangle and how water on its squares (m) is read there: beside the point (squares with their middle within 4.5 m), never deeper than the water there nor than its level stands above the road."""
+    K = _kept(tray); R, P = (v[K] for v in tray['road_points']); at = {k: n for n, k in enumerate(st.near(*(v[heights.of(tray['place'])] for v in heights.load()[:2])))}; e = heights.load()[3][heights.of(tray['place'])][[at[k] for k in st.near(R, P)]]; h_, w_ = o['G'].shape; fx, fy = (P[:, 0] - o['X0']) / res, (P[:, 1] - o['Y0']) / res; m = (fx > 3) & (fy > 3) & (fx < w_ - 3) & (fy < h_ - 3) & (e < 9000); R, P, e, fx, fy = (v[m] for v in (R, P, e, fx, fy)); iy, ix = fy.astype(int), fx.astype(int); G = np.nan_to_num(o['G']); beside = []
     for dy in range(-3, 4):
-        for dx in range(-3, 4): j, i = np.clip(iy + dy, 0, h_ - 1), np.clip(ix + dx, 0, w_ - 1); t = o['top'][j, i]; near = np.hypot(j + .5 - fy, i + .5 - fx) * res <= 4.5; C = np.where(near & (t > .015), np.maximum(C, np.minimum(t, L[j, i] - e)), C)
+        for dx in range(-3, 4):
+            j, i = np.clip(iy + dy, 0, h_ - 1), np.clip(ix + dx, 0, w_ - 1); k = np.flatnonzero(np.hypot(j + .5 - fy, i + .5 - fx) * res <= 4.5)
+            if len(k): beside.append((k, j[k], i[k], G[j[k], i[k]], e[k]))
+
+    def read(D):
+        C = np.zeros(len(R))
+        for k, j, i, g, road in beside: t = D[j, i]; C[k] = np.where(t > .015, np.maximum(C[k], np.minimum(t, t + g - road)), C[k])
+        return C
+    return dict(R=R, P=P, e=e, fx=fx, fy=fy, read=read)
+
+
+def on_roads(o, tray, res, over, by=None):
+    """Water on the road points of the rectangle (reader). The town run at the same points: its level above the road. Culverts that run over count in both."""
+    by = by or reader(o, tray, res); R, P, e, fx, fy = (by[k] for k in ('R', 'P', 'e', 'fx', 'fy')); h0, h1 = o['hours']; run = np.array([int(over[k][h0:h1 + 1].max()) if k in over else 0 for k in st.near(R, P)], int); C = by['read'](o['top'])
     T = (o['dep'][h0:h1 + 1] + np.nan_to_num(o['low'])).max(0); wet = o['dep'][h0:h1 + 1].max(0) > .015; r, q = (fy * res // D).astype(int), (fx * res // D).astype(int); return R, P, np.maximum(np.round(C * 100), run).astype('i4'), np.maximum(np.where(wet[r, q], np.round((T[r, q] - np.maximum(e, np.nan_to_num(o['low'])[r, q])) * 100), 0), run).astype('i4')
+
+
+def road_hours(by, frames, cm, over, least=8):
+    """Water on the road points at the end of every hour of the storm. frames: hour -> depth on the squares, m, or None where nothing was run. cm: their deepest water, which no hour may pass. -> which points ever reach `least` cm, [those, hour] bytes of pack.code; 15 and 30 cm are never reached by rounding."""
+    from flood.site import pack
+    R, P = by['R'], by['P']; H = len(frames); C = np.zeros((H, len(R)), 'i2'); rows = [(n, over[k]) for n, k in enumerate(st.near(R, P)) if k in over]
+    for h, f in enumerate(frames):
+        d = f() if f else None
+        if d is not None: C[h] = np.round(by['read'](d) * 100)
+        for n, v in rows: C[h, n] = max(C[h, n], int(v[h]))
+    C[0] = 0; C = np.minimum(C, cm[None]); k = np.flatnonzero(C.max(0) >= least); C = C[:, k].T.astype(float)
+    for line in (15, 30): C = np.where((C < line) & (C >= line - 1.5), line - 1.6, C)
+    return k.astype('i4'), pack.code(C, least)
 
 
 def main(name, s, hours, out, res, x0, y0, wide, high, first=0, last=0, conf='stored', fast=3.):
