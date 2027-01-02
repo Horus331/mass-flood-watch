@@ -1,5 +1,5 @@
 {
- "made": "2027-01-01T19:53Z",
+ "made": "2027-01-02T01:50Z",
  "made_by": "proto/ground_state.py",
  "area": "MassDOT District 3",
  "wetness": {
@@ -238,7 +238,7 @@
   "source": "NWS daily climate report, Worcester (KORH), via Iowa Environmental Mesonet; CFGI after Molnau & Bissell (1983)",
   "note": "Fetch failed this cycle; this is the last good reading, 2026-12-31T14:35Z.",
   "carried": true,
-  "age_h": 29.3,
+  "age_h": 35.3,
   "error": "<HTTPError 403: 'Forbidden'>",
   "snodas": {
    "date": "2027-01-01",
@@ -250,33 +250,33 @@
  },
  "soil": {
   "state": "wet",
-  "soilsat_top": 0.6951,
+  "soilsat_top": 0.6921,
   "stats": {
-   "source": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270101/analysis_assim/nwm.t18z.analysis_assim.land.tm00.conus.nc",
-   "valid": "2027-01-01T18:00Z",
-   "mb": 134.1,
-   "mean": 0.6951,
+   "source": "https://noaa-nwm-pds.s3.amazonaws.com/nwm.20270102/analysis_assim/nwm.t00z.analysis_assim.land.tm00.conus.nc",
+   "valid": "2027-01-02T00:00Z",
+   "mb": 134.3,
+   "mean": 0.6921,
    "n_cells": 6534,
-   "p5": 0.555,
-   "p10": 0.57,
-   "p25": 0.641,
-   "p50": 0.69,
-   "p75": 0.751,
-   "p90": 0.808,
-   "p95": 0.849
+   "p5": 0.552,
+   "p10": 0.567,
+   "p25": 0.6363,
+   "p50": 0.687,
+   "p75": 0.748,
+   "p90": 0.8057,
+   "p95": 0.845
   },
-  "valid_utc": "2027-01-01T18:00Z",
+  "valid_utc": "2027-01-02T00:00Z",
   "source": "NOAA National Water Model v3 operational analysis (analysis_assim, land, tm00): SOILSAT_TOP, fraction of saturation of the top 40 cm of soil, 1 km, District 3 mean",
-  "percentile": 87.8,
+  "percentile": 86.8,
   "clim_n": 1375,
   "clim_pcts": {
-   "p5": 0.6226,
-   "p10": 0.6297,
-   "p25": 0.6425,
+   "p5": 0.6221,
+   "p10": 0.6292,
+   "p25": 0.6424,
    "p50": 0.6607,
-   "p75": 0.6786,
-   "p90": 0.6986,
-   "p95": 0.7126
+   "p75": 0.6784,
+   "p90": 0.6983,
+   "p95": 0.7124
   },
   "clim_source": "NWM v3.0 retrospective (AWS noaa-nwm-retrospective-3-0-pds, CONUS/zarr/ldasout.zarr), SOIL_M layers 1-2 (0.1 / 0.3 m) / operational porosity per cell (= SOILSAT_TOP scale), daily mean of the 3-hourly District 3 box mean (lat (41.98, 42.75), lon (-72.25, -71.25)), 1979-02-01..2023-02-01, +-15 days of the date",
   "clim_note": "Percentile of the operational value among retrospective days; the two runs differ in forcing, so read it as approximate."
