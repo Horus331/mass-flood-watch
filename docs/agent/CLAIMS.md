@@ -13,3 +13,4 @@
 | PLAN_ENV1 in the other plan scripts (top open item needing no yes) | thread | 2 Jan | done 04:05Z |
 | KEY_REACH1: reported places per small river basin (counts only) | thread | 2 Jan | done 05:20Z |
 | CROSS_AREA1: MA Stream Crossing Project areas vs culvert areas | thread | 2 Jan | done 06:20Z: stopped at check (a), 10 crossings in District 3 |
+| GATE_CALLS1 | thread | 2 Jan | not run: needs the sealed storm dates (rebuild only) and a rain history; handed to the rebuild |
